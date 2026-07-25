@@ -60,11 +60,13 @@ openspec-governance-kit/
 │   └── improvement-capture/
 │
 ├── .openspec-kit/                         # DISTRIBUTABLE: reserved kit namespace
+│   ├── README.md
 │   ├── GOVERNANCE.md
 │   ├── distribution.txt
+│   ├── docs/
 │   ├── standards/
 │   │   ├── engineering.md
-│   │   ├── change-sizing.md
+│   │   ├── planning.md
 │   │   ├── coding.md
 │   │   ├── testing-and-evidence.md
 │   │   ├── documentation.md
@@ -78,7 +80,6 @@ openspec-governance-kit/
 │   │   ├── package.json
 │   │   └── package-lock.json
 │   └── bin/
-│       ├── phase-control.mjs
 │       └── toolkit-sync.mjs
 │
 ├── openspec/                               # MAINTENANCE ONLY: kit's own specs/changes
@@ -97,6 +98,12 @@ openspec-governance-kit/
 
 The complete reusable payload is defined by `.openspec-kit/distribution.txt`.
 
+The file is a short, human-written list of approved directories. It is not a
+generated manifest, per-file inventory, ownership database, or hash ledger.
+Directory membership defines the boundary. If a future file cannot fit an
+approved directory, address that concrete exception through an explicit design
+decision rather than building exception machinery in advance.
+
 It may include only:
 
 ```text
@@ -112,6 +119,11 @@ It may include only:
 .openspec-kit/
 ```
 
+The bootstrap change lists only `.agents/skills/roadmap-develop/` and
+`.openspec-kit/`. Add another approved skill directory only in the same change
+that delivers that skill. The distribution list never names absent future
+payload.
+
 Everything else in the repository is maintenance work and is never copied to a consumer.
 
 This means:
@@ -122,6 +134,11 @@ This means:
 - maintenance acceptance notes, issue templates, decisions, and CI never become consumer files;
 - no ownership-class inference is required;
 - a human can audit the complete payload by reading one short file.
+
+The root `README.md` and `docs/` explain this source maintenance project and are
+not distributed. Human documentation for the installed kit begins at
+`.openspec-kit/README.md`, with deeper kit guides under `.openspec-kit/docs/`.
+A consumer's root `README.md` and `docs/` remain project-owned.
 
 ### Boundary enforcement
 
@@ -153,6 +170,23 @@ The source repository uses the canonical distributable files directly at their t
 - Root `roadmaps/` is the maintenance project's own project-owned roadmap.
 
 The source repo therefore demonstrates that the kit can govern itself without blurring what is shipped.
+
+### Root `AGENTS.md` integration
+
+Use one root `AGENTS.md`; do not require `AGENTS.local.md`. The project owns the
+file. The kit owns only one short, clearly marked routing section whose source
+template is `.openspec-kit/templates/agents-block.md`.
+
+The section is the mandatory entry hook. It requires explicit operating-mode
+selection, routes governed work to `.openspec-kit/GOVERNANCE.md`, applicable
+standards, and the correct skill, and prohibits automatic mode or phase
+transitions. It summarizes routing only; it does not duplicate the canonical
+rules.
+
+The self-hosting source repository includes the same routing section inside its
+maintenance-owned root `AGENTS.md`. A later installer creates `AGENTS.md` when
+absent or adds/replaces only the marked section after plan approval, preserving
+all project-owned content outside it.
 
 ### Optional generated template
 
@@ -208,20 +242,28 @@ It delivers only:
 - the distribution boundary;
 - canonical governance contract;
 - opinionated standards;
+- the concise managed `AGENTS.md` routing-section template and its
+  self-hosting root integration;
 - `roadmap-develop`;
-- `phase-control.mjs`;
 - one real roadmap bootstrap journey;
 - the initial live roadmap for the remaining work.
 
-It does not deliver the four change wrappers, update wrapper, sync engine, runtime isolation, or feedback loop.
+It does not deliver the four change wrappers, update wrapper, sync engine,
+runtime isolation, feedback loop, phase controller, or hidden phase state.
 
 Use upstream `/opsx:propose` only if exploration has already removed material ambiguity. Otherwise use `/opsx:new` and repeated `/opsx:continue` while reviewing each artifact internally.
 
 ### Bootstrap phase 3 — manual upstream execution/review/archive
 
-Implement and validate the first change using upstream OpenSpec. The owner observes the real journey and accepts it.
+Implement and validate the first change using upstream OpenSpec. Before
+archive, the owner invokes the newly built `roadmap-develop`, observes it create
+the first live project roadmap from the approved evidence, and accepts the real
+journey. Re-run review after acceptance so the change can honestly pass.
 
-After archive, invoke the newly built `roadmap-develop`. From that point forward, the repository uses its own governance kit to build itself.
+After archive, restart Codex so it loads the completed repository skill and use
+the approved live roadmap for subsequent work. From that point forward, the
+repository uses its own governance kit to build itself. Do not invoke another
+roadmap or change action automatically.
 
 ---
 
@@ -335,7 +377,8 @@ Existing repositories may already contain agent rules, coding standards, OpenSpe
 
 `toolkit-sync assess` SHALL inspect before writing:
 
-- `AGENTS.md` and `AGENTS.local.md`;
+- the project-owned `AGENTS.md`, including any existing managed kit section;
+- nested `AGENTS.md` files when the project already uses them;
 - existing `.agents/skills/` names;
 - `docs/agents*`, `docs/standards*`, and likely governance documents;
 - `openspec/config.yaml`, active changes, and accepted specs;
@@ -347,7 +390,8 @@ Existing repositories may already contain agent rules, coding standards, OpenSpe
 It classifies each overlap:
 
 - `compatible` — no action;
-- `stronger local rule` — preserve and link from `AGENTS.local.md`;
+- `stronger local rule` — preserve in project-owned `AGENTS.md` content or
+  existing project documentation;
 - `duplicate` — select one canonical location and remove only with owner approval;
 - `conflict` — present the exact competing rules and request one consolidated decision;
 - `obsolete` — recommend removal, do not remove automatically;
@@ -355,7 +399,16 @@ It classifies each overlap:
 
 Assessment produces a customized migration plan. It never rewrites project governance merely because the kit has a default.
 
-The kit's hard safety invariants may be overridden only by an explicit owner decision recorded in project-owned guidance. Language conventions, commands, frameworks, and local style belong in project-owned overlays.
+The project owns the complete `AGENTS.md` file except for one short, clearly
+marked kit-routing section. Installation and upgrade may add or replace only
+that section after plan approval and must preserve all other content exactly.
+Missing, duplicate, damaged, or ambiguous markers require an owner decision;
+the installer does not guess.
+
+The kit's hard safety invariants may be overridden only by an explicit owner
+decision recorded in project-owned guidance. Language conventions, commands,
+frameworks, and local style belong in project-owned `AGENTS.md` content or
+existing project documentation.
 
 ---
 
@@ -391,7 +444,7 @@ Rules for:
 - removal of dead or redundant machinery;
 - no architecture added only for testing.
 
-### `standards/change-sizing.md`
+### `standards/planning.md`
 
 Rules for:
 
@@ -412,7 +465,8 @@ Language-neutral defaults:
 - return actionable errors;
 - avoid dead code and compatibility shims without a live consumer;
 - do not add dependencies without a material benefit;
-- use local project commands from `AGENTS.local.md` or project docs.
+- use local project commands from project-owned `AGENTS.md` content or project
+  docs.
 
 ### `standards/testing-and-evidence.md`
 
@@ -431,6 +485,14 @@ Rules for:
 
 Rules for:
 
+- plain-language communication in questions, recommendations, artifacts, and
+  handoffs;
+- explaining why each material question matters and what changes depending on
+  the answer;
+- separating kit documentation, source-maintenance documentation, and
+  consumer-project documentation;
+- separating canonical governance and standards from skills that apply them
+  and human guides that explain them;
 - one canonical location;
 - progressive disclosure;
 - project map;
@@ -455,17 +517,54 @@ Rules for:
 
 Projects keep specific commands, frameworks, style, branch rules, and stricter policies in:
 
-- `AGENTS.local.md`;
+- project-owned content outside the managed kit section in root `AGENTS.md`;
+- existing nested `AGENTS.md` files when the project already uses them;
 - existing project documentation;
 - optional project-owned `docs/engineering/` or similar paths.
 
 The kit files remain unmodified so upgrades stay understandable.
+
+Skills explicitly read `GOVERNANCE.md` and only the standards relevant to the
+current action. Do not load every standard into every skill or copy standard
+text into skills.
+
+Keep `GOVERNANCE.md` and each standard concise enough for frequent use.
+Roughly 40–80 lines is a useful writing target, not a compliance metric. Prefer
+removing duplication and linking to focused human guides over growing the
+always-read rule surface. Do not add automated line-count or exact-prose tests.
 
 ---
 
 ## 8. First principles that apply to the kit and every consumer project
 
 These are hard defaults, not inspirational prose.
+
+### Mandatory operating-mode routing
+
+Every coherent piece of work uses one explicit operating mode:
+
+- **Prompt-driven** for questions, inspection, explanations, and small direct
+  edits that do not need durable planning.
+- **Change-driven** for one bounded modification that benefits from durable
+  requirements, tasks, validation, and review.
+- **Roadmap-driven** for a longer objective requiring research, architectural
+  decisions, or a sequence of changes.
+
+Before nontrivial state-changing work, the agent states the mode, action,
+target, authority, and allowed changes. It does not switch modes, begin a later
+governed phase, or expand the target without the required approval.
+
+Prompt-driven mode is not the default for architectural, specification,
+integration, public-contract, or other materially consequential work. The
+owner may explicitly require prompt-driven mode for such work, but the
+instruction must name or unmistakably identify the override and its target.
+The agent explains which planning and evidence protections are being waived,
+keeps the work within that scope, and records the override in its handoff.
+
+Do not use prompt-driven mode to bypass planning. Do not create roadmap or
+OpenSpec artifacts for work that does not need them. If one request contains
+independent work requiring different modes, separate the work and explain the
+boundaries before acting.
 
 ### 1. Minimum viable outcome
 
@@ -537,7 +636,8 @@ These are warning triggers requiring explicit explanation, not metrics to game:
 - a new generic abstraction with only one consumer;
 - a new persistent state or configuration surface;
 - a skill longer than roughly 150 lines;
-- a standards file longer than roughly 200 lines;
+- a governance or standards file materially longer than roughly 100 lines
+  without a clear cohesion reason;
 - a helper executable longer than roughly 300 lines;
 - a new or heavily modified source file longer than roughly 400 lines without a cohesion rationale;
 - test/fixture work materially larger or more complex than the behavior it protects;
@@ -554,13 +654,26 @@ Crossing a trigger does not automatically reject a design. It requires the agent
 
 ```text
 roadmaps/
-├── roadmap.md
+├── <objective>-roadmap.md
 ├── future-ideas.md
 ├── support/
 └── archive/
+    └── <date>-<objective>/
+        └── roadmap.md
 ```
 
-The kit ships templates only. Live roadmap files are project-owned and never upgraded by the kit.
+The kit ships blank templates only. Installation does not create or
+pre-populate a live project roadmap. `roadmap-develop` creates the first live
+roadmap from the project's actual objective, evidence, constraints, and
+approved decisions. Live roadmap files are project-owned and never upgraded by
+the kit.
+
+Each objective has a distinct live filename:
+`roadmaps/<objective>-roadmap.md`. Revise that same file while the objective
+remains active; Git preserves its approved history. Do not create numbered
+roadmap copies for ordinary revisions. When the objective is completed or
+replaced, archive it under a dated, objective-named directory and create a
+distinctly named roadmap for the next objective.
 
 ### One active objective
 
@@ -732,32 +845,27 @@ A technical interruption may resume the same phase without a new phase approval 
 
 ### Single active work enforcement
 
-`phase-control.mjs` maintains a transient, ignored session record:
-
-```json
-{
-  "phase": "execute",
-  "objective": "dependable-toolkit-installation",
-  "roadmapItem": "install-toolkit-safely",
-  "change": "install-toolkit-safely",
-  "startedAt": "...",
-  "baselineCommit": "...",
-  "resumeFrom": "task 3.2"
-}
-```
-
-It is a mutex and resume aid, not a lifecycle database.
+Do not create a phase controller, mutex file, hidden session record, or
+lifecycle database in v1. The agent reconstructs the current state from
+project-owned roadmap files, OpenSpec artifacts, Git history and status, and
+the newest explicit owner instruction.
 
 Rules:
 
-- refuse a second primary phase while one session record is active;
-- allow same-phase resume only after inspecting durable state;
-- require an explicit recovery summary before clearing a stale session;
-- lifecycle state remains in OpenSpec, roadmap files, and Git;
+- before a primary action, inspect durable state and state the mode, action,
+  target, authority, and allowed changes;
+- refuse a different primary action when durable artifacts show another
+  governed action or change is still active;
+- allow same-action resume only after confirming the target, baseline, scope,
+  durable progress, and approval are unchanged;
 - initiation refuses when another governed OpenSpec change is active;
 - execute/review/complete require exactly one named target change;
 - a standalone update requires exactly one target change and one approved durable update request;
 - at most one roadmap item is Active.
+
+If real use later demonstrates that repository artifacts and ordinary Git
+inspection are insufficient, reconsider the smallest mechanism against that
+observed failure. Do not build hidden phase state in anticipation.
 
 ---
 
@@ -1205,7 +1313,7 @@ Every nontrivial roadmap item/change has one primary journey:
 
 - Actor: Project owner
 - Environment: Real Python canary repository
-- Starting state: Existing code, README, CI, and AGENTS.local.md
+- Starting state: Existing code, README, CI, and project-owned AGENTS.md rules
 - Action: Install kit, initiate one roadmap item, and run its planned smoke action
 - Expected observable result: Existing project files remain unchanged; skills work; agent stops at the approval gate
 - Human acceptance: Owner confirms the installation was understandable and usable
@@ -1314,39 +1422,51 @@ Roadmap development may invoke `map` and `decision` when research changes durabl
 
 Internal invocations inherit the current governed approval and never create another gate.
 
-The kit's standards, coding principles, testing rules, and workflow rules live under `.openspec-kit/`, not scattered under consumer `docs/agents/rules`. Project-specific instructions remain project-owned and are linked through `AGENTS.local.md`.
+The kit's standards, coding principles, testing rules, workflow rules, and
+human kit guides live under `.openspec-kit/`, not scattered under consumer
+`docs/agents/rules`. Project-specific instructions remain in project-owned
+`AGENTS.md` content and project documentation. The documentation standard
+defines these locations and the difference between canonical rules, skills
+that apply them, and human guides that explain them.
 
 ---
 
-## 22. Phase control and Git commits
+## 22. Scoped Git checkpoints
 
-Use one helper, `phase-control.mjs`, for narrow mechanics:
+Use ordinary, human-inspectable Git operations. Do not add a checkpoint helper,
+phase controller, generated path inventory, or hidden state in v1.
 
 ### Start
 
-- resolve Git root;
-- refuse another active phase;
-- record transient target/baseline;
-- inspect unresolved conflicts and unsafe dirty state.
+- resolve the Git root;
+- inspect and report the starting branch, commit, staged changes, unstaged
+  changes, and untracked paths;
+- identify the explicit paths the approved action may change;
+- stop when unresolved conflicts, ambiguous ownership, or overlapping edits in
+  the same file make a safe checkpoint impossible.
 
 ### Finish
 
-- accept explicit changed path list from the wrapper;
-- reject paths outside the Git root;
-- run `git diff --check` on relevant paths;
-- stage only explicit paths;
-- commit locally if changes exist;
-- print SHA or no-op;
-- clear session record.
+- list and review every path changed by the action;
+- run relevant validation and `git diff --check`;
+- stage only explicit action-owned paths;
+- inspect the staged path list and staged diff;
+- confirm unrelated pre-existing work was not staged;
+- commit locally only when the action authorizes it;
+- report the commit SHA or no-op and all remaining dirty paths.
 
-### Blocked stop
+During bootstrap, a local commit requires an explicit owner request. After
+self-hosting, a governed skill invocation may authorize its documented final
+scoped checkpoint, but it never authorizes a later phase.
 
-- record the canonical stop class and resume target;
-- do not fabricate completion;
-- retain or safely mark session state for same-target resume;
-- never push, deploy, reset, clean, checkout, stash, or rewrite history.
+### Worktrees
 
-The helper does not interpret OpenSpec status, roadmap semantics, testing policy, or approval. Skills own those decisions.
+Git worktrees are optional owner-approved isolation tools, not the default
+workflow and not kit-managed machinery. Consider one only when substantial
+unfinished work must remain untouched and the purpose, location, branch,
+starting commit, integration method, and cleanup plan are explicit. A worktree
+does not replace staged-diff inspection. Use an independent temporary
+repository or clone, not a linked worktree, for consumer installation evidence.
 
 ---
 
@@ -1366,10 +1486,9 @@ The helper does not interpret OpenSpec status, roadmap semantics, testing policy
 
 No maintenance-only skill is required initially. Source-repo triage is handled by `roadmap-develop`, issue labels, and maintenance instructions.
 
-### Two helper executables
+### One helper executable
 
-1. `phase-control.mjs`
-2. `toolkit-sync.mjs`
+1. `toolkit-sync.mjs`
 
 ### Hard v1 exclusions
 
@@ -1383,6 +1502,8 @@ No maintenance-only skill is required initially. Source-repo triage is handled b
 - no percentage completion or estimation framework;
 - no text-regression tests for policy wording;
 - no fixture ecosystem that simulates a package manager;
+- no phase controller, mutex, or hidden phase-session state;
+- no default or kit-managed Git worktree workflow;
 - no automatic next action;
 - no separate generated template source of truth.
 
@@ -1397,11 +1518,12 @@ Deliver:
 - explicit distribution boundary;
 - governance contract;
 - standards surface;
+- concise managed `AGENTS.md` routing-section template and self-hosting root
+  integration;
 - roadmap templates;
 - `roadmap-develop` with Explore integration;
-- `phase-control.mjs`;
 - one real roadmap bootstrap journey;
-- initial roadmap for remaining changes.
+- initial roadmap for remaining changes, produced by that real journey.
 
 ### Change 2 — `add-change-planning-actions`
 
@@ -1449,10 +1571,14 @@ Deliver:
 - single-prompt clone-and-bootstrap trigger;
 - incoming source engine plan/apply;
 - exact commit provenance;
-- AGENTS managed block;
+- marked root `AGENTS.md` kit-routing section;
 - runtime isolation;
 - existing non-Node project journey;
 - real upgrade journey.
+
+Installation adds or updates one clearly marked, concise kit-routing section in
+the project-owned root `AGENTS.md`. It never owns the complete file and does
+not require `AGENTS.local.md`.
 
 ### Change 6 — `add-legacy-bridge`
 
@@ -1502,10 +1628,21 @@ Repository boundary:
 - Root openspec/, roadmaps/, maintenance/, README, AGENTS, and .github are the
   kit's own maintenance project and must never be copied to consumers.
 - .openspec-kit/distribution.txt is an include-only human-auditable payload.
+- The distribution file lists approved directories, not individual-file
+  ownership classes, generated inventory, or hashes.
 - Do not build ownership classes, per-file hash databases, release manifests,
   compatibility matrices, generic migrations, or a second vanilla repository.
+- Human kit documentation begins at .openspec-kit/README.md. Consumer README
+  and docs remain project-owned; source-root docs are maintenance-only.
 
 Core governance:
+- Every coherent piece of work is prompt-driven, change-driven, or
+  roadmap-driven. Before nontrivial state-changing work, state the mode,
+  action, target, authority, and allowed changes.
+- Prompt-driven mode is not the default for materially consequential
+  architecture, specification, integration, or public-contract work. The owner
+  may explicitly require it for a named target after the agent explains the
+  planning and evidence protections being waived.
 - One active objective, one Active roadmap item, one governed active OpenSpec
   change, and one governed phase at a time.
 - The primary governed phases are roadmap-develop, change-initiate,
@@ -1518,6 +1655,8 @@ Core governance:
 - It authorizes no next action.
 - Within an action, continue until complete or a canonical stop condition.
   Never stop after an arbitrary subset of artifacts or tasks.
+- Use ordinary Git inspection, explicit path staging, staged-diff review, and a
+  scoped local commit. Do not create a phase controller or hidden session state.
 
 Planning:
 - roadmap-develop is strategic research, architecture, and sequencing, not file
@@ -1550,6 +1689,9 @@ Engineering standards:
   one to three human acceptance statements.
 - Completion is blocked when required real-world or human acceptance is pending.
 - Review must ask whether unnecessary complexity can be removed.
+- Communicate in plain language, define necessary terms, give concrete
+  examples, and explain why each material question matters and what its answer
+  changes.
 
 Learning:
 - Execution and review capture concise lessons and follow-ups.
@@ -1569,14 +1711,17 @@ Runtime and sync:
   stronger-local, duplicate, conflict, obsolete, and unknown surfaces.
 - Never overwrite project-owned code, docs, roadmap, OpenSpec artifacts, local
   agent rules, CI, or package files.
+- Install one marked routing section in root AGENTS.md; preserve all
+  project-owned content outside it and do not require AGENTS.local.md.
 
 Hard limits:
 - Nine distributed custom skills.
-- Two helper executables.
+- One helper executable: toolkit-sync.mjs.
 - Roughly ten substantive tasks per change before explicit owner size review.
 - No exact prose tests, coverage target, roadmap database, estimation framework,
   automatic next-item execution, release automation, generic migration
-  framework, or multi-agent support in v1.
+  framework, phase controller, hidden phase state, default worktree workflow,
+  or multi-agent support in v1.
 ```
 
 ---
@@ -1595,26 +1740,28 @@ The change may deliver only:
 - current Codex repo-scoped skills under .agents/skills;
 - .openspec-kit/distribution.txt;
 - the canonical governance contract;
-- concise engineering, sizing, coding, testing/evidence, documentation, and
+- concise engineering, planning, coding, testing/evidence, documentation, and
   research/decision standards;
+- distributable human kit documentation under .openspec-kit/;
+- the concise managed AGENTS.md routing-section template and its self-hosting
+  root integration;
 - roadmap templates;
 - roadmap-develop with required Explore integration for material planning;
-- phase-control.mjs for one-phase mutex, scoped local commit, and canonical stop
-  reporting;
 - one real roadmap bootstrap journey;
-- an initial project-owned roadmap sequencing the remaining kit work.
+- an initial project-owned roadmap sequencing the remaining kit work, created
+  by that real journey rather than pre-populated.
 
 The change must include:
 - explicit non-goals and What we will not build;
 - a primary acceptance journey and human acceptance criteria;
-- the minimum viable sequence/change-sizing rules;
+- the minimum viable sequence and planning rules;
 - run-to-completion and canonical stop conditions;
 - a task list of ten substantive items or fewer.
 
 Do not implement change-initiate, the change-update corrective mechanism, execute, review, complete,
 project-docs, toolkit-sync, runtime isolation, legacy migration, feedback,
 release automation, custom schemas, compatibility layers, ownership classes,
-or a second repository in this change.
+phase-control or hidden phase state, or a second repository in this change.
 
 Create all apply-ready planning artifacts, review them against the v4 standards,
 commit the initiation action, and stop for explicit execution approval.
@@ -1681,7 +1828,6 @@ Create `.gitignore` with at least:
 ```gitignore
 .bootstrap/
 .openspec-kit/runtime/node_modules/
-.openspec-kit/.phase-session.json
 .codex-log/
 ```
 
@@ -1749,6 +1895,8 @@ Build the smallest self-hosting governance core defined by the v4 brief.
 - No policy prose tests.
 - No fixture ecosystem.
 - No lifecycle database.
+- No phase controller or hidden phase-session state.
+- No default or kit-managed Git worktree workflow.
 - No change wrappers beyond roadmap-develop in the first change.
 
 ## Reference repositories
@@ -1876,7 +2024,8 @@ needed. Determine:
 - the minimum standards files;
 - the minimum roadmap model;
 - the smallest useful roadmap-develop skill;
-- the narrow responsibilities of phase-control.mjs;
+- the ordinary Git procedure for safe scoped checkpoints without a helper or
+  hidden phase state;
 - one real acceptance journey;
 - what must be excluded;
 - whether the proposed change can remain within ten substantive tasks.
@@ -1913,13 +2062,15 @@ Generate all apply-ready planning artifacts for
 - the include-only maintenance/distribution boundary;
 - repo-scoped custom skills under `.agents/skills`;
 - `.openspec-kit/distribution.txt`;
-- concise governance, engineering, change-sizing, coding,
+- concise governance, engineering, planning, coding,
   testing/evidence, documentation, and research/decision standards;
+- the concise managed root `AGENTS.md` routing-section template and its
+  self-hosting root integration;
 - roadmap templates;
 - the `roadmap-develop` skill;
-- `phase-control.mjs`;
 - one real roadmap bootstrap acceptance journey;
-- an initial project-owned roadmap for remaining toolkit work.
+- an initial project-owned roadmap for remaining toolkit work, created by that
+  acceptance journey rather than pre-populated.
 
 The plan must:
 - contain one coherent outcome;
@@ -1927,6 +2078,8 @@ The plan must:
 - use ten or fewer substantive tasks;
 - define real and human acceptance;
 - reject the old package-manager/controller architecture;
+- use ordinary explicit-path Git checkpoints without phase-control or hidden
+  phase state;
 - avoid change-initiate, change-update, execute, review, complete,
   project-docs, toolkit-sync, runtime isolation, legacy migration,
   feedback automation, release automation, custom schemas, and a
@@ -2040,13 +2193,18 @@ The owner should personally observe:
 
 1. Codex discovers `$roadmap-develop`;
 2. the skill reads the brief/bootstrap context;
-3. it proposes the minimum viable remaining sequence;
-4. it creates or updates the project-owned roadmap only;
-5. it does not initiate the next OpenSpec change;
-6. it commits and stops at the approval gate;
-7. the output is understandable without studying helper code.
+3. it communicates its findings, questions, implications, and recommendation
+   in plain language;
+4. it proposes the minimum viable remaining sequence;
+5. after owner approval, it creates the first project-owned
+   `roadmaps/<objective>-roadmap.md` and only necessary support material;
+6. it stages only explicit action-owned paths and shows the staged diff;
+7. after explicit bootstrap commit approval, it commits the scoped checkpoint;
+8. it does not initiate the next OpenSpec change; and
+9. the output is understandable without studying implementation code.
 
 Record acceptance facts in `tasks.md`. Do not record only “tests passed.”
+Re-run review after acceptance; completion still requires `PASS`.
 
 ### Stage M — complete and archive the bootstrap change
 
@@ -2062,27 +2220,13 @@ Once review is `PASS` and human acceptance is recorded:
 
 Restart Codex so it loads the new repo skill.
 
-Invoke explicitly:
+Confirm that `$roadmap-develop` remains discoverable and that the accepted live
+roadmap from Stage L is the current project strategy. Do not invoke
+`roadmap-develop`, initiate its first item, or perform another governed action
+without a new explicit owner instruction.
 
-```text
-$roadmap-develop
-```
-
-Prompt:
-
-```text
-Use the active objective and the v4 brief to reconsider the remaining build
-sequence after the real bootstrap evidence.
-
-Read the completed change, review findings, acceptance evidence, and approved
-lessons. Produce the minimum viable sequence of bounded changes. Do not assume
-the preliminary build order is still correct. Each item must have one coherent
-outcome, one primary acceptance journey, and a clear reason for its sequence.
-
-Update and commit the project-owned roadmap. Stop before change initiation.
-```
-
-The project is now bootstrapped.
+The project is now bootstrapped and ready for the next separately approved
+roadmap or change action.
 
 ---
 
@@ -2122,4 +2266,3 @@ runtime in this real repository, record the exact source commit, create one
 local scoped commit, and stop. Do not push, deploy, publish, delete ambiguous
 project files, or start a roadmap/change phase.
 ```
-
