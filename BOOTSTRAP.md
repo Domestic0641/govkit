@@ -47,29 +47,67 @@ Build the smallest self-hosting governance core defined by the v4 brief.
 - `.openspec-kit/GOVERNANCE.md` is the canonical source for approvals, action
   boundaries, continuation, safety, scoped checkpoints, and stop conditions.
 - `.openspec-kit/standards/` contains the canonical working standards:
-  - `engineering.md`
-  - `planning.md`
+  - `architecture-and-design.md`
+  - `change-boundaries.md`
   - `coding.md`
   - `testing-and-evidence.md`
   - `documentation.md`
   - `research-and-decisions.md`
-- `planning.md` includes minimum viable sequencing, coherent change boundaries,
-  combine-versus-split guidance, size warnings, acceptance boundaries, and
-  feasibility within one governed execution.
+- `change-boundaries.md` includes coherent change outcomes,
+  decisive sufficient/combine/split criteria, non-goals, dependency closure,
+  standalone present value, real-use proof, reconsideration boundaries,
+  feasibility within one governed execution, and safely deliverable results.
+  Combine work that only enables one downstream outcome and lacks standalone
+  value; split outcomes that can each succeed, provide value, be accepted, and
+  be delivered safely on their own. Preserve bounded exceptions for useful,
+  provable multi-consumer enabling capabilities and necessary atomic
+  transitions.
 - `documentation.md` includes plain-language communication and the document
-  organization rules. Agents must use ordinary words, define necessary terms,
-  give concrete examples, and explain why a material question matters and what
-  changes depending on the answer.
-- Keep governance, standards, and skills brief. Define each rule once and link
-  to it. Each skill reads only the standards relevant to its action.
+  organization rules using `DECIDE / PLACE / STYLE / MAINTAIN` and explicit
+  progressive disclosure. Agents must use ordinary words, define necessary
+  terms, give concrete examples, and explain why a consequential question
+  matters and what changes depending on the answer. Soft kit-owned cohesion
+  review triggers are approximately 25 lines for the managed `AGENTS.md` block,
+  200 for a kit README or standard, and 500 for a skill or guide. They trigger
+  structural review, not automated failure, and do not constrain a consumer's
+  complete root documentation.
+- `testing-and-evidence.md` requires risk-driven validation. Add or require an
+  automated test only when it demonstrably reduces a named failure or
+  regression risk, protects a contract or decision, and earns its
+  implementation and maintenance cost. Do not test for test count, coverage,
+  ceremony, or apparent rigor; use focused inspection, real behavior, and human
+  observation when they provide stronger evidence. A fixture must protect a
+  named risk or stable contract and use the smallest representative input; do
+  not build parallel fake ecosystems, duplicate production logic, or present a
+  fixture pass as integration success.
+- `research-and-decisions.md` also applies when the owner asks to explore a
+  problem or develop ideas. Inspect the real project first and use proportional
+  independent external research when current tools, standards, security,
+  integrations, unfamiliar domains, disputed practice, or consensus can
+  materially change a decision. Prefer current primary evidence and record
+  applicability and limitations.
+- Keep governance, standards, and skills brief. A shared standard exists only
+  for durable project-neutral rules used by at least two action contexts.
+  Define each rule once and link to it. Skills name and read only the standards
+  relevant to their actions; prompt-driven state-changing work reads only
+  standards relevant to its affected surface.
 - Distributable human kit documentation lives under `.openspec-kit/`, beginning
   at `.openspec-kit/README.md`, with deeper guides under
   `.openspec-kit/docs/`. A consumer's root `README.md` and `docs/` remain
   project-owned. This source repository's root documentation describes kit
   maintenance and is not distributed.
-- Governance and standards define expectations. Skills apply them. Human
+- Governance defines authority and action boundaries. Skills define action
+  workflows. Shared standards define reusable quality expectations. Human
   documentation explains them. Roadmaps and OpenSpec artifacts record the
   project-specific work.
+- Governance includes a compact directory of the six standards and routes
+  change initiation, update, sequencing, and review to
+  `change-boundaries.md`; it does not duplicate each standard's rules.
+- Architecture, coding, and evidence standards retain the qualified
+  coding-agent principles of thinking before coding, preferring simple direct
+  designs, making surgical changes, and verifying against the approved goal.
+  These principles do not mandate test-first work or forbid abstractions that
+  protect a stable security, volatility, or external-system boundary.
 
 ## Approved roadmap model
 
@@ -84,8 +122,12 @@ Build the smallest self-hosting governance core defined by the v4 brief.
   revisions. Do not create numbered roadmap copies for ordinary updates.
 - Archive a completed or replaced objective under a dated, objective-named
   directory, then create a distinctly named roadmap for the next objective.
+- A roadmap governs a tangible functional objective for an identified audience
+  or user when reaching it requires multiple sequenced OpenSpec changes and
+  durable strategy across them. A single change may still require research and
+  architecture decisions without needing a roadmap.
 - The roadmap is strategic sequencing, not an implementation task list. Each
-  item has one coherent outcome, one primary acceptance journey, and one clear
+  item has one coherent outcome, one primary real use scenario, and one clear
   reason for its position in the sequence.
 
 ## Approved checkpoint approach
@@ -125,15 +167,15 @@ The first change is `establish-governance-core`. It delivers only:
 - blank roadmap and related templates;
 - the concise managed `AGENTS.md` section template;
 - the `roadmap-develop` skill under `.agents/skills/`;
-- one real roadmap-development acceptance journey; and
-- the initial project-owned roadmap produced by that real journey.
+- one real roadmap-development scenario; and
+- the initial project-owned roadmap produced by that real use scenario.
 
 `roadmap-develop` must use upstream OpenSpec Explore for a new objective or a
 material uncertain revision. It researches facts, assumptions, options,
 trade-offs, decisions, rejected paths, evidence, and the minimum viable
 sequence. It does not initiate an OpenSpec change.
 
-The real bootstrap acceptance journey must demonstrate that Codex:
+The real bootstrap scenario must demonstrate that Codex:
 
 1. discovers and invokes `roadmap-develop`;
 2. reads the v4 brief, approved bootstrap decisions, repository evidence, and

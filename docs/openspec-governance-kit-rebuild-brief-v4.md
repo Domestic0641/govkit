@@ -65,8 +65,8 @@ openspec-governance-kit/
 │   ├── distribution.txt
 │   ├── docs/
 │   ├── standards/
-│   │   ├── engineering.md
-│   │   ├── planning.md
+│   │   ├── architecture-and-design.md
+│   │   ├── change-boundaries.md
 │   │   ├── coding.md
 │   │   ├── testing-and-evidence.md
 │   │   ├── documentation.md
@@ -75,7 +75,6 @@ openspec-governance-kit/
 │   │   ├── agents-block.md
 │   │   ├── roadmap.md
 │   │   ├── future-ideas.md
-│   │   └── acceptance-journey.md
 │   ├── runtime/
 │   │   ├── package.json
 │   │   └── package-lock.json
@@ -226,7 +225,7 @@ The exploration should answer:
 - What is the smallest self-hosting core?
 - Which old ideas are worth preserving?
 - What must explicitly not be rebuilt?
-- What is the minimum real acceptance journey?
+- What is the minimum real use scenario?
 - What would cause the first change to be split?
 
 ### Bootstrap phase 2 — first upstream OpenSpec change
@@ -245,7 +244,7 @@ It delivers only:
 - the concise managed `AGENTS.md` routing-section template and its
   self-hosting root integration;
 - `roadmap-develop`;
-- one real roadmap bootstrap journey;
+- one real roadmap bootstrap scenario;
 - the initial live roadmap for the remaining work.
 
 It does not deliver the four change wrappers, update wrapper, sync engine,
@@ -258,7 +257,7 @@ Use upstream `/opsx:propose` only if exploration has already removed material am
 Implement and validate the first change using upstream OpenSpec. Before
 archive, the owner invokes the newly built `roadmap-develop`, observes it create
 the first live project roadmap from the approved evidence, and accepts the real
-journey. Re-run review after acceptance so the change can honestly pass.
+scenario. Re-run review after acceptance so the change can honestly pass.
 
 After archive, restart Codex so it loads the completed repository skill and use
 the approved live roadmap for subsequent work. From that point forward, the
@@ -431,29 +430,42 @@ Canonical rules for:
 - external and destructive actions;
 - standardized handoff.
 
-### `standards/engineering.md`
+### `standards/architecture-and-design.md`
 
 Rules for:
 
-- minimum viable implementation;
-- directness over indirection;
-- no speculative generality;
-- dependencies and configuration;
-- module cohesion;
+- clear system boundaries, ownership, and data flow;
+- explicit architecture options and trade-offs;
+- directness over indirection and simple designs;
+- abstractions earned by a stable boundary or demonstrated reuse;
 - complexity review triggers;
 - removal of dead or redundant machinery;
-- no architecture added only for testing.
+- no architecture added only to make testing easier.
 
-### `standards/planning.md`
+### `standards/change-boundaries.md`
 
-Rules for:
+This standard decides whether proposed work is sufficient for one OpenSpec
+change, too small and dependent to stand alone, or too large and separable.
 
-- minimum viable sequence;
-- one coherent outcome per change;
-- combine versus split decisions;
-- task and workstream warning thresholds;
-- one-session execution feasibility;
-- rollback and acceptance boundaries.
+A valid change has one coherent outcome, standalone present value, dependency
+closure, a primary real use scenario that can succeed without pretending a
+later outcome exists, coherent decision/risk/reconsideration boundaries,
+feasibility in one governed execution, explicit non-goals, and a safely
+deliverable result.
+
+Combine a deliverable with its downstream outcome when it has no standalone
+value and only enables that outcome. An enabling capability may stand alone
+when it is useful and provable now or serves multiple present consumers. Split
+outcomes when each can succeed, provide present value, be accepted, and be
+delivered safely without the other, or when they require separate owner
+decisions, risk treatment, rollback, or unrelated real use scenarios. Keep work
+together when splitting creates an unusable or unsafe intermediate state, a
+risky double migration, or prevents a necessary atomic transition.
+
+Task count and size are review signals, not substitutes for these criteria. A
+single researched or architectural change can remain one change; a roadmap is
+for a tangible objective that requires multiple sequenced changes and durable
+strategy across them.
 
 ### `standards/coding.md`
 
@@ -473,13 +485,26 @@ Language-neutral defaults:
 Rules for:
 
 - evidence ladder;
-- acceptance journeys;
+- real use scenarios;
 - human acceptance;
 - real target environments;
 - unit and fixture limits;
 - no fake confidence;
 - no testability distortion;
-- evidence summaries.
+- evidence summaries;
+- no test added merely to increase test count, coverage, or apparent rigor;
+- every test justified by a named failure risk, regression risk, contract, or
+  decision it protects;
+- tests selected only when their expected risk reduction is worth their
+  implementation and maintenance cost.
+
+Fixtures follow the same rule. Use the smallest representative input for a
+named risk or stable contract. Bounded fixtures can be useful for parsers,
+serializers, stable protocols, migrations, deterministic transforms, edge
+cases, and compact regressions. Reject parallel fake ecosystems, duplicated
+production logic, elaborate fixture builders or synchronization, large
+synthetic datasets without a named risk, and fixture success presented as
+integration success.
 
 ### `standards/documentation.md`
 
@@ -501,6 +526,14 @@ Rules for:
 - concise evidence;
 - no documentation created merely because a template has a slot.
 
+Use the proven `DECIDE / PLACE / STYLE / MAINTAIN` model. Progressive
+disclosure is explicit: give the smallest useful orientation first, then link
+to focused detail at the point of need. Approximate kit-owned cohesion review
+triggers are 25 lines for the managed `AGENTS.md` block, 200 for a kit README
+or standard, and 500 for a skill or guide. These trigger audience, cohesion,
+duplication, and navigation review; they are not automated limits and do not
+constrain a consumer's complete root instructions or documentation.
+
 ### `standards/research-and-decisions.md`
 
 Rules for:
@@ -513,6 +546,15 @@ Rules for:
 - consolidated human questions;
 - durable decision records only when useful.
 
+The standard also applies when an owner asks for help exploring a problem or
+developing ideas. Inspect the real project first. Add proportional independent
+internet research when current tools, standards, security, integrations,
+unfamiliar domains, disputed practice, or external consensus can materially
+change a recommendation. Prefer current primary evidence; compare independent
+authoritative sources when consensus matters; record date or version,
+applicability, and limitations. Consensus informs judgment but does not replace
+project evidence or owner authority. Do not browse ceremonially.
+
 ### Project-specific overlays
 
 Projects keep specific commands, frameworks, style, branch rules, and stricter policies in:
@@ -524,14 +566,32 @@ Projects keep specific commands, frameworks, style, branch rules, and stricter p
 
 The kit files remain unmodified so upgrades stay understandable.
 
+### Shared-standard eligibility and loading
+
+A standalone kit standard SHALL contain durable project-neutral rules used in
+at least two action contexts. An action context may be a governed wrapper skill
+or relevant prompt-driven state-changing work. Rules used by only one skill
+belong in that skill; project-specific rules belong in project-owned guidance.
+
+Skills define the workflow for their actions and name the exact shared
+standards they require. Prompt-driven state-changing work reads only standards
+relevant to the affected surface. Agents do not load every standard in every
+session.
+
 Skills explicitly read `GOVERNANCE.md` and only the standards relevant to the
 current action. Do not load every standard into every skill or copy standard
 text into skills.
 
+`GOVERNANCE.md` contains a compact standards directory and routes change
+initiation, update, sequencing, and review to `change-boundaries.md`. Detailed
+quality rules remain in their standards.
+
 Keep `GOVERNANCE.md` and each standard concise enough for frequent use.
 Roughly 40–80 lines is a useful writing target, not a compliance metric. Prefer
 removing duplication and linking to focused human guides over growing the
-always-read rule surface. Do not add automated line-count or exact-prose tests.
+always-read rule surface. The documentation standard's larger soft cohesion
+triggers prompt structural review; they are not competing targets or compliance
+limits. Do not add automated line-count or exact-prose tests.
 
 ---
 
@@ -568,7 +628,7 @@ boundaries before acting.
 
 ### 1. Minimum viable outcome
 
-Build the smallest complete behavior that satisfies the intended outcome and acceptance journey.
+Build the smallest complete behavior that satisfies the intended outcome and real use scenario.
 
 ### 2. Minimum viable sequence
 
@@ -642,7 +702,7 @@ These are warning triggers requiring explicit explanation, not metrics to game:
 - a new or heavily modified source file longer than roughly 400 lines without a cohesion rationale;
 - test/fixture work materially larger or more complex than the behavior it protects;
 - execution unlikely to finish in one uninterrupted governed execution action;
-- acceptance requiring several unrelated journeys.
+- acceptance requiring several unrelated scenarios.
 
 Crossing a trigger does not automatically reject a design. It requires the agent to present the simpler alternatives and obtain an explicit owner decision to retain the complexity.
 
@@ -686,7 +746,7 @@ One roadmap item normally maps to one OpenSpec change.
 One item is:
 
 - one coherent functional outcome;
-- one primary acceptance journey;
+- one primary real use scenario;
 - one understandable reason for its sequence position;
 - one coherent rollback/reconsideration boundary;
 - small enough for one complete governed execution action.
@@ -697,7 +757,7 @@ It is not an implementation task list.
 
 Roadmap development SHALL:
 
-- combine tightly coupled work that has the same outcome and acceptance journey;
+- combine tightly coupled work that has the same outcome and real use scenario;
 - split independent outcomes, different rollback boundaries, or materially different architecture decisions;
 - avoid separate changes for documentation, tests, and refactoring that are merely necessary parts of one outcome;
 - avoid bundling a feature, generalized framework, migration platform, and future extensibility into one change;
@@ -713,7 +773,7 @@ Roadmap development SHALL:
 - Why now: The lifecycle cannot be adopted until installation is dependable.
 - Depends on: `change-lifecycle-core`
 - OpenSpec Change: `install-toolkit-safely`
-- Primary Acceptance Journey: Install into a real non-Node canary, preserve its code, README, CI, and local instructions, then run one governed action.
+- Primary Real Use Scenario: Install into a real non-Node canary, preserve its code, README, CI, and local instructions, then run one governed action.
 - Human Acceptance: The owner confirms the plan was understandable, preserved the project, and the installed workflow works.
 - Done Proof: Acceptance evidence and completion commit are recorded.
 ```
@@ -962,7 +1022,7 @@ Before initiation can pass:
 - requirements are concrete and scenario-backed;
 - design is the simplest credible approach;
 - tasks map to requirements;
-- primary acceptance journey and human acceptance are defined;
+- primary real use scenario and human acceptance are defined;
 - testing is proportional and tied to failure modes;
 - documentation impact is concise;
 - the change can plausibly execute in one uninterrupted action;
@@ -980,7 +1040,7 @@ A roadmap-driven change SHALL contain a concise trace, normally in the proposal:
 - Objective: `dependable-toolkit-installation`
 - Roadmap item: `install-toolkit-safely`
 - Intended outcome: Existing projects can install safely.
-- Primary acceptance journey: Real non-Node canary installation.
+- Primary real use scenario: Real non-Node canary installation.
 - Human acceptance: Owner confirms preservation and usability.
 - Dependencies: `change-lifecycle-core`
 - Non-goals: Generic package management, arbitrary file merging.
@@ -1053,7 +1113,7 @@ A review requiring plan correction records:
 
 - Result: PLAN UPDATE REQUIRED
 - Finding: The project-global configuration approach changes user-level state.
-- Why the current plan is wrong: The acceptance journey requires project isolation.
+- Why the current plan is wrong: The real use scenario requires project isolation.
 - Proposed artifact revisions:
   - `design.md`: use project-local configuration.
   - runtime delta spec: prohibit user-level settings changes.
@@ -1122,7 +1182,7 @@ Update may reconcile every planning surface needed for coherence:
 - `tasks.md`, including adding, removing, splitting, reordering, or rewriting tasks;
 - validation and evidence expectations;
 - documentation-impact plan;
-- primary acceptance journey;
+- primary real use scenario;
 - human acceptance criteria;
 - roadmap trace, only for factual linkage that does not change the roadmap outcome.
 
@@ -1247,7 +1307,13 @@ A pass handoff states the next existing Ready item but does not initiate it.
 
 ## 18. Engineering rules against runaway complexity
 
-The wrappers and review process SHALL enforce:
+The wrappers and review process SHALL enforce the useful coding-agent
+principles of thinking before coding, preferring simple direct designs, making
+surgical changes, and verifying against the approved goal. These principles
+align with Andrej Karpathy's published coding-agent guidance and OpenAI Codex's
+default instructions, but they are not copied as absolutes: low-risk reversible
+assumptions may proceed within governance, tests are selected by risk, and
+necessary documentation, evidence, and cleanup are part of a focused change.
 
 ### No abstraction without present value
 
@@ -1259,7 +1325,12 @@ Do not alter a good production design merely to make it easier to mock. Introduc
 
 ### No fixture theatre
 
-A fixture must name the real environment or failure it represents. Do not build a miniature fake package ecosystem when one real canary run would provide stronger evidence.
+A fixture must name the risk or stable contract it protects and use the
+smallest representative input. It may protect a parser, serializer, stable
+protocol, migration, deterministic transform, edge case, or compact regression.
+Do not build a miniature fake ecosystem, duplicate production logic, or treat a
+fixture pass as integration evidence when one real canary run would provide
+stronger evidence.
 
 ### No policy duplication
 
@@ -1271,7 +1342,7 @@ Skills link to standards. Tests do not enforce exact policy sentences across man
 
 ### No completion by checkbox alone
 
-Tasks are not done until implementation and evidence exist. An item is not Done until its primary acceptance journey and required human acceptance pass.
+Tasks are not done until implementation and evidence exist. An item is not Done until its primary real use scenario and required human acceptance pass.
 
 ### No permanent machinery for a one-time bridge
 
@@ -1304,12 +1375,12 @@ Lower levels support higher levels; they do not substitute for them when the beh
 - Data/integration/runtime behavior: representative real data/service/canary evidence; production observation where the risk requires it.
 - Deployment/release behavior: actual target deployment/release evidence, separately authorized.
 
-### Acceptance journey
+### Real use scenario
 
-Every nontrivial roadmap item/change has one primary journey:
+Every nontrivial roadmap item/change has one primary real use scenario:
 
 ```markdown
-## Primary acceptance journey
+## Primary real use scenario
 
 - Actor: Project owner
 - Environment: Real Python canary repository
@@ -1319,7 +1390,8 @@ Every nontrivial roadmap item/change has one primary journey:
 - Human acceptance: Owner confirms the installation was understandable and usable
 ```
 
-Keep it short. Add extra journeys only for critical safety/failure behavior.
+Keep it short. Add extra scenarios only for critical safety or failure
+behavior.
 
 ### Human acceptance
 
@@ -1330,7 +1402,8 @@ If required human acceptance is not available, review reports `ACCEPTANCE PENDIN
 ### Automated test rules
 
 - Every test names a real failure mode.
-- Start with the primary real journey before expanding fixture coverage.
+- Start with the primary real use scenario before adding automated tests or
+  expanding fixture coverage.
 - Unit-test deterministic logic only where it adds meaningful confidence.
 - No exact prose tests.
 - No coverage target.
@@ -1394,7 +1467,7 @@ It records:
 - root-cause confidence;
 - smallest improvement;
 - what not to build;
-- real acceptance journey.
+- real use scenario.
 
 Project improvements are saved in the project issue tracker or `future-ideas.md`. Kit improvements become issues in the source repo. Upstream candidates become a source-backed issue draft or explicit link.
 
@@ -1522,8 +1595,8 @@ Deliver:
   integration;
 - roadmap templates;
 - `roadmap-develop` with Explore integration;
-- one real roadmap bootstrap journey;
-- initial roadmap for remaining changes, produced by that real journey.
+- one real roadmap bootstrap scenario;
+- initial roadmap for remaining changes, produced by that real use scenario.
 
 ### Change 2 — `add-change-planning-actions`
 
@@ -1559,7 +1632,7 @@ Deliver:
 - project-docs modes;
 - project map and decision routing;
 - lifecycle integration;
-- documentation acceptance journey.
+- documentation real use scenario.
 
 This may be combined with Change 2 or 3 only if the task/complexity gate remains comfortably within budget.
 
@@ -1573,8 +1646,8 @@ Deliver:
 - exact commit provenance;
 - marked root `AGENTS.md` kit-routing section;
 - runtime isolation;
-- existing non-Node project journey;
-- real upgrade journey.
+- existing non-Node project scenario;
+- real upgrade scenario.
 
 Installation adds or updates one clearly marked, concise kit-routing section in
 the project-owned root `AGENTS.md`. It never owns the complete file and does
@@ -1586,7 +1659,8 @@ Deliver one narrow old-kit migration route validated against a real former adopt
 
 ### Change 7 — `add-improvement-capture`
 
-Deliver project/kit/upstream classification and one issue-to-roadmap-to-upgrade journey.
+Deliver project/kit/upstream classification and one issue-to-roadmap-to-upgrade
+scenario.
 
 Roadmap development may merge or split these items if evidence supports a simpler sequence, but it must explain the decision.
 
@@ -1664,7 +1738,7 @@ Planning:
 - Use upstream opsx:explore for new objectives and material uncertain revisions.
 - Plan the minimum viable sequence: the fewest coherent changes that can reach
   the objective while each remains independently reviewable and provable.
-- One change equals one coherent outcome, one primary acceptance journey, and
+- One change equals one coherent outcome, one primary real use scenario, and
   one rollback/reconsideration boundary.
 - change-initiate derives intent and done proof from the roadmap.
 - Use opsx:propose by default for clear bounded work; use explore plus
@@ -1678,14 +1752,17 @@ Planning:
 - A fresh-session change-update reads durable artifacts and must not depend on
   prior chat context.
 
-Engineering standards:
+Architecture, implementation, and evidence standards:
 - Build the minimum viable complete solution.
 - No speculative abstractions, frameworks, configuration, dependencies,
   migrations, compatibility layers, or generic tooling.
 - Do not introduce production complexity solely for testability.
-- Every test names a real failure mode.
+- Every test names the failure risk, regression risk, contract, or decision it
+  protects and is added only when its expected risk reduction justifies its
+  implementation and maintenance cost.
+- Do not test for test count, coverage, ceremony, or apparent rigor.
 - Unit tests and fixtures never substitute for integrated real use.
-- Every nontrivial user-facing change has a short primary acceptance journey and
+- Every nontrivial user-facing change has a short primary real use scenario and
   one to three human acceptance statements.
 - Completion is blocked when required real-world or human acceptance is pending.
 - Review must ask whether unnecessary complexity can be removed.
@@ -1747,13 +1824,13 @@ The change may deliver only:
   root integration;
 - roadmap templates;
 - roadmap-develop with required Explore integration for material planning;
-- one real roadmap bootstrap journey;
+- one real roadmap bootstrap scenario;
 - an initial project-owned roadmap sequencing the remaining kit work, created
-  by that real journey rather than pre-populated.
+  by that real use scenario rather than pre-populated.
 
 The change must include:
 - explicit non-goals and What we will not build;
-- a primary acceptance journey and human acceptance criteria;
+- a primary real use scenario and human acceptance criteria;
 - the minimum viable sequence and planning rules;
 - run-to-completion and canonical stop conditions;
 - a task list of ten substantive items or fewer.
@@ -2026,7 +2103,7 @@ needed. Determine:
 - the smallest useful roadmap-develop skill;
 - the ordinary Git procedure for safe scoped checkpoints without a helper or
   hidden phase state;
-- one real acceptance journey;
+- one real use scenario;
 - what must be excluded;
 - whether the proposed change can remain within ten substantive tasks.
 
@@ -2068,9 +2145,9 @@ Generate all apply-ready planning artifacts for
   self-hosting root integration;
 - roadmap templates;
 - the `roadmap-develop` skill;
-- one real roadmap bootstrap acceptance journey;
+- one real roadmap bootstrap scenario;
 - an initial project-owned roadmap for remaining toolkit work, created by that
-  acceptance journey rather than pre-populated.
+  real use scenario rather than pre-populated.
 
 The plan must:
 - contain one coherent outcome;
@@ -2104,8 +2181,9 @@ Before approval, verify:
 
 - the custom skill path is `.agents/skills`;
 - the change contains no toolkit-sync implementation;
-- the first acceptance journey actually invokes `roadmap-develop`;
-- the test plan uses a real source repository journey rather than a synthetic ecosystem;
+- the first real use scenario actually invokes `roadmap-develop`;
+- the evidence plan uses a real source repository scenario rather than a
+  synthetic ecosystem;
 - the plan can execute in one governed action;
 - `tasks.md` includes Execution Evidence, Review Findings, Approved Plan Updates, and Next Governed Action sections.
 
@@ -2156,7 +2234,7 @@ Prompt:
 Review only `establish-governance-core`.
 
 Read the roadmap trace, proposal, specs, design, tasks, implementation diff,
-standards, execution evidence, and acceptance journey.
+standards, execution evidence, and real use scenario.
 
 Use upstream Verify, then independently assess:
 - correctness;
@@ -2187,7 +2265,7 @@ ACCEPTANCE PENDING
 
 If fixes are required, use a new execution session. Re-run review after fixes.
 
-### Stage L — perform the real human acceptance journey
+### Stage L — perform the real human acceptance scenario
 
 The owner should personally observe:
 
@@ -2256,7 +2334,7 @@ Then show me one complete plan describing:
 - conflicts and decisions required;
 - project-owned files that will remain untouched;
 - runtime and OpenSpec setup;
-- validation and real acceptance journey;
+- validation and real use scenario;
 - exact source provenance.
 
 Do not apply the plan until I approve it.

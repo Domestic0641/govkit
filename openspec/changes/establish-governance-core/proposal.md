@@ -1,14 +1,25 @@
 ## Why
 
-The repository needs the smallest credible self-hosting governance core before it can use its own workflow to build the remaining toolkit. This change establishes that core as one auditable distributable surface and proves it through a real, owner-accepted roadmap-development journey.
+The repository needs the smallest credible self-hosting governance core before
+it can use its own workflow to build the remaining toolkit. This change
+establishes that core as one auditable distributable surface and proves it
+through a real, owner-accepted roadmap-development scenario.
 
 ## What Changes
 
 - Establish an include-only boundary in `.openspec-kit/distribution.txt` containing only `.agents/skills/roadmap-develop/` and `.openspec-kit/`, while keeping maintenance-only repository content outside the payload.
-- Add the canonical governance contract, six concise working standards, distributable human documentation, and a concise managed root `AGENTS.md` routing-section template; integrate that routing section into this repository's project-owned root `AGENTS.md`.
-- Add blank roadmap, future-ideas, and acceptance-journey templates without installing or pre-populating a live project roadmap.
+- Add the canonical governance contract and a concise standards directory; six
+  consumer-backed shared standards for architecture-and-design,
+  change-boundaries, coding, testing-and-evidence, documentation, and
+  research-and-decisions; distributable human documentation; and a concise
+  managed root `AGENTS.md` routing-section template. The standards define
+  decisive change-size criteria, progressive documentation disclosure,
+  proportional external research, risk-earned tests and fixtures, and simple
+  focused implementation. Integrate the routing section into this repository's
+  project-owned root `AGENTS.md`.
+- Add blank roadmap and future-ideas templates without installing or pre-populating a live project roadmap.
 - Add the repository-scoped `.agents/skills/roadmap-develop/SKILL.md` workflow for evidence-led objective research, owner-approved minimum viable sequencing, project-owned roadmap creation or revision, and explicit stopping.
-- Define and perform one real bootstrap acceptance journey in this source repository. The journey invokes `roadmap-develop`, obtains human approval, and produces the initial project-owned roadmap for the remaining toolkit work.
+- Define and perform one real bootstrap scenario in this source repository. The scenario invokes `roadmap-develop`, obtains human approval, and produces the initial project-owned roadmap for the remaining toolkit work.
 - Use ordinary explicit-path Git inspection and checkpoint procedures; do not introduce hidden phase state or controller machinery.
 
 ## Non-goals
