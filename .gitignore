@@ -1,0 +1,4 @@
+.bootstrap/
+.openspec-kit/runtime/node_modules/
+.openspec-kit/.phase-session.json
+.codex-log/
