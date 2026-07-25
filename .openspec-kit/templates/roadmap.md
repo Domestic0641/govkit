@@ -2,7 +2,8 @@
 
 ## Objective
 
-<The functional outcome this roadmap is intended to achieve.>
+- **Audience or user:** <Who needs this outcome.>
+- **Functional outcome:** <What this roadmap is intended to achieve.>
 
 ## Evidence and constraints
 
@@ -15,6 +16,7 @@
 
 - **Outcome:** <What becomes true.>
 - **Primary real use scenario:** <How the outcome will be shown to work in real use.>
+- **Dependencies:** <What must already be true, or `None`.>
 - **Why now:** <Why this item precedes the next one.>
 - **Boundaries:** <Important exclusions.>
 

@@ -10,7 +10,7 @@
 
 ## 3. Add routing and blank roadmap assets
 
-- [x] 3.1 Keep blank roadmap and future-ideas templates under `.openspec-kit/templates/`, replace acceptance-journey language with a primary real use scenario, remove the unneeded standalone acceptance template, and preserve strategic outcomes, sequencing reasons, evidence and decision traceability without pre-populated project facts.
+- [x] 3.1 Remediate the blank roadmap template under `.openspec-kit/templates/` so it explicitly captures the objective's identified audience or user and each roadmap item's dependencies, while retaining the approved primary real use scenario, sequencing reason, boundaries, evidence and decision traceability, blank future-ideas template, and absence of pre-populated project facts or a standalone acceptance template.
 - [x] 3.2 Revise the concise marked `.openspec-kit/templates/agents-block.md` routing section and the identical maintenance-owned root `AGENTS.md` block so governed skills load their declared standards and prompt-driven state-changing work loads only standards relevant to its affected surface.
 
 ## 4. Implement roadmap development
@@ -81,6 +81,7 @@ Record evidence during apply. Each entry must identify the task, behavior exerci
 | 5.1 risk-driven structural evidence | Ran focused PowerShell inspections for the exact two-entry distribution, exact six standard filenames, removed obsolete paths, root/template routing identity, exact skill standard references, forbidden future machinery, and exact blank template set; searched implementation for stale terminology; ran `openspec.cmd validate establish-governance-core --strict --json` and `git diff --check`. | PASS: every inspection exited 0; strict OpenSpec validation reports no issues; whitespace check reports no errors. No automated test suite was added because direct inspection proves these structural contracts with lower maintenance cost. | Git reports expected LF-to-CRLF working-copy warnings. These checks cannot prove fresh-session skill discovery or human communication quality. |
 
 | 2.1, 2.2, and 5.1 operational-standards correction | Inspected the governance directory links; decisive sufficient/combine/split cases and bounded exceptions; progressive-disclosure heading and soft 25/200/500-line triggers; project-first external research rules; fixture purpose, size, and non-integration limits; qualified think-first, abstraction, focused-change, and goal-evidence principles; obsolete paths; duplicate roadmap wording; and absence of machinery files. Re-ran strict OpenSpec validation and `git diff --check`. | PASS: focused assertions and link checks passed; the six standards remain 26–86 lines; strict OpenSpec validation reports no issues; whitespace check reports no errors. No fixture or automated test suite was added because these static Markdown contracts are more directly and cheaply proved by focused inspection. | Two initial inspection expressions were corrected because they confused wrapped prose and the substring `lock` in `agents-block.md` with failures. Git reports expected LF-to-CRLF warnings. Only the owner-observed real scenario can prove fresh-session discovery, communication quality, and roadmap usefulness. |
+| 3.1 review remediation | Added explicit `Audience or user` and `Functional outcome` prompts to the roadmap objective and an explicit `Dependencies` prompt to each roadmap item. Focused inspection confirmed those prompts and retention of the primary real use scenario, sequencing reason, and boundaries; strict OpenSpec validation and `git diff --check` passed. | PASS: the blank template now directly captures both missing required facts without adding another artifact, abstraction, or workflow field. | Static inspection proves template structure only. The owner-observed real scenario remains necessary to prove that Codex uses the prompts effectively. |
 
 ## Review Findings
 
@@ -88,7 +89,37 @@ Record verification and human-acceptance findings here. Every actionable finding
 
 | ID | Finding and evidence | Affected paths | Disposition |
 |---|---|---|---|
-| Pending | Pending review | Pending | Pending |
+| V-01 | **Implementation fix:** the roadmap template asked for a functional outcome but not its identified audience or user, and its item shape omitted dependencies. The roadmap-development requirement defines the objective by both outcome and audience and requires every item to include dependencies; `roadmap-develop` repeats the dependency requirement. | `.openspec-kit/templates/roadmap.md`; `.agents/skills/roadmap-develop/SKILL.md`; `specs/roadmap-development/spec.md` | RESOLVED on 2026-07-25. Task 3.1 added the two objective prompts and one item dependency prompt without changing the approved roadmap model. |
+| V-02 | **Human acceptance pending:** task 6.1 is unchecked, every real-use observation remains `Pending`, and no live `roadmaps/<objective>-roadmap.md` exists. Automated and structural evidence cannot prove fresh-session invocation, communication quality, owner control, usefulness, or the stop boundary. | This file; planned `roadmaps/<objective>-roadmap.md` | OPEN. Keep task 6.1 unchecked and do not archive or claim `PASS` until the owner-observed scenario is completed after implementation remediation and a clean re-review. |
+| V-03 | **Discovery evidence with a stated limit:** this Codex review session advertised `roadmap-develop` from the canonical `.agents/skills/roadmap-develop/SKILL.md`; repository inspection found no duplicate `.codex/skills/roadmap-develop` and no other distributed custom skill directory. This proves current-session discovery, not the required fresh-session invocation or usability. | `.agents/skills/roadmap-develop/SKILL.md`; `.agents/skills/`; `.codex/skills/` | PASS for canonical location and current-session discovery. Actual invocation and human acceptance remain V-02. |
+| V-04 | **Boundary, structure, and documentation checks passed:** independent inspection confirmed the exact two-entry distribution, identical root/template routing block, exact six standards, only the three approved blank templates, no broken relative links under `.openspec-kit/`, no live roadmap committed before acceptance, no staged changes, strict OpenSpec validation success, and a clean `git diff --check` for `0393629..c1677de`. The implementation diff adds no controller, runtime, sync engine, fixture suite, validator, or future lifecycle skill. | `0393629..c1677de`; `.openspec-kit/`; `.agents/skills/roadmap-develop/`; `AGENTS.md` | PASS. Evidence is structural and does not replace V-02. |
+| V-05 | **Plan coherence and roadmap trace:** the proposal, specs, design, tasks, brief, and `BOOTSTRAP.md` consistently make the first live roadmap an output of acceptance, so the absence of a pre-existing roadmap trace is intentional. The bootstrap decision trace supplies the legitimate predecessor context. No material plan correction is required for V-01 because the approved plan already requires the missing audience and dependency facts. | `proposal.md`; `design.md`; `specs/`; this file; `BOOTSTRAP.md`; `docs/openspec-governance-kit-rebuild-brief-v4.md` | PASS. Treat V-01 as implementation divergence, not a plan update. |
+| V-06 | **Simplicity and evidence quality:** the change consists of one skill, one two-line boundary, concise governance and standards, short human guidance, and blank templates. No automated suite was added for static Markdown contracts; focused inspection and strict OpenSpec validation are proportionate. No removable controller, abstraction, fixture ecosystem, compatibility layer, or duplicated permanent skill tree was found. The separate roadmap guide adds focused item/ownership detail beyond the README and is not currently an unearned layer. | Complete implementation diff; Execution Evidence above | PASS, subject to the small template correction in V-01 and real acceptance in V-02. |
+
+### Owner feedback assessment
+
+| Feedback | Assessment and alternative viewpoint |
+|---|---|
+| Replace unclear roadmap jargon. | Merited. The revised artifacts define consequential revisions, questions, real use scenarios, and bounded OpenSpec changes in ordinary language. Inline definitions are preferable to adding a glossary. |
+| Enumerate what repository evidence means. | Merited. The skill now names code, configuration, tests, documentation, history, specs, changes, roadmaps, observed behavior, and lessons. Loading the whole repository would be a worse substitute, and the skill explicitly avoids it. |
+| Require a tangible objective, audience or user, and functional outcome. | Merited and correctly present in the skill, spec, README, and guide. V-01 records the remaining template omission. |
+| Treat roadmap items as defined OpenSpec change candidates. | Merited. This prevents strategic roadmaps from degrading into generic task lists or prewritten implementation plans. |
+| Distinguish one researched change from a multi-change roadmap objective. | Merited. Complexity alone is not a roadmap criterion; durable sequencing across multiple coherent changes is. |
+| Replace overlapping engineering/planning/coding standards with six cohesive standards. | Merited. The current responsibilities are materially clearer. A single omnibus engineering standard would reduce file count but make selective loading and canonical ownership worse. |
+| Make skills load their exact standards instead of loading all standards per session. | Merited. The routing block stays concise and `roadmap-develop` names only four relevant standards. |
+| Separate governance authority, skill workflow, shared quality rules, and human guidance. | Merited. The implementation follows this separation without adding a controller or registry. |
+| Remove the standalone acceptance template and maintenance acceptance file. | Merited for this bootstrap. The active change already owns the procedure and observations. A separate durable acceptance document should be reconsidered only if evidence must serve multiple changes or audiences. |
+| Keep general ownership in kit orientation and roadmap-specific ownership in the roadmap guide. | Merited. The README owns the general boundary; the guide discusses only roadmap and future-idea writes. |
+| Capture useful out-of-objective ideas only with owner approval. | Merited. This preserves ideas without silently expanding the active objective or creating an automatic backlog. |
+| Keep explicit-path checkpoint rules in governance and link from skills. | Merited. The skill links to the canonical procedure and does not duplicate its command-level checklist. |
+| Turn change sizing into a decisive sufficient/combine/split test. | Merited. Present value, dependency closure, honest proof, safe delivery, and one governed execution are better decision criteria than task or file quotas. |
+| Add a standards directory to governance and route change shaping/review to change boundaries. | Merited. The directory improves discovery while detailed rules remain canonical in one standard. |
+| Require proportional project-first external research. | Merited with the implemented guard: research must be capable of changing a decision. Ceremonial browsing or treating consensus as authority would be worse. |
+| Restore progressive disclosure and soft 25/200/500 cohesion prompts. | Progressive disclosure is strongly merited. Numeric prompts are defensible only because they are explicitly soft, kit-owned, and non-automated; qualitative audience/cohesion review remains authoritative. If agents begin gaming or confusing the numbers with acceptance limits, removal is preferable to adding enforcement. |
+| Bound fixtures by a named risk or stable contract. | Merited. The current rule preserves useful compact parser/transform fixtures while rejecting fake integration confidence. |
+| Incorporate think-first, simplicity, surgical-change, and goal-driven verification guidance. | Merited with the approved qualifications. The principles are corroborated by official Codex instructions; the Karpathy-derived community transcription is supporting evidence, not authority. Absolute rules such as always stopping on ambiguity, never abstracting one consumer, or always writing tests first would be inferior. |
+| Reconcile the feedback across brief, bootstrap, proposal, design, specs, and tasks. | Merited and substantially completed in commit `c1677de`. The review found no material planning contradiction requiring another plan update. |
+| Limit correction paths and forbid new machinery. | Merited and observed. The diff stays within the approved documents, standards, templates, routing, skill, and planning/evidence surfaces. |
 
 ## Approved Plan Updates
 
@@ -309,8 +340,9 @@ The owner-approved findings and exact revisions are:
 
 ## Next Governed Action
 
-Run task 6.1 as a fresh, owner-observed `roadmap-develop` action using the
-procedure above. It requires owner approval of the objective, sequence, and
-exact project-owned write paths before creation, plus separate authority for
-any staging or commit. Do not invoke task 7.1 review until the observations are
-recorded. Do not archive, push, or begin another change.
+Run upstream OpenSpec Verify for `establish-governance-core` in a fresh review
+action. Confirm V-01 remains resolved, re-assess the complete implementation
+and evidence, and determine whether the only remaining outcome is human
+acceptance pending. Do not perform the acceptance scenario, edit implementation,
+stage, commit, archive, push, or begin another change without its separately
+required authority.
