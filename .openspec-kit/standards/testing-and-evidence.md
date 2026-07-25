@@ -35,20 +35,11 @@ Use a fixture only when it protects a named risk or stable contract better than
 a smaller inline example, focused real invocation, or safe representative
 canary.
 
-- Use the smallest input that faithfully represents the relevant format,
-  boundary, failure, or regression. Record its provenance or relationship to
-  the real format when that is not obvious.
-- Bounded fixtures can be useful for parsers, serializers, stable protocols,
-  migrations, deterministic transforms, edge cases, and compact regressions.
-- Do not build a parallel fake ecosystem, elaborate builder hierarchy, mock
-  service, synchronization process, or large synthetic dataset without a named
-  risk that justifies its cost.
-- Do not duplicate production decision logic in fixture generation or
-  assertions.
-- A fixture pass proves only the represented contract. It does not prove real
-  integration, deployment, discovery, communication quality, or usability.
-- Keep fixture creation and maintenance simpler than the behavior and risk it
-  protects.
+- Use the smallest faithful input and record non-obvious provenance.
+- Do not build a fake ecosystem or duplicate production decision logic; keep
+  the fixture cheaper than the risk it protects.
+- Treat a pass as proof only of the represented contract, never of integration,
+  deployment, discovery, communication quality, or usability.
 
 ## Observable evidence and completion
 

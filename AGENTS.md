@@ -1,7 +1,9 @@
 # Bootstrap instructions
 
-The controlling product specification is:
-`docs/openspec-governance-kit-rebuild-brief-v4.md`.
+The controlling product background and active strategy are:
+
+- `roadmaps/openspec-governance-kit-v1-brief.md`
+- `roadmaps/openspec-governance-kit-v1-roadmap.md`
 
 Until `establish-governance-core` is completed and archived:
 

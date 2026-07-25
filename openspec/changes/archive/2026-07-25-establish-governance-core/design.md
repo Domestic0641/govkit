@@ -11,10 +11,15 @@ This change must make the source repository capable of governing its later work 
 - Establish one human-auditable, include-only distributable surface.
 - Establish one concise governance contract and six non-duplicative shared
   standards, each justified by use in at least two action contexts.
-- Make `roadmap-develop` discoverable and sufficient to research, propose, obtain approval for, and write one strategic roadmap.
+- Make `roadmap-develop` discoverable and sufficient to research, propose,
+  obtain approval for, and write one strategic roadmap plus an optional
+  support brief when substantial research, reasoning, recommendations, or
+  architectural decisions need more durable space than the roadmap provides.
 - Prove the workflow through a real owner-observed scenario that creates the
   repository's initial live roadmap.
-- Leave the repository apply-ready in one coherent governed execution with ten or fewer substantive tasks.
+- Leave the repository apply-ready in one coherent governed execution with
+  eleven or fewer substantive tasks. The eleventh task is the owner-required
+  consolidation and removal of superseded bootstrap documentation.
 
 **Non-Goals:**
 
@@ -82,10 +87,10 @@ splitting” language do not decide whether a deliverable is a coherent change.
 
 The distributable templates define a live roadmap and optional future ideas.
 There is no standalone acceptance template. No live `roadmaps/` file is shipped
-or pre-populated. During the planned real use scenario, `roadmap-develop` uses
-the v4 brief, approved `BOOTSTRAP.md`, relevant source code, configuration,
-tests, documentation, Git history, planning artifacts, other repository
-evidence, and owner decisions to create
+or pre-populated. During the repeated real use scenario, `roadmap-develop` uses
+the roadmap-linked project brief, approved `BOOTSTRAP.md`, relevant source
+code, configuration, tests, documentation, Git history, planning artifacts,
+other repository evidence, and owner decisions to revise
 `roadmaps/<objective>-roadmap.md`.
 
 The roadmap is strategic and exists for a tangible functional objective serving
@@ -100,6 +105,78 @@ prewritten OpenSpec plan.
 **Alternative rejected:** Pre-writing the roadmap in implementation would make
 the real use scenario ceremonial and fail to prove the skill creates a useful
 project-owned strategy.
+
+### 3a. Support briefs are optional, warranted, and project-owned
+
+`roadmap-develop` must assess whether the roadmap can remain understandable
+without losing consequential background. When substantial research, reasoning,
+recommendations, trade-offs, rejected paths, or architectural decisions would
+overload the roadmap or be lost from durable project knowledge, the skill
+proposes an explicit project-owned support-brief path for owner approval. After
+approval, it creates or updates that brief and links it from the roadmap.
+
+A support brief is not required for every objective, has no mandatory template,
+and may use the structure best suited to its audience and subject. It must
+distinguish facts, assumptions, recommendations, decisions, rejected paths,
+sources, applicability, limitations, and revisit triggers as relevant. An
+existing document may fulfill the role only when it actually contains the
+roadmap-developed reasoning and is explicitly designated and linked as the
+canonical support brief. A controlling product specification may be cited as
+authority, but merely retaining or copying it does not preserve new roadmap
+research and recommendations.
+
+**Alternative rejected:** Requiring a fixed brief for every roadmap would
+create ceremony and empty documents. Treating an existing source brief as
+automatic support would lose the new reasoning, while copying it would create
+duplicate authority.
+
+### 3b. This objective consolidates its bootstrap sources into one roadmap brief
+
+The amount of research, product reasoning, architectural decision-making, and
+bootstrap learning in this objective warrants a support brief. Apply creates
+`roadmaps/openspec-governance-kit-v1-brief.md` as the canonical durable
+background for `roadmaps/openspec-governance-kit-v1-roadmap.md`.
+
+The migration preserves the objective and audience; functional and governance
+boundaries; architecture and distribution decisions; relevant research and
+recommendations; rejected paths and trade-offs; proof model; bootstrap lessons;
+limitations; and revision triggers. It does not reproduce completed shell
+instructions, staged bootstrap prompts, duplicated OpenSpec artifact text,
+obsolete intermediate decisions, or transcript-style history.
+
+After the new brief is complete and linked, Apply updates live references in
+the roadmap, root `AGENTS.md`, root `README.md`, root `BOOTSTRAP.md`, and active
+change evidence as needed. It then removes
+`docs/openspec-governance-kit-rebuild-brief-v4.md` and
+`docs/openspec-governance-kit-codex-bootstrap-runbook.md` and verifies no live
+reference or relative link still depends on them. Root `BOOTSTRAP.md` remains
+until archive because the active bootstrap still needs its current state and
+authority boundary.
+
+To protect against over-compression, Apply also preserves the exact committed
+v4 brief at
+`roadmaps/references/openspec-governance-kit-rebuild-brief-v4.md`. This file is
+historical design evidence, not a second controlling brief: an adjacent
+reference notice and links from the roadmap brief distinguish it from the canonical current
+roadmap and support brief. The standalone bootstrap runbook remains removed
+because it is procedural history rather than missing product-design detail.
+
+**Alternative rejected:** Keeping the two files in `docs/` after migration would
+leave competing sources. Moving their complete contents would preserve obsolete
+bootstrap mechanics and obscure the roadmap decisions that future work needs.
+Discarding the original v4 design text entirely would make it harder to recover
+detail if the synthesis omitted a consequential rationale.
+
+The consolidation is a migration, not a summary exercise. The roadmap brief
+must retain the consequential detail needed to design later changes, including
+runtime isolation; installation and upgrade execution; existing-project
+assessment; lifecycle and corrective-update mechanics; initiation paths and
+quality gates; roadmap traceability and durable context; per-action contracts;
+evidence by change type; improvement routing; documentation integration; Git
+checkpoints and worktrees; skill responsibilities and complexity budget; and
+the consumer installation contract. It may omit completed bootstrap commands,
+staged prompts, transcript history, duplicated OpenSpec text, and superseded
+preliminary sequencing.
 
 ### 4. The real use scenario is the integration proof
 
@@ -123,7 +200,16 @@ transforms, edge cases, or compact regressions. They are rejected when they
 grow into a parallel fake ecosystem, duplicate production logic, or substitute
 for integration evidence.
 
-**Alternative rejected:** Synthetic repositories or fixture volume cannot prove skill discovery, communication quality, owner control, or the usefulness of the resulting roadmap.
+Because roadmap items define their primary real use scenarios,
+`roadmap-develop` must load and apply `testing-and-evidence.md`. A repository
+created only to exercise a proposed capability is synthetic evidence and
+cannot be its primary proof of integration or usability. A safe representative
+canary may supplement real evidence when it protects a named risk and its claim
+is explicitly limited.
+
+**Alternative rejected:** Synthetic repositories or fixture volume cannot
+prove skill discovery, communication quality, owner control, integration,
+usability, or the usefulness of the resulting roadmap.
 
 ### 5. Git safety uses explicit paths and ordinary commands
 
@@ -133,7 +219,13 @@ The governance contract will define starting-state inspection, allowed paths, ch
 
 ### 6. Implementation and acceptance have distinct write sets
 
-Implementation may create the distributable governance, standards, documentation, templates, skill, focused checks if needed, and acceptance instructions/evidence structure. It must not create the live roadmap. The later real acceptance step may create only the approved `roadmaps/<objective>-roadmap.md` and necessary project-owned support material, then record observed facts in the active change.
+Implementation may create the distributable governance, standards,
+documentation, templates, skill, focused checks if needed, and acceptance
+instructions/evidence structure. It must not create the live roadmap or a
+project-owned support brief. The later real acceptance step may create only the
+approved `roadmaps/<objective>-roadmap.md`, a separately approved support brief
+when the skill's necessity assessment warrants it, and concrete acceptance
+observations in the active change.
 
 This separation makes it possible to verify that the roadmap is an output of real skill use.
 
@@ -177,28 +269,67 @@ Evidence sources:
 community summary as an infallible standard, or converting writing guidance
 into line-count validation would recreate the rigidity this kit excludes.
 
+### 8. Control returns only for completion, approval, or a genuine blocker
+
+Every governed handoff states `**Control returned because:**` followed by
+`Complete`, `Approval required`, or `Blocked` and a concrete reason. An agent
+continues while safe, authorized work remains; completing a task or useful
+subset is not a reason to pause. `Complete` means the whole authorized action
+is finished. `Approval required` identifies the exact authority or material
+decision needed. `Blocked` identifies the safety, permission, external-state,
+or materially inaccurate-plan condition preventing progress.
+
+**Alternative rejected:** An unexplained pause makes it impossible to
+distinguish a real governance boundary from agent convenience.
+
+### 9. Concurrency is decided by conflict and dependency, not a global mutex
+
+The repository may have multiple active roadmap items or OpenSpec changes when
+they have no genuine dependency or conflict across outcomes, write sets,
+decisions, proof, or safe delivery. Each governed action still names and edits
+one target change. Dependent, overlapping, or safety-coupled work must be
+sequenced, combined, or explicitly resolved by the owner before parallel
+execution.
+
+**Alternative rejected:** A universal one-active-change rule needlessly
+serializes independent work; unconstrained parallel edits make authority,
+evidence, and integration ambiguous.
+
 ## Risks / Trade-offs
 
 - **[Concise guidance becomes vague]** → Use normative, scenario-backed requirements and concrete examples while defining each rule once.
 - **[Root `AGENTS.md` integration conflicts with bootstrap authority]** → Preserve the current bootstrap instructions and make the added marked block route only within the still-controlling bootstrap rules until archive.
 - **[The skill appears to work but is not discoverable in a fresh session]** → Make fresh-session discovery and invocation an explicit human acceptance gate.
 - **[Roadmap scope expands into later toolkit design]** → Require minimum viable sequencing, record uncertain extras as future ideas, and stop before change initiation.
+- **[Detailed rationale is lost or makes the roadmap unreadable]** → Keep the
+  roadmap concise; require an owner-approved linked support brief only when
+  substantial research or architectural reasoning needs durable treatment,
+  without imposing a mandatory template.
 - **[Automated checks drift into testing for its own sake, prose validation, or
   fixture theatre]** → Require each test to name the risk or contract it
   protects and justify its maintenance cost; use focused inspection, the real
   repository, and human observations when they provide stronger proof.
+- **[A purpose-built canary creates false confidence]** → Apply the testing
+  and evidence standard while shaping roadmap proof, require real use as the
+  primary scenario, and limit any supplementary canary to its named risk.
 - **[One change becomes too large]** → Treat inability to complete and prove the approved scope in one governed execution as a planning failure requiring reduction or split, not additional machinery.
 
 ## Migration Plan
 
-There is no consumer migration in this change. Apply the artifacts in the
-source repository under upstream OpenSpec, run focused risk-driven validation,
-prepare the real use scenario, and stop for owner acceptance. After the
-owner-approved roadmap is created and evidence is recorded, re-run
-verification. Archive and self-hosting activation are later upstream-governed
-actions and are not part of implementation.
+There is no consumer migration in this change. In the source repository, first
+create and review `roadmaps/openspec-governance-kit-v1-brief.md` from the
+decision-relevant content of the two superseded `docs/` files. Link it from the
+roadmap and update all live bootstrap references before removing either source
+document. Run focused reference, link, structure, OpenSpec, and whitespace
+checks; prepare the repeated real use scenario; and stop for owner acceptance.
+After acceptance evidence is recorded, re-run verification. Archive and
+self-hosting activation are later upstream-governed actions and are not part of
+implementation.
 
-Rollback before archive is limited to reverting this change's explicit files and the separately identifiable managed root `AGENTS.md` block; no external repository or runtime state is involved.
+Rollback before archive is limited to restoring the two removed `docs/` files
+and reverting the new brief, updated references, this change's other explicit
+files, and the separately identifiable managed root `AGENTS.md` block; no
+external repository or runtime state is involved.
 
 ## Open Questions
 

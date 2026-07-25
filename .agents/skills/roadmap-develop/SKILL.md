@@ -19,10 +19,13 @@ initiation or implementation.
 1. Read the root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`.
 2. Read `.openspec-kit/standards/architecture-and-design.md`,
    `.openspec-kit/standards/change-boundaries.md`,
+   `.openspec-kit/standards/testing-and-evidence.md`,
    `.openspec-kit/standards/research-and-decisions.md`, and
    `.openspec-kit/standards/documentation.md`.
-3. State the action, objective, owner authority, and initially allowed
-   inspection paths. Inspect and report the starting Git state.
+3. Declare the action boundary with `**Mode:**`, `**Action:**`, `**Target:**`,
+   `**Authority:**`, and `**Allowed changes:**` each on its own Markdown line.
+   Name initially allowed inspection paths within that boundary. Inspect and
+   report the starting Git state.
 4. Explicitly use upstream OpenSpec Explore for a new objective. Also use
    Explore when a proposed revision could change the objective, sequence, scope,
    architecture, or proof of success and current evidence does not resolve
@@ -59,11 +62,33 @@ to achieve one objective. Each item must have one coherent outcome, one primary
 real use scenario, one sequencing reason, dependencies, and explicit
 boundaries. Do not prewrite the later proposal, requirements, design, or tasks.
 
+Assess dependencies and material conflict surfaces across outcomes, write sets,
+decisions, proof, and safe delivery. Multiple dependency-ready items or active
+changes are legitimate when they can proceed independently; a roadmap sequence
+is not a global one-active-change lock. Each governed action still targets one
+objective or change. Sequence, combine, or seek owner resolution for genuine
+dependencies and conflicts before recommending parallel work.
+
+Use actual project work or the closest safe representative that can honestly
+prove each primary real use claim. A repository created only to exercise a
+capability is not primary integration or usability evidence. A safe
+representative canary may supplement real evidence only when it protects a
+named risk and the recommendation states what it can and cannot prove.
+
 Do not add features, abstractions, configuration, compatibility paths,
 infrastructure, or automation that the active objective and evidence do not
 need. When an idea does not directly support the objective but is useful to
 preserve, propose recording it in `roadmaps/future-ideas.md`; do not write or
 add it to the active sequence without owner approval.
+
+Assess whether the roadmap can preserve its consequential background
+concisely. When substantial research, reasoning, recommendations, trade-offs,
+rejected paths, or architectural decisions would overload the roadmap or
+otherwise be lost, propose an exact project-owned support-brief path. A support
+brief is optional and has no mandatory template; do not propose an empty
+placeholder. An existing source document fulfills the role only when it
+actually records the roadmap-developed reasoning and will be explicitly linked
+as the canonical support brief.
 
 Do not write project-owned artifacts until the owner approves the objective,
 recommended sequence, artifact paths, and any necessary support material.
@@ -77,13 +102,16 @@ After approval:
 - revise the same roadmap while the objective remains active;
 - create or revise the project-owned future-ideas file only when preserving an
   out-of-objective idea is useful and explicitly approved;
+- create or revise a support brief only when the necessity assessment warrants
+  it and the owner explicitly approves its exact path, then link it from the
+  roadmap;
 - create other project-owned support material only when necessary and
-  explicitly approved; and
+  explicitly approved;
 - record material evidence, decisions, rejected paths, and revision triggers.
 
 Do not pre-populate OpenSpec changes, initiate a roadmap item, or implement it.
 
-## Validate and stop
+## Validate and return control
 
 Review the result against the approved recommendation and applicable standards.
 Follow the explicit-path checkpoint procedure in
@@ -91,4 +119,12 @@ Follow the explicit-path checkpoint procedure in
 and `git diff --check`, and stage or commit only with explicit owner authority.
 
 Report the roadmap, evidence and limitations, checkpoint state, and exactly one
-recommended next governed action with the authority it requires. Then stop.
+recommended next governed action with the authority it requires. Continue until
+the whole authorized roadmap action is complete or a genuine blocker applies;
+do not return control merely because an intermediate task is done.
+
+End the handoff with `**Control returned because:**`. Use `Approval required`
+with the exact missing authority when the roadmap boundary prevents initiating
+or implementing the next change, or `Blocked` with the concrete blocking
+condition. Use `Complete` only when the entire authorized action is finished
+and no further governed action is being withheld for approval.

@@ -16,6 +16,28 @@ Each roadmap item is a candidate bounded OpenSpec change. It states:
 The roadmap does not prewrite the later change proposal, requirements, design,
 or implementation tasks.
 
+Sequencing records real dependencies; it is not a global concurrency lock.
+Multiple items or changes may be active when they are dependency-ready and
+their outcomes, write sets, decisions, proof, and safe delivery do not
+conflict. Each governed action still targets one change. Sequence or resolve
+material overlaps before parallel work.
+
+Before requesting approval to write project-owned artifacts,
+`roadmap-develop` assesses whether the roadmap can preserve its consequential
+background concisely. When substantial research, reasoning, recommendations,
+trade-offs, rejected paths, or architectural decisions would overload the
+roadmap or otherwise be lost, the skill proposes an exact project-owned
+support-brief path. After owner approval it creates or updates that brief and
+links it from the roadmap.
+
+A support brief is optional and has no mandatory template. Its structure
+should fit its audience and subject while distinguishing facts, assumptions,
+recommendations, decisions, rejected paths, sources, limitations, and revisit
+triggers as relevant. An existing source document counts only when it actually
+records the roadmap-developed reasoning and is explicitly designated as the
+canonical linked support brief. Do not create an empty brief for ceremony or
+copy a controlling source document as a substitute for new reasoning.
+
 The kit ships blank templates. It does not ship a live project roadmap.
 `roadmap-develop` creates a live `roadmaps/<objective>-roadmap.md` only after
 examining relevant source code, configuration, tests, documentation, Git
@@ -28,6 +50,6 @@ active objective may be recorded in `roadmaps/future-ideas.md` when it is useful
 to preserve and the owner approves that write. It does not enter the active
 sequence.
 
-The live roadmap and future-ideas file are project-owned. The kit supplies
-blank templates but does not overwrite those project decisions during an
-upgrade.
+The live roadmap, any linked support brief, and the future-ideas file are
+project-owned. The kit supplies blank roadmap and future-ideas templates but
+does not overwrite those project decisions during an upgrade.

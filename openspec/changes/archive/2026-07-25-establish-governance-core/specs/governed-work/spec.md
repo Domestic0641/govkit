@@ -2,10 +2,19 @@
 
 ### Requirement: Explicit operating-mode routing
 The kit SHALL define prompt-driven, change-driven, and roadmap-driven operating modes and SHALL require an agent to state the selected mode, action, target, authority, and allowed changes before nontrivial state-changing work.
+The declaration SHALL render each required field on its own Markdown line with
+a bold label that includes its trailing colon, such as `**Mode:**`, so that the
+owner can scan the action boundary before work begins.
 
 #### Scenario: Work is routed
 - **WHEN** an agent receives a coherent piece of work
 - **THEN** it selects the mode appropriate to the work and does not switch mode, expand the target, or begin a later governed phase without the required owner authority
+
+#### Scenario: Action boundary is declared
+- **WHEN** an agent declares a nontrivial state-changing action
+- **THEN** `Mode`, `Action`, `Target`, `Authority`, and `Allowed changes` each
+  appear on a separate Markdown line with a bold label that includes its
+  trailing colon
 
 #### Scenario: Small direct work remains lightweight
 - **WHEN** a question, inspection, explanation, or small direct edit does not need durable planning
@@ -37,15 +46,46 @@ to `change-boundaries.md`.
 - **THEN** distributable documentation is available under `.openspec-kit/` without taking ownership of the consumer's root `README.md` or `docs/`
 
 ### Requirement: Governed actions run to a canonical stop
-The governance contract SHALL require an authorized action to continue through its complete approved scope and SHALL permit it to stop only when complete, when required owner authority or a material decision is missing, when safety or external state blocks progress, or when the approved plan is materially inaccurate.
+The governance contract SHALL require an authorized action to continue through
+its complete approved scope. Every handoff SHALL state `**Control returned
+because:**` with exactly one category—`Complete`, `Approval required`, or
+`Blocked`—and a concrete reason. Completing only some tasks or pausing for
+convenience SHALL NOT be a stopping condition.
 
 #### Scenario: Work remains within the approved action
 - **WHEN** incomplete approved tasks remain and no canonical stop condition applies
 - **THEN** the agent continues rather than stopping after an arbitrary subset or transitioning to a different governed action
 
+#### Scenario: Authorized action is complete
+- **WHEN** the full approved scope is finished and no in-scope work remains
+- **THEN** the handoff states `Complete` and identifies the completed action
+
+#### Scenario: Further progress needs authority
+- **WHEN** a required approval or material owner decision is missing
+- **THEN** the handoff states `Approval required` and identifies the exact authority or decision needed
+
+#### Scenario: Progress is genuinely blocked
+- **WHEN** safety, permissions, external state, or a materially inaccurate approved plan prevents progress
+- **THEN** the handoff states `Blocked` and identifies the specific blocking condition
+
 #### Scenario: Plan becomes materially inaccurate
 - **WHEN** implementation learning invalidates a material planning assumption
 - **THEN** the agent records the finding and exact proposed artifact revisions, obtains owner approval before a bounded correction, and does not stretch the correction into a different intent or scope
+
+### Requirement: Independent governed changes may coexist
+The governance contract SHALL permit multiple active changes when their
+outcomes, write sets, decisions, proof, dependencies, and safe delivery do not
+conflict. Each governed action SHALL still target one change. Dependent,
+overlapping, or safety-coupled changes SHALL be sequenced, combined, or
+owner-resolved before parallel work proceeds.
+
+#### Scenario: Two changes are independent
+- **WHEN** two active changes have no genuine conflict or dependency
+- **THEN** both may remain active while each action declares one target
+
+#### Scenario: Active changes overlap
+- **WHEN** changes have a genuine dependency, conflicting decision, overlapping write set, or coupled proof or delivery risk
+- **THEN** the work is sequenced, combined, or presented for owner resolution
 
 ### Requirement: Managed root instruction routing
 The kit SHALL provide `.openspec-kit/templates/agents-block.md` as one concise, clearly marked routing section and SHALL integrate the same section into this repository's project-owned root `AGENTS.md`.

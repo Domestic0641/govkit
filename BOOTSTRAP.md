@@ -2,7 +2,9 @@
 
 ## Objective
 
-Build the smallest self-hosting governance core defined by the v4 brief.
+Build the smallest self-hosting governance core defined by
+`roadmaps/openspec-governance-kit-v1-brief.md` and sequenced by
+`roadmaps/openspec-governance-kit-v1-roadmap.md`.
 
 ## Approved product boundary
 
@@ -116,6 +118,10 @@ Build the smallest self-hosting governance core defined by the v4 brief.
   roadmap.
 - `roadmap-develop` creates the first live roadmap from the project's actual
   objective, evidence, constraints, and approved decisions.
+- When substantial research, recommendations, trade-offs, rejected paths, or
+  architectural decisions would overload the roadmap or be lost, the skill
+  proposes an optional project-owned support brief for owner approval. A brief
+  has no mandatory template and must be linked from the roadmap.
 - Give each objective a distinct live roadmap name:
   `roadmaps/<objective>-roadmap.md`.
 - Revise the same file while the objective remains active; Git preserves those
@@ -178,8 +184,8 @@ sequence. It does not initiate an OpenSpec change.
 The real bootstrap scenario must demonstrate that Codex:
 
 1. discovers and invokes `roadmap-develop`;
-2. reads the v4 brief, approved bootstrap decisions, repository evidence, and
-   relevant standards;
+2. reads the roadmap-linked project brief, approved bootstrap decisions,
+   repository evidence, and relevant standards;
 3. communicates its findings, questions, implications, and recommendation in
    plain language;
 4. proposes the minimum viable sequence for building this kit;
@@ -188,9 +194,10 @@ The real bootstrap scenario must demonstrate that Codex:
 7. validates and reports the exact checkpoint paths; and
 8. stops without initiating the next change.
 
-The change must remain one coherent outcome with ten or fewer substantive
-tasks. Split or reduce it if the approved scope cannot be completed and proved
-in one governed execution.
+The change must remain one coherent outcome with eleven or fewer substantive
+tasks. The owner-approved eleventh task consolidates the roadmap brief and
+removes superseded bootstrap documents. Split or reduce the change if the
+approved scope cannot be completed and proved in one governed execution.
 
 ## Hard non-goals
 
@@ -226,5 +233,10 @@ exact-prose tests.
 
 ## Current bootstrap phase
 
-Reference analysis and architecture exploration are complete. The approved
-decisions above are ready to govern proposal of `establish-governance-core`.
+Reference analysis, architecture exploration, implementation, review, and the
+first real roadmap-development scenario are complete. Acceptance feedback
+triggered an approved remediation Apply for readable action declarations,
+optional support-brief decisions, evidence-grounded real use, and consolidation
+of durable bootstrap knowledge under the current roadmap. The owner accepted
+the scenario, upstream verification passed, and `establish-governance-core` was
+archived on 2026-07-25. The current roadmap now governs the remaining work.

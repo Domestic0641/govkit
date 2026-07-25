@@ -32,10 +32,22 @@ Use change-driven mode for one coherent outcome that benefits from durable
 requirements, tasks, evidence, and review. A single change can include
 substantial research or architecture decisions.
 
+Independent changes may be active at the same time. Parallel work is
+appropriate only when outcomes, write sets, decisions, proof, dependencies,
+and safe delivery do not conflict; each governed action still names one target.
+
 Use roadmap-driven mode when a tangible functional objective for an identified
 audience or user requires multiple sequenced OpenSpec changes and a durable
 strategy across them. A roadmap is not justified merely because work is
 complex or because two unrelated changes exist.
 
 Roadmaps are project-owned strategy documents, not implementation task lists or
-prewritten OpenSpec plans. See [docs/roadmaps.md](docs/roadmaps.md).
+prewritten OpenSpec plans. When substantial research, recommendations,
+trade-offs, rejected paths, or architectural decisions would overload a
+roadmap or be lost, `roadmap-develop` proposes a linked project-owned support
+brief for owner approval. A support brief is optional and has no mandatory
+template. See [docs/roadmaps.md](docs/roadmaps.md).
+
+Governed work continues through its authorized scope. Every handoff states
+whether control returns because the action is complete, approval is required,
+or a genuine blocker prevents progress.

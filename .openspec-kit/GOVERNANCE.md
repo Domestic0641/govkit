@@ -56,24 +56,39 @@ This directory routes work; each linked standard owns its detailed rules.
 
 Before nontrivial state-changing work, state:
 
-- the selected mode and action;
-- the exact target;
-- the owner instruction or approved artifact that grants authority; and
-- the paths or kinds of changes allowed.
+- **Mode:** the selected operating mode.
+- **Action:** the selected governed action.
+- **Target:** the exact objective, change, or direct-edit surface.
+- **Authority:** the owner instruction or approved artifact that grants
+  authority.
+- **Allowed changes:** the paths or kinds of changes the action may make.
+
+Render each field on its own Markdown line with the label and trailing colon in
+bold, as shown above. Add other fields only when they clarify the boundary; do
+not collapse the required fields into one paragraph.
 
 Owner approval for one action does not authorize another phase, a larger
 target, external side effects, destructive operations, or publication. Do not
 switch modes, expand scope, or begin a later governed action automatically.
 
+More than one roadmap item or OpenSpec change may be active when there is no
+genuine conflict or dependency across their outcomes, write sets, decisions,
+proof, or safe delivery. Each governed action still targets one change.
+Sequence, combine, or obtain owner resolution for dependent, overlapping, or
+safety-coupled work before proceeding in parallel.
+
 ## Continuation and stops
 
 Continue through the complete approved action while safe, in-scope work
-remains. Stop only when:
+remains. Completing a task, checkpoint, or useful subset is not a reason to
+pause. Return control only for one of these reasons:
 
-- the approved action is complete;
-- owner authority or a material decision is missing;
-- safety, permissions, or external state prevents progress; or
-- implementation learning makes a material planning artifact inaccurate.
+- **Complete:** the whole authorized action is finished and no in-scope work
+  remains.
+- **Approval required:** further progress needs specific owner authority or a
+  material decision.
+- **Blocked:** safety, permissions, external state, or a materially inaccurate
+  approved plan prevents progress.
 
 For a materially inaccurate plan, record the finding and exact proposed
 artifact revisions in the active change, then obtain owner approval. A bounded
@@ -109,4 +124,7 @@ state, phase-session file, or default kit-managed worktree.
 Report the action and target, completed results, checks and limitations,
 project-owned files changed, unresolved decisions, checkpoint state, and
 exactly one recommended next governed action with the authority it requires.
-Do not invoke that next action automatically.
+End with `**Control returned because:** <Complete | Approval required |
+Blocked> — <concrete reason>`. Do not invoke the next action automatically
+unless it was already explicitly authorized and the governing workflow permits
+the transition.

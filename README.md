@@ -4,9 +4,11 @@ This repository is the source and maintenance project for a self-hosting
 governance toolkit.
 
 During bootstrap, read:
-- `docs/openspec-governance-kit-rebuild-brief-v4.md`
+- `roadmaps/openspec-governance-kit-v1-brief.md`
+- `roadmaps/openspec-governance-kit-v1-roadmap.md`
 - `BOOTSTRAP.md`
 - `AGENTS.md`
 
-The permanent distributable/maintenance boundary will be created by the first
-OpenSpec change.
+The first OpenSpec change created and archived the permanent
+distributable/maintenance boundary. The active roadmap now governs the
+remaining toolkit work.
