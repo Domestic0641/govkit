@@ -1,0 +1,48 @@
+## ADDED Requirements
+
+### Requirement: Evidence-led roadmap development
+The `roadmap-develop` skill SHALL use upstream OpenSpec Explore for a new objective or materially uncertain revision and SHALL examine actual project objectives, repository evidence, constraints, facts, assumptions, options, trade-offs, approved decisions, and rejected paths before recommending a sequence.
+
+#### Scenario: New objective is explored
+- **WHEN** an owner asks to develop a roadmap for a new longer-term objective
+- **THEN** the skill explores the objective, explains material findings and questions in plain language, and distinguishes facts, assumptions, recommendations, and owner decisions
+
+### Requirement: Minimum viable strategic sequence
+The skill SHALL propose the minimum viable sequence of bounded changes likely to achieve one objective, where each roadmap item has one coherent outcome, one primary acceptance journey, and one clear sequencing reason.
+
+#### Scenario: Candidate work is speculative
+- **WHEN** a candidate roadmap item is not necessary for the objective or has not earned its complexity
+- **THEN** the skill omits it from the minimum sequence or records it as a future idea rather than presenting it as committed work
+
+### Requirement: Owner-approved project-owned artifacts
+The kit SHALL ship blank roadmap, future-ideas, and acceptance-journey templates under `.openspec-kit/templates/`, and `roadmap-develop` SHALL create or revise `roadmaps/<objective>-roadmap.md` and only necessary project-owned support material after owner approval.
+
+#### Scenario: Bootstrap templates are installed
+- **WHEN** the distributable bootstrap payload is inspected before acceptance
+- **THEN** it contains blank templates and no pre-populated live project roadmap
+
+#### Scenario: Owner approves a new roadmap
+- **WHEN** the owner approves the recommended objective and minimum sequence
+- **THEN** the skill creates the distinctly named live roadmap from current project evidence and approved decisions
+
+#### Scenario: Objective remains active
+- **WHEN** implementation learning requires the active objective's strategy to change
+- **THEN** the same live roadmap file is revised rather than creating numbered ordinary-update copies
+
+### Requirement: Roadmap action stop boundary
+The skill SHALL not initiate an OpenSpec change, implement a roadmap item, or automatically transition into another governed action.
+
+#### Scenario: Roadmap is approved and written
+- **WHEN** roadmap development and any authorized explicit-path checkpoint are complete
+- **THEN** the skill reports the result and next recommended governed action, then stops
+
+### Requirement: Real bootstrap acceptance
+The change SHALL remain incomplete until the owner personally observes one real source-repository journey in which Codex discovers and invokes `roadmap-develop`, reads the v4 brief and approved bootstrap and repository evidence, communicates findings and implications, recommends the minimum viable remaining toolkit sequence, obtains approval, creates the initial project-owned roadmap and only necessary support material, validates exact checkpoint paths, and stops before initiating the next change.
+
+#### Scenario: Human accepts the bootstrap journey
+- **WHEN** the owner observes every required behavior in the real source repository and approves the resulting live roadmap
+- **THEN** the active change records the observed acceptance facts and the initial roadmap becomes the project-owned strategy for remaining toolkit work
+
+#### Scenario: Human acceptance is missing
+- **WHEN** automated checks pass but the owner has not observed and approved the real journey
+- **THEN** the change remains acceptance-pending and cannot honestly pass review or archive
