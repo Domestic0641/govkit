@@ -427,3 +427,22 @@ This observation proves that a completion request is distinct from acceptance
 and that the missing-acceptance path performs zero lifecycle mutation. The
 separate overall acceptance decision and completion authority remain
 outstanding.
+
+### Overall post-review acceptance
+
+After all three observations were understood, the owner explicitly approved
+the current reviewed result on 2026-07-26 and separately authorized a new
+completion invocation. This acceptance covers:
+
+- successful initial and resumed execution;
+- independent review, genuine correction routing, fresh re-review, and the
+  confirmed footer boundary; and
+- completion's missing-acceptance zero-mutation guard.
+
+The accepted result is the clean reviewed checkpoint
+`0b2c4e5c01cd06e1ce0f07f66b497e2fdf5035d5`. The separate completion
+authorization permits guarded specification synchronization, capability
+migration, OpenSpec archive, the ordinary roadmap transition, final
+validation, evidence, and exact-path checkpoint. It does not authorize a
+successor action, push, publication, deployment, or final-objective roadmap
+archive.
