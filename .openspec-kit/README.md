@@ -15,14 +15,10 @@ project's root `README.md`, root documentation, OpenSpec changes, live
 roadmaps, source code, or content outside the marked kit section in
 `AGENTS.md`.
 
-Documentation follows the same ownership boundary. Reusable installed-kit
-behavior belongs under `.openspec-kit/`; project-specific setup, commands,
-architecture, conventions, and operations default to the project root
-`README.md` and `/docs`. Specifications, active and archived OpenSpec changes,
-and active and archived roadmaps use their exact lifecycle surfaces. See the
-[documentation standard](standards/documentation.md) for shared writing rules
-and the [documentation map](standards/documentation-map.md) for default kit,
-project, OpenSpec, and roadmap placement plus the optional project overlay.
+The [documentation standard](standards/documentation.md) owns shared writing
+and canonical-owner rules. The [documentation
+map](standards/documentation-map.md) owns default kit, project, OpenSpec, and
+roadmap placement plus the optional project overlay.
 
 ## Where to start
 
@@ -48,15 +44,11 @@ checkpointed apply-ready pending plan whose unchanged version is approved by
 invoking execution, and
 [change-update](../.agents/skills/change-update/SKILL.md) for a material
 correction to an approved plan. Each skill defines its own eligibility and
-stop boundary. Every safe state-changing wrapper handoff creates a local commit
-of only its reviewed action-owned paths; push remains separately authorized.
+stop boundary. The operations standard defines the bounded local checkpoint;
+push remains separately authorized.
 
-Roadmaps are project-owned strategy documents, not implementation task lists or
-prewritten OpenSpec plans. When substantial research, recommendations,
-trade-offs, rejected paths, or architectural decisions would overload a
-roadmap or be lost, `roadmap-develop` proposes a linked project-owned support
-brief for owner approval. A support brief is optional and has no mandatory
-template. See [docs/roadmaps.md](docs/roadmaps.md).
+See [docs/roadmaps.md](docs/roadmaps.md) for the roadmap model and
+project-artifact boundaries.
 
 For the exact operating rules, follow `GOVERNANCE.md` and the selected skill
 rather than this orientation.

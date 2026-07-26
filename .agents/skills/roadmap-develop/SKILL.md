@@ -14,22 +14,23 @@ Do not use a roadmap merely because one coherent change needs research or
 architecture decisions. The action is roadmap-driven and ends before change
 initiation or implementation.
 
+The [roadmap guide](../../../.openspec-kit/docs/roadmaps.md) owns the roadmap
+model, item contract, support-material role, and project-artifact boundaries.
+This skill owns qualification and procedure.
+
 ## Qualify the objective
 
 1. Read the root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`.
-2. Read `.openspec-kit/standards/architecture-and-design.md`,
-   `.openspec-kit/standards/change-boundaries.md`,
-   `.openspec-kit/standards/testing-and-evidence.md`,
-   `.openspec-kit/standards/research-and-decisions.md`, and
-   `.openspec-kit/standards/documentation.md`,
-   `.openspec-kit/standards/documentation-map.md`, and
-   `.openspec-kit/standards/operations-and-handoffs.md`.
+2. Use the [change-boundary
+   standard](../../../.openspec-kit/standards/change-boundaries.md) to confirm
+   roadmap eligibility and the [operations
+   standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
+   qualify the write set.
 3. Identify one exact new or existing objective and confirm that it serves an
    identified audience or user, needs multiple sequenced changes, and belongs
    in roadmap development rather than one OpenSpec change.
-4. Name the allowed roadmap, support-record, future-ideas, and evidence paths.
-   Inspect and report the starting Git state; stop if action-owned and
-   pre-existing edits cannot be separated.
+4. Name the allowed roadmap, support-record, future-ideas, and evidence paths,
+   then apply the operations standard's starting-state and overlap checks.
 5. Emit the shared state block from `GOVERNANCE.md` with
    `Phase: roadmap development`, the exact owner authority,
    `Mode: roadmap-driven`, the qualified objective, and the allowed paths.
@@ -88,14 +89,8 @@ need. When an idea does not directly support the objective but is useful to
 preserve, propose recording it in `roadmaps/future-ideas.md`; do not write or
 add it to the active sequence without owner approval.
 
-Assess whether the roadmap can preserve its consequential background
-concisely. When substantial research, reasoning, recommendations, trade-offs,
-rejected paths, or architectural decisions would overload the roadmap or
-otherwise be lost, propose an exact project-owned support-brief path. A support
-brief is optional and has no mandatory template; do not propose an empty
-placeholder. An existing source document fulfills the role only when it
-actually records the roadmap-developed reasoning and will be explicitly linked
-as the canonical support brief.
+Apply the roadmap guide's support-brief test and propose an exact path only
+when the reasoning would otherwise overload the roadmap or be lost.
 
 Do not write project-owned artifacts until the owner approves the objective,
 recommended sequence, artifact paths, and any necessary support material.
@@ -121,8 +116,12 @@ Do not pre-populate OpenSpec changes, initiate a roadmap item, or implement it.
 ## Validate and return control
 
 Review the result against the approved recommendation and applicable standards.
-Follow the explicit-path checkpoint procedure in
-`.openspec-kit/standards/operations-and-handoffs.md`.
+Apply the [architecture](../../../.openspec-kit/standards/architecture-and-design.md),
+[research](../../../.openspec-kit/standards/research-and-decisions.md),
+[testing and evidence](../../../.openspec-kit/standards/testing-and-evidence.md),
+and [documentation](../../../.openspec-kit/standards/documentation.md)
+standards at their points of need. Use the operations standard for the
+checkpoint and handoff.
 
 Add the roadmap, evidence, limitations, and roadmap-specific stop result to the
 shared operational handoff. Continue until the whole authorized roadmap action

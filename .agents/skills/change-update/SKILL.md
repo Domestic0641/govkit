@@ -17,11 +17,11 @@ approval, or in a separate fresh session for exactly one named change.
 Invocation authorizes read-only qualification before formal standalone update
 entry or embedded reconciliation:
 
-1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and these standards:
-   `architecture-and-design.md`, `change-boundaries.md`,
-   `testing-and-evidence.md`, `documentation.md`, and
-   `documentation-map.md`, `operations-and-handoffs.md`, and
-   `research-and-decisions.md`.
+1. Read root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`. Use the
+   [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
+   standard to classify the correction and the [operations
+   standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
+   qualify its write set.
 2. Determine whether use is standalone or embedded in an unfinished execution
    or review phase. Embedded use retains the governing phase and requires its
    authority plus approval of the exact correction.
@@ -36,10 +36,8 @@ entry or embedded reconciliation:
    material, preserves the ultimate outcome and roadmap fit, and remains one
    coherent execution. Redirect an implementation detail, changed roadmap
    strategy, independent outcome, or missing schema artifact before entry.
-6. Resolve the Git root, report branch, commit, staged, unstaged, deleted, and
-   untracked paths, then name exact allowed planning, support-record, and
-   checkpoint paths. Stop for owner resolution if pre-existing work overlaps
-   those paths inseparably.
+6. Apply the operations standard's starting-state and overlap checks, then name
+   the exact allowed planning and support-record paths.
 7. Emit the shared state block from `GOVERNANCE.md` with the qualified values.
    Standalone use reports `Phase: change update`. Embedded use reports the
    governing phase with a `change-update` subphase, inherited authority plus
@@ -63,7 +61,7 @@ mechanics.
 Before changing the approved plan, the governing phase preserves the material
 finding, why revision is required, and one consolidated exact revision set
 covering the affected planning artifacts, documentation, validation,
-acceptance, and evidence. Follow the governance contract for visible support
+acceptance, and evidence. Use the operations standard for visible support
 records and leave the approved plan unchanged until approval is explicit.
 
 The exact set also declares one approval disposition:
@@ -101,7 +99,12 @@ artifacts coherently; the Update subphase itself never edits implementation.
 Re-read the affected artifacts and confirm that the approved revision preserves
 the outcome, roadmap fit, coherent change boundary, dependency closure,
 requirements, validation, documentation, evidence, and acceptance obligations.
-Run strict OpenSpec validation and focused checks.
+Run strict OpenSpec validation and focused checks under the [testing and
+evidence standard](../../../.openspec-kit/standards/testing-and-evidence.md).
+Use the [documentation
+standard](../../../.openspec-kit/standards/documentation.md) and
+[map](../../../.openspec-kit/standards/documentation-map.md) for affected
+durable knowledge.
 
 Follow the shared explicit-path checkpoint and handoff contracts in
 `.openspec-kit/standards/operations-and-handoffs.md`. Add the revised plan,

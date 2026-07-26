@@ -994,3 +994,11 @@ above without another routine approval. Any newly material file, removal of
 roadmap-brief reasoning, changed roadmap strategy, failed planning validation
 that changes the consequence, or work outside this set requires another owner
 decision.
+
+### Approval and disposition
+
+The owner approved the exact set and recommended **plan and execute**
+disposition with `approve.` on 2026-07-26. Planning reconciliation therefore
+continues into the listed implementation and validation scope without another
+routine approval. The roadmap-brief preservation constraint and every
+exclusion above remain binding.

@@ -97,17 +97,10 @@ When adding, moving, or archiving a major document:
 
 ## Respect lifecycle owners
 
-[Governance](../GOVERNANCE.md) controls authority, modes, and transitions.
-The [roadmap guide](../docs/roadmaps.md) controls roadmap purpose and ownership.
-[Change initiation](../../.agents/skills/change-initiate/SKILL.md) and
-[change update](../../.agents/skills/change-update/SKILL.md) control creation
-and correction of active change plans; the installed OpenSpec archive workflow
-controls movement into `openspec/changes/archive/`.
-
 Documentation placement never grants authority to create, revise, archive, or
-publish the governed artifact. Follow its owning workflow.
-
-When one behavior serves both reusable kit and project audiences, update both
-canonical owners deliberately and link between them. Keep reusable governance
-under `.openspec-kit/`; keep the project's setup, use, and operation under its
-root `README.md`, `docs/`, and project overlay when one exists.
+publish a governed artifact. Follow [governance](../GOVERNANCE.md), the
+[roadmap guide](../docs/roadmaps.md), the applicable
+[planning workflow](../../.agents/skills/change-initiate/SKILL.md), and the
+installed OpenSpec lifecycle workflow as applicable. The
+[documentation standard](documentation.md) owns dual-audience and
+canonical-owner rules.

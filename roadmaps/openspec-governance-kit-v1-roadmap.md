@@ -54,24 +54,26 @@
 - **OpenSpec change:** `add-change-planning-actions`
 - **Outcome:** `change-initiate` can turn a clear roadmap item into one
   apply-ready, owner-approved OpenSpec change, while `change-update` can
-  reconcile an approved same-intent planning correction without becoming a
-  standing lifecycle phase.
+  reconcile an approved material correction that preserves the ultimate
+  outcome, roadmap fit, and coherent change without becoming a standing
+  lifecycle phase.
 - **Primary real use scenario:** Implement
   `add-change-planning-actions` in this source repository under upstream
   OpenSpec, then use the newly built `change-initiate` to initiate the actual
-  `add-change-delivery-actions` roadmap item. Use `change-update` only when
-  real planning or implementation learning requires an owner-approved
-  same-intent correction; reconstruct that correction from durable artifacts
-  and observe both planning actions stop at their boundaries.
+  `add-change-delivery-actions` roadmap item under the approved early-planning
+  exception. Use `change-update` only when real planning or implementation
+  learning requires an owner-approved outcome-preserving correction;
+  reconstruct that correction from durable artifacts and observe both
+  planning actions stop at their boundaries.
 - **Dependencies:** Completed and archived `establish-governance-core`.
 - **Why now:** Every later self-hosted change needs a trustworthy route from
   this roadmap into an apply-ready OpenSpec plan.
-- **Boundaries:** The narrow bootstrap exception permits upstream completion
-  and archive of this one change with operational proof of
-  `change-initiate` pending. Keep this roadmap item Active until
-  `change-initiate` successfully creates the real delivery-actions change; on
-  success, atomically mark this item Done and the delivery item Active. On
-  failure, record the evidence and correct planning actions before delivery.
+- **Boundaries:** The owner-approved bootstrap exception allowed
+  `change-initiate` to create the real delivery-actions pending plan before
+  archive while that item remains Proposed. Keep this roadmap item Active and
+  delivery inactive until planning actions are accepted and archived; then
+  atomically mark this item Done and the delivery item Active. On failure,
+  record the evidence and correct planning actions before delivery.
   No synthetic acceptance repository, execution, review, completion, project
   documentation workflow, installer, runtime isolation, controller, hidden
   phase state, or automatic next action.
@@ -200,11 +202,11 @@
 
 - Keep planning and delivery as separate changes. They have distinct outcomes
   and keep each governed execution within the complexity budget. The first
-  planning change uses the explicit one-time self-hosting exception described
-  above because `change-initiate` cannot initiate its successor while its own
-  OpenSpec change remains active. This exception defers only that capability's
-  operational proof. It does not relax later acceptance; independent changes
-  may otherwise overlap only under the roadmap's conflict-and-dependency test.
+  planning change used the explicit one-time self-hosting exception described
+  above to plan its successor early without activating delivery. This
+  exception does not relax the predecessor gate or later acceptance;
+  independent changes may otherwise overlap only under the roadmap's
+  conflict-and-dependency test.
 - Keep `manage-documentation` separate because it provides an independently
   usable documentation workflow and would add a third major concern to either
   lifecycle change. Keep delivery first: its execution, review-remediation,
@@ -243,9 +245,9 @@
 ## Revision triggers
 
 - Reconsider the planning/delivery split if the narrow bootstrap exception
-  cannot transition atomically from the archived planning change to successful
-  initiation of the real delivery change, or if first use exposes a defect
-  that requires planning actions to be corrected first.
+  cannot transition atomically from accepted archived planning actions and the
+  existing pending successor plan to active delivery, or if first use exposes
+  a defect that requires planning actions to be corrected first.
 - Reconsider the installation/upgrade split if implementation evidence shows
   that separate delivery creates an unsafe or unusable intermediate state;
   split either item further if its helper, workstreams, decisions, or real
@@ -269,7 +271,5 @@
 
 ## Next governed action
 
-With explicit owner authority, initiate the bounded
-`add-change-planning-actions` change using upstream OpenSpec. The initiation
-action must stop before implementation and must not begin any other roadmap
-item.
+Independently verify `add-change-planning-actions` against its corrected plan,
+implementation, evidence, and owner-readability acceptance before archive.

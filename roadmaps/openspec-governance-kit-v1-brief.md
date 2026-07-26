@@ -73,7 +73,7 @@ The kit is not:
 The source repository contains two unmistakable ownership surfaces:
 
 1. **Distributable kit**
-   - `.agents/skills/roadmap-develop/`
+   - `.agents/skills/`
    - `.openspec-kit/`
 2. **Project-owned maintenance**
    - `openspec/`
@@ -87,8 +87,10 @@ the kit.
 
 ### Canonical locations
 
-- `.openspec-kit/GOVERNANCE.md` owns authority, action boundaries,
-  continuation, safety, checkpoints, and stops.
+- `.openspec-kit/GOVERNANCE.md` owns state, authority, action boundaries,
+  continuation, safety, stops, and footer semantics.
+- `.openspec-kit/standards/operations-and-handoffs.md` owns support records,
+  checkpoints, and detailed handoff procedure.
 - `.openspec-kit/standards/` owns reusable project-neutral quality rules.
 - `.agents/skills/` owns governed action workflows.
 - `.openspec-kit/docs/` explains the installed kit to humans.
@@ -132,10 +134,12 @@ phase is prompt-driven. Repository status is evidence, not activation.
 
 The managed `AGENTS.md` block owns the always-loaded routing and footer
 triggers. `.openspec-kit/GOVERNANCE.md` owns the exact shared state, authority,
-continuation, checkpoint, and handoff contracts. Skills own target
-qualification and ordered procedure; standards own reusable classification;
-guides orient humans; specifications define behavior; and project briefs such
-as this one preserve rationale rather than restating operational instructions.
+continuation, stop, safety, and footer contracts. The operations and handoffs
+standard owns support records, checkpoints, and detailed handoff procedure.
+Skills own target qualification and ordered procedure; standards own reusable
+classification; guides orient humans; specifications define behavior; and
+project briefs such as this one preserve rationale rather than restating
+operational instructions.
 
 ### Authority and transition
 
@@ -503,8 +507,9 @@ kit files outside installation or upgrade authority.
 
 ### Scoped Git checkpoints and worktrees
 
-The governance contract owns one explicit-path Git checkpoint procedure.
-Skills reference it and add only phase-specific paths, validation, and evidence.
+The operations and handoffs standard owns one explicit-path Git checkpoint
+procedure. Skills reference it and add only phase-specific paths, validation,
+and evidence.
 Every safe state-changing wrapper handoff automatically stages and commits only
 its reviewed action-owned paths. Pending coherent plans are committed so fresh
 sessions can reconstruct them. Read-only and no-op actions create no commit;
@@ -606,11 +611,12 @@ trustworthy route from roadmap intent to one apply-ready plan. Delivery actions
 follow because planning has standalone value, while full self-hosting requires
 execution, review, acceptance, completion, and roadmap status transition.
 
-The first planning change uses one narrow bootstrap exception:
-`change-initiate` cannot honestly initiate its successor while its own OpenSpec
-change remains active. Upstream OpenSpec may complete and archive that one
-change, after which the new skill must initiate the real delivery-actions
-change. The planning item remains Active until that operational proof succeeds.
+The first planning change used one narrow bootstrap exception: the owner
+allowed `change-initiate` to create the real delivery-actions pending plan
+before its own OpenSpec change archives, while keeping delivery Proposed and
+making accepted archived planning actions an Apply precondition. The planning
+item remains Active until that predecessor gate is satisfied and delivery can
+be activated safely.
 
 ### Delivery before documentation management
 

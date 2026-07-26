@@ -364,11 +364,14 @@ record owner-observed discovery, readable action boundaries, roadmap fidelity,
 approval control, durable reconstruction, checkpoint reporting, and stop
 behavior for each exercised wrapper.
 
-The narrow bootstrap exception SHALL permit this change to complete and archive
-with the operational invocation of `change-initiate` pending. After archive,
-`change-initiate` SHALL create the real `add-change-delivery-actions` change;
-until that succeeds, the planning roadmap item SHALL remain Active and delivery
-SHALL NOT begin. Failure evidence SHALL be recorded and the planning actions
+The narrow bootstrap exception MAY permit `change-initiate` to create the real
+`add-change-delivery-actions` plan before this change archives while preserving
+that delivery item as Proposed and making accepted, archived planning actions
+an Apply precondition. Whether successor initiation occurs before or after
+archive, the planning roadmap item SHALL remain Active and delivery SHALL NOT
+begin until the successor plan is apply-ready, this change is accepted and
+archived, and the completion transition atomically marks planning Done and
+delivery Active. Failure evidence SHALL be recorded and the planning actions
 corrected before delivery.
 
 `change-update` SHALL be exercised only on the first genuine
@@ -382,9 +385,13 @@ acceptance SHALL complete before V1 completion and consumer installation.
 - **WHEN** skill files, links, distribution entries, required contracts, strict OpenSpec validation, and whitespace checks pass
 - **THEN** the evidence records the limited structural claims without asserting that discovery, communication, approval control, roadmap fidelity, or usability is proven
 
-#### Scenario: Bootstrap successor is initiated
-- **WHEN** this change is archived and the owner invokes `change-initiate` for the actual `add-change-delivery-actions` roadmap item
-- **THEN** the skill creates an owner-approved apply-ready change, the roadmap atomically marks the planning item Done and the delivery item Active, and no delivery implementation begins
+#### Scenario: Bootstrap successor is initiated early
+- **WHEN** the owner authorizes `change-initiate` for the actual `add-change-delivery-actions` item before this change archives
+- **THEN** the skill creates an apply-ready pending plan while the delivery item remains Proposed and records accepted archived planning actions as an Apply precondition
+
+#### Scenario: Bootstrap successor becomes eligible for delivery
+- **WHEN** the real successor plan is apply-ready and this planning-actions change is accepted and archived
+- **THEN** completion atomically marks the planning item Done and the delivery item Active without beginning delivery implementation
 
 #### Scenario: Bootstrap successor initiation fails
 - **WHEN** the real successor invocation exposes a planning-action defect
@@ -397,3 +404,7 @@ acceptance SHALL complete before V1 completion and consumer installation.
 #### Scenario: No genuine plan correction has occurred
 - **WHEN** structural implementation is complete but no real change has required a material outcome-preserving revision
 - **THEN** evidence reports update acceptance as pending and does not create a fake update scenario
+
+#### Scenario: Later owner feedback invalidates readability acceptance
+- **WHEN** the owner reports that current governance or workflow guidance remains repetitive, dense, or difficult to use after an earlier acceptance observation
+- **THEN** readability acceptance becomes pending again until the guidance is corrected and the owner observes the revised behavior

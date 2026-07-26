@@ -61,15 +61,14 @@ project-owned indexes and links as part of that governed roadmap action.
 
 ## From an item to a change
 
-`change-initiate` is the primary wrapper for turning one Ready or Active item
-into a checkpointed apply-ready OpenSpec change. Normal entry moves a selected
-Ready item to Active; owner feedback continues within initiation; invoking
-`change-execute` approves the current complete unchanged plan. Its proposal
-preserves the durable roadmap trace. `change-update` is the secondary wrapper
-for an approved material correction that still fits the same roadmap item and
-coherent change.
+The [change-initiate
+skill](../../.agents/skills/change-initiate/SKILL.md) owns qualification and
+procedure for turning one eligible item into an apply-ready change. The
+[change-update
+skill](../../.agents/skills/change-update/SKILL.md) owns approved material
+corrections that retain the roadmap item and coherent change.
 
-The skills own qualification, approval, and stop procedure. The
+The
 [governance contract](../GOVERNANCE.md) owns shared authority and stop rules;
 the [operations and handoffs
 standard](../standards/operations-and-handoffs.md) owns checkpoint and handoff

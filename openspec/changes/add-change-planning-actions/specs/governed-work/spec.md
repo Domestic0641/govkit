@@ -137,6 +137,12 @@ procedure or schema. Templates SHALL own structures intended for copying or
 instantiation and SHALL NOT become policy stores merely to share instruction
 syntax.
 
+Shared governance SHALL use plain, directly scannable rules. Governance SHALL
+keep the state decision path, exact state schema, universal authority
+invariants, canonical stops, safety, and footer semantics together while
+routing correction, remediation, checkpoint, handoff, roadmap-model, and
+documentation-placement procedure to their canonical owners.
+
 When a shared instruction, field schema, or governing term changes, the action
 SHALL identify its canonical owner, enumerate every consumer, remove obsolete
 restatements, preserve and verify intentional synchronized copies, and search
@@ -157,6 +163,10 @@ the repository for stale terminology before completion.
 #### Scenario: Governance front door stays cohesive
 - **WHEN** shared operational procedure grows without changing state, authority, mode, stop, safety, or footer semantics
 - **THEN** the kit routes that procedure to the linked operational standard and keeps the governed-state decision path together in `GOVERNANCE.md`
+
+#### Scenario: Phase-specific authority procedure accumulates in governance
+- **WHEN** correction, execution, review-remediation, concurrency, or another workflow-specific rule has a canonical skill, standard, or guide owner
+- **THEN** governance keeps only the universal authority invariant and a reference while the owning surface defines the procedure
 
 #### Scenario: Template is considered for shared policy
 - **WHEN** a shared behavioral schema needs one canonical definition but is not copied or instantiated as an artifact

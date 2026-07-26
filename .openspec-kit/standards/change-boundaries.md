@@ -77,7 +77,6 @@ execution belongs in a new or split change.
 
 ## Change versus roadmap
 
-A roadmap is for a tangible functional objective serving an identified
-audience or user when reaching it requires multiple sequenced OpenSpec changes
-and durable strategy across them. Complexity, research, or architecture inside
-one sufficient change does not by itself require a roadmap.
+Use the [roadmap model](../docs/roadmaps.md) when one functional objective
+needs multiple sequenced changes and durable strategy. Research or architecture
+inside one sufficient change does not by itself require a roadmap.

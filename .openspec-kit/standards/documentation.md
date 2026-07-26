@@ -23,15 +23,15 @@ non-obvious logic exists rather than narrating each line.
 
 Classify the subject, audience, and owner before choosing a path:
 
-- **Distributable kit:** reusable governance, standards, installed-user guides,
-  and blank templates belong under `.openspec-kit/`.
-- **Project knowledge:** project-specific setup, usage, architecture,
-  operations, and troubleshooting follow the default
-  [documentation map](documentation-map.md) and any project-owned
-  `docs/documentation-map.md` overlay.
-- **Normative, planning, and strategy records:** accepted behavior, active and
-  archived changes, and active and archived roadmaps use the exact lifecycle
-  locations in the documentation map.
+- **Reusable kit behavior:** governance, standards, workflows, guides, and
+  templates shared by installed consumers.
+- **Project knowledge:** setup, usage, architecture, operations, and
+  troubleshooting for one project.
+- **Lifecycle records:** normative behavior, change work, evidence, and
+  multi-change strategy.
+
+The [documentation map](documentation-map.md) owns the concrete default paths
+and any project-owned overlay.
 
 The kit supplies the map but never owns the project's root `README.md`,
 `docs/`, OpenSpec records, or roadmaps. In a self-hosting repository, classify

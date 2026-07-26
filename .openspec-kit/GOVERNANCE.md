@@ -36,11 +36,6 @@ After qualification, select one mode:
 - **Roadmap-driven:** roadmap development or a phase targeting a change durably
   linked to an approved roadmap item.
 
-A single change may require substantial research or architecture decisions.
-That complexity does not make it roadmap-driven. A roadmap serves a tangible
-functional objective that needs multiple sequenced OpenSpec changes and durable
-strategy across them.
-
 Before any state-changing work, including prompt-driven writes, emit the
 canonical state block below. A prompt-driven write requires an exact owner
 instruction and remains small, bounded, reversible, and governed by the shared
@@ -95,76 +90,39 @@ Read a standard when the action needs its rules:
 
 This directory routes work; each linked standard owns its detailed rules.
 
-## Shared state and authority
+## State declaration
 
-The canonical state block is:
+Use this exact block for formal phase entry and every final response:
 
-- **Phase:** the governed phase being entered or handed back.
-- **Approval evidence:** the exact owner instruction, approved artifact, or
-  recorded approval that authorizes the phase.
-- **Mode:** the selected operating mode.
-- **Change / roadmap:** the selected standalone change, roadmap objective and
-  item, or `None` for prompt-driven work.
-- **Approved scope:** the authorized work or exact paths.
+- **Phase:** `<entered or current phase; None outside a formal phase>`
+- **Approval evidence:** `<exact owner instruction, approved artifact, or recorded approval>`
+- **Mode:** `<prompt-driven | change-driven | roadmap-driven>`
+- **Change / roadmap:** `<selected change or roadmap item; None when none is selected>`
+- **Approved scope:** `<authorized work or exact paths>`
 
-Render each field on its own Markdown line with the label and trailing colon in
-bold. Skills qualify their target and determine phase-specific values before
-emitting this block for formal entry. The same block reports the current state
-at handoff. Add other fields only when they clarify the boundary; do not
-collapse the required fields into one paragraph.
+Skills qualify their target and supply phase-specific values. The final block
+reports the state being handed back; it does not activate another phase. Add a
+field only when it clarifies the boundary.
 
-Owner approval for one action does not authorize another phase, a larger
-target, external side effects, destructive operations, or publication. Do not
-switch modes, expand scope, or begin a later governed action automatically.
-The owner instruction selects a candidate workflow and authorizes its
-qualification; the qualified target and shared state block make formal entry
-and authority visible. A wrapper supplies procedure, not extra authority.
-Durable repository state confirms facts but does not activate a phase.
+## Authority invariants
 
-Invocation of a governed state-changing wrapper includes authority for its
-automatic local explicit-path checkpoint under the operations and handoffs
-standard. That authority covers only the wrapper's reviewed action-owned paths
-at a safe handoff. It never includes unrelated dirt, push, publication,
-deployment, or destructive recovery.
-
-Planning-correction and execution authority are distinct, but the owner may
-grant them together through one exact declared sequence:
-
-- **Plan only:** reconcile and validate the listed planning and support
-  records, then return control before implementation.
-- **Plan and execute:** reconcile and validate the listed planning records,
-  then continue without another routine approval into the retained execution
-  phase or an explicitly authorized bounded remediation or Apply transition.
-
-The proposal names its disposition, every affected surface, the execution or
-remediation consequence, validation, and return behavior. Approval applies to
-that declared sequence; repository state and an unfinished phase never imply
-it. A delivery wrapper may define invocation of `change-execute <change>` as
-explicit plan-and-execute approval of the current complete, unchanged pending
-plan. It must identify that plan, record the decision durably, perform any
-authorized mechanical planning transition, create the planning checkpoint,
-and then continue without another routine approval. For unfinished execution,
-state whether existing authority already covers the delta or combined approval
-amends that exact scope.
-
-After plan-and-execute approval, successful planning reconciliation is an
-internal checkpoint, not an approval stop. Continue through the declared
-sequence unless a canonical stop arises. Newly material scope, risk, failed
-planning validation that changes the approved consequence, permissions,
-destructive or external effects, or work outside the set requires another
-owner decision.
-
-Review may propose one exact plan-and-remediate sequence. Combined approval can
-authorize planning reconciliation, bounded remediation, validation, and return
-for independent re-review without another approval between those steps. Review
-does not directly edit implementation, and remediation is not independent
-review evidence.
-
-More than one roadmap item or OpenSpec change may be active when there is no
-genuine conflict or dependency across their outcomes, write sets, decisions,
-proof, or safe delivery. Each governed action still targets one change.
-Sequence, combine, or obtain owner resolution for dependent, overlapping, or
-safety-coupled work before proceeding in parallel.
+- Approval covers only the named target, scope, and effects. It does not imply
+  a later phase, larger target, destructive action, or external publication.
+- A wrapper supplies procedure, not authority. Repository state supplies
+  evidence, not session authority.
+- Do not switch mode, expand scope, or begin another governed action by
+  inference.
+- One exact owner approval may authorize a declared sequence across planning
+  and execution or remediation. Continue through that sequence without a
+  redundant approval, but stop for newly material scope, risk, failed planning
+  validation that changes the consequence, permissions, destructive or
+  external effects, or work outside the set. The owning skills define the
+  phase-specific procedure.
+- A state-changing wrapper invocation includes the local checkpoint authority
+  defined by the [operations and handoffs
+  standard](standards/operations-and-handoffs.md), limited to reviewed
+  action-owned paths. It never authorizes unrelated dirt, push, publication,
+  deployment, or destructive recovery.
 
 ## Continuation and stops
 
@@ -181,11 +139,11 @@ these reasons:
 - **Blocked:** safety, permissions, external state, or a required but
   not-yet-approved material planning revision prevents progress.
 
-When an approved plan requires material revision, the governing phase records
-the finding, why revision is required, and one exact revision set before
-editing. Apply the change-boundary standard, obtain owner approval, and use the
-appropriate update workflow. Newly discovered material revisions need new
-approval.
+For a material revision to an approved plan, use
+[change-update](../.agents/skills/change-update/SKILL.md). Its correction
+procedure and the [change-boundary
+standard](standards/change-boundaries.md) define the required record,
+classification, and approval.
 
 ## Safety and scope
 

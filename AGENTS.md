@@ -34,7 +34,7 @@ Prompt-driven is a governed fallback, not a planning bypass. Small reversible
 maintenance may remain direct; durable core or strategic work needs its wrapper or a recorded bypass.
 
 Before state-changing work, emit the [canonical state
-block](.openspec-kit/GOVERNANCE.md#shared-state-and-authority). End every final
+block](.openspec-kit/GOVERNANCE.md#state-declaration). End every final
 response—including questions, read-only results, approval stops, blockers, and
 completed work—with all five fields and the control-return line. Do not expand
 scope, switch phases, or begin an unapproved action.

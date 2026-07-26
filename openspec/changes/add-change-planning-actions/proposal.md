@@ -20,10 +20,11 @@ boundaries without introducing a lifecycle controller.
   secondary outcome-preserving revision mechanism when real learning or owner
   feedback requires approved planning artifacts to change materially.
 - **Primary real-use scenario:** Implement this change in the source
-  repository, archive it under the approved bootstrap exception, and invoke
-  `change-initiate` on the actual `add-change-delivery-actions` item. Exercise
-  `change-update` only on the first genuine outcome-preserving revision discovered
-  during this or a later real toolkit change; do not manufacture a correction.
+  repository, use the approved bootstrap exception to invoke
+  `change-initiate` on the actual `add-change-delivery-actions` item while it
+  remains Proposed, then complete this change before activating delivery.
+  Exercise `change-update` only on a genuine outcome-preserving revision; do
+  not manufacture a correction.
 - **Human acceptance:** The owner observes discovery, readable boundaries,
   plan fidelity to the roadmap and brief, approval control, reconstruction
   from durable artifacts, explicit Git checkpoint reporting, and each
@@ -96,6 +97,10 @@ boundaries without introducing a lifecycle controller.
   require the always-loaded managed `AGENTS.md` block to trigger the same state
   footer on every final response. Skills, standards, READMEs, guides, and
   project briefs reference the canonical contract instead of repeating it.
+- Keep governance limited to the shared state decision path, universal
+  authority invariants, stops, safety, and footer. Route correction,
+  remediation, checkpoint, handoff, roadmap-model, and documentation-placement
+  procedure to their canonical skills, standards, or guides.
 - Add a documentation ownership router that distinguishes reusable
   distributable-kit documentation under `.openspec-kit/`, project-specific
   documentation under the default `/docs` map, exact OpenSpec and roadmap
@@ -135,11 +140,11 @@ boundaries without introducing a lifecycle controller.
   actions alongside `roadmap-develop`, while retaining the existing two-entry,
   human-auditable payload model.
 - Document and validate the planning workflows through focused structural
-  checks and real use in this repository. Operational proof of initiation uses
-  the actual `add-change-delivery-actions` roadmap item after this bootstrap
-  change is archived. Operational proof of update remains explicitly pending
-  until a genuine correction occurs and must pass before V1 completion and
-  consumer installation.
+  checks and real use in this repository. Operational proof uses the actual
+  `add-change-delivery-actions` plan created under the owner-approved
+  pre-archive exception and genuine owner-driven corrections to this change.
+  Fresh owner observation remains required whenever later feedback invalidates
+  a prior readability or usability acceptance claim.
 - Exclude delivery-wrapper implementation, review completion,
   documentation-management automation,
   installation, runtime, controller, hidden phase-state, synthetic acceptance

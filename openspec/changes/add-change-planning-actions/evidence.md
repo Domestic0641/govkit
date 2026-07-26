@@ -1,16 +1,31 @@
 # Implementation evidence
 
-## Requirement trace
+## Current verification status — 2026-07-26
 
-| Requirement and scenarios | Implementation | Evidence and limitation |
-| --- | --- | --- |
-| `change-planning-actions`: governed initiation, roadmap-derived scope, adaptive upstream planning, durable trace, apply-readiness, and owner boundary | `.agents/skills/change-initiate/SKILL.md`; `.openspec-kit/GOVERNANCE.md`; `.openspec-kit/docs/roadmaps.md` | The skill declares the action, activates a normally eligible Ready item, reads the ordered durable inputs, applies the four routing choices, requires a complete trace and quality gate, checkpoints coherent pending plans, and stops before Apply. `change-execute` invocation records approval and continues without a separate approval turn. Structural evidence cannot prove an owner will find the boundary clear. |
-| `change-planning-actions`: secondary outcome-preserving planning revision and durable approved revision record | `.agents/skills/change-update/SKILL.md`; `.openspec-kit/standards/change-boundaries.md`; `.openspec-kit/GOVERNANCE.md` | The wrapper applies materiality, outcome, roadmap-fit, and coherent-boundary tests; requires one recorded and approved revision set; routes strategic or independent work away; and never edits implementation. It has not yet been exercised by a genuine material correction. |
-| `change-planning-actions`: real planning-action acceptance | This record; [research.md](research.md); the roadmap and proposal bootstrap trace | Strict structural checks prove file structure and internal contracts only. They do not prove discovery, communication quality, approval control, roadmap fidelity, or workflow usability. Those facts remain owner-observation obligations below. |
-| `governed-work`: proportionate change-local records | `.openspec-kit/standards/operations-and-handoffs.md`; all three planning skills | The shared operational standard keeps schema artifacts authoritative and permits linked research, findings, and evidence without placeholders or hidden state. This change uses `research.md`, `findings.md`, and this record because the context and traceability are substantial. |
-| `governed-work`: operating-mode routing and canonical handoff | `.openspec-kit/GOVERNANCE.md`; `.openspec-kit/standards/operations-and-handoffs.md`; `.openspec-kit/README.md`; `.openspec-kit/templates/agents-block.md`; root `AGENTS.md`; all three planning skills | The managed block matches its template exactly. Governance owns state and authority; the operational standard owns detailed handoff procedure. |
-| `governed-work`: ordinary scoped Git checkpoints | `.openspec-kit/standards/operations-and-handoffs.md`; all three planning skills; [research.md](research.md) | The shared operational standard names start and finish checks and automatically commits only reviewed action-owned paths at safe state-changing handoffs without implying push authority. |
-| `distribution-boundary`: include-only payload and canonical skill location | `.openspec-kit/distribution.txt`; `.agents/skills/` | The payload contains exactly `.agents/skills/` and `.openspec-kit/`; the skill root contains only implemented `roadmap-develop`, `change-initiate`, and `change-update` workflows. |
+This table is the current summary. The dated sections that follow preserve
+chronological evidence; their statements about work still being pending are
+historical and do not override this section.
+
+| Requirement | Current implementation and evidence |
+| --- | --- |
+| `change-planning-actions`: governed change initiation | `change-initiate` qualifies exactly one target before entry, resolves its roadmap relationship and write set, and redirects completed planning, implementation, or read-only requests. |
+| `change-planning-actions`: roadmap-derived scope and integration | `change-initiate` consumes the roadmap, linked support, predecessor evidence, current conflicts, and future boundaries; material strategy mismatch routes to `roadmap-develop`. |
+| `change-planning-actions`: adaptive upstream planning workflow | The skill separates uncertainty from artifact cadence and retains Explore, Propose, New plus Continue, and Fast-forward decisions without copying version-sensitive mechanics. |
+| `change-planning-actions`: durable roadmap trace and mechanical status | Proposals preserve the complete trace; normal Ready items activate at formal entry; the exercised bootstrap exception kept early delivery planning Proposed. |
+| `change-planning-actions`: apply-readiness quality gate | The skill checks coherent value, dependency closure, scenarios, design, tasks, documentation, risk-based proof, real use, acceptance, and one-Apply feasibility. |
+| `change-planning-actions`: execution-approved initiation boundary | Coherent pending plans checkpoint for feedback; `change-execute` approves the unchanged plan; plan-only approval remains explicit; completed initiation is terminal. |
+| `change-planning-actions`: secondary outcome-preserving planning revision | `change-update` has been exercised through genuine owner-driven corrections. It enforces materiality, outcome, roadmap fit, coherent execution, exact approval, and no implementation edits inside Update. |
+| `change-planning-actions`: durable approved revision record | [findings.md](findings.md) records each material finding, exact set, disposition, and approval before approved-plan edits; new material consequences require another decision. |
+| `change-planning-actions`: real planning-action acceptance | Real Update and early successor-initiation scenarios occurred. Current owner feedback reopened readability acceptance; the approved remediation is implemented structurally and awaits fresh owner observation. |
+| `governed-work`: proportionate change-local records | The operations standard keeps schema artifacts authoritative and permits linked research, findings, and evidence without hidden state or mandatory placeholders. |
+| `governed-work`: explicit multi-phase approval | Governance keeps the universal exact-sequence invariant; `change-update` owns plan-only and plan-and-execute procedure. This approved update crossed planning into implementation without a redundant approval. |
+| `governed-work`: documentation ownership routing | `documentation.md` classifies owner and audience; `documentation-map.md` owns concrete paths; skills and guides link at the point of need. |
+| `governed-work`: canonical concise governance surfaces | Governance owns state, universal authority, stops, safety, and footer semantics; operations owns records, checkpoints, and handoffs; skills own procedure. Governance is reduced from 210 lines and 1,425 words to 168 lines and 1,062 words. |
+| `governed-work`: phase-first operating-mode routing | Governance retains the ordered continuation, wrapper-qualification, and prompt-driven fallback algorithm; repository state remains evidence only. |
+| `governed-work`: governed actions run to a canonical stop | Governance retains Complete, Approval required, and Blocked; phase skills link to the shared stop contract and define local boundaries. |
+| `governed-work`: ordinary scoped Git checkpoints | The operations standard solely owns the explicit-path procedure and automatic local commit boundary; skills retain only phase-specific additions. |
+| `distribution-boundary`: include-only distributable payload | `.openspec-kit/distribution.txt` contains exactly `.agents/skills/` and `.openspec-kit/`. |
+| `distribution-boundary`: repository-scoped skill location | `.agents/skills/` contains only the implemented `roadmap-develop`, `change-initiate`, and `change-update` workflows. |
 
 ## Structural checks — 2026-07-25
 
@@ -546,3 +561,44 @@ Focused correction validation passed:
 The checkpoint handoff reports the resulting local commit SHA. The successor
 plan is validated and committed separately so the two action boundaries remain
 inspectable.
+
+## Verification and readability remediation — 2026-07-26
+
+The owner-approved plan-and-execute correction was implemented after the
+independent verification finding:
+
+- governance now keeps the state algorithm, exact five-field declaration,
+  universal authority invariants, canonical stops, safety, and footer
+  semantics;
+- the operations standard solely owns support-record, checkpoint, and detailed
+  handoff procedure;
+- planning skills retain target qualification and phase procedure while
+  loading shared standards at their points of need;
+- the roadmap guide owns the roadmap model and project-artifact boundaries;
+- the documentation standard classifies ownership while the documentation map
+  owns concrete placement;
+- the current roadmap reflects the exercised early successor plan and the
+  actual next verification action; and
+- the roadmap brief changed only its obsolete distribution root, operational
+  ownership claims, and post-archive-only successor statement. No product
+  rationale, decision, rejected path, evidence, sequence rationale, or revision
+  trigger was deleted or restructured.
+
+Focused evidence:
+
+- strict OpenSpec validation passed with 1/1 valid changes and no issues;
+- the current requirement table maps all 18 affected requirements;
+- all 93 repository-local links across 30 scoped Markdown files resolved;
+- the 25-line managed root block exactly matched its template;
+- active canonical-owner and stale-current-state searches found no live
+  contradiction; remaining `same intent` text is historical provenance;
+- normalized cross-file inspection found no exact repeated sentence of at
+  least 70 characters across the distributable Markdown surfaces;
+- governance decreased from 210 lines and 1,425 words to 168 lines and 1,062
+  words, while the kit README decreased from 62 lines and 399 words to 54 lines
+  and 306 words; and
+- `git diff --check` passed apart from non-failing line-ending notices.
+
+These checks prove structure, ownership, link integrity, and reduced
+duplication. Fresh owner observation of the revised governance front door
+remains required before task 12.5 and readability acceptance can close.

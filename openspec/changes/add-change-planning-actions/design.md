@@ -34,6 +34,12 @@ The kit must add governance and roadmap judgment around these workflows, not
 reimplement their deterministic mechanics or expose every upstream command as a
 new primary lifecycle phase.
 
+The dated correction history below preserves how the design evolved. The
+current decisions are the numbered sections under `Decisions`; detailed
+approval provenance remains canonical in [findings.md](findings.md). A later
+consumer should apply the current decisions rather than treating an earlier
+dated observation as current behavior.
+
 ## Approved Planning Revision
 
 On 2026-07-25, owner review found that the initial plan:
@@ -417,11 +423,12 @@ approval control, roadmap fidelity, durable reconstruction, or usability.
 
 The operational proof obligations are distinct:
 
-- **Initiation:** after this change archives under the narrow bootstrap
-  exception, invoke `change-initiate` on the real
-  `add-change-delivery-actions` item. On success, atomically mark the planning
-  item Done and the delivery item Active. On failure, keep delivery inactive,
-  record the evidence, and correct the planning actions first.
+- **Initiation:** the owner-approved bootstrap exception allowed
+  `change-initiate` to create the real `add-change-delivery-actions` pending
+  plan before archive while delivery remains Proposed. After this change is
+  accepted and archived, atomically mark the planning item Done and delivery
+  Active. On failure, keep delivery inactive, record the evidence, and correct
+  the planning actions first.
 - **Update:** invoke `change-update` only on the first genuine
   outcome-preserving planning revision discovered during execution or review of
   `add-change-delivery-actions` or another real source-repository change.

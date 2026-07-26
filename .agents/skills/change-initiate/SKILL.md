@@ -15,11 +15,11 @@ automatically begin another item.
 
 Invocation authorizes read-only qualification before formal initiation:
 
-1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and these standards:
-   `architecture-and-design.md`, `change-boundaries.md`,
-   `testing-and-evidence.md`, `documentation.md`, and
-   `documentation-map.md`, `operations-and-handoffs.md`, and
-   `research-and-decisions.md`.
+1. Read root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`. Use the
+   [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
+   standard to classify the target and the [operations
+   standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
+   qualify its write set.
 2. Determine whether the request concerns a new outcome or unfinished planning
    for an existing change. For an existing change, inspect `openspec status`
    and its durable artifacts and approval record.
@@ -31,13 +31,10 @@ Invocation authorizes read-only qualification before formal initiation:
 4. Establish the exact roadmap objective and item or explicit standalone
    authority. A roadmap relationship must be durable; repository status or the
    mere existence of a roadmap is not enough. Resolve ambiguity before entry.
-5. Name the change or planned change and resolve the Git root. Report the
-   starting branch and commit, distinguish
-   staged, unstaged, deleted, and untracked paths. Name the exact paths this
-   action may write: its change root; the selected roadmap only for an approved
-   mechanical link and status transition; any approved linked support record;
-   and necessary project documentation or evidence paths. Stop for owner
-   resolution when pre-existing and action-owned edits cannot be separated.
+5. Apply the operations standard's starting-state and overlap checks. The
+   phase-specific write set may include the change root; an approved mechanical
+   roadmap link or status transition; approved support records; and necessary
+   project documentation or evidence.
 6. If the target is eligible, emit the shared state block from
    `.openspec-kit/GOVERNANCE.md` with `Phase: change initiation`, the exact
    invocation and approved artifacts, roadmap-driven or change-driven mode, the
@@ -75,6 +72,11 @@ dependencies, preserves applicable decisions, has standalone present value,
 and remains bounded from later work. If the objective, selected item, outcome,
 sequence, boundary, or proof is materially inaccurate, stop and recommend
 `roadmap-develop`; do not silently rewrite roadmap strategy.
+
+Apply the [roadmap model](../../../.openspec-kit/docs/roadmaps.md),
+[architecture](../../../.openspec-kit/standards/architecture-and-design.md),
+and [research](../../../.openspec-kit/standards/research-and-decisions.md)
+rules while building this context.
 
 When no corresponding roadmap item exists, explain the missing strategic
 relationship. Recommend `roadmap-develop` first if the work advances or may
@@ -133,8 +135,11 @@ Before presenting the pending plan, verify that it:
   scope, or uncovered acceptance, documentation, or proof obligation.
 
 Run strict OpenSpec validation and report the evidence and its limitations.
-Follow the visible change-local record contract in
-`.openspec-kit/standards/operations-and-handoffs.md`.
+Apply the [testing and evidence
+standard](../../../.openspec-kit/standards/testing-and-evidence.md) and route
+durable knowledge through the [documentation
+standard](../../../.openspec-kit/standards/documentation.md) and
+[map](../../../.openspec-kit/standards/documentation-map.md).
 
 ## Feedback, execution approval, checkpoint, and stop
 
@@ -158,10 +163,8 @@ Apply. Do not reshape roadmap strategy, activate a later item, or begin
 implementation. After plan-only approval or entry into execution, initiation
 is terminal for this selected change.
 
-Follow the shared explicit-path checkpoint and handoff contracts in
-`.openspec-kit/standards/operations-and-handoffs.md`. Add the plan, roadmap
-trace, approval status, and stop-before-Apply result to its required checkpoint
-and handoff report.
+At handoff, add the plan, roadmap trace, approval status, and stop-before-Apply
+result to the operations standard's checkpoint and report.
 
 End with either pending feedback, a separately requested plan-only approval, or
 a recommendation to invoke `change-execute <change>`. Never invoke execution,
