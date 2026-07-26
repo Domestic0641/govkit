@@ -173,3 +173,15 @@ Limitations:
   human-authored roadmap formulation. The actual completion mutation remains
   post-acceptance completion evidence, not a fact available for current human
   acceptance.
+
+## Approved planning correction for R3
+
+- Approval: the owner replied `approved.` to the exact planning-only request
+  at review checkpoint `05fb60b`.
+- The proposal and design now make human acceptance explicitly
+  pre-completion: the owner judges the deterministic contract, recovery
+  boundaries, expected non-disturbance mutation, and understandable stop.
+- Task 6.2 reflects that pre-completion acceptance scope. Task 6.3 continues to
+  own the actual completion mutation and its resulting lifecycle evidence.
+- No requirement, implementation, roadmap state, accepted specification, or
+  independent documentation-management artifact changed.

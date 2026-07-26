@@ -178,9 +178,12 @@ eligible candidates, and strategic mismatch. The table records inputs,
 expected route, observation, and limitation. It is not a generated fixture
 ecosystem or an exact-prose snapshot test.
 
-Human acceptance remains necessary to judge that the action boundary and
-handoff are understandable. Static validation cannot prove that a future agent
-will exercise sound judgment over every Markdown formulation.
+Before completion, human acceptance remains necessary to judge that the
+deterministic contract, recovery boundary, expected non-disturbance mutation,
+and handoff are understandable. After that acceptance, completion records the
+actual Done edit and preservation of the independently governed successor as
+lifecycle evidence. Static validation cannot prove that a future agent will
+exercise sound judgment over every Markdown formulation.
 
 ### 6. Documentation follows canonical ownership without restatement
 

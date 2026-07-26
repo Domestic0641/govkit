@@ -84,11 +84,12 @@ roadmap formulation.
   completion deadlock.
 - **Classification:** Material acceptance-plan defect with no implementation
   consequence.
-- **Disposition:** Blocking. Correct the plan so post-review human acceptance
-  covers the deterministic contract, recovery boundaries, and the exact
-  expected non-disturbance mutation. Keep the actual Done/status/pointer
-  preservation result as completion evidence recorded after acceptance. Then
-  return for fresh acceptance-readiness review.
+- **Disposition:** Corrected under the owner's exact planning-only approval.
+  Post-review human acceptance now covers the deterministic contract, recovery
+  boundaries, and expected non-disturbance mutation. The actual
+  Done/status/pointer preservation remains completion evidence recorded after
+  acceptance. Fresh acceptance-readiness review remains required before R3
+  closes.
 
 ## Verify scorecard at `a4ca08f`
 

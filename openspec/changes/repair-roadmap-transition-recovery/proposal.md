@@ -26,10 +26,12 @@ miss.
   check must distinguish the historical recoverable stale state from strategic
   ambiguity.
 - **Human acceptance:** After independent review, the owner confirms that the
-  completion and recovery contracts are deterministic, this change's
-  completion did not disturb or begin the independently governed
-  documentation-management action, and the recovery rule cannot promote a
-  target when dependencies, gates, conflicts, or roadmap intent are unclear.
+  completion and recovery contracts are deterministic, the expected
+  completion mutation will mark only this item Done while preserving and not
+  beginning the independently governed documentation-management action, and
+  the recovery rule cannot promote a target when dependencies, gates,
+  conflicts, or roadmap intent are unclear. Completion records the actual
+  non-disturbance result afterward as lifecycle evidence.
 - **Dependencies and past context:** `add-change-delivery-actions` is accepted
   and archived. Its approved design and tasks required the ordinary successor
   transition, while the completion checkpoint changed only the delivered
