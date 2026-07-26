@@ -157,12 +157,7 @@ tables:
 - **Human Acceptance:** `ID`, `Owner-visible claim`, `Required observation or
   decision`, `Expected result`, and `Timing`.
 
-IDs use short descriptive names such as `openspec-plan-valid` and
-`waiver-behavior-clear`, not category abbreviations or sequence numbers. The
-table already shows whether an entry is automated evidence or human
-acceptance. The descriptive ID remains stable from planning through
-completion.
-
+IDs such as `AE-1` and `HA-1` remain stable from planning through completion.
 Once execution begins, `evidence.md` records each ID's actual evidence, result,
 actor or source, reviewed commit where relevant, and limitations. Review may
 make an observation more precise, but it cannot silently add or remove an

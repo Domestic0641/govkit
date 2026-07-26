@@ -33,9 +33,8 @@
   acceptance by visible risk and to record `passed`, `delegated`,
   `not applicable`, or `waived`. Distinguish planned proof in planning
   artifacts from actual machine and human results in `evidence.md`. Require
-  every proposal to include an **Evidence and Acceptance Plan** with short,
-  descriptive stable IDs rather than category abbreviations or sequence
-  numbers. Define the fields needed for automated evidence and human
+  every proposal to include an **Evidence and Acceptance Plan** with stable
+  IDs and define the fields needed for automated evidence and human
   acceptance. Add one distributed kit-owned proposal template fragment for
   that section at
   `.openspec-kit/templates/evidence-and-acceptance-plan.md` without forking the
@@ -49,12 +48,11 @@
 
 - [ ] 3.1 Update `change-initiate` so Apply-ready tasks contain delivery work
   only. Require the proposal's **Evidence and Acceptance Plan**, including
-  short descriptive IDs for every automated check and human acceptance claim.
-  Have the skill use the kit-owned template fragment in addition to the
-  selected upstream schema instructions and verify the section before
-  approval. Plans must list the minimum files or state their evidence relies
-  on and say what must be rechecked if concurrent work changes them during
-  execution.
+  stable IDs for every automated check and human acceptance claim. Have the
+  skill use the kit-owned template fragment in addition to the selected
+  upstream schema instructions and verify the section before approval. Plans
+  must list the minimum files or state their evidence relies on and say what
+  must be rechecked if concurrent work changes them during execution.
   Replace the long Proposed-target recovery test in **Check the target** and
   related repeated wording with a short reference to the roadmap standard and
   only the planning-specific consequence.

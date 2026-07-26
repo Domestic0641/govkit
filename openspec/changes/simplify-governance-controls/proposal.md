@@ -72,19 +72,19 @@ owner to waive a governance check for one named result.
 
 | ID | Claim | Planned check | Expected result |
 | --- | --- | --- | --- |
-| `openspec-plan-valid` | The revised change is a valid OpenSpec plan. | Run strict OpenSpec validation for `simplify-governance-controls`. | Validation passes with no errors. |
-| `shared-rules-single-owner` | Shared rules have one clear owner and lifecycle skills do not repeat the full policy. | Inspect the changed governance, standards, skills, specifications, and guidance; search for repeated waiver, evidence, and roadmap-transition rules. | Each shared rule has one operational owner and consumers use short references. |
-| `lifecycle-results-traceable` | Delivery tasks and lifecycle results remain separate and traceable. | Exercise execution, review, acceptance, completion, archive, and roadmap-transition examples and inspect their records. | Delivery work stays in `tasks.md`; every later result is recorded in `evidence.md` against the planned obligation. |
-| `transition-recovery-preserved` | Existing transition-recovery behavior still works with shorter instructions. | Exercise normal, recovered, early-planning, Proposed-successor, and already-progressed-successor routes. | Every accepted route reaches the same result without repeated qualification text. |
-| `kit-consistency` | The distributable kit remains complete and internally consistent. | Run repository link, distribution-boundary, skill-discovery, focused workflow, and Git checks. | Required files are distributed, links and discovery work, focused checks pass, and the diff is clean. |
+| AE-1 | The revised change is a valid OpenSpec plan. | Run strict OpenSpec validation for `simplify-governance-controls`. | Validation passes with no errors. |
+| AE-2 | Shared rules have one clear owner and lifecycle skills do not repeat the full policy. | Inspect the changed governance, standards, skills, specifications, and guidance; search for repeated waiver, evidence, and roadmap-transition rules. | Each shared rule has one operational owner and consumers use short references. |
+| AE-3 | Delivery tasks and lifecycle results remain separate and traceable. | Exercise execution, review, acceptance, completion, archive, and roadmap-transition examples and inspect their records. | Delivery work stays in `tasks.md`; every later result is recorded in `evidence.md` against the planned obligation. |
+| AE-4 | Existing transition-recovery behavior still works with shorter instructions. | Exercise normal, recovered, early-planning, Proposed-successor, and already-progressed-successor routes. | Every accepted route reaches the same result without repeated qualification text. |
+| AE-5 | The distributable kit remains complete and internally consistent. | Run repository link, distribution-boundary, skill-discovery, focused workflow, and Git checks. | Required files are distributed, links and discovery work, focused checks pass, and the diff is clean. |
 
 ### Human Acceptance
 
 | ID | Owner-visible claim | Required observation or decision | Expected result | Timing |
 | --- | --- | --- | --- | --- |
-| `waiver-behavior-clear` | An exact owner waiver is easy to give and is reported honestly. | Inspect focused examples for one named waiver, all remaining checks, a vague finish request, and a failed operation. | Exact waivers proceed without repeated confirmation; vague requests do not waive checks; waived and failed results are not called passes. | After independent review |
-| `required-proof-visible` | Required proof is visible before execution and cannot disappear silently. | Inspect this section and the matching `evidence.md` entries by ID. | Every planned ID has an actual result or an explicit, reasoned terminal disposition. | After independent review |
-| `guidance-clear-and-proportionate` | The governance instructions are clear and proportionate. | Read the shortened initiation, review, completion, and roadmap-transition guidance and decide whether it is understandable and avoids repeated ceremony. | The owner is satisfied that the workflows are plain, concise, and preserve the required safeguards. | After independent review |
+| HA-1 | An exact owner waiver is easy to give and is reported honestly. | Inspect focused examples for one named waiver, all remaining checks, a vague finish request, and a failed operation. | Exact waivers proceed without repeated confirmation; vague requests do not waive checks; waived and failed results are not called passes. | After independent review |
+| HA-2 | Required proof is visible before execution and cannot disappear silently. | Inspect this section and the matching `evidence.md` entries by ID. | Every planned ID has an actual result or an explicit, reasoned terminal disposition. | After independent review |
+| HA-3 | The governance instructions are clear and proportionate. | Read the shortened initiation, review, completion, and roadmap-transition guidance and decide whether it is understandable and avoids repeated ceremony. | The owner is satisfied that the workflows are plain, concise, and preserve the required safeguards. | After independent review |
 
 ## Capabilities
 
