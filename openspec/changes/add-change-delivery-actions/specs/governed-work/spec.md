@@ -1,56 +1,88 @@
-## ADDED Requirements
+## MODIFIED Requirements
 
-### Requirement: Distinct delivery authority and durable reconstruction
-Execution, independent review, and completion SHALL be separately invoked
-governed phases with mutually bounded authority. Each SHALL reconstruct its
-target, roadmap relationship, plan, findings, evidence, approval state, and
-allowed paths from visible durable artifacts plus the current owner
-instruction. One phase SHALL NOT infer authority to begin another.
+### Requirement: Explicit multi-phase approval
+Planning-correction authority and execution authority SHALL remain distinct,
+but the owner MAY grant them together through one exact declared sequence.
+Execution or review MAY automatically invoke read-only `change-update`
+qualification and proposal generation to consolidate findings without entering
+a state-changing Update subphase. That proposal step SHALL NOT edit planning
+or implementation and SHALL NOT itself grant delivery authority.
 
-#### Scenario: Execution stops with review recommended
-- **WHEN** execution completes its full approved scope
-- **THEN** its handoff recommends a separately authorized fresh review and does not activate that phase
+A proposal spanning planning reconciliation and implementation or remediation
+SHALL declare its disposition, name every affected surface and material
+consequence, define validation and return behavior, and state whether it
+retains an existing execution phase or authorizes a bounded transition. The
+owner SHALL receive one consolidated approval request rather than being
+required to invoke each internal workflow manually.
 
-#### Scenario: Review passes with completion recommended
-- **WHEN** independent review passes
-- **THEN** its handoff reports acceptance readiness and recommends completion only after its separate guards and authority are satisfied
+Approval SHALL authorize the complete declared sequence without another
+routine handoff after planning reconciliation. The action SHALL continue until
+the sequence completes or a canonical stop arises. It SHALL NOT infer
+state-changing authority from automatic proposal generation, skill invocation,
+repository state, or an unfinished phase; expand beyond the approved sequence;
+treat remediation as independent review; or suppress a new decision when
+planning validation, scope, risk, permissions, destructive or external
+effects, or another material consequence changes.
 
-### Requirement: Findings-led independent remediation
-Review findings SHALL distinguish blocking defects, non-blocking risks, and
-optional observations; SHALL identify evidence and consequence; and SHALL
-remain durable and visible to later actions. Review SHALL NOT mutate
-implementation.
+#### Scenario: Findings automatically produce a correction proposal
+- **WHEN** execution or review discovers findings that may require planning changes
+- **THEN** it may use Update's read-only qualification to produce one exact proposal without editing planning or requiring a separate Update command
 
-One exact owner-approved plan-and-remediate disposition MAY compose planning
-reconciliation, bounded implementation correction, validation, and return for
-fresh independent re-review. Remediation SHALL NOT count as independent review
-evidence.
+#### Scenario: One approval covers planning and execution
+- **WHEN** an exact proposal declares plan-and-execute disposition and the owner approves it
+- **THEN** the action reconciles and validates planning and continues through the listed implementation and evidence without a redundant approval
 
-#### Scenario: Finding requires implementation correction
-- **WHEN** independent review records a coherent actionable defect set
-- **THEN** the owner may approve one bounded remediation sequence, but a fresh independent review is still required afterward
+#### Scenario: One approval covers planning and remediation
+- **WHEN** an exact review proposal declares plan-and-remediate disposition and the owner approves it
+- **THEN** the action reconciles planning, continues through bounded remediation and validation, and returns for independent review without a redundant approval
 
-#### Scenario: Finding is unresolved
-- **WHEN** a blocking finding has no verified disposition
-- **THEN** completion remains ineligible
+#### Scenario: Approval covers planning only
+- **WHEN** the proposal declares plan-only disposition or the owner narrows approval to planning
+- **THEN** the action stops after planning reconciliation and validation without editing implementation
 
-### Requirement: Human acceptance is separate from automated evidence
-For workflow, integration, or user-facing outcomes, the owner SHALL explicitly
-confirm the named human-acceptance facts after inspecting the real-use
-evidence. Automated checks, completed tasks, implementation evidence, and
-passing review SHALL support but SHALL NOT replace that decision.
+#### Scenario: Combined sequence changes materially
+- **WHEN** reconciliation reveals material scope, risk, validation, permission, destructive, or external-effect consequences outside the approved sequence
+- **THEN** the action leaves the new consequence unapplied and returns for another owner decision
 
-#### Scenario: Automation cannot judge usability
-- **WHEN** structural and runtime checks pass but discovery, authority clarity, communication quality, or usability requires human judgment
-- **THEN** the action records the remaining acceptance facts and does not infer owner approval
+### Requirement: Governed actions run to a canonical stop
+The governance contract SHALL require an approved governed-skill phase to
+continue through its complete approved scope. Every handoff SHALL state
+`**Control returned because:**` with exactly one category—`Complete`,
+`Approval required`, or `Blocked`—and a concrete reason. Completing only some
+tasks or pausing for convenience SHALL NOT be a stopping condition.
 
-### Requirement: Recoverable completion failure
-A lifecycle action that performs ordered specification, archive, evidence, or
-roadmap mutations SHALL validate all available guards before writing. If a
-later step fails, it SHALL preserve the recoverable partial state, report every
-completed and incomplete mutation, and stop for exact remediation authority.
-It SHALL NOT perform destructive rollback or fabricate success.
+`Approval required` SHALL mean that a named owner permission or material
+decision is the remaining condition for progress. `Blocked` SHALL mean that a
+concrete safety, access, external-state, or inseparable-work condition prevents
+progress and no safe action within current authority can resolve it. A
+material planning correction SHALL be analyzed into an exact proposal before
+handoff when possible and SHALL then use `Approval required`; a blocker is not
+made valid by calling it approved.
 
-#### Scenario: Ordered lifecycle mutation partially fails
-- **WHEN** one completion step succeeds and a later authorized step fails
-- **THEN** the handoff identifies the partial state and exact recovery decision required without erasing or concealing the successful mutation
+The handoff SHALL report completed results, artifacts and visible support
+records, validation and real-use evidence, project-owned changed paths,
+unresolved decisions, acceptance status, checkpoint state, and exactly one
+recommended next governed phase with the authority it requires. It SHALL end
+with the canonical state fields and control-return line. A phase-specific
+skill SHALL define its own stop boundary but SHALL reference this shared
+contract rather than duplicate it.
+
+#### Scenario: Work remains within the approved action
+- **WHEN** incomplete approved tasks remain and no canonical stop applies
+- **THEN** the agent continues rather than stopping after an arbitrary subset or transitioning to a different governed action
+
+#### Scenario: Authorized action is complete
+- **WHEN** the full approved scope is finished and no in-scope work remains
+- **THEN** the handoff states `Complete` and identifies the completed action
+
+#### Scenario: Further progress needs owner authority
+- **WHEN** a specific owner approval or material decision would permit progress
+- **THEN** the handoff states `Approval required` and identifies that exact approval or decision
+
+#### Scenario: Progress is genuinely blocked
+- **WHEN** safety, inaccessible required state, unavailable external state, or inseparable overlapping work prevents any safe in-scope progress
+- **THEN** the handoff states `Blocked` and identifies the concrete condition and attempted safe alternatives
+
+#### Scenario: Plan requires a material revision
+- **WHEN** learning shows that approved planning artifacts must change materially
+- **THEN** the action produces the exact applicable correction proposal and returns `Approval required` before changing planning or unapproved implementation

@@ -1,11 +1,19 @@
 ## Why
 
-The source repository can now create and correct owner-approved OpenSpec plans,
-but it still lacks the governed delivery actions needed to carry one approved
-change through implementation, independent review, human acceptance, accepted
-specification synchronization, archive, and roadmap completion. Adding those
-actions now completes the self-hosted change lifecycle while preserving the
-kit's explicit authority boundaries and lightweight architecture.
+The source repository can create and correct owner-approved OpenSpec plans, but
+it still lacks the governed delivery actions needed to carry one approved
+change through implementation, independent review, human acceptance,
+specification synchronization, archive, and roadmap completion.
+
+The archived planning-actions change also synchronized `change-initiate` and
+`change-update` into one broad `change-planning-actions` capability. Delivery
+now depends on those actions as separately qualified workflows. This change
+therefore closes that dependency by migrating the accepted planning
+requirements into focused `change-initiation` and `change-update`
+specifications while adding equally focused execution, review, and completion
+specifications. One change remains appropriate because the migration changes
+no planning behavior and is required for a coherent, consistently owned
+delivery lifecycle.
 
 ## Roadmap Trace
 
@@ -14,36 +22,35 @@ kit's explicit authority boundaries and lightweight architecture.
 - **Canonical roadmap:** [OpenSpec Governance Kit v1 roadmap](../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
 - **Supporting context:** [OpenSpec Governance Kit v1 brief](../../../roadmaps/openspec-governance-kit-v1-brief.md).
 - **Planning research:** [Delivery-actions planning research](research.md).
+- **Owner feedback:** [Delivery-plan findings](findings.md).
 - **Roadmap item:** Add change delivery actions.
 - **Intended outcome:** `change-execute`, `change-review`, and
-  `change-complete` can carry one approved change through uninterrupted
-  delivery, durable findings, human acceptance, specification synchronization,
-  archive, and roadmap status update.
+  `change-complete` can carry one approved change through resumable execution,
+  standards-aligned independent review, proportionate human acceptance,
+  specification synchronization, change archive, and the applicable roadmap
+  transition or archive.
 - **Primary real-use scenario:** Implement this actual
-  `add-change-delivery-actions` change in the source repository, then use the
-  newly built delivery actions on the same active change for its remaining
-  execution evidence, a fresh-session independent review, any real
-  owner-approved planning correction, a human-acceptance block and later pass,
-  and completion that stops without initiating the next roadmap item.
-- **Human acceptance:** The owner observes that execution completes the
-  approved implementation without arbitrary pauses; review is independent,
-  findings-led, and does not edit implementation; acceptance remains an
-  explicit human decision; completion synchronizes and archives only after
-  review and acceptance pass; roadmap status changes are mechanical and
-  visible; and every action stops at its declared boundary.
-- **Dependencies and past context:** The completed
-  `add-change-planning-actions` implementation supplies governed-state
-  qualification, owner-approved initiation, bounded correction, shared
-  documentation routing, support-record, checkpoint, and handoff contracts.
-  The owner approved a narrow sequencing exception on 2026-07-26 so this real
-  successor plan can provide the deferred initiation evidence before the
-  predecessor archives. That exception authorizes planning only: the
-  predecessor must still be completed, synchronized, and archived before
-  delivery implementation begins.
-- **Future integration:** The result must provide the execution,
-  independent-review, acceptance, completion, and archive boundaries later
-  inherited by `manage-documentation`, installation, upgrade, and improvement
-  capture without implementing those later outcomes.
+  `add-change-delivery-actions` change, use execution from both its initial and
+  partially completed states, independently review the result, exercise any
+  genuine correction through one low-ceremony approval sequence, obtain human
+  acceptance after review, and complete the change without starting the next
+  roadmap item.
+- **Human acceptance:** Planning proposes the minimum risk-justified real-world
+  acceptance tasks. After review and any remediation, the owner confirms only
+  the observations needed to judge delivery usability, authority clarity,
+  stop behavior, and successful completion. Earlier unaffected observations
+  remain valid after a revision.
+- **Dependencies and past context:** `add-change-planning-actions` is accepted,
+  synchronized, and archived. It supplies governed-state qualification,
+  owner-approved initiation, bounded correction, shared documentation routing,
+  support-record, checkpoint, and handoff contracts. Its accepted umbrella
+  planning specification is migrated here without changing behavior.
+- **Future integration:** The result must provide execution, review,
+  correction, acceptance, completion, and archive boundaries later inherited
+  by `manage-documentation`. That future change must update
+  `roadmap-develop`, `change-initiate`, `change-update`, `change-execute`,
+  `change-review`, and `change-complete`; this change records those consumers
+  but does not implement the future skill.
 - **Non-goals:** Documentation-management automation, toolkit installation or
   upgrade, improvement routing, release automation, lifecycle databases,
   controllers, hidden phase state, default managed worktrees, synthetic
@@ -52,83 +59,98 @@ kit's explicit authority boundaries and lightweight architecture.
 
 ## Approval Status
 
-Pending owner review of the complete proposal, design, specifications, tasks,
-research record, exception treatment, and exact checkpoint paths. The coherent
-pending plan is checkpointed automatically. After the predecessor completion
-gate closes, invoking `change-execute add-change-delivery-actions` approves the
-current complete unchanged plan and begins Apply without a separate `approved`
-response. The sequencing exception authorizes early planning only and is not
-delivery authority.
+Pending owner review of the revised proposal, design, focused specifications,
+tasks, research, findings, and exact checkpoint paths. Invoking
+`change-execute add-change-delivery-actions` for the current complete unchanged
+checkpointed plan constitutes plan-and-execute approval and begins Apply
+without a separate approval response.
 
 ## What Changes
 
-- Add `change-execute` as the sole delivery phase allowed to approve and
-  implement the current complete unchanged pending plan. It reconstructs
-  authority from durable artifacts, records plan-and-execute approval and the
-  authorized planning transition, completes implementation, documentation,
-  validation, evidence, and approved embedded planning corrections, and stops
-  before independent review.
-- Add `change-review` as a fresh, independent assessment of plan fidelity,
-  implementation correctness, simplicity, documentation, evidence, and human
-  acceptance readiness. It records durable findings without editing
-  implementation and supports one explicitly approved
-  plan-and-remediate-and-re-review sequence when correction is needed.
+- Split the accepted `change-planning-actions` specification into
+  `change-initiation` and `change-update` without changing the delivered
+  planning behavior. Completion removes the empty superseded capability only
+  after every migrated requirement is verified in its new canonical owner.
+- Add `change-execute` as the delivery action that approves a fresh pending
+  plan or resumes an already approved partially executed plan. It uses upstream
+  Apply for progress, performs only proportionate resume reconciliation, and
+  invokes focused Verify analysis when prior work is ambiguous or inconsistent
+  rather than duplicating Verify.
+- Add `change-review` as a fresh, non-mutating, standards-aligned assessment
+  built on upstream Verify. It classifies findings, automatically obtains a
+  `change-update` correction proposal when planning must change, produces one
+  consolidated approval request, and asks directly about human acceptance and
+  `change-complete` after passing.
 - Add `change-complete` as the guarded completion action. It requires complete
   implementation, passing independent review, resolved findings, and explicit
-  human acceptance before synchronizing accepted specifications, archiving the
-  OpenSpec change, performing the authorized mechanical roadmap transition,
-  and stopping before any successor action.
-- Define exact qualification, authority inheritance, continuation, canonical
-  stops, support-record, explicit-path checkpoint, failure, rollback, and
-  handoff behavior for all three delivery actions without adding a controller
-  or hidden lifecycle state.
-- Require every safe state-changing delivery-wrapper handoff to create one
-  local commit containing only reviewed action-owned paths; never infer push,
-  publication, deployment, destructive recovery, or unrelated-path authority.
-- Require execution and review evidence to name the exercised behavior,
-  command or observation, result, relevant path or output, limitation, and
-  owner-confirmed facts. Structural checks and fixtures cannot substitute for
-  the roadmap's real-use scenario or human judgment.
-- Extend the distributable skill surface to include only the three implemented
-  delivery workflows alongside the existing planning workflows.
-- Document the delivery workflow in concise kit orientation and update
-  canonical governance or standards only where a genuinely shared contract
-  must change; keep phase-specific procedure in the new skills.
-- Prove the actions by using them on this actual change, including a
-  fresh-session independent review, a real acceptance stop and later approval,
-  and completion that synchronizes, archives, mechanically updates the
-  roadmap, and does not start documentation management.
+  post-review human acceptance before synchronizing specifications, archiving
+  the OpenSpec change, performing the authorized roadmap item transition, and
+  archiving the roadmap with its support records when the final item realizes
+  the objective.
+- Let `roadmap-develop` own owner-approved abandonment or supersession of an
+  objective and the corresponding roadmap archive. Completion owns only the
+  mechanical archive caused by successful delivery of the objective's final
+  change.
+- Clarify that missing owner authority is `Approval required`, while
+  `Blocked` means a concrete safety, access, external-state, or inseparable-work
+  condition prevents progress and no safe approved workaround remains.
+- Preserve the separation between automatic read-only correction proposal
+  generation and owner-approved state-changing reconciliation. One approval
+  may cover planning and bounded remediation without an intermediate stop.
+- Replace fixed acceptance counts with the minimum risk-justified set of
+  real-world tasks. Collect evidence during execution, confirm acceptance
+  after passing review, and repeat only observations invalidated by later
+  changes.
+- Keep the self-hosted delivery exercise in this change's tasks and evidence,
+  not as an enduring capability requirement.
+- Apply the prior change's canonical-owner and consumer-sweep lessons: shared
+  rules remain in governance or standards, phase procedure remains in skills,
+  normative behavior remains in focused specifications, and installed
+  orientation links rather than duplicates.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `change-delivery-actions`: Defines governed execution, independent review,
-  human acceptance, remediation, completion, specification synchronization,
-  archive, roadmap transition, real-use proof, and delivery-specific stop
-  boundaries.
+- `change-initiation`: Preserves the accepted initiation, roadmap-trace,
+  apply-readiness, and execution-approval requirements under a focused
+  canonical capability.
+- `change-update`: Preserves accepted outcome-preserving correction behavior
+  and adds seamless read-only proposal generation for findings discovered by
+  execution or review.
+- `change-execution`: Defines fresh and resumed Apply delivery, proportionate
+  reconciliation of earlier work, evidence, and planning-correction routing.
+- `change-review`: Defines independent standards-aligned verification,
+  findings, correction proposal routing, post-review acceptance readiness, and
+  the direct completion invitation.
+- `change-completion`: Defines guarded synchronization, change archive,
+  roadmap transition or final-objective archive, and recoverable partial
+  failure.
 
 ### Modified Capabilities
 
-- `governed-work`: Extends shared authority, continuation, findings,
-  acceptance, correction composition, checkpoint, and handoff contracts where
-  execution, independent review, and completion need common behavior.
-- `distribution-boundary`: Expands the canonical repository-scoped
-  distributable skill set to include the three implemented delivery actions
-  without changing the two-root payload boundary.
+- `change-planning-actions`: Removes the superseded umbrella requirements after
+  migrating them to `change-initiation` and `change-update`.
+- `governed-work`: Clarifies seamless multi-phase correction proposals and the
+  distinction between approval-required and genuinely blocked stops.
+- `roadmap-development`: Assigns strategic abandonment or supersession
+  archival to `roadmap-develop` and final-item mechanical archival to
+  `change-complete`.
+- `distribution-boundary`: Expands the delivered repository-scoped skill set
+  to the three delivery actions without changing the two-root payload.
 
 ## Impact
 
 - Adds canonical skills under `.agents/skills/change-execute/`,
   `.agents/skills/change-review/`, and `.agents/skills/change-complete/`.
-- Updates the focused reusable governance, standards, installed-kit
-  orientation, and root routing consumers required to discover and govern the
-  delivery actions.
-- Updates `.openspec-kit/distribution.txt` only if needed to preserve its
-  existing two-entry directory boundary; no manifest or per-file inventory is
-  introduced.
-- Adds a new `change-delivery-actions` specification and deltas for
-  `governed-work` and `distribution-boundary`.
-- Uses ordinary Markdown skills and OpenSpec artifacts only. It adds no
-  application runtime, external API, product dependency, consumer-project
-  write, deployment behavior, or release mechanism.
+- Revises `.agents/skills/change-update/` only as needed to distinguish
+  automatic read-only correction proposals from approved reconciliation.
+- Migrates `openspec/specs/change-planning-actions/` into focused accepted
+  `change-initiation/` and `change-update/` capabilities during completion.
+- Updates only the reusable governance, standards, roadmap workflow,
+  installed-kit orientation, and discovery consumers required by the focused
+  contracts. The managed root `AGENTS.md` block changes only if its
+  always-loaded trigger genuinely changes.
+- Keeps `.openspec-kit/distribution.txt` as the same two-entry include-only
+  boundary and introduces no manifest, runtime, external API, product
+  dependency, deployment behavior, or release mechanism.

@@ -1,326 +1,325 @@
 ## Context
 
-The repository's planning actions can qualify a roadmap-linked target, create
-an apply-ready plan, reconcile an owner-approved correction, and preserve
-shared authority, documentation, evidence, checkpoint, and handoff contracts.
-The lifecycle still stops before implementation because no distributable
-workflow owns execution, independent review, human acceptance, specification
-synchronization, archive, or roadmap completion.
+The archived planning-actions change delivered working `change-initiate` and
+`change-update` skills plus shared governance, documentation, evidence,
+checkpoint, and handoff contracts. It synchronized both actions into one
+`change-planning-actions` capability. Delivery now adds three more independently
+invoked actions and exposes why capability boundaries should follow durable
+authority rather than implementation timing.
 
-This change must add those delivery actions without turning the kit into a
-controller. The roadmap requires the actions to prove themselves on this same
-real change. Planning therefore has to support a deliberate bootstrap:
-implementation first creates the skills, execution then uses the new execution
-contract for the remaining evidence, review runs in a fresh context, human
-acceptance first demonstrates a genuine block and later a pass, and completion
-archives this change without initiating documentation management.
+The installed upstream Apply workflow resumes from task status but does not
+audit checked work. Verify separately assesses completeness, correctness, and
+coherence and produces actionable findings without changing artifacts or code.
+The delivery wrappers must compose those workflows, not reproduce them.
 
-The owner approved a narrow sequencing exception that permits this successor
-plan to be created before `add-change-planning-actions` archives. The exception
-does not authorize delivery implementation. Apply must begin from accepted,
-archived planning-action contracts. Detailed qualification evidence and
-constraints are in [research.md](research.md).
+This change must therefore:
 
-Stakeholders are the project owner, coding agents using the installed kit, and
-future consumer projects that need visible authority and recoverable local
-delivery rather than a hidden lifecycle engine.
+- migrate accepted planning behavior into focused initiation and Update
+  capabilities;
+- add focused execution, review, and completion capabilities and skills;
+- preserve shared contracts at their existing canonical owners;
+- support one seamless owner-approved correction sequence; and
+- prove the delivered lifecycle on this repository without adding a
+  controller, hidden phase state, or automatic successor action.
+
+The owner-approved findings and upstream observations are preserved in
+[findings.md](findings.md) and [research.md](research.md).
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Provide discoverable `change-execute`, `change-review`, and
-  `change-complete` skills with one narrow authority boundary each.
-- Reconstruct every action from durable repository artifacts and the current
-  owner instruction rather than chat history or repository-state inference.
-- Let execution finish the approved implementation, documentation, validation,
-  and evidence without arbitrary pauses.
-- Keep review independent and non-mutating while producing durable,
-  severity-aware findings and an exact remediation route.
-- Make explicit owner acceptance a hard completion prerequisite for
-  user-facing and workflow claims.
-- Synchronize accepted specifications, archive the change, and perform the
-  authorized mechanical roadmap transition in a guarded, observable order.
-- Prove the workflow through this actual roadmap change and preserve honest
-  limitations.
-- Reuse canonical governance and operational contracts instead of duplicating
-  them in every skill.
+- Give initiation, Update, execution, review, and completion one focused
+  capability specification each.
+- Let `change-execute` start a fresh plan or resume an already approved partial
+  Apply from durable evidence.
+- Reuse upstream Apply for task execution and upstream Verify for
+  implementation assessment.
+- Keep review independent, non-mutating, standards-aligned, and capable of
+  producing one low-ceremony correction proposal.
+- Confirm human acceptance after review against the minimum risk-justified
+  real-world tasks.
+- Synchronize accepted specs, archive a change, transition its roadmap item,
+  and archive an objective's roadmap only under the correct authority.
+- Preserve recoverable local checkpoints and plain stop semantics.
+- Record every future `manage-documentation` wrapper consumer without
+  implementing that later capability.
 
 **Non-Goals:**
 
-- Implement `manage-documentation`, installation, upgrade, improvement
-  capture, release automation, or external publication.
-- Add a lifecycle controller, database, mutex, lock, session file, generated
-  inventory, ownership registry, managed worktree, or automatic phase
-  transition.
-- Combine independent review with implementation or let completion silently
-  remediate defects.
-- Treat tests, fixtures, generated prose checks, or repository status as
-  substitutes for owner authority or human acceptance.
-- Create a synthetic repository as primary acceptance evidence.
-- Change OpenSpec schemas, fork OpenSpec archive behavior, or add an
-  application dependency.
+- Change the delivered behavior of `change-initiate` or the approved
+  outcome-preserving boundary of `change-update`.
+- Make Verify edit code or planning, make review remediate, or let completion
+  fix defects.
+- Run full Verify on every execution continuation when progress evidence is
+  already coherent.
+- Require new acceptance observations after every revision regardless of
+  impact.
+- Prove final-objective roadmap archival using a manufactured objective.
+- Implement documentation management, installation, upgrade, improvement
+  capture, publication, deployment, or release automation.
+- Add a lifecycle controller, database, lock, session file, generated
+  inventory, managed worktree, or synthetic acceptance repository.
 
 ## Decisions
 
-### 1. Use three primary skills with mutually exclusive mutation authority
+### 1. Capability ownership follows independently invoked authority
 
-`change-execute`, `change-review`, and `change-complete` are separate
-repository-scoped skills:
+One OpenSpec change still delivers the coherent lifecycle outcome, but the
+accepted specifications are separated into:
 
-| Action | May change implementation? | May change plan? | May archive or update roadmap? |
-| --- | --- | --- | --- |
-| Execute | Yes, within the approved Apply scope | Only through an exact approved embedded `change-update` | No |
-| Review | No | May propose one exact correction set; reconciliation/remediation needs owner approval | No |
-| Complete | No | No | Yes, only after all guards pass |
+| Capability | Enduring responsibility |
+| --- | --- |
+| `change-initiation` | New or unfinished planning, roadmap trace, quality gate, and execution-approval boundary |
+| `change-update` | Material outcome-preserving planning correction and its approval record |
+| `change-execution` | Fresh or resumed Apply delivery and execution evidence |
+| `change-review` | Independent standards-aligned verification, findings, and acceptance readiness |
+| `change-completion` | Completion guards, spec sync, archive, roadmap effects, and partial-failure recovery |
 
-Each wrapper first qualifies the exact target, durable approval, roadmap
-relationship, current artifacts, Git state, and allowed paths. It emits the
-canonical state block before writes and ends at its own boundary.
+`governed-work` retains only shared authority composition and stop semantics.
+`roadmap-development` owns strategy and objective-lifecycle decisions.
 
-Alternatives rejected:
-
-- one `change-deliver` router would make independent review and completion
-  authority harder to see and would encourage automatic transitions;
-- adding procedures directly to governance would mix shared authority with
-  phase-specific workflow; and
-- relying only on generic upstream Apply and Archive would omit owner-control,
-  evidence, review, acceptance, and roadmap contracts.
-
-### 2. Durable visible artifacts are the lifecycle record
-
-Actions reconstruct state from the roadmap trace, proposal, design, delta
-specs, tasks, linked research/findings/evidence, accepted specs, implementation
-diff, Git history, and explicit owner approvals. `tasks.md` remains the
-executable ledger. Substantial review findings use `findings.md`; delivery
-proof uses `evidence.md`; both are linked from authoritative artifacts or
-handoffs.
-
-No hidden marker decides which phase is active. Repository artifacts are
-evidence; the current request still supplies entry authority under governance.
+The accepted `change-planning-actions` requirements are explicitly removed and
+migrated. Synchronization creates the two focused planning specs, verifies
+every requirement is preserved, and deletes the empty superseded capability.
+This is a canonical-spec migration, not a planning behavior change.
 
 Alternatives rejected:
 
-- a phase-state file or lifecycle database duplicates OpenSpec and creates
-  unsafe stale-state recovery;
-- transcript storage is not durable project knowledge; and
-- encoding all findings in task prose would make the executable ledger
-  unreadable.
+- retaining umbrella planning and delivery specs would repeat the ambiguity
+  identified by owner review;
+- one spec per OpenSpec change would confuse delivery packaging with enduring
+  capability ownership; and
+- silently editing accepted specs before completion would bypass the delta and
+  archive evidence.
 
-### 3. Execution owns complete Apply delivery
+### 2. Qualification has one shared rule and phase-specific procedure
 
-`change-execute` accepts a complete, unchanged, checkpointed pending plan whose
-planning artifacts validate and whose dependencies are closed. Its explicit
-invocation supplies plan-and-execute approval. Execution identifies the exact
-plan, records that decision durably, performs the authorized mechanical
-planning and roadmap transition, creates the planning checkpoint, and then
-follows the installed OpenSpec apply instructions. It reads every applicable
-artifact and support record, resolves the exact
-implementation/documentation/evidence write set, and completes all tasks that
-belong to the approved outcome without another routine approval.
+Governance owns the universal rule: an invoked skill may perform read-only
+target qualification, repository files are evidence rather than authority,
+and formal entry follows eligibility. Each capability specification defines
+what its phase must establish. Each skill owns the exact checks, commands,
+ordering, redirects, and allowed paths.
 
-Execution runs the narrowest useful validation first, broadens only for shared
-or integrated risk, records observable results and limitations, performs the
-automatic explicit-path checkpoint, and stops before independent review. It
-does not pause merely because a task group completed. The terminal handoff
-commits only reviewed action-owned paths and never implies push authority.
+Execution qualification distinguishes:
 
-If implementation learning materially invalidates the plan, execution records
-the finding and exact correction set. It either:
+- a complete unchanged pending plan whose invocation supplies
+  plan-and-execute approval;
+- an already approved partial Apply that may resume without reapproving the
+  unchanged plan;
+- a completed Apply that belongs in review; and
+- changed, ambiguous, unsafe, or ineligible state requiring correction or an
+  owner decision.
 
-- stops for plan-only or plan-and-execute approval; or
-- when the exact combined authority already exists, invokes the subordinate
-  `change-update`, validates planning, resumes only the approved Apply scope,
-  and requires new authority for any newly material consequence.
+Review and completion have their own eligibility and mutation boundaries.
+Shared qualification prose is linked, not copied into every skill.
 
-Alternatives rejected:
+### 3. Execution composes Apply and uses proportionate resume evidence
 
-- silently stretching tasks would bypass owner approval; and
-- returning after every task would violate uninterrupted delivery and create
-  ceremonial approvals.
+`change-execute` follows installed OpenSpec Apply instructions and context
+files. For a fresh plan it records invocation-based approval before
+implementation. For a fresh session over partial execution it reconstructs:
 
-### 4. Review is fresh, independent, severity-aware, and non-mutating
+- the exact approved plan and approval checkpoint;
+- upstream Apply progress and remaining tasks;
+- relevant implementation, documentation, evidence, and findings;
+- action-owned Git diffs and commits; and
+- any recorded limitations or incomplete validation.
 
-`change-review` must not inherit a current execution phase merely because the
-repository contains completed tasks. A fresh invocation qualifies the target
-and reconstructs the review from durable records.
+When these sources agree, execution resumes remaining approved work without a
+full re-review. When checkboxes conflict with implementation or evidence,
+earlier ownership is unclear, or material risk warrants it, execution uses
+focused Verify analysis or direct inspection to establish what is actually
+complete. It corrects task status only when evidence supports the correction.
 
-Review assesses:
+Execution continues through all approved implementation, documentation,
+cleanup, validation, evidence, and task work. It stops before independent
+review and creates only the shared explicit-path checkpoint. It does not
+duplicate Verify's full completeness/correctness/coherence report.
+
+### 4. Findings are classified before choosing Update
+
+Execution and review automatically consolidate discovered problems into one
+coherent finding set:
+
+- an implementation defect against an adequate approved plan receives a
+  bounded implementation-remediation proposal;
+- a false assumption, missing or changed requirement, unintended consequence,
+  material risk or complexity increase, inadequate proof, or other plan defect
+  is passed through read-only `change-update` qualification to produce an exact
+  recommended planning revision;
+- a combined defect receives one plan-and-remediate proposal;
+- a roadmap objective, item, sequence, boundary, or proof change routes to
+  `roadmap-develop`; and
+- optional out-of-outcome work remains outside remediation.
+
+This proposal generation is automatic and read-only. It does not enter a
+state-changing Update subphase or require the owner to invoke Update manually.
+One owner approval then authorizes only the declared plan-only,
+implementation-only, or plan-and-remediate sequence. Approved planning changes
+are reconciled by `change-update`; approved implementation changes are
+performed by execution/Apply; and a fresh review independently checks the
+result. Newly material consequences require another decision.
+
+### 5. Review builds on Verify and applies all relevant standards
+
+`change-review` runs in a fresh independently qualified context after execution
+stops. It uses upstream Verify for completeness, correctness, and coherence,
+then assesses the broader governed delivery contract:
 
 - roadmap and proposal outcome fidelity;
 - every requirement and scenario;
-- implementation correctness and failure behavior;
-- architecture simplicity and unnecessary complexity;
-- documentation accuracy and ownership;
+- architecture and unnecessary complexity;
+- coding and project conventions;
+- failure, safety, and operational behavior;
+- documentation accuracy, ownership, and writing quality;
 - validation strength, real-use evidence, and limitations;
-- unresolved findings and Git scope; and
-- readiness for explicit human acceptance and completion.
+- findings, acceptance readiness, and Git scope; and
+- every other applicable shared or project-owned standard.
 
-Findings record severity, affected requirement or path, evidence, consequence,
-and exact disposition. Blocking findings prevent a passing review. Review never
-edits implementation. A safe review handoff automatically commits only the
-review-owned findings, evidence, and status paths; implementation remains
-unchanged and push remains unauthorized.
+Findings include severity, affected requirement or path, evidence,
+consequence, classification, and exact disposition. Review does not edit
+implementation or approved planning. Optional stylistic preference alone is
+not blocking.
 
-For a coherent correctable set, review may offer one exact
-plan-and-remediate-and-re-review disposition. Owner approval can authorize
-planning reconciliation, bounded remediation, and validation without a
-redundant intermediate stop, but the result must return for a fresh independent
-re-review. The remediating context is not its own review evidence.
+After a passing review, the skill presents the remaining acceptance tasks and
+asks directly whether the owner wants to record acceptance when satisfied and
+run `change-complete`. Asking does not infer acceptance or activate completion.
 
-Alternatives rejected:
+### 6. Human acceptance confirms the reviewed result
 
-- letting the implementer self-certify would weaken independence;
-- making review edit small defects would blur authority and evidence; and
-- reopening review automatically after remediation would infer a later phase.
+Planning selects the minimum risk-justified set of real-world acceptance tasks
+needed to cover distinct user-visible claims, roles, environments, important
+failure behavior, and governance interaction. It identifies a primary scenario
+as an anchor, not a maximum or universal count.
 
-### 5. Human acceptance is explicit evidence, not a checkbox inferred by tools
+Execution may collect supporting observations. Review checks that the result
+is stable and the acceptance tasks are observable and sufficient. The owner
+makes the formal decision only after review and any remediation pass.
 
-The proposal and tasks identify one primary real-use scenario and one to three
-facts the owner must personally confirm. `change-review` assesses whether the
-facts are observable and records readiness, but only the owner can approve
-human acceptance.
+When a later revision leaves an earlier acceptance claim and its evidence
+unchanged, that observation remains valid. Only tasks whose behavior, evidence,
+risk, or owner-visible consequence changed must be repeated. Completion checks
+this continuing validity rather than assuming every revision invalidates all
+acceptance.
 
-For this change, evidence must include:
+The actual self-hosted exercise for this change remains in `tasks.md` and
+`evidence.md`; it is not an enduring capability requirement.
 
-1. execution continuing through its authorized work and stopping before
-   review;
-2. fresh independent review and any real correction loop;
-3. completion refusing to proceed while acceptance is absent, followed by an
-   explicit owner acceptance decision; and
-4. completion synchronizing, archiving, updating roadmap status, and stopping
-   without initiating the next item.
+### 7. Completion and roadmap development divide archive authority
 
-Automation may validate structure and commands but cannot infer discoverability,
-communication quality, authority clarity, usability, or human confidence.
+`change-complete` requires completed tasks, strict validation, passing fresh
+review, resolved blocking findings, valid explicit post-review acceptance,
+closed dependencies, safe Git scope, and exact synchronization/archive/roadmap
+authority.
 
-### 6. Completion uses guarded ordered mutations and stops on partial failure
+It then:
 
-`change-complete` qualifies an active change and requires:
+1. synchronizes delta specs through the installed OpenSpec workflow;
+2. verifies migrated, modified, added, and removed requirements;
+3. deletes an empty superseded capability only when its migration is complete;
+4. archives the change and verifies accepted specs and archived artifacts;
+5. marks the completed roadmap item Done and only the declared
+   dependency-ready successor Ready or Active;
+6. if that was the final item and the accepted evidence realizes the objective,
+   moves the roadmap and linked support material together to
+   `roadmaps/archive/` and updates project-owned inbound links;
+7. validates and creates the completion-owned checkpoint; and
+8. stops before any successor action.
 
-- every planned implementation task complete;
-- strict OpenSpec validation;
-- a fresh passing review with all blocking findings resolved;
-- explicit recorded human acceptance;
-- closed dependencies and a safe final Git checkpoint; and
-- exact owner authority for specification synchronization, archive, and any
-  linked roadmap transition.
+`roadmap-develop` owns a different path: the owner decides that an objective is
+abandoned or superseded, approves the replacement or terminal disposition and
+exact archive paths, and the roadmap action preserves the roadmap and support
+material under `roadmaps/archive/`. Completion does not make strategic
+abandonment decisions.
 
-Completion then:
+Because the current delivery item is not the final roadmap item, real
+final-objective archive evidence remains a declared future limitation rather
+than a manufactured acceptance scenario.
 
-1. rechecks the target and allowed paths;
-2. inspects the installed OpenSpec archive instructions and dry-run or
-   validation surface available at execution time;
-3. synchronizes delta specifications and archives through upstream OpenSpec;
-4. verifies accepted specs and archived artifacts;
-5. mechanically marks the selected roadmap item Done and only the declared
-   dependency-ready next item Ready, unless the approved roadmap says
-   otherwise;
-6. updates linked completion evidence when an ordinary durable record is still
-   required and writable;
-7. runs focused validation and the automatic explicit-path checkpoint,
-   committing only completion-owned paths at the safe terminal handoff; and
-8. stops without invoking the next action.
+### 8. Shared stops distinguish missing approval from genuine blockage
 
-If a guard fails, completion makes no lifecycle mutation. If a later ordered
-step fails after a prior mutation, it stops, reports the exact partial state,
-preserves recoverable artifacts, and requires owner-approved remediation. It
-does not fake rollback with destructive Git operations or manually recreate
-OpenSpec state.
+The shared stop contract is clarified as follows:
 
-Alternatives rejected:
+- `Complete`: the authorized action has no remaining in-scope work.
+- `Approval required`: a named owner permission or material decision is the
+  remaining condition for progress.
+- `Blocked`: a concrete safety, access, external-state, or inseparable-work
+  condition prevents progress and no safe action within current authority can
+  resolve it.
 
-- roadmap updates before archive could claim completion prematurely;
-- automatic initiation of the next item would exceed authority; and
-- destructive rollback would risk accepted specs and history.
+A required plan correction is first analyzed into an exact proposal and then
+returned as `Approval required`. “Approved blocker” is not a governance term.
 
-### 7. Shared contracts stay at their canonical owners
+### 9. Documentation follows canonical owners and records future consumers
 
-Governance continues to own state, authority, continuation, canonical stops,
-plan-and-execute composition, bounded review remediation, safety, and footer
-semantics. The operations standard continues to own support records,
-checkpoints, and detailed handoffs. Testing and evidence owns proof selection;
-documentation and its map own durable knowledge placement; change boundaries
-own plan coherence; architecture and coding standards constrain implementation
-and review.
+The managed `AGENTS.md` block remains a concise always-loaded trigger and is
+edited only if its shared routing behavior changes. Governance lists delivered
+skill entry points and owns authority/stops. Standards own reusable quality
+rules. Skills own procedure. Focused specifications own normative behavior.
+Installed README guidance provides human orientation and links.
 
-The new skills contain only qualification, ordered phase procedure, and their
-phase-specific stop. The managed `AGENTS.md` block and governance entrypoint
-list gain concise discovery links. Installed human guidance explains the flow
-without duplicating the contracts.
+Implementation enumerates and checks every consumer of changed shared
+contracts, removes stale restatements, verifies intentional synchronized
+copies, and preserves kit-versus-project ownership.
 
-### 8. Distribution remains a two-root include-only boundary
-
-The three new skill directories live under `.agents/skills/`, which is already
-one of the two human-written distribution entries. The distribution file
-should remain unchanged unless implementation finds stale wording. The
-distribution specification changes only to enumerate the six delivered custom
-skills and continue excluding placeholders.
-
-### 9. Bootstrap sequencing exception does not weaken Apply readiness
-
-This planning action may complete before the planning-actions change archives
-because the owner explicitly approved that narrow exception as the deferred
-real-use evidence. The resulting plan records the exception and remains
-unimplemented.
-
-Before `change-execute` may enter Apply for this change, qualification must
-confirm that `add-change-planning-actions` has been reviewed as required,
-accepted specifications have been synchronized, its archive exists, and its
-roadmap completion evidence is coherent. Any correction needed to make the
-exception durable belongs to the predecessor's governing workflow, not hidden
-inside delivery Apply.
+The future documentation-management change must update all six delivered
+roadmap/change wrappers to invoke or integrate `manage-documentation` at their
+applicable lifecycle points. No placeholder or premature invocation is added
+now.
 
 ## Risks / Trade-offs
 
-- **The three skills repeat some qualification structure** → Keep shared
-  semantics linked to governance and standards, but retain phase-specific
-  qualification where visible authority is worth modest prose repetition.
-- **Review independence can be weakened by same-context continuation** →
-  Require a fresh invocation and reconstruct evidence from durable artifacts;
-  remediation must return for another independent review.
-- **Human acceptance can become ceremonial** → Name concrete observable facts,
-  demonstrate a real blocked completion before approval, and record the
-  owner's actual decision.
-- **Archive plus roadmap mutation is not transactionally atomic** → Guard
-  before mutation, use ordered upstream operations, verify every step, preserve
-  partial state, and stop for remediation rather than hiding failure.
-- **Active predecessor work overlaps future delivery write paths** → Permit
-  planning only under the exception; require predecessor archive before Apply.
-- **Skills or governance can grow beyond cohesive instruction ownership** →
-  keep shared contracts canonical, use focused installed guidance, and run
-  consumer/stale-reference sweeps.
-- **Structural validation may be mistaken for usability proof** → Record the
-  claim and limitation of every check and require the actual self-hosted
-  scenario plus owner confirmation.
+- **The accepted capability migration could lose a requirement.** Use explicit
+  REMOVED-to-ADDED mapping, requirement/scenario comparison, strict validation,
+  and completion-time accepted-spec verification before deleting the
+  superseded capability.
+- **Resume qualification could become a second review.** Keep it focused on
+  establishing the remaining Apply scope; run Verify only for ambiguity,
+  inconsistency, or material risk.
+- **Automatic Update routing could imply unapproved mutation.** Separate
+  read-only proposal generation from owner-approved reconciliation in both
+  specs and skills.
+- **Review could duplicate standards prose.** Load and reference applicable
+  standards, recording only review-specific application and findings.
+- **Acceptance could become ceremonial or endlessly repeated.** Derive the
+  minimum set from claims and risks; preserve unaffected observations.
+- **Roadmap archive is not transactionally atomic with change archive.** Guard
+  first, order mutations, verify every result, preserve partial state, and
+  require exact recovery authority.
+- **Final-objective archive cannot be honestly self-hosted now.** Prove
+  deterministic structure proportionately and record the real-use limitation
+  for the first genuine objective completion or supersession.
+- **Documentation consumers may drift.** Use the predecessor's canonical-owner
+  and consumer-sweep method rather than broad prose updates.
 
 ## Migration Plan
 
-1. Confirm `add-change-planning-actions` is completed, reviewed as required,
-   synchronized, and archived before delivery Apply begins.
-2. Implement the three skill directories and only the shared governance,
-   standard, routing, orientation, and specification consumers required by the
-   approved tasks.
-3. Validate discovery, canonical ownership, managed-block identity, local
-   links, distribution contents, and strict OpenSpec conformance.
-4. Use `change-execute` on this change for the remaining implementation,
-   documentation, validation, and evidence.
-5. Invoke `change-review` in a fresh session, resolve any approved coherent
-   finding set through the declared correction route, and repeat independent
-   review.
-6. Invoke `change-complete` before human acceptance to prove the guard, record
-   explicit owner acceptance later, then invoke completion again to
-   synchronize, archive, and mechanically transition the roadmap.
-7. Stop with documentation management still uninitiated.
+1. Confirm the predecessor is accepted and archived, the delivery item is
+   Active, and the pending plan is the only planning target.
+2. Implement focused `change-execute`, `change-review`, and `change-complete`
+   skills plus the narrow `change-update` proposal-mode refinement.
+3. Implement only genuinely shared governance, testing/evidence, roadmap,
+   documentation, orientation, and discovery changes.
+4. Validate the five focused capability specs and the explicit migration from
+   `change-planning-actions`.
+5. Exercise execution first from the pending plan and later from a partial
+   durable state; record the difference between Apply progress and evidence
+   reconciliation.
+6. Invoke fresh review, classify any findings, exercise one genuine correction
+   route if needed, and repeat review without manufactured defects.
+7. Present the minimum acceptance tasks after review, record explicit owner
+   acceptance, and invoke completion.
+8. Synchronize focused specs, verify every migrated requirement, remove the
+   empty umbrella capability, archive the change, transition the roadmap item,
+   and stop before documentation management.
 
-Rollback is ordinary Git/file recovery before archive. After any partial
-completion mutation, preserve the state and use a separately approved,
-evidence-backed correction; do not use destructive reset or ad hoc spec
-reconstruction.
+Before archive, rollback is ordinary scoped Git recovery. After any partial
+completion mutation, preserve exact state and use separately approved recovery;
+do not use destructive reset or fabricate success.
 
 ## Open Questions
 
-No architecture question blocks Apply. At implementation time, inspect the
-installed OpenSpec archive command and primary instructions again; adapt only
-version-sensitive mechanics without changing the approved authority,
-acceptance, or stop contracts.
+No owner or architecture decision blocks Apply. Implementation must inspect the
+installed OpenSpec sync/archive behavior before the capability migration and
+record whether empty-capability deletion requires an explicit completion step.
