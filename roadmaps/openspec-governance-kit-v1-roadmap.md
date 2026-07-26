@@ -23,7 +23,9 @@
   `add-change-delivery-actions` are accepted and archived. Delivery completion
   correctly marked its item Done but left its declared dependency-ready
   successor Proposed and the next-action pointer stale. That real failure
-  requires one bounded lifecycle correction before documentation management.
+  warrants one bounded lifecycle correction, but the correction and
+  documentation management have independent outcomes and may be planned in
+  parallel.
 - The bootstrap decisions and completed review reject the old repositories'
   second-repository, controller, manifest, inventory, lock, compatibility,
   generic migration, fixture-ecosystem, and prose-validation machinery. The
@@ -110,18 +112,18 @@
   mechanical readiness transition without rewriting roadmap strategy.
 - **Primary real use scenario:** Implement this correction in the source
   repository using the accepted delivery change's incomplete transition as
-  real failure evidence. On completion, observe documentation management move
-  from Proposed to Ready and the next action point to its initiation without
-  starting it. Supplement that real transition with the smallest focused
-  check needed to prove initiation accepts only an exact stale mechanical
-  status whose predecessor, dependencies, conflicts, gates, and roadmap intent
-  are already resolved.
+  real failure evidence. On completion, observe the repaired action update its
+  own roadmap status and next-action pointer without disturbing the
+  independently Ready or Active documentation item. Use the smallest focused
+  checks needed to prove the successor-readiness transition and that
+  initiation accepts only an exact stale mechanical status whose predecessor,
+  dependencies, conflicts, gates, and roadmap intent are already resolved.
 - **Dependencies:** Accepted and archived `add-change-delivery-actions` and its
   recorded completion evidence.
-- **Why now:** The current roadmap is stalled by a lifecycle behavior that the
-  delivery plan claimed to implement. Correcting it first has standalone
-  governance value and lets documentation management prove the repaired
-  transition rather than relying on a manual exception.
+- **Why now:** Delivery exposed a lifecycle behavior that its approved plan
+  claimed to implement. Correcting it has standalone governance value, but
+  documentation planning does not require that correction and may proceed
+  independently.
 - **Boundaries:** Recovery may change only the selected item's mechanical
   readiness or activation state and the matching next-action pointer when
   durable evidence is unambiguous. It must route changes to the objective,
@@ -132,7 +134,7 @@
 
 ### 4. Add documentation management
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **OpenSpec change:** `add-documentation-management`
 - **Outcome:** Lifecycle wrappers consistently plan, implement, independently
   review, and completion-check documentation through one shared documentation
@@ -149,11 +151,11 @@
   whether this project's real complexity warrants a project overlay and use
   the standalone skill only for an explicit map or focused sweep outside the
   lifecycle.
-- **Dependencies:** `repair-roadmap-transition-recovery`.
-- **Why now:** The repaired lifecycle supplies clear planning, execution,
+- **Dependencies:** Accepted and archived `add-change-delivery-actions`.
+- **Why now:** Delivery already supplies clear planning, execution,
   independent-review, completion, and roadmap boundaries. Documentation
-  management then gives that lifecycle a proved way to preserve durable kit
-  and project knowledge before installation into consumer repositories.
+  management can now give that lifecycle a proved way to preserve durable kit
+  and project knowledge while transition recovery proceeds independently.
 - **Boundaries:** Keep normative kit standards in
   `.openspec-kit/standards/` and explanatory human guides in
   `.openspec-kit/docs/`; use orientation links rather than physical
@@ -164,7 +166,10 @@
   or standards, let review edit implementation-owned documentation, let
   completion replace missing review, edit installed kit files in a consumer
   outside installation or upgrade authority, or add installer or sync
-  behavior.
+  behavior. Planning may proceed alongside transition recovery. Before
+  execution, reconcile their overlapping lifecycle-wrapper, accepted-spec,
+  validation, and roadmap write sets; sequence conflicting edits rather than
+  treating parallel eligibility as permission to overwrite work.
 
 ### 5. Add toolkit installation
 
@@ -244,12 +249,15 @@
   exception does not relax the predecessor gate or later acceptance;
   independent changes may otherwise overlap only under the roadmap's
   conflict-and-dependency test.
-- Add `repair-roadmap-transition-recovery` before documentation management.
-  Delivery completion exposed a real gap between its approved ordinary
-  roadmap-transition design and its one-line roadmap mutation. The correction
-  has standalone value, changes accepted lifecycle behavior, and should not be
-  bundled into documentation management merely because both touch lifecycle
-  wrappers.
+- Keep `repair-roadmap-transition-recovery` and documentation management
+  independently eligible. Delivery completion exposed a real gap between its
+  approved ordinary roadmap-transition design and its one-line roadmap
+  mutation, but documentation planning relies on the already delivered
+  lifecycle boundaries rather than the repair. Plan both changes in parallel;
+  before execution, reconcile or sequence their overlapping lifecycle-wrapper,
+  accepted-spec, validation, and roadmap write sets. Do not bundle their
+  distinct outcomes or treat parallel eligibility as permission to overwrite
+  work.
 - Use a hybrid documentation architecture. The universal standard, default
   map, and common documentation-plan contract own shared rules. Each lifecycle
   wrapper owns only its distinct phase responsibility, while a narrow
@@ -305,6 +313,9 @@
 - Reconsider roadmap-transition recovery if it needs strategic inference,
   hidden state, or broad repair beyond one mechanically provable item and
   next-action pointer.
+- Reconsider parallel execution if the two active plans cannot separate or
+  safely reconcile their lifecycle-wrapper, accepted-spec, validation, or
+  roadmap writes.
 - Reconsider the hybrid documentation boundary if phase responsibilities
   substantially duplicate shared rules, the standalone skill cannot
   demonstrate independent value, or wrapper-local procedures become too large
@@ -318,6 +329,6 @@
 
 ## Next governed action
 
-Invoke `change-execute repair-roadmap-transition-recovery`. Execution must
-preserve the exact mechanical-recovery boundary and stop before independent
-review.
+Invoke `change-initiate add-documentation-management`. Planning must preserve
+the hybrid documentation boundary, account for the active transition-recovery
+plan's overlapping write surfaces, and stop before execution.

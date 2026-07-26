@@ -636,16 +636,22 @@ making accepted archived planning actions an Apply precondition. The planning
 item remains Active until that predecessor gate is satisfied and delivery can
 be activated safely.
 
-### Transition recovery after delivery
+### Transition recovery alongside documentation planning
 
 Delivery established execution, independent-review remediation, completion,
 and archive authority, but its real completion changed only its own roadmap
 status. It left the declared dependency-ready documentation successor Proposed
 and the roadmap's next action stale even though its approved design and tasks
-required the ordinary successor transition. One bounded correction therefore
-precedes documentation management. It makes successor readiness and the
-next-action pointer deterministic and permits initiation to recover only an
-unambiguous missed mechanical transition.
+required the ordinary successor transition. One bounded correction makes
+successor readiness and the next-action pointer deterministic and permits
+initiation to recover only an unambiguous missed mechanical transition.
+
+That correction and documentation management have independent outcomes.
+Documentation planning depends on the delivery lifecycle already in place, not
+on repaired roadmap-transition behavior, so both changes may be planned in
+parallel. Their implementations may touch the same lifecycle wrappers,
+accepted specifications, validation, and roadmap surfaces; reconcile or
+sequence those exact write sets before concurrent execution.
 
 ### Documentation management before distribution
 
@@ -655,7 +661,8 @@ project-owned knowledge. It remains a separate change because it adds a common
 documentation-plan contract, phase-specific lifecycle duties, an optional
 project overlay, and an independently useful standalone documentation action.
 It does not add a second lifecycle router or physically consolidate normative
-standards with explanatory guides.
+standards with explanatory guides. Its planning may proceed while transition
+recovery remains active.
 
 ### Installation before upgrade
 
