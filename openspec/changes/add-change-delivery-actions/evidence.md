@@ -414,3 +414,16 @@ accepted, including its changed owner-visible presentation claim.
 Execution/resume and review/route acceptance observations are now complete.
 Accept-and-complete behavior, the explicit overall acceptance decision, and
 completion authority remain outstanding.
+
+3. **Missing-acceptance completion guard — approved.** The owner invoked
+   `change-complete` without acceptance language after the passing fresh
+   review. Completion remained outside its mutation phase because explicit
+   overall acceptance and tasks 10.4–10.5 were absent. Read-only inspection
+   confirmed that the accepted umbrella spec, active change, absent archive
+   target, roadmap, Git checkpoint, index, and worktree remained unchanged.
+   The owner then explicitly accepted this guard observation on 2026-07-26.
+
+This observation proves that a completion request is distinct from acceptance
+and that the missing-acceptance path performs zero lifecycle mutation. The
+separate overall acceptance decision and completion authority remain
+outstanding.

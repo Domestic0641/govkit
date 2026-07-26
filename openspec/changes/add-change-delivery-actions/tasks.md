@@ -83,7 +83,7 @@
 - [x] 10.2 If a genuine defect exists, exercise the smallest classified route and one consolidated approval. Use Update only when planning changes; do not manufacture a correction solely for acceptance. The owner approved F-REV-1's exact plan-and-remediate route; planning and canonical governance remediation are recorded in `findings.md` and `evidence.md`.
 - [x] 10.3 After remediation, repeat fresh review and verify that the correction flow introduced no redundant user invocation or intermediate approval. Fresh review passed at `a3b052a` and resolved F-REV-1 without a new finding.
 - [ ] 10.4 Present the minimum remaining real-world acceptance tasks after review and record the owner's explicit observations and decision.
-- [ ] 10.5 Confirm that a request to run completion is distinct from acceptance and that completion refuses mutation while required acceptance is absent.
+- [x] 10.5 Confirm that a request to run completion is distinct from acceptance and that completion refuses mutation while required acceptance is absent. The owner accepted the zero-mutation guard observation after completion refused to enter without overall acceptance.
 
 ## 11. Complete, Archive, and Stop
 
