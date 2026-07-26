@@ -79,9 +79,9 @@
 
 ## 10. Exercise Review, Correction, and Acceptance
 
-- [ ] 10.1 Invoke `change-review` in a fresh session and record upstream Verify use, applicable-standards assessment, findings, limitations, and acceptance readiness without implementation edits.
-- [ ] 10.2 If a genuine defect exists, exercise the smallest classified route and one consolidated approval. Use Update only when planning changes; do not manufacture a correction solely for acceptance.
-- [ ] 10.3 After remediation, repeat fresh review and verify that the correction flow introduced no redundant user invocation or intermediate approval.
+- [x] 10.1 Invoke `change-review` in a fresh session and record upstream Verify use, applicable-standards assessment, findings, limitations, and acceptance readiness without implementation edits.
+- [x] 10.2 If a genuine defect exists, exercise the smallest classified route and one consolidated approval. Use Update only when planning changes; do not manufacture a correction solely for acceptance. No genuine defect was found, so no correction was manufactured.
+- [x] 10.3 After remediation, repeat fresh review and verify that the correction flow introduced no redundant user invocation or intermediate approval. No remediation occurred; any future remediation still requires a fresh independent review.
 - [ ] 10.4 Present the minimum remaining real-world acceptance tasks after review and record the owner's explicit observations and decision.
 - [ ] 10.5 Confirm that a request to run completion is distinct from acceptance and that completion refuses mutation while required acceptance is absent.
 

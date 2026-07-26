@@ -240,3 +240,81 @@ Focused validation after the approved correction established:
 - all changed-file local Markdown links resolved and trailing-whitespace
   inspection returned no findings; and
 - `git diff --check` passed with non-failing line-ending notices only.
+
+## Independent review
+
+The owner invoked `change-review add-change-delivery-actions` in a fresh
+session on 2026-07-26. Review qualified the clean execution checkpoint
+`0a1ebd1fbc45e287ce6e4034b43a093e1ffebd29`, independently re-read every
+schema-reported planning artifact, execution findings and evidence, applicable
+standards, the installed Verify workflow, implementation owners, roadmap
+trace, and current Git state, and entered with write authority limited to this
+review evidence, findings, and task-result notes.
+
+### Upstream Verify assessment
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | Pass for review entry: 52/62 overall tasks were checked, all 52 execution prerequisites in sections 1–9 were complete, and the ten remaining tasks were explicitly review/acceptance/completion-owned. The nine delta specification files contained 27 added or modified requirements, 96 scenarios, and nine mapped umbrella removals. |
+| Correctness | Pass: every focused requirement and scenario mapped to its responsible skill, shared governance or standard, installed orientation, and recorded evidence. The planning-capability removals mapped to `change-initiation`, `change-update`, or archived predecessor evidence without an uncovered enduring contract. |
+| Coherence | Pass: the implementation follows the approved responsibility map, composes Apply, Verify, Sync, and Archive rather than reproducing them, keeps canonical instruction ownership, uses the approved lifecycle terminology, and introduces no controller, hidden state, placeholder workflow, or unrelated surface. |
+
+The upstream task-checkbox heuristic alone would classify every unchecked task
+as critical. Review resolved that false positive from the approved phase
+ownership: sections 1–9 establish completed execution, section 10 owns the
+current review and acceptance exercise, and section 11 belongs to later
+completion.
+
+### Applicable-standards assessment
+
+- **Roadmap and change boundary:** the result remains one coherent delivery
+  lifecycle outcome linked to the Active **Add change delivery actions** item;
+  later documentation management, installation, upgrade, and improvement work
+  remains excluded.
+- **Architecture and upstream composition:** the six-wrapper responsibility
+  map is present. Searches found no copied Apply task loop, Verify heuristic
+  report, Sync merge, Archive move mechanics, or unapproved upstream-gap
+  exception.
+- **Coding and maintainability:** the delivered surface is declarative
+  Markdown workflow guidance, not runtime code. Names, boundaries, failure
+  behavior, and side effects remain explicit; no unnecessary implementation
+  abstraction or dead introduced surface was found.
+- **Testing and evidence:** strict change validation and strict all-target
+  validation passed. Requirement/scenario, terminology, distribution,
+  managed-block, link, whitespace, and composition checks cover the identified
+  risks. Natural partial execution and fresh-session resume provide real
+  repository evidence.
+- **Documentation and ownership:** governance owns shared state and stops,
+  standards own reusable rules, skills own procedures, focused delta specs own
+  normative behavior, and the kit README only orients. All non-template local
+  Markdown links resolve; the managed root block remains identical to its
+  template.
+- **Operations and safety:** the execution checkpoint was clean and review
+  changed no planning or implementation path. Distribution remains the exact
+  two-root include-only payload with exactly six one-file skill directories.
+
+Commands and observations:
+
+- `openspec.cmd validate add-change-delivery-actions --strict` — passed.
+- `openspec.cmd validate --all --strict` — five targets passed, zero failed.
+- `git diff --check 33103d97a94a89229237bad090fecdeb29ec9bdf..HEAD`
+  — passed.
+- Repository-local Markdown link inspection — all non-template links
+  resolved.
+- Managed-block comparison — root marked block equals
+  `.openspec-kit/templates/agents-block.md`.
+- Distribution inspection — `.openspec-kit/distribution.txt` contains only
+  `.agents/skills/` and `.openspec-kit/`; `.agents/skills/` contains exactly
+  the six delivered `SKILL.md` files.
+
+### Review result and limitations
+
+Independent review passes with no actionable or blocking finding. No
+correction route or post-remediation re-review was exercised because no genuine
+defect was found.
+
+Formal human acceptance remains absent. The owner must still confirm the
+remaining real-world observations after this passing review. Completion's
+zero-mutation guard, specification migration, OpenSpec archive, and ordinary
+roadmap transition remain unexercised, and final-objective roadmap archival is
+not applicable to this non-final item.
