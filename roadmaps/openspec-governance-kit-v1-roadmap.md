@@ -50,7 +50,7 @@
 
 ### 1. Add change planning actions
 
-- **Status:** Active.
+- **Status:** Done.
 - **OpenSpec change:** `add-change-planning-actions`
 - **Outcome:** `change-initiate` can turn a clear roadmap item into one
   apply-ready, owner-approved OpenSpec change, while `change-update` can
@@ -80,7 +80,7 @@
 
 ### 2. Add change delivery actions
 
-- **Status:** Proposed.
+- **Status:** Active.
 - **OpenSpec change:** `add-change-delivery-actions`
 - **Outcome:** `change-execute`, `change-review`, and `change-complete` can
   carry one approved change through uninterrupted delivery, durable findings,
@@ -271,5 +271,5 @@
 
 ## Next governed action
 
-Independently verify `add-change-planning-actions` against its corrected plan,
-implementation, evidence, and owner-readability acceptance before archive.
+Execute `add-change-delivery-actions` against its approved pending plan now
+that the planning-actions predecessor is accepted, synchronized, and archived.

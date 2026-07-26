@@ -11,8 +11,8 @@ boundaries without introducing a lifecycle controller.
 
 - **Objective:** Deliver a complete, lightweight governance kit for project
   owners and coding agents maintaining AI-assisted software projects.
-- **Canonical roadmap:** [OpenSpec Governance Kit v1 roadmap](../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
-- **Supporting context:** [OpenSpec Governance Kit v1 brief](../../../roadmaps/openspec-governance-kit-v1-brief.md).
+- **Canonical roadmap:** [OpenSpec Governance Kit v1 roadmap](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
+- **Supporting context:** [OpenSpec Governance Kit v1 brief](../../../../roadmaps/openspec-governance-kit-v1-brief.md).
 - **Roadmap item:** Add change planning actions.
 - **Intended outcome:** `change-initiate` turns one clear roadmap item into an
   checkpointed apply-ready OpenSpec change whose current unchanged plan can be
