@@ -31,6 +31,19 @@ Invocation allows read-only checks before formal planning:
 4. Establish the exact roadmap objective and item or explicit standalone
    permission. A roadmap relationship must be durable; repository status or the
    mere existence of a roadmap is not enough. Resolve ambiguity before entry.
+   A Ready or Active target follows normal qualification. A requested Proposed
+   target is eligible for bounded recovery only when accepted and archived
+   predecessor evidence plus the current roadmap prove it is the sole declared
+   successor, every dependency is Done, no owner gate or material conflict
+   blocks readiness, and its stale status or next-action pointer is the only
+   inconsistency. Reject arbitrary Proposed targets and multiple credible
+   successors.
+   When an incomplete predecessor is the only readiness gate, early planning
+   is eligible only with exact owner approval naming the target, dependency,
+   reason, planning-only effect, and later activation condition. Otherwise
+   request the missing approval. Route other unmet gates, contradictory
+   evidence, material conflicts, and any objective, sequence, dependency,
+   boundary, proof, or acceptance strategy change to `roadmap-develop`.
 5. Apply the operations standard's starting-state and overlap checks. The
    phase-specific write set may include the change root; an approved mechanical
    roadmap link or status transition; approved support records; and necessary
@@ -41,10 +54,14 @@ Invocation allows read-only checks before formal planning:
    checked target, and the exact allowed paths. Then begin phase work.
 7. For normal roadmap-driven planning, mechanically move the selected
    eligible item from Ready to Active immediately after phase entry and include
-   that roadmap path in the automatic checkpoint. An already Active item
-   remains Active. A recorded bootstrap exception may permit early planning for
-   a Proposed item without activating it; preserve the exception's dependency
-   and transition conditions exactly.
+   that roadmap path in the automatic checkpoint. For a qualified recovery,
+   declare the roadmap path, first repair only the selected target to Ready and
+   correct its pointer to `change-initiate <selected-change>`, then perform the
+   normal Ready-to-Active transition. An already Active item remains Active.
+   An exactly approved early-planning exception leaves the item Proposed and
+   the normal next-action pointer unchanged; record the approval, unresolved
+   dependency, and later activation condition in the proposal. Do not treat
+   planning permission as execution or delivery authority.
 
 The owner instruction selects this skill and allows the check; the checked
 target and shared state block establish formal planning. Questions,
@@ -53,8 +70,8 @@ only while they directly concern this unfinished current planning session.
 
 ## Build durable planning context
 
-For a roadmap item, confirm that it is Ready or Active and inspect, in this
-order:
+For a roadmap item, confirm that it is Ready or Active, or that it passed one
+of the exact Proposed-target routes above, and inspect, in this order:
 
 1. the canonical roadmap, the selected objective and item, its linked support
    material, intended outcome, real-use scenario, human acceptance,
@@ -135,6 +152,14 @@ Before presenting the pending plan, verify that it:
   execution phase composed with upstream Apply; and
 - has no contradictions, missing artifacts, stale links, unauthorized future
   scope, or uncovered acceptance, documentation, or proof obligation.
+
+For a normally activated roadmap item, update the canonical roadmap next-action
+pointer to `change-execute <selected-change>` when the plan becomes
+apply-ready, in the same planning checkpoint. A recovery must therefore leave
+only the selected item Active and the apply-ready execution pointer. An
+early-planning exception keeps the item Proposed, preserves the ordinary
+pointer, and records the unresolved dependency as an execution qualification
+gate.
 
 Run strict OpenSpec validation and report the evidence and its limitations.
 Apply the [testing and evidence

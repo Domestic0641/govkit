@@ -1,0 +1,106 @@
+# Execution evidence
+
+## Approval and scope
+
+- Initial approval: the owner invoked
+  `change-execute repair-roadmap-transition-recovery`.
+- Correction approval: after execution identified a stale primary proof, the
+  owner approved the exact plan-and-execute correction with “approve. go ahead
+  now.”
+- Corrected plan checkpoint:
+  `88245d6` (`change-update: correct transition recovery proof`).
+- Action-owned implementation paths:
+  `.agents/skills/change-complete/SKILL.md`,
+  `.agents/skills/change-initiate/SKILL.md`, this evidence record, and
+  `tasks.md`.
+- Unrelated work preserved: the uncheckpointed
+  `add-documentation-management` change root and its roadmap activation edit.
+  Transition recovery is sequenced first; documentation management must
+  reconcile the resulting shared skill baseline before its own execution.
+
+## Qualification facts
+
+- The archived `add-change-delivery-actions` change and accepted
+  `change-completion` and `change-initiation` specifications exist.
+- The delivery completion failure remains durable: its checkpoint changed the
+  delivery item to Done without applying the declared successor transition.
+- Later roadmap development independently repaired documentation management to
+  Ready and its pointer, and current uncommitted planning advances it to Active
+  with an execution pointer. Those paths are inspection-only for this action.
+- The corrected proof requires transition-recovery completion to preserve
+  documentation management's then-current status, pointer, and action state.
+- No objective, sequence, dependency, boundary, or implementation outcome
+  changed. The correction changed only proof and handoff obligations.
+
+## Canonical owners and consumers
+
+| Subject | Canonical owner | Consumer action |
+| --- | --- | --- |
+| Completion transition contract | Delta `change-completion` spec | Updated only `change-complete` procedure |
+| Initiation recovery and override contract | Delta `change-initiation` spec | Updated only `change-initiate` procedure |
+| Strategic interpretation | Roadmap standard and `roadmap-develop` | Linked by route; no duplicated procedure |
+| Shared state and checkpoint rules | Governance and operations standard | No change; existing links remain correct |
+| Human and repository orientation | Kit README, root guidance | No change; claims already route to canonical owners |
+| Historical failure and execution proof | This change | Preserved here without editing independent roadmap work |
+
+## Boundary matrix
+
+These focused procedural observations do not claim runtime proof of every
+possible Markdown formulation.
+
+| Case | Expected route | Observed procedure |
+| --- | --- | --- |
+| Exact stale Proposed successor; all dependencies Done; sole candidate | Recover to Ready, then normal activation and execution pointer | Initiation requires archived accepted predecessor and mutually consistent roadmap evidence, repairs only the selected target, then activates it |
+| Incomplete dependency; no override | Request exact planning-only approval | Qualification requires target, dependency, reason, effect, and later condition |
+| Incomplete dependency; exact planning-only override | Plan while Proposed; preserve gate and pointer | Early-planning route records the approval and unresolved gate and forbids activation |
+| Incomplete dependency; insufficient override | Request missing approval | Vague or incomplete approval does not qualify |
+| Explicit non-dependency owner gate | Route to `roadmap-develop` | Proposed recovery excludes any owner gate |
+| Material active-change conflict | Route to `roadmap-develop` | Recovery excludes material conflicts |
+| Multiple credible successors | Do not choose; route to `roadmap-develop` | Both completion and initiation reject multiple candidates |
+| Objective, sequence, boundary, proof, or acceptance mismatch | Route to `roadmap-develop` | Both procedures forbid strategic repair |
+
+## Implementation observations
+
+- Completion resolves the exact Done, Ready, and
+  `change-initiate <successor>` edits before mutation, applies them in one
+  reviewed roadmap edit after upstream synchronization/archive, validates,
+  and stops without invoking the successor.
+- Initiation distinguishes normal Ready/Active entry, exact missed-transition
+  recovery, and explicit early planning. Apply-ready normal or recovered
+  planning points to `change-execute <selected-change>`.
+- Existing partial-failure handling preserves successful mutations, rejects
+  destructive rollback, and forbids fabricated success.
+- No parser, controller, registry, inventory, fixture ecosystem, or hidden
+  lifecycle state was added.
+- README, governance, roadmap and operations standards, root guidance, and
+  distribution discovery remain accurate; changing them would duplicate
+  phase-owned procedure.
+
+## Validation
+
+- `openspec.cmd validate repair-roadmap-transition-recovery --strict`:
+  passed; the corrected active change is strictly valid.
+- Repository-local Markdown link resolution across the two changed skills and
+  the change proposal, design, and evidence: passed; every local target exists.
+- Distribution boundary inspection against `.openspec-kit/distribution.txt`:
+  passed; both kit-owned edits are under the declared `.agents/skills/` payload
+  root, while change-local records remain project-owned.
+- `git diff --check`: passed. Git emitted only the repository's expected
+  LF-to-CRLF working-copy warnings.
+- Focused diff inspection: passed for mandatory completion, the exact
+  eligibility guard, bounded initiation recovery, explicit early-planning
+  approval, apply-ready next-action coherence, stop-before-successor behavior,
+  and preservation of partial failure.
+- Negative machinery inspection: passed; the diff adds no parser, controller,
+  registry, generated inventory, fixture ecosystem, or hidden state.
+
+Limitations:
+
+- These are documentation-procedure contracts, so static inspection cannot
+  prove how every future agent will interpret every possible human-authored
+  roadmap.
+- Independent review and human acceptance are deliberately pending.
+- Completion remains responsible for the real non-disturbance observation and
+  roadmap transition-recovery item's Done state.
+- The independent documentation-management planning work was not validated,
+  staged, altered, or included in this execution.
