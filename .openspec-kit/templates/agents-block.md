@@ -6,7 +6,7 @@ acting, establish state from the request and conversation under the [governance
 contract](.openspec-kit/GOVERNANCE.md#establish-governed-state-and-mode):
 
 - directly continue only an unfinished phase that the request concerns;
-- otherwise let an explicitly invoked wrapper qualify its target before entry;
+- otherwise let an explicitly invoked governed skill check its target before entry;
 - otherwise use prompt-driven mode with no formal phase.
 
 Repository status is evidence only and never activates a phase. Use
@@ -15,11 +15,11 @@ Repository status is evidence only and never activates a phase. Use
 change, and [change-update](.agents/skills/change-update/SKILL.md) to correct a plan.
 
 Prompt-driven is a governed fallback, not a planning bypass. Small reversible
-maintenance may remain direct; durable core or strategic work needs its wrapper or a recorded bypass.
+maintenance may remain direct; durable core or strategic work normally uses its governed skill or a recorded bypass.
 
 Before state-changing work, emit the [canonical state
 block](.openspec-kit/GOVERNANCE.md#state-declaration). End every final
 response—including questions, read-only results, approval stops, blockers, and
-completed work—with all five fields and the control-return line. Do not expand
+completed work—with every required field and the control-return line. Do not expand
 scope, switch phases, or begin an unapproved action.
 <!-- END OPENSPEC GOVERNANCE KIT -->

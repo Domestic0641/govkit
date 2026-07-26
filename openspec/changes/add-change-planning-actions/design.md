@@ -671,6 +671,31 @@ Alternative considered: split state, authority, and stops into separate files.
 Rejected because those rules form one decision path and must remain visible
 together.
 
+### 17. Use plain terms and separate roadmap audiences
+
+Installed guidance calls the governed workflows **skills**, matching their
+actual `.agents/skills/` location. Governance uses **Requested skill check**
+instead of **Wrapper qualification** and **Approval and scope rules** instead
+of **Authority invariants**. Historical records may preserve older wording,
+but current runtime guidance and normative requirements use the plain terms.
+
+Governance owns one universal communication rule: lead with the outcome or
+decision, use familiar words, define necessary terms at first use, prefer
+short scannable structure, and omit repetition or routine narration that does
+not help someone act, decide, or verify. Other surfaces reference that rule
+and retain only subject-specific content.
+
+The kit README is the human roadmap orientation surface.
+`standards/roadmaps.md` is the canonical agent rule set for roadmap
+eligibility, item content, sequencing, support material, project ownership,
+lifecycle, and change handoff. The previous `docs/roadmaps.md` mixed those
+audiences and is removed.
+
+The canonical closing block also reports **Checkpoint / commit** so the owner
+can see whether work is uncommitted, staged, checkpointed at a commit, or
+unchanged. Governance owns the field definition; the managed block references
+every required field without copying their count.
+
 ## Risks / Trade-offs
 
 - **Follow-up analysis loses its roadmap or planning context:** Determine mode

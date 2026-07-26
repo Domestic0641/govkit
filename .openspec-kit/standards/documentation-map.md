@@ -97,9 +97,9 @@ When adding, moving, or archiving a major document:
 
 ## Respect lifecycle owners
 
-Documentation placement never grants authority to create, revise, archive, or
+Documentation placement never grants permission to create, revise, archive, or
 publish a governed artifact. Follow [governance](../GOVERNANCE.md), the
-[roadmap guide](../docs/roadmaps.md), the applicable
+[roadmap standard](roadmaps.md), the applicable
 [planning workflow](../../.agents/skills/change-initiate/SKILL.md), and the
 installed OpenSpec lifecycle workflow as applicable. The
 [documentation standard](documentation.md) owns dual-audience and

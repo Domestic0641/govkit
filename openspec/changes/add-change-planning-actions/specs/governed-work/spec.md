@@ -36,7 +36,7 @@ transition.
 Approval of that proposal SHALL authorize the complete declared sequence
 without another routine owner handoff after planning reconciliation. The action
 SHALL continue until the sequence completes or a canonical stop arises. It
-SHALL NOT infer combined authority from wrapper invocation, repository state,
+SHALL NOT infer combined authority from skill invocation, repository state,
 or an unfinished phase; expand beyond the approved sequence; treat remediation
 as independent review; or suppress a new decision when planning validation,
 scope, risk, permissions, destructive or external effects, or another material
@@ -119,15 +119,17 @@ The kit SHALL assign each instruction contract one canonical owner:
 - the managed root `AGENTS.md` block SHALL own always-loaded routing, safety,
   and final-state-footer triggers;
 - `.openspec-kit/GOVERNANCE.md` SHALL own the exact shared state schema plus
-  authority, modes, continuation, stops, safety, and footer semantics;
+  approval and scope rules, modes, continuation, communication, stops, safety,
+  and footer semantics;
 - one operational standard SHALL own proportionate durable support records,
   explicit-path checkpoints, and detailed handoff procedure;
 - shared standards SHALL own reusable classification and quality rules used by
   more than one workflow;
-- skills SHALL own target qualification, phase-specific state values, ordered
+- the roadmap standard SHALL own normative roadmap rules while the kit README
+  SHALL provide concise human roadmap orientation;
+- skills SHALL own target checks, phase-specific state values, ordered
   procedure, and phase-specific stops;
-- READMEs and guides SHALL provide human orientation and link to operational
-  contracts;
+- READMEs SHALL provide human orientation and link to operational contracts;
 - OpenSpec specifications SHALL own normative behavior; and
 - project roadmaps and briefs SHALL own strategy, rationale, and decisions.
 
@@ -138,10 +140,17 @@ instantiation and SHALL NOT become policy stores merely to share instruction
 syntax.
 
 Shared governance SHALL use plain, directly scannable rules. Governance SHALL
-keep the state decision path, exact state schema, universal authority
-invariants, canonical stops, safety, and footer semantics together while
-routing correction, remediation, checkpoint, handoff, roadmap-model, and
-documentation-placement procedure to their canonical owners.
+keep the state decision path, exact state schema, approval and scope rules,
+universal communication rules, canonical stops, safety, and footer semantics
+together while routing correction, remediation, checkpoint, handoff,
+roadmap-model, and documentation-placement procedure to their canonical
+owners.
+
+The universal communication rule SHALL require the agent to lead with the
+outcome or decision, use familiar words, define necessary terms at first use,
+prefer short scannable structure, and omit repetition or routine narration
+that does not help someone act, decide, or verify. Other surfaces SHALL
+reference this rule rather than restate it.
 
 When a shared instruction, field schema, or governing term changes, the action
 SHALL identify its canonical owner, enumerate every consumer, remove obsolete
@@ -149,7 +158,7 @@ restatements, preserve and verify intentional synchronized copies, and search
 the repository for stale terminology before completion.
 
 #### Scenario: Shared instruction has one owner
-- **WHEN** multiple wrappers or guidance surfaces need the same governance or working rule
+- **WHEN** multiple skills or guidance surfaces need the same governance or working rule
 - **THEN** one canonical surface defines it and each consumer retains only its local trigger, phase-specific values, or consequence plus a reference
 
 #### Scenario: Always-loaded trigger differs from the full contract
@@ -166,7 +175,15 @@ the repository for stale terminology before completion.
 
 #### Scenario: Phase-specific authority procedure accumulates in governance
 - **WHEN** correction, execution, review-remediation, concurrency, or another workflow-specific rule has a canonical skill, standard, or guide owner
-- **THEN** governance keeps only the universal authority invariant and a reference while the owning surface defines the procedure
+- **THEN** governance keeps only the universal approval and scope rule and a reference while the owning surface defines the procedure
+
+#### Scenario: Agent communication becomes dense or repetitive
+- **WHEN** an agent explains a result, decision, approval request, or handoff
+- **THEN** governance requires plain, concise, scannable communication while subject-specific surfaces avoid restating that universal rule
+
+#### Scenario: Roadmap guidance mixes audiences
+- **WHEN** roadmap material includes both human orientation and normative agent rules
+- **THEN** the kit README explains the model to people and the roadmap standard owns the agent rules
 
 #### Scenario: Template is considered for shared policy
 - **WHEN** a shared behavioral schema needs one canonical definition but is not copied or instantiated as an artifact
@@ -183,16 +200,16 @@ The agent SHALL establish state in this order:
 
 1. directly continue a current unfinished phase only when the request concerns
    that phase or supplies its identified approval, decision, or blocker;
-2. otherwise, when the request invokes a wrapper, use only read-only
-   qualification to identify its exact target, approval evidence, eligibility,
+2. otherwise, when the request invokes a governed skill, use only read-only
+   checks to identify its exact target, approval evidence, eligibility,
    roadmap relationship, and allowed scope before formal entry; and
 3. otherwise establish prompt-driven mode with no formal phase.
 
 Repository status SHALL remain evidence only throughout this decision.
 `GOVERNANCE.md` SHALL provide discoverable references to the currently
-installed governed wrapper entry points.
+installed governed skill entry points.
 
-After qualification:
+After the check:
 
 - roadmap development SHALL be roadmap-driven;
 - a change-targeting phase SHALL be roadmap-driven only when the selected
@@ -217,11 +234,12 @@ and other supporting techniques SHALL NOT determine or reclassify governance
 mode.
 
 `GOVERNANCE.md` SHALL define the canonical `Phase`, `Approval evidence`, `Mode`,
-`Change / roadmap`, and `Approved scope` schema. After target qualification and
-before state-changing phase work, each wrapper SHALL emit that shared
-declaration with its phase-specific values rather than redefining the fields.
+`Change / roadmap`, `Approved scope`, and `Checkpoint / commit` schema. After
+the target check and before state-changing phase work, each governed skill
+SHALL emit that shared declaration with its phase-specific values rather than
+redefining the fields.
 Before prompt-driven state-changing work, the agent SHALL emit the same
-declaration with `Phase: None`, the exact direct authority, and the bounded
+declaration with `Phase: None`, the exact direct permission, and the bounded
 scope.
 
 Prompt-driven writes SHALL require an exact owner instruction, remain small,
@@ -235,29 +253,29 @@ bypass that names the target and the planning or evidence protections being
 waived. The declaration and handoff SHALL preserve that override.
 
 Every final response, including an unchanged follow-up or read-only response,
-SHALL end with the same five fields describing the current state being handed
-back, followed by the canonical `Control returned because` line. The managed
+SHALL end with all canonical fields describing the current state and checkpoint
+being handed back, followed by the canonical `Control returned because` line. The managed
 root `AGENTS.md` block SHALL trigger this always-loaded behavior and SHALL
 reference governance for the exact schema.
 
 #### Scenario: Work is routed
 - **WHEN** an agent receives a coherent piece of work
-- **THEN** the agent establishes direct continuation, wrapper qualification, or prompt-driven fallback before responding or acting, and a qualified wrapper target determines roadmap-driven or change-driven mode
+- **THEN** the agent establishes direct continuation, requested skill check, or prompt-driven fallback before responding or acting, and a checked skill target determines roadmap-driven or change-driven mode
 
 #### Scenario: Candidate target is ineligible
-- **WHEN** read-only qualification finds that the requested target belongs in another workflow or has an ambiguous strategic relationship
+- **WHEN** the read-only check finds that the requested target belongs in another workflow or has an ambiguous strategic relationship
 - **THEN** the agent redirects or requests the missing decision without declaring entry into the candidate phase
 
-#### Scenario: Roadmap change uses another wrapper
+#### Scenario: Roadmap change uses another governed skill
 - **WHEN** the owner invokes initiation, update, execution, review, documentation, or completion for a change traced to an approved roadmap
-- **THEN** the action is roadmap-driven even though its wrapper targets only one bounded phase or change
+- **THEN** the action is roadmap-driven even though its skill targets only one bounded phase or change
 
 #### Scenario: Standalone change uses repository evidence
 - **WHEN** the owner authorizes a change with no approved roadmap relationship
 - **THEN** the action is change-driven and uses project guidance, accepted specs, repository behavior, documentation, relevant history, active changes, and other applicable evidence without inventing roadmap authority
 
 #### Scenario: Follow-up continues the current session phase
-- **WHEN** the owner asks a question, gives feedback, requests research, supplies an identified approval or decision, resolves a blocker, or limits work to read-only analysis and the request directly concerns the same unfinished wrapper phase
+- **WHEN** the owner asks a question, gives feedback, requests research, supplies an identified approval or decision, resolves a blocker, or limits work to read-only analysis and the request directly concerns the same unfinished skill phase
 - **THEN** the work retains that phase, approval evidence, mode, selected change or roadmap, and approved scope rather than starting a different phase
 
 #### Scenario: Repository status does not activate a phase
@@ -269,24 +287,24 @@ reference governance for the exact schema.
 - **THEN** it is prompt-driven
 
 #### Scenario: Phase transition is declared
-- **WHEN** a wrapper has qualified an eligible target and is ready to begin state-changing phase work
-- **THEN** it emits the canonical five-field declaration with phase-specific values before that work begins
+- **WHEN** a governed skill has checked an eligible target and is ready to begin state-changing phase work
+- **THEN** it emits the canonical declaration with phase-specific and checkpoint values before that work begins
 
 #### Scenario: Prompt-driven write is declared
-- **WHEN** an exact owner instruction authorizes a small bounded reversible write without a wrapper
+- **WHEN** an exact owner instruction authorizes a small bounded reversible write without a governed skill
 - **THEN** the agent declares prompt-driven state, follows the relevant standards, and changes only that exact scope
 
 #### Scenario: Consequential prompt-driven bypass is approved
 - **WHEN** the owner explicitly keeps consequential work prompt-driven and names the target and waived planning or evidence protections
 - **THEN** the action records the bypass in its declaration and handoff and does not infer any broader authority
 
-#### Scenario: Wrapper entry point is needed
+#### Scenario: Governed skill entry point is needed
 - **WHEN** a request needs roadmap development, change initiation, or approved plan correction
 - **THEN** governance links the installed `roadmap-develop`, `change-initiate`, or `change-update` entry point instead of relying on an unlinked hidden instruction
 
 #### Scenario: Every response preserves visible state
 - **WHEN** the agent returns control after any final response during or at the end of a governed phase
-- **THEN** the response ends with the same five current-state fields followed by the canonical control-return line
+- **THEN** the response ends with all canonical current-state and checkpoint fields followed by the canonical control-return line
 
 #### Scenario: Small direct work remains lightweight
 - **WHEN** a question, inspection, explanation, or small direct edit does not invoke or directly continue a governed phase and does not need durable planning
@@ -301,7 +319,7 @@ reference governance for the exact schema.
 - **THEN** the agent encourages `roadmap-develop` and does not perform the work prompt-driven unless the owner records the explicit bypass
 
 ### Requirement: Governed actions run to a canonical stop
-The governance contract SHALL require an authorized wrapper phase to continue
+The governance contract SHALL require an approved governed-skill phase to continue
 through its complete approved scope. Every handoff SHALL state
 `**Control returned because:**` with exactly one category—`Complete`,
 `Approval required`, or `Blocked`—and a concrete reason. Completing only some
@@ -337,22 +355,22 @@ this shared handoff contract rather than duplicate it.
 
 ### Requirement: Ordinary scoped Git checkpoints
 The shared operational standard SHALL define one inspectable explicit-path checkpoint procedure for
-all governed wrappers and SHALL NOT depend on a controller, lifecycle mutex,
+all governed skills and SHALL NOT depend on a controller, lifecycle mutex,
 hidden phase state, phase-session file, generated inventory, or default
 kit-managed worktree.
 
-At action start, the wrapper SHALL resolve the Git root; report the branch and
+At action start, the skill SHALL resolve the Git root; report the branch and
 starting commit; distinguish staged, unstaged, deleted, and untracked paths;
 name exact action-owned write paths; and stop when conflicts, ambiguous
 ownership, or inseparable overlapping edits prevent a safe checkpoint.
 
-At action finish, the wrapper SHALL list and review every action-owned changed
+At action finish, the skill SHALL list and review every action-owned changed
 path and relevant diff; run focused validation and `git diff --check`; and, at
 each safe state-changing handoff, stage only exact action-owned paths, inspect
 staged names and the staged diff, confirm unrelated pre-existing work remains
-unstaged, create one local checkpoint commit named for the wrapper and target,
+unstaged, create one local checkpoint commit named for the skill and target,
 and report the resulting SHA, evidence, limitations, and all remaining dirty
-paths. Wrapper invocation SHALL provide this narrow local commit authority but
+paths. Skill invocation SHALL provide this narrow local commit permission but
 SHALL NOT authorize push, publication, deployment, destructive recovery, or
 inclusion of unrelated dirt.
 
@@ -362,20 +380,20 @@ inclusion of unrelated dirt.
 
 #### Scenario: Unrelated dirty work exists
 - **WHEN** starting inspection finds unrelated staged, unstaged, deleted, or untracked work that does not overlap authorized paths
-- **THEN** the wrapper reports and preserves it while continuing only on separable action-owned paths
+- **THEN** the skill reports and preserves it while continuing only on separable action-owned paths
 
 #### Scenario: Edits cannot be separated safely
 - **WHEN** pre-existing and action-owned edits overlap in one file and cannot be separated safely
 - **THEN** the agent stops for an owner decision
 
 #### Scenario: Safe state-changing handoff
-- **WHEN** a wrapper has coherent action-owned changes and its required validation passes
+- **WHEN** a governed skill has coherent action-owned changes and its required validation passes
 - **THEN** it stages only those paths, reviews the staged names and diff, confirms unrelated work remains unstaged, commits locally, and reports the resulting SHA and remaining dirt
 
 #### Scenario: Pending plan is returned for feedback
-- **WHEN** a planning wrapper returns a coherent validated pending plan for owner feedback
+- **WHEN** a planning skill returns a coherent validated pending plan for owner feedback
 - **THEN** it commits that exact pending version so a fresh session can reconstruct it
 
 #### Scenario: Checkpoint is unsafe
 - **WHEN** validation fails, partial state is unsafe, or action-owned edits cannot be separated from unrelated work
-- **THEN** the wrapper does not automatically commit and stops with the exact blocker or recovery authority required
+- **THEN** the skill does not automatically commit and stops with the exact blocker or recovery permission required

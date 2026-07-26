@@ -1,9 +1,9 @@
 # Operations and handoffs
 
 Use this standard for durable change-local support records, Git checkpoints,
-and governed-action handoffs. The governance contract owns authority, modes,
-continuation, stops, safety, the canonical state block, and the final
-control-return semantics.
+and governed-action handoffs. The governance contract owns approval and scope
+rules, modes, continuation, stops, safety, the canonical state block, and the
+final control-return semantics.
 
 ## Durable change-local records
 
@@ -27,15 +27,15 @@ Use ordinary, inspectable Git commands:
    work. Stop for an owner decision if edits cannot be separated safely.
 3. Review every action-owned changed file and the relevant diff.
 4. Run focused validation and `git diff --check`.
-5. At each safe state-changing wrapper handoff, stage only the exact
+5. At each safe state-changing skill handoff, stage only the exact
    action-owned paths.
 6. Inspect staged names and the staged diff.
 7. Confirm unrelated pre-existing work is not staged.
-8. Create one local checkpoint commit whose message names the wrapper and
+8. Create one local checkpoint commit whose message names the skill and
    target.
 9. Report the commit SHA, evidence and limitations, and remaining dirty paths.
 
-A governed wrapper invocation includes local checkpoint authority for its exact
+A governed skill invocation includes local checkpoint permission for its exact
 action-owned paths. It never implies push, publication, deployment, destructive
 recovery, or permission to include unrelated dirt. A pending plan returned for
 owner feedback is a safe state-changing handoff when its artifacts are coherent
@@ -60,7 +60,7 @@ Report:
 - validation, real-use evidence, and limitations;
 - unresolved decisions and acceptance status;
 - checkpoint state and remaining unrelated dirt; and
-- exactly one recommended next governed action and the authority it requires.
+- exactly one recommended next governed action and the permission it requires.
 
 End with the canonical state block and control-return line from
 [governance](../GOVERNANCE.md#handoff-and-final-footer). The handoff reports

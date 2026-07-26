@@ -8,7 +8,7 @@ historical and do not override this section.
 
 | Requirement | Current implementation and evidence |
 | --- | --- |
-| `change-planning-actions`: governed change initiation | `change-initiate` qualifies exactly one target before entry, resolves its roadmap relationship and write set, and redirects completed planning, implementation, or read-only requests. |
+| `change-planning-actions`: governed change initiation | `change-initiate` checks exactly one target before entry, resolves its roadmap relationship and write set, and redirects completed planning, implementation, or read-only requests. |
 | `change-planning-actions`: roadmap-derived scope and integration | `change-initiate` consumes the roadmap, linked support, predecessor evidence, current conflicts, and future boundaries; material strategy mismatch routes to `roadmap-develop`. |
 | `change-planning-actions`: adaptive upstream planning workflow | The skill separates uncertainty from artifact cadence and retains Explore, Propose, New plus Continue, and Fast-forward decisions without copying version-sensitive mechanics. |
 | `change-planning-actions`: durable roadmap trace and mechanical status | Proposals preserve the complete trace; normal Ready items activate at formal entry; the exercised bootstrap exception kept early delivery planning Proposed. |
@@ -18,10 +18,10 @@ historical and do not override this section.
 | `change-planning-actions`: durable approved revision record | [findings.md](findings.md) records each material finding, exact set, disposition, and approval before approved-plan edits; new material consequences require another decision. |
 | `change-planning-actions`: real planning-action acceptance | Real Update and early successor-initiation scenarios occurred. Current owner feedback reopened readability acceptance; the approved remediation is implemented structurally and awaits fresh owner observation. |
 | `governed-work`: proportionate change-local records | The operations standard keeps schema artifacts authoritative and permits linked research, findings, and evidence without hidden state or mandatory placeholders. |
-| `governed-work`: explicit multi-phase approval | Governance keeps the universal exact-sequence invariant; `change-update` owns plan-only and plan-and-execute procedure. This approved update crossed planning into implementation without a redundant approval. |
-| `governed-work`: documentation ownership routing | `documentation.md` classifies owner and audience; `documentation-map.md` owns concrete paths; skills and guides link at the point of need. |
-| `governed-work`: canonical concise governance surfaces | Governance owns state, universal authority, stops, safety, and footer semantics; operations owns records, checkpoints, and handoffs; skills own procedure. Governance is reduced from 210 lines and 1,425 words to 168 lines and 1,062 words. |
-| `governed-work`: phase-first operating-mode routing | Governance retains the ordered continuation, wrapper-qualification, and prompt-driven fallback algorithm; repository state remains evidence only. |
+| `governed-work`: explicit multi-phase approval | Governance keeps the shared approval and scope rule; `change-update` owns plan-only and plan-and-execute procedure. This approved update crossed planning into implementation without a redundant approval. |
+| `governed-work`: documentation ownership routing | `documentation.md` classifies owner and audience; `documentation-map.md` owns concrete paths; `roadmaps.md` owns normative roadmap rules; the kit README orients people. |
+| `governed-work`: canonical concise governance surfaces | Governance owns state, permission, approval and scope rules, communication, stops, safety, and footer semantics; operations owns records, checkpoints, and handoffs; skills own procedure. Governance is reduced from 210 lines and 1,425 words to 162 lines and 1,010 words. |
+| `governed-work`: phase-first operating-mode routing | Governance retains direct continuation, requested skill check, and prompt-driven fallback; repository state remains evidence only. |
 | `governed-work`: governed actions run to a canonical stop | Governance retains Complete, Approval required, and Blocked; phase skills link to the shared stop contract and define local boundaries. |
 | `governed-work`: ordinary scoped Git checkpoints | The operations standard solely owns the explicit-path procedure and automatic local commit boundary; skills retain only phase-specific additions. |
 | `distribution-boundary`: include-only distributable payload | `.openspec-kit/distribution.txt` contains exactly `.agents/skills/` and `.openspec-kit/`. |
@@ -602,3 +602,40 @@ Focused evidence:
 These checks prove structure, ownership, link integrity, and reduced
 duplication. Fresh owner observation of the revised governance front door
 remains required before task 12.5 and readability acceptance can close.
+
+## Plain-language workflow and roadmap ownership — 2026-07-26
+
+The owner approved the exact plan-and-execute terminology and ownership
+correction and added commit-status reporting to the closing block.
+
+Implemented result:
+
+- installed runtime guidance uses **governed skill** and **Requested skill
+  check** instead of unexplained wrapper terminology;
+- governance uses **Approval and scope rules** and defines one universal
+  **Clear communication** rule;
+- the documentation standard references that rule instead of repeating it;
+- normative roadmap rules live in
+  `.openspec-kit/standards/roadmaps.md`, while the kit README gives people a
+  concise overview;
+- the mixed-audience `.openspec-kit/docs/roadmaps.md` guide is removed; and
+- the canonical closing block includes `Checkpoint / commit`, while the
+  managed block refers to every required field without copying their count.
+
+Focused evidence:
+
+- strict OpenSpec validation passed;
+- all 95 repository-local links across 30 scoped Markdown files resolved;
+- the managed root block exactly matched its 25-line template;
+- the distribution file remained the exact two-entry payload;
+- active installed guidance contained no `wrapper`, `Wrapper qualification`,
+  `Authority invariants`, five-field count, roadmap-guide, or
+  `docs/roadmaps.md` reference;
+- no exact repeated sentence of at least 70 characters remained across
+  distributable Markdown surfaces;
+- governance measured 162 lines and 1,010 words, compared with 210 lines and
+  1,425 words before the readability work; and
+- the new roadmap standard measured 77 lines and 429 words.
+
+Structural checks do not prove perceived readability. Fresh owner observation
+remains the final acceptance gate.

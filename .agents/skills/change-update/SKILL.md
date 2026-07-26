@@ -1,30 +1,30 @@
 ---
 name: change-update
-description: Apply one owner-approved, outcome-preserving correction to a named OpenSpec plan without editing implementation itself or manufacturing delivery authority.
+description: Apply one owner-approved, outcome-preserving correction to a named OpenSpec plan without editing implementation or authorizing delivery.
 ---
 
 # Update a change plan
 
-Use this secondary wrapper only when new information, owner feedback, observed
-behavior, or a changed owner preference requires a material revision to an
-approved plan. Inaccuracy is one possible trigger, not the defining criterion.
+Use this secondary planning skill only when new information, owner feedback,
+observed behavior, or a changed owner preference requires a material revision
+to an approved plan. Inaccuracy is one possible trigger, not the defining criterion.
 It is not a normal lifecycle phase and never runs automatically. It may run
 embedded in an authorized execution or review action after exact owner
 approval, or in a separate fresh session for exactly one named change.
 
-## Qualify the target
+## Check the target
 
-Invocation authorizes read-only qualification before formal standalone update
+Invocation allows read-only checks before formal standalone update
 entry or embedded reconciliation:
 
 1. Read root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`. Use the
    [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
    standard to classify the correction and the [operations
    standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
-   qualify its write set.
+   check its write set.
 2. Determine whether use is standalone or embedded in an unfinished execution
    or review phase. Embedded use retains the governing phase and requires its
-   authority plus approval of the exact correction.
+   permission plus approval of the exact correction.
 3. Name exactly one change and run `openspec status --change <name> --json`.
    Confirm that an approved plan and every required schema artifact exist.
 4. Reconstruct durable context from its roadmap trace
@@ -38,14 +38,14 @@ entry or embedded reconciliation:
    strategy, independent outcome, or missing schema artifact before entry.
 6. Apply the operations standard's starting-state and overlap checks, then name
    the exact allowed planning and support-record paths.
-7. Emit the shared state block from `GOVERNANCE.md` with the qualified values.
+7. Emit the shared state block from `GOVERNANCE.md` with the checked values.
    Standalone use reports `Phase: change update`. Embedded use reports the
-   governing phase with a `change-update` subphase, inherited authority plus
+   governing phase with a `change-update` subphase, inherited permission plus
    exact correction approval, and no implementation scope for the subphase.
 
 Questions, research, and read-only analysis inherit only the unfinished current
-session phase they directly concern. This wrapper does not create hidden state
-or fresh delivery authority.
+session phase they directly concern. This skill does not create hidden state
+or fresh delivery permission.
 
 ## Use upstream update mechanics
 
@@ -73,7 +73,7 @@ The exact set also declares one approval disposition:
   remediation/Apply transition and continue through only its approved
   implementation, documentation, validation, and evidence.
 
-For unfinished Apply, state whether its existing authority already covers the
+For unfinished Apply, state whether its existing permission already covers the
 implementation delta or whether the combined approval amends that exact scope.
 For review remediation, identify the bounded transition and the independent
 re-review that follows; review does not directly edit implementation and
@@ -112,7 +112,7 @@ correction approval, and planning-only stop result to its required report.
 
 For embedded use, return only to the governing execution or review action and
 its own continuation or stop contract; do not resume implementation from this
-wrapper.
+skill.
 
 For plan-only approval, report the revised plan and stop without entering or
 resuming implementation, review, completion, archive, or another roadmap

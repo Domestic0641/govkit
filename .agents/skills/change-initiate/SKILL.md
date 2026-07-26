@@ -5,21 +5,21 @@ description: Turn one authorized roadmap item or standalone outcome into a check
 
 # Initiate a change
 
-Use this primary planning wrapper to create exactly one bounded, apply-ready
+Use this primary planning skill to create exactly one bounded, apply-ready
 OpenSpec change. It is roadmap-driven for an approved roadmap item or a change
-traced to one. It is change-driven only for an explicitly owner-authorized
-standalone outcome. Do not use it to implement, review, complete, archive, or
+traced to one. It is change-driven only for an explicitly approved standalone
+outcome. Do not use it to implement, review, complete, archive, or
 automatically begin another item.
 
-## Qualify the target
+## Check the target
 
-Invocation authorizes read-only qualification before formal initiation:
+Invocation allows read-only checks before formal initiation:
 
 1. Read root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`. Use the
    [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
    standard to classify the target and the [operations
    standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
-   qualify its write set.
+   check its write set.
 2. Determine whether the request concerns a new outcome or unfinished planning
    for an existing change. For an existing change, inspect `openspec status`
    and its durable artifacts and approval record.
@@ -29,7 +29,7 @@ Invocation authorizes read-only qualification before formal initiation:
    - route implementation to Apply; and
    - answer a read-only question as prompt-driven without entering initiation.
 4. Establish the exact roadmap objective and item or explicit standalone
-   authority. A roadmap relationship must be durable; repository status or the
+   permission. A roadmap relationship must be durable; repository status or the
    mere existence of a roadmap is not enough. Resolve ambiguity before entry.
 5. Apply the operations standard's starting-state and overlap checks. The
    phase-specific write set may include the change root; an approved mechanical
@@ -38,7 +38,7 @@ Invocation authorizes read-only qualification before formal initiation:
 6. If the target is eligible, emit the shared state block from
    `.openspec-kit/GOVERNANCE.md` with `Phase: change initiation`, the exact
    invocation and approved artifacts, roadmap-driven or change-driven mode, the
-   qualified target, and the exact allowed paths. Then begin phase work.
+   checked target, and the exact allowed paths. Then begin phase work.
 7. For a normal roadmap-driven initiation, mechanically move the selected
    eligible item from Ready to Active immediately after phase entry and include
    that roadmap path in the automatic checkpoint. An already Active item
@@ -46,8 +46,8 @@ Invocation authorizes read-only qualification before formal initiation:
    a Proposed item without activating it; preserve the exception's dependency
    and transition conditions exactly.
 
-The owner instruction selects this wrapper and authorizes qualification; the
-qualified target and shared state block establish formal initiation. Questions,
+The owner instruction selects this skill and allows the check; the checked
+target and shared state block establish formal initiation. Questions,
 feedback, research, and read-only analysis inherit the same phase and scope
 only while they directly concern this unfinished current session initiation.
 
@@ -73,7 +73,7 @@ and remains bounded from later work. If the objective, selected item, outcome,
 sequence, boundary, or proof is materially inaccurate, stop and recommend
 `roadmap-develop`; do not silently rewrite roadmap strategy.
 
-Apply the [roadmap model](../../../.openspec-kit/docs/roadmaps.md),
+Apply the [roadmap standard](../../../.openspec-kit/standards/roadmaps.md),
 [architecture](../../../.openspec-kit/standards/architecture-and-design.md),
 and [research](../../../.openspec-kit/standards/research-and-decisions.md)
 rules while building this context.
@@ -81,7 +81,7 @@ rules while building this context.
 When no corresponding roadmap item exists, explain the missing strategic
 relationship. Recommend `roadmap-develop` first if the work advances or may
 alter an existing objective. Proceed as `Roadmap: None — change-driven` only
-with explicit owner authority, grounded in project instructions, accepted
+with explicit owner permission, grounded in project instructions, accepted
 specs, repository behavior, documentation, relevant history, active changes,
 and other applicable repository evidence. Do not invent or edit a roadmap for
 a standalone change.
@@ -152,7 +152,7 @@ operations standard so the latest coherent pending plan is durable.
 The normal next action for a satisfactory plan is
 `change-execute <change>`. Its explicit invocation constitutes
 plan-and-execute approval of the current complete, unchanged pending plan; no
-separate `approved` response is required. The execution wrapper must identify
+separate `approved` response is required. The execution skill must identify
 the checkpointed plan, record approval durably, perform any separately
 authorized mechanical planning or roadmap transition, create that planning
 checkpoint, and continue through Apply without another routine approval.
@@ -169,5 +169,5 @@ result to the operations standard's checkpoint and report.
 End with either pending feedback, a separately requested plan-only approval, or
 a recommendation to invoke `change-execute <change>`. Never invoke execution,
 review, completion, archive, or successor initiation automatically. Use the
-canonical governance footer. A redirect made during target qualification
+canonical governance footer. A redirect made during the target check
 reports `Phase: None` because initiation was not entered.

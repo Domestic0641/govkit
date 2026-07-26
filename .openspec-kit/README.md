@@ -23,32 +23,46 @@ roadmap placement plus the optional project overlay.
 ## Where to start
 
 1. Read the marked kit section in the project's root `AGENTS.md`.
-2. Use [GOVERNANCE.md](GOVERNANCE.md) to establish the authority and boundaries
+2. Use [GOVERNANCE.md](GOVERNANCE.md) to establish permission and boundaries
    of a state-changing action.
 3. Invoke the selected skill when the action has one. The skill names the
    shared standards it needs.
 4. For prompt-driven state-changing work without a skill, read only the
    standards relevant to the affected surface.
 
-`GOVERNANCE.md` owns shared state, authority, modes, continuation, stops,
-safety, and the final footer. The [operations and handoffs
+`GOVERNANCE.md` owns shared state, approval and scope rules, modes,
+communication, continuation, stops, safety, and the final footer. The [operations and handoffs
 standard](standards/operations-and-handoffs.md) owns support-record,
 explicit-path checkpoint, and detailed handoff procedure. Repository skills
-own target qualification and step-by-step workflow procedure. The managed root
+own target checks and step-by-step workflow procedure. The managed root
 `AGENTS.md` block supplies the always-loaded routing and footer triggers.
 
-Use [roadmap-develop](../.agents/skills/roadmap-develop/SKILL.md) for
-multi-change strategy,
-[change-initiate](../.agents/skills/change-initiate/SKILL.md) to create one
-checkpointed apply-ready pending plan whose unchanged version is approved by
-invoking execution, and
-[change-update](../.agents/skills/change-update/SKILL.md) for a material
-correction to an approved plan. Each skill defines its own eligibility and
-stop boundary. The operations standard defines the bounded local checkpoint;
-push remains separately authorized.
+The kit installs three governed skills:
 
-See [docs/roadmaps.md](docs/roadmaps.md) for the roadmap model and
-project-artifact boundaries.
+- [roadmap-develop](../.agents/skills/roadmap-develop/SKILL.md) develops
+  multi-change strategy;
+- [change-initiate](../.agents/skills/change-initiate/SKILL.md) turns one
+  outcome into a complete OpenSpec plan and stops before implementation; and
+- [change-update](../.agents/skills/change-update/SKILL.md) corrects an
+  approved plan.
+
+Each skill defines its eligibility and stop boundary. The operations standard
+defines the bounded local checkpoint; push remains separately authorized.
+
+## Roadmaps
+
+A roadmap coordinates one functional outcome that needs multiple sequenced
+OpenSpec changes. Each item states its outcome, sequence reason, dependencies,
+boundaries, and primary real-use scenario. It does not prewrite the later
+change plan.
+
+Use `roadmap-develop` to create or maintain a project-owned roadmap. When
+important reasoning would overload the roadmap or be lost, the skill may
+propose a linked project-owned support brief for owner approval. Active
+roadmaps and support documents remain under `roadmaps/` and move together to
+`roadmaps/archive/` when complete or superseded.
+
+The [roadmap standard](standards/roadmaps.md) contains the exact agent rules.
 
 For the exact operating rules, follow `GOVERNANCE.md` and the selected skill
 rather than this orientation.

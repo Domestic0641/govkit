@@ -196,7 +196,7 @@ that selected change and SHALL NOT be re-entered.
 - **THEN** the response remains prompt-driven and uses the durable artifacts as evidence without resuming initiation
 
 ### Requirement: Secondary outcome-preserving planning revision
-The `change-update` skill SHALL be a secondary corrective wrapper around
+The `change-update` skill SHALL be a secondary corrective governed skill using
 upstream OpenSpec Update, not a normal lifecycle phase. It SHALL be used only
 when new information, owner feedback, observed behavior, or a changed owner
 preference or local intent requires a material revision to approved planning
@@ -214,7 +214,7 @@ outcome or a scope that no longer fits one governed execution to a new or split
 change, using `roadmap-develop` first when that decision affects roadmap
 strategy.
 
-The wrapper SHALL use upstream status resolution, existing-artifact discovery,
+The skill SHALL use upstream status resolution, existing-artifact discovery,
 update-versus-new heuristics, and coherent artifact reconciliation. It SHALL add
 the kit's durable-context reconstruction, materiality, outcome, roadmap-fit,
 and coherent-change-boundary tests,
@@ -222,7 +222,7 @@ consolidated approval, support-record placement, explicit-path checkpoint, and
 stop rules. It SHALL NOT create missing OpenSpec schema artifacts or edit
 implementation.
 
-Before formal update entry, the wrapper SHALL qualify exactly one named change
+Before formal update entry, the skill SHALL check exactly one named change
 by confirming that an approved plan exists, the proposed revision is material,
 the same ultimate outcome and roadmap fit remain intact, the result still fits
 one coherent execution, required schema artifacts exist, and the allowed
@@ -302,8 +302,8 @@ implementation, and remediation SHALL NOT count as the independent re-review.
 - **THEN** planning is reconciled, remediation executes under its bounded transition, and review independently re-checks the result without an intermediate approval
 
 #### Scenario: Update target is ineligible
-- **WHEN** qualification finds no approved plan, missing required schema artifacts, an immaterial implementation detail, changed roadmap strategy, or an independent outcome
-- **THEN** the wrapper redirects before declaring standalone update entry or mutating the approved plan
+- **WHEN** the target check finds no approved plan, missing required schema artifacts, an immaterial implementation detail, changed roadmap strategy, or an independent outcome
+- **THEN** the skill redirects before declaring standalone update entry or mutating the approved plan
 
 #### Scenario: Embedded update inherits governing authority
 - **WHEN** an execution or review phase invokes the approved correction workflow for its selected change
@@ -362,7 +362,7 @@ checks, but SHALL NOT treat exact-prose assertions, fixtures, or a
 purpose-built repository as proof of workflow usability. Human acceptance SHALL
 record owner-observed discovery, readable action boundaries, roadmap fidelity,
 approval control, durable reconstruction, checkpoint reporting, and stop
-behavior for each exercised wrapper.
+behavior for each exercised governed skill.
 
 The narrow bootstrap exception MAY permit `change-initiate` to create the real
 `add-change-delivery-actions` plan before this change archives while preserving

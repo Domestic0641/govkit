@@ -93,3 +93,12 @@
 - [x] 12.3 Remove duplicated standards-loading, Git, roadmap-model, documentation-placement, and authority procedure from planning skills, standards, guides, and kit orientation while preserving phase-specific behavior and the intentional managed-block copy.
 - [x] 12.4 Correct the active roadmap and only the three qualified materially inaccurate roadmap-brief facts without deleting or restructuring its original rationale.
 - [ ] 12.5 Reconcile the current evidence summary and complete requirement map; run strict OpenSpec, canonical-owner, stale-state, managed-block, local-link, readability, duplication, changed-path, and whitespace checks; obtain fresh owner readability observation; and create the bounded local checkpoint.
+
+## 13. Use Plain Workflow Language and Separate Roadmap Audiences
+
+- [x] 13.1 Record the owner readability finding, the exact terminology and roadmap-ownership correction, the required closing-block commit status, and plan-and-execute approval.
+- [x] 13.2 Reconcile the proposal, current design decisions, affected `governed-work` requirements, tasks, findings, and evidence with the approved correction.
+- [x] 13.3 Replace unexplained runtime `wrapper` language with `governed skill`, rename governance headings and routing in plain language, and add one canonical concise communication rule without duplicating it.
+- [x] 13.4 Move normative roadmap rules to `.openspec-kit/standards/roadmaps.md`, place concise human orientation in the kit README, remove `.openspec-kit/docs/roadmaps.md`, and update active consumers.
+- [x] 13.5 Add canonical `Checkpoint / commit` status to the final block while keeping its schema in governance and the managed block free of a duplicated field count.
+- [ ] 13.6 Run the approved validation and consumer sweeps, review every changed path, create the bounded checkpoint, and return for fresh owner readability observation.

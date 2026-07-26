@@ -48,14 +48,14 @@ Each instruction contract has one narrow canonical owner:
 
 - `AGENTS.md` owns concise routing and safety triggers needed before workflow
   selection.
-- Governance owns shared state, authority, modes, continuation, stops, safety,
-  and footer semantics.
+- Governance owns shared state, approval and scope rules, modes, communication,
+  continuation, stops, safety, and footer semantics.
 - The operations and handoffs standard owns support-record, checkpoint, and
   detailed handoff procedure.
 - Standards own reusable classification and quality rules.
-- Skills own target qualification and ordered workflow procedure.
-- READMEs and guides orient humans; specifications define normative behavior;
-  OpenSpec changes preserve active work; roadmaps preserve strategy.
+- Skills own target checks and ordered workflow procedure.
+- READMEs orient humans; specifications define normative behavior; OpenSpec
+  changes preserve active work; roadmaps preserve strategy.
 
 Other surfaces state only their local trigger, value, or consequence and link
 to the canonical definition. Use templates for structures consumers copy or
@@ -67,7 +67,7 @@ synchronized copies.
 
 ## Write
 
-- Use ordinary words and define necessary terms.
+Apply the [governance communication rules](../GOVERNANCE.md#clear-communication).
 - Give a concrete placement or behavior example when a rule could be
   misunderstood.
 - Distinguish facts, assumptions, recommendations, decisions, rejected paths,
@@ -80,8 +80,8 @@ synchronized copies.
 
 Start with purpose, audience, entry point, and the next decision or action.
 Place focused detail at the point of need and link to it from orientation.
-Keep essential safety, authority, and stop rules on the path where an action
-begins.
+Keep essential safety, approval, scope, and stop rules on the path where an
+action begins.
 
 Split a file when it mixes audiences or responsibilities, not merely because
 it crosses an arbitrary line count. For kit-owned surfaces, use these cohesion

@@ -77,6 +77,6 @@ execution belongs in a new or split change.
 
 ## Change versus roadmap
 
-Use the [roadmap model](../docs/roadmaps.md) when one functional objective
+Use the [roadmap standard](roadmaps.md) when one functional objective
 needs multiple sequenced changes and durable strategy. Research or architecture
 inside one sufficient change does not by itself require a roadmap.

@@ -14,26 +14,26 @@ Do not use a roadmap merely because one coherent change needs research or
 architecture decisions. The action is roadmap-driven and ends before change
 initiation or implementation.
 
-The [roadmap guide](../../../.openspec-kit/docs/roadmaps.md) owns the roadmap
-model, item contract, support-material role, and project-artifact boundaries.
-This skill owns qualification and procedure.
+The [roadmap standard](../../../.openspec-kit/standards/roadmaps.md) owns the
+roadmap model, item contract, support-material role, and project-artifact
+boundaries. This skill owns objective checks and procedure.
 
-## Qualify the objective
+## Check the objective
 
 1. Read the root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`.
 2. Use the [change-boundary
    standard](../../../.openspec-kit/standards/change-boundaries.md) to confirm
-   roadmap eligibility and the [operations
+   a roadmap is needed and the [operations
    standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
-   qualify the write set.
+   check the write set.
 3. Identify one exact new or existing objective and confirm that it serves an
    identified audience or user, needs multiple sequenced changes, and belongs
    in roadmap development rather than one OpenSpec change.
 4. Name the allowed roadmap, support-record, future-ideas, and evidence paths,
    then apply the operations standard's starting-state and overlap checks.
 5. Emit the shared state block from `GOVERNANCE.md` with
-   `Phase: roadmap development`, the exact owner authority,
-   `Mode: roadmap-driven`, the qualified objective, and the allowed paths.
+   `Phase: roadmap development`, the exact owner instruction,
+   `Mode: roadmap-driven`, the checked objective, and the allowed paths.
 6. Explicitly use upstream OpenSpec Explore for a new objective. Also use
    Explore when a proposed revision could change the objective, sequence, scope,
    architecture, or proof of success and current evidence does not resolve
@@ -55,7 +55,7 @@ sequence, change boundary, risk treatment, proof of success, or choice among
 credible approaches. Explain why each question matters and what its answer
 changes.
 
-Communicate in plain language:
+Structure the decision record around:
 
 - facts and their sources or limitations;
 - assumptions;
@@ -89,7 +89,7 @@ need. When an idea does not directly support the objective but is useful to
 preserve, propose recording it in `roadmaps/future-ideas.md`; do not write or
 add it to the active sequence without owner approval.
 
-Apply the roadmap guide's support-brief test and propose an exact path only
+Apply the roadmap standard's support-brief test and propose an exact path only
 when the reasoning would otherwise overload the roadmap or be lost.
 
 Do not write project-owned artifacts until the owner approves the objective,

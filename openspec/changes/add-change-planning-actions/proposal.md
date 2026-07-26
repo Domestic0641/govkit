@@ -53,8 +53,8 @@ boundaries without introducing a lifecycle controller.
   Explore when material uncertainty remains, New plus Continue only when
   artifact-level review has decision value, and Fast-forward to finish a
   scaffolded or partially planned change once the remainder is clear.
-- Add a secondary `change-update` repository skill as a thin governance wrapper
-  around upstream OpenSpec Update. Execution or review may use it internally
+- Add a secondary governed `change-update` repository skill around upstream
+  OpenSpec Update. Execution or review may use it internally
   only after the owner approves one consolidated revision set that preserves
   the change outcome, roadmap fit, and coherent change boundary; a
   user or agent may invoke it separately after a phase stops or when a fresh
@@ -79,7 +79,7 @@ boundaries without introducing a lifecycle controller.
   are change-driven.
 - Clarify the shared governance contract once, rather than repeating it in
   every skill or guide: the current request selects a candidate workflow and
-  authorizes read-only target qualification; the wrapper establishes an
+  allows a read-only target check; the selected skill establishes an
   eligible target and roadmap relationship before formal phase entry and mode
   selection. Roadmap development is roadmap-driven; a change-targeting phase is
   roadmap-driven only for a durably roadmap-linked change and otherwise
@@ -90,17 +90,24 @@ boundaries without introducing a lifecycle controller.
   prompt-driven as the governed fallback rather than an ungoverned escape,
   constrain prompt-driven writes to exact small reversible authority, and
   require an explicit recorded bypass when consequential work is deliberately
-  kept outside its normal planning wrapper. Link the installed wrapper entry
+  kept outside its normal planning skill. Link the installed governed-skill entry
   points from governance.
-- Keep the five-field state schema canonical in governance. Require each
-  wrapper to declare its qualified target before state-changing phase work, and
+- Keep the state and checkpoint-status schema canonical in governance. Require
+  each governed skill to declare its checked target before state-changing phase work, and
   require the always-loaded managed `AGENTS.md` block to trigger the same state
   footer on every final response. Skills, standards, READMEs, guides, and
   project briefs reference the canonical contract instead of repeating it.
 - Keep governance limited to the shared state decision path, universal
-  authority invariants, stops, safety, and footer. Route correction,
-  remediation, checkpoint, handoff, roadmap-model, and documentation-placement
-  procedure to their canonical skills, standards, or guides.
+  approval and scope rules, stops, safety, communication, and footer. Route
+  correction, remediation, checkpoint, handoff, roadmap-model, and
+  documentation-placement procedure to their canonical skills or standards.
+- Require all agent communication to lead with the outcome or decision, use
+  familiar words, define necessary terms, remain scannable, and omit
+  repetition or routine narration that does not help someone act, decide, or
+  verify. Keep this universal rule canonical in governance.
+- Keep concise human roadmap orientation in the kit README and canonical
+  machine-readable roadmap rules in `standards/roadmaps.md`; remove the
+  mixed-audience roadmap guide and update its consumers.
 - Add a documentation ownership router that distinguishes reusable
   distributable-kit documentation under `.openspec-kit/`, project-specific
   documentation under the default `/docs` map, exact OpenSpec and roadmap
@@ -133,7 +140,7 @@ boundaries without introducing a lifecycle controller.
 - Require a complete explicit-path Git checkpoint: starting branch, commit,
   staged, unstaged, and untracked state; exact allowed paths; final changed-path
   and diff review; focused validation; automatic action-owned staging and
-  staged-diff inspection at each safe state-changing wrapper handoff;
+  staged-diff inspection at each safe state-changing skill handoff;
   unrelated-work protection; one local checkpoint commit; and no implied push
   or publication authority.
 - Extend the distributable skill boundary to include the two new planning
@@ -145,7 +152,7 @@ boundaries without introducing a lifecycle controller.
   pre-archive exception and genuine owner-driven corrections to this change.
   Fresh owner observation remains required whenever later feedback invalidates
   a prior readability or usability acceptance claim.
-- Exclude delivery-wrapper implementation, review completion,
+- Exclude delivery-skill implementation, review completion,
   documentation-management automation,
   installation, runtime, controller, hidden phase-state, synthetic acceptance
   repository, and unapproved automatic next-action behavior.
@@ -161,7 +168,7 @@ boundaries without introducing a lifecycle controller.
 
 ### Modified Capabilities
 
-- `governed-work`: Clarifies authority-derived wrapper phases, roadmap/change/
+- `governed-work`: Clarifies authority-derived skill phases, roadmap/change/
   prompt routing, phase-transition declarations, every-response state footers,
   follow-up continuity, proportionate change-local records, canonical handoffs,
   and the shared explicit-path Git checkpoint so phase skills can reference one
@@ -178,7 +185,7 @@ boundaries without introducing a lifecycle controller.
   new planning actions are discoverable and auditable.
 - Updates canonical governance, the managed `AGENTS.md` routing block,
   change-boundary and documentation guidance, roadmap guidance, and the
-  roadmap brief so future wrappers derive mode and phase from owner authority
+  roadmap brief so future governed skills derive mode and phase from owner authority
   consistently, compose explicitly approved planning and execution authority,
   route documentation through a concrete default map and optional
   project-owned overlay, and report the

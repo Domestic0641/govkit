@@ -1071,3 +1071,11 @@ Approval of this exact set authorizes planning reconciliation followed by the
 listed documentation implementation and validation without another routine
 approval. A newly material file, roadmap-brief edit, changed roadmap strategy,
 or altered delivery consequence requires another owner decision.
+
+### Approval and amended closing-block requirement
+
+The owner approved the exact plan-and-execute set with `approve.` on
+2026-07-26 and added one requirement: report commit status in the closing
+block. This requirement is part of the approved implementation consequence.
+The canonical footer therefore gains `Checkpoint / commit`; consumers refer
+to all required fields rather than copying the field count.

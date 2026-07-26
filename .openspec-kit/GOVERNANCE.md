@@ -1,9 +1,8 @@
 # Governance contract
 
-This file is the canonical front-door contract for governed state, authority,
-action boundaries, continuation, safety, stops, and transitions. Skills define
-particular workflows. Linked standards own reusable quality and operational
-procedure used by more than one action context.
+This is the canonical front door for governed state, permission, boundaries,
+stops, safety, and final responses. Skills own workflows; linked standards own
+shared quality and operational rules.
 
 ## Establish governed state and mode
 
@@ -13,24 +12,22 @@ from the current request and conversation in this order:
 1. **Direct continuation:** continue a current unfinished phase only when the
    request directly concerns it or supplies its identified approval, decision,
    or blocker.
-2. **Wrapper qualification:** otherwise, when the request invokes a governed
-   wrapper, let that wrapper use read-only inspection to identify its exact
+2. **Requested skill check:** otherwise, when the request invokes a governed
+   skill, let that skill use read-only inspection to identify its exact
    target, eligibility, approval evidence, roadmap relationship, and allowed
-   scope. Enter the phase only after qualification.
+   scope. Enter the phase only after this check.
 3. **Prompt-driven fallback:** otherwise use prompt-driven mode with
    `Phase: None`.
 
-A current session phase is a formally entered phase in the current conversation
-that has not completed, been superseded, or been abandoned. Repository status,
-an OpenSpec change, roadmap state, approval records, and other durable surfaces
-provide evidence only; they never activate or resume a phase. Questions,
-feedback, research, read-only analysis, and supporting techniques such as
-Explore do not reclassify an unfinished phase they directly concern.
+A current phase was formally entered in this conversation and has not ended or
+been replaced. Repository status, changes, roadmaps, and approval records are
+evidence only; they never activate or resume a phase. Questions, feedback,
+research, and read-only analysis retain the unfinished phase they concern.
 
-After qualification, select one mode:
+After the check, select one mode:
 
 - **Prompt-driven:** governed work outside a formally entered or directly
-  continued wrapper phase.
+  continued skill phase.
 - **Change-driven:** a phase targeting one standalone OpenSpec change without
   an approved roadmap relationship.
 - **Roadmap-driven:** roadmap development or a phase targeting a change durably
@@ -41,28 +38,23 @@ canonical state block below. A prompt-driven write requires an exact owner
 instruction and remains small, bounded, reversible, and governed by the shared
 standards relevant to its surface.
 
-Prompt-driven is not an escape from durable planning. Durable changes to core
-project features, architecture, specifications, integrations, public
-contracts, migrations, security, or similarly consequential behavior normally
-use [change-initiate](../.agents/skills/change-initiate/SKILL.md). Multi-change
-direction or strategy normally uses
+Prompt-driven is not a planning bypass. Durable changes to core features,
+architecture, specifications, integrations, public contracts, migrations, or
+security normally use
+[change-initiate](../.agents/skills/change-initiate/SKILL.md). Multi-change
+strategy normally uses
 [roadmap-develop](../.agents/skills/roadmap-develop/SKILL.md). An owner may
-explicitly approve a prompt-driven bypass by naming the target and the planning
-or evidence protections being waived. Record that override in the state block
-and handoff and infer no broader authority.
+approve a bypass by naming its target and waived protections. Record it in the
+state block and handoff.
 
-Current governed entry points:
+Current governed skills:
 
-- [Develop a roadmap](../.agents/skills/roadmap-develop/SKILL.md) for one
-  multi-change objective.
-- [Initiate a change](../.agents/skills/change-initiate/SKILL.md) for one
-  apply-ready roadmap item or standalone outcome.
-- [Update a change plan](../.agents/skills/change-update/SKILL.md) for one
-  approved material planning correction.
+- [Develop a roadmap](../.agents/skills/roadmap-develop/SKILL.md).
+- [Initiate a change](../.agents/skills/change-initiate/SKILL.md).
+- [Update a change plan](../.agents/skills/change-update/SKILL.md).
 
-Governed wrappers name the standards they require. For prompt-driven
-state-changing work, read only the standards relevant to the affected surface.
-Do not load every standard in every session.
+Skills name the standards they require. For prompt-driven writes, read only
+the standards relevant to the affected surface.
 
 ## Standards directory
 
@@ -87,6 +79,9 @@ Read a standard when the action needs its rules:
 - [Research and decisions](standards/research-and-decisions.md): exploring a
   problem or resolving consequential facts, ambiguity, risks, or competing
   approaches.
+- [Roadmaps](standards/roadmaps.md): deciding when a roadmap is needed,
+  structuring its items and support material, sequencing work, or maintaining
+  its lifecycle.
 
 This directory routes work; each linked standard owns its detailed rules.
 
@@ -99,56 +94,58 @@ Use this exact block for formal phase entry and every final response:
 - **Mode:** `<prompt-driven | change-driven | roadmap-driven>`
 - **Change / roadmap:** `<selected change or roadmap item; None when none is selected>`
 - **Approved scope:** `<authorized work or exact paths>`
+- **Checkpoint / commit:** `<starting commit and current status; final commit SHA and remaining dirt when checkpointed>`
 
-Skills qualify their target and supply phase-specific values. The final block
+Skills check their target and supply phase-specific values. The final block
 reports the state being handed back; it does not activate another phase. Add a
 field only when it clarifies the boundary.
 
-## Authority invariants
+## Approval and scope rules
 
 - Approval covers only the named target, scope, and effects. It does not imply
   a later phase, larger target, destructive action, or external publication.
-- A wrapper supplies procedure, not authority. Repository state supplies
-  evidence, not session authority.
-- Do not switch mode, expand scope, or begin another governed action by
-  inference.
+- A skill defines procedure; it does not grant permission. Repository state
+  supplies evidence, not session permission.
+- Do not infer a mode switch, larger scope, or another governed action.
 - One exact owner approval may authorize a declared sequence across planning
-  and execution or remediation. Continue through that sequence without a
-  redundant approval, but stop for newly material scope, risk, failed planning
-  validation that changes the consequence, permissions, destructive or
-  external effects, or work outside the set. The owning skills define the
-  phase-specific procedure.
-- A state-changing wrapper invocation includes the local checkpoint authority
-  defined by the [operations and handoffs
-  standard](standards/operations-and-handoffs.md), limited to reviewed
-  action-owned paths. It never authorizes unrelated dirt, push, publication,
-  deployment, or destructive recovery.
+  and execution or remediation. Continue without redundant approval. Stop for
+  new material scope or risk, changed consequences, missing permission,
+  destructive or external effects, or work outside the approved set.
+- Invoking a state-changing skill includes the local checkpoint permission in
+  the [operations standard](standards/operations-and-handoffs.md) for reviewed
+  action-owned paths only. It excludes unrelated work, push, publication,
+  deployment, and destructive recovery.
+
+## Clear communication
+
+- Lead with the outcome, decision, or action needed.
+- Use familiar words. Define a necessary technical term the first time it
+  appears.
+- Prefer short sentences, short paragraphs, and lists that are easy to scan.
+- Omit repeated context and routine narration that does not help someone act,
+  decide, or verify.
 
 ## Continuation and stops
 
-Continue through the complete approved action while safe, in-scope work
-remains. Completing a task, checkpoint, or useful subset is not a reason to
-pause. This includes transition through an explicitly approved
-plan-and-execute or plan-and-remediate sequence. Return control only for one of
-these reasons:
+Continue while safe, approved work remains. A task, checkpoint, or useful
+subset is not a reason to pause. This includes an approved plan-and-execute or
+plan-and-remediate sequence. Return control only when:
 
 - **Complete:** the whole authorized action is finished and no in-scope work
   remains.
-- **Approval required:** further progress needs specific owner authority or a
+- **Approval required:** further progress needs specific owner permission or a
   material decision.
 - **Blocked:** safety, permissions, external state, or a required but
   not-yet-approved material planning revision prevents progress.
 
-For a material revision to an approved plan, use
-[change-update](../.agents/skills/change-update/SKILL.md). Its correction
-procedure and the [change-boundary
-standard](standards/change-boundaries.md) define the required record,
-classification, and approval.
+For a material plan revision, use
+[change-update](../.agents/skills/change-update/SKILL.md) and the
+[change-boundary standard](standards/change-boundaries.md).
 
 ## Safety and scope
 
 Preserve unrelated work. Do not perform destructive Git or filesystem actions,
-push, publish, deploy, or make external changes without explicit authority.
+push, publish, deploy, or make external changes without explicit permission.
 Prefer the smallest reversible action. If action-owned and pre-existing edits
 overlap in one file and cannot be separated safely, stop for an owner decision.
 
@@ -158,11 +155,8 @@ Use the [operations and handoffs
 standard](standards/operations-and-handoffs.md) for durable support records,
 the explicit-path Git checkpoint, and the detailed handoff contents.
 
-Every final response ends with the current shared state block followed by
+Every final response ends with the required state block followed by
 `**Control returned because:** <Complete | Approval required | Blocked> —
-<concrete reason>`. This includes questions, explanations, read-only results,
-unchanged follow-ups, approval requests, blockers, and completed work. Use
-`Phase: None` when no governed phase is current. The footer reports state; it
-does not activate or continue a phase. Do not invoke the next action unless it
-is already explicitly authorized and the governing workflow permits the
-transition.
+<concrete reason>`. This applies to questions, read-only results, approval
+requests, blockers, and completed work. Use `Phase: None` outside a formal
+phase. The footer reports state; it does not change it.
