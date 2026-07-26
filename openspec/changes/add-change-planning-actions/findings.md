@@ -862,3 +862,135 @@ The owner approved **plan and execute** for this outcome-preserving correction:
 
 This approval does not authorize push, delivery implementation, specification
 synchronization, archive, destructive recovery, or later roadmap work.
+
+## Verification, readability, and canonical-owner correction — 2026-07-26
+
+### Material finding
+
+The owner invoked `change-update add-change-planning-actions` after independent
+verification found that the change is structurally valid but not ready to
+archive. The correction preserves the roadmap objective, item outcome,
+sequence, distribution boundary, and delivery boundary.
+
+The material problems are:
+
+1. Current owner feedback supersedes the earlier readability acceptance.
+   Governance and its consumers remain too repetitive and dense for reliable
+   use.
+2. The owner-approved pre-archive successor-initiation exception was exercised,
+   but the planning-action specification, task ledger, design, evidence, and
+   roadmap still contain post-archive-only or otherwise stale current-state
+   claims.
+3. Canonical instruction ownership is not fully implemented. Governance,
+   planning skills, standards, guides, the kit README, and the roadmap brief
+   still repeat or misassign checkpoint, handoff, roadmap-model, planning
+   correction, and authority procedure.
+4. The evidence record mixes current conclusions with superseded chronological
+   claims, including statements that owner acceptance or genuine Update use
+   remains pending after later sections record completion.
+
+The canonical five-field state block remains necessary in `GOVERNANCE.md`
+because it is shared by wrapper entry, prompt-driven writes, and every final
+response. The correction will keep that schema in one place, separate it from
+short universal authority invariants, and route phase-specific or operational
+procedure to its actual owner.
+
+### Roadmap-brief preservation constraint
+
+The roadmap support brief is a rationale record, not an operational manual.
+Its original product thinking, decisions, rejected paths, evidence, sequence
+rationale, and revision triggers must remain intact.
+
+The brief may change only where a current factual or ownership claim is
+materially false. The qualified corrections are limited to:
+
+- the obsolete `.agents/skills/roadmap-develop/` distribution-root statement;
+- statements assigning checkpoint or detailed handoff procedure to governance
+  instead of `standards/operations-and-handoffs.md`; and
+- the superseded claim that the real delivery-actions successor can be
+  initiated only after this change archives.
+
+No general shortening, restructuring, or deletion of original reasoning in the
+brief is included.
+
+### Exact proposed revision set
+
+No approved plan or delivered implementation surface may change until the
+owner approves this set and its disposition.
+
+1. **Planning and support records**
+   - Reconcile `proposal.md`, `design.md`,
+     `specs/change-planning-actions/spec.md`,
+     `specs/governed-work/spec.md`, and `tasks.md` with the observed
+     pre-archive successor exception, current acceptance state, concise
+     canonical-owner model, and remediation proof.
+   - Preserve historical reasoning in `findings.md`; make `evidence.md` begin
+     with an accurate current-status and complete requirement map while clearly
+     identifying superseded chronological observations.
+   - Update `research.md` only if a live conclusion or link becomes inaccurate;
+     no new external research is required for this owner-defined documentation
+     and authority correction.
+
+2. **Governance and shared standards**
+   - Refactor `.openspec-kit/GOVERNANCE.md` around one ordered state algorithm,
+     one literal five-field state declaration, short universal authority
+     invariants, canonical stops, safety, and final-footer semantics.
+   - Keep checkpoint and detailed handoff procedure solely in
+     `.openspec-kit/standards/operations-and-handoffs.md`; governance retains
+     only the authority boundary and a link.
+   - Keep reusable update-versus-new and change-versus-roadmap classification
+     in `change-boundaries.md`.
+   - Keep universal documentation classification and canonical-owner rules in
+     `documentation.md`; keep concrete placement in `documentation-map.md`;
+     remove overlapping lifecycle and orientation restatements where a link is
+     sufficient.
+
+3. **Skills and human orientation**
+   - Keep target qualification and ordered phase procedure in
+     `change-initiate`, `change-update`, and `roadmap-develop`.
+   - Replace repeated full standards lists, Git procedure, roadmap-model prose,
+     and shared authority rules with point-of-need references while retaining
+     every phase-specific decision and stop.
+   - Keep `.openspec-kit/README.md` and `.openspec-kit/docs/roadmaps.md`
+     orientation-focused. The roadmap guide owns the roadmap model and
+     project-artifact boundary; `roadmap-develop` owns its execution procedure.
+   - Update `.openspec-kit/templates/agents-block.md` and the identical managed
+     root `AGENTS.md` block only as needed for changed anchors or concise
+     always-loaded triggers; preserve their intentional synchronized-copy
+     relationship.
+
+4. **Project strategy surfaces**
+   - Reconcile `roadmaps/openspec-governance-kit-v1-roadmap.md` with the
+     broadened outcome-preserving update boundary, exercised successor
+     exception, and actual next governed action.
+   - Apply only the three qualified factual corrections to
+     `roadmaps/openspec-governance-kit-v1-brief.md`; preserve all original
+     rationale and historical thinking.
+
+5. **Validation and return**
+   - Run strict OpenSpec validation, a complete requirement-and-scenario map,
+     canonical-owner and stale-current-state searches, managed-block identity,
+     repository-local link checks, focused readability and duplication review,
+     complete changed-path inspection, and `git diff --check`.
+   - Obtain fresh owner observation of the revised governance front door before
+     claiming readability acceptance.
+   - Create the automatic local checkpoint using only the approved
+     action-owned paths. Do not push, archive, implement delivery, synchronize
+     specifications, or start another roadmap action.
+
+### Recommended disposition
+
+**Plan and execute** is recommended. The planning and documentation
+consequences, affected files, preservation rule, validation, and risks are
+known and bounded. There is no architecture ambiguity, destructive operation,
+external effect, publication, migration, security change, or unbounded
+implementation consequence that warrants a second routine approval after
+planning reconciliation.
+
+Approval of plan and execute authorizes reconciliation of the listed planning
+and support records, strict planning validation, then the exact documentation,
+skill, governance, roadmap, evidence, validation, and local-checkpoint work
+above without another routine approval. Any newly material file, removal of
+roadmap-brief reasoning, changed roadmap strategy, failed planning validation
+that changes the consequence, or work outside this set requires another owner
+decision.
