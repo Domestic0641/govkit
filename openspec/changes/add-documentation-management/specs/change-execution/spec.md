@@ -1,11 +1,12 @@
 ## ADDED Requirements
 
 ### Requirement: Documentation plan delivery
-Execution SHALL read the approved documentation plan and implement every
-non-`NONE` action as part of uninterrupted delivery. It SHALL reconcile the
-plan against the actual implementation, maintain the canonical owner and
-affected consumers, remove superseded contradictions, and record focused
-documentation proof and justified no-op results.
+After declaring execution state and approved paths, Execution SHALL select
+`manage-documentation`'s delivery operation and implement every non-`NONE`
+action in the approved documentation plan as part of uninterrupted delivery.
+It SHALL reconcile the plan against the actual implementation, maintain the
+canonical owner and affected consumers, remove superseded contradictions, and
+record focused documentation proof and justified no-op results.
 
 Execution SHALL load documentation context according to the context-bounded
 contract and SHALL apply the universal documentation quality and placement

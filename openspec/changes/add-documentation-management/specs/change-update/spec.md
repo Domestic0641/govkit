@@ -3,9 +3,11 @@
 ### Requirement: Documentation plan reconciliation
 When an approved material correction changes a scope element's audience,
 durable need, canonical owner, location, action, consumer set, proof,
-deferral, or acceptance consequence, Update SHALL reconcile the canonical
-documentation plan and every affected task, validation, evidence, and
-acceptance obligation within the approved planning set.
+deferral, or acceptance consequence, Update SHALL select
+`manage-documentation`'s plan-reconciliation operation within the approved
+planning set. It SHALL reconcile the canonical documentation plan and every
+affected task, validation, evidence, and acceptance obligation returned by
+that operation.
 
 Update SHALL preserve unaffected documentation entries and evidence and SHALL
 NOT edit delivered documentation. An ordinary implementation detail that does

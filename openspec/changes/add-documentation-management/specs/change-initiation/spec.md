@@ -1,9 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Documentation impact planning
-Initiation SHALL apply the common documentation-plan contract to every scope
-element before declaring a change apply-ready. It SHALL inspect the universal
-documentation standard, default map, applicable project overlay, relevant
+After declaring planning state and target, Initiation SHALL select
+`manage-documentation`'s planning operation and apply the common
+documentation-plan contract to every scope element before declaring a change
+apply-ready. The operation SHALL inspect the universal documentation standard,
+default map, applicable project overlay and project-owned rules, relevant
 current entry points, and proposed canonical consumers only as far as needed
 to identify the audience, durable need, owner, location, action, and proof.
 
@@ -15,7 +17,7 @@ NOT prewrite documentation or turn the plan into an exhaustive inventory.
 
 #### Scenario: Every scope element is assessed
 - **WHEN** initiation plans a change with user-facing, agent-facing, lifecycle, and internal scope elements
-- **THEN** the documentation plan records an action or reasoned `NONE` for each element and maps all required work and proof into the plan
+- **THEN** initiation calls the planning operation, integrates its returned action or reasoned `NONE` for each element, and maps all required work and proof into the plan
 
 #### Scenario: Project overlay is absent
 - **WHEN** the default map resolves every affected audience and location and the project has no material local divergence

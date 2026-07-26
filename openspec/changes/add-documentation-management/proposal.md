@@ -19,13 +19,14 @@ and before the kit is installed into consumer projects.
 - **Roadmap item:** Add documentation management.
 - **Intended outcome:** Lifecycle wrappers consistently plan, implement,
   independently review, and completion-check documentation through one shared
-  standard, one default map, one common plan contract, and an optional
-  project-owned overlay; one narrow skill supports explicit standalone
-  documentation work.
-- **Dependencies and past context:** `add-change-delivery-actions` is accepted
-  and archived. `repair-roadmap-transition-recovery` is an independent active
-  correction whose initiation and completion contracts must be preserved when
-  this change later composes edits to shared lifecycle files.
+  standard, one default map, one common plan contract, and one supporting
+  procedure that each wrapper calls with an explicit operation; the same
+  narrow skill supports explicit standalone documentation work and an optional
+  project-owned overlay.
+- **Dependencies and past context:** `add-change-delivery-actions` and
+  `repair-roadmap-transition-recovery` are accepted and archived. Their
+  initiation, delivery, and completion contracts are the current baseline that
+  this change must preserve when it composes edits to shared lifecycle files.
 - **Future integration:** Installation and upgrade will distribute this
   completed documentation behavior. They remain outside this change.
 - **Primary real-use proof:** Apply the common documentation plan to this
@@ -35,9 +36,10 @@ and before the kit is installed into consumer projects.
 - **Human acceptance:** The owner can locate the documentation entry points,
   see that a representative concept has one canonical owner rather than
   repeated prose, understand the difference between project documentation and
-  governance artifacts, and invoke a focused standalone documentation action
-  without starting a lifecycle phase or expanding into a repository-wide
-  inventory.
+  governance artifacts, trace a lifecycle wrapper to the common documentation
+  procedure without finding a second phase router, and invoke a focused
+  standalone documentation action without starting a lifecycle phase or
+  expanding into a repository-wide inventory.
 - **Non-goals:** A second lifecycle router, four phase-specific documentation
   skills, installer or sync behavior, documentation generation, an exhaustive
   inventory, governance-artifact mutation by the documentation service,
@@ -55,25 +57,28 @@ and before the kit is installed into consumer projects.
 - Give each lifecycle wrapper only its phase-specific duty: initiation plans,
   Update reconciles material plan changes, execution implements and records
   deviations, review independently audits, and completion requires the
-  reviewed documentation result.
-- Add a narrow `manage-documentation` supporting skill for an explicitly
-  authorized project map or focused standalone sweep. It uses prompt-driven
-  governance with `Phase: None`; it does not route lifecycle phases or own
-  OpenSpec and roadmap mutations.
+  reviewed documentation result. Each wrapper selects the matching operation
+  in one common supporting skill rather than reimplementing the procedure.
+- Add a narrow `manage-documentation` supporting skill with caller-selected
+  lifecycle operations plus an explicitly authorized project map, focused
+  standalone sweep, or read-only audit. Lifecycle calls inherit the governing
+  wrapper's authority; standalone writes use prompt-driven governance with
+  `Phase: None`. The skill never infers or routes lifecycle phases and does not
+  own OpenSpec or roadmap mutations.
 - Add concise human orientation for the capability and a real project-owned
   documentation map for this self-hosting repository, linking rather than
   copying canonical rules.
-- Preserve and compose the active transition-recovery behavior in every shared
-  wrapper and accepted-spec surface; parallel eligibility never authorizes
-  overwriting its work.
+- Preserve and compose the accepted transition-recovery behavior in every
+  shared wrapper and accepted-spec surface.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `documentation-management`: Defines the common documentation plan,
-  ownership and placement application, lifecycle integration boundary,
-  context-bounded loading, and the focused standalone documentation action.
+- `documentation-management`: Defines the common documentation plan, quality
+  contract, ownership and placement application, caller-selected lifecycle
+  procedure, context-bounded loading, and focused standalone documentation
+  action.
 
 ### Modified Capabilities
 
@@ -93,8 +98,9 @@ and before the kit is installed into consumer projects.
 
 ## Impact
 
-- Adds `.agents/skills/manage-documentation/SKILL.md` and makes focused edits
-  to the five change-lifecycle wrapper skills.
+- Adds `.agents/skills/manage-documentation/SKILL.md` as the common
+  documentation procedure and makes focused caller/integration edits to the
+  five change-lifecycle wrapper skills.
 - Updates `.openspec-kit/standards/documentation.md` and, only where needed for
   project overlays and context loading,
   `.openspec-kit/standards/documentation-map.md`.
@@ -107,5 +113,8 @@ and before the kit is installed into consumer projects.
 
 ## Approval Status
 
-Pending. Invoking `change-execute add-documentation-management` for this
-complete unchanged checkpointed plan constitutes plan-and-execute approval.
+The owner authorized this outcome-preserving plan-only reconciliation by
+requesting a thorough assessment against the original documentation-management
+prompt and any warranted plan changes. Execution remains pending. Invoking
+`change-execute add-documentation-management` for the complete unchanged
+checkpointed revision constitutes plan-and-execute approval.

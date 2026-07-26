@@ -1,11 +1,13 @@
 ## ADDED Requirements
 
 ### Requirement: Documentation completion guard
-Completion SHALL require the current result's fresh passing independent review
-to include the documentation audit and SHALL require explicit post-review
-acceptance for every remaining planned documentation observation. Unresolved
-blocking documentation findings, incomplete documentation tasks, invalidated
-evidence, or missing acceptance SHALL fail the zero-mutation guards.
+Before lifecycle mutation, Completion SHALL select
+`manage-documentation`'s completion-guard operation. It SHALL require the
+current result's fresh passing independent review to include the documentation
+audit and SHALL require explicit post-review acceptance for every remaining
+planned documentation observation. Unresolved blocking documentation findings,
+incomplete documentation tasks, invalidated evidence, or missing acceptance
+SHALL fail the zero-mutation guards.
 
 Completion SHALL NOT perform a fallback documentation sweep, edit
 documentation, revise the documentation plan, infer acceptance, or treat
