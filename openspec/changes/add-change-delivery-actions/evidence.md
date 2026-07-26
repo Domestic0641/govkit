@@ -32,6 +32,7 @@ Apply may change:
 - `.openspec-kit/GOVERNANCE.md`;
 - `.openspec-kit/README.md`;
 - `.openspec-kit/standards/architecture-and-design.md`;
+- `.openspec-kit/standards/change-boundaries.md`;
 - `.openspec-kit/standards/testing-and-evidence.md`;
 - `.openspec-kit/standards/roadmaps.md`;
 - this change's `tasks.md`, `findings.md`, and `evidence.md`.
@@ -44,6 +45,13 @@ the active-change archive path; and
 inspects but does not mutate them. Root `README.md`, root `AGENTS.md`, and
 `.openspec-kit/templates/agents-block.md` remain unchanged because neither
 repository-specific orientation nor the always-loaded routing trigger changes.
+
+The later owner-approved embedded Update additionally authorizes this active
+change's `proposal.md`, `design.md`, `tasks.md`, `findings.md`, `evidence.md`,
+and affected delta specifications as planning and support records. Those
+active planning paths remain execution-owned only for the exact approved
+terminology, persistence, exceptional-discovery, and guided-acceptance
+correction; accepted specifications remain completion-owned.
 
 ## Canonical owner and consumer matrix
 
@@ -67,7 +75,7 @@ repository-specific orientation nor the always-loaded routing trigger changes.
 | `roadmap-develop` | OpenSpec Explore for consequential ambiguity | Objective qualification, bounded sequence, project roadmap authority, support records, evidence, checkpoint and handoff | No gap; no copied Explore mechanics |
 | `change-initiate` | Status and instructions; Explore, Propose, New/Continue, or Fast-forward artifact flow | Roadmap trace, route selection, apply-readiness, approval boundary, evidence, checkpoint and handoff | No gap; no copied artifact generator |
 | `change-update` | Status, concrete artifact discovery, and artifact-specific instructions | Read-only proposal mode, materiality and boundary tests, owner approval, planning-only reconciliation, correction disposition | No gap; no invented `update` artifact |
-| `change-execute` | Apply status, context files, task progress, and implementation loop | Qualification, durable approval, proportionate resume reconciliation, standards, findings routing, evidence, checkpoint and stop-before-review | No gap; wrapper must invoke Apply rather than copy its task loop |
+| `change-execute` | Apply status, context files, task progress, and implementation loop | Qualification, durable approval, proportionate resume reconciliation, standards, exceptional-discovery routing, evidence, checkpoint and stop-before-review | No gap; wrapper must invoke Apply rather than copy its task loop |
 | `change-review` | Verify completeness, correctness, and coherence | Fresh independence, all applicable standards, durable findings, correction classification, acceptance readiness, review checkpoint | No gap; wrapper must invoke Verify rather than copy its heuristics |
 | `change-complete` | Sync intelligent delta merge and Archive artifact/task/archive mechanics | Zero-mutation guards, migration proof, owner acceptance, roadmap effects, recovery reporting, final checkpoint | Upstream Archive can warn and continue with incomplete work; the kit adds stricter pre-mutation guards but does not copy sync or move mechanics |
 
@@ -102,8 +110,8 @@ with that migration destination.
 | --- | --- | --- | --- |
 | `change-initiation`: qualification, roadmap scope, upstream planning, trace, quality gate, execution boundary | `.agents/skills/change-initiate/SKILL.md` | Governance; change-boundary, architecture, testing/evidence, documentation, roadmap, and operations standards; kit README | Strict delta validation, accepted-migration comparison, link and responsibility-map checks; predecessor evidence plus this migration map |
 | `change-update`: outcome-preserving revision, seamless proposal and approval, durable record | `.agents/skills/change-update/SKILL.md` | Governance; change-boundary, architecture, testing/evidence, documentation, and operations standards; kit README | Proposal-mode and no-mutation inspection, disposition searches, strict validation; archived real Update evidence |
-| `change-execution`: qualification, reconstruction, uninterrupted Apply, finding classification | `.agents/skills/change-execute/SKILL.md` | Governance; architecture composition, coding, testing/evidence, documentation, and operations standards; kit README | Self-hosted pending and partial execution, upstream Apply instruction evidence, task/status reconciliation, strict validation, checkpoint review |
-| `change-review`: qualification, standards-aligned Verify, findings routing, acceptance invitation | `.agents/skills/change-review/SKILL.md` | Governance; all applicable standards; kit README | Fresh-session upstream Verify, findings and standards assessment, zero implementation/planning diff, review checkpoint |
+| `change-execution`: qualification, reconstruction, uninterrupted execution composed with Apply, exceptional-discovery routing | `.agents/skills/change-execute/SKILL.md` | Governance; architecture composition, coding, testing/evidence, documentation, and operations standards; kit README | Self-hosted pending and partial execution, upstream Apply instruction evidence, task/status reconciliation, strict validation, checkpoint review |
+| `change-review`: qualification, standards-aligned Verify, findings routing, guided acceptance | `.agents/skills/change-review/SKILL.md` | Governance; all applicable standards; kit README | Fresh-session upstream Verify, findings and standards assessment, guided acceptance evidence, zero implementation/planning diff, review checkpoint |
 | `change-completion`: guards, sync/archive, roadmap effects, recoverable failure | `.agents/skills/change-complete/SKILL.md` | Governance; architecture composition, testing/evidence, roadmap, documentation-map, and operations standards; kit README | Missing-acceptance zero-mutation exercise, strict completion qualification, accepted-spec migration proof, upstream Sync/Archive, archived-state and roadmap verification |
 | `governed-work`: combined approval, canonical stops, upstream composition | Governance and architecture standard | All six skills; kit README; managed block routes to governance without copied procedure | Canonical-owner, stale-stop, duplication, link, and strict OpenSpec checks |
 | `roadmap-development`: objective archive ownership | Roadmap standard and `roadmap-develop` | `change-complete`, kit README, active roadmap | Ownership/search checks; genuine final-objective archive remains a declared limitation |
@@ -171,3 +179,64 @@ Checkpointing it allows a later owner invocation of
 `change-execute add-change-delivery-actions` in a fresh session to reconstruct
 the approved plan, the 48 checked tasks, implementation, evidence, and
 action-owned Git history without manufacturing a handoff or defect.
+
+## Natural partial-state resume and approved correction
+
+Commit `e9204319cd9380f6945f779760b6276ec16054f4` preserved the natural
+partial execution state with a clean worktree and 48/62 tasks complete. On the
+next owner continuation, execution reconstructed:
+
+- the approved change and roadmap item from the proposal and durable evidence;
+- the execution checkpoint and exact action-owned history from commit
+  `e9204319cd9380f6945f779760b6276ec16054f4`;
+- upstream Apply's schema, context-file set, and task ledger;
+- agreement among the 48 checked tasks, implementation, documentation,
+  evidence, and clean Git baseline; and
+- the remaining self-hosted execution, review, acceptance, and completion
+  tasks.
+
+The sources agreed, so no full Verify assessment was needed to resume. The
+owner then supplied material workflow feedback. Execution used embedded
+`change-update` read-only analysis to produce one exact plan-and-execute
+proposal. The owner approved it and clarified the canonical phase names.
+Planning reconciliation remained subordinate to `execution`, strict validation
+passed, and execution continued without a redundant approval.
+
+The approved correction established:
+
+- canonical lifecycle phases `initiation`, `update`, `execution`, `review`, and
+  `completion`, with the parent phase retained for embedded Update;
+- `Apply` only as the upstream OpenSpec mechanism composed by execution;
+- ordinary Apply progress and execution observations as evidence, not
+  findings;
+- exceptional-discovery routing only for defects, false assumptions,
+  unforeseen barriers, new consequences, or genuine blockers;
+- explicit persistence through every safe in-scope action until completion, a
+  named owner decision, or a genuine blocker; and
+- one-at-a-time review guidance for human-acceptance evidence, including the
+  claim, actions, expected result, requested evidence, agent-verifiable
+  portion, and safe alternative.
+
+Because this genuine durable partial state was available and resumed, the
+conditional structural-only fallback in task 9.4 was not used.
+
+## Corrected execution validation
+
+Focused validation after the approved correction established:
+
+- strict validation passed for `add-change-delivery-actions`;
+- `openspec.cmd validate --all --strict` passed all five active change and
+  accepted-spec targets;
+- governed phase declarations use only `initiation`, `update`, `execution`,
+  `review`, and `completion`; embedded Update explicitly retains `execution` or
+  `review`;
+- stale governed `Apply` scope/work/phase wording and the ambiguous
+  `Classify findings` heading were absent from current skills, installed
+  guidance, and active planning consumers; the remaining design reference
+  names the upstream Apply workflow;
+- the six skill directories and one-file-per-skill shape remained exact, the
+  two-entry distribution boundary remained unchanged, and the root managed
+  block remained identical to its template;
+- all changed-file local Markdown links resolved and trailing-whitespace
+  inspection returned no findings; and
+- `git diff --check` passed with non-failing line-ending notices only.

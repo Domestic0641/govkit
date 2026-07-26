@@ -11,16 +11,16 @@ paths.
 For a complete unchanged pending plan, explicit execution invocation SHALL
 constitute plan-and-execute approval. For an already approved partially
 executed plan, explicit invocation SHALL authorize resumption of the unchanged
-approved Apply scope without reapproving it. A changed plan, completed Apply,
+approved execution scope without reapproving it. A changed plan, completed execution,
 missing dependency, unsafe overlap, or other ineligible state SHALL be
 redirected before state-changing execution entry.
 
 #### Scenario: Fresh pending plan enters execution
 - **WHEN** the owner invokes execution for a complete unchanged dependency-ready pending plan
-- **THEN** execution records approval, declares its exact Apply scope, and begins implementation without a separate approval response
+- **THEN** execution records approval, declares its exact execution scope, and begins implementation without a separate approval response
 
 #### Scenario: Partial approved execution resumes
-- **WHEN** the owner invokes execution for an unchanged approved plan with incomplete Apply work
+- **WHEN** the owner invokes execution for an unchanged approved plan with incomplete execution work
 - **THEN** execution reconstructs progress and resumes only the remaining approved scope without treating the invocation as approval of new work
 
 #### Scenario: Files show status but do not grant authority
@@ -53,7 +53,9 @@ only when evidence supports the correction.
 Execution SHALL read every schema-reported context artifact and applicable
 repository guidance, then complete all approved implementation,
 documentation, cleanup, validation, evidence, and task work while no canonical
-stop applies. Completing a task group SHALL NOT by itself return control.
+stop applies. It SHALL continue as far as safely possible. Completing a task
+group, reaching a routine checkpoint, or encountering uncertainty resolvable
+through authorized inspection SHALL NOT by itself return control.
 
 Execution SHALL use the narrowest risk-justified checks first, record commands
 or observations, results, relevant paths, and limitations, update task status
@@ -66,24 +68,33 @@ authority.
 - **WHEN** incomplete approved work remains and no missing decision, safety issue, or out-of-scope consequence prevents progress
 - **THEN** execution continues through the remaining work rather than pausing for convenience
 
+#### Scenario: A genuine blocker limits progress
+- **WHEN** a concrete safety, access, external-state, or inseparable-work condition prevents one part of execution
+- **THEN** execution completes every other safe in-scope action before returning `Blocked` with the exact remaining condition
+
 #### Scenario: Execution completes
 - **WHEN** all approved implementation and proof obligations are complete
 - **THEN** execution checkpoints only its reviewed paths and asks for a separately authorized fresh review
 
-### Requirement: Execution finding classification
-When execution discovers a problem, it SHALL classify the finding before
-choosing a route. Implementation-only defects against an adequate plan MAY be
-remediated within retained Apply authority when the fix is already in scope.
-Material plan defects SHALL use the `change-update` correction-proposal
-contract. Strategy changes SHALL route to `roadmap-develop`; independent
-outcomes and optional improvements SHALL remain outside execution.
+### Requirement: Exceptional execution discovery routing
+Upstream Apply progress SHALL NOT be described as producing governed findings.
+Ordinary execution observations, task progress, and proof SHALL be recorded as
+evidence. When execution instead discovers an implementation defect, false
+plan assumption, unforeseen barrier, new consequence, or genuine blocker, it
+SHALL classify that exceptional discovery before choosing a route.
+
+Implementation-only defects against an adequate plan MAY be remediated within
+retained execution authority when the fix is already in scope. Material plan
+defects SHALL use the `change-update` correction-proposal contract. Strategy
+changes SHALL route to `roadmap-develop`; independent outcomes and optional
+improvements SHALL remain outside execution.
 
 Execution SHALL NOT silently stretch tasks or treat every defect as a planning
 change. When new authority is required, it SHALL present one consolidated
 bounded proposal rather than requiring separate manual workflow invocations.
 
 #### Scenario: Implementation defect is already in scope
-- **WHEN** implementation violates an adequate approved requirement and its correction is within the approved Apply scope
+- **WHEN** implementation violates an adequate approved requirement and its correction is within the approved execution scope
 - **THEN** execution fixes and validates it without manufacturing a planning update
 
 #### Scenario: Learning invalidates the plan

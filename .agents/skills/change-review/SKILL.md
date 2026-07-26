@@ -33,10 +33,10 @@ human-acceptance readiness, checkpoint, and handoff.
    implementation, execution evidence and limitations, existing findings,
    execution checkpoint, current Git scope, planned acceptance tasks, and
    exact review-owned paths.
-4. If required Apply work is incomplete or the execution checkpoint is unsafe,
+4. If required execution work is incomplete or the execution checkpoint is unsafe,
    redirect to `change-execute` without pretending to review a complete result.
    Repository status alone never activates review.
-5. When eligible, emit the governance state block with `Phase: change review`,
+5. When eligible, emit the governance state block with `Phase: review`,
    the exact owner invocation, mode, selected change and roadmap item,
    review-only paths, and starting checkpoint.
 
@@ -88,10 +88,23 @@ the minimum sufficient set for distinct user-visible claims and material
 risks. Preserve earlier observations only when later changes leave the claim,
 behavior, evidence, risk, and owner-visible consequence unchanged.
 
-Present only the remaining owner observations. Ask directly whether the owner
-wants to record acceptance when satisfied and run `change-complete <change>`.
-Do not infer acceptance from observations collected before review or from a
-request to complete.
+Guide the owner through only the remaining observations, one at a time. For
+each observation:
+
+1. state the user-visible claim or material risk being tested;
+2. give the exact real-world actions the owner should take;
+3. state the expected result;
+4. ask for the precise evidence, observation, or answer to return;
+5. explain what the agent can verify from that response or repository state;
+   and
+6. offer a safe alternative when the preferred action or environment is
+   unavailable.
+
+Help interpret the returned result before advancing to the next observation.
+After all remaining observations are understood, ask directly whether the
+owner wants to record acceptance when satisfied and run
+`change-complete <change>`. Do not infer acceptance from guidance, observations
+collected before review, or a request to complete.
 
 Review every review-owned diff, run applicable focused checks and
 `git diff --check`, and use the operations standard for its exact-path local

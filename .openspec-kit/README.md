@@ -47,9 +47,11 @@ The kit installs six governed skills:
 - [change-update](../.agents/skills/change-update/SKILL.md) corrects an
   approved plan or supplies a read-only correction proposal;
 - [change-execute](../.agents/skills/change-execute/SKILL.md) implements or
-  resumes the approved Apply scope and stops before independent review;
+  resumes the approved execution scope by composing upstream Apply and stops
+  before independent review;
 - [change-review](../.agents/skills/change-review/SKILL.md) independently
-  verifies the result, records findings, and prepares human acceptance; and
+  verifies the result, records findings, and guides the owner through human
+  acceptance evidence; and
 - [change-complete](../.agents/skills/change-complete/SKILL.md) guards
   acceptance, specification sync, change archive, and authorized roadmap
   effects.
@@ -58,6 +60,11 @@ Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
 Human acceptance is explicit after a passing review. Completion never infers
 it from a completion request.
+
+The five change-lifecycle phase names are `initiation`, `update`, `execution`,
+`review`, and `completion`. `Apply` is the upstream OpenSpec mechanism used
+inside execution, not a phase. An embedded Update retains its parent
+`execution` or `review` phase.
 
 ## Roadmaps
 

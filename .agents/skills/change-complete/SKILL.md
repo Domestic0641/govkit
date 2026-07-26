@@ -5,7 +5,7 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 # Complete a change
 
-Use this skill only after one change has completed Apply, passed a fresh
+Use this skill only after one change has completed execution, passed a fresh
 independent review, resolved blocking findings, and received explicit
 post-review human acceptance. Completion performs no implementation,
 remediation, planning revision, or inferred acceptance.
@@ -47,7 +47,7 @@ recoverable ordering, final validation, checkpoint, and handoff.
    execution, review, acceptance, Update, roadmap development, or owner
    authority as applicable.
 6. When every guard passes, emit the governance state block with
-   `Phase: change completion`, exact owner instruction and acceptance,
+   `Phase: completion`, exact owner instruction and acceptance,
    roadmap-driven or change-driven mode, selected target, precise sync,
    archive, roadmap, link, validation, and checkpoint paths, and the starting
    commit.

@@ -36,8 +36,10 @@ delivery lifecycle.
   acceptance after review, and complete the change without starting the next
   roadmap item.
 - **Human acceptance:** Planning proposes the minimum risk-justified real-world
-  acceptance tasks. After review and any remediation, the owner confirms only
-  the observations needed to judge delivery usability, authority clarity,
+  acceptance tasks. After review and any remediation, review guides the owner
+  through each remaining observation with exact actions, expected results,
+  evidence to return, and a safe alternative where needed. The owner confirms
+  only the observations needed to judge delivery usability, authority clarity,
   stop behavior, and successful completion. Earlier unaffected observations
   remain valid after a revision.
 - **Dependencies and past context:** `add-change-planning-actions` is accepted,
@@ -59,11 +61,13 @@ delivery lifecycle.
 
 ## Approval Status
 
-Pending owner review of the revised proposal, design, focused specifications,
-tasks, research, findings, and exact checkpoint paths. Invoking
-`change-execute add-change-delivery-actions` for the current complete unchanged
-checkpointed plan constitutes plan-and-execute approval and begins Apply
-without a separate approval response.
+Execution was approved by invoking
+`change-execute add-change-delivery-actions` for the complete unchanged
+checkpointed plan. During partial execution, the owner approved one exact
+plan-and-execute correction to align governed phase names with the wrapper
+skills, clarify exceptional execution discoveries and persistence, and add
+step-by-step post-review acceptance guidance. Embedded Update remains
+subordinate to the governing execution phase.
 
 ## What Changes
 
@@ -76,11 +80,15 @@ without a separate approval response.
   Apply for progress, performs only proportionate resume reconciliation, and
   invokes focused Verify analysis when prior work is ambiguous or inconsistent
   rather than duplicating Verify.
+- Name the five governed change-lifecycle phases `initiation`, `update`,
+  `execution`, `review`, and `completion`. When Update is embedded in execution
+  or review, the parent phase remains governing; `Apply` names the upstream
+  mechanism, not a governed phase.
 - Add `change-review` as a fresh, non-mutating, standards-aligned assessment
   built on upstream Verify. It classifies findings, automatically obtains a
   `change-update` correction proposal when planning must change, produces one
-  consolidated approval request, and asks directly about human acceptance and
-  `change-complete` after passing.
+  consolidated approval request, and guides the owner through the remaining
+  human-acceptance evidence before inviting `change-complete` after passing.
 - Add `change-complete` as the guarded completion action. It requires complete
   implementation, passing independent review, resolved findings, and explicit
   post-review human acceptance before synchronizing specifications, archiving
@@ -123,8 +131,9 @@ without a separate approval response.
 - `change-update`: Preserves accepted outcome-preserving correction behavior
   and adds seamless read-only proposal generation for findings discovered by
   execution or review.
-- `change-execution`: Defines fresh and resumed Apply delivery, proportionate
-  reconciliation of earlier work, evidence, and planning-correction routing.
+- `change-execution`: Defines fresh and resumed execution composed with
+  upstream Apply, proportionate reconciliation of earlier work, evidence, and
+  planning-correction routing.
 - `change-review`: Defines independent standards-aligned verification,
   findings, correction proposal routing, post-review acceptance readiness, and
   the direct completion invitation.

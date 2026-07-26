@@ -18,7 +18,8 @@ One OpenSpec change must satisfy all of these criteria:
 - **Coherent decisions and risk:** its important owner decisions, failure
   risks, proof, rollback, and reconsideration point belong together.
 - **One governed execution:** it can be implemented, documented, and proved
-  through one complete Apply action without an artificial intermediate stop.
+  through one complete execution phase composed with upstream Apply, without
+  an artificial intermediate stop.
 - **Safe delivery:** completing it does not leave an unusable, misleading, or
   predictably unsafe project state.
 

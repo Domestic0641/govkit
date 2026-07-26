@@ -8,16 +8,17 @@ description: Apply one owner-approved, outcome-preserving correction to a named 
 Use this secondary planning skill only when new information, owner feedback,
 observed behavior, or a changed owner preference requires a material revision
 to an approved plan. Inaccuracy is one possible trigger, not the defining criterion.
-It is not a normal lifecycle phase. Execution or review may use its read-only
-qualification and exact proposal generation automatically; planning
-reconciliation still requires exact owner approval. It may run embedded in an
-authorized execution or review action after that approval, or in a separate
-fresh session for exactly one named change.
+It is a secondary lifecycle phase when invoked independently. Execution or
+review may use its read-only qualification and exact proposal generation
+automatically; planning reconciliation still requires exact owner approval.
+It may run embedded in an authorized execution or review action after that
+approval, or in a separate fresh session for exactly one named change.
 
 ## Check the target
 
-Invocation or an execution/review finding allows read-only checks before
-formal standalone update entry or embedded reconciliation:
+Invocation, an exceptional execution discovery, or a review finding allows
+read-only checks before formal standalone update entry or embedded
+reconciliation:
 
 1. Read root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`. Use the
    [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
@@ -33,7 +34,8 @@ formal standalone update entry or embedded reconciliation:
    and linked support material when applicable; proposal, specs, design, tasks,
    accepted specs, visible `research.md`, findings, and evidence records;
    relevant implementation diff and Git checkpoints; project guidance; and
-   the governing execution or review finding when embedded.
+   the governing exceptional execution discovery or review finding when
+   embedded.
 5. Apply the change-boundary standard. Confirm that the proposed revision is
    material, preserves the ultimate outcome and roadmap fit, and remains one
    coherent execution. Redirect an implementation detail, changed roadmap
@@ -41,9 +43,10 @@ formal standalone update entry or embedded reconciliation:
 6. Apply the operations standard's starting-state and overlap checks, then name
    the exact allowed planning and support-record paths.
 7. Emit the shared state block from `GOVERNANCE.md` with the checked values.
-   Standalone use reports `Phase: change update`. Embedded use reports the
-   governing phase with a `change-update` subphase, inherited permission plus
-   exact correction approval, and no implementation scope for the subphase.
+   Standalone use reports `Phase: update`. Embedded use retains the parent
+   `execution` or `review` phase, notes subordinate `change-update` activity,
+   inherited permission plus exact correction approval, and no implementation
+   scope for the subordinate workflow.
 
 Questions, research, and read-only analysis inherit only the unfinished current
 session phase they directly concern. This skill does not create hidden state
@@ -64,14 +67,14 @@ Choose exactly one disposition:
 - **Implementation only:** leave the adequate plan unchanged and route the
   bounded defect to execution.
 - **Plan and execute:** reconcile planning, then continue the retained or
-  explicitly amended Apply scope.
+  explicitly amended execution scope.
 - **Plan and remediate:** reconcile planning, perform the bounded remediation,
   validate it, and return for fresh independent review.
 
 If uncertainty, an architecture choice, destructive or external effects, or
 unbounded consequences prevent an exact combined proposal, recommend plan-only
 or request that material decision. Proposal generation is read-only and does
-not enter an Update subphase or grant mutation authority.
+not enter a subordinate Update workflow or grant mutation authority.
 
 ## Use upstream update mechanics
 
@@ -95,12 +98,13 @@ The exact set also declares one approval disposition:
 - **Plan only:** reconcile and validate the listed planning and support
   records, then stop before implementation.
 - **Plan and execute:** reconcile and validate the planning records, then
-  return to the retained Apply scope or enter the explicitly listed bounded
-  remediation/Apply transition and continue through only its approved
+  return to the retained execution scope or enter the explicitly listed
+  bounded remediation transition and continue through only its approved
   implementation, documentation, validation, and evidence.
 
-For unfinished Apply, state whether its existing permission already covers the
-implementation delta or whether the combined approval amends that exact scope.
+For unfinished execution, state whether its existing permission already covers
+the implementation delta or whether the combined approval amends that exact
+scope.
 For review remediation, identify the bounded transition and the independent
 re-review that follows; review does not directly edit implementation and
 remediation is not its own re-review.
@@ -118,7 +122,8 @@ reconciliation reveals another material revision, failed validation that
 changes the approved consequence, a new external effect, or work outside the
 set, leave it unapplied and obtain another approval. Then use upstream Update
 mechanics and resolved instructions to discover and reconcile existing
-artifacts coherently; the Update subphase itself never edits implementation.
+artifacts coherently; the subordinate Update workflow itself never edits
+implementation.
 
 ## Validate, checkpoint, and return
 
@@ -143,12 +148,12 @@ skill.
 For plan-only approval, report the revised plan and stop without entering or
 resuming implementation, review, completion, archive, or another roadmap
 action. For plan-and-execute approval, treat successful planning validation as
-an internal checkpoint and immediately return to the retained Apply scope or
-the explicitly approved remediation/Apply transition; do not request another
-routine owner approval. A remediation sequence returns to review for an
-independent re-check.
+an internal checkpoint and immediately return to the retained execution scope or
+the explicitly approved remediation transition; do not request another routine
+owner approval. A remediation sequence returns to review for an independent
+re-check.
 
 Use the canonical governance footer. An embedded return reports the retained
 governing phase. A standalone plan-and-execute completion reports the newly
-authorized Apply or remediation phase; a standalone plan-only completion does
-not resume another phase.
+authorized `execution` phase; a standalone plan-only completion remains
+`update` and does not resume another phase.

@@ -14,7 +14,7 @@ mutation authority.
 - **THEN** review reconstructs the result independently and declares only findings, evidence, and review-status write authority
 
 #### Scenario: Implementation is incomplete
-- **WHEN** qualification finds incomplete required Apply work
+- **WHEN** qualification finds incomplete required execution work
 - **THEN** review reports the unmet prerequisite and redirects to execution without pretending to pass
 
 ### Requirement: Standards-aligned verification
@@ -76,14 +76,22 @@ material risks, whether their evidence is observable, and whether any earlier
 observations remain valid after revisions. Review SHALL NOT infer human
 acceptance.
 
-After review passes, it SHALL present only the remaining acceptance tasks and
-ask the owner directly whether they want to record acceptance when satisfied
-and run `change-complete`. A request to run completion SHALL NOT itself count
-as acceptance unless the owner explicitly confirms the named observations.
+After review passes, it SHALL guide the owner through only the remaining
+acceptance tasks, one at a time. For each task it SHALL state the claim being
+tested, exact real-world actions, expected result, evidence or answer to
+return, what the agent can verify, and a safe alternative when the preferred
+action is unavailable. It SHALL then ask the owner directly whether they want
+to record acceptance when satisfied and run `change-complete`. Guidance or a
+request to run completion SHALL NOT itself count as acceptance unless the
+owner explicitly confirms the named observations.
 
 #### Scenario: Review passes before acceptance
 - **WHEN** independent review passes and acceptance is still absent
-- **THEN** review presents the minimum remaining owner observations and directly asks whether the owner wants to accept them when satisfied and run completion
+- **THEN** review guides the owner through the minimum remaining observations step by step and directly asks whether the owner wants to accept them when satisfied and run completion
+
+#### Scenario: Owner needs help obtaining real-world evidence
+- **WHEN** a remaining acceptance task requires an owner-visible action or observation
+- **THEN** review presents one actionable step with its expected result and requested evidence, helps interpret the response, and proceeds to the next task only when the current result is understood
 
 #### Scenario: Earlier observation remains valid
 - **WHEN** remediation did not change the accepted claim, behavior, evidence, risk, or owner-visible consequence

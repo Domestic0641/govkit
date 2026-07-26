@@ -72,7 +72,7 @@ accepted specifications are separated into:
 | --- | --- |
 | `change-initiation` | New or unfinished planning, roadmap trace, quality gate, and execution-approval boundary |
 | `change-update` | Material outcome-preserving planning correction and its approval record |
-| `change-execution` | Fresh or resumed Apply delivery and execution evidence |
+| `change-execution` | Fresh or resumed execution composed with upstream Apply and execution evidence |
 | `change-review` | Independent standards-aligned verification, findings, and acceptance readiness |
 | `change-completion` | Completion guards, spec sync, archive, roadmap effects, and partial-failure recovery |
 
@@ -105,9 +105,9 @@ Execution qualification distinguishes:
 
 - a complete unchanged pending plan whose invocation supplies
   plan-and-execute approval;
-- an already approved partial Apply that may resume without reapproving the
-  unchanged plan;
-- a completed Apply that belongs in review; and
+- an already approved partial execution that may resume without reapproving
+  the unchanged plan;
+- completed execution that belongs in review; and
 - changed, ambiguous, unsafe, or ineligible state requiring correction or an
   owner decision.
 
@@ -164,14 +164,23 @@ focused Verify analysis or direct inspection to establish what is actually
 complete. It corrects task status only when evidence supports the correction.
 
 Execution continues through all approved implementation, documentation,
-cleanup, validation, evidence, and task work. It stops before independent
+cleanup, validation, evidence, and task work as far as safely possible. A task
+group, routine checkpoint, or uncertainty resolvable by inspection is not a
+stop. Execution stops only when its scope is complete, a named owner decision
+is required, or a genuine safety, access, external-state, or inseparable-work
+blocker prevents further safe in-scope progress. It stops before independent
 review and creates only the shared explicit-path checkpoint. It does not
 duplicate Verify's full completeness/correctness/coherence report.
 
-### 5. Findings are classified before choosing Update
+### 5. Exceptional execution discoveries and review findings use bounded routing
 
-Execution and review automatically consolidate discovered problems into one
-coherent finding set:
+Upstream Apply does not produce a governed finding set. Ordinary execution
+observations, progress, and proof belong in evidence. Only an exceptional
+execution discovery—a defect, false plan assumption, unforeseen barrier, new
+consequence, or genuine blocker—enters correction routing. Review separately
+produces findings as part of its independent assessment.
+
+Execution discoveries and review findings use the same bounded routes:
 
 - an implementation defect against an adequate approved plan receives a
   bounded implementation-remediation proposal;
@@ -185,8 +194,8 @@ coherent finding set:
 - optional out-of-outcome work remains outside remediation.
 
 This proposal generation is automatic and read-only. It does not enter a
-state-changing Update subphase or require the owner to invoke Update manually.
-One owner approval then authorizes only the declared plan-only,
+state-changing subordinate Update workflow or require the owner to invoke
+Update manually. One owner approval then authorizes only the declared plan-only,
 implementation-only, or plan-and-remediate sequence. Approved planning changes
 are reconciled by `change-update`; approved implementation changes are
 performed by execution/Apply; and a fresh review independently checks the
@@ -213,9 +222,13 @@ consequence, classification, and exact disposition. Review does not edit
 implementation or approved planning. Optional stylistic preference alone is
 not blocking.
 
-After a passing review, the skill presents the remaining acceptance tasks and
-asks directly whether the owner wants to record acceptance when satisfied and
-run `change-complete`. Asking does not infer acceptance or activate completion.
+After a passing review, the skill guides the owner through each remaining
+acceptance task one at a time. For each task it states the claim being tested,
+exact real-world actions, expected result, evidence or answer to return, what
+the agent can verify, and a safe alternative when the preferred action is
+unavailable. It then asks directly whether the owner wants to record acceptance
+when satisfied and run `change-complete`. Guidance and asking do not infer
+acceptance or activate completion.
 
 ### 7. Human acceptance confirms the reviewed result
 
@@ -306,7 +319,7 @@ now.
   and completion-time accepted-spec verification before deleting the
   superseded capability.
 - **Resume qualification could become a second review.** Keep it focused on
-  establishing the remaining Apply scope; run Verify only for ambiguity,
+  establishing the remaining execution scope from upstream Apply progress; run Verify only for ambiguity,
   inconsistency, or material risk.
 - **A wrapper could drift into a second OpenSpec implementation.** Require the
   upstream responsibility map, reject copied task loops or artifact mechanics,

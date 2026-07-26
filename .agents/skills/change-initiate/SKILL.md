@@ -36,7 +36,7 @@ Invocation allows read-only checks before formal initiation:
    roadmap link or status transition; approved support records; and necessary
    project documentation or evidence.
 6. If the target is eligible, emit the shared state block from
-   `.openspec-kit/GOVERNANCE.md` with `Phase: change initiation`, the exact
+   `.openspec-kit/GOVERNANCE.md` with `Phase: initiation`, the exact
    invocation and approved artifacts, roadmap-driven or change-driven mode, the
    checked target, and the exact allowed paths. Then begin phase work.
 7. For a normal roadmap-driven initiation, mechanically move the selected

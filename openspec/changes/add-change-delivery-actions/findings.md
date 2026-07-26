@@ -54,3 +54,43 @@ publication is authorized during initiation.
 The normal next action remains
 `change-execute add-change-delivery-actions`, whose invocation approves the
 complete unchanged checkpointed plan and begins Apply.
+
+## 2026-07-26 — execution terminology and owner-guided acceptance
+
+### Trigger
+
+During partial execution, the owner found the governed phase name `apply`
+confusing, questioned whether execution “findings” were an output of upstream
+Apply, asked that execution continue until a genuine stopping condition, and
+asked for more practical help obtaining human-acceptance evidence. The owner
+then approved the exact plan-and-execute correction and clarified that phase
+names omit `change-`: `initiation`, `update`, `execution`, `review`, and
+`completion`. When Update runs inside another wrapper, the parent wrapper
+remains the actual phase.
+
+### Findings
+
+- `Apply` is the upstream OpenSpec implementation mechanism composed by
+  `change-execute`; using it as a governed phase or scope name obscures the
+  wrapper boundary.
+- Upstream Apply does not emit a governed finding set. Ordinary progress,
+  observations, and proof belong in execution evidence. Correction routing is
+  needed only for exceptional discoveries such as a defect, false assumption,
+  unforeseen barrier, new consequence, or genuine blocker.
+- The existing continuation rule was directionally correct but should state
+  that execution goes as far as safely possible, exhausts other safe in-scope
+  work, and does not stop at task groups, routine checkpoints, or uncertainty
+  resolvable by inspection.
+- Asking for acceptance without procedural guidance can leave the owner to
+  invent the real-world test. Review should guide each remaining task one at a
+  time with the claim, exact action, expected result, evidence to return,
+  agent-verifiable portion, and safe alternative.
+
+### Approved correction disposition
+
+The owner approved a plan-and-execute correction limited to this change's
+planning and support records, the five lifecycle wrapper skills, shared
+governance, installed orientation, validation, evidence, and checkpoint.
+Embedded `change-update` remains subordinate to the governing `execution`
+phase. No review, acceptance decision, completion, archive, roadmap mutation,
+push, publication, or unrelated work is authorized by this correction.

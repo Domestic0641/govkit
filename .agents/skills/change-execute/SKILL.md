@@ -1,6 +1,6 @@
 ---
 name: change-execute
-description: Implement or resume one approved OpenSpec change through its complete Apply scope, evidence, and local checkpoint, then stop before independent review.
+description: Implement or resume one approved OpenSpec change through its complete execution scope, evidence, and local checkpoint, then stop before independent review.
 ---
 
 # Execute a change
@@ -15,7 +15,7 @@ publication.
 The installed `openspec-apply-change` skill owns schema context discovery,
 task progress, and the implementation loop. This skill adds only governed
 qualification, approval, proportionate resume reconciliation, standards,
-evidence, finding routing, checkpoint, and stop behavior.
+evidence, exceptional-discovery routing, checkpoint, and stop behavior.
 
 ## Check the target
 
@@ -39,16 +39,16 @@ Invocation permits read-only qualification before formal execution entry:
 5. Classify the target:
    - a complete unchanged pending plan is eligible; this invocation supplies
      plan-and-execute approval;
-   - an unchanged approved partial Apply is eligible to resume its remaining
+   - unchanged approved partial execution is eligible to resume its remaining
      scope without reapproval;
-   - complete Apply belongs in `change-review`;
+   - completed execution belongs in `change-review`;
    - changed planning belongs in `change-update`;
    - missing artifacts or dependencies return before entry; and
    - unsafe, ambiguous, or inseparably overlapping state returns with the
      applicable canonical stop.
 6. For an eligible target, preserve execution approval in a visible
    change-local record, then emit the governance state block with
-   `Phase: change execution`, exact approval evidence, mode, change and roadmap
+   `Phase: execution`, exact approval evidence, mode, change and roadmap
    item, allowed paths, and starting checkpoint.
 
 Repository state is evidence, not authority. Do not declare execution before
@@ -80,19 +80,28 @@ every reported context file.
 Apply the shared coding, architecture, testing/evidence, documentation, and
 project-owned rules at their points of need. Complete all approved
 implementation, documentation, cleanup, validation, evidence, and task-ledger
-work while no canonical stop applies. Mark each task complete only when its
-implementation and required proof exist.
+work as far as safely possible while no canonical stop applies. A task group,
+routine checkpoint, or uncertainty resolvable through authorized inspection
+is not a stop. If a concrete blocker affects only part of the scope, complete
+every other safe in-scope action before returning control. Mark each task
+complete only when its implementation and required proof exist.
 
 Record the behavior exercised, command or observation, result, relevant path,
 and limitation. Execution observations may support later acceptance but cannot
 record formal acceptance before fresh review.
 
-## Classify findings
+## Handle exceptional execution discoveries
 
-Before choosing a route, classify each finding:
+Upstream Apply does not produce a governed finding set. Record ordinary task
+progress, implementation observations, and proof as execution evidence.
+Correction routing applies only when implementation exposes an exceptional
+discovery: a defect, false plan assumption, unforeseen barrier, new
+consequence, or genuine blocker.
+
+Before choosing a route, classify each exceptional discovery:
 
 - fix an implementation defect against an adequate plan when the correction
-  is already within the approved Apply scope;
+  is already within the approved execution scope;
 - use `change-update` read-only qualification and exact proposal generation
   for a material plan defect;
 - route roadmap strategy to `roadmap-develop`;
@@ -114,8 +123,11 @@ Report the commit SHA and remaining unrelated dirt.
 
 Add execution approval, completed work, evidence, limitations, acceptance
 status, and the stop-before-review result to the handoff. Continue until all
-execution-owned work is complete or a canonical stop applies. The only normal
-next action is a separately invoked fresh `change-review <change>`.
+execution-owned work is complete, a named owner decision is required, or a
+genuine safety, access, external-state, or inseparable-work blocker prevents
+further safe in-scope progress. Do not stop arbitrarily. The only normal next
+action after completed execution is a separately invoked fresh
+`change-review <change>`.
 
 Use the canonical governance footer. Do not invoke review, completion,
 archive, roadmap transition, successor work, push, or publication.

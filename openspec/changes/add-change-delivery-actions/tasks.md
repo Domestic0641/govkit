@@ -26,12 +26,12 @@
 
 ## 4. Implement Fresh and Resumed Execution
 
-- [x] 4.1 Create `.agents/skills/change-execute/SKILL.md` with phase-specific target qualification for a fresh pending plan, an approved partial Apply, completed execution, changed planning, missing dependencies, and unsafe or ambiguous state.
+- [x] 4.1 Create `.agents/skills/change-execute/SKILL.md` with phase-specific target qualification for a fresh pending plan, approved partial execution, completed execution, changed planning, missing dependencies, and unsafe or ambiguous state.
 - [x] 4.2 Use upstream Apply instructions and schema-reported context as the canonical task execution mechanism; do not copy its task loop or context discovery.
 - [x] 4.3 Implement proportionate resume reconciliation across the approved checkpoint, task ledger, implementation, documentation, findings, evidence, and action-owned Git history. Continue directly when they agree.
 - [x] 4.4 Invoke focused inspection or upstream Verify only when earlier completion is inconsistent, materially ambiguous, ownership is unclear, or risk warrants stronger proof. Correct task status only from evidence.
-- [x] 4.5 Continue all approved implementation, documentation, cleanup, validation, evidence, and task work until complete or a canonical stop applies; then create the shared explicit-path checkpoint and stop before review.
-- [x] 4.6 Classify execution findings into in-scope implementation correction, material planning correction, roadmap strategy, independent work, or optional follow-up. Obtain one exact Update proposal automatically when planning must change.
+- [x] 4.5 Continue all approved implementation, documentation, cleanup, validation, evidence, and task work as far as safely possible; do not stop at task groups, routine checkpoints, or uncertainty resolvable by inspection. Complete every other safe in-scope action before returning for a genuine blocker, named decision, or completed execution; then create the shared explicit-path checkpoint and stop before review.
+- [x] 4.6 Distinguish ordinary upstream Apply progress and execution observations, which belong in evidence, from exceptional execution discoveries such as defects, false assumptions, unforeseen barriers, new consequences, or genuine blockers. Route only exceptional discoveries through the bounded correction classification and obtain one exact Update proposal automatically when planning must change.
 
 ## 5. Implement Independent Standards-Aligned Review
 
@@ -41,7 +41,7 @@
 - [x] 5.4 Record durable findings with severity, affected requirement, standard, or path, evidence, consequence, classification, and exact disposition. Prevent a pass while a blocking finding remains.
 - [x] 5.5 Consolidate findings into one implementation-only, plan-only, plan-and-remediate, roadmap, or separate-change proposal. Use read-only Update proposal generation automatically when planning must change.
 - [x] 5.6 After approved remediation, return for fresh independent review without treating the remediating context or its validation as review evidence.
-- [x] 5.7 After review passes, present only the remaining acceptance tasks and ask directly whether the owner wants to record acceptance when satisfied and run `change-complete`. Do not infer either decision.
+- [x] 5.7 After review passes, guide the owner through only the remaining acceptance tasks one at a time. State the tested claim, exact real-world actions, expected result, evidence or answer to return, agent-verifiable portion, and safe alternative; then ask directly whether the owner wants to record acceptance when satisfied and run `change-complete`. Do not infer either decision.
 
 ## 6. Implement Proportionate Human Acceptance
 
@@ -52,7 +52,7 @@
 
 ## 7. Implement Guarded Completion and Capability Migration
 
-- [x] 7.1 Create `.agents/skills/change-complete/SKILL.md` with guards for completed Apply work, strict validation, fresh passing review, resolved findings, valid post-review acceptance, dependencies, Git scope, and exact sync/archive/roadmap authority.
+- [x] 7.1 Create `.agents/skills/change-complete/SKILL.md` with guards for completed execution work, strict validation, fresh passing review, resolved findings, valid post-review acceptance, dependencies, Git scope, and exact sync/archive/roadmap authority.
 - [x] 7.2 Implement the zero-mutation failure path for missing review, acceptance, validation, dependency, safety, or authority, routing actionable work to its existing owner without a completion-specific remediation workflow.
 - [x] 7.3 Use installed OpenSpec Sync and Archive mechanics, compare every delta with accepted specs, verify the new focused planning and delivery capabilities, and remove the empty superseded planning capability only after full migration proof.
 - [x] 7.4 Verify accepted specs and archived change artifacts after synchronization and archive. Do not manually fabricate OpenSpec state.
@@ -62,20 +62,20 @@
 
 ## 8. Document and Map the Lifecycle
 
-- [x] 8.1 Update `.openspec-kit/README.md` and focused installed guidance with concise human orientation for initiation, Update, execute, review, acceptance, complete, correction, and roadmap archive; link to canonical owners instead of copying procedure.
+- [x] 8.1 Update `.openspec-kit/README.md`, governance, and focused installed guidance so the five change-lifecycle phases are `initiation`, `update`, `execution`, `review`, and `completion`; reserve `Apply` for the upstream mechanism and retain the parent phase when Update is embedded. Keep concise human orientation for acceptance, correction, and roadmap archive and link to canonical owners instead of copying procedure.
 - [x] 8.2 Update root `README.md` or other project-owned orientation only for real repository-specific discovery or status consequences.
 - [x] 8.3 Map every focused capability requirement and scenario to its implementing skill, canonical shared contract, documentation surface, validation, and evidence.
-- [x] 8.4 Search all consumers for stale `change-planning-actions` ownership, umbrella delivery terminology, opaque repository-activation wording, duplicated remediation flows, fixed acceptance counts, stale stop meanings, missing entrypoints, and invalid links.
+- [x] 8.4 Search all consumers for stale `change-planning-actions` ownership, umbrella delivery terminology, governed `Apply` phase or scope wording, noncanonical lifecycle phase labels, opaque repository-activation wording, duplicated remediation flows, fixed acceptance counts, stale stop meanings, missing entrypoints, and invalid links.
 - [x] 8.5 Record `roadmap-develop`, `change-initiate`, `change-update`, `change-execute`, `change-review`, and `change-complete` as the exact future `manage-documentation` consumer set without adding placeholder behavior now.
 - [x] 8.6 Review each wrapper against its upstream responsibility map and remove copied artifact discovery, planning cadence, task execution, Verify heuristics, synchronization, archive, or other upstream mechanics unless the approved gap exception applies.
 
 ## 9. Validate and Exercise Execution
 
 - [x] 9.1 Run strict OpenSpec validation; requirement/scenario migration mapping; capability-name and stale-reference checks; applicable standards, consumer, and upstream-responsibility mapping; searches for duplicated upstream task loops, artifact mechanics, Verify heuristics, synchronization, and archive behavior; managed-block identity; distribution; local-link; whitespace; and `git diff --check` validation.
-- [ ] 9.2 Invoke `change-execute` on this actual pending change and record plan approval, upstream Apply use, uninterrupted execution, evidence, checkpoint behavior, and the stop before review.
-- [ ] 9.3 Create a real durable partial execution state during the authorized work only when the natural task sequence provides one, then resume in a fresh session and record the proportionate reconstruction. Do not manufacture a defect or arbitrary user handoff solely for evidence.
-- [ ] 9.4 If natural partial state is unavailable, record that limitation and use the strongest focused structural or repository evidence without claiming full real-use acceptance of resume behavior.
-- [ ] 9.5 Review every action-owned path and diff, stage and commit only the validated execution-owned set, and report unrelated remaining dirt without pushing.
+- [x] 9.2 Invoke `change-execute` on this actual pending change and record plan approval, upstream Apply use, uninterrupted execution, evidence, checkpoint behavior, and the stop before review.
+- [x] 9.3 Create a real durable partial execution state during the authorized work only when the natural task sequence provides one, then resume in a fresh session and record the proportionate reconstruction. Do not manufacture a defect or arbitrary user handoff solely for evidence.
+- [x] 9.4 If natural partial state is unavailable, record that limitation and use the strongest focused structural or repository evidence without claiming full real-use acceptance of resume behavior.
+- [x] 9.5 Review every action-owned path and diff, stage and commit only the validated execution-owned set, and report unrelated remaining dirt without pushing.
 
 ## 10. Exercise Review, Correction, and Acceptance
 

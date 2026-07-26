@@ -46,11 +46,12 @@ implementation.
 
 ### Requirement: Seamless correction proposal and approval
 Execution or review MAY invoke Update's read-only qualification and proposal
-generation without a separate owner command when discovered findings may
-require planning changes. This automatic proposal step SHALL consolidate the
-material finding, affected artifacts, implementation consequence, validation,
-risk, and recommended disposition. It SHALL NOT edit planning or
-implementation or enter a state-changing Update subphase.
+generation without a separate owner command when an exceptional execution
+discovery or review finding may require planning changes. This automatic
+proposal step SHALL consolidate the material discovery or finding, affected
+artifacts, implementation consequence, validation, risk, and recommended
+disposition. It SHALL NOT edit planning or implementation or enter a
+state-changing subordinate Update workflow.
 
 Every proposal SHALL declare exactly one applicable disposition:
 
@@ -59,9 +60,10 @@ Every proposal SHALL declare exactly one applicable disposition:
 - **Implementation only:** leave the adequate plan unchanged and remediate the
   exact approved implementation scope through execution.
 - **Plan and execute:** reconcile and validate planning, then continue the
-  exact retained or amended Apply scope when Update is embedded in execution.
+  exact retained or amended execution scope when Update is embedded in
+  execution.
 - **Plan and remediate:** reconcile and validate planning, remediate the exact
-  retained or amended Apply scope, validate it, and return for fresh
+  retained or amended execution scope, validate it, and return for fresh
   independent review.
 
 The owner SHALL receive one consolidated approval request. After approval, an
@@ -80,7 +82,7 @@ require another owner decision.
 
 #### Scenario: Owner approves plan and execute
 - **WHEN** execution presents an exact plan-and-execute correction and the owner approves it
-- **THEN** Update reconciles planning and execution continues the retained or amended Apply scope without an intermediate approval
+- **THEN** Update reconciles planning and execution continues the retained or amended execution scope without an intermediate approval
 
 #### Scenario: Owner approves plan only
 - **WHEN** the exact proposal declares plan-only and the owner approves it
@@ -90,8 +92,8 @@ require another owner decision.
 - **WHEN** Apply is unfinished but the owner approves only planning reconciliation
 - **THEN** Update leaves implementation unchanged and later execution requires its own authority
 
-#### Scenario: Combined approval amends unfinished Apply scope
-- **WHEN** an exact required implementation delta is outside retained Apply authority and the combined proposal names that amendment
+#### Scenario: Combined approval amends unfinished execution scope
+- **WHEN** an exact required implementation delta is outside retained execution authority and the combined proposal names that amendment
 - **THEN** approval authorizes only the listed planning correction and amended execution scope
 
 #### Scenario: Proposal generation finds uncertainty
@@ -100,7 +102,7 @@ require another owner decision.
 
 #### Scenario: Embedded update inherits governing authority
 - **WHEN** execution or review invokes an approved correction for its selected change
-- **THEN** Update operates as a subordinate planning-only workflow and returns without independently resuming delivery
+- **THEN** Update operates as a subordinate planning-only workflow, retains the parent `execution` or `review` phase label, and returns without independently resuming delivery
 
 #### Scenario: Fresh update session is useful
 - **WHEN** a prior phase stopped or a clean context reduces anchoring

@@ -4,9 +4,10 @@
 Planning-correction authority and execution authority SHALL remain distinct,
 but the owner MAY grant them together through one exact declared sequence.
 Execution or review MAY automatically invoke read-only `change-update`
-qualification and proposal generation to consolidate findings without entering
-a state-changing Update subphase. That proposal step SHALL NOT edit planning
-or implementation and SHALL NOT itself grant delivery authority.
+qualification and proposal generation to consolidate exceptional execution
+discoveries or review findings without entering a state-changing subordinate
+Update workflow. That proposal step SHALL NOT edit planning or implementation
+and SHALL NOT itself grant delivery authority.
 
 A proposal spanning planning reconciliation and implementation or remediation
 SHALL declare its disposition, name every affected surface and material
@@ -24,8 +25,8 @@ treat remediation as independent review; or suppress a new decision when
 planning validation, scope, risk, permissions, destructive or external
 effects, or another material consequence changes.
 
-#### Scenario: Findings automatically produce a correction proposal
-- **WHEN** execution or review discovers findings that may require planning changes
+#### Scenario: Material learning automatically produces a correction proposal
+- **WHEN** an exceptional execution discovery or review finding may require planning changes
 - **THEN** it may use Update's read-only qualification to produce one exact proposal without editing planning or requiring a separate Update command
 
 #### Scenario: One approval covers planning and execution
@@ -88,6 +89,22 @@ contract rather than duplicate it.
 - **THEN** the action produces the exact applicable correction proposal and returns `Approval required` before changing planning or unapproved implementation
 
 ## ADDED Requirements
+
+### Requirement: Canonical change-lifecycle phase names
+Governed change-lifecycle state declarations SHALL use `initiation`, `update`,
+`execution`, `review`, and `completion`, matching the focused wrapper skill
+names without the `change-` prefix. `Apply` SHALL name the composed upstream
+OpenSpec mechanism, not a governed phase. When Update is invoked within
+execution or review, the parent phase SHALL remain the reported governing
+phase.
+
+#### Scenario: Standalone wrapper enters its phase
+- **WHEN** a focused change wrapper enters formal state-changing work
+- **THEN** its state declaration uses the corresponding canonical phase name
+
+#### Scenario: Update is embedded in another wrapper
+- **WHEN** execution or review invokes Update as an approved subordinate correction
+- **THEN** the state declaration continues to report `execution` or `review` respectively
 
 ### Requirement: Upstream workflow composition and non-duplication
 Toolkit workflows that wrap or extend OpenSpec SHALL inspect the current
