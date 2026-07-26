@@ -6,6 +6,9 @@ Execution implemented that procedure in `change-complete`, but the accepted
 specification retained `MAY` and the real completion changed only the
 delivery item. The documentation-management successor remained Proposed and
 the roadmap continued to point at the already completed delivery action.
+Later roadmap development repaired that mechanical state before this change's
+execution, so the failure is now preserved historical evidence rather than a
+live transition this change can honestly repeat.
 
 Roadmaps are deliberately human-maintained Markdown, not a database. The
 repair therefore needs a precise evidence rule an agent can apply without
@@ -141,12 +144,14 @@ Alternatives rejected:
 
 ### 5. Evidence combines real use with a small boundary matrix
 
-The primary proof is completion of this actual change:
+The primary proof is implementation and completion of this actual change:
 
 - this item becomes Done;
-- `add-documentation-management` alone becomes Ready;
-- the next-action pointer names its initiation; and
-- no documentation-management action begins.
+- the independently governed documentation-management item's then-current
+  status and next-action pointer remain unchanged by this completion;
+- no documentation-management action is begun by this completion; and
+- the historical missed transition remains sufficient to exercise the focused
+  recovery boundary without fabricating a second live miss.
 
 A focused evidence table applies the eligibility rule to the smallest cases
 needed to protect the boundary: exact stale state, unmet dependency without
@@ -173,7 +178,7 @@ Each changed scope element has an explicit documentation action:
 | Human orientation | No change: the kit README already routes completion, initiation, and roadmap ownership without promising optional status semantics |
 
 This avoids new guides, repeated rules in governance or the roadmap standard,
-and documentation-management scope before its own change.
+and documentation-management scope owned by its independent change.
 
 ## Risks / Trade-offs
 

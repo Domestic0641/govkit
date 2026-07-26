@@ -18,24 +18,29 @@ miss.
   declared dependency-ready successor Ready and updates the roadmap's
   next-action pointer, while `change-initiate` can recover a narrowly evidenced
   missed mechanical readiness transition without rewriting roadmap strategy.
-- **Primary real-use scenario:** Complete this change against the real
-  incomplete-transition evidence. Completion must move
-  `add-documentation-management` from Proposed to Ready and point the roadmap
-  to its initiation without starting it. A focused boundary check must also
-  distinguish the exact recoverable stale state from strategic ambiguity.
+- **Primary real-use scenario:** Implement and complete this change against
+  the preserved delivery-transition failure. Because later roadmap development
+  already repaired the documentation-management status and pointer, completion
+  must mark only this item Done and preserve that independently governed
+  item's then-current status, pointer, and action state. A focused boundary
+  check must distinguish the historical recoverable stale state from strategic
+  ambiguity.
 - **Human acceptance:** After independent review, the owner confirms that the
-  documentation-management item alone became Ready, the next action names its
-  initiation, no successor action began, and the recovery rule cannot promote
-  a target when dependencies, gates, conflicts, or roadmap intent are unclear.
+  completion and recovery contracts are deterministic, this change's
+  completion did not disturb or begin the independently governed
+  documentation-management action, and the recovery rule cannot promote a
+  target when dependencies, gates, conflicts, or roadmap intent are unclear.
 - **Dependencies and past context:** `add-change-delivery-actions` is accepted
   and archived. Its approved design and tasks required the ordinary successor
   transition, while the completion checkpoint changed only the delivered
-  item's status. The roadmap and brief record the resulting corrective
-  decision.
-- **Future integration:** Documentation management depends on this correction.
-  This change enables its normal initiation but does not plan or implement its
-  documentation architecture, lifecycle duties, standalone skill, or project
-  overlay.
+  item's status. Later roadmap development mechanically repaired the
+  documentation-management readiness state and pointer before this execution;
+  the archived failure remains the evidence for the behavioral correction.
+- **Future integration:** Documentation management is independently eligible
+  and may proceed under its own governed action. This change does not plan or
+  implement its documentation architecture, lifecycle duties, standalone
+  skill, or project overlay, and its overlapping lifecycle-wrapper writes must
+  be sequenced before concurrent execution.
 - **Non-goals:** Strategic roadmap repair, automatic selection among multiple
   credible successors, automatic successor initiation, documentation
   management, a roadmap parser or controller, hidden lifecycle state, a

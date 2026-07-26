@@ -1,6 +1,6 @@
 ## 1. Reconfirm Scope and Owners
 
-- [ ] 1.1 Reconfirm the archived delivery change, accepted specifications, live roadmap, support brief, current skills, active changes, and Git state still support one bounded mechanical correction.
+- [ ] 1.1 Reconfirm the archived delivery change, accepted specifications, live roadmap, support brief, current skills, active changes, and Git state still support one bounded mechanical correction while treating the repaired documentation-management state as independent work.
 - [ ] 1.2 Record the exact completion and initiation eligibility facts and the action-owned paths; route any changed objective, sequence, dependency, boundary, proof strategy, or inseparable overlap to its owner.
 - [ ] 1.3 Build a small canonical-owner and consumer checklist covering the two accepted specs, two skills, roadmap handoff, change evidence, and existing orientation links.
 
@@ -31,7 +31,7 @@
 
 ## 6. Exercise Real Use and Hand Off
 
-- [ ] 6.1 During execution and review, preserve the real predecessor failure as evidence and verify implementation without changing documentation-management status or starting its change.
+- [ ] 6.1 During execution and review, preserve the real predecessor failure as evidence and verify implementation without changing or starting the independently governed documentation-management action.
 - [ ] 6.2 After passing independent review, guide the owner through the minimum acceptance observations for deterministic status/pointer behavior, recovery boundaries, and understandable stop behavior.
-- [ ] 6.3 Complete this change through the normal guarded workflow and verify the live roadmap marks this item Done, marks only `add-documentation-management` Ready, points to `change-initiate add-documentation-management`, and begins no successor action.
+- [ ] 6.3 Complete this change through the normal guarded workflow and verify the live roadmap marks this item Done while preserving the independently governed documentation-management item's then-current status, pointer, and action state.
 - [ ] 6.4 Preserve the resulting accepted specs, archived change evidence, roadmap state, checkpoint, validation limitations, and exactly one next governed action.
