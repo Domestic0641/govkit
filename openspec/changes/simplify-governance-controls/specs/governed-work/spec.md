@@ -1,18 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Exact owner waivers override repository checks
-An exact owner instruction SHALL override any repository-governance check for
-the named target and requested result. The instruction SHALL either name the
-check being waived or explicitly waive all remaining repository-governance
-checks for that target and result. The action SHALL inspect and report each
-waived check but SHALL NOT require another routine confirmation.
+Governed actions SHALL apply the owner-waiver policy defined in governance.
+When an exact instruction satisfies that policy for one named target and
+result, the action SHALL honor the named or all-remaining-checks waiver without
+another routine confirmation.
 
 Every skipped obligation SHALL be recorded as `waived`, never `passed`.
-An owner waiver SHALL NOT bypass platform or system controls, truthfulness,
-authority over external systems or third parties, or the need for an operation
-to succeed before success is reported. Silence, repository status, a vague
-  request to finish, or an ordinary lifecycle-skill invocation SHALL NOT imply
-  a waiver.
+The action SHALL continue to obey governance's non-waivable limits and SHALL
+report failed operations honestly. Silence, repository status, a vague request
+to finish, or an ordinary lifecycle-skill invocation SHALL NOT imply a waiver.
 
 #### Scenario: Owner waives one named check
 - **WHEN** the owner names one change, the requested completion result, and the
@@ -34,7 +31,8 @@ to succeed before success is reported. Silence, repository status, a vague
 
 #### Scenario: A waiver cannot create a false fact
 - **WHEN** the owner waives validation or review but an archive operation fails
-- **THEN** the action records the waived validation or review and reports the archive failure rather than claiming completion
+- **THEN** the action records the waived validation or review and reports the
+  archive failure rather than claiming completion
 
 ### Requirement: Approval covers corrections needed for the same result
 An approval SHALL authorize every correction needed to achieve the exact
@@ -78,7 +76,9 @@ ownership is unclear, SHALL be put in sequence or returned for an owner
 decision.
 
 #### Scenario: Concurrent work changes evidence but not implementation
-- **WHEN** another action changes a roadmap, specification, fixture, or workflow state on which the selected change's completion claim depends without editing its implementation files
+- **WHEN** another action changes a roadmap, specification, fixture, or
+  workflow state used by the selected change's completion evidence without
+  editing its implementation files
 - **THEN** the selected action treats the work as overlap and repeats or
   sequences the affected evidence check before claiming completion
 
@@ -86,16 +86,47 @@ decision.
 - **WHEN** an inspected concurrent change cannot affect any named claim
 - **THEN** the action records that boundary and continues without creating a global concurrency lock
 
+### Requirement: Shared rules have one operational owner
+Each shared governance rule SHALL have one operational source. Exact
+owner-waiver eligibility, wording, limits, and non-waivable controls SHALL be
+defined only in governance. Shared roadmap readiness, missed-transition,
+early-planning, and successor classification SHALL be defined only in the
+roadmap standard.
+
+Root instructions, other standards, and lifecycle skills SHALL link to the
+shared source and state only their local trigger, record, or workflow effect.
+Specifications MAY define observable behavior but SHALL NOT become a second
+operational procedure.
+
+#### Scenario: A lifecycle skill applies an owner waiver
+- **WHEN** a lifecycle skill needs to decide whether an owner waiver is valid
+- **THEN** it applies the governance rule and records only its phase-specific
+  result instead of restating the waiver policy
+
+#### Scenario: Initiation and completion classify a roadmap transition
+- **WHEN** initiation or completion must classify readiness, recovery, early
+  planning, or a successor transition
+- **THEN** it applies the roadmap standard and states only the planning or
+  completion action that follows
+
 ### Requirement: Delivery tasks and review or acceptance results
 `tasks.md` SHALL track only implementation, required documentation, cleanup,
 validation, evidence collection, and concise evidence status or links. It
 SHALL NOT encode independent review, acceptance, completion, archive, or
 roadmap successor transitions as incomplete delivery tasks.
 
-The workflows that perform those later actions, and their concise visible
-records, SHALL track them. Every applicable review or acceptance obligation
-SHALL end with one honest recorded result: `passed`, `delegated`,
-`not applicable`, or `waived`.
+Once execution begins, every change SHALL maintain one change-local
+`evidence.md`. Planning artifacts SHALL define what must be proved;
+`evidence.md` SHALL record actual automated checks, real-use observations,
+independent review, human acceptance, completion, archive, roadmap-transition
+results, relevant paths or commits, and limitations. It SHALL remain with the
+change after archive.
+
+Actionable review findings MAY use a linked `findings.md`. A separate
+`acceptance.md` SHALL NOT be created because acceptance judges the same
+evidence and belongs in its durable history. Every applicable review or
+acceptance obligation SHALL end with one honest recorded result: `passed`,
+`delegated`, `not applicable`, or `waived`.
 
 #### Scenario: Implementation is complete before review
 - **WHEN** every implementation, documentation, cleanup, validation, and
@@ -107,3 +138,14 @@ SHALL end with one honest recorded result: `passed`, `delegated`,
 - **WHEN** an exact owner waiver skips a review or acceptance obligation
 - **THEN** the workflow record marks it `waived` with the known limitation and
   does not add a fake completed task
+
+#### Scenario: Execution begins
+- **WHEN** an approved change enters execution
+- **THEN** execution creates or continues `evidence.md` and records results
+  there rather than adding lifecycle checkboxes to `tasks.md`
+
+#### Scenario: Acceptance is recorded
+- **WHEN** review identifies a human observation and the owner supplies its
+  result
+- **THEN** the claim, observation, result, actor or accepted source, and
+  limitation are recorded in `evidence.md` without creating `acceptance.md`

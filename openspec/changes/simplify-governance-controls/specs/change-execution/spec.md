@@ -25,3 +25,24 @@ destructive effects, or external effects.
   permission, destructive operation, or importantly different risk
 - **THEN** execution preserves safe in-scope progress and returns for an exact
   owner decision before making that change
+
+### Requirement: Execution maintains the durable evidence record
+Once execution begins, execution SHALL create or continue the change-local
+`evidence.md`. It SHALL record the approved result and scope, implementation
+checkpoint, automated commands and observations, actual results, relevant
+paths or commits, and limitations. It SHALL distinguish completed evidence
+from planned review, human acceptance, completion, archive, and roadmap work.
+
+`tasks.md` MAY link to concise evidence entries but SHALL NOT copy later
+lifecycle work. Execution SHALL NOT create `acceptance.md` or infer human
+acceptance from automated results.
+
+#### Scenario: Automated validation runs
+- **WHEN** execution runs an approved validation or real-use check
+- **THEN** it records the claim, command or observation, result, relevant path
+  or commit, and limitation in `evidence.md`
+
+#### Scenario: Human acceptance is still pending
+- **WHEN** automated checks pass but owner-visible judgment remains
+- **THEN** execution records the remaining obligation without marking it
+  passed or adding it as an incomplete delivery task

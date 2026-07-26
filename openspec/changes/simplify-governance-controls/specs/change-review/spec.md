@@ -1,10 +1,14 @@
 ## MODIFIED Requirements
 
 ### Requirement: Findings and low-ceremony correction routing
-Review SHALL record each actionable finding with its severity, affected
-requirement, standard, or path, evidence, effect, correction type, and final
-result. Blocking findings SHALL prevent a pass. Review SHALL NOT edit
-implementation or approved planning.
+Review SHALL record each actionable finding in a linked `findings.md` with its
+severity, affected requirement, standard, or path, evidence, effect, correction
+type, and final result. Blocking findings SHALL prevent a pass. Review SHALL
+NOT edit implementation or approved planning.
+
+Review SHALL record the reviewed commit, overall result, and a link to any
+`findings.md` in `evidence.md`. When there are no actionable findings, it
+SHALL NOT create an empty findings file.
 
 Review SHALL consolidate related findings and automatically choose the
 smallest correction route:
@@ -47,7 +51,8 @@ SHALL NOT certify its own work.
 
 #### Scenario: A correction finishes
 - **WHEN** the authorized correction and focused validation finish
-- **THEN** findings are marked addressed and the change returns for fresh independent review unless that protection has been explicitly waived
+- **THEN** findings are marked addressed and the change returns for fresh
+  independent review unless that check has been explicitly waived
 
 ### Requirement: Post-review human acceptance and completion invitation
 Review SHALL identify only the owner-visible claims and important risks that
@@ -65,6 +70,9 @@ whether completion should proceed. Each obligation SHALL have one recorded
 result: `passed`, `delegated`, `not applicable`, or `waived`. Review SHALL NOT
 infer a result or describe a waiver as a pass.
 
+The remaining observations and their eventual results SHALL be recorded in
+`evidence.md`. Review SHALL NOT create `acceptance.md`.
+
 #### Scenario: An evidence summary is enough
 - **WHEN** an internal or documentation change has no owner-visible behavior that requires a separate real-use action
 - **THEN** review presents the verified evidence and asks once whether the
@@ -72,7 +80,8 @@ infer a result or describe a waiver as a pass.
 
 #### Scenario: Observable actions remain
 - **WHEN** a user-interface, installation, workflow, or integration claim requires owner-visible use to establish it
-- **THEN** review presents the smallest set of actions covering the distinct claims and risks before the consolidated satisfaction and completion question
+- **THEN** review presents the smallest set of actions covering the distinct
+  claims and risks before the combined satisfaction and completion question
 
 #### Scenario: Earlier observation remains valid
 - **WHEN** the correction did not change the accepted claim, behavior,
@@ -84,3 +93,8 @@ infer a result or describe a waiver as a pass.
 - **THEN** review records `delegated` with the named source and result or
   `waived` with the limitation, without claiming that the owner performed or
   passed the observation
+
+#### Scenario: Review passes without findings
+- **WHEN** independent review passes and identifies no actionable finding
+- **THEN** review records the reviewed commit and passing result in
+  `evidence.md` without creating an empty `findings.md`

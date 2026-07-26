@@ -44,6 +44,11 @@ owner to waive a governance check for one named result.
   validation, and evidence work. Review, acceptance, completion, archive, and
   successor transitions remain with the workflows that perform them or in a
   short linked record.
+- Require one change-local `evidence.md` once execution begins. It records
+  automated checks, independent review, human acceptance, completion, archive,
+  and roadmap-transition results. Do not create a separate `acceptance.md`;
+  planning artifacts state what must be proved, while `evidence.md` records
+  what actually happened.
 - Check for overlap in both the files an action changes and the files or state
   its evidence relies on. Re-run affected checks when concurrent work makes
   that evidence unreliable.
@@ -52,6 +57,9 @@ owner to waive a governance check for one named result.
   fixed series of confirmations.
 - Define each shared rule once in governance or a shared standard. Keep the
   lifecycle skills short and consistent by linking to those rules.
+- Keep the accepted transition-recovery behavior while moving shared roadmap
+  readiness and successor rules to one standard. `change-initiate` and
+  `change-complete` should state only their short, workflow-specific actions.
 
 ## Capabilities
 
@@ -62,25 +70,30 @@ None.
 ### Modified Capabilities
 
 - `governed-work`: Adds exact owner waivers, approval that covers corrections
-  needed for the same result, delivery-only task lists, evidence-aware overlap
-  checks, and honest final results for review and acceptance obligations.
+  needed for the same result, delivery-only task lists, one durable
+  `evidence.md`, evidence-aware overlap checks, and honest final results for
+  review and acceptance obligations.
 - `change-initiation`: Plans delivery work only and identifies the files and
-  state that its evidence depends on before the plan is ready to execute.
+  state that its evidence depends on before the plan is ready to execute. It
+  uses a short reference to shared roadmap transition rules.
 - `change-execution`: Uses the existing approval for corrections needed to
-  deliver the same result and keeps tasks separate from later workflow work.
+  deliver the same result, records automated and real-use results in
+  `evidence.md`, and keeps tasks separate from later workflow work.
 - `change-update`: Separates plan wording fixes required by an authorized
   correction from changes that introduce a new result or important effect.
 - `change-review`: Matches acceptance to visible risk, routes in-scope
-  corrections directly, and records passes and waivers honestly.
+  corrections directly, records review and acceptance in `evidence.md`, and
+  uses `findings.md` only when findings need a separate record.
 - `change-completion`: Honors an exact owner waiver of repository checks, uses
-  the recorded acceptance results, and never treats a waiver as a passing
-  review.
+  the recorded acceptance results, appends the actual completion, archive, and
+  roadmap-transition results to `evidence.md`, uses concise shared roadmap
+  rules, and never treats a waiver as a passing review.
 
 ## Impact
 
-- Revises `.openspec-kit/GOVERNANCE.md`, the operations, change-boundary, and
-  testing/evidence standards, and only the lifecycle skills that use the
-  changed shared rules.
+- Revises `.openspec-kit/GOVERNANCE.md`, the operations, change-boundary,
+  testing/evidence, and roadmap standards, and only the lifecycle skills that
+  use the changed shared rules.
 - Revises six accepted capabilities through delta specifications and updates
   concise human guidance only where people need it to find the changed rules.
 - Must preserve the accepted transition-recovery behavior.
@@ -102,6 +115,12 @@ None.
   Replace the stale standalone trace with roadmap item 4 and record the
   accepted transition-recovery dependency and the documentation/fast-workflow
   sequence.
+- **Additional correction:** Use `evidence.md` as the one durable record for
+  automated evidence, review, human acceptance, completion, archive, and
+  roadmap-transition results. Keep `findings.md` optional, do not add
+  `acceptance.md`, define owner-waiver policy once, and shorten the
+  transition-recovery additions by linking lifecycle skills to one shared
+  roadmap rule.
 - **Permission:** Plan only. This update does not authorize implementation.
 
 ## Approval Status

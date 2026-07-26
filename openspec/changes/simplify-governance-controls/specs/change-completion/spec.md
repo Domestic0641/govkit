@@ -6,24 +6,27 @@ completion. It SHALL inspect completed
 delivery tasks, strict OpenSpec validation, independent review, blocking
 findings, post-review human acceptance, dependencies, Git state, and exact
 permission to update specifications, archive the change, and make applicable
-roadmap changes.
+roadmap changes. These results SHALL be present in the change's reviewed
+`evidence.md`.
 
 By default, completion SHALL require an honest recorded result for every
 applicable check and SHALL require blocking delivery defects to be resolved. A
 review or acceptance obligation MAY be `passed`, `delegated`,
-`not applicable`, or `waived` as permitted by shared governance. An exact
-owner instruction MAY waive one named repository check or all remaining
-repository-governance checks for the named completion result. Completion SHALL
-record every waived check and known limitation, SHALL NOT describe it as
-passing evidence, and SHALL proceed without another repository-governance
-confirmation.
+`not applicable`, or `waived` as permitted by shared governance. Completion
+SHALL apply that shared waiver policy without redefining it, record every
+waived check and known limitation in `evidence.md`, and SHALL NOT describe a
+waiver as passing evidence.
 
-Completion SHALL NOT implement or silently fix delivery work. It MAY perform only the
-authorized specification updates, archive, roadmap, link, validation, and
-checkpoint work. An owner waiver SHALL NOT make a failed operation successful,
-bypass platform or system controls, fabricate facts, or grant external
-authority. A failed check that was not waived, or a failed completion
-operation, SHALL leave or report the exact recoverable state.
+Completion SHALL NOT implement or silently fix delivery work. It MAY perform
+only the authorized specification updates, archive, roadmap, link, validation,
+and checkpoint work. A waiver changes a check's recorded result, not whether
+an operation succeeded. A failed check that was not waived, or a failed
+completion operation, SHALL leave or report the exact recoverable state.
+
+After each successful or failed completion operation, completion SHALL append
+the actual specification update, archive, roadmap transition, validation, and
+checkpoint result to `evidence.md` at the active or archived change path. A
+chat handoff SHALL NOT be the only durable completion record.
 
 #### Scenario: Default acceptance is missing
 - **WHEN** completion is invoked without a final recorded acceptance result and
@@ -37,7 +40,9 @@ operation, SHALL leave or report the exact recoverable state.
 
 #### Scenario: One exact check is waived
 - **WHEN** the owner names one change, requests completion, and explicitly waives its missing independent review
-- **THEN** completion records `review: waived`, preserves the known limitation, and continues through the other applicable completion operations without fabricating a pass
+- **THEN** completion records `review: waived`, preserves the known
+  limitation, and continues the other applicable completion operations without
+  inventing a pass
 
 #### Scenario: All remaining repository checks are waived
 - **WHEN** the owner explicitly requests completion of one named change and
@@ -55,3 +60,9 @@ operation, SHALL leave or report the exact recoverable state.
 - **WHEN** applicable checks are waived but specification update, archive,
   roadmap, validation, or checkpoint work fails
 - **THEN** completion reports the exact partial state and recovery need rather than claiming the change completed
+
+#### Scenario: Archive and roadmap transition succeed
+- **WHEN** completion archives the change and applies an authorized roadmap
+  transition
+- **THEN** the archived `evidence.md` records the actual archive path, roadmap
+  before-and-after state, validation result, and completion checkpoint

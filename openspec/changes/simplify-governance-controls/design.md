@@ -122,9 +122,26 @@ perform those actions and their concise records track them. Apply readiness and
 execution completion therefore use delivery tasks only; a fully delivered
 change cannot appear incomplete merely because archive has not run.
 
-The operations standard remains the single source for where supporting records
-belong. Each skill states only what that shared rule means for its own
-workflow.
+The operations standard remains the single source for where records belong.
+Use this change-local record map:
+
+| Information | Durable location |
+| --- | --- |
+| What implementation and validation work is required | Proposal, specifications, and `tasks.md` |
+| Automated checks, real-use observations, and limitations | `evidence.md` |
+| Independent-review result and reviewed commit | `evidence.md` |
+| Actionable review findings and their resolution | `findings.md`, linked from `evidence.md` |
+| Human acceptance observations and recorded result | `evidence.md` |
+| Waived checks and known limitations | `evidence.md` |
+| Completion, archive, and roadmap-transition results | `evidence.md` at the active or archived change path |
+| Canonical roadmap status and next action | The roadmap, with the resulting change recorded in `evidence.md` |
+
+`evidence.md` becomes required when execution begins and remains with the
+change after archive. Planning states what must be proved; execution, review,
+acceptance, and completion add actual results. Do not create
+`acceptance.md`, because acceptance judges the same implementation and
+validation evidence and should not split the proof history. `findings.md`
+remains optional when no actionable finding needs a separate record.
 
 ### 4. Check both shared files and shared evidence
 
@@ -182,14 +199,22 @@ Responsibility remains:
 | --- | --- | --- |
 | Owner waivers and what one approval covers | `.openspec-kit/GOVERNANCE.md` | All governed skills and the managed root trigger |
 | Edited-file and evidence overlap; checkpoint reporting | Operations standard | Initiation, execution, review, completion |
+| Evidence-file placement and lifecycle record ownership | Operations standard | Execution, review, completion |
 | When a correction needs a new decision | Change-boundary standard | Execution, Update, review |
 | Acceptance size and recorded results | Testing/evidence standard | Initiation, review, completion |
 | Delivery tasks versus supporting records | Operations standard | Propose planning, Apply execution, review records |
+| Roadmap readiness, recovery, and successor classification | Roadmap standard | Initiation and completion |
 | Observable behavior | Accepted OpenSpec specifications | Lifecycle skills |
 
 Skills will link to these sources and say only when to apply them. The change
 will remove or revise contradictory rules rather than copy the full shared rule
 into every workflow.
+
+The exact owner-waiver policy—including required wording, limits, and what
+cannot be waived—will appear only in `.openspec-kit/GOVERNANCE.md`.
+Specifications describe observable behavior but are not a second operational
+policy. Standards and skills link to governance and state only their own
+recording or workflow consequence.
 
 ### 7. Deliver the roadmap changes in order
 
@@ -199,6 +224,28 @@ preserving these rules and adding its documentation duties.
 `add-change-fast-workflow` executes last and uses both accepted foundations.
 
 No task in this change implements either later roadmap outcome.
+
+### 8. Keep transition-recovery rules concise
+
+The accepted `repair-roadmap-transition-recovery` behavior remains required,
+but its implementation repeated long readiness and successor tests in
+`change-initiate` and `change-complete`.
+
+The roadmap standard will define the shared facts for:
+
+- normal Ready or Active entry;
+- a missed mechanical transition for one unambiguous Proposed item;
+- an explicitly approved early-planning exception;
+- a Proposed successor that completion may move to Ready; and
+- a separately authorized Ready or Active successor that completion must
+  preserve.
+
+The standard will route missing, conflicting, or strategic facts to
+`roadmap-develop`. `change-initiate` will then select the applicable entry
+route and perform only its planning-specific status and pointer work.
+`change-complete` will select the applicable successor result and perform only
+its completion-specific Done, Ready, preservation, and pointer work. Neither
+skill will repeat the complete shared test.
 
 ## Risks / Trade-offs
 
@@ -218,19 +265,29 @@ No task in this change implements either later roadmap outcome.
 - **Later documentation work could overwrite these rules** → execute the
   roadmap changes in order and require the documentation change to preserve
   this accepted result.
+- **A mandatory evidence file could become a transcript or second task list**
+  → record claims, observations, results, relevant paths or commits, and
+  limitations only; link tasks and findings instead of copying them.
+- **Moving transition rules could blur workflow ownership** → the roadmap
+  standard owns only shared classification; each skill still owns its
+  phase-specific checks and mutations.
 
 ## Migration Plan
 
 1. Confirm roadmap item 4, the accepted transition-recovery baseline, and the
    current lifecycle rules.
-2. Update the delta specifications and shared standards first.
-3. Update lifecycle skills to link to the shared rules and remove
-   contradictory rules that always stop.
+2. Update the delta specifications and shared standards first, including the
+   durable evidence record and concise roadmap-transition classification.
+3. Update lifecycle skills to link to shared rules, write their phase results
+   to `evidence.md`, and remove repeated transition tests and contradictory
+   rules that always stop.
 4. Update concise orientation and managed triggers only where necessary.
 5. Exercise focused examples for an exact waiver, a vague instruction, a
    correction needed for the same result, an important expansion, overlap that
    invalidates evidence, task separation, and all four recorded results.
-6. Run strict OpenSpec, link, distribution, stale-rule, and Git validation.
+6. Exercise normal, recovered, early-planning, Proposed-successor, and
+   already-progressed-successor routes against the shorter shared rule.
+7. Run strict OpenSpec, link, distribution, stale-rule, and Git validation.
 
 No data migration or destructive rollback is required. On failure, retain the
 last coherent checkpoint and revert only through a separately authorized
