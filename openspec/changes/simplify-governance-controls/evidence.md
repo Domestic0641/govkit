@@ -243,3 +243,30 @@ test-query false positives, not implementation failures.
   routine approval is required.
 - **Acceptance status:** HA-1 through HA-3 remain pending. Acceptance resumes
   only after remediation and fresh independent review.
+
+## Guided-acceptance remediation
+
+- **Plan checkpoint:** `fb5c0cd` (`change-update: add guided acceptance
+  review`).
+- **Implementation:** `.agents/skills/change-review/SKILL.md` now summarizes
+  the remaining IDs and explicitly offers guided or combined handling. Guided
+  handling supplies one requirement's claim, relevant artifact evidence,
+  requested observation or decision, expected result, and safe alternatives,
+  then interprets and records its result before advancing. It does not require
+  the owner to open the artifacts merely to understand the requirement.
+- **Stable acceptance claims:** HA-1 through HA-3 are unchanged. The correction
+  changes only how review helps the owner assess them.
+- **Validation:** Strict validation for
+  `simplify-governance-controls`, focused guided/combined procedure
+  assertions, affected local-link inspection, exact-path diff inspection, and
+  `git diff --check` passed.
+- **Focused-check note:** The first literal probe missed two present clauses
+  because Markdown line wrapping separated “artifact evidence” and “record the
+  response.” The whitespace-aware semantic probe then passed all 10
+  guided/combined assertions. This was a query defect, not an implementation
+  failure.
+- **Limitation:** The workflow is still a Markdown instruction contract;
+  static checks cannot prove every future conversational interpretation.
+- **Review status:** R1 is remediated but remains open. This remediation does
+  not certify itself; acceptance remains pending until fresh independent
+  review passes.

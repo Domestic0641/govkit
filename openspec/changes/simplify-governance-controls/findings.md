@@ -24,10 +24,9 @@
   acceptance from continuing in this review.
 - **Classification:** Outcome-preserving plan and implementation correction.
 - **Disposition:** The owner explicitly authorized a plan-and-remediation
-  correction. Reconcile the plan so review offers either a guided
+  correction. The plan and skill now offer either a guided
   one-requirement-at-a-time walkthrough or a combined response. In guided
   mode, review supplies the claim, artifact-grounded evidence, requested
   observation or decision, expected result, and safe alternatives without
-  requiring the owner to open artifacts. After remediation and focused
-  validation, return for fresh independent review. R1 remains open until that
-  review passes.
+  requiring the owner to open artifacts. Focused validation passed. R1 is
+  remediated but remains open until fresh independent review passes.

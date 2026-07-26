@@ -102,10 +102,24 @@ remove a planned claim. Route a material claim change through
 `change-update`. Preserve earlier observations only when later changes leave
 the claim, behavior, evidence, risk, and owner-visible consequence unchanged.
 
-Present the remaining IDs, observations or decisions, expected results,
-available evidence, and safe alternatives together. Then ask one direct
-question covering their honest `passed`, `delegated`, `not applicable`, or
-`waived` results, overall satisfaction, and whether completion should proceed.
+Summarize the remaining IDs and offer the owner either:
+
+- a guided walkthrough that handles one requirement at a time; or
+- one combined response covering every remaining requirement.
+
+For a guided walkthrough, bring each requirement's claim, relevant artifact
+evidence, requested observation or decision, expected result, and safe
+alternatives into the conversation before asking for its honest `passed`,
+`delegated`, `not applicable`, or `waived` result. Help interpret and record
+the response before advancing. Do not require the owner to open the proposal,
+evidence, or other artifacts merely to understand the requirement.
+
+For a combined response, present the remaining IDs, observations or decisions,
+expected results, available evidence, and safe alternatives together. After
+every requirement has a result, ask for overall satisfaction and whether
+completion should proceed; the combined route may include those decisions in
+the same question.
+
 Record returned results in `evidence.md`; do not create `acceptance.md`, infer
 acceptance, or describe a waiver as a pass.
 
