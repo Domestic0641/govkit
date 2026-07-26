@@ -329,6 +329,18 @@ not applicable to this non-final item.
    and satisfactory. Repository evidence independently supports the recorded
    Apply context, commits, task progression, and clean checkpoints.
 
-This approval covers observation 1 only. Review-and-route behavior and
-accept-and-complete behavior remain unaccepted, and no overall acceptance or
-completion authority is inferred.
+2. **Review and route — approved with a footer-separation finding.** The owner
+   explicitly accepted observation 2 on 2026-07-26 and reported that the
+   observation content blended visually into the canonical governance footer.
+   Repository evidence continues to support independent Verify composition,
+   standards assessment, review-only writes, finding classification, and the
+   absence of manufactured correction ceremony.
+
+The later owner feedback supersedes the earlier no-actionable-finding
+statement for completion readiness. `findings.md` records F-REV-1 and one exact
+read-only plan-and-remediate proposal. Observations 1 and the core review
+behavior in observation 2 remain accepted. Because remediation would change
+the owner-visible footer boundary, that focused presentation claim requires
+post-remediation confirmation. Accept-and-complete behavior and overall
+acceptance remain outstanding, and no correction or completion authority is
+inferred.

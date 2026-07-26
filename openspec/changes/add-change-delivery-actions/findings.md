@@ -121,3 +121,56 @@ conditional implementation-only, plan-only, plan-and-remediate, and fresh
 post-remediation review routes were not exercised; manufacturing a defect
 would contradict the approved plan. Human acceptance and completion remain
 deliberately outstanding.
+
+### Post-review finding F-REV-1 — footer separation
+
+- **Severity:** Warning; acceptance-affecting and required before completion.
+- **Affected requirement and standard:** `change-review` — Post-review human
+  acceptance and completion invitation; `governed-work` — Governed actions run
+  to a canonical stop; governance clear-communication and footer contracts.
+- **Evidence:** While explicitly accepting observation 2, the owner reported
+  that the review-and-route observation blended visually into the canonical
+  governance footer and suggested a divider between the action content and
+  footer.
+- **Consequence:** The footer remains structurally complete, but its boundary
+  from the requested owner action is not visually clear. That weakens the
+  intended progressive disclosure and can make the action request harder to
+  distinguish from governance metadata.
+- **Classification:** Material planning and implementation correction. The
+  existing plan specifies the footer fields and order but not their visual
+  separation, so silently changing shared governance would stretch review
+  authority.
+- **Disposition:** Plan and remediate.
+
+#### Exact correction proposal
+
+If approved, embedded `change-update` will remain subordinate to this
+`review` phase and revise only:
+
+- `proposal.md`;
+- `design.md`;
+- `specs/governed-work/spec.md`;
+- `tasks.md`;
+- `findings.md`; and
+- `evidence.md`.
+
+The correction will require one Markdown thematic break (`---`) immediately
+before the canonical state block in every final response. It will keep the
+state fields and control-return line unchanged.
+
+Execution remediation will edit only `.openspec-kit/GOVERNANCE.md`, the
+canonical footer owner. Skills, installed orientation, the managed root block,
+its template, accepted specifications, roadmap artifacts, and unrelated paths
+will remain unchanged because they already reference the canonical footer and
+do not own its formatting.
+
+Validation will run strict change and all-target OpenSpec checks, footer-owner
+and consumer searches, managed-block identity, repository-local link checks,
+`git diff --check`, and a fresh independent review of the exact correction.
+Acceptance observations 1 and the core review behavior in observation 2 remain
+valid; the changed owner-visible footer boundary requires one focused
+post-remediation confirmation before observation 2 is fully reusable for
+completion.
+
+This proposal grants no planning or implementation authority until the owner
+approves the exact plan-and-remediate disposition.
