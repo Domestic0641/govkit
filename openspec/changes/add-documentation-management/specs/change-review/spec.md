@@ -1,17 +1,17 @@
 ## ADDED Requirements
 
 ### Requirement: Independent documentation audit
-After declaring review state and review-only paths, Review SHALL select
-`manage-documentation`'s independent-audit operation. It SHALL independently
-compare the approved documentation plan, delivered implementation, affected
-canonical documentation, plausible consumers identified by focused search,
-and execution evidence under the universal documentation standard, default
-map, applicable project overlay, and project-owned rules.
+Review SHALL independently compare the approved documentation plan, delivered
+implementation, affected canonical documentation, direct consumers, and
+execution evidence under the universal documentation standard, default map,
+and applicable project overlay.
 
-For every plan entry it SHALL apply the shared documentation quality contract,
-verify that reasoned `NONE` entries and deferrals remain truthful, and verify
-that documentation management did not mutate lifecycle artifacts outside
-their owners.
+For every plan entry it SHALL assess completeness, factual and behavioral
+accuracy, canonical ownership, placement, audience fit, clarity, concision,
+coherence, link integrity, progressive disclosure, stale or contradictory
+content, and material duplication. It SHALL verify that reasoned `NONE`
+entries and deferrals remain truthful and that documentation management did
+not mutate lifecycle artifacts outside their owners.
 
 Review SHALL record findings and evidence only. It SHALL NOT edit planning,
 implementation, or documentation, and a documentation defect SHALL follow the

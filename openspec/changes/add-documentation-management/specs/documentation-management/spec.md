@@ -27,28 +27,6 @@ inventory of repository files.
 - **WHEN** proposed documentation planning lists every file without adding an audience, ownership, action, or proof decision
 - **THEN** the plan is reduced to the smallest entries that preserve the complete scope decisions
 
-### Requirement: Shared documentation quality contract
-The universal documentation standard SHALL own one reusable quality contract
-for documentation planning, writing, and assessment. The contract SHALL cover
-scope completeness, factual and behavioral accuracy, consistency with current
-contracts and implementation, canonical ownership, correct placement,
-audience fit, clarity, concision, coherence, discoverability, link integrity,
-progressive disclosure, currentness, and material non-duplication.
-
-A local trigger, summary, or consequence MAY repeat the minimum context its
-audience needs, but it SHALL link to the canonical owner and SHALL NOT restate
-the complete durable rule. A quality claim SHALL identify the affected plan
-entry or canonical surface and focused evidence; subjective writing judgment
-SHALL NOT be represented as a static check.
-
-#### Scenario: Consumer needs local context
-- **WHEN** a lifecycle skill must tell an agent when a shared documentation rule applies
-- **THEN** it states only the local trigger and consequence, links to the canonical rule, and does not copy the complete quality or plan contract
-
-#### Scenario: Quality requires human judgment
-- **WHEN** static checks establish links and ownership but cannot establish that prose is clear, concise, coherent, or effective for its audience
-- **THEN** independent review records the reasoned assessment and any required owner observation instead of claiming the static checks prove writing quality
-
 ### Requirement: Canonical ownership and placement
 Documentation work SHALL use the universal documentation standard and default
 documentation map to classify subject, audience, owner, and canonical
@@ -86,23 +64,15 @@ artifacts remain governed by their existing lifecycle workflows.
 ### Requirement: Context-bounded documentation work
 Documentation planning, implementation, and assessment SHALL begin with only
 the applicable documentation standard, default map, project overlay when one
-exists, applicable project-owned documentation rules or validation named by
-startup guidance, the overlay, or an affected entry point, the relevant
-documentation-plan entries or explicit standalone target, the affected change
-or implementation diff, canonical documents, and known direct consumers.
+exists, current documentation plan or explicit standalone target, affected
+change or implementation diff, canonical documents, and their direct
+consumers.
 
-The action SHALL use focused search for a changed concept, command, path, or
-former identifier to identify plausible stale, contradictory, duplicate, or
-unrecorded consumers without loading every match. It SHALL read only plausible
-matches and expand to repository-wide document loading, historical artifacts,
+The action SHALL expand to repository-wide search, historical artifacts,
 additional guides, or deeper link traversal only when ownership is unclear, a
-move or rename has unknown inbound consumers, or focused evidence identifies a
-wider gap. Expansion SHALL stop when the canonical owner, affected consumers,
-and proof set are resolved.
-
-The action SHALL use tutorial, how-to, reference, and explanation distinctions
-only as a diagnostic for mixed content, not as a mandatory directory
-structure.
+move affects inbound links, or focused evidence identifies a gap. It SHALL use
+tutorial, how-to, reference, and explanation distinctions only as a diagnostic
+for mixed content, not as a mandatory directory structure.
 
 #### Scenario: Focused update has clear ownership
 - **WHEN** a change affects one canonical guide and two direct entry-point links
@@ -112,50 +82,17 @@ structure.
 - **WHEN** a moved canonical document has unknown inbound links or contradictory consumers
 - **THEN** documentation work expands search only far enough to reconcile the affected link and ownership set
 
-#### Scenario: Search identifies plausible consumers without loading the corpus
-- **WHEN** a public command or document path changes
-- **THEN** documentation work searches for the current and former identifiers, reads only plausible documentation consumers, and stops after the affected ownership and link set is resolved
-
 #### Scenario: Content mixes documentation modes
 - **WHEN** a document combines tutorial, procedural, reference, and explanatory content in a way that impairs its audience
 - **THEN** the action may split or reorganize it without imposing those categories as mandatory repository folders
 
-### Requirement: Caller-selected documentation procedure
-`manage-documentation` SHALL own one common procedure with explicit planning,
-plan-reconciliation, delivery, independent-audit, completion-guard, and
-standalone operations. A lifecycle operation SHALL be selected only by the
-corresponding governed lifecycle skill after that caller has declared its
-phase, target, allowed paths, and mutation boundary.
-
-For lifecycle use, `manage-documentation` SHALL inherit the caller's authority,
-load the bounded documentation context, perform only the selected operation,
-and return its result to the caller for lifecycle integration. It SHALL NOT
-infer a phase from repository state, enter or switch a phase, broaden the
-write set, own lifecycle artifacts or task state, or perform the caller's
-handoff.
-
-For standalone use, the skill SHALL qualify one map, focused sweep, or
-read-only audit and follow the standalone documentation action requirement.
-
-#### Scenario: Lifecycle wrapper selects one operation
-- **WHEN** execution has declared its approved target and calls `manage-documentation` with the delivery operation
-- **THEN** the supporting skill implements only the approved documentation plan within execution's paths and returns proof and exceptions to execution without declaring or changing phase
-
-#### Scenario: Repository state does not select an operation
-- **WHEN** an active change and completed implementation exist but no governed lifecycle caller has selected an operation
-- **THEN** `manage-documentation` does not infer review, completion, or mutation authority from those artifacts
-
-#### Scenario: Supporting procedure reports an out-of-scope finding
-- **WHEN** a selected operation discovers a needed effect outside the caller's authority
-- **THEN** it returns the finding and required owner workflow without applying the effect or changing the caller's phase
-
 ### Requirement: Focused standalone documentation action
-When invoked standalone, `manage-documentation` SHALL support only an
-explicitly authorized project-owned documentation map, one bounded
-documentation sweep, or one read-only audit. Before mutation it SHALL inspect
-the target and ownership, resolve exact project-owned documentation, link,
-validation, and checkpoint paths, and declare `Phase: None` with prompt-driven
-mode and the exact owner instruction.
+`manage-documentation` SHALL support only an explicitly authorized
+project-owned documentation map or one bounded standalone documentation
+sweep. Before mutation it SHALL inspect the target and ownership, resolve
+exact project-owned documentation, link, validation, and checkpoint paths,
+and declare `Phase: None` with prompt-driven mode and the exact owner
+instruction.
 
 The action SHALL apply the common documentation contract, perform its complete
 authorized scope, use the shared explicit-path checkpoint procedure, and stop
