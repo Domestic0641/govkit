@@ -8,14 +8,45 @@ final control-return semantics.
 ## Durable change-local records
 
 Schema artifacts remain authoritative. When substantial research, findings,
-approvals, or evidence would obscure them, an action may create plainly named,
-linked records such as `research.md`, `findings.md`, `evidence.md`, or a small
-`evidence/` directory under the change root.
+or approvals would obscure them, an action may create plainly named, linked
+records such as `research.md` or `findings.md` under the change root.
 
 These are proportionate support records, not mandatory placeholders, schema
 artifacts, transcript archives, hidden state, or a parallel task system. Later
 actions inspect relevant visible records as well as CLI-reported artifacts.
-Keep `tasks.md` focused on executable work and concise status or links.
+`findings.md` is optional and exists only when actionable findings need a
+separate record.
+
+Once execution begins, maintain one change-local `evidence.md`. Planning
+artifacts state what must be proved; `evidence.md` records what actually
+happened. Keep stable proposal evidence and acceptance IDs and record the
+claim, command or observation, result, actor or source, relevant path or
+commit, and limitation. Append independent-review, human-acceptance,
+completion, archive, and roadmap-transition results as those actions occur.
+Keep the file concise, link findings and tasks instead of copying them, and
+preserve it with the change after archive. Do not create a separate
+`acceptance.md`.
+
+Keep `tasks.md` limited to implementation, required documentation, cleanup,
+validation, evidence collection, and concise evidence status or links.
+Independent review, finding decisions, human acceptance, completion, archive,
+and roadmap transitions belong to their workflows and `evidence.md`, not to
+unfinished delivery checkboxes.
+
+## Overlap checks
+
+Before planning, Apply, independent review, and completion or archive, resolve:
+
+- the files or repository state the action may change; and
+- the minimum files or state its named validation, review, acceptance, or
+  completion evidence depends on.
+
+Important overlap exists when concurrent work changes either set. A dependency
+change does not automatically stop the action. If it cannot affect the named
+claim, record that boundary and continue. If it makes evidence unreliable,
+repeat only the affected check. If work or ownership cannot be separated
+safely, put the actions in sequence or return for an owner decision. Do not
+create a repository-wide inventory, global lock, or default managed worktree.
 
 ## Automatic explicit-path checkpoint
 
@@ -23,8 +54,9 @@ Use ordinary, inspectable Git commands:
 
 1. Resolve the Git root and inspect the starting branch, commit, staged,
    unstaged, deleted, and untracked state.
-2. Name the exact action-owned paths and identify overlapping pre-existing
-   work. Stop for an owner decision if edits cannot be separated safely.
+2. Name the exact action-owned paths and evidence dependencies, identify
+   overlapping pre-existing or concurrent work, and apply the overlap rules
+   above.
 3. Review every action-owned changed file and the relevant diff.
 4. Run focused validation and `git diff --check`.
 5. At each safe state-changing skill handoff, stage only the exact
@@ -56,9 +88,10 @@ Report:
 
 - the phase, selected target, and roadmap relationship when present;
 - completed results and project-owned files changed;
-- artifacts and visible support records;
-- validation, real-use evidence, and limitations;
-- unresolved decisions and acceptance status;
+- artifacts and visible support records, including `evidence.md` once
+  execution has begun;
+- validation, real-use evidence, review and acceptance status, and
+  limitations;
 - checkpoint state and remaining unrelated dirt; and
 - exactly one recommended next governed action and the permission it requires.
 

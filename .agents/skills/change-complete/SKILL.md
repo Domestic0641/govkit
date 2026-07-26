@@ -5,10 +5,13 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 # Complete a change
 
-Use this skill only after one change has completed execution, passed a fresh
-independent review, resolved blocking findings, and received explicit
-post-review human acceptance. Completion performs no implementation,
-remediation, planning revision, or inferred acceptance.
+Use this skill only after one change has completed execution. By default it
+also requires fresh independent review, resolved blocking findings, and
+explicit post-review human acceptance. An exact owner waiver may give a named
+repository check an honest `waived` result under governance. Every proposal
+evidence and acceptance ID must have a terminal result in `evidence.md`.
+Completion performs no implementation, remediation, planning revision, or
+inferred acceptance.
 
 The installed `openspec-sync-specs` and `openspec-archive-change` skills own
 delta synchronization and change archive mechanics. This skill adds strict
@@ -28,8 +31,13 @@ recoverable ordering, final validation, checkpoint, and handoff.
    `openspec status --change <name> --json`,
    `openspec instructions apply --change <name> --json`, and strict OpenSpec
    validation. Read every reported context file.
-3. Require:
+3. Require the following default checks unless governance supplies an exact
+   waiver:
    - all implementation and proof tasks complete;
+   - every automated-evidence and human-acceptance ID from the proposal has an
+     actual terminal result in the reviewed `evidence.md`; `not applicable`
+     includes a reason and `waived` includes the exact owner instruction and
+     known limitation;
    - a fresh passing independent review;
    - every blocking finding resolved and freshly re-reviewed;
    - explicit owner acceptance recorded after that passing review for the
@@ -42,31 +50,22 @@ recoverable ordering, final validation, checkpoint, and handoff.
    capability migration, map every removed requirement and scenario to its
    verified new owner before permitting deletion of an empty superseded
    capability.
-5. For a roadmap-linked non-final item, resolve before mutation:
-   - the completed item and its exact Done edit;
-   - exactly one successor declared by the roadmap as next in sequence or the
-     sole direct successor;
-   - that every successor dependency is Done and no owner gate, revision
-     trigger, or material conflict blocks readiness;
-   - when its current status is Proposed, the successor's exact Ready edit and
-     canonical `change-initiate <successor-change-name>` next-action command;
-     or
-   - when the same declared successor is already Ready or Active through a
-     separate authorized governed checkpoint, the provenance of that
-     transition and a canonical pointer coherent with its current state:
-     `change-initiate <successor-change-name>` for Ready or
-     `change-execute <successor-change-name>` for Active.
-   Treat the transition as mechanical only when those facts are explicit,
-   mutually consistent, and change no objective, outcome, sequence,
-   dependency, boundary, proof strategy, or acceptance condition.
-6. If any guard fails, make no accepted-spec, active-change, archive, roadmap,
-   or link mutation. Report the exact unmet condition and route it to
-   execution, review, acceptance, Update, roadmap development, or owner
-   authority as applicable.
-   If no successor or multiple successors are credible, or dependency, gate,
-   conflict, sequence, boundary, provenance, pointer, proof, or acceptance
-   evidence is missing or contradictory, route the roadmap decision to
-   `roadmap-develop`; do not guess.
+5. For a roadmap-linked non-final item, apply the [roadmap
+   standard](../../../.openspec-kit/standards/roadmaps.md#classify-item-entry-and-successor-transitions).
+   Resolve the completed item's exact Done edit and the route-specific
+   Proposed promotion or separately authorized Ready/Active preservation
+   result before mutation.
+6. Apply governance's exact owner-waiver policy before classifying a default
+   check as unmet. Record each covered check as `waived` with the exact
+   instruction and known limitation, never `passed`, and continue without
+   another routine confirmation. If a check has no honest terminal result, or
+   an operation, permission, scope, safety, or truth condition cannot be
+   satisfied, make no accepted-spec, active-change, archive, roadmap, or link
+   mutation. Report the exact unmet condition and route it to execution,
+   review, acceptance, Update, roadmap development, or owner authority as
+   applicable. Route any roadmap-standard strategic or contradictory case to
+   `roadmap-develop`; do not guess. A waiver does not make a failed operation
+   succeed.
 7. When every guard passes, emit the governance state block with
    `Phase: completion`, exact owner instruction and acceptance,
    roadmap-driven or change-driven mode, selected target, precise sync,
@@ -87,14 +86,11 @@ Use a declared recoverable order:
    apparent source of truth.
 3. Invoke or follow `openspec-archive-change`; do not manually fabricate
    OpenSpec archive state. Verify the accepted specs and archived artifacts.
-4. For a roadmap-linked non-final item, make one reviewed roadmap edit that
-   marks only the completed item Done. When the pre-resolved mechanically
-   eligible successor is Proposed, also mark it Ready and update the canonical
-   next-action pointer to `change-initiate <successor-change-name>`. When that
-   successor is already Ready or Active through the verified separate
-   checkpoint, preserve its coherent status and pointer unchanged. Validate
-   the roadmap and its affected links, then stop without invoking or altering
-   the successor action.
+4. For a roadmap-linked non-final item, apply the pre-resolved roadmap-standard
+   result in one reviewed edit: mark the completed item Done, promote the
+   eligible Proposed successor and its pointer or preserve the verified
+   Ready/Active successor unchanged. Validate the roadmap and its affected
+   links, then stop without invoking or altering the successor action.
 5. For a genuinely final accepted item whose evidence realizes the objective,
    mechanically preserve the roadmap and linked support documents together
    under `roadmaps/archive/` and update project-owned inbound links. Verify
@@ -104,6 +100,12 @@ Use a declared recoverable order:
 7. Run final strict and focused validation, review every completion-owned
    diff, run `git diff --check`, and use the operations standard for the
    completion-owned local checkpoint.
+
+After every successful or failed completion operation, append the actual
+specification update, archive, roadmap transition, validation, and checkpoint
+result to `evidence.md` at its active or archived path. Reconcile every
+proposal ID before claiming completion. `Not applicable` needs a reason;
+`waived` needs the exact owner instruction and known limitation.
 
 Do not copy Sync's intelligent merge or Archive's artifact and move mechanics
 into this skill. Use their current instructions and reassess composition when

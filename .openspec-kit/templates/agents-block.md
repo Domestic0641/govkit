@@ -16,10 +16,10 @@ change, and [change-update](.agents/skills/change-update/SKILL.md) to correct a 
 
 Prompt-driven is a governed fallback, not a planning bypass. Small reversible
 maintenance may remain direct; durable core or strategic work normally uses its governed skill or a recorded bypass.
+An owner may exactly waive a repository-governance check for one named target and result under the [governance waiver rule](.openspec-kit/GOVERNANCE.md#exact-owner-waivers).
 
 Before state-changing work, emit the [canonical state
 block](.openspec-kit/GOVERNANCE.md#state-declaration). End every final
 response—including questions, read-only results, approval stops, blockers, and
-completed work—with every required field and the control-return line. Do not expand
-scope, switch phases, or begin an unapproved action.
+completed work—with every required field and the control-return line. Do not expand scope, switch phases, or begin an unapproved action.
 <!-- END OPENSPEC GOVERNANCE KIT -->

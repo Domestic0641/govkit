@@ -31,8 +31,9 @@ Invocation permits read-only qualification before formal execution entry:
    store id on follow-up commands.
 3. Inspect the complete approved plan and checkpoint, proposal-owned roadmap
    relationship or standalone status, dependencies, Apply progress, visible
-   findings and evidence, and starting Git branch, commit, index, worktree,
-   untracked paths, and action-owned history.
+   findings and `evidence.md`, the proposal's stable evidence and acceptance
+   IDs, and starting Git branch, commit, index, worktree, untracked paths, and
+   action-owned history.
 4. Resolve every schema-reported context path and the exact implementation,
    documentation, validation, evidence, task-ledger, and checkpoint roots.
    Apply the operations standard's overlap check.
@@ -46,13 +47,13 @@ Invocation permits read-only qualification before formal execution entry:
    - missing artifacts or dependencies return before entry; and
    - unsafe, ambiguous, or inseparably overlapping state returns with the
      applicable canonical stop.
-6. For an eligible target, preserve execution approval in a visible
-   change-local record, then emit the governance state block with
+6. For an eligible target, emit the governance state block with
    `Phase: execution`, exact approval evidence, mode, change and roadmap
-   item, allowed paths, and starting checkpoint.
+   item, allowed paths, and starting checkpoint, then preserve that approval
+   and scope in the change-local `evidence.md`.
 
 Repository state is evidence, not authority. Do not declare execution before
-the target and write set pass these checks.
+the target, changed files, and evidence dependencies pass these checks.
 
 ## Reconstruct only what is needed
 
@@ -87,7 +88,11 @@ every other safe in-scope action before returning control. Mark each task
 complete only when its implementation and required proof exist.
 
 Record the behavior exercised, command or observation, result, relevant path,
-and limitation. Execution observations may support later acceptance but cannot
+commit when relevant, and limitation in `evidence.md`, keyed to the proposal's
+stable IDs. Create the file when execution begins. Keep planned review, human
+acceptance, completion, archive, and roadmap results distinct from completed
+execution evidence; do not create `acceptance.md` or add that later work to
+`tasks.md`. Execution observations may support later acceptance but cannot
 record formal acceptance before fresh review.
 
 ## Handle exceptional execution discoveries
@@ -100,16 +105,24 @@ consequence, or genuine blocker.
 
 Before choosing a route, classify each exceptional discovery:
 
-- fix an implementation defect against an adequate plan when the correction
-  is already within the approved execution scope;
+- fix an implementation defect against an adequate plan when the correction is
+  needed for the same approved result and remains within the listed files or
+  directly related rules;
+- use embedded `change-update` for matching plan wording needed by that
+  authorized correction, then continue without another routine approval;
 - use `change-update` read-only qualification and exact proposal generation
-  for a material plan defect;
+  when a material plan decision exceeds existing authority;
 - route roadmap strategy to `roadmap-develop`;
 - keep an independent outcome in a separate change; and
 - leave optional improvements outside this execution.
 
-When new authority is needed, present one consolidated exact plan-only,
-implementation-only, plan-and-execute, or plan-and-remediate proposal. Do not
+Adding, removing, or materially changing a claim in the proposal's Evidence
+and Acceptance Plan requires explicit plan reconciliation while preserving
+stable IDs for unchanged claims.
+
+When new authority is needed under the change-boundary standard, present one
+consolidated exact plan-only, implementation-only, plan-and-execute, or
+plan-and-remediate proposal. Do not
 silently stretch the task or require the owner to invoke each internal
 proposal step manually.
 

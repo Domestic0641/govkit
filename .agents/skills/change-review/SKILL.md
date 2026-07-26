@@ -7,8 +7,9 @@ description: Independently verify one completed OpenSpec change against its plan
 
 Use this skill only after `change-execute` has completed and checkpointed one
 change. Review is a fresh independent action. It may write only review-owned
-findings, review evidence, review status, task notes that record those results,
-and its exact checkpoint. It never edits approved planning or implementation.
+findings when needed, review and acceptance entries in `evidence.md`, concise
+task notes that record those results, and its exact checkpoint. It never edits
+approved planning or implementation.
 
 The installed `openspec-verify-change` skill owns completeness, correctness,
 and coherence assessment. This skill adds independent qualification,
@@ -31,8 +32,8 @@ human-acceptance readiness, checkpoint, and handoff.
    context file.
 3. Reconstruct the approved plan and roadmap trace, completed tasks and
    implementation, execution evidence and limitations, existing findings,
-   execution checkpoint, current Git scope, planned acceptance tasks, and
-   exact review-owned paths.
+   execution checkpoint, current Git scope, the proposal's stable automated
+   evidence and human-acceptance IDs, and exact review-owned paths.
 4. If required execution work is incomplete or the execution checkpoint is unsafe,
    redirect to `change-execute` without pretending to review a complete result.
    Repository status alone never activates review.
@@ -65,52 +66,55 @@ Preference alone is not blocking.
 
 ## Record and route findings
 
-Record each actionable finding with severity, affected requirement, standard,
-or path, evidence, consequence, classification, and exact disposition.
-Blocking findings prevent a pass. Review itself does not fix them.
+Record each actionable finding in `findings.md` with severity, affected
+requirement, standard, or path, evidence, consequence, classification, and
+exact disposition. Link it from `evidence.md`. Blocking findings prevent a
+pass. Review itself does not fix findings, and it does not create an empty
+findings file when none exist.
 
 Consolidate related findings into the smallest route:
 
 - implementation-only remediation against an adequate plan;
-- a read-only `change-update` proposal for material planning defects;
-- one plan-and-remediate proposal when both are required;
+- embedded `change-update` for important planning defects;
+- one combined correction when both are required;
 - `roadmap-develop` for strategy; or
 - a separate change for an independent outcome.
 
-Present one exact approval request. Approved Update and/or execution
-remediation returns for a new independent review; the remediating context and
-its validation do not certify their own result.
+When correction preserves the approved result, stays within the listed files
+or directly related rules, and adds no important effect or risk, use the
+existing approval for matching plan wording, implementation correction, and
+affected evidence. Present one exact approval request only when the
+change-boundary standard says a new decision is required. Every correction
+returns for fresh independent review unless the owner explicitly waives that
+check; the remediating context and its validation do not certify their own
+result.
 
 ## Assess acceptance and return
 
-After review passes, assess whether the planned real-world acceptance tasks are
-the minimum sufficient set for distinct user-visible claims and material
-risks. Preserve earlier observations only when later changes leave the claim,
-behavior, evidence, risk, and owner-visible consequence unchanged.
+After review passes, begin with the proposal's stable human-acceptance IDs and
+apply the testing/evidence standard to select only the owner-visible claims and
+important risks that automation and independent review cannot establish.
+Internal or documentation-only work may need an evidence summary and
+satisfaction decision rather than a ceremonial hands-on sequence.
 
-Guide the owner through only the remaining observations, one at a time. For
-each observation:
+Review may refine how an observation is performed but may not silently add or
+remove a planned claim. Route a material claim change through
+`change-update`. Preserve earlier observations only when later changes leave
+the claim, behavior, evidence, risk, and owner-visible consequence unchanged.
 
-1. state the user-visible claim or material risk being tested;
-2. give the exact real-world actions the owner should take;
-3. state the expected result;
-4. ask for the precise evidence, observation, or answer to return;
-5. explain what the agent can verify from that response or repository state;
-   and
-6. offer a safe alternative when the preferred action or environment is
-   unavailable.
-
-Help interpret the returned result before advancing to the next observation.
-After all remaining observations are understood, ask directly whether the
-owner wants to record acceptance when satisfied and run
-`change-complete <change>`. Do not infer acceptance from guidance, observations
-collected before review, or a request to complete.
+Present the remaining IDs, observations or decisions, expected results,
+available evidence, and safe alternatives together. Then ask one direct
+question covering their honest `passed`, `delegated`, `not applicable`, or
+`waived` results, overall satisfaction, and whether completion should proceed.
+Record returned results in `evidence.md`; do not create `acceptance.md`, infer
+acceptance, or describe a waiver as a pass.
 
 Review every review-owned diff, run applicable focused checks and
 `git diff --check`, and use the operations standard for its exact-path local
-checkpoint and handoff. Report the Verify result, standards assessment,
-findings and dispositions, limitations, acceptance readiness, commit SHA, and
-remaining unrelated dirt.
+checkpoint and handoff. Record the reviewed commit and overall result in
+`evidence.md`, link any findings, and report the Verify result, standards
+assessment, findings and dispositions, limitations, acceptance readiness,
+commit SHA, and remaining unrelated dirt.
 
 Use the canonical governance footer. End without editing planning or
 implementation, recording acceptance on the owner's behalf, invoking

@@ -1,0 +1,173 @@
+# Execution evidence
+
+## Approval and scope
+
+- Approval: the owner invoked
+  `change-execute simplify-governance-controls`.
+- Approval basis: the complete unchanged proposal states that this invocation
+  constitutes plan-and-execute approval.
+- Starting checkpoint:
+  `ff5cf44c7850bd1c352d6a17bdc0996a35841e14` on `main`.
+- Starting Git state: clean index, worktree, and untracked set.
+- Result: roadmap item 4 is executed before the overlapping
+  `add-documentation-management` and `add-change-fast-workflow` changes.
+
+### Files this execution may edit
+
+- `.openspec-kit/GOVERNANCE.md`
+- `.openspec-kit/standards/operations-and-handoffs.md`
+- `.openspec-kit/standards/change-boundaries.md`
+- `.openspec-kit/standards/testing-and-evidence.md`
+- `.openspec-kit/standards/roadmaps.md`
+- `.openspec-kit/templates/evidence-and-acceptance-plan.md`
+- `.openspec-kit/templates/agents-block.md`
+- `AGENTS.md`
+- `.agents/skills/change-initiate/SKILL.md`
+- `.agents/skills/change-execute/SKILL.md`
+- `.agents/skills/change-update/SKILL.md`
+- `.agents/skills/change-review/SKILL.md`
+- `.agents/skills/change-complete/SKILL.md`
+- `.agents/skills/roadmap-develop/SKILL.md` only if a contradiction requires a
+  small reference or workflow-specific correction
+- `.openspec-kit/README.md`
+- this `evidence.md` and `tasks.md`
+
+The active downstream changes, accepted specifications, roadmap strategy,
+implementation outside these paths, review, acceptance, completion, archive,
+push, and publication are excluded.
+
+### Evidence dependencies and execution order
+
+Evidence relies on the approved proposal, design, six delta specifications,
+roadmap item 4, accepted governed-work and lifecycle specifications, the
+archived transition-recovery findings and evidence, the current lifecycle
+skills and shared standards, `.openspec-kit/distribution.txt`, and the
+unchanged plans for `add-documentation-management` and
+`add-change-fast-workflow`.
+
+The three active changes share lifecycle files and proof. They are not safe
+parallel executions. This change executes first. Documentation management must
+later preserve this accepted result, and the fast workflow must follow both.
+If any dependency changes before the execution checkpoint, repeat only the
+affected comparison, link, discovery, distribution, workflow, or strict
+OpenSpec check.
+
+## Qualification facts
+
+- `openspec status` reports a complete `spec-driven` plan with every required
+  artifact present.
+- `openspec instructions apply` reports `ready`, with 0 of 21 delivery tasks
+  complete.
+- Strict OpenSpec validation passed before implementation.
+- Governance core, planning actions, delivery actions, and transition recovery
+  are accepted and archived.
+- The transition-recovery record confirms the normal, recovered,
+  early-planning, Proposed-successor, and already-progressed-successor routes
+  that this change must preserve.
+- No changed assumption, missing dependency, blocker, pre-existing edit, or
+  inseparable overlap was found.
+
+## Shared rule owner checklist
+
+This checklist points to operational owners; it does not restate their full
+policies.
+
+| Shared rule | Operational owner | Direct workflow consumers |
+| --- | --- | --- |
+| Exact owner waivers and approval coverage | Governance | Every governed skill and managed root trigger |
+| Edited-file and evidence-dependency overlap | Operations and handoffs standard | Initiation, execution, review, completion |
+| Durable evidence and delivery-task boundaries | Operations and handoffs standard | Initiation, execution, review, completion |
+| Correction versus new decision | Change-boundary standard | Execution, Update, review |
+| Planned proof, acceptance size, and terminal results | Testing and evidence standard | Initiation, review, completion |
+| Roadmap readiness, recovery, and successor classification | Roadmap standard | Initiation and completion |
+| Observable behavior | Accepted OpenSpec specifications | All lifecycle workflows |
+
+## Planned evidence status
+
+| ID | Status | Execution note |
+| --- | --- | --- |
+| AE-1 | passed | Strict validation passed for this change before and after implementation; strict validation also passed all 11 active changes and accepted specifications. |
+| AE-2 | passed | The changed rules have the owner map above; lifecycle skills link to governance and standards, and targeted stale-rule searches found no competing implemented policy. |
+| AE-3 | passed | Focused assertions verified delivery-only tasks, one `evidence.md`, stable IDs, all four terminal results, missing-ID blocking, and one proportional satisfaction/completion question. |
+| AE-4 | passed | Focused assertions verified normal, recovered, early-planning, Proposed-successor, and already-progressed-successor routes through the shared roadmap classification and its two consumers. |
+| AE-5 | passed | All 77 checked local links resolve; the managed block is synchronized; six skills are discoverable; the proposal fragment is used; all 13 distributable edits remain in the two payload roots; exact scope and `git diff --check` pass. |
+| HA-1 | pending review | Owner-visible waiver examples will be prepared for independent review. |
+| HA-2 | pending review | Stable-ID reconciliation will be prepared for independent review. |
+| HA-3 | pending review | Clarity and proportionality require post-review owner judgment. |
+
+Independent review and human acceptance have not begun.
+
+## Implementation results
+
+- Governance now owns exact named and all-remaining-check waivers, honest
+  `waived` reporting, non-waivable limits, and approval coverage for
+  corrections needed for the same result.
+- The operations standard now owns changed-file and evidence-dependency
+  overlap, focused rechecks, one durable `evidence.md`, optional findings, and
+  the delivery-only task boundary.
+- The change-boundary standard classifies same-result corrections versus a new
+  decision. The testing/evidence standard owns stable proposal IDs,
+  planned-versus-actual proof, proportional acceptance, and the four terminal
+  results. The distributed proposal fragment supplies the required structure.
+- The roadmap standard now owns one transition classification. Initiation and
+  completion retain only their route-specific effects. Inspection found no
+  contradictory transition procedure in `roadmap-develop`, so it was not
+  edited.
+- Initiation, execution, Update, review, and completion apply the shared
+  rules, maintain stable evidence IDs, preserve fresh independent review as
+  the default, and stop for an important new result, effect, or risk.
+- The managed root block adds only the waiver trigger and link and remains
+  synchronized with its template. The kit README explains defaults, task
+  completion, durable evidence, and proportional acceptance without copying
+  the operational rules.
+- The downstream documentation and fast-workflow changes, the roadmap, and
+  accepted specifications were not edited. Documentation management remains
+  next in sequence and must compose with this accepted base.
+
+## Focused workflow observations
+
+Static procedure checks exercised these decision paths:
+
+- one named check and all remaining checks for one exact target and result
+  proceed as honest waivers;
+- vague `finish this` wording is not a waiver;
+- a waiver cannot turn a failed operation into success;
+- same-result implementation and plan-consistency corrections use existing
+  approval, while an important new result, effect, or risk needs a decision;
+- delivery completion does not wait for review, acceptance, archive, or a
+  roadmap transition;
+- evidence-only overlap repeats the affected check rather than taking a global
+  lock;
+- completion rejects a missing planned ID, requires a reason for
+  `not applicable`, and requires the exact instruction and limitation for
+  `waived`;
+- review preserves all four terminal results and uses one final proportional
+  satisfaction/completion question; and
+- `evidence.md` retains planned IDs and later lifecycle results without
+  becoming a task list, transcript, or separate acceptance record.
+
+These are Markdown workflow contracts. Static inspection cannot prove how
+every future agent will interpret every possible owner instruction or
+human-authored roadmap. Independent review and the three owner-visible
+acceptance decisions remain deliberately pending.
+
+## Validation
+
+| Check | Result | Relevant paths or limitation |
+| --- | --- | --- |
+| `openspec.cmd validate simplify-governance-controls --strict` | Passed before and after implementation. | The complete active plan and six deltas are valid. |
+| `openspec.cmd validate --all --strict` | Passed: 11 of 11 items. | Covers both downstream active changes and all accepted specifications without editing them. |
+| Focused waiver and correction assertions | Passed 13 cases. | Governance, operations, testing/evidence, review, and completion. |
+| Focused roadmap, template, managed-block, and skill assertions | Passed 10 transition/composition checks plus six skill frontmatter checks. | Preserves accepted transition-recovery routes and confirms upstream-schema composition. |
+| Delta-to-implementation mapping | Passed all six modified capabilities and the shared transition rule. | Accepted specs remain unchanged until separately authorized completion sync. |
+| Repository-local link check | Passed 77 links across 15 action-owned Markdown files. | The managed template was validated through its synchronized root instance. |
+| Distribution and exact-path check | Passed 16 action-owned paths; 13 payload paths remain under `.openspec-kit/` or `.agents/skills/`. | Root managed guidance and change-local records correctly remain outside the payload. |
+| Authoritative stale-rule searches | Passed after inspecting waiver, acceptance, task, overlap, and transition terms. | Historical archives and pending downstream plans remain evidence, not implementation owners. |
+| Cohesion review | Passed. | The managed block is 25 lines; all changed standards are below 200 lines. Governance is 206 lines but remains one cohesive canonical contract; splitting its exact waiver and approval rules would make entry and permission behavior harder to discover. All changed skills remain well below 500 lines. |
+| `git diff --check` | Passed. | Git emitted only expected LF-to-CRLF working-copy warnings. |
+| Downstream-boundary diff | Passed with no changes under the two downstream change roots, `roadmaps/`, or `openspec/specs/`. | Documentation management and fast workflow remain unimplemented. |
+
+Two preliminary stale-rule assertions were intentionally narrowed after they
+matched the explicit prohibitions “do not create `acceptance.md`” and “do not
+describe a waiver as a pass.” The context-aware checks then passed; these were
+test-query false positives, not implementation failures.

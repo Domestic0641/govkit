@@ -45,16 +45,39 @@ canary.
 
 - For integrated, runtime, workflow, or user-facing claims, exercise the real
   path or the closest safe representative and record observable facts.
-- Every nontrivial user-facing or workflow outcome states one primary real use
+- Every proposal contains an **Evidence and Acceptance Plan**. Automated
+  evidence entries have a stable ID, claim, planned check, and expected
+  result. Human acceptance entries have a stable ID, owner-visible claim,
+  required observation or decision, expected result, and timing. Use the
+  distributed proposal fragment and do not fork an upstream schema solely to
+  add this governance section.
+- Planning artifacts define the obligations. Once execution begins,
+  `evidence.md` preserves every stable ID and records actual commands,
+  observations, results, actors or sources, relevant paths or commits, and
+  limitations. It also records later review, acceptance, completion, archive,
+  and roadmap-transition results. Planned proof is not an observed result.
+- Every nontrivial user-facing or workflow outcome states one primary real-use
   scenario as an anchor and plans the minimum risk-justified set of real-world
-  acceptance tasks needed to cover its distinct claims, roles, environments,
+  observations needed to cover its distinct claims, roles, environments,
   material risks, and important failure behavior. Do not impose a universal
-  maximum.
+  task count.
+- Size human acceptance to the visible claims and risks that automation and
+  independent review cannot establish. Internal or documentation-only work may
+  need only a clear evidence summary and one satisfaction decision.
+  User-interface, installation, workflow, or integration behavior needs the
+  smallest real-use actions that cover its distinct owner-visible claims and
+  risks. A plan with no useful hands-on action still names the human
+  satisfaction decision.
 - Execution may collect supporting observations, but formal human acceptance
   follows independent review and any remediation. Preserve an earlier
   observation when a later revision leaves its claim, behavior, evidence,
   risk, and owner-visible consequence unchanged; repeat only invalidated
-  tasks.
+  observations.
+- Give every applicable review or acceptance obligation one honest terminal
+  result: `passed`, `delegated`, `not applicable`, or `waived`. `Delegated`
+  names the accepted source and its result. `Not applicable` states why.
+  `Waived` records the exact owner waiver and known limitation. Never treat a
+  waiver as a pass.
 - Evidence identifies the behavior exercised, command or observation, result,
   relevant path or output, and limitation. “Tests passed” is not sufficient.
 - If planned validation cannot run or no worthwhile automated test exists,

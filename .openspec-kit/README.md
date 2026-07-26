@@ -58,8 +58,19 @@ The kit installs six governed skills:
 
 Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
-Human acceptance is explicit after a passing review. Completion never infers
-it from a completion request.
+Independent review and ordinary checks remain the default. An exact owner
+instruction may waive a repository check for one named target and result under
+the governance rule; waived checks are recorded honestly and never presented
+as passes. Platform and system controls, truthfulness, external authority, and
+failed operations remain outside that waiver.
+
+Delivery tasks end when implementation, required documentation, cleanup,
+validation, and evidence collection are complete. Review, human acceptance,
+completion, archive, and roadmap transitions are recorded by their owning
+workflows in the change's `evidence.md`, not as unfinished delivery tasks.
+Human acceptance remains explicit after passing review but is sized to the
+owner-visible claims and risks that still need judgment. Completion never
+infers it from a completion request.
 
 The five change-lifecycle phase names are `planning`, `update`, `execution`,
 `review`, and `completion`. `Apply` is the upstream OpenSpec mechanism used

@@ -76,6 +76,21 @@ A changed roadmap objective, item, sequence, boundary, or proof belongs to
 roadmap development. An independent outcome or work that no longer fits one
 execution belongs in a new or split change.
 
+## Correcting an approved result
+
+Classify an implementation fix, matching plan wording, or repetition of
+evidence invalidated by that correction as work toward the approved result
+when it does not change the intended outcome or add an important effect or
+risk. Classify a new outcome, expanded boundary, importantly different
+behavior or risk, or new destructive, external, or permission consequence as
+a new decision. The [governance
+contract](../GOVERNANCE.md#approval-and-scope-rules) owns whether the existing
+approval covers the classified correction.
+
+Use `change-update` when the approved plan itself needs a material revision.
+Route a changed roadmap objective, item, sequence, boundary, or proof to
+roadmap development and an independent outcome to a separate change.
+
 ## Change versus roadmap
 
 Use the [roadmap standard](roadmaps.md) when one functional objective

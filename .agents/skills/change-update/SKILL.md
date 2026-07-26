@@ -5,14 +5,17 @@ description: Apply one owner-approved, outcome-preserving correction to a named 
 
 # Update a change plan
 
-Use this secondary planning skill only when new information, owner feedback,
+Use this secondary planning skill when new information, owner feedback,
 observed behavior, or a changed owner preference requires a material revision
-to an approved plan. Inaccuracy is one possible trigger, not the defining criterion.
+to an approved plan, or when an already authorized correction requires
+matching plan wording. Inaccuracy alone is not the defining criterion.
 It is a secondary lifecycle phase when invoked independently. Execution or
 review may use its read-only qualification and exact proposal generation
-automatically; planning reconciliation still requires exact owner approval.
-It may run embedded in an authorized execution or review action after that
-approval, or in a separate fresh session for exactly one named change.
+automatically. A material planning decision still requires exact owner
+approval. Matching wording needed to keep a plan consistent with an already
+authorized correction uses that existing approval. The skill may run embedded
+in execution or review under the applicable authority, or in a separate fresh
+session for exactly one named change.
 
 ## Check the target
 
@@ -24,10 +27,12 @@ reconciliation:
    [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
    standard to classify the correction and the [operations
    standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
-   check its write set.
+   check its changed files and evidence dependencies.
 2. Determine whether use is standalone or embedded in an unfinished execution
-   or review phase. Embedded use retains the governing phase and requires its
-   permission plus approval of the exact correction.
+   or review phase. Embedded use retains the governing phase. Classify whether
+   its existing permission already covers matching plan wording for the same
+   approved result or whether an important new planning decision needs exact
+   correction approval.
 3. Name exactly one change and run `openspec status --change <name> --json`.
    Confirm that an approved plan and every required schema artifact exist.
 4. Reconstruct durable context from its roadmap trace
@@ -36,17 +41,18 @@ reconciliation:
    relevant implementation diff and Git checkpoints; project guidance; and
    the governing exceptional execution discovery or review finding when
    embedded.
-5. Apply the change-boundary standard. Confirm that the proposed revision is
-   material, preserves the ultimate outcome and roadmap fit, and remains one
-   coherent execution. Redirect an implementation detail, changed roadmap
+5. Apply the change-boundary standard. Confirm that the proposed revision
+   preserves the ultimate outcome and roadmap fit and remains one coherent
+   execution. Distinguish required consistency wording from an important new
+   planning decision. Redirect an implementation detail, changed roadmap
    strategy, independent outcome, or missing schema artifact before entry.
 6. Apply the operations standard's starting-state and overlap checks, then name
    the exact allowed planning and support-record paths.
 7. Emit the shared state block from `GOVERNANCE.md` with the checked values.
    Standalone use reports `Phase: update`. Embedded use retains the parent
    `execution` or `review` phase, notes subordinate `change-update` activity,
-   inherited permission plus exact correction approval, and no implementation
-   scope for the subordinate workflow.
+   the applicable existing or exact correction authority, and no
+   implementation scope for the subordinate workflow.
 
 Questions, research, and read-only analysis inherit only the unfinished current
 session phase they directly concern. This skill does not create hidden state
@@ -91,7 +97,9 @@ Before changing the approved plan, the governing phase preserves the material
 finding, why revision is required, and one consolidated exact revision set
 covering the affected planning artifacts, documentation, validation,
 acceptance, and evidence. Use the operations standard for visible support
-records and leave the approved plan unchanged until approval is explicit.
+records. Leave the approved plan unchanged until either the existing approval
+is shown to cover required consistency wording or approval of the exact new
+planning decision is explicit.
 
 The exact set also declares one approval disposition:
 
@@ -116,14 +124,21 @@ inspection, destructive or external effects, or an unbounded consequence makes
 execution approval premature. State the recommendation and reason before
 requesting approval.
 
-Obtain explicit owner approval for that exact set and disposition before
-editing the approved plan. Approval authorizes only the declared sequence. If
-reconciliation reveals another material revision, failed validation that
-changes the approved consequence, a new external effect, or work outside the
-set, leave it unapplied and obtain another approval. Then use upstream Update
-mechanics and resolved instructions to discover and reconcile existing
-artifacts coherently; the subordinate Update workflow itself never edits
-implementation.
+For matching plan wording needed by an authorized correction, record why the
+result, listed files or directly related rules, effects, and risks remain
+unchanged, then reconcile without another routine approval. For an important
+new planning decision, obtain explicit owner approval for the exact set and
+disposition before editing. Adding, removing, or materially changing an
+Evidence and Acceptance Plan claim is explicit plan reconciliation; preserve
+stable IDs for unchanged claims and keep the proposal, specifications, design,
+tasks, and expected `evidence.md` entries coherent.
+
+Approval authorizes only the applicable declared sequence. If reconciliation
+reveals another important revision, failed validation that changes the
+approved consequence, a new external effect, or work outside the set, leave it
+unapplied and obtain another approval. Then use upstream Update mechanics and
+resolved instructions to discover and reconcile existing artifacts coherently;
+the subordinate Update workflow itself never edits implementation.
 
 ## Validate, checkpoint, and return
 

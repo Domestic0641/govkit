@@ -90,3 +90,32 @@ archive when its proof is genuine.
 The [governance contract](../GOVERNANCE.md) owns shared approval and stop rules.
 The [operations and handoffs
 standard](operations-and-handoffs.md) owns checkpoint and handoff procedure.
+
+## Classify item entry and successor transitions
+
+Use these shared facts before `change-initiate` enters planning or
+`change-complete` changes roadmap state:
+
+- A Ready or Active item follows normal initiation qualification.
+- A Proposed item may recover a missed mechanical readiness transition only
+  when accepted and archived predecessor evidence and the current roadmap
+  prove it is the sole declared successor, every dependency is Done, no owner
+  gate or material conflict blocks it, and the stale status or next-action
+  pointer is the only inconsistency. Repair only that item to Ready and its
+  initiation pointer before normal activation.
+- When an incomplete predecessor is the only readiness gate, the owner may
+  authorize early planning only by naming the target, dependency, reason,
+  planning-only effect, and later activation condition. Keep the item Proposed
+  and preserve the normal pointer and unresolved gate.
+- Completion may promote exactly one declared Proposed successor to Ready only
+  when every dependency is Done and no owner gate, revision trigger, or
+  material conflict blocks readiness. Set its initiation pointer in the same
+  reviewed edit.
+- When that declared successor is already Ready or Active through a separate
+  authorized governed checkpoint, verify the provenance and a pointer coherent
+  with its current state, then preserve both unchanged.
+
+Missing, conflicting, or strategic facts—including multiple credible
+successors or a change to objective, outcome, sequence, dependency, boundary,
+proof, or acceptance—belong in `roadmap-develop`. These classifications do not
+authorize initiation, completion, or another lifecycle action by themselves.

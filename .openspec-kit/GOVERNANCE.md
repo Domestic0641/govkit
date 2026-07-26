@@ -119,10 +119,42 @@ execution or review, the parent phase remains the reported phase.
   and execution or remediation. Continue without redundant approval. Stop for
   new material scope or risk, changed consequences, missing permission,
   destructive or external effects, or work outside the approved set.
+- Approval for an exact result includes corrections needed to produce that
+  result within the listed implementation and documentation files or areas
+  and directly related rules or files that must remain consistent. This
+  includes implementation fixes, matching plan wording, and repeating
+  evidence made unreliable by those corrections.
+- Request a new owner decision when a correction creates a new result, expands
+  beyond the listed files or directly related rules, importantly changes
+  architecture, public behavior, permissions, risk, destructive effects, or
+  external effects, or otherwise adds an important unapproved consequence.
 - Invoking a state-changing skill includes the local checkpoint permission in
   the [operations standard](standards/operations-and-handoffs.md) for reviewed
   action-owned paths only. It excludes unrelated work, push, publication,
   deployment, and destructive recovery.
+
+## Exact owner waivers
+
+The owner may waive a repository-governance check for one action when an exact
+instruction identifies:
+
+- the target;
+- the requested result; and
+- either the named check to waive or all remaining repository-governance
+  checks for that target and result.
+
+For example, `complete x and waive all remaining repository-governance checks
+for that completion` is exact. The action identifies the checks affected,
+records each as `waived`, and continues without asking for another routine
+confirmation. Silence, repository state, impatience, an ordinary skill
+invocation, or a vague request such as `finish this` is not a waiver.
+
+A waiver may change which repository checks apply, their order, or their
+evidence requirements. It cannot bypass platform, system, sandbox, or safety
+controls; authorize another person, third party, or external system; expand
+the named target or result; make a false statement true; fabricate evidence;
+or turn a failed operation into success. Record the missing check, known
+limitation, and exact instruction. Never describe `waived` as `passed`.
 
 ## Clear communication
 
