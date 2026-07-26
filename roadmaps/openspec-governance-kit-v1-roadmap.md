@@ -104,7 +104,7 @@
 
 ### 3. Repair roadmap transition recovery
 
-- **Status:** Active.
+- **Status:** Done.
 - **OpenSpec change:** `repair-roadmap-transition-recovery`
 - **Outcome:** `change-complete` deterministically marks the one declared
   dependency-ready successor Ready and updates the roadmap's next-action

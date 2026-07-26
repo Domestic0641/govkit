@@ -11,8 +11,8 @@ miss.
 
 - **Objective:** Deliver a complete, lightweight governance kit for project
   owners and coding agents maintaining AI-assisted software projects.
-- **Canonical roadmap:** [OpenSpec Governance Kit v1 roadmap](../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
-- **Supporting context:** [OpenSpec Governance Kit v1 brief](../../../roadmaps/openspec-governance-kit-v1-brief.md).
+- **Canonical roadmap:** [OpenSpec Governance Kit v1 roadmap](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
+- **Supporting context:** [OpenSpec Governance Kit v1 brief](../../../../roadmaps/openspec-governance-kit-v1-brief.md).
 - **Roadmap item:** Repair roadmap transition recovery.
 - **Intended outcome:** `change-complete` deterministically marks the one
   declared dependency-ready successor Ready and updates the roadmap's

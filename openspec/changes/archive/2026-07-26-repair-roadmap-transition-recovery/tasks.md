@@ -32,6 +32,6 @@
 ## 6. Exercise Real Use and Hand Off
 
 - [x] 6.1 During execution and review, preserve the real predecessor failure as evidence and verify implementation without changing or starting the independently governed documentation-management action. Review recorded blocking finding R1 in `findings.md`.
-- [ ] 6.2 After passing independent review, guide the owner through pre-completion acceptance of the deterministic status/pointer contract, recovery boundaries, expected non-disturbance mutation, and understandable stop behavior.
-- [ ] 6.3 Complete this change through the normal guarded workflow and verify the live roadmap marks this item Done while preserving the independently governed documentation-management item's then-current status, pointer, and action state.
-- [ ] 6.4 Preserve the resulting accepted specs, archived change evidence, roadmap state, checkpoint, validation limitations, and exactly one next governed action.
+- [x] 6.2 After passing independent review, guide the owner through pre-completion acceptance of the deterministic status/pointer contract, recovery boundaries, expected non-disturbance mutation, and understandable stop behavior. Accepted after the owner review checkpoint `b24d851`.
+- [x] 6.3 Complete this change through the normal guarded workflow and verify the live roadmap marks this item Done while preserving the independently governed documentation-management item's then-current status, pointer, and action state.
+- [x] 6.4 Preserve the resulting accepted specs, archived change evidence, roadmap state, checkpoint, validation limitations, and exactly one next governed action.

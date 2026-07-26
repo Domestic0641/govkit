@@ -197,3 +197,40 @@ Limitations:
   clean worktree.
 - Human acceptance remains separate and must be recorded after this review
   before completion.
+
+## Post-review human acceptance
+
+- After the passing owner review was recorded at `b24d851`, the owner accepted
+  the named completion observation with:
+  `I accept the expected completion mutation.`
+- Accepted expectation: transition recovery becomes Done; documentation
+  management remains Active; the canonical next action remains
+  `change-execute add-documentation-management`; and completion does not begin
+  or alter that independently governed action.
+- This acceptance authorizes completion of this change only. It does not
+  authorize documentation-management execution or another governed action.
+
+## Completion result
+
+- The accepted `change-completion` and `change-initiation` specifications were
+  synchronized from the reviewed deltas before archive.
+- OpenSpec archived the change as
+  `openspec/changes/archive/2026-07-26-repair-roadmap-transition-recovery/`
+  with specification syncing skipped during the archive command because the
+  accepted specifications were already reconciled and verified.
+- The roadmap now marks Repair roadmap transition recovery Done.
+- Add documentation management remains Active, preserving the state established
+  by checkpoint `ed26b5f`.
+- The canonical next action remains
+  `change-execute add-documentation-management`; completion did not invoke or
+  alter that action.
+- The roadmap objective remains active, so no roadmap or support brief was
+  archived.
+- `openspec.cmd validate --all --strict` passed all nine active changes and
+  specifications.
+- Archive verification confirmed the active change path is absent and the
+  archived `.openspec.yaml` and all seven other change files are present.
+- Repository-local Markdown link validation passed after correcting the two
+  archived proposal links for their additional archive-directory depth.
+- `git diff --check` passed with only the repository's expected LF-to-CRLF
+  working-copy warnings.
