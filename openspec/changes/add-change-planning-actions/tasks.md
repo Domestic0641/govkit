@@ -92,7 +92,7 @@
 - [x] 12.2 Refactor governance around the state algorithm, literal five-field declaration, universal authority invariants, stops, safety, and footer; route phase-specific and operational procedure to its canonical owner.
 - [x] 12.3 Remove duplicated standards-loading, Git, roadmap-model, documentation-placement, and authority procedure from planning skills, standards, guides, and kit orientation while preserving phase-specific behavior and the intentional managed-block copy.
 - [x] 12.4 Correct the active roadmap and only the three qualified materially inaccurate roadmap-brief facts without deleting or restructuring its original rationale.
-- [ ] 12.5 Reconcile the current evidence summary and complete requirement map; run strict OpenSpec, canonical-owner, stale-state, managed-block, local-link, readability, duplication, changed-path, and whitespace checks; obtain fresh owner readability observation; and create the bounded local checkpoint.
+- [x] 12.5 Reconcile the current evidence summary and complete requirement map; run strict OpenSpec, canonical-owner, stale-state, managed-block, local-link, readability, duplication, changed-path, and whitespace checks; obtain fresh owner readability observation; and create the bounded local checkpoint.
 
 ## 13. Use Plain Workflow Language and Separate Roadmap Audiences
 

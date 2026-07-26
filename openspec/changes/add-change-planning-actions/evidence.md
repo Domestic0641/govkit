@@ -16,7 +16,7 @@ historical and do not override this section.
 | `change-planning-actions`: execution-approved initiation boundary | Coherent pending plans checkpoint for feedback; `change-execute` approves the unchanged plan; plan-only approval remains explicit; completed initiation is terminal. |
 | `change-planning-actions`: secondary outcome-preserving planning revision | `change-update` has been exercised through genuine owner-driven corrections. It enforces materiality, outcome, roadmap fit, coherent execution, exact approval, and no implementation edits inside Update. |
 | `change-planning-actions`: durable approved revision record | [findings.md](findings.md) records each material finding, exact set, disposition, and approval before approved-plan edits; new material consequences require another decision. |
-| `change-planning-actions`: real planning-action acceptance | Real Update and early successor-initiation scenarios occurred. Current owner feedback reopened readability acceptance; the approved remediation is implemented structurally and awaits fresh owner observation. |
+| `change-planning-actions`: real planning-action acceptance | Real Update and early successor-initiation scenarios occurred. After the approved plain-language remediation, fresh owner observation accepted the revised guidance's readability and closed the final human gate. |
 | `governed-work`: proportionate change-local records | The operations standard keeps schema artifacts authoritative and permits linked research, findings, and evidence without hidden state or mandatory placeholders. |
 | `governed-work`: explicit multi-phase approval | Governance keeps the shared approval and scope rule; `change-update` owns plan-only and plan-and-execute procedure. This approved update crossed planning into implementation without a redundant approval. |
 | `governed-work`: documentation ownership routing | `documentation.md` classifies owner and audience; `documentation-map.md` owns concrete paths; `roadmaps.md` owns normative roadmap rules; the kit README orients people. |
@@ -643,3 +643,11 @@ Focused evidence:
 
 Structural checks do not prove perceived readability. Fresh owner observation
 remains the final acceptance gate.
+
+## Fresh readability acceptance — 2026-07-26
+
+After independent verification identified fresh owner readability observation
+as the only remaining archive blocker, the owner responded `apporved.` directly
+to that gate. The response was treated as explicit acceptance of the revised
+governance and workflow guidance. This closes the owner-observed readability
+condition without treating structural checks as its substitute.
