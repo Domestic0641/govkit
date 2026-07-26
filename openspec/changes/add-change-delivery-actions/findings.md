@@ -144,8 +144,8 @@ deliberately outstanding.
 
 #### Exact correction proposal
 
-If approved, embedded `change-update` will remain subordinate to this
-`review` phase and revise only:
+The owner approved this exact plan-and-remediate disposition. Embedded
+`change-update` remained subordinate to the `review` phase and revised only:
 
 - `proposal.md`;
 - `design.md`;
@@ -158,11 +158,11 @@ The correction will require one Markdown thematic break (`---`) immediately
 before the canonical state block in every final response. It will keep the
 state fields and control-return line unchanged.
 
-Execution remediation will edit only `.openspec-kit/GOVERNANCE.md`, the
-canonical footer owner. Skills, installed orientation, the managed root block,
-its template, accepted specifications, roadmap artifacts, and unrelated paths
-will remain unchanged because they already reference the canonical footer and
-do not own its formatting.
+Execution remediation edited only `.openspec-kit/GOVERNANCE.md`, the canonical
+footer owner. Skills, installed orientation, the managed root block, its
+template, accepted specifications, roadmap artifacts, and unrelated paths
+remain unchanged because they already reference the canonical footer and do
+not own its formatting.
 
 Validation will run strict change and all-target OpenSpec checks, footer-owner
 and consumer searches, managed-block identity, repository-local link checks,
@@ -172,5 +172,6 @@ valid; the changed owner-visible footer boundary requires one focused
 post-remediation confirmation before observation 2 is fully reusable for
 completion.
 
-This proposal grants no planning or implementation authority until the owner
-approves the exact plan-and-remediate disposition.
+The correction now requires fresh independent review. F-REV-1 remains open
+until that review verifies the implementation and the owner confirms the
+changed footer boundary.

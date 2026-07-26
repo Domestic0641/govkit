@@ -64,9 +64,12 @@ The handoff SHALL report completed results, artifacts and visible support
 records, validation and real-use evidence, project-owned changed paths,
 unresolved decisions, acceptance status, checkpoint state, and exactly one
 recommended next governed phase with the authority it requires. It SHALL end
-with the canonical state fields and control-return line. A phase-specific
-skill SHALL define its own stop boundary but SHALL reference this shared
-contract rather than duplicate it.
+with one Markdown thematic break, then the canonical state fields and
+control-return line. The divider SHALL visually separate the footer from the
+preceding outcome, action request, or acceptance observation without changing
+the footer fields or semantics. A phase-specific skill SHALL define its own
+stop boundary but SHALL reference this shared contract rather than duplicate
+it.
 
 #### Scenario: Work remains within the approved action
 - **WHEN** incomplete approved tasks remain and no canonical stop applies
@@ -87,6 +90,10 @@ contract rather than duplicate it.
 #### Scenario: Plan requires a material revision
 - **WHEN** learning shows that approved planning artifacts must change materially
 - **THEN** the action produces the exact applicable correction proposal and returns `Approval required` before changing planning or unapproved implementation
+
+#### Scenario: Footer follows an owner action
+- **WHEN** a final response presents an outcome, approval request, or acceptance observation before its governance metadata
+- **THEN** one Markdown thematic break separates that content from the canonical state block and control-return line
 
 ## ADDED Requirements
 

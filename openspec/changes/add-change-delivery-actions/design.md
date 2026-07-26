@@ -295,6 +295,12 @@ The shared stop contract is clarified as follows:
 A required plan correction is first analyzed into an exact proposal and then
 returned as `Approval required`. “Approved blocker” is not a governance term.
 
+The state block and control-return line form one canonical footer. A Markdown
+thematic break immediately before the state block gives that metadata a clear
+visual boundary from the outcome, action request, or acceptance observation
+above it. Governance owns this formatting rule; skills and orientation
+continue to reference the canonical footer without copying it.
+
 ### 10. Documentation follows canonical owners and records future consumers
 
 The managed `AGENTS.md` block remains a concise always-loaded trigger and is
@@ -340,6 +346,9 @@ now.
   for the first genuine objective completion or supersession.
 - **Documentation consumers may drift.** Use the predecessor's canonical-owner
   and consumer-sweep method rather than broad prose updates.
+- **Footer metadata could blend into the requested owner action.** Require one
+  thematic break before the canonical state block and keep the fields and
+  control-return line together after it.
 
 ## Migration Plan
 

@@ -69,6 +69,12 @@ skills, clarify exceptional execution discoveries and persistence, and add
 step-by-step post-review acceptance guidance. Embedded Update remains
 subordinate to the governing execution phase.
 
+During post-review acceptance, the owner approved one plan-and-remediate
+correction requiring a visible divider before the canonical governance footer.
+Embedded Update remains subordinate to review until planning is reconciled;
+bounded execution remediation changes only the canonical footer owner and
+returns for fresh independent review.
+
 ## What Changes
 
 - Split the accepted `change-planning-actions` specification into
@@ -102,6 +108,9 @@ subordinate to the governing execution phase.
 - Clarify that missing owner authority is `Approval required`, while
   `Blocked` means a concrete safety, access, external-state, or inseparable-work
   condition prevents progress and no safe approved workaround remains.
+- Visually separate every canonical governance footer from preceding action
+  content with one Markdown thematic break while preserving the state fields
+  and control-return line.
 - Preserve the separation between automatic read-only correction proposal
   generation and owner-approved state-changing reconciliation. One approval
   may cover planning and bounded remediation without an intermediate stop.

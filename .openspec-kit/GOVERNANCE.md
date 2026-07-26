@@ -168,4 +168,7 @@ Every final response ends with the required state block followed by
 `**Control returned because:** <Complete | Approval required | Blocked> —
 <concrete reason>`. This applies to questions, read-only results, approval
 requests, blockers, and completed work. Use `Phase: None` outside a formal
-phase. The footer reports state; it does not change it.
+phase. Place one Markdown thematic break (`---`) immediately before the state
+block so the complete footer is visually separate from the preceding outcome,
+action request, or acceptance observation. The footer reports state; it does
+not change it.

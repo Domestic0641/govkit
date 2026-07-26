@@ -344,3 +344,29 @@ the owner-visible footer boundary, that focused presentation claim requires
 post-remediation confirmation. Accept-and-complete behavior and overall
 acceptance remain outstanding, and no correction or completion authority is
 inferred.
+
+### Approved footer-separation correction
+
+The owner approved F-REV-1's exact plan-and-remediate disposition on
+2026-07-26. Embedded Update reconciled only `proposal.md`, `design.md`, the
+`governed-work` delta, `tasks.md`, `findings.md`, and this evidence record.
+Bounded execution remediation changed only `.openspec-kit/GOVERNANCE.md`.
+
+The canonical footer now requires one Markdown thematic break immediately
+before its state block. The state fields and control-return line are unchanged.
+Skills, installed orientation, the managed root block, its template, accepted
+specifications, and roadmap artifacts remain unchanged and continue to
+reference the canonical governance owner.
+
+Remediation validation established:
+
+- `openspec.cmd validate add-change-delivery-actions --strict` passed;
+- `openspec.cmd validate --all --strict` passed all five targets;
+- footer-owner and consumer searches found the rule at governance, the
+  reconciled plan, and the delta specification without copied skill procedure;
+- the root managed block remained identical to its template;
+- all non-template repository-local Markdown links resolved; and
+- `git diff --check` passed with non-failing line-ending notices only.
+
+This remediation does not certify itself. F-REV-1 remains open pending fresh
+independent review and focused owner confirmation of the new visual boundary.
