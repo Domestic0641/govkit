@@ -1,0 +1,126 @@
+## ADDED Requirements
+
+### Requirement: Common documentation plan
+Every governed change SHALL maintain one canonical documentation plan in its
+design artifact or, when necessary for cohesion, one linked change-local
+support record. The plan SHALL cover every scope element, grouping elements
+only when their documentation consequence is identical.
+
+For each entry the plan SHALL identify the scope element, audience and durable
+need, canonical owner and location, action, affected consumers, and proof. The
+action SHALL be exactly one of `ADD`, `UPDATE`, `MOVE`, `DELETE`, `SPLIT`, or
+`NONE`. A `NONE` entry SHALL state why no durable documentation changes; a
+deferral SHALL state its reason, remaining risk, and follow-up owner.
+
+The plan SHALL remain a bounded decision record, not an exhaustive generated
+inventory of repository files.
+
+#### Scenario: Change has mixed documentation effects
+- **WHEN** a planned change adds a user workflow, modifies an agent contract, and changes an internal implementation detail with no durable audience
+- **THEN** its documentation plan records the applicable canonical locations and actions for the first two elements and a reasoned `NONE` for the third
+
+#### Scenario: Related elements have one consequence
+- **WHEN** several scope elements serve the same audience and require the same canonical document, action, consumers, and proof
+- **THEN** the plan may group them in one entry without losing coverage
+
+#### Scenario: Plan would become an inventory
+- **WHEN** proposed documentation planning lists every file without adding an audience, ownership, action, or proof decision
+- **THEN** the plan is reduced to the smallest entries that preserve the complete scope decisions
+
+### Requirement: Canonical ownership and placement
+Documentation work SHALL use the universal documentation standard and default
+documentation map to classify subject, audience, owner, and canonical
+location. It SHALL use a project-owned `docs/documentation-map.md` overlay
+only when actual project audiences, locations, publishing or synchronization
+rules, validation, known gaps, or context-loading needs materially exceed or
+diverge from the default.
+
+Each durable concept SHALL have one canonical owner. Other surfaces SHALL
+retain only the local trigger, value, consequence, or orientation needed by
+their audience and SHALL link to the owner rather than copy the complete
+content. Reusable installed-kit guidance and project-owned guidance SHALL
+remain separately owned even in a self-hosting repository.
+
+Documentation placement SHALL NOT transfer mutation authority for accepted
+specifications, active or archived changes, evidence, or roadmaps. Those
+artifacts remain governed by their existing lifecycle workflows.
+
+#### Scenario: One concept has several consumers
+- **WHEN** multiple skills and guides need the same documentation-plan rule
+- **THEN** the documentation standard defines it once and each consumer links to it while retaining only its local procedure or orientation
+
+#### Scenario: Project needs local routing
+- **WHEN** a project's real audiences and documentation locations materially exceed the default map
+- **THEN** the project may add a linked human-visible overlay containing only the local routing and validation information
+
+#### Scenario: Documentation reveals a governance artifact issue
+- **WHEN** documentation work finds an inaccurate accepted specification, active change, or roadmap
+- **THEN** it reports and routes the issue to the owning governed workflow rather than mutating that artifact under documentation authority
+
+#### Scenario: Self-hosting repository has two audiences
+- **WHEN** one repository contains both distributable kit guidance and project-owned maintenance documentation
+- **THEN** content is classified by subject, audience, and maintainer rather than merged or routed solely by filename
+
+### Requirement: Context-bounded documentation work
+Documentation planning, implementation, and assessment SHALL begin with only
+the applicable documentation standard, default map, project overlay when one
+exists, current documentation plan or explicit standalone target, affected
+change or implementation diff, canonical documents, and their direct
+consumers.
+
+The action SHALL expand to repository-wide search, historical artifacts,
+additional guides, or deeper link traversal only when ownership is unclear, a
+move affects inbound links, or focused evidence identifies a gap. It SHALL use
+tutorial, how-to, reference, and explanation distinctions only as a diagnostic
+for mixed content, not as a mandatory directory structure.
+
+#### Scenario: Focused update has clear ownership
+- **WHEN** a change affects one canonical guide and two direct entry-point links
+- **THEN** documentation work loads and checks those surfaces without reading every repository document
+
+#### Scenario: Focused evidence exposes wider impact
+- **WHEN** a moved canonical document has unknown inbound links or contradictory consumers
+- **THEN** documentation work expands search only far enough to reconcile the affected link and ownership set
+
+#### Scenario: Content mixes documentation modes
+- **WHEN** a document combines tutorial, procedural, reference, and explanatory content in a way that impairs its audience
+- **THEN** the action may split or reorganize it without imposing those categories as mandatory repository folders
+
+### Requirement: Focused standalone documentation action
+`manage-documentation` SHALL support only an explicitly authorized
+project-owned documentation map or one bounded standalone documentation
+sweep. Before mutation it SHALL inspect the target and ownership, resolve
+exact project-owned documentation, link, validation, and checkpoint paths,
+and declare `Phase: None` with prompt-driven mode and the exact owner
+instruction.
+
+The action SHALL apply the common documentation contract, perform its complete
+authorized scope, use the shared explicit-path checkpoint procedure, and stop
+without entering a lifecycle phase. A read-only audit MAY return a focused
+map, findings, or recommendation without a checkpoint.
+
+`manage-documentation` SHALL NOT become a lifecycle router; edit
+implementation, accepted specifications, OpenSpec changes, evidence, or
+roadmaps; or modify installed kit-owned files in a consumer outside
+installation or upgrade authority. A request whose scope is broad or
+ambiguous SHALL be narrowed through read-only inspection before writes.
+
+#### Scenario: Owner requests a project map
+- **WHEN** the owner explicitly requests a documentation map for a project whose real complexity warrants one
+- **THEN** the skill creates or revises only the project-owned overlay and its approved orientation links, validates them, checkpoints those exact paths, and stops in prompt-driven mode
+
+#### Scenario: Owner requests a focused sweep
+- **WHEN** the owner names one bounded documentation area and authorizes its project-owned paths
+- **THEN** the skill reconciles the canonical content and direct consumers under the shared standards without invoking a lifecycle phase
+
+#### Scenario: Owner requests a read-only audit
+- **WHEN** the owner asks to assess documentation without requesting changes
+- **THEN** the skill reports focused findings and recommendations without editing or checkpointing files
+
+#### Scenario: Finding belongs to a governed artifact
+- **WHEN** the standalone action finds a problem whose correction requires implementation, a plan, an accepted specification, an active change, or a roadmap mutation
+- **THEN** it leaves that surface unchanged and identifies the workflow and authority that own the correction
+
+#### Scenario: Consumer sweep reaches installed kit files
+- **WHEN** a project documentation sweep identifies desired edits under installed `.openspec-kit/` or `.agents/skills/`
+- **THEN** the skill excludes those paths and routes the kit change through source maintenance plus installation or upgrade authority

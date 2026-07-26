@@ -134,7 +134,7 @@
 
 ### 4. Add documentation management
 
-- **Status:** Ready.
+- **Status:** Active.
 - **OpenSpec change:** `add-documentation-management`
 - **Outcome:** Lifecycle wrappers consistently plan, implement, independently
   review, and completion-check documentation through one shared documentation
@@ -329,6 +329,7 @@
 
 ## Next governed action
 
-Invoke `change-initiate add-documentation-management`. Planning must preserve
-the hybrid documentation boundary, account for the active transition-recovery
-plan's overlapping write surfaces, and stop before execution.
+Invoke `change-execute add-documentation-management`. Execution must preserve
+the hybrid documentation boundary, reconcile the transition-recovery change's
+overlapping lifecycle-wrapper and accepted-spec writes, and stop before
+independent review.
