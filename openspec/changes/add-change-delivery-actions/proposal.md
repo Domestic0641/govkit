@@ -56,8 +56,8 @@ delivery lifecycle.
 - **Non-goals:** Documentation-management automation, toolkit installation or
   upgrade, improvement routing, release automation, lifecycle databases,
   controllers, hidden phase state, default managed worktrees, synthetic
-  acceptance repositories, automatic successor initiation, or implementation
-  of this delivery plan during initiation.
+  acceptance repositories, automatic successor planning, or implementation
+  of this delivery plan during planning.
 
 ## Approval Status
 
@@ -80,7 +80,7 @@ subordinate to the governing execution phase.
   Apply for progress, performs only proportionate resume reconciliation, and
   invokes focused Verify analysis when prior work is ambiguous or inconsistent
   rather than duplicating Verify.
-- Name the five governed change-lifecycle phases `initiation`, `update`,
+- Name the five governed change-lifecycle phases `planning`, `update`,
   `execution`, `review`, and `completion`. When Update is embedded in execution
   or review, the parent phase remains governing; `Apply` names the upstream
   mechanism, not a governed phase.

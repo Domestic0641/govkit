@@ -204,7 +204,7 @@ passed, and execution continued without a redundant approval.
 
 The approved correction established:
 
-- canonical lifecycle phases `initiation`, `update`, `execution`, `review`, and
+- canonical lifecycle phases `planning`, `update`, `execution`, `review`, and
   `completion`, with the parent phase retained for embedded Update;
 - `Apply` only as the upstream OpenSpec mechanism composed by execution;
 - ordinary Apply progress and execution observations as evidence, not
@@ -227,7 +227,7 @@ Focused validation after the approved correction established:
 - strict validation passed for `add-change-delivery-actions`;
 - `openspec.cmd validate --all --strict` passed all five active change and
   accepted-spec targets;
-- governed phase declarations use only `initiation`, `update`, `execution`,
+- governed phase declarations use only `planning`, `update`, `execution`,
   `review`, and `completion`; embedded Update explicitly retains `execution` or
   `review`;
 - stale governed `Apply` scope/work/phase wording and the ambiguous

@@ -103,11 +103,10 @@ Skills check their target and supply phase-specific values. The final block
 reports the state being handed back; it does not activate another phase. Add a
 field only when it clarifies the boundary.
 
-Change-lifecycle skills report `initiation`, `update`, `execution`, `review`,
-or `completion`, matching their wrapper names without the `change-` prefix.
-`Apply` names the composed upstream OpenSpec mechanism, not a governed phase.
-When Update is embedded in execution or review, the parent phase remains the
-reported phase.
+Change-lifecycle skills report `planning`, `update`, `execution`, `review`, or
+`completion`, matching their workflow purposes. `Apply` names the composed
+upstream OpenSpec mechanism, not a governed phase. When Update is embedded in
+execution or review, the parent phase remains the reported phase.
 
 ## Approval and scope rules
 

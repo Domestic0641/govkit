@@ -62,7 +62,7 @@
 
 ## 8. Document and Map the Lifecycle
 
-- [x] 8.1 Update `.openspec-kit/README.md`, governance, and focused installed guidance so the five change-lifecycle phases are `initiation`, `update`, `execution`, `review`, and `completion`; reserve `Apply` for the upstream mechanism and retain the parent phase when Update is embedded. Keep concise human orientation for acceptance, correction, and roadmap archive and link to canonical owners instead of copying procedure.
+- [x] 8.1 Update `.openspec-kit/README.md`, governance, and focused installed guidance so the five change-lifecycle phases are `planning`, `update`, `execution`, `review`, and `completion`; reserve `Apply` for the upstream mechanism and retain the parent phase when Update is embedded. Keep the `change-initiate` wrapper and `change-initiation` capability names, provide concise human orientation for acceptance, correction, and roadmap archive, and link to canonical owners instead of copying procedure.
 - [x] 8.2 Update root `README.md` or other project-owned orientation only for real repository-specific discovery or status consequences.
 - [x] 8.3 Map every focused capability requirement and scenario to its implementing skill, canonical shared contract, documentation surface, validation, and evidence.
 - [x] 8.4 Search all consumers for stale `change-planning-actions` ownership, umbrella delivery terminology, governed `Apply` phase or scope wording, noncanonical lifecycle phase labels, opaque repository-activation wording, duplicated remediation flows, fixed acceptance counts, stale stop meanings, missing entrypoints, and invalid links.

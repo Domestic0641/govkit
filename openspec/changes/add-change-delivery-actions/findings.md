@@ -49,7 +49,7 @@ specification repair to `add-change-delivery-actions` authorize reconciliation
 of this pending plan only. The approved paths are this change's proposal,
 design, delta specifications, tasks, research, and findings. No implementation,
 accepted-spec edit, review, completion, archive, roadmap edit, push, or
-publication is authorized during initiation.
+publication is authorized during planning.
 
 The normal next action remains
 `change-execute add-change-delivery-actions`, whose invocation approves the
@@ -94,3 +94,12 @@ governance, installed orientation, validation, evidence, and checkpoint.
 Embedded `change-update` remains subordinate to the governing `execution`
 phase. No review, acceptance decision, completion, archive, roadmap mutation,
 push, publication, or unrelated work is authorized by this correction.
+
+## 2026-07-26 — planning phase label
+
+The owner subsequently preferred `planning` as the phase name instead of
+`initiation`. This exact outcome-preserving correction is approved for the
+canonical phase list, `change-initiate` state declaration, installed
+orientation, validation evidence, and checkpoint. It does not rename the
+`change-initiate` wrapper or `change-initiation` capability. Embedded Update
+remains subordinate to the governing `execution` phase.

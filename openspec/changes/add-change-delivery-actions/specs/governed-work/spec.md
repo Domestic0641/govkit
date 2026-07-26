@@ -91,12 +91,11 @@ contract rather than duplicate it.
 ## ADDED Requirements
 
 ### Requirement: Canonical change-lifecycle phase names
-Governed change-lifecycle state declarations SHALL use `initiation`, `update`,
+Governed change-lifecycle state declarations SHALL use `planning`, `update`,
 `execution`, `review`, and `completion`, matching the focused wrapper skill
-names without the `change-` prefix. `Apply` SHALL name the composed upstream
-OpenSpec mechanism, not a governed phase. When Update is invoked within
-execution or review, the parent phase SHALL remain the reported governing
-phase.
+purposes. `Apply` SHALL name the composed upstream OpenSpec mechanism, not a
+governed phase. When Update is invoked within execution or review, the parent
+phase SHALL remain the reported governing phase.
 
 #### Scenario: Standalone wrapper enters its phase
 - **WHEN** a focused change wrapper enters formal state-changing work

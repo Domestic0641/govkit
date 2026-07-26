@@ -13,7 +13,7 @@ automatically begin another item.
 
 ## Check the target
 
-Invocation allows read-only checks before formal initiation:
+Invocation allows read-only checks before formal planning:
 
 1. Read root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`. Use the
    [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
@@ -23,11 +23,11 @@ Invocation allows read-only checks before formal initiation:
 2. Determine whether the request concerns a new outcome or unfinished planning
    for an existing change. For an existing change, inspect `openspec status`
    and its durable artifacts and approval record.
-3. Continue initiation only for unfinished initial planning or the exact
-   approval it requested. If initiation already completed:
+3. Continue planning only for unfinished initial planning or the exact
+   approval it requested. If planning already completed:
    - route a material planning revision to `change-update`;
    - route implementation to `change-execute`; and
-   - answer a read-only question as prompt-driven without entering initiation.
+   - answer a read-only question as prompt-driven without entering planning.
 4. Establish the exact roadmap objective and item or explicit standalone
    permission. A roadmap relationship must be durable; repository status or the
    mere existence of a roadmap is not enough. Resolve ambiguity before entry.
@@ -36,10 +36,10 @@ Invocation allows read-only checks before formal initiation:
    roadmap link or status transition; approved support records; and necessary
    project documentation or evidence.
 6. If the target is eligible, emit the shared state block from
-   `.openspec-kit/GOVERNANCE.md` with `Phase: initiation`, the exact
+   `.openspec-kit/GOVERNANCE.md` with `Phase: planning`, the exact
    invocation and approved artifacts, roadmap-driven or change-driven mode, the
    checked target, and the exact allowed paths. Then begin phase work.
-7. For a normal roadmap-driven initiation, mechanically move the selected
+7. For normal roadmap-driven planning, mechanically move the selected
    eligible item from Ready to Active immediately after phase entry and include
    that roadmap path in the automatic checkpoint. An already Active item
    remains Active. A recorded bootstrap exception may permit early planning for
@@ -47,9 +47,9 @@ Invocation allows read-only checks before formal initiation:
    and transition conditions exactly.
 
 The owner instruction selects this skill and allows the check; the checked
-target and shared state block establish formal initiation. Questions,
+target and shared state block establish formal planning. Questions,
 feedback, research, and read-only analysis inherit the same phase and scope
-only while they directly concern this unfinished current session initiation.
+only while they directly concern this unfinished current planning session.
 
 ## Build durable planning context
 
@@ -132,7 +132,7 @@ Before presenting the pending plan, verify that it:
   implementation and documentation tasks, risk-driven validation, and an
   honest real-use scenario with facts for human acceptance;
 - accounts for predecessor, current, and future context and fits one governed
-  Apply action; and
+  execution phase composed with upstream Apply; and
 - has no contradictions, missing artifacts, stale links, unauthorized future
   scope, or uncovered acceptance, documentation, or proof obligation.
 
@@ -146,7 +146,7 @@ standard](../../../.openspec-kit/standards/documentation.md) and
 ## Feedback, execution approval, checkpoint, and stop
 
 Present the complete plan and exact checkpoint paths for owner review. The owner
-may continue giving feedback within unfinished initiation; reconcile every
+may continue giving feedback within unfinished planning; reconcile every
 affected initial artifact and repeat the quality gate. At each safe
 state-changing handoff, create the automatic local checkpoint required by the
 operations standard so the latest coherent pending plan is durable.
@@ -162,14 +162,14 @@ checkpoint, and continue through Apply without another routine approval.
 If the owner instead explicitly requests plan-only approval, record the
 decision durably, create the automatic planning checkpoint, and stop before
 Apply. Do not reshape roadmap strategy, activate a later item, or begin
-implementation. After plan-only approval or entry into execution, initiation
-is terminal for this selected change.
+implementation. After plan-only approval or entry into execution, planning is
+terminal for this selected change.
 
 At handoff, add the plan, roadmap trace, approval status, and stop-before-Apply
 result to the operations standard's checkpoint and report.
 
 End with either pending feedback, a separately requested plan-only approval, or
 a recommendation to invoke `change-execute <change>`. Never invoke execution,
-review, completion, archive, or successor initiation automatically. Use the
-canonical governance footer. A redirect made during the target check
-reports `Phase: None` because initiation was not entered.
+review, completion, archive, or successor planning automatically. Use the
+canonical governance footer. A redirect made during the target check reports
+`Phase: None` because planning was not entered.

@@ -61,10 +61,11 @@ defines the bounded local checkpoint; push remains separately authorized.
 Human acceptance is explicit after a passing review. Completion never infers
 it from a completion request.
 
-The five change-lifecycle phase names are `initiation`, `update`, `execution`,
+The five change-lifecycle phase names are `planning`, `update`, `execution`,
 `review`, and `completion`. `Apply` is the upstream OpenSpec mechanism used
 inside execution, not a phase. An embedded Update retains its parent
-`execution` or `review` phase.
+`execution` or `review` phase. The wrapper and capability remain named
+`change-initiate` and `change-initiation`.
 
 ## Roadmaps
 
