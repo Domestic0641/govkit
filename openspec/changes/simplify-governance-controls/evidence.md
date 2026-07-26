@@ -171,3 +171,56 @@ Two preliminary stale-rule assertions were intentionally narrowed after they
 matched the explicit prohibitions “do not create `acceptance.md`” and “do not
 describe a waiver as a pass.” The context-aware checks then passed; these were
 test-query false positives, not implementation failures.
+
+## Independent review at `3c6d811`
+
+- **Overall result:** Passed with no actionable findings. No `findings.md` was
+  created.
+- **Reviewed commit:**
+  `3c6d81154364258c3b8c45b00364261c9139274b`
+  (`change-execute: simplify governance controls`).
+- **Git scope:** The reviewed commit contains 16 action-owned paths: 13
+  distributable paths under `.openspec-kit/` or `.agents/skills/`, the
+  synchronized root `AGENTS.md`, and this change's `tasks.md` and
+  `evidence.md`. No accepted specification, roadmap, downstream change, push,
+  publication, or external effect is included.
+
+### Upstream Verify scorecard
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | Passed: 21/21 delivery tasks complete; all 12 delta requirements and 44 scenarios have corresponding implementation and evidence. |
+| Correctness | Passed: exact waivers, same-result corrections, evidence-aware overlap, delivery-only tasks, stable evidence IDs, proportional acceptance, and roadmap-transition composition match the approved deltas. |
+| Coherence | Passed: shared rules have one operational owner; the five lifecycle skills retain phase-specific procedure and compose with upstream OpenSpec rather than duplicating it. |
+
+### Standards assessment
+
+- Roadmap item 4, the proposal outcome, six capability deltas, and the
+  implementation agree. The accepted transition-recovery result remains
+  represented through the shared roadmap classification and the shorter
+  initiation and completion procedures.
+- Architecture, change-boundary, coding, documentation, documentation-map,
+  testing/evidence, operations/handoff, failure-preservation, permission, and
+  distribution requirements pass. The change adds no controller, schema fork,
+  runtime dependency, hidden state, destructive authority, or automatic next
+  action.
+- Review repeated strict validation for this change and all active
+  changes/specifications, checked 77 local links across the action-owned
+  Markdown surfaces, confirmed the managed root block and six skill
+  frontmatter records, inspected all 16 changed paths, and ran
+  `git diff --check`.
+
+### Limitations and acceptance readiness
+
+- These are Markdown workflow contracts. Static review cannot prove how every
+  future agent will interpret every possible owner instruction or
+  human-authored roadmap.
+- The live roadmap still contains the pre-execution recommendation to update
+  this plan. The reviewed proposal has completed that reconciliation and the
+  explicit review invocation supplied the current action. Completion must
+  replace the pointer with the mechanically qualified successor action; the
+  stale interim wording did not change the reviewed implementation or its
+  evidence.
+- Automated evidence AE-1 through AE-5 remains `passed`. Human acceptance
+  HA-1 through HA-3 is ready for the owner's post-review decision and remains
+  honestly pending until the owner responds.
