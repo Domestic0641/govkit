@@ -8,11 +8,12 @@ roadmap changes with the workflows that perform them rather than presenting
 them as unfinished Apply work.
 
 Every proposal SHALL contain an `Evidence and Acceptance Plan` section with
-two lists. Automated evidence entries SHALL have a stable ID, claim, planned
-check, and expected result. Human acceptance entries SHALL have a stable ID,
-owner-visible claim, required observation or decision, expected result, and
-timing. A change with no useful hands-on acceptance action SHALL still list
-the required human satisfaction decision.
+two lists. Each ID SHALL be a short descriptive name rather than a category
+abbreviation or sequence number. Automated evidence entries SHALL also state
+the claim, planned check, and expected result. Human acceptance entries SHALL
+also state the owner-visible claim, required observation or decision, expected
+result, and timing. A change with no useful hands-on acceptance action SHALL
+still list the required human satisfaction decision.
 
 Initiation SHALL add this section from the distributed governance-kit proposal
 template fragment while still following the selected upstream schema's

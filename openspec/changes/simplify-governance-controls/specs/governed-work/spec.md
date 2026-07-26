@@ -117,7 +117,8 @@ roadmap successor transitions as incomplete delivery tasks.
 
 Once execution begins, every change SHALL maintain one change-local
 `evidence.md`. Every proposal SHALL define what must be proved in an
-`Evidence and Acceptance Plan`, using stable IDs for each automated-evidence
+`Evidence and Acceptance Plan`, using a short descriptive stable ID rather
+than a category abbreviation or sequence number for each automated-evidence
 and human-acceptance obligation. The kit SHALL supply that structure as a
 distributed proposal template fragment without requiring an upstream schema
 fork. `evidence.md` SHALL preserve those IDs and record actual automated
