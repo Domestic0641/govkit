@@ -1,0 +1,27 @@
+## MODIFIED Requirements
+
+### Requirement: Include-only distributable payload
+The kit SHALL define its complete bootstrap payload in
+`.openspec-kit/distribution.txt` as a short, human-written directory list
+containing exactly `.agents/skills/` and `.openspec-kit/`. The
+`.agents/skills/` directory SHALL contain only distributable custom workflows.
+
+#### Scenario: Human audits the bootstrap payload
+- **WHEN** a human reads `.openspec-kit/distribution.txt`
+- **THEN** the complete payload is evident from the two approved directory entries without consulting a generated manifest, per-file inventory, ownership database, or hash ledger
+
+#### Scenario: Undelivered capability is absent
+- **WHEN** the distributable skill root is enumerated
+- **THEN** it contains only implemented custom skills and no placeholder directory for an absent future skill
+
+### Requirement: Repository-scoped skill location
+The canonical repository-scoped distributable skills SHALL exist only under
+`.agents/skills/`. This change SHALL provide
+`.agents/skills/roadmap-develop/SKILL.md`,
+`.agents/skills/change-initiate/SKILL.md`, and
+`.agents/skills/change-update/SKILL.md` without a duplicate permanent custom
+skill tree.
+
+#### Scenario: Codex discovers the custom skills
+- **WHEN** Codex starts in the repository after the planning actions exist
+- **THEN** `roadmap-develop`, `change-initiate`, and `change-update` are discoverable from their canonical `.agents/skills/<name>/SKILL.md` paths without duplicate permanent copies

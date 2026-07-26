@@ -1,2 +1,2 @@
-.agents/skills/roadmap-develop/
+.agents/skills/
 .openspec-kit/

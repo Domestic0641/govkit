@@ -1,0 +1,170 @@
+---
+name: change-initiate
+description: Turn one authorized roadmap item or standalone outcome into a checkpointed apply-ready OpenSpec plan whose unchanged version can be approved by invoking execution.
+---
+
+# Initiate a change
+
+Use this primary planning wrapper to create exactly one bounded, apply-ready
+OpenSpec change. It is roadmap-driven for an approved roadmap item or a change
+traced to one. It is change-driven only for an explicitly owner-authorized
+standalone outcome. Do not use it to implement, review, complete, archive, or
+automatically begin another item.
+
+## Qualify the target
+
+Invocation authorizes read-only qualification before formal initiation:
+
+1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and these standards:
+   `architecture-and-design.md`, `change-boundaries.md`,
+   `testing-and-evidence.md`, `documentation.md`, and
+   `documentation-map.md`, `operations-and-handoffs.md`, and
+   `research-and-decisions.md`.
+2. Determine whether the request concerns a new outcome or unfinished planning
+   for an existing change. For an existing change, inspect `openspec status`
+   and its durable artifacts and approval record.
+3. Continue initiation only for unfinished initial planning or the exact
+   approval it requested. If initiation already completed:
+   - route a material planning revision to `change-update`;
+   - route implementation to Apply; and
+   - answer a read-only question as prompt-driven without entering initiation.
+4. Establish the exact roadmap objective and item or explicit standalone
+   authority. A roadmap relationship must be durable; repository status or the
+   mere existence of a roadmap is not enough. Resolve ambiguity before entry.
+5. Name the change or planned change and resolve the Git root. Report the
+   starting branch and commit, distinguish
+   staged, unstaged, deleted, and untracked paths. Name the exact paths this
+   action may write: its change root; the selected roadmap only for an approved
+   mechanical link and status transition; any approved linked support record;
+   and necessary project documentation or evidence paths. Stop for owner
+   resolution when pre-existing and action-owned edits cannot be separated.
+6. If the target is eligible, emit the shared state block from
+   `.openspec-kit/GOVERNANCE.md` with `Phase: change initiation`, the exact
+   invocation and approved artifacts, roadmap-driven or change-driven mode, the
+   qualified target, and the exact allowed paths. Then begin phase work.
+7. For a normal roadmap-driven initiation, mechanically move the selected
+   eligible item from Ready to Active immediately after phase entry and include
+   that roadmap path in the automatic checkpoint. An already Active item
+   remains Active. A recorded bootstrap exception may permit early planning for
+   a Proposed item without activating it; preserve the exception's dependency
+   and transition conditions exactly.
+
+The owner instruction selects this wrapper and authorizes qualification; the
+qualified target and shared state block establish formal initiation. Questions,
+feedback, research, and read-only analysis inherit the same phase and scope
+only while they directly concern this unfinished current session initiation.
+
+## Build durable planning context
+
+For a roadmap item, confirm that it is Ready or Active and inspect, in this
+order:
+
+1. the canonical roadmap, the selected objective and item, its linked support
+   material, intended outcome, real-use scenario, human acceptance,
+   dependencies, boundaries, decisions, rejected paths, and revision triggers;
+2. completed predecessor changes, their accepted specs, review findings,
+   evidence, and lessons;
+3. accepted specs, relevant repository behavior and guidance, documentation,
+   Git history, and current constraints;
+4. active or recent changes for material conflicts in outcomes, write sets,
+   decisions, proof, dependencies, or safe delivery; and
+5. later roadmap items that this change must enable without pre-implementing.
+
+Verify that the intended change advances the objective, closes the declared
+dependencies, preserves applicable decisions, has standalone present value,
+and remains bounded from later work. If the objective, selected item, outcome,
+sequence, boundary, or proof is materially inaccurate, stop and recommend
+`roadmap-develop`; do not silently rewrite roadmap strategy.
+
+When no corresponding roadmap item exists, explain the missing strategic
+relationship. Recommend `roadmap-develop` first if the work advances or may
+alter an existing objective. Proceed as `Roadmap: None — change-driven` only
+with explicit owner authority, grounded in project instructions, accepted
+specs, repository behavior, documentation, relevant history, active changes,
+and other applicable repository evidence. Do not invent or edit a roadmap for
+a standalone change.
+
+## Select the upstream planning route
+
+Use the installed current OpenSpec CLI and official primary documentation only
+when their behavior can affect this action. Query `openspec status` and the
+relevant `openspec instructions` command; follow their resolved artifact
+dependencies and instructions rather than copying version-sensitive mechanics.
+
+Make two independent decisions:
+
+1. Use upstream Explore only when material uncertainty can change the plan:
+   multiple credible architectures, expensive-to-reverse security, data, API,
+   or migration choices, unfamiliar external behavior, or consequential owner
+   preferences. Explore creates no planning artifact. Once it resolves the
+   uncertainty, reassess the generation route.
+2. For a clear new change, use upstream Propose by default. Use New plus
+   Continue only when reviewing an artifact can materially change downstream
+   artifacts, such as a capability boundary, security, migration, data,
+   public-API, or custom-schema decision. Use Fast-forward for a scaffold or
+   partial plan when every remaining apply-required artifact is clear.
+
+Every route reads completed dependencies, creates every artifact required for
+Apply, and ends with the same full-plan review. Continue within this one
+authorized action; do not return control merely because one artifact is ready.
+Reconcile owner feedback directly across all affected initial artifacts and
+repeat the quality gate. Do not invoke `change-update` for initial planning
+feedback.
+
+## Complete and assess the plan
+
+Review every completed artifact in dependency-aware order. A roadmap-driven
+proposal must link the canonical roadmap and support material and preserve the
+objective, item, intended outcome, primary real-use scenario, human acceptance,
+dependencies and past context, future integration boundary, and non-goals. A
+standalone proposal must state `Roadmap: None — change-driven`.
+
+Before presenting the pending plan, verify that it:
+
+- matches the roadmap item or standalone intent and produces one feasible,
+  coherent, independently valuable outcome with dependency closure and safe
+  delivery;
+- has scenario-backed requirements, the simplest credible design, mapped
+  implementation and documentation tasks, risk-driven validation, and an
+  honest real-use scenario with facts for human acceptance;
+- accounts for predecessor, current, and future context and fits one governed
+  Apply action; and
+- has no contradictions, missing artifacts, stale links, unauthorized future
+  scope, or uncovered acceptance, documentation, or proof obligation.
+
+Run strict OpenSpec validation and report the evidence and its limitations.
+Follow the visible change-local record contract in
+`.openspec-kit/standards/operations-and-handoffs.md`.
+
+## Feedback, execution approval, checkpoint, and stop
+
+Present the complete plan and exact checkpoint paths for owner review. The owner
+may continue giving feedback within unfinished initiation; reconcile every
+affected initial artifact and repeat the quality gate. At each safe
+state-changing handoff, create the automatic local checkpoint required by the
+operations standard so the latest coherent pending plan is durable.
+
+The normal next action for a satisfactory plan is
+`change-execute <change>`. Its explicit invocation constitutes
+plan-and-execute approval of the current complete, unchanged pending plan; no
+separate `approved` response is required. The execution wrapper must identify
+the checkpointed plan, record approval durably, perform any separately
+authorized mechanical planning or roadmap transition, create that planning
+checkpoint, and continue through Apply without another routine approval.
+
+If the owner instead explicitly requests plan-only approval, record the
+decision durably, create the automatic planning checkpoint, and stop before
+Apply. Do not reshape roadmap strategy, activate a later item, or begin
+implementation. After plan-only approval or entry into execution, initiation
+is terminal for this selected change.
+
+Follow the shared explicit-path checkpoint and handoff contracts in
+`.openspec-kit/standards/operations-and-handoffs.md`. Add the plan, roadmap
+trace, approval status, and stop-before-Apply result to its required checkpoint
+and handoff report.
+
+End with either pending feedback, a separately requested plan-only approval, or
+a recommendation to invoke `change-execute <change>`. Never invoke execution,
+review, completion, archive, or successor initiation automatically. Use the
+canonical governance footer. A redirect made during target qualification
+reports `Phase: None` because initiation was not entered.

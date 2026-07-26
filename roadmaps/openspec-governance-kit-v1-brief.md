@@ -95,7 +95,7 @@ the kit.
 - `roadmaps/` owns this project's active multi-change strategy and supporting
   briefs.
 - `openspec/changes/` owns bounded change planning and evidence.
-- Root `AGENTS.md`, `README.md`, and `BOOTSTRAP.md` remain project-owned.
+- Root `AGENTS.md` and `README.md` remain project-owned.
 
 Each concept has one canonical owner and is linked elsewhere. Installation and
 upgrade must preserve that distinction.
@@ -124,32 +124,24 @@ Every coherent piece of work uses one mode:
 Research or architecture inside one sufficient change does not by itself
 justify a roadmap.
 
-Before nontrivial state-changing work, the agent declares:
+The current request selects a candidate workflow, and its skill qualifies an
+eligible target before formal phase entry. Mode then follows the qualified
+target: roadmap development and durably roadmap-linked changes are
+roadmap-driven; standalone changes are change-driven; work outside a current
+phase is prompt-driven. Repository status is evidence, not activation.
 
-- **Mode:** the selected mode.
-- **Action:** the governed action.
-- **Target:** the exact objective, change, or direct-edit surface.
-- **Authority:** the owner instruction or approved artifact.
-- **Allowed changes:** the paths or kinds of changes permitted.
-
-Each field appears on its own Markdown line with its label and colon in bold.
+The managed `AGENTS.md` block owns the always-loaded routing and footer
+triggers. `.openspec-kit/GOVERNANCE.md` owns the exact shared state, authority,
+continuation, checkpoint, and handoff contracts. Skills own target
+qualification and ordered procedure; standards own reusable classification;
+guides orient humans; specifications define behavior; and project briefs such
+as this one preserve rationale rather than restating operational instructions.
 
 ### Authority and transition
 
-Approval for one action does not authorize a later action, a larger target,
-external side effects, publication, or destructive work. An action continues
-through its complete approved scope while safe work remains, then stops.
-
-Legitimate stops are:
-
-- the approved action is complete;
-- owner authority or a material decision is missing;
-- safety, permissions, or external state blocks progress; or
-- implementation learning makes a material planning artifact inaccurate.
-
-When a plan becomes materially inaccurate, record the finding and exact
-proposed revision in the active change and obtain owner approval before making
-the bounded correction.
+Approval remains bounded to one qualified action. The canonical governance
+contract defines continuation, material-plan revision, and stop behavior; the
+applicable skill supplies only its phase-specific boundary.
 
 ### Conflict-aware active work
 
@@ -164,19 +156,30 @@ not add hidden lifecycle state merely to enforce concurrency.
 
 ## Standards model
 
-The kit has six shared standards:
+The kit currently has eight shared standards:
 
 - `architecture-and-design.md`
 - `change-boundaries.md`
 - `coding.md`
 - `testing-and-evidence.md`
 - `documentation.md`
+- `documentation-map.md`
+- `operations-and-handoffs.md`
 - `research-and-decisions.md`
 
 A shared standard exists only for durable, project-neutral rules needed by
 more than one action context. Skills load the exact standards needed for their
 workflow. Project-specific language, framework, runtime, CI, command,
 performance, and operational rules remain project-owned.
+
+`documentation.md` owns universal decide, audience, ownership, canonicality,
+progressive-disclosure, and maintenance rules for kit and project
+documentation. `documentation-map.md` owns the kit-supplied default placement
+map, including kit, project, OpenSpec, and roadmap lifecycle surfaces. A
+project may maintain `docs/documentation-map.md` as its human-visible overlay
+when its documentation grows or diverges; the overlay may refine
+project-owned locations and local validation without silently relocating
+kit-owned or lifecycle-owned contracts.
 
 ### Architecture and implementation principles
 
@@ -297,22 +300,28 @@ The intended v1 action surface is:
 4. `change-execute`
 5. `change-review`
 6. `change-complete`
-7. `project-docs`
+7. `manage-documentation`
 8. `toolkit-sync`
 9. `improvement-capture`
 
 The lifecycle is not a rigid automatic phase machine:
 
 - `roadmap-develop` researches and sequences but does not initiate a change.
-- `change-initiate` creates one apply-ready, owner-approved change.
-- `change-update` is a bounded corrective mechanism, not a standing phase.
-- `change-execute` carries the approved implementation through completion or a
-  legitimate stop.
+- `change-initiate` is the primary wrapper that activates one normally eligible
+  roadmap item, creates and checkpoints one apply-ready pending change, and
+  accepts feedback until the owner invokes execution.
+- `change-update` is a secondary outcome-preserving correction wrapper, not a
+  standing phase. Execution or review may use it after approval, or it may run
+  in a separate fresh session when that improves judgment.
+- `change-execute` invocation approves the current complete unchanged pending
+  plan, records the planning transition, and carries the implementation through
+  completion or a legitimate stop without a separate approval turn.
 - `change-review` independently assesses the implementation and records
   findings durably.
 - `change-complete` synchronizes accepted specs, archives the change, updates
   roadmap status, and stops.
-- `project-docs` maintains project knowledge at the points that need it.
+- `manage-documentation` maps, plans, creates, updates, reviews, and completes
+  kit-owned and project-owned documentation at the points that need it.
 - `toolkit-sync` supplies installation and upgrade behavior through one narrow
   helper.
 - `improvement-capture` routes real-work learning to the correct owner and
@@ -417,26 +426,23 @@ the installer does not guess or rewrite the surrounding project content.
 
 ### Corrective updates and durable context
 
-`change-update` is a planning-only correction for the same intent, not a
-standing phase or permission to expand scope. Before editing, the agent records
-the finding and exact proposed artifact revisions in the active change and
-obtains approval. It may then reconcile proposal, specs, design, tasks, and
-evidence, returning to execution only when the original outcome and authorized
-scope remain intact.
+`change-update` is a planning-only correction, not a standing phase or
+permission to expand scope automatically. The change-boundary standard owns the
+update-versus-new and roadmap-fit classification; the skill owns qualification,
+approval, reconciliation, and its planning-only stop.
 
-Durable inputs are the roadmap and linked support material, proposal, specs,
-design, tasks with evidence/findings/approved revisions, accepted specs, the
-implementation diff and checkpoints, and applicable project guidance. A later
-action must not depend on chat memory, hidden reasoning, or “as discussed
-above.”
+Planning actions reconstruct their target from durable roadmap, change,
+repository, and evidence records rather than chat memory.
 
 ### Initiation paths and quality gate
 
-`change-initiate` chooses the upstream fast proposal path when intent, proof,
-patterns, boundaries, and architecture are clear. It uses Explore followed by
-incremental artifact creation when material ambiguity, multiple credible
-architectures, expensive-to-reverse security/data/API/migration decisions, or
-unknown external behavior remain.
+`change-initiate` uses Explore only when material uncertainty, multiple
+credible architectures, expensive-to-reverse security/data/API/migration
+decisions, unfamiliar external behavior, or consequential owner preferences can
+change the plan. For a clear new change it uses upstream Propose by default,
+including after Explore resolves uncertainty. It uses New plus Continue only
+when an artifact-level decision can change downstream artifacts, and
+Fast-forward when a scaffold or partial plan has a clear remainder.
 
 Before initiation passes, the proposal must match the roadmap item, express one
 coherent outcome and explicit non-goals, contain scenario-backed requirements,
@@ -446,9 +452,11 @@ remain feasible in one governed execution.
 
 ### Roadmap trace
 
-Every roadmap-driven change records its objective, roadmap item, intended
-outcome, primary real use scenario, human acceptance, dependencies, and
-non-goals. A standalone change explicitly records that it is change-driven.
+Every roadmap-driven change records direct links to its canonical roadmap and
+support brief, its objective, roadmap item, intended outcome, primary real use
+scenario, human acceptance, dependencies and past context, future integration
+boundary, and non-goals. A standalone change records `Roadmap: None —
+change-driven` and is grounded in project and repository evidence.
 Initiation, update, execution, review, and completion all use this trace to
 prevent drift.
 
@@ -461,31 +469,48 @@ prevent drift.
   evidence, and acceptance; record findings; do not edit implementation.
 - **Complete:** require passing review and acceptance, sync specs, archive,
   update roadmap state, and record the outcome; stop before the next item.
-- **Project docs:** map, plan, update, review, complete, or record decisions
-  within the current action's inherited authority.
+- **Manage documentation:** map, plan, create, update, review, complete, or
+  record decisions within the current action's inherited authority.
 - **Improvement capture:** diagnose observed learning and route it to the
   current change, project knowledge/issue/roadmap, kit source, upstream
   OpenSpec, agent guidance, or environment.
 
-Every handoff explicitly states whether control returns because the authorized
-action is complete, approval is required, or a genuine blocker prevents
-progress. Finishing an intermediate task is not a pause condition.
+The governance contract owns the shared handoff, footer, and canonical-stop
+rules. Each action reports only its phase-specific result and next boundary.
 
-### Documentation integration
+### Documentation management
 
-The documentation action supports plan, update, review, complete, map,
-decision, and focused sweep modes. Internal use inherits the active governed
-action and creates no extra approval gate. Kit rules and human kit guides stay
-under `.openspec-kit/`; project-specific commands, architecture, conventions,
-and maps remain project-owned.
+The `manage-documentation` action adapts the proven Dagster ETL
+`update-project-docs` lifecycle router. It supports planning, execution,
+review, completion, map, decision, and focused standalone sweep contexts;
+uses explicit add, update, move, delete, split, and justified no-op plan
+actions; and audits whether documentation should exist, is placed correctly,
+is written coherently, and remains current. It inherits only the unfinished
+governed action and exact authority it directly concerns.
+
+The skill loads the universal documentation standard, the kit's default
+documentation map, and a project-owned `docs/documentation-map.md` overlay
+when one exists. The overlay records actual audiences, canonical entry points,
+local deviations, synchronization or publishing rules, validation, and
+significant gaps without becoming an automatically generated file inventory.
+
+During this change, consolidate kit standards and human guides under
+`.openspec-kit/docs/standards/` and `.openspec-kit/docs/guides/`. Preserve
+their normative-versus-explanatory distinction, keep governance and templates
+at their cohesive owners, and update every consumer. In a consumer repository,
+the skill may maintain project-owned documentation but may not modify installed
+kit files outside installation or upgrade authority.
 
 ### Scoped Git checkpoints and worktrees
 
-At action start, inspect branch, commit, staged/unstaged/untracked state and
-declare exact write paths. At finish, review every changed path, run relevant
-validation and `git diff --check`, stage only explicitly authorized paths,
-inspect the staged names and diff, and keep unrelated work unstaged. Commit
-only with explicit authority.
+The governance contract owns one explicit-path Git checkpoint procedure.
+Skills reference it and add only phase-specific paths, validation, and evidence.
+Every safe state-changing wrapper handoff automatically stages and commits only
+its reviewed action-owned paths. Pending coherent plans are committed so fresh
+sessions can reconstruct them. Read-only and no-op actions create no commit;
+failed validation, unsafe partial state, and inseparable overlap stop before an
+automatic commit. Local checkpoint authority never implies push, publication,
+deployment, or inclusion of unrelated dirt.
 
 Worktrees are optional owner-approved isolation, with an explicit branch,
 starting commit, location, integration method, and cleanup plan. They do not
@@ -496,7 +521,7 @@ repository or clone, not a linked source-repository worktree.
 
 V1 deliberately has nine distributed skills: five primary actions
 (`roadmap-develop`, initiate, execute, review, complete), one corrective action
-(`change-update`), and three supporting actions (`project-docs`,
+(`change-update`), and three supporting actions (`manage-documentation`,
 `toolkit-sync`, `improvement-capture`). Installation and upgrade share one
 narrow helper executable.
 
@@ -587,12 +612,22 @@ change remains active. Upstream OpenSpec may complete and archive that one
 change, after which the new skill must initiate the real delivery-actions
 change. The planning item remains Active until that operational proof succeeds.
 
-### Documentation before distribution
+### Delivery before documentation management
 
-Project documentation integration precedes installation so the distributed kit
-contains a lifecycle that already knows how to preserve durable project
-knowledge. It remains a separate change because it has independently usable
-value and would add a third major concern to planning or delivery.
+The documentation standard and default map are sufficient to guide manual
+documentation work while delivery actions are created. Delivery remains first
+because it establishes the execution, independent-review remediation,
+completion, and archive authority that the full lifecycle-aware documentation
+skill must inherit rather than predict.
+
+### Documentation management before distribution
+
+Documentation management then precedes installation so the distributed kit
+contains a lifecycle that has proved how to preserve both kit-owned and
+project-owned knowledge. It remains a separate change because it has
+independently usable standalone and lifecycle-integrated value, supplies the
+project overlay and physical documentation consolidation, and would add a
+third major concern to planning or delivery.
 
 ### Installation before upgrade
 
@@ -639,7 +674,7 @@ The bootstrap used upstream OpenSpec to create one bounded change:
 `establish-governance-core`. It established:
 
 - the two-entry distribution boundary;
-- canonical governance and six standards;
+- canonical governance and the initial six standards;
 - blank roadmap assets;
 - the repository-scoped `roadmap-develop` skill;
 - project-owned routing and bootstrap state; and
@@ -745,7 +780,7 @@ Revisit this brief and the roadmap when:
 - a real former adopter supplies evidence that earns a bounded legacy bridge;
 - implementation-time OpenSpec, Codex, Node, platform, or security evidence
   changes a decision;
-- `project-docs` cannot demonstrate independent value;
+- `manage-documentation` cannot demonstrate independent value;
 - support briefs become ceremonial, duplicated, hidden, or too rigid;
 - a canary is mistaken for primary real-use proof;
 - installed ownership boundaries prove ambiguous in a real project; or

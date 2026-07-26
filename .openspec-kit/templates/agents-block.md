@@ -1,13 +1,25 @@
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-For each coherent piece of work, explicitly select prompt-driven,
-change-driven, or roadmap-driven mode. Before nontrivial state-changing work,
-state the mode, action, target, authority, and allowed changes.
+This repository is governed by the OpenSpec Governance Kit. Before responding or
+acting, establish state from the request and conversation under the [governance
+contract](.openspec-kit/GOVERNANCE.md#establish-governed-state-and-mode):
 
-Follow `.openspec-kit/GOVERNANCE.md` and invoke the selected repository skill
-when one exists. Governed skills name the shared standards they require. For
-prompt-driven state-changing work without a skill, read only standards relevant
-to the affected surface. Do not switch modes, expand scope, or begin a later
-governed action without the required owner authority.
+- directly continue only an unfinished phase that the request concerns;
+- otherwise let an explicitly invoked wrapper qualify its target before entry;
+- otherwise use prompt-driven mode with no formal phase.
+
+Repository status is evidence only and never activates a phase. Use
+[roadmap-develop](.agents/skills/roadmap-develop/SKILL.md) for strategy,
+[change-initiate](.agents/skills/change-initiate/SKILL.md) for a durable core
+change, and [change-update](.agents/skills/change-update/SKILL.md) to correct a plan.
+
+Prompt-driven is a governed fallback, not a planning bypass. Small reversible
+maintenance may remain direct; durable core or strategic work needs its wrapper or a recorded bypass.
+
+Before state-changing work, emit the [canonical state
+block](.openspec-kit/GOVERNANCE.md#shared-state-and-authority). End every final
+response—including questions, read-only results, approval stops, blockers, and
+completed work—with all five fields and the control-return line. Do not expand
+scope, switch phases, or begin an unapproved action.
 <!-- END OPENSPEC GOVERNANCE KIT -->

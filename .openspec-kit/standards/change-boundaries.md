@@ -60,6 +60,21 @@ is complete. The combined change must still meet every sufficiency criterion.
 Task count, file count, and estimated size are warning signals, not quotas or
 substitutes for this test.
 
+## Correcting an approved plan
+
+Use a planning update only when new information, owner feedback, observed
+behavior, or a changed owner preference requires a material revision to an
+approved plan. The correction may add, remove, narrow, or expand local scope;
+revise requirements, decisions, tasks, research, validation, documentation,
+evidence, acceptance, or approach; and change local intent when it still
+pursues the same ultimate outcome, fits the same roadmap objective and item
+when one exists, and remains one coherent governed execution. Ordinary
+implementation detail already permitted by the plan needs no update.
+
+A changed roadmap objective, item, sequence, boundary, or proof belongs to
+roadmap development. An independent outcome or work that no longer fits one
+execution belongs in a new or split change.
+
 ## Change versus roadmap
 
 A roadmap is for a tangible functional objective serving an identified

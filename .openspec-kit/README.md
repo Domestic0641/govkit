@@ -8,12 +8,21 @@ The distributable payload has two roots:
 
 - `.openspec-kit/` contains kit-owned governance, standards, documentation, and
   blank templates.
-- `.agents/skills/roadmap-develop/` contains the roadmap-development workflow.
+- `.agents/skills/` contains the distributable custom workflows.
 
 Everything else belongs to the project. In particular, the kit does not own a
 project's root `README.md`, root documentation, OpenSpec changes, live
 roadmaps, source code, or content outside the marked kit section in
 `AGENTS.md`.
+
+Documentation follows the same ownership boundary. Reusable installed-kit
+behavior belongs under `.openspec-kit/`; project-specific setup, commands,
+architecture, conventions, and operations default to the project root
+`README.md` and `/docs`. Specifications, active and archived OpenSpec changes,
+and active and archived roadmaps use their exact lifecycle surfaces. See the
+[documentation standard](standards/documentation.md) for shared writing rules
+and the [documentation map](standards/documentation-map.md) for default kit,
+project, OpenSpec, and roadmap placement plus the optional project overlay.
 
 ## Where to start
 
@@ -25,21 +34,22 @@ roadmaps, source code, or content outside the marked kit section in
 4. For prompt-driven state-changing work without a skill, read only the
    standards relevant to the affected surface.
 
-Use prompt-driven mode for questions, inspections, explanations, and small
-direct edits that do not need durable requirements or reviewable tasks.
+`GOVERNANCE.md` owns shared state, authority, modes, continuation, stops,
+safety, and the final footer. The [operations and handoffs
+standard](standards/operations-and-handoffs.md) owns support-record,
+explicit-path checkpoint, and detailed handoff procedure. Repository skills
+own target qualification and step-by-step workflow procedure. The managed root
+`AGENTS.md` block supplies the always-loaded routing and footer triggers.
 
-Use change-driven mode for one coherent outcome that benefits from durable
-requirements, tasks, evidence, and review. A single change can include
-substantial research or architecture decisions.
-
-Independent changes may be active at the same time. Parallel work is
-appropriate only when outcomes, write sets, decisions, proof, dependencies,
-and safe delivery do not conflict; each governed action still names one target.
-
-Use roadmap-driven mode when a tangible functional objective for an identified
-audience or user requires multiple sequenced OpenSpec changes and a durable
-strategy across them. A roadmap is not justified merely because work is
-complex or because two unrelated changes exist.
+Use [roadmap-develop](../.agents/skills/roadmap-develop/SKILL.md) for
+multi-change strategy,
+[change-initiate](../.agents/skills/change-initiate/SKILL.md) to create one
+checkpointed apply-ready pending plan whose unchanged version is approved by
+invoking execution, and
+[change-update](../.agents/skills/change-update/SKILL.md) for a material
+correction to an approved plan. Each skill defines its own eligibility and
+stop boundary. Every safe state-changing wrapper handoff creates a local commit
+of only its reviewed action-owned paths; push remains separately authorized.
 
 Roadmaps are project-owned strategy documents, not implementation task lists or
 prewritten OpenSpec plans. When substantial research, recommendations,
@@ -48,6 +58,5 @@ roadmap or be lost, `roadmap-develop` proposes a linked project-owned support
 brief for owner approval. A support brief is optional and has no mandatory
 template. See [docs/roadmaps.md](docs/roadmaps.md).
 
-Governed work continues through its authorized scope. Every handoff states
-whether control returns because the action is complete, approval is required,
-or a genuine blocker prevents progress.
+For the exact operating rules, follow `GOVERNANCE.md` and the selected skill
+rather than this orientation.

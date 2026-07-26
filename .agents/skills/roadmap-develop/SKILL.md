@@ -14,19 +14,26 @@ Do not use a roadmap merely because one coherent change needs research or
 architecture decisions. The action is roadmap-driven and ends before change
 initiation or implementation.
 
-## Before work
+## Qualify the objective
 
 1. Read the root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`.
 2. Read `.openspec-kit/standards/architecture-and-design.md`,
    `.openspec-kit/standards/change-boundaries.md`,
    `.openspec-kit/standards/testing-and-evidence.md`,
    `.openspec-kit/standards/research-and-decisions.md`, and
-   `.openspec-kit/standards/documentation.md`.
-3. Declare the action boundary with `**Mode:**`, `**Action:**`, `**Target:**`,
-   `**Authority:**`, and `**Allowed changes:**` each on its own Markdown line.
-   Name initially allowed inspection paths within that boundary. Inspect and
-   report the starting Git state.
-4. Explicitly use upstream OpenSpec Explore for a new objective. Also use
+   `.openspec-kit/standards/documentation.md`,
+   `.openspec-kit/standards/documentation-map.md`, and
+   `.openspec-kit/standards/operations-and-handoffs.md`.
+3. Identify one exact new or existing objective and confirm that it serves an
+   identified audience or user, needs multiple sequenced changes, and belongs
+   in roadmap development rather than one OpenSpec change.
+4. Name the allowed roadmap, support-record, future-ideas, and evidence paths.
+   Inspect and report the starting Git state; stop if action-owned and
+   pre-existing edits cannot be separated.
+5. Emit the shared state block from `GOVERNANCE.md` with
+   `Phase: roadmap development`, the exact owner authority,
+   `Mode: roadmap-driven`, the qualified objective, and the allowed paths.
+6. Explicitly use upstream OpenSpec Explore for a new objective. Also use
    Explore when a proposed revision could change the objective, sequence, scope,
    architecture, or proof of success and current evidence does not resolve
    important ambiguity, risks, trade-offs, or multiple credible approaches.
@@ -115,16 +122,12 @@ Do not pre-populate OpenSpec changes, initiate a roadmap item, or implement it.
 
 Review the result against the approved recommendation and applicable standards.
 Follow the explicit-path checkpoint procedure in
-`.openspec-kit/GOVERNANCE.md`: report exact changed paths, run relevant checks
-and `git diff --check`, and stage or commit only with explicit owner authority.
+`.openspec-kit/standards/operations-and-handoffs.md`.
 
-Report the roadmap, evidence and limitations, checkpoint state, and exactly one
-recommended next governed action with the authority it requires. Continue until
-the whole authorized roadmap action is complete or a genuine blocker applies;
-do not return control merely because an intermediate task is done.
+Add the roadmap, evidence, limitations, and roadmap-specific stop result to the
+shared operational handoff. Continue until the whole authorized roadmap action
+is complete or a genuine blocker applies; do not return control merely because
+an intermediate task is done.
 
-End the handoff with `**Control returned because:**`. Use `Approval required`
-with the exact missing authority when the roadmap boundary prevents initiating
-or implementing the next change, or `Blocked` with the concrete blocking
-condition. Use `Complete` only when the entire authorized action is finished
-and no further governed action is being withheld for approval.
+Use the canonical governance footer. End before change initiation or
+implementation.

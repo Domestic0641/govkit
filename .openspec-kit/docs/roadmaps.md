@@ -53,3 +53,25 @@ sequence.
 The live roadmap, any linked support brief, and the future-ideas file are
 project-owned. The kit supplies blank roadmap and future-ideas templates but
 does not overwrite those project decisions during an upgrade.
+
+Active roadmaps and their linked support documents remain under `roadmaps/`.
+When an objective completes or a roadmap is superseded, preserve the roadmap
+and its supporting documents together under `roadmaps/archive/`; update
+project-owned indexes and links as part of that governed roadmap action.
+
+## From an item to a change
+
+`change-initiate` is the primary wrapper for turning one Ready or Active item
+into a checkpointed apply-ready OpenSpec change. Normal entry moves a selected
+Ready item to Active; owner feedback continues within initiation; invoking
+`change-execute` approves the current complete unchanged plan. Its proposal
+preserves the durable roadmap trace. `change-update` is the secondary wrapper
+for an approved material correction that still fits the same roadmap item and
+coherent change.
+
+The skills own qualification, approval, and stop procedure. The
+[governance contract](../GOVERNANCE.md) owns shared authority and stop rules;
+the [operations and handoffs
+standard](../standards/operations-and-handoffs.md) owns checkpoint and handoff
+procedure. This guide owns only the roadmap model and project-artifact
+boundaries.

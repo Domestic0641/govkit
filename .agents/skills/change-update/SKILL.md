@@ -1,0 +1,125 @@
+---
+name: change-update
+description: Apply one owner-approved, outcome-preserving correction to a named OpenSpec plan without editing implementation itself or manufacturing delivery authority.
+---
+
+# Update a change plan
+
+Use this secondary wrapper only when new information, owner feedback, observed
+behavior, or a changed owner preference requires a material revision to an
+approved plan. Inaccuracy is one possible trigger, not the defining criterion.
+It is not a normal lifecycle phase and never runs automatically. It may run
+embedded in an authorized execution or review action after exact owner
+approval, or in a separate fresh session for exactly one named change.
+
+## Qualify the target
+
+Invocation authorizes read-only qualification before formal standalone update
+entry or embedded reconciliation:
+
+1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and these standards:
+   `architecture-and-design.md`, `change-boundaries.md`,
+   `testing-and-evidence.md`, `documentation.md`, and
+   `documentation-map.md`, `operations-and-handoffs.md`, and
+   `research-and-decisions.md`.
+2. Determine whether use is standalone or embedded in an unfinished execution
+   or review phase. Embedded use retains the governing phase and requires its
+   authority plus approval of the exact correction.
+3. Name exactly one change and run `openspec status --change <name> --json`.
+   Confirm that an approved plan and every required schema artifact exist.
+4. Reconstruct durable context from its roadmap trace
+   and linked support material when applicable; proposal, specs, design, tasks,
+   accepted specs, visible `research.md`, findings, and evidence records;
+   relevant implementation diff and Git checkpoints; project guidance; and
+   the governing execution or review finding when embedded.
+5. Apply the change-boundary standard. Confirm that the proposed revision is
+   material, preserves the ultimate outcome and roadmap fit, and remains one
+   coherent execution. Redirect an implementation detail, changed roadmap
+   strategy, independent outcome, or missing schema artifact before entry.
+6. Resolve the Git root, report branch, commit, staged, unstaged, deleted, and
+   untracked paths, then name exact allowed planning, support-record, and
+   checkpoint paths. Stop for owner resolution if pre-existing work overlaps
+   those paths inseparably.
+7. Emit the shared state block from `GOVERNANCE.md` with the qualified values.
+   Standalone use reports `Phase: change update`. Embedded use reports the
+   governing phase with a `change-update` subphase, inherited authority plus
+   exact correction approval, and no implementation scope for the subphase.
+
+Questions, research, and read-only analysis inherit only the unfinished current
+session phase they directly concern. This wrapper does not create hidden state
+or fresh delivery authority.
+
+## Use upstream update mechanics
+
+Use the status result to discover existing concrete artifact paths. Request
+`openspec instructions
+<artifact-id> --change <name> --json` only when a substantial rewrite needs
+that artifact's current rules or template; `update` is not an artifact id.
+Follow upstream reconciliation instructions rather than inventing artifact
+mechanics.
+
+## Record, approve, and reconcile
+
+Before changing the approved plan, the governing phase preserves the material
+finding, why revision is required, and one consolidated exact revision set
+covering the affected planning artifacts, documentation, validation,
+acceptance, and evidence. Follow the governance contract for visible support
+records and leave the approved plan unchanged until approval is explicit.
+
+The exact set also declares one approval disposition:
+
+- **Plan only:** reconcile and validate the listed planning and support
+  records, then stop before implementation.
+- **Plan and execute:** reconcile and validate the planning records, then
+  return to the retained Apply scope or enter the explicitly listed bounded
+  remediation/Apply transition and continue through only its approved
+  implementation, documentation, validation, and evidence.
+
+For unfinished Apply, state whether its existing authority already covers the
+implementation delta or whether the combined approval amends that exact scope.
+For review remediation, identify the bounded transition and the independent
+re-review that follows; review does not directly edit implementation and
+remediation is not its own re-review.
+
+Recommend plan-and-execute when the implementation consequence, affected
+surfaces, proof, and material risks are known and bounded. Recommend plan-only
+when ambiguity, architecture choice, material scope or risk expansion, owner
+inspection, destructive or external effects, or an unbounded consequence makes
+execution approval premature. State the recommendation and reason before
+requesting approval.
+
+Obtain explicit owner approval for that exact set and disposition before
+editing the approved plan. Approval authorizes only the declared sequence. If
+reconciliation reveals another material revision, failed validation that
+changes the approved consequence, a new external effect, or work outside the
+set, leave it unapplied and obtain another approval. Then use upstream Update
+mechanics and resolved instructions to discover and reconcile existing
+artifacts coherently; the Update subphase itself never edits implementation.
+
+## Validate, checkpoint, and return
+
+Re-read the affected artifacts and confirm that the approved revision preserves
+the outcome, roadmap fit, coherent change boundary, dependency closure,
+requirements, validation, documentation, evidence, and acceptance obligations.
+Run strict OpenSpec validation and focused checks.
+
+Follow the shared explicit-path checkpoint and handoff contracts in
+`.openspec-kit/standards/operations-and-handoffs.md`. Add the revised plan,
+correction approval, and planning-only stop result to its required report.
+
+For embedded use, return only to the governing execution or review action and
+its own continuation or stop contract; do not resume implementation from this
+wrapper.
+
+For plan-only approval, report the revised plan and stop without entering or
+resuming implementation, review, completion, archive, or another roadmap
+action. For plan-and-execute approval, treat successful planning validation as
+an internal checkpoint and immediately return to the retained Apply scope or
+the explicitly approved remediation/Apply transition; do not request another
+routine owner approval. A remediation sequence returns to review for an
+independent re-check.
+
+Use the canonical governance footer. An embedded return reports the retained
+governing phase. A standalone plan-and-execute completion reports the newly
+authorized Apply or remediation phase; a standalone plan-only completion does
+not resume another phase.

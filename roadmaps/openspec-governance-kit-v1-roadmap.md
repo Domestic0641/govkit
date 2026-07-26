@@ -20,7 +20,7 @@
   objective, sequence, status, and next action; the linked brief owns the
   deeper rationale.
 - `establish-governance-core` delivered and archived the two-entry distribution
-  boundary, governance, six shared standards, blank roadmap assets, and
+  boundary, governance, the initial six shared standards, blank roadmap assets, and
   `roadmap-develop` on 2026-07-25. The first roadmap item is now Ready for its
   separately authorized planning action.
 - The bootstrap decisions and completed review reject the old repositories'
@@ -50,7 +50,7 @@
 
 ### 1. Add change planning actions
 
-- **Status:** Ready.
+- **Status:** Active.
 - **OpenSpec change:** `add-change-planning-actions`
 - **Outcome:** `change-initiate` can turn a clear roadmap item into one
   apply-ready, owner-approved OpenSpec change, while `change-update` can
@@ -93,29 +93,39 @@
 - **Why now:** Planning has present value on its own, but the source repository
   cannot fully self-host until it can deliver and complete the resulting
   change.
-- **Boundaries:** No project-docs skill, toolkit installation or upgrade,
-  improvement routing, release automation, lifecycle database, phase
+- **Boundaries:** No `manage-documentation` skill, toolkit installation or
+  upgrade, improvement routing, release automation, lifecycle database, phase
   controller, or managed worktree workflow.
 
-### 3. Add project documentation integration
+### 3. Add documentation management
 
 - **Status:** Proposed.
-- **OpenSpec change:** `add-project-docs-integration`
-- **Outcome:** `project-docs` can maintain project orientation, durable
-  decisions, and lifecycle documentation at the point each governed action
-  needs them.
+- **OpenSpec change:** `add-documentation-management`
+- **Outcome:** `manage-documentation` can map, plan, create, update, review,
+  and complete kit-owned and project-owned documentation through one shared
+  documentation standard, the kit's default documentation map, and an
+  optional project-owned `docs/documentation-map.md` overlay.
 - **Primary real use scenario:** While implementing the actual
-  `add-project-docs-integration` change in this source repository, use the
-  newly built `project-docs` modes on that same change to map the affected
-  surface, record one durable decision when warranted, update behavior
-  documentation during execution, identify stale guidance during review, and
-  confirm documentation completeness before completion.
+  `add-documentation-management` change in this source repository, adapt the
+  proven Dagster ETL `update-project-docs` phase-router pattern into
+  `manage-documentation`; use it on that same change to create and maintain
+  this project's real documentation map, consolidate kit guides and standards
+  under `.openspec-kit/docs/`, update behavior documentation during execution,
+  identify stale guidance during independent review, and confirm
+  documentation completeness before completion.
 - **Dependencies:** `add-change-delivery-actions`.
-- **Why now:** The complete lifecycle must own its durable project knowledge
-  before that workflow is installed into consumer repositories.
-- **Boundaries:** No new documentation hierarchy without a real audience, no
-  duplicate governance or standards, no generated project map, and no
-  installer or sync behavior.
+- **Why now:** Delivery first establishes the execution, review-remediation,
+  completion, and archive authority that documentation management must
+  inherit. Documentation management then gives the complete lifecycle a
+  proved way to preserve durable kit and project knowledge before installation
+  into consumer repositories.
+- **Boundaries:** Preserve the normative distinction between standards and
+  explanatory guides within the consolidated documentation tree. Create or
+  maintain a project overlay only when real documentation complexity or local
+  divergence warrants it; do not generate a ceremonial exhaustive inventory.
+  Do not duplicate governance or standards, edit installed kit files in a
+  consumer outside installation or upgrade authority, or add installer or sync
+  behavior.
 
 ### 4. Add toolkit installation
 
@@ -131,7 +141,7 @@
   state; preserve those surfaces, install only the approved payload and marked
   `AGENTS.md` block, and successfully invoke one governed action. A repository
   created only to exercise the installer is not acceptance evidence.
-- **Dependencies:** `add-project-docs-integration`.
+- **Dependencies:** `add-documentation-management`.
 - **Why now:** Installation should distribute a lifecycle and documentation
   model already proved through implementation in this source repository, while
   creating real provenance and installed state needed to prove upgrade
@@ -195,11 +205,17 @@
   OpenSpec change remains active. This exception defers only that capability's
   operational proof. It does not relax later acceptance; independent changes
   may otherwise overlap only under the roadmap's conflict-and-dependency test.
-- Keep `project-docs` separate because it provides an independently usable
-  project-knowledge workflow and would add a third major concern to either
-  lifecycle change. Combine it later only if initiation evidence shows the
-  standalone outcome is artificial and the receiving change remains
-  comfortably bounded.
+- Keep `manage-documentation` separate because it provides an independently
+  usable documentation workflow and would add a third major concern to either
+  lifecycle change. Keep delivery first: its execution, review-remediation,
+  completion, and archive boundaries are real dependencies of the
+  lifecycle-aware documentation procedures. The documentation standard and
+  default map are sufficient foundations for manually maintaining delivery
+  documentation until the skill can be proved against the complete lifecycle.
+- Consolidate kit guides and standards physically under `.openspec-kit/docs/`
+  during documentation management, while retaining `docs/standards/` and
+  `docs/guides/` as distinct normative and explanatory classes. A single
+  flattened documentation directory would obscure canonical responsibility.
 - Split the brief's preliminary `add-toolkit-sync` item into installation and
   upgrade. They serve different starting states, have independent present
   value, and need different safety and rollback evidence. Retain one
@@ -240,8 +256,10 @@
 - Reassess runtime design and sequencing when implementation-time primary
   evidence shows a material OpenSpec, Codex, Node, platform, or security
   constraint not captured here.
-- Reconsider the `project-docs` boundary if planning evidence shows it lacks
-  standalone value or cannot be proved outside another lifecycle outcome.
+- Reconsider the `manage-documentation` boundary or its position after
+  delivery if planning evidence shows it lacks standalone value, cannot be
+  proved outside another lifecycle outcome, or standards plus manual
+  documentation maintenance prove insufficient to keep delivery coherent.
 - Do not mark toolkit installation Ready until the owner identifies the real
   target project and separately authorizes assessment and installation writes.
 - After every completed item, inspect its review findings, acceptance evidence,
