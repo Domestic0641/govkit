@@ -1002,3 +1002,72 @@ disposition with `approve.` on 2026-07-26. Planning reconciliation therefore
 continues into the listed implementation and validation scope without another
 routine approval. The roadmap-brief preservation constraint and every
 exclusion above remain binding.
+
+## Plain-language workflow and roadmap ownership correction — 2026-07-26
+
+### Owner observation
+
+Fresh owner review did not accept readability yet:
+
+1. Governance uses **wrapper qualification** without explaining what a wrapper
+   is.
+2. The roadmap model is linked as agent instruction from
+   `.openspec-kit/docs/roadmaps.md`, even though normative agent rules otherwise
+   live under `.openspec-kit/standards/`.
+3. **Authority invariants** is unnecessarily abstract language.
+4. The kit needs an always-applicable rule that makes agent communication
+   shorter, plainer, less repetitive, and less dependent on jargon.
+
+This feedback keeps task 12.5 and readability acceptance open. It is material
+because the current wording and ownership split affect the always-loaded
+governance path and contradict the intended human-orientation versus
+machine-instruction boundary.
+
+### Recommended exact correction
+
+Recommend **plan and execute** because the terminology, ownership move,
+consumer set, and validation consequence are bounded:
+
+1. Reconcile the proposal, current design decisions, affected `governed-work`
+   requirements, tasks, findings, and evidence with the owner observation and
+   this correction.
+2. In installed runtime guidance, replace unexplained **wrapper** terminology
+   with **governed skill**, define the current governed skills in the kit
+   README, and rename **Wrapper qualification** to **Requested skill check**.
+   Historical change records may retain dated terminology when clearly
+   historical.
+3. Rename **Authority invariants** to **Approval and scope rules** and rewrite
+   any remaining abstract sentences in direct language without weakening
+   approval, scope, checkpoint, or stop behavior.
+4. Make one short governance section the canonical universal communication
+   rule: lead with the outcome or decision, use familiar words, define a
+   necessary term on first use, prefer short sentences and scannable lists, and
+   omit repetition or routine narration that does not help someone act,
+   decide, or verify.
+5. Reference that universal rule instead of restating it in the documentation
+   standard and roadmap skill; retain only their subject-specific writing and
+   decision-record requirements.
+6. Move normative roadmap rules from `.openspec-kit/docs/roadmaps.md` to a new
+   `.openspec-kit/standards/roadmaps.md`. Fold a concise human explanation of
+   roadmap purpose, items, support briefs, and lifecycle ownership into
+   `.openspec-kit/README.md`; remove the old guide and update every active
+   consumer to the standard.
+7. Update the managed `AGENTS.md` template and its exact root copy,
+   `GOVERNANCE.md`, the kit README, all three planning skills, operations and
+   handoff guidance, change-boundary and documentation standards, and affected
+   active specifications so installed terminology and ownership are
+   consistent.
+8. Run strict OpenSpec validation; exact managed-block, distribution,
+   local-link, moved-path, stale-term, canonical-owner, duplication,
+   readability, complete changed-path, and whitespace checks. Record the
+   results and retain fresh owner observation as the final acceptance gate.
+
+The roadmap brief remains excluded unless this reconciliation discovers a
+material factual inaccuracy. No product rationale, roadmap strategy, delivery
+authority, archive action, successor activation, or implementation outside the
+listed documentation and planning surfaces is authorized.
+
+Approval of this exact set authorizes planning reconciliation followed by the
+listed documentation implementation and validation without another routine
+approval. A newly material file, roadmap-brief edit, changed roadmap strategy,
+or altered delivery consequence requires another owner decision.
