@@ -175,3 +175,18 @@ completion.
 The correction now requires fresh independent review. F-REV-1 remains open
 until that review verifies the implementation and the owner confirms the
 changed footer boundary.
+
+#### Fresh review disposition
+
+Fresh independent review at remediation checkpoint
+`a3b052ae6c543a4299f5094ad01105567e1c332d` verified the exact seven-path
+correction. The governance rule, reconciled plan, and `governed-work` scenario
+agree; the state fields and control-return semantics are unchanged; skills and
+orientation continue to reference the canonical owner without copying its
+formatting; and every excluded accepted-spec, roadmap, managed-block, template,
+and unrelated surface remained unchanged.
+
+F-REV-1 is resolved with no new actionable finding. The correction flow used
+one consolidated approval and no redundant intermediate approval. The
+owner-visible footer boundary still requires the focused post-remediation
+confirmation recorded in the acceptance evidence.
