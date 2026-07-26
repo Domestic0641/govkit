@@ -88,8 +88,8 @@ roadmap formulation.
   Post-review human acceptance now covers the deterministic contract, recovery
   boundaries, and expected non-disturbance mutation. The actual
   Done/status/pointer preservation remains completion evidence recorded after
-  acceptance. Fresh acceptance-readiness review remains required before R3
-  closes.
+  acceptance. The owner independently reviewed checkpoint `36e8605`, confirmed
+  it passed with no unresolved blocking findings, and closed R3.
 
 ## Verify scorecard at `a4ca08f`
 
@@ -101,3 +101,13 @@ roadmap formulation.
 | Acceptance readiness | Blocked by R3's impossible observation order |
 
 No additional warning or suggestion findings were identified.
+
+## Owner independent review at `36e8605`
+
+- **Result:** Pass.
+- **Blocking findings:** None unresolved; R1, R2, and R3 are closed.
+- **Evidence:** After being asked to confirm review of checkpoint `36e8605`
+  and a passing result with no unresolved blocking findings, the owner replied
+  `yes passed.`
+- **Acceptance readiness:** Ready for the owner's separate post-review
+  acceptance decision. This review result is not acceptance.
