@@ -1,111 +1,113 @@
 ## Context
 
-The governance kit currently has strong default protections, but several are
-expressed as unconditional phase guards. In the transition-recovery change,
-those guards turned a small behavioral correction into repeated plan,
-remediation, review, acceptance, and completion decisions. The final
-completion workflow also refused an explicit owner direction to skip review
-and complete because it had no truthful waiver state: its contract understood
-only a passing review or failure.
+The governance kit has strong default protections, but several rules always
+stop a workflow even when the owner has clearly accepted the risk. In the
+transition-recovery change, those rules turned a small correction into separate
+planning, correction, review, acceptance, and completion decisions. The final
+completion workflow also refused a clear owner direction to skip review because
+it could record only a passing review or a failure, not an honest waiver.
 
-The problem is shared rather than phase-local. Authority is defined in
-governance, overlap and checkpoints in the operations standard, material
-correction in the change-boundary standard, proof and acceptance in the
-testing/evidence standard, and phase procedure in five lifecycle skills.
-Fixing only `change-complete` would leave contradictory consumers.
+The problem affects the whole lifecycle. Governance defines permissions. The
+operations standard defines overlapping work and checkpoints. The
+change-boundary standard defines when a correction becomes a new decision.
+The testing/evidence standard defines evidence and acceptance. Five lifecycle
+skills use those rules. Fixing only `change-complete` would leave the other
+workflows inconsistent.
 
-The active `add-documentation-management` plan also changes all five lifecycle
-skills and their accepted capabilities. Its execution has not begun. This
-change can be planned independently, but execution must reconcile that plan's
-documentation duties and must not overwrite them.
+Roadmap item 4 now owns this change. It must preserve the accepted
+transition-recovery behavior and be accepted before
+`add-documentation-management`. That later change also edits all five lifecycle
+skills, so it must build on this accepted result rather than run in parallel.
+`add-change-fast-workflow` follows both changes and will use their rules.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Make the repository owner's explicit authority globally effective across
-  repository-governance barriers.
-- Preserve truthful state by distinguishing a passed protection from a waived,
-  delegated, or inapplicable one.
-- Let one exact approval cover all outcome-preserving corrections within the
-  approved boundary.
-- Keep implementation progress separate from lifecycle progress.
-- Detect overlap that invalidates proof even when two actions do not write the
-  same file.
+- Let an exact owner waiver override repository-governance checks for one named
+  target and result.
+- Keep records honest by distinguishing a passed check from one that was
+  waived, delegated, or did not apply.
+- Let one exact approval cover all corrections needed for the same approved
+  result within the approved files and related rules.
+- Keep delivery progress separate from review, acceptance, completion, and
+  archive progress.
+- Detect concurrent work that can invalidate evidence even when two actions do
+  not edit the same file.
 - Scale acceptance effort to the claims and risks that actually need human
   judgment.
-- Keep default independent review and normal lifecycle protections intact when
+- Keep default independent review and normal workflow checks intact when
   the owner has not explicitly overridden them.
 
 **Non-Goals:**
 
-- Override platform, system, sandbox, safety, truthfulness, or external-system
-  authority.
+- Override platform, system, sandbox, safety, truthfulness, or permission over
+  an external system.
 - Treat silence, impatience, a broad implementation request, or repository
   status as an override.
 - Record waived evidence as passing evidence.
-- Remove exact target, scope, effect, or checkpoint reporting.
+- Remove exact target, allowed-file, result, or checkpoint reporting.
 - Implement `change-fast`, a policy engine, hidden state, or a lifecycle
   controller.
 
 ## Decisions
 
-### 1. Give exact owner overrides global repository precedence
+### 1. Let exact owner waivers override repository rules
 
-`.openspec-kit/GOVERNANCE.md` will own one global rule. An override is valid
+`.openspec-kit/GOVERNANCE.md` will define one shared rule. A waiver is valid
 when the owner identifies:
 
 - the exact target;
-- the requested lifecycle or repository effect; and
-- either the named protection to waive or an explicit instruction to waive all
-  remaining repository-governance protections for that target and effect.
+- the requested result; and
+- either the named check to waive or an explicit instruction to waive all
+  remaining repository-governance checks for that target and result.
 
 For example, “complete `x` now and waive any remaining repository-governance
-barriers” is sufficient. The agent must inspect and report which protections
-were bypassed, but must not demand another confirmation after the exact
-instruction.
+checks” is sufficient. The agent must inspect and report which checks were
+waived, but must not demand another confirmation after the exact instruction.
 
-The override may change repository-governance disposition, sequencing, or
-evidence requirements. It cannot make a false fact true, authorize an external
-party, bypass platform or system controls, or turn a failed filesystem or
-OpenSpec operation into success. A missing review therefore becomes
-`review: waived`, not `review: passed`.
+The waiver may change which repository checks apply, their order, or their
+evidence requirements. It cannot make a false statement true, authorize
+another person or external system, bypass platform or system controls, or turn
+a failed filesystem or OpenSpec operation into success. A missing review
+therefore becomes `review: waived`, not `review: passed`.
 
 Alternatives rejected:
 
-- A completion-only escape hatch would leave the same problem in planning,
-  execution, review, and roadmap gates.
-- Requiring the owner to enumerate every guard would preserve the ceremony
+- A completion-only exception would leave the same problem in planning,
+  execution, review, and roadmap checks.
+- Requiring the owner to list every check would preserve the ceremony
   that the override is intended to remove.
 - Treating “finish this” as a blanket override would make ordinary requests
   unexpectedly unsafe.
 
-### 2. Define approval by outcome and boundary, not by every correction step
+### 2. Let one approval cover corrections needed for the same result
 
 An approved action records:
 
-- the exact outcome;
-- the declared implementation and documentation surfaces;
-- mechanically necessary consumers of those surfaces;
-- expected proof and owner-visible consequences; and
-- material stop conditions.
+- the exact result;
+- the implementation and documentation files or areas it may change;
+- directly related rules or files that must also change to keep the result
+  consistent;
+- expected evidence and owner-visible effects; and
+- important conditions that require a stop.
 
-That authority includes all corrections necessary to achieve the same outcome
-within those surfaces, including coherence fixes exposed by Apply or review.
-No new approval is required merely because the correction touches a planned
-consumer, reconciles wording, fixes an implementation defect, or repairs
-evidence invalidated by that correction.
+That approval includes every correction needed to achieve the same result
+within those files and related rules, including plan wording fixes exposed by
+Apply or review. No new approval is required merely because the correction
+updates a listed related file, keeps the plan consistent, fixes an
+implementation defect, or replaces evidence made stale by that correction.
 
-A new decision is required only when the correction introduces a new outcome,
-expands beyond the declared or mechanically necessary surface, changes
-architecture or public behavior materially, adds destructive or external
-effects, changes permissions, or creates materially different risk.
+A new decision is required only when the correction introduces a new result,
+expands beyond the listed files or directly related rules, importantly changes
+architecture or public behavior, adds destructive or external effects, changes
+permissions, or creates importantly different risk.
 
-`change-update` remains the mechanism for a material plan revision, but an
-embedded Update does not manufacture another owner gate when the original
-outcome-scoped authority already covers the correction.
+`change-update` remains the way to make an important plan revision. When an
+approved correction also requires matching plan wording, an embedded Update
+does not create another approval stop.
 
-### 3. Separate implementation tasks from lifecycle state
+### 3. Keep delivery tasks separate from later workflow status
 
 `tasks.md` will contain only executable delivery work:
 
@@ -114,41 +116,43 @@ outcome-scoped authority already covers the correction.
 - validation and evidence collection; and
 - concise links or status needed to prove those tasks.
 
-Independent review, findings disposition, owner acceptance, completion,
-archive, and roadmap successor effects are not implementation tasks. Their
-owning phase and proportionate support records track them. Apply readiness and
-execution completion therefore use delivery tasks only; a fully implemented
-change cannot appear incomplete because archive has not run.
+Independent review, decisions about findings, owner acceptance, completion,
+archive, and roadmap transitions are not delivery tasks. The workflows that
+perform those actions and their concise records track them. Apply readiness and
+execution completion therefore use delivery tasks only; a fully delivered
+change cannot appear incomplete merely because archive has not run.
 
-The operations standard remains the canonical owner of support-record
-placement. Skills retain only their phase-local consequence.
+The operations standard remains the single source for where supporting records
+belong. Each skill states only what that shared rule means for its own
+workflow.
 
-### 4. Model overlap as write set plus proof-dependency set
+### 4. Check both shared files and shared evidence
 
-Every governed action resolves two sets:
+Every governed action lists two things:
 
-- **Write set:** paths or state the action may change.
-- **Proof-dependency set:** paths or state that must remain sufficiently stable
-  for the action's validation, review, acceptance, or completion claims to stay
+- **Files it may change:** repository paths or state the action may edit.
+- **Evidence dependencies:** repository paths or state that must remain stable
+  enough for its validation, review, acceptance, or completion claims to remain
   true.
 
-Two actions materially overlap when either action changes the other's write
-set or proof-dependency set. The check occurs before planning generation,
-before Apply, before independent review, and before completion/archive.
+Two actions overlap in an important way when either one changes files the
+other may edit or state the other's evidence relies on. Check this before
+planning, Apply, independent review, and completion or archive.
 
-Overlap is not automatically blocking. If the changed dependency has no effect
-on the claim, the action records that fact and continues. If it invalidates
-evidence, the action re-runs only the affected proof. If it makes ownership or
-truth ambiguous, the action sequences the work or returns for a decision.
+Overlap does not automatically stop the work. If the changed dependency has no
+effect on the claim, record that fact and continue. If it makes evidence
+unreliable, re-run only the affected check. If it makes ownership or the facts
+unclear, run the work in sequence or return for a decision.
 
-This replaces file-write equality as the implicit test without creating a
-global lock or inventory.
+This replaces the old assumption that work overlaps only when it edits the
+same file. It does not create a global lock or require an inventory of the
+whole repository.
 
-### 5. Use proportional acceptance with explicit terminal dispositions
+### 5. Match owner acceptance to visible risk
 
-The testing/evidence standard will own acceptance sizing. The minimum human
-work is selected from the owner-visible claims and risks that automation or
-independent review cannot establish:
+The testing/evidence standard will define how much acceptance is needed. Ask
+the owner to check only visible claims and risks that automation or independent
+review cannot establish:
 
 - internal or documentation changes may need only an evidence summary and one
   satisfaction decision;
@@ -157,7 +161,7 @@ independent review cannot establish:
   and
 - no universal task count is imposed.
 
-Each obligation ends with one truthful disposition:
+Each obligation ends with one honest recorded result:
 
 - `passed` — the named evidence or observation succeeded;
 - `delegated` — the owner named an alternate decision-maker or accepted source
@@ -166,65 +170,66 @@ Each obligation ends with one truthful disposition:
   or
 - `waived` — the owner explicitly accepted proceeding without it.
 
-After passing review, the owner receives one consolidated satisfaction and
-completion question covering the remaining proportionate observations. Review
-does not force a separate confirmation for every lifecycle boundary.
+After review passes, ask the owner one question covering the remaining
+observations, overall satisfaction, and whether completion should proceed.
+Do not require a separate confirmation at every workflow boundary.
 
-### 6. Keep one canonical rule and thin phase consumers
+### 6. Define each shared rule once
 
 Responsibility remains:
 
-| Concern | Canonical owner | Consumers |
+| Rule | Defined in | Used by |
 | --- | --- | --- |
-| Owner override and outcome-scoped authority | `.openspec-kit/GOVERNANCE.md` | All governed skills and managed root trigger |
-| Write/proof overlap and checkpoint reporting | Operations standard | Initiation, execution, review, completion |
-| Material correction boundary | Change-boundary standard | Execution, Update, review |
-| Acceptance sizing and dispositions | Testing/evidence standard | Initiation, review, completion |
-| Task/support-record separation | Operations standard | Propose planning, Apply execution, review records |
-| Observable behavior | Accepted OpenSpec specifications | Phase skills |
+| Owner waivers and what one approval covers | `.openspec-kit/GOVERNANCE.md` | All governed skills and the managed root trigger |
+| Edited-file and evidence overlap; checkpoint reporting | Operations standard | Initiation, execution, review, completion |
+| When a correction needs a new decision | Change-boundary standard | Execution, Update, review |
+| Acceptance size and recorded results | Testing/evidence standard | Initiation, review, completion |
+| Delivery tasks versus supporting records | Operations standard | Propose planning, Apply execution, review records |
+| Observable behavior | Accepted OpenSpec specifications | Lifecycle skills |
 
-Skills will link to these owners and state only when to apply them. The change
-will remove or revise contradictory unconditional prose rather than copy a new
-global contract into every wrapper.
+Skills will link to these sources and say only when to apply them. The change
+will remove or revise contradictory rules rather than copy the full shared rule
+into every workflow.
 
-### 7. Reconcile active documentation work before implementation
+### 7. Deliver the roadmap changes in order
 
-Execution will inspect `add-documentation-management` at its current approved
-checkpoint. Where both plans affect one requirement or lifecycle paragraph,
-the implementation will combine the documentation duty with the new shared
-control semantics. If the documentation plan changes first, this change
-requalifies against that committed result. If this change executes first, the
-documentation change must later compose with it.
+This change executes first and establishes the accepted governance rules.
+`add-documentation-management` then updates the same lifecycle skills while
+preserving these rules and adding its documentation duties.
+`add-change-fast-workflow` executes last and uses both accepted foundations.
 
-No task in this change implements the documentation-management outcome.
+No task in this change implements either later roadmap outcome.
 
 ## Risks / Trade-offs
 
 - **A blanket override could be inferred too casually** → require an exact
   target and effect plus explicit waiver wording; never infer it from “finish.”
 - **Agents could hide defects behind `waived`** → record the known missing or
-  failed protection and its consequence before applying the authorized effect.
-- **Outcome-scoped authority could expand silently** → resolve declared and
-  mechanically necessary surfaces up front and retain material stop tests.
-- **Proof dependencies could become an exhaustive inventory** → include only
-  state whose change could invalidate a named claim.
-- **Removing lifecycle checkboxes could lose status** → preserve lifecycle
-  status in phase-owned records and handoffs, not a second task system.
-- **Proportional acceptance could under-test user experience** → anchor it in
-  distinct owner-visible claims and risks, not a fixed maximum.
-- **Concurrent documentation work could be overwritten** → requalify at
-  execution and compose committed behavior in shared paths.
+  failed check and what could go wrong before making the approved change.
+- **Approval could expand silently** → list the permitted files, directly
+  related rules, and important stop conditions before work begins.
+- **Evidence dependencies could become an exhaustive inventory** → include
+  only state whose change could invalidate a named claim.
+- **Removing later-workflow checkboxes could lose status** → preserve review,
+  acceptance, completion, and archive status in their workflow records and
+  handoffs, not a second task system.
+- **Acceptance matched to risk could under-test user experience** → anchor it
+  in distinct owner-visible claims and risks, not a fixed maximum.
+- **Later documentation work could overwrite these rules** → execute the
+  roadmap changes in order and require the documentation change to preserve
+  this accepted result.
 
 ## Migration Plan
 
-1. Requalify the active documentation plan and current lifecycle baseline.
-2. Update accepted-behavior deltas and shared canonical standards first.
-3. Update lifecycle skills as thin consumers and remove contradictory
-   unconditional guards.
+1. Confirm roadmap item 4, the accepted transition-recovery baseline, and the
+   current lifecycle rules.
+2. Update the delta specifications and shared standards first.
+3. Update lifecycle skills to link to the shared rules and remove
+   contradictory rules that always stop.
 4. Update concise orientation and managed triggers only where necessary.
-5. Exercise focused matrices for exact override, vague instruction,
-   outcome-preserving correction, material expansion, proof overlap, task
-   separation, and all four obligation dispositions.
+5. Exercise focused examples for an exact waiver, a vague instruction, a
+   correction needed for the same result, an important expansion, overlap that
+   invalidates evidence, task separation, and all four recorded results.
 6. Run strict OpenSpec, link, distribution, stale-rule, and Git validation.
 
 No data migration or destructive rollback is required. On failure, retain the
@@ -233,6 +238,6 @@ ordinary Git correction.
 
 ## Open Questions
 
-None. The owner explicitly selected global repository-governance precedence,
-the prior repair history supplies the failure case, and the accepted framework
-already supplies the canonical owners needed for a bounded change.
+None. The owner selected exact repository-governance waivers, the prior repair
+history supplies the failure case, and the accepted framework already defines
+where each shared rule belongs.

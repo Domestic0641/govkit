@@ -1,35 +1,89 @@
-## 1. Requalify Shared Scope and Overlap
+## 1. Confirm What This Change May Affect
 
-- [ ] 1.1 Re-read the approved plan, current governance and standards, all governed skill consumers, accepted specifications, active changes, Git baseline, and the archived transition-recovery findings; record changed assumptions or blockers in a proportionate `evidence.md`.
-- [ ] 1.2 Resolve the exact write set and proof-dependency set for this change, including overlap with `add-documentation-management`, and define the safe implementation order before editing any shared lifecycle path.
-- [ ] 1.3 Build a concise canonical-owner and consumer checklist for owner override, outcome-scoped authority, overlap, task ownership, and acceptance dispositions; do not create a parallel policy inventory.
+- [ ] 1.1 Re-read the approved plan, roadmap item 4, current governance and
+  standards, lifecycle skills, accepted specifications, active changes, Git
+  baseline, and archived transition-recovery findings. Record changed
+  assumptions or blockers in a concise `evidence.md`.
+- [ ] 1.2 List the files this change may edit and the files or state its
+  evidence relies on. Include its relationship with
+  `add-documentation-management`, then choose a safe order before editing any
+  shared lifecycle file.
+- [ ] 1.3 Make a short checklist showing where each shared rule is defined and
+  which workflows use it: owner waivers, approval coverage, overlap checks,
+  task ownership, and acceptance results. Do not create a second policy list.
 
-## 2. Implement the Shared Control Contract
+## 2. Update the Shared Governance Rules
 
-- [ ] 2.1 Update `.openspec-kit/GOVERNANCE.md` with exact owner-override precedence, target-specific blanket waiver syntax, truthful `waived` handling, outcome-scoped authority, material stop conditions, and non-bypassable platform, truthfulness, and external-authority boundaries.
-- [ ] 2.2 Update `.openspec-kit/standards/operations-and-handoffs.md` to resolve write and proof-dependency sets, check proof-aware overlap at lifecycle boundaries, and keep lifecycle duties outside `tasks.md`.
-- [ ] 2.3 Update `.openspec-kit/standards/change-boundaries.md` to distinguish outcome-preserving mechanically necessary corrections from material new consequences that require a decision.
-- [ ] 2.4 Update `.openspec-kit/standards/testing-and-evidence.md` with risk-proportional human acceptance and the terminal `passed`, `delegated`, `not applicable`, and `waived` dispositions.
-- [ ] 2.5 Re-read the four shared owners together and remove duplicated definitions, ambiguous override wording, fixed acceptance ceremony, and any implication that a waiver is passing evidence.
+- [ ] 2.1 Update `.openspec-kit/GOVERNANCE.md` to define exact owner waivers,
+  including a waiver of all remaining repository checks for one named result.
+  Require honest `waived` reporting, let approval cover corrections needed for
+  the same result, state when a new owner decision is required, and preserve
+  platform, truthfulness, and external-authority limits.
+- [ ] 2.2 Update `.openspec-kit/standards/operations-and-handoffs.md` to check
+  both edited files and evidence dependencies for overlap, and to keep review,
+  acceptance, completion, and archive work outside `tasks.md`.
+- [ ] 2.3 Update `.openspec-kit/standards/change-boundaries.md` to separate
+  corrections needed for the approved result from changes that introduce a new
+  result, important effect, or risk.
+- [ ] 2.4 Update `.openspec-kit/standards/testing-and-evidence.md` to size human
+  acceptance by visible risk and to record `passed`, `delegated`,
+  `not applicable`, or `waived`.
+- [ ] 2.5 Read the four shared rule files together. Remove repeated
+  definitions, unclear waiver language, fixed acceptance ceremony, and any
+  wording that presents a waiver as passing evidence.
 
-## 3. Reconcile Governed Skill Consumers
+## 3. Update the Workflows That Use the Rules
 
-- [ ] 3.1 Update `change-initiate` so Apply-ready tasks contain delivery work only and plans resolve minimum proof dependencies and execution-time overlap consequences.
-- [ ] 3.2 Update `change-execute` and `change-update` so retained outcome-scoped authority covers in-boundary implementation and coherence corrections without repeated approval, while material new consequences still stop.
-- [ ] 3.3 Update `change-review` so findings use retained remediation authority, fresh review remains the default, acceptance is proportionate, and one consolidated satisfaction/completion question records truthful dispositions.
-- [ ] 3.4 Update `change-complete` so an exact named or target-specific blanket owner override bypasses repository guards without another confirmation, records each waiver honestly, and still reports failed operations or partial state.
-- [ ] 3.5 Inspect `roadmap-develop` and every other governed entry point for contradictory unconditional barriers; make only the thin consumer edits required for the global rule and preserve their phase-specific ownership.
-- [ ] 3.6 Reconcile every shared skill edit with the active `add-documentation-management` plan so its documentation duties remain intact and neither plan's accepted behavior is overwritten.
+- [ ] 3.1 Update `change-initiate` so Apply-ready tasks contain delivery work
+  only. Plans must list the minimum files or state their evidence relies on and
+  say what must be rechecked if concurrent work changes them during execution.
+- [ ] 3.2 Update `change-execute` and `change-update` so existing approval
+  covers implementation and plan-consistency corrections needed for the same
+  result. Continue to stop for a new result or an important new effect or risk.
+- [ ] 3.3 Update `change-review` so existing approval covers corrections for
+  findings within the approved result and files. Keep fresh independent review
+  as the default, match acceptance to visible risk, and use one final
+  satisfaction/completion question to record honest results.
+- [ ] 3.4 Update `change-complete` so an exact named waiver, or an exact waiver
+  of all remaining repository checks for one target, proceeds without another
+  confirmation. Record every waived check honestly and report failed
+  operations or partial work.
+- [ ] 3.5 Inspect `roadmap-develop` and the other governed entry points for
+  rules that would contradict the shared owner-waiver rule. Make only the
+  small linking or workflow-specific edits they need.
+- [ ] 3.6 Preserve the documentation responsibilities planned by
+  `add-documentation-management`. Do not implement that change, and leave a
+  clear accepted base for it to use next.
 
-## 4. Maintain Discoverability and Synchronized Guidance
+## 4. Keep Guidance Consistent and Easy to Find
 
-- [ ] 4.1 Update the managed root instruction template and this repository's managed `AGENTS.md` block only with the concise always-loaded owner-override trigger needed before workflow entry; link governance for full semantics.
-- [ ] 4.2 Update kit human orientation only where necessary to explain default protections, exact overrides, task-versus-lifecycle state, and proportional acceptance without copying the canonical contracts.
-- [ ] 4.3 Search all distributed and project-owned guidance for stale unconditional completion guards, repeated-approval requirements, lifecycle task checkboxes, write-only overlap claims, and prose that equates waiver with pass; reconcile only authoritative consumers.
+- [ ] 4.1 Add only the short owner-waiver trigger needed before workflow entry
+  to the managed root instruction template and this repository's managed
+  `AGENTS.md` block. Link to governance for the full rule.
+- [ ] 4.2 Update the kit's human guidance only where needed to explain default
+  checks, exact waivers, delivery tasks versus later lifecycle status, and
+  acceptance matched to visible risk. Do not copy the full shared rules.
+- [ ] 4.3 Search distributed and project-owned guidance for old rules that
+  always block completion, require repeated approval, put review or archive in
+  `tasks.md`, check only edited files for overlap, or treat a waiver as a pass.
+  Update only authoritative files and necessary references.
 
 ## 5. Prove the Delivered Behavior
 
-- [ ] 5.1 Exercise a focused authority matrix covering one named waiver, target-specific blanket waiver, vague finish request, impossible or failed operation, outcome-preserving correction, and material new consequence.
-- [ ] 5.2 Exercise a focused workflow matrix covering delivery-only task completion, proof-only overlap, affected revalidation, all four obligation dispositions, and a single proportional satisfaction/completion gate.
-- [ ] 5.3 Run strict OpenSpec validation, accepted-delta reconciliation, repository-local link checks, distribution-boundary and skill discovery checks, cohesion review for changed kit files, stale-rule searches, and `git diff --check`; record claims, commands, results, paths, and limitations.
-- [ ] 5.4 Review every implementation-owned diff against the proposal, design, six delta specifications, current documentation-management plan, and upstream responsibility boundaries; leave a coherent execution checkpoint ready for independent review.
+- [ ] 5.1 Exercise focused examples for one named waiver, a waiver of all
+  remaining checks for one target, a vague finish request, an impossible or
+  failed operation, a correction needed for the same result, and a change that
+  creates an important new effect or risk.
+- [ ] 5.2 Exercise focused workflow examples for delivery-only task
+  completion, overlap that changes only evidence, the resulting focused
+  recheck, all four acceptance results, and one satisfaction/completion
+  decision matched to visible risk.
+- [ ] 5.3 Run strict OpenSpec validation, compare the deltas with accepted
+  specifications, check repository links and the distribution boundary,
+  confirm skill discovery, review the changed kit files for clarity, search
+  for stale rules, and run `git diff --check`. Record each command, result,
+  relevant path, and limitation.
+- [ ] 5.4 Review every implementation diff against the proposal, design, six
+  delta specifications, roadmap item 4, the accepted transition-recovery
+  result, and the downstream documentation and fast-workflow boundaries. Leave
+  one coherent execution checkpoint ready for independent review.

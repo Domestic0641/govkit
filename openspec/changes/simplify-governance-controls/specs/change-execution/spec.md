@@ -1,20 +1,27 @@
 ## ADDED Requirements
 
-### Requirement: Outcome-scoped execution correction
-Execution SHALL treat the approved outcome, declared delivery surfaces, and
-their mechanically necessary consumers as retained correction authority.
-Within that boundary it SHALL fix implementation defects, reconcile
-mechanically required plan wording through embedded Update when needed, and
-repeat only invalidated proof without requesting routine approval.
+### Requirement: Existing approval covers corrections for the same result
+Execution SHALL use the existing approval for the approved result, the listed
+delivery files or areas, and directly related rules or files that must change
+to keep the result consistent. Within that boundary it SHALL fix implementation
+defects, use an embedded Update when matching plan wording must change, and
+repeat only the evidence made unreliable by the correction without requesting
+routine approval.
 
 Execution SHALL stop for an owner decision when a correction creates a new
-outcome or materially changes architecture, public behavior, permissions,
-risk, destructive effects, external effects, or the declared boundary.
+result, expands beyond the listed files or directly related rules, or
+importantly changes architecture, public behavior, permissions, risk,
+destructive effects, or external effects.
 
-#### Scenario: Mechanical coherence is required
-- **WHEN** an in-scope implementation correction makes an approved design sentence, task, or proof description stale without changing the outcome or material consequence
-- **THEN** execution reconciles the affected artifacts and continues through remediation and validation under the existing authority
+#### Scenario: A correction requires matching plan wording
+- **WHEN** an in-scope implementation correction makes an approved design
+  sentence, task, or evidence description inaccurate without changing the
+  approved result or adding an important effect or risk
+- **THEN** execution updates the affected planning artifacts and continues the
+  correction and validation under the existing approval
 
-#### Scenario: Discovery exceeds retained authority
-- **WHEN** a correction would introduce a new capability, external effect, permission, destructive operation, or materially different risk
-- **THEN** execution preserves safe in-scope progress and returns for an exact owner decision before applying that consequence
+#### Scenario: A correction exceeds the existing approval
+- **WHEN** a correction would introduce a new capability, external effect,
+  permission, destructive operation, or importantly different risk
+- **THEN** execution preserves safe in-scope progress and returns for an exact
+  owner decision before making that change

@@ -1,21 +1,26 @@
 ## ADDED Requirements
 
-### Requirement: Delivery-only task and proof planning
+### Requirement: Delivery-only tasks and evidence dependencies
 Initiation SHALL map only implementation, required documentation, cleanup,
 validation, and evidence work into `tasks.md`. It SHALL keep independent
-review, findings disposition, human acceptance, completion, archive, and
-roadmap effects in their lifecycle owners rather than presenting them as
-unfinished Apply work.
+review, decisions about findings, human acceptance, completion, archive, and
+roadmap changes with the workflows that perform them rather than presenting
+them as unfinished Apply work.
 
-The plan SHALL declare the implementation write set and the minimum
-proof-dependency set whose concurrent change could invalidate a named proof or
-acceptance claim. Apply-readiness SHALL identify material overlap and its
-execution ordering or requalification consequence.
+The plan SHALL list the implementation files or state it may change. It SHALL
+also list the minimum files or state that its evidence relies on when a
+concurrent change could invalidate a named validation or acceptance claim.
+Before the plan is ready for Apply, it SHALL identify important overlap, the
+safe execution order, and the checks that must be repeated if that state
+changes.
 
 #### Scenario: Plan separates delivery from lifecycle
 - **WHEN** a change requires implementation, independent review, human satisfaction, and archive
-- **THEN** its tasks end with delivery evidence while the proposal and handoff describe later lifecycle obligations without adding review or archive checkboxes
+- **THEN** its tasks end with delivery evidence while the proposal and handoff
+  describe later review, acceptance, completion, and archive work without
+  adding review or archive checkboxes
 
-#### Scenario: Proof depends on concurrent state
+#### Scenario: Evidence depends on state another action may change
 - **WHEN** the primary real-use scenario depends on an active roadmap, specification, shared workflow, fixture, or other concurrently mutable state
-- **THEN** initiation records that state as a proof dependency and plans the exact requalification point
+- **THEN** initiation records that dependency and says exactly when the
+  affected evidence must be checked again
