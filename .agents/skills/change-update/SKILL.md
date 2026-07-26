@@ -8,14 +8,16 @@ description: Apply one owner-approved, outcome-preserving correction to a named 
 Use this secondary planning skill only when new information, owner feedback,
 observed behavior, or a changed owner preference requires a material revision
 to an approved plan. Inaccuracy is one possible trigger, not the defining criterion.
-It is not a normal lifecycle phase and never runs automatically. It may run
-embedded in an authorized execution or review action after exact owner
-approval, or in a separate fresh session for exactly one named change.
+It is not a normal lifecycle phase. Execution or review may use its read-only
+qualification and exact proposal generation automatically; planning
+reconciliation still requires exact owner approval. It may run embedded in an
+authorized execution or review action after that approval, or in a separate
+fresh session for exactly one named change.
 
 ## Check the target
 
-Invocation allows read-only checks before formal standalone update
-entry or embedded reconciliation:
+Invocation or an execution/review finding allows read-only checks before
+formal standalone update entry or embedded reconciliation:
 
 1. Read root `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`. Use the
    [change-boundary](../../../.openspec-kit/standards/change-boundaries.md)
@@ -46,6 +48,30 @@ entry or embedded reconciliation:
 Questions, research, and read-only analysis inherit only the unfinished current
 session phase they directly concern. This skill does not create hidden state
 or fresh delivery permission.
+
+## Produce a read-only correction proposal
+
+Execution or review may use the target checks above to classify a finding and
+produce one exact proposal without a separate Update command. Keep approved
+planning and implementation unchanged. Consolidate the finding, why planning
+must or need not change, affected artifacts, implementation consequence,
+validation, acceptance impact, risks, and recommended disposition.
+
+Choose exactly one disposition:
+
+- **Plan only:** reconcile and validate the listed planning and support paths,
+  then stop.
+- **Implementation only:** leave the adequate plan unchanged and route the
+  bounded defect to execution.
+- **Plan and execute:** reconcile planning, then continue the retained or
+  explicitly amended Apply scope.
+- **Plan and remediate:** reconcile planning, perform the bounded remediation,
+  validate it, and return for fresh independent review.
+
+If uncertainty, an architecture choice, destructive or external effects, or
+unbounded consequences prevent an exact combined proposal, recommend plan-only
+or request that material decision. Proposal generation is read-only and does
+not enter an Update subphase or grant mutation authority.
 
 ## Use upstream update mechanics
 

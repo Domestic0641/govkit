@@ -46,7 +46,15 @@ canary.
 - For integrated, runtime, workflow, or user-facing claims, exercise the real
   path or the closest safe representative and record observable facts.
 - Every nontrivial user-facing or workflow outcome states one primary real use
-  scenario and one to three facts the owner may need to confirm personally.
+  scenario as an anchor and plans the minimum risk-justified set of real-world
+  acceptance tasks needed to cover its distinct claims, roles, environments,
+  material risks, and important failure behavior. Do not impose a universal
+  maximum.
+- Execution may collect supporting observations, but formal human acceptance
+  follows independent review and any remediation. Preserve an earlier
+  observation when a later revision leaves its claim, behavior, evidence,
+  risk, and owner-visible consequence unchanged; repeat only invalidated
+  tasks.
 - Evidence identifies the behavior exercised, command or observation, result,
   relevant path or output, and limitation. “Tests passed” is not sufficient.
 - If planned validation cannot run or no worthwhile automated test exists,

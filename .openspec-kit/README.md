@@ -37,17 +37,27 @@ explicit-path checkpoint, and detailed handoff procedure. Repository skills
 own target checks and step-by-step workflow procedure. The managed root
 `AGENTS.md` block supplies the always-loaded routing and footer triggers.
 
-The kit installs three governed skills:
+The kit installs six governed skills:
 
 - [roadmap-develop](../.agents/skills/roadmap-develop/SKILL.md) develops
-  multi-change strategy;
+  multi-change strategy and owns owner-driven objective abandonment or
+  supersession;
 - [change-initiate](../.agents/skills/change-initiate/SKILL.md) turns one
-  outcome into a complete OpenSpec plan and stops before implementation; and
+  outcome into a complete OpenSpec plan and stops before implementation;
 - [change-update](../.agents/skills/change-update/SKILL.md) corrects an
-  approved plan.
+  approved plan or supplies a read-only correction proposal;
+- [change-execute](../.agents/skills/change-execute/SKILL.md) implements or
+  resumes the approved Apply scope and stops before independent review;
+- [change-review](../.agents/skills/change-review/SKILL.md) independently
+  verifies the result, records findings, and prepares human acceptance; and
+- [change-complete](../.agents/skills/change-complete/SKILL.md) guards
+  acceptance, specification sync, change archive, and authorized roadmap
+  effects.
 
 Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
+Human acceptance is explicit after a passing review. Completion never infers
+it from a completion request.
 
 ## Roadmaps
 
@@ -59,8 +69,9 @@ change plan.
 Use `roadmap-develop` to create or maintain a project-owned roadmap. When
 important reasoning would overload the roadmap or be lost, the skill may
 propose a linked project-owned support brief for owner approval. Active
-roadmaps and support documents remain under `roadmaps/` and move together to
-`roadmaps/archive/` when complete or superseded.
+roadmaps and support documents remain under `roadmaps/`. `change-complete` may
+archive them after genuine final-item realization; `roadmap-develop` owns
+owner-approved abandonment or supersession.
 
 The [roadmap standard](standards/roadmaps.md) contains the exact agent rules.
 

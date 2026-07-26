@@ -24,3 +24,23 @@ dependencies, or data flow.
 
 Language, framework, runtime, deployment, and project architecture constraints
 belong in project-owned guidance.
+
+## Compose upstream behavior
+
+Before wrapping or extending an upstream workflow, inspect its current skills,
+instructions, artifacts, and primary documentation. Record:
+
+- behavior delegated upstream unchanged;
+- the smallest governance-specific behavior added locally;
+- any upstream gap that prevents the required outcome; and
+- each proposed custom implementation adjacent to upstream behavior.
+
+Delegate artifact discovery, generation, task execution, verification,
+synchronization, archive, and other lifecycle mechanics that upstream already
+supplies. Do not create a competing implementation for convenience or control.
+
+Duplicating upstream behavior requires an evidenced gap, rejected composition
+options, the smallest necessary duplicated surface, maintenance and divergence
+risk, focused validation, a reconsideration trigger, and explicit owner
+approval. Reassess that exception when the upstream version changes or closes
+the gap.

@@ -52,6 +52,9 @@ Current governed skills:
 - [Develop a roadmap](../.agents/skills/roadmap-develop/SKILL.md).
 - [Initiate a change](../.agents/skills/change-initiate/SKILL.md).
 - [Update a change plan](../.agents/skills/change-update/SKILL.md).
+- [Execute a change](../.agents/skills/change-execute/SKILL.md).
+- [Review a change](../.agents/skills/change-review/SKILL.md).
+- [Complete a change](../.agents/skills/change-complete/SKILL.md).
 
 Skills name the standards they require. For prompt-driven writes, read only
 the standards relevant to the affected surface.
@@ -133,10 +136,11 @@ plan-and-remediate sequence. Return control only when:
 
 - **Complete:** the whole authorized action is finished and no in-scope work
   remains.
-- **Approval required:** further progress needs specific owner permission or a
-  material decision.
-- **Blocked:** safety, permissions, external state, or a required but
-  not-yet-approved material planning revision prevents progress.
+- **Approval required:** a named owner permission or material decision is the
+  remaining condition for progress.
+- **Blocked:** a concrete safety, access, external-state, or
+  inseparable-overlap condition prevents progress and no safe action within
+  current authority can resolve it.
 
 For a material plan revision, use
 [change-update](../.agents/skills/change-update/SKILL.md) and the

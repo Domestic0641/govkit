@@ -26,7 +26,7 @@ Invocation allows read-only checks before formal initiation:
 3. Continue initiation only for unfinished initial planning or the exact
    approval it requested. If initiation already completed:
    - route a material planning revision to `change-update`;
-   - route implementation to Apply; and
+   - route implementation to `change-execute`; and
    - answer a read-only question as prompt-driven without entering initiation.
 4. Establish the exact roadmap objective and item or explicit standalone
    permission. A roadmap relationship must be durable; repository status or the
@@ -92,6 +92,8 @@ Use the installed current OpenSpec CLI and official primary documentation only
 when their behavior can affect this action. Query `openspec status` and the
 relevant `openspec instructions` command; follow their resolved artifact
 dependencies and instructions rather than copying version-sensitive mechanics.
+Apply the architecture standard's upstream-composition rule and preserve a
+responsibility map for any governed workflow this plan wraps.
 
 Make two independent decisions:
 

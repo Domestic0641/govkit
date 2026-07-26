@@ -8,7 +8,8 @@ description: Research, propose, and maintain the minimum viable strategic roadma
 Use this skill for a tangible functional objective serving an identified
 audience or user when delivery requires multiple sequenced OpenSpec changes and
 durable strategy across them. Also use it to revise that objective's active
-roadmap when consequential learning changes the strategy.
+roadmap when consequential learning changes the strategy, or to record the
+owner's decision to abandon or supersede the objective and archive its strategy.
 
 Do not use a roadmap merely because one coherent change needs research or
 architecture decisions. The action is roadmap-driven and ends before change
@@ -28,7 +29,9 @@ boundaries. This skill owns objective checks and procedure.
    check the write set.
 3. Identify one exact new or existing objective and confirm that it serves an
    identified audience or user, needs multiple sequenced changes, and belongs
-   in roadmap development rather than one OpenSpec change.
+   in roadmap development rather than one OpenSpec change. For abandonment or
+   supersession, confirm the exact owner decision and replacement or terminal
+   disposition instead of inferring it from repository state.
 4. Name the allowed roadmap, support-record, future-ideas, and evidence paths,
    then apply the operations standard's starting-state and overlap checks.
 5. Emit the shared state block from `GOVERNANCE.md` with
@@ -112,6 +115,13 @@ After approval:
 - record material evidence, decisions, rejected paths, and revision triggers.
 
 Do not pre-populate OpenSpec changes, initiate a roadmap item, or implement it.
+
+For owner-approved abandonment or supersession, preserve the roadmap and its
+linked support documents together under `roadmaps/archive/`, update affected
+project-owned inbound links, and record whether a replacement objective is
+separately authorized. Do not claim successful realization and do not begin a
+replacement roadmap without that authority. Final-item successful objective
+archive belongs to `change-complete`, not this strategic path.
 
 ## Validate and return control
 

@@ -65,9 +65,15 @@ relevant project evidence and receiving owner approval. Revise that file while
 the objective remains active; Git preserves its history.
 
 The live roadmap, linked support briefs, and future-ideas file are
-project-owned. Keep active material under `roadmaps/`. When an objective
-completes or is superseded, preserve its roadmap and support documents together
-under `roadmaps/archive/` and update project-owned links.
+project-owned. Keep active material under `roadmaps/`.
+
+When the final accepted roadmap item realizes the objective, the completion
+workflow may mechanically preserve the roadmap and linked support documents
+together under `roadmaps/archive/` after final acceptance and link checks.
+When the owner abandons or supersedes an objective, `roadmap-develop` owns the
+strategic decision, replacement or terminal disposition, exact archive set,
+and affected project-owned links. Do not require a final change to pretend an
+abandoned objective was realized.
 
 ## Move from an item to a change
 
@@ -76,6 +82,10 @@ skill](../../.agents/skills/change-initiate/SKILL.md) owns eligibility and
 procedure for turning one item into an apply-ready change. The [change-update
 skill](../../.agents/skills/change-update/SKILL.md) owns approved material
 corrections that retain the roadmap item and coherent change.
+The [change-complete
+skill](../../.agents/skills/change-complete/SKILL.md) owns the guarded
+mechanical transition after accepted delivery, including final-item objective
+archive when its proof is genuine.
 
 The [governance contract](../GOVERNANCE.md) owns shared approval and stop rules.
 The [operations and handoffs
