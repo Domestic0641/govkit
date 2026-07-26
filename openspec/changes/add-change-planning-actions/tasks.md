@@ -101,4 +101,4 @@
 - [x] 13.3 Replace unexplained runtime `wrapper` language with `governed skill`, rename governance headings and routing in plain language, and add one canonical concise communication rule without duplicating it.
 - [x] 13.4 Move normative roadmap rules to `.openspec-kit/standards/roadmaps.md`, place concise human orientation in the kit README, remove `.openspec-kit/docs/roadmaps.md`, and update active consumers.
 - [x] 13.5 Add canonical `Checkpoint / commit` status to the final block while keeping its schema in governance and the managed block free of a duplicated field count.
-- [ ] 13.6 Run the approved validation and consumer sweeps, review every changed path, create the bounded checkpoint, and return for fresh owner readability observation.
+- [x] 13.6 Run the approved validation and consumer sweeps, review every changed path, create the bounded checkpoint, and leave fresh owner readability observation to the single acceptance gate in task 12.5.
