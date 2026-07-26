@@ -7,11 +7,22 @@ review, decisions about findings, human acceptance, completion, archive, and
 roadmap changes with the workflows that perform them rather than presenting
 them as unfinished Apply work.
 
-The proposal, specifications, and tasks SHALL identify the claims, automated
-checks, real-use observations, and human judgments needed for acceptance.
-Initiation SHALL NOT create a separate `acceptance.md` or present planned
-evidence as an observed result. The execution workflow SHALL create the
-change's durable `evidence.md`.
+Every proposal SHALL contain an `Evidence and Acceptance Plan` section with
+two lists. Automated evidence entries SHALL have a stable ID, claim, planned
+check, and expected result. Human acceptance entries SHALL have a stable ID,
+owner-visible claim, required observation or decision, expected result, and
+timing. A change with no useful hands-on acceptance action SHALL still list
+the required human satisfaction decision.
+
+Initiation SHALL add this section from the distributed governance-kit proposal
+template fragment while still following the selected upstream schema's
+artifact instructions. It SHALL NOT require a fork of the upstream
+`spec-driven` schema solely to add this governance section.
+
+The specifications and tasks SHALL support those claims without copying the
+lists into a second tracker. Initiation SHALL NOT create a separate
+`acceptance.md` or present planned evidence as an observed result. The
+execution workflow SHALL create the change's durable `evidence.md`.
 
 The plan SHALL list the implementation files or state it may change. It SHALL
 also list the minimum files or state that its evidence relies on when a
@@ -35,5 +46,12 @@ changes.
 
 #### Scenario: Plan identifies machine and human evidence
 - **WHEN** a change needs automated validation and owner-visible acceptance
-- **THEN** initiation maps both obligations into the planning artifacts and
-  leaves actual results for execution and review to record in `evidence.md`
+- **THEN** initiation assigns every obligation a stable ID in the proposal's
+  Evidence and Acceptance Plan and leaves actual results for later workflows
+  to record in `evidence.md`
+
+#### Scenario: No separate hands-on action adds value
+- **WHEN** a change has no owner-visible behavior that benefits from a
+  separate acceptance action
+- **THEN** the human acceptance list contains the evidence-based satisfaction
+  decision instead of being empty or omitted

@@ -116,17 +116,22 @@ SHALL NOT encode independent review, acceptance, completion, archive, or
 roadmap successor transitions as incomplete delivery tasks.
 
 Once execution begins, every change SHALL maintain one change-local
-`evidence.md`. Planning artifacts SHALL define what must be proved;
-`evidence.md` SHALL record actual automated checks, real-use observations,
-independent review, human acceptance, completion, archive, roadmap-transition
-results, relevant paths or commits, and limitations. It SHALL remain with the
-change after archive.
+`evidence.md`. Every proposal SHALL define what must be proved in an
+`Evidence and Acceptance Plan`, using stable IDs for each automated-evidence
+and human-acceptance obligation. The kit SHALL supply that structure as a
+distributed proposal template fragment without requiring an upstream schema
+fork. `evidence.md` SHALL preserve those IDs and record actual automated
+checks, real-use observations, independent review, human acceptance,
+completion, archive, roadmap-transition results, relevant paths or commits,
+and limitations. It SHALL remain with the change after archive.
 
 Actionable review findings MAY use a linked `findings.md`. A separate
 `acceptance.md` SHALL NOT be created because acceptance judges the same
 evidence and belongs in its durable history. Every applicable review or
 acceptance obligation SHALL end with one honest recorded result: `passed`,
-`delegated`, `not applicable`, or `waived`.
+`delegated`, `not applicable`, or `waived`. Completion SHALL reconcile every
+planned ID and SHALL reject a missing result, an unexplained `not applicable`,
+or a `waived` result without the exact owner waiver and known limitation.
 
 #### Scenario: Implementation is complete before review
 - **WHEN** every implementation, documentation, cleanup, validation, and
@@ -147,5 +152,11 @@ acceptance obligation SHALL end with one honest recorded result: `passed`,
 #### Scenario: Acceptance is recorded
 - **WHEN** review identifies a human observation and the owner supplies its
   result
-- **THEN** the claim, observation, result, actor or accepted source, and
-  limitation are recorded in `evidence.md` without creating `acceptance.md`
+- **THEN** the stable ID, claim, observation, result, actor or accepted source,
+  and limitation are recorded in `evidence.md` without creating
+  `acceptance.md`
+
+#### Scenario: Completion checks the planned list
+- **WHEN** completion compares the proposal with `evidence.md`
+- **THEN** every planned ID must have an actual terminal result or completion
+  stops and names the missing or incomplete entry

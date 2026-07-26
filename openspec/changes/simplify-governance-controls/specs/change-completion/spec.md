@@ -17,6 +17,12 @@ SHALL apply that shared waiver policy without redefining it, record every
 waived check and known limitation in `evidence.md`, and SHALL NOT describe a
 waiver as passing evidence.
 
+Completion SHALL compare the proposal's Evidence and Acceptance Plan with
+`evidence.md`. Every stable automated-evidence and human-acceptance ID SHALL
+have an actual terminal result. `not applicable` SHALL include a reason;
+`waived` SHALL include the exact owner waiver and known limitation. A missing
+ID or an unexplained disposition SHALL block completion.
+
 Completion SHALL NOT implement or silently fix delivery work. It MAY perform
 only the authorized specification updates, archive, roadmap, link, validation,
 and checkpoint work. A waiver changes a check's recorded result, not whether
@@ -32,6 +38,12 @@ chat handoff SHALL NOT be the only durable completion record.
 - **WHEN** completion is invoked without a final recorded acceptance result and
   no exact owner waiver applies
 - **THEN** it reports the remaining acceptance work and makes no completion
+  change
+
+#### Scenario: A planned evidence ID is missing
+- **WHEN** an ID in the proposal's Evidence and Acceptance Plan has no
+  corresponding terminal result in `evidence.md`
+- **THEN** completion reports that exact missing ID and makes no completion
   change
 
 #### Scenario: Default review has a blocking finding

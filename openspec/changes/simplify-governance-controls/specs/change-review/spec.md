@@ -60,15 +60,20 @@ automation and independent verification cannot establish. It SHALL plan the
 minimum real-world observations needed to cover those distinct claims without
 imposing a fixed task count. Internal or documentation-only work MAY be
 accepted from a clear evidence summary and satisfaction decision when no
-  separate owner action adds useful evidence.
+separate owner action adds useful evidence.
+
+Review SHALL begin with the stable human-acceptance IDs in the proposal's
+Evidence and Acceptance Plan. It MAY refine how a planned observation is
+performed, but SHALL NOT silently add or remove a claim. A material addition
+or removal SHALL be reconciled through `change-update`.
 
 Review SHALL preserve earlier observations when their claim, behavior,
 evidence, risk, and owner-visible effect remain unchanged. After review passes,
-it SHALL present the remaining observations with their expected results and
-evidence, then ask one direct question that records owner satisfaction and
-whether completion should proceed. Each obligation SHALL have one recorded
-result: `passed`, `delegated`, `not applicable`, or `waived`. Review SHALL NOT
-infer a result or describe a waiver as a pass.
+it SHALL present the remaining IDs and observations with their expected
+results and evidence, then ask one direct question that records owner
+satisfaction and whether completion should proceed. Each obligation SHALL have
+one recorded result: `passed`, `delegated`, `not applicable`, or `waived`.
+Review SHALL NOT infer a result or describe a waiver as a pass.
 
 The remaining observations and their eventual results SHALL be recorded in
 `evidence.md`. Review SHALL NOT create `acceptance.md`.
@@ -82,6 +87,12 @@ The remaining observations and their eventual results SHALL be recorded in
 - **WHEN** a user-interface, installation, workflow, or integration claim requires owner-visible use to establish it
 - **THEN** review presents the smallest set of actions covering the distinct
   claims and risks before the combined satisfaction and completion question
+
+#### Scenario: Review refines an observation
+- **WHEN** independent review finds that a planned human observation needs
+  clearer steps without changing its claim
+- **THEN** review keeps the same stable ID, records the refined steps, and does
+  not silently add or remove an acceptance claim
 
 #### Scenario: Earlier observation remains valid
 - **WHEN** the correction did not change the accepted claim, behavior,

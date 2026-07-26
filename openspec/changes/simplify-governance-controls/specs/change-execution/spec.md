@@ -30,8 +30,10 @@ destructive effects, or external effects.
 Once execution begins, execution SHALL create or continue the change-local
 `evidence.md`. It SHALL record the approved result and scope, implementation
 checkpoint, automated commands and observations, actual results, relevant
-paths or commits, and limitations. It SHALL distinguish completed evidence
-from planned review, human acceptance, completion, archive, and roadmap work.
+paths or commits, and limitations. Each planned automated or human obligation
+SHALL retain the stable ID assigned in the proposal's Evidence and Acceptance
+Plan. Execution SHALL distinguish completed evidence from planned review,
+human acceptance, completion, archive, and roadmap work.
 
 `tasks.md` MAY link to concise evidence entries but SHALL NOT copy later
 lifecycle work. Execution SHALL NOT create `acceptance.md` or infer human
@@ -39,8 +41,8 @@ acceptance from automated results.
 
 #### Scenario: Automated validation runs
 - **WHEN** execution runs an approved validation or real-use check
-- **THEN** it records the claim, command or observation, result, relevant path
-  or commit, and limitation in `evidence.md`
+- **THEN** it records the planned ID, claim, command or observation, result,
+  relevant path or commit, and limitation in `evidence.md`
 
 #### Scenario: Human acceptance is still pending
 - **WHEN** automated checks pass but owner-visible judgment remains

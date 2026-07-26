@@ -143,6 +143,33 @@ acceptance, and completion add actual results. Do not create
 validation evidence and should not split the proof history. `findings.md`
 remains optional when no actionable finding needs a separate record.
 
+Every proposal will contain a required `## Evidence and Acceptance Plan`
+section. This is a reusable governance-kit extension to an OpenSpec proposal,
+not a special file for one change. A blank kit-owned template fragment will
+supply the section at
+`.openspec-kit/templates/evidence-and-acceptance-plan.md`, and
+`change-initiate` will insert and validate it while following the upstream
+schema's artifact instructions. The change will not fork or replace the
+upstream `spec-driven` schema merely to add this section. The fragment has two
+tables:
+
+- **Automated Evidence:** `ID`, `Claim`, `Planned check`, and `Expected result`.
+- **Human Acceptance:** `ID`, `Owner-visible claim`, `Required observation or
+  decision`, `Expected result`, and `Timing`.
+
+IDs such as `AE-1` and `HA-1` remain stable from planning through completion.
+Once execution begins, `evidence.md` records each ID's actual evidence, result,
+actor or source, reviewed commit where relevant, and limitations. Review may
+make an observation more precise, but it cannot silently add or remove an
+acceptance claim. A material addition or removal requires plan reconciliation
+through `change-update`.
+
+Completion compares the proposal list with `evidence.md`. Every ID must have
+an actual terminal result. `not applicable` requires a reason, and `waived`
+requires the exact owner waiver and known limitation. A change with no useful
+hands-on acceptance action still lists the human satisfaction decision; it
+does not use an empty table or silently omit human acceptance.
+
 ### 4. Check both shared files and shared evidence
 
 Every governed action lists two things:
@@ -284,7 +311,8 @@ skill will repeat the complete shared test.
 4. Update concise orientation and managed triggers only where necessary.
 5. Exercise focused examples for an exact waiver, a vague instruction, a
    correction needed for the same result, an important expansion, overlap that
-   invalidates evidence, task separation, and all four recorded results.
+   invalidates evidence, task separation, stable evidence-ID reconciliation,
+   and all four recorded results.
 6. Exercise normal, recovered, early-planning, Proposed-successor, and
    already-progressed-successor routes against the shorter shared rule.
 7. Run strict OpenSpec, link, distribution, stale-rule, and Git validation.

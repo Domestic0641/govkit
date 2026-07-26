@@ -32,7 +32,13 @@
 - [ ] 2.4 Update `.openspec-kit/standards/testing-and-evidence.md` to size human
   acceptance by visible risk and to record `passed`, `delegated`,
   `not applicable`, or `waived`. Distinguish planned proof in planning
-  artifacts from actual machine and human results in `evidence.md`.
+  artifacts from actual machine and human results in `evidence.md`. Require
+  every proposal to include an **Evidence and Acceptance Plan** with stable
+  IDs and define the fields needed for automated evidence and human
+  acceptance. Add one distributed kit-owned proposal template fragment for
+  that section at
+  `.openspec-kit/templates/evidence-and-acceptance-plan.md` without forking the
+  upstream `spec-driven` schema.
 - [ ] 2.5 Read governance and the operations, change-boundary,
   testing/evidence, and roadmap standards together. Remove repeated
   definitions, unclear waiver language, fixed acceptance ceremony, and any
@@ -41,29 +47,39 @@
 ## 3. Update the Workflows That Use the Rules
 
 - [ ] 3.1 Update `change-initiate` so Apply-ready tasks contain delivery work
-  only. Plans must list the minimum files or state their evidence relies on and
-  say what must be rechecked if concurrent work changes them during execution.
+  only. Require the proposal's **Evidence and Acceptance Plan**, including
+  stable IDs for every automated check and human acceptance claim. Have the
+  skill use the kit-owned template fragment in addition to the selected
+  upstream schema instructions and verify the section before approval. Plans
+  must list the minimum files or state their evidence relies on and say what
+  must be rechecked if concurrent work changes them during execution.
   Replace the long Proposed-target recovery test in **Check the target** and
   related repeated wording with a short reference to the roadmap standard and
   only the planning-specific consequence.
 - [ ] 3.2 Update `change-execute` and `change-update` so existing approval
   covers implementation and plan-consistency corrections needed for the same
   result. Execution creates and updates `evidence.md` with automated checks,
-  real-use observations, relevant paths or commits, and limitations. Continue
-  to stop for a new result or an important new effect or risk.
+  real-use observations, relevant paths or commits, and limitations, keyed to
+  the proposal's stable IDs. Adding or removing a planned claim requires
+  explicit plan reconciliation. Continue to stop for a new result or an
+  important new effect or risk.
 - [ ] 3.3 Update `change-review` so existing approval covers corrections for
   findings within the approved result and files. Keep fresh independent review
-  as the default, record the review result and remaining human observations in
-  `evidence.md`, use `findings.md` only for actionable findings, match
+  as the default, preserve the proposal's stable acceptance IDs, and record the
+  review result and remaining human observations in `evidence.md`. Review may
+  refine how an observation is performed but may not silently add or remove a
+  planned claim. Use `findings.md` only for actionable findings, match
   acceptance to visible risk, and use one final satisfaction/completion
   question to record honest results.
 - [ ] 3.4 Update `change-complete` so an exact named waiver, or an exact waiver
   of all remaining repository checks for one target, proceeds without another
   confirmation. Require the reviewed `evidence.md`, append the actual
   completion, archive, and roadmap-transition results, and record every waived
-  check honestly. Replace the long successor test in **Check every guard** and
-  repeated ordered-work wording with the shared roadmap rule and only the
-  completion-specific consequence.
+  check honestly. Block completion when any proposal evidence or acceptance ID
+  lacks an actual terminal result; require a reason for `not applicable` and
+  the exact owner instruction for `waived`. Replace the long successor test in
+  **Check every guard** and repeated ordered-work wording with the shared
+  roadmap rule and only the completion-specific consequence.
 - [ ] 3.5 Update the roadmap standard with one concise readiness, recovery,
   early-planning, and successor-transition classification used by
   `change-initiate` and `change-complete`. Inspect `roadmap-develop` and the
@@ -95,17 +111,18 @@
   creates an important new effect or risk.
 - [ ] 5.2 Exercise focused workflow examples for delivery-only task
   completion, overlap that changes only evidence, the resulting focused
-  recheck, all four acceptance results, and one satisfaction/completion
-  decision matched to visible risk. Confirm `evidence.md` preserves automated
-  evidence, review, acceptance, completion, archive, and transition results
-  without becoming a task list or transcript.
+  recheck, a missing planned ID, a reasoned `not applicable`, an exact waiver,
+  all four acceptance results, and one satisfaction/completion decision
+  matched to visible risk. Confirm `evidence.md` preserves every planned ID
+  plus review, completion, archive, and transition results without becoming a
+  task list or transcript.
 - [ ] 5.3 Run strict OpenSpec validation, compare the deltas with accepted
   specifications, check repository links and the distribution boundary,
-  confirm skill discovery, review the changed kit files for clarity, compare
-  the shortened transition sections with every accepted recovery scenario,
-  search for repeated waiver and transition rules or `acceptance.md`, and run
-  `git diff --check`. Record each command, result, relevant path, and
-  limitation.
+  confirm skill discovery and proposal-template use, review the changed kit
+  files for clarity, compare the shortened transition sections with every
+  accepted recovery scenario, search for repeated waiver and transition rules
+  or `acceptance.md`, and run `git diff --check`. Record each command, result,
+  relevant path, and limitation.
 - [ ] 5.4 Review every implementation diff against the proposal, design, six
   delta specifications, roadmap item 4, the accepted transition-recovery
   result, and the downstream documentation and fast-workflow boundaries. Leave

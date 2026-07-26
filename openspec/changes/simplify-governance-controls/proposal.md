@@ -60,6 +60,31 @@ owner to waive a governance check for one named result.
 - Keep the accepted transition-recovery behavior while moving shared roadmap
   readiness and successor rules to one standard. `change-initiate` and
   `change-complete` should state only their short, workflow-specific actions.
+- Require every proposal to contain an **Evidence and Acceptance Plan** before
+  execution. Give each required automated check and human acceptance claim a
+  stable ID so later workflows can show that none was silently omitted. Supply
+  the section as a kit-owned proposal template fragment; do not fork the
+  upstream OpenSpec `spec-driven` schema.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence
+
+| ID | Claim | Planned check | Expected result |
+| --- | --- | --- | --- |
+| AE-1 | The revised change is a valid OpenSpec plan. | Run strict OpenSpec validation for `simplify-governance-controls`. | Validation passes with no errors. |
+| AE-2 | Shared rules have one clear owner and lifecycle skills do not repeat the full policy. | Inspect the changed governance, standards, skills, specifications, and guidance; search for repeated waiver, evidence, and roadmap-transition rules. | Each shared rule has one operational owner and consumers use short references. |
+| AE-3 | Delivery tasks and lifecycle results remain separate and traceable. | Exercise execution, review, acceptance, completion, archive, and roadmap-transition examples and inspect their records. | Delivery work stays in `tasks.md`; every later result is recorded in `evidence.md` against the planned obligation. |
+| AE-4 | Existing transition-recovery behavior still works with shorter instructions. | Exercise normal, recovered, early-planning, Proposed-successor, and already-progressed-successor routes. | Every accepted route reaches the same result without repeated qualification text. |
+| AE-5 | The distributable kit remains complete and internally consistent. | Run repository link, distribution-boundary, skill-discovery, focused workflow, and Git checks. | Required files are distributed, links and discovery work, focused checks pass, and the diff is clean. |
+
+### Human Acceptance
+
+| ID | Owner-visible claim | Required observation or decision | Expected result | Timing |
+| --- | --- | --- | --- | --- |
+| HA-1 | An exact owner waiver is easy to give and is reported honestly. | Inspect focused examples for one named waiver, all remaining checks, a vague finish request, and a failed operation. | Exact waivers proceed without repeated confirmation; vague requests do not waive checks; waived and failed results are not called passes. | After independent review |
+| HA-2 | Required proof is visible before execution and cannot disappear silently. | Inspect this section and the matching `evidence.md` entries by ID. | Every planned ID has an actual result or an explicit, reasoned terminal disposition. | After independent review |
+| HA-3 | The governance instructions are clear and proportionate. | Read the shortened initiation, review, completion, and roadmap-transition guidance and decide whether it is understandable and avoids repeated ceremony. | The owner is satisfied that the workflows are plain, concise, and preserve the required safeguards. | After independent review |
 
 ## Capabilities
 
@@ -92,8 +117,8 @@ None.
 ## Impact
 
 - Revises `.openspec-kit/GOVERNANCE.md`, the operations, change-boundary,
-  testing/evidence, and roadmap standards, and only the lifecycle skills that
-  use the changed shared rules.
+  testing/evidence, and roadmap standards; adds the proposal template fragment;
+  and revises only the lifecycle skills that use the changed shared rules.
 - Revises six accepted capabilities through delta specifications and updates
   concise human guidance only where people need it to find the changed rules.
 - Must preserve the accepted transition-recovery behavior.
@@ -121,6 +146,10 @@ None.
   `acceptance.md`, define owner-waiver policy once, and shorten the
   transition-recovery additions by linking lifecycle skills to one shared
   roadmap rule.
+- **Evidence-plan correction:** Make **Evidence and Acceptance Plan** a
+  required proposal section with stable IDs for automated evidence and human
+  acceptance. Require `evidence.md` to reconcile every ID to an actual result
+  or an explicit reasoned disposition before completion.
 - **Permission:** Plan only. This update does not authorize implementation.
 
 ## Approval Status

@@ -12,6 +12,11 @@ importantly changes architecture, public behavior, permissions, risk,
 destructive effects, or external effects SHALL require an exact new owner
 decision or the workflow that owns that change.
 
+Adding, removing, or materially changing a claim in the proposal's Evidence
+and Acceptance Plan SHALL be an explicit plan reconciliation. Update SHALL
+preserve stable IDs for unchanged claims and SHALL keep the proposal, tasks,
+specifications, and expected `evidence.md` records coherent.
+
 #### Scenario: Existing approval covers a matching wording change
 - **WHEN** an authorized correction makes one or more planning artifacts
   inaccurate but does not change the approved result or add an important
@@ -24,3 +29,9 @@ decision or the workflow that owns that change.
   that was not approved
 - **THEN** Update leaves that change unapplied and requests or routes the new
   decision
+
+#### Scenario: Review discovers a missing acceptance claim
+- **WHEN** review identifies a material owner-visible claim that the approved
+  Evidence and Acceptance Plan omitted
+- **THEN** Update adds and validates the claim with a stable ID under the
+  applicable correction approval rather than letting review add it silently
