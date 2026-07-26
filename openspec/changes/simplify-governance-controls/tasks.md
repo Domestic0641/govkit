@@ -127,3 +127,10 @@
   delta specifications, roadmap item 4, the accepted transition-recovery
   result, and the downstream documentation and fast-workflow boundaries. Leave
   one coherent execution checkpoint ready for independent review.
+- [ ] 5.5 Correct the post-review acceptance guidance so the owner can choose
+  a guided one-requirement-at-a-time walkthrough or a combined response.
+  In guided mode, bring each stable ID's claim, relevant artifact evidence,
+  requested observation or decision, expected result, and safe alternatives
+  into the conversation without requiring the owner to open the artifacts.
+  Validate the revised plan and skill, record R1's remediation evidence, and
+  return for fresh independent review.

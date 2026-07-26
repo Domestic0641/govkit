@@ -214,8 +214,19 @@ Each obligation ends with one honest recorded result:
   or
 - `waived` — the owner explicitly accepted proceeding without it.
 
-After review passes, ask the owner one question covering the remaining
-observations, overall satisfaction, and whether completion should proceed.
+After review passes, summarize the remaining acceptance IDs and offer two
+routes:
+
+- a guided walkthrough that handles one requirement at a time, bringing
+  forward its artifact-grounded claim, available evidence, requested
+  observation or decision, expected result, and safe alternatives before
+  asking for its result; or
+- one combined response covering all remaining requirements.
+
+The guided route must not require the owner to open the proposal, evidence, or
+other artifacts to understand the requirement. After every requirement has an
+honest result, ask for overall satisfaction and whether completion should
+proceed. The combined route may include those decisions in the same question.
 Do not require a separate confirmation at every workflow boundary.
 
 ### 6. Define each shared rule once

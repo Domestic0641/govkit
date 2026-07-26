@@ -69,10 +69,22 @@ or removal SHALL be reconciled through `change-update`.
 
 Review SHALL preserve earlier observations when their claim, behavior,
 evidence, risk, and owner-visible effect remain unchanged. After review passes,
-it SHALL present the remaining IDs and observations with their expected
-results and evidence, then ask one direct question that records owner
-satisfaction and whether completion should proceed. Each obligation SHALL have
-one recorded result: `passed`, `delegated`, `not applicable`, or `waived`.
+it SHALL summarize the remaining IDs and offer the owner either a guided
+one-requirement-at-a-time walkthrough or one combined response.
+
+For a guided walkthrough, review SHALL bring forward each requirement's claim,
+relevant artifact evidence, requested observation or decision, expected
+result, and safe alternatives before asking for that requirement's result. It
+SHALL help interpret the response and record the result before advancing.
+The owner SHALL NOT need to open the planning or evidence artifacts merely to
+understand the requirement.
+
+For a combined response, review SHALL present the remaining IDs, observations
+or decisions, expected results, available evidence, and safe alternatives
+together. After every requirement has a result, review SHALL ask for overall
+satisfaction and whether completion should proceed; the combined route MAY
+include those decisions in the same question. Each obligation SHALL have one
+recorded result: `passed`, `delegated`, `not applicable`, or `waived`.
 Review SHALL NOT infer a result or describe a waiver as a pass.
 
 The remaining observations and their eventual results SHALL be recorded in
@@ -87,6 +99,18 @@ The remaining observations and their eventual results SHALL be recorded in
 - **WHEN** a user-interface, installation, workflow, or integration claim requires owner-visible use to establish it
 - **THEN** review presents the smallest set of actions covering the distinct
   claims and risks before the combined satisfaction and completion question
+
+#### Scenario: Owner chooses a guided walkthrough
+- **WHEN** the owner wants help assessing the remaining acceptance requirements
+- **THEN** review explains and resolves one stable ID at a time from the
+  relevant artifact evidence without requiring the owner to open those
+  artifacts, then asks once for overall satisfaction and completion direction
+
+#### Scenario: Owner chooses a combined response
+- **WHEN** the owner prefers to decide all remaining acceptance requirements together
+- **THEN** review presents their claims, evidence, expected results, and safe
+  alternatives in one concise block and accepts one combined result,
+  satisfaction, and completion response
 
 #### Scenario: Review refines an observation
 - **WHEN** independent review finds that a planned human observation needs

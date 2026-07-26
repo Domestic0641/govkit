@@ -54,7 +54,10 @@ owner to waive a governance check for one named result.
   that evidence unreliable.
 - Match human acceptance to visible risk and record each obligation as
   `passed`, `delegated`, `not applicable`, or `waived` instead of requiring a
-  fixed series of confirmations.
+  fixed series of confirmations. After review, offer either a guided
+  one-requirement-at-a-time walkthrough or one combined response. In the
+  guided route, bring the relevant artifact evidence into each step so the
+  owner does not have to open and reconstruct the planning records.
 - Define each shared rule once in governance or a shared standard. Keep the
   lifecycle skills short and consistent by linking to those rules.
 - Keep the accepted transition-recovery behavior while moving shared roadmap
@@ -156,3 +159,20 @@ None.
 
 Pending. Invoking `change-execute simplify-governance-controls` for this
 complete unchanged checkpointed plan constitutes plan-and-execute approval.
+
+## Review Correction
+
+- **Owner feedback:** After the initial passing review, the owner requested
+  that review offer a one-at-a-time acceptance walkthrough and explain each
+  requirement from the artifacts instead of requiring the owner to open them.
+- **Approved result:** Preserve the same HA-1 through HA-3 claims and terminal
+  result choices. Add a guided route that supplies each claim, relevant
+  evidence, requested observation or decision, expected result, and safe
+  alternative before asking for that requirement's result. Retain a combined
+  response for owners who prefer it, and ask for overall satisfaction and
+  completion direction after the requirements are resolved.
+- **Boundary:** This changes only post-review acceptance guidance. It does not
+  change waiver semantics, acceptance claims or IDs, review independence,
+  completion authority, roadmap strategy, or another lifecycle workflow.
+- **Permission:** The owner's feedback authorizes this bounded
+  plan-and-remediation correction and the required fresh independent review.

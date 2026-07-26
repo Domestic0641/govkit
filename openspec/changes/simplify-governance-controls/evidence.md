@@ -224,3 +224,22 @@ test-query false positives, not implementation failures.
 - Automated evidence AE-1 through AE-5 remains `passed`. Human acceptance
   HA-1 through HA-3 is ready for the owner's post-review decision and remains
   honestly pending until the owner responds.
+
+## Owner-directed review correction
+
+- **Owner instruction:** “I want the review skill to offer to list the
+  acceptance requirements one by one and help me go through them step by step,
+  so I don’t have to open up all the artifacts myself.”
+- **Finding:** Blocking review finding R1 is recorded in
+  [`findings.md`](findings.md). The passing result at `4919073` no longer
+  establishes acceptance readiness for the corrected behavior.
+- **Classification:** The requested behavior preserves roadmap item 4 and the
+  existing HA-1 through HA-3 claims. It is a bounded plan-and-implementation
+  correction to the listed review-planning artifacts and
+  `.agents/skills/change-review/SKILL.md`; it adds no new result, permission,
+  external effect, destructive effect, or material risk.
+- **Approval:** The owner's exact instruction authorizes the plan-and-remediate
+  correction under the approved same-result correction rule. No separate
+  routine approval is required.
+- **Acceptance status:** HA-1 through HA-3 remain pending. Acceptance resumes
+  only after remediation and fresh independent review.
