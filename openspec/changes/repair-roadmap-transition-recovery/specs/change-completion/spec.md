@@ -8,9 +8,13 @@ accepted completion evidence identify exactly one declared successor whose
 dependencies are Done, whose status is Proposed, and whose gates and conflict
 state permit readiness, completion SHALL mark that successor Ready and update
 the roadmap's canonical next-action pointer to its initiation command in the
-same reviewed roadmap mutation. Completion SHALL NOT choose among multiple
-credible successors or infer a transition when dependencies, gates, conflicts,
-sequence, or other strategic evidence are missing or contradictory.
+same reviewed roadmap mutation. When that same declared successor has already
+become Ready or Active through separate authorized governed work, and its
+canonical next-action pointer is coherent with that current state, completion
+SHALL preserve the successor status and pointer and mark only the completed
+item Done. Completion SHALL NOT choose among multiple credible successors or
+infer a transition when dependencies, gates, conflicts, sequence, provenance,
+pointer state, or other strategic evidence are missing or contradictory.
 
 When completion of the final planned item proves the roadmap objective
 realized, completion MAY mechanically move the roadmap and its linked support
@@ -26,8 +30,12 @@ transition requiring strategic interpretation, SHALL be routed through
 - **WHEN** a non-final item is archived successfully and exactly one declared successor is Proposed, dependency-complete, ungated, and free of material conflict
 - **THEN** completion marks the completed item Done, marks that successor Ready, updates the next-action pointer to `change-initiate <successor>`, and stops without beginning it
 
+#### Scenario: Declared successor already progressed independently
+- **WHEN** a non-final item is archived successfully and its one declared successor is already Ready or Active through separate authorized governed work with a pointer coherent with that state
+- **THEN** completion marks only the completed item Done, preserves the successor status and pointer, and stops without beginning or altering the successor action
+
 #### Scenario: Successor transition is not mechanically determined
-- **WHEN** no successor or multiple successors are credible, or dependency, gate, conflict, sequence, boundary, or proof evidence is missing or contradictory
+- **WHEN** no successor or multiple successors are credible, or dependency, gate, conflict, sequence, boundary, provenance, pointer, or proof evidence is missing or contradictory
 - **THEN** completion does not guess and routes the unresolved roadmap decision to `roadmap-develop`
 
 #### Scenario: Final item realizes the objective

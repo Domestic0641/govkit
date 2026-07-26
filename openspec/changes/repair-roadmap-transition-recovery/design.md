@@ -73,9 +73,12 @@ effect during its zero-mutation guards. After successful specification sync
 and change archive, it updates in one reviewed roadmap edit:
 
 - the completed item to Done;
-- the one mechanically eligible successor from Proposed to Ready; and
-- the `Next governed action` pointer to
-  `change-initiate <successor-change-name>`.
+- the one mechanically eligible successor from Proposed to Ready and the
+  `Next governed action` pointer to
+  `change-initiate <successor-change-name>`; or
+- when that same successor already became Ready or Active through independent
+  authorized work, no successor or pointer field, after verifying its current
+  pointer is coherent with its state.
 
 Completion then validates the roadmap and links, checkpoints the exact paths,
 and stops. If the successor is not uniquely and mechanically eligible,
@@ -85,6 +88,13 @@ routes strategic resolution to `roadmap-develop`.
 This ordering preserves the existing upstream Sync and Archive composition.
 OpenSpec owns specification synchronization and change archival; the kit adds
 only the project roadmap effect and checkpoint.
+
+The already-progressed branch is not a second transition authority. It handles
+the approved parallel-work case by proving that another governed checkpoint
+already performed the successor mutation and by preserving that state. A
+Ready successor must retain its initiation pointer; an Active successor must
+retain its execution pointer. Any mismatch remains a roadmap-development
+route.
 
 ### 3. Initiation may repair only the missed form of the same transition
 

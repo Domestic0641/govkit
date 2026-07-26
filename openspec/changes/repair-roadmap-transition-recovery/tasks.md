@@ -7,7 +7,7 @@
 ## 2. Make Completion Deterministic
 
 - [x] 2.1 Update `.agents/skills/change-complete/SKILL.md` so zero-mutation guards resolve exactly one declared mechanically eligible successor and its next-action command before lifecycle mutation.
-- [x] 2.2 Require the ordinary non-final roadmap edit to mark the completed item Done, mark that successor Ready, update the canonical next-action pointer, validate the result, and stop without invoking the successor.
+- [x] 2.2 Require the ordinary non-final roadmap edit to mark the completed item Done; promote a Proposed successor and its pointer, or preserve an independently Ready/Active successor with coherent provenance and pointer; validate the result; and stop without invoking or altering the successor action.
 - [x] 2.3 Preserve partial-failure reporting and route ambiguous or strategic transition evidence to `roadmap-develop` without destructive rollback or fabricated success.
 
 ## 3. Add Bounded Initiation Recovery
