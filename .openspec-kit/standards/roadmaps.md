@@ -14,6 +14,11 @@ research, architecture, or implementation complexity.
 
 ## Define bounded items
 
+Use the [change-boundary standard](change-boundaries.md) to propose the
+smallest sequence that can reach the objective. Each item must still fit one
+coherent governed execution. Do not add items for ceremony or combine work
+that exceeds the change boundary.
+
 Each roadmap item is a candidate OpenSpec change. State:
 
 - its coherent outcome;

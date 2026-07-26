@@ -618,6 +618,9 @@ Implemented result:
 - normative roadmap rules live in
   `.openspec-kit/standards/roadmaps.md`, while the kit README gives people a
   concise overview;
+- the roadmap standard links the change-boundary rules and requires the
+  smallest sequence that reaches the objective while every item remains one
+  coherent governed execution;
 - the mixed-audience `.openspec-kit/docs/roadmaps.md` guide is removed; and
 - the canonical closing block includes `Checkpoint / commit`, while the
   managed block refers to every required field without copying their count.
@@ -625,7 +628,7 @@ Implemented result:
 Focused evidence:
 
 - strict OpenSpec validation passed;
-- all 95 repository-local links across 30 scoped Markdown files resolved;
+- all 96 repository-local links across 30 scoped Markdown files resolved;
 - the managed root block exactly matched its 25-line template;
 - the distribution file remained the exact two-entry payload;
 - active installed guidance contained no `wrapper`, `Wrapper qualification`,
@@ -635,7 +638,8 @@ Focused evidence:
   distributable Markdown surfaces;
 - governance measured 162 lines and 1,010 words, compared with 210 lines and
   1,425 words before the readability work; and
-- the new roadmap standard measured 77 lines and 429 words.
+- the roadmap standard measured 82 lines and 466 words after the bounded-item
+  rule was completed.
 
 Structural checks do not prove perceived readability. Fresh owner observation
 remains the final acceptance gate.

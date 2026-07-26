@@ -691,6 +691,11 @@ eligibility, item content, sequencing, support material, project ownership,
 lifecycle, and change handoff. The previous `docs/roadmaps.md` mixed those
 audiences and is removed.
 
+The roadmap standard links the change-boundary rules and requires the smallest
+sequence that reaches the objective while every item remains one coherent
+governed execution. This prevents both ceremonial fragmentation and oversized
+items.
+
 The canonical closing block also reports **Checkpoint / commit** so the owner
 can see whether work is uncommitted, staged, checkpointed at a commit, or
 unchanged. Governance owns the field definition; the managed block references

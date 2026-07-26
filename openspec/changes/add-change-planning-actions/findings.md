@@ -1079,3 +1079,19 @@ The owner approved the exact plan-and-execute set with `approve.` on
 block. This requirement is part of the approved implementation consequence.
 The canonical footer therefore gains `Checkpoint / commit`; consumers refer
 to all required fields rather than copying the field count.
+
+## Minimum roadmap sequence and communication trigger — 2026-07-26
+
+Fresh owner review required the roadmap standard's **Define bounded items**
+section to reference the change-size rules and require the minimum possible
+sequence that reaches the objective within those rules.
+
+The owner also asked whether the communication rules belong in the managed
+`AGENTS.md` block. They do not need another copy there: the block already
+requires governance to be consulted before responding, and governance is the
+canonical owner. Keeping the rules only in governance preserves the
+always-loaded trigger without recreating policy duplication.
+
+The exact approved correction is limited to the roadmap standard and its
+change-local design, findings, and evidence. It does not change the managed
+block, roadmap brief, roadmap strategy, delivery scope, or archive state.
