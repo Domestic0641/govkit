@@ -31,7 +31,7 @@
   plan-and-remediate correction initiated with `approved.` The plan and
   `change-complete` now distinguish Proposed promotion from a separately
   authorized Ready/Active successor whose provenance and pointer are coherent.
-  Fresh independent review is required before this finding can be closed.
+  Fresh review at `a4ca08f` verified the correction; R1 is closed.
 
 ## Verify scorecard
 
@@ -62,4 +62,41 @@ roadmap formulation.
   planning correction.
 - **Disposition:** The exact approved correction remains active. Decision 1
   now distinguishes Proposed promotion from the proven Ready/Active
-  preservation branch. A new fresh review is required before closure.
+  preservation branch. Fresh review at `a4ca08f` verified the reconciliation;
+  R2 is closed.
+
+## Fresh review at `a4ca08f`
+
+### Blocking finding R3: acceptance requires a post-completion fact before completion
+
+- **Severity:** Blocking.
+- **Affected acceptance and paths:** Roadmap trace human acceptance;
+  `proposal.md`, `design.md`, and tasks 6.2–6.3.
+- **Standard:** Testing and evidence requires acceptance tasks to test
+  observable claims in a feasible order; completion requires explicit
+  post-review acceptance before lifecycle mutation.
+- **Evidence:** The proposal requires the owner to confirm that this change's
+  completion “did not disturb or begin” documentation management. The design
+  and task order require review, then human acceptance, then completion.
+  `change-complete` also forbids completion until acceptance is recorded.
+- **Consequence:** The owner cannot truthfully provide the planned acceptance
+  evidence before the action that creates the fact, so acceptance and
+  completion deadlock.
+- **Classification:** Material acceptance-plan defect with no implementation
+  consequence.
+- **Disposition:** Blocking. Correct the plan so post-review human acceptance
+  covers the deterministic contract, recovery boundaries, and the exact
+  expected non-disturbance mutation. Keep the actual Done/status/pointer
+  preservation result as completion evidence recorded after acceptance. Then
+  return for fresh acceptance-readiness review.
+
+## Verify scorecard at `a4ca08f`
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | 17/20 tasks complete; remaining tasks are acceptance and completion work |
+| Correctness | All completion and initiation requirements and scenarios map to the two skills and live roadmap provenance |
+| Coherence | R1 and R2 are resolved; implementation and design now agree |
+| Acceptance readiness | Blocked by R3's impossible observation order |
+
+No additional warning or suggestion findings were identified.

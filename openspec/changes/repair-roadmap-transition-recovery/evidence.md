@@ -154,3 +154,22 @@ Limitations:
 - R2 is an incomplete part of the already approved R1 design correction, not a
   new outcome or implementation consequence. The design was reconciled within
   that exact authority and requires another fresh review.
+
+## Fresh review at `a4ca08f`
+
+- Upstream Verify: 17/20 tasks complete. All implementation and review work is
+  present; tasks 6.2–6.4 remain acceptance and completion work.
+- Correctness and coherence: passed. R1 and R2 are closed. The corrected
+  requirement, both design branches, `change-complete`, the Active
+  documentation successor, its `ed26b5f` provenance, and its execution pointer
+  agree.
+- Standards: architecture, change boundary, coding, documentation ownership,
+  operational safety, link resolution, distribution placement, strict
+  OpenSpec validation, and Git checks passed.
+- Acceptance readiness: failed on blocking finding R3. The plan asks the owner
+  to confirm an actual non-disturbance completion result before completion can
+  run, while the lifecycle requires acceptance before completion.
+- Limitation: static inspection still cannot prove future judgment over every
+  human-authored roadmap formulation. The actual completion mutation remains
+  post-acceptance completion evidence, not a fact available for current human
+  acceptance.
