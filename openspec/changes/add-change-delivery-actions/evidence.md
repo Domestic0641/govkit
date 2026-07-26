@@ -404,3 +404,13 @@ Fresh review passes and resolves F-REV-1 with no new actionable finding. The
 remediation used one consolidated approval without a redundant intermediate
 approval. Observations 1 and the unchanged core of observation 2 remain valid;
 only the changed visual footer boundary awaits focused owner confirmation.
+
+**Observation 2 focused confirmation — approved.** After fresh review passed,
+the owner explicitly confirmed the remediated divider on 2026-07-26. The
+thematic break visibly separates the requested owner action from the canonical
+state block and control-return line. Observation 2 is therefore fully
+accepted, including its changed owner-visible presentation claim.
+
+Execution/resume and review/route acceptance observations are now complete.
+Accept-and-complete behavior, the explicit overall acceptance decision, and
+completion authority remain outstanding.
