@@ -46,11 +46,16 @@ recoverable ordering, final validation, checkpoint, and handoff.
    - the completed item and its exact Done edit;
    - exactly one successor declared by the roadmap as next in sequence or the
      sole direct successor;
-   - that every successor dependency is Done, its current status is Proposed,
-     and no owner gate, revision trigger, or material conflict blocks
-     readiness; and
-   - the successor's exact Ready edit and canonical
-     `change-initiate <successor-change-name>` next-action command.
+   - that every successor dependency is Done and no owner gate, revision
+     trigger, or material conflict blocks readiness;
+   - when its current status is Proposed, the successor's exact Ready edit and
+     canonical `change-initiate <successor-change-name>` next-action command;
+     or
+   - when the same declared successor is already Ready or Active through a
+     separate authorized governed checkpoint, the provenance of that
+     transition and a canonical pointer coherent with its current state:
+     `change-initiate <successor-change-name>` for Ready or
+     `change-execute <successor-change-name>` for Active.
    Treat the transition as mechanical only when those facts are explicit,
    mutually consistent, and change no objective, outcome, sequence,
    dependency, boundary, proof strategy, or acceptance condition.
@@ -59,9 +64,9 @@ recoverable ordering, final validation, checkpoint, and handoff.
    execution, review, acceptance, Update, roadmap development, or owner
    authority as applicable.
    If no successor or multiple successors are credible, or dependency, gate,
-   conflict, sequence, boundary, proof, or acceptance evidence is missing or
-   contradictory, route the roadmap decision to `roadmap-develop`; do not
-   guess.
+   conflict, sequence, boundary, provenance, pointer, proof, or acceptance
+   evidence is missing or contradictory, route the roadmap decision to
+   `roadmap-develop`; do not guess.
 7. When every guard passes, emit the governance state block with
    `Phase: completion`, exact owner instruction and acceptance,
    roadmap-driven or change-driven mode, selected target, precise sync,
@@ -83,10 +88,13 @@ Use a declared recoverable order:
 3. Invoke or follow `openspec-archive-change`; do not manually fabricate
    OpenSpec archive state. Verify the accepted specs and archived artifacts.
 4. For a roadmap-linked non-final item, make one reviewed roadmap edit that
-   marks only the completed item Done, marks the pre-resolved mechanically
-   eligible successor Ready, and updates the canonical next-action pointer to
-   `change-initiate <successor-change-name>`. Validate the roadmap and its
-   affected links, then stop without invoking the successor.
+   marks only the completed item Done. When the pre-resolved mechanically
+   eligible successor is Proposed, also mark it Ready and update the canonical
+   next-action pointer to `change-initiate <successor-change-name>`. When that
+   successor is already Ready or Active through the verified separate
+   checkpoint, preserve its coherent status and pointer unchanged. Validate
+   the roadmap and its affected links, then stop without invoking or altering
+   the successor action.
 5. For a genuinely final accepted item whose evidence realizes the objective,
    mechanically preserve the roadmap and linked support documents together
    under `roadmaps/archive/` and update project-owned inbound links. Verify

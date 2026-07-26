@@ -124,3 +124,20 @@ Limitations:
 - Acceptance is not ready. The blocking plan-and-implementation contradiction
   requires owner-approved correction and fresh independent review before human
   observations begin.
+
+## Approved remediation of R1
+
+- Approval: the owner replied `approved.` to the exact plan-and-remediate
+  request recorded by review checkpoint `d5b5ef1`.
+- Corrected plan checkpoint:
+  `71dd2bd` (`change-update: correct parallel successor completion`).
+- Planning correction: completion now distinguishes the ordinary Proposed
+  promotion from the approved parallel-work case where the same declared
+  successor already became Ready or Active through separate authorized
+  governed work.
+- Implementation correction: `change-complete` verifies the later transition's
+  provenance and state-coherent pointer, marks only the completed item Done,
+  and preserves the independently governed successor unchanged.
+- Scope remained bounded to the completion requirement, design, task wording,
+  completion skill, finding disposition, and evidence. Initiation behavior and
+  the documentation-management plan were unchanged.

@@ -27,13 +27,11 @@
   state. It must route to `roadmap-develop`, so the change cannot exercise its
   approved primary real-use scenario or complete safely.
 - **Classification:** Material plan contradiction plus implementation defect.
-- **Disposition:** Blocking. Use one owner-approved plan-and-remediate
-  correction: clarify the completion requirement, scenario, design, tasks, and
-  acceptance proof for a declared successor already Ready or Active through
-  independent authorized work; then update `change-complete` to preserve that
-  successor and the coherent current pointer/action state while marking only
-  the completed item Done. Return the remediated checkpoint for a fresh
-  independent review.
+- **Disposition:** Remediation applied under the owner-approved
+  plan-and-remediate correction initiated with `approved.` The plan and
+  `change-complete` now distinguish Proposed promotion from a separately
+  authorized Ready/Active successor whose provenance and pointer are coherent.
+  Fresh independent review is required before this finding can be closed.
 
 ## Verify scorecard
 
