@@ -4,6 +4,7 @@
 - [ ] 1.2 Re-read the accepted planning, governed-work, roadmap-development, and distribution specifications; archived predecessor findings and evidence; current governance and standards; installed Apply, Verify, Sync, and Archive workflows; and current Git state.
 - [ ] 1.3 Resolve exact implementation, accepted-spec migration, governance, standard, skill, orientation, evidence, archive, roadmap, and checkpoint paths. Preserve unrelated work and stop for owner resolution only when action-owned edits overlap inseparably.
 - [ ] 1.4 Build a canonical-owner and consumer matrix for every shared contract changed by this plan. Include governance, applicable standards, six roadmap/change skills, installed orientation, managed routing trigger, accepted and delta specs, roadmap artifacts, and future `manage-documentation` consumers.
+- [ ] 1.5 Build an upstream responsibility map for each affected wrapper. Name behavior delegated to current OpenSpec skills/instructions, the kit-specific governance delta, any evidenced gap, and every proposed custom implementation or explicit exception.
 
 ## 2. Migrate the Planning Capability Specifications
 
@@ -18,9 +19,10 @@
 - [ ] 3.1 Update `.openspec-kit/GOVERNANCE.md` only for delivered skill discovery and the clarified `Approval required` versus `Blocked` meanings; keep phase procedure and correction proposal mechanics at their canonical owners.
 - [ ] 3.2 Update `.openspec-kit/standards/testing-and-evidence.md` so every nontrivial outcome plans the minimum risk-justified set of real-world acceptance tasks, uses a primary scenario as an anchor rather than a maximum, confirms acceptance after review, and preserves unaffected observations after revision.
 - [ ] 3.3 Update `.openspec-kit/standards/roadmaps.md` and `.agents/skills/roadmap-develop/SKILL.md` for owner-approved abandonment or supersession archival, while keeping final-item mechanical archival in completion.
-- [ ] 3.4 Update `.openspec-kit/standards/operations-and-handoffs.md`, documentation standards, change-boundary rules, or architecture/coding standards only if implementation finds a genuinely missing reusable contract; otherwise reference them.
-- [ ] 3.5 Keep `.openspec-kit/templates/agents-block.md` and the identical root `AGENTS.md` block unchanged unless the always-loaded routing trigger itself must change. Do not enumerate phase procedure there.
-- [ ] 3.6 Verify `.openspec-kit/distribution.txt` remains the exact two-entry include-only boundary and no future placeholder skill directory is introduced.
+- [ ] 3.4 Add the canonical upstream-composition/non-duplication rule to `.openspec-kit/standards/architecture-and-design.md`: inspect upstream first, delegate existing functionality, keep only the smallest governance delta, and require an owner-approved evidenced exception for unavoidable duplication.
+- [ ] 3.5 Update `.openspec-kit/standards/operations-and-handoffs.md`, documentation standards, change-boundary rules, or coding standards only if implementation finds another genuinely missing reusable contract; otherwise reference them.
+- [ ] 3.6 Keep `.openspec-kit/templates/agents-block.md` and the identical root `AGENTS.md` block unchanged unless the always-loaded routing trigger itself must change. Do not enumerate phase procedure there.
+- [ ] 3.7 Verify `.openspec-kit/distribution.txt` remains the exact two-entry include-only boundary and no future placeholder skill directory is introduced.
 
 ## 4. Implement Fresh and Resumed Execution
 
@@ -65,10 +67,11 @@
 - [ ] 8.3 Map every focused capability requirement and scenario to its implementing skill, canonical shared contract, documentation surface, validation, and evidence.
 - [ ] 8.4 Search all consumers for stale `change-planning-actions` ownership, umbrella delivery terminology, opaque repository-activation wording, duplicated remediation flows, fixed acceptance counts, stale stop meanings, missing entrypoints, and invalid links.
 - [ ] 8.5 Record `roadmap-develop`, `change-initiate`, `change-update`, `change-execute`, `change-review`, and `change-complete` as the exact future `manage-documentation` consumer set without adding placeholder behavior now.
+- [ ] 8.6 Review each wrapper against its upstream responsibility map and remove copied artifact discovery, planning cadence, task execution, Verify heuristics, synchronization, archive, or other upstream mechanics unless the approved gap exception applies.
 
 ## 9. Validate and Exercise Execution
 
-- [ ] 9.1 Run strict OpenSpec validation; requirement/scenario migration mapping; capability-name and stale-reference checks; applicable standards and consumer mapping; managed-block identity; distribution; local-link; whitespace; and `git diff --check` validation.
+- [ ] 9.1 Run strict OpenSpec validation; requirement/scenario migration mapping; capability-name and stale-reference checks; applicable standards, consumer, and upstream-responsibility mapping; searches for duplicated upstream task loops, artifact mechanics, Verify heuristics, synchronization, and archive behavior; managed-block identity; distribution; local-link; whitespace; and `git diff --check` validation.
 - [ ] 9.2 Invoke `change-execute` on this actual pending change and record plan approval, upstream Apply use, uninterrupted execution, evidence, checkpoint behavior, and the stop before review.
 - [ ] 9.3 Create a real durable partial execution state during the authorized work only when the natural task sequence provides one, then resume in a fresh session and record the proportionate reconstruction. Do not manufacture a defect or arbitrary user handoff solely for evidence.
 - [ ] 9.4 If natural partial state is unavailable, record that limitation and use the strongest focused structural or repository evidence without claiming full real-use acceptance of resume behavior.

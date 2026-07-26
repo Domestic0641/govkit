@@ -45,6 +45,11 @@ mechanics at Apply and completion time.
   checkpoint, and stop behavior. Review uses Verify as its implementation
   assessment baseline and adds independence, applicable standards, durable
   findings, acceptance readiness, correction routing, and owner handoff.
+- This distinction generalizes across the toolkit: current upstream
+  responsibilities are mapped during planning, delegated during
+  implementation, and checked again during review. Custom behavior is limited
+  to the governance delta or an explicitly approved, evidence-backed upstream
+  gap with a maintenance-risk and reconsideration record.
 
 ## Archived predecessor learning
 
@@ -103,6 +108,11 @@ the roadmap objective or planning behavior.
 8. **Stops use plain categories.** Missing owner authority or a decision is
    `Approval required`. A concrete condition that cannot be overcome within
    current safe authority is `Blocked`.
+9. **Non-duplication is behavioral as well as documentary.** The predecessor's
+   canonical-owner rule prevents repeated instruction contracts. A parallel
+   upstream-composition rule must prevent wrappers from copying OpenSpec task
+   loops, artifact generation, verification, synchronization, or archive
+   mechanics already supplied by upstream.
 
 ## Evidence limits and future boundary
 

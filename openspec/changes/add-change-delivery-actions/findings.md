@@ -37,6 +37,10 @@ that the structural repair be included in this change.
   in tasks and evidence, not the enduring specs.
 - Objective realization and objective abandonment are different roadmap
   archive triggers and require different authority owners.
+- The general anti-redundancy principle must cover behavior as well as
+  instruction prose. Every wrapper should map and delegate upstream OpenSpec
+  responsibilities during planning, implementation, and review. Custom
+  duplication requires an evidenced gap and one approved bounded exception.
 
 ### Approved planning disposition
 

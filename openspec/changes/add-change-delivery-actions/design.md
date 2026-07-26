@@ -114,7 +114,38 @@ Execution qualification distinguishes:
 Review and completion have their own eligibility and mutation boundaries.
 Shared qualification prose is linked, not copied into every skill.
 
-### 3. Execution composes Apply and uses proportionate resume evidence
+### 3. Wrappers compose upstream workflows instead of reproducing them
+
+Every kit workflow that wraps or extends OpenSpec first inspects the installed
+upstream skills, CLI instructions, artifacts, and current primary
+documentation relevant to its outcome. Planning records an explicit
+responsibility map:
+
+- behavior already supplied upstream and delegated unchanged;
+- the governance-specific delta the kit adds;
+- an upstream gap that genuinely requires custom behavior; and
+- validation proving the wrapper did not create a competing implementation.
+
+Wrappers reference or invoke upstream behavior for artifact discovery,
+generation, task progress, Apply loops, completeness/correctness/coherence
+verification, delta synchronization, archive mechanics, and any later upstream
+function that already satisfies the requirement. They may add target
+qualification, owner authority, roadmap integration, applicable standards,
+evidence, acceptance, documentation routing, checkpoints, recovery, and
+handoffs where those are not supplied upstream.
+
+Duplicating upstream functionality is permitted only when an evidenced gap
+prevents the approved outcome and composition cannot close it. The plan must
+name the gap, rejected composition path, smallest duplicated surface,
+maintenance and divergence risk, validation, and reconsideration trigger. The
+owner approves that exception as part of the plan. Upstream version changes
+trigger reassessment rather than permanent ownership by the kit.
+
+This rule complements the documentation standard's canonical-instruction
+ownership: one prevents duplicate behavior, while the other prevents duplicate
+policy prose.
+
+### 4. Execution composes Apply and uses proportionate resume evidence
 
 `change-execute` follows installed OpenSpec Apply instructions and context
 files. For a fresh plan it records invocation-based approval before
@@ -137,7 +168,7 @@ cleanup, validation, evidence, and task work. It stops before independent
 review and creates only the shared explicit-path checkpoint. It does not
 duplicate Verify's full completeness/correctness/coherence report.
 
-### 4. Findings are classified before choosing Update
+### 5. Findings are classified before choosing Update
 
 Execution and review automatically consolidate discovered problems into one
 coherent finding set:
@@ -161,7 +192,7 @@ are reconciled by `change-update`; approved implementation changes are
 performed by execution/Apply; and a fresh review independently checks the
 result. Newly material consequences require another decision.
 
-### 5. Review builds on Verify and applies all relevant standards
+### 6. Review builds on Verify and applies all relevant standards
 
 `change-review` runs in a fresh independently qualified context after execution
 stops. It uses upstream Verify for completeness, correctness, and coherence,
@@ -186,7 +217,7 @@ After a passing review, the skill presents the remaining acceptance tasks and
 asks directly whether the owner wants to record acceptance when satisfied and
 run `change-complete`. Asking does not infer acceptance or activate completion.
 
-### 6. Human acceptance confirms the reviewed result
+### 7. Human acceptance confirms the reviewed result
 
 Planning selects the minimum risk-justified set of real-world acceptance tasks
 needed to cover distinct user-visible claims, roles, environments, important
@@ -206,7 +237,7 @@ acceptance.
 The actual self-hosted exercise for this change remains in `tasks.md` and
 `evidence.md`; it is not an enduring capability requirement.
 
-### 7. Completion and roadmap development divide archive authority
+### 8. Completion and roadmap development divide archive authority
 
 `change-complete` requires completed tasks, strict validation, passing fresh
 review, resolved blocking findings, valid explicit post-review acceptance,
@@ -237,7 +268,7 @@ Because the current delivery item is not the final roadmap item, real
 final-objective archive evidence remains a declared future limitation rather
 than a manufactured acceptance scenario.
 
-### 8. Shared stops distinguish missing approval from genuine blockage
+### 9. Shared stops distinguish missing approval from genuine blockage
 
 The shared stop contract is clarified as follows:
 
@@ -251,7 +282,7 @@ The shared stop contract is clarified as follows:
 A required plan correction is first analyzed into an exact proposal and then
 returned as `Approval required`. “Approved blocker” is not a governance term.
 
-### 9. Documentation follows canonical owners and records future consumers
+### 10. Documentation follows canonical owners and records future consumers
 
 The managed `AGENTS.md` block remains a concise always-loaded trigger and is
 edited only if its shared routing behavior changes. Governance lists delivered
@@ -277,6 +308,10 @@ now.
 - **Resume qualification could become a second review.** Keep it focused on
   establishing the remaining Apply scope; run Verify only for ambiguity,
   inconsistency, or material risk.
+- **A wrapper could drift into a second OpenSpec implementation.** Require the
+  upstream responsibility map, reject copied task loops or artifact mechanics,
+  and permit a bounded exception only for an evidenced gap with an approved
+  reconsideration trigger.
 - **Automatic Update routing could imply unapproved mutation.** Separate
   read-only proposal generation from owner-approved reconciliation in both
   specs and skills.
@@ -299,7 +334,8 @@ now.
    Active, and the pending plan is the only planning target.
 2. Implement focused `change-execute`, `change-review`, and `change-complete`
    skills plus the narrow `change-update` proposal-mode refinement.
-3. Implement only genuinely shared governance, testing/evidence, roadmap,
+3. Record the upstream responsibility map for every affected wrapper and
+   implement only genuinely shared governance, testing/evidence, roadmap,
    documentation, orientation, and discovery changes.
 4. Validate the five focused capability specs and the explicit migration from
    `change-planning-actions`.

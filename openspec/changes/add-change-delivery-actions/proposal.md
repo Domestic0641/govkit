@@ -97,6 +97,11 @@ without a separate approval response.
 - Preserve the separation between automatic read-only correction proposal
   generation and owner-approved state-changing reconciliation. One approval
   may cover planning and bounded remediation without an intermediate stop.
+- Establish a shared upstream-composition rule for every toolkit wrapper:
+  inspect the current upstream OpenSpec workflow, delegate functionality it
+  already supplies, and add only the smallest governance-specific behavior.
+  Any duplication requires a documented upstream gap, explicit rationale,
+  bounded scope, maintenance risk, and reconsideration trigger.
 - Replace fixed acceptance counts with the minimum risk-justified set of
   real-world tasks. Collect evidence during execution, confirm acceptance
   after passing review, and repeat only observations invalidated by later
@@ -131,8 +136,9 @@ without a separate approval response.
 
 - `change-planning-actions`: Removes the superseded umbrella requirements after
   migrating them to `change-initiation` and `change-update`.
-- `governed-work`: Clarifies seamless multi-phase correction proposals and the
-  distinction between approval-required and genuinely blocked stops.
+- `governed-work`: Clarifies seamless multi-phase correction proposals, the
+  distinction between approval-required and genuinely blocked stops, and the
+  shared upstream-composition/non-duplication contract.
 - `roadmap-development`: Assigns strategic abandonment or supersession
   archival to `roadmap-develop` and final-item mechanical archival to
   `change-complete`.
@@ -151,6 +157,9 @@ without a separate approval response.
   installed-kit orientation, and discovery consumers required by the focused
   contracts. The managed root `AGENTS.md` block changes only if its
   always-loaded trigger genuinely changes.
+- Makes upstream responsibility mapping a required planning, implementation,
+  and review check for later wrappers, including documentation management,
+  installation, upgrade, and improvement capture.
 - Keeps `.openspec-kit/distribution.txt` as the same two-entry include-only
   boundary and introduces no manifest, runtime, external API, product
   dependency, deployment behavior, or release mechanism.

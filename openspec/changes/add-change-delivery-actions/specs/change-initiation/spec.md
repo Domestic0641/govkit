@@ -113,6 +113,14 @@ implementation and documentation tasks; select validation and the minimum
 risk-justified real-world acceptance tasks; account for relevant past,
 current, and future context; and remain feasible in one governed execution.
 
+When the change creates or revises a toolkit wrapper around OpenSpec,
+initiation SHALL inspect the current applicable upstream skills and
+instructions and map upstream-owned behavior, the kit-specific governance
+delta, any genuine gap, and every proposed custom implementation. The plan
+SHALL reject duplicated upstream functionality unless an evidenced gap,
+composition alternatives, smallest necessary exception, maintenance risk,
+validation, and reconsideration trigger are explicit and owner-approved.
+
 Initiation SHALL run strict OpenSpec validation, report evidence and
 limitations, checkpoint each coherent pending version, and reconcile initial
 owner feedback directly without invoking Update.
@@ -128,6 +136,14 @@ owner feedback directly without invoking Update.
 #### Scenario: Plan is incomplete or incoherent
 - **WHEN** an artifact, trace, requirement, task, proof, documentation, dependency, or safe-delivery obligation is missing or contradictory
 - **THEN** initiation reconciles it within scope or reports the exact blocker instead of declaring Apply readiness
+
+#### Scenario: Wrapper behavior already exists upstream
+- **WHEN** current OpenSpec skills or instructions already provide a planned wrapper function
+- **THEN** initiation requires delegation to upstream and removes the duplicate custom implementation from the plan
+
+#### Scenario: Upstream gap requires custom behavior
+- **WHEN** inspected upstream behavior cannot satisfy a required governed outcome through composition
+- **THEN** initiation records the gap, rejected composition route, bounded exception, maintenance risk, proof, reconsideration trigger, and exact owner approval needed
 
 ### Requirement: Execution-approved initiation boundary
 The pending plan SHALL NOT authorize implementation until the owner invokes
