@@ -318,3 +318,17 @@ remaining real-world observations after this passing review. Completion's
 zero-mutation guard, specification migration, OpenSpec archive, and ordinary
 roadmap transition remain unexercised, and final-objective roadmap archival is
 not applicable to this non-final item.
+
+### Post-review acceptance observations
+
+1. **Execute and resume — approved.** After the passing review, the owner
+   explicitly approved acceptance observation 1 on 2026-07-26. This confirms
+   the owner-visible execution claim: initial qualification, upstream Apply
+   composition, natural partial-state reconstruction, resumed execution,
+   exact-path checkpointing, and the stop before review were understandable
+   and satisfactory. Repository evidence independently supports the recorded
+   Apply context, commits, task progression, and clean checkpoints.
+
+This approval covers observation 1 only. Review-and-route behavior and
+accept-and-complete behavior remain unaccepted, and no overall acceptance or
+completion authority is inferred.
