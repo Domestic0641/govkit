@@ -87,8 +87,8 @@
 
 ## 11. Complete, Archive, and Stop
 
-- [ ] 11.1 Re-run completion qualification and focused validation; confirm every implementation, review, findings, acceptance, dependency, Git, capability-migration, and authority guard passes.
-- [ ] 11.2 Synchronize the focused capabilities; verify all migrated planning requirements and all new delivery requirements; remove the empty superseded planning capability; and archive through the installed OpenSpec workflow.
-- [ ] 11.3 Verify accepted specs and archived artifacts, perform only the ordinary authorized roadmap item transition, validate final state, and create the completion-owned local checkpoint.
-- [ ] 11.4 Record that final-objective roadmap archival was not exercised unless a genuine objective realization or supersession occurred; do not manufacture that lifecycle event.
-- [ ] 11.5 Record completed real-use observations and limitations and stop without invoking `manage-documentation`, installation, upgrade, improvement capture, push, publication, or another successor action.
+- [x] 11.1 Re-run completion qualification and focused validation; confirm every implementation, review, findings, acceptance, dependency, Git, capability-migration, and authority guard passes.
+- [x] 11.2 Synchronize the focused capabilities; verify all migrated planning requirements and all new delivery requirements; remove the empty superseded planning capability; and archive through the installed OpenSpec workflow.
+- [x] 11.3 Verify accepted specs and archived artifacts, perform only the ordinary authorized roadmap item transition, validate final state, and create the completion-owned local checkpoint.
+- [x] 11.4 Record that final-objective roadmap archival was not exercised unless a genuine objective realization or supersession occurred; do not manufacture that lifecycle event.
+- [x] 11.5 Record completed real-use observations and limitations and stop without invoking `manage-documentation`, installation, upgrade, improvement capture, push, publication, or another successor action.

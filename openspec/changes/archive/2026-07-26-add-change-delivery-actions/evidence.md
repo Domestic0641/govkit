@@ -446,3 +446,36 @@ migration, OpenSpec archive, the ordinary roadmap transition, final
 validation, evidence, and exact-path checkpoint. It does not authorize a
 successor action, push, publication, deployment, or final-objective roadmap
 archive.
+
+### Completion
+
+On 2026-07-26, a new explicitly authorized `change-complete` invocation
+qualified the unchanged reviewed result. The guard confirmed complete
+implementation and proof tasks, a passing independent fresh review, resolved
+F-REV-1, explicit overall acceptance, the archived planning-actions
+dependency, a clean starting checkpoint, an unused archive target, and exact
+completion authority.
+
+The focused delivery capabilities were synchronized into accepted
+specifications. Every requirement and scenario formerly owned by
+`change-planning-actions` was mapped to `change-initiation`, `change-update`,
+the governed-work and testing/evidence contracts, or the archived predecessor
+acceptance record before the now-empty umbrella capability was removed.
+`change-execution`, `change-review`, and `change-completion` were added as
+focused accepted capabilities; the distribution boundary, governed-work, and
+roadmap-development specifications were merged without dropping pre-existing
+accepted scenarios.
+
+The first upstream archive attempt stopped without mutation because automatic
+replacement detected an accepted governed-work scenario absent from the delta.
+Completion preserved that scenario, performed the intelligent merge, and then
+used the installed OpenSpec archive workflow with specification synchronization
+disabled because synchronization had already been completed and checked. The
+change was archived at
+`openspec/changes/archive/2026-07-26-add-change-delivery-actions/`.
+
+The linked roadmap item moved from Active to Done. Documentation management
+remains Proposed: completion did not initiate, activate, or revise the
+successor. This was not the final roadmap item, so final-objective roadmap
+archival was correctly not exercised. No installation, upgrade, improvement
+capture, push, publication, deployment, or successor action occurred.

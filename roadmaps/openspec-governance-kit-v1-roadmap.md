@@ -80,7 +80,7 @@
 
 ### 2. Add change delivery actions
 
-- **Status:** Active.
+- **Status:** Done.
 - **OpenSpec change:** `add-change-delivery-actions`
 - **Outcome:** `change-execute`, `change-review`, and `change-complete` can
   carry one approved change through uninterrupted delivery, durable findings,
