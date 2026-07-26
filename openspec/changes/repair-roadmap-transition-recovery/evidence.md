@@ -141,3 +141,16 @@ Limitations:
 - Scope remained bounded to the completion requirement, design, task wording,
   completion skill, finding disposition, and evidence. Initiation behavior and
   the documentation-management plan were unchanged.
+
+## Fresh review at `2c01a2c`
+
+- Strict validation, checkpoint checks, link resolution, and distribution
+  placement passed.
+- The implementation matched the corrected completion requirement and the
+  live Active-successor provenance at `ed26b5f`.
+- Review found blocking plan-coherence finding R2: design decision 1 still
+  defined mechanical eligibility as Proposed-only, contradicting the corrected
+  preservation branch in the requirement and decision 2.
+- R2 is an incomplete part of the already approved R1 design correction, not a
+  new outcome or implementation consequence. The design was reconciled within
+  that exact authority and requires another fresh review.

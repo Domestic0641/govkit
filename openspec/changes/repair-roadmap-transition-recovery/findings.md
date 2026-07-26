@@ -44,3 +44,22 @@
 No additional warning or suggestion findings were identified. Static
 inspection cannot prove future agent judgment across every human-authored
 roadmap formulation.
+
+## Fresh review at `2c01a2c`
+
+### Blocking finding R2: the shared design eligibility definition remained Proposed-only
+
+- **Severity:** Blocking.
+- **Affected requirement and path:** `change-completion`; `design.md`,
+  decision 1.
+- **Evidence:** The corrected requirement and decision 2 allow preservation of
+  a separately authorized Ready/Active successor, but decision 1 continued to
+  define the shared mechanical eligibility concept as requiring Proposed
+  status.
+- **Consequence:** The plan had two credible readings for the same completion
+  guard, so the corrected implementation could not be certified coherent.
+- **Classification:** Incomplete reconciliation of the already approved R1
+  planning correction.
+- **Disposition:** The exact approved correction remains active. Decision 1
+  now distinguishes Proposed promotion from the proven Ready/Active
+  preservation branch. A new fresh review is required before closure.

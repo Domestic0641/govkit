@@ -42,8 +42,8 @@ introducing a parser, controller, hidden state, or strategic inference.
 
 ### 1. Use one shared eligibility concept with phase-owned procedures
 
-A successor is mechanically eligible only when all of these facts are explicit
-and mutually consistent:
+A Proposed successor is mechanically eligible for promotion only when all of
+these facts are explicit and mutually consistent:
 
 1. the current roadmap declares the candidate as the next sequenced item or
    the sole direct successor of the completed item;
@@ -53,6 +53,13 @@ and mutually consistent:
 4. exactly one candidate satisfies those conditions; and
 5. the requested effect changes no objective, outcome, sequence, dependency,
    boundary, proof strategy, or acceptance condition.
+
+When the same declared successor already became Ready or Active through
+separate authorized governed work, completion does not promote it again. That
+preservation branch is mechanical only when the same sequence, dependency,
+gate, conflict, and strategy facts remain satisfied, the later transition has
+durable provenance, and the current pointer is coherent with the successor's
+state.
 
 The accepted specifications own this behavioral contract. `change-complete`
 owns the ordered post-archive mutation; `change-initiate` owns target
