@@ -312,8 +312,9 @@ The lifecycle is not a rigid automatic phase machine:
 
 - `roadmap-develop` researches and sequences but does not initiate a change.
 - `change-initiate` is the primary wrapper that activates one normally eligible
-  roadmap item, creates and checkpoints one apply-ready pending change, and
-  accepts feedback until the owner invokes execution.
+  roadmap item, narrowly recovers a mechanically stale transition when durable
+  evidence is unambiguous, creates and checkpoints one apply-ready pending
+  change, and accepts feedback until the owner invokes execution.
 - `change-update` is a secondary outcome-preserving correction wrapper, not a
   standing phase. Execution or review may use it after approval, or it may run
   in a separate fresh session when that improves judgment.
@@ -323,9 +324,10 @@ The lifecycle is not a rigid automatic phase machine:
 - `change-review` independently assesses the implementation and records
   findings durably.
 - `change-complete` synchronizes accepted specs, archives the change, updates
-  roadmap status, and stops.
-- `manage-documentation` maps, plans, creates, updates, reviews, and completes
-  kit-owned and project-owned documentation at the points that need it.
+  roadmap status and its next-action pointer deterministically, and stops.
+- `manage-documentation` handles an explicitly authorized standalone project
+  map or focused documentation sweep; lifecycle wrappers own their own
+  documentation duties through the shared contract.
 - `toolkit-sync` supplies installation and upgrade behavior through one narrow
   helper.
 - `improvement-capture` routes real-work learning to the correct owner and
@@ -466,15 +468,22 @@ prevent drift.
 
 ### Per-action responsibilities
 
-- **Initiate:** create and reconcile an apply-ready plan; stop before execution.
+- **Initiate:** create and reconcile an apply-ready plan, including the
+  documentation impact of each scope element; recover only a mechanically
+  stale roadmap transition whose governing evidence is unambiguous; stop
+  before execution.
 - **Execute:** finish all implementation, documentation, validation, evidence,
-  and approved corrections; stop before independent review.
+  and approved corrections, reconciling the documentation plan with actual
+  work; stop before independent review.
 - **Review:** assess requirements, implementation, documentation, simplicity,
-  evidence, and acceptance; record findings; do not edit implementation.
+  evidence, and acceptance; independently audit documentation; record
+  findings; do not edit implementation.
 - **Complete:** require passing review and acceptance, sync specs, archive,
-  update roadmap state, and record the outcome; stop before the next item.
-- **Manage documentation:** map, plan, create, update, review, complete, or
-  record decisions within the current action's inherited authority.
+  deterministically apply the authorized roadmap transition, and record the
+  outcome; stop before the next item.
+- **Manage documentation:** outside a lifecycle phase, perform an explicitly
+  authorized project documentation map or focused sweep without taking
+  lifecycle-artifact authority.
 - **Improvement capture:** diagnose observed learning and route it to the
   current change, project knowledge/issue/roadmap, kit source, upstream
   OpenSpec, agent guidance, or environment.
@@ -484,26 +493,35 @@ rules. Each action reports only its phase-specific result and next boundary.
 
 ### Documentation management
 
-The `manage-documentation` action adapts the proven Dagster ETL
-`update-project-docs` lifecycle router. It supports planning, execution,
-review, completion, map, decision, and focused standalone sweep contexts;
-uses explicit add, update, move, delete, split, and justified no-op plan
-actions; and audits whether documentation should exist, is placed correctly,
-is written coherently, and remains current. It inherits only the unfinished
-governed action and exact authority it directly concerns.
+Documentation management uses a hybrid boundary rather than copying the
+Dagster ETL phase router. The universal documentation standard owns quality,
+canonical ownership, non-duplication, progressive disclosure, and maintenance.
+The default documentation map owns kit, project, and lifecycle placement. One
+common plan contract owns add, update, move, delete, split, and justified no-op
+actions.
 
-The skill loads the universal documentation standard, the kit's default
-documentation map, and a project-owned `docs/documentation-map.md` overlay
+The lifecycle wrappers own only their distinct documentation duties:
+initiation plans the documentation impact of every scope element; execution
+reconciles and implements that plan; review independently audits completeness,
+accuracy, placement, clarity, concision, coherence, and duplication without
+self-remediation; and completion requires satisfactory reviewed evidence
+without running a late replacement sweep. `change-update` revises the
+documentation plan when an approved material correction changes its
+obligations.
+
+A narrow `manage-documentation` skill remains independently useful for an
+explicit project map or focused standalone sweep. It loads the universal
+standard, default map, and a project-owned `docs/documentation-map.md` overlay
 when one exists. The overlay records actual audiences, canonical entry points,
 local deviations, synchronization or publishing rules, validation, and
-significant gaps without becoming an automatically generated file inventory.
+significant gaps without becoming an automatically generated inventory.
 
-During this change, consolidate kit standards and human guides under
-`.openspec-kit/docs/standards/` and `.openspec-kit/docs/guides/`. Preserve
-their normative-versus-explanatory distinction, keep governance and templates
-at their cohesive owners, and update every consumer. In a consumer repository,
-the skill may maintain project-owned documentation but may not modify installed
-kit files outside installation or upgrade authority.
+Normative kit standards remain under `.openspec-kit/standards/`; explanatory
+human guides remain under `.openspec-kit/docs/`. Orientation surfaces link
+both. Physical consolidation would add link churn without changing ownership
+or reducing context. In a consumer repository, documentation management may
+maintain project-owned documentation but may not modify installed kit files
+outside installation or upgrade authority.
 
 ### Scoped Git checkpoints and worktrees
 
@@ -602,7 +620,7 @@ Purpose-built acceptance repositories are rejected as primary proof.
 
 ## Strategic sequence rationale
 
-The active roadmap contains six remaining changes.
+The active roadmap contains five remaining changes.
 
 ### Planning before delivery
 
@@ -618,22 +636,26 @@ making accepted archived planning actions an Apply precondition. The planning
 item remains Active until that predecessor gate is satisfied and delivery can
 be activated safely.
 
-### Delivery before documentation management
+### Transition recovery after delivery
 
-The documentation standard and default map are sufficient to guide manual
-documentation work while delivery actions are created. Delivery remains first
-because it establishes the execution, independent-review remediation,
-completion, and archive authority that the full lifecycle-aware documentation
-skill must inherit rather than predict.
+Delivery established execution, independent-review remediation, completion,
+and archive authority, but its real completion changed only its own roadmap
+status. It left the declared dependency-ready documentation successor Proposed
+and the roadmap's next action stale even though its approved design and tasks
+required the ordinary successor transition. One bounded correction therefore
+precedes documentation management. It makes successor readiness and the
+next-action pointer deterministic and permits initiation to recover only an
+unambiguous missed mechanical transition.
 
 ### Documentation management before distribution
 
 Documentation management then precedes installation so the distributed kit
 contains a lifecycle that has proved how to preserve both kit-owned and
-project-owned knowledge. It remains a separate change because it has
-independently usable standalone and lifecycle-integrated value, supplies the
-project overlay and physical documentation consolidation, and would add a
-third major concern to planning or delivery.
+project-owned knowledge. It remains a separate change because it adds a common
+documentation-plan contract, phase-specific lifecycle duties, an optional
+project overlay, and an independently useful standalone documentation action.
+It does not add a second lifecycle router or physically consolidate normative
+standards with explanatory guides.
 
 ### Installation before upgrade
 
@@ -731,6 +753,9 @@ V1 is complete only when real evidence demonstrates:
 - one bounded planning correction when real learning requires it;
 - one complete execution, independent review, and human acceptance cycle;
 - one completion that synchronizes and archives without starting the next item;
+- one completion that marks its declared dependency-ready successor Ready and
+  updates the next-action pointer, plus a bounded initiation recovery for
+  mechanically stale evidence;
 - project documentation maintained through the lifecycle;
 - installation into an owner-selected existing project from an exact source
   commit;
@@ -748,6 +773,8 @@ V1 is complete only when real evidence demonstrates:
 - Current governance, standards, skill, templates, and OpenSpec artifacts in
   this repository.
 - Active roadmap and bootstrap acceptance observations.
+- Accepted delivery evidence showing completion changed its item from Active
+  to Done but left the declared successor Proposed and the next action stale.
 - Read-only reference repositories:
   - `Domestic0641/openspec-roadmap-kit-maintenance` at
     `2974d6b04a5455fb6cc06de4008aa8be9135a53a`
@@ -765,6 +792,14 @@ The shared standards were informed by:
 
 - project-first documentation and agent rules from an established Dagster
   project, inspected on 2026-07-24;
+- the [Agent Skills progressive-disclosure
+  model](https://agentskills.io/home) and [skill-authoring
+  guidance](https://agentskills.io/skill-creation/best-practices), rechecked on
+  2026-07-26;
+- the [Diátaxis documentation
+  model](https://diataxis.fr/start-here/) and its distinction between
+  tutorials, how-to guides, reference, and explanation, used as a content
+  diagnostic rather than mandatory folder scaffolding;
 - Andrej Karpathy’s published coding-agent guidance, cross-checked through an
   attributed community transcription; and
 - OpenAI Codex default instructions.
@@ -786,7 +821,10 @@ Revisit this brief and the roadmap when:
 - a real former adopter supplies evidence that earns a bounded legacy bridge;
 - implementation-time OpenSpec, Codex, Node, platform, or security evidence
   changes a decision;
-- `manage-documentation` cannot demonstrate independent value;
+- roadmap-transition recovery requires strategic inference or repair beyond one
+  mechanically proven item and next-action pointer;
+- wrapper documentation duties substantially duplicate the shared contract or
+  `manage-documentation` cannot demonstrate standalone value;
 - support briefs become ceremonial, duplicated, hidden, or too rigid;
 - a canary is mistaken for primary real-use proof;
 - installed ownership boundaries prove ambiguous in a real project; or

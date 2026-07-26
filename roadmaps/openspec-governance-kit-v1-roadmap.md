@@ -19,10 +19,11 @@
   that shape this roadmap. The roadmap remains canonical for the active
   objective, sequence, status, and next action; the linked brief owns the
   deeper rationale.
-- `establish-governance-core` delivered and archived the two-entry distribution
-  boundary, governance, the initial six shared standards, blank roadmap assets, and
-  `roadmap-develop` on 2026-07-25. The first roadmap item is now Ready for its
-  separately authorized planning action.
+- `establish-governance-core`, `add-change-planning-actions`, and
+  `add-change-delivery-actions` are accepted and archived. Delivery completion
+  correctly marked its item Done but left its declared dependency-ready
+  successor Proposed and the next-action pointer stale. That real failure
+  requires one bounded lifecycle correction before documentation management.
 - The bootstrap decisions and completed review reject the old repositories'
   second-repository, controller, manifest, inventory, lock, compatibility,
   generic migration, fixture-ecosystem, and prose-validation machinery. The
@@ -99,37 +100,73 @@
   upgrade, improvement routing, release automation, lifecycle database, phase
   controller, or managed worktree workflow.
 
-### 3. Add documentation management
+### 3. Repair roadmap transition recovery
+
+- **Status:** Ready.
+- **OpenSpec change:** `repair-roadmap-transition-recovery`
+- **Outcome:** `change-complete` deterministically marks the one declared
+  dependency-ready successor Ready and updates the roadmap's next-action
+  pointer, while `change-initiate` can recover a narrowly evidenced missed
+  mechanical readiness transition without rewriting roadmap strategy.
+- **Primary real use scenario:** Implement this correction in the source
+  repository using the accepted delivery change's incomplete transition as
+  real failure evidence. On completion, observe documentation management move
+  from Proposed to Ready and the next action point to its initiation without
+  starting it. Supplement that real transition with the smallest focused
+  check needed to prove initiation accepts only an exact stale mechanical
+  status whose predecessor, dependencies, conflicts, gates, and roadmap intent
+  are already resolved.
+- **Dependencies:** Accepted and archived `add-change-delivery-actions` and its
+  recorded completion evidence.
+- **Why now:** The current roadmap is stalled by a lifecycle behavior that the
+  delivery plan claimed to implement. Correcting it first has standalone
+  governance value and lets documentation management prove the repaired
+  transition rather than relying on a manual exception.
+- **Boundaries:** Recovery may change only the selected item's mechanical
+  readiness or activation state and the matching next-action pointer when
+  durable evidence is unambiguous. It must route changes to the objective,
+  sequence, outcome, boundaries, dependencies, proof, owner gates, or
+  conflicting work to `roadmap-develop`. No documentation management,
+  automatic successor initiation, strategy inference, generic roadmap repair,
+  controller, hidden state, or implementation of a second change.
+
+### 4. Add documentation management
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-documentation-management`
-- **Outcome:** `manage-documentation` can map, plan, create, update, review,
-  and complete kit-owned and project-owned documentation through one shared
-  documentation standard, the kit's default documentation map, and an
-  optional project-owned `docs/documentation-map.md` overlay.
+- **Outcome:** Lifecycle wrappers consistently plan, implement, independently
+  review, and completion-check documentation through one shared documentation
+  standard, the kit's default documentation map, one common documentation-plan
+  contract, and an optional project-owned `docs/documentation-map.md` overlay;
+  a narrow `manage-documentation` skill supports explicit standalone mapping
+  and documentation sweeps.
 - **Primary real use scenario:** While implementing the actual
-  `add-documentation-management` change in this source repository, adapt the
-  proven Dagster ETL `update-project-docs` phase-router pattern into
-  `manage-documentation`; use it on that same change to create and maintain
-  this project's real documentation map, consolidate kit guides and standards
-  under `.openspec-kit/docs/`, update behavior documentation during execution,
-  identify stale guidance during independent review, and confirm
-  documentation completeness before completion.
-- **Dependencies:** `add-change-delivery-actions`.
-- **Why now:** Delivery first establishes the execution, review-remediation,
-  completion, and archive authority that documentation management must
-  inherit. Documentation management then gives the complete lifecycle a
-  proved way to preserve durable kit and project knowledge before installation
-  into consumer repositories.
-- **Boundaries:** Preserve the normative distinction between standards and
-  explanatory guides within the consolidated documentation tree. Create or
-  maintain a project overlay only when real documentation complexity or local
-  divergence warrants it; do not generate a ceremonial exhaustive inventory.
-  Do not duplicate governance or standards, edit installed kit files in a
-  consumer outside installation or upgrade authority, or add installer or sync
+  `add-documentation-management` change in this source repository, use
+  initiation to plan the documentation impact of every scope element,
+  execution to update the canonical kit and project surfaces, review to find
+  stale, unclear, inaccurate, misplaced, or duplicated guidance without
+  self-remediation, and completion to enforce the reviewed result. Assess
+  whether this project's real complexity warrants a project overlay and use
+  the standalone skill only for an explicit map or focused sweep outside the
+  lifecycle.
+- **Dependencies:** `repair-roadmap-transition-recovery`.
+- **Why now:** The repaired lifecycle supplies clear planning, execution,
+  independent-review, completion, and roadmap boundaries. Documentation
+  management then gives that lifecycle a proved way to preserve durable kit
+  and project knowledge before installation into consumer repositories.
+- **Boundaries:** Keep normative kit standards in
+  `.openspec-kit/standards/` and explanatory human guides in
+  `.openspec-kit/docs/`; use orientation links rather than physical
+  consolidation or copied rules. Create or maintain a project overlay only
+  when real documentation complexity or local divergence warrants it; do not
+  generate a ceremonial inventory. Do not create four documentation skills,
+  make `manage-documentation` a second lifecycle router, duplicate governance
+  or standards, let review edit implementation-owned documentation, let
+  completion replace missing review, edit installed kit files in a consumer
+  outside installation or upgrade authority, or add installer or sync
   behavior.
 
-### 4. Add toolkit installation
+### 5. Add toolkit installation
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-toolkit-installation`
@@ -152,7 +189,7 @@
   arbitrary file merging, release or tag automation, compatibility matrix,
   source-repository self-copy, or modification of product package files.
 
-### 5. Add toolkit upgrade
+### 6. Add toolkit upgrade
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-toolkit-upgrade`
@@ -177,7 +214,7 @@
   selection during apply, release automation, or overwrite of ambiguous
   project files.
 
-### 6. Add improvement capture
+### 7. Add improvement capture
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-improvement-capture`
@@ -207,17 +244,24 @@
   exception does not relax the predecessor gate or later acceptance;
   independent changes may otherwise overlap only under the roadmap's
   conflict-and-dependency test.
-- Keep `manage-documentation` separate because it provides an independently
-  usable documentation workflow and would add a third major concern to either
-  lifecycle change. Keep delivery first: its execution, review-remediation,
-  completion, and archive boundaries are real dependencies of the
-  lifecycle-aware documentation procedures. The documentation standard and
-  default map are sufficient foundations for manually maintaining delivery
-  documentation until the skill can be proved against the complete lifecycle.
-- Consolidate kit guides and standards physically under `.openspec-kit/docs/`
-  during documentation management, while retaining `docs/standards/` and
-  `docs/guides/` as distinct normative and explanatory classes. A single
-  flattened documentation directory would obscure canonical responsibility.
+- Add `repair-roadmap-transition-recovery` before documentation management.
+  Delivery completion exposed a real gap between its approved ordinary
+  roadmap-transition design and its one-line roadmap mutation. The correction
+  has standalone value, changes accepted lifecycle behavior, and should not be
+  bundled into documentation management merely because both touch lifecycle
+  wrappers.
+- Use a hybrid documentation architecture. The universal standard, default
+  map, and common documentation-plan contract own shared rules. Each lifecycle
+  wrapper owns only its distinct phase responsibility, while a narrow
+  `manage-documentation` skill owns explicit standalone mapping and sweeps.
+  Reject both one large phase-routing documentation skill and four separate
+  documentation skills: the former adds a second lifecycle orchestrator and
+  loads irrelevant procedures, while the latter multiplies discovery and
+  maintenance surfaces.
+- Keep normative standards at `.openspec-kit/standards/` and explanatory
+  guides at `.openspec-kit/docs/`. The kit README and focused links provide
+  discovery. Moving standards under the guide tree would create link churn
+  without changing ownership, eliminating duplication, or reducing context.
 - Split the brief's preliminary `add-toolkit-sync` item into installation and
   upgrade. They serve different starting states, have independent present
   value, and need different safety and rollback evidence. Retain one
@@ -258,10 +302,13 @@
 - Reassess runtime design and sequencing when implementation-time primary
   evidence shows a material OpenSpec, Codex, Node, platform, or security
   constraint not captured here.
-- Reconsider the `manage-documentation` boundary or its position after
-  delivery if planning evidence shows it lacks standalone value, cannot be
-  proved outside another lifecycle outcome, or standards plus manual
-  documentation maintenance prove insufficient to keep delivery coherent.
+- Reconsider roadmap-transition recovery if it needs strategic inference,
+  hidden state, or broad repair beyond one mechanically provable item and
+  next-action pointer.
+- Reconsider the hybrid documentation boundary if phase responsibilities
+  substantially duplicate shared rules, the standalone skill cannot
+  demonstrate independent value, or wrapper-local procedures become too large
+  to remain clear.
 - Do not mark toolkit installation Ready until the owner identifies the real
   target project and separately authorizes assessment and installation writes.
 - After every completed item, inspect its review findings, acceptance evidence,
@@ -271,5 +318,5 @@
 
 ## Next governed action
 
-Execute `add-change-delivery-actions` against its approved pending plan now
-that the planning-actions predecessor is accepted, synchronized, and archived.
+Invoke `change-initiate repair-roadmap-transition-recovery`. Planning must
+preserve the exact mechanical-recovery boundary and stop before execution.
