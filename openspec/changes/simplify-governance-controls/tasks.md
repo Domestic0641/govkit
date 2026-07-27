@@ -144,7 +144,7 @@
   evidence IDs. Run strict validation, focused wording and behavior checks,
   link and distribution checks, managed-block synchronization, and
   `git diff --check`; record the result and return for fresh review.
-- [ ] 5.7 Update `change-review` so passing review opens acceptance with a
+- [x] 5.7 Update `change-review` so passing review opens acceptance with a
   concise combined overview of every outstanding ID, including its claim,
   high-level relevant evidence, expected result, and safe alternatives. Let
   the owner answer together immediately or request the existing guided route.

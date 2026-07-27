@@ -102,10 +102,11 @@ remove a planned claim. Route a material claim change through
 `change-update`. Preserve earlier observations only when later changes leave
 the claim, behavior, evidence, risk, and owner-visible consequence unchanged.
 
-Summarize the remaining IDs and offer the owner either:
-
-- a guided walkthrough that handles one requirement at a time; or
-- one combined response covering every remaining requirement.
+Start by presenting one concise combined overview of every remaining ID. For
+each ID, include its claim, requested observation or decision, high-level
+relevant evidence, expected result, and safe alternatives. Invite the owner to
+provide every result together or request a guided walkthrough. Do not require a
+route-selection turn before showing this useful context.
 
 For a guided walkthrough, bring each requirement's claim, relevant artifact
 evidence, requested observation or decision, expected result, and safe
@@ -114,11 +115,10 @@ alternatives into the conversation before asking for its honest `passed`,
 the response before advancing. Do not require the owner to open the proposal,
 evidence, or other artifacts merely to understand the requirement.
 
-For a combined response, present the remaining IDs, observations or decisions,
-expected results, available evidence, and safe alternatives together. After
-every requirement has a result, ask for overall satisfaction and whether
-completion should proceed; the combined route may include those decisions in
-the same question.
+For a combined response, accept the owner's results directly from the initial
+overview or provide more detail when requested. After every requirement has a
+result, ask for overall satisfaction and whether completion should proceed;
+the combined route may include those decisions in the same question.
 
 Record returned results in `evidence.md`; do not create `acceptance.md`, infer
 acceptance, or describe a waiver as a pass.

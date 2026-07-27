@@ -109,5 +109,7 @@
 - **Disposition:** The owner's exact request authorizes a bounded
   plan-and-remediate correction. Reconcile the four planning artifacts, update
   only `.agents/skills/change-review/SKILL.md`, run focused validation, and
-  return for fresh independent review. R3 remains open until that review
-  passes. HA-1 remains `waived`; HA-2 and HA-3 are paused.
+  return for fresh independent review. The plan and skill correction are
+  complete and focused validation passed. R3 is remediated but remains open
+  until fresh independent review passes. HA-1 remains `waived`; HA-2 and HA-3
+  are paused.

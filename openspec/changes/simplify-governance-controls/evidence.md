@@ -364,6 +364,30 @@ test-query false positives, not implementation failures.
 - **Acceptance status:** HA-1 remains `waived`. HA-2 and HA-3 are paused until
   remediation and fresh independent review pass.
 
+## Combined-first acceptance remediation
+
+- **Plan checkpoint:** `5307914` (`change-update: default review acceptance
+  overview`).
+- **Implementation:** `.agents/skills/change-review/SKILL.md` now opens
+  acceptance with a concise combined overview of every outstanding ID. Each
+  entry includes its claim, requested observation or decision, high-level
+  relevant evidence, expected result, and safe alternatives. The owner can
+  answer all IDs directly or request the existing full guided walkthrough
+  without an empty route-selection turn.
+- **Stable acceptance claims:** HA-1 through HA-3 and their terminal result
+  choices are unchanged. The correction changes only the default presentation
+  order.
+- **Validation:** Strict validation passed for this change and all 11 active
+  changes and accepted specifications. Focused combined-first procedure checks
+  passed, all 11 focused local links resolve, the skill remains below its
+  cohesion trigger, the implementation diff is limited to the approved skill,
+  and `git diff --check` passed.
+- **Limitation:** This remains a Markdown instruction contract. Static checks
+  cannot prove every future conversational interpretation.
+- **Review status:** R3 is remediated but remains open. This remediation does
+  not certify itself; HA-2 and HA-3 remain paused until fresh independent
+  review passes.
+
 ## R2 plain-language remediation
 
 - **Approval:** The owner approved the exact R2 plan-and-remediate correction
