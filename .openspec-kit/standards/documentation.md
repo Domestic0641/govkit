@@ -19,6 +19,29 @@ or bulky local artifacts, or one-off notes with no future value. Public code
 surfaces should explain how callers use them; inline comments explain why
 non-obvious logic exists rather than narrating each line.
 
+## Plan documentation
+
+Every governed change maintains one canonical documentation plan in its design
+artifact or, when another schema has no design artifact or cohesion requires
+it, one authoritative planning artifact or linked change-local record. Cover
+every scope element, grouping elements only when their documentation
+consequence is identical.
+
+| Field | Decision to record |
+| --- | --- |
+| Scope element | Behavior, interface, workflow, decision, or removal being changed |
+| Audience and durable need | Who needs retained knowledge and why |
+| Canonical owner and location | The one surface that owns the content |
+| Action | `ADD`, `UPDATE`, `MOVE`, `DELETE`, `SPLIT`, or `NONE` |
+| Consumers | Entry points, links, mirrors, or generated surfaces to reconcile |
+| Proof | Focused check or human observation that establishes the result |
+
+Use `NONE` only with a short reason why no durable knowledge changes. For a
+deferral, record the reason, remaining risk, and follow-up owner. Keep the plan
+as a bounded decision record, not a generated or exhaustive file inventory.
+Map every non-`NONE` action and its proof into delivery tasks; keep review,
+acceptance, completion, and archive out of that task ledger.
+
 ## Route by owner
 
 Classify the subject, audience, and owner before choosing a path:
@@ -32,6 +55,19 @@ Classify the subject, audience, and owner before choosing a path:
 
 The [documentation map](documentation-map.md) owns the concrete default paths
 and any project-owned overlay.
+
+> **Installed kit is read-only during project work.** In a consumer project,
+> treat `.openspec-kit/` and `.agents/skills/` as read-only. Do not edit them
+> during ordinary project implementation, documentation, cleanup, or
+> standalone documentation work.
+
+Direct edits to those trees require a selected governed target whose outcome
+is governance-kit maintenance in its source repository. Installation or
+upgrade may synchronize only an exact authorized kit version under that
+workflow; it does not grant ad hoc local kit-edit authority. When project work
+reveals a needed kit change, leave installed files unchanged and report the
+governed source-maintenance route followed by the applicable installation or
+upgrade route.
 
 The kit supplies the map but never owns the project's root `README.md`,
 `docs/`, OpenSpec records, or roadmaps. In a self-hosting repository, classify
@@ -91,12 +127,41 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
   not opened the surrounding artifacts. Rewrite any passage that still needs
   hidden context or an internal paraphrase to make sense.
 
+Judge the complete result for:
+
+- coverage of every planned durable need;
+- factual and behavioral accuracy;
+- one clear canonical owner and correct placement;
+- fit for the intended audience;
+- clarity, concision, and internal coherence;
+- working entry points and inbound links;
+- progressive disclosure; and
+- absence of stale, contradictory, or materially duplicated guidance.
+
+## Limit context
+
+Begin documentation work with this standard, the default map, the project
+overlay when one exists, the current documentation plan or explicit
+standalone target, the affected implementation diff, canonical documents, and
+their direct consumers. Expand to repository-wide search, history, additional
+guides, or deeper link traversal only when ownership is unclear, a move has
+unknown inbound links, or focused evidence exposes a wider gap.
+
+Use tutorial, how-to, reference, and explanation distinctions only to diagnose
+mixed content. They do not require a directory taxonomy.
+
 ## Use progressive disclosure
 
 Start with purpose, audience, entry point, and the next decision or action.
 Place focused detail at the point of need and link to it from orientation.
 Keep essential safety, approval, scope, and stop rules on the path where an
 action begins.
+
+The root `README.md` is the human front door, not the complete manual.
+`AGENTS.md` is the agent front door and should keep only the routing,
+constraints, and safety triggers needed before work can begin. Link both entry
+points to deeper canonical material used by their audiences. Do not assume a
+reader or agent will discover an unlinked document.
 
 Split a file when it mixes audiences or responsibilities, not merely because
 it crosses an arbitrary line count. For kit-owned surfaces, use these cohesion
@@ -114,6 +179,9 @@ README, or documentation.
 
 - Update documentation in the same change that alters the documented behavior,
   interface, workflow, or convention.
+- Reconcile direct consumers whenever canonical content changes. When moving
+  or deleting a document, search far enough to update affected inbound links,
+  indexes, mirrors, and generated surfaces.
 - Check links and stale references after moving or renaming commands, files,
   skills, schemas, roadmap items, or public concepts.
 - Remove or archive contradictory guidance rather than leaving multiple
@@ -122,6 +190,11 @@ README, or documentation.
   committing sensitive or low-value artifacts.
 - Record documentation deferrals with the reason, remaining risk, and
   follow-up surface.
+
+Placement is not permission. A map may route a document without authorizing
+its mutation. Accepted specifications, changes, evidence, and roadmaps remain
+under their existing lifecycle owners. A map is a routing rule, not a closed
+folder allowlist; choose the narrowest suitable path within a mapped class.
 
 Project-specific language, framework, docstring, API-reference, generator, and
 formatting rules belong in project-owned guidance.

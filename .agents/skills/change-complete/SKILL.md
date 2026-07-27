@@ -24,6 +24,7 @@ recoverable ordering, final validation, checkpoint, and handoff.
 1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, the
    [roadmap](../../../.openspec-kit/standards/roadmaps.md),
    [testing/evidence](../../../.openspec-kit/standards/testing-and-evidence.md),
+   [documentation](../../../.openspec-kit/standards/documentation.md),
    [documentation map](../../../.openspec-kit/standards/documentation-map.md),
    [architecture](../../../.openspec-kit/standards/architecture-and-design.md),
    and [operations](../../../.openspec-kit/standards/operations-and-handoffs.md)
@@ -43,6 +44,9 @@ recoverable ordering, final validation, checkpoint, and handoff.
    - every blocking finding resolved and freshly re-reviewed;
    - explicit owner acceptance recorded after that passing review for the
      current result;
+   - the passing review includes the approved documentation plan and delivered
+     documentation result, and every planned documentation observation has a
+     terminal acceptance result;
    - closed dependencies;
    - a safe Git checkpoint and separable exact completion-owned paths;
    - exact specification-sync and archive authority; and
@@ -99,7 +103,11 @@ Use a declared recoverable order:
    final-objective acceptance and exact paths first.
 6. An owner-driven abandonment or supersession decision belongs to
    `roadmap-develop`; completion makes no strategic inference.
-7. Run final strict and focused validation, review every completion-owned
+7. Do not perform a fallback documentation sweep, edit delivered
+   documentation, or revise its plan. Missing or invalid documentation review
+   and acceptance evidence must fail the guards and route to review or the
+   applicable correction workflow.
+8. Run final strict and focused validation, review every completion-owned
    diff, run `git diff --check`, and use the operations standard for the
    completion-owned local checkpoint.
 

@@ -95,6 +95,30 @@ execution evidence; do not create `acceptance.md` or add that later work to
 `tasks.md`. Execution observations may support later acceptance but cannot
 record formal acceptance before fresh review.
 
+## Deliver the documentation plan
+
+Load the shared [documentation
+standard](../../../.openspec-kit/standards/documentation.md), [default
+map](../../../.openspec-kit/standards/documentation-map.md), applicable project
+overlay, approved documentation plan, affected implementation diff, canonical
+documents, and direct consumers. Expand beyond that set only as the standard's
+context-bounded rule requires.
+
+Implement every non-`NONE` documentation action as part of delivery. Reconcile
+the plan against the actual implementation, keep one canonical owner, maintain
+entry points and direct consumers, remove superseded contradictions, and
+record focused proof plus justified no-op results in `evidence.md`.
+
+Use embedded `change-update` when execution materially changes the planned
+audience, durable need, canonical owner or location, action, consumer set,
+proof, deferral, or acceptance consequence. Ordinary wording, heading, and
+link details that preserve the approved consequence remain execution-owned.
+
+In a consumer project, installed `.openspec-kit/` and `.agents/skills/` are
+read-only inputs and never ordinary implementation or documentation targets.
+Route a desired reusable-kit correction to governed kit source maintenance and
+later installation or upgrade.
+
 ## Handle exceptional execution discoveries
 
 Upstream Apply does not produce a governed finding set. Record ordinary task

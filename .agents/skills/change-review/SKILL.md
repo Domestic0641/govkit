@@ -64,6 +64,27 @@ Then assess the broader governed delivery contract:
 Distinguish a material violation or proof gap from optional preference.
 Preference alone is not blocking.
 
+## Audit the documentation result
+
+Independently compare every approved documentation-plan entry with the
+delivered implementation, canonical documentation, direct consumers, and
+execution evidence. Apply the [documentation
+standard](../../../.openspec-kit/standards/documentation.md), [default
+map](../../../.openspec-kit/standards/documentation-map.md), and applicable
+project overlay.
+
+Assess completeness, factual and behavioral accuracy, canonical ownership,
+placement, audience fit, clarity, concision, coherence, link integrity,
+progressive disclosure, stale or contradictory content, material duplication,
+and the truth of `NONE` entries and deferrals. Verify that consumer-project
+work left installed `.openspec-kit/` and `.agents/skills/` unchanged and
+routed desired kit corrections to source maintenance.
+
+Record actionable documentation defects as findings and use the existing
+correction contract. Review does not edit planning, implementation, or
+documentation, and it does not silently add or remove a planned documentation
+claim.
+
 ## Record and route findings
 
 Record each actionable finding in `findings.md` with severity, affected

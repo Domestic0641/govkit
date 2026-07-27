@@ -127,6 +127,29 @@ governance-owned proposal fragment from
 `.openspec-kit/templates/evidence-and-acceptance-plan.md`; do not fork the
 upstream `spec-driven` schema solely to supply that section.
 
+## Plan durable documentation
+
+Apply the shared [documentation
+standard](../../../.openspec-kit/standards/documentation.md) and
+[default map](../../../.openspec-kit/standards/documentation-map.md). Begin
+with the changed project behavior and its human and agent audiences. Load any
+applicable project overlay, current entry points, and proposed canonical
+consumers only as far as the shared context-bounded rule requires.
+
+Create one complete documentation plan in the schema's authoritative planning
+artifact: `design.md` for `spec-driven`, another schema-authoritative artifact
+when applicable, or one linked change-local support record when cohesion
+requires it. Give every scope element an action or reasoned `NONE`. Map every
+non-`NONE` action, focused proof, and necessary human acceptance into the
+apply-ready plan and delivery tasks. Do not prewrite documentation, create an
+inventory, or add a project overlay when the default map is sufficient.
+
+In a consumer project, treat installed `.openspec-kit/` and
+`.agents/skills/` as read-only inputs. Plan project-owned documentation for
+project behavior. Route a desired reusable-kit change to governed kit source
+maintenance and later installation or upgrade rather than adding installed
+kit paths to the execution write set.
+
 ## Complete and assess the plan
 
 Review every completed artifact in dependency-aware order. A roadmap-driven
@@ -166,9 +189,7 @@ case-specific result for a missed Ready update or early planning.
 Run strict OpenSpec validation and report the evidence and its limitations.
 Apply the [testing and evidence
 standard](../../../.openspec-kit/standards/testing-and-evidence.md) and route
-durable knowledge through the [documentation
-standard](../../../.openspec-kit/standards/documentation.md) and
-[map](../../../.openspec-kit/standards/documentation-map.md).
+durable knowledge through the shared documentation contract above.
 
 ## Feedback, execution approval, checkpoint, and stop
 

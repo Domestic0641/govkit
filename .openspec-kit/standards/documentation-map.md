@@ -1,57 +1,86 @@
 # Documentation map
 
-Use this standard to place durable knowledge after the documentation standard
-has classified its subject, audience, and owner. This is the kit-supplied
-default map for kit-owned documentation, project-owned documentation, and
-OpenSpec and roadmap lifecycle records. It does not transfer ownership of
-project files to the kit.
+Use this default map after the [documentation
+standard](documentation.md) has classified the subject, audience, owner, and
+documentation action. The map routes canonical locations. It does not grant
+permission to edit them.
 
-## Default map
+Maps are routing rules, not closed folder allowlists or exhaustive file
+catalogs. Use the narrowest suitable path within a mapped class without adding
+every subpath or file to a map.
 
-Use this map unless project-owned guidance explicitly defines another
-canonical location:
+## Project-owned documentation
+
+These are the normal documentation write targets in a consumer project:
 
 | Content | Canonical location | Purpose |
 | --- | --- | --- |
-| Installed governance and shared standards | `.openspec-kit/` | Define reusable kit behavior and quality rules. |
-| Installed human guides | `.openspec-kit/docs/` | Explain the installed kit and its workflows to people. |
-| Installed workflow skills | `.agents/skills/` | Define reusable governed action procedures. |
-| Blank kit templates | `.openspec-kit/templates/` | Supply structures intended for project-owned instantiation. |
 | Human orientation and documentation index | `README.md` | Explain the project, basic setup and use, and link to deeper material. |
 | Durable project knowledge | `docs/` | Hold guides, architecture, decisions, operations, and troubleshooting. |
-| Always-loaded agent routing | `AGENTS.md` | Keep startup instructions, constraints, and links concise. |
-| Normative current behavior | `openspec/specs/` | Define accepted requirements and scenarios. |
-| Active change work | `openspec/changes/<change>/` | Hold proposal, design, tasks, delta specs, research, findings, approvals, and evidence. |
-| Archived change work | `openspec/changes/archive/` | Preserve completed change records through the OpenSpec archive workflow. |
-| Active multi-change strategy | `roadmaps/` | Hold active roadmaps and their linked supporting documents. |
-| Archived strategy | `roadmaps/archive/` | Preserve completed or superseded roadmaps with their supporting documents. |
+| Always-loaded agent routing | Project-owned portions of `AGENTS.md` | Keep startup instructions, constraints, and links concise. |
+| Code-facing reference | The owning source or project-configured reference location | Explain public use near the interface when that is the clearest owner. |
 
 Do not use `docs/` as a catch-all for specifications, active plans, task
 ledgers, change evidence, or roadmap strategy. Do not use OpenSpec changes as a
 permanent substitute for project guides that remain useful after the change
 archives.
 
-## Project overlay
+## Installed governance kit — read-only during project work
+
+| Content | Installed location | Role |
+| --- | --- | --- |
+| Governance and shared standards | `.openspec-kit/` | Define reusable kit behavior and quality rules. |
+| Human guides | `.openspec-kit/docs/` | Explain the installed kit to people. |
+| Workflow skills | `.agents/skills/` | Define reusable action procedures. |
+| Blank templates | `.openspec-kit/templates/` | Supply structures intended for project-owned instantiation. |
+
+During ordinary consumer-project work these installed paths are read-only
+inputs. Follow the documentation standard's
+[installed-kit boundary](documentation.md#route-by-owner) when project work
+identifies a desired kit change.
+
+## OpenSpec and roadmap records
+
+| Content | Canonical location | Governing owner |
+| --- | --- | --- |
+| Accepted behavior | `openspec/specs/` | OpenSpec specification lifecycle |
+| Active change work and evidence | `openspec/changes/<change>/` | Applicable OpenSpec change workflow |
+| Archived change work | `openspec/changes/archive/` | OpenSpec completion and archive workflow |
+| Active multi-change strategy | `roadmaps/` | Roadmap development |
+| Archived strategy | `roadmaps/archive/` | Roadmap lifecycle |
+
+These locations retain their lifecycle authority. Documentation placement
+never authorizes creating, revising, accepting, synchronizing, or archiving
+their records.
+
+## Optional project overlay
 
 A project may maintain `docs/documentation-map.md` when its audiences,
-documentation entry points, local locations, publishing or synchronization
-rules, validation, or known gaps materially exceed or diverge from this
-default.
+canonical roots, entry points, publishing or synchronization rules,
+validation, known gaps, or context-loading guidance materially exceed or
+diverge from this default.
 
 The overlay is project-owned and human-visible. It should:
 
 - identify actual audiences and their canonical entry points;
-- map significant knowledge classes to their project-owned locations;
+- map significant knowledge classes and materially different canonical roots
+  to their project-owned locations;
+- name significant canonical documents or local indexes when they improve
+  navigation;
 - record local synchronization, generation, publishing, and validation rules;
 - distinguish canonical, generated, mirrored, transitional, and archived
   surfaces when those distinctions matter; and
 - link from the root README or another obvious project orientation surface.
 
-The overlay refines project-owned documentation. It does not silently relocate
-installed kit governance, shared standards, skills, templates, accepted
-OpenSpec requirements, active or archived changes, or roadmap lifecycle
-records. Do not create it as an empty template or automatically generated
-inventory of every documentation file.
+The overlay refines project-owned documentation. It does not copy this map,
+silently relocate installed-kit or lifecycle-owned content, become an
+inventory, or grant mutation authority. A materially different canonical root
+such as `runbooks/` requires an authorized overlay update and reconciliation
+of the entry points used by its audience.
+
+Link the overlay from every human or agent entry point used by its actual
+audience. A map serving only one audience does not require ceremonial links
+from both.
 
 ## Organize `docs/`
 
@@ -76,31 +105,3 @@ Examples:
 - “What this change will implement” belongs in its active OpenSpec change.
 - “Why these five changes are sequenced” belongs in the active roadmap or its
   linked support document.
-
-## Keep orientation navigable
-
-The root `README.md` is the human front door, not the complete manual. It
-should link to the major `docs/` sections, relevant operational entry points,
-and the accepted specification surface when useful.
-
-`AGENTS.md` is the agent front door. Keep only instructions required before
-the agent can choose or safely begin work; link to detailed standards,
-workflows, and project documentation.
-
-When adding, moving, or archiving a major document:
-
-1. update the applicable README or local index;
-2. update inbound links from agent guidance, specifications, roadmaps, or
-   active changes;
-3. remove or redirect the superseded canonical surface; and
-4. check repository-local links.
-
-## Respect lifecycle owners
-
-Documentation placement never grants permission to create, revise, archive, or
-publish a governed artifact. Follow [governance](../GOVERNANCE.md), the
-[roadmap standard](roadmaps.md), the applicable
-[planning workflow](../../.agents/skills/change-initiate/SKILL.md), and the
-installed OpenSpec lifecycle workflow as applicable. The
-[documentation standard](documentation.md) owns dual-audience and
-canonical-owner rules.

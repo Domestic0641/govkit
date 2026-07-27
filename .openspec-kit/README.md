@@ -19,6 +19,9 @@ The [documentation standard](standards/documentation.md) owns shared writing
 and canonical-owner rules. The [documentation
 map](standards/documentation-map.md) owns default kit, project, OpenSpec, and
 roadmap placement plus the optional project overlay.
+The [documentation-management guide](docs/documentation-management.md)
+explains when documentation belongs in the change lifecycle and when to use
+the focused standalone action.
 
 ## Where to start
 
@@ -37,7 +40,7 @@ explicit-path checkpoint, and detailed handoff procedure. Repository skills
 own target checks and step-by-step workflow procedure. The managed root
 `AGENTS.md` block supplies the always-loaded routing and footer triggers.
 
-The kit installs six governed skills:
+The kit installs six governed lifecycle and roadmap skills:
 
 - [roadmap-develop](../.agents/skills/roadmap-develop/SKILL.md) develops
   multi-change strategy and owns owner-driven objective abandonment or
@@ -58,6 +61,12 @@ The kit installs six governed skills:
 
 Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
+
+The supporting
+[manage-documentation](../.agents/skills/manage-documentation/SKILL.md) skill
+handles one explicitly authorized project documentation map, bounded sweep, or
+read-only audit. It remains prompt-driven with `Phase: None` and does not
+enter or route lifecycle phases.
 
 ## What owners should expect
 
