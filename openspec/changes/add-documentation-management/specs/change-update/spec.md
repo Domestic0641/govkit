@@ -2,22 +2,22 @@
 
 ### Requirement: Documentation plan reconciliation
 When an approved material correction changes a scope element's audience,
-durable need, canonical owner, location, action, consumer set, proof,
-deferral, or acceptance consequence, Update SHALL reconcile the canonical
+durable need, canonical owner, location, action, references to update, proof,
+deferral, or required acceptance, Update SHALL reconcile the canonical
 documentation plan and every affected task, validation, evidence, and
 acceptance obligation within the approved planning set.
 
 Update SHALL preserve unaffected documentation entries and evidence and SHALL
 NOT edit delivered documentation. An ordinary implementation detail that does
-not change the documentation consequence SHALL remain execution-owned and
+not change the planned documentation result SHALL remain execution-owned and
 SHALL NOT require a ceremonial plan revision.
 
 #### Scenario: Correction changes documentation ownership
 - **WHEN** an approved correction moves a public behavior to a different canonical interface and guide
-- **THEN** Update revises the affected documentation plan entry, consumer links, tasks, proof, and acceptance obligations before implementation continues
+- **THEN** Update revises the affected documentation plan entry, links, tasks, proof, and acceptance obligations before implementation continues
 
-#### Scenario: Correction leaves documentation consequence unchanged
-- **WHEN** an implementation approach changes without altering the audience, durable knowledge, owner, location, action, consumers, or proof
+#### Scenario: Correction leaves the planned documentation unchanged
+- **WHEN** an implementation approach changes without altering the audience, durable knowledge, owner, location, action, references, or proof
 - **THEN** Update preserves the documentation plan and does not manufacture a documentation-only revision
 
 #### Scenario: Earlier documentation acceptance remains valid

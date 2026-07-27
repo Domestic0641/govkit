@@ -4,7 +4,7 @@ Documentation is a primary part of an agent-engineered project's working
 context, but the delivered lifecycle does not yet require one consistent,
 non-redundant documentation plan from initiation through completion. This
 change adds that service now, while the lifecycle boundaries are established
-and before the kit is installed into consumer projects.
+and before the kit is installed into projects that will use it.
 
 ## Roadmap Trace
 
@@ -19,8 +19,8 @@ and before the kit is installed into consumer projects.
 - **Roadmap item:** Add documentation management.
 - **Intended outcome:** Lifecycle wrappers consistently plan, implement,
   independently review, and completion-check documentation through one shared
-  standard, one default map, one common plan contract, and an optional
-  project-owned overlay; one narrow skill supports explicit standalone
+  standard, one default map, one common plan contract, and an optional local
+  project map; one narrow skill supports explicit standalone
   documentation work.
 - **Dependencies and past context:** `add-change-delivery-actions`,
   `repair-roadmap-transition-recovery`, and `simplify-governance-controls` are
@@ -33,13 +33,13 @@ and before the kit is installed into consumer projects.
   completed documentation behavior. All three remain outside this change.
 - **Primary real-use proof:** Apply the common documentation plan first to
   ordinary project-owned documentation and entry points, where the kit's
-  default map should be sufficient. Then use this self-hosting repository's
-  project-owned overlay only for its exceptional need to distinguish
+  default map should be sufficient. Then use this source repository's local
+  map only for its exceptional need to distinguish
   maintainers' project documentation from reusable kit documentation, and
   have fresh review audit both results without editing them.
 - **Human acceptance:** The owner can see that an ordinary project uses the
   default map without extra configuration, locate this repository's exceptional
-  overlay from both human and agent entry points, trace a representative
+  local map from both human and agent entry points, trace a representative
   concept to one canonical owner, distinguish project documentation from kit
   and lifecycle artifacts, and invoke a focused standalone documentation
   action without starting a lifecycle phase or expanding into a
@@ -55,27 +55,27 @@ and before the kit is installed into consumer projects.
 - Extend the universal documentation standard with one concise documentation
   plan contract covering every scope element and the actions `ADD`, `UPDATE`,
   `MOVE`, `DELETE`, `SPLIT`, and `NONE`.
-- Keep only generic class-to-location routing, path examples, entry-point
-  roles, and overlay mechanics in the default documentation map. Consolidate
+- Keep only generic location guidance, path examples, entry-point roles, and
+  local-map guidance in the default documentation map. Consolidate
   general classification, canonicality, navigation, link-maintenance, and
   authority rules in the documentation standard.
 - Present that map in visibly separate sections for project-owned
   documentation, installed-kit content that is read-only during project work,
   and OpenSpec or roadmap records governed by their own lifecycle owners.
-- Allow a project-owned `docs/documentation-map.md` overlay only when actual
+- Allow a project-owned `docs/documentation-map.md` only when actual
   audiences, locations, publication rules, validation, context-loading needs,
   or significant local navigation warrant it. Put this repository's named
-  kit-document entry points in that overlay rather than the reusable map.
-- Treat the default and overlay as authoritative routing rules, not closed
-  folder allowlists or exhaustive file catalogs. Let the overlay also link
+  kit-document entry points in that local map rather than the reusable map.
+- Treat the default and local maps as routing rules, not closed folder
+  allowlists or exhaustive file catalogs. Let the local map also link
   significant entry points when that improves human or agent navigation.
 - Make project-owned documentation the normal target. Reusable kit
-  documentation is a separate owner class used by kit source maintenance, not
-  the default model for consumer-project documentation work.
-- State prominently that `.openspec-kit/` and `.agents/skills/` are read-only
-  during consumer-project work. Direct edits require a governed governance-kit
-  source-maintenance target; installation and upgrade may only synchronize an
-  exact authorized kit version.
+  documentation is a separate owner class used when developing the kit in its
+  source repository, not the default model for a project using the kit.
+- State once that a project using the kit leaves its installed
+  `.openspec-kit/` and `.agents/skills/` files unchanged. Direct edits require
+  governed work that develops the kit in its source repository; installation
+  and upgrade may only copy an exact authorized kit version.
 - Give each lifecycle wrapper only its phase-specific duty: initiation plans,
   Update reconciles material plan changes, execution implements and records
   deviations, review independently audits, and completion requires the
@@ -85,7 +85,7 @@ and before the kit is installed into consumer projects.
   governance with `Phase: None`; it does not route lifecycle phases or own
   OpenSpec and roadmap mutations.
 - Add concise human orientation for the capability and a real project-owned
-  documentation map for this self-hosting repository. Link that map from both
+  documentation map for this source repository. Link that map from both
   the human front door (`README.md`) and the agent front door (`AGENTS.md`)
   because it routes documents for both audiences.
 - Preserve the current accepted lifecycle behavior while adding only the
@@ -97,8 +97,8 @@ and before the kit is installed into consumer projects.
 ### New Capabilities
 
 - `documentation-management`: Defines the common documentation plan,
-  ownership and placement application, lifecycle integration boundary,
-  context-bounded loading, and the focused standalone documentation action.
+  ownership and placement rules, lifecycle integration, clear-writing checks,
+  and the focused standalone documentation action.
 
 ### Modified Capabilities
 
@@ -122,12 +122,14 @@ and before the kit is installed into consumer projects.
   to the five change-lifecycle wrapper skills.
 - Updates `.openspec-kit/standards/documentation.md` as the owner of reusable
   documentation behavior and narrows
-  `.openspec-kit/standards/documentation-map.md` to placement and overlay
+  `.openspec-kit/standards/documentation-map.md` to placement and local-map
   mechanics.
 - Adds a focused human guide under `.openspec-kit/docs/`, updates kit
   orientation, and adds this source repository's project-owned
   `docs/documentation-map.md` plus root `README.md` and project-owned
   `AGENTS.md` links.
+- Improves the synchronized managed `AGENTS.md` block and template so their
+  state-selection instructions read as one complete sequence.
 - Modifies six accepted capabilities through delta specs. No application
   runtime, API, package dependency, generated documentation system, controller,
   or distribution engine is introduced.
@@ -142,17 +144,18 @@ and before the kit is installed into consumer projects.
   plan and run focused duplicate-definition, stale-link, and strict OpenSpec
   validation checks.
 - **Expected result:** Every scope element has one action or justified `NONE`,
-  each durable concept has one canonical owner, affected consumers resolve,
+  each durable concept has one canonical owner, affected links resolve,
   and strict validation passes.
 
 #### AE-2 — Ordinary projects remain the default
 
-- **Check:** Exercise a representative consumer-project change against the
-  default documentation map before applying this repository's overlay.
+- **Check:** Exercise a representative change in a project using the installed
+  kit against the default documentation map before applying this repository's
+  local map.
 - **Expected result:** Project behavior routes to project-owned documentation,
-  no overlay is required when default locations suffice, and installed kit
-  files remain read-only and outside the ordinary documentation write set;
-  desired kit edits route to governed source maintenance.
+  no local map is required when default locations suffice, and installed kit
+  files remain unchanged by ordinary documentation work; desired kit edits
+  route to governed work in the kit's source repository.
 
 #### AE-3 — Current lifecycle and distribution behavior is preserved
 
@@ -170,15 +173,16 @@ and before the kit is installed into consumer projects.
 
 - **Observation or decision:** Review the default-project walkthrough and
   decide whether a project owner can tell what documentation to update without
-  learning this repository's self-hosting structure or creating an overlay.
+  learning this source repository's dual project-and-kit structure or creating
+  a local map.
 - **Expected result:** The default feels project-first, small, and directly
   usable.
 - **Timing:** After independent review
 
-#### HA-2 — The self-hosting exception is discoverable and clear
+#### HA-2 — The source-repository exception is discoverable and clear
 
 - **Observation or decision:** Follow the root `README.md` and project-owned
-  `AGENTS.md` links to the repository overlay, trace one concept to its owner,
+  `AGENTS.md` links to the repository map, trace one concept to its owner,
   and inspect the focused standalone action boundary.
 - **Expected result:** Human and agent entry points both expose the map; the
   map clearly separates project, kit, and lifecycle documents without
@@ -186,22 +190,41 @@ and before the kit is installed into consumer projects.
   mutation authority.
 - **Timing:** After independent review
 
+#### HA-3 — Documentation instructions are understandable without hidden context
+
+- **Observation or decision:** Read the changed guide, skill introductions,
+  documentation standard, default map, and managed `AGENTS.md` block as a
+  project owner or agent encountering them for the first time.
+- **Expected result:** Each surface states its purpose before its procedure,
+  uses ordinary language, defines any necessary project-versus-kit
+  distinction, gives a useful example where a rule could be misread, and makes
+  the actor, action, and next step clear without requiring translation of
+  internal terminology.
+- **Timing:** After independent review
+
 ## Approval Status
 
 The owner authorized this plan-only reconciliation by requesting a full
 surface re-audit and updates that make ordinary project documentation primary,
-use a self-hosting overlay for this repository, link that map from
+  use a local map for this source repository, link that map from
 `AGENTS.md`, clarify the upstream-workflow section, remove future-capability
 claims from specifications, and make the maps' routing, navigation, and
-permission roles explicit. The owner then clarified that self-host-specific
-document listings belong in the project overlay and general documentation
-guidance belongs in the documentation standard rather than the placement map.
+permission roles explicit. The owner then clarified that source-repository
+document listings belong in the project map and general documentation guidance
+belongs in the documentation standard rather than the placement map.
 The owner further required the standard to state unambiguously that installed
-kit files are not edited during consumer-project work unless the governed
-target is governance-kit source maintenance, with exact installation or
+kit files are not edited while working on a project that merely uses the kit
+unless the governed target develops the kit itself, with exact installation or
 upgrade synchronization kept separate. The owner then confirmed that the
 default map must visibly split kit documents from project-owned documentation
 and position the installed-kit section as read-only for project work.
-Execution remains pending. Invoking
-`change-execute add-documentation-management` for this complete unchanged
-checkpointed revision constitutes plan-and-execute approval.
+Execution at `cd87da4` was followed by independent review at `8b76530`. That
+review failed with findings `ADM-R1` through `ADM-R7`. The owner instructed
+that every item in the attached feedback be identified and addressed and asked
+whether the writing improvements should remain in this change. This revision
+keeps the bounded improvements here because clear, concise, useful writing is
+already part of the approved outcome. It adds concrete examples, a practical
+reader check, explicit writing acceptance, an outcome-first guide, simpler
+lifecycle integration, and a synchronized managed-block correction. It does
+not authorize a new writing skill, prose linter, global Codex configuration,
+general repository prose sweep, or evaluation platform.
