@@ -364,6 +364,35 @@ test-query false positives, not implementation failures.
 - **Acceptance status:** HA-1 remains `waived`. HA-2 and HA-3 are paused until
   remediation and fresh independent review pass.
 
+## Completion synchronization
+
+- **Accepted specification sync:** Passed. All six change deltas were merged
+  into the accepted `change-completion`, `change-execution`,
+  `change-initiation`, `change-review`, `change-update`, and `governed-work`
+  specifications.
+- **Preservation check:** The first combined archive attempt stopped safely
+  before changing files because the completion and review deltas omitted
+  legacy accepted scenarios. The intelligent merge retained those scenarios
+  while applying every changed requirement and scenario from this change.
+- **Validation:** `openspec.cmd validate --all --strict` passed all 11 active
+  changes and accepted specifications after synchronization.
+- **Next operation:** Archive this change with specification synchronization
+  skipped because the accepted specifications are already synchronized and
+  verified.
+
+## Completion result
+
+- **Archive:** Passed. OpenSpec archived the change as
+  `2026-07-27-simplify-governance-controls` after the verified manual
+  specification synchronization.
+- **Roadmap effect:** Item 4 changed from `Active` to `Done`. Item 5 remains
+  `Proposed`, and the next governed action is the required plan-only
+  `change-update add-documentation-management`.
+- **Archive link correction:** The archived proposal's roadmap link was
+  adjusted for the archive directory depth; its destination is unchanged.
+- **Remaining checks:** Final strict validation, diff integrity, and the local
+  completion checkpoint are recorded by the completion commit.
+
 ## Owner override and resumed human acceptance
 
 - **Fresh-review result:** `waived`.

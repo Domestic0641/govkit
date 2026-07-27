@@ -7,7 +7,7 @@ owner to waive a governance check for one named result.
 
 ## Roadmap Trace
 
-- **Roadmap:** [`OpenSpec Governance Kit v1 roadmap`](../../../roadmaps/openspec-governance-kit-v1-roadmap.md),
+- **Roadmap:** [`OpenSpec Governance Kit v1 roadmap`](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md),
   item 4, **Simplify governance controls**.
 - **Outcome:** Make governance match the work and risk and let the owner
   control it directly, while keeping the approved limits clear, evidence

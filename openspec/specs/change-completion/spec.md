@@ -7,15 +7,86 @@ Define guarded synchronization, archival, roadmap transition, and final checkpoi
 ## Requirements
 
 ### Requirement: Guarded completion qualification
-`change-complete` SHALL qualify one exact active change and require completed
-implementation tasks, strict OpenSpec validation, a fresh passing independent
-review, resolved blocking findings, explicit valid post-review human
-acceptance, closed dependencies, a safe Git checkpoint, and exact authority for
-specification synchronization, change archive, and applicable roadmap effects.
+`change-complete` SHALL check that one named active change is eligible for
+completion. It SHALL inspect completed delivery tasks, strict OpenSpec
+validation, independent review, blocking findings, post-review human
+acceptance, dependencies, Git state, and exact permission to update
+specifications, archive the change, and make applicable roadmap changes. These
+results SHALL be present in the change's reviewed `evidence.md`.
 
-Completion SHALL NOT implement, remediate, revise planning, infer acceptance,
-or begin another governed action. A failed guard SHALL leave accepted specs,
-the active change location, and roadmap state unchanged.
+By default, completion SHALL require an honest recorded result for every
+applicable check and SHALL require blocking delivery defects to be resolved. A
+review or acceptance obligation MAY be `passed`, `delegated`,
+`not applicable`, or `waived` as permitted by shared governance. Completion
+SHALL apply that shared waiver policy without redefining it, record every
+waived check and known limitation in `evidence.md`, and SHALL NOT describe a
+waiver as passing evidence.
+
+Before honoring an exact override, completion SHALL state which
+repository-required prerequisites will be skipped and any known risk. It SHALL
+then proceed without asking the owner to confirm the same exact override again.
+
+Completion SHALL compare the proposal's Evidence and Acceptance Plan with
+`evidence.md`. Every stable automated-evidence and human-acceptance ID SHALL
+have an actual terminal result. `not applicable` SHALL include a reason;
+`waived` SHALL include the exact owner waiver and known limitation. A missing
+ID or an unexplained disposition SHALL block completion.
+
+Completion SHALL NOT implement or silently fix delivery work. It MAY perform
+only the authorized specification updates, archive, roadmap, link, validation,
+and checkpoint work. A waiver changes a check's recorded result, not whether
+an operation succeeded. A failed check that was not waived, or a failed
+completion operation, SHALL leave or report the exact recoverable state.
+
+After each successful or failed completion operation, completion SHALL append
+the actual specification update, archive, roadmap transition, validation, and
+checkpoint result to `evidence.md` at the active or archived change path. A
+chat handoff SHALL NOT be the only durable completion record.
+
+#### Scenario: Default acceptance is missing
+- **WHEN** completion is invoked without a final recorded acceptance result and
+  no exact owner waiver applies
+- **THEN** it reports the remaining acceptance work and makes no completion
+  change
+
+#### Scenario: A planned evidence ID is missing
+- **WHEN** an ID in the proposal's Evidence and Acceptance Plan has no
+  corresponding terminal result in `evidence.md`
+- **THEN** completion reports that exact missing ID and makes no completion
+  change
+
+#### Scenario: Default review has a blocking finding
+- **WHEN** an unresolved blocking finding exists and no exact owner waiver applies
+- **THEN** completion redirects to the smallest correction route without editing implementation
+
+#### Scenario: One exact check is waived
+- **WHEN** the owner names one change, requests completion, and explicitly waives its missing independent review
+- **THEN** completion records `review: waived`, preserves the known
+  limitation, and continues the other applicable completion operations without
+  inventing a pass
+
+#### Scenario: All remaining repository prerequisites are waived
+- **WHEN** the owner explicitly requests completion of one named change and
+  waives all remaining repository-required prerequisites for that result
+- **THEN** completion lists each prerequisite as honestly waived, states any
+  known risk, and attempts the authorized specification update, archive,
+  roadmap, and checkpoint work without another confirmation
+
+#### Scenario: Every default check passes
+- **WHEN** delivery, validation, review, findings, acceptance, dependency, Git,
+  and permission checks pass
+- **THEN** completion begins its ordered work with passing results
+
+#### Scenario: A completion operation fails after a waiver
+- **WHEN** applicable checks are waived but specification update, archive,
+  roadmap, validation, or checkpoint work fails
+- **THEN** completion reports the exact partial state and recovery need rather than claiming the change completed
+
+#### Scenario: Archive and roadmap transition succeed
+- **WHEN** completion archives the change and applies an authorized roadmap
+  transition
+- **THEN** the archived `evidence.md` records the actual archive path, roadmap
+  before-and-after state, validation result, and completion checkpoint
 
 #### Scenario: Acceptance is missing
 - **WHEN** completion is invoked without explicit acceptance of the reviewed result

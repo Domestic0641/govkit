@@ -171,8 +171,8 @@
 
 ### 4. Simplify governance controls
 
-- **Status:** Active; its complete plan requires roadmap-trace and compatibility
-  reconciliation before execution.
+- **Status:** Done; accepted specifications are synchronized and the completed
+  change is archived.
 - **OpenSpec change:** `simplify-governance-controls`
 - **Outcome:** Shared governance becomes proportional and explicitly
   owner-controllable while preserving exact scope, truthful evidence,
@@ -522,8 +522,7 @@
 
 ## Next governed action
 
-Invoke `change-update simplify-governance-controls` to replace its standalone
-trace with roadmap item 4, reconcile the accepted recovery baseline and the
-downstream documentation/fast-workflow gates, and checkpoint the coherent plan.
-This requires authority to edit only that change's planning artifacts and does
-not authorize implementation.
+Invoke `change-update add-documentation-management` to reconcile its retained
+plan with the accepted simplification controls and current roadmap sequence,
+then checkpoint the coherent plan. This requires authority to edit only that
+change's planning artifacts and does not authorize implementation.
