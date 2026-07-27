@@ -336,3 +336,30 @@ test-query false positives, not implementation failures.
   examples are clear or easy to use; it establishes only that this explicit
   waiver was recognized and recorded honestly.
 - **Remaining acceptance:** HA-2 and HA-3 remain pending.
+
+## Owner-directed plain-language correction
+
+- **Owner feedback:** During HA-2, the owner identified unclear completion,
+  governance, correction-boundary, roadmap-transition, evidence-template, and
+  README wording; requested removal of the `acceptance.md` reference from the
+  operations standard; preferred per-ID lists over Markdown tables; and asked
+  for risk disclosure before an explicit override is honored.
+- **Finding:** Blocking review finding R2 is recorded in
+  [`findings.md`](findings.md). The review pass at `27441ed` no longer
+  establishes acceptance readiness for the corrected result.
+- **Boundary decision:** The correction preserves roadmap item 4 and the same
+  AE-1 through AE-5 and HA-1 through HA-3 claims. It improves how the approved
+  controls are explained and presented. Known override risks will be stated
+  before the agent acts, but an already exact override will not trigger a
+  second confirmation.
+- **Change-boundary placement:** The standard still needs a short rule for
+  deciding whether a correction stays inside the current change, requires a
+  plan update, belongs in roadmap development, or is a separate change. It
+  does not need the current abstract headings or duplicated approval
+  procedure.
+- **Canonical style owner:** The documentation standard is the durable home
+  for plain-language writing rules. Governance should retain only its concise
+  communication requirements, and skills and human guidance should apply or
+  link to those owners rather than copy a new style policy.
+- **Acceptance status:** HA-1 remains `waived`. HA-2 and HA-3 are paused until
+  remediation and fresh independent review pass.

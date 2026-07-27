@@ -31,3 +31,52 @@
   requiring the owner to open artifacts. Focused validation passed. Fresh
   independent review of implementation commit `b8103ad` verified both routes
   against the corrected plan and closed R1 with no remaining action.
+
+## Review correction R2: core instructions are not clear enough for an owner
+
+- **Severity:** Blocking.
+- **Affected requirements and paths:** Plain-language owner control and shared
+  rule ownership in `governed-work`; completion qualification in
+  `change-completion`; evidence-plan presentation in `change-initiation`; and
+  the documentation quality required across
+  `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/standards/change-boundaries.md`,
+  `.openspec-kit/standards/operations-and-handoffs.md`,
+  `.openspec-kit/standards/roadmaps.md`,
+  `.openspec-kit/standards/documentation.md`,
+  `.openspec-kit/templates/evidence-and-acceptance-plan.md`,
+  `.agents/skills/change-complete/SKILL.md`,
+  other lifecycle consumers of the same terms,
+  `.openspec-kit/README.md`, and the matching planning artifacts and delta
+  specifications.
+- **Standard:** Governance requires familiar words and immediately useful
+  communication. The documentation standard requires concrete examples when a
+  rule could be misunderstood and one clear owner for each shared instruction.
+- **Evidence:** During guided acceptance, the owner could not understand
+  completion guard 6, “matching plan wording,” “repository-governance check,”
+  or the roadmap section headed “Classify item entry and successor
+  transitions.” The owner also found the README additions unhelpful, asked
+  not to mention `acceptance.md` in operations, preferred a readable list
+  instead of Markdown tables for the evidence plan, questioned the placement
+  of correction guidance in the change-boundary standard, and asked that an
+  override disclose the risks of skipped prerequisites before the agent acts.
+- **Consequence:** An owner cannot confidently understand which prerequisite
+  is missing, what an override skips, why a correction remains in the current
+  change, or what a roadmap transition will do. Dense tables and compressed
+  policy language also undermine the planned human review walkthrough. HA-2
+  and HA-3 cannot honestly continue against this version.
+- **Classification:** Outcome-preserving plan and implementation correction.
+  The correction keeps the same controls and stable evidence IDs, but rewrites
+  them in plain language, presents evidence plans as per-ID lists, and requires
+  the agent to state any known risk before honoring an explicit override. Risk
+  disclosure must not introduce a second confirmation after the owner has
+  already given an exact override.
+- **Disposition:** Route one combined correction through embedded
+  `change-update` and execution. Keep correction-versus-new-change guidance in
+  the change-boundary standard, but limit it to that boundary decision and use
+  clearer headings and examples. Remove the `acceptance.md` reference from
+  operations, strengthen the canonical writing rules in the documentation
+  standard, update all affected consumers and planning records consistently,
+  re-run the relevant evidence, and return for fresh independent review.
+  Human acceptance is paused; HA-1 remains honestly `waived`, while HA-2 and
+  HA-3 remain pending.
