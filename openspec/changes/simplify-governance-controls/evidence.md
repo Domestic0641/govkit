@@ -417,3 +417,55 @@ test-query false positives, not implementation failures.
   HA-2 and HA-3 remain pending until fresh review passes.
 - **Review status:** R2 is remediated but remains open. This execution does not
   certify its own writing.
+
+## Fresh independent review at `5baf9d3`
+
+- **Overall result:** Passed with no new actionable findings. R2 is resolved
+  by fresh independent review.
+- **Reviewed implementation commit:**
+  `5baf9d34fb62fc06d1daabf945870219e81d1809`
+  (`change-execute: clarify governance writing`).
+- **Git scope:** The R2 implementation commit contains 18 approved paths:
+  governance, the affected standards, lifecycle skills, templates, kit and
+  root guidance, and this change's task, finding, and evidence records. It
+  contains no roadmap, accepted-specification, downstream-change, push,
+  publication, or external effect.
+
+### Upstream Verify scorecard
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | Passed: 23/23 delivery tasks complete; all 13 delta requirements and 48 scenarios have corresponding implementation and evidence. |
+| Correctness | Passed: exact owner overrides disclose skipped prerequisites and known risk without a second confirmation; same-result corrections, evidence-aware overlap, delivery-only tasks, stable evidence IDs, guided or combined acceptance, and roadmap start and successor cases match the corrected plan. |
+| Coherence | Passed: shared rules retain one operational owner, the lifecycle skills keep only their phase-specific procedure, the managed block matches its template, and the kit continues to compose with upstream OpenSpec without a schema fork or competing lifecycle machinery. |
+
+### Standards and validation assessment
+
+- Roadmap item 4, the corrected proposal and design, all six delta
+  specifications, and the current implementation agree. The R2 correction
+  preserves the approved outcome, stable AE-1 through AE-5 and HA-1 through
+  HA-3 claims, transition-recovery behavior, and downstream sequence.
+- Architecture, change-boundary, coding, testing/evidence, documentation,
+  documentation-map, roadmap, operations/handoff, permission, safety,
+  failure-preservation, and distribution requirements pass. No removable
+  controller, schema fork, runtime dependency, hidden state, destructive
+  authority, or automatic next action was introduced.
+- `openspec.cmd validate simplify-governance-controls --strict` passed.
+  `openspec.cmd validate --all --strict` passed all 11 active changes and
+  accepted specifications. All 90 local links and anchors across the changed
+  Markdown paths resolve using the agents-block template at its installed root
+  location. Six skill manifests are discoverable, the root managed block
+  matches its distributed template, stable proposal IDs are unique, no
+  change-local `acceptance.md` exists, the R2 diff contains only its 18
+  approved paths, downstream and accepted-specification paths are unchanged,
+  and `git diff --check` passed.
+
+### Limitations and acceptance readiness
+
+- These remain Markdown instruction contracts. Static review cannot prove how
+  every future agent or owner will interpret every possible instruction or
+  human-authored roadmap.
+- Automated evidence AE-1 through AE-5 remains `passed`. HA-1 remains
+  `waived` under the owner's recorded exact instruction; that waiver does not
+  affirm the revised examples or risk disclosure. HA-2 and HA-3 remain pending
+  and are ready for the owner's post-review judgment.

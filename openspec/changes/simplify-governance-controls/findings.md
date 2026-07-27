@@ -79,6 +79,7 @@
   standard, update all affected consumers and planning records consistently,
   re-run the relevant evidence, and return for fresh independent review. The
   plan and implementation corrections are complete and focused validation
-  passed. R2 is remediated but remains open until fresh independent review
-  passes. Human acceptance is paused; HA-1 remains honestly `waived`, while
-  HA-2 and HA-3 remain pending.
+  passed. Fresh independent review of implementation commit `5baf9d3` verified
+  the corrected result and closed R2 with no remaining action. HA-1 remains
+  honestly `waived`; HA-2 and HA-3 are ready for the owner's post-review
+  decision.
