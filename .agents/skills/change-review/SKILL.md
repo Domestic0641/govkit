@@ -67,18 +67,28 @@ Preference alone is not blocking.
 ## Audit the documentation result
 
 Independently compare every approved documentation-plan entry with the
-delivered implementation, canonical documentation, direct consumers, and
+delivered implementation, owning documents, affected links and copies, and
 execution evidence. Apply the [documentation
 standard](../../../.openspec-kit/standards/documentation.md), [default
 map](../../../.openspec-kit/standards/documentation-map.md), and applicable
-project overlay.
+project map.
 
-Assess completeness, factual and behavioral accuracy, canonical ownership,
+Assess completeness, factual and behavioral accuracy, ownership,
 placement, audience fit, clarity, concision, coherence, link integrity,
 progressive disclosure, stale or contradictory content, material duplication,
-and the truth of `NONE` entries and deferrals. Verify that consumer-project
-work left installed `.openspec-kit/` and `.agents/skills/` unchanged and
-routed desired kit corrections to source maintenance.
+and the truth of `NONE` entries and deferrals.
+
+For each new or materially rewritten instruction, apply the standard's
+[new-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader)
+to the actual passage without relying on the plan. Record:
+
+- the passage and intended reader;
+- whether its purpose, actor, action, and next step are clear;
+- whether every necessary specialized term is explained; and
+- whether the passage links to shared rules instead of copying them.
+
+Named qualities alone are not evidence. Include the observations that support
+the pass or finding.
 
 Record actionable documentation defects as findings and use the existing
 correction contract. Review does not edit planning, implementation, or

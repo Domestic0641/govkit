@@ -1,57 +1,66 @@
 # Manage documentation
 
-The kit treats durable documentation as part of delivery, not as a cleanup
-step after implementation. Most work belongs in project-owned documentation
-and uses the default [documentation
+Documentation management keeps the project's lasting instructions accurate,
+useful, and easy to find. It works in two ways:
+
+- When a governed change alters behavior, documentation is planned, delivered,
+  and reviewed with the rest of that change.
+- When no behavior change is needed, the standalone action can improve one
+  named documentation area or make important project documents easier to find.
+
+Most projects use the default [documentation
 map](../standards/documentation-map.md) without extra configuration.
 
-> **Installed kit is read-only during project work.** Do not edit
-> `.openspec-kit/` or `.agents/skills/` to describe a consumer project's
-> behavior. The [documentation standard](../standards/documentation.md#route-by-owner)
-> owns the complete source-maintenance and installation or upgrade rule.
+## What happens during a governed change
 
-## Documentation inside a governed change
+Documentation uses the same lifecycle and task ledger as implementation:
 
-Use the normal change lifecycle when documentation is part of a behavior,
-interface, workflow, or decision change:
+1. [change-initiate](../../.agents/skills/change-initiate/SKILL.md) decides
+   what future people or agents need to know, which document should own it, and
+   how the result will be checked. Each documentation action becomes a delivery
+   task.
+2. [change-execute](../../.agents/skills/change-execute/SKILL.md) completes
+   those tasks alongside implementation, validation, and cleanup. It does not
+   wait for a separate documentation pass.
+3. [change-review](../../.agents/skills/change-review/SKILL.md) checks the
+   delivered documents and their links independently, including whether a new
+   reader can understand the instructions.
+4. [change-complete](../../.agents/skills/change-complete/SKILL.md) requires
+   that review and any planned owner acceptance before completion.
 
-- [change-initiate](../../.agents/skills/change-initiate/SKILL.md) creates the
-  documentation plan and delivery tasks;
-- [change-update](../../.agents/skills/change-update/SKILL.md) reconciles a
-  material change to that plan;
-- [change-execute](../../.agents/skills/change-execute/SKILL.md) implements the
-  approved actions and records proof;
-- [change-review](../../.agents/skills/change-review/SKILL.md) audits the
-  delivered result independently; and
-- [change-complete](../../.agents/skills/change-complete/SKILL.md) requires the
-  current reviewed and accepted result before completion.
+If delivery reveals that the plan itself is wrong,
+[change-update](../../.agents/skills/change-update/SKILL.md) corrects the plan
+before the changed result is implemented.
 
-The [documentation standard](../standards/documentation.md) owns the shared
-plan and quality contract. The lifecycle skills retain only their local
-procedure, and [governance](../GOVERNANCE.md) retains approval and correction
-authority.
+The [documentation standard](../standards/documentation.md) defines what is
+worth documenting, the plan fields, writing rules, and reader check.
 
-## One standalone documentation action
+## What the standalone action can accomplish
 
 Use [manage-documentation](../../.agents/skills/manage-documentation/SKILL.md)
-for either:
+when you want to:
 
-- one project-owned `docs/documentation-map.md` whose real project divergence
-  warrants an overlay; or
-- one explicitly bounded project-owned documentation sweep.
+- make important guides easier for people or agents to find by creating or
+  improving the project's `docs/documentation-map.md`;
+- bring one named documentation area and the pages that link to it back in
+  line with current project behavior; or
+- receive a read-only assessment of either target.
 
-The action remains prompt-driven with `Phase: None`. It may also perform a
-read-only focused audit. It does not edit implementation, accepted
-specifications, changes, evidence, roadmaps, or installed kit files, and it
-does not route or imitate lifecycle phases.
+This focused action does not start a change lifecycle or edit implementation,
+specifications, active changes, evidence, or roadmaps. If the documentation
+problem depends on changing one of those surfaces, it reports the correct
+workflow instead.
 
-## Choose the smallest useful context
+## When a project needs a local documentation map
 
-Start with the shared standard, default map, applicable project overlay,
-current documentation plan or explicit standalone target, affected canonical
-documents, and their direct consumers. Expand only when ownership is unclear,
-a move has unknown inbound links, or focused evidence exposes a wider gap.
+Most projects do not need one. Add `docs/documentation-map.md` only when the
+project uses different top-level documentation locations, has audience entry
+points the default does not cover, has local publication rules, or benefits
+from a small set of project-specific navigation links.
 
-Projects normally need no overlay. Add one only for material local audiences,
-canonical roots, entry points, publication or synchronization rules,
-validation, or loading guidance that the default does not express.
+## When the requested edit is inside the installed kit
+
+A project using the kit owns its project documentation but not the installed
+`.openspec-kit/` and `.agents/skills/` files. Leave those files unchanged and
+follow the documentation standard's complete
+[project-versus-kit rule](../standards/documentation.md#route-by-owner).

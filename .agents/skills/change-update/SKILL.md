@@ -134,24 +134,20 @@ Evidence and Acceptance Plan claim is explicit plan reconciliation; preserve
 stable IDs for unchanged claims and keep the proposal, specifications, design,
 tasks, and expected `evidence.md` entries coherent.
 
-When a correction materially changes a documentation-plan audience, durable
-need, canonical owner or location, action, consumer, proof, deferral, or
-acceptance consequence, reconcile only the affected plan entries and their
-tasks, validation, evidence, and acceptance obligations under the shared
+When a correction materially changes a documentation-plan audience, lasting
+need, owning document or location, action, references to update, proof,
+deferral, or required acceptance, reconcile only the affected plan entries and
+their tasks, validation, evidence, and acceptance obligations under the shared
 [documentation
 standard](../../../.openspec-kit/standards/documentation.md) and
 [map](../../../.openspec-kit/standards/documentation-map.md). Preserve
 unaffected documentation entries and evidence. Do not manufacture a revision
-for wording or link details that keep the approved documentation consequence
+for wording or link details that keep the planned documentation result
 unchanged, and do not edit delivered documentation from Update.
-
-In a consumer project, keep installed `.openspec-kit/` and
-`.agents/skills/` outside the correction write set. Route desired reusable-kit
-changes to governed kit source maintenance and later installation or upgrade.
 
 Approval authorizes only the applicable declared sequence. If reconciliation
 reveals another important revision, failed validation that changes the
-approved consequence, a new external effect, or work outside the set, leave it
+approved result, a new external effect, or work outside the set, leave it
 unapplied and obtain another approval. Then use upstream Update mechanics and
 resolved instructions to discover and reconcile existing artifacts coherently;
 the subordinate Update workflow itself never edits implementation.

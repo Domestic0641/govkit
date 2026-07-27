@@ -70,7 +70,7 @@ order:
    evidence, and lessons;
 3. accepted specs, relevant repository behavior and guidance, documentation,
    Git history, and current constraints;
-4. active or recent changes for material conflicts in outcomes, write sets,
+4. active or recent changes for material conflicts in outcomes, files they may change,
    decisions, proof, dependencies, or safe delivery; and
 5. later roadmap items that this change must enable without pre-implementing.
 
@@ -132,23 +132,26 @@ upstream `spec-driven` schema solely to supply that section.
 Apply the shared [documentation
 standard](../../../.openspec-kit/standards/documentation.md) and
 [default map](../../../.openspec-kit/standards/documentation-map.md). Begin
-with the changed project behavior and its human and agent audiences. Load any
-applicable project overlay, current entry points, and proposed canonical
-consumers only as far as the shared context-bounded rule requires.
+with the changed behavior and the people or agents who will need to understand
+it. Read the project's local map when one exists, current entry points, likely
+owning documents, and their direct links. Search more broadly only when the
+owner or affected links are unclear.
 
-Create one complete documentation plan in the schema's authoritative planning
-artifact: `design.md` for `spec-driven`, another schema-authoritative artifact
-when applicable, or one linked change-local support record when cohesion
-requires it. Give every scope element an action or reasoned `NONE`. Map every
-non-`NONE` action, focused proof, and necessary human acceptance into the
-apply-ready plan and delivery tasks. Do not prewrite documentation, create an
-inventory, or add a project overlay when the default map is sufficient.
+Put one complete documentation plan in `design.md` for a `spec-driven` change.
+If another schema has no design artifact, use one existing planning artifact.
+Use one linked support file inside the change only when the complete plan would
+make that artifact hard to use.
 
-In a consumer project, treat installed `.openspec-kit/` and
-`.agents/skills/` as read-only inputs. Plan project-owned documentation for
-project behavior. Route a desired reusable-kit change to governed kit source
-maintenance and later installation or upgrade rather than adding installed
-kit paths to the execution write set.
+Give every scope element an action or reasoned `NONE`. Put every non-`NONE`
+action, its proof, and any necessary human acceptance in the apply-ready plan.
+Create delivery tasks for the action and proof. The plan records the audience,
+owning document, references, and intended result; the task ledger is the
+sequence execution will follow.
+
+Do not prewrite documentation, create an inventory, or add a local project map
+when the default map is sufficient. In a project using the kit, plan changes
+to the project's own documentation and leave installed kit files unchanged as
+required by the standard.
 
 ## Complete and assess the plan
 

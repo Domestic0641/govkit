@@ -1,156 +1,168 @@
 # Documentation
 
-Use this standard when work changes durable knowledge, user workflows, public
-contracts, architecture decisions, planning artifacts, or agent guidance.
+Use this standard to decide what future people or agents need to know, where
+that knowledge belongs, and whether the finished writing is clear enough to
+use.
 
-## Decide
+## Decide whether the knowledge should last
 
-Document knowledge that humans or future agents need to understand, use,
-operate, review, or safely change the project:
+Create or update enduring documentation when it helps someone:
 
-- **Why:** decisions, trade-offs, constraints, and architecture rationale.
-- **How:** setup, usage, workflows, operations, and troubleshooting.
-- **What:** public interfaces, contracts, configuration, CLI or API behavior.
-- **Evidence:** concise observations, results, and limitations needed to
-  support a decision or completion claim.
+- **use the project to achieve an outcome**, such as installing it, calling an
+  API, running a migration, or completing a common workflow;
+- **understand how the project works**, such as its functional components,
+  public behavior, data flow, constraints, and important design decisions;
+- **operate and support it**, such as deploying, monitoring, recovering, or
+  troubleshooting it; or
+- **change it safely**, such as preserving a non-obvious invariant, extension
+  point, compatibility promise, or maintenance convention.
 
-Do not create durable documentation for line-by-line code mechanics, generated
-or bulky local artifacts, or one-off notes with no future value. Public code
-surfaces should explain how callers use them; inline comments explain why
-non-obvious logic exists rather than narrating each line.
+Examples:
 
-## Plan documentation
+- A person needs a short guide showing how to configure and run a local
+  backfill successfully.
+- An agent needs an architecture explanation showing which component owns job
+  retries and which constraints a code change must preserve.
+- Both need a troubleshooting page that connects a visible symptom to useful
+  checks and a safe recovery action.
 
-Every governed change maintains one canonical documentation plan in its design
-artifact or, when another schema has no design artifact or cohesion requires
-it, one authoritative planning artifact or linked change-local record. Cover
-every scope element, grouping elements only when their documentation
-consequence is identical.
+Do not create enduring documentation for line-by-line code mechanics,
+generated or bulky local artifacts, or notes with no likely future reader.
+Public code surfaces should explain how callers use them. Inline comments
+should explain why non-obvious logic exists rather than narrating the code.
+
+A decision, plan, or test result may still need a durable record without
+becoming project documentation. Accepted requirements belong in OpenSpec
+specifications, active work and evidence belong in the change, and
+multi-change strategy belongs in a roadmap.
+
+## Plan documentation for a change
+
+Every governed change has one documentation plan. In a `spec-driven` change,
+put it in `design.md`. If another schema has no design artifact, use one
+existing planning artifact. Use one linked support file inside the change only
+when the complete plan would make that artifact hard to use.
+
+For each changed behavior, interface, workflow, decision, or removal, record:
 
 | Field | Decision to record |
 | --- | --- |
-| Scope element | Behavior, interface, workflow, decision, or removal being changed |
-| Audience and durable need | Who needs retained knowledge and why |
-| Canonical owner and location | The one surface that owns the content |
+| Scope element | What is changing. A removal means a behavior, interface, workflow, or document will no longer exist. |
+| Audience and lasting need | Who will need this knowledge later and what they need to accomplish or understand. |
+| Owning document and location | The one document that will own the complete explanation. |
 | Action | `ADD`, `UPDATE`, `MOVE`, `DELETE`, `SPLIT`, or `NONE` |
-| Consumers | Entry points, links, mirrors, or generated surfaces to reconcile |
-| Proof | Focused check or human observation that establishes the result |
+| References to update | Entry points, links, mirrors, or generated copies that must remain accurate. |
+| Proof | The focused check or human observation that will establish the result. |
 
-Use `NONE` only with a short reason why no durable knowledge changes. For a
-deferral, record the reason, remaining risk, and follow-up owner. Keep the plan
-as a bounded decision record, not a generated or exhaustive file inventory.
-Map every non-`NONE` action and its proof into delivery tasks; keep review,
-acceptance, completion, and archive out of that task ledger.
+Use `NONE` only with a short reason why no enduring knowledge changes. Closely
+related scope elements may share an entry when every field is the same. A
+deferral records the reason, remaining risk, and follow-up owner.
+
+Put every non-`NONE` action and its proof in the delivery task ledger. The plan
+records why the task exists and which result it must produce; the task ledger
+is the sequence execution follows. Keep review, acceptance, completion, and
+archive out of that ledger. Do not turn the plan into a list of every file in
+the repository.
 
 ## Route by owner
 
-Classify the subject, audience, and owner before choosing a path:
+Make two separate decisions before choosing a path.
 
-- **Reusable kit behavior:** governance, standards, workflows, guides, and
-  templates shared by installed consumers.
-- **Project knowledge:** setup, usage, architecture, operations, and
-  troubleshooting for one project.
-- **Lifecycle records:** normative behavior, change work, evidence, and
-  multi-change strategy.
+First, decide whether the knowledge belongs in enduring project documentation
+or in a lifecycle record such as a specification, change, evidence file, or
+roadmap.
 
-The [documentation map](documentation-map.md) owns the concrete default paths
-and any project-owned overlay.
+Second, decide whether the target belongs to the project or to the reusable
+kit:
 
-> **Installed kit is read-only during project work.** In a consumer project,
-> treat `.openspec-kit/` and `.agents/skills/` as read-only. Do not edit them
-> during ordinary project implementation, documentation, cleanup, or
-> standalone documentation work.
+- A **project using the kit** normally updates its own `README.md`, `docs/`,
+  project instructions, or code-facing reference.
+- **Kit development** changes the reusable workflows and rules in the kit's
+  source repository. It is separate governed work, not ordinary project
+  documentation.
 
-Direct edits to those trees require a selected governed target whose outcome
-is governance-kit maintenance in its source repository. Installation or
-upgrade may synchronize only an exact authorized kit version under that
-workflow; it does not grant ad hoc local kit-edit authority. When project work
-reveals a needed kit change, leave installed files unchanged and report the
-governed source-maintenance route followed by the applicable installation or
-upgrade route.
+The [documentation map](documentation-map.md) gives the default locations and
+explains when a project needs its own local map.
 
-The kit supplies the map but never owns the project's root `README.md`,
-`docs/`, OpenSpec records, or roadmaps. In a self-hosting repository, classify
-by what the document explains and who maintains it—not merely by filename.
+> **A project using the kit leaves the installed kit unchanged.** Treat
+> `.openspec-kit/` and `.agents/skills/` as read-only during ordinary project
+> implementation, documentation, and cleanup.
 
-When behavior affects both kit and project audiences, update both canonical
-surfaces deliberately and link between them. Keep the reusable rule in the
-kit and the project-specific setup or operation in the project surface. Do not
-combine audiences into one ambiguously owned file or copy the complete rule.
+Those paths may change only when the selected work explicitly develops the kit
+in its source repository, or when a separately authorized installation or
+upgrade copies an exact approved kit version into a project. If project work
+reveals a needed kit correction, leave the installed files unchanged and
+report that the reusable source must change first.
 
-## Own shared instructions
+A documented location does not by itself grant permission to edit it.
+Specifications, changes, evidence, and roadmaps retain their existing
+lifecycle owners.
 
-Each instruction contract has one narrow canonical owner:
+## Keep one owner for each shared instruction
 
-- `AGENTS.md` owns concise routing and safety triggers needed before workflow
-  selection.
-- Governance owns shared state, approval and scope rules, modes, communication,
-  continuation, stops, safety, and footer semantics.
-- The operations and handoffs standard owns support-record, checkpoint, and
-  detailed handoff procedure.
-- Standards own reusable classification and quality rules.
-- Skills own target checks and ordered workflow procedure.
-- READMEs orient humans; specifications define normative behavior; OpenSpec
-  changes preserve active work; roadmaps preserve strategy.
+Put the complete reusable rule in one document. At other locations, keep only
+the local instruction a reader needs and link to the owner. Do not copy a full
+rule merely to make every page feel self-contained.
 
-Other surfaces state only their local trigger, value, or consequence and link
-to the canonical definition. Use templates for structures consumers copy or
-instantiate, not merely to store shared policy syntax.
+When a shared instruction changes:
 
-When a shared instruction changes, identify the canonical owner, enumerate
-every consumer, remove obsolete restatements, and verify intentional
-synchronized copies.
+1. update its owning document;
+2. find entry points, links, mirrors, and generated copies that depend on it;
+3. remove obsolete or contradictory restatements; and
+4. verify that any intentional synchronized copies still match.
+
+For example, this standard owns the complete installed-kit permission rule. A
+skill that selects editable files needs only the immediate guard—“leave
+installed kit files unchanged”—and a link here.
 
 ## Write
 
 Apply the [governance communication rules](../GOVERNANCE.md#clear-communication).
 
-- Write for the least familiar intended reader, not for someone who already
-  knows the kit's internal vocabulary.
-- Prefer direct statements about who acts, what they do, and what happens
-  next. Avoid compressed policy phrases and long chains of abstract nouns.
-- Use a heading that names the practical question or action. For example,
-  prefer “When a roadmap item may start” over “Entry qualification.”
-- If an internal term is necessary, define it where the reader first sees it
-  and give a concrete example.
-- Prefer short labeled sections or lists for records people read one item at a
-  time. Use a table only when comparing the same fields across several items
-  is materially easier in rows and columns.
-- Give a concrete placement or behavior example when a rule could be
-  misunderstood.
+- Start with what the reader can accomplish or understand. Put internal
+  procedure after the purpose.
+- Name the actor, action, object, and next step directly.
+- Use ordinary words. If a specialized term is necessary, define it at first
+  use and give a concrete example.
+- Avoid compressed policy phrases, newly coined compound adjectives, and long
+  chains of abstract nouns.
+- State a reusable instruction once. Refer to it instead of paraphrasing it in
+  several places.
+- Use headings that name a practical question or action.
+- Give a concrete example when a reasonable reader could misinterpret a rule.
 - Distinguish facts, assumptions, recommendations, decisions, rejected paths,
   and unresolved items.
-- Explain why a consequential question matters and what its answer can change.
-- Put each concept in one canonical location and link to it elsewhere.
-- Do not assume an agent discovers an unlinked hidden file.
-- Before handing off an owner-facing instruction, read it as an owner who has
-  not opened the surrounding artifacts. Rewrite any passage that still needs
-  hidden context or an internal paraphrase to make sense.
 
-Judge the complete result for:
+Examples:
 
-- coverage of every planned durable need;
-- factual and behavioral accuracy;
-- one clear canonical owner and correct placement;
-- fit for the intended audience;
-- clarity, concision, and internal coherence;
-- working entry points and inbound links;
-- progressive disclosure; and
-- absence of stale, contradictory, or materially duplicated guidance.
+- Instead of “load context according to the context-bounded contract,” write
+  “read the documentation plan, the document being changed, and pages that
+  link to it; search more broadly only if ownership or links are unclear.”
+- Instead of “route a reusable-kit correction outside the execution write
+  set,” write “leave the installed kit files unchanged and report that the kit
+  must be corrected in its source repository.”
+- Instead of introducing a skill as “one bounded documentation sweep,” say
+  what the owner can achieve: “bring one named documentation area and its
+  links back in line with current project behavior.”
 
-## Limit context
+### Check the writing as a new reader
 
-Begin documentation work with this standard, the default map, the project
-overlay when one exists, the current documentation plan or explicit
-standalone target, the affected implementation diff, canonical documents, and
-their direct consumers. Expand to repository-wide search, history, additional
-guides, or deeper link traversal only when ownership is unclear, a move has
-unknown inbound links, or focused evidence exposes a wider gap.
+For every new or materially rewritten instruction, read the actual passage
+without relying on its planning artifacts. Confirm that the intended reader
+can answer:
 
-Use tutorial, how-to, reference, and explanation distinctions only to diagnose
-mixed content. They do not require a directory taxonomy.
+1. What is this for?
+2. Who needs to act?
+3. What do they need to do?
+4. What happens next?
+5. Which unfamiliar term, if any, must be explained?
 
-## Use progressive disclosure
+Also check that the passage does not repeat a rule owned elsewhere. Record the
+passage checked, the intended reader, the result, and any limitation in review
+evidence. Automated spelling or style tools may help find mechanical issues,
+but they do not replace this reader judgment.
+
+## Help readers find the owning document
 
 Start with purpose, audience, entry point, and the next decision or action.
 Place focused detail at the point of need and link to it from orientation.
@@ -158,43 +170,24 @@ Keep essential safety, approval, scope, and stop rules on the path where an
 action begins.
 
 The root `README.md` is the human front door, not the complete manual.
-`AGENTS.md` is the agent front door and should keep only the routing,
-constraints, and safety triggers needed before work can begin. Link both entry
-points to deeper canonical material used by their audiences. Do not assume a
-reader or agent will discover an unlinked document.
+`AGENTS.md` is the agent front door and should contain only the routing,
+constraints, and safety instructions needed before work begins. Do not assume
+a person or agent will discover an unlinked file.
 
 Split a file when it mixes audiences or responsibilities, not merely because
-it crosses an arbitrary line count. For kit-owned surfaces, use these cohesion
-review triggers:
+it crosses a line count. For kit-owned surfaces, 25 lines for the managed
+`AGENTS.md` block, 200 lines for a README or shared standard, and 500 lines for
+a skill or focused guide are prompts to review cohesion, not hard limits.
 
-- managed root `AGENTS.md` block: 25 lines;
-- kit README or one shared standard: 200 lines; and
-- skill or focused human guide: 500 lines.
+## Keep documentation current
 
-Crossing a trigger requires a cohesion review, not a mechanical split. Do not
-apply these thresholds to a consumer project's complete root `AGENTS.md`,
-README, or documentation.
+Update documentation in the same change that alters the behavior, interface,
+workflow, or convention it explains. Reconcile affected links and copies when
+the owning document changes. When moving or deleting a document, search far
+enough to update inbound links and remove contradictory guidance.
 
-## Maintain
-
-- Update documentation in the same change that alters the documented behavior,
-  interface, workflow, or convention.
-- Reconcile direct consumers whenever canonical content changes. When moving
-  or deleting a document, search far enough to update affected inbound links,
-  indexes, mirrors, and generated surfaces.
-- Check links and stale references after moving or renaming commands, files,
-  skills, schemas, roadmap items, or public concepts.
-- Remove or archive contradictory guidance rather than leaving multiple
-  apparent sources of truth.
-- Summarize logs, screenshots, generated data, or bulky evidence instead of
-  committing sensitive or low-value artifacts.
-- Record documentation deferrals with the reason, remaining risk, and
-  follow-up surface.
-
-Placement is not permission. A map may route a document without authorizing
-its mutation. Accepted specifications, changes, evidence, and roadmaps remain
-under their existing lifecycle owners. A map is a routing rule, not a closed
-folder allowlist; choose the narrowest suitable path within a mapped class.
+Summarize logs, screenshots, generated data, or bulky evidence instead of
+committing sensitive or low-value artifacts.
 
 Project-specific language, framework, docstring, API-reference, generator, and
 formatting rules belong in project-owned guidance.

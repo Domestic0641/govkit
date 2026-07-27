@@ -1,19 +1,15 @@
 # Documentation map
 
-Use this default map after the [documentation
-standard](documentation.md) has classified the subject, audience, owner, and
-documentation action. The map routes canonical locations. It does not grant
-permission to edit them.
-
-Maps are routing rules, not closed folder allowlists or exhaustive file
-catalogs. Use the narrowest suitable path within a mapped class without adding
-every subpath or file to a map.
+Use this map after an agent has applied the [documentation
+standard](documentation.md) to decide what an intended reader needs and which
+document should own it. The map shows the default locations. It does not grant
+permission to edit them or limit a project to the paths listed here.
 
 ## Project-owned documentation
 
-These are the normal documentation write targets in a consumer project:
+These are the normal documentation locations in a project using the kit:
 
-| Content | Canonical location | Purpose |
+| Content | Default location | Purpose |
 | --- | --- | --- |
 | Human orientation and documentation index | `README.md` | Explain the project, basic setup and use, and link to deeper material. |
 | Durable project knowledge | `docs/` | Hold guides, architecture, decisions, operations, and troubleshooting. |
@@ -25,23 +21,29 @@ ledgers, change evidence, or roadmap strategy. Do not use OpenSpec changes as a
 permanent substitute for project guides that remain useful after the change
 archives.
 
-## Installed governance kit — read-only during project work
+### Choose a useful location under `docs/`
 
-| Content | Installed location | Role |
-| --- | --- | --- |
-| Governance and shared standards | `.openspec-kit/` | Define reusable kit behavior and quality rules. |
-| Human guides | `.openspec-kit/docs/` | Explain the installed kit to people. |
-| Workflow skills | `.agents/skills/` | Define reusable action procedures. |
-| Blank templates | `.openspec-kit/templates/` | Supply structures intended for project-owned instantiation. |
+Use a subfolder when it helps readers predict where to look:
 
-During ordinary consumer-project work these installed paths are read-only
-inputs. Follow the documentation standard's
-[installed-kit boundary](documentation.md#route-by-owner) when project work
-identifies a desired kit change.
+- `docs/guides/` for setup, usage, migrations, and repeatable workflows;
+- `docs/architecture/` for system views and important decision records;
+- `docs/operations/` for deployment, monitoring, recovery, and runbooks; and
+- `docs/troubleshooting.md` or `docs/troubleshooting/` for
+  symptom-to-resolution knowledge.
+
+These are useful defaults, not required empty directories. A small project may
+keep one clear guide directly under `docs/`.
+
+Examples:
+
+- “How to run a local backfill” belongs in `docs/guides/`.
+- “Why the service uses an outbox” belongs in `docs/architecture/`.
+- “What the CLI guarantees” belongs in an accepted OpenSpec specification,
+  with a usage guide in `docs/` when callers need one.
 
 ## OpenSpec and roadmap records
 
-| Content | Canonical location | Governing owner |
+| Content | Location | Governing owner |
 | --- | --- | --- |
 | Accepted behavior | `openspec/specs/` | OpenSpec specification lifecycle |
 | Active change work and evidence | `openspec/changes/<change>/` | Applicable OpenSpec change workflow |
@@ -53,55 +55,38 @@ These locations retain their lifecycle authority. Documentation placement
 never authorizes creating, revising, accepting, synchronizing, or archiving
 their records.
 
-## Optional project overlay
+## When a project needs its own map
 
-A project may maintain `docs/documentation-map.md` when its audiences,
-canonical roots, entry points, publishing or synchronization rules,
-validation, known gaps, or context-loading guidance materially exceed or
-diverge from this default.
+A project may maintain `docs/documentation-map.md` when it uses a different
+top-level documentation location, has audience entry points that this default
+does not cover, has local publication rules, or would benefit from a small set
+of project-specific navigation links.
 
-The overlay is project-owned and human-visible. It should:
+The project map should:
 
-- identify actual audiences and their canonical entry points;
-- map significant knowledge classes and materially different canonical roots
-  to their project-owned locations;
-- name significant canonical documents or local indexes when they improve
-  navigation;
-- record local synchronization, generation, publishing, and validation rules;
-- distinguish canonical, generated, mirrored, transitional, and archived
-  surfaces when those distinctions matter; and
-- link from the root README or another obvious project orientation surface.
+- name the actual audiences and the entry points they use;
+- record only locations or publication rules that differ from this default;
+- link significant project documents or local indexes when that improves
+  navigation; and
+- be linked from the README, `AGENTS.md`, or other entry point used by its
+  audience.
 
-The overlay refines project-owned documentation. It does not copy this map,
-silently relocate installed-kit or lifecycle-owned content, become an
-inventory, or grant mutation authority. A materially different canonical root
-such as `runbooks/` requires an authorized overlay update and reconciliation
-of the entry points used by its audience.
+The project map does not copy this map, list every file, relocate installed-kit
+or lifecycle records, or grant permission to edit the documents it names.
 
-Link the overlay from every human or agent entry point used by its actual
-audience. A map serving only one audience does not require ceremonial links
-from both.
+For example, a project that keeps its official runbooks in a top-level
+`runbooks/` folder records that difference and updates the entry points used by
+operators. A project that follows the defaults does not need a local map.
 
-## Organize `docs/`
+## Installed kit reference
 
-Choose the narrowest durable home that matches the knowledge:
+These locations belong to the reusable kit, not to the project that has
+installed it:
 
-- `docs/guides/` for setup, usage, migrations, and repeatable workflows;
-- `docs/architecture/` for system views and consequential decision records;
-- `docs/operations/` for deployment, monitoring, recovery, and runbooks; and
-- `docs/troubleshooting.md` or `docs/troubleshooting/` for symptom-to-resolution
-  knowledge.
+| Content | Installed location |
+| --- | --- |
+| Governance, shared standards, guides, and templates | `.openspec-kit/` |
+| Workflow skills | `.agents/skills/` |
 
-These subpaths are defaults, not mandatory empty directories. Create a folder
-only when it has real content. A small project may keep one clear guide
-directly under `docs/`.
-
-Examples:
-
-- “How to run a local backfill” belongs in `docs/guides/`.
-- “Why the service uses an outbox” belongs in `docs/architecture/`.
-- “What the CLI guarantees” belongs in an accepted OpenSpec specification,
-  with a usage guide in `docs/` when callers need one.
-- “What this change will implement” belongs in its active OpenSpec change.
-- “Why these five changes are sequenced” belongs in the active roadmap or its
-  linked support document.
+A project using the kit leaves these files unchanged. The documentation
+standard owns the complete [project-versus-kit rule](documentation.md#route-by-owner).

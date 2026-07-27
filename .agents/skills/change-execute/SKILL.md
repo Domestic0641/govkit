@@ -50,7 +50,7 @@ Invocation permits read-only qualification before formal execution entry:
 6. For an eligible target, emit the governance state block with
    `Phase: execution`, exact approval evidence, mode, change and roadmap
    item, allowed paths, and starting checkpoint, then preserve that approval
-   and scope in the change-local `evidence.md`.
+   and scope in the change's `evidence.md`.
 
 Repository state is evidence, not authority. Do not declare execution before
 the target, changed files, and evidence dependencies pass these checks.
@@ -95,29 +95,25 @@ execution evidence; do not create `acceptance.md` or add that later work to
 `tasks.md`. Execution observations may support later acceptance but cannot
 record formal acceptance before fresh review.
 
-## Deliver the documentation plan
+## Complete documentation tasks in the normal task loop
 
-Load the shared [documentation
+Initiation has already put every planned documentation action and its proof in
+the task ledger. Complete those tasks alongside implementation, validation,
+and cleanup; do not wait for a separate documentation pass.
+
+For each documentation task, read its matching plan entry to confirm the
+intended reader, owning document, references to update, and proof. Apply the
+shared [documentation
 standard](../../../.openspec-kit/standards/documentation.md), [default
-map](../../../.openspec-kit/standards/documentation-map.md), applicable project
-overlay, approved documentation plan, affected implementation diff, canonical
-documents, and direct consumers. Expand beyond that set only as the standard's
-context-bounded rule requires.
+map](../../../.openspec-kit/standards/documentation-map.md), and local project
+map when one exists. Check the plan against the actual implementation, update
+affected links or copies, remove contradictory guidance, and record the result
+in `evidence.md`.
 
-Implement every non-`NONE` documentation action as part of delivery. Reconcile
-the plan against the actual implementation, keep one canonical owner, maintain
-entry points and direct consumers, remove superseded contradictions, and
-record focused proof plus justified no-op results in `evidence.md`.
-
-Use embedded `change-update` when execution materially changes the planned
-audience, durable need, canonical owner or location, action, consumer set,
-proof, deferral, or acceptance consequence. Ordinary wording, heading, and
-link details that preserve the approved consequence remain execution-owned.
-
-In a consumer project, installed `.openspec-kit/` and `.agents/skills/` are
-read-only inputs and never ordinary implementation or documentation targets.
-Route a desired reusable-kit correction to governed kit source maintenance and
-later installation or upgrade.
+Documentation discoveries use the same correction rules as every other task in
+the next section. For example, improving wording in the planned document is an
+execution detail; discovering that another document should own the instruction
+is a false plan assumption and requires the applicable Update route.
 
 ## Handle exceptional execution discoveries
 

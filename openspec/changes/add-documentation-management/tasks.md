@@ -44,7 +44,7 @@
 
 ## 7. Resolve Independent Review Findings
 
-- [ ] 7.1 Resolve `ADM-R2`, `ADM-R4`, and `ADM-R6`: simplify the documentation standard, default map, project map, plan artifacts, and repeated permission guidance; add practical human and agent examples and define the project-versus-kit distinction once.
-- [ ] 7.2 Resolve `ADM-R1`: make the task ledger the execution path for documentation, keep the documentation plan as its planning source, and remove the duplicate correction procedure from the documentation section.
-- [ ] 7.3 Resolve `ADM-R3`, `ADM-R5`, and `ADM-R7`: rewrite the guide and standalone skill around user outcomes, add the cold-reader checklist and examples, and synchronize the corrected managed `AGENTS.md` block with its template.
-- [ ] 7.4 Reconcile every row in the owner-feedback coverage table with the delivered diff, repeat strict validation, links, distribution, managed-block synchronization, duplication, terminology, reader-check, and `git diff --check` evidence, update `evidence.md`, checkpoint the exact remediation paths, and stop for a fresh independent review.
+- [x] 7.1 Resolve `ADM-R2`, `ADM-R4`, and `ADM-R6`: simplify the documentation standard, default map, project map, plan artifacts, and repeated permission guidance; add practical human and agent examples and define the project-versus-kit distinction once.
+- [x] 7.2 Resolve `ADM-R1`: make the task ledger the execution path for documentation, keep the documentation plan as its planning source, and remove the duplicate correction procedure from the documentation section.
+- [x] 7.3 Resolve `ADM-R3`, `ADM-R5`, and `ADM-R7`: rewrite the guide and standalone skill around user outcomes, add the cold-reader checklist and examples, and synchronize the corrected managed `AGENTS.md` block with its template.
+- [x] 7.4 Reconcile every row in the owner-feedback coverage table with the delivered diff, repeat strict validation, links, distribution, managed-block synchronization, duplication, terminology, reader-check, and `git diff --check` evidence, update `evidence.md`, checkpoint the exact remediation paths, and stop for a fresh independent review.

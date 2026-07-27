@@ -1,15 +1,21 @@
 ---
 name: manage-documentation
-description: Create or materially revise one project documentation map, perform one bounded project-owned documentation sweep, or audit either target without entering a lifecycle phase.
+description: Improve navigation to important project documents, bring one named documentation area and its links back in line with current behavior, or audit either result without starting a lifecycle phase.
 ---
 
 # Manage project documentation
 
-Use this supporting skill only for one project-owned
-`docs/documentation-map.md` or one explicitly bounded standalone documentation
-sweep. A read-only audit may assess either target. This is prompt-driven work
-with `Phase: None`; it never starts, resumes, or imitates an OpenSpec or
-roadmap lifecycle phase.
+Use this skill when an owner wants one focused documentation result without
+changing project behavior:
+
+- make important project documents easier for people or agents to find by
+  creating or improving `docs/documentation-map.md`;
+- bring one named documentation area and its direct links back in line with
+  current project behavior; or
+- audit either result without editing it.
+
+This is prompt-driven work with `Phase: None`; it never starts, resumes, or
+imitates an OpenSpec or roadmap lifecycle phase.
 
 ## Qualify the target before writing
 
@@ -18,21 +24,19 @@ roadmap lifecycle phase.
    [default map](../../../.openspec-kit/standards/documentation-map.md), and
    [operations standard](../../../.openspec-kit/standards/operations-and-handoffs.md).
 2. Inspect the owner request and repository entry points read-only. Select
-   exactly one target:
-   - create or materially revise the project-owned
-     `docs/documentation-map.md` because the project materially differs from
-     the default; or
-   - reconcile one named documentation area and its direct consumers.
+   exactly one outcome:
+   - improve project navigation with `docs/documentation-map.md` because the
+     project's actual locations or entry points differ from the default; or
+   - update one named documentation area and the pages that link to it.
 3. For a broad request such as “clean up all docs,” inspect only far enough to
-   propose one bounded sweep before writing. Do not turn the target into a
-   repository inventory.
-4. Resolve the exact project-owned canonical documents, affected entry points
-   and inbound consumers, validation paths, evidence dependencies, and
-   checkpoint paths. Apply the operations standard's overlap check.
-5. In a consumer project, unconditionally exclude `.openspec-kit/` and
-   `.agents/skills/` from the write set. They are read-only workflow inputs.
-   Route a desired reusable-kit correction to governed governance-kit source
-   maintenance and, after that result exists, installation or upgrade.
+   propose one named documentation area and the result to achieve before
+   writing. Do not turn the target into a repository inventory.
+4. Resolve the exact owning documents, affected entry points and inbound
+   links, validation paths, evidence dependencies, and checkpoint paths. Apply
+   the operations standard's overlap check.
+5. In a project using the kit, leave installed `.openspec-kit/` and
+   `.agents/skills/` files unchanged. Follow the documentation standard's
+   [project-versus-kit rule](../../../.openspec-kit/standards/documentation.md#route-by-owner).
 6. Exclude implementation, accepted specifications, active or archived
    changes, evidence, and roadmaps. If the audit finds a defect there, report
    it and name its owning workflow rather than editing it.
@@ -45,13 +49,13 @@ target is safe and exact, emit the canonical state block with:
 - the exact owner instruction as approval evidence;
 - `Mode: prompt-driven`;
 - no selected change or roadmap;
-- the qualified project-owned paths and direct consumers; and
+- the qualified project-owned paths and direct links; and
 - the starting branch and commit.
 
-## Load only the needed context
+## Read only what the target needs
 
-Begin with the documentation standard, default map, project overlay when one
-exists, the explicitly named target, and its direct consumers. Expand search
+Begin with the documentation standard, default map, project map when one
+exists, the explicitly named target, and its direct links. Expand search
 only when ownership is unclear, a move has unknown inbound links, or focused
 evidence identifies a wider contradiction. Use tutorial, how-to, reference,
 and explanation distinctions only to diagnose mixed content, not to impose a
@@ -59,32 +63,33 @@ folder taxonomy.
 
 ## Perform the authorized action
 
-For a project map:
+To improve project navigation:
 
-- confirm material local divergence warrants it;
-- record actual audiences, canonical roots, significant entry points, local
-  publishing or synchronization rules, focused validation, and useful loading
-  guidance;
+- confirm that actual locations, audience entry points, or publication rules
+  differ from the default, or that a small set of links materially improves
+  navigation;
+- record only those local differences and significant entry points;
 - link it from the entry points used by its audience; and
-- keep it an overlay, not a copy of the default or a file catalog.
+- keep it a local map, not a copy of the default or a file catalog.
 
-For a bounded sweep:
+To update one named documentation area:
 
-- identify the one canonical owner for each affected concept;
-- update only the qualified project-owned documentation and direct consumers;
+- identify the one document that owns each affected concept;
+- update only the qualified project documentation and direct links;
 - remove stale or contradictory guidance and material duplication;
 - preserve concise orientation and progressive disclosure; and
 - record any deferred correction with its reason, risk, and owning follow-up
   workflow.
 
-Apply the shared documentation quality contract. Do not use this action to
-change implementation or governance artifacts merely because documentation
-exposes a problem.
+Apply the shared documentation writing and ownership rules. Do not use this
+action to change implementation or governance artifacts merely because
+documentation exposes a problem.
 
 ## Validate, checkpoint, and stop
 
-Re-read every changed path. Check affected repository-local links, direct
-consumers, canonical ownership, placement, clarity, concision, coherence, and
+Re-read every changed path. Apply the documentation standard's
+[new-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
+Check affected repository-local links, one-document ownership, placement, and
 duplication. Run project-specific focused documentation checks when they
 exist, then `git diff --check`.
 

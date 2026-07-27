@@ -243,3 +243,107 @@ feedback-to-finding trace and the smallest authorized correction route are in
 `findings.md`. Any correction must update the plan where necessary, remediate
 the delivered surfaces, repeat invalidated evidence, checkpoint the result,
 and return for a fresh independent review.
+
+## Remediation execution — plan checkpoint `c805153df0058d3b72c13d519d91cd88a02f7209`
+
+### Approval and boundary
+
+- **Approval:** The owner instructed Codex to continue the independent review,
+  identify and address every feedback item related to this change, and decide
+  whether the bounded writing improvements belong in the change.
+- **Plan correction:** `c805153` reconciled the proposal, design, tasks, and
+  affected delta specifications for `ADM-R1` through `ADM-R7`.
+- **Execution boundary:** The remediation changed only the affected shared
+  documentation surfaces, five directly affected skills, the synchronized
+  agent block and template, and this change's tasks and evidence. It did not
+  add a writing skill, prose linter, global Codex setting, repository-wide
+  prose sweep, or automated writing score.
+
+### Finding dispositions
+
+These are remediation results, not a review pass. Fresh independent review must
+verify them.
+
+| Finding | Delivered correction |
+| --- | --- |
+| `ADM-R1` | `change-execute` now says documentation tasks run in the normal task loop. Each task uses its plan entry for the reader, owning document, affected references, and proof. The separate documentation correction procedure was removed; documentation uses the existing general correction section. |
+| `ADM-R2` | The affected plan and delivered surfaces no longer use the reported compound labels or phrases except where the documentation standard quotes two of them as bad examples. “Project using the kit” and “kit development” are defined once in the standard. |
+| `ADM-R3` | The human guide now opens with the two outcomes the capability provides. The standalone skill and README describe discoverability, one named documentation update, and read-only assessment as user outcomes. Agent loading procedure was removed from the human guide. |
+| `ADM-R4` | The standard now begins with four practical reasons knowledge should last and human/agent examples. It separates project documentation from lifecycle records, then separates project ownership from kit ownership. It explains removal directly. The default map is project-first and ends with installed-kit reference; the source-repository map contains only local differences and navigation. |
+| `ADM-R5` | The standard now contains three bad-to-better examples and a five-question new-reader check. `change-review` requires passage-specific evidence rather than a list of qualities. Proposal claim `HA-3` asks the owner to judge understandability without hidden context. |
+| `ADM-R6` | The complete installed-kit permission rule remains in the documentation standard. Other changed surfaces retain only the immediate local guard or a link. A focused search found the complete source/install route only in the standard. |
+| `ADM-R7` | The plain-language rule now precedes a complete state-selection sentence and three direct cases. Root `AGENTS.md` and `.openspec-kit/templates/agents-block.md` match exactly. Source-repository kit-development orientation remains above the managed block. |
+
+### Writing approach used
+
+The remediation uses four techniques that directly answer the observed
+failures:
+
+1. lead with the reader's goal or outcome before internal procedure;
+2. replace compressed labels with direct actor-action-next-step sentences;
+3. keep reusable rules in one owner and give secondary surfaces only a local
+   guard plus a link; and
+4. test actual passages as a new reader, then revise the measured gaps.
+
+Concrete examples target the phrases that failed in this change. Stable
+workflow names, phase names, evidence IDs, and capability names were preserved;
+clarity was not used as permission to redesign established naming.
+
+### Execution new-reader check
+
+This is the implementing agent's self-check. It shows that the writing rules
+were applied, but it does not replace the required fresh independent review or
+HA-3.
+
+| Passage and intended reader | Purpose | Actor, action, and next step | Terms and duplication | Self-check result |
+| --- | --- | --- | --- | --- |
+| `.openspec-kit/docs/documentation-management.md:3`, project owner | Opens with the two ways the kit keeps documentation accurate and findable. | The owner can follow the lifecycle explanation or choose the standalone action and then follow its linked skill. | “Project using the kit” is explained only when the installed-file boundary becomes relevant; the guide links instead of copying the full rule. | Passed self-check |
+| `.agents/skills/manage-documentation/SKILL.md:8`, implementing agent | States the three results the skill can produce before qualification procedure. | The agent selects one named outcome, qualifies its exact files, performs it, validates it, checkpoints it, and stops. | Required governance terms retain their stable names; the full installed-kit rule is linked. | Passed self-check |
+| `.agents/skills/change-execute/SKILL.md:98`, executing agent | States that documentation uses the normal task loop and is not a later pass. | The agent completes the ledger task, reads its matching plan entry, updates links, records proof, and uses the next general correction section if the plan is wrong. | No separate documentation-only Update rule remains. | Passed self-check |
+| `.openspec-kit/standards/documentation-map.md:3`, project agent | Explains that the agent applies the standard and the map supplies locations. | The agent starts with project locations, uses a local map only for an actual difference, and consults installed-kit reference last. | “Mapped class” is absent; local-map criteria include a concrete `runbooks/` example. | Passed self-check |
+| `.openspec-kit/standards/documentation.md:39`, planning or reviewing agent | Explains where the plan lives, what each field means, and how tasks use it. | The agent creates the plan, puts each action and proof in the ledger, and uses that ledger during execution. | “Removal” is explained; the fallback plan location is stated in three direct sentences. | Passed self-check |
+| `AGENTS.md:22`, agent entering the repository | Presents the writing rule and one complete state-selection sequence. | The agent continues a related active phase, lets an explicitly named skill inspect its target, or uses prompt-driven mode, then follows the state and footer rules. | The colon now introduces the three cases directly; the block and template are synchronized. | Passed self-check |
+
+### Focused validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 10 active changes and
+  specifications.
+- A Markdown link check resolved 91 local targets across the changed
+  implementation, plan, review, and evidence surfaces. The reusable agent
+  template was correctly resolved as installed root content. No target was
+  missing.
+- All seven delivered `.agents/skills/<name>/SKILL.md` paths exist and have
+  `name` and `description` frontmatter. The distribution file still includes
+  exactly `.agents/skills/` and `.openspec-kit/`.
+- The synchronized managed block was found in root `AGENTS.md` and matched its
+  template exactly. Its 34 lines remain one always-loaded sequence: writing
+  rule, state selection, skill routing, override, state declaration, and final
+  response requirement. The correction improves flow without hiding any of
+  those startup controls.
+- Default-map heading order is project documentation, OpenSpec and roadmap
+  records, optional local project map, then installed-kit reference.
+- The reported jargon search returned no matches in changed implementation
+  surfaces. The documentation standard intentionally retains
+  `context-bounded` and `reusable-kit` only inside labeled bad-to-better
+  examples.
+- A focused route search found the complete source-repository plus
+  installation/upgrade permission rule only in
+  `.openspec-kit/standards/documentation.md`; other surfaces keep only a local
+  guard or link.
+- The documentation standard is 193 lines, down from 200 while adding useful
+  examples and the reader check. The default map is 92 lines, down from 107;
+  the source-repository map is 52 lines, down from 67. Phase-specific loading
+  procedure is now in skills rather than the standard, guide, or local map.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+### Remediation handoff
+
+- Tasks 7.1 through 7.4 are complete.
+- The failed review and its feedback coverage remain unchanged in
+  `findings.md`.
+- HA-1, HA-2, and the new HA-3 remain pending. No acceptance is inferred.
+- This remediation does not certify itself. The only normal next action after
+  the execution checkpoint is a fresh
+  `change-review add-documentation-management`.

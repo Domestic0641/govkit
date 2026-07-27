@@ -15,10 +15,11 @@ project's root `README.md`, root documentation, OpenSpec changes, live
 roadmaps, source code, or content outside the marked kit section in
 `AGENTS.md`.
 
-The [documentation standard](standards/documentation.md) owns shared writing
-and canonical-owner rules. The [documentation
-map](standards/documentation-map.md) owns default kit, project, OpenSpec, and
-roadmap placement plus the optional project overlay.
+The [documentation standard](standards/documentation.md) explains what is
+worth documenting, how a change plans the work, who owns each shared
+instruction, and how to check the writing as a new reader. The [documentation
+map](standards/documentation-map.md) gives default project and lifecycle
+locations and explains when a project needs its own local map.
 The [documentation-management guide](docs/documentation-management.md)
 explains when documentation belongs in the change lifecycle and when to use
 the focused standalone action.
@@ -64,9 +65,10 @@ defines the bounded local checkpoint; push remains separately authorized.
 
 The supporting
 [manage-documentation](../.agents/skills/manage-documentation/SKILL.md) skill
-handles one explicitly authorized project documentation map, bounded sweep, or
-read-only audit. It remains prompt-driven with `Phase: None` and does not
-enter or route lifecycle phases.
+can improve navigation to important project documents, bring one named
+documentation area and its links back in line with current behavior, or audit
+either result. It remains prompt-driven with `Phase: None` and does not enter
+or route lifecycle phases.
 
 ## What owners should expect
 
