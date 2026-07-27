@@ -7,8 +7,9 @@ description: Apply one owner-approved, outcome-preserving correction to a named 
 
 Use this secondary planning skill when new information, owner feedback,
 observed behavior, or a changed owner preference requires a material revision
-to an approved plan, or when an already authorized correction requires
-matching plan wording. Inaccuracy alone is not the defining criterion.
+to an approved plan, or when an already authorized correction makes the plan
+inaccurate. Do not use it merely because different wording would be possible;
+use it when the approved planning record must materially change.
 It is a secondary lifecycle phase when invoked independently. Execution or
 review may use its read-only qualification and exact proposal generation
 automatically. A material planning decision still requires exact owner
@@ -30,9 +31,9 @@ reconciliation:
    check its changed files and evidence dependencies.
 2. Determine whether use is standalone or embedded in an unfinished execution
    or review phase. Embedded use retains the governing phase. Classify whether
-   its existing permission already covers matching plan wording for the same
-   approved result or whether an important new planning decision needs exact
-   correction approval.
+   its existing permission already covers plan updates needed to describe the
+   same approved result accurately or whether an important new planning
+   decision needs exact correction approval.
 3. Name exactly one change and run `openspec status --change <name> --json`.
    Confirm that an approved plan and every required schema artifact exist.
 4. Reconstruct durable context from its roadmap trace
@@ -124,9 +125,9 @@ inspection, destructive or external effects, or an unbounded consequence makes
 execution approval premature. State the recommendation and reason before
 requesting approval.
 
-For matching plan wording needed by an authorized correction, record why the
+When an authorized correction makes the plan inaccurate, record why the
 result, listed files or directly related rules, effects, and risks remain
-unchanged, then reconcile without another routine approval. For an important
+unchanged. Correct the plan without another routine approval. For an important
 new planning decision, obtain explicit owner approval for the exact set and
 disposition before editing. Adding, removing, or materially changing an
 Evidence and Acceptance Plan claim is explicit plan reconciliation; preserve

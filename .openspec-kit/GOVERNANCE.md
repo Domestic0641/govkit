@@ -119,11 +119,11 @@ execution or review, the parent phase remains the reported phase.
   and execution or remediation. Continue without redundant approval. Stop for
   new material scope or risk, changed consequences, missing permission,
   destructive or external effects, or work outside the approved set.
-- Approval for an exact result includes corrections needed to produce that
-  result within the listed implementation and documentation files or areas
-  and directly related rules or files that must remain consistent. This
-  includes implementation fixes, matching plan wording, and repeating
-  evidence made unreliable by those corrections.
+- Approval to produce a specific result also covers corrections needed to
+  produce that same result within the listed files or areas and directly
+  related rules. This includes fixing the implementation, updating the plan so
+  it accurately describes the corrected result, and repeating checks made
+  unreliable by the correction.
 - Request a new owner decision when a correction creates a new result, expands
   beyond the listed files or directly related rules, importantly changes
   architecture, public behavior, permissions, risk, destructive effects, or
@@ -133,28 +133,32 @@ execution or review, the parent phase remains the reported phase.
   action-owned paths only. It excludes unrelated work, push, publication,
   deployment, and destructive recovery.
 
-## Exact owner waivers
+## Owner overrides
 
-The owner may waive a repository-governance check for one action when an exact
-instruction identifies:
+The owner may explicitly waive a prerequisite that this repository requires
+for one governed action. Examples include passing independent review,
+recording human acceptance, or confirming that a roadmap item is ready.
+
+The instruction must identify:
 
 - the target;
 - the requested result; and
-- either the named check to waive or all remaining repository-governance
-  checks for that target and result.
+- either the named prerequisite to waive or all remaining
+  repository-required prerequisites for that target and result.
 
-For example, `complete x and waive all remaining repository-governance checks
-for that completion` is exact. The action identifies the checks affected,
-records each as `waived`, and continues without asking for another routine
-confirmation. Silence, repository state, impatience, an ordinary skill
-invocation, or a vague request such as `finish this` is not a waiver.
+For example, `complete x and waive all remaining repository-required
+prerequisites for that completion` is exact. Before acting, the agent states
+which prerequisites will be skipped and any known risk. It records each
+skipped prerequisite as `waived` and continues without asking the owner to
+confirm the same override again.
 
-A waiver may change which repository checks apply, their order, or their
-evidence requirements. It cannot bypass platform, system, sandbox, or safety
-controls; authorize another person, third party, or external system; expand
-the named target or result; make a false statement true; fabricate evidence;
-or turn a failed operation into success. Record the missing check, known
-limitation, and exact instruction. Never describe `waived` as `passed`.
+Silence, repository status, impatience, an ordinary skill invocation, or a
+vague request such as `finish this` is not an override. An override cannot
+bypass platform, system, sandbox, or safety controls; authorize another
+person, third party, or external system; expand the named target or result;
+make a false statement true; fabricate evidence; or turn a failed operation
+into success. Record the skipped prerequisite, known limitation or risk, and
+exact instruction. Never describe `waived` as `passed`.
 
 ## Clear communication
 
@@ -162,6 +166,9 @@ limitation, and exact instruction. Never describe `waived` as `passed`.
 - Use familiar words. Define a necessary technical term the first time it
   appears.
 - Prefer short sentences, short paragraphs, and lists that are easy to scan.
+- Write for the owner, not for a governance specialist. Use the
+  [documentation writing rules](standards/documentation.md#write) for durable
+  instructions and human guidance.
 - Omit repeated context and routine narration that does not help someone act,
   decide, or verify.
 

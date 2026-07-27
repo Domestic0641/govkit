@@ -2,12 +2,15 @@
 
 ### Automated Evidence
 
-| ID | Claim | Planned check | Expected result |
-| --- | --- | --- | --- |
-| AE-1 | <claim> | <command or observation> | <expected result> |
+#### AE-1 — <claim>
+
+- **Check:** <command or observation>
+- **Expected result:** <expected result>
 
 ### Human Acceptance
 
-| ID | Owner-visible claim | Required observation or decision | Expected result | Timing |
-| --- | --- | --- | --- | --- |
-| HA-1 | <claim> | <observation or satisfaction decision> | <expected result> | After independent review |
+#### HA-1 — <owner-visible claim>
+
+- **Observation or decision:** <observation or satisfaction decision>
+- **Expected result:** <expected result>
+- **Timing:** After independent review

@@ -91,31 +91,37 @@ The [governance contract](../GOVERNANCE.md) owns shared approval and stop rules.
 The [operations and handoffs
 standard](operations-and-handoffs.md) owns checkpoint and handoff procedure.
 
-## Classify item entry and successor transitions
+## When a roadmap item may start and what happens to the next item
 
-Use these shared facts before `change-initiate` enters planning or
-`change-complete` changes roadmap state:
+Before `change-initiate` starts planning:
 
-- A Ready or Active item follows normal initiation qualification.
-- A Proposed item may recover a missed mechanical readiness transition only
-  when accepted and archived predecessor evidence and the current roadmap
-  prove it is the sole declared successor, every dependency is Done, no owner
-  gate or material conflict blocks it, and the stale status or next-action
-  pointer is the only inconsistency. Repair only that item to Ready and its
-  initiation pointer before normal activation.
-- When an incomplete predecessor is the only readiness gate, the owner may
-  authorize early planning only by naming the target, dependency, reason,
-  planning-only effect, and later activation condition. Keep the item Proposed
-  and preserve the normal pointer and unresolved gate.
-- Completion may promote exactly one declared Proposed successor to Ready only
-  when every dependency is Done and no owner gate, revision trigger, or
-  material conflict blocks readiness. Set its initiation pointer in the same
+- **The item is Ready or Active:** use the normal target and approval checks.
+- **The item is Proposed only because a status update was missed:** change it
+  to Ready only when the accepted and archived predecessor evidence and the
+  current roadmap show all of the following:
+  - it is the one declared next item;
+  - every dependency is Done;
+  - no owner decision or important conflict blocks it; and
+  - only its status or next-action pointer is stale.
+  Update that item and pointer, then continue with the normal start.
+- **The owner approves planning before one dependency is complete:** the
+  instruction must name the item, incomplete dependency, reason, planning-only
+  effect, and condition that must be met before activation. Keep the item
+  Proposed and leave the normal next-action pointer and dependency gate in
+  place.
+
+When `change-complete` finishes an item:
+
+- **The roadmap declares one Proposed next item:** mark it Ready only when
+  every dependency is Done and no owner decision, required plan revision, or
+  important conflict blocks it. Update the next-action pointer in the same
   reviewed edit.
-- When that declared successor is already Ready or Active through a separate
-  authorized governed checkpoint, verify the provenance and a pointer coherent
-  with its current state, then preserve both unchanged.
+- **The declared next item is already Ready or Active through a separate
+  approved checkpoint:** verify that checkpoint and confirm the pointer
+  matches the item's current state. Leave both unchanged.
 
-Missing, conflicting, or strategic facts—including multiple credible
-successors or a change to objective, outcome, sequence, dependency, boundary,
-proof, or acceptance—belong in `roadmap-develop`. These classifications do not
-authorize initiation, completion, or another lifecycle action by themselves.
+Use `roadmap-develop` when facts are missing or conflict, more than one next
+item is credible, or the objective, outcome, sequence, dependency, boundary,
+planned proof, or acceptance must change. These rules explain the permitted
+roadmap state; they do not by themselves authorize planning, completion, or
+the next lifecycle action.

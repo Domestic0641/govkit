@@ -135,7 +135,7 @@
   into the conversation without requiring the owner to open the artifacts.
   Validate the revised plan and skill, record R1's remediation evidence, and
   return for fresh independent review.
-- [ ] 5.6 Apply R2's plain-language correction across governance,
+- [x] 5.6 Apply R2's plain-language correction across governance,
   change-boundary, operations, roadmap, documentation, proposal-template,
   agents-block, lifecycle-skill, README, and matching planning surfaces.
   Replace abstract override and plan-consistency terms, state known override

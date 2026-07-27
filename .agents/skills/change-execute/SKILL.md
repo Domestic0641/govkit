@@ -108,8 +108,9 @@ Before choosing a route, classify each exceptional discovery:
 - fix an implementation defect against an adequate plan when the correction is
   needed for the same approved result and remains within the listed files or
   directly related rules;
-- use embedded `change-update` for matching plan wording needed by that
-  authorized correction, then continue without another routine approval;
+- use embedded `change-update` when planning artifacts must be updated to
+  describe that authorized correction accurately, then continue without
+  another routine approval;
 - use `change-update` read-only qualification and exact proposal generation
   when a material plan decision exceeds existing authority;
 - route roadmap strategy to `roadmap-develop`;

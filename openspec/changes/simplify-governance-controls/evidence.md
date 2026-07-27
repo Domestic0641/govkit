@@ -363,3 +363,57 @@ test-query false positives, not implementation failures.
   link to those owners rather than copy a new style policy.
 - **Acceptance status:** HA-1 remains `waived`. HA-2 and HA-3 are paused until
   remediation and fresh independent review pass.
+
+## R2 plain-language remediation
+
+- **Approval:** The owner approved the exact R2 plan-and-remediate correction
+  and asked that a short writing-style instruction be placed in the
+  always-loaded agents block.
+- **Plan checkpoint:** `90a2c28` (`change-update: plan plain-language
+  governance`).
+- **Implementation:** Governance now explains owner overrides as explicit
+  waivers of repository-required prerequisites, gives concrete examples, and
+  requires the agent to state what will be skipped and any known risk before
+  acting without asking for the same confirmation again.
+- **Plain-language ownership:** The documentation standard owns the detailed
+  writing rules. The distributed agents-block template and synchronized root
+  block carry one short always-loaded reminder.
+- **Other corrected surfaces:** The change-boundary standard now explains when
+  a correction stays in the current change or needs a new decision. Operations
+  no longer mentions `acceptance.md`. The roadmap standard presents start and
+  next-item behavior as concrete cases. The evidence-plan template and
+  proposal use per-ID sections instead of tables. Completion guard 6 and every
+  affected lifecycle consumer use the clearer terms. The README now explains
+  prerequisites, owner approval, judicious overrides, built-in human
+  acceptance, and the guided review walkthrough.
+- **Automated evidence:** AE-1 through AE-5 were repeated where affected.
+  Strict validation passed for this change and all 11 active changes and
+  accepted specifications. Fifteen focused R2 contract assertions passed; the
+  managed agents block matches its template; targeted old active terms are
+  absent; 82 local link targets resolve; the new linked headings exist; the
+  distributable scope remains inside `.openspec-kit/` and `.agents/skills/`;
+  and `git diff --check` passed.
+- **Focused-check note:** The first local-link query evaluated the distributed
+  agents-block template as though its relative links were used from the
+  template directory and mishandled root files with no parent path. The
+  placement-aware check validated the template through its synchronized root
+  instance and passed all 82 links. This was a query defect, not an
+  implementation failure.
+- **Cohesion review:** The managed block is 30 lines, above its 25-line review
+  trigger; the complete root `AGENTS.md` is 46 lines. The added four lines are
+  the requested always-loaded style trigger and its link to the detailed
+  owner, so moving them would defeat their purpose. Governance is 213 lines
+  but remains the one canonical state, permission, override, and safety
+  contract. The README is 113 lines, the changed documentation and roadmap
+  standards are 127 lines each, and `change-complete` is 133 lines. Splitting
+  these corrected sections would separate rules from the actions or decisions
+  they explain.
+- **Limitations:** These remain Markdown instruction contracts. Automated
+  checks cannot prove that every future reader will find every passage clear.
+  Fresh independent review and the remaining owner judgments are still
+  required.
+- **Acceptance status:** HA-1 remains `waived` under the owner's exact recorded
+  instruction and does not affirm the revised examples or risk disclosure.
+  HA-2 and HA-3 remain pending until fresh review passes.
+- **Review status:** R2 is remediated but remains open. This execution does not
+  certify its own writing.

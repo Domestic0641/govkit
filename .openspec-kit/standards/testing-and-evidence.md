@@ -46,11 +46,12 @@ canary.
 - For integrated, runtime, workflow, or user-facing claims, exercise the real
   path or the closest safe representative and record observable facts.
 - Every proposal contains an **Evidence and Acceptance Plan**. Automated
-  evidence entries have a stable ID, claim, planned check, and expected
-  result. Human acceptance entries have a stable ID, owner-visible claim,
-  required observation or decision, expected result, and timing. Use the
-  distributed proposal fragment and do not fork an upstream schema solely to
-  add this governance section.
+  evidence uses one readable section per stable ID, with the claim in the
+  heading and labeled fields for the planned check and expected result. Human
+  acceptance uses the same format, with labeled fields for the required
+  observation or decision, expected result, and timing. Use the distributed
+  proposal fragment and do not fork an upstream schema solely to add this
+  governance section.
 - Planning artifacts define the obligations. Once execution begins,
   `evidence.md` preserves every stable ID and records actual commands,
   observations, results, actors or sources, relevant paths or commits, and

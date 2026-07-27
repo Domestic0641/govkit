@@ -7,9 +7,10 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 Use this skill only after one change has completed execution. By default it
 also requires fresh independent review, resolved blocking findings, and
-explicit post-review human acceptance. An exact owner waiver may give a named
-repository check an honest `waived` result under governance. Every proposal
-evidence and acceptance ID must have a terminal result in `evidence.md`.
+explicit post-review human acceptance. An exact owner override may give a
+named repository-required prerequisite an honest `waived` result under
+governance. Every proposal evidence and acceptance ID must have a terminal
+result in `evidence.md`.
 Completion performs no implementation, remediation, planning revision, or
 inferred acceptance.
 
@@ -31,8 +32,8 @@ recoverable ordering, final validation, checkpoint, and handoff.
    `openspec status --change <name> --json`,
    `openspec instructions apply --change <name> --json`, and strict OpenSpec
    validation. Read every reported context file.
-3. Require the following default checks unless governance supplies an exact
-   waiver:
+3. Require the following prerequisites unless governance supplies an exact
+   override:
    - all implementation and proof tasks complete;
    - every automated-evidence and human-acceptance ID from the proposal has an
      actual terminal result in the reviewed `evidence.md`; `not applicable`
@@ -51,21 +52,22 @@ recoverable ordering, final validation, checkpoint, and handoff.
    verified new owner before permitting deletion of an empty superseded
    capability.
 5. For a roadmap-linked non-final item, apply the [roadmap
-   standard](../../../.openspec-kit/standards/roadmaps.md#classify-item-entry-and-successor-transitions).
-   Resolve the completed item's exact Done edit and the route-specific
-   Proposed promotion or separately authorized Ready/Active preservation
-   result before mutation.
-6. Apply governance's exact owner-waiver policy before classifying a default
-   check as unmet. Record each covered check as `waived` with the exact
-   instruction and known limitation, never `passed`, and continue without
-   another routine confirmation. If a check has no honest terminal result, or
-   an operation, permission, scope, safety, or truth condition cannot be
-   satisfied, make no accepted-spec, active-change, archive, roadmap, or link
-   mutation. Report the exact unmet condition and route it to execution,
-   review, acceptance, Update, roadmap development, or owner authority as
-   applicable. Route any roadmap-standard strategic or contradictory case to
-   `roadmap-develop`; do not guess. A waiver does not make a failed operation
-   succeed.
+   standard](../../../.openspec-kit/standards/roadmaps.md#when-a-roadmap-item-may-start-and-what-happens-to-the-next-item).
+   Decide whether the one declared next item should become Ready or should
+   remain in its already approved Ready or Active state.
+6. Handle each missing prerequisite before changing repository state:
+   - If the owner's exact instruction overrides it, state what will be skipped
+     and any known risk before acting. Record it as `waived`, never `passed`,
+     and continue without asking the owner to confirm the same override again.
+   - If no exact override applies, make no specification, active-change,
+     archive, roadmap, or link change. Name what is missing and route it to
+     execution, review, acceptance, `change-update`, roadmap development, or
+     the owner.
+   - If an operation is unsafe, unauthorized, outside scope, impossible to
+     report truthfully, or fails, stop and report the exact condition. An
+     override cannot make a failed operation succeed.
+   - Send missing, conflicting, or strategic roadmap facts to
+     `roadmap-develop`; do not guess.
 7. When every guard passes, emit the governance state block with
    `Phase: completion`, exact owner instruction and acceptance,
    roadmap-driven or change-driven mode, selected target, precise sync,

@@ -68,6 +68,18 @@ synchronized copies.
 ## Write
 
 Apply the [governance communication rules](../GOVERNANCE.md#clear-communication).
+
+- Write for the least familiar intended reader, not for someone who already
+  knows the kit's internal vocabulary.
+- Prefer direct statements about who acts, what they do, and what happens
+  next. Avoid compressed policy phrases and long chains of abstract nouns.
+- Use a heading that names the practical question or action. For example,
+  prefer “When a roadmap item may start” over “Entry qualification.”
+- If an internal term is necessary, define it where the reader first sees it
+  and give a concrete example.
+- Prefer short labeled sections or lists for records people read one item at a
+  time. Use a table only when comparing the same fields across several items
+  is materially easier in rows and columns.
 - Give a concrete placement or behavior example when a rule could be
   misunderstood.
 - Distinguish facts, assumptions, recommendations, decisions, rejected paths,
@@ -75,6 +87,9 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
 - Explain why a consequential question matters and what its answer can change.
 - Put each concept in one canonical location and link to it elsewhere.
 - Do not assume an agent discovers an unlinked hidden file.
+- Before handing off an owner-facing instruction, read it as an owner who has
+  not opened the surrounding artifacts. Rewrite any passage that still needs
+  hidden context or an internal paraphrase to make sense.
 
 ## Use progressive disclosure
 

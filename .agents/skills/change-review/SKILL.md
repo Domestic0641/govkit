@@ -82,12 +82,12 @@ Consolidate related findings into the smallest route:
 
 When correction preserves the approved result, stays within the listed files
 or directly related rules, and adds no important effect or risk, use the
-existing approval for matching plan wording, implementation correction, and
-affected evidence. Present one exact approval request only when the
-change-boundary standard says a new decision is required. Every correction
-returns for fresh independent review unless the owner explicitly waives that
-check; the remediating context and its validation do not certify their own
-result.
+existing approval for the implementation correction, plan updates needed to
+describe it accurately, and affected evidence. Present one exact approval
+request only when the change-boundary standard says a new decision is
+required. Every correction returns for fresh independent review unless the
+owner explicitly waives that check; the remediating context and its validation
+do not certify their own result.
 
 ## Assess acceptance and return
 

@@ -32,10 +32,10 @@ Invocation allows read-only checks before formal planning:
    permission. A roadmap relationship must be durable; repository status or the
    mere existence of a roadmap is not enough. Resolve ambiguity before entry.
    Apply the [roadmap
-   standard](../../../.openspec-kit/standards/roadmaps.md#classify-item-entry-and-successor-transitions)
-   to select normal Ready/Active entry, narrow missed-transition recovery, or
-   an exactly approved early-planning exception. Route every ineligible or
-   strategic case to `roadmap-develop`.
+   standard](../../../.openspec-kit/standards/roadmaps.md#when-a-roadmap-item-may-start-and-what-happens-to-the-next-item)
+   to decide whether the item may start normally, needs one obviously missed
+   Ready-status update, or has exact approval for early planning. Route every
+   ineligible or strategic case to `roadmap-develop`.
 5. Apply the operations standard's starting-state and overlap checks. The
    phase-specific changed files may include the change root; an approved
    mechanical roadmap link or status transition; approved support records; and
@@ -44,13 +44,13 @@ Invocation allows read-only checks before formal planning:
    `.openspec-kit/GOVERNANCE.md` with `Phase: planning`, the exact
    invocation and approved artifacts, roadmap-driven or change-driven mode, the
    checked target, and the exact allowed paths. Then begin phase work.
-7. Apply the selected roadmap-standard route. Normal Ready planning moves the
-   item to Active; Active remains Active. Qualified recovery first repairs only
-   the selected item and its initiation pointer, then performs the normal
-   activation. Early planning leaves the item Proposed and the normal pointer
-   unchanged and records its approval, unresolved dependency, and activation
-   condition in the proposal. Include any roadmap edit in the checkpoint. Do
-   not treat planning permission as execution or delivery authority.
+7. Apply the selected roadmap case. A Ready item becomes Active; an Active item
+   stays Active. If only an obviously missed Ready status or pointer needs
+   correction, make that narrow edit before activation. Approved early
+   planning leaves the item Proposed and the normal pointer unchanged and
+   records its approval, unresolved dependency, and activation condition in
+   the proposal. Include any roadmap edit in the checkpoint. Do not treat
+   planning permission as execution or delivery authority.
 
 The owner instruction selects this skill and allows the check; the checked
 target and shared state block establish formal planning. Questions,
@@ -161,7 +161,7 @@ Before presenting the pending plan, verify that it:
 For a normally activated roadmap item, update the canonical roadmap next-action
 pointer to `change-execute <selected-change>` when the plan becomes
 apply-ready, in the same planning checkpoint. Apply the roadmap standard's
-route-specific result for recovery and early planning.
+case-specific result for a missed Ready update or early planning.
 
 Run strict OpenSpec validation and report the evidence and its limitations.
 Apply the [testing and evidence

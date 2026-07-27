@@ -61,35 +61,38 @@ is complete. The combined change must still meet every sufficiency criterion.
 Task count, file count, and estimated size are warning signals, not quotas or
 substitutes for this test.
 
-## Correcting an approved plan
+## Decide whether a correction stays in this change
 
-Use a planning update only when new information, owner feedback, observed
-behavior, or a changed owner preference requires a material revision to an
-approved plan. The correction may add, remove, narrow, or expand local scope;
-revise requirements, decisions, tasks, research, validation, documentation,
-evidence, acceptance, or approach; and change local intent when it still
-pursues the same ultimate outcome, fits the same roadmap objective and item
-when one exists, and remains one coherent governed execution. Ordinary
-implementation detail already permitted by the plan needs no update.
+A correction stays in the current change when it still produces the same
+outcome, fits the same roadmap item when one exists, and can be delivered and
+proved in the same execution.
 
-A changed roadmap objective, item, sequence, boundary, or proof belongs to
-roadmap development. An independent outcome or work that no longer fits one
-execution belongs in a new or split change.
+Use `change-update` when owner feedback, observed behavior, or new information
+makes the approved plan materially inaccurate. Update the affected
+requirements, decisions, tasks, evidence, acceptance, or approach so the plan
+describes the corrected result. Ordinary implementation detail already
+allowed by the plan does not need a planning update.
 
-## Correcting an approved result
+For example, if review finds that a workflow instruction is unclear, rewriting
+that instruction and updating the plan to describe the clearer wording can
+remain in the same change when the behavior and risk stay the same.
 
-Classify an implementation fix, matching plan wording, or repetition of
-evidence invalidated by that correction as work toward the approved result
-when it does not change the intended outcome or add an important effect or
-risk. Classify a new outcome, expanded boundary, importantly different
-behavior or risk, or new destructive, external, or permission consequence as
-a new decision. The [governance
-contract](../GOVERNANCE.md#approval-and-scope-rules) owns whether the existing
-approval covers the classified correction.
+## Decide when a correction needs a new decision
 
-Use `change-update` when the approved plan itself needs a material revision.
-Route a changed roadmap objective, item, sequence, boundary, or proof to
-roadmap development and an independent outcome to a separate change.
+An implementation fix, an update that makes the plan describe that fix
+accurately, and checks repeated because of the fix all remain work toward the
+approved result when they add no important effect or risk. Governance decides
+whether the existing approval covers that work.
+
+Ask the owner for a new decision when the correction creates a new outcome,
+expands beyond the approved files or directly related rules, importantly
+changes behavior or risk, or adds a destructive, external, or permission
+effect.
+
+Use roadmap development when the objective, roadmap item, sequence,
+dependencies, boundaries, or planned proof must change. Use a separate change
+when the correction has become an independent outcome or no longer fits one
+coherent execution.
 
 ## Change versus roadmap
 

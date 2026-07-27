@@ -77,6 +77,8 @@
   clearer headings and examples. Remove the `acceptance.md` reference from
   operations, strengthen the canonical writing rules in the documentation
   standard, update all affected consumers and planning records consistently,
-  re-run the relevant evidence, and return for fresh independent review.
-  Human acceptance is paused; HA-1 remains honestly `waived`, while HA-2 and
-  HA-3 remain pending.
+  re-run the relevant evidence, and return for fresh independent review. The
+  plan and implementation corrections are complete and focused validation
+  passed. R2 is remediated but remains open until fresh independent review
+  passes. Human acceptance is paused; HA-1 remains honestly `waived`, while
+  HA-2 and HA-3 remain pending.

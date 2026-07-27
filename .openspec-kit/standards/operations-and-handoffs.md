@@ -24,8 +24,7 @@ claim, command or observation, result, actor or source, relevant path or
 commit, and limitation. Append independent-review, human-acceptance,
 completion, archive, and roadmap-transition results as those actions occur.
 Keep the file concise, link findings and tasks instead of copying them, and
-preserve it with the change after archive. Do not create a separate
-`acceptance.md`.
+preserve it with the change after archive.
 
 Keep `tasks.md` limited to implementation, required documentation, cleanup,
 validation, evidence collection, and concise evidence status or links.

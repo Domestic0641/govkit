@@ -58,19 +58,34 @@ The kit installs six governed skills:
 
 Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
-Independent review and ordinary checks remain the default. An exact owner
-instruction may waive a repository check for one named target and result under
-the governance rule; waived checks are recorded honestly and never presented
-as passes. Platform and system controls, truthfulness, external authority, and
-failed operations remain outside that waiver.
+
+## What owners should expect
+
+Each governed action has prerequisites and may need owner approval before it
+can change repository state or move to the next phase. For example, completing
+a change normally requires finished delivery work, recorded evidence, a fresh
+independent review, resolved blocking findings, and explicit owner acceptance.
+
+The owner may explicitly override a repository-required prerequisite for one
+named target and result. Use this option judiciously. Before acting, the agent
+must state what will be skipped and any known risk. The skipped prerequisite
+is recorded as `waived`, not `passed`, and an exact override does not require a
+second confirmation. Platform and system controls, truthfulness, authority
+over other people or external systems, and failed operations cannot be
+overridden.
+
+Every change plan includes human acceptance so the owner can judge whether the
+delivered outcome is actually acceptable, not merely whether automated checks
+passed. After independent review, `change-review` offers either a guided
+walkthrough of those acceptance items or one combined response. In the guided
+route, the agent explains each claim, available evidence, requested
+observation or decision, expected result, and safe alternatives before asking
+for the owner's result.
 
 Delivery tasks end when implementation, required documentation, cleanup,
-validation, and evidence collection are complete. Review, human acceptance,
-completion, archive, and roadmap transitions are recorded by their owning
-workflows in the change's `evidence.md`, not as unfinished delivery tasks.
-Human acceptance remains explicit after passing review but is sized to the
-owner-visible claims and risks that still need judgment. Completion never
-infers it from a completion request.
+validation, and evidence collection are complete. Later review, owner
+acceptance, completion, archive, and roadmap results are recorded in the
+change's `evidence.md`; they do not remain as unfinished delivery tasks.
 
 The five change-lifecycle phase names are `planning`, `update`, `execution`,
 `review`, and `completion`. `Apply` is the upstream OpenSpec mechanism used
