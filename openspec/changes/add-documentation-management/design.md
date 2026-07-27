@@ -110,6 +110,26 @@ source-maintenance work and later reaches consumers only through installation
 or upgrade. Neither map grants authority to edit a document, specification,
 change, or roadmap merely because it names that surface.
 
+The documentation standard will state the installed-kit boundary as a
+prominent direct prohibition, not an implication:
+
+> In a consumer project, treat `.openspec-kit/` and `.agents/skills/` as
+> read-only. Do not edit them during ordinary project implementation,
+> documentation, cleanup, or standalone documentation work.
+
+Direct edits to those trees are allowed only when the selected governed target
+is a change to the governance kit in its source-maintenance repository.
+Installation or upgrade may synchronize an exact approved kit version into a
+consumer project under its own authority; that is not permission for an agent
+to improvise local kit edits. When project work reveals a needed kit change,
+the agent leaves the installed files unchanged and reports the source-kit
+change and later installation or upgrade route.
+
+The default map will repeat only a short “installed kit — read-only during
+project work” consequence and link to the standard. The human guide,
+`manage-documentation`, and all five lifecycle integrations will enforce the
+same boundary without restating the full rule.
+
 The implementation will use these owners:
 
 | Concern | Canonical owner | Consumer behavior |
@@ -345,7 +365,7 @@ acceptance remain required.
 | Scope element | Audience and durable need | Canonical owner and location | Action | Consumers | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Shared documentation rules | Agents deciding what knowledge to retain and how to maintain it | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General classification, canonicality, navigation, link maintenance, and authority rules exist once |
+| Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work treats `.openspec-kit/` and `.agents/skills/` as read-only and routes desired kit changes to source maintenance |
 | Generic placement and overlay mechanics | Consumer projects using the default locations and projects with real local divergence | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project overlays, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Scenario coverage plus skill/spec responsibility review |
 | Standalone project-documentation action | Owners needing one project map or focused project-owned sweep outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Project-first read-only and write-boundary scenarios; skill discovery check |
@@ -371,6 +391,10 @@ acceptance remain required.
 - **Self-hosting needs could distort the consumer default** → start every
   decision and proof pass with ordinary project-owned documentation; isolate
   this repository's extra kit-maintenance routing in its project overlay.
+- **An agent could mistake a mapped installed-kit path for write authority** →
+  put the direct read-only prohibition in the documentation standard, retain a
+  concise warning in the map and guide, exclude both kit trees from consumer
+  write sets, and test the route-to-source behavior.
 - **Accepted lifecycle behavior could be lost during wrapper edits** → compare
   each shared edit with current skills and accepted specs and prove that all
   existing authority, overlap, recovery, remediation, evidence, and stop

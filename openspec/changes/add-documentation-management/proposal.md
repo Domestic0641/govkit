@@ -69,6 +69,10 @@ and before the kit is installed into consumer projects.
 - Make project-owned documentation the normal target. Reusable kit
   documentation is a separate owner class used by kit source maintenance, not
   the default model for consumer-project documentation work.
+- State prominently that `.openspec-kit/` and `.agents/skills/` are read-only
+  during consumer-project work. Direct edits require a governed governance-kit
+  source-maintenance target; installation and upgrade may only synchronize an
+  exact authorized kit version.
 - Give each lifecycle wrapper only its phase-specific duty: initiation plans,
   Update reconciles material plan changes, execution implements and records
   deviations, review independently audits, and completion requires the
@@ -144,7 +148,8 @@ and before the kit is installed into consumer projects.
   default documentation map before applying this repository's overlay.
 - **Expected result:** Project behavior routes to project-owned documentation,
   no overlay is required when default locations suffice, and installed kit
-  files remain outside the ordinary documentation write set.
+  files remain read-only and outside the ordinary documentation write set;
+  desired kit edits route to governed source maintenance.
 
 #### AE-3 — Current lifecycle and distribution behavior is preserved
 
@@ -188,6 +193,9 @@ claims from specifications, and make the maps' routing, navigation, and
 permission roles explicit. The owner then clarified that self-host-specific
 document listings belong in the project overlay and general documentation
 guidance belongs in the documentation standard rather than the placement map.
-Execution remains pending. Invoking
+The owner further required the standard to state unambiguously that installed
+kit files are not edited during consumer-project work unless the governed
+target is governance-kit source maintenance, with exact installation or
+upgrade synchronization kept separate. Execution remains pending. Invoking
 `change-execute add-documentation-management` for this complete unchanged
 checkpointed revision constitutes plan-and-execute approval.

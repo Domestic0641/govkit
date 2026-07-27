@@ -76,6 +76,22 @@ repository's individual kit documents or maintenance entry points. A
 self-hosting project overlay MAY name and link its significant actual kit and
 project documents when those links help its people or agents navigate.
 
+In a consumer project, documentation planning, execution, standalone sweeps,
+and related project work SHALL treat `.openspec-kit/` and `.agents/skills/` as
+read-only inputs. They SHALL NOT add either tree to an ordinary project write
+set or directly edit installed kit content to describe or accommodate project
+behavior.
+
+Direct edits to those trees SHALL require a selected governed target whose
+outcome is maintenance of the governance kit in its source repository.
+Installation or upgrade MAY synchronize an exact authorized kit version into
+a consumer project under its own workflow, but SHALL NOT convert ordinary
+project or documentation authority into permission for ad hoc installed-kit
+edits. When consumer work identifies a needed kit change, the action SHALL
+leave installed files unchanged and route the finding to governed kit source
+maintenance and, after that result exists, the applicable installation or
+upgrade path.
+
 Each durable concept SHALL have one canonical owner. Other surfaces SHALL
 retain only the local trigger, value, consequence, or orientation needed by
 their audience and SHALL link to the owner rather than copy the complete
@@ -117,6 +133,18 @@ artifacts remain governed by their existing lifecycle workflows.
 #### Scenario: Default map describes installed kit ownership
 - **WHEN** a consumer needs to distinguish installed kit guidance from project-owned documentation
 - **THEN** the default map routes the generic kit-owned classes without listing documents unique to the kit's source repository
+
+#### Scenario: Consumer documentation would change an installed kit file
+- **WHEN** ordinary project work identifies desired wording or behavior changes under `.openspec-kit/` or `.agents/skills/`
+- **THEN** the agent excludes those paths from its write set, leaves them unchanged, and reports the governance-kit source-maintenance route
+
+#### Scenario: Governed work targets the governance kit itself
+- **WHEN** an approved governance-kit source change names kit-owned standards, guides, templates, or skills in its write set
+- **THEN** those source paths may be edited within that change's exact authority and evidence obligations
+
+#### Scenario: Installation or upgrade writes the installed kit
+- **WHEN** an authorized installation or upgrade synchronizes an exact approved kit version into a consumer project
+- **THEN** it may write the installed kit paths only as defined by that workflow and does not authorize unrelated local modifications
 
 #### Scenario: General guidance appears in the placement map
 - **WHEN** a map passage defines reusable canonicality, link-maintenance, navigation, lifecycle, or permission behavior
