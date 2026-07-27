@@ -364,6 +364,35 @@ test-query false positives, not implementation failures.
 - **Acceptance status:** HA-1 remains `waived`. HA-2 and HA-3 are paused until
   remediation and fresh independent review pass.
 
+## Owner override and resumed human acceptance
+
+- **Fresh-review result:** `waived`.
+- **Owner instruction:** “i waive the fresh review.”
+- **Target and effect:** The owner waived fresh independent review of the R3
+  combined-first acceptance remediation for
+  `simplify-governance-controls`, allowing post-remediation human acceptance
+  to resume.
+- **Known limitation stated before recording:** Focused automated checks
+  passed, but no separate reviewer confirmed that the updated plan and skill
+  match or looked for a subtle usability or coherence defect. This is not an
+  independent review pass.
+- **Finding disposition:** R3's plan and implementation remediation is
+  complete. Its remaining fresh-review prerequisite is terminal as `waived`;
+  the finding is closed without claiming independent verification.
+
+### HA-3 — The governance instructions are clear and proportionate
+
+- **Result:** `passed`.
+- **Actor and observation:** Repository owner: “HA-3 is approved (I reviewed
+  the governance instructions and they were revised as per my feedback).”
+- **Expected result:** The owner is satisfied that the initiation, review,
+  completion, roadmap, agents-block, and README guidance is understandable,
+  useful, and proportionate.
+- **Limitation:** This records the owner's judgment; it does not replace the
+  automated link, validation, or consistency evidence already recorded.
+- **Remaining acceptance:** HA-2 remains pending guided verification. HA-1 is
+  `waived`.
+
 ## Combined-first acceptance remediation
 
 - **Plan checkpoint:** `5307914` (`change-update: default review acceptance

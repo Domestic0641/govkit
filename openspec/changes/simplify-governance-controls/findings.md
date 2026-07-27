@@ -110,6 +110,8 @@
   plan-and-remediate correction. Reconcile the four planning artifacts, update
   only `.agents/skills/change-review/SKILL.md`, run focused validation, and
   return for fresh independent review. The plan and skill correction are
-  complete and focused validation passed. R3 is remediated but remains open
-  until fresh independent review passes. HA-1 remains `waived`; HA-2 and HA-3
-  are paused.
+  complete and focused validation passed. The owner explicitly waived fresh
+  independent review of R3 after being told that a separate reviewer might
+  catch a subtle plan, skill, or usability defect. R3 is closed with its
+  review prerequisite recorded as `waived`, not `passed`. HA-1 remains
+  `waived`, HA-3 is `passed`, and HA-2 remains pending guided verification.
