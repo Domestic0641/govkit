@@ -192,3 +192,54 @@ Every approved scope element has one delivered action or preserved `NONE`:
 - Independent review and HA-1/HA-2 remain pending. The only normal next
   governed action is
   `change-review add-documentation-management`.
+
+## Independent review — `cd87da42438abd1b03c953ecd30f947310df55ea`
+
+- **Result:** Failed. Seven actionable findings were recorded in
+  [`findings.md`](findings.md); five are blocking and two are high severity.
+- **Reviewer scope:** The implementation and planning artifacts were read-only.
+  Review writes are limited to this evidence entry and the findings record.
+- **Qualification:** The reviewed worktree was clean at `cd87da4`, all 26
+  tasks were marked complete, and OpenSpec reported a complete `spec-driven`
+  change.
+
+### Upstream verification result
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | 26/26 tasks marked complete; 10 requirements and 45 scenarios have corresponding delivered surfaces. |
+| Correctness | Failed. The delivered procedure diverges from the intended task-ledger integration and does not meet the writing and audience-fit requirements. |
+| Coherence | Failed. Shared rules are repeated, different classification questions are mixed, and documentation appears as a second execution workflow. |
+
+Commands and observations:
+
+- `openspec.cmd status --change add-documentation-management --json` reported
+  a complete `spec-driven` plan.
+- `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported all 26 tasks complete and
+  identified the proposal, design, tasks, and seven delta specifications as
+  required context. Every reported file was reviewed.
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- A direct count found 10 requirements and 45 scenarios in seven delta
+  specifications.
+- `git diff --check 840e466 cd87da4` passed.
+- The implementation diff contains 15 paths and 677 added lines. Each changed
+  lifecycle skill, standard, map, guide, entry point, task record, and execution
+  evidence surface was compared with the plan and the owner's attached
+  feedback.
+
+### Independent judgment
+
+Structural validation and link evidence remain useful but do not establish
+communication quality. Task 6.4 was marked complete without evidence that the
+writing rules were applied to actual passages. The owner's cold reading found
+unclear terminology, process-first explanations, repeated rules, and an
+ambiguous execution sequence. HA-1 and HA-2 test routing and discoverability;
+neither asks the owner to judge whether the instructions themselves are clear
+and useful.
+
+Review therefore records no pass and no acceptance readiness. The exact
+feedback-to-finding trace and the smallest authorized correction route are in
+`findings.md`. Any correction must update the plan where necessary, remediate
+the delivered surfaces, repeat invalidated evidence, checkpoint the result,
+and return for a fresh independent review.
