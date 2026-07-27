@@ -28,5 +28,6 @@
   one-requirement-at-a-time walkthrough or a combined response. In guided
   mode, review supplies the claim, artifact-grounded evidence, requested
   observation or decision, expected result, and safe alternatives without
-  requiring the owner to open artifacts. Focused validation passed. R1 is
-  remediated but remains open until fresh independent review passes.
+  requiring the owner to open artifacts. Focused validation passed. Fresh
+  independent review of implementation commit `b8103ad` verified both routes
+  against the corrected plan and closed R1 with no remaining action.

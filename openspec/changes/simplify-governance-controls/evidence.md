@@ -270,3 +270,53 @@ test-query false positives, not implementation failures.
 - **Review status:** R1 is remediated but remains open. This remediation does
   not certify itself; acceptance remains pending until fresh independent
   review passes.
+
+## Fresh independent review at `b8103ad`
+
+- **Overall result:** Passed with no new actionable findings. R1 is resolved
+  by fresh independent review.
+- **Reviewed implementation commit:**
+  `b8103ad482bfac700e3495dfbcefbf84ff5b3770`
+  (`change-execute: guide acceptance review`).
+- **Git scope:** The current result contains 20 action-owned paths relative to
+  the pre-execution checkpoint: 13 distributable paths under
+  `.openspec-kit/` or `.agents/skills/`, the synchronized root `AGENTS.md`,
+  and six change-local planning, task, finding, and evidence records.
+  Roadmaps, accepted specifications, downstream change roots, push,
+  publication, and external effects remain excluded.
+
+### Upstream Verify scorecard
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | Passed: 22/22 delivery tasks complete; all 12 delta requirements and 46 scenarios have corresponding implementation or preserved evidence. |
+| Correctness | Passed: the guided route supplies each stable claim, artifact evidence, requested observation or decision, expected result, and safe alternatives before recording its result; the combined route preserves concise all-at-once handling. Both routes wait until all IDs are resolved before overall satisfaction and completion direction. |
+| Coherence | Passed: the remediation changes only post-review acceptance guidance, preserves HA-1 through HA-3 and the four honest terminal results, and leaves waiver, correction, evidence, completion, and roadmap behavior unchanged. |
+
+### Standards and validation assessment
+
+- Roadmap item 4, the corrected proposal and design, the six capability
+  deltas, and the current implementation agree. The correction adds no new
+  outcome, permission, external effect, destructive effect, or material risk.
+- Architecture, change-boundary, coding, documentation, documentation-map,
+  testing/evidence, operations/handoff, permission, failure-preservation, and
+  distribution requirements pass. The guided route removes the artifact
+  self-service burden identified by R1 without duplicating acceptance policy.
+- `openspec.cmd validate simplify-governance-controls --strict` passed.
+  `openspec.cmd validate --all --strict` passed all 11 active changes and
+  accepted specifications. Fourteen focused guided/combined assertions
+  passed. Exact scope checks confirmed that roadmaps, accepted specifications,
+  and both downstream change roots are unchanged. No `acceptance.md` exists,
+  and `git diff --check ff5cf44..b8103ad` passed.
+
+### Limitations and acceptance readiness
+
+- These are Markdown workflow contracts. Static inspection cannot prove every
+  future conversational interpretation, so the three owner-visible judgments
+  remain necessary.
+- Automated evidence AE-1 through AE-5 remains `passed`. Human acceptance
+  HA-1 through HA-3 is ready for the owner's post-review decision and remains
+  honestly pending until the owner responds.
+- The live roadmap still contains its pre-execution update wording. Completion
+  owns the authorized roadmap transition after acceptance; review did not edit
+  strategy or infer that later action.
