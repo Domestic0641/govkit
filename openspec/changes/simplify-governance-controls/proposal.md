@@ -56,10 +56,12 @@ owner to waive a governance check for one named result.
   that evidence unreliable.
 - Match human acceptance to visible risk and record each obligation as
   `passed`, `delegated`, `not applicable`, or `waived` instead of requiring a
-  fixed series of confirmations. After review, offer either a guided
-  one-requirement-at-a-time walkthrough or one combined response. In the
-  guided route, bring the relevant artifact evidence into each step so the
-  owner does not have to open and reconstruct the planning records.
+  fixed series of confirmations. After review, start with a concise combined
+  overview of every outstanding acceptance check and enough evidence to
+  understand each one. Let the owner answer them together or request a guided
+  one-requirement-at-a-time walkthrough. In the guided route, bring the
+  relevant artifact evidence into each step so the owner does not have to open
+  and reconstruct the planning records.
 - Define each shared rule once in governance or a shared standard. Keep the
   lifecycle skills short and consistent by linking to those rules.
 - Keep the accepted transition-recovery behavior while moving shared roadmap
@@ -256,3 +258,21 @@ complete unchanged checkpointed plan constitutes plan-and-execute approval.
   strategy, or completion authority.
 - **Permission:** The owner explicitly approved this plan-and-remediate
   correction and the required fresh independent review.
+
+## Combined-First Acceptance Correction
+
+- **Owner feedback:** After selecting guided acceptance, the owner asked that
+  future reviews first list every outstanding acceptance check with concise
+  high-level details, then let the owner continue with a combined answer or
+  request guided help.
+- **Approved result:** Preserve HA-1 through HA-3 and their four honest result
+  choices. After review passes, present one concise combined overview with
+  each outstanding ID's claim, relevant evidence, expected result, and safe
+  alternatives. Accept a combined response immediately or, when requested,
+  continue one ID at a time with the fuller guided evidence.
+- **Boundary:** This changes only the default presentation order after review.
+  It does not change any acceptance claim, evidence requirement, terminal
+  result, satisfaction or completion decision, review independence, roadmap
+  strategy, permission, or other lifecycle workflow.
+- **Permission:** The owner's exact request authorizes this bounded
+  plan-and-remediate correction and the required fresh independent review.

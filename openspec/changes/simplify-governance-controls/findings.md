@@ -83,3 +83,31 @@
   the corrected result and closed R2 with no remaining action. HA-1 remains
   honestly `waived`; HA-2 and HA-3 are ready for the owner's post-review
   decision.
+
+## Review correction R3: acceptance should open with useful combined context
+
+- **Severity:** Blocking.
+- **Affected requirement and paths:** `change-review` — Post-review human
+  acceptance and completion invitation; `proposal.md`, `design.md`,
+  `tasks.md`, `specs/change-review/spec.md`, and
+  `.agents/skills/change-review/SKILL.md`.
+- **Standard:** Testing and evidence requires proportionate acceptance.
+  Documentation requires owner-facing instructions to start with the purpose,
+  evidence, and next decision rather than making the owner reconstruct hidden
+  context.
+- **Evidence:** After the fresh review pass at `5baf9d3`, review listed only
+  the names of HA-2 and HA-3 and asked the owner to choose guided or combined
+  handling. The owner requested that future reviews first show all outstanding
+  checks with concise high-level details, then let the owner answer them
+  together or ask for guided help.
+- **Consequence:** The current route-selection turn delays the useful
+  acceptance context and does not guarantee that an owner sees what remains
+  before choosing how to proceed.
+- **Classification:** Outcome-preserving plan and implementation correction.
+  The correction changes only the default presentation order and preserves
+  every acceptance claim, result, evidence obligation, and completion guard.
+- **Disposition:** The owner's exact request authorizes a bounded
+  plan-and-remediate correction. Reconcile the four planning artifacts, update
+  only `.agents/skills/change-review/SKILL.md`, run focused validation, and
+  return for fresh independent review. R3 remains open until that review
+  passes. HA-1 remains `waived`; HA-2 and HA-3 are paused.

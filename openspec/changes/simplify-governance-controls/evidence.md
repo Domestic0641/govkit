@@ -469,3 +469,23 @@ test-query false positives, not implementation failures.
   `waived` under the owner's recorded exact instruction; that waiver does not
   affirm the revised examples or risk disclosure. HA-2 and HA-3 remain pending
   and are ready for the owner's post-review judgment.
+
+## Owner-directed combined-first acceptance correction
+
+- **Owner instruction:** “can you do a quick change update to ensure that the
+  change review skill actually does as you promise in the future.”
+- **Requested behavior:** Passing review should first present a concise
+  combined overview of every outstanding acceptance check with high-level
+  details, then let the owner answer together or request guided handling.
+- **Finding:** Blocking review finding R3 is recorded in
+  [`findings.md`](findings.md). The pass at `5baf9d3` no longer establishes
+  acceptance readiness for the corrected presentation behavior.
+- **Classification:** This preserves roadmap item 4, the same HA-1 through
+  HA-3 claims, the four terminal results, and completion authority. It changes
+  only the default post-review presentation order.
+- **Approval and disposition:** The exact owner instruction authorizes a
+  bounded plan-and-remediate correction to the four planning artifacts,
+  review records, and `.agents/skills/change-review/SKILL.md`, followed by
+  fresh independent review.
+- **Acceptance status:** HA-1 remains `waived`. HA-2 and HA-3 are paused until
+  remediation and fresh independent review pass.

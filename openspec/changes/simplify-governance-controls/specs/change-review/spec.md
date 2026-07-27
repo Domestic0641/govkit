@@ -69,8 +69,11 @@ or removal SHALL be reconciled through `change-update`.
 
 Review SHALL preserve earlier observations when their claim, behavior,
 evidence, risk, and owner-visible effect remain unchanged. After review passes,
-it SHALL summarize the remaining IDs and offer the owner either a guided
-one-requirement-at-a-time walkthrough or one combined response.
+it SHALL start with a concise combined overview of every remaining ID. For
+each ID, the overview SHALL state the claim, high-level relevant evidence,
+expected result, and safe alternatives. It SHALL let the owner answer every
+remaining ID together or request a guided one-requirement-at-a-time
+walkthrough.
 
 For a guided walkthrough, review SHALL bring forward each requirement's claim,
 relevant artifact evidence, requested observation or decision, expected
@@ -79,13 +82,13 @@ SHALL help interpret the response and record the result before advancing.
 The owner SHALL NOT need to open the planning or evidence artifacts merely to
 understand the requirement.
 
-For a combined response, review SHALL present the remaining IDs, observations
-or decisions, expected results, available evidence, and safe alternatives
-together. After every requirement has a result, review SHALL ask for overall
-satisfaction and whether completion should proceed; the combined route MAY
-include those decisions in the same question. Each obligation SHALL have one
-recorded result: `passed`, `delegated`, `not applicable`, or `waived`.
-Review SHALL NOT infer a result or describe a waiver as a pass.
+For a combined response, review SHALL accept the owner's results directly from
+the initial overview or present more detail when requested. After every
+requirement has a result, review SHALL ask for overall satisfaction and
+whether completion should proceed; the combined route MAY include those
+decisions in the same question. Each obligation SHALL have one recorded
+result: `passed`, `delegated`, `not applicable`, or `waived`. Review SHALL NOT
+infer a result or describe a waiver as a pass.
 
 The remaining observations and their eventual results SHALL be recorded in
 `evidence.md`. Review SHALL NOT create `acceptance.md`.
@@ -100,17 +103,23 @@ The remaining observations and their eventual results SHALL be recorded in
 - **THEN** review presents the smallest set of actions covering the distinct
   claims and risks before the combined satisfaction and completion question
 
+#### Scenario: Review opens acceptance
+- **WHEN** independent review passes and acceptance requirements remain
+- **THEN** review immediately presents every remaining ID with its claim,
+  high-level relevant evidence, expected result, and safe alternatives, then
+  lets the owner answer them together or request guided handling
+
 #### Scenario: Owner chooses a guided walkthrough
-- **WHEN** the owner wants help assessing the remaining acceptance requirements
+- **WHEN** the owner requests help after the combined overview
 - **THEN** review explains and resolves one stable ID at a time from the
   relevant artifact evidence without requiring the owner to open those
   artifacts, then asks once for overall satisfaction and completion direction
 
 #### Scenario: Owner chooses a combined response
-- **WHEN** the owner prefers to decide all remaining acceptance requirements together
-- **THEN** review presents their claims, evidence, expected results, and safe
-  alternatives in one concise block and accepts one combined result,
-  satisfaction, and completion response
+- **WHEN** the owner decides the remaining acceptance requirements from the
+  initial overview
+- **THEN** review accepts one combined result, satisfaction, and completion
+  response without requiring another route-selection turn
 
 #### Scenario: Review refines an observation
 - **WHEN** independent review finds that a planned human observation needs
