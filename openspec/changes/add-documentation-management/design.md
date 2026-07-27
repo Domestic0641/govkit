@@ -97,6 +97,12 @@ classes. An overlay may additionally link significant project entry points,
 canonical documents, and local indexes when that helps people or agents
 navigate, while local indexes own any useful per-file catalog.
 
+The reusable default map will retain generic kit classes because consumer
+projects must be able to distinguish installed governance, human guides,
+templates, and workflow skills from project-owned documentation. It will not
+list this source repository's individual kit documents or maintenance entry
+points. Those concrete self-hosting links belong in this repository's overlay.
+
 Placement and permission remain separate. Updating a project overlay can be
 part of an approved change or an explicitly authorized standalone
 `manage-documentation` action. Updating the reusable default map is kit
@@ -108,8 +114,8 @@ The implementation will use these owners:
 
 | Concern | Canonical owner | Consumer behavior |
 | --- | --- | --- |
-| Documentation quality, canonicality, progressive disclosure, maintenance, and plan fields | `.openspec-kit/standards/documentation.md` | Skills and guides link and state only their local consequence |
-| Default project and lifecycle placement | `.openspec-kit/standards/documentation-map.md` | Plans use it without requiring local configuration |
+| Documentation classification, quality, canonicality, progressive disclosure, consumer-link maintenance, permission boundary, and plan fields | `.openspec-kit/standards/documentation.md` | Skills, maps, and guides link and state only their local consequence |
+| Generic default locations, path-specific examples, and overlay mechanics | `.openspec-kit/standards/documentation-map.md` | Plans use it without requiring local configuration |
 | Project-specific routing | Optional project-owned `docs/documentation-map.md` overlay | Refines only the project's real audiences, locations, entry points, and local rules |
 | Normative observable behavior | OpenSpec accepted specifications | Skills implement the corresponding local procedure |
 | Phase procedure | The applicable lifecycle skill | Each wrapper loads the shared contract and performs only its phase duty |
@@ -120,6 +126,22 @@ This avoids three rejected extremes: treating this self-hosting repository as
 the default project shape, one large documentation skill that re-routes all
 lifecycle phases, and separate planning, execution, review, and completion
 documentation skills that duplicate discovery and rules.
+
+The current map mixes some placement rules with general documentation
+guidance. Implementation will consolidate the general rules in the
+documentation standard:
+
+- deciding subject, audience, owner, and canonicality;
+- maintaining entry points and inbound consumer links;
+- removing stale or contradictory guidance;
+- keeping navigation progressively disclosed; and
+- separating placement from mutation authority.
+
+The map will retain only the concrete default location table, path-specific
+`docs/` organization and examples, the concise roles of `README.md` and
+`AGENTS.md` as entry points, and the optional-overlay mechanics. Duplicated
+maintenance checklists and general lifecycle or authority explanations will
+be removed from the map and replaced by links to their canonical owners.
 
 ### 2. Put one documentation plan in the active change
 
@@ -253,9 +275,11 @@ Its initial routing will make these distinctions explicit:
 | Accepted requirements and active or archived change records | `openspec/specs/` and `openspec/changes/` | Existing OpenSpec lifecycle owners |
 | Active or archived multi-change strategy | `roadmaps/` and `roadmaps/archive/` | Existing roadmap lifecycle owners |
 
-The overlay may link the most useful documents within those classes, such as
-the kit README, governance contract, accepted specifications, and active
-roadmap, but it will not enumerate every standard, skill, change, or guide.
+The overlay will link the most useful actual documents within those classes,
+such as the kit README, governance contract, documentation standard, default
+map, accepted specification index, and active roadmap. This is where the
+self-host-specific document listing moves. It will not enumerate every
+standard, skill, change, or guide.
 
 The root `README.md` will link the overlay for people. The project-owned
 portion of root `AGENTS.md`, outside the synchronized managed kit block, will
@@ -321,12 +345,13 @@ acceptance remain required.
 | Scope element | Audience and durable need | Canonical owner and location | Action | Consumers | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Project-first placement and context loading | Consumer projects using the default locations and projects with real local divergence | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project overlays, guide | The maps route canonical knowledge without acting as folder allowlists or file inventories; significant entry points remain navigable |
+| Shared documentation rules | Agents deciding what knowledge to retain and how to maintain it | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General classification, canonicality, navigation, link maintenance, and authority rules exist once |
+| Generic placement and overlay mechanics | Consumer projects using the default locations and projects with real local divergence | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project overlays, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Scenario coverage plus skill/spec responsibility review |
 | Standalone project-documentation action | Owners needing one project map or focused project-owned sweep outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Project-first read-only and write-boundary scenarios; skill discovery check |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Links resolve; guide does not restate the plan schema |
-| Self-hosting project routing | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | Root `README.md` and project-owned portion of root `AGENTS.md` | Both audiences can find the map; it distinguishes project and kit owners without copying the default map |
+| Self-hosting project routing and navigation | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | Root `README.md` and project-owned portion of root `AGENTS.md` | Both audiences can find the map; it distinguishes project and kit owners and links significant actual documents without copying generic rules |
 | Accepted lifecycle, recovery, and simplification behavior | Agents using the five change lifecycle actions | Current accepted specs and shared skills | `NONE` — already implemented baseline; this change only adds documentation duties | Five documentation deltas and wrapper edits | Current-baseline comparison proves no existing requirement, authority, or stop was removed or contradicted |
 | Later fast-workflow integration | Future fast-workflow users | `add-change-fast-workflow` plan | `NONE` — later independently governed outcome | Distribution, skill-count, map, `AGENTS.md`, and kit-orientation overlap | This change leaves a coherent documented baseline and does not implement fast-workflow behavior |
 | Installer, upgrade, generation, publishing, and synchronization behavior | Future kit consumers | Future roadmap changes | `NONE` — explicitly outside this outcome | Roadmap remains canonical | No such implementation or promise appears in changed surfaces |

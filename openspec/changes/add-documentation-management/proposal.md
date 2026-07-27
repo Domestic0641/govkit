@@ -55,9 +55,14 @@ and before the kit is installed into consumer projects.
 - Extend the universal documentation standard with one concise documentation
   plan contract covering every scope element and the actions `ADD`, `UPDATE`,
   `MOVE`, `DELETE`, `SPLIT`, and `NONE`.
-- Keep placement in the default documentation map and allow a project-owned
-  `docs/documentation-map.md` overlay only when actual audiences, locations,
-  publication rules, validation, or context-loading needs warrant it.
+- Keep only generic class-to-location routing, path examples, entry-point
+  roles, and overlay mechanics in the default documentation map. Consolidate
+  general classification, canonicality, navigation, link-maintenance, and
+  authority rules in the documentation standard.
+- Allow a project-owned `docs/documentation-map.md` overlay only when actual
+  audiences, locations, publication rules, validation, context-loading needs,
+  or significant local navigation warrant it. Put this repository's named
+  kit-document entry points in that overlay rather than the reusable map.
 - Treat the default and overlay as authoritative routing rules, not closed
   folder allowlists or exhaustive file catalogs. Let the overlay also link
   significant entry points when that improves human or agent navigation.
@@ -108,9 +113,10 @@ and before the kit is installed into consumer projects.
 
 - Adds `.agents/skills/manage-documentation/SKILL.md` and makes focused edits
   to the five change-lifecycle wrapper skills.
-- Updates `.openspec-kit/standards/documentation.md` and, only where needed for
-  project overlays and context loading,
-  `.openspec-kit/standards/documentation-map.md`.
+- Updates `.openspec-kit/standards/documentation.md` as the owner of reusable
+  documentation behavior and narrows
+  `.openspec-kit/standards/documentation-map.md` to placement and overlay
+  mechanics.
 - Adds a focused human guide under `.openspec-kit/docs/`, updates kit
   orientation, and adds this source repository's project-owned
   `docs/documentation-map.md` plus root `README.md` and project-owned
@@ -179,6 +185,9 @@ surface re-audit and updates that make ordinary project documentation primary,
 use a self-hosting overlay for this repository, link that map from
 `AGENTS.md`, clarify the upstream-workflow section, remove future-capability
 claims from specifications, and make the maps' routing, navigation, and
-permission roles explicit. Execution remains pending. Invoking
+permission roles explicit. The owner then clarified that self-host-specific
+document listings belong in the project overlay and general documentation
+guidance belongs in the documentation standard rather than the placement map.
+Execution remains pending. Invoking
 `change-execute add-documentation-management` for this complete unchanged
 checkpointed revision constitutes plan-and-execute approval.

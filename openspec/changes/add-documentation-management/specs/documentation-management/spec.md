@@ -60,6 +60,22 @@ either within an applicable lifecycle action or through the standalone
 documentation action. Changing the reusable default map requires the governed
 kit source-maintenance and distribution path.
 
+The documentation standard SHALL own reusable rules for classification,
+audience, canonical ownership, quality, progressive navigation, entry-point
+and inbound-link maintenance, stale or contradictory content, and the
+separation of placement from mutation authority. The default documentation
+map SHALL own only generic class-to-location routing, path-specific examples,
+entry-point roles, and project-overlay mechanics. It SHALL link to the
+documentation, governance, and lifecycle standards rather than repeat their
+general rules.
+
+Generic installed-kit classes SHALL remain in the default map so consumer
+projects can distinguish kit-owned governance, guides, templates, and skills
+from project-owned documentation. The default map SHALL NOT list this source
+repository's individual kit documents or maintenance entry points. A
+self-hosting project overlay MAY name and link its significant actual kit and
+project documents when those links help its people or agents navigate.
+
 Each durable concept SHALL have one canonical owner. Other surfaces SHALL
 retain only the local trigger, value, consequence, or orientation needed by
 their audience and SHALL link to the owner rather than copy the complete
@@ -97,6 +113,18 @@ artifacts remain governed by their existing lifecycle workflows.
 #### Scenario: Overlay provides useful navigation
 - **WHEN** several significant project documents or local indexes are common starting points for people or agents
 - **THEN** the overlay may link those entry points without becoming an inventory of every document
+
+#### Scenario: Default map describes installed kit ownership
+- **WHEN** a consumer needs to distinguish installed kit guidance from project-owned documentation
+- **THEN** the default map routes the generic kit-owned classes without listing documents unique to the kit's source repository
+
+#### Scenario: General guidance appears in the placement map
+- **WHEN** a map passage defines reusable canonicality, link-maintenance, navigation, lifecycle, or permission behavior
+- **THEN** that rule is consolidated in its owning standard and the map retains only the local placement consequence and link
+
+#### Scenario: Self-hosting project names actual kit documents
+- **WHEN** this repository needs people and agents to find its kit README, governance contract, documentation standards, accepted specifications, or active roadmap
+- **THEN** its project overlay links those actual entry points without adding the source-repository listing to the reusable default map
 
 #### Scenario: Documentation reveals a governance artifact issue
 - **WHEN** documentation work finds an inaccurate accepted specification, active change, or roadmap
