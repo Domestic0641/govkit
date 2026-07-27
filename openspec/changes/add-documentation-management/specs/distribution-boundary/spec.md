@@ -13,5 +13,5 @@ undelivered workflows.
 - **THEN** all seven delivered custom skills are discoverable from their canonical `.agents/skills/<name>/SKILL.md` paths without duplicate permanent copies
 
 #### Scenario: Future capability is not implemented
-- **WHEN** the distributable skill root is inspected before installation, upgrade, or improvement capture is delivered
+- **WHEN** the distributable skill root is inspected before change-fast, installation, upgrade, or improvement capture is delivered
 - **THEN** no placeholder skill directory for those future capabilities exists

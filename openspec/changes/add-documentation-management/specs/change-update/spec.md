@@ -22,4 +22,4 @@ SHALL NOT require a ceremonial plan revision.
 
 #### Scenario: Earlier documentation acceptance remains valid
 - **WHEN** a correction leaves a documentation claim, delivered content, evidence, risk, and owner-visible consequence unchanged
-- **THEN** Update preserves the earlier observation and repeats only invalidated acceptance tasks
+- **THEN** Update preserves the earlier observation and repeats only invalidated acceptance checks or owner observations

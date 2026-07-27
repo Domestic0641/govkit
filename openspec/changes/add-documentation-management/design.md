@@ -8,23 +8,34 @@ documentation decision, execution needs an authoritative plan to follow,
 review needs explicit quality criteria, and completion needs to guard the
 reviewed result.
 
+The normal user of this capability is a consumer project documenting its own
+product, architecture, workflows, operations, and agent guidance. Reusable kit
+documentation is not the default target. This repository is the exceptional
+self-hosting case because it maintains both ordinary project documentation and
+the reusable governance kit in one worktree. The design must therefore keep
+the default project-first and express the self-hosting distinction through
+project-owned routing rather than bending the shared map around this
+repository.
+
 The [roadmap brief](../../../roadmaps/openspec-governance-kit-v1-brief.md) is
 the canonical support record for the broader research and session decisions.
-It captures the Dagster ETL precedent, Agent Skills progressive-disclosure
-guidance, Diátaxis as a diagnostic model, dual kit/project audiences, context
-bloat risk, and the rejected phase-router and duplicated-standards designs.
-This design applies those decisions without repeating their full rationale.
+It captures the project-first precedent, Agent Skills progressive-disclosure
+guidance, Diátaxis as a diagnostic model, context bloat risk, and the rejected
+phase-router and duplicated-standards designs. This design applies those
+decisions without repeating their full rationale.
 
 Two constraints affect implementation:
 
-1. `repair-roadmap-transition-recovery` is independently active and changes
-   `change-initiate`, `change-complete`, and their accepted specifications.
-   During this planning action it reached execution checkpoint
-   `8b8c273365d865a2932556fc46c97112a561c962` and remains subject to its own
-   review and completion. This plan may proceed in parallel, but its
-   implementation must requalify and compose with that behavior rather than
-   overwrite it.
-2. Documentation management may recognize and reference OpenSpec changes,
+1. `repair-roadmap-transition-recovery` and
+   `simplify-governance-controls` are accepted and archived. Their current
+   initiation, update, execution, review, completion, authority, overlap,
+   remediation, evidence, and acceptance behavior is now the baseline, not
+   concurrent work to coordinate.
+2. `add-change-fast-workflow` is an active later plan that overlaps
+   distribution, skill counts, documentation-map wording, `AGENTS.md`, and kit
+   orientation. This change must preserve a coherent baseline for that later
+   work without implementing or pre-authorizing it.
+3. Documentation management may recognize and reference OpenSpec changes,
    accepted specifications, roadmaps, and evidence, but those lifecycle
    artifacts retain their existing governance owners and mutation authority.
 
@@ -33,15 +44,16 @@ Two constraints affect implementation:
 **Goals:**
 
 - Establish one concise documentation-plan contract used throughout delivery.
+- Optimize the default behavior for projects documenting their own work.
 - Make documentation complete, accurate, correctly placed, clear, concise,
   coherent, and non-redundant without loading the whole repository by default.
 - Give each lifecycle wrapper a small, distinct documentation responsibility.
 - Provide an independently useful, narrowly authorized standalone
   documentation action.
-- Support both installed-kit documentation and project-owned documentation,
-  including this repository's self-hosting distinction.
-- Prove the result on the real change and repository rather than a synthetic
-  documentation fixture.
+- Support reusable kit documentation as a distinct owner class without making
+  this repository's self-hosting needs the consumer default.
+- Prove ordinary project routing first and this repository's exceptional
+  overlay separately.
 
 **Non-Goals:**
 
@@ -57,22 +69,37 @@ Two constraints affect implementation:
 
 ## Decisions
 
-### 1. Use a hybrid ownership model with one canonical owner per concept
+### 1. Make project documentation the default and keep one owner per concept
+
+In an installed consumer repository, documentation management normally updates
+project-owned surfaces: the root `README.md`, `docs/`, project-owned portions
+of `AGENTS.md`, code-facing reference material, and their direct consumers.
+The installed `.openspec-kit/` and `.agents/skills/` trees remain inputs to the
+workflow, not ordinary write targets. Changing reusable kit guidance requires
+source-maintenance authority and later installation or upgrade.
+
+The kit supplies a small default routing map that should work without project
+configuration. A project adds `docs/documentation-map.md` only when its real
+audiences, locations, publication or synchronization rules, validation, or
+context-loading guidance materially differ from that default. This keeps the
+normal case simple and gives unusual projects an explicit local routing layer.
 
 The implementation will use these owners:
 
 | Concern | Canonical owner | Consumer behavior |
 | --- | --- | --- |
 | Documentation quality, canonicality, progressive disclosure, maintenance, and plan fields | `.openspec-kit/standards/documentation.md` | Skills and guides link and state only their local consequence |
-| Default and project-specific placement | `.openspec-kit/standards/documentation-map.md` plus an optional project-owned overlay | Plans identify the chosen canonical location |
+| Default project and lifecycle placement | `.openspec-kit/standards/documentation-map.md` | Plans use it without requiring local configuration |
+| Project-specific routing | Optional project-owned `docs/documentation-map.md` overlay | Refines only the project's real audiences, locations, entry points, and local rules |
 | Normative observable behavior | OpenSpec accepted specifications | Skills implement the corresponding local procedure |
 | Phase procedure | The applicable lifecycle skill | Each wrapper loads the shared contract and performs only its phase duty |
 | Standalone map or sweep procedure | `manage-documentation` | Uses shared standards without routing lifecycle phases |
 | Human orientation | Kit and project READMEs plus one focused guide | Links to normative or procedural owners rather than restating them |
 
-This avoids both rejected extremes: one large documentation skill that
-re-routes all lifecycle phases, and separate planning, execution, review, and
-completion documentation skills that duplicate discovery and rules.
+This avoids three rejected extremes: treating this self-hosting repository as
+the default project shape, one large documentation skill that re-routes all
+lifecycle phases, and separate planning, execution, review, and completion
+documentation skills that duplicate discovery and rules.
 
 ### 2. Put one documentation plan in the active change
 
@@ -103,9 +130,11 @@ decision without creating a file-by-file documentation backlog.
 
 ### 3. Keep lifecycle responsibilities phase-specific
 
-- **Initiation** inspects the default map, any applicable project overlay, the
-  current documentation entry points, and the proposed scope. It creates the
-  complete documentation plan and maps executable tasks and proof.
+- **Initiation** starts from the project's changed behavior and audiences,
+  then inspects the default map, any applicable project overlay, current
+  documentation entry points, and the proposed scope. It creates the complete
+  documentation plan and maps executable tasks and proof. It does not create
+  an overlay when the default map is sufficient.
 - **Update** revises the documentation plan and all affected tasks,
   validation, evidence, and acceptance obligations when an approved material
   correction changes documentation impact. It does not edit delivered
@@ -130,7 +159,7 @@ above.
 
 ### 4. Make `manage-documentation` a prompt-driven supporting action
 
-The new skill handles only:
+The new skill primarily handles project-owned documentation and supports only:
 
 - creation or material revision of one project-owned
   `docs/documentation-map.md`; or
@@ -178,9 +207,10 @@ The distributable kit will add one focused human guide under
 explains when to use lifecycle integration versus the standalone skill and
 links to the standard, map, skills, and specifications for exact rules.
 
-This source repository will add `docs/documentation-map.md` and link it from
-the root README. The overlay is warranted because the repository maintains
-both:
+Most projects need no overlay: the default map routes their human orientation,
+agent routing, durable project knowledge, specifications, active work, and
+strategy. This source repository will add `docs/documentation-map.md` because
+it maintains both:
 
 - reusable installed-kit surfaces under `.openspec-kit/` and
   `.agents/skills/`; and
@@ -192,25 +222,37 @@ distribution boundary, record focused validation/loading guidance, and refer
 lifecycle artifacts to their existing owners. It will not list every file or
 copy kit standards.
 
-### 7. Compose with upstream OpenSpec and transition recovery
+The root `README.md` will link the overlay for people. The project-owned
+portion of root `AGENTS.md`, outside the synchronized managed kit block, will
+link the same overlay for agents. The map may route both human-facing and
+agent-facing documents, so neither audience should have to discover it
+indirectly. Consumer projects should link an overlay from the entry points
+used by its actual audiences; they are not required to add both links when the
+map serves only one audience.
 
-OpenSpec owns artifact discovery, plan generation, Apply task progress,
-Verify, specification synchronization, and archive mechanics. Those
-mechanisms already allow documentation tasks to be planned and completed, but
-they do not supply this kit's common documentation row, canonical placement
-contract, phase-specific audit criteria, standalone project action, or
-governance boundary. The wrappers therefore continue composing upstream
-mechanics and add only those governance-specific duties.
+### 7. Add documentation checks without replacing existing workflows
 
-Before editing shared lifecycle files, execution will re-read the active
-transition-recovery artifacts, its checkpoint and current implementation. It
-will preserve the recovery qualification, successor transition, and
-next-action behavior while adding documentation duties. The documentation
-deltas add separate requirements to `change-initiation` and
-`change-completion`, allowing either specification synchronization order to
-compose semantically. If another worktree has uncommitted edits to the same
-file at execution entry, execution must sequence or obtain owner resolution;
-parallel roadmap eligibility is not overwrite authority.
+OpenSpec already creates and tracks change artifacts and tasks, verifies
+changes, synchronizes accepted specifications, and archives completed work.
+This change does not replace or duplicate those mechanics. It adds the missing
+documentation decisions and checks to the kit's existing lifecycle wrappers:
+what durable knowledge changes, where the project owns it, what must be
+updated, and how execution and review prove the result.
+
+Transition recovery is no longer a parallel change. It is part of the accepted
+baseline. Implementation must therefore preserve the current behavior that
+qualifies roadmap items, advances an eligible successor, and reports the next
+governed action. The same preservation rule applies to the accepted
+simplification behavior for authority, overlap, remediation, task ledgers,
+evidence, and proportional acceptance. In practical terms, implementation
+will compare each edited lifecycle skill and delta specification with the
+current accepted version, add only its documentation duty, and verify that no
+existing requirement or stop condition disappeared.
+
+The later `add-change-fast-workflow` plan also names some of these files. It
+does not change this feature's design. At execution entry, compare the actual
+Git state and active plans, sequence inseparable edits, and repeat only checks
+whose evidence an overlap can invalidate.
 
 ### 8. Use focused structural and real-use evidence
 
@@ -223,8 +265,9 @@ Validation will cover:
   plan definitions;
 - line-count cohesion review triggers without enforcing hard limits;
 - skill frontmatter and exact phase-boundary inspection;
-- this change's documentation plan, project overlay, and delivered docs as the
-  primary real-use corpus; and
+- an ordinary project-owned documentation scenario using the default map as
+  the primary use case, followed by this repository's overlay and delivered
+  docs as the exceptional self-hosting case; and
 - fresh review plus owner observations for discoverability, canonicality, and
   standalone-action boundaries.
 
@@ -236,14 +279,15 @@ acceptance remain required.
 
 | Scope element | Audience and durable need | Canonical owner and location | Action | Consumers | Proof |
 | --- | --- | --- | --- | --- | --- |
-| Common plan and quality contract | Agents planning or assessing durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Placement and context-loading refinement | Kit adopters with project-specific locations or context constraints | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, project overlay, guide | Overlay remains optional, linked, and non-exhaustive |
+| Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
+| Project-first placement and context loading | Consumer projects using the default locations and projects with real local divergence | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project overlays, guide | Default project routing needs no overlay; an overlay refines rather than replaces the map |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Scenario coverage plus skill/spec responsibility review |
-| Standalone documentation action | Owners needing one map or focused sweep outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only and write-boundary scenarios; skill discovery check |
+| Standalone project-documentation action | Owners needing one project map or focused project-owned sweep outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Project-first read-only and write-boundary scenarios; skill discovery check |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths, no placeholder claim |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Links resolve; guide does not restate the plan schema |
-| Source-project documentation routing | This repository's maintainers and agents | `docs/documentation-map.md` | `ADD` | Root `README.md` | Actual dual audiences and lifecycle boundary are discoverable |
-| Active transition-recovery behavior | Agents using initiation and completion | Recovery change, its eventual accepted specs, and shared skills | `NONE` — owned by the independent recovery change; this implementation only composes and preserves it | Documentation deltas for initiation/completion | Diff review proves no recovery requirement was removed or contradicted |
+| Self-hosting project routing | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | Root `README.md` and project-owned portion of root `AGENTS.md` | Both audiences can find the map; it distinguishes project and kit owners without copying the default map |
+| Accepted lifecycle, recovery, and simplification behavior | Agents using the five change lifecycle actions | Current accepted specs and shared skills | `NONE` — already implemented baseline; this change only adds documentation duties | Five documentation deltas and wrapper edits | Current-baseline comparison proves no existing requirement, authority, or stop was removed or contradicted |
+| Later fast-workflow integration | Future fast-workflow users | `add-change-fast-workflow` plan | `NONE` — later independently governed outcome | Distribution, skill-count, map, `AGENTS.md`, and kit-orientation overlap | This change leaves a coherent documented baseline and does not implement fast-workflow behavior |
 | Installer, upgrade, generation, publishing, and synchronization behavior | Future kit consumers | Future roadmap changes | `NONE` — explicitly outside this outcome | Roadmap remains canonical | No such implementation or promise appears in changed surfaces |
 
 ## Risks / Trade-offs
@@ -258,9 +302,16 @@ acceptance remain required.
   routing of findings to their owners.
 - **Review could silently remediate documentation** → constrain review writes
   to findings and evidence and require fresh execution for fixes.
-- **Concurrent recovery edits could be overwritten** → requalify shared paths
-  at execution, compose committed behavior, and stop on inseparable
-  uncommitted overlap.
+- **Self-hosting needs could distort the consumer default** → start every
+  decision and proof pass with ordinary project-owned documentation; isolate
+  this repository's extra kit-maintenance routing in its project overlay.
+- **Accepted lifecycle behavior could be lost during wrapper edits** → compare
+  each shared edit with current skills and accepted specs and prove that all
+  existing authority, overlap, recovery, remediation, evidence, and stop
+  behavior remains.
+- **The active fast-workflow plan could create overlapping edits or stale
+  counts** → recheck its actual state at execution, sequence inseparable
+  writes, and leave its behavior to its own change.
 - **The project overlay could duplicate the default map** → include only real
   local divergence, entry points, and validation/loading guidance.
 - **Writing quality is partly subjective** → combine explicit criteria,
@@ -268,21 +319,25 @@ acceptance remain required.
 
 ## Migration Plan
 
-1. Reconcile the transition-recovery execution state and preserve its shared
-   lifecycle behavior.
+1. Re-read the current accepted lifecycle skills and specifications, archived
+   simplification and recovery evidence, active fast-workflow plan, and Git
+   state; treat accepted behavior as the baseline and resolve actual overlap.
 2. Add the new and modified delta specifications.
 3. Update the documentation standard and map as the shared contract owners.
 4. Add `manage-documentation`, then make focused lifecycle-wrapper edits that
    reference the shared contract.
-5. Add kit orientation and the self-hosting project overlay, updating only
-   their entry-point links.
-6. Run focused validation and real-use evidence, then checkpoint execution
+5. Add kit orientation. Add the self-hosting project overlay and link it from
+   root `README.md` and the project-owned portion of root `AGENTS.md`.
+6. Prove the ordinary project default first, then validate the self-hosting
+   overlay, current lifecycle preservation, and later-change boundaries.
+7. Run focused validation and real-use evidence, then checkpoint execution
    before independent review.
-7. On failure, retain the last coherent checkpoint; no data or compatibility
+8. On failure, retain the last coherent checkpoint; no data or compatibility
    rollback is required because the change is documentation and workflow
    guidance only.
 
 ## Open Questions
 
 None. The roadmap, supporting brief, owner instructions, current repository,
-and active recovery plan resolve the architecture, boundary, and proof model.
+accepted lifecycle baseline, and active later-change plan resolve the
+architecture, boundary, and proof model.

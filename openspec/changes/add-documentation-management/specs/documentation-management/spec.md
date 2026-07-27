@@ -30,10 +30,18 @@ inventory of repository files.
 ### Requirement: Canonical ownership and placement
 Documentation work SHALL use the universal documentation standard and default
 documentation map to classify subject, audience, owner, and canonical
-location. It SHALL use a project-owned `docs/documentation-map.md` overlay
-only when actual project audiences, locations, publishing or synchronization
-rules, validation, known gaps, or context-loading needs materially exceed or
-diverge from the default.
+location. Project-owned documentation SHALL be the normal target in consumer
+repositories. Installed `.openspec-kit/` and `.agents/skills/` content SHALL
+remain outside ordinary project-documentation writes and SHALL change only
+under source-maintenance plus installation or upgrade authority.
+
+The default map SHALL work without project configuration. Documentation work
+SHALL use a project-owned `docs/documentation-map.md` overlay only when actual
+project audiences, locations, publishing or synchronization rules, validation,
+known gaps, or context-loading needs materially exceed or diverge from the
+default. The overlay SHALL refine project-owned routing rather than replace or
+copy the default map and SHALL be linked from the human or agent entry points
+used by its actual audiences.
 
 Each durable concept SHALL have one canonical owner. Other surfaces SHALL
 retain only the local trigger, value, consequence, or orientation needed by
@@ -53,13 +61,21 @@ artifacts remain governed by their existing lifecycle workflows.
 - **WHEN** a project's real audiences and documentation locations materially exceed the default map
 - **THEN** the project may add a linked human-visible overlay containing only the local routing and validation information
 
+#### Scenario: Ordinary project uses the default
+- **WHEN** a consumer project's documentation follows the default root README, `docs/`, `AGENTS.md`, OpenSpec, and roadmap locations
+- **THEN** documentation work updates the project-owned canonical surfaces without creating an overlay or treating installed kit guidance as the project's documentation
+
+#### Scenario: Overlay serves agents and people
+- **WHEN** a project overlay routes both human-facing and agent-facing documents
+- **THEN** the project links it from both its human orientation and agent routing entry points without copying the map into either
+
 #### Scenario: Documentation reveals a governance artifact issue
 - **WHEN** documentation work finds an inaccurate accepted specification, active change, or roadmap
 - **THEN** it reports and routes the issue to the owning governed workflow rather than mutating that artifact under documentation authority
 
 #### Scenario: Self-hosting repository has two audiences
 - **WHEN** one repository contains both distributable kit guidance and project-owned maintenance documentation
-- **THEN** content is classified by subject, audience, and maintainer rather than merged or routed solely by filename
+- **THEN** a project-owned overlay may distinguish those exceptional owner classes while the shared default remains centered on ordinary project documentation
 
 ### Requirement: Context-bounded documentation work
 Documentation planning, implementation, and assessment SHALL begin with only
