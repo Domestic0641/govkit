@@ -91,7 +91,7 @@ policies.
 | AE-3 | passed | Focused assertions verified delivery-only tasks, one `evidence.md`, stable IDs, all four terminal results, missing-ID blocking, and one proportional satisfaction/completion question. |
 | AE-4 | passed | Focused assertions verified normal, recovered, early-planning, Proposed-successor, and already-progressed-successor routes through the shared roadmap classification and its two consumers. |
 | AE-5 | passed | All 77 checked local links resolve; the managed block is synchronized; six skills are discoverable; the proposal fragment is used; all 13 distributable edits remain in the two payload roots; exact scope and `git diff --check` pass. |
-| HA-1 | pending review | Owner-visible waiver examples will be prepared for independent review. |
+| HA-1 | waived | The owner explicitly waived HA-1 during the guided walkthrough; the workflow honored the waiver without describing it as a pass. |
 | HA-2 | pending review | Stable-ID reconciliation will be prepared for independent review. |
 | HA-3 | pending review | Clarity and proportionality require post-review owner judgment. |
 
@@ -320,3 +320,19 @@ test-query false positives, not implementation failures.
 - The live roadmap still contains its pre-execution update wording. Completion
   owns the authorized roadmap transition after acceptance; review did not edit
   strategy or infer that later action.
+
+## Guided human acceptance
+
+### HA-1 — Exact waivers are clear and honest
+
+- **Result:** `waived`.
+- **Actor and instruction:** Repository owner, in the guided review
+  conversation: “by waivving HA1 i am proving it works.”
+- **Observation:** The instruction explicitly waived the named HA-1
+  obligation. Review recorded the result as `waived` and continued without
+  another confirmation or a false passing result. This exercises the exact
+  waiver path that HA-1 concerns.
+- **Known limitation:** The waiver does not separately affirm that the
+  examples are clear or easy to use; it establishes only that this explicit
+  waiver was recognized and recorded honestly.
+- **Remaining acceptance:** HA-2 and HA-3 remain pending.
