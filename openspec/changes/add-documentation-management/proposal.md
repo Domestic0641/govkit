@@ -59,6 +59,9 @@ and before the kit is installed into consumer projects.
   roles, and overlay mechanics in the default documentation map. Consolidate
   general classification, canonicality, navigation, link-maintenance, and
   authority rules in the documentation standard.
+- Present that map in visibly separate sections for project-owned
+  documentation, installed-kit content that is read-only during project work,
+  and OpenSpec or roadmap records governed by their own lifecycle owners.
 - Allow a project-owned `docs/documentation-map.md` overlay only when actual
   audiences, locations, publication rules, validation, context-loading needs,
   or significant local navigation warrant it. Put this repository's named
@@ -196,6 +199,9 @@ guidance belongs in the documentation standard rather than the placement map.
 The owner further required the standard to state unambiguously that installed
 kit files are not edited during consumer-project work unless the governed
 target is governance-kit source maintenance, with exact installation or
-upgrade synchronization kept separate. Execution remains pending. Invoking
+upgrade synchronization kept separate. The owner then confirmed that the
+default map must visibly split kit documents from project-owned documentation
+and position the installed-kit section as read-only for project work.
+Execution remains pending. Invoking
 `change-execute add-documentation-management` for this complete unchanged
 checkpointed revision constitutes plan-and-execute approval.

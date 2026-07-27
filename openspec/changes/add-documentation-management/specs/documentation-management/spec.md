@@ -76,6 +76,14 @@ repository's individual kit documents or maintenance entry points. A
 self-hosting project overlay MAY name and link its significant actual kit and
 project documents when those links help its people or agents navigate.
 
+The default map SHALL present project-owned documentation, installed
+governance-kit content, and OpenSpec or roadmap records in visibly separate
+sections or tables. The installed-kit section SHALL be labeled read-only
+during project work rather than mixing those classes into an undifferentiated
+documentation table. A self-hosting overlay SHALL separately identify
+governance-kit source documentation and SHALL make clear that those source
+paths become writable only for a selected governed kit-maintenance target.
+
 In a consumer project, documentation planning, execution, standalone sweeps,
 and related project work SHALL treat `.openspec-kit/` and `.agents/skills/` as
 read-only inputs. They SHALL NOT add either tree to an ordinary project write
@@ -132,7 +140,7 @@ artifacts remain governed by their existing lifecycle workflows.
 
 #### Scenario: Default map describes installed kit ownership
 - **WHEN** a consumer needs to distinguish installed kit guidance from project-owned documentation
-- **THEN** the default map routes the generic kit-owned classes without listing documents unique to the kit's source repository
+- **THEN** the default map routes the generic kit-owned classes in a separate section labeled read-only during project work, without listing documents unique to the kit's source repository
 
 #### Scenario: Consumer documentation would change an installed kit file
 - **WHEN** ordinary project work identifies desired wording or behavior changes under `.openspec-kit/` or `.agents/skills/`
@@ -152,7 +160,7 @@ artifacts remain governed by their existing lifecycle workflows.
 
 #### Scenario: Self-hosting project names actual kit documents
 - **WHEN** this repository needs people and agents to find its kit README, governance contract, documentation standards, accepted specifications, or active roadmap
-- **THEN** its project overlay links those actual entry points without adding the source-repository listing to the reusable default map
+- **THEN** its project overlay links those actual entry points in a distinct governance-kit source-maintenance section without adding the source-repository listing to the reusable default map or implying ordinary project write authority
 
 #### Scenario: Documentation reveals a governance artifact issue
 - **WHEN** documentation work finds an inaccurate accepted specification, active change, or roadmap

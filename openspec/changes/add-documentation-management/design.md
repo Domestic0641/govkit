@@ -103,6 +103,21 @@ templates, and workflow skills from project-owned documentation. It will not
 list this source repository's individual kit documents or maintenance entry
 points. Those concrete self-hosting links belong in this repository's overlay.
 
+That distinction will be visible in the map's structure, not left for readers
+to infer from ownership cells in one mixed table. The default map will use
+separate sections or tables for:
+
+- **Project-owned documentation** — the normal documentation write targets;
+- **Installed governance kit — read-only during project work** — the generic
+  installed governance, guide, template, and skill classes; and
+- **OpenSpec and roadmap records** — records changed only through their
+  governing lifecycle workflows.
+
+The self-hosting overlay will separately label governance-kit source
+documentation. Those source paths are writable only when the selected governed
+target is governance-kit maintenance; their presence in this repository does
+not weaken the default consumer-project boundary.
+
 Placement and permission remain separate. Updating a project overlay can be
 part of an approved change or an explicitly authorized standalone
 `manage-documentation` action. Updating the reusable default map is kit
@@ -282,7 +297,10 @@ it maintains both:
 The overlay will map actual audiences and entry points, state the
 distribution boundary, record focused validation/loading guidance, and refer
 lifecycle artifacts to their existing owners. It will not list every file or
-copy kit standards.
+copy kit standards. Its presentation will separate ordinary project-owned
+documentation from governance-kit source documentation and lifecycle-owned
+records. The kit-source section will identify source-maintenance targets, not
+ordinary project-documentation write targets.
 
 Its initial routing will make these distinctions explicit:
 
