@@ -16,7 +16,8 @@
 ## 2. Update the Shared Governance Rules
 
 - [x] 2.1 Update `.openspec-kit/GOVERNANCE.md` to define exact owner waivers,
-  including a waiver of all remaining repository checks for one named result.
+  including a waiver of all remaining repository-required prerequisites for
+  one named result.
   Require honest `waived` reporting, let approval cover corrections needed for
   the same result, state when a new owner decision is required, and preserve
   platform, truthfulness, and external-authority limits.
@@ -72,8 +73,8 @@
   acceptance to visible risk, and use one final satisfaction/completion
   question to record honest results.
 - [x] 3.4 Update `change-complete` so an exact named waiver, or an exact waiver
-  of all remaining repository checks for one target, proceeds without another
-  confirmation. Require the reviewed `evidence.md`, append the actual
+  of all remaining repository-required prerequisites for one target, proceeds
+  without another confirmation. Require the reviewed `evidence.md`, append the actual
   completion, archive, and roadmap-transition results, and record every waived
   check honestly. Block completion when any proposal evidence or acceptance ID
   lacks an actual terminal result; require a reason for `not applicable` and
@@ -134,3 +135,12 @@
   into the conversation without requiring the owner to open the artifacts.
   Validate the revised plan and skill, record R1's remediation evidence, and
   return for fresh independent review.
+- [ ] 5.6 Apply R2's plain-language correction across governance,
+  change-boundary, operations, roadmap, documentation, proposal-template,
+  agents-block, lifecycle-skill, README, and matching planning surfaces.
+  Replace abstract override and plan-consistency terms, state known override
+  risks before acting without adding a second confirmation, use readable
+  per-ID evidence-plan sections, and preserve the same controls and stable
+  evidence IDs. Run strict validation, focused wording and behavior checks,
+  link and distribution checks, managed-block synchronization, and
+  `git diff --check`; record the result and return for fresh review.

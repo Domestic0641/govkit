@@ -1,15 +1,17 @@
 ## ADDED Requirements
 
-### Requirement: Exact owner waivers override repository checks
-Governed actions SHALL apply the owner-waiver policy defined in governance.
+### Requirement: Exact owner overrides waive repository-required prerequisites
+Governed actions SHALL apply the owner-override policy defined in governance.
 When an exact instruction satisfies that policy for one named target and
-result, the action SHALL honor the named or all-remaining-checks waiver without
-another routine confirmation.
+result, the action SHALL honor the named or all-remaining-prerequisites
+override without another routine confirmation.
 
-Every skipped obligation SHALL be recorded as `waived`, never `passed`.
+Before acting, the action SHALL state each skipped prerequisite and any known
+risk. Every skipped obligation SHALL be recorded as `waived`, never `passed`.
 The action SHALL continue to obey governance's non-waivable limits and SHALL
 report failed operations honestly. Silence, repository status, a vague request
-to finish, or an ordinary lifecycle-skill invocation SHALL NOT imply a waiver.
+to finish, or an ordinary lifecycle-skill invocation SHALL NOT imply an
+override.
 
 #### Scenario: Owner waives one named check
 - **WHEN** the owner names one change, the requested completion result, and the
@@ -17,12 +19,13 @@ to finish, or an ordinary lifecycle-skill invocation SHALL NOT imply a waiver.
 - **THEN** completion records review as waived and performs every other
   applicable in-scope step without inventing a review pass
 
-#### Scenario: Owner waives every remaining repository check for one result
+#### Scenario: Owner waives every remaining repository prerequisite
 - **WHEN** the owner explicitly directs the agent to complete one named change
-  and waive all remaining repository-governance checks for that completion
-- **THEN** the action lists the waived checks, performs the requested
-  completion as far as the underlying operations succeed, and does not request
-  another repository-governance confirmation
+  and waive all remaining repository-required prerequisites for that
+  completion
+- **THEN** the action lists the waived prerequisites and their known risks,
+  performs the requested completion as far as the underlying operations
+  succeed, and does not request another confirmation
 
 #### Scenario: Finish request is not a waiver
 - **WHEN** the owner asks to finish work without explicit waiver language
@@ -38,9 +41,9 @@ to finish, or an ordinary lifecycle-skill invocation SHALL NOT imply a waiver.
 An approval SHALL authorize every correction needed to achieve the exact
 approved result within the listed files or areas and directly related rules or
 files that must change to keep the result consistent. That authority SHALL
-include implementation fixes, matching plan wording, and repetition of
-evidence made unreliable by those corrections without another routine owner
-stop.
+include implementation fixes, updating planning artifacts so they accurately
+describe the corrected result, and repetition of evidence made unreliable by
+those corrections without another routine owner stop.
 
 The action SHALL request a new decision only when a correction introduces a
 new result, expands beyond the listed files or directly related rules,
@@ -52,8 +55,9 @@ effect that was not approved.
 - **WHEN** execution or review identifies a defect whose correction is needed
   for the approved result and stays within the listed files or directly related
   rules
-- **THEN** the existing approval covers matching plan wording, implementation
-  correction, and affected evidence without another routine approval
+- **THEN** the existing approval covers the implementation correction, any
+  planning updates needed to describe it accurately, and affected evidence
+  without another routine approval
 
 #### Scenario: Correction adds an important new effect
 - **WHEN** a proposed correction adds a new user-visible result, permission,
@@ -88,9 +92,9 @@ decision.
 
 ### Requirement: Shared rules have one operational owner
 Each shared governance rule SHALL have one operational source. Exact
-owner-waiver eligibility, wording, limits, and non-waivable controls SHALL be
-defined only in governance. Shared roadmap readiness, missed-transition,
-early-planning, and successor classification SHALL be defined only in the
+owner-override eligibility, wording, limits, risk disclosure, and non-waivable
+controls SHALL be defined only in governance. Shared roadmap start,
+missed-status, early-planning, and next-item rules SHALL be defined only in the
 roadmap standard.
 
 Root instructions, other standards, and lifecycle skills SHALL link to the
@@ -98,16 +102,37 @@ shared source and state only their local trigger, record, or workflow effect.
 Specifications MAY define observable behavior but SHALL NOT become a second
 operational procedure.
 
-#### Scenario: A lifecycle skill applies an owner waiver
-- **WHEN** a lifecycle skill needs to decide whether an owner waiver is valid
+#### Scenario: A lifecycle skill applies an owner override
+- **WHEN** a lifecycle skill needs to decide whether an owner override is valid
 - **THEN** it applies the governance rule and records only its phase-specific
   result instead of restating the waiver policy
 
-#### Scenario: Initiation and completion classify a roadmap transition
-- **WHEN** initiation or completion must classify readiness, recovery, early
-  planning, or a successor transition
+#### Scenario: Initiation and completion apply roadmap start or next-item rules
+- **WHEN** initiation or completion must decide whether an item may start or
+  what should happen to the declared next item
 - **THEN** it applies the roadmap standard and states only the planning or
   completion action that follows
+
+### Requirement: Owner-facing governance uses plain language
+Owner-facing governance instructions SHALL use familiar words, direct
+sentences, and concrete examples. They SHALL explain any necessary internal
+term where the owner first encounters it and SHALL NOT rely on compressed
+policy phrases that require the owner to reconstruct their meaning.
+
+The documentation standard SHALL own the detailed writing rules. The managed
+agents block SHALL contain a short always-loaded reminder to use plain language
+and follow that standard.
+
+#### Scenario: An owner reads a prerequisite or roadmap rule
+- **WHEN** a governance instruction explains a required prerequisite,
+  override, correction boundary, roadmap start, or next-item decision
+- **THEN** it names the practical decision and consequence in plain language
+  and gives an example when the rule could otherwise be misunderstood
+
+#### Scenario: An agent starts work in a repository using the kit
+- **WHEN** the managed agents block is loaded
+- **THEN** it reminds the agent to use plain language and routes detailed
+  writing guidance to the documentation standard
 
 ### Requirement: Delivery tasks and review or acceptance results
 `tasks.md` SHALL track only implementation, required documentation, cleanup,

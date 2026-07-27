@@ -17,6 +17,10 @@ SHALL apply that shared waiver policy without redefining it, record every
 waived check and known limitation in `evidence.md`, and SHALL NOT describe a
 waiver as passing evidence.
 
+Before honoring an exact override, completion SHALL state which
+repository-required prerequisites will be skipped and any known risk. It SHALL
+then proceed without asking the owner to confirm the same exact override again.
+
 Completion SHALL compare the proposal's Evidence and Acceptance Plan with
 `evidence.md`. Every stable automated-evidence and human-acceptance ID SHALL
 have an actual terminal result. `not applicable` SHALL include a reason;
@@ -56,12 +60,12 @@ chat handoff SHALL NOT be the only durable completion record.
   limitation, and continues the other applicable completion operations without
   inventing a pass
 
-#### Scenario: All remaining repository checks are waived
+#### Scenario: All remaining repository prerequisites are waived
 - **WHEN** the owner explicitly requests completion of one named change and
-  waives all remaining repository-governance checks for that result
-- **THEN** completion lists each check as honestly waived and attempts the
-  authorized specification update, archive, roadmap, and checkpoint work
-  without another governance confirmation
+  waives all remaining repository-required prerequisites for that result
+- **THEN** completion lists each prerequisite as honestly waived, states any
+  known risk, and attempts the authorized specification update, archive,
+  roadmap, and checkpoint work without another confirmation
 
 #### Scenario: Every default check passes
 - **WHEN** delivery, validation, review, findings, acceptance, dependency, Git,

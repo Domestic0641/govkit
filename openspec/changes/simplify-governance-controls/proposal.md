@@ -34,9 +34,11 @@ owner to waive a governance check for one named result.
 
 ## What Changes
 
-- Let an exact owner instruction override a repository-governance check when
-  it names the target, requested result, and check being waived. Record the
-  result as `waived`, never falsely as `passed`.
+- Let an exact owner instruction override a repository-required prerequisite
+  when it names the target, requested result, and prerequisite being waived.
+  Before acting, state what will be skipped and any known risk. Record the
+  result as `waived`, never falsely as `passed`, and do not ask for a second
+  confirmation after an exact instruction.
 - Let one approval cover corrections needed to produce the same approved
   result within the listed files and directly related rules. Stop when a
   correction would create a new result or an important new effect or risk.
@@ -65,29 +67,83 @@ owner to waive a governance check for one named result.
   `change-complete` should state only their short, workflow-specific actions.
 - Require every proposal to contain an **Evidence and Acceptance Plan** before
   execution. Give each required automated check and human acceptance claim a
-  stable ID so later workflows can show that none was silently omitted. Supply
-  the section as a kit-owned proposal template fragment; do not fork the
-  upstream OpenSpec `spec-driven` schema.
+  stable ID so later workflows can show that none was silently omitted.
+  Present each ID as a short heading with labeled details rather than a
+  Markdown table. Supply the section as a kit-owned proposal template
+  fragment; do not fork the upstream OpenSpec `spec-driven` schema.
+- Put detailed plain-language rules in the documentation standard and a short
+  always-loaded reminder in the managed agents block. Rewrite the human README
+  around prerequisites, owner judgment, overrides, and the guided acceptance
+  walkthrough.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence
 
-| ID | Claim | Planned check | Expected result |
-| --- | --- | --- | --- |
-| AE-1 | The revised change is a valid OpenSpec plan. | Run strict OpenSpec validation for `simplify-governance-controls`. | Validation passes with no errors. |
-| AE-2 | Shared rules have one clear owner and lifecycle skills do not repeat the full policy. | Inspect the changed governance, standards, skills, specifications, and guidance; search for repeated waiver, evidence, and roadmap-transition rules. | Each shared rule has one operational owner and consumers use short references. |
-| AE-3 | Delivery tasks and lifecycle results remain separate and traceable. | Exercise execution, review, acceptance, completion, archive, and roadmap-transition examples and inspect their records. | Delivery work stays in `tasks.md`; every later result is recorded in `evidence.md` against the planned obligation. |
-| AE-4 | Existing transition-recovery behavior still works with shorter instructions. | Exercise normal, recovered, early-planning, Proposed-successor, and already-progressed-successor routes. | Every accepted route reaches the same result without repeated qualification text. |
-| AE-5 | The distributable kit remains complete and internally consistent. | Run repository link, distribution-boundary, skill-discovery, focused workflow, and Git checks. | Required files are distributed, links and discovery work, focused checks pass, and the diff is clean. |
+#### AE-1 — The revised change is a valid OpenSpec plan
+
+- **Check:** Run strict OpenSpec validation for
+  `simplify-governance-controls`.
+- **Expected result:** Validation passes with no errors.
+
+#### AE-2 — Shared rules have one clear owner
+
+- **Check:** Inspect the changed governance, standards, skills,
+  specifications, and guidance; search for repeated override, evidence, and
+  roadmap rules.
+- **Expected result:** Each shared rule has one operational owner and
+  consumers use short references.
+
+#### AE-3 — Delivery tasks and later lifecycle results remain separate
+
+- **Check:** Exercise execution, review, acceptance, completion, archive, and
+  roadmap examples and inspect their records.
+- **Expected result:** Delivery work stays in `tasks.md`; every later result is
+  recorded in `evidence.md` against the planned obligation.
+
+#### AE-4 — Existing roadmap-transition behavior still works
+
+- **Check:** Exercise starting a Ready item, repairing an obviously missed
+  Ready status, approved early planning, making the declared next item Ready,
+  and preserving a next item that is already Ready or Active.
+- **Expected result:** Every accepted case reaches the same result through
+  plain, direct instructions.
+
+#### AE-5 — The distributable kit remains complete and consistent
+
+- **Check:** Run repository link, distribution-boundary, skill-discovery,
+  focused workflow, and Git checks.
+- **Expected result:** Required files are distributed, links and discovery
+  work, focused checks pass, and the diff is clean.
 
 ### Human Acceptance
 
-| ID | Owner-visible claim | Required observation or decision | Expected result | Timing |
-| --- | --- | --- | --- | --- |
-| HA-1 | An exact owner waiver is easy to give and is reported honestly. | Inspect focused examples for one named waiver, all remaining checks, a vague finish request, and a failed operation. | Exact waivers proceed without repeated confirmation; vague requests do not waive checks; waived and failed results are not called passes. | After independent review |
-| HA-2 | Required proof is visible before execution and cannot disappear silently. | Inspect this section and the matching `evidence.md` entries by ID. | Every planned ID has an actual result or an explicit, reasoned terminal disposition. | After independent review |
-| HA-3 | The governance instructions are clear and proportionate. | Read the shortened initiation, review, completion, and roadmap-transition guidance and decide whether it is understandable and avoids repeated ceremony. | The owner is satisfied that the workflows are plain, concise, and preserve the required safeguards. | After independent review |
+#### HA-1 — An exact owner override is easy to give and reported honestly
+
+- **Observation or decision:** Inspect examples for one named override, all
+  remaining prerequisites, a vague finish request, risk disclosure, and a
+  failed operation.
+- **Expected result:** Exact overrides proceed without repeated confirmation;
+  known risks are stated first; vague requests do not waive prerequisites; and
+  waived or failed results are not called passes.
+- **Timing:** After independent review.
+
+#### HA-2 — Required evidence cannot disappear silently
+
+- **Observation or decision:** Inspect this section and the matching
+  `evidence.md` entries by ID.
+- **Expected result:** Every planned ID has an actual result or an explicit,
+  reasoned terminal disposition.
+- **Timing:** After independent review.
+
+#### HA-3 — The governance instructions are clear and proportionate
+
+- **Observation or decision:** Read the initiation, review, completion,
+  roadmap, agents-block, and README guidance and decide whether it is plain,
+  useful, and avoids repeated ceremony.
+- **Expected result:** The owner is satisfied that the workflows are
+  understandable and preserve the required safeguards.
+- **Timing:** After independent review.
 
 ## Capabilities
 
@@ -100,7 +156,8 @@ None.
 - `governed-work`: Adds exact owner waivers, approval that covers corrections
   needed for the same result, delivery-only task lists, one durable
   `evidence.md`, evidence-aware overlap checks, and honest final results for
-  review and acceptance obligations.
+  review and acceptance obligations. It also requires owner-facing governance
+  to use plain language and puts a short reminder in the managed agents block.
 - `change-initiation`: Plans delivery work only and identifies the files and
   state that its evidence depends on before the plan is ready to execute. It
   uses a short reference to shared roadmap transition rules.
@@ -112,16 +169,17 @@ None.
 - `change-review`: Matches acceptance to visible risk, routes in-scope
   corrections directly, records review and acceptance in `evidence.md`, and
   uses `findings.md` only when findings need a separate record.
-- `change-completion`: Honors an exact owner waiver of repository checks, uses
-  the recorded acceptance results, appends the actual completion, archive, and
-  roadmap-transition results to `evidence.md`, uses concise shared roadmap
-  rules, and never treats a waiver as a passing review.
+- `change-completion`: Honors an exact owner override of repository-required
+  prerequisites, uses the recorded acceptance results, appends the actual
+  completion, archive, and roadmap results to `evidence.md`, uses concise
+  shared roadmap rules, and never treats a waiver as a passing review.
 
 ## Impact
 
 - Revises `.openspec-kit/GOVERNANCE.md`, the operations, change-boundary,
-  testing/evidence, and roadmap standards; adds the proposal template fragment;
-  and revises only the lifecycle skills that use the changed shared rules.
+  testing/evidence, documentation, and roadmap standards; adds the proposal
+  template fragment; and revises only the lifecycle skills that use the
+  changed shared rules.
 - Revises six accepted capabilities through delta specifications and updates
   concise human guidance only where people need it to find the changed rules.
 - Must preserve the accepted transition-recovery behavior.
@@ -176,3 +234,25 @@ complete unchanged checkpointed plan constitutes plan-and-execute approval.
   completion authority, roadmap strategy, or another lifecycle workflow.
 - **Permission:** The owner's feedback authorizes this bounded
   plan-and-remediation correction and the required fresh independent review.
+
+## Plain-Language Correction
+
+- **Owner feedback:** The owner found core completion, governance,
+  correction-boundary, roadmap, template, and README wording difficult to
+  understand and preferred readable per-ID evidence sections over Markdown
+  tables.
+- **Approved result:** Preserve the same controls and stable AE-1 through AE-5
+  and HA-1 through HA-3 claims. Rewrite the affected instructions in plain
+  language; state the skipped prerequisite and known risk before honoring an
+  exact override; do not add a second confirmation; simplify roadmap cases;
+  remove the operations reference to `acceptance.md`; use per-ID evidence-plan
+  sections; and make the README explain prerequisites, owner judgment,
+  overrides, and guided acceptance.
+- **Writing owner:** Put detailed style rules in the documentation standard.
+  Put one short reminder in the distributed agents block and this repository's
+  synchronized managed block so the rule is always loaded.
+- **Boundary:** This correction changes presentation and risk disclosure, not
+  the outcome, stable evidence claims, non-waivable safety limits, roadmap
+  strategy, or completion authority.
+- **Permission:** The owner explicitly approved this plan-and-remediate
+  correction and the required fresh independent review.

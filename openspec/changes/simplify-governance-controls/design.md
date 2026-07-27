@@ -24,8 +24,10 @@ skills, so it must build on this accepted result rather than run in parallel.
 
 **Goals:**
 
-- Let an exact owner waiver override repository-governance checks for one named
-  target and result.
+- Let an exact owner override waive repository-required prerequisites for one
+  named target and result.
+- State what the override skips and any known risk before acting, without
+  asking for a second confirmation after an exact instruction.
 - Keep records honest by distinguishing a passed check from one that was
   waived, delegated, or did not apply.
 - Let one exact approval cover all corrections needed for the same approved
@@ -52,25 +54,26 @@ skills, so it must build on this accepted result rather than run in parallel.
 
 ## Decisions
 
-### 1. Let exact owner waivers override repository rules
+### 1. Let owners explicitly override repository-required prerequisites
 
-`.openspec-kit/GOVERNANCE.md` will define one shared rule. A waiver is valid
+`.openspec-kit/GOVERNANCE.md` will define one shared rule. An override is valid
 when the owner identifies:
 
 - the exact target;
 - the requested result; and
-- either the named check to waive or an explicit instruction to waive all
-  remaining repository-governance checks for that target and result.
+- either the named prerequisite to waive or an explicit instruction to waive
+  all remaining repository-required prerequisites for that target and result.
 
-For example, “complete `x` now and waive any remaining repository-governance
-checks” is sufficient. The agent must inspect and report which checks were
-waived, but must not demand another confirmation after the exact instruction.
+For example, “complete `x` now and waive any remaining repository-required
+prerequisites” is sufficient. Before acting, the agent must state what will be
+skipped and any known risk. It records each result as `waived` and must not
+demand another confirmation after the exact instruction.
 
-The waiver may change which repository checks apply, their order, or their
-evidence requirements. It cannot make a false statement true, authorize
-another person or external system, bypass platform or system controls, or turn
-a failed filesystem or OpenSpec operation into success. A missing review
-therefore becomes `review: waived`, not `review: passed`.
+The override may change which repository-required prerequisites apply, their
+order, or their evidence requirements. It cannot make a false statement true,
+authorize another person or external system, bypass platform or system
+controls, or turn a failed filesystem or OpenSpec operation into success. A
+missing review therefore becomes `review: waived`, not `review: passed`.
 
 Alternatives rejected:
 
@@ -93,10 +96,10 @@ An approved action records:
 - important conditions that require a stop.
 
 That approval includes every correction needed to achieve the same result
-within those files and related rules, including plan wording fixes exposed by
-Apply or review. No new approval is required merely because the correction
-updates a listed related file, keeps the plan consistent, fixes an
-implementation defect, or replaces evidence made stale by that correction.
+within those files and related rules. This includes implementation fixes,
+updating planning artifacts so they accurately describe the corrected result,
+and replacing evidence made stale by the correction. None of those actions
+requires another approval when the result and important risks stay unchanged.
 
 A new decision is required only when the correction introduces a new result,
 expands beyond the listed files or directly related rules, importantly changes
@@ -104,8 +107,8 @@ architecture or public behavior, adds destructive or external effects, changes
 permissions, or creates importantly different risk.
 
 `change-update` remains the way to make an important plan revision. When an
-approved correction also requires matching plan wording, an embedded Update
-does not create another approval stop.
+approved correction makes the plan inaccurate, an embedded Update corrects
+the affected planning artifacts without creating another approval stop.
 
 ### 3. Keep delivery tasks separate from later workflow status
 
@@ -150,12 +153,14 @@ supply the section at
 `.openspec-kit/templates/evidence-and-acceptance-plan.md`, and
 `change-initiate` will insert and validate it while following the upstream
 schema's artifact instructions. The change will not fork or replace the
-upstream `spec-driven` schema merely to add this section. The fragment has two
-tables:
+upstream `spec-driven` schema merely to add this section. The fragment has one
+readable section per stable ID rather than a Markdown table:
 
-- **Automated Evidence:** `ID`, `Claim`, `Planned check`, and `Expected result`.
-- **Human Acceptance:** `ID`, `Owner-visible claim`, `Required observation or
-  decision`, `Expected result`, and `Timing`.
+- each automated-evidence section has an ID and claim in its heading, followed
+  by a planned check and expected result; and
+- each human-acceptance section has an ID and owner-visible claim in its
+  heading, followed by the required observation or decision, expected result,
+  and timing.
 
 IDs such as `AE-1` and `HA-1` remain stable from planning through completion.
 Once execution begins, `evidence.md` records each ID's actual evidence, result,
@@ -168,7 +173,7 @@ Completion compares the proposal list with `evidence.md`. Every ID must have
 an actual terminal result. `not applicable` requires a reason, and `waived`
 requires the exact owner waiver and known limitation. A change with no useful
 hands-on acceptance action still lists the human satisfaction decision; it
-does not use an empty table or silently omit human acceptance.
+does not silently omit human acceptance.
 
 ### 4. Check both shared files and shared evidence
 
@@ -263,20 +268,20 @@ preserving these rules and adding its documentation duties.
 
 No task in this change implements either later roadmap outcome.
 
-### 8. Keep transition-recovery rules concise
+### 8. Explain roadmap start and next-item rules as plain cases
 
 The accepted `repair-roadmap-transition-recovery` behavior remains required,
 but its implementation repeated long readiness and successor tests in
 `change-initiate` and `change-complete`.
 
-The roadmap standard will define the shared facts for:
+The roadmap standard will explain these cases directly:
 
-- normal Ready or Active entry;
-- a missed mechanical transition for one unambiguous Proposed item;
-- an explicitly approved early-planning exception;
-- a Proposed successor that completion may move to Ready; and
-- a separately authorized Ready or Active successor that completion must
-  preserve.
+- starting an item already marked Ready or Active;
+- correcting a Proposed item when all prerequisites are complete and only its
+  status or next-action pointer was missed;
+- planning early while a named dependency remains incomplete;
+- marking the one declared next item Ready after completion; and
+- leaving that next item unchanged when it is already Ready or Active.
 
 The standard will route missing, conflicting, or strategic facts to
 `roadmap-develop`. `change-initiate` will then select the applicable entry
@@ -284,6 +289,22 @@ route and perform only its planning-specific status and pointer work.
 `change-complete` will select the applicable successor result and perform only
 its completion-specific Done, Ready, preservation, and pointer work. Neither
 skill will repeat the complete shared test.
+
+### 9. Make plain language an always-loaded rule
+
+The documentation standard will own detailed writing rules because it already
+governs durable instructions and human guidance. It will require familiar
+words, concrete examples, expanded internal terms, direct sentences, and a
+final owner-understanding review.
+
+The distributed agents block and this repository's synchronized managed block
+will contain one short reminder to use plain language and apply the
+documentation writing rules. Governance will keep only its concise universal
+communication rules. The README will explain what owners need to know:
+governed actions have prerequisites, some transitions need approval, every
+plan includes human judgment, an explicit override is available but should be
+used judiciously after its risks are shown, and review walks the owner through
+acceptance.
 
 ## Risks / Trade-offs
 
