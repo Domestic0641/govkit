@@ -393,6 +393,34 @@ test-query false positives, not implementation failures.
 - **Remaining acceptance:** HA-2 remains pending guided verification. HA-1 is
   `waived`.
 
+### HA-2 — Required evidence cannot disappear silently
+
+- **Result:** `passed`.
+- **Actor and instruction:** Repository owner: “I record passed for ha2.”
+- **Observation:** Guided reconciliation compared the proposal's stable IDs
+  with `evidence.md`. Both contain exactly AE-1 through AE-5 and HA-1 through
+  HA-3, with no missing or unexpected ID. AE-1 through AE-5 are `passed`;
+  HA-1 is `waived` with its exact instruction and limitation; HA-2 and HA-3
+  are now `passed`.
+- **Expected result:** Every planned ID has an actual terminal result or an
+  explicit reasoned terminal disposition; none disappeared silently.
+- **Limitation:** This reconciliation proves presence and recorded status. The
+  underlying automated evidence and owner judgments retain their separately
+  recorded limitations.
+
+## Overall human acceptance and completion direction
+
+- **Result:** `passed`.
+- **Owner direction:** “I record passed for ha2. proceed to
+  `change-complete`.”
+- **Reconciliation:** AE-1 through AE-5 are `passed`; HA-1 is `waived`; HA-2
+  and HA-3 are `passed`. Fresh independent review of R3 is separately
+  `waived`, not `passed`, with its known limitation recorded above.
+- **Effect:** The owner is satisfied with the current result and explicitly
+  directs guarded completion of `simplify-governance-controls`. This does not
+  authorize successor execution, push, publication, deployment, or unrelated
+  work.
+
 ## Combined-first acceptance remediation
 
 - **Plan checkpoint:** `5307914` (`change-update: default review acceptance
