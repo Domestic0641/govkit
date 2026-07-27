@@ -58,6 +58,9 @@ and before the kit is installed into consumer projects.
 - Keep placement in the default documentation map and allow a project-owned
   `docs/documentation-map.md` overlay only when actual audiences, locations,
   publication rules, validation, or context-loading needs warrant it.
+- Treat the default and overlay as authoritative routing rules, not closed
+  folder allowlists or exhaustive file catalogs. Let the overlay also link
+  significant entry points when that improves human or agent navigation.
 - Make project-owned documentation the normal target. Reusable kit
   documentation is a separate owner class used by kit source maintenance, not
   the default model for consumer-project documentation work.
@@ -144,8 +147,8 @@ and before the kit is installed into consumer projects.
   inspect the active fast-workflow overlap, and run `git diff --check`.
 - **Expected result:** Documentation duties are additive, no existing
   authority or stop condition is lost, this checkpoint contains exactly seven
-  delivered skills with no future placeholders, and later fast-workflow work
-  remains independently governed.
+  delivered skills, and later fast-workflow work remains independently
+  governed.
 
 ### Human Acceptance
 
@@ -174,7 +177,8 @@ and before the kit is installed into consumer projects.
 The owner authorized this plan-only reconciliation by requesting a full
 surface re-audit and updates that make ordinary project documentation primary,
 use a self-hosting overlay for this repository, link that map from
-`AGENTS.md`, and clarify the upstream-workflow section. Execution remains
-pending. Invoking `change-execute add-documentation-management` for this
-complete unchanged checkpointed revision constitutes plan-and-execute
-approval.
+`AGENTS.md`, clarify the upstream-workflow section, remove future-capability
+claims from specifications, and make the maps' routing, navigation, and
+permission roles explicit. Execution remains pending. Invoking
+`change-execute add-documentation-management` for this complete unchanged
+checkpointed revision constitutes plan-and-execute approval.

@@ -43,6 +43,23 @@ default. The overlay SHALL refine project-owned routing rather than replace or
 copy the default map and SHALL be linked from the human or agent entry points
 used by its actual audiences.
 
+The default map and applicable overlay SHALL be the authoritative routing
+rules for canonical documentation, not a closed allowlist of every permitted
+folder and not an exhaustive catalog of files. A document MAY use the
+narrowest suitable path within a mapped location without adding that path to
+the map. A project SHALL update its overlay when it adopts a new canonical
+root, audience entry point, or routing rule that materially differs from the
+default.
+
+An overlay MAY name significant canonical documents and indexes so people and
+agents can navigate the project, but SHALL leave exhaustive per-file listings
+to local indexes when such listings are useful. Changing a map SHALL NOT grant
+authority to change the documents it routes. A project-overlay correction
+requires exact authority for the overlay and affected project-owned links,
+either within an applicable lifecycle action or through the standalone
+documentation action. Changing the reusable default map requires the governed
+kit source-maintenance and distribution path.
+
 Each durable concept SHALL have one canonical owner. Other surfaces SHALL
 retain only the local trigger, value, consequence, or orientation needed by
 their audience and SHALL link to the owner rather than copy the complete
@@ -68,6 +85,18 @@ artifacts remain governed by their existing lifecycle workflows.
 #### Scenario: Overlay serves agents and people
 - **WHEN** a project overlay routes both human-facing and agent-facing documents
 - **THEN** the project links it from both its human orientation and agent routing entry points without copying the map into either
+
+#### Scenario: Document fits an existing mapped class
+- **WHEN** a project adds an architecture decision under the default `docs/architecture/` location
+- **THEN** it may create the document without adding that individual path or file to the documentation map
+
+#### Scenario: Project adopts a new documentation root
+- **WHEN** a project chooses `runbooks/` as a canonical project-owned location instead of the default `docs/operations/`
+- **THEN** the same authorized action records that local routing rule in the project overlay and reconciles its affected entry-point links
+
+#### Scenario: Overlay provides useful navigation
+- **WHEN** several significant project documents or local indexes are common starting points for people or agents
+- **THEN** the overlay may link those entry points without becoming an inventory of every document
 
 #### Scenario: Documentation reveals a governance artifact issue
 - **WHEN** documentation work finds an inaccurate accepted specification, active change, or roadmap

@@ -7,14 +7,14 @@
 ## 2. Establish the Shared Documentation Contract
 
 - [ ] 2.1 Update `.openspec-kit/standards/documentation.md` with the common documentation-plan fields, action vocabulary, grouping and reasoned-`NONE` rules, deferral handling, the complete reusable quality contract, and the rule that ordinary consumer work targets project-owned documentation rather than installed kit files.
-- [ ] 2.2 Update `.openspec-kit/standards/documentation-map.md` only with the project-first default, audience-based overlay links, and context-loading refinements. Keep the default usable without an overlay and preserve lifecycle ownership and the rule against ceremonial inventories.
+- [ ] 2.2 Update `.openspec-kit/standards/documentation-map.md` only with the project-first default, audience-based overlay links, and context-loading refinements. State that the default and overlay are authoritative routing rules rather than closed folder allowlists or exhaustive file catalogs; allow narrow paths within a mapped class; require a project overlay for a materially different canonical root; and preserve lifecycle ownership.
 - [ ] 2.3 Re-read both standards for canonical ownership, concision, progressive disclosure, and absence of phase-specific procedure that belongs in skills.
 
 ## 3. Add the Focused Standalone Action
 
 - [ ] 3.1 Create `.agents/skills/manage-documentation/SKILL.md` with project-first read-only target qualification, explicit map-or-sweep scope, prompt-driven `Phase: None` writes, context-bounded loading, governance-artifact and installed-kit exclusions, focused validation, explicit-path checkpoint, and a stop before any lifecycle phase.
 - [ ] 3.2 Verify the skill can support one ordinary project-owned sweep using the default map, one warranted project overlay, and one read-only audit without becoming a lifecycle router, implementation workflow, generated inventory, or kit synchronization action.
-- [ ] 3.3 Verify `.openspec-kit/distribution.txt` remains the complete two-root include boundary, enumerate the seven delivered canonical skill paths, and confirm that change-fast, installation, upgrade, and improvement-capture placeholders remain absent at this change's checkpoint.
+- [ ] 3.3 Verify `.openspec-kit/distribution.txt` remains the complete two-root include boundary and enumerate the seven currently delivered canonical skill paths.
 
 ## 4. Integrate Documentation into the Lifecycle
 
@@ -29,13 +29,13 @@
 
 - [ ] 5.1 Add `.openspec-kit/docs/documentation-management.md` as a focused human guide to lifecycle integration versus the standalone action, linking to canonical standards, skills, and governance rather than restating their contracts.
 - [ ] 5.2 Update `.openspec-kit/README.md` to discover the guide and distinguish the six governed lifecycle/roadmap skills from the prompt-driven `manage-documentation` supporting skill without changing phase semantics.
-- [ ] 5.3 Add the warranted source-project `docs/documentation-map.md` overlay with actual maintainer and installed-user audiences, entry points, kit/project ownership, lifecycle routing, focused loading and validation guidance, and no exhaustive file list. Make clear that this dual-owner routing is a self-hosting exception, not the consumer-project default.
-- [ ] 5.4 Link the project overlay from root `README.md` for people and from the project-owned portion of root `AGENTS.md` for agents, outside the synchronized managed block. Verify both entry points remain concise and outside the distributable payload.
+- [ ] 5.3 Add the warranted source-project `docs/documentation-map.md` overlay with the design's six knowledge classes, actual maintainer and installed-user audiences, significant entry points, kit/project ownership, lifecycle routing, focused loading and validation guidance, and no exhaustive file list. Make clear that this dual-owner routing is a self-hosting exception, not the consumer-project default.
+- [ ] 5.4 Link the project overlay from root `README.md` for people and add one concise placement-and-navigation link in the existing project-owned “Orient before acting” section of root `AGENTS.md`, above the synchronized managed block. Leave the managed block and its template unchanged.
 
 ## 6. Validate Structure, Quality, and Real Use
 
 - [ ] 6.1 Exercise the default map first on an ordinary consumer-project scenario: confirm project behavior routes to project-owned documentation, no overlay is created when defaults suffice, and installed kit files remain outside the write set. Then exercise this change's Documentation Plan and self-hosting overlay against the delivered diff.
-- [ ] 6.2 Confirm every scope element has its planned action or justified `NONE`, every canonical owner exists once, every direct consumer is reconciled, and both human and agent audiences can find the self-hosting overlay.
+- [ ] 6.2 Confirm every scope element has its planned action or justified `NONE`, every canonical owner exists once, every direct consumer is reconciled, both human and agent audiences can find the self-hosting overlay, mapped subpaths do not require inventory entries, and a materially different canonical root routes through an authorized overlay update.
 - [ ] 6.3 Run focused checks for repository-local links, seven canonical skill paths at this change's checkpoint, stale “six delivered skills” claims, duplicated plan-schema prose, skill frontmatter, lifecycle phase boundaries, accepted-baseline preservation, active fast-workflow overlap, and kit/project distribution separation.
 - [ ] 6.4 Apply the standards' cohesion review triggers to changed kit-owned files, inspect clarity and context loading manually, and record why any file over a trigger remains cohesive or is split.
 - [ ] 6.5 Record AE-1 through AE-3 in `evidence.md`: strict OpenSpec validation, plan-to-diff and delta-to-current-accepted-spec reconciliation, duplicate and link checks, ordinary-project routing, current-baseline preservation, distribution and fast-workflow overlap, and `git diff --check`, including commands, results, paths, and limitations.

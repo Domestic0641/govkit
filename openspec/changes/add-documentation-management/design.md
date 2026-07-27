@@ -84,6 +84,26 @@ audiences, locations, publication or synchronization rules, validation, or
 context-loading guidance materially differ from that default. This keeps the
 normal case simple and gives unusual projects an explicit local routing layer.
 
+Together, the default and overlay are authoritative routing rules, not a closed
+list of folders in which documentation is allowed. A document that fits an
+existing class can use the narrowest suitable path below that mapped location
+without changing either map. For example, a new decision under
+`docs/architecture/` already fits the default `docs/` route. If a project
+introduces a materially different canonical root such as `runbooks/`, it
+records that rule in its overlay in the same authorized action.
+
+The maps also are not exhaustive file inventories. The default maps knowledge
+classes. An overlay may additionally link significant project entry points,
+canonical documents, and local indexes when that helps people or agents
+navigate, while local indexes own any useful per-file catalog.
+
+Placement and permission remain separate. Updating a project overlay can be
+part of an approved change or an explicitly authorized standalone
+`manage-documentation` action. Updating the reusable default map is kit
+source-maintenance work and later reaches consumers only through installation
+or upgrade. Neither map grants authority to edit a document, specification,
+change, or roadmap merely because it names that surface.
+
 The implementation will use these owners:
 
 | Concern | Canonical owner | Consumer behavior |
@@ -222,6 +242,21 @@ distribution boundary, record focused validation/loading guidance, and refer
 lifecycle artifacts to their existing owners. It will not list every file or
 copy kit standards.
 
+Its initial routing will make these distinctions explicit:
+
+| Knowledge class | Self-hosting location | Owner and audience |
+| --- | --- | --- |
+| Source-repository orientation and maintenance guidance | Root `README.md`, project-owned part of root `AGENTS.md`, and `docs/` | This project's maintainers and agents |
+| Reusable governance and standards | `.openspec-kit/GOVERNANCE.md` and `.openspec-kit/standards/` | Kit source maintainers; installed agents |
+| Reusable human guides | `.openspec-kit/docs/` and `.openspec-kit/README.md` | Kit source maintainers; installed project owners |
+| Reusable workflow procedures | `.agents/skills/` | Kit source maintainers; installed agents |
+| Accepted requirements and active or archived change records | `openspec/specs/` and `openspec/changes/` | Existing OpenSpec lifecycle owners |
+| Active or archived multi-change strategy | `roadmaps/` and `roadmaps/archive/` | Existing roadmap lifecycle owners |
+
+The overlay may link the most useful documents within those classes, such as
+the kit README, governance contract, accepted specifications, and active
+roadmap, but it will not enumerate every standard, skill, change, or guide.
+
 The root `README.md` will link the overlay for people. The project-owned
 portion of root `AGENTS.md`, outside the synchronized managed kit block, will
 link the same overlay for agents. The map may route both human-facing and
@@ -229,6 +264,12 @@ agent-facing documents, so neither audience should have to discover it
 indirectly. Consumer projects should link an overlay from the entry points
 used by its actual audiences; they are not required to add both links when the
 map serves only one audience.
+
+Concretely, the self-hosting repository's existing “Orient before acting”
+section will receive one concise project-owned instruction such as “For
+project-specific documentation placement and navigation, read
+`docs/documentation-map.md`.” The managed kit block and its template remain
+unchanged because consumer projects may not need an overlay at all.
 
 ### 7. Add documentation checks without replacing existing workflows
 
@@ -280,10 +321,10 @@ acceptance remain required.
 | Scope element | Audience and durable need | Canonical owner and location | Action | Consumers | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Project-first placement and context loading | Consumer projects using the default locations and projects with real local divergence | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project overlays, guide | Default project routing needs no overlay; an overlay refines rather than replaces the map |
+| Project-first placement and context loading | Consumer projects using the default locations and projects with real local divergence | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project overlays, guide | The maps route canonical knowledge without acting as folder allowlists or file inventories; significant entry points remain navigable |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Scenario coverage plus skill/spec responsibility review |
 | Standalone project-documentation action | Owners needing one project map or focused project-owned sweep outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Project-first read-only and write-boundary scenarios; skill discovery check |
-| Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths, no placeholder claim |
+| Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Links resolve; guide does not restate the plan schema |
 | Self-hosting project routing | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | Root `README.md` and project-owned portion of root `AGENTS.md` | Both audiences can find the map; it distinguishes project and kit owners without copying the default map |
 | Accepted lifecycle, recovery, and simplification behavior | Agents using the five change lifecycle actions | Current accepted specs and shared skills | `NONE` — already implemented baseline; this change only adds documentation duties | Five documentation deltas and wrapper edits | Current-baseline comparison proves no existing requirement, authority, or stop was removed or contradicted |
