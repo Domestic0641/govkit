@@ -30,10 +30,9 @@ Two constraints affect implementation:
    initiation, update, execution, review, completion, authority, overlap,
    remediation, evidence, and acceptance behavior is now the baseline, not
    concurrent work to coordinate.
-2. `add-change-fast-workflow` is an active later plan that overlaps
-   distribution, skill counts, documentation-map wording, `AGENTS.md`, and kit
-   orientation. This change must preserve a coherent baseline for that later
-   work without implementing or pre-authorizing it.
+2. `add-change-fast-workflow` was cancelled and is preserved only as
+   future-idea evidence. This change must not revive, implement, or
+   pre-authorize it.
 3. Documentation management may recognize and reference OpenSpec changes,
    accepted specifications, roadmaps, and evidence, but those lifecycle
    artifacts retain their existing governance owners and mutation authority.
@@ -235,8 +234,10 @@ decision without creating a file-by-file documentation backlog.
   then applies the standard's assessment method to the default map, applicable
   project map and index, current entry points, and proposed scope. It creates
   the complete documentation plan and puts its actions and proof in delivery
-  tasks. It does not invoke the standalone skill or create a local map when the
-  default is sufficient.
+  tasks. It considers completeness and correctness, writing quality and
+  audience effectiveness, and organization and document relationships
+  together. It does not invoke the standalone skill or create a local map when
+  the default is sufficient.
 - **Update** revises the documentation plan and all affected tasks,
   validation, evidence, and acceptance obligations when an approved material
   correction changes documentation impact. It does not edit delivered
@@ -246,17 +247,18 @@ decision without creating a file-by-file documentation backlog.
   affected links, and records proof and justified no-op results. It uses the
   same correction rules as every other task. For example, clearer wording in
   the planned document is an execution detail; discovering that another
-  document should own the instruction requires Update. When subagents are
-  available and writing risk is material, execution may ask one to cold-read a
-  passage without plan rationale; this is implementation evidence, not
-  independent review.
+  document should own the instruction requires Update. It applies the shared
+  writing rubric as an author self-check and then stops for the fresh
+  independent review that supplies the reader-independent judgment.
 - **Review** independently compares the plan, implementation diff, canonical
   surfaces, affected references, and evidence. It audits completeness, accuracy,
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
-  implementation. It may use a read-only fresh-context subagent as supporting
-  evidence; the reviewer remains responsible and lack of a subagent is not a
-  blocker.
+  implementation. The reviewer itself supplies the fresh reader perspective.
+  It may use a read-only cold-reader subagent only when earlier evidence is
+  absent, stale after remediation, inadequate, or a distinct material
+  comprehension risk remains. The reviewer remains responsible and lack of a
+  subagent is not a blocker.
 - **Completion** requires a current passing review and explicit acceptance for
   the documentation claims where planned. It performs no fallback sweep and
   makes no documentation implementation edits.
@@ -268,34 +270,78 @@ above.
 ### 4. Assess, recommend, approve, and improve standalone documentation
 
 `manage-documentation` has one direct purpose: improve the completeness,
-accuracy, organization, and effectiveness of project documentation. It first
-assesses one document, one topic or feature spanning related documents, or one
-bounded documentation area. For any scope it checks the relevant behavior or
-decision, the document containing the complete explanation, entry points,
-related guides and references, links, and intentional summaries.
+accuracy, organization, and effectiveness of project documentation. It uses
+five explicit stages:
 
-The skill then selects one or more functional modes:
+1. **Discover:** establish the requested scope, relevant project reality,
+   audiences, documents, entry points, relationships, and governance
+   exclusions without editing.
+2. **Assess:** apply all three lenses together unless an explicit owner
+   constraint narrows them:
+   - completeness and correctness;
+   - writing quality and audience effectiveness; and
+   - organization and document relationships.
+3. **Recommend:** identify each deficiency, supporting evidence and applicable
+   standard, reader or system consequence, exact proposed improvement,
+   affected documents and relationships, and proof.
+4. **Implement after approval:** for an edit request, present **Proposed
+   documentation changes**, wait for approval of that exact set, declare the
+   prompt-driven state, and make only those changes.
+5. **Validate and checkpoint:** re-read the result, reconcile affected links
+   and indexes, run focused checks, and checkpoint only the approved paths.
 
-- complete and correct missing, inaccurate, outdated, or misleading content;
-- improve existing documentation for clarity, effectiveness, concision, and
-  audience fit;
-- organize and connect documents, indexes, maps, entry points, and links; or
-- assess only and stop with findings.
+`Assess only` is a disposition after the first three stages, not a fourth
+assessment lens. It returns the recommendation report without mutation or a
+checkpoint unless the owner separately approves a durable report file. An
+explicit owner constraint such as “clarity only” may narrow the lenses and
+proposed edits; a material safety, permission, or factual defect noticed
+outside that constraint is still reported as outside scope.
 
-Before editing, the skill presents **Proposed documentation changes**: the
-bounded result, sources used to assess accuracy, affected documents and their
-relationships, selected modes, excluded governed surfaces, and validation.
-The owner approves that exact set before mutation. The skill then declares the
-prompt-driven state and implements only the approved set.
+The scope may be one document, one topic or feature spanning related
+documents, one bounded documentation area, or a named whole-repository
+assessment. A whole-repository assessment declares its coverage, exclusions,
+depth, and limitations and grants no edit authority. Its recommendations may
+be implemented as one bounded approved documentation set, divided into
+approved batches, or routed to `change-initiate` when they require a
+project-wide taxonomy redesign, wholesale migration, governed-decision change,
+or other durable core outcome.
+
+For material standalone writing, `manage-documentation` uses one read-only
+cold-reader subagent before its final checkpoint because no later independent
+`change-review` follows. Material writing includes new or materially rewritten
+instructions, approval or safety boundaries, major human or agent entry
+points, mixed audiences, and document moves, splits, or cross-document
+restructuring. Small mechanical edits skip delegation.
+
+The cold-reader packet contains the intended audience, reader task, actual
+passage and directly necessary links, explicit owner scope constraints, and a
+compact project-documentation editorial rubric. It excludes the plan,
+implementation rationale, evidence, and unrelated repository context. The
+rubric checks plain language; clear actor, action, object, next step, approval,
+and stop boundaries; terms defined before use; absence of coined compound
+nouns, compressed policy labels, ambiguous references, and long noun chains;
+practical headings and examples; audience fit; useful links instead of copied
+rules; contradictions; and progressive disclosure. The subagent reports
+comprehension, editorial findings, specific recommendations, and limitations.
+The governing agent retains responsibility for all three lenses, factual
+accuracy, scope, approval, edits, and checkpointing.
+
+When the current Codex interface supports explicit spawn configuration, prefer
+`gpt-5.6-terra` with medium reasoning and no inherited conversation for this
+bounded read-heavy task. Treat the model choice as a cost preference rather
+than a portable requirement; record the actual configuration, and continue
+with another available read-only reader or the governing self-check when that
+configuration is unavailable.
 
 The skill does not invoke or imitate initiation, execution, review, or
 completion. It cannot mutate accepted specs, active changes, roadmaps, kit
 files installed in a consumer, or implementation merely because documentation
 reveals a problem. It records or reports the finding and routes the needed
 effect to the owning workflow. A broad request such as “clean up all docs”
-requires a focused inspected scope and approval before writes. A project-wide
-taxonomy redesign, wholesale migration, product-behavior change, or
-governed-decision change routes to its owning change or roadmap workflow.
+may authorize a read-only whole-repository assessment, but it does not
+authorize edits. A project-wide taxonomy redesign, wholesale migration,
+product-behavior change, or governed-decision change routes to its owning
+change or roadmap workflow before implementation.
 
 ### 5. Use progressive disclosure in both reading and writing
 
@@ -314,13 +360,23 @@ local entry points and publication rules, but loading and validation procedure
 belongs in the skills that perform the work. The human overview explains the
 feature rather than exposing this agent procedure.
 
-Progressive discovery helps a reader find the next relevant document.
-Progressive disclosure controls how much detail appears at each level:
+Progressive discovery helps people find the knowledge they need efficiently
+and helps agents identify the smallest relevant document set. Progressive
+disclosure controls how much detail appears at each level so people are not
+overloaded and agents do not spend context-window capacity on unrelated
+material:
 `AGENTS.md` or `README.md` gives essential orientation and routing; a
 documentation index catalogs important starting points; an overview explains
 the normal model; and focused guides or references contain complete detail.
 Essential safety, permission, prerequisite, and stop rules remain where action
 begins rather than being hidden behind a link.
+
+Every project uses qualitative cohesion guidance. Split and link a document
+when distinct audiences, tasks, responsibilities, independently useful detail,
+or poor cohesion make one document difficult to use. Size is a prompt to
+review those conditions, not a universal quota. Numeric prompts may remain for
+specific kit-owned surfaces when they reflect this repository's observed
+needs.
 
 This applies the Agent Skills progressive-disclosure principle and uses
 Diátaxis only to diagnose mixed tutorial, how-to, reference, or explanation
@@ -401,10 +457,10 @@ will compare each edited lifecycle skill and delta specification with the
 current accepted version, add only its documentation duty, and verify that no
 existing requirement or stop condition disappeared.
 
-The later `add-change-fast-workflow` plan also names some of these files. It
-does not change this feature's design. At execution entry, compare the actual
-Git state and active plans, sequence inseparable edits, and repeat only checks
-whose evidence an overlap can invalidate.
+The cancelled `add-change-fast-workflow` plan does not change this feature's
+design. At execution entry, compare the actual Git state and active plans,
+sequence inseparable edits, and repeat only checks whose evidence an overlap
+can invalidate.
 
 ### 8. Use focused structural and real-use evidence
 
@@ -425,34 +481,45 @@ Validation will cover:
 - an index-to-map-to-detail progressive-disclosure walkthrough;
 - focused confirmation that project-owned skills in `.agents/skills/` are not
   mistaken for installed kit-owned skills; and
-- a cold-reader check of actual changed passages, with evidence that an
-  unfamiliar intended reader can identify the purpose, actor, action, next
-  step, and meaning of any necessary specialized term.
+- a compact editorial-rubric calibration using clean and deliberately
+  defective passages, plus at least three materially different real passages
+  from the changed skill, human guide, and agent or navigation entry points;
+- comparison of governing-agent findings with incremental cold-reader
+  findings, accepted and rejected recommendations, corrections caused,
+  post-correction results, and available model, time, and usage evidence; and
+- inspection that material standalone writing receives one independent reader
+  check while lifecycle execution relies on fresh review and does not
+  routinely duplicate that delegation.
 
 No generated fixture repository or exact-prose snapshot suite is justified.
-Static checks cannot prove writing quality. Independent review must therefore
-apply the reader check to real passages, and human acceptance must judge the
-result. Concrete examples in the writing standard help the writer and reviewer
-apply the same expectation without pretending that an automated score can
-replace judgment.
+The calibration set is small and supplementary; real changed passages remain
+the primary proof. Static checks cannot prove writing quality. Independent
+review must therefore apply the reader check to lifecycle-authored passages,
+standalone material writing must obtain its one cold read before checkpoint,
+and human acceptance must judge the result and overhead. Concrete examples in
+the writing standard help authors and readers apply the same expectation
+without pretending that an automated score can replace judgment.
+If the real-passage evidence does not show accepted incremental value in at
+least two of three cases, the result should remove routine standalone
+delegation rather than manufacture a pass.
 
 ## Documentation Plan
 
 | Scope element | Audience and durable need | Canonical owner and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` and `change-review` | `UPDATE` | Guide, skill introductions, HA-3 | Separate completeness/accuracy, writing-quality, progressive-disclosure, and repetition checks; optional fresh-context supporting evidence |
+| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` and `change-review` | `UPDATE` | Guide, skill introductions, HA-3, AE-4 | Compact project-documentation editorial rubric; fresh lifecycle review; one material-standalone cold read; calibration and real-passage evidence |
 | Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work protects installed kit content and the named kit-delivered skills without freezing project-owned skills in the same parent folder |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Documentation tasks use the normal task ledger; scenario coverage plus skill/spec responsibility review |
-| Standalone project-documentation action | Owners improving one document, topic, or bounded documentation area outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment, functional-mode routing, exact proposal, approval-before-write, project-first boundary, and audit-only scenarios |
+| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Five stages; all three lenses by default; deficiency-specific recommendations; assessment-only disposition; exact approval; material-writing cold read; explicit-path checkpoint |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Outcome-first overview; links resolve; guide does not restate agent procedure or the plan schema |
 | Source-repository documentation index | This repository's human maintainers and agents | Project-owned `docs/README.md` | `ADD` | Root `README.md`, project-owned root `AGENTS.md`, local map | Both audiences can follow index to map and focused detail; curated catalog is not an exhaustive inventory |
 | Source-repository placement rules | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | `docs/README.md` | Local differences remain distinct from the document catalog |
 | Always-loaded state selection | Agents in projects using the kit | `.openspec-kit/templates/agents-block.md` synchronized to root `AGENTS.md` | `UPDATE` | Installed agent entry point | Managed block and template match; governance sentence and three cases pass the reader check |
 | Accepted lifecycle, recovery, and simplification behavior | Agents using the five change lifecycle actions | Current accepted specs and shared skills | `NONE` — already implemented baseline; this change only adds documentation duties | Five documentation deltas and wrapper edits | Current-baseline comparison proves no existing requirement, authority, or stop was removed or contradicted |
-| Later fast-workflow integration | Future fast-workflow users | `add-change-fast-workflow` plan | `NONE` — later independently governed outcome | Distribution, skill-count, map, `AGENTS.md`, and kit-orientation overlap | This change leaves a coherent documented baseline and does not implement fast-workflow behavior |
+| Cancelled fast-workflow idea | Possible future users | Preserved future-idea records | `NONE` — cancelled and outside this outcome | None | This change does not revive or implement fast-workflow behavior |
 | Installer, upgrade, generation, publishing, and synchronization behavior | Future kit consumers | Future roadmap changes | `NONE` — explicitly outside this outcome | Roadmap remains canonical | No such implementation or promise appears in changed surfaces |
 
 ## Risks / Trade-offs
@@ -481,9 +548,8 @@ replace judgment.
   each shared edit with current skills and accepted specs and prove that all
   existing authority, overlap, recovery, remediation, evidence, and stop
   behavior remains.
-- **The active fast-workflow plan could create overlapping edits or stale
-  counts** → recheck its actual state at execution, sequence inseparable
-  writes, and leave its behavior to its own change.
+- **Cancelled fast-workflow wording could remain stale** → remove active-plan
+  claims while leaving the preserved future idea outside this outcome.
 - **The project map could duplicate the default map** → include only real
   local differences, maintainer entry points, and source-repository
   navigation.
@@ -494,12 +560,18 @@ replace judgment.
 - **Writing quality is partly subjective** → use concrete examples and a
   repeatable reader check, record the passages reviewed, and retain
   owner-visible acceptance.
+- **Cold-reader delegation could add cost or repeat fresh review** → use it
+  once for material standalone writing, rely on independent review for
+  lifecycle work, delegate again only for a distinct unresolved risk, and
+  record incremental value and available overhead evidence before routine
+  adoption.
 
 ## Migration Plan
 
 1. Re-read the current accepted lifecycle skills and specifications, archived
-   simplification and recovery evidence, active fast-workflow plan, and Git
-   state; treat accepted behavior as the baseline and resolve actual overlap.
+   simplification and recovery evidence, cancelled fast-workflow evidence, and
+   Git state; treat accepted behavior as the baseline and resolve actual
+   overlap.
 2. Add the new and modified delta specifications.
 3. Update the documentation standard and map as the shared contract owners.
 4. Add `manage-documentation`, then make focused lifecycle-wrapper edits that
@@ -509,8 +581,9 @@ replace judgment.
 6. Prove the ordinary project default first, then validate the source
    repository's local map, current lifecycle preservation, and later-change
    boundaries.
-7. Run focused validation and real-use evidence, then checkpoint execution
-   before independent review.
+7. Run focused validation, editorial-rubric calibration, real-passage
+   incremental-value evidence, and non-duplication checks, then checkpoint
+   execution before independent review.
 8. On failure, retain the last coherent checkpoint; no data or compatibility
    rollback is required because the change is documentation and workflow
    guidance only.
@@ -518,5 +591,5 @@ replace judgment.
 ## Open Questions
 
 None. The roadmap, supporting brief, owner instructions, current repository,
-accepted lifecycle baseline, and active later-change plan resolve the
-architecture, boundary, and proof model.
+accepted lifecycle baseline, and preserved cancelled fast-workflow evidence
+resolve the architecture, boundary, and proof model.

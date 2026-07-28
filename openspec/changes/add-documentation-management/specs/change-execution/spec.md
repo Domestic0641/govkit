@@ -16,10 +16,10 @@ fixed during execution or needs Update. For example, clearer wording within
 the planned document remains execution work, while discovering that a
 different document should own the instruction requires Update.
 
-When subagents are available and the writing risk is material, execution MAY
-ask a fresh-context subagent to assess an actual passage without its planning
-rationale. That observation SHALL remain implementation self-check evidence
-and SHALL NOT count as the later independent review.
+Execution SHALL apply the shared project-documentation editorial rubric as an
+author self-check. It SHALL then stop for the fresh independent review that
+supplies the reader-independent judgment and SHALL NOT routinely duplicate
+that review with a cold-reader subagent during execution.
 
 #### Scenario: Approved documentation actions are delivered
 - **WHEN** execution completes implementation whose plan contains add, update, delete, and no-op documentation entries
@@ -37,6 +37,6 @@ and SHALL NOT count as the later independent review.
 - **WHEN** a canonical document changes and an approved direct link or copy still points to obsolete or contradictory guidance
 - **THEN** execution reconciles that reference or records the exact blocker before declaring documentation work complete
 
-#### Scenario: Execution uses a fresh-context writing check
-- **WHEN** a materially rewritten instruction could rely on hidden implementation context and a subagent is available
-- **THEN** execution may record the subagent's read-only observation but still stops for the required fresh independent review
+#### Scenario: Execution completes a material writing self-check
+- **WHEN** execution materially rewrites an instruction
+- **THEN** it applies the shared editorial rubric, records its author self-check and limitations, and stops for fresh independent review without routinely invoking a second reader

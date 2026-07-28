@@ -16,21 +16,25 @@ not mutate lifecycle artifacts outside their owners.
 For changed instructions, review SHALL apply a cold-reader check to actual
 passages and record the result. Without relying on surrounding planning
 artifacts, the reviewer SHALL determine whether the intended reader can state
-the passage's purpose, who acts, what they do, what happens next, and the
-meaning of any necessary specialized term. Review SHALL also check that one
-document owns each reusable rule and that other surfaces contain only the
-local instruction and link they need.
+the passage's purpose, who acts, what they do to which object, what happens
+next, where approval or stop boundaries apply, and the meaning of any necessary
+term. Review SHALL apply the shared project-documentation editorial rubric,
+including plain language, terms defined before use, avoidance of coined
+compound nouns and compressed policy labels, practical headings and examples,
+audience fit, progressive disclosure, and links instead of copied rules.
 
 Review SHALL record findings and evidence only. It SHALL NOT edit planning,
 implementation, or documentation, and a documentation defect SHALL follow the
 same implementation, Update, roadmap, or separate-change routing as any other
 finding.
 
-Review MAY ask a fresh-context subagent to inspect the intended audience, task,
-and actual passage without implementation rationale. The subagent SHALL remain
-read-only and provide supporting evidence only. The reviewer SHALL retain
-responsibility for the judgment, and unavailable subagent capacity SHALL NOT
-block review.
+The reviewer itself SHALL supply the fresh independent reader perspective.
+Review MAY ask a read-only cold-reader subagent for supporting evidence only
+when execution evidence is absent, stale after remediation, inadequate, or the
+reviewer identifies a distinct unresolved material comprehension risk. It
+SHALL NOT repeat an adequate current observation merely because a subagent is
+available. The reviewer SHALL retain responsibility for the judgment, and
+unavailable subagent capacity SHALL NOT block review.
 
 #### Scenario: Documentation result passes
 - **WHEN** every scope element is covered and the delivered canonical content and affected references satisfy the applicable standards and plan
@@ -57,5 +61,9 @@ block review.
 - **THEN** review records the duplication, canonical owner, affected copies, and smallest correction route
 
 #### Scenario: Review delegates a cold read
-- **WHEN** a fresh-context subagent is available for a material writing assessment
-- **THEN** review may use its read-only observation as evidence while the governing reviewer independently reaches and records the final judgment
+- **WHEN** current reader evidence is missing or invalidated or the reviewer identifies a distinct unresolved comprehension risk
+- **THEN** review may use one read-only cold-reader observation as supporting evidence while the governing reviewer independently reaches and records the final judgment
+
+#### Scenario: Execution evidence is current and adequate
+- **WHEN** execution recorded a current author self-check and review can independently assess the actual passage
+- **THEN** review performs its own fresh judgment without routinely invoking another subagent

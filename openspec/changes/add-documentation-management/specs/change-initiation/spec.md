@@ -11,6 +11,11 @@ Initiation SHALL apply the shared assessment method directly; it SHALL NOT
 invoke the standalone `manage-documentation` workflow or its approval and
 checkpoint procedure.
 
+Planning SHALL consider completeness and correctness, writing quality and
+audience effectiveness, and organization and document relationships together
+for the documentation result. It SHALL narrow a lens only when an explicit
+owner scope constraint requires that limitation.
+
 It SHALL place the canonical documentation plan in `design.md` when the schema
 uses that artifact. If the schema has no design artifact, it SHALL use one
 existing planning artifact; if the plan would make that artifact hard to use,
@@ -39,3 +44,7 @@ an exhaustive inventory.
 #### Scenario: Documentation spans several surfaces
 - **WHEN** one changed feature affects an overview, detailed procedure, agent entry point, and documentation index
 - **THEN** initiation plans the complete related-document result and its delivery tasks without treating the standalone skill as a nested lifecycle phase
+
+#### Scenario: Documentation planning needs all three lenses
+- **WHEN** a changed workflow needs accurate instructions, clearer owner guidance, and updated entry-point links
+- **THEN** initiation plans the completeness, writing-quality, and organization results together rather than choosing only one concern

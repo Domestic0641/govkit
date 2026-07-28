@@ -28,10 +28,10 @@ and before the kit is installed into projects that will use it.
   accepted and archived. Their current lifecycle, recovery, authority,
   overlap, task-ledger, remediation, and acceptance behavior is the baseline
   this change must preserve.
-- **Future integration:** `add-change-fast-workflow` follows this roadmap item
-  and has a complete active plan that overlaps distribution, skill-count, and
-  documentation surfaces. Installation and upgrade will later distribute this
-  completed documentation behavior. All three remain outside this change.
+- **Future integration:** Installation and upgrade will later distribute this
+  completed documentation behavior. The cancelled
+  `add-change-fast-workflow` plan is preserved only as future-idea evidence and
+  remains outside this change.
 - **Primary real-use proof:** Apply the common documentation plan first to
   ordinary project-owned documentation and entry points, where the kit's
   default map should be sufficient. Then use this source repository's local
@@ -44,7 +44,8 @@ and before the kit is installed into projects that will use it.
   representative concept through progressively disclosed documents,
   distinguish project documentation from kit and lifecycle artifacts, and
   approve a focused standalone documentation proposal without starting a
-  lifecycle phase or expanding into a repository-wide inventory.
+  lifecycle phase, and distinguish a read-only whole-repository assessment
+  from authorization to redesign or edit the documentation system.
 - **Non-goals:** A second lifecycle router, four phase-specific documentation
   skills, installer or sync behavior, documentation generation, an exhaustive
   or generated inventory, governance-artifact mutation by the documentation service,
@@ -90,18 +91,19 @@ and before the kit is installed into projects that will use it.
   reviewed documentation result.
 - Add `manage-documentation` with the purpose “Improve the completeness,
   accuracy, organization, and effectiveness of project documentation.” It
-  discovers a bounded document, topic, or documentation area; selects one or
-  more completion/correction, quality, or organization modes; presents the
-  proposed documentation changes for approval; and then performs only the
-  approved prompt-driven work with `Phase: None`.
+  discovers the requested document, topic, area, or whole-repository
+  assessment scope; applies completeness/correctness, writing-quality, and
+  organization/relationship lenses together unless the owner narrows them;
+  reports specific deficiencies and proposed improvements; and performs only
+  an exactly approved prompt-driven edit set with `Phase: None`.
 - Add concise human orientation for the capability plus a project-owned
   documentation index and map for this source repository. Link the index from
   both the human front door (`README.md`) and the project-owned part of the
   agent front door (`AGENTS.md`); let the index route to the map and focused
   documents.
 - Preserve the current accepted lifecycle behavior while adding only the
-  documentation responsibilities defined by this change. Reconcile the active
-  fast-workflow plan's later overlapping surfaces without implementing it.
+  documentation responsibilities defined by this change. Do not revive the
+  cancelled fast-workflow plan or implement future-idea behavior.
 
 ## Capabilities
 
@@ -119,12 +121,13 @@ and before the kit is installed into projects that will use it.
 - `change-update`: Reconciles the documentation plan when an approved material
   correction changes documentation obligations.
 - `change-execution`: Implements and reconciles the approved documentation
-  plan as part of uninterrupted delivery and may use a fresh-context
-  read-only writing check without treating it as independent review.
+  plan as part of uninterrupted delivery and performs its authoring
+  self-check before fresh independent review.
 - `change-review`: Independently audits the delivered documentation for
   completeness, accuracy, placement, progressive disclosure, clarity,
-  effectiveness, concision, coherence, and non-duplication; it may use a
-  read-only fresh-context subagent as supporting evidence.
+  effectiveness, concision, coherence, and non-duplication. The fresh reviewer
+  supplies the independent reader check and delegates another cold read only
+  for a distinct unresolved comprehension risk.
 - `change-completion`: Requires current passing review evidence for the
   documentation result and performs no fallback documentation sweep.
 - `distribution-boundary`: Adds the delivered `manage-documentation` skill to
@@ -176,11 +179,30 @@ and before the kit is installed into projects that will use it.
 
 - **Check:** Compare every changed wrapper and accepted-spec delta with the
   current accepted lifecycle baseline, enumerate the distributable skill set,
-  inspect the active fast-workflow overlap, and run `git diff --check`.
+  confirm the cancelled fast-workflow idea remains outside this change, and
+  run `git diff --check`.
 - **Expected result:** Documentation duties are additive, no existing
   authority or stop condition is lost, this checkpoint contains exactly seven
-  delivered skills, and later fast-workflow work remains independently
-  governed.
+  delivered skills, and cancelled fast-workflow work remains outside the
+  change.
+
+#### AE-4 — Reader checks are consistent and proportionate
+
+- **Check:** Exercise the compact project-documentation editorial rubric
+  against a small calibration set containing clean and deliberately defective
+  passages, then apply it to at least three materially different real passages
+  from this change. Compare the governing agent's findings with incremental
+  cold-reader findings, accepted and rejected recommendations, corrections
+  caused, post-correction results, and available model, time, and usage data.
+  Inspect the lifecycle and standalone routes for duplicate delegation.
+- **Expected result:** Every approval, permission, or safety defect and most
+  other material seeded defects are found; clean passages receive no false
+  blocking finding; the real-passage record distinguishes incremental value
+  from issues the governing agent already found; no recommendation expands
+  authority; and lifecycle work does not routinely repeat the independent
+  check in execution and review. If fewer than two of three real passages gain
+  an accepted material improvement, the evidence recommends against routinely
+  requiring the standalone subagent instead of manufacturing a success.
 
 ### Human Acceptance
 
@@ -210,27 +232,40 @@ and before the kit is installed into projects that will use it.
   documentation standard, default map, and managed `AGENTS.md` block as a
   project owner or agent encountering them for the first time.
 - **Expected result:** Each surface states its purpose before its procedure,
-  uses ordinary language, defines any necessary project-versus-kit
-  distinction, gives a useful example where a rule could be misread, and makes
-  the actor, action, and next step clear without requiring translation of
-  internal terminology.
+  uses plain language, defines necessary terms before use, avoids coined
+  compound nouns and compressed policy labels, gives a useful example where a
+  rule could be misread, and makes the actor, action, object, approval or stop
+  boundary, and next step clear without requiring hidden context.
 - **Timing:** After independent review
 
 #### HA-4 — Standalone documentation work preserves owner oversight
 
 - **Observation or decision:** Ask `manage-documentation` to assess one topic
-  spanning related documents and inspect its proposed documentation changes
-  before approving any edit.
-- **Expected result:** The proposal explains the bounded scope, selected
-  functional modes, affected documents and relationships, excluded governed
-  surfaces, and validation. No file changes before approval.
+  spanning related documents and to perform one read-only whole-repository
+  assessment. Inspect both recommendation reports before approving any edit.
+- **Expected result:** Each assessment applies all three lenses unless the
+  request explicitly limits them and reports each deficiency, evidence and
+  applicable standard, reader consequence, proposed improvement, affected
+  documents and relationships, exclusions, and proof. The whole-repository
+  assessment states coverage and limitations without treating its breadth as
+  edit authority. No file changes occur before approval.
+- **Timing:** After independent review
+
+#### HA-5 — Independent reader evidence earns its overhead
+
+- **Observation or decision:** Review the AE-4 calibration and real-passage
+  evidence and decide whether the cold reader found material incremental
+  defects with acceptable false positives and overhead.
+- **Expected result:** The owner can distinguish improvements caused by the
+  independent reader from issues already found by the governing agent and can
+  decide whether the standalone material-writing threshold is proportionate.
 - **Timing:** After independent review
 
 ## Approval Status
 
 The owner authorized this plan-only reconciliation by requesting a full
 surface re-audit and updates that make ordinary project documentation primary,
-  use a local map for this source repository, link that map from
+use a local map for this source repository, link that map from
 `AGENTS.md`, clarify the upstream-workflow section, remove future-capability
 claims from specifications, and make the maps' routing, navigation, and
 permission roles explicit. The owner then clarified that source-repository
@@ -257,3 +292,12 @@ standalone workflow, explicit documentation index, progressive-disclosure
 structure, kit-owned skill boundary, and optional fresh-context writing check.
 That approval authorizes plan reconciliation and bounded remediation, followed
 by another fresh independent review.
+Fresh review at `d0c8773` then failed with `ADM-R8` through `ADM-R11`. The
+owner approved a plan-only correction that applies all three assessment lenses
+by default, separates assess-only from the lenses, permits read-only
+whole-repository assessment, uses the same project-documentation editorial
+rubric across authoring routes, relies on fresh `change-review` for lifecycle
+independence, and uses one cold-reader subagent for material standalone edits
+that otherwise receive no independent review. The owner also approved
+calibration, real-passage, incremental-value, and non-duplication evidence
+before routine adoption.

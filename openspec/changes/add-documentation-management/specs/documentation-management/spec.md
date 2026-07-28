@@ -126,10 +126,13 @@ change or implementation diff, primary documents, entry points, and direct
 links or intentional summaries.
 
 The action SHALL expand to repository-wide search, historical artifacts,
-additional guides, or deeper link traversal only when ownership is unclear, a
-move affects inbound links, or focused evidence identifies a gap. It SHALL use
-tutorial, how-to, reference, and explanation distinctions only as a diagnostic
-for mixed content, not as a mandatory directory structure.
+additional guides, or deeper link traversal only when the owner requests a
+whole-repository assessment, ownership is unclear, a move affects inbound
+links, or focused evidence identifies a gap. A whole-repository assessment
+SHALL declare its coverage, exclusions, depth, and limitations and SHALL NOT
+grant authority to edit the assessed set. The action SHALL use tutorial,
+how-to, reference, and explanation distinctions only as a diagnostic for mixed
+content, not as a mandatory directory structure.
 
 #### Scenario: Focused update has clear ownership
 - **WHEN** a change affects one canonical guide and two direct entry-point links
@@ -150,32 +153,53 @@ for mixed content, not as a mandatory directory structure.
 ### Requirement: Focused standalone documentation action
 `manage-documentation` SHALL improve the completeness, accuracy, organization,
 and effectiveness of project documentation without starting a change
-lifecycle. It SHALL assess one document, one topic or feature across related
-documents, or one bounded documentation area. It SHALL examine the applicable
-behavior or decision, primary explanation, entry points, related guides and
-references, links, and intentional summaries.
+lifecycle. It SHALL support one document, one topic or feature across related
+documents, one bounded documentation area, or a named whole-repository
+assessment. It SHALL use five explicit stages: discovery, assessment,
+recommendation, approved implementation, and validation/checkpoint.
 
-The skill SHALL select one or more modes: complete and correct missing or
-inaccurate content; improve clarity, effectiveness, concision, or audience fit;
-organize and connect documents, indexes, maps, entry points, or links; or
-assess only. Before any edit, it SHALL present **Proposed documentation
-changes** with the bounded result, selected modes, documents and relationships,
-accuracy basis, excluded governed surfaces, and validation. It SHALL wait for
-owner approval of that exact set.
+Assessment SHALL apply all three lenses together unless an explicit owner
+constraint narrows them:
+
+1. completeness and correctness;
+2. writing quality and audience effectiveness; and
+3. organization and document relationships.
+
+`Assess only` SHALL be a disposition after assessment and recommendation, not
+an alternative lens. When the owner narrows the lenses or proposed edits, the
+skill SHALL honor that constraint while still reporting a material safety,
+permission, or factual defect as outside scope.
+
+For each deficiency, the recommendation SHALL identify its evidence and
+applicable standard, reader or system consequence, exact proposed improvement,
+affected documents and relationships, and proof. Before any edit, the skill
+SHALL present **Proposed documentation changes** containing those
+recommendations, the requested scope, accuracy basis, excluded governed
+surfaces, and validation. It SHALL wait for owner approval of that exact set.
 
 After approval, the action SHALL declare `Phase: None` with prompt-driven mode,
 perform only the approved scope, use the shared explicit-path checkpoint
 procedure, and stop without entering a lifecycle phase. An assess-only action
-SHALL return findings and recommendations without a checkpoint.
+SHALL return findings and recommendations without a checkpoint unless the
+owner separately approves a durable report file.
+
+For new or materially rewritten standalone instructions, approval or safety
+boundaries, major human or agent entry points, mixed audiences, or document
+moves, splits, or cross-document restructuring, the skill SHALL obtain one
+read-only cold-reader observation before its final checkpoint when subagents
+are available. Small mechanical edits SHALL NOT require delegation. The
+standalone author SHALL retain responsibility for all three lenses, accuracy,
+scope, approval, implementation, and validation.
 
 `manage-documentation` SHALL NOT become a lifecycle router; edit
 implementation, accepted specifications, OpenSpec changes, evidence, or
 roadmaps; or modify installed kit-owned files in a consumer outside
-installation or upgrade authority. A request whose scope is broad or
-ambiguous SHALL be narrowed through read-only inspection before writes. A
-project-wide documentation redesign, wholesale migration, implementation
-change, accepted decision change, or lifecycle-record correction SHALL route
-to the applicable change or roadmap workflow.
+installation or upgrade authority. A broad request MAY authorize a
+whole-repository read-only assessment, but SHALL NOT authorize repository-wide
+edits. A project-wide documentation redesign, wholesale migration,
+implementation change, accepted decision change, or lifecycle-record
+correction SHALL route to the applicable change or roadmap workflow before
+implementation.
 
 #### Scenario: Owner requests a project map
 - **WHEN** discovery finds that a project's real locations or publication rules warrant a local map
@@ -183,11 +207,19 @@ to the applicable change or roadmap workflow.
 
 #### Scenario: Owner requests a focused sweep
 - **WHEN** the owner names one bounded documentation area
-- **THEN** the skill identifies the applicable modes and related documents, presents the proposed changes, and edits only the set the owner approves
+- **THEN** the skill applies all three lenses unless the owner narrows them, reports deficiency-specific recommendations for the related documents, presents the proposed changes, and edits only the set the owner approves
 
 #### Scenario: Owner requests a read-only audit
 - **WHEN** the owner asks to assess documentation without requesting changes
-- **THEN** the skill reports focused findings and recommendations without editing or checkpointing files
+- **THEN** the skill applies the three lenses, reports findings and recommendations, and stops without editing or checkpointing files
+
+#### Scenario: Owner limits the assessment
+- **WHEN** the owner requests a clarity-only assessment and forbids reorganization
+- **THEN** writing quality controls the recommendations, organization remains outside the edit proposal, and any material safety, permission, or factual defect noticed outside scope is reported without expanding the action
+
+#### Scenario: Owner requests a whole-repository assessment
+- **WHEN** the owner asks for a read-only assessment of all project documentation
+- **THEN** the skill declares the documents and relationships covered, exclusions, depth, and limitations, applies all three lenses, returns deficiency-specific recommendations, and grants no edit authority
 
 #### Scenario: Finding belongs to a governed artifact
 - **WHEN** the standalone action finds a problem whose correction requires implementation, a plan, an accepted specification, an active change, or a roadmap mutation
@@ -198,8 +230,16 @@ to the applicable change or roadmap workflow.
 - **THEN** the skill excludes the named kit-owned paths and routes the correction through source maintenance while leaving unrelated project-owned skills eligible
 
 #### Scenario: Documentation-system change is unbounded
-- **WHEN** discovery finds that the requested result requires a project-wide taxonomy redesign or wholesale migration
+- **WHEN** recommendations from focused or whole-repository assessment require a project-wide taxonomy redesign or wholesale migration
 - **THEN** the skill stops before editing and recommends `change-initiate` with the discovered scope and risks
+
+#### Scenario: Material standalone writing needs an independent reader
+- **WHEN** approved standalone work materially rewrites an important instruction or entry point and a subagent is available
+- **THEN** one read-only cold reader checks the implemented passage before checkpoint while the governing agent retains responsibility for the final result
+
+#### Scenario: Standalone edit is mechanical
+- **WHEN** approved standalone work only corrects a typo or updates an unambiguous link
+- **THEN** the governing agent performs the normal self-check without spending a subagent call
 
 ### Requirement: Effective documentation system
 The documentation standard SHALL separately govern: documentation authority;
@@ -210,8 +250,11 @@ repetition or conflicting guidance.
 
 Documentation SHALL start with the reader's goal or the outcome the feature
 provides before describing internal procedure. It SHALL use ordinary language,
-name the actor and action directly, define any specialized term at first use,
-and include a brief example when a rule could reasonably be misread.
+name the actor, action, object, and next step directly, define any specialized
+term before it is needed, avoid coined compound nouns, compressed policy
+labels, long noun chains, and ambiguous references, and include a brief example
+when a rule could reasonably be misread. Approval, permission, prerequisite,
+safety, and stop boundaries SHALL be explicit at the point of action.
 
 Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
 the local instruction needed at that point and link to the owner. Independent
@@ -219,10 +262,27 @@ review SHALL apply the cold-reader check from the change-review capability and
 record evidence from actual changed passages. Automated style scores or
 mechanical prose checks SHALL NOT substitute for reader judgment.
 
-Progressive discovery SHALL help readers find the next relevant document.
-Progressive disclosure SHALL place essential orientation first and defer
-focused detail until it is needed without hiding safety, permission,
-prerequisite, or stop rules from the point where action begins.
+Progressive discovery SHALL help people find needed knowledge efficiently and
+help agents identify the smallest relevant document set. Progressive
+disclosure SHALL place essential orientation first and defer focused detail
+until it is needed so people are not overloaded and agents do not load
+irrelevant context, without hiding safety, permission, prerequisite, or stop
+rules from the point where action begins.
+
+The related-document method SHALL be used by planning, standalone assessment,
+execution, and review to consider the complete explanation, human and agent
+entry points, related guides and references, inbound and outbound links, and
+intentional summaries or copies. Documentation SHALL split and link when
+distinct audiences, tasks, responsibilities, independently useful detail, or
+poor cohesion make one document difficult to use. Size SHALL be a prompt to
+review cohesion, not a universal quota.
+
+A cold-reader packet SHALL contain the intended audience, reader task, actual
+passage and directly necessary links, explicit owner scope constraints, and a
+compact editorial rubric derived from this requirement. It SHALL exclude
+planning rationale, implementation rationale, evidence, and unrelated
+repository context. The cold reader SHALL report comprehension, editorial
+findings, specific recommendations, and limitations without editing.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** a guide or skill introduction describes artifacts, phases, or loading rules before explaining what the reader can accomplish
@@ -234,8 +294,12 @@ prerequisite, or stop rules from the point where action begins.
 
 #### Scenario: Writing quality is reviewed
 - **WHEN** a change adds or materially rewrites documentation instructions
-- **THEN** fresh review records whether an unfamiliar intended reader can identify the purpose, actor, action, next step, and meaning of necessary terms from the passage itself
+- **THEN** fresh review records whether an unfamiliar intended reader can identify the purpose, actor, action, object, next step, approval or stop boundary, and meaning of necessary terms from the passage itself without translating compressed terminology
 
 #### Scenario: Entry point would copy the full guide
 - **WHEN** an agent entry point needs to route readers to a detailed document
 - **THEN** it keeps essential orientation and pre-action constraints locally, links to the detail, and does not copy the complete guide
+
+#### Scenario: One document has lost cohesion
+- **WHEN** a document serves distinct audiences and tasks whose independently useful detail makes the combined document difficult to navigate
+- **THEN** documentation work splits and links the material by reader need rather than applying a universal line-count limit

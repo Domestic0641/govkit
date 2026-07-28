@@ -542,3 +542,50 @@ claim is recorded.
 HA-1 through HA-4 remain pending. The result is not ready for acceptance or
 completion. The smallest correction is one combined plan update and remediation
 for `ADM-R8` through `ADM-R11`, followed by another fresh independent review.
+
+## Owner-approved reader-quality plan correction
+
+- **Approval:** The owner replied “approve” after agreeing that writing quality
+  must be consistent regardless of authoring route.
+- **Disposition:** Plan only. Reconcile `ADM-R8` through `ADM-R11`, validate the
+  revised plan, checkpoint its exact planning and support paths, and stop
+  before remediation implementation.
+- **Three-lens decision:** Completeness/correctness, writing quality/audience
+  effectiveness, and organization/document relationships apply together by
+  default. Only an explicit owner scope constraint narrows a lens.
+  `Assess only` is a post-recommendation disposition, not a fourth lens.
+- **Standalone scope decision:** `manage-documentation` may perform a declared
+  whole-repository read-only assessment with coverage, exclusions, depth, and
+  limitations. Assessment breadth grants no edit authority; taxonomy redesign,
+  wholesale migration, governed decisions, and other durable core effects
+  route before implementation.
+- **Reader-independence decision:** Lifecycle execution performs the author
+  self-check and relies on fresh `change-review` for the independent reader.
+  Review delegates only for missing, invalidated, inadequate, or distinct
+  unresolved reader evidence. Material standalone writing uses one read-only
+  cold-reader subagent before checkpoint because no lifecycle review follows.
+  Terra with medium reasoning and no inherited conversation is the preferred
+  current configuration when supported, not a portable requirement.
+- **Editorial rubric:** The cold-reader packet includes the intended audience,
+  reader task, actual passage and directly necessary links, explicit scope
+  constraints, and project-documentation rules for plain language; clear
+  actor, action, object, next step, approval, and stop boundaries; terms
+  defined before use; avoidance of coined compound nouns, compressed labels,
+  ambiguous references, and long noun chains; practical headings and examples;
+  audience fit; useful links instead of copied rules; contradictions; and
+  progressive disclosure. It excludes plans, rationale, evidence, and
+  unrelated repository context.
+- **Evidence decision:** AE-4 combines a small clean/defective calibration with
+  at least three real changed passages, incremental-value and false-positive
+  accounting, post-correction results, available overhead data, and
+  non-duplication checks. HA-3 applies the rubric, HA-4 tests all three lenses
+  and whole-repository assessment boundaries, and HA-5 asks the owner whether
+  the incremental value earns the overhead. Fewer than two of three real
+  passages gaining an accepted material improvement recommends against routine
+  standalone delegation rather than manufacturing favorable evidence.
+- **Current roadmap context:** The plan now treats
+  `add-change-fast-workflow` as cancelled future-idea evidence rather than an
+  active later change. No future-idea behavior is revived.
+- **Exclusions:** No implementation edits, remediation, new writing or review
+  skill, linter, generated inventory, fixture ecosystem, global model setting,
+  push, or publication is authorized by this plan-only update.
