@@ -1454,3 +1454,82 @@ to enter execution; no new outcome or roadmap decision is required.
   `.openspec-kit/distribution.txt`, accepted specifications, or distributable
   payload content. No synchronization, acceptance, archive, roadmap
   transition, push, or publication is authorized.
+
+### Generated-workflow orientation delivery
+
+- **Plan checkpoint:** `46db09a` (`change-update: document generated workflow
+  ownership`) records the approved documentation plan before implementation.
+- **Canonical explanation:** Root `README.md` now identifies
+  `.codex/skills/` as OpenSpec-generated Codex integration tracked for this
+  source worktree, explains the `generatedBy` field, distinguishes those files
+  from custom kit workflows, and states that the custom distributable
+  workflows live under `.agents/skills/`.
+- **Audience-specific routing:** The project-owned section of root `AGENTS.md`
+  sends agents to the README explanation. `docs/README.md` adds a
+  task-oriented index route. `docs/documentation-map.md` records the generated
+  location and its non-distributable ownership boundary without copying the
+  complete explanation.
+- **Stable claims:** AE-1 through AE-4 and HA-1 through HA-5 remain unchanged.
+  The delivered result supplies the planned additional evidence for AE-1,
+  AE-3, and HA-2.
+
+### Required cold-reader record
+
+- **Passages:** The complete root README explanation, the project-owned
+  `AGENTS.md` routing bullet, the documentation-index row, and the local-map
+  row.
+- **Intended reader and task:** Human maintainers and coding agents working in
+  this source repository must distinguish upstream OpenSpec-generated
+  integration from custom distributable kit workflows and find the canonical
+  explanation.
+- **Configuration:** Read-only `gpt-5.6-terra`, medium reasoning, no inherited
+  conversation. The packet included the passages, audience, reader task,
+  editorial rubric, and managed-block constraint; it excluded plans,
+  evidence, findings, implementation rationale, and unrelated context.
+- **Initial result:** The reader found the ownership and distribution
+  distinction clear, the agent route direct, and the index/map relationship
+  appropriately concise. It identified three non-blocking wording
+  improvements: describe `generatedBy` as a field, make the index link label
+  name `.codex/skills/`, and expand “upstream-generated integration.”
+- **Accepted recommendations and corrections:** All three wording
+  improvements were applied to the root README, documentation index, and
+  local map. The already-clear `AGENTS.md` routing remained unchanged.
+- **Rejected recommendations:** None.
+- **Repeated result:** The same reader confirmed that all three
+  recommendations were resolved, the four surfaces retained a clear
+  explain/route/discover division, and no blocking clarity issue remained.
+- **Limitations:** The reader assessed only the supplied text and did not
+  verify repository facts, live links, ownership records, or broader inbound
+  links. Execution supplied those checks separately.
+
+### Focused and strict validation
+
+- **Generated-version alignment:** A focused inspection found 12 tracked
+  `.codex/skills/*/SKILL.md` files, 12 `generatedBy` records, one generated
+  version (`1.6.0`), and installed CLI version `1.6.0`.
+- **Payload boundary:** `.openspec-kit/distribution.txt` contains exactly
+  `.agents/skills/` and `.openspec-kit/`; `.codex/skills/` is absent.
+  `git diff --exit-code` confirmed that the generated files, distribution
+  manifest, and managed-block template were not edited.
+- **Managed block:** Its SHA-256 was
+  `8469fbd2d898a51bc9ab1c38d167029118479d908cf65efb12247172f44e97f7`
+  before and after the documentation edit. The only `AGENTS.md` diff hunk adds
+  three lines above the managed-block marker. An initial comparison that
+  reconstructed `git show` output reported a false mismatch because of
+  newline handling; the stable block hash and exact Git hunk replaced that
+  check.
+- **Discovery and links:** Focused search found the expected canonical
+  explanation and three audience routes. All relative links in the four
+  changed entry points resolve, including the README heading anchor.
+- **OpenSpec and formatting:** Strict validation passed for
+  `add-documentation-management`. Repository-wide strict validation initially
+  passed all ten then-reported changes and specifications. During the final
+  run, unrelated untracked
+  `openspec/changes/preserve-change-archive-links/.openspec.yaml` appeared;
+  the broader run reported ten passes and one failure because that separate
+  change has no delta specification yet. Its path does not overlap this
+  correction, it remains unstaged, and the selected change still validates.
+  `git diff --check` passed with only LF-to-CRLF checkout warnings.
+- **Remaining lifecycle work:** Execution does not certify this correction.
+  Fresh independent `change-review add-documentation-management` must review
+  the new checkpoint before human acceptance or completion.

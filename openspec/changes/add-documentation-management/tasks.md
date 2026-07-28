@@ -100,6 +100,6 @@
 
 ## 14. Explain the Generated Upstream Codex Workflows
 
-- [ ] 14.1 Reconcile the documentation plan and evidence for the owner-approved `.codex/skills/` orientation correction without changing stable AE or HA claims.
-- [ ] 14.2 Add the canonical explanation to root `README.md` and concise audience-specific routing to the project-owned root `AGENTS.md`, `docs/README.md`, and `docs/documentation-map.md`; keep the managed `AGENTS.md` block and generated files unchanged.
-- [ ] 14.3 Cold-read the substantive passages, verify the 12 generated files and `1.6.0` version alignment, prove `.codex/skills/` remains outside the two-root payload, check links and the managed block, run strict OpenSpec validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.
+- [x] 14.1 Reconcile the documentation plan and evidence for the owner-approved `.codex/skills/` orientation correction without changing stable AE or HA claims.
+- [x] 14.2 Add the canonical explanation to root `README.md` and concise audience-specific routing to the project-owned root `AGENTS.md`, `docs/README.md`, and `docs/documentation-map.md`; keep the managed `AGENTS.md` block and generated files unchanged.
+- [x] 14.3 Cold-read the substantive passages, verify the 12 generated files and `1.6.0` version alignment, prove `.codex/skills/` remains outside the two-root payload, check links and the managed block, run strict OpenSpec validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.

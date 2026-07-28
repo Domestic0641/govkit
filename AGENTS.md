@@ -11,6 +11,9 @@ Orient before acting:
   planning artifacts, and durable evidence.
 - `.openspec-kit/` and `.agents/skills/` contain the distributable kit. Read
   `.openspec-kit/distribution.txt` for the exact payload boundary.
+- `.codex/skills/` contains OpenSpec-generated Codex integration for this
+  source worktree, not custom or distributable Governance Kit workflows. Read
+  `README.md#generated-openspec-integration` for the canonical explanation.
 - Root documentation describes this source repository and its maintenance work;
   the kit's installed-user orientation begins at `.openspec-kit/README.md`.
 - For the project documentation index and links to the local placement map,

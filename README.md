@@ -17,6 +17,15 @@ outside those payload roots is project-owned maintenance material, including
 roadmaps, OpenSpec plans and evidence, source-repository documentation, and
 archived work.
 
+## Generated OpenSpec integration
+
+This repository also tracks OpenSpec-generated Codex integration workflows in
+`.codex/skills/`. They support OpenSpec in this source worktree, and each
+file's `generatedBy` field records the upstream OpenSpec version that produced
+it. They are not custom Governance Kit workflows and are outside the
+distributable payload. The kit's custom distributable workflows live under
+`.agents/skills/`.
+
 For guidance on using the installed kit, start with the
 [kit README](.openspec-kit/README.md). To maintain this repository, read
 [`AGENTS.md`](AGENTS.md) and the project
