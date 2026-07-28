@@ -1683,3 +1683,124 @@ strategy-write authority.
 - **Excluded effect:** `ADM-R20` remains roadmap-owned. This sequence does not
   edit the roadmap, accepted specifications, generated workflows, completion
   state, archive state, installation, upgrade, push, or publication.
+
+## Real-use sweep and review-reader remediation
+
+### Delivered correction
+
+- **Plan checkpoint:** `92efadc` (`change-update: reconcile documentation sweep
+  review`) records the approved scope, governed-record exclusion,
+  passage-evidence requirement, review-reader behavior, and tasks before
+  implementation.
+- **Whole-repository target:** `manage-documentation` now declares the complete
+  target, exclusions, depth, limitations, and reconciled categories or counts
+  before inspecting content. In this source repository it names root
+  `README.md`, the content above the managed marker in root `AGENTS.md`,
+  `docs/`, `.openspec-kit/`, and the `.agents/skills/` directories named in
+  `.openspec-kit/README.md`. The distributable kit sources are assessment-only
+  targets in this standalone action; their correction requires governed
+  kit-source work through `change-initiate`.
+- **Default exclusions:** Generated `.codex/skills/`, OpenSpec
+  specifications, active and archived changes, evidence, and roadmaps remain
+  outside the assessment, editorial review, and structural sweep unless the
+  owner explicitly names them. A necessary current record is labeled as an
+  accuracy source rather than counted as assessed documentation.
+- **Writing evidence:** A substantial or whole-repository assessment must
+  record an actionable finding or concise passage-specific pass observation
+  for every document or skill it claims was deeply reviewed. Material style
+  defects use the same deficiency and recommendation record as accuracy and
+  organization defects.
+- **Review reader:** `change-review` now obtains a separate fresh-reader
+  observation for substantively new or rewritten documentation. When
+  subagents are available, it runs one read-only subagent with no inherited
+  conversation instead of substituting the reviewer's own reread. The
+  reviewer evaluates every comment, records accepted and rejected
+  recommendations and limitations, and routes accepted actionable comments
+  through normal findings without editing or delegating the final judgment.
+- **Owner guide and canonical procedure:** The guide states the concrete
+  source-repository target and exclusions. The documentation standard owns the
+  shared minimal reader packet, separate authoring and review timing,
+  authoring correction loop, review comment disposition, evidence, and
+  limitations.
+
+### Authoring cold-reader record
+
+- **Roles and configuration:** Three independent read-only
+  `gpt-5.6-terra` subagents used medium reasoning and no inherited
+  conversation. The final reader received one correction-only follow-up after
+  its finding was applied.
+- **Packets:** Each reader received only the changed scope and assessment
+  passages of `manage-documentation`, the documentation-audit passage of
+  `change-review`, the standard's new-reader procedure, the relevant owner
+  guide passages, intended readers and tasks, scope constraints, and the
+  editorial rubric. They received no planning artifacts, findings, evidence,
+  Git history, or unrelated repository context and made no edits.
+- **Accepted concrete-scope recommendation:** The first draft used
+  “project-maintenance documentation” and “reusable kit-source
+  documentation” without concrete boundaries. The skill and guide now name
+  root `README.md`, the content above the managed marker in root `AGENTS.md`,
+  `docs/`, `.openspec-kit/`, and the `.agents/skills/` directories named in
+  `.openspec-kit/README.md`. They explicitly exclude generated
+  `.codex/skills/`, OpenSpec records, and roadmaps unless requested.
+- **Accepted writing-evidence recommendation:** “Primary surface” was
+  replaced with “document or skill claimed as deeply reviewed” across the
+  skill, plan, specification, and task ledger.
+- **Accepted ownership-language recommendation:** “Project-owned part” now
+  identifies the managed marker, “kit-delivered skills” identifies the kit
+  README as its source, and “owning workflow” is expressed as the governed
+  skill or process that owns the record.
+- **Accepted edit-boundary recommendation:** A final isolated reader found
+  that including distributable kit sources in a standalone assessment could
+  be mistaken for edit authority. The skill, recommendation report, owner
+  guide, plan, and specification now say those are assessment-only targets
+  whose correction routes to `change-initiate` as governed kit-source work.
+  The same reader's correction-only reread confirmed that the ambiguity was
+  resolved and found no new material issue.
+- **Rejected recommendations:** Two reported missing headings were labels in
+  the reader task, not headings or links in the documents, so they were packet
+  defects rather than documentation defects. Optional explanations for stable
+  terms such as `NONE` entries and correction routes were not added because
+  their direct skill or standard context already supplies the meaning.
+- **Final result:** The readers confirmed the read-only start, exact scope,
+  governed-record exclusions, assessment-only kit boundary,
+  passage-specific writing evidence, owner approval boundary, separate review
+  observation, reviewer judgment, and no-edit rule. No material editorial
+  issue remained in the supplied passages.
+- **Limitations:** The readers assessed only the supplied passages. They did
+  not verify repository facts, concrete path existence, links, plan
+  alignment, cross-document ownership, or broader contradictions; the
+  governing execution performed those checks.
+
+### Focused and strict validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications.
+- `openspec.cmd instructions apply --change add-documentation-management
+  --json` reported all 68 tasks complete.
+- A focused link-target check passed for the four changed implementation
+  documents.
+- The source-repository target simulation found 27 tracked documentation paths
+  under the declared roots and no `.codex/`, `openspec/`, or `roadmaps/` leak.
+  The skill requires any reported categories or counts to reconcile before the
+  content pass.
+- All seven delivered skill paths exist with matching `name` and
+  `description` frontmatter. `.openspec-kit/distribution.txt` remains exactly
+  `.agents/skills/` and `.openspec-kit/`.
+- The managed root `AGENTS.md` block still matches its template. Neither file
+  changed in this remediation.
+- Focused searches found no stale instruction that review must avoid a fresh
+  reader. Current plan, specification, standard, guide, and review skill agree
+  that review obtains the observation, evaluates comments, records
+  dispositions, and does not edit.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+### Remediation handoff
+
+`ADM-R16` through `ADM-R19` have implemented corrections and complete
+execution evidence. This remediation does not close its own findings or
+certify the result. HA-1 through HA-5 remain pending. After the exact local
+checkpoint, the only normal next action for this change is a fresh independent
+`change-review add-documentation-management`. `ADM-R20` remains separately
+roadmap-owned.

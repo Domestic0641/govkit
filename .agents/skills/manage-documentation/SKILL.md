@@ -21,6 +21,7 @@ changes route to `change-initiate`.
    [documentation standard](../../../.openspec-kit/standards/documentation.md),
    [default map](../../../.openspec-kit/standards/documentation-map.md), and
    [operations standard](../../../.openspec-kit/standards/operations-and-handoffs.md).
+   Read the project documentation index and local map when they exist.
 2. Inspect the request and repository entry points read-only. Choose the
    smallest useful scope:
    - one document;
@@ -28,27 +29,53 @@ changes route to `change-initiate`.
    - one bounded documentation area such as operations or contributor
      guidance; or
    - one named whole-repository read-only assessment.
-3. For that scope, inspect the relevant behavior or decision, the document
-   containing the complete explanation, human and agent entry points, related
-   guides and references, inbound and outbound links, intentional summaries or
-   copies, and relevant project-owned or installed agent skills with their
-   directly linked instructions or assets.
-4. For a whole-repository assessment, declare the documents and relationships
-   covered, exclusions, depth, and limitations. Its breadth grants no edit
-   authority.
-5. Resolve the exact project-owned paths, validation, evidence dependencies,
+3. Before inspecting content for a whole-repository assessment, declare:
+   - the complete documentation target set and relationships;
+   - excluded paths and record classes;
+   - the depth of content, writing, structure, link, and relationship checks;
+   - known limitations; and
+   - reconciled categories or counts when the report uses them.
+
+   When root guidance and the local map identify this OpenSpec Governance Kit
+   source repository, say directly that the assessment includes:
+   - source-repository maintenance documentation in root `README.md`, the
+     content above the `<!-- BEGIN OPENSPEC GOVERNANCE KIT -->` marker in root
+     `AGENTS.md`, and `docs/`; and
+   - reusable Governance Kit documentation in `.openspec-kit/` and the
+     skill directories under `.agents/skills/` that are named in
+     `.openspec-kit/README.md`.
+
+   Use `docs/README.md` to identify important entry points and
+   `docs/documentation-map.md` to confirm ownership. Exclude generated
+   `.codex/skills/`, OpenSpec records, and roadmaps unless the owner explicitly
+   names them. Do not apply this source-repository exception to a project that
+   merely has an installed kit.
+
+   Including `.openspec-kit/` and the named kit-delivered skill directories in
+   this assessment does not authorize standalone edits to them. Route any
+   proposed correction to those distributable kit sources through
+   `change-initiate` as governed kit-source work.
+4. Keep OpenSpec specifications, active or archived changes, evidence, and
+   roadmap records outside the documentation assessment, editorial review, and
+   structural sweep unless the owner explicitly names them. Read the minimum
+   current record needed to establish a documentation fact only as accuracy
+   source material; label it that way rather than counting or reviewing it as
+   documentation. Route any defect through the governed skill or process that
+   owns that record.
+5. For the declared scope, inspect the relevant behavior or decision, the
+   document containing the complete explanation, human and agent entry points,
+   related guides and references, inbound and outbound links, intentional
+   summaries or copies, and relevant project-owned or installed agent skills
+   with their directly linked instructions or assets.
+6. Resolve the exact project-owned paths, validation, evidence dependencies,
    and checkpoint paths. Apply the operations standard's overlap check.
-6. Leave installed `.openspec-kit/` content and the kit-delivered skills named
+7. Leave installed `.openspec-kit/` content and the kit-delivered skills named
    in the installed kit README unchanged. Project-owned skills may share
    `.agents/skills/`; classify them by ownership rather than parent folder.
-7. Keep implementation, accepted specifications, active or archived changes,
-   evidence, and roadmaps outside the documentation edit scope. Inspect them
-   read-only only as needed to establish accuracy. If documentation exposes a
-   defect there, report it to the workflow that owns that active record.
 
 Every assessment is read-only. A whole-repository assessment differs only in
-its declared coverage, exclusions, depth, and limitations; its breadth does
-not create edit authority.
+its declared target set, exclusions, depth, limitations, and passage-specific
+coverage record; its breadth does not create edit authority.
 
 ## Assess and recommend
 
@@ -68,11 +95,25 @@ that limit while still reporting any material safety, permission, or factual
 defect as a finding. Do not edit that defect; state which additional
 permission or governed action would be required.
 
+For a substantial or whole-repository assessment, add a writing-coverage
+record for every document or skill claimed as deeply reviewed. Record either
+an actionable finding or a concise pass observation on an actual passage.
+Name the intended reader and task, purpose, actor, action, next step,
+terminology, relevant document relationship, result, and limitation. A list of
+qualities without passage-specific observations is not evidence that the
+writing lens was applied. Turn every material style defect into the same
+deficiency-specific recommendation record used for accuracy or organization
+defects.
+
 Present one recommendation report containing:
 
 - the intended result and bounded scope;
 - the lenses applied and any owner constraint;
 - the project reality used for accuracy;
+- the declared coverage record, including passage-specific writing
+  observations for every document or skill claimed as deeply reviewed in a
+  substantial or whole-repository assessment;
+- assessment-only targets and the governed route required to correct them;
 - each deficiency and its complete record above;
 - entry points or copies to reconcile and excluded governed surfaces; and
 - the smallest coherent improvement batches, each with its exact scope,

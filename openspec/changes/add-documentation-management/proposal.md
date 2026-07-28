@@ -95,11 +95,14 @@ and before the kit is installed into projects that will use it.
   discovers the requested document, topic, area, or whole-repository
   assessment scope; declares that scope before inspecting content; includes
   both project-maintenance and reusable kit-source documentation by default
-  when operating in this Governance Kit source repository; excludes OpenSpec
-  and roadmap records as assessment targets unless the owner names them;
+  when operating in this Governance Kit source repository; excludes generated
+  `.codex/skills/`, OpenSpec records, and roadmap records as assessment targets
+  unless the owner names them; and treats the included distributable kit
+  sources as assessment-only targets whose correction requires governed
+  kit-source work;
   applies completeness/correctness, writing-quality, and
   organization/relationship lenses together unless the owner narrows them;
-  records passage-specific evidence for every primary surface claimed as
+  records passage-specific evidence for every document or skill claimed as
   deeply reviewed;
   reports specific deficiencies, one or more recommended improvements, and
   exact coherent batches with their implementation pathways and dependencies;
@@ -263,11 +266,15 @@ and before the kit is installed into projects that will use it.
   request explicitly limits them. A whole-repository assessment declares its
   complete target set before content inspection; in this source repository it
   includes project-maintenance and reusable kit-source documentation while
-  excluding OpenSpec and roadmap records unless they are explicitly named.
+  excluding generated `.codex/skills/`, OpenSpec records, and roadmap records
+  unless they are explicitly named. Included distributable kit sources remain
+  assessment-only targets in the standalone action; their correction requires
+  governed kit-source work.
   The assessment reports each deficiency, evidence and applicable standard,
   reader consequence, one or more recommended improvements, affected
   documents and relationships, exclusions, proof, passage-specific writing
-  observations for primary surfaces, and exact implementation batches. Each
+  observations for every document or skill claimed as deeply reviewed, and
+  exact implementation batches. Each
   batch states its prompt-driven or `change-initiate` pathway, dependencies,
   and safe sequence. Every assessment is read-only; after the owner selects
   batches, the agent follows their recorded pathways without presenting the

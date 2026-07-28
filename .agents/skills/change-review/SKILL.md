@@ -88,6 +88,18 @@ to the actual passage. Record:
 - whether every necessary specialized term is explained; and
 - whether the passage links to shared rules instead of copying them.
 
+For every substantively new or rewritten documentation surface, obtain the
+review-owned fresh-reader observation required by the standard's
+[canonical reader procedure](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
+When subagents are available, run the required read-only fresh-reader subagent
+with no inherited conversation; do not substitute the reviewer's own reread.
+This observation is separate from authoring-time cold-read evidence. Assess
+every reader comment against the actual passage, approved scope, applicable
+standards, and repository facts. Record accepted and rejected recommendations
+and limitations. Incorporate each accepted actionable comment into the normal
+finding and correction route; do not edit the passage or treat reader output
+as a finding without reviewer judgment.
+
 Named qualities alone are not evidence. Include the observations that support
 the pass or finding.
 

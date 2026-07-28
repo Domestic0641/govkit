@@ -263,10 +263,13 @@ rubric:
 - Link text states what the destination provides. When a destination is
   included in the reader packet, it contains the promised information.
 
-After writing and before validation, obtain one read-only cold-reader
-observation for every substantively new or rewritten documentation surface.
-Small mechanical changes such as an unambiguous link or typo correction do not
-require a cold read.
+During execution or approved prompt-driven authoring, obtain one read-only
+cold-reader observation after writing and before validation for every
+substantively new or rewritten documentation surface. During independent
+review, obtain a separate context-isolated fresh-reader observation for those
+surfaces even when valid authoring evidence exists. Small mechanical changes
+such as an unambiguous link or typo correction do not require either reader
+observation.
 
 Provide only the intended audience, reader task, actual passage and directly
 necessary links, explicit owner scope constraints, and this rubric. Exclude
@@ -274,27 +277,42 @@ planning and implementation rationale, evidence, and unrelated repository
 context. Ask the reader to report comprehension, editorial findings, specific
 recommendations, and limitations without editing.
 
+When subagents are available, use one read-only subagent with no inherited
+conversation for each required reader observation; do not substitute the
+governing agent's reread. If the environment cannot provide an isolated
+reader, record the missing observation and limitation rather than claiming it
+passed.
+
 When explicit configuration is supported, prefer `gpt-5.6-terra` with medium
 reasoning and no inherited conversation. This is a cost preference, not a
 portable requirement.
 
-Apply every useful recommendation that remains within the approved result. If
-the correction substantively rewrites the surface, repeat the cold read.
-Report a recommendation that expands behavior, permissions, architecture,
-workflow, or another approved boundary through the governing correction route;
-do not apply it as an editorial change.
+During authoring, apply every useful recommendation that remains within the
+approved result. If the correction substantively rewrites the surface, repeat
+the cold read. Report a recommendation that expands behavior, permissions,
+architecture, workflow, or another approved boundary through the governing
+correction route; do not apply it as an editorial change.
+
+During independent review, the reviewer assesses every fresh-reader comment
+against the actual passage, approved scope, applicable standards, and
+repository facts. Record accepted and rejected recommendations and
+limitations. Incorporate an accepted actionable comment into the normal
+finding and correction route. Review never edits the passage, automatically
+adopts reader output, or treats the reader as responsible for the final
+result.
 
 A cold reader can judge only the supplied surface. The governing agent remains
 responsible for repository-wide discoverability, missing inbound links,
 canonical ownership, complete hierarchy, factual accuracy outside the packet,
 and contradictions that require broader context.
 
-Record the passage, intended reader, reader configuration when known,
-findings, accepted and rejected recommendations, corrections, final result,
-and limitations in the evidence location required by the active workflow. When
-no durable evidence file is authorized, include this record in the action's
-handoff. Automated spelling or style tools may find mechanical issues, but
-they do not replace reader judgment.
+Record whether the observation belongs to authoring or review, the passage,
+intended reader, reader configuration when known, findings, accepted and
+rejected recommendations, authoring corrections when applicable, final
+result, and limitations in the evidence location required by the active
+workflow. When no durable evidence file is authorized, include this record in
+the action's handoff. Automated spelling or style tools may find mechanical
+issues, but they do not replace reader judgment.
 
 ## Avoid unnecessary repetition and conflicting guidance
 

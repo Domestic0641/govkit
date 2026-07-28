@@ -19,6 +19,11 @@ independent result. For every substantively new or rewritten documentation
 surface, review SHALL also obtain one context-isolated fresh-reader
 observation using the documentation standard's canonical reader packet. This
 review observation is separate from authoring-time cold-read evidence.
+When subagents are available, review SHALL run one read-only fresh-reader
+subagent with no inherited conversation and SHALL NOT substitute the
+reviewer's own reread. If the environment cannot provide an isolated reader,
+review SHALL record the missing observation and resulting limitation rather
+than claim that the reader check passed.
 
 The reviewer SHALL assess every reader comment against the actual passage,
 approved scope, and applicable standards. It SHALL record accepted and

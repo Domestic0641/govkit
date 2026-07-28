@@ -321,18 +321,23 @@ assessment. Every assessment is read-only. Before inspecting content, a
 whole-repository assessment declares its complete target set, exclusions,
 depth, and limitations and reconciles any reported categories or counts. In
 this Governance Kit source repository, root guidance and the local map make
-the default assessment set include both project-maintenance documentation and
-reusable kit-source documentation. That source-repository exception does not
-apply to an ordinary project with an installed kit.
+the default assessment set include root `README.md`, the content above the
+managed marker in root `AGENTS.md`, `docs/`, `.openspec-kit/`, and the skill
+directories under `.agents/skills/` named in `.openspec-kit/README.md`.
+Generated `.codex/skills/` are excluded unless the owner names them. That
+source-repository exception does not apply to an ordinary project with an
+installed kit. Including `.openspec-kit/` and the named kit skill directories
+does not make them eligible for standalone prompt-driven edits; their
+correction routes to `change-initiate` as governed kit-source work.
 
 OpenSpec specifications, active or archived changes, evidence, and roadmaps
 are not documentation assessment, editorial-review, or structural-sweep
 targets unless the owner explicitly names them. The governing agent may read
 the minimum current record needed to establish a documentation fact, but
 labels that record as an accuracy source rather than an assessed document and
-routes any defect through its owning workflow.
+routes any defect through the governed skill or process that owns the record.
 
-For a substantial or whole-repository assessment, every primary surface
+For a substantial or whole-repository assessment, every document or skill
 claimed as deeply reviewed receives a passage-specific finding or concise pass
 observation under the editorial rubric. The record names the intended reader,
 purpose, actor, action, next step, terminology, and relevant document
@@ -536,7 +541,7 @@ expectation without pretending that an automated score can replace judgment.
 | Accepted documentation-routing ownership | Agents relying on one unambiguous accepted contract | Move `Documentation ownership routing` from `governed-work` to the new `documentation-management` capability | `MOVE` | `governed-work` removal delta and completion migration proof | Every old scenario is mapped to a current `documentation-management` requirement and no second accepted routing owner remains |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Documentation tasks use the normal task ledger; scenario coverage plus skill/spec responsibility review |
-| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; scope declared before content inspection; source-repository project and kit documentation included by default; OpenSpec and roadmap records excluded unless named; all three lenses by default; passage-specific writing evidence for primary surfaces; agent-skill inspection; one or more improvements per deficiency; coherent selectable batches with one pathway each; single recommendation/approval surface; explicit-path checkpoint |
+| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; scope declared before content inspection; source-repository project and kit documentation included by default; generated `.codex/skills/`, OpenSpec records, and roadmap records excluded unless named; all three lenses by default; passage-specific writing evidence for every document or skill claimed as deeply reviewed; agent-skill inspection; one or more improvements per deficiency; coherent selectable batches with one pathway each; single recommendation/approval surface; explicit-path checkpoint |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Outcome-first overview; links resolve; guide does not restate agent procedure or the plan schema |
 | Source-repository documentation index | This repository's human maintainers and agents | Project-owned `docs/README.md` | `ADD` | Root `README.md`, project-owned root `AGENTS.md`, local map | Both audiences can follow index to map and focused detail; curated catalog is not an exhaustive inventory |

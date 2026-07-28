@@ -17,6 +17,20 @@ returns findings, recommendations, and an implementation pathway. If you ask
 for implementation, the agent still waits for approval of the exact
 prompt-driven edit set before changing files.
 
+For a whole-repository assessment, the agent states the complete target and
+exclusions before inspecting content. In this Governance Kit source
+repository, that target automatically includes the root README, the
+content above the `<!-- BEGIN OPENSPEC GOVERNANCE KIT -->` marker in root
+`AGENTS.md`, `docs/`, `.openspec-kit/`, and the skill directories under
+`.agents/skills/` named in `.openspec-kit/README.md`. It excludes generated
+`.codex/skills/`, OpenSpec specifications, change records, evidence, and
+roadmaps unless you explicitly ask to assess them. The agent may consult the
+minimum current record needed to check a documentation fact without treating
+that record as part of the documentation sweep. The included kit-source
+surfaces are assessment targets only in this standalone action; correcting
+`.openspec-kit/` or a named kit-delivered skill requires governed kit-source
+work through `change-initiate`.
+
 Most projects use the default [documentation
 map](../standards/documentation-map.md) without extra configuration.
 
@@ -33,7 +47,9 @@ implementation:
    those tasks alongside implementation and obtains a cold read for every
    substantively new or rewritten documentation surface before validation.
 3. [change-review](../../.agents/skills/change-review/SKILL.md) checks the
-   delivered documents, links, and writing independently.
+   delivered documents, links, and writing independently. For substantive
+   writing, review obtains its own context-isolated reader observation,
+   evaluates every comment, and turns only useful comments into findings.
 4. [change-complete](../../.agents/skills/change-complete/SKILL.md) requires
    that review and any planned owner acceptance before completion.
 
