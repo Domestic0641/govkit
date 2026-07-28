@@ -136,13 +136,10 @@ with the changed behavior and the people or agents who will need to understand
 it. Read the project's documentation index or local map when one exists,
 current entry points, likely primary documents, related guides and references,
 and direct links or intentional summaries. Search more broadly only when
-placement or affected relationships are unclear. Apply this shared assessment
-method directly; do not invoke the standalone `manage-documentation` workflow
-inside planning.
-
-Assess completeness and correctness, writing quality and audience
-effectiveness, and organization and document relationships together. Narrow a
-lens only when an explicit owner scope constraint requires it.
+placement or affected relationships are unclear. Apply
+[Assess documentation through three lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses)
+directly; do not invoke the standalone `manage-documentation` workflow inside
+planning.
 
 Put one complete documentation plan in `design.md` for a `spec-driven` change.
 If another schema has no design artifact, use one existing planning artifact.

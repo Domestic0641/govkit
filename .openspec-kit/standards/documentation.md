@@ -34,19 +34,6 @@ installed copy.
 
 A documented location never grants permission to edit it.
 
-For planning, standalone assessment, execution, and review, assess the same
-related-document set through all three lenses unless the owner explicitly
-narrows the work:
-
-1. completeness and correctness;
-2. writing quality and audience effectiveness; and
-3. organization and document relationships.
-
-Assessment-only work still applies these lenses. It changes the disposition of
-the recommendations, not what the assessment considers. Report any material
-safety, permission, or factual defect noticed outside an explicit narrow scope
-without expanding the authorized work.
-
 ### Plan documentation during a governed change
 
 Every governed change has one documentation plan. In a `spec-driven` change,
@@ -191,10 +178,31 @@ project-specific prompts to review cohesion, not hard limits.
 
 ## Make related documents work together
 
+### Assess documentation through three lenses
+
 Planning, standalone documentation assessment, execution, and independent
-review all use this method. For the selected document, topic, feature, or
-bounded documentation area, assess the complete explanation and the paths by
-which people and agents reach and use it:
+review assess the same related-document set through all three lenses unless
+the owner explicitly narrows the work:
+
+1. **Completeness and correctness:** apply
+   [Keep documentation complete, accurate, and current](#keep-documentation-complete-accurate-and-current).
+2. **Writing quality and audience effectiveness:** apply
+   [Identify who needs the documentation and why](#identify-who-needs-the-documentation-and-why)
+   and [Write clearly and effectively](#write-clearly-and-effectively).
+3. **Organization and document relationships:** apply
+   [Decide where knowledge should be documented](#decide-where-knowledge-should-be-documented),
+   [Organize documentation for progressive disclosure](#organize-documentation-for-progressive-disclosure),
+   and [Inspect the documentation neighborhood](#inspect-the-documentation-neighborhood).
+
+Stopping after recommendations does not change what the assessment considers.
+Report any material safety, permission, or factual defect noticed outside an
+explicit narrow scope without expanding the authorized work.
+
+### Inspect the documentation neighborhood
+
+For the selected document, topic, feature, or bounded documentation area,
+assess the complete explanation and the paths by which people and agents reach
+and use it:
 
 - the behavior or decision used to assess accuracy;
 - the document containing the complete explanation;
@@ -243,21 +251,28 @@ rubric:
 - The reader can identify the purpose, actor, action, object, and next step.
 - Approval, permission, safety, prerequisite, scope, and stop boundaries are
   explicit where the reader needs them.
-- Necessary terms are defined before use. The passage avoids coined compound
-  words, compressed labels, long noun chains, and ambiguous references.
+- Necessary technical terms are defined before use. The passage avoids
+  unexplained jargon, unnecessary technical terms, coined compound words,
+  compressed labels, long noun chains, and ambiguous references.
 - Headings name practical questions or actions, and examples clarify rules
   that a reader could reasonably misread.
 - Detail and tone fit the intended audience.
-- Progressive disclosure keeps essential orientation local and defers only
-  detail that is safe to follow through a link.
-- Links point to complete shared rules instead of copying them, and the
-  passage does not contradict related documents.
+- Purpose and essential constraints appear before supporting detail.
+- Required actions and safety, permission, prerequisite, scope, or stop rules
+  are not hidden behind a link.
+- Link text states what the destination provides. When a destination is
+  included in the reader packet, it contains the promised information.
 
 For a cold-reader check, provide only the intended audience, reader task,
 actual passage and directly necessary links, explicit owner scope constraints,
 and this rubric. Exclude planning and implementation rationale, evidence, and
 unrelated repository context. Ask the reader to report comprehension,
 editorial findings, specific recommendations, and limitations without editing.
+
+A cold reader can judge only the supplied surface. The governing agent remains
+responsible for repository-wide discoverability, missing inbound links,
+canonical ownership, complete hierarchy, factual accuracy outside the packet,
+and contradictions that require broader context.
 
 Record the passage, intended reader, observations, result, and limitation in
 the applicable evidence. Automated spelling or style tools may find mechanical

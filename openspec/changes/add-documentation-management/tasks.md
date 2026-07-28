@@ -69,9 +69,9 @@
 
 ## 10. Apply the Owner-Approved Assessment and Execution Refinement
 
-- [ ] 10.1 Reconcile the standalone workflow so every invocation begins with read-only assessment and recommends either bounded prompt-driven implementation or `change-initiate`; remove assessment-only and general `change-update` routes.
-- [ ] 10.2 Make relevant agent skills and their linked instructions inspectable, permit only behavior-preserving prompt-driven edits to project-owned skills, and route substantive skill workflow, permission, or governance changes to `change-initiate`.
-- [ ] 10.3 Move the three-lens definition into an assessment-focused standard subsection and link each lens to its owning standard subsection; shorten governance to authority and ownership.
-- [ ] 10.4 Require one cold read for every substantively new or rewritten documentation surface during execution or approved prompt-driven documentation work; remove cold-reader behavior from review and separate cold reading from checkpointing.
-- [ ] 10.5 Simplify the cold-reader rubric to observable self-contained signals, add unexplained jargon and unnecessary technical terms, and state the context-wide relationship checks that remain the governing agent's responsibility.
-- [ ] 10.6 Align the human guide and kit README with the final assessment, routing, agent-skill, and execution-reader model; validate the plan, implementation, links, skill boundaries, strict OpenSpec state, and exact checkpoint before fresh independent review.
+- [x] 10.1 Reconcile the standalone workflow so every invocation begins with read-only assessment and recommends either bounded prompt-driven implementation or `change-initiate`; remove assessment-only and general `change-update` routes.
+- [x] 10.2 Make relevant agent skills and their linked instructions inspectable, permit only behavior-preserving prompt-driven edits to project-owned skills, and route substantive skill workflow, permission, or governance changes to `change-initiate`.
+- [x] 10.3 Move the three-lens definition into an assessment-focused standard subsection and link each lens to its owning standard subsection; shorten governance to authority and ownership.
+- [x] 10.4 Require one cold read for every substantively new or rewritten documentation surface during execution or approved prompt-driven documentation work; remove cold-reader behavior from review and separate cold reading from checkpointing.
+- [x] 10.5 Simplify the cold-reader rubric to observable self-contained signals, add unexplained jargon and unnecessary technical terms, and state the context-wide relationship checks that remain the governing agent's responsibility.
+- [x] 10.6 Align the human guide and kit README with the final assessment, routing, agent-skill, and execution-reader model; validate the plan, implementation, links, skill boundaries, strict OpenSpec state, and exact checkpoint before fresh independent review.

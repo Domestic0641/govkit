@@ -80,8 +80,8 @@ clarity, effectiveness, concision, link integrity, unnecessary or conflicting
 repetition, and the truth of `NONE` entries and deferrals.
 
 For each new or materially rewritten instruction, apply the standard's
-[new-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader)
-to the actual passage without relying on the plan. Record:
+[editorial rubric](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader)
+to the actual passage. Record:
 
 - the passage and intended reader;
 - whether its purpose, actor, action, and next step are clear;
@@ -89,19 +89,7 @@ to the actual passage without relying on the plan. Record:
 - whether the passage links to shared rules instead of copying them.
 
 Named qualities alone are not evidence. Include the observations that support
-the pass or finding. The reviewer supplies the fresh independent reader
-judgment; an execution author self-check does not replace it.
-
-Use a read-only cold-reader subagent only when the earlier reader evidence is
-missing, invalidated by remediation, inadequate, or a distinct unresolved
-material comprehension risk remains. Do not repeat an adequate current
-observation merely because a subagent is available. Use the documentation
-standard's minimal cold-reader packet and record the model and configuration
-when known, incremental defects, corrections caused, available latency or
-usage, and limitations.
-
-The subagent supplies supporting evidence only. The governing reviewer remains
-responsible for the final judgment, and unavailable capacity is not a blocker.
+the pass or finding.
 
 Record actionable documentation defects as findings and use the existing
 correction contract. Review does not edit planning, implementation, or

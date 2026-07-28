@@ -15,18 +15,12 @@ not mutate lifecycle artifacts outside their owners.
 
 For changed instructions, review SHALL apply the shared
 project-documentation editorial rubric to actual passages and record its own
-independent result. It SHALL verify that every substantively new or rewritten
-surface has current execution cold-reader evidence and that in-scope findings
-were resolved before validation.
+independent result.
 
 Review SHALL record findings and evidence only. It SHALL NOT edit planning,
 implementation, or documentation, and a documentation defect SHALL follow the
 same implementation, Update, roadmap, or separate-change routing as any other
 finding.
-
-Review SHALL NOT invoke a cold-reader subagent. Missing, stale, or inadequate
-execution cold-reader evidence is a review finding rather than a reason to
-create authoring evidence during review.
 
 #### Scenario: Documentation result passes
 - **WHEN** every scope element is covered and the delivered canonical content and affected references satisfy the applicable standards and plan
@@ -51,7 +45,3 @@ create authoring evidence during review.
 #### Scenario: A shared rule is copied
 - **WHEN** several surfaces restate a reusable rule instead of keeping one owner and local links
 - **THEN** review records the duplication, canonical owner, affected copies, and smallest correction route
-
-#### Scenario: Execution reader evidence is missing
-- **WHEN** a substantively new or rewritten documentation surface lacks current execution cold-reader evidence
-- **THEN** review records the evidence defect and correction route without invoking a cold reader or editing the result

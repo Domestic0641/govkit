@@ -256,8 +256,7 @@ decision without creating a file-by-file documentation backlog.
   surfaces, affected references, and evidence. It audits completeness, accuracy,
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
-  implementation. It verifies the delivered writing and execution's
-  cold-reader evidence but does not invoke a cold reader itself.
+  implementation. It performs no cold-reader delegation.
 - **Completion** requires a current passing review and explicit acceptance for
   the documentation claims where planned. It performs no fallback sweep and
   makes no documentation implementation edits.
@@ -325,13 +324,16 @@ passage and directly necessary links, explicit owner scope constraints, and a
 compact project-documentation editorial rubric. It excludes the plan,
 implementation rationale, evidence, and unrelated repository context. The
 rubric checks plain language; clear actor, action, object, next step, approval,
-and stop boundaries; terms defined before use; absence of coined compound
-nouns, compressed policy labels, ambiguous references, and long noun chains;
-practical headings and examples; audience fit; useful links instead of copied
-rules; contradictions; and progressive disclosure. The subagent reports
-comprehension, editorial findings, specific recommendations, and limitations.
-The governing agent retains responsibility for all three lenses, factual
-accuracy, scope, approval, edits, and checkpointing.
+and stop boundaries; terms defined before use; absence of unexplained jargon,
+unnecessary technical terms, coined compound nouns, compressed policy labels,
+ambiguous references, and long noun chains; practical headings and examples;
+audience fit; essential orientation before detail; required rules not hidden
+behind links; descriptive link text; and whether supplied destinations contain
+what those links promise. The subagent reports comprehension, editorial
+findings, specific recommendations, and limitations. The governing agent
+retains responsibility for all three lenses, repository-wide discoverability,
+inbound links, canonical ownership, hierarchy, factual accuracy, scope,
+approval, edits, and checkpointing.
 
 When the current Codex interface supports explicit spawn configuration, prefer
 `gpt-5.6-terra` with medium reasoning and no inherited conversation for this

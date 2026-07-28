@@ -168,6 +168,10 @@ constraint narrows them:
 2. writing quality and audience effectiveness; and
 3. organization and document relationships.
 
+The standard's assessment subsection SHALL link each lens to the subsections
+that own its rules: completeness and currency; audience and clear writing; and
+placement, progressive disclosure, and the documentation neighborhood.
+
 Stopping after assessment and recommendation SHALL be the normal read-only
 outcome, not a separate assessment mode. When the owner narrows the lenses or
 proposed edits, the skill SHALL honor that constraint while still reporting a
@@ -277,10 +281,11 @@ repetition or conflicting guidance.
 Documentation SHALL start with the reader's goal or the outcome the feature
 provides before describing internal procedure. It SHALL use ordinary language,
 name the actor, action, object, and next step directly, define any specialized
-term before it is needed, avoid coined compound nouns, compressed policy
-labels, long noun chains, and ambiguous references, and include a brief example
-when a rule could reasonably be misread. Approval, permission, prerequisite,
-safety, and stop boundaries SHALL be explicit at the point of action.
+term before it is needed, avoid unexplained jargon, unnecessary technical
+terms, coined compound nouns, compressed policy labels, long noun chains, and
+ambiguous references, and include a brief example when a rule could reasonably
+be misread. Approval, permission, prerequisite, safety, and stop boundaries
+SHALL be explicit at the point of action.
 
 Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
 the local instruction needed at that point and link to the owner. Substantive
@@ -310,6 +315,13 @@ compact editorial rubric derived from this requirement. It SHALL exclude
 planning rationale, implementation rationale, evidence, and unrelated
 repository context. The cold reader SHALL report comprehension, editorial
 findings, specific recommendations, and limitations without editing.
+Its progressive-disclosure and link observations SHALL be limited to visible
+signals in the packet: essential orientation and constraints before detail,
+required actions or safety rules not hidden behind links, descriptive link
+text, and supplied destinations containing the promised information.
+Repository-wide discoverability, missing inbound links, canonical ownership,
+full hierarchy, and facts outside the packet SHALL remain the governing
+agent's responsibility.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** a guide or skill introduction describes artifacts, phases, or loading rules before explaining what the reader can accomplish

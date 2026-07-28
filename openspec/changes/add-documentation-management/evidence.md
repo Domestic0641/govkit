@@ -759,3 +759,89 @@ normal next governed action is a separately invoked fresh
   surfaces, validation, evidence, and local checkpoints. It does not authorize
   independent review, accepted-spec synchronization, completion, archive,
   roadmap transition, push, or publication.
+
+## Assessment and execution refinement remediation
+
+### Delivered result
+
+- `manage-documentation` now starts every request with read-only assessment and
+  recommendations. It recommends either an exactly approved, bounded
+  prompt-driven documentation update or `change-initiate`; it does not offer
+  `change-update` as a general standalone route.
+- The standalone skill may inspect relevant project-owned or installed agent
+  skills and their directly linked material. Prompt-driven skill edits are
+  limited to wording or organization that preserves behavior, authority,
+  permissions, and decisions.
+- The documentation standard's governance section now contains authority and
+  ownership rules only. The shared assessment subsection defines all three
+  lenses and links each to the standard subsections that own its rules.
+- `change-execute` and `manage-documentation` have separate cold-reading
+  sections before validation. Useful in-scope corrections need no new owner
+  approval; expanded-scope recommendations use the normal correction route.
+- `change-review` contains only its independent documentation audit and no
+  cold-reader delegation procedure.
+- The cold-reader rubric now names unexplained jargon and unnecessary
+  technical terms and limits self-contained progressive-disclosure and link
+  judgments to observable signals. Broader discoverability, inbound-link,
+  ownership, hierarchy, and factual checks remain with the governing agent.
+- The kit README introduces `manage-documentation` in one sentence linked to
+  the focused owner guide.
+
+### Execution cold read
+
+- **Reader:** One read-only `gpt-5.6-terra` subagent with medium reasoning and
+  no inherited conversation.
+- **Packet:** The changed standard; the relevant sections of
+  `manage-documentation`, initiation, execution, and review; the owner guide;
+  the README introduction; intended readers and tasks; owner scope
+  constraints; and the compact rubric. The reader received no plan, rationale,
+  evidence, findings, Git history, or unrelated repository context.
+- **Initial result:** The standard, standalone workflow, initiation route,
+  execution route, review audit, and README introduction were coherent. The
+  reader found one material wording ambiguity in the owner guide: “cold-read
+  while it is being written” conflicted with the required after-writing,
+  before-validation sequence.
+- **Correction:** Execution changed the guide to “cold-read after substantive
+  writing and before validation.” The correction stayed within the approved
+  documentation scope and required no new decision.
+- **Repeated read:** The same isolated reader re-read the corrected guide and
+  confirmed that the opening and lifecycle sequence now agree, with no
+  remaining material ambiguity.
+- **Limitations:** The reader judged only the supplied surfaces and links. It
+  did not establish repository-wide discoverability, missing inbound links,
+  canonical ownership outside the packet, full hierarchy, or facts outside the
+  supplied context.
+
+### Focused validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 10 active changes and
+  specifications.
+- A Markdown link and heading-anchor check resolved 67 local targets across 13
+  changed Markdown files.
+- The documentation standard retains nine top-level sections. The three-lens
+  assessment subsection links completeness and correctness to the accuracy
+  section; writing quality and audience effectiveness to the audience and
+  clear-writing sections; and organization and relationships to placement,
+  progressive disclosure, and documentation-neighborhood sections.
+- All seven delivered skills retain valid `name` and `description`
+  frontmatter. `.openspec-kit/distribution.txt` still contains exactly
+  `.agents/skills/` and `.openspec-kit/`.
+- Focused searches found no assessment-only mode in current standalone
+  surfaces and no cold-reader or subagent procedure in `change-review`.
+  `change-update` appears in the standalone skill only to prohibit it as a
+  general route; its guide references remain limited to the actual OpenSpec
+  lifecycle.
+- The lifecycle-skill diffs remain confined to documentation planning,
+  execution, and review duties. Existing qualification, authority, overlap,
+  correction, evidence, acceptance, checkpoint, phase, and stop behavior is
+  unchanged.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+### Execution handoff
+
+All 48 delivery tasks are complete. HA-1 through HA-5 remain pending, and this
+execution does not certify its own result. The only normal next governed action
+is a separately invoked fresh
+`change-review add-documentation-management`.

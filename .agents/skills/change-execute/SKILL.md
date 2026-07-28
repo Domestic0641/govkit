@@ -111,16 +111,42 @@ index or map when one exists. Check the plan against the actual implementation,
 update affected indexes, links, summaries, or copies, remove contradictory
 guidance, and record the result in `evidence.md`.
 
-For each materially rewritten instruction, apply the documentation standard's
-editorial rubric as the author's self-check and record the observation and
-limitations in `evidence.md`. Rely on the later fresh `change-review` for the
-independent reader judgment; do not routinely invoke another reader during
-execution.
+For each substantively new or rewritten documentation surface, apply the
+documentation standard's editorial rubric as the author's self-check. The cold
+read required below happens before validation and does not replace the later
+independent review.
 
 Documentation discoveries use the same correction rules as every other task in
 the next section. For example, improving wording in the planned document is an
 execution detail; discovering that another document should own the instruction
 is a false plan assumption and requires the applicable Update route.
+
+## Cold-read substantive documentation
+
+After the approved documentation is written and before validation, obtain one
+read-only cold-reader observation for every substantively new or rewritten
+documentation surface. Small mechanical changes such as an unambiguous link or
+typo correction do not require a cold read.
+
+Use the documentation standard's
+[cold-reader packet](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
+Give the reader only the intended audience, reader task, actual passage,
+directly necessary links, explicit owner scope constraints, and compact
+editorial rubric. Exclude the plan, implementation rationale, evidence, and
+unrelated repository context. Ask for comprehension, editorial findings,
+specific recommendations, and limitations without edits.
+
+When explicit configuration is supported, prefer `gpt-5.6-terra` with medium
+reasoning and no inherited conversation. This is a cost preference, not a
+portable requirement.
+
+Incorporate every useful recommendation that remains within the approved
+result, then repeat the cold read when a correction substantively rewrites the
+surface. Record the passage, reader configuration when known, findings,
+accepted and rejected recommendations, corrections, final result, and
+limitations in `evidence.md`. A recommendation that expands behavior,
+permissions, architecture, workflow, or another approved boundary follows the
+normal correction route; do not apply it as an editorial change.
 
 ## Handle exceptional execution discoveries
 

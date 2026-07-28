@@ -234,10 +234,11 @@ and before the kit is installed into projects that will use it.
   documentation standard, default map, and managed `AGENTS.md` block as a
   project owner or agent encountering them for the first time.
 - **Expected result:** Each surface states its purpose before its procedure,
-  uses plain language, defines necessary terms before use, avoids coined
-  compound nouns and compressed policy labels, gives a useful example where a
-  rule could be misread, and makes the actor, action, object, approval or stop
-  boundary, and next step clear without requiring hidden context.
+  uses plain language, defines necessary terms before use, avoids unexplained
+  jargon, unnecessary technical terms, coined compound nouns, and compressed
+  policy labels, gives a useful example where a rule could be misread, and
+  makes the actor, action, object, approval or stop boundary, and next step
+  clear without requiring hidden context.
 - **Timing:** After independent review
 
 #### HA-4 — Standalone documentation work preserves owner oversight

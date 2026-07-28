@@ -4,21 +4,18 @@ Documentation management improves the completeness, accuracy, organization,
 and effectiveness of project documentation. It works in two ways:
 
 - During an approved, tracked OpenSpec change, documentation is planned,
-  delivered, and reviewed with the rest of the approved work.
+  delivered, cold-read after substantive writing and before validation, and
+  independently reviewed with the rest of the approved work.
 - When no project behavior or recorded OpenSpec or roadmap decision needs to
   change, the standalone action can improve one document, one topic across
   related documents, one named documentation area such as operations or
   contributor guidance, or assess the whole repository without editing.
 
-For a standalone edit, ask the agent to use `manage-documentation` and name the
-document, topic, or outcome you want improved. The agent will inspect the
-relevant documents, propose an exact set of changes, and wait for your approval
-before editing.
-
-For an assessment without edits, say, “Use `manage-documentation` to assess
-the documentation for `<document, topic, area, or whole repository>` only.
-Report findings and recommendations; do not edit files.” The result states
-what was covered, what was excluded, and any limits on the assessment.
+Ask the agent to use `manage-documentation` and name the document, topic, area,
+or whole repository you want assessed. Every request starts read-only and
+returns findings, recommendations, and an implementation pathway. If you ask
+for implementation, the agent still waits for approval of the exact
+prompt-driven edit set before changing files.
 
 Most projects use the default [documentation
 map](../standards/documentation-map.md) without extra configuration.
@@ -33,11 +30,10 @@ implementation:
    documented, and how the result will be checked. Each documentation action
    becomes a delivery task.
 2. [change-execute](../../.agents/skills/change-execute/SKILL.md) completes
-   those tasks alongside implementation, validation, and cleanup. It does not
-   wait for a separate documentation pass.
+   those tasks alongside implementation and obtains a cold read for every
+   substantively new or rewritten documentation surface before validation.
 3. [change-review](../../.agents/skills/change-review/SKILL.md) checks the
-   delivered documents and their links independently, including whether a new
-   reader can understand the instructions.
+   delivered documents, links, and writing independently.
 4. [change-complete](../../.agents/skills/change-complete/SKILL.md) requires
    that review and any planned owner acceptance before completion.
 
@@ -62,23 +58,34 @@ when you want to:
   examples, terminology, or audience fit;
 - improve organization through document structure, a curated index, a local
   map, entry points, or links; or
-- receive a read-only assessment and recommendation.
+- inspect relevant project-owned agent skills and their linked instructions;
+  or
+- receive a read-only assessment and implementation recommendation.
 
-The skill uses five stages: discover the relevant documents, assess them,
-recommend specific improvements, implement only an approved edit set, and
-validate and checkpoint the result. It checks completeness and correctness,
-writing quality and audience effectiveness, and organization and document
+The skill discovers the relevant surfaces, assesses them, recommends specific
+improvements and a pathway, waits for exact approval when prompt-driven edits
+are appropriate, implements that set, cold-reads substantive writing,
+validates, and checkpoints. It checks completeness and correctness, writing
+quality and audience effectiveness, and organization and document
 relationships together unless you explicitly narrow the request.
 
-For an edit request, it presents **Proposed documentation changes** with each
-deficiency, evidence, consequence, improvement, affected documents, and proof.
-It edits only after you approve that exact set. Assessment-only work stops
-after recommendations and does not create a checkpoint.
+For a bounded documentation-only correction that preserves project behavior,
+agent workflow, permissions, architecture, and recorded decisions, it
+recommends a prompt-driven update and presents **Proposed documentation
+changes**. It edits only after you approve that exact set. If the correction
+changes one of those boundaries or requires a broad taxonomy or migration, it
+recommends `change-initiate` instead.
 
 This focused action does not create or execute an OpenSpec change, edit
 implementation, revise accepted requirements or change records, or alter a
-roadmap. If the documentation problem depends on one of those effects, it
-reports which change or roadmap action must handle it.
+roadmap. If it finds a problem in an active change, it reports the problem to
+that change's owning workflow rather than offering `change-update` as a
+general documentation route.
+
+Prompt-driven wording or organization edits may change a project-owned agent
+skill only when its behavior and authority remain the same. Substantive skill
+workflow, permission, or governance changes use `change-initiate`. Installed
+kit skills remain unchanged in a project that merely uses the kit.
 
 ## How indexes and maps differ
 

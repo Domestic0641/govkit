@@ -24,9 +24,6 @@ require; how a change plans the work; and how to check writing as a new reader.
 The [documentation map](standards/documentation-map.md) gives default project,
 OpenSpec, and roadmap locations and explains when a project needs its own
 local map.
-The [documentation-management guide](docs/documentation-management.md)
-explains how OpenSpec changes include documentation work and when to use the
-focused standalone action.
 
 ## Where to start
 
@@ -67,15 +64,9 @@ The kit installs six governed lifecycle and roadmap skills:
 Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
 
-The supporting
-[manage-documentation](../.agents/skills/manage-documentation/SKILL.md) skill
-improves the completeness, accuracy, organization, and effectiveness of
-project documentation. It assesses one document, topic, bounded area, or the
-whole repository through completeness, writing-quality, and organization
-lenses. Assessment-only work returns recommendations without editing. An edit
-request waits for approval of an exact proposal and then performs only that
-prompt-driven work with `Phase: None`; it does not create or execute an
-OpenSpec change.
+The supporting `manage-documentation` skill assesses project documentation and
+can apply an exactly approved bounded prompt-driven update; see the
+[documentation-management guide](docs/documentation-management.md).
 
 ## What owners should expect
 
