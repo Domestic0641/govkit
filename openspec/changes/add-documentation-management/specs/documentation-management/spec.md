@@ -178,27 +178,33 @@ proposed edits, the skill SHALL honor that constraint while still reporting a
 material safety, permission, or factual defect as outside scope.
 
 For each deficiency, the recommendation SHALL identify its evidence and
-applicable standard, reader or system consequence, exact proposed improvement,
-affected documents and relationships, proof, and exactly one recommended
-implementation pathway. A bounded, reversible documentation-only correction
-that preserves behavior, agent workflow, permissions, architecture, and
-governed decisions MAY be recommended for prompt-driven implementation. A
-behavior, workflow, permission, architecture, accepted-decision, broad
-taxonomy, or wholesale migration change SHALL be recommended for
-`change-initiate`. A finding in an active change SHALL be reported to that
-change's owning workflow; `change-update` SHALL NOT be offered as a general
-standalone implementation route.
+applicable standard, reader or system consequence, one or more exact
+recommended improvements, affected documents and relationships, and proof.
+The recommendation report SHALL itself be the complete proposed change set.
+It SHALL group improvements into the smallest coherent batches and identify
+each batch's exact scope, validation, dependencies, safe sequence, and one
+implementation pathway.
 
-Before any prompt-driven edit, the skill
-SHALL present **Proposed documentation changes** containing those
-recommendations, the requested scope, accuracy basis, excluded governed
-surfaces, and validation. It SHALL wait for owner approval of that exact set.
+A bounded, reversible documentation-only batch that preserves behavior, agent
+workflow, permissions, architecture, and governed decisions MAY use
+prompt-driven implementation. A batch that changes behavior, workflow,
+permission, architecture, an accepted decision, or requires a broad taxonomy
+or wholesale migration SHALL use `change-initiate`. A change-driven pathway
+SHALL govern only that batch and any inseparable dependencies; independent
+prompt-driven batches SHALL remain separately selectable. A finding in an
+active change SHALL be reported to that change's owning workflow;
+`change-update` SHALL NOT be offered as a general standalone implementation
+route.
 
-After prompt-driven approval, the action SHALL declare `Phase: None`, perform
-only the approved scope, use the shared explicit-path checkpoint procedure,
-and stop without entering a lifecycle phase. Without that approval, it SHALL
-return findings, recommendations, and the pathway without a checkpoint unless
-the owner separately approves a durable report file.
+The skill SHALL present the recommendation report once and wait for the
+owner's decision. The owner MAY select one independent batch, several batches,
+all batches, or none. It SHALL NOT present a second proposed-change list. For a
+selected prompt-driven batch, it SHALL declare `Phase: None`, perform only that
+approved scope, and use the shared explicit-path checkpoint procedure. For a
+selected change-driven batch, it SHALL route the recorded scope and
+dependencies to `change-initiate` without editing them. Without approval, it
+SHALL stop without mutation or checkpoint unless the owner separately approves
+a durable report file.
 
 The skill SHALL inspect relevant agent skills and directly linked instructions
 or assets when they are part of the requested documentation surface or needed
@@ -209,13 +215,10 @@ workflow or governance change to `change-initiate`. It SHALL leave installed
 kit-owned skills unchanged in a consumer project and route reusable
 corrections to governed kit source work.
 
-For every new or materially rewritten instruction, approval or safety
-boundary, major human or agent entry point, mixed-audience surface, document
-move, split, or cross-document restructuring, the skill SHALL obtain one
-read-only cold-reader observation before validation. Small mechanical edits
-SHALL NOT require delegation. The author
-SHALL retain responsibility for all three lenses, accuracy, scope, approval,
-implementation, and validation.
+For substantive prompt-driven writing, the skill SHALL invoke the
+documentation standard's canonical cold-read procedure and SHALL link to it
+rather than restating it. The author SHALL retain responsibility for all three
+lenses, accuracy, scope, approval, implementation, and validation.
 
 `manage-documentation` SHALL NOT become a lifecycle router; edit
 implementation, accepted specifications, OpenSpec changes, evidence, or
@@ -233,7 +236,11 @@ active owning workflow before implementation.
 
 #### Scenario: Owner requests a focused sweep
 - **WHEN** the owner names one bounded documentation area
-- **THEN** the skill applies all three lenses unless the owner narrows them, reports deficiency-specific recommendations for the related documents, presents the proposed changes, and edits only the set the owner approves
+- **THEN** the skill applies all three lenses unless the owner narrows them, reports the exact recommended batches and pathways once, and follows only the batches the owner selects
+
+#### Scenario: Recommendations use mixed pathways
+- **WHEN** one assessment produces independent prompt-driven and change-driven batches
+- **THEN** the owner may select either or both, each follows its recorded pathway, and `change-initiate` absorbs only inseparable dependencies
 
 #### Scenario: Owner requests a read-only audit
 - **WHEN** the owner asks to assess documentation without requesting changes
@@ -322,6 +329,12 @@ text, and supplied destinations containing the promised information.
 Repository-wide discoverability, missing inbound links, canonical ownership,
 full hierarchy, and facts outside the packet SHALL remain the governing
 agent's responsibility.
+
+The documentation standard SHALL own the complete cold-read procedure,
+including qualifying surfaces, timing, mechanical-edit exceptions, packet,
+preferred reader configuration, output, in-scope correction and repeated-read
+rules, expanded-scope handling, evidence, and limitations. Authoring skills
+SHALL link to this procedure without restating it.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** a guide or skill introduction describes artifacts, phases, or loading rules before explaining what the reader can accomplish

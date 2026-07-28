@@ -280,18 +280,22 @@ invocation starts read-only and uses these stages:
    - writing quality and audience effectiveness; and
    - organization and document relationships.
 3. **Recommend and route:** identify each deficiency, supporting evidence and
-   applicable standard, reader or system consequence, exact proposed
-   improvement, affected documents and relationships, proof, and one
-   implementation pathway. Bounded, reversible documentation-only edits that
-   preserve behavior and governed decisions may be prompt-driven. Changes to
-   behavior, agent workflow, permissions, architecture, accepted decisions,
-   or a broad taxonomy or migration route through `change-initiate`.
-4. **Obtain exact approval:** stop after the recommendation unless the owner
-   approves the exact prompt-driven edit set. If the owner asks to implement
-   change-driven work, route to `change-initiate`.
-5. **Implement and cold-read:** make only the approved prompt-driven edits.
-   Obtain one cold read for every substantively new or rewritten surface and
-   incorporate only in-scope feedback.
+   applicable standard, reader or system consequence, one or more exact
+   recommended improvements, affected documents and relationships, and proof.
+   Group improvements into the smallest coherent batches. Each batch names one
+   pathway, dependencies, and safe sequence. Bounded, reversible
+   documentation-only batches that preserve behavior and governed decisions
+   may be prompt-driven. Batches that change behavior, agent workflow,
+   permissions, architecture, accepted decisions, or require a broad taxonomy
+   or migration route through `change-initiate`.
+4. **Continue after the owner's decision:** the recommendation report is the
+   exact approval surface. The owner may select any independent batch, several
+   batches together, or none. `change-initiate` governs only its batch and
+   inseparable dependencies; it does not absorb unrelated prompt-driven work.
+   Do not present the recommendations a second time.
+5. **Implement selected prompt-driven batches:** after approval, make only the
+   selected prompt-driven edits. Route selected change-driven batches to
+   `change-initiate`.
 6. **Validate and checkpoint:** re-read the result, reconcile affected links
    and indexes, run focused checks, and checkpoint only the approved paths.
 
@@ -313,34 +317,11 @@ authority, and decisions. Any workflow, permission, behavior, or governance
 change routes to `change-initiate`. Installed kit skills remain read-only in a
 consumer project; reusable corrections belong in governed kit source work.
 
-For material prompt-driven writing, `manage-documentation` uses one read-only
-cold-reader subagent before validation. Material writing includes new or
-materially rewritten instructions, approval or safety boundaries, major human or agent entry
-points, mixed audiences, and document moves, splits, or cross-document
-restructuring. Small mechanical edits skip delegation.
-
-The cold-reader packet contains the intended audience, reader task, actual
-passage and directly necessary links, explicit owner scope constraints, and a
-compact project-documentation editorial rubric. It excludes the plan,
-implementation rationale, evidence, and unrelated repository context. The
-rubric checks plain language; clear actor, action, object, next step, approval,
-and stop boundaries; terms defined before use; absence of unexplained jargon,
-unnecessary technical terms, coined compound nouns, compressed policy labels,
-ambiguous references, and long noun chains; practical headings and examples;
-audience fit; essential orientation before detail; required rules not hidden
-behind links; descriptive link text; and whether supplied destinations contain
-what those links promise. The subagent reports comprehension, editorial
-findings, specific recommendations, and limitations. The governing agent
-retains responsibility for all three lenses, repository-wide discoverability,
-inbound links, canonical ownership, hierarchy, factual accuracy, scope,
-approval, edits, and checkpointing.
-
-When the current Codex interface supports explicit spawn configuration, prefer
-`gpt-5.6-terra` with medium reasoning and no inherited conversation for this
-bounded read-heavy task. Treat the model choice as a cost preference rather
-than a portable requirement; record the actual configuration, and continue
-with another available read-only reader or the governing self-check when that
-configuration is unavailable.
+The documentation standard owns the complete cold-read procedure: qualifying
+surfaces, timing, mechanical-edit exception, reader packet, preferred
+configuration, output, correction loop, expanded-scope handling, evidence, and
+limitations. `change-execute` and `manage-documentation` link to that one
+procedure at the point where writing is complete; neither skill restates it.
 
 The skill does not invoke or imitate initiation, execution, review, or
 completion. It cannot mutate accepted specs, active changes, roadmaps, kit
@@ -512,11 +493,11 @@ expectation without pretending that an automated score can replace judgment.
 | Scope element | Audience and durable need | Canonical owner and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, guide, HA-3, AE-4 | Compact editorial rubric; one cold read for each substantively new or rewritten surface during implementation; fresh lifecycle review without another cold reader |
+| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, guide, HA-3, AE-4 | One complete canonical cold-read procedure; authoring skills link without restating it; fresh lifecycle review without another cold reader |
 | Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work protects installed kit content and the named kit-delivered skills without freezing project-owned skills in the same parent folder |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Documentation tasks use the normal task ledger; scenario coverage plus skill/spec responsibility review |
-| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; all three lenses by default; agent-skill inspection; deficiency-specific recommendation and implementation pathway; exact prompt-driven approval; material-writing cold read; explicit-path checkpoint |
+| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; all three lenses by default; agent-skill inspection; one or more improvements per deficiency; coherent selectable batches with one pathway each; single recommendation/approval surface; explicit-path checkpoint |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Outcome-first overview; links resolve; guide does not restate agent procedure or the plan schema |
 | Source-repository documentation index | This repository's human maintainers and agents | Project-owned `docs/README.md` | `ADD` | Root `README.md`, project-owned root `AGENTS.md`, local map | Both audiences can follow index to map and focused detail; curated catalog is not an exhaustive inventory |

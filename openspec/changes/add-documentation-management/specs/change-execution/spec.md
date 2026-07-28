@@ -18,11 +18,9 @@ different document should own the instruction requires Update.
 
 Execution SHALL apply the shared project-documentation editorial rubric as an
 author self-check. For every substantively new or rewritten documentation
-surface, it SHALL then obtain one read-only cold-reader observation before
-validation, incorporate recommendations that remain within the approved scope,
-and record recommendations that would require expanded authority without
-applying them. The later independent review SHALL verify the delivered result
-without repeating the cold-reader delegation.
+surface, it SHALL invoke the documentation standard's canonical cold-read
+procedure before validation. The execution skill SHALL link to that complete
+procedure rather than restating it.
 
 #### Scenario: Approved documentation actions are delivered
 - **WHEN** execution completes implementation whose plan contains add, update, delete, and no-op documentation entries

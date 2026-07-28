@@ -95,10 +95,12 @@ and before the kit is installed into projects that will use it.
   discovers the requested document, topic, area, or whole-repository
   assessment scope; applies completeness/correctness, writing-quality, and
   organization/relationship lenses together unless the owner narrows them;
-  reports specific deficiencies and a recommended implementation pathway;
+  reports specific deficiencies, one or more recommended improvements, and
+  exact coherent batches with their implementation pathways and dependencies;
   inspects relevant agent skills and their linked instructions when needed;
-  and performs only an exactly approved prompt-driven edit set with
-  `Phase: None`.
+  and, after the owner's decision, either performs an approved prompt-driven
+  batch with `Phase: None` or routes an approved change-driven batch to
+  `change-initiate` without presenting the recommendations again.
 - Add concise human orientation for the capability plus a project-owned
   documentation index and map for this source repository. Link the index from
   both the human front door (`README.md`) and the project-owned part of the
@@ -125,8 +127,8 @@ and before the kit is installed into projects that will use it.
   correction changes documentation obligations.
 - `change-execution`: Implements and reconciles the approved documentation
   plan as part of uninterrupted delivery, performs its authoring self-check,
-  and obtains one cold read for every substantively new or rewritten
-  documentation surface before validation.
+  and links to the documentation standard's canonical cold-read procedure for
+  every substantively new or rewritten surface.
 - `change-review`: Independently audits the delivered documentation for
   completeness, accuracy, placement, progressive disclosure, clarity,
   effectiveness, concision, coherence, and non-duplication without invoking a
@@ -248,12 +250,13 @@ and before the kit is installed into projects that will use it.
   assessment. Inspect both recommendation reports before approving any edit.
 - **Expected result:** Each assessment applies all three lenses unless the
   request explicitly limits them and reports each deficiency, evidence and
-  applicable standard, reader consequence, proposed improvement, affected
-  documents and relationships, exclusions, proof, and recommended
-  prompt-driven or `change-initiate` pathway. Every assessment is read-only,
-  including a whole-repository assessment; no file changes occur before the
-  owner approves an exact prompt-driven edit set or invokes the recommended
-  change workflow.
+  applicable standard, reader consequence, one or more recommended
+  improvements, affected documents and relationships, exclusions, proof, and
+  exact implementation batches. Each batch states its prompt-driven or
+  `change-initiate` pathway, dependencies, and safe sequence. Every assessment
+  is read-only, including a whole-repository assessment; after the owner
+  selects batches, the agent follows their recorded pathways without
+  presenting the recommendations again.
 - **Timing:** After independent review
 
 #### HA-5 — Independent reader evidence earns its overhead
@@ -314,3 +317,11 @@ with read-only assessment and a recommended prompt-driven or
 `change-initiate` pathway, explicitly permits inspection of relevant agent
 skills, and moves the lens definitions into an assessment-focused standard
 section with links to their owning subsections.
+After execution at `f30826d`, the owner approved a final plan-and-remediate
+correction. It makes the documentation standard the sole owner of the complete
+cold-read procedure; makes both authoring skills link to that owner; renames
+discovery around documentation scope; permits one or more improvements per
+deficiency; makes the recommendation report the single approval surface; and
+groups mixed prompt-driven and `change-initiate` work into independently
+selectable coherent batches, with inseparable dependencies following the
+change-driven pathway.

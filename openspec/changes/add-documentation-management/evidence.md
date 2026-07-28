@@ -845,3 +845,28 @@ All 48 delivery tasks are complete. HA-1 through HA-5 remain pending, and this
 execution does not certify its own result. The only normal next governed action
 is a separately invoked fresh
 `change-review add-documentation-management`.
+
+## Owner-approved canonical cold-read and recommendation correction
+
+- **Approval:** After reviewing the exact correction proposal and mixed-path
+  behavior, the owner instructed Codex to “proceed with the final
+  corrections.”
+- **Disposition:** Plan and remediate within
+  `add-documentation-management`, then return for fresh independent review.
+- **Canonical procedure:** The documentation standard becomes the sole owner
+  of the complete cold-read instruction. `change-execute` and
+  `manage-documentation` retain only links at their authoring points.
+- **Recommendation and approval:** Each deficiency may have one or more exact
+  recommended improvements. The recommendation report itself is the complete
+  proposed change set and is presented once. The owner's next decision selects
+  work; it does not trigger a second proposal.
+- **Mixed pathways:** Recommendations are grouped into the smallest coherent
+  batches. Each batch has one prompt-driven or `change-initiate` pathway,
+  dependencies, and safe sequence. The owner may select independent batches
+  separately. A change-driven pathway governs only its batch and inseparable
+  dependencies.
+- **Boundary:** The correction preserves the roadmap outcome and existing
+  lifecycle authority. It authorizes only the affected planning records,
+  documentation standard, execution and standalone skills, owner guide,
+  validation, evidence, and local checkpoints. It does not authorize review,
+  acceptance, completion, archive, roadmap transition, push, or publication.
