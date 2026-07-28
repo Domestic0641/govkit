@@ -1299,3 +1299,19 @@ The smallest route is one combined plan-and-remediation execution under the
 existing correction authority, followed by another fresh independent review.
 A separately invoked `change-execute add-documentation-management` is required
 to enter execution; no new outcome or roadmap decision is required.
+
+## Owner response to `ADM-R14` and `ADM-R15`
+
+- **Owner instruction:** “what are the practical implications of r14? agree w
+  update to f15”
+- **`ADM-R15` disposition:** The reference to `f15` is interpreted as
+  `ADM-R15` from the immediately preceding review explanation. The owner
+  approves the described correction: completion must require terminal
+  post-review results for the proposal's planned documentation-related
+  human-acceptance obligations, not for every documentation item that
+  independent review assesses.
+- **Boundary:** This records approval of the `ADM-R15` correction but does not
+  edit planning or implementation and does not invoke execution.
+- **`ADM-R14` status:** Still open and blocking. The owner requested a
+  practical-impact explanation; no different migration disposition was
+  recorded.
