@@ -379,6 +379,179 @@ This is a research-backed candidate sequence, not an approved roadmap.
   development; the external guidance and measured model behavior are
   time-sensitive.
 
+## Evidence-led CLI assistance for governed workflows
+
+- **Possible value:** Give project owners and coding agents a small operational
+  kernel—a CLI helper for deterministic workflow mechanics—that reduces
+  repeated discovery, phase-entry ceremony, and wasted context while detecting
+  target or phase drift.
+- **Why not now:** The V1 roadmap deliberately excludes controllers and
+  phase-session state until installation, upgrade, and real consumer use show
+  which work is genuinely repetitive. The current repository experience
+  suggests high target-qualification overhead, but that observation has not
+  yet been measured across representative sessions.
+- **Evidence needed:** Owner-selected sessions from this source repository and,
+  after installation, a real consumer project; a breakdown of repeated work
+  by governed phase; and a before/after comparison for every command later
+  proposed.
+- **Related objective:** OpenSpec Governance Kit V1 supplies the workflows and
+  future consumer evidence. This idea remains outside its active sequence and
+  must not delay documentation management, installation, or upgrade.
+
+### Objective to investigate
+
+- **Audience:** Project owners who supervise governed work and coding agents
+  that must enter and retain one exact phase and target.
+- **Possible functional outcome:** A small CLI compiles deterministic context
+  once, keeps an entered phase bound to its exact target, and reports drift
+  without choosing a target, supplying permission, replacing judgment, or
+  hiding lifecycle state.
+- **Why this may need a roadmap:** Read-only target and context qualification
+  has standalone value and can be proved before any runtime guard exists. A
+  later guard would introduce disposable phase state and enforcement behavior,
+  with different risks, accepted-specification effects, and proof.
+
+### Inspect session evidence before activating a roadmap
+
+Use recent session records to decide what the kernel should automate instead
+of treating the commands below as predetermined requirements.
+
+1. The owner selects the sessions and repositories in scope. Include real
+   work from more than one governed phase and, when available, the same
+   installed consumer project used to prove installation and upgrade.
+2. Inspect the records locally and read-only. Do not upload them, commit raw
+   transcripts, introduce telemetry, or retain secrets and unrelated project
+   content in the durable result.
+3. For each phase, measure repeated file reads, Git and OpenSpec commands,
+   input and output tokens when available, elapsed discovery time, failed
+   target deductions, phase or target drift, and owner interventions.
+4. Classify each cost as necessary human or agent judgment, a valuable safety
+   check, deterministic discovery that software can compile, or accidental
+   repetition. Automation candidates must preserve the first two categories.
+5. Rank candidates by recurrence, cost, error exposure, and whether a CLI can
+   verify them without making a policy decision. Record limitations when
+   session tooling does not expose reliable token or timing data.
+6. Establish the baseline and acceptance comparison before initiating an
+   implementation change. Preserve concise measurements and representative
+   redacted examples, not a transcript archive.
+
+The initial analysis should examine exact target qualification, roadmap
+linkage, OpenSpec status and artifact discovery, Git baseline and dirty paths,
+task and evidence reconciliation, applicable-file discovery, and governance
+block construction. It should also identify checks whose repetition is useful
+and must remain.
+
+### Qualify once, then guard the bound target
+
+Target overhead spans two different responsibilities:
+
+- `ogk context <phase> <target>` would perform the deterministic entry check
+  once for an explicitly named target. It could report eligibility, roadmap
+  linkage, OpenSpec status, required context, Git state, task and evidence
+  summaries, blockers, and the canonical governance block. If a fresh request
+  does not identify a unique target, it may return eligible candidates and
+  `TARGET_REQUIRED`, but it must never select one.
+- `ogk guard` would run only after formal phase entry. It would cheaply confirm
+  that the already-bound phase, target, relevant repository baseline, and
+  attempted transition remain consistent. It should rerun only checks affected
+  by changed dependencies rather than reconstruct the whole phase on every
+  turn.
+
+Direct continuation of a current phase could therefore retain its bound target
+without full qualification. A fresh session would still reconstruct authority
+from the owner's request and durable repository artifacts; a runtime pin could
+never resume or authorize a phase.
+
+### Options and recommendation
+
+1. **Keep prose-only qualification.** This preserves the current architecture
+   but leaves all deterministic reconstruction to the agent.
+2. **Build a comprehensive controller now.** This could combine context,
+   guards, checkpoints, handoffs, installation, repair, and policy decisions,
+   but its breadth is unsupported by real consumer evidence.
+3. **Measure first, then add context and guard separately.** This preserves the
+   current V1 sequence, gives the read-only command independent value, and
+   allows the higher-risk guard to proceed only when evidence justifies it.
+
+Recommend option 3. Do not make a reusable session-analysis subsystem part of
+the product merely to justify the kernel. If repeated evidence collection
+itself later proves costly, assess that as a separate outcome.
+
+### Candidate sequence after the evidence gate
+
+#### 1. Compile read-only workflow context
+
+- **Coherent outcome:** One CLI invocation qualifies an explicitly named phase
+  and target and emits a concise, machine-readable and human-readable context
+  packet from current Git, OpenSpec, roadmap, task, and evidence state.
+- **Why first:** It addresses the most visible repeated discovery cost without
+  creating phase state or enforcing transitions.
+- **Dependencies:** Completed installation and representative session evidence
+  from this source repository and a real installed project.
+- **Primary real-use scenario:** Repeat one actual governed phase whose
+  baseline session showed substantial target and context discovery. Confirm
+  that one command supplies the same accurate facts with fewer reads,
+  commands, tokens, and owner interventions while preserving every necessary
+  qualification and clarification.
+- **Boundaries:** Read-only; no target selection, approval inference, phase
+  entry, persistent state, checkpoint, handoff, installation, migration,
+  automatic repair, policy decision, or replacement of the visible governance
+  block.
+
+#### 2. Guard one entered phase and target
+
+- **Coherent outcome:** A disposable, inspectable runtime pin and guard detect
+  wrong-target commands, phase drift, relevant baseline changes, scope drift,
+  and unapproved transitions after formal phase entry.
+- **Why second:** The guard should reuse the proved context contract and
+  proceed only if post-context evidence shows that retaining phase state still
+  causes material overhead or errors.
+- **Dependencies:** Accepted read-only context command, current session
+  evidence showing remaining drift or repeated requalification, and an
+  explicit decision to revise accepted specifications that currently prohibit
+  controller and phase-session machinery.
+- **Primary real-use scenario:** Use the guard during a long real governed
+  phase in the installed project. Confirm that valid continuation stays cheap,
+  while controlled wrong-target, wrong-phase, stale-dependency, and
+  unapproved-transition attempts fail visibly without changing durable
+  artifacts or granting authority.
+- **Boundaries:** The runtime pin is local, ignored, disposable, and never the
+  source of approval or durable lifecycle truth. It cannot select a target,
+  resume a fresh-session phase, replace repository artifacts, decide whether a
+  correction preserves an outcome, judge evidence or architecture, create a
+  global foreground-change lock, or automate checkpoints and handoffs.
+
+### Proof and reconsideration
+
+- Compare baseline and revised sessions using the same kind of real governed
+  work. Track commands, files read, tokens when reliable, discovery time,
+  target or phase errors, guard false positives, and owner interventions.
+- Count a reduction only when the resulting qualification, governance block,
+  safeguards, and owner-visible control remain accurate.
+- Use focused deterministic tests for parsers, state transitions, and named
+  rejection paths, but do not present fixtures as proof of real workflow
+  integration or usability.
+- Recheck current OpenSpec and Codex interfaces when the idea enters active
+  roadmap development. The future CLI should compose their supported
+  discovery behavior rather than duplicate it.
+- Reconsider the second item if the context command and visible governance
+  block already prevent material drift. Reconsider the entire idea if session
+  evidence shows that repeated checks primarily provide valuable safety or
+  judgment rather than removable ceremony.
+
+### Rejected paths
+
+- choosing an ambiguous target from repository status or candidate ordering;
+- treating the runtime pin as approval, durable truth, or fresh-session state;
+- removing or substantially weakening the visible governance block;
+- a global foreground-change pointer or lifecycle lock;
+- uploading session records, retaining raw transcript archives, or adding
+  telemetry;
+- building checkpoint, handoff, doctor, migration, installation, repair, or
+  policy automation into the first context change; and
+- implementing a comprehensive controller before representative session
+  evidence identifies its consumers and boundaries.
+
 ## Explicit fast workflow for small changes
 
 ### Disposition
