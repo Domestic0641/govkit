@@ -167,7 +167,7 @@ exact instruction. Never describe `waived` as `passed`.
   appears.
 - Prefer short sentences, short paragraphs, and lists that are easy to scan.
 - Write for the owner, not for a governance specialist. Use the
-  [documentation writing rules](standards/documentation.md#write) for durable
+  [documentation writing rules](standards/documentation.md#write-clearly-and-effectively) for durable
   instructions and human guidance.
 - Omit repeated context and routine narration that does not help someone act,
   decide, or verify.
