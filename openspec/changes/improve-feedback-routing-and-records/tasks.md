@@ -1,0 +1,42 @@
+## 1. Requalify the accepted baseline
+
+- [ ] 1.1 Confirm `add-documentation-management` has passed independent review, human acceptance, completion, and archive before changing any overlapping lifecycle, documentation, template, or specification surface.
+- [ ] 1.2 Re-read the accepted governed-work, initiation, execution, Update, review, and completion specifications; final lifecycle skills and shared standards; archived documentation-management findings and evidence; current OpenSpec instructions; distribution boundary; and Git state. Use `change-update` before implementation if that accepted baseline materially changes this plan.
+- [ ] 1.3 Resolve the exact implementation paths and evidence dependencies, confirm no active change has an inseparable overlap, and preserve archived changes and historical coded labels unchanged.
+
+## 2. Establish shared feedback and record contracts
+
+- [ ] 2.1 Update `.openspec-kit/GOVERNANCE.md` so material owner feedback after completed execution prompts one explicit choice: assess first with `change-review`, or implement now with agent-selected correction mechanics. Preserve the normal fresh-review route when no material feedback intervenes.
+- [ ] 2.2 Update `.openspec-kit/standards/operations-and-handoffs.md` so optional `findings.md` records material owner feedback and agent-produced findings in readable sections with full labels, sources, assessments, dispositions, routes, statuses, and resolution evidence without becoming a transcript, evidence copy, or task ledger.
+- [ ] 2.3 Update `.openspec-kit/standards/testing-and-evidence.md` and `.openspec-kit/templates/evidence-and-acceptance-plan.md` to use full stable numbered `Automated Evidence` and `Human Acceptance` labels and readable sections throughout the lifecycle.
+- [ ] 2.4 Update `.openspec-kit/standards/documentation.md` with the headings-and-lists default and concise-comparison-only table exception. Convert its documentation-plan table to a readable list so the canonical standard models its own rule.
+- [ ] 2.5 Reconcile affected installed-kit orientation and canonical cross-links without copying the shared procedures.
+
+## 3. Implement lifecycle behavior
+
+- [ ] 3.1 Update `change-review` so assess-first uses the complete independent-review baseline, traces every supplied Feedback Item to evidence and a disposition, records additional Review Findings, remains read-only, and stops with recommendations.
+- [ ] 3.2 Update `change-execute` so implement-now selects direct remediation or embedded Update without another workflow-choice question, preserves full feedback/finding labels, and leaves blocked surfaces unchanged until the blocker is resolved without inventing partial review.
+- [ ] 3.3 Update `change-update` so implement-now feedback triggers planning reconciliation only when the approved plan becomes materially inaccurate and every correction preserves its full Feedback Item or Review Finding label.
+- [ ] 3.4 Update `change-initiate` to create readable Evidence and Acceptance Plan sections with full labels and no Markdown tables.
+- [ ] 3.5 Update `change-complete` to reconcile full evidence, acceptance, feedback, and finding labels and require honest terminal results without depending on coded identifiers.
+- [ ] 3.6 Compare all affected lifecycle skills with the delta specifications and upstream OpenSpec responsibilities. Remove duplicated shared rules, preserve all existing authority and stop boundaries, and confirm no custom lifecycle mechanism replaces upstream Apply, Verify, synchronization, or archive.
+
+## 4. Improve active canonical documentation
+
+- [ ] 4.1 Inspect current non-historical kit standards, guides, maps, templates, project entry points, and active planning examples for Markdown tables. Convert instructions, findings, evidence, decisions, long explanations, and independently revised entries in the approved edit set to headings or lists.
+- [ ] 4.2 Retain a Markdown table only when its short repeated attributes materially benefit from a grid, and record the passage and rationale in execution evidence.
+- [ ] 4.3 Replace current canonical coded conventions such as `AE-1`, `HA-1`, `FB1`, or coded review findings with full labels. Update affected links and references while leaving archived changes and historical evidence untouched.
+- [ ] 4.4 Apply the documentation standard's three lenses and new-reader check to the feedback prompt, findings example, evidence template, and owner-facing explanation. Update the curated project index only if an important entry point moves or changes purpose.
+
+## 5. Exercise feedback routing and traceability
+
+- [ ] 5.1 Exercise Automated Evidence 1 with completed execution feedback that selects assess-first, direct implement-now remediation, implement-now with embedded Update, an important unresolved consequence, ordinary no-feedback review, and a genuine execution blocker.
+- [ ] 5.2 Exercise Automated Evidence 2 by tracing representative owner feedback, an agent execution discovery, an additional review finding, an already-satisfied item, an implemented correction, and fresh review through findings, tasks, evidence, and resolution without duplication.
+- [ ] 5.3 Exercise Automated Evidence 3 by searching current canonical surfaces for coded evidence, acceptance, feedback, and finding conventions; verify full labels remain stable through proposal, tasks, evidence, review, acceptance, and completion; and confirm archived records are unchanged.
+- [ ] 5.4 Exercise Automated Evidence 4 by inspecting every changed durable document against the list-first rule and recording why each retained Markdown table materially improves concise comparison.
+
+## 6. Validate and checkpoint
+
+- [ ] 6.1 Run strict validation for this change and all OpenSpec items, affected link and anchor checks, distribution-boundary checks, lifecycle responsibility and phase-boundary checks, full-label searches, Markdown-table checks, and `git diff --check`.
+- [ ] 6.2 Re-read every implementation-owned path against the proposal, design, delta specifications, documentation plan, and findings/evidence boundaries. Record commands, results, paths, limitations, and the execution checkpoint in `evidence.md`.
+- [ ] 6.3 Stage and checkpoint only the exact reviewed implementation, task, and evidence paths, confirm the worktree boundary, and stop for fresh independent `change-review improve-feedback-routing-and-records`.
