@@ -1197,3 +1197,105 @@ evidence. Execution does not close its own review findings or infer acceptance.
 HA-1 through HA-5 remain pending. After the exact local checkpoint, the only
 normal next governed action is a separately invoked fresh
 `change-review add-documentation-management`.
+
+## Fresh independent review — `cc2da72b84df3707a9427a21de44671128b96dc2`
+
+### Result and qualification
+
+- **Result:** Failed. Two blocking findings, `ADM-R14` and `ADM-R15`, are
+  recorded in [`findings.md`](findings.md).
+- **Qualification:** Branch `main`, index, worktree, and untracked set were
+  clean at the reviewed execution checkpoint. OpenSpec reported a complete
+  `spec-driven` change and all 57 tasks complete.
+- **Reviewer boundary:** Planning, implementation, accepted specifications,
+  documentation, and roadmap files remained read-only. Review writes are
+  limited to this entry, the findings record, and the exact review checkpoint.
+- **Roadmap relationship:** The delivered outcome still fits OpenSpec
+  Governance Kit v1 item 5, Add documentation management. The roadmap's item
+  status and next-action text still describe a plan update that has already
+  occurred. That known stale pointer is outside review write authority and
+  must be reconciled by a roadmap-owning action before the next item starts.
+
+### Upstream verification result
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | Passed. All 57 tasks are complete; all 11 requirements and 59 scenarios have corresponding delivered surfaces. |
+| Correctness | Failed. The plan omits migration of the existing accepted documentation-routing requirement, and the completion guard overstates human-acceptance obligations. |
+| Coherence | Failed. Synchronization would create two accepted owners with different local-map rules, and completion behavior conflicts with the plan's proportional acceptance model. |
+
+The Verify assessment found no missing implementation file, incomplete task,
+or absent scenario surface. The two failures are material requirement and
+delivery-contract gaps, not optional preferences.
+
+### Independent standards and documentation assessment
+
+- The change remains one coherent, independently useful roadmap outcome. It
+  does not implement installation, upgrade, publication, generation, the
+  cancelled fast workflow, or a second lifecycle router.
+- `ADM-R1` through `ADM-R13` are resolved in the current implementation. The
+  standalone action begins read-only, records deficiency-specific
+  recommendations, uses one approval surface and one pathway per batch,
+  derives validation after selection, and preserves the installed-kit
+  boundary.
+- The documentation standard remains the one implementation owner for the plan
+  fields, three-lens assessment, related-document method, writing rules, and
+  cold-read procedure. The default map is project-first and the source
+  repository keeps a separate curated index and local placement map.
+- The 314-line documentation standard exceeds its 200-line cohesion prompt,
+  but its nine sections remain one reusable contract. Phase procedure stays in
+  skills, concrete default locations stay in the map, source-repository
+  starting points stay in the index, and local placement differences stay in
+  the local map. No removable implementation-level duplication was found.
+- The accepted `governed-work` specification remains a second normative owner
+  with broader local-map permissions. This cross-capability conflict is
+  `ADM-R14`; strict OpenSpec validation does not detect semantic duplication
+  across valid specifications.
+
+Editorial observations on the actual current passages:
+
+| Passage and intended reader | Independent observation | Result |
+| --- | --- | --- |
+| `.openspec-kit/standards/documentation.md`, an agent planning, writing, or reviewing documentation | The purpose, actor, actions, next steps, protected surfaces, plan fields, and reader procedure are explicit. Necessary terms are explained, and the full shared rules remain in one implementation surface. | Passed review |
+| `.openspec-kit/standards/documentation-map.md`, an agent choosing a location | Project locations appear first, index and map roles are distinct, the local-map example is concrete, and installed-kit reference appears last without granting write permission. | Passed review |
+| `.agents/skills/manage-documentation/SKILL.md`, an agent assessing or implementing a documentation request | The read-only start, deficiency record, exact recommendation set, selection behavior, two pathways, internal validation, cold-read result, checkpoint, and stop are understandable without planning context. | Passed review |
+| Initiation, Update, execution, and review skills, agents delivering a change | Each surface states its phase-specific documentation duty and links to the shared rule instead of copying it. The final `ADM-R12` and `ADM-R13` corrections are present and clear. | Passed review |
+| `.agents/skills/change-complete/SKILL.md`, an agent checking completion guards | The no-sweep and current-review boundaries are clear, but the explanation equates every documentation item review assesses with a terminal human-acceptance obligation. | Failed review — `ADM-R15` |
+| Kit guide, kit README, root README, root `AGENTS.md`, template, project index, and local map, owners and entering agents | Each entry point states its purpose and routes progressively to the appropriate index, map, standard, guide, or skill. The managed block and template are synchronized and the bypass link is understandable. | Passed review |
+
+### Checks and limitations
+
+- `openspec.cmd status --change add-documentation-management --json` reported
+  a complete `spec-driven` plan.
+- `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported all 57 tasks complete and
+  identified the proposal, design, tasks, and seven delta specifications.
+  Every reported context file and both visible support records were reviewed.
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 10 active changes and
+  specifications.
+- Direct counts found 11 requirements and 59 scenarios and no incomplete task
+  checkbox.
+- All seven `.agents/skills/<name>/SKILL.md` paths exist and have matching
+  `name` and `description` frontmatter. `.openspec-kit/distribution.txt`
+  contains exactly `.agents/skills/` and `.openspec-kit/`.
+- The root managed `AGENTS.md` block matches
+  `.openspec-kit/templates/agents-block.md` exactly.
+- A focused Markdown check resolved 121 local links and 28 heading anchors
+  across all 15 implementation documentation surfaces. Template links were
+  evaluated from their installed root.
+- `git diff --check 840e466 HEAD` and
+  `git diff --check 3ae484a cc2da72` passed.
+- Review used repository artifacts and local checks. It did not exercise a
+  future installer, upgrade, or external publication path.
+
+### Findings and acceptance readiness
+
+`ADM-R12` and `ADM-R13` are resolved. `ADM-R14` and `ADM-R15` are open and
+blocking, so the result is not ready for human acceptance or completion.
+HA-1 through HA-5 remain pending and no acceptance is inferred.
+
+The smallest route is one combined plan-and-remediation execution under the
+existing correction authority, followed by another fresh independent review.
+A separately invoked `change-execute add-documentation-management` is required
+to enter execution; no new outcome or roadmap decision is required.

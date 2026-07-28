@@ -502,3 +502,81 @@ skill, close the missing cold-read evidence honestly, repeat the affected
 checks, checkpoint only the exact implementation, task, and evidence paths,
 and return for fresh independent review. The current plan is adequate, so a
 ceremonial `change-update` is not required. HA-1 through HA-5 remain pending.
+
+## Fresh independent review of `cc2da72b84df3707a9427a21de44671128b96dc2`
+
+- **Result:** Failed. The final remediation resolves `ADM-R12` and `ADM-R13`,
+  but two new blocking correctness gaps remain.
+- **Verification:** All 57 delivery tasks are marked complete, strict change
+  and repository validation pass, all 121 checked local links and 28 checked
+  heading anchors resolve, the managed `AGENTS.md` block matches its template,
+  and the seven delivered skills have valid frontmatter.
+
+## ADM-R14 — The old accepted documentation-routing requirement is not migrated
+
+- **Severity:** Blocking
+- **Affected requirements and paths:** Canonical ownership and placement;
+  `openspec/specs/governed-work/spec.md:80-132`,
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:33-112`,
+  and `openspec/changes/add-documentation-management/proposal.md:122-155`
+- **Evidence:** The accepted `governed-work` capability still owns
+  `Documentation ownership routing`. It permits a local documentation map when
+  documentation complexity, synchronization, validation, or significant gaps
+  exceed the default and permits the map to record those concerns. The new
+  `documentation-management` requirement instead makes itself the canonical
+  owner, allows a local map only for different roots, uncovered entry points,
+  publication rules, or a small useful link set, and requires that map to
+  contain only those differences and links. The proposal lists six modified
+  capabilities and contains no `governed-work` delta or migration task.
+- **Consequence:** Specification synchronization would leave two accepted
+  requirements governing the same decision with different permission and
+  content boundaries. An agent could follow the older accepted scenario and
+  create a validation- or gap-oriented map that the new requirement forbids.
+  The accepted specifications would also contradict the change's
+  one-canonical-owner design.
+- **Classification:** Plan and specification-migration defect
+- **Required disposition:** Add `governed-work` to the affected capabilities
+  and migrate or remove its `Documentation ownership routing` requirement and
+  scenarios after mapping each retained behavior to
+  `documentation-management`. Reconcile the proposal, design, task ledger,
+  evidence, and strict validation. Do not leave two accepted owners or discard
+  an old scenario without explicit migration proof.
+
+## ADM-R15 — Completion turns every reviewed documentation item into an acceptance obligation
+
+- **Severity:** Blocking
+- **Affected requirements and paths:** Documentation completion guard and
+  proportionate acceptance;
+  `openspec/changes/add-documentation-management/specs/change-completion/spec.md:3-8`,
+  `.agents/skills/change-complete/SKILL.md:42-50`,
+  `openspec/changes/add-documentation-management/design.md:253-262`, and
+  `.openspec-kit/standards/testing-and-evidence.md:65-78`
+- **Evidence:** The design requires explicit acceptance for documentation
+  claims “where planned,” and the evidence standard sizes human acceptance to
+  owner-visible claims and risks that automation and review cannot establish.
+  The delivered completion skill instead defines a planned documentation
+  observation as “each documentation item the plan requires review to assess”
+  and requires a terminal acceptance result for every such item. Review audits
+  every documentation-plan entry, including entries proved statically or by
+  independent inspection.
+- **Consequence:** A future change with several internal or mechanically
+  verifiable documentation entries would need separate human acceptance for
+  every entry even when its approved Evidence and Acceptance Plan requires
+  only one satisfaction decision. This contradicts the approved proportional
+  acceptance model and can block completion on obligations the plan never
+  created.
+- **Classification:** Plan, specification, and implementation defect
+- **Required disposition:** Define the guard in terms of the proposal's
+  planned documentation-related human-acceptance obligations, not every
+  documentation item review assesses. Reconcile the completion delta, skill,
+  design wording, tasks, and evidence while preserving the existing rule that
+  every planned acceptance ID receives an honest post-review terminal result.
+
+## Smallest correction route after `cc2da72`
+
+Both findings preserve the approved documentation-management outcome and
+concern its planning records, directly related accepted requirement, delta
+specifications, lifecycle skill, and evidence. Use one combined
+plan-and-remediation execution under the existing correction authority, then
+return for fresh independent review. No new outcome or roadmap decision is
+required.
