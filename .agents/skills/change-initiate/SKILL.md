@@ -133,9 +133,12 @@ Apply the shared [documentation
 standard](../../../.openspec-kit/standards/documentation.md) and
 [default map](../../../.openspec-kit/standards/documentation-map.md). Begin
 with the changed behavior and the people or agents who will need to understand
-it. Read the project's local map when one exists, current entry points, likely
-owning documents, and their direct links. Search more broadly only when the
-owner or affected links are unclear.
+it. Read the project's documentation index or local map when one exists,
+current entry points, likely primary documents, related guides and references,
+and direct links or intentional summaries. Search more broadly only when
+placement or affected relationships are unclear. Apply this shared assessment
+method directly; do not invoke the standalone `manage-documentation` workflow
+inside planning.
 
 Put one complete documentation plan in `design.md` for a `spec-driven` change.
 If another schema has no design artifact, use one existing planning artifact.
@@ -145,13 +148,15 @@ make that artifact hard to use.
 Give every scope element an action or reasoned `NONE`. Put every non-`NONE`
 action, its proof, and any necessary human acceptance in the apply-ready plan.
 Create delivery tasks for the action and proof. The plan records the audience,
-owning document, references, and intended result; the task ledger is the
-sequence execution will follow.
+document containing the complete explanation, references, and intended result;
+the task ledger is the sequence execution will follow.
 
 Do not prewrite documentation, create an inventory, or add a local project map
-when the default map is sufficient. In a project using the kit, plan changes
-to the project's own documentation and leave installed kit files unchanged as
-required by the standard.
+when the default map is sufficient. Include a curated index update when the
+change adds, moves, renames, or removes an important durable document. In a
+project using the kit, plan changes to project-owned documentation and skills
+while leaving installed kit-owned content unchanged as required by the
+standard.
 
 ## Complete and assess the plan
 

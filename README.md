@@ -20,5 +20,6 @@ archived work.
 For guidance on using the installed kit, start with the
 [kit README](.openspec-kit/README.md). To maintain this repository, read
 [`AGENTS.md`](AGENTS.md) and the project
-[documentation map](docs/documentation-map.md), then use `roadmaps/` for
-active strategy and `openspec/` for current or archived planning and evidence.
+[documentation index](docs/README.md). The index links the local placement
+map, active strategy, reusable kit documentation, and current or archived
+OpenSpec records.

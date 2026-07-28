@@ -67,16 +67,17 @@ Preference alone is not blocking.
 ## Audit the documentation result
 
 Independently compare every approved documentation-plan entry with the
-delivered implementation, owning documents, affected links and copies, and
+delivered implementation, documents containing the complete explanations,
+affected links and copies, and
 execution evidence. Apply the [documentation
 standard](../../../.openspec-kit/standards/documentation.md), [default
 map](../../../.openspec-kit/standards/documentation-map.md), and applicable
-project map.
+project index or map.
 
-Assess completeness, factual and behavioral accuracy, ownership,
-placement, audience fit, clarity, concision, coherence, link integrity,
-progressive disclosure, stale or contradictory content, material duplication,
-and the truth of `NONE` entries and deferrals.
+Assess completeness, factual and behavioral accuracy, currency, placement,
+audience need, organization, progressive disclosure, document relationships,
+clarity, effectiveness, concision, link integrity, unnecessary or conflicting
+repetition, and the truth of `NONE` entries and deferrals.
 
 For each new or materially rewritten instruction, apply the standard's
 [new-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader)
@@ -89,6 +90,13 @@ to the actual passage without relying on the plan. Record:
 
 Named qualities alone are not evidence. Include the observations that support
 the pass or finding.
+
+When subagents are available and the writing assessment is material, review
+may ask a fresh-context subagent to inspect the intended audience, task, and
+actual passage without implementation rationale. The subagent remains
+read-only and supplies supporting evidence only. The governing reviewer
+retains responsibility for the judgment, and unavailable capacity is not a
+blocker.
 
 Record actionable documentation defects as findings and use the existing
 correction contract. Review does not edit planning, implementation, or

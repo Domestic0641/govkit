@@ -3,7 +3,7 @@
 
 Use plain language in owner-facing responses and repository instructions.
 Avoid unexplained internal terms and follow the
-[documentation writing rules](.openspec-kit/standards/documentation.md#write).
+[documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
 
 This repository is governed by the OpenSpec Governance Kit. Before responding
 or acting, choose the current state under the [governance

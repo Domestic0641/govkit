@@ -8,18 +8,21 @@ The distributable payload has two roots:
 
 - `.openspec-kit/` contains kit-owned governance, standards, documentation, and
   blank templates.
-- `.agents/skills/` contains the distributable custom workflows.
+- `.agents/skills/` contains the named distributable custom workflows listed
+  below. A consuming project may also keep its own skills under that parent
+  directory.
 
 Everything else belongs to the project. In particular, the kit does not own a
 project's root `README.md`, root documentation, OpenSpec changes, live
 roadmaps, source code, or content outside the marked kit section in
 `AGENTS.md`.
 
-The [documentation standard](standards/documentation.md) explains what is
-worth documenting, how a change plans the work, who owns each shared
-instruction, and how to check the writing as a new reader. The [documentation
-map](standards/documentation-map.md) gives default project and lifecycle
-locations and explains when a project needs its own local map.
+The [documentation standard](standards/documentation.md) explains which
+documentation workflow applies; what knowledge, audiences, accuracy,
+placement, progressive disclosure, relationships, writing, and repetition
+require; how a change plans the work; and how to check writing as a new reader.
+The [documentation map](standards/documentation-map.md) gives default project
+and lifecycle locations and explains when a project needs its own local map.
 The [documentation-management guide](docs/documentation-management.md)
 explains when documentation belongs in the change lifecycle and when to use
 the focused standalone action.
@@ -65,10 +68,11 @@ defines the bounded local checkpoint; push remains separately authorized.
 
 The supporting
 [manage-documentation](../.agents/skills/manage-documentation/SKILL.md) skill
-can improve navigation to important project documents, bring one named
-documentation area and its links back in line with current behavior, or audit
-either result. It remains prompt-driven with `Phase: None` and does not enter
-or route lifecycle phases.
+improves the completeness, accuracy, organization, and effectiveness of
+project documentation. It discovers and proposes a bounded document, topic, or
+documentation-area result, waits for owner approval, and then performs only
+the approved prompt-driven work with `Phase: None`. It does not enter or route
+lifecycle phases.
 
 ## What owners should expect
 

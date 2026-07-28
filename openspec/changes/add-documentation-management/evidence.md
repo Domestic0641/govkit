@@ -375,3 +375,100 @@ HA-3.
 - **Exclusions:** No new writing skill, linter, generated inventory, installer
   behavior, repository-wide rewrite, lifecycle mutation through standalone
   documentation work, push, or publication.
+
+## Documentation-system refinement execution
+
+### Result delivered
+
+- The plan checkpoint is `994ac6e`. It preserved the roadmap outcome and added
+  tasks 8.1 through 8.6 plus HA-4.
+- `manage-documentation` now has the approved description: “Improve the
+  completeness, accuracy, organization, and effectiveness of project
+  documentation.”
+- The standalone workflow assesses one document, one topic or feature across
+  related documents, or one bounded documentation area. It selects complete
+  and correct, improve quality, organize and connect, or assess-only modes.
+- Edit requests produce **Proposed documentation changes** and stop for exact
+  owner approval before mutation. Assess-only requests stop with findings,
+  required final state fields, and the control-return line.
+- The shared standard has exactly nine top-level elements: governance,
+  durable knowledge, audience and need, completeness/accuracy/currency,
+  placement, progressive disclosure, related documents, effective writing,
+  and repetition control.
+- The standard distinguishes progressive discovery from progressive
+  disclosure and distinguishes a curated documentation index from a placement
+  map. Projects may add ordinary `docs/` subfolders without map entries.
+- Installed `.openspec-kit/` content and the named kit-delivered skills remain
+  protected, while project-owned skills under `.agents/skills/` remain
+  eligible for project work.
+- Initiation, execution, and review reuse the shared assessment method without
+  nesting the standalone skill. Execution and review may use a read-only
+  fresh-context subagent for material writing checks without replacing fresh
+  independent review or reviewer responsibility.
+- This repository now has a curated `docs/README.md` index. Root `README.md`
+  and the project-owned portion of `AGENTS.md` link to it; the index links the
+  local placement map, kit guidance, strategy, and lifecycle entry points.
+
+### Focused validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all nine active changes and
+  specifications.
+- `openspec.cmd instructions apply --change add-documentation-management
+  --json` reported 35/36 tasks complete before this evidence and final task
+  update.
+- A focused Markdown link and heading-anchor check resolved 97 local targets
+  across the changed implementation surfaces with no missing target.
+- The shared standard has exactly the nine approved `##` sections.
+- Root `AGENTS.md` still matches
+  `.openspec-kit/templates/agents-block.md` from the managed marker onward.
+- All seven named kit skill paths exist with `name` and `description`
+  frontmatter. `.openspec-kit/distribution.txt` remains exactly the two
+  approved roots.
+- `git diff --check` passed with only the expected LF-to-CRLF working-copy
+  warnings.
+
+### Fresh-context writing check
+
+Execution used a read-only subagent with only the changed passages, intended
+readers, and assessment questions. It did not receive the plan, evidence, or
+implementation rationale and made no edits.
+
+The first read found:
+
+- a contradiction between assess-only handling and the required final
+  governance footer;
+- missing owner-facing invocation guidance and compressed workflow terms;
+- an unexplained “progressive navigation” phrase in `AGENTS.md`;
+- default lifecycle placement repeated in the local map; and
+- an edit-flow description that did not exclude assess-only requests.
+
+Execution corrected each passage. The subagent's final spot check passed:
+assess-only requests stop with findings and recommendations, while only edit
+requests proceed through proposed changes, owner approval, and editing. It
+reported no remaining contradiction in the checked passages.
+
+This is implementation self-check evidence, not the required independent
+review.
+
+### New-reader self-check
+
+| Passage and reader | Observation | Result |
+| --- | --- | --- |
+| `.agents/skills/manage-documentation/SKILL.md:8`, agent asked to improve documentation | Purpose appears before procedure; scope levels, four modes, proposal contents, approval stop, governed exclusions, validation, and final stop are explicit. | Passed execution self-check |
+| `.openspec-kit/docs/documentation-management.md:3`, project owner | Opens with the four outcomes, gives a direct invocation, distinguishes edit from assess-only requests, and explains index versus map without exposing internal loading procedure. | Passed execution self-check |
+| `.openspec-kit/standards/documentation.md:3`, agent applying shared rules | Opens with the quality goal and governance router; nine direct headings answer practical documentation questions; progressive discovery and disclosure are separately defined. | Passed execution self-check |
+| `.openspec-kit/standards/documentation-map.md:3`, agent choosing a location | Says directly that the map governs placement rather than cataloging existing files, permits ordinary subfolders without overlay entries, and distinguishes named kit skills from project-owned skills. | Passed execution self-check |
+| `docs/README.md:3`, new source-repository maintainer | Provides a curated task-to-entry-point index and routes separately to the local map, kit documentation, strategy, and lifecycle records. | Passed execution self-check |
+| `docs/documentation-map.md:3`, source-repository maintainer | Defines only the project/kit placement exception and sends readers back to the index for actual lifecycle entry points. | Passed execution self-check |
+
+### Cohesion and limitations
+
+- The documentation standard is 248 lines, above its 200-line cohesion-review
+  prompt. The added length remains cohesive: the nine owner-approved elements
+  form the reusable contract, while standalone procedure stays in the skill,
+  lifecycle procedure stays in lifecycle skills, locations stay in the map,
+  and actual document listings stay in indexes.
+- Static and execution cold-reader checks establish structure and observed
+  clarity, not final acceptance. Fresh independent review must reassess the
+  changed plan and implementation. HA-1 through HA-4 remain pending.

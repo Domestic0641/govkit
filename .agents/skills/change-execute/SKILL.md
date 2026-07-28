@@ -102,13 +102,20 @@ the task ledger. Complete those tasks alongside implementation, validation,
 and cleanup; do not wait for a separate documentation pass.
 
 For each documentation task, read its matching plan entry to confirm the
-intended reader, owning document, references to update, and proof. Apply the
+intended reader, document containing the complete explanation, references to
+update, and proof. Apply the
 shared [documentation
 standard](../../../.openspec-kit/standards/documentation.md), [default
 map](../../../.openspec-kit/standards/documentation-map.md), and local project
-map when one exists. Check the plan against the actual implementation, update
-affected links or copies, remove contradictory guidance, and record the result
-in `evidence.md`.
+index or map when one exists. Check the plan against the actual implementation,
+update affected indexes, links, summaries, or copies, remove contradictory
+guidance, and record the result in `evidence.md`.
+
+When subagents are available and a materially rewritten passage may rely on
+hidden implementation context, execution may ask a fresh-context subagent to
+read only the intended audience, task, and actual passage. Record the
+observation as implementation self-check evidence. It does not replace the
+later independent review, and lack of a subagent is not a blocker.
 
 Documentation discoveries use the same correction rules as every other task in
 the next section. For example, improving wording in the planned document is an

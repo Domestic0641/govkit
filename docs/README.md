@@ -1,0 +1,45 @@
+# Documentation index
+
+Use this index to find the important documentation for maintaining the
+OpenSpec Governance Kit source repository. The
+[documentation map](documentation-map.md) answers a different question: where
+different kinds of documentation belong in this unusual project-and-kit
+worktree.
+
+## Maintain this repository
+
+| Need | Start here |
+| --- | --- |
+| Understand the repository and distributable payload | [Root README](../README.md) |
+| Give an agent repository-specific orientation | [Root AGENTS.md](../AGENTS.md) |
+| Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
+| Understand active strategy | [OpenSpec Governance Kit v1 roadmap](../roadmaps/openspec-governance-kit-v1-roadmap.md) |
+| Review ideas not yet approved for the roadmap | [Future ideas](../roadmaps/future-ideas.md) |
+
+## Understand or change the reusable kit
+
+| Need | Start here |
+| --- | --- |
+| Use the installed kit | [Kit README](../.openspec-kit/README.md) |
+| Understand governance, permission, and phase boundaries | [Governance contract](../.openspec-kit/GOVERNANCE.md) |
+| Improve documentation | [Documentation-management guide](../.openspec-kit/docs/documentation-management.md) |
+| Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
+| Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
+| Find the reusable workflow procedures | [Kit-delivered skills](../.agents/skills/) |
+
+These kit-owned surfaces may change only through governed work that explicitly
+develops the kit in this source repository.
+
+## Find lifecycle records
+
+| Record | Location and governing route |
+| --- | --- |
+| Accepted requirements | [`openspec/specs/`](../openspec/specs/), managed through OpenSpec change wrappers |
+| Active and archived changes, plans, and evidence | [`openspec/changes/`](../openspec/changes/), managed through the applicable change wrapper |
+| Active and archived multi-change strategy | [`roadmaps/`](../roadmaps/), managed through `roadmap-develop` and authorized completion effects |
+
+This is a curated index, not a generated list of every Markdown file. Update it
+in the same task that adds, moves, renames, or removes an important durable
+document or starting point. Standalone documentation organization work may
+also propose an index correction; it must receive owner approval before
+editing.

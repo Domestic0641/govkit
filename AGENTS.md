@@ -13,15 +13,16 @@ Orient before acting:
   `.openspec-kit/distribution.txt` for the exact payload boundary.
 - Root documentation describes this source repository and its maintenance work;
   the kit's installed-user orientation begins at `.openspec-kit/README.md`.
-- For project-specific documentation placement and navigation, read
-  `docs/documentation-map.md`.
+- For the project documentation index and links to the local placement map,
+  kit guidance, strategy, and lifecycle records, read
+  `docs/README.md`.
 
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
 Use plain language in owner-facing responses and repository instructions.
 Avoid unexplained internal terms and follow the
-[documentation writing rules](.openspec-kit/standards/documentation.md#write).
+[documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
 
 This repository is governed by the OpenSpec Governance Kit. Before responding
 or acting, choose the current state under the [governance
