@@ -953,3 +953,114 @@ paths do not overlap this execution; those paths remain excluded from this
 checkpoint. All 53 delivery tasks are complete. This execution does not review
 or accept its own result. The only normal next governed action is a separately
 invoked fresh `change-review add-documentation-management`.
+
+## Fresh independent review — `121ebaa0600bcfd17b701c1b803fe07c0664d2b6`
+
+### Result and scope
+
+- **Result:** Failed. Two blocking findings, `ADM-R12` and `ADM-R13`, are
+  recorded in [`findings.md`](findings.md).
+- **Reviewer scope:** Planning and implementation remained read-only. Review
+  writes are limited to this evidence entry, the findings record, and the
+  exact review checkpoint.
+- **Qualification:** Branch `main` and the worktree, index, and untracked set
+  were clean at the reviewed execution checkpoint. OpenSpec reported a
+  complete `spec-driven` change and all 53 tasks complete.
+- **Roadmap relationship:** The proposal still fits OpenSpec Governance Kit v1
+  item 5, Add documentation management. The roadmap correctly reports that
+  fresh review and human acceptance remain pending, but its item-level
+  alignment sentence and final next-action pointer still describe a plan
+  update that has already occurred. That stale roadmap text is outside this
+  review's write authority and does not change the reviewed outcome.
+
+### Upstream verification result
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | 53/53 tasks are marked complete. All 11 requirements and 59 scenarios have corresponding delivered surfaces. The planned implementation, documentation, indexes, maps, entry points, and seven skills exist. |
+| Correctness | Failed. `manage-documentation` does not require validation to be recorded for each independently selectable recommendation batch, and AE-4 lacks passage-specific proof for every surface covered by its universal cold-read claim. |
+| Coherence | Passed. The current result uses one shared documentation standard, a project-first default map, a focused standalone workflow, additive lifecycle duties, one canonical cold-read procedure, and separate project index and local map roles. |
+
+The Verify assessment found no missing implementation surface or contradictory
+architecture. The two failures are material requirement and proof gaps rather
+than optional writing preferences.
+
+### Independent standards and documentation assessment
+
+- The change remains one coherent roadmap outcome with standalone present
+  value. It does not implement installation, upgrade, publishing, generation,
+  the cancelled fast workflow, or a second lifecycle router.
+- Lifecycle-skill diffs are additive to the accepted baseline. Qualification,
+  approval, correction, evidence, acceptance, phase, stop, completion, and
+  roadmap-transition behavior remain present.
+- The documentation plan covers every approved scope element. Its reasoned
+  `NONE` entries for the accepted lifecycle baseline, cancelled fast workflow,
+  and future distribution behavior remain truthful.
+- The default map is project-first and ends with installed-kit reference. The
+  source-repository index catalogs important starting points, while its local
+  map records the project/kit ownership exception and does not grant edit
+  authority.
+- Shared rules are owned by the documentation standard. Lifecycle and
+  standalone skills link to the canonical cold-read procedure rather than
+  copying it. The current review skill performs no cold-reader delegation.
+- The documentation standard exceeds its 200-line cohesion prompt at 314
+  lines, but its nine sections remain one reusable documentation contract.
+  Phase procedure stays in skills, default locations stay in the map, actual
+  source-repository starting points stay in the index, and local placement
+  differences stay in the local map. No removable material duplication was
+  found.
+
+Editorial observations on the actual current passages:
+
+| Passage and intended reader | Independent observation | Result |
+| --- | --- | --- |
+| `.openspec-kit/standards/documentation.md`, agent planning, writing, or reviewing documentation | The opening states the quality goal, then classifies authority before giving plan, audience, accuracy, placement, relationship, writing, and repetition rules. The actor and next action are explicit, necessary terms are explained, and shared rules remain here rather than in consumer skills. | Passed review |
+| `.openspec-kit/standards/documentation-map.md`, agent choosing a project location | The opening distinguishes placement from cataloging and permission. Project locations appear first, local-map criteria include a concrete example, and installed-kit reference appears last. | Passed review |
+| `.agents/skills/manage-documentation/SKILL.md`, agent assessing a documentation request | The purpose, read-only start, deficiency record, one approval surface, two implementation pathways, edit boundary, validation, checkpoint, and stop are direct. The missing validation field for each selectable batch is the actionable defect recorded as `ADM-R12`. | Failed review |
+| Five lifecycle skills, agents planning through completion | Each skill states only its phase-specific documentation duty and links to the shared rules. Initiation creates the plan and tasks; execution uses the normal task loop; Update changes planning only when material; review audits without editing; completion guards the reviewed result. | Passed review |
+| `.openspec-kit/docs/documentation-management.md`, project owner choosing a route | The guide begins with the two user-visible routes, explains what to ask for, distinguishes indexes from maps, states the approval boundary, and links to exact agent procedures without copying them. | Passed review |
+| `.openspec-kit/README.md`, `README.md`, `docs/README.md`, `docs/documentation-map.md`, `AGENTS.md`, and the synchronized template, human maintainers and entering agents | The entry points identify their audiences and route progressively from repository or kit orientation to the curated index, local placement map, and focused standards or workflows. The managed state-selection sequence is direct and synchronized. | Passed review |
+
+These observations establish the independent editorial result for the current
+text. They do not cure `ADM-R13`, because review-time judgment is not the
+implementation-time cold-read evidence required by AE-4.
+
+### Checks and limitations
+
+- `openspec.cmd status --change add-documentation-management --json` reported
+  a complete `spec-driven` plan.
+- `openspec.cmd instructions apply --change add-documentation-management
+  --json` reported all 53 tasks complete and identified the proposal, design,
+  tasks, and seven delta specifications. Every reported context file and both
+  visible support records were reviewed.
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 10 active changes and
+  specifications.
+- Direct counts found 11 requirements and 59 scenarios in the seven delta
+  specifications, with no incomplete task checkbox.
+- All seven `.agents/skills/<name>/SKILL.md` paths exist and have `name` and
+  `description` frontmatter. `.openspec-kit/distribution.txt` contains exactly
+  `.agents/skills/` and `.openspec-kit/`.
+- The managed root `AGENTS.md` block matches
+  `.openspec-kit/templates/agents-block.md` exactly from its marker onward.
+- A corrected focused Markdown check resolved 113 relative targets and 20
+  local heading anchors across the 15 implementation-owned documentation
+  surfaces. The first path-only attempt treated the reusable agent template's
+  installed-root links as template-relative; that checker assumption was
+  corrected before recording the result.
+- `git diff --check 658e840 121ebaa` and
+  `git diff --check 840e466 HEAD` passed.
+- Review used repository artifacts and local checks. It did not exercise a
+  future installer or external publication path, and it did not invoke a cold
+  reader because the approved review design prohibits that delegation.
+
+### Prior findings, evidence, and acceptance readiness
+
+Fresh inspection confirms `ADM-R1` through `ADM-R11` are resolved in the
+current implementation. `ADM-R12` and `ADM-R13` remain open and blocking.
+AE-1, AE-2, and AE-3 remain supported. AE-4 is not preserved as passed because
+its universal cold-read claim lacks complete passage-specific evidence.
+
+HA-1 through HA-5 remain pending. The result is not ready for human acceptance
+or completion. The smallest correction is one bounded execution pass for
+`ADM-R12` and `ADM-R13`, followed by another fresh independent review.

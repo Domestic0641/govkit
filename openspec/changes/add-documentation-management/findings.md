@@ -418,3 +418,87 @@ subagent invocation policy, progressive-disclosure and cohesion guidance, and
 the four residual cold-reader seams. Do not add a separate documentation
 writer/reviewer skill. After remediation, repeat strict validation and a fresh
 independent review. The existing HA-1 through HA-4 remain pending.
+
+## Fresh independent review of `121ebaa`
+
+- **Reviewed checkpoint:** `121ebaa0600bcfd17b701c1b803fe07c0664d2b6`
+- **Result:** Failed. The prior findings are resolved in the current delivered
+  surfaces, but two blocking correctness and evidence gaps remain.
+- **Verification:** All 53 delivery tasks are marked complete, strict change
+  and repository validation pass, all 113 checked relative link targets and
+  20 checked local heading anchors resolve, the managed `AGENTS.md` block
+  matches its template, and the seven delivered skills have valid
+  frontmatter.
+
+The current implementation resolves `ADM-R1` through `ADM-R11`. The normal
+task loop owns documentation delivery, shared rules have one owner, project
+documentation is the default, the standalone action starts read-only, review
+performs no cold-reader delegation, and the final entry points use direct
+language. Those resolutions do not close the two findings below.
+
+## ADM-R12 — Recommendation batches omit their required validation
+
+- **Severity:** Blocking
+- **Affected requirement and paths:** Focused standalone documentation action;
+  `.agents/skills/manage-documentation/SKILL.md:70-78` and
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:180-186`
+- **Evidence:** The specification requires each independently selectable
+  recommendation batch to identify its exact scope, validation, dependencies,
+  safe sequence, and one implementation pathway. The skill requires focused
+  validation for the report as a whole and a proof check for each deficiency,
+  but its per-batch fields list only scope, dependencies, safe sequence, and
+  pathway. It does not require the agent to assign the applicable validation
+  to each batch.
+- **Consequence:** When an owner selects only one of several independent
+  batches, the selected proposal can lack an explicit validation obligation.
+  The agent must infer which report-level or deficiency-level checks belong to
+  that batch, so the implemented approval surface does not satisfy the
+  requirement it governs.
+- **Classification:** Implementation defect against an adequate plan.
+- **Required disposition:** Update `manage-documentation` so every batch
+  records its focused validation together with its scope, dependencies, safe
+  sequence, and pathway. Preserve the existing deficiency-level proof and the
+  single recommendation/approval surface. No planning revision is required.
+
+## ADM-R13 — AE-4 does not prove cold-read coverage for every substantive surface
+
+- **Severity:** Blocking
+- **Affected requirements and paths:** Effective documentation system,
+  Documentation plan delivery, AE-4, and task 11.5;
+  `openspec/changes/add-documentation-management/proposal.md:196-212`,
+  `openspec/changes/add-documentation-management/tasks.md:82-85`,
+  `openspec/changes/add-documentation-management/evidence.md:613-664`,
+  `openspec/changes/add-documentation-management/evidence.md:790-813`, and
+  `openspec/changes/add-documentation-management/evidence.md:892-922`
+- **Evidence:** AE-4 requires one cold read for every substantively new or
+  rewritten documentation surface. The durable records name three real
+  passage groups, then later packets covering the standard, the standalone
+  skill, initiation, execution, review, the owner guide, and the kit README
+  introduction. They do not identify a cold-read passage and result for every
+  other substantive delivered surface. At minimum, the records do not
+  demonstrate coverage for the new or materially changed `change-update` and
+  `change-complete` instructions, the default documentation map, or the new
+  source-repository documentation index. Execution nevertheless records AE-4
+  as passed and task 11.5 as complete.
+- **Consequence:** The evidence cannot establish the proposal's universal
+  reader-check claim, and review cannot truthfully preserve AE-4 as passed.
+  Independent review of the current text does not replace the specifically
+  planned implementation-time cold reads.
+- **Classification:** Execution and evidence defect against an adequate plan.
+- **Required disposition:** Reconstruct the complete set of substantively new
+  or rewritten surfaces, preserve valid existing cold reads, obtain and record
+  only the missing passage-specific cold reads under the canonical procedure,
+  apply any in-scope correction through execution, and then rerun affected
+  validation. Correct AE-4 and task status from actual evidence rather than
+  inferring coverage. No new acceptance claim or planning revision is
+  required unless the evidence reveals a material change to an existing
+  claim.
+
+## Smallest correction route after `121ebaa`
+
+Use one bounded `change-execute add-documentation-management` correction pass
+under the existing approved result. Add per-batch validation to the standalone
+skill, close the missing cold-read evidence honestly, repeat the affected
+checks, checkpoint only the exact implementation, task, and evidence paths,
+and return for fresh independent review. The current plan is adequate, so a
+ceremonial `change-update` is not required. HA-1 through HA-5 remain pending.
