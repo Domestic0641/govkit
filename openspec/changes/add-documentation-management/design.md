@@ -248,17 +248,16 @@ decision without creating a file-by-file documentation backlog.
   same correction rules as every other task. For example, clearer wording in
   the planned document is an execution detail; discovering that another
   document should own the instruction requires Update. It applies the shared
-  writing rubric as an author self-check and then stops for the fresh
-  independent review that supplies the reader-independent judgment.
+  writing rubric as an author self-check. For every substantively new or
+  rewritten documentation surface, execution obtains one cold read before
+  validation, incorporates in-scope corrections, and records any
+  recommendation that would expand the approved scope.
 - **Review** independently compares the plan, implementation diff, canonical
   surfaces, affected references, and evidence. It audits completeness, accuracy,
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
-  implementation. The reviewer itself supplies the fresh reader perspective.
-  It may use a read-only cold-reader subagent only when earlier evidence is
-  absent, stale after remediation, inadequate, or a distinct material
-  comprehension risk remains. The reviewer remains responsible and lack of a
-  subagent is not a blocker.
+  implementation. It verifies the delivered writing and execution's
+  cold-reader evidence but does not invoke a cold reader itself.
 - **Completion** requires a current passing review and explicit acceptance for
   the documentation claims where planned. It performs no fallback sweep and
   makes no documentation implementation edits.
@@ -270,8 +269,8 @@ above.
 ### 4. Assess, recommend, approve, and improve standalone documentation
 
 `manage-documentation` has one direct purpose: improve the completeness,
-accuracy, organization, and effectiveness of project documentation. It uses
-five explicit stages:
+accuracy, organization, and effectiveness of project documentation. Every
+invocation starts read-only and uses these stages:
 
 1. **Discover:** establish the requested scope, relevant project reality,
    audiences, documents, entry points, relationships, and governance
@@ -281,35 +280,43 @@ five explicit stages:
    - completeness and correctness;
    - writing quality and audience effectiveness; and
    - organization and document relationships.
-3. **Recommend:** identify each deficiency, supporting evidence and applicable
-   standard, reader or system consequence, exact proposed improvement,
-   affected documents and relationships, and proof.
-4. **Implement after approval:** for an edit request, present **Proposed
-   documentation changes**, wait for approval of that exact set, declare the
-   prompt-driven state, and make only those changes.
-5. **Validate and checkpoint:** re-read the result, reconcile affected links
+3. **Recommend and route:** identify each deficiency, supporting evidence and
+   applicable standard, reader or system consequence, exact proposed
+   improvement, affected documents and relationships, proof, and one
+   implementation pathway. Bounded, reversible documentation-only edits that
+   preserve behavior and governed decisions may be prompt-driven. Changes to
+   behavior, agent workflow, permissions, architecture, accepted decisions,
+   or a broad taxonomy or migration route through `change-initiate`.
+4. **Obtain exact approval:** stop after the recommendation unless the owner
+   approves the exact prompt-driven edit set. If the owner asks to implement
+   change-driven work, route to `change-initiate`.
+5. **Implement and cold-read:** make only the approved prompt-driven edits.
+   Obtain one cold read for every substantively new or rewritten surface and
+   incorporate only in-scope feedback.
+6. **Validate and checkpoint:** re-read the result, reconcile affected links
    and indexes, run focused checks, and checkpoint only the approved paths.
 
-`Assess only` is a disposition after the first three stages, not a fourth
-assessment lens. It returns the recommendation report without mutation or a
-checkpoint unless the owner separately approves a durable report file. An
-explicit owner constraint such as “clarity only” may narrow the lenses and
-proposed edits; a material safety, permission, or factual defect noticed
-outside that constraint is still reported as outside scope.
+Stopping after assessment and recommendations is the normal read-only outcome,
+not a separate mode. An explicit owner constraint such as “clarity only” may
+narrow the lenses and proposed edits; a material safety, permission, or factual
+defect noticed outside that constraint is still reported as outside scope.
 
 The scope may be one document, one topic or feature spanning related
 documents, one bounded documentation area, or a named whole-repository
-assessment. A whole-repository assessment declares its coverage, exclusions,
-depth, and limitations and grants no edit authority. Its recommendations may
-be implemented as one bounded approved documentation set, divided into
-approved batches, or routed to `change-initiate` when they require a
-project-wide taxonomy redesign, wholesale migration, governed-decision change,
-or other durable core outcome.
+assessment. Every assessment is read-only. A whole-repository assessment also
+declares its coverage, exclusions, depth, and limitations; its breadth changes
+the assessment method, not the authority rule.
 
-For material standalone writing, `manage-documentation` uses one read-only
-cold-reader subagent before its final checkpoint because no later independent
-`change-review` follows. Material writing includes new or materially rewritten
-instructions, approval or safety boundaries, major human or agent entry
+Relevant agent skills and their directly linked instructions or assets may be
+inspected as documentation context. Prompt-driven edits may change a
+project-owned skill only when wording or organization preserves its behavior,
+authority, and decisions. Any workflow, permission, behavior, or governance
+change routes to `change-initiate`. Installed kit skills remain read-only in a
+consumer project; reusable corrections belong in governed kit source work.
+
+For material prompt-driven writing, `manage-documentation` uses one read-only
+cold-reader subagent before validation. Material writing includes new or
+materially rewritten instructions, approval or safety boundaries, major human or agent entry
 points, mixed audiences, and document moves, splits, or cross-document
 restructuring. Small mechanical edits skip delegation.
 
@@ -336,12 +343,10 @@ configuration is unavailable.
 The skill does not invoke or imitate initiation, execution, review, or
 completion. It cannot mutate accepted specs, active changes, roadmaps, kit
 files installed in a consumer, or implementation merely because documentation
-reveals a problem. It records or reports the finding and routes the needed
-effect to the owning workflow. A broad request such as “clean up all docs”
-may authorize a read-only whole-repository assessment, but it does not
-authorize edits. A project-wide taxonomy redesign, wholesale migration,
-product-behavior change, or governed-decision change routes to its owning
-change or roadmap workflow before implementation.
+reveals a problem. It records the finding and recommends either bounded
+prompt-driven documentation work or `change-initiate`. An issue in an active
+change is reported to that change's owning workflow; `change-update` is not a
+general standalone recommendation.
 
 ### 5. Use progressive disclosure in both reading and writing
 
@@ -486,33 +491,30 @@ Validation will cover:
   from the changed skill, human guide, and agent or navigation entry points;
 - comparison of governing-agent findings with incremental cold-reader
   findings, accepted and rejected recommendations, corrections caused,
-  post-correction results, and available model, time, and usage evidence; and
-- inspection that material standalone writing receives one independent reader
-  check while lifecycle execution relies on fresh review and does not
-  routinely duplicate that delegation.
+  and post-correction results; and
+- inspection that substantive writing receives one cold read during execution
+  or approved prompt-driven documentation work while review does not invoke a
+  cold reader.
 
 No generated fixture repository or exact-prose snapshot suite is justified.
 The calibration set is small and supplementary; real changed passages remain
-the primary proof. Static checks cannot prove writing quality. Independent
-review must therefore apply the reader check to lifecycle-authored passages,
-standalone material writing must obtain its one cold read before checkpoint,
-and human acceptance must judge the result and overhead. Concrete examples in
-the writing standard help authors and readers apply the same expectation
-without pretending that an automated score can replace judgment.
-If the real-passage evidence does not show accepted incremental value in at
-least two of three cases, the result should remove routine standalone
-delegation rather than manufacture a pass.
+the primary proof. Static checks cannot prove writing quality. Substantive
+lifecycle and prompt-driven writing therefore receives one cold read during
+implementation, independent review verifies the delivered result without
+delegating another read, and human acceptance judges the result. Concrete
+examples in the writing standard help authors and readers apply the same
+expectation without pretending that an automated score can replace judgment.
 
 ## Documentation Plan
 
 | Scope element | Audience and durable need | Canonical owner and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` and `change-review` | `UPDATE` | Guide, skill introductions, HA-3, AE-4 | Compact project-documentation editorial rubric; fresh lifecycle review; one material-standalone cold read; calibration and real-passage evidence |
+| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, guide, HA-3, AE-4 | Compact editorial rubric; one cold read for each substantively new or rewritten surface during implementation; fresh lifecycle review without another cold reader |
 | Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work protects installed kit content and the named kit-delivered skills without freezing project-owned skills in the same parent folder |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Documentation tasks use the normal task ledger; scenario coverage plus skill/spec responsibility review |
-| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Five stages; all three lenses by default; deficiency-specific recommendations; assessment-only disposition; exact approval; material-writing cold read; explicit-path checkpoint |
+| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; all three lenses by default; agent-skill inspection; deficiency-specific recommendation and implementation pathway; exact prompt-driven approval; material-writing cold read; explicit-path checkpoint |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Outcome-first overview; links resolve; guide does not restate agent procedure or the plan schema |
 | Source-repository documentation index | This repository's human maintainers and agents | Project-owned `docs/README.md` | `ADD` | Root `README.md`, project-owned root `AGENTS.md`, local map | Both audiences can follow index to map and focused detail; curated catalog is not an exhaustive inventory |
@@ -560,11 +562,10 @@ delegation rather than manufacture a pass.
 - **Writing quality is partly subjective** → use concrete examples and a
   repeatable reader check, record the passages reviewed, and retain
   owner-visible acceptance.
-- **Cold-reader delegation could add cost or repeat fresh review** → use it
-  once for material standalone writing, rely on independent review for
-  lifecycle work, delegate again only for a distinct unresolved risk, and
-  record incremental value and available overhead evidence before routine
-  adoption.
+- **Cold-reader delegation could add cost or create review churn** → use it
+  once while substantively new or rewritten documentation is still being
+  implemented, keep its corrections inside the approved scope, and leave
+  review responsible for independent verification without another delegation.
 
 ## Migration Plan
 

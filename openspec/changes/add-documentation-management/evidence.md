@@ -725,3 +725,37 @@ HA-1 through HA-5 remain pending. Execution does not infer acceptance or
 certify its own remediation. All 42 delivery tasks are complete, and the only
 normal next governed action is a separately invoked fresh
 `change-review add-documentation-management`.
+
+## Owner-approved assessment and execution refinement
+
+- **Approval:** The owner agreed with the consolidated feedback disposition and
+  instructed Codex to implement it immediately, including links from each
+  assessment lens to its relevant documentation-standard subsection.
+- **Disposition:** Plan and remediate within
+  `add-documentation-management`, then return for fresh independent review.
+- **Assessment contract:** Every `manage-documentation` invocation begins
+  read-only, applies the three linked lenses unless explicitly narrowed, and
+  recommends either a bounded prompt-driven documentation update or
+  `change-initiate`. No assessment scope grants edits. `change-update` is not a
+  general standalone recommendation; an active change retains its owning
+  workflow.
+- **Agent-skill contract:** Relevant agent skills and linked instructions may
+  be inspected. Prompt-driven edits to project-owned skills are limited to
+  wording or organization that preserves behavior, authority, permissions, and
+  decisions. Substantive skill changes route to `change-initiate`; installed
+  kit skills remain read-only in consumer projects.
+- **Reader contract:** Every substantively new or rewritten documentation
+  surface receives one cold read during execution or approved prompt-driven
+  implementation. Review independently verifies the result and evidence but
+  never invokes a cold reader. Cold reading and checkpointing are separate
+  steps.
+- **Standard organization:** The lens definition belongs in an
+  assessment-focused subsection, with direct links to the standard sections
+  that own completeness and correctness, audience and writing quality, and
+  organization and document relationships. Governance remains focused on
+  authority, ownership, and protected surfaces.
+- **Boundary:** This correction preserves the roadmap outcome and existing
+  behavior. It authorizes only the listed planning and documentation-workflow
+  surfaces, validation, evidence, and local checkpoints. It does not authorize
+  independent review, accepted-spec synchronization, completion, archive,
+  roadmap transition, push, or publication.

@@ -21,8 +21,9 @@ and before the kit is installed into projects that will use it.
   independently review, and completion-check documentation through one shared
   standard, one default map, one common plan contract, and an optional local
   project map; one standalone skill assesses a bounded documentation need,
-  recommends approved actions, and improves project documentation without
-  changing governed decisions.
+  recommends either prompt-driven implementation or `change-initiate`, and
+  improves exactly approved project documentation without changing governed
+  decisions.
 - **Dependencies and past context:** `add-change-delivery-actions`,
   `repair-roadmap-transition-recovery`, and `simplify-governance-controls` are
   accepted and archived. Their current lifecycle, recovery, authority,
@@ -94,8 +95,10 @@ and before the kit is installed into projects that will use it.
   discovers the requested document, topic, area, or whole-repository
   assessment scope; applies completeness/correctness, writing-quality, and
   organization/relationship lenses together unless the owner narrows them;
-  reports specific deficiencies and proposed improvements; and performs only
-  an exactly approved prompt-driven edit set with `Phase: None`.
+  reports specific deficiencies and a recommended implementation pathway;
+  inspects relevant agent skills and their linked instructions when needed;
+  and performs only an exactly approved prompt-driven edit set with
+  `Phase: None`.
 - Add concise human orientation for the capability plus a project-owned
   documentation index and map for this source repository. Link the index from
   both the human front door (`README.md`) and the project-owned part of the
@@ -121,13 +124,13 @@ and before the kit is installed into projects that will use it.
 - `change-update`: Reconciles the documentation plan when an approved material
   correction changes documentation obligations.
 - `change-execution`: Implements and reconciles the approved documentation
-  plan as part of uninterrupted delivery and performs its authoring
-  self-check before fresh independent review.
+  plan as part of uninterrupted delivery, performs its authoring self-check,
+  and obtains one cold read for every substantively new or rewritten
+  documentation surface before validation.
 - `change-review`: Independently audits the delivered documentation for
   completeness, accuracy, placement, progressive disclosure, clarity,
-  effectiveness, concision, coherence, and non-duplication. The fresh reviewer
-  supplies the independent reader check and delegates another cold read only
-  for a distinct unresolved comprehension risk.
+  effectiveness, concision, coherence, and non-duplication without invoking a
+  cold reader or editing the result.
 - `change-completion`: Requires current passing review evidence for the
   documentation result and performs no fallback documentation sweep.
 - `distribution-boundary`: Adds the delivered `manage-documentation` skill to
@@ -186,23 +189,22 @@ and before the kit is installed into projects that will use it.
   delivered skills, and cancelled fast-workflow work remains outside the
   change.
 
-#### AE-4 — Reader checks are consistent and proportionate
+#### AE-4 — Reader checks occur during substantive writing
 
 - **Check:** Exercise the compact project-documentation editorial rubric
   against a small calibration set containing clean and deliberately defective
   passages, then apply it to at least three materially different real passages
   from this change. Compare the governing agent's findings with incremental
   cold-reader findings, accepted and rejected recommendations, corrections
-  caused, post-correction results, and available model, time, and usage data.
-  Inspect the lifecycle and standalone routes for duplicate delegation.
+  caused, and post-correction results. Inspect execution, prompt-driven
+  documentation edits, and review for correct reader placement.
 - **Expected result:** Every approval, permission, or safety defect and most
   other material seeded defects are found; clean passages receive no false
   blocking finding; the real-passage record distinguishes incremental value
   from issues the governing agent already found; no recommendation expands
-  authority; and lifecycle work does not routinely repeat the independent
-  check in execution and review. If fewer than two of three real passages gain
-  an accepted material improvement, the evidence recommends against routinely
-  requiring the standalone subagent instead of manufacturing a success.
+  authority; every substantively new or rewritten documentation surface gets
+  one cold read during implementation; and review performs no cold-reader
+  delegation.
 
 ### Human Acceptance
 
@@ -246,9 +248,11 @@ and before the kit is installed into projects that will use it.
 - **Expected result:** Each assessment applies all three lenses unless the
   request explicitly limits them and reports each deficiency, evidence and
   applicable standard, reader consequence, proposed improvement, affected
-  documents and relationships, exclusions, and proof. The whole-repository
-  assessment states coverage and limitations without treating its breadth as
-  edit authority. No file changes occur before approval.
+  documents and relationships, exclusions, proof, and recommended
+  prompt-driven or `change-initiate` pathway. Every assessment is read-only,
+  including a whole-repository assessment; no file changes occur before the
+  owner approves an exact prompt-driven edit set or invokes the recommended
+  change workflow.
 - **Timing:** After independent review
 
 #### HA-5 — Independent reader evidence earns its overhead
@@ -301,3 +305,11 @@ independence, and uses one cold-reader subagent for material standalone edits
 that otherwise receive no independent review. The owner also approved
 calibration, real-passage, incremental-value, and non-duplication evidence
 before routine adoption.
+After execution at `9bfdd50`, the owner approved one more plan-and-remediate
+correction. It removes cold-reader delegation from review, requires a cold
+read whenever execution or approved prompt-driven documentation work creates
+or substantively rewrites material, makes every standalone invocation begin
+with read-only assessment and a recommended prompt-driven or
+`change-initiate` pathway, explicitly permits inspection of relevant agent
+skills, and moves the lens definitions into an assessment-focused standard
+section with links to their owning subsections.

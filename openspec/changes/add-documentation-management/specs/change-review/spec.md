@@ -13,28 +13,20 @@ content, and material duplication. It SHALL verify that reasoned `NONE`
 entries and deferrals remain truthful and that documentation management did
 not mutate lifecycle artifacts outside their owners.
 
-For changed instructions, review SHALL apply a cold-reader check to actual
-passages and record the result. Without relying on surrounding planning
-artifacts, the reviewer SHALL determine whether the intended reader can state
-the passage's purpose, who acts, what they do to which object, what happens
-next, where approval or stop boundaries apply, and the meaning of any necessary
-term. Review SHALL apply the shared project-documentation editorial rubric,
-including plain language, terms defined before use, avoidance of coined
-compound nouns and compressed policy labels, practical headings and examples,
-audience fit, progressive disclosure, and links instead of copied rules.
+For changed instructions, review SHALL apply the shared
+project-documentation editorial rubric to actual passages and record its own
+independent result. It SHALL verify that every substantively new or rewritten
+surface has current execution cold-reader evidence and that in-scope findings
+were resolved before validation.
 
 Review SHALL record findings and evidence only. It SHALL NOT edit planning,
 implementation, or documentation, and a documentation defect SHALL follow the
 same implementation, Update, roadmap, or separate-change routing as any other
 finding.
 
-The reviewer itself SHALL supply the fresh independent reader perspective.
-Review MAY ask a read-only cold-reader subagent for supporting evidence only
-when execution evidence is absent, stale after remediation, inadequate, or the
-reviewer identifies a distinct unresolved material comprehension risk. It
-SHALL NOT repeat an adequate current observation merely because a subagent is
-available. The reviewer SHALL retain responsibility for the judgment, and
-unavailable subagent capacity SHALL NOT block review.
+Review SHALL NOT invoke a cold-reader subagent. Missing, stale, or inadequate
+execution cold-reader evidence is a review finding rather than a reason to
+create authoring evidence during review.
 
 #### Scenario: Documentation result passes
 - **WHEN** every scope element is covered and the delivered canonical content and affected references satisfy the applicable standards and plan
@@ -60,10 +52,6 @@ unavailable subagent capacity SHALL NOT block review.
 - **WHEN** several surfaces restate a reusable rule instead of keeping one owner and local links
 - **THEN** review records the duplication, canonical owner, affected copies, and smallest correction route
 
-#### Scenario: Review delegates a cold read
-- **WHEN** current reader evidence is missing or invalidated or the reviewer identifies a distinct unresolved comprehension risk
-- **THEN** review may use one read-only cold-reader observation as supporting evidence while the governing reviewer independently reaches and records the final judgment
-
-#### Scenario: Execution evidence is current and adequate
-- **WHEN** execution recorded a current author self-check and review can independently assess the actual passage
-- **THEN** review performs its own fresh judgment without routinely invoking another subagent
+#### Scenario: Execution reader evidence is missing
+- **WHEN** a substantively new or rewritten documentation surface lacks current execution cold-reader evidence
+- **THEN** review records the evidence defect and correction route without invoking a cold reader or editing the result

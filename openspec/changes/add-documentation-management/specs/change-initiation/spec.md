@@ -7,7 +7,8 @@ project behavior and the people or agents who need to understand it. It SHALL
 inspect only the applicable documentation rules, locations, current entry
 points, index or map, owning documents, related-document set, and direct links
 needed to decide the audience, durable need, owner, action, and proof.
-Initiation SHALL apply the shared assessment method directly; it SHALL NOT
+Initiation SHALL apply the shared assessment method and its linked lens
+subsections directly; it SHALL NOT
 invoke the standalone `manage-documentation` workflow or its approval and
 checkpoint procedure.
 

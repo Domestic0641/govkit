@@ -155,8 +155,11 @@ content, not as a mandatory directory structure.
 and effectiveness of project documentation without starting a change
 lifecycle. It SHALL support one document, one topic or feature across related
 documents, one bounded documentation area, or a named whole-repository
-assessment. It SHALL use five explicit stages: discovery, assessment,
-recommendation, approved implementation, and validation/checkpoint.
+assessment. Every invocation SHALL begin with read-only discovery, assessment,
+and recommendation. If implementation follows, the complete sequence SHALL be
+discovery, assessment, recommendation and pathway, exact owner approval,
+approved implementation, cold reading for substantive writing, validation,
+and checkpoint.
 
 Assessment SHALL apply all three lenses together unless an explicit owner
 constraint narrows them:
@@ -165,41 +168,60 @@ constraint narrows them:
 2. writing quality and audience effectiveness; and
 3. organization and document relationships.
 
-`Assess only` SHALL be a disposition after assessment and recommendation, not
-an alternative lens. When the owner narrows the lenses or proposed edits, the
-skill SHALL honor that constraint while still reporting a material safety,
-permission, or factual defect as outside scope.
+Stopping after assessment and recommendation SHALL be the normal read-only
+outcome, not a separate assessment mode. When the owner narrows the lenses or
+proposed edits, the skill SHALL honor that constraint while still reporting a
+material safety, permission, or factual defect as outside scope.
 
 For each deficiency, the recommendation SHALL identify its evidence and
 applicable standard, reader or system consequence, exact proposed improvement,
-affected documents and relationships, and proof. Before any edit, the skill
+affected documents and relationships, proof, and exactly one recommended
+implementation pathway. A bounded, reversible documentation-only correction
+that preserves behavior, agent workflow, permissions, architecture, and
+governed decisions MAY be recommended for prompt-driven implementation. A
+behavior, workflow, permission, architecture, accepted-decision, broad
+taxonomy, or wholesale migration change SHALL be recommended for
+`change-initiate`. A finding in an active change SHALL be reported to that
+change's owning workflow; `change-update` SHALL NOT be offered as a general
+standalone implementation route.
+
+Before any prompt-driven edit, the skill
 SHALL present **Proposed documentation changes** containing those
 recommendations, the requested scope, accuracy basis, excluded governed
 surfaces, and validation. It SHALL wait for owner approval of that exact set.
 
-After approval, the action SHALL declare `Phase: None` with prompt-driven mode,
-perform only the approved scope, use the shared explicit-path checkpoint
-procedure, and stop without entering a lifecycle phase. An assess-only action
-SHALL return findings and recommendations without a checkpoint unless the
-owner separately approves a durable report file.
+After prompt-driven approval, the action SHALL declare `Phase: None`, perform
+only the approved scope, use the shared explicit-path checkpoint procedure,
+and stop without entering a lifecycle phase. Without that approval, it SHALL
+return findings, recommendations, and the pathway without a checkpoint unless
+the owner separately approves a durable report file.
 
-For new or materially rewritten standalone instructions, approval or safety
-boundaries, major human or agent entry points, mixed audiences, or document
-moves, splits, or cross-document restructuring, the skill SHALL obtain one
-read-only cold-reader observation before its final checkpoint when subagents
-are available. Small mechanical edits SHALL NOT require delegation. The
-standalone author SHALL retain responsibility for all three lenses, accuracy,
-scope, approval, implementation, and validation.
+The skill SHALL inspect relevant agent skills and directly linked instructions
+or assets when they are part of the requested documentation surface or needed
+to assess accuracy and relationships. Prompt-driven work MAY edit a
+project-owned skill only when wording or organization preserves its behavior,
+authority, permissions, and decisions. It SHALL route any substantive skill
+workflow or governance change to `change-initiate`. It SHALL leave installed
+kit-owned skills unchanged in a consumer project and route reusable
+corrections to governed kit source work.
+
+For every new or materially rewritten instruction, approval or safety
+boundary, major human or agent entry point, mixed-audience surface, document
+move, split, or cross-document restructuring, the skill SHALL obtain one
+read-only cold-reader observation before validation. Small mechanical edits
+SHALL NOT require delegation. The author
+SHALL retain responsibility for all three lenses, accuracy, scope, approval,
+implementation, and validation.
 
 `manage-documentation` SHALL NOT become a lifecycle router; edit
 implementation, accepted specifications, OpenSpec changes, evidence, or
 roadmaps; or modify installed kit-owned files in a consumer outside
-installation or upgrade authority. A broad request MAY authorize a
-whole-repository read-only assessment, but SHALL NOT authorize repository-wide
-edits. A project-wide documentation redesign, wholesale migration,
-implementation change, accepted decision change, or lifecycle-record
-correction SHALL route to the applicable change or roadmap workflow before
-implementation.
+installation or upgrade authority. No assessment scope grants edit authority.
+A whole-repository assessment SHALL differ only in its declared coverage,
+exclusions, depth, and limitations. A project-wide documentation redesign,
+wholesale migration, implementation change, accepted decision change, or
+lifecycle-record correction SHALL route to `change-initiate` or the already
+active owning workflow before implementation.
 
 #### Scenario: Owner requests a project map
 - **WHEN** discovery finds that a project's real locations or publication rules warrant a local map
@@ -211,7 +233,7 @@ implementation.
 
 #### Scenario: Owner requests a read-only audit
 - **WHEN** the owner asks to assess documentation without requesting changes
-- **THEN** the skill applies the three lenses, reports findings and recommendations, and stops without editing or checkpointing files
+- **THEN** the skill applies the three lenses, reports findings, recommendations, and the implementation pathway, and stops without editing or checkpointing files
 
 #### Scenario: Owner limits the assessment
 - **WHEN** the owner requests a clarity-only assessment and forbids reorganization
@@ -234,8 +256,12 @@ implementation.
 - **THEN** the skill stops before editing and recommends `change-initiate` with the discovered scope and risks
 
 #### Scenario: Material standalone writing needs an independent reader
-- **WHEN** approved standalone work materially rewrites an important instruction or entry point and a subagent is available
-- **THEN** one read-only cold reader checks the implemented passage before checkpoint while the governing agent retains responsibility for the final result
+- **WHEN** approved standalone work materially rewrites an important instruction or entry point
+- **THEN** one read-only cold reader checks the implemented passage before validation while the governing agent retains responsibility for the final result
+
+#### Scenario: Documentation assessment includes an agent skill
+- **WHEN** a project-owned skill is relevant to the requested topic or its instructions may be inaccurate
+- **THEN** the skill inspects that skill and directly linked material, proposes prompt-driven wording or organization edits only when behavior is preserved, and routes substantive workflow or permission changes to `change-initiate`
 
 #### Scenario: Standalone edit is mechanical
 - **WHEN** approved standalone work only corrects a typo or updates an unambiguous link
@@ -257,10 +283,11 @@ when a rule could reasonably be misread. Approval, permission, prerequisite,
 safety, and stop boundaries SHALL be explicit at the point of action.
 
 Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
-the local instruction needed at that point and link to the owner. Independent
-review SHALL apply the cold-reader check from the change-review capability and
-record evidence from actual changed passages. Automated style scores or
-mechanical prose checks SHALL NOT substitute for reader judgment.
+the local instruction needed at that point and link to the owner. Substantive
+writing SHALL receive one cold read during execution or approved prompt-driven
+implementation. Independent review SHALL verify the delivered writing and
+reader evidence without invoking another cold reader. Automated style scores
+or mechanical prose checks SHALL NOT substitute for reader judgment.
 
 Progressive discovery SHALL help people find needed knowledge efficiently and
 help agents identify the smallest relevant document set. Progressive

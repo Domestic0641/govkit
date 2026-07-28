@@ -17,9 +17,12 @@ the planned document remains execution work, while discovering that a
 different document should own the instruction requires Update.
 
 Execution SHALL apply the shared project-documentation editorial rubric as an
-author self-check. It SHALL then stop for the fresh independent review that
-supplies the reader-independent judgment and SHALL NOT routinely duplicate
-that review with a cold-reader subagent during execution.
+author self-check. For every substantively new or rewritten documentation
+surface, it SHALL then obtain one read-only cold-reader observation before
+validation, incorporate recommendations that remain within the approved scope,
+and record recommendations that would require expanded authority without
+applying them. The later independent review SHALL verify the delivered result
+without repeating the cold-reader delegation.
 
 #### Scenario: Approved documentation actions are delivered
 - **WHEN** execution completes implementation whose plan contains add, update, delete, and no-op documentation entries
@@ -37,6 +40,10 @@ that review with a cold-reader subagent during execution.
 - **WHEN** a canonical document changes and an approved direct link or copy still points to obsolete or contradictory guidance
 - **THEN** execution reconciles that reference or records the exact blocker before declaring documentation work complete
 
-#### Scenario: Execution completes a material writing self-check
+#### Scenario: Execution completes a substantive writing check
 - **WHEN** execution materially rewrites an instruction
-- **THEN** it applies the shared editorial rubric, records its author self-check and limitations, and stops for fresh independent review without routinely invoking a second reader
+- **THEN** it applies the shared editorial rubric, obtains one cold read before validation, incorporates in-scope corrections, records the result and limitations, and later stops for fresh independent review
+
+#### Scenario: Cold-reader recommendation expands scope
+- **WHEN** the reader recommends a behavior, permission, workflow, or documentation-system change outside the approved plan
+- **THEN** execution records the recommendation and follows the normal correction route without applying it under editorial authority
