@@ -22,7 +22,8 @@ change, and [change-update](.agents/skills/change-update/SKILL.md) to correct a 
 
 Prompt-driven work is not a planning bypass. Small reversible maintenance may
 remain direct; durable core or strategic work normally uses its governed skill
-or a recorded bypass.
+or a recorded bypass under the [governance
+contract](.openspec-kit/GOVERNANCE.md#establish-governed-state-and-mode).
 An owner may explicitly waive a repository-required prerequisite for one named
 target and result under the [owner-override rule](.openspec-kit/GOVERNANCE.md#owner-overrides).
 

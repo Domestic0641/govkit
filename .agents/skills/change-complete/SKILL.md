@@ -45,8 +45,9 @@ recoverable ordering, final validation, checkpoint, and handoff.
    - explicit owner acceptance recorded after that passing review for the
      current result;
    - the passing review includes the approved documentation plan and delivered
-     documentation result, and every planned documentation observation has a
-     terminal acceptance result;
+     documentation result, and every planned documentation observation—each
+     documentation item the plan requires review to assess—has a terminal
+     acceptance result;
    - closed dependencies;
    - a safe Git checkpoint and separable exact completion-owned paths;
    - exact specification-sync and archive authority; and

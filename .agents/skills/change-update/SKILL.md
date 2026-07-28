@@ -134,10 +134,17 @@ Evidence and Acceptance Plan claim is explicit plan reconciliation; preserve
 stable IDs for unchanged claims and keep the proposal, specifications, design,
 tasks, and expected `evidence.md` entries coherent.
 
-When a correction materially changes a documentation-plan audience, lasting
-need, owning document or location, action, references to update, proof,
-deferral, or required acceptance, reconcile only the affected plan entries and
-their tasks, validation, evidence, and acceptance obligations under the shared
+When a correction materially changes any of these documentation-plan
+attributes, reconcile only the affected plan entries and their tasks,
+validation, evidence, and acceptance obligations:
+
+- the intended audience and lasting need: who will need the durable knowledge
+  and what they need it for;
+- the owning document or location and planned action;
+- references to update and proof of the result; or
+- deferral and required acceptance.
+
+Apply the shared
 [documentation
 standard](../../../.openspec-kit/standards/documentation.md) and
 [map](../../../.openspec-kit/standards/documentation-map.md). Preserve

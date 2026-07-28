@@ -68,14 +68,17 @@ that limit while still reporting any material safety, permission, or factual
 defect as a finding. Do not edit that defect; state which additional
 permission or governed action would be required.
 
-Present one recommendation report. Include the intended result and bounded
-scope, the lenses applied and any owner constraint, the project reality used
-for accuracy, each deficiency and its complete record above, entry points or
-copies to reconcile, excluded governed surfaces, and focused validation.
+Present one recommendation report containing:
 
-Group the improvements into the smallest coherent batches. For each batch,
-record its exact scope, dependencies, safe sequence, and one implementation
-pathway:
+- the intended result and bounded scope;
+- the lenses applied and any owner constraint;
+- the project reality used for accuracy;
+- each deficiency and its complete record above;
+- entry points or copies to reconcile and excluded governed surfaces; and
+- the smallest coherent improvement batches, each with its exact scope,
+  dependencies, safe sequence, and one implementation pathway.
+
+Use one of these pathways for each batch:
 
 - **Prompt-driven update:** the correction is bounded, reversible, and
   documentation-only. It preserves behavior, agent workflow, permissions,
@@ -109,6 +112,14 @@ selects and preserve their recorded sequence:
   batches that the recorded sequence makes safe, then return the remaining
   change-driven batches through the `change-initiate` route.
 - If the owner selects no batch, stop without mutation or checkpoint.
+
+For every selected prompt-driven batch, derive focused checks from its
+deficiency proof, applicable standards, resolved project checks, and validation
+dependencies. Track and run those checks during execution, then record the
+actual results in the handoff or authorized evidence location. Do not present
+the recommendation or a separate validation proposal again. A selected
+`change-initiate` batch receives its validation obligations through the
+resulting change plan.
 
 Before a selected prompt-driven batch changes files, emit the canonical state
 block with:
@@ -149,6 +160,8 @@ nest this standalone approval and checkpoint procedure.
 
 Before validation, complete the documentation standard's
 [new-reader check and cold-read procedure](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
+The result should confirm that the intended reader can identify the purpose,
+next action, and relevant boundaries without material ambiguity.
 
 ## Validate, checkpoint, and stop
 

@@ -1092,3 +1092,108 @@ or completion. The smallest correction is one bounded execution pass for
 - **Plan reconciliation validation:** `openspec validate
   add-documentation-management --strict` passed, and `git diff --check`
   reported no whitespace errors before the plan-only checkpoint.
+
+## Final review remediation execution
+
+### Delivered correction
+
+- The embedded plan correction is checkpointed at `3ae484a`.
+- `manage-documentation` no longer includes validation among the required
+  owner-facing recommendation fields. For each selected prompt-driven batch,
+  it derives focused checks from the approved deficiency proof, applicable
+  standards, resolved project checks, and validation dependencies; runs them
+  during execution; and records actual results in the handoff or authorized
+  evidence location without a second proposal.
+- The recommendation remains the complete proposed change set. It retains the
+  proof for each deficiency and gives every coherent batch exact scope,
+  dependencies, safe sequence, and one implementation pathway.
+
+### Passage-specific cold-read coverage
+
+The execution record now accounts for every substantively new or rewritten
+implementation documentation surface. Existing observations were preserved
+only where later edits did not invalidate the observed passage.
+
+| Surface | Passage-specific implementation-time observation |
+| --- | --- |
+| `.openspec-kit/standards/documentation.md` | The earlier `Canonical cold-read and recommendation execution` read covered its rewritten new-reader procedure after the final correction. |
+| `.openspec-kit/standards/documentation-map.md` | The final-remediation reader read the complete current map and found its placement sequence, examples, and permission boundary clear. |
+| `.agents/skills/manage-documentation/SKILL.md` | The final-remediation reader read the complete current skill, identified bounded clarity issues, then re-read the corrected assessment, continuation, and cold-read passages with no material issue remaining. |
+| `.agents/skills/change-initiate/SKILL.md` | The earlier `Assessment and execution refinement remediation` read covered its documentation-planning passage. |
+| `.agents/skills/change-execute/SKILL.md` | The earlier `Canonical cold-read and recommendation execution` read covered its current link to the shared authoring procedure. |
+| `.agents/skills/change-review/SKILL.md` | The earlier `Assessment and execution refinement remediation` read covered its independent documentation audit. |
+| `.agents/skills/change-update/SKILL.md` | The final-remediation reader read its documentation-plan correction passage, then re-read the clarified attribute list with no material issue remaining. |
+| `.agents/skills/change-complete/SKILL.md` | The final-remediation reader read its documentation prerequisite and no-sweep boundary, then re-read the clarified acceptance term with no material issue remaining. |
+| `.openspec-kit/docs/documentation-management.md` | The earlier `Canonical cold-read and recommendation execution` read covered the current owner-facing selection and continuation explanation. |
+| `.openspec-kit/README.md` | The earlier `Assessment and execution refinement remediation` read covered the current standalone-skill introduction. |
+| `README.md` | The final-remediation reader read the complete current source-repository orientation and found its maintainer and installed-user routes clear. |
+| `docs/README.md` | The final-remediation reader read the complete current index and found its starting points and index-versus-map boundary clear. |
+| `docs/documentation-map.md` | The earlier `Reader-quality remediation execution entry` read covered the local placement map with the root agent route and re-read its correction. |
+| `AGENTS.md` | The earlier `Reader-quality remediation execution entry` read covered its source-repository route; the final-remediation reader re-read the corrected managed-block bypass passage. |
+| `.openspec-kit/templates/agents-block.md` | The final-remediation reader read the complete current template and re-read the corrected bypass passage, confirming it matches the root managed block. |
+
+### Final-remediation reader record
+
+- **Reader and configuration:** One read-only `gpt-5.6-terra` subagent with
+  medium reasoning and no inherited conversation.
+- **Initial packet:** Only the seven missing or invalidated current surfaces,
+  their intended audiences and reader tasks, directly necessary links, owner
+  scope constraints, and the compact editorial rubric. The packet excluded
+  planning artifacts, evidence, findings, Git history, implementation
+  rationale, and unrelated repository context.
+- **Initial result:** The reader found no material issue in the default map,
+  root README, or project index. It found five bounded clarity problems: the
+  standalone recommendation requirements were dense; the linked cold-read
+  instruction did not state its expected reader-facing result; Update used a
+  compressed documentation-plan attribute sentence; Completion used the
+  consequential but undefined term `planned documentation observation`; and
+  the managed agent block did not explain that a recorded bypass is governed.
+- **Accepted recommendations and corrections:** The recommendation and batch
+  fields are now one checklist; the cold-read link names its expected result;
+  Update uses a short defined attribute list; Completion explains its
+  documentation-observation term at first use; and the synchronized template
+  and root managed block link a recorded bypass to the governance contract.
+- **Rejected or deferred recommendations:** Optional examples or qualifiers
+  for the default map and project index were not added because the reader
+  found their current meaning and boundaries clear. No broader recommendation
+  was applied.
+- **Repeated read and final result:** The same isolated reader re-read only the
+  corrected passages. It found the checklist complete, validation clearly
+  internal after selection, the plan and completion terms understandable, the
+  bypass governed, and the synchronized passages matching. It reported no
+  remaining material finding and no apparent change to workflow, permission,
+  architecture, or governed decisions.
+- **Limitations:** The reader judged only the supplied passages and directly
+  necessary links. The governing agent retained responsibility for
+  repository-wide links, canonical ownership, factual accuracy, complete
+  coverage, synchronized copies, and contradictions outside the packet.
+
+### Final focused validation and handoff
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 10 active changes and
+  specifications.
+- Before the final task checkbox, `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported 56 of 57 tasks complete with
+  only this final validation-and-checkpoint task remaining.
+- A focused Markdown target and heading-anchor check resolved 115 local links
+  across all 15 implementation documentation surfaces.
+- All seven delivered skills retain valid `name` and `description`
+  frontmatter. `.openspec-kit/distribution.txt` still contains exactly
+  `.agents/skills/` and `.openspec-kit/`.
+- The root `AGENTS.md` managed block matches
+  `.openspec-kit/templates/agents-block.md` exactly.
+- Focused searches confirm that the owner-facing recommendation no longer
+  requires a batch validation field, while execution-facing focused checks and
+  the `change-initiate` validation route remain explicit.
+- The governing-agent diff review found the reader-driven corrections bounded
+  to wording, organization, and linking. Existing workflow, permission,
+  architecture, lifecycle, and governed-decision boundaries remain unchanged.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+`ADM-R12` and `ADM-R13` have implemented corrections and complete execution
+evidence. Execution does not close its own review findings or infer acceptance.
+HA-1 through HA-5 remain pending. After the exact local checkpoint, the only
+normal next governed action is a separately invoked fresh
+`change-review add-documentation-management`.

@@ -87,6 +87,6 @@
 ## 12. Resolve the Final Review Findings
 
 - [x] 12.1 Reconcile `ADM-R12` with the owner's decision that per-batch validation is derived and tracked during execution rather than repeated in the owner-facing recommendation.
-- [ ] 12.2 Update `manage-documentation` to derive focused checks for each selected prompt-driven batch from the approved deficiency proof, applicable standards, and resolved project checks without presenting a second proposal.
-- [ ] 12.3 Reconstruct passage-specific cold-read coverage, preserve valid existing observations, obtain only the missing reads required by `ADM-R13`, and apply any bounded corrections they identify.
-- [ ] 12.4 Reconcile `ADM-R12` and `ADM-R13`, rerun affected focused and strict validation, update evidence, checkpoint the exact paths, and stop for fresh independent review.
+- [x] 12.2 Update `manage-documentation` to derive focused checks for each selected prompt-driven batch from the approved deficiency proof, applicable standards, and resolved project checks without presenting a second proposal.
+- [x] 12.3 Reconstruct passage-specific cold-read coverage, preserve valid existing observations, obtain only the missing reads required by `ADM-R13`, and apply any bounded corrections they identify.
+- [x] 12.4 Reconcile `ADM-R12` and `ADM-R13`, rerun affected focused and strict validation, update evidence, checkpoint the exact paths, and stop for fresh independent review.
