@@ -1652,3 +1652,34 @@ plan-and-remediate pass for `ADM-R16` through `ADM-R19`, followed by fresh
 independent review. The stale roadmap status and next-action pointer in
 `ADM-R20` remain a separate `roadmap-develop` correction because review has no
 strategy-write authority.
+
+## Owner-approved real-use sweep and review-reader correction
+
+- **Owner instruction:** `go ahead`
+- **Approved disposition:** Embedded `change-update` followed by bounded
+  remediation in the retained review correction sequence, validation, an
+  exact execution checkpoint, and fresh independent review.
+- **Plan correction:** A whole-repository assessment must declare its complete
+  target set before inspecting content. In this Governance Kit source
+  repository, the default includes project-maintenance and reusable kit-source
+  documentation. OpenSpec and roadmap records remain outside assessment,
+  editorial review, and structural sweeps unless the owner explicitly names
+  them; the minimum current record may still be read and labeled as accuracy
+  source material.
+- **Writing evidence correction:** Every primary surface claimed as deeply
+  reviewed in a substantial or whole-repository assessment receives an actual
+  passage finding or concise rubric-based pass observation.
+- **Review-reader correction:** Fresh review obtains one context-isolated
+  reader observation for substantively new or rewritten documentation,
+  evaluates every comment, records accepted and rejected recommendations and
+  limitations, and routes accepted actionable comments through normal
+  findings without editing the result.
+- **Stable claims:** AE-1 through AE-4 and HA-1 through HA-5 retain their IDs.
+  AE-4 and HA-4 are clarified to measure the corrected reader and scope
+  behavior rather than adding a new outcome.
+- **Starting checkpoint:** Clean `main` at
+  `7ff7f2ed990cba625a4c74b1045ba79636711f5c`. The separately checkpointed
+  `preserve-change-archive-links` plan does not overlap this correction.
+- **Excluded effect:** `ADM-R20` remains roadmap-owned. This sequence does not
+  edit the roadmap, accepted specifications, generated workflows, completion
+  state, archive state, installation, upgrade, push, or publication.

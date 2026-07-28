@@ -93,8 +93,14 @@ and before the kit is installed into projects that will use it.
 - Add `manage-documentation` with the purpose “Improve the completeness,
   accuracy, organization, and effectiveness of project documentation.” It
   discovers the requested document, topic, area, or whole-repository
-  assessment scope; applies completeness/correctness, writing-quality, and
+  assessment scope; declares that scope before inspecting content; includes
+  both project-maintenance and reusable kit-source documentation by default
+  when operating in this Governance Kit source repository; excludes OpenSpec
+  and roadmap records as assessment targets unless the owner names them;
+  applies completeness/correctness, writing-quality, and
   organization/relationship lenses together unless the owner narrows them;
+  records passage-specific evidence for every primary surface claimed as
+  deeply reviewed;
   reports specific deficiencies, one or more recommended improvements, and
   exact coherent batches with their implementation pathways and dependencies;
   inspects relevant agent skills and their linked instructions when needed;
@@ -131,8 +137,10 @@ and before the kit is installed into projects that will use it.
   every substantively new or rewritten surface.
 - `change-review`: Independently audits the delivered documentation for
   completeness, accuracy, placement, progressive disclosure, clarity,
-  effectiveness, concision, coherence, and non-duplication without invoking a
-  cold reader or editing the result.
+  effectiveness, concision, coherence, and non-duplication; obtains one
+  context-isolated fresh-reader observation for substantively new or rewritten
+  documentation, assesses every reader comment, and incorporates useful
+  comments into findings without editing the result.
 - `change-completion`: Requires current passing review evidence for the
   documentation result and performs no fallback documentation sweep.
 - `distribution-boundary`: Adds the delivered `manage-documentation` skill to
@@ -207,8 +215,9 @@ and before the kit is installed into projects that will use it.
   blocking finding; the real-passage record distinguishes incremental value
   from issues the governing agent already found; no recommendation expands
   authority; every substantively new or rewritten documentation surface gets
-  one cold read during implementation; and review performs no cold-reader
-  delegation.
+  one cold read during implementation; and review obtains a separate
+  context-isolated reader observation, evaluates its comments, and routes only
+  useful comments through the independent finding process.
 
 ### Human Acceptance
 
@@ -251,14 +260,18 @@ and before the kit is installed into projects that will use it.
   spanning related documents and to perform one read-only whole-repository
   assessment. Inspect both recommendation reports before approving any edit.
 - **Expected result:** Each assessment applies all three lenses unless the
-  request explicitly limits them and reports each deficiency, evidence and
-  applicable standard, reader consequence, one or more recommended
-  improvements, affected documents and relationships, exclusions, proof, and
-  exact implementation batches. Each batch states its prompt-driven or
-  `change-initiate` pathway, dependencies, and safe sequence. Every assessment
-  is read-only, including a whole-repository assessment; after the owner
-  selects batches, the agent follows their recorded pathways without
-  presenting the recommendations again.
+  request explicitly limits them. A whole-repository assessment declares its
+  complete target set before content inspection; in this source repository it
+  includes project-maintenance and reusable kit-source documentation while
+  excluding OpenSpec and roadmap records unless they are explicitly named.
+  The assessment reports each deficiency, evidence and applicable standard,
+  reader consequence, one or more recommended improvements, affected
+  documents and relationships, exclusions, proof, passage-specific writing
+  observations for primary surfaces, and exact implementation batches. Each
+  batch states its prompt-driven or `change-initiate` pathway, dependencies,
+  and safe sequence. Every assessment is read-only; after the owner selects
+  batches, the agent follows their recorded pathways without presenting the
+  recommendations again.
 - **Timing:** After independent review
 
 #### HA-5 — Independent reader evidence earns its overhead
@@ -348,3 +361,12 @@ project-owned portions of `AGENTS.md`, `docs/README.md`, and
 `docs/documentation-map.md`. The managed `AGENTS.md` block must remain
 unchanged. This is an owner-approved plan-and-execute correction within the
 same source-repository documentation outcome.
+Fresh review at `7ff7f2e` then failed with `ADM-R16` through `ADM-R19` after
+the owner supplied a real whole-repository documentation-management session.
+The owner instructed Codex to “go ahead” with the recorded combined
+plan-and-remediate correction. This approval makes the source-repository scope
+default explicit, excludes OpenSpec and roadmap records from ordinary
+documentation assessment, requires passage-specific evidence for claimed
+writing review, and restores one review-owned fresh-reader observation whose
+comments remain subject to the independent reviewer's judgment and finding
+route.

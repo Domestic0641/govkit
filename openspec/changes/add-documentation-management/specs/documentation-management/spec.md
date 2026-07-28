@@ -125,14 +125,30 @@ one exists, current documentation plan or explicit standalone target, affected
 change or implementation diff, primary documents, entry points, and direct
 links or intentional summaries.
 
-The action SHALL expand to repository-wide search, historical artifacts,
-additional guides, or deeper link traversal only when the owner requests a
-whole-repository assessment, ownership is unclear, a move affects inbound
-links, or focused evidence identifies a gap. A whole-repository assessment
-SHALL declare its coverage, exclusions, depth, and limitations and SHALL NOT
-grant authority to edit the assessed set. The action SHALL use tutorial,
-how-to, reference, and explanation distinctions only as a diagnostic for mixed
-content, not as a mandatory directory structure.
+The action SHALL expand to repository-wide search, additional guides, or
+deeper link traversal only when the owner requests a whole-repository
+assessment, ownership is unclear, a move affects inbound links, or focused
+evidence identifies a gap. Before content inspection, a whole-repository
+assessment SHALL declare its complete target set, exclusions, depth, and
+limitations and SHALL reconcile any reported categories or counts.
+
+When root project guidance and the local documentation map identify the
+OpenSpec Governance Kit source repository, its whole-repository documentation
+assessment SHALL include both project-maintenance documentation and reusable
+kit-source documentation by default and SHALL state that exception directly.
+An ordinary project with an installed kit SHALL retain the project-owned
+default and exclude installed kit content.
+
+OpenSpec specifications, active or archived changes, evidence, and roadmap
+records SHALL remain outside a documentation assessment, editorial review, and
+structural sweep unless the owner explicitly names them as assessment targets.
+The governing agent MAY read the minimum current record needed to establish a
+documentation fact, but SHALL label it as accuracy source material rather than
+an assessed document and SHALL route any defect through its owning workflow.
+No assessment breadth SHALL grant authority to edit the assessed set. The
+action SHALL use tutorial, how-to, reference, and explanation distinctions
+only as a diagnostic for mixed content, not as a mandatory directory
+structure.
 
 #### Scenario: Focused update has clear ownership
 - **WHEN** a change affects one canonical guide and two direct entry-point links
@@ -149,6 +165,14 @@ content, not as a mandatory directory structure.
 #### Scenario: Content mixes documentation modes
 - **WHEN** a document combines tutorial, procedural, reference, and explanatory content in a way that impairs its audience
 - **THEN** the action may split or reorganize it without imposing those categories as mandatory repository folders
+
+#### Scenario: Governance Kit source repository receives a whole-repository assessment
+- **WHEN** root guidance and the local map identify the current worktree as the Governance Kit source repository
+- **THEN** the agent declares before content inspection that project-maintenance and reusable kit-source documentation are included while OpenSpec and roadmap records are excluded unless explicitly named
+
+#### Scenario: Governed record supplies an accuracy fact
+- **WHEN** a project document makes a claim whose accuracy depends on one current accepted requirement, change plan, evidence record, or roadmap decision
+- **THEN** the agent reads only the necessary record as source material, does not count or editorially review it as project documentation, and routes any discovered defect to its governing workflow
 
 ### Requirement: Focused standalone documentation action
 `manage-documentation` SHALL improve the completeness, accuracy, organization,
@@ -176,6 +200,14 @@ Stopping after assessment and recommendation SHALL be the normal read-only
 outcome, not a separate assessment mode. When the owner narrows the lenses or
 proposed edits, the skill SHALL honor that constraint while still reporting a
 material safety, permission, or factual defect as outside scope.
+
+For every primary surface claimed as deeply reviewed in a substantial or
+whole-repository assessment, the assessment SHALL record either an actionable
+writing finding or a concise passage-specific pass observation. The record
+SHALL name the intended reader, purpose, actor, action, next step, terminology,
+and relevant document relationship. A list of desired writing qualities
+without an observation on the actual passage SHALL NOT establish that the
+writing-quality lens was applied.
 
 For each deficiency, the recommendation SHALL identify its evidence and
 applicable standard, reader or system consequence, one or more exact
@@ -232,11 +264,12 @@ lenses, accuracy, scope, approval, implementation, and validation.
 implementation, accepted specifications, OpenSpec changes, evidence, or
 roadmaps; or modify installed kit-owned files in a consumer outside
 installation or upgrade authority. No assessment scope grants edit authority.
-A whole-repository assessment SHALL differ only in its declared coverage,
-exclusions, depth, and limitations. A project-wide documentation redesign,
-wholesale migration, implementation change, accepted decision change, or
-lifecycle-record correction SHALL route to `change-initiate` or the already
-active owning workflow before implementation.
+A whole-repository assessment SHALL differ only in its declared target set,
+exclusions, depth, limitations, and passage-specific coverage record. A
+project-wide documentation redesign, wholesale migration, implementation
+change, accepted decision change, or lifecycle-record correction SHALL route
+to `change-initiate` or the already active owning workflow before
+implementation.
 
 #### Scenario: Owner requests a project map
 - **WHEN** discovery finds that a project's real locations or publication rules warrant a local map
@@ -260,7 +293,7 @@ active owning workflow before implementation.
 
 #### Scenario: Owner requests a whole-repository assessment
 - **WHEN** the owner asks for a read-only assessment of all project documentation
-- **THEN** the skill declares the documents and relationships covered, exclusions, depth, and limitations, applies all three lenses, returns deficiency-specific recommendations, and grants no edit authority
+- **THEN** before content inspection the skill declares the documents and relationships covered, exclusions, depth, and limitations, reconciles reported categories or counts, applies all three lenses, records passage-specific writing observations for primary surfaces, returns deficiency-specific recommendations, and grants no edit authority
 
 #### Scenario: Finding belongs to a governed artifact
 - **WHEN** the standalone action finds a problem whose correction requires implementation, a plan, an accepted specification, an active change, or a roadmap mutation
@@ -306,8 +339,11 @@ Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
 the local instruction needed at that point and link to the owner. Substantive
 writing SHALL receive one cold read during execution or approved prompt-driven
 implementation. Independent review SHALL verify the delivered writing and
-reader evidence without invoking another cold reader. Automated style scores
-or mechanical prose checks SHALL NOT substitute for reader judgment.
+authoring evidence and SHALL obtain its own context-isolated fresh-reader
+observation. The reviewer SHALL assess every reader comment, record accepted
+and rejected recommendations and limitations, and route useful comments
+through the normal finding process without editing the result. Automated style
+scores or mechanical prose checks SHALL NOT substitute for reader judgment.
 
 Progressive discovery SHALL help people find needed knowledge efficiently and
 help agents identify the smallest relevant document set. Progressive
@@ -338,11 +374,12 @@ Repository-wide discoverability, missing inbound links, canonical ownership,
 full hierarchy, and facts outside the packet SHALL remain the governing
 agent's responsibility.
 
-The documentation standard SHALL own the complete cold-read procedure,
-including qualifying surfaces, timing, mechanical-edit exceptions, packet,
-preferred reader configuration, output, in-scope correction and repeated-read
-rules, expanded-scope handling, evidence, and limitations. Authoring skills
-SHALL link to this procedure without restating it.
+The documentation standard SHALL own the complete reader procedure, including
+qualifying surfaces, authoring and review timing, mechanical-edit exceptions,
+packet, preferred reader configuration, output, authoring correction and
+repeated-read rules, review comment disposition, expanded-scope handling,
+evidence, and limitations. Authoring and review skills SHALL link to this
+procedure without restating it.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** a guide or skill introduction describes artifacts, phases, or loading rules before explaining what the reader can accomplish
@@ -354,7 +391,11 @@ SHALL link to this procedure without restating it.
 
 #### Scenario: Writing quality is reviewed
 - **WHEN** a change adds or materially rewrites documentation instructions
-- **THEN** fresh review records whether an unfamiliar intended reader can identify the purpose, actor, action, object, next step, approval or stop boundary, and meaning of necessary terms from the passage itself without translating compressed terminology
+- **THEN** fresh review obtains a context-isolated reader observation and records whether an unfamiliar intended reader can identify the purpose, actor, action, object, next step, approval or stop boundary, and meaning of necessary terms from the passage itself without translating compressed terminology
+
+#### Scenario: Review reader comments on the delivered writing
+- **WHEN** the fresh reader reports a comprehension or editorial problem
+- **THEN** the independent reviewer assesses the comment against the actual passage and standards, records whether it is accepted or rejected with limitations, and incorporates an accepted actionable comment into the normal findings without editing the result
 
 #### Scenario: Entry point would copy the full guide
 - **WHEN** an agent entry point needs to route readers to a detailed document

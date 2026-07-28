@@ -103,3 +103,10 @@
 - [x] 14.1 Reconcile the documentation plan and evidence for the owner-approved `.codex/skills/` orientation correction without changing stable AE or HA claims.
 - [x] 14.2 Add the canonical explanation to root `README.md` and concise audience-specific routing to the project-owned root `AGENTS.md`, `docs/README.md`, and `docs/documentation-map.md`; keep the managed `AGENTS.md` block and generated files unchanged.
 - [x] 14.3 Cold-read the substantive passages, verify the 12 generated files and `1.6.0` version alignment, prove `.codex/skills/` remains outside the two-root payload, check links and the managed block, run strict OpenSpec validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.
+
+## 15. Resolve the Real-Use Sweep and Review-Reader Findings
+
+- [ ] 15.1 Reconcile `ADM-R16` through `ADM-R19` across the proposal, design, documentation-management and review specifications, task ledger, implementation scope, and evidence while preserving the roadmap outcome and stable AE and HA IDs.
+- [ ] 15.2 Make a whole-repository assessment declare its complete scope before content inspection, automatically include project-maintenance and reusable kit-source documentation in this Governance Kit source repository, exclude OpenSpec and roadmap records unless explicitly named, and reconcile reported coverage categories and counts.
+- [ ] 15.3 Require passage-specific writing observations for every primary surface claimed as deeply reviewed, and add one review-owned context-isolated fresh-reader observation whose comments the reviewer accepts or rejects and incorporates through the normal finding route without editing.
+- [ ] 15.4 Align the owner guide and canonical reader procedure, cold-read the substantive remediation passages during implementation, run focused scope, exclusion, passage-evidence, reader-routing, strict OpenSpec, link, distribution, and `git diff --check` validation, update evidence, checkpoint the exact paths, and stop for fresh independent review.

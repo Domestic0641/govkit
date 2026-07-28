@@ -256,7 +256,11 @@ decision without creating a file-by-file documentation backlog.
   surfaces, affected references, and evidence. It audits completeness, accuracy,
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
-  implementation. It performs no cold-reader delegation.
+  implementation. For substantively new or rewritten documentation, it also
+  obtains one context-isolated fresh-reader observation. The reviewer assesses
+  every reader comment, records accepted and rejected recommendations and
+  limitations, and routes only useful comments through the normal finding
+  process.
 - **Completion** requires a current passing review and a terminal post-review
   result for every documentation-related human-acceptance obligation named in
   the proposal. Review evidence for a documentation-plan entry does not create
@@ -313,9 +317,27 @@ defect noticed outside that constraint is still reported as outside scope.
 
 The scope may be one document, one topic or feature spanning related
 documents, one bounded documentation area, or a named whole-repository
-assessment. Every assessment is read-only. A whole-repository assessment also
-declares its coverage, exclusions, depth, and limitations; its breadth changes
-the assessment method, not the authority rule.
+assessment. Every assessment is read-only. Before inspecting content, a
+whole-repository assessment declares its complete target set, exclusions,
+depth, and limitations and reconciles any reported categories or counts. In
+this Governance Kit source repository, root guidance and the local map make
+the default assessment set include both project-maintenance documentation and
+reusable kit-source documentation. That source-repository exception does not
+apply to an ordinary project with an installed kit.
+
+OpenSpec specifications, active or archived changes, evidence, and roadmaps
+are not documentation assessment, editorial-review, or structural-sweep
+targets unless the owner explicitly names them. The governing agent may read
+the minimum current record needed to establish a documentation fact, but
+labels that record as an accuracy source rather than an assessed document and
+routes any defect through its owning workflow.
+
+For a substantial or whole-repository assessment, every primary surface
+claimed as deeply reviewed receives a passage-specific finding or concise pass
+observation under the editorial rubric. The record names the intended reader,
+purpose, actor, action, next step, terminology, and relevant document
+relationship so a no-finding writing result remains auditable. Assessment
+breadth changes the inspection method, not edit authority.
 
 Relevant agent skills and their directly linked instructions or assets may be
 inspected as documentation context. Prompt-driven edits may change a
@@ -491,8 +513,9 @@ Validation will cover:
   findings, accepted and rejected recommendations, corrections caused,
   and post-correction results; and
 - inspection that substantive writing receives one cold read during execution
-  or approved prompt-driven documentation work while review does not invoke a
-  cold reader.
+  or approved prompt-driven documentation work and that review obtains its own
+  context-isolated reader observation, assesses every comment, and routes only
+  useful comments into findings.
 
 No generated fixture repository or exact-prose snapshot suite is justified.
 The calibration set is small and supplementary; real changed passages remain
@@ -508,12 +531,12 @@ expectation without pretending that an automated score can replace judgment.
 | Scope element | Audience and durable need | Canonical owner and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, guide, HA-3, AE-4 | One complete canonical cold-read procedure; authoring skills link without restating it; fresh lifecycle review without another cold reader |
+| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, review, guide, HA-3, AE-4 | One complete canonical reader-packet procedure; authoring skills link without restating it; fresh lifecycle review obtains a separate reader observation and evaluates its comments without editing |
 | Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work protects installed kit content and the named kit-delivered skills without freezing project-owned skills in the same parent folder |
 | Accepted documentation-routing ownership | Agents relying on one unambiguous accepted contract | Move `Documentation ownership routing` from `governed-work` to the new `documentation-management` capability | `MOVE` | `governed-work` removal delta and completion migration proof | Every old scenario is mapped to a current `documentation-management` requirement and no second accepted routing owner remains |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Documentation tasks use the normal task ledger; scenario coverage plus skill/spec responsibility review |
-| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; all three lenses by default; agent-skill inspection; one or more improvements per deficiency; coherent selectable batches with one pathway each; single recommendation/approval surface; explicit-path checkpoint |
+| Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; scope declared before content inspection; source-repository project and kit documentation included by default; OpenSpec and roadmap records excluded unless named; all three lenses by default; passage-specific writing evidence for primary surfaces; agent-skill inspection; one or more improvements per deficiency; coherent selectable batches with one pathway each; single recommendation/approval surface; explicit-path checkpoint |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Outcome-first overview; links resolve; guide does not restate agent procedure or the plan schema |
 | Source-repository documentation index | This repository's human maintainers and agents | Project-owned `docs/README.md` | `ADD` | Root `README.md`, project-owned root `AGENTS.md`, local map | Both audiences can follow index to map and focused detail; curated catalog is not an exhaustive inventory |
@@ -570,10 +593,12 @@ expectation without pretending that an automated score can replace judgment.
 - **Writing quality is partly subjective** → use concrete examples and a
   repeatable reader check, record the passages reviewed, and retain
   owner-visible acceptance.
-- **Cold-reader delegation could add cost or create review churn** → use it
-  once while substantively new or rewritten documentation is still being
-  implemented, keep its corrections inside the approved scope, and leave
-  review responsible for independent verification without another delegation.
+- **Fresh-reader delegation could add cost or create review churn** → use one
+  authoring read while substantive writing is implemented and one separately
+  scoped review observation. Give both readers only the minimal packet.
+  Review evaluates comments rather than applying them automatically, records
+  rejected recommendations and limitations, and remains responsible for the
+  independent result.
 
 ## Migration Plan
 
