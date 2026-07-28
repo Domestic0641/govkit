@@ -580,3 +580,188 @@ specifications, lifecycle skill, and evidence. Use one combined
 plan-and-remediation execution under the existing correction authority, then
 return for fresh independent review. No new outcome or roadmap decision is
 required.
+
+## Fresh independent review of `d3eec5b9fa984ef45b59a0f1a5eb5808810e8d22`
+
+- **Result:** Failed. The latest migration and generated-workflow orientation
+  corrections resolve `ADM-R14` and `ADM-R15`, but the owner's real-use
+  `manage-documentation` session exposes four new blocking defects and one
+  high-severity roadmap defect.
+- **Verification:** All 64 delivery tasks are marked complete, all 12
+  requirements and 59 scenarios have corresponding delivered surfaces, strict
+  selected-change and repository validation pass, the latest execution
+  checkpoint is clean, and the only review-start dirt is the unrelated
+  untracked `openspec/changes/preserve-change-archive-links/` directory.
+- **Real-use evidence:** Codex task
+  `019fa894-d856-7640-90a5-3dcf1ec81e45` exercised
+  `manage-documentation` as a whole-repository sweep, then asked it to explain
+  its scope and writing-style coverage. The task record is treated as
+  observable workflow evidence, not as planning authority.
+
+## ADM-R16 — Whole-repository scope is declared too late and has no source-repository default
+
+- **Severity:** Blocking
+- **Affected requirement and paths:** Load only the documentation needed for
+  the task and Focused standalone documentation action;
+  `.agents/skills/manage-documentation/SKILL.md:24-49`,
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:125-133`,
+  and
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:261-264`
+- **Evidence:** The skill requires a whole-repository assessment to declare
+  coverage, exclusions, depth, and limitations, but it does not say when that
+  declaration must be made or how this source repository's dual project-and-kit
+  role changes the default set. In the tested task, the agent first described
+  installed-kit and lifecycle records as excluded from proposed edits, then
+  later said the distributable roots were kit-source documentation, and only
+  the final report supplied the effective assessment boundary. The coverage
+  accounting was also internally inconsistent: it reported 123 tracked
+  Markdown files as 36 current entry-point, kit, skill, and roadmap files plus
+  78 OpenSpec records and 12 generated workflow files. Those categories total
+  126; the checkpoint actually contained 33 files outside `openspec/` and
+  `.codex/`, 78 under `openspec/`, and 12 under `.codex/`.
+- **Consequence:** The owner cannot know before a long sweep whether reusable
+  Governance Kit source documentation is included, and the final coverage
+  claim cannot be reconciled from its own categories.
+- **Classification:** Plan, specification, and implementation usability
+  defect.
+- **Required disposition:** For a named whole-repository assessment, require
+  the agent to declare the complete assessment set before the content pass and
+  reconcile its categories and counts. When root project guidance and the
+  local map identify this exact Governance Kit source repository, include both
+  project-maintenance documentation and reusable kit source documentation by
+  default and say so explicitly. Do not generalize that exception to an
+  ordinary project that merely has an installed kit.
+
+## ADM-R17 — Governed OpenSpec and roadmap records are treated as documentation sweep targets
+
+- **Severity:** Blocking
+- **Affected requirement and paths:** Canonical ownership and placement, Load
+  only the documentation needed for the task, and Focused standalone
+  documentation action;
+  `.agents/skills/manage-documentation/SKILL.md:44-47`,
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:33-112`,
+  and
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:228-243`
+- **Evidence:** The skill keeps accepted specifications, changes, evidence,
+  and roadmaps outside the edit scope but permits read-only inspection for
+  accuracy. It does not explicitly keep them outside the documentation
+  assessment and structural sweep. The tested task therefore reported a
+  three-lens review of accepted specifications and active changes and ran its
+  link pass across 78 OpenSpec records. That out-of-scope pass produced the
+  archived-roadmap-link recommendation and a new change proposal even though
+  the owner had asked for a documentation sweep, not review of lifecycle
+  artifacts.
+- **Consequence:** A whole-repository documentation request expands into
+  historical and active lifecycle review, spends most of its coverage on
+  governed records, and produces recommendations the owner did not ask the
+  documentation skill to investigate.
+- **Classification:** Plan, specification, and implementation boundary
+  defect.
+- **Required disposition:** Exclude OpenSpec artifacts and roadmap records
+  from the documentation assessment, editorial review, and structural sweep
+  by default. The governing agent may consult the minimum current requirement,
+  plan, evidence, or strategy record needed as an accuracy source, but must
+  label it as source material rather than an assessed document. Include a
+  governed artifact as an assessment target only when the owner explicitly
+  names it, and continue to route any correction through its owning workflow.
+
+## ADM-R18 — The writing-quality lens can be claimed without passage-specific evidence
+
+- **Severity:** Blocking
+- **Affected requirement and paths:** Focused standalone documentation action
+  and Effective documentation system;
+  `.agents/skills/manage-documentation/SKILL.md:53-81`,
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:162-193`,
+  and
+  `.openspec-kit/standards/documentation.md:137-184`
+- **Evidence:** The skill requires all three assessment lenses and a complete
+  record for each deficiency, but it requires no record showing how the
+  writing-quality lens was applied when the agent reports no deficiency. The
+  tested task claimed a deep style review of the standard, maps, guide, skills,
+  and entry points, yet its report contained no passage-specific editorial
+  observations and no new style recommendation. Its later clarification
+  repeated that the style lens had been applied but offered only a list of
+  named qualities. The task's concrete recommendations came from broken links,
+  missing orientation, stale lifecycle text, and archive behavior.
+- **Consequence:** Neither the owner nor independent review can distinguish a
+  genuine editorial pass from a skipped or superficial lens. Material clarity,
+  jargon, audience-fit, or organization problems can receive an unsupported
+  pass.
+- **Classification:** Plan, specification, implementation, and evidence
+  defect.
+- **Required disposition:** Make a substantial or whole-repository assessment
+  record its writing judgment on actual passages. For every primary surface
+  claimed as deeply reviewed, record either an actionable finding or a concise
+  rubric-based pass observation naming the intended reader, purpose,
+  actor/action/next step, terminology, and relevant document relationship.
+  The recommendation report may remain deficiency-focused, but its coverage
+  record must make a no-finding result auditable.
+
+## ADM-R19 — Review explicitly forbids the fresh-reader evidence the owner now requires
+
+- **Severity:** Blocking
+- **Affected requirements and paths:** Independent documentation audit and
+  Effective documentation system;
+  `openspec/changes/add-documentation-management/proposal.md:130-136`,
+  `openspec/changes/add-documentation-management/proposal.md:198-211`,
+  `openspec/changes/add-documentation-management/design.md:250-260`,
+  `openspec/changes/add-documentation-management/specs/change-review/spec.md:3-28`,
+  and `.agents/skills/change-review/SKILL.md:70-99`
+- **Evidence:** The current approved design requires review to apply the
+  editorial rubric itself and says review performs no cold-reader delegation.
+  The owner has now asked for the opposite structure: the review phase should
+  run a fresh-reader subagent, assess its comments, and incorporate useful
+  comments into the review recommendations. That preference is supported by
+  this change's own execution history, where isolated readers repeatedly found
+  material wording defects, and by the tested standalone sweep, where a
+  context-rich agent claimed a style pass without passage-specific findings.
+- **Consequence:** The current review cannot obtain a passage-only,
+  context-isolated reader signal even when broad planning and repository
+  context may anchor the reviewer. It also cannot implement the owner's
+  requested evidence-to-recommendation structure without violating the
+  approved plan.
+- **Classification:** Owner-approved outcome-preserving planning decision with
+  corresponding specification and implementation changes.
+- **Required disposition:** Use `change-update` to authorize one review-owned
+  fresh-reader observation for substantive new or rewritten documentation.
+  Give the reader only the intended audience and task, actual passages and
+  directly necessary links, scope constraints, and editorial rubric. The
+  reviewer remains responsible for accuracy and standards, evaluates every
+  reader comment, records accepted and rejected recommendations with
+  limitations, incorporates actionable accepted comments into the normal
+  finding and correction route, and never edits the reviewed result.
+
+## ADM-R20 — The roadmap still directs agents to an already completed plan update
+
+- **Severity:** High
+- **Affected path:** `roadmaps/openspec-governance-kit-v1-roadmap.md:200-205`
+  and `roadmaps/openspec-governance-kit-v1-roadmap.md:420-426`
+- **Evidence:** The roadmap says the documentation plan must be aligned with
+  the cancelled fast-workflow change before fresh review and names
+  `change-update add-documentation-management` as the next governed action.
+  That alignment was checkpointed before the current execution and the owner
+  has now invoked fresh review. Earlier review evidence already identified
+  the pointer as stale, but it remains unchanged.
+- **Consequence:** The canonical strategy record misstates current readiness
+  and can send a maintainer back to a completed planning action instead of the
+  actual review correction or acceptance path.
+- **Classification:** Roadmap-maintenance defect outside this review's write
+  authority.
+- **Required disposition:** Route the status and next-action correction to
+  `roadmap-develop`. Preserve the current item outcome and history; update only
+  the stale readiness statement and pointer after the review disposition is
+  known.
+
+## Smallest correction route after `d3eec5b`
+
+Use one combined `change-update` and plan-and-remediate pass for `ADM-R16`
+through `ADM-R19`. Reconcile the whole-repository source default, governed
+artifact exclusion, passage-specific writing evidence, and review-owned fresh
+reader across the proposal, design, documentation-management and review
+specifications, task ledger, `manage-documentation`, `change-review`, the
+documentation standard where needed, guide, and evidence. Then return for
+fresh independent review.
+
+Keep `ADM-R20` separate under `roadmap-develop`; it changes the canonical
+strategy record rather than this change's implementation. The current result
+is not ready for HA-1 through HA-5 or completion.

@@ -1533,3 +1533,122 @@ to enter execution; no new outcome or roadmap decision is required.
 - **Remaining lifecycle work:** Execution does not certify this correction.
   Fresh independent `change-review add-documentation-management` must review
   the new checkpoint before human acceptance or completion.
+
+## Fresh independent review — `d3eec5b9fa984ef45b59a0f1a5eb5808810e8d22`
+
+### Result and qualification
+
+- **Result:** Failed. `ADM-R14` and `ADM-R15` are resolved, but four new
+  blocking findings (`ADM-R16` through `ADM-R19`) and one high-severity
+  roadmap finding (`ADM-R20`) are recorded in
+  [`findings.md`](findings.md).
+- **Qualification:** The reviewed execution checkpoint is
+  `d3eec5b9fa984ef45b59a0f1a5eb5808810e8d22`. Its tracked worktree and index
+  were clean at review entry. The unrelated untracked
+  `openspec/changes/preserve-change-archive-links/` directory was excluded
+  from review-owned paths and did not overlap this change's implementation or
+  review evidence.
+- **Reviewer boundary:** Planning, implementation, documentation, accepted
+  specifications, generated workflows, and roadmaps remained read-only.
+  Review writes are limited to this entry, `findings.md`, and the exact review
+  checkpoint.
+- **Real-use input:** The owner supplied Codex task
+  `019fa894-d856-7640-90a5-3dcf1ec81e45`. The task contains one completed
+  whole-repository `manage-documentation` sweep and two follow-ups about
+  implementing recommendations and the sweep's kit-documentation and
+  writing-style coverage.
+
+### Upstream verification result
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | Passed. All 64 tasks are complete; all 12 requirements and 59 scenarios have delivered surfaces. |
+| Correctness | Failed. Whole-repository scope does not define the Governance Kit source default, governed artifacts are not excluded from assessment by default, and writing-quality passes need no passage-specific evidence. |
+| Coherence | Failed. The standalone sweep can mix project and kit documentation with lifecycle records, while the review plan explicitly forbids the fresh-reader structure the owner now requires. |
+
+The installed upstream Verify heuristics found no missing implementation file,
+unchecked task, or absent requirement surface. The failures are workflow,
+boundary, communication-quality, and evidence-contract defects rather than
+missing files.
+
+### Latest remediation verification
+
+- The `governed-work` removal delta maps all six legacy documentation-routing
+  scenarios to the new `documentation-management` owner. The accepted
+  specification remains unchanged before completion, so synchronization can
+  perform the planned migration. This resolves `ADM-R14`.
+- The completion delta and `change-complete` now require post-review final
+  results only for documentation-related human-acceptance IDs named in the
+  proposal. Review evidence for a plan entry does not create another owner
+  obligation. This resolves `ADM-R15`.
+- Root `README.md` now owns the complete `.codex/skills/` explanation.
+  `AGENTS.md`, `docs/README.md`, and `docs/documentation-map.md` provide
+  audience-specific routes without editing generated workflows or the managed
+  agent block. The explanation correctly distinguishes generated upstream
+  integration from the two-root distributable custom kit.
+
+### Documentation and real-use assessment
+
+The current delivered standards, default map, guide, lifecycle integrations,
+index, local map, and generated-workflow orientation are generally clear and
+coherent. Passage observations:
+
+| Passage and intended reader | Independent observation | Result |
+| --- | --- | --- |
+| `.openspec-kit/standards/documentation.md`, an agent planning, writing, or reviewing documentation | Purpose and authority appear before detailed rules; the three lenses and editorial rubric have one owner; actor, next actions, boundaries, and examples are explicit. | Passed review |
+| `.openspec-kit/standards/documentation-map.md`, an agent choosing placement | Project-owned locations appear first, lifecycle records are separated, local-map criteria are concrete, and installed-kit reference appears last without granting edits. | Passed review |
+| `.agents/skills/manage-documentation/SKILL.md`, an agent asked for a whole-repository sweep | The read-only start, recommendation gate, pathways, validation, and checkpoint boundary are clear. The whole-repository target set, governed-artifact exclusion, and evidence for a style pass are not operationally complete. | Failed review — `ADM-R16` through `ADM-R18` |
+| `.agents/skills/change-review/SKILL.md`, an independent reviewer of changed documentation | The reviewer-owned audit and finding route are clear, but the approved design supplies no context-isolated fresh reader and cannot follow the owner's requested comment-assessment structure. | Failed review — `ADM-R19` |
+| Root and project documentation entry points, human maintainers and entering agents | The root README explains `.codex/skills/`; the agent entry point routes to it; the index catalogs it; the local map records its placement and non-distributable ownership. | Passed review |
+
+The supplied task exposes the practical effect of the three standalone defects:
+
+- The task did eventually treat `.openspec-kit/` and `.agents/skills/` as kit
+  source documentation, but it did not declare that source-repository default
+  before the sweep. Its final category totals were inconsistent: the reported
+  36 + 78 + 12 categories do not equal the reported 123 total. A direct tree
+  count at the task's reviewed `cc2da72` checkpoint found 33 Markdown files
+  outside `openspec/` and `.codex/`, 78 under `openspec/`, and 12 under
+  `.codex/`, totaling 123.
+- The task described accepted specifications and active changes as part of its
+  three-lens review and checked all 78 OpenSpec records structurally. That
+  sweep generated the archived-link recommendation even though governed
+  artifacts were not explicitly named as documentation targets.
+- The task claimed a deep style review but recorded no actual-passage
+  editorial observations and produced no new style recommendation. Its later
+  clarification listed qualities it said were reviewed rather than evidence
+  showing how the rubric applied to representative passages.
+
+The session otherwise handled important boundaries correctly: it made the
+initial sweep read-only, separated recommendation batches, repaired only the
+approved mechanical link in Batch A, checkpointed that exact result, and
+declined to mix Batch B into a still-unreviewed active change.
+
+### Checks and limitations
+
+- `openspec.cmd status --change add-documentation-management --json` reported
+  a complete `spec-driven` plan.
+- `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported all 64 tasks complete and
+  identified the proposal, design, tasks, and eight delta specifications.
+  Every reported context file and both visible support records were reviewed.
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications.
+- Direct counts found 12 requirements, 59 scenarios, and no incomplete task
+  checkbox.
+- The current review used the owner-supplied task record, repository
+  artifacts, and local checks. It did not invoke a cold reader because the
+  current approved review plan expressly prohibits that delegation; this
+  prohibition is itself `ADM-R19`.
+
+### Acceptance readiness and route
+
+HA-1 through HA-5 remain pending. Blocking findings prevent a pass, so review
+does not open human acceptance or invite completion.
+
+The smallest correction is one combined `change-update` and
+plan-and-remediate pass for `ADM-R16` through `ADM-R19`, followed by fresh
+independent review. The stale roadmap status and next-action pointer in
+`ADM-R20` remain a separate `roadmap-develop` correction because review has no
+strategy-write authority.
