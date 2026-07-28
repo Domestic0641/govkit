@@ -92,6 +92,82 @@ Archived changes and their historical labels SHALL remain unchanged.
 
 ## MODIFIED Requirements
 
+### Requirement: Ordinary scoped Git checkpoints
+The shared operational standard SHALL define one inspectable explicit-path
+checkpoint procedure for all governed skills and SHALL NOT depend on a
+controller, lifecycle mutex, hidden phase state, phase-session file, generated
+inventory, or default kit-managed worktree.
+
+At action start, the skill SHALL resolve the Git root; report the branch and
+starting commit; distinguish staged, unstaged, deleted, and untracked paths;
+name exact action-owned write paths; and stop when conflicts, ambiguous
+ownership, or inseparable overlapping edits prevent a safe checkpoint.
+
+At action finish, the skill SHALL list and review every action-owned changed
+path and relevant diff; run focused validation and `git diff --check`; and, at
+each safe state-changing handoff, stage only exact action-owned paths, inspect
+staged names and the staged diff, confirm unrelated pre-existing work remains
+unstaged, create one local checkpoint commit using the applicable concise
+lifecycle prefix and a summary that names the target or result, and report the
+resulting SHA, evidence, limitations, and all remaining dirty paths.
+
+Change-lifecycle checkpoints SHALL use `initiate:` for `change-initiate`,
+`update:` for `change-update`, `execute:` for `change-execute`, `review:` for
+`change-review`, and `complete:` for `change-complete`. The mapping SHALL
+apply only to new commits. It SHALL NOT rename wrapper skills, commands,
+canonical phases, roadmap conventions, or existing Git history. Skill
+invocation SHALL provide narrow local commit permission but SHALL NOT
+authorize push, publication, deployment, destructive recovery, history
+rewriting, or inclusion of unrelated dirt.
+
+#### Scenario: Scoped checkpoint is prepared
+- **WHEN** an authorized action reaches a checkpoint
+- **THEN** the agent performs the complete explicit-path procedure and reports
+  its evidence and limitations
+
+#### Scenario: Change lifecycle checkpoint is committed
+- **WHEN** initiation, Update, execution, review, or completion creates a new
+  local checkpoint
+- **THEN** its commit begins with `initiate:`, `update:`, `execute:`, `review:`,
+  or `complete:` respectively and the remaining summary identifies the target
+  or result
+
+#### Scenario: Unrelated dirty work exists
+- **WHEN** starting inspection finds unrelated staged, unstaged, deleted, or
+  untracked work that does not overlap authorized paths
+- **THEN** the skill reports and preserves it while continuing only on
+  separable action-owned paths
+
+#### Scenario: Edits cannot be separated safely
+- **WHEN** pre-existing and action-owned edits overlap in one file and cannot
+  be separated safely
+- **THEN** the agent stops for an owner decision
+
+#### Scenario: Safe state-changing handoff
+- **WHEN** a governed skill has coherent action-owned changes and its required
+  validation passes
+- **THEN** it stages only those paths, reviews the staged names and diff,
+  confirms unrelated work remains unstaged, commits locally with its
+  applicable prefix, and reports the resulting SHA and remaining dirt
+
+#### Scenario: Pending plan is returned for feedback
+- **WHEN** a planning skill returns a coherent validated pending plan for owner
+  feedback
+- **THEN** it commits that exact pending version using `initiate:` or `update:`
+  so a fresh session can reconstruct it
+
+#### Scenario: Existing history uses the former prefix
+- **WHEN** earlier commits begin with a full wrapper name such as
+  `change-review:`
+- **THEN** the workflow preserves those commits and applies the concise prefix
+  only to new checkpoints
+
+#### Scenario: Checkpoint is unsafe
+- **WHEN** validation fails, partial state is unsafe, or action-owned edits
+  cannot be separated from unrelated work
+- **THEN** the skill does not automatically commit and stops with the exact
+  blocker or recovery permission required
+
 ### Requirement: Proportionate change-local records
 Governed actions SHALL keep authoritative proposal, specification, design, and
 task state in the OpenSpec artifacts defined by the active schema. When

@@ -13,6 +13,9 @@ after execution has completed:
   correction approvals, and resolution results;
 - evidence and acceptance obligations use stable but coded labels such as
   `AE-1` and `HA-1`; and
+- lifecycle checkpoint commits repeat the `change-` wrapper prefix even though
+  their phase is already clear from `initiate`, `update`, `execute`, `review`,
+  or `complete`; and
 - durable documents frequently use Markdown tables for prose that is easier to
   read and revise as headings and lists.
 
@@ -33,6 +36,7 @@ specifications, and evidence expectations.
   findings while keeping tasks and evidence in their existing roles.
 - Replace coded evidence, acceptance, feedback, and finding identifiers in
   current canonical guidance with full stable numbered labels.
+- Use concise phase-based prefixes for new change-lifecycle checkpoint commits.
 - Prefer headings and lists over Markdown tables except for concise
   comparisons that materially benefit from a grid.
 - Preserve current scope, correction, review-independence, evidence,
@@ -48,6 +52,8 @@ specifications, and evidence expectations.
   assess-first or implement-now.
 - No rewrite of archived changes, historical evidence labels, or the active
   `add-documentation-management` record.
+- No rename of wrapper skills, commands, formal phases, roadmap checkpoint
+  prefixes, or existing Git commits.
 - No repository-wide prose or table conversion unrelated to current canonical
   guidance and affected owner entry points.
 - No change to upstream OpenSpec artifact mechanics, Apply, Verify,
@@ -174,11 +180,33 @@ and records why any retained table materially improves comparison. It does not
 rewrite archived records or start an unrelated repository-wide formatting
 sweep.
 
+### Lifecycle checkpoint commits use phase prefixes
+
+The wrapper skill name remains the invocation surface, while its checkpoint
+commit uses the shorter canonical phase prefix:
+
+- `change-initiate` uses `initiate:`;
+- `change-update` uses `update:`;
+- `change-execute` uses `execute:`;
+- `change-review` uses `review:`; and
+- `change-complete` uses `complete:`.
+
+Text after the prefix still names the target or result clearly. The shared
+operations standard owns this mapping, and each lifecycle skill applies it at
+its explicit-path checkpoint. `roadmap-develop` is unaffected because its
+prefix does not begin with `change-`. Existing commits remain immutable
+historical evidence; this convention applies to new checkpoints only.
+
+**Alternative considered:** Use the complete wrapper skill name as the commit
+prefix. Rejected because `change-` adds repetition without making the
+lifecycle action clearer.
+
 ### Shared rules retain one owner
 
 - `GOVERNANCE.md` owns the universal owner-choice and approval boundary.
 - `operations-and-handoffs.md` owns the `findings.md`, evidence, task, and
-  checkpoint record relationship.
+  checkpoint record relationship and the concise lifecycle checkpoint-prefix
+  mapping.
 - `documentation.md` owns list-first presentation.
 - `testing-and-evidence.md` and the distributed proposal fragment own full
   evidence and acceptance labels.
@@ -251,6 +279,18 @@ No upstream gap requires duplicated lifecycle machinery.
 - **Proof:** Inspect changed documents and justify every retained table against
   the concise-comparison rule.
 
+### Lifecycle checkpoint prefixes
+
+- **Audience and lasting need:** Maintainers reading Git history need concise,
+  recognizable lifecycle actions without redundant wrapper wording.
+- **Document containing the complete explanation:**
+  `.openspec-kit/standards/operations-and-handoffs.md`.
+- **Action:** Update.
+- **References to update:** Initiation, Update, execution, review, and
+  completion skills.
+- **Proof:** Inspect new checkpoint messages for all five lifecycle phases and
+  verify their summaries still identify the target or result.
+
 ### Historical records
 
 - **Audience and lasting need:** Maintainers tracing prior decisions and
@@ -274,6 +314,9 @@ No upstream gap requires duplicated lifecycle machinery.
   rather than copying them.
 - **Risk: Full labels become repetitive.** Prefer clarity over compact codes;
   headings and links make repetition easy to scan.
+- **Risk: A short commit prefix loses the exact skill name.** Use the canonical
+  phase term and require the remaining summary to identify the target or
+  result; keep full skill names in commands and durable workflow records.
 - **Risk: Table removal reduces useful comparison.** Retain tables only when
   short, repeated attributes genuinely benefit from a grid and record that
   judgment in evidence.
@@ -288,12 +331,15 @@ No upstream gap requires duplicated lifecycle machinery.
    evidence; update this plan only through `change-update` if the accepted
    baseline materially changes the required result.
 3. Update accepted capability contracts and their canonical implementation
-   owners in one execution.
-4. Migrate current canonical and active non-historical labels to the full
+   owners in one execution, including the shared checkpoint-prefix mapping.
+4. Apply `initiate:`, `update:`, `execute:`, `review:`, and `complete:` to new
+   lifecycle checkpoints without rewriting existing commits.
+5. Migrate current canonical and active non-historical labels to the full
    numbered form without touching archived changes.
-5. Convert prose-heavy tables in the approved active edit set and justify any
+6. Convert prose-heavy tables in the approved active edit set and justify any
    retained table.
-6. Exercise the feedback-choice and record-trace scenarios, validate OpenSpec
+7. Exercise the feedback-choice, record-trace, and checkpoint-prefix scenarios,
+   validate OpenSpec
    and links, and checkpoint before independent review.
 
 Rollback is ordinary Git reversion of the exact execution checkpoint. No data,
@@ -304,4 +350,6 @@ external system, published API, or irreversible migration is involved.
 None. The owner has resolved the material choices: assess-first explicitly
 uses `change-review`, partial review is not a normal route, `findings.md` owns
 human and AI feedback, Markdown tables should be avoided where possible, and
-full terms are clearer than coded labels.
+full terms are clearer than coded labels. New change-lifecycle commits use
+canonical phase prefixes without `change-`; skill names and existing commits
+remain unchanged.

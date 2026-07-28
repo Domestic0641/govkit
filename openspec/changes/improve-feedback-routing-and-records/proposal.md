@@ -29,6 +29,10 @@ and prose-heavy Markdown tables that the owner finds difficult to read.
   full stable numbered labels such as `Automated Evidence 1`, `Human
   Acceptance 1`, `Feedback Item 1`, and `Review Finding 1`. Preserve archived
   changes and their historical labels.
+- Shorten change-lifecycle checkpoint commit prefixes from the wrapper skill
+  names to the corresponding phase names: `initiate:`, `update:`, `execute:`,
+  `review:`, and `complete:`. Keep skill names, commands, phase names, roadmap
+  prefixes, and existing Git history unchanged.
 - Add general documentation guidance to prefer headings and lists over
   Markdown tables. Use a table only for a concise comparison of the same small
   set of short attributes; do not use tables for instructions, findings,
@@ -73,7 +77,8 @@ None.
   `.openspec-kit/standards/documentation.md`,
   `.openspec-kit/standards/testing-and-evidence.md`,
   `.openspec-kit/templates/evidence-and-acceptance-plan.md`, and the affected
-  lifecycle skills under `.agents/skills/`.
+  lifecycle skills under `.agents/skills/`. The operations standard will own
+  the lifecycle checkpoint-prefix mapping.
 - **Accepted capability surfaces:** `openspec/specs/governed-work/`,
   `openspec/specs/change-initiation/`, `openspec/specs/change-execution/`,
   `openspec/specs/change-update/`, `openspec/specs/change-review/`, and
@@ -130,6 +135,16 @@ None.
 - **Expected result:** Instructions, findings, evidence, decisions, and long
   explanations use headings or lists. Every retained table has short cells and
   materially improves comparison.
+
+#### Automated Evidence 5: Lifecycle checkpoints use concise phase prefixes
+
+- **Check:** Exercise or inspect checkpoint creation for initiation, Update,
+  execution, review, and completion, including a target-bearing summary and
+  unrelated dirty work.
+- **Expected result:** New change-lifecycle commits begin with `initiate:`,
+  `update:`, `execute:`, `review:`, or `complete:` as applicable. The remainder
+  names the target or result, unrelated work stays unstaged, skill invocation
+  names remain unchanged, and existing Git history is not rewritten.
 
 ### Human Acceptance
 
