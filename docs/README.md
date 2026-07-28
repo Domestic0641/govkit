@@ -30,12 +30,12 @@ worktree.
 These kit-owned surfaces may change only through governed work that explicitly
 develops the kit in this source repository.
 
-## Find lifecycle records
+## Find OpenSpec and roadmap records
 
 | Record | Location and governing route |
 | --- | --- |
-| Accepted requirements | [`openspec/specs/`](../openspec/specs/), managed through OpenSpec change wrappers |
-| Active and archived changes, plans, and evidence | [`openspec/changes/`](../openspec/changes/), managed through the applicable change wrapper |
+| Accepted requirements | [`openspec/specs/`](../openspec/specs/), revised through an OpenSpec change |
+| Active and archived changes, plans, and evidence | [`openspec/changes/`](../openspec/changes/), managed through the applicable `change-*` skill |
 | Active and archived multi-change strategy | [`roadmaps/`](../roadmaps/), managed through `roadmap-develop` and authorized completion effects |
 
 This is a curated index, not a generated list of every Markdown file. Update it

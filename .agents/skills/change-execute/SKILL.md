@@ -111,11 +111,11 @@ index or map when one exists. Check the plan against the actual implementation,
 update affected indexes, links, summaries, or copies, remove contradictory
 guidance, and record the result in `evidence.md`.
 
-When subagents are available and a materially rewritten passage may rely on
-hidden implementation context, execution may ask a fresh-context subagent to
-read only the intended audience, task, and actual passage. Record the
-observation as implementation self-check evidence. It does not replace the
-later independent review, and lack of a subagent is not a blocker.
+For each materially rewritten instruction, apply the documentation standard's
+editorial rubric as the author's self-check and record the observation and
+limitations in `evidence.md`. Rely on the later fresh `change-review` for the
+independent reader judgment; do not routinely invoke another reader during
+execution.
 
 Documentation discoveries use the same correction rules as every other task in
 the next section. For example, improving wording in the planned document is an

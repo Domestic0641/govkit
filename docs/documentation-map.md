@@ -6,12 +6,8 @@ documents and starting points. This separate map is needed because one
 worktree contains both project maintenance records and reusable kit source.
 Projects that merely use the kit normally use the
 [default map](../.openspec-kit/standards/documentation-map.md).
-
-The shared [documentation
-standard](../.openspec-kit/standards/documentation.md) owns the rules for
-deciding what to document, who needs it, how related documents work together,
-how to write it, and which files may change. This map records only the source
-repository's placement and ownership differences.
+Like that default, this map identifies locations only; it never grants
+permission to edit them.
 
 ## Source-repository maintenance
 
@@ -40,6 +36,8 @@ The exact distribution boundary is
 `.agents/skills/` and `.openspec-kit/`. Installation and upgrade may later
 copy an exact authorized version into another project.
 
-OpenSpec and roadmap records use the default locations and their governed
-wrappers. The [documentation index](README.md#find-lifecycle-records) provides
-their source-repository entry points, so this local map does not repeat them.
+Accepted requirements remain under `openspec/specs/`, active and archived
+change records remain under `openspec/changes/`, and strategy remains under
+`roadmaps/`. The
+[documentation index](README.md#find-openspec-and-roadmap-records) links those
+entry points, so this local map does not repeat them.

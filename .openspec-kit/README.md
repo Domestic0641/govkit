@@ -21,11 +21,12 @@ The [documentation standard](standards/documentation.md) explains which
 documentation workflow applies; what knowledge, audiences, accuracy,
 placement, progressive disclosure, relationships, writing, and repetition
 require; how a change plans the work; and how to check writing as a new reader.
-The [documentation map](standards/documentation-map.md) gives default project
-and lifecycle locations and explains when a project needs its own local map.
+The [documentation map](standards/documentation-map.md) gives default project,
+OpenSpec, and roadmap locations and explains when a project needs its own
+local map.
 The [documentation-management guide](docs/documentation-management.md)
-explains when documentation belongs in the change lifecycle and when to use
-the focused standalone action.
+explains how OpenSpec changes include documentation work and when to use the
+focused standalone action.
 
 ## Where to start
 
@@ -69,10 +70,12 @@ defines the bounded local checkpoint; push remains separately authorized.
 The supporting
 [manage-documentation](../.agents/skills/manage-documentation/SKILL.md) skill
 improves the completeness, accuracy, organization, and effectiveness of
-project documentation. It discovers and proposes a bounded document, topic, or
-documentation-area result, waits for owner approval, and then performs only
-the approved prompt-driven work with `Phase: None`. It does not enter or route
-lifecycle phases.
+project documentation. It assesses one document, topic, bounded area, or the
+whole repository through completeness, writing-quality, and organization
+lenses. Assessment-only work returns recommendations without editing. An edit
+request waits for approval of an exact proposal and then performs only that
+prompt-driven work with `Phase: None`; it does not create or execute an
+OpenSpec change.
 
 ## What owners should expect
 

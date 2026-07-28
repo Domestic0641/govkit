@@ -48,13 +48,14 @@ Examples:
 
 | Content | Location | Governing owner |
 | --- | --- | --- |
-| Accepted behavior | `openspec/specs/` | OpenSpec specification lifecycle |
-| Active change work and evidence | `openspec/changes/<change>/` | Applicable OpenSpec change workflow |
-| Archived change work | `openspec/changes/archive/` | OpenSpec completion and archive workflow |
-| Active multi-change strategy | `roadmaps/` | Roadmap development |
-| Archived strategy | `roadmaps/archive/` | Roadmap lifecycle |
+| Accepted behavior | `openspec/specs/` | An approved OpenSpec change |
+| Active change work and evidence | `openspec/changes/<change>/` | The applicable `change-*` skill |
+| Archived change work | `openspec/changes/archive/` | `change-complete` |
+| Active multi-change strategy | `roadmaps/` | `roadmap-develop` and authorized completion effects |
+| Archived strategy | `roadmaps/archive/` | `roadmap-develop` or authorized completion |
 
-Always create and revise these records through their governed wrappers.
+Create and revise these records only through the applicable change skill or
+`roadmap-develop`.
 Documentation placement never authorizes creating, revising, accepting,
 synchronizing, or archiving them.
 
@@ -73,8 +74,8 @@ The project map should:
   audience entry point when the project has no separate index.
 
 The project map does not replace the documentation index, copy this map, list
-every file, relocate installed-kit or lifecycle records, or grant permission
-to edit the documents it names.
+every file, relocate installed-kit files, OpenSpec records, or roadmaps, or
+grant permission to edit the documents it names.
 
 For example, a project that keeps its official runbooks in a top-level
 `runbooks/` folder records that difference and updates the entry points used by

@@ -14,7 +14,7 @@ Orient before acting:
 - Root documentation describes this source repository and its maintenance work;
   the kit's installed-user orientation begins at `.openspec-kit/README.md`.
 - For the project documentation index and links to the local placement map,
-  kit guidance, strategy, and lifecycle records, read
+  kit guidance, OpenSpec changes, and roadmaps, read
   `docs/README.md`.
 
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->

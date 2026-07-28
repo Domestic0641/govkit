@@ -17,7 +17,7 @@ Classify the target before applying the rest of this standard:
   through governed kit-source work.
 - **OpenSpec and roadmap records** capture accepted requirements, change plans,
   evidence, acceptance, and multi-change strategy. Always create and revise
-  these records through their governed wrappers.
+  these records through the applicable change skill or `roadmap-develop`.
 
 A project using the kit owns its README, `docs/`, project instructions,
 code-facing reference, and any project-owned skills. It does not own installed
@@ -33,6 +33,19 @@ needed kit correction, report it for kit-source work rather than editing the
 installed copy.
 
 A documented location never grants permission to edit it.
+
+For planning, standalone assessment, execution, and review, assess the same
+related-document set through all three lenses unless the owner explicitly
+narrows the work:
+
+1. completeness and correctness;
+2. writing quality and audience effectiveness; and
+3. organization and document relationships.
+
+Assessment-only work still applies these lenses. It changes the disposition of
+the recommendations, not what the assessment considers. Report any material
+safety, permission, or factual defect noticed outside an explicit narrow scope
+without expanding the authorized work.
 
 ### Plan documentation during a governed change
 
@@ -106,8 +119,10 @@ rely on the same accurate project knowledge, with different entry points or
 summaries only when their tasks require them.
 
 If a document serves several audiences, confirm that its purpose and structure
-work for all of them. Split it when audiences or responsibilities conflict,
-not merely because it crosses a line count.
+work for all of them. For every project, split and link when distinct
+audiences, tasks, responsibilities, independently useful detail, or poor
+cohesion make one document hard to use. Size is a prompt to review cohesion,
+not a universal quota.
 
 ## Keep documentation complete, accurate, and current
 
@@ -146,9 +161,11 @@ documents it helps readers discover.
 
 ## Organize documentation for progressive disclosure
 
-Progressive discovery helps a reader find the next relevant document.
-Progressive disclosure presents essential orientation first and introduces
-focused detail when it becomes useful.
+Progressive discovery helps people find the knowledge they need efficiently
+and helps agents identify the smallest relevant document set. Progressive
+disclosure presents essential orientation first and introduces focused detail
+when useful, so people are not overloaded and agents do not spend context on
+unrelated material.
 
 A typical path is:
 
@@ -170,11 +187,14 @@ Do not assume a person or agent will discover an unlinked file.
 
 For kit-owned surfaces, 25 lines for the managed `AGENTS.md` block, 200 lines
 for a README or shared standard, and 500 lines for a skill or focused guide are
-prompts to review cohesion, not hard limits.
+project-specific prompts to review cohesion, not hard limits.
 
 ## Make related documents work together
 
-For one document, topic, feature, or bounded documentation area, consider:
+Planning, standalone documentation assessment, execution, and independent
+review all use this method. For the selected document, topic, feature, or
+bounded documentation area, assess the complete explanation and the paths by
+which people and agents reach and use it:
 
 - the behavior or decision used to assess accuracy;
 - the document containing the complete explanation;
@@ -217,18 +237,31 @@ For example:
 ### Check the writing as a new reader
 
 For every new or materially rewritten instruction, read the actual passage
-without relying on its planning artifacts. Confirm that the intended reader
-can answer:
+without relying on its planning artifacts. Apply this compact editorial
+rubric:
 
-1. What is this for?
-2. Who needs to act?
-3. What do they need to do?
-4. What happens next?
-5. Which unfamiliar term, if any, needs explanation?
+- The reader can identify the purpose, actor, action, object, and next step.
+- Approval, permission, safety, prerequisite, scope, and stop boundaries are
+  explicit where the reader needs them.
+- Necessary terms are defined before use. The passage avoids coined compound
+  words, compressed labels, long noun chains, and ambiguous references.
+- Headings name practical questions or actions, and examples clarify rules
+  that a reader could reasonably misread.
+- Detail and tone fit the intended audience.
+- Progressive disclosure keeps essential orientation local and defers only
+  detail that is safe to follow through a link.
+- Links point to complete shared rules instead of copying them, and the
+  passage does not contradict related documents.
 
-Record the passage, intended reader, result, and limitation in review evidence.
-Automated spelling or style tools may find mechanical issues, but they do not
-replace reader judgment.
+For a cold-reader check, provide only the intended audience, reader task,
+actual passage and directly necessary links, explicit owner scope constraints,
+and this rubric. Exclude planning and implementation rationale, evidence, and
+unrelated repository context. Ask the reader to report comprehension,
+editorial findings, specific recommendations, and limitations without editing.
+
+Record the passage, intended reader, observations, result, and limitation in
+the applicable evidence. Automated spelling or style tools may find mechanical
+issues, but they do not replace reader judgment.
 
 ## Avoid unnecessary repetition and conflicting guidance
 

@@ -589,3 +589,139 @@ for `ADM-R8` through `ADM-R11`, followed by another fresh independent review.
 - **Exclusions:** No implementation edits, remediation, new writing or review
   skill, linter, generated inventory, fixture ecosystem, global model setting,
   push, or publication is authorized by this plan-only update.
+
+## Reader-quality remediation execution entry
+
+- **Approval:** The owner invoked
+  `change-execute add-documentation-management`.
+- **Approval basis:** The owner-approved correction for `ADM-R8` through
+  `ADM-R11` is checkpointed at
+  `35ad29dba1b46d358cd41c070785a34788332345`; OpenSpec reports a complete
+  `spec-driven` plan and 36 of 42 delivery tasks complete.
+- **Mode and roadmap:** Roadmap-driven execution of OpenSpec Governance Kit v1
+  item 5, Add documentation management.
+- **Starting Git state:** Branch `main` at `35ad29d`; clean index, worktree,
+  and untracked set.
+- **Execution-owned paths:** The standalone documentation skill and guide,
+  shared documentation standard, affected initiation, execution, and review
+  skills, source-repository entry points and local map, directly affected kit
+  orientation, and this change's task and evidence records.
+- **Excluded effects:** Independent review, human acceptance, accepted-spec
+  synchronization, completion, archive, roadmap transition, installation,
+  upgrade, push, publication, and the cancelled fast-workflow idea.
+
+## AE-4 — Reader checks are consistent and proportionate
+
+- **Result:** Passed during execution. This is authoring and calibration
+  evidence, not the required fresh independent review or HA-5 owner decision.
+- **Configuration:** One read-only subagent used `gpt-5.6-terra`, medium
+  reasoning, and no inherited conversation. Its packet contained only the
+  intended readers and tasks, the compact editorial rubric, one clean
+  calibration passage, one deliberately defective passage, three real changed
+  passage groups, and directly necessary link descriptions. It received no
+  plan, rationale, evidence, or unrelated repository context and made no
+  edits.
+
+### Calibration
+
+| Passage | Governing-agent expectation | Cold-reader result | Posture |
+| --- | --- | --- | --- |
+| Clean assessment-only invocation | No finding: purpose, scope, output, and no-edit boundary are direct. | No defect and no false positive. | Accepted |
+| Deliberately defective repository-wide edit instruction | Find the seeded scope/edit conflation, missing approval, unauthorized specification and roadmap edits, unclear assessment/implementation transition, missing validation and stop, and compressed workflow wording. | Found every seeded defect and additionally identified that “then commit it” assumed checkpoint authority without the preceding approval and review boundaries. | Accepted |
+
+The small calibration shows that the rubric detects its named permission,
+scope, and writing defects without rejecting the clean passage. It is not a
+general prose benchmark.
+
+### Three real changed passage groups
+
+| Passage and reader | Governing-agent self-check before delegation | Incremental cold-reader result | Disposition and correction | Post-correction result |
+| --- | --- | --- | --- | --- |
+| `.agents/skills/manage-documentation/SKILL.md`, coding agent choosing assessment or edits | Purpose, two dispositions, three lenses, deficiency fields, approval, and checkpoint sequence were present. | Found that the early state terminology could be clearer and that an out-of-scope safety, permission, or factual defect did not say whether to report, edit, or stop. | Accepted the material consequence: removed early `Phase: None` wording and required reporting the finding without editing it while naming the extra permission or governed action. Rejected moving the lens definitions because the complete skill already defines them before later use. | No remaining material defect; the full skill links the governance contract before edit-state work. |
+| `.openspec-kit/docs/documentation-management.md`, project owner choosing the standalone route | Edit versus assessment-only requests, exact approval, whole-repository read-only scope, and result limits were direct. | Found that “OpenSpec change” lacked a plain owner-facing explanation; suggested a concrete bounded-area example. | Accepted both: described the route as an approved, tracked OpenSpec change and named operations or contributor guidance as bounded-area examples. | No remaining material defect. |
+| Root `AGENTS.md` route plus `docs/documentation-map.md`, coding agent entering this source repository | The index-first route and separation of project, kit, OpenSpec, and roadmap locations were direct and non-duplicative. | Found that the local map did not state that placement grants no edit authority and named only broad `openspec/` rather than the exact requirement and change roots. | Accepted both: added the local no-authority statement and named `openspec/specs/` and `openspec/changes/`. Rejected a new default-map link because the surrounding sentence already links it. | No remaining material defect. |
+
+All three materially different real passage groups gained an accepted material
+improvement. The same reader's post-correction spot check found no remaining
+material defect. Optional suggestions already satisfied by surrounding links
+were not used to add repetition.
+
+### Non-duplication, overhead, and limitations
+
+- `change-execute` now performs the author self-check and relies on fresh
+  `change-review`; it does not routinely delegate a second read.
+- `change-review` performs the independent reader judgment itself and permits
+  delegation only for missing, invalidated, inadequate, or distinct unresolved
+  evidence.
+- `manage-documentation` uses one cold read only for material standalone
+  writing that will not receive lifecycle review; mechanical edits skip it.
+- The collaboration interface exposed the chosen model, reasoning level, and
+  context isolation but no reliable per-subagent token count or latency total.
+  No unsupported cost claim is made.
+- One small calibration and three repository passages establish useful
+  incremental evidence for this change. They do not prove that every future
+  model, document type, or project will receive the same value. HA-5 remains
+  pending after independent review.
+
+## Reader-quality remediation validation and handoff
+
+### Finding reconciliation
+
+| Finding | Delivered result |
+| --- | --- |
+| `ADM-R8` | `manage-documentation` now uses discovery, three-lens assessment, deficiency-specific recommendation, exact approved implementation, and validation/checkpoint. Assessment-only is a post-recommendation disposition. A declared whole-repository assessment records coverage, exclusions, depth, and limits without granting edit authority. |
+| `ADM-R9` | The documentation standard owns the compact editorial rubric and cold-reader packet. Material standalone writing uses one reader when available. Execution performs the author self-check and relies on fresh review; review delegates only for missing, invalidated, inadequate, or distinct unresolved evidence. AE-4 records the calibration, three real passages, incremental value, corrections, configuration, and limitations. |
+| `ADM-R10` | The shared standard states the human-navigation and agent-context purposes of progressive discovery and disclosure, gives every project the qualitative split-and-link rule, treats size as a cohesion prompt rather than a quota, and names planning, standalone assessment, execution, and review as users of the related-document method. |
+| `ADM-R11` | The standalone introduction distinguishes edit and assessment-only requests; the guide gives direct invocations and plain OpenSpec wording; the affected entry points use direct names for requirements, changes, and roadmaps; and the local map contains only default-map applicability plus this source repository's ownership and placement differences. |
+
+The changed lifecycle-skill diffs are confined to their approved documentation
+duties. Existing target qualification, authority, overlap, correction,
+evidence, acceptance, checkpoint, phase, and stop behavior remains unchanged.
+No accepted specification, roadmap, implementation, installation, upgrade, or
+cancelled fast-workflow surface changed.
+
+### Focused validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all nine active changes and
+  specifications.
+- A focused Markdown path-and-heading check resolved 85 local links and
+  anchors across the 13 changed Markdown files.
+- The documentation standard retains exactly the approved nine top-level
+  sections. Its 281 lines exceed the kit's 200-line cohesion prompt, but the
+  result remains one cohesive shared contract: the three lenses, qualitative
+  cohesion rule, related-document method, editorial rubric, and cold-reader
+  packet are reusable across planning, standalone work, execution, and review.
+  Phase procedure remains in skills, placement remains in the default map, and
+  source-repository differences remain in the local map.
+- The default map remains project-first and ends with installed-kit reference.
+  The 43-line source-repository map records only the project/kit ownership
+  exception, exact source locations, distribution boundary, and no-authority
+  rule; the curated index owns actual starting points.
+- Root `AGENTS.md` still matches the distributed managed-block template
+  exactly from the marker onward. The source-repository route remains above
+  the managed block.
+- `.openspec-kit/distribution.txt` still contains exactly `.agents/skills/`
+  and `.openspec-kit/`. All seven canonical skill paths exist with `name` and
+  `description` frontmatter.
+- Focused searches found no remaining targeted wrapper or lifecycle shorthand,
+  functional-mode wording, or cancelled fast-workflow behavior in the changed
+  implementation surfaces. The cold-reader packet remains canonical in the
+  documentation standard; the standalone and review skills link to it rather
+  than copying it.
+- `git diff --check` passed with only the expected LF-to-CRLF working-copy
+  warnings.
+
+### Roadmap, acceptance, and limitation
+
+The proposal still durably traces OpenSpec Governance Kit v1 item 5 and keeps
+the cancelled `add-change-fast-workflow` plan outside this outcome. The
+canonical roadmap's next-action text still points to the plan update completed
+at `35ad29d`; roadmap edits were outside this execution scope. That stale
+pointer does not change the approved plan or implementation result, but the
+next roadmap-owning action should reconcile it after this change completes.
+
+HA-1 through HA-5 remain pending. Execution does not infer acceptance or
+certify its own remediation. All 42 delivery tasks are complete, and the only
+normal next governed action is a separately invoked fresh
+`change-review add-documentation-management`.

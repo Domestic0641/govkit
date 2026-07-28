@@ -3,22 +3,27 @@
 Documentation management improves the completeness, accuracy, organization,
 and effectiveness of project documentation. It works in two ways:
 
-- When a change uses the kit's `change-*` workflows, documentation is planned,
-  delivered, and reviewed with the rest of that change.
+- During an approved, tracked OpenSpec change, documentation is planned,
+  delivered, and reviewed with the rest of the approved work.
 - When no project behavior or recorded OpenSpec or roadmap decision needs to
   change, the standalone action can improve one document, one topic across
-  related documents, or one bounded documentation area.
+  related documents, one named documentation area such as operations or
+  contributor guidance, or assess the whole repository without editing.
 
 For a standalone edit, ask the agent to use `manage-documentation` and name the
 document, topic, or outcome you want improved. The agent will inspect the
 relevant documents, propose an exact set of changes, and wait for your approval
-before editing. An assessment-only request stops with findings and
-recommendations.
+before editing.
+
+For an assessment without edits, say, “Use `manage-documentation` to assess
+the documentation for `<document, topic, area, or whole repository>` only.
+Report findings and recommendations; do not edit files.” The result states
+what was covered, what was excluded, and any limits on the assessment.
 
 Most projects use the default [documentation
 map](../standards/documentation-map.md) without extra configuration.
 
-## What happens during a governed change
+## What happens during an OpenSpec change
 
 Documentation uses the same change workflow and delivery task list as
 implementation:
@@ -59,15 +64,21 @@ when you want to:
   map, entry points, or links; or
 - receive a read-only assessment and recommendation.
 
-The skill starts with read-only discovery. It identifies a bounded scope,
-selects the applicable modes, and examines how related documents work
-together. For an edit request, it presents **Proposed documentation changes**
-and edits only after the owner approves that exact set.
+The skill uses five stages: discover the relevant documents, assess them,
+recommend specific improvements, implement only an approved edit set, and
+validate and checkpoint the result. It checks completeness and correctness,
+writing quality and audience effectiveness, and organization and document
+relationships together unless you explicitly narrow the request.
 
-This focused action does not start a change lifecycle or edit implementation,
-specifications, active changes, evidence, or roadmaps. If the documentation
-problem depends on changing one of those surfaces, it reports the correct
-change or roadmap workflow instead.
+For an edit request, it presents **Proposed documentation changes** with each
+deficiency, evidence, consequence, improvement, affected documents, and proof.
+It edits only after you approve that exact set. Assessment-only work stops
+after recommendations and does not create a checkpoint.
+
+This focused action does not create or execute an OpenSpec change, edit
+implementation, revise accepted requirements or change records, or alter a
+roadmap. If the documentation problem depends on one of those effects, it
+reports which change or roadmap action must handle it.
 
 ## How indexes and maps differ
 

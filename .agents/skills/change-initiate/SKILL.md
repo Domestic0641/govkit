@@ -140,6 +140,10 @@ placement or affected relationships are unclear. Apply this shared assessment
 method directly; do not invoke the standalone `manage-documentation` workflow
 inside planning.
 
+Assess completeness and correctness, writing quality and audience
+effectiveness, and organization and document relationships together. Narrow a
+lens only when an explicit owner scope constraint requires it.
+
 Put one complete documentation plan in `design.md` for a `spec-driven` change.
 If another schema has no design artifact, use one existing planning artifact.
 Use one linked support file inside the change only when the complete plan would
