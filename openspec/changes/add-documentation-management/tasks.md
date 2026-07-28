@@ -114,6 +114,6 @@
 ## 16. Correct the Clarified Reader Route
 
 - [x] 16.1 Reconcile the owner's clarification across `ADM-R19`, the proposal, design, documentation-management and change-review specifications, task ledger, and evidence while preserving the corrected sweep scope, exclusions, roadmap outcome, and stable AE and HA IDs.
-- [ ] 16.2 Move the fresh-reader subagent into substantial `manage-documentation` assessment before recommendations, require the governing agent to incorporate useful comments into the recommendation list, remove the redundant reader from `change-review`, and preserve `change-execute`'s existing post-writing cold read.
-- [ ] 16.3 Align the documentation standard and owner guide, cold-read the corrected substantive passages during remediation, and evaluate every reader comment without treating the reader as responsible for scope, facts, or final judgment.
-- [ ] 16.4 Run focused reader-routing, scope, exclusion, passage-evidence, link, distribution, managed-block, strict OpenSpec, and `git diff --check` validation; update evidence; checkpoint exact paths; and stop for fresh independent review.
+- [x] 16.2 Move the fresh-reader subagent into substantial `manage-documentation` assessment before recommendations, require the governing agent to incorporate useful comments into the recommendation list, remove the redundant reader from `change-review`, and preserve `change-execute`'s existing post-writing cold read.
+- [x] 16.3 Align the documentation standard and owner guide, cold-read the corrected substantive passages during remediation, and evaluate every reader comment without treating the reader as responsible for scope, facts, or final judgment.
+- [x] 16.4 Run focused reader-routing, scope, exclusion, passage-evidence, link, distribution, managed-block, strict OpenSpec, and `git diff --check` validation; update evidence; checkpoint exact paths; and stop for fresh independent review.

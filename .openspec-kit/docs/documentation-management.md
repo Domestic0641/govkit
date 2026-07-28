@@ -9,7 +9,8 @@ and effectiveness of project documentation. It works in two ways:
 - When no project behavior or recorded OpenSpec or roadmap decision needs to
   change, the standalone action can improve one document, one topic across
   related documents, one named documentation area such as operations or
-  contributor guidance, or assess the whole repository without editing.
+  contributor guidance, or assess the whole repository without editing. A
+  substantial assessment uses a fresh reader before producing recommendations.
 
 Ask the agent to use `manage-documentation` and name the document, topic, area,
 or whole repository you want assessed. Every request starts read-only and
@@ -47,9 +48,8 @@ implementation:
    those tasks alongside implementation and obtains a cold read for every
    substantively new or rewritten documentation surface before validation.
 3. [change-review](../../.agents/skills/change-review/SKILL.md) checks the
-   delivered documents, links, and writing independently. For substantive
-   writing, review obtains its own context-isolated reader observation,
-   evaluates every comment, and turns only useful comments into findings.
+   delivered documents, links, writing, and execution evidence independently
+   without delegating another reader.
 4. [change-complete](../../.agents/skills/change-complete/SKILL.md) requires
    that review and any planned owner acceptance before completion.
 
@@ -80,6 +80,13 @@ when you want to:
 
 The skill discovers the relevant surfaces, assesses them, recommends specific
 improvements, and groups them into coherent batches with one pathway each.
+For a substantial assessment, including a whole-repository sweep, it first
+records passage-specific observations, then runs one context-isolated
+read-only fresh-reader subagent. The governing agent evaluates every comment
+and incorporates useful comments into the applicable recommendations. The
+report also records rejected comments with reasons and the reader's
+limitations.
+
 The recommendation report is the complete proposed change set. You may select
 one independent batch, several batches, all batches, or none; the agent does
 not present the recommendations a second time. It checks completeness and
@@ -95,9 +102,9 @@ independent prompt-driven batches remain separately selectable.
 
 After your decision, the agent implements selected prompt-driven batches that
 are safe in the recorded sequence and routes selected change-driven batches to
-`change-initiate`. Substantive prompt-driven writing follows the documentation
-standard's [single cold-read procedure](../standards/documentation.md#check-the-writing-as-a-new-reader)
-before validation.
+`change-initiate`. It re-reads and validates prompt-driven edits against the
+selected recommendations and the assessment's reader contribution without
+running a second reader by default.
 
 This focused action does not create or execute an OpenSpec change, edit
 implementation, revise accepted requirements or change records, or alter a

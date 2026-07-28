@@ -1832,3 +1832,75 @@ roadmap-owned.
 - **Excluded effects:** No roadmap, accepted-specification, generated-workflow,
   completion, archive, installation, upgrade, push, or publication change is
   authorized. `ADM-R20` remains roadmap-owned.
+
+## Clarified reader-routing remediation
+
+- **Plan checkpoint:** `5ce5e6d` (`change-update: correct documentation reader
+  routing`) reconciles `ADM-R19`, the proposal, design, delta specifications,
+  and task ledger before implementation.
+- **Superseded evidence:** Earlier entries that describe a review-owned reader
+  record the first, mistaken interpretation and are retained as history. This
+  section supplies the current reader-routing result.
+- **Standalone assessment:** `manage-documentation` now runs one
+  context-isolated read-only fresh-reader subagent after the governing agent's
+  passage observations and before a substantial assessment's recommendation
+  report. The governing agent evaluates every comment, incorporates useful
+  comments into deficiency-specific recommendations, and records rejected
+  comments with reasons and reader limitations.
+- **No duplicate standalone read:** Approved prompt-driven edits are re-read
+  and validated against the selected recommendations and assessment reader
+  contribution without a second reader by default.
+- **Lifecycle routing:** `change-execute` retains its existing post-writing
+  cold read before validation. `change-review` applies the editorial rubric,
+  verifies delivered passages and execution reader evidence, and does not
+  delegate another reader.
+- **Cold-reader configuration and packet:** One read-only `gpt-5.6-terra`
+  subagent used medium reasoning with no inherited conversation. It received
+  only the corrected assessment, execution, review, standard, and owner-guide
+  passages; intended readers and tasks; required routing behavior; and the
+  editorial rubric. It received no planning records, findings, evidence,
+  roadmaps, Git history, or unrelated repository context and made no edits.
+- **Reader result and disposition:** The reader found the routing clear and
+  consistent with no material issue. It passed purpose, actor, timing, object,
+  responsibility, approval and stop boundaries, isolation, packet limits,
+  governing-agent authority, and terminology. Its optional recommendation to
+  state rejected-comment reasons and limitations in the owner guide was
+  accepted and applied. No recommendation was rejected.
+- **Reader limitations:** The reader assessed only the supplied passages and
+  did not verify planning alignment, repository facts, links, implementation
+  evidence, roadmap state, Git history, or broader contradictions. The
+  governing remediation performs those checks.
+
+### Focused and strict validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications.
+- `openspec.cmd instructions apply --change add-documentation-management
+  --json` reported all 72 tasks complete after this evidence and task-ledger
+  update.
+- Focused routing checks confirmed that the standalone reader instruction
+  precedes the recommendation report, standalone implementation has no second
+  reader by default, `change-execute` is unchanged from `13175d6`, and neither
+  the review skill nor review delta specification delegates a reader.
+- A focused Markdown check resolved 27 relative link targets across the four
+  changed implementation documents.
+- The source-repository target simulation still found 27 tracked
+  documentation paths under the declared roots with no `.codex/`, `openspec/`,
+  or `roadmaps/` leak.
+- All seven delivered skills retain matching `name` and `description`
+  frontmatter. `.openspec-kit/distribution.txt` remains exactly
+  `.agents/skills/` and `.openspec-kit/`.
+- The managed root `AGENTS.md` block still matches its template. No generated
+  workflow, roadmap, or accepted specification changed.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+### Clarification remediation handoff
+
+The reader-routing interpretation error is corrected across the plan,
+specifications, implementation, guide, finding, tasks, and evidence. This
+remediation does not certify itself or close the review finding. After the
+exact local checkpoint, the next normal action remains a fresh independent
+`change-review add-documentation-management`. `ADM-R20` remains separately
+roadmap-owned.

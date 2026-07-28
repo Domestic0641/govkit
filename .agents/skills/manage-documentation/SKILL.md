@@ -105,6 +105,17 @@ writing lens was applied. Turn every material style defect into the same
 deficiency-specific recommendation record used for accuracy or organization
 defects.
 
+After completing those passage observations and before preparing the
+recommendation report, run the documentation standard's
+[fresh-reader procedure](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
+Use one context-isolated read-only subagent for a substantial assessment,
+including a whole-repository sweep. Evaluate every reader comment against the
+actual passages, applicable standards, project facts, and owner scope.
+Incorporate useful comments into the applicable deficiency-specific
+recommendations, and record the reader's contribution, rejected comments with
+reasons, and limitations in the report. The reader does not determine scope,
+facts, authority, or the final recommendation set.
+
 Present one recommendation report containing:
 
 - the intended result and bounded scope;
@@ -113,6 +124,7 @@ Present one recommendation report containing:
 - the declared coverage record, including passage-specific writing
   observations for every document or skill claimed as deeply reviewed in a
   substantial or whole-repository assessment;
+- the fresh reader's contribution, comment dispositions, and limitations;
 - assessment-only targets and the governed route required to correct them;
 - each deficiency and its complete record above;
 - entry points or copies to reconcile and excluded governed surfaces; and
@@ -199,14 +211,14 @@ Do not create, execute, review, or complete an OpenSpec change from this skill.
 Those actions apply the standard's assessment method directly; they do not
 nest this standalone approval and checkpoint procedure.
 
-Before validation, complete the documentation standard's
-[new-reader check and cold-read procedure](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
-The result should confirm that the intended reader can identify the purpose,
-next action, and relevant boundaries without material ambiguity.
+Before validation, re-read the result against the selected recommendations
+and the assessment's reader contribution. Do not run a second reader by
+default; the standalone reader belongs to assessment before recommendations.
 
 ## Validate, checkpoint, and stop
 
-Re-read every changed path and confirm the required reader evidence exists.
+Re-read every changed path and confirm the assessment reader evidence exists
+when the approved work followed a substantial assessment.
 Check completeness, accuracy against the identified project reality,
 organization, progressive disclosure, affected links, writing quality, and
 unnecessary or conflicting repetition. Run project-specific focused
