@@ -273,3 +273,148 @@ cold-reader checklist, evidence that the checklist was applied, and an
 outcome-first rewrite of this change's affected surfaces. A general Codex
 writing system, new writing skill, repository-wide prose sweep, linter, or
 evaluation platform would be a separate outcome and is not part of this route.
+
+## Fresh independent review of `c5a2578`
+
+- **Reviewed checkpoint:** `c5a2578`
+- **Result:** Failed. The refinement materially improves the documentation,
+  but the standalone assessment contract and optional subagent policy are not
+  yet precise enough for acceptance.
+- **Verification:** All 36 delivery tasks are marked complete, strict
+  validation passes, the execution diff is internally coherent, and a new
+  Terra/medium fresh-context A/B reading preferred the refined passages.
+
+## ADM-R8 — Assessment and recommendation are not yet a complete operating phase
+
+- **Severity:** Blocking
+- **Affected requirements and paths:** Focused standalone documentation action;
+  `.agents/skills/manage-documentation/SKILL.md:16-79`,
+  `.agents/skills/manage-documentation/SKILL.md:88-99`, and
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md:151-202`
+- **Evidence:** The skill now separates discovery, proposal, implementation,
+  and validation at heading level, but each functional mode has only a
+  one-sentence description. It does not tell the agent how to identify a
+  deficiency, connect it to evidence and the applicable standard, or turn it
+  into one specific proposed improvement. The proposed-changes list names
+  scope and affected documents but does not require a deficiency-by-deficiency
+  assessment. The broad-scope rule also treats repository-wide assessment and
+  repository-wide redesign as if they require the same route.
+- **Consequence:** Two agents can apply the same mode and produce materially
+  different assessments. A useful read-only whole-repository documentation
+  assessment is unnecessarily prevented even though only the resulting
+  redesign, migration, governed decision, or implementation may require a
+  lifecycle wrapper.
+- **Classification:** Plan and implementation defect
+- **Required disposition:** Define five explicit stages: discovery, assessment,
+  recommendation, approved implementation, and validation/checkpoint. For each
+  functional mode, require the recommendation phase to identify the observed
+  deficiency, evidence and applicable standard, reader or system consequence,
+  exact proposed improvement, affected documents and relationships, and proof.
+  Permit a named whole-repository assessment in read-only mode with declared
+  coverage, exclusions, and limitations. Route only proposed implementation
+  that changes governed decisions or requires a project-wide redesign,
+  migration, or other durable core outcome. Keep assess-only work checkpoint
+  free unless the owner separately approves a durable report file; checkpoint
+  every approved edit set through the existing explicit-path procedure.
+
+## ADM-R9 — The cold-reader subagent policy has useful evidence but no economical invocation contract
+
+- **Severity:** High
+- **Affected requirements and paths:** Documentation plan delivery and
+  independent documentation audit;
+  `.agents/skills/change-execute/SKILL.md:114-118`,
+  `.agents/skills/change-review/SKILL.md:94-99`,
+  `openspec/changes/add-documentation-management/specs/change-execution/spec.md:19-22`,
+  and
+  `openspec/changes/add-documentation-management/specs/change-review/spec.md:29-33`
+- **Evidence:** The execution cold read found five real defects that were
+  corrected. A separate blind A/B evaluation using `gpt-5.6-terra` with medium
+  reasoning and no inherited conversation independently preferred the refined
+  passages and confirmed the clearer assessment/edit split, direct invocation,
+  index-first route, and reduced map duplication. It also found residual
+  ambiguities. Both checks concluded that this evidence is not sufficient to
+  mandate routine subagent use. The current skills independently allow the
+  same kind of subagent in execution and review without saying when the second
+  call adds evidence rather than repeats the first. They also do not define the
+  input packet, output record, or overhead measurement.
+- **Consequence:** A material documentation change may pay twice for nearly
+  the same observation, while different prompts produce incomparable evidence.
+  Supplying the whole standard would also make the reader less “cold” and
+  increase context cost.
+- **Classification:** Plan and implementation design defect
+- **Required disposition:** Keep the cold reader optional and targeted. Define
+  one minimal packet containing the intended reader, their task, the actual
+  passage, and comprehension questions; exclude plans, rationale, evidence,
+  and the full standard. The governing agent remains responsible for standards
+  compliance. Prefer one execution cold read when a materially rewritten
+  instruction or entry point is likely to rely on hidden context. Review
+  should not repeat it by default; invoke a new reader only when execution
+  evidence is absent, stale after remediation, inadequate, or the independent
+  reviewer identifies a material unresolved comprehension risk. Record the
+  model/configuration when known, incremental defects found, corrections
+  caused, latency or usage when available, and limitations. Do not have the
+  cold reader invoke `manage-documentation`: that would load governance,
+  standards, maps, approval, and checkpoint procedure and defeat both
+  freshness and low overhead.
+
+## ADM-R10 — Progressive disclosure and cohesion guidance are incomplete outside kit-owned files
+
+- **Severity:** High
+- **Affected requirement and path:** Effective documentation system;
+  `.openspec-kit/standards/documentation.md:103-111`,
+  `.openspec-kit/standards/documentation.md:147-187`
+- **Evidence:** The standard defines progressive discovery and disclosure but
+  does not state their operational goals: helping people find what they need
+  efficiently and helping agents avoid loading irrelevant material into their
+  context windows. It gives one general audience/responsibility split rule,
+  but its only explicit cohesion-review prompts are restricted to kit-owned
+  surfaces. “Make related documents work together” lists a useful
+  documentation neighborhood without saying that planning, standalone
+  assessment, execution, and review apply that method.
+- **Consequence:** Projects receive less guidance than the kit for deciding
+  when a document should split and link, and readers cannot easily tell when
+  the related-document section is operationally relevant.
+- **Classification:** Plan and implementation documentation defect
+- **Required disposition:** State the human-navigation and agent-context
+  purposes of progressive disclosure. Add general qualitative split-and-link
+  guidance for every project: split when distinct audiences, tasks,
+  responsibilities, independently useful detail, or poor cohesion make one
+  document hard to use; treat size as a review prompt rather than a quota.
+  Keep numeric kit thresholds only as kit-specific examples if they remain
+  useful. Introduce the related-document section as the shared assessment
+  method used by planning, standalone documentation management, delivery, and
+  review.
+
+## ADM-R11 — The refined cold-reader surfaces retain small but consequential seams
+
+- **Severity:** High
+- **Affected paths:** `.agents/skills/manage-documentation/SKILL.md:12-14`,
+  `.openspec-kit/docs/documentation-management.md:12-16`,
+  `AGENTS.md:16-18`, and `docs/documentation-map.md:43-45`
+- **Evidence:** The blind A/B evaluation found the refined versions materially
+  better, but the skill introduction still says every request presents changes
+  for approval even though assess-only work does not. The owner guide provides
+  a direct edit invocation but not an equivalent assessment-only invocation.
+  “Governed wrapper,” “lifecycle wrapper,” and “lifecycle records” remain
+  unexplained at cold entry points. The local map correctly removed the
+  lifecycle table, but its remaining wrapper sentence is less immediately
+  understandable than direct language about requirements, change records, and
+  roadmaps.
+- **Consequence:** A skim reader can still misunderstand whether an assessment
+  needs approval and may need internal vocabulary translated before choosing
+  the next action.
+- **Classification:** Implementation writing defect
+- **Required disposition:** Qualify the skill introduction with “for an edit
+  request,” add one direct assessment-only invocation to the guide, and replace
+  the remaining entry-point shorthand with ordinary descriptions or a useful
+  link. Preserve the cleaner index/map division rather than restoring the
+  duplicated lifecycle table.
+
+## Smallest correction route after `c5a2578`
+
+Use one combined `change-update` and remediation pass within
+`add-documentation-management`. Reconcile the standalone assessment contract,
+subagent invocation policy, progressive-disclosure and cohesion guidance, and
+the four residual cold-reader seams. Do not add a separate documentation
+writer/reviewer skill. After remediation, repeat strict validation and a fresh
+independent review. The existing HA-1 through HA-4 remain pending.

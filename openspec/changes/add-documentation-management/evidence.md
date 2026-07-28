@@ -472,3 +472,73 @@ review.
 - Static and execution cold-reader checks establish structure and observed
   clarity, not final acceptance. Fresh independent review must reassess the
   changed plan and implementation. HA-1 through HA-4 remain pending.
+
+## Fresh independent review — `c5a2578`
+
+### Result
+
+- **Result:** Failed. The refined implementation is materially better than the
+  preceding version, but four actionable findings remain. They are recorded as
+  `ADM-R8` through `ADM-R11` in [`findings.md`](findings.md).
+- **Reviewer scope:** Planning and implementation remained read-only. Review
+  writes are limited to `findings.md`, this evidence entry, and the exact
+  review checkpoint.
+- **Qualification:** The worktree was clean at `c5a2578`; OpenSpec reported all
+  36 tasks complete and a complete `spec-driven` change.
+
+### Upstream verification and standards assessment
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | 36/36 tasks are marked complete; the planned documentation surfaces and lifecycle integrations exist. |
+| Correctness | Failed. Whole-repository assessment is conflated with whole-repository redesign, and the functional modes do not define a repeatable deficiency-to-recommendation method. |
+| Coherence | Failed. Optional cold-reader use can be duplicated between execution and review, and the shared progressive-disclosure and cohesion guidance does not fully explain its project-wide purpose. |
+
+Checks:
+
+- `openspec.cmd status --change add-documentation-management --json` reported
+  a complete `spec-driven` plan.
+- `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported all 36 tasks complete.
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all nine active changes and
+  specifications.
+- `git diff --check 994ac6e c5a2578` passed.
+- The execution checkpoint changed the 15 planned implementation, task, and
+  evidence paths and the review began from a clean worktree.
+
+### Controlled fresh-context A/B check
+
+A new read-only subagent ran with `gpt-5.6-terra`, medium reasoning, and no
+inherited conversation. It compared only the four named passages at the plan
+checkpoint and execution checkpoint. It was expressly denied the change plan,
+evidence, design rationale, standards, and conversation.
+
+The reader preferred the refined version for all four surfaces. It independently
+confirmed these improvements:
+
+- routine completeness, accuracy, writing-quality, and organization work is
+  now in scope;
+- assessment-only and edit flows are separated in the procedure;
+- the owner receives a direct invocation and approval expectation;
+- `.agents/skills/` ownership is classified correctly;
+- agents begin at the documentation index; and
+- the local map no longer repeats the lifecycle-record table.
+
+It also found that the skill introduction still overgeneralizes approval,
+assessment-only lacks an equally direct owner invocation, several wrapper and
+lifecycle terms remain opaque, and the local map's remaining lifecycle sentence
+is less direct than it should be.
+
+This controlled check and execution's earlier five useful findings establish
+that a fresh reader can improve these documents. They do not establish that
+routine subagent invocation is worth its additional cost, or that invoking one
+in both execution and review adds independent value. The current runtime did
+not expose a reliable per-subagent token or latency total, so no cost-benefit
+claim is recorded.
+
+### Acceptance and route
+
+HA-1 through HA-4 remain pending. The result is not ready for acceptance or
+completion. The smallest correction is one combined plan update and remediation
+for `ADM-R8` through `ADM-R11`, followed by another fresh independent review.
