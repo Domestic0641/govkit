@@ -182,8 +182,9 @@ applicable standard, reader or system consequence, one or more exact
 recommended improvements, affected documents and relationships, and proof.
 The recommendation report SHALL itself be the complete proposed change set.
 It SHALL group improvements into the smallest coherent batches and identify
-each batch's exact scope, validation, dependencies, safe sequence, and one
-implementation pathway.
+each batch's exact scope, dependencies, safe sequence, and one implementation
+pathway. The recommendation SHALL retain the deficiency proof but SHALL NOT be
+required to expose implementation validation.
 
 A bounded, reversible documentation-only batch that preserves behavior, agent
 workflow, permissions, architecture, and governed decisions MAY use
@@ -205,6 +206,13 @@ selected change-driven batch, it SHALL route the recorded scope and
 dependencies to `change-initiate` without editing them. Without approval, it
 SHALL stop without mutation or checkpoint unless the owner separately approves
 a durable report file.
+
+Before implementing a selected prompt-driven batch, the agent SHALL derive its
+focused checks from the deficiency proof, applicable standards, resolved
+project checks, and validation dependencies, then track the actual results as
+execution evidence or in the action handoff. This execution-facing validation
+SHALL NOT require a second owner-facing proposal. A selected change-driven
+batch SHALL receive its validation obligations through `change-initiate`.
 
 The skill SHALL inspect relevant agent skills and directly linked instructions
 or assets when they are part of the requested documentation surface or needed

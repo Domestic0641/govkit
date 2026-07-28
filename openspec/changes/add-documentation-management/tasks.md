@@ -83,3 +83,10 @@
 - [x] 11.3 Make the recommendation report the single proposed-change and approval surface; continue directly from the owner's decision without presenting the set again.
 - [x] 11.4 Group mixed recommendations into the smallest coherent batches, assign one pathway to each batch, preserve independent owner selection, and make `change-initiate` absorb only inseparable dependencies.
 - [x] 11.5 Align the owner guide, apply the canonical cold-read procedure to the substantive result, validate the complete change and links, update evidence, checkpoint exact paths, and stop for fresh independent review.
+
+## 12. Resolve the Final Review Findings
+
+- [x] 12.1 Reconcile `ADM-R12` with the owner's decision that per-batch validation is derived and tracked during execution rather than repeated in the owner-facing recommendation.
+- [ ] 12.2 Update `manage-documentation` to derive focused checks for each selected prompt-driven batch from the approved deficiency proof, applicable standards, and resolved project checks without presenting a second proposal.
+- [ ] 12.3 Reconstruct passage-specific cold-read coverage, preserve valid existing observations, obtain only the missing reads required by `ADM-R13`, and apply any bounded corrections they identify.
+- [ ] 12.4 Reconcile `ADM-R12` and `ADM-R13`, rerun affected focused and strict validation, update evidence, checkpoint the exact paths, and stop for fresh independent review.

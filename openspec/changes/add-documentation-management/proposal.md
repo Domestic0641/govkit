@@ -325,3 +325,11 @@ deficiency; makes the recommendation report the single approval surface; and
 groups mixed prompt-driven and `change-initiate` work into independently
 selectable coherent batches, with inseparable dependencies following the
 change-driven pathway.
+After review at `45e6f49`, the owner approved remediation of `ADM-R12` and
+`ADM-R13` and clarified the recommendation boundary. A recommendation batch
+does not need to expose its validation to the owner. The agent derives and
+tracks focused validation for each selected prompt-driven batch during
+execution, using the deficiency proof, applicable standards, and resolved
+project checks. The owner-facing recommendation remains the complete proposed
+change set but does not need a validation field. The same execution closes
+only the missing passage-specific cold reads and returns for fresh review.

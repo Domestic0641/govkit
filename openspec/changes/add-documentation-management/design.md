@@ -296,8 +296,13 @@ invocation starts read-only and uses these stages:
 5. **Implement selected prompt-driven batches:** after approval, make only the
    selected prompt-driven edits. Route selected change-driven batches to
    `change-initiate`.
-6. **Validate and checkpoint:** re-read the result, reconcile affected links
-   and indexes, run focused checks, and checkpoint only the approved paths.
+6. **Validate and checkpoint:** for every selected prompt-driven batch, derive
+   the focused checks from its deficiency proof, applicable standards, and
+   resolved project checks. Track and run those checks during execution; they
+   do not need to appear in the owner-facing recommendation. Re-read the
+   result, reconcile affected links and indexes, and checkpoint only the
+   approved paths. A selected `change-initiate` batch receives its validation
+   through the resulting change plan.
 
 Stopping after assessment and recommendations is the normal read-only outcome,
 not a separate mode. An explicit owner constraint such as “clarity only” may

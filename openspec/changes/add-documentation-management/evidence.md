@@ -1064,3 +1064,31 @@ its universal cold-read claim lacks complete passage-specific evidence.
 HA-1 through HA-5 remain pending. The result is not ready for human acceptance
 or completion. The smallest correction is one bounded execution pass for
 `ADM-R12` and `ADM-R13`, followed by another fresh independent review.
+
+## Owner-approved final review remediation
+
+- **Approval:** The owner clarified that validation does not need to appear in
+  the owner-facing recommendation and may be tracked during execution, then
+  instructed Codex to execute both fixes.
+- **Disposition:** Embedded `change-update` followed by bounded remediation in
+  the retained execution phase, then fresh independent review.
+- **R12 decision:** Preserve deficiency-level proof in the recommendation.
+  For every selected prompt-driven batch, derive and track the exact checks
+  during execution without exposing validation in the recommendation or
+  presenting a second proposal. A selected `change-initiate` batch receives
+  validation through its change plan.
+- **R13 decision:** Reconstruct the complete changed-surface ledger, preserve
+  valid existing passage-specific observations, obtain only the missing cold
+  reads, apply bounded in-scope corrections, and repeat affected validation.
+- **Starting checkpoint:** Clean branch `main` at
+  `45e6f4949b74fda3f26ee8ec3325c45cbe8664b2`.
+- **Boundary:** This correction preserves the roadmap outcome, stable AE and
+  HA claims, standalone approval boundary, lifecycle authority, and current
+  review design. It authorizes only the affected planning records,
+  `manage-documentation`, missing reader evidence, bounded corrections to
+  already approved documentation surfaces, focused validation, and local
+  checkpoints. It does not authorize acceptance, completion, archive, roadmap
+  transition, push, publication, installation, or upgrade.
+- **Plan reconciliation validation:** `openspec validate
+  add-documentation-management --strict` passed, and `git diff --check`
+  reported no whitespace errors before the plan-only checkpoint.
