@@ -518,6 +518,7 @@ expectation without pretending that an automated score can replace judgment.
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Outcome-first overview; links resolve; guide does not restate agent procedure or the plan schema |
 | Source-repository documentation index | This repository's human maintainers and agents | Project-owned `docs/README.md` | `ADD` | Root `README.md`, project-owned root `AGENTS.md`, local map | Both audiences can follow index to map and focused detail; curated catalog is not an exhaustive inventory |
 | Source-repository placement rules | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | `docs/README.md` | Local differences remain distinct from the document catalog |
+| Generated upstream Codex integration workflows | Maintainers and agents distinguishing upstream OpenSpec integration from custom kit workflows and distributable content | Root `README.md` | `UPDATE` | Project-owned root `AGENTS.md`, `docs/README.md`, `docs/documentation-map.md` | The four entry points identify `.codex/skills/` as tracked OpenSpec-generated integration outside the payload; all 12 files and the CLI report `1.6.0`; the managed `AGENTS.md` block is unchanged |
 | Always-loaded state selection | Agents in projects using the kit | `.openspec-kit/templates/agents-block.md` synchronized to root `AGENTS.md` | `UPDATE` | Installed agent entry point | Managed block and template match; governance sentence and three cases pass the reader check |
 | Accepted lifecycle, recovery, and simplification behavior | Agents using the five change lifecycle actions | Current accepted specs and shared skills | `NONE` — already implemented baseline; this change only adds documentation duties | Five documentation deltas and wrapper edits | Current-baseline comparison proves no existing requirement, authority, or stop was removed or contradicted |
 | Cancelled fast-workflow idea | Possible future users | Preserved future-idea records | `NONE` — cancelled and outside this outcome | None | This change does not revive or implement fast-workflow behavior |
@@ -561,6 +562,11 @@ expectation without pretending that an automated score can replace judgment.
   reality** → keep it curated, update it in the same task as affected durable
   documentation, and verify it during execution, standalone organization work,
   and review.
+- **Generated upstream workflows could be mistaken for custom or distributable
+  kit workflows** → explain their role once in the root README, route the
+  agent and documentation entry points to that explanation, and verify the
+  generated version and two-root payload boundary without editing generated
+  files.
 - **Writing quality is partly subjective** → use concrete examples and a
   repeatable reader check, record the passages reviewed, and retain
   owner-visible acceptance.

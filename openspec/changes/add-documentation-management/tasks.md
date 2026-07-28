@@ -97,3 +97,9 @@
 - [x] 13.2 Migrate the accepted `governed-work` documentation-routing requirement to `documentation-management`, map every retained scenario, and prove that synchronization will leave one accepted owner.
 - [x] 13.3 Limit `change-complete` to the proposal's planned documentation-related human-acceptance obligations without weakening its independent-review, finding, evidence, override, or zero-mutation guards.
 - [x] 13.4 Apply the canonical cold-read procedure to the substantive passages, run focused migration and acceptance-boundary checks plus strict validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.
+
+## 14. Explain the Generated Upstream Codex Workflows
+
+- [ ] 14.1 Reconcile the documentation plan and evidence for the owner-approved `.codex/skills/` orientation correction without changing stable AE or HA claims.
+- [ ] 14.2 Add the canonical explanation to root `README.md` and concise audience-specific routing to the project-owned root `AGENTS.md`, `docs/README.md`, and `docs/documentation-map.md`; keep the managed `AGENTS.md` block and generated files unchanged.
+- [ ] 14.3 Cold-read the substantive passages, verify the 12 generated files and `1.6.0` version alignment, prove `.codex/skills/` remains outside the two-root payload, check links and the managed block, run strict OpenSpec validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.

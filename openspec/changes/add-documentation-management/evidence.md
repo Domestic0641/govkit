@@ -1423,3 +1423,34 @@ to enter execution; no new outcome or roadmap decision is required.
   review findings. A fresh independent `change-review
   add-documentation-management` must verify the checkpoint before any human
   acceptance or completion action.
+
+## Owner-authorized generated-workflow orientation correction
+
+- **Owner instruction:** “also fix this,” followed by the exact recommendation
+  to add one canonical explanation to `README.md`, concise audience-specific
+  routing to `AGENTS.md`, `docs/README.md`, and
+  `docs/documentation-map.md`, and preserve the managed `AGENTS.md` block
+  unchanged.
+- **Disposition:** Embedded `change-update` followed by the approved bounded
+  documentation execution, focused and strict validation, an exact
+  checkpoint, and fresh independent review.
+- **Observed gap:** The repository tracks 12
+  `.codex/skills/*/SKILL.md` files. Each declares
+  `generatedBy: "1.6.0"`, the installed `openspec` CLI reports `1.6.0`, and
+  `.openspec-kit/distribution.txt` includes only `.agents/skills/` and
+  `.openspec-kit/`. The four source-repository entry points did not explain
+  that `.codex/skills/` contains generated upstream integration rather than
+  custom or distributable kit workflows.
+- **Plan correction:** Make the root README the complete explanation and keep
+  only the audience-specific route or placement distinction in the agent
+  entry point, documentation index, and local map.
+- **Stable proof and acceptance:** AE-1 through AE-4 and HA-1 through HA-5 are
+  unchanged. The new checks extend AE-1's ownership and non-duplication proof,
+  AE-3's distribution-boundary proof, and HA-2's source-repository
+  discoverability path without adding a new owner decision.
+- **Starting checkpoint:** Clean `main` at
+  `09afb686252f84924de9496c9507f78b6a2e4b2c`.
+- **Boundary:** Do not edit `.codex/skills/`, the managed `AGENTS.md` block,
+  `.openspec-kit/distribution.txt`, accepted specifications, or distributable
+  payload content. No synchronization, acceptance, archive, roadmap
+  transition, push, or publication is authorized.

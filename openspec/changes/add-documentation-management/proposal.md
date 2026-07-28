@@ -341,3 +341,10 @@ proportional-acceptance correction and instructed Codex to “fix both now.”
 That instruction authorizes one plan-and-remediation execution that migrates
 the superseded `governed-work` routing requirement and limits completion to
 the proposal's planned documentation-related human-acceptance obligations.
+The owner then identified another source-repository documentation gap and
+instructed Codex to fix it: the tracked `.codex/skills/` workflows need one
+canonical explanation in the root README and concise routing from the
+project-owned portions of `AGENTS.md`, `docs/README.md`, and
+`docs/documentation-map.md`. The managed `AGENTS.md` block must remain
+unchanged. This is an owner-approved plan-and-execute correction within the
+same source-repository documentation outcome.
