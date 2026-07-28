@@ -9,13 +9,13 @@ Use this skill to fill documentation gaps, correct inaccurate or outdated
 content, improve existing writing, or make related documents easier to find
 and use without changing project behavior or governed decisions.
 
-Every request begins with a read-only assessment and recommendations. The
-recommendation names the appropriate implementation pathway. The initial
+Every request begins with a read-only assessment and recommendations. Each
+coherent recommendation batch names its implementation pathway. The initial
 request does not authorize edits: bounded prompt-driven changes require
 approval of the exact proposed set, while durable behavior or governance
 changes route to `change-initiate`.
 
-## Discover the documentation need
+## Discover documentation scope
 
 1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, the
    [documentation standard](../../../.openspec-kit/standards/documentation.md),
@@ -41,9 +41,10 @@ changes route to `change-initiate`.
 6. Leave installed `.openspec-kit/` content and the kit-delivered skills named
    in the installed kit README unchanged. Project-owned skills may share
    `.agents/skills/`; classify them by ownership rather than parent folder.
-7. Exclude implementation, accepted specifications, active or archived
-   changes, evidence, and roadmaps. If documentation exposes a defect there,
-   report it to the workflow that owns that active record.
+7. Keep implementation, accepted specifications, active or archived changes,
+   evidence, and roadmaps outside the documentation edit scope. Inspect them
+   read-only only as needed to establish accuracy. If documentation exposes a
+   defect there, report it to the workflow that owns that active record.
 
 Every assessment is read-only. A whole-repository assessment differs only in
 its declared coverage, exclusions, depth, and limitations; its breadth does
@@ -56,8 +57,8 @@ For each deficiency, record:
 - the observed problem;
 - the evidence and applicable documentation rule;
 - the consequence for a reader or the documentation system;
-- one specific proposed improvement;
-- the documents and relationships the improvement affects; and
+- one or more specific recommended improvements;
+- the documents and relationships those improvements affect; and
 - the check that would prove the improvement.
 
 Apply the standard's
@@ -67,7 +68,14 @@ that limit while still reporting any material safety, permission, or factual
 defect as a finding. Do not edit that defect; state which additional
 permission or governed action would be required.
 
-For each recommendation, choose one implementation pathway:
+Present one recommendation report. Include the intended result and bounded
+scope, the lenses applied and any owner constraint, the project reality used
+for accuracy, each deficiency and its complete record above, entry points or
+copies to reconcile, excluded governed surfaces, and focused validation.
+
+Group the improvements into the smallest coherent batches. For each batch,
+record its exact scope, dependencies, safe sequence, and one implementation
+pathway:
 
 - **Prompt-driven update:** the correction is bounded, reversible, and
   documentation-only. It preserves behavior, agent workflow, permissions,
@@ -76,36 +84,37 @@ For each recommendation, choose one implementation pathway:
   permissions, architecture, an accepted decision, or requires a broad
   taxonomy redesign or migration.
 
+The owner may select any independent batch, several batches together, or none.
+A `change-initiate` pathway governs only its batch and inseparable
+dependencies; it does not absorb unrelated prompt-driven batches.
+
 When the finding concerns an active change, report it to that change's owning
 workflow. Do not offer `change-update` as a general standalone route.
 
-Return the findings, recommendations, pathway, coverage, and limitations
-without a pre-write state declaration, mutation, or checkpoint. Create a
-durable report file only when the owner separately approves it.
+The recommendation report is the complete proposed change set. Present it once
+and stop for the owner's decision. The initial request authorizes discovery,
+assessment, and recommendations, not an inferred write set. Create a durable
+report file only when the owner separately approves it.
 
-## Propose edits and obtain approval
+## Continue after the owner's decision
 
-Only a recommended prompt-driven update can continue inside this skill. Before
-any file mutation, present **Proposed documentation changes** with:
+Do not present the recommendations again. Follow only the batches the owner
+selects and preserve their recorded sequence:
 
-- the intended result and bounded scope;
-- the three lenses applied and any explicit owner constraint;
-- the project reality used to assess completeness and accuracy;
-- each deficiency, evidence, consequence, proposed improvement, affected
-  documents and relationships, and proof;
-- entry points, indexes, maps, links, summaries, or copies to reconcile;
-- governed surfaces and other work explicitly excluded; and
-- focused validation and new-reader checks.
+- For a selected prompt-driven batch, continue below under its exact recorded
+  scope.
+- For a selected `change-initiate` batch, leave it unchanged and route its
+  recorded scope and dependencies to `change-initiate`.
+- When both pathways are selected, complete only independent prompt-driven
+  batches that the recorded sequence makes safe, then return the remaining
+  change-driven batches through the `change-initiate` route.
+- If the owner selects no batch, stop without mutation or checkpoint.
 
-Stop for owner approval of that exact set. The initial request authorizes
-discovery, assessment, and recommendations, not an inferred write set. If the
-owner asks to implement the `change-initiate` pathway, stop and route to that
-skill instead of editing here.
-
-After approval, emit the canonical state block with:
+Before a selected prompt-driven batch changes files, emit the canonical state
+block with:
 
 - `Phase: None`;
-- the approved proposed changes as approval evidence;
+- the selected recommendation batches as approval evidence;
 - `Mode: prompt-driven`;
 - no selected change or roadmap;
 - the approved project-owned paths and related-document set; and
@@ -138,29 +147,12 @@ Do not create, execute, review, or complete an OpenSpec change from this skill.
 Those actions apply the standard's assessment method directly; they do not
 nest this standalone approval and checkpoint procedure.
 
-## Cold-read substantive writing
-
-After writing and before validation, obtain one read-only cold-reader
-observation for every substantively new or rewritten documentation surface.
-Small mechanical edits such as an unambiguous link or typo correction do not
-require a cold read.
-
-Use the documentation standard's
-[cold-reader packet](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
-When explicit configuration is supported, prefer `gpt-5.6-terra` with medium
-reasoning and no inherited conversation; this is a cost preference, not a
-portable requirement.
-
-Apply a reader recommendation only when it fits the approved set. If the
-correction substantively rewrites the surface, repeat the cold read. Report an
-expanded-scope recommendation without applying it. Record the passage, actual
-reader configuration when known, findings, accepted and rejected
-recommendations, corrections, final result, and limitations.
+Before validation, complete the documentation standard's
+[new-reader check and cold-read procedure](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
 
 ## Validate, checkpoint, and stop
 
-Re-read every changed path. Apply the documentation standard's
-[new-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
+Re-read every changed path and confirm the required reader evidence exists.
 Check completeness, accuracy against the identified project reality,
 organization, progressive disclosure, affected links, writing quality, and
 unnecessary or conflicting repetition. Run project-specific focused

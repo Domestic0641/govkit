@@ -870,3 +870,86 @@ is a separately invoked fresh
   documentation standard, execution and standalone skills, owner guide,
   validation, evidence, and local checkpoints. It does not authorize review,
   acceptance, completion, archive, roadmap transition, push, or publication.
+
+## Canonical cold-read and recommendation execution
+
+### Delivered result
+
+- `.openspec-kit/standards/documentation.md` now owns the complete cold-read
+  trigger, timing, packet, preferred reader configuration, correction loop,
+  expanded-scope route, limitations, and evidence requirements.
+- `change-execute` and `manage-documentation` link to that procedure at their
+  writing-to-validation transition and contain no second copy.
+- `manage-documentation` discovers documentation scope, permits one or more
+  recommended improvements per deficiency, and makes its single
+  recommendation report the exact proposal and approval surface.
+- Recommendations use the smallest coherent batches. Each batch records one
+  pathway, dependencies, and safe sequence. The owner may select independent
+  batches separately; `change-initiate` governs only its selected batch and
+  inseparable dependencies.
+- The owner guide explains the same selection and continuation behavior.
+
+### Execution cold read
+
+- **Reader and configuration:** One read-only `gpt-5.6-terra` subagent with
+  medium reasoning and no inherited conversation.
+- **Intended readers and task:** Project owners deciding which documentation
+  recommendations to implement, and agents assessing, writing, and validating
+  documentation under the two affected skills.
+- **Packet:** Only the standard's new-reader section, the relevant
+  `change-execute` and `manage-documentation` sections, the owner-guide
+  explanation, intended audience and task, owner scope constraints, and the
+  compact editorial rubric. The packet excluded planning artifacts, evidence,
+  findings, Git history, implementation rationale, and unrelated repository
+  context.
+- **Initial findings:** The surfaces were coherent and the standard was the
+  sole full procedural owner. The reader identified two bounded ambiguities:
+  the standard did not name an evidence destination when no governed change
+  existed, and the standalone skill's edit-scope exclusion could appear to
+  prohibit narrow read-only inspection needed to establish accuracy.
+- **Accepted recommendations and corrections:** Both recommendations were
+  accepted. The standard now uses the evidence location required by the active
+  workflow or the action handoff when no durable evidence file is authorized.
+  The standalone skill now distinguishes excluded edit scope from permitted
+  read-only accuracy inspection.
+- **Rejected recommendations:** None.
+- **Repeated read and final result:** The same reader re-read only the two
+  corrected passages and confirmed that both prior findings were resolved,
+  with no material ambiguity introduced.
+- **Limitations:** The cold reader judged only the supplied surfaces. The
+  governing agent retained responsibility for repository-wide
+  discoverability, canonical ownership, missing inbound links, hierarchy,
+  cross-document facts, and contradictions outside the packet.
+
+### Focused validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 10 active changes and
+  specifications.
+- `openspec.cmd instructions apply --change add-documentation-management
+  --json` reported all 53 tasks complete.
+- A focused Markdown target and heading-anchor check resolved 26 local targets
+  across the six changed Markdown files.
+- Focused searches confirmed that the two skills contain links to the
+  canonical procedure but no copied cold-reader configuration or procedure;
+  the old discovery and second-proposal headings are absent; and the new scope,
+  multiple-improvement, single-report, and coherent-batch language is present.
+- The standard retains the full cold-read trigger, timing, preferred
+  configuration, correction route, limitations, and evidence destination.
+- All seven delivered skills retain valid `name` and `description`
+  frontmatter. `.openspec-kit/distribution.txt` still contains exactly
+  `.agents/skills/` and `.openspec-kit/`.
+- The three assessment lenses still link to the standard subsections that own
+  their rules, and the kit README still introduces `manage-documentation` in
+  one sentence linked to the owner guide.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+### Execution boundary and handoff
+
+The plan correction is checkpointed at `658e840`. While execution was in
+progress, repository HEAD advanced to `2e43fdd` for an unrelated change whose
+paths do not overlap this execution; those paths remain excluded from this
+checkpoint. All 53 delivery tasks are complete. This execution does not review
+or accept its own result. The only normal next governed action is a separately
+invoked fresh `change-review add-documentation-management`.

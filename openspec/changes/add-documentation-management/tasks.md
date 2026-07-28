@@ -78,8 +78,8 @@
 
 ## 11. Canonicalize Cold Reading and Recommendation Approval
 
-- [ ] 11.1 Make the documentation standard the sole owner of the complete cold-read procedure and replace execution and standalone copies with direct links.
-- [ ] 11.2 Rename standalone discovery around documentation scope and permit one or more exact recommended improvements for each deficiency.
-- [ ] 11.3 Make the recommendation report the single proposed-change and approval surface; continue directly from the owner's decision without presenting the set again.
-- [ ] 11.4 Group mixed recommendations into the smallest coherent batches, assign one pathway to each batch, preserve independent owner selection, and make `change-initiate` absorb only inseparable dependencies.
-- [ ] 11.5 Align the owner guide, apply the canonical cold-read procedure to the substantive result, validate the complete change and links, update evidence, checkpoint exact paths, and stop for fresh independent review.
+- [x] 11.1 Make the documentation standard the sole owner of the complete cold-read procedure and replace execution and standalone copies with direct links.
+- [x] 11.2 Rename standalone discovery around documentation scope and permit one or more exact recommended improvements for each deficiency.
+- [x] 11.3 Make the recommendation report the single proposed-change and approval surface; continue directly from the owner's decision without presenting the set again.
+- [x] 11.4 Group mixed recommendations into the smallest coherent batches, assign one pathway to each batch, preserve independent owner selection, and make `change-initiate` absorb only inseparable dependencies.
+- [x] 11.5 Align the owner guide, apply the canonical cold-read procedure to the substantive result, validate the complete change and links, update evidence, checkpoint exact paths, and stop for fresh independent review.

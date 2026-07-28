@@ -63,18 +63,25 @@ when you want to:
 - receive a read-only assessment and implementation recommendation.
 
 The skill discovers the relevant surfaces, assesses them, recommends specific
-improvements and a pathway, waits for exact approval when prompt-driven edits
-are appropriate, implements that set, cold-reads substantive writing,
-validates, and checkpoints. It checks completeness and correctness, writing
-quality and audience effectiveness, and organization and document
-relationships together unless you explicitly narrow the request.
+improvements, and groups them into coherent batches with one pathway each.
+The recommendation report is the complete proposed change set. You may select
+one independent batch, several batches, all batches, or none; the agent does
+not present the recommendations a second time. It checks completeness and
+correctness, writing quality and audience effectiveness, and organization and
+document relationships together unless you explicitly narrow the request.
 
 For a bounded documentation-only correction that preserves project behavior,
-agent workflow, permissions, architecture, and recorded decisions, it
-recommends a prompt-driven update and presents **Proposed documentation
-changes**. It edits only after you approve that exact set. If the correction
-changes one of those boundaries or requires a broad taxonomy or migration, it
-recommends `change-initiate` instead.
+agent workflow, permissions, architecture, and recorded decisions, the batch
+uses prompt-driven implementation. If a batch changes one of those boundaries
+or requires a broad taxonomy or migration, it uses `change-initiate`.
+Change-driven work includes only that batch and inseparable dependencies;
+independent prompt-driven batches remain separately selectable.
+
+After your decision, the agent implements selected prompt-driven batches that
+are safe in the recorded sequence and routes selected change-driven batches to
+`change-initiate`. Substantive prompt-driven writing follows the documentation
+standard's [single cold-read procedure](../standards/documentation.md#check-the-writing-as-a-new-reader)
+before validation.
 
 This focused action does not create or execute an OpenSpec change, edit
 implementation, revise accepted requirements or change records, or alter a

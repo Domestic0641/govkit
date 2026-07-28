@@ -263,20 +263,38 @@ rubric:
 - Link text states what the destination provides. When a destination is
   included in the reader packet, it contains the promised information.
 
-For a cold-reader check, provide only the intended audience, reader task,
-actual passage and directly necessary links, explicit owner scope constraints,
-and this rubric. Exclude planning and implementation rationale, evidence, and
-unrelated repository context. Ask the reader to report comprehension,
-editorial findings, specific recommendations, and limitations without editing.
+After writing and before validation, obtain one read-only cold-reader
+observation for every substantively new or rewritten documentation surface.
+Small mechanical changes such as an unambiguous link or typo correction do not
+require a cold read.
+
+Provide only the intended audience, reader task, actual passage and directly
+necessary links, explicit owner scope constraints, and this rubric. Exclude
+planning and implementation rationale, evidence, and unrelated repository
+context. Ask the reader to report comprehension, editorial findings, specific
+recommendations, and limitations without editing.
+
+When explicit configuration is supported, prefer `gpt-5.6-terra` with medium
+reasoning and no inherited conversation. This is a cost preference, not a
+portable requirement.
+
+Apply every useful recommendation that remains within the approved result. If
+the correction substantively rewrites the surface, repeat the cold read.
+Report a recommendation that expands behavior, permissions, architecture,
+workflow, or another approved boundary through the governing correction route;
+do not apply it as an editorial change.
 
 A cold reader can judge only the supplied surface. The governing agent remains
 responsible for repository-wide discoverability, missing inbound links,
 canonical ownership, complete hierarchy, factual accuracy outside the packet,
 and contradictions that require broader context.
 
-Record the passage, intended reader, observations, result, and limitation in
-the applicable evidence. Automated spelling or style tools may find mechanical
-issues, but they do not replace reader judgment.
+Record the passage, intended reader, reader configuration when known,
+findings, accepted and rejected recommendations, corrections, final result,
+and limitations in the evidence location required by the active workflow. When
+no durable evidence file is authorized, include this record in the action's
+handoff. Automated spelling or style tools may find mechanical issues, but
+they do not replace reader judgment.
 
 ## Avoid unnecessary repetition and conflicting guidance
 
