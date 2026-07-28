@@ -26,6 +26,12 @@ implementation, or documentation, and a documentation defect SHALL follow the
 same implementation, Update, roadmap, or separate-change routing as any other
 finding.
 
+Review MAY ask a fresh-context subagent to inspect the intended audience, task,
+and actual passage without implementation rationale. The subagent SHALL remain
+read-only and provide supporting evidence only. The reviewer SHALL retain
+responsibility for the judgment, and unavailable subagent capacity SHALL NOT
+block review.
+
 #### Scenario: Documentation result passes
 - **WHEN** every scope element is covered and the delivered canonical content and affected references satisfy the applicable standards and plan
 - **THEN** review records a documentation pass, evidence, limitations, and acceptance readiness without editing the result
@@ -49,3 +55,7 @@ finding.
 #### Scenario: A shared rule is copied
 - **WHEN** several surfaces restate a reusable rule instead of keeping one owner and local links
 - **THEN** review records the duplication, canonical owner, affected copies, and smallest correction route
+
+#### Scenario: Review delegates a cold read
+- **WHEN** a fresh-context subagent is available for a material writing assessment
+- **THEN** review may use its read-only observation as evidence while the governing reviewer independently reaches and records the final judgment

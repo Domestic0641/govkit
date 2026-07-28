@@ -44,8 +44,9 @@ Two constraints affect implementation:
 
 - Establish one concise documentation-plan contract used throughout delivery.
 - Optimize the default behavior for projects documenting their own work.
-- Make documentation complete, accurate, correctly placed, clear, concise,
-  coherent, and non-redundant without loading the whole repository by default.
+- Make documentation complete, accurate, current, well organized, clear,
+  effective, concise, and non-redundant without loading the whole repository
+  by default.
 - Make changed instructions understandable to an intended reader who has not
   read the surrounding plan or learned the kit's internal shorthand.
 - Give each lifecycle wrapper a small, distinct documentation responsibility.
@@ -70,15 +71,26 @@ Two constraints affect implementation:
 
 ## Decisions
 
-### 1. Keep project documentation and kit source documentation distinct
+### 1. Route documentation work before applying documentation guidance
+
+The documentation standard starts with three classes:
+
+- project documentation may be improved through governed delivery or a
+  standalone prompt-driven action when the work preserves established behavior
+  and governed decisions;
+- kit documentation is project documentation owned by the kit source
+  repository and reaches consumer projects only through installation or
+  upgrade; and
+- OpenSpec and roadmap records are created and revised only through their
+  governed wrappers.
 
 In a project that uses the kit, documentation management normally updates the
 project's root `README.md`, `docs/`, project-owned portions of `AGENTS.md`,
-code-facing reference material, and their direct links. The installed
-`.openspec-kit/` and `.agents/skills/` trees supply the workflow; ordinary
-project work leaves them unchanged. A change to those reusable files is made
-in the kit's source repository and later distributed through installation or
-upgrade.
+code-facing reference material, project-owned skills, and their direct links.
+All installed `.openspec-kit/` content and the named skills delivered by the
+kit under `.agents/skills/` remain unchanged. The folder may also contain
+project-owned skills, so the restriction applies to the delivered skill set,
+not every path below `.agents/skills/`.
 
 The kit supplies a small default routing map that should work without project
 configuration. A project adds `docs/documentation-map.md` only when its real
@@ -94,10 +106,11 @@ project instead makes a different top-level folder such as `runbooks/` its
 official location, it records that local rule in its map during the same
 authorized action.
 
-The maps also are not exhaustive file inventories. The default maps knowledge
-  classes. A local map may additionally link significant project entry points,
-canonical documents, and local indexes when that helps people or agents
-navigate, while local indexes own any useful per-file catalog.
+The maps also are not exhaustive file inventories. The default map describes
+documentation classes and locations. A curated documentation index answers a
+different question: which important durable documents exist and where should a
+reader begin? A small project may use its root README as the index. A larger
+project may use `docs/README.md` or another project-owned location.
 
 The reusable default map will retain one final reference section for installed
 kit locations so an agent does not mistake them for project documentation. It
@@ -130,16 +143,16 @@ change, or roadmap merely because it names that surface.
 The documentation standard will state the installed-kit boundary as a
 prominent direct prohibition, not an implication:
 
-> In a project using the kit, treat `.openspec-kit/` and `.agents/skills/` as
-> read-only. Do not edit them during ordinary project implementation,
-> documentation, cleanup, or standalone documentation work.
+> In a project using the kit, leave installed `.openspec-kit/` content and the
+> kit-delivered skills unchanged. Project-owned skills may also live under
+> `.agents/skills/`.
 
-Direct edits to those trees are allowed only when the selected work changes the
-governance kit in its source repository. Installation or upgrade may copy an
-exact approved kit version into a project; that is not permission for an agent
-to improvise local changes to the installed copy. When project work reveals a
-needed kit change, the agent leaves the installed files unchanged and reports
-that the reusable source must change first.
+Direct edits to kit-owned files are allowed only when the selected work changes
+the governance kit in its source repository. The named delivered skill set,
+rather than the shared `.agents/skills/` parent folder, identifies which skill
+directories the kit owns. Installation or upgrade may copy an exact approved
+kit version into a project; that is not permission to improvise local changes
+to the installed copy.
 
 The default map will keep a short installed-kit warning at the end and link to
 the standard. A skill repeats only the local guard needed where it selects
@@ -150,9 +163,10 @@ The implementation will use these owners:
 
 | Concern | Canonical owner | Consumer behavior |
 | --- | --- | --- |
-| Documentation decisions, quality, canonical ownership, progressive disclosure, link maintenance, permission boundary, and plan fields | `.openspec-kit/standards/documentation.md` | Skills, maps, and guides link and state only their local consequence |
+| Documentation governance, durable-knowledge decisions, audience, completeness, accuracy, placement, progressive disclosure, document relationships, writing quality, repetition control, and plan fields | `.openspec-kit/standards/documentation.md` | Skills, maps, indexes, and guides link and state only their local consequence |
 | Generic default locations, path-specific examples, and local-map guidance | `.openspec-kit/standards/documentation-map.md` | Plans use it without requiring local configuration |
 | Project-specific routing | Optional project-owned `docs/documentation-map.md` | Records only the project's real audiences, locations, entry points, and local rules |
+| Project documentation catalog | Root `README.md` for a small project or a project-owned index such as `docs/README.md` | Lists important durable documents and starting points without defining placement or lifecycle authority |
 | Normative observable behavior | OpenSpec accepted specifications | Skills implement the corresponding local procedure |
 | Phase procedure | The applicable lifecycle skill | Each wrapper loads the shared contract and performs only its phase duty |
 | Standalone map or sweep procedure | `manage-documentation` | Uses shared standards without routing lifecycle phases |
@@ -163,15 +177,17 @@ the default project shape, one large documentation skill that re-routes all
 lifecycle phases, and separate planning, execution, review, and completion
 documentation skills that duplicate discovery and rules.
 
-The current map mixes some placement rules with general documentation
-guidance. Implementation will consolidate the general rules in the
-documentation standard:
+The documentation standard will use nine practical sections:
 
-- deciding subject, audience, owner, and canonicality;
-- maintaining entry points and inbound links;
-- removing stale or contradictory guidance;
-- keeping navigation progressively disclosed; and
-- separating placement from mutation authority.
+1. govern documentation work;
+2. decide what knowledge should be documented;
+3. identify who needs the documentation and why;
+4. keep documentation complete, accurate, and current;
+5. decide where knowledge should be documented;
+6. organize documentation for progressive disclosure;
+7. make related documents work together;
+8. write clearly and effectively; and
+9. avoid unnecessary repetition and conflicting guidance.
 
 The map will retain only the concrete default location table, path-specific
 `docs/` organization and examples, the concise roles of `README.md` and
@@ -216,10 +232,11 @@ decision without creating a file-by-file documentation backlog.
 ### 3. Keep lifecycle responsibilities phase-specific
 
 - **Initiation** starts from the project's changed behavior and audiences,
-  then inspects the default map, any applicable project map, current
-  documentation entry points, and the proposed scope. It creates the complete
-  documentation plan and puts its actions and proof in delivery tasks. It does
-  not create a local map when the default map is sufficient.
+  then applies the standard's assessment method to the default map, applicable
+  project map and index, current entry points, and proposed scope. It creates
+  the complete documentation plan and puts its actions and proof in delivery
+  tasks. It does not invoke the standalone skill or create a local map when the
+  default is sufficient.
 - **Update** revises the documentation plan and all affected tasks,
   validation, evidence, and acceptance obligations when an approved material
   correction changes documentation impact. It does not edit delivered
@@ -229,12 +246,17 @@ decision without creating a file-by-file documentation backlog.
   affected links, and records proof and justified no-op results. It uses the
   same correction rules as every other task. For example, clearer wording in
   the planned document is an execution detail; discovering that another
-  document should own the instruction requires Update.
+  document should own the instruction requires Update. When subagents are
+  available and writing risk is material, execution may ask one to cold-read a
+  passage without plan rationale; this is implementation evidence, not
+  independent review.
 - **Review** independently compares the plan, implementation diff, canonical
   surfaces, affected references, and evidence. It audits completeness, accuracy,
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
-  implementation.
+  implementation. It may use a read-only fresh-context subagent as supporting
+  evidence; the reviewer remains responsible and lack of a subagent is not a
+  blocker.
 - **Completion** requires a current passing review and explicit acceptance for
   the documentation claims where planned. It performs no fallback sweep and
   makes no documentation implementation edits.
@@ -243,31 +265,39 @@ The shared criteria and row schema appear only in the documentation standard.
 Each wrapper links to that standard and states only the phase-specific action
 above.
 
-### 4. Let owners improve one documentation result outside a change
+### 4. Assess, recommend, approve, and improve standalone documentation
 
-The new `manage-documentation` skill helps an owner achieve one focused result
-without starting a change lifecycle. It can:
+`manage-documentation` has one direct purpose: improve the completeness,
+accuracy, organization, and effectiveness of project documentation. It first
+assesses one document, one topic or feature spanning related documents, or one
+bounded documentation area. For any scope it checks the relevant behavior or
+decision, the document containing the complete explanation, entry points,
+related guides and references, links, and intentional summaries.
 
-- make important project guides easier for people or agents to find by
-  creating or improving the project's documentation map; or
-- bring one named documentation area and its direct links back in line with
-  current project behavior.
+The skill then selects one or more functional modes:
 
-It performs a read-only target and ownership check first. When writes are
-authorized, it declares the shared state block with `Phase: None`,
-`Mode: prompt-driven`, the exact owner instruction, project-owned paths, and
-starting checkpoint. It uses the operations standard for a scoped local
-checkpoint.
+- complete and correct missing, inaccurate, outdated, or misleading content;
+- improve existing documentation for clarity, effectiveness, concision, and
+  audience fit;
+- organize and connect documents, indexes, maps, entry points, and links; or
+- assess only and stop with findings.
+
+Before editing, the skill presents **Proposed documentation changes**: the
+bounded result, sources used to assess accuracy, affected documents and their
+relationships, selected modes, excluded governed surfaces, and validation.
+The owner approves that exact set before mutation. The skill then declares the
+prompt-driven state and implements only the approved set.
 
 The skill does not invoke or imitate initiation, execution, review, or
 completion. It cannot mutate accepted specs, active changes, roadmaps, kit
 files installed in a consumer, or implementation merely because documentation
 reveals a problem. It records or reports the finding and routes the needed
 effect to the owning workflow. A broad request such as “clean up all docs”
-requires a focused inspected scope before writes; a read-only audit may stop
-with recommendations.
+requires a focused inspected scope and approval before writes. A project-wide
+taxonomy redesign, wholesale migration, product-behavior change, or
+governed-decision change routes to its owning change or roadmap workflow.
 
-### 5. Load only what the task needs
+### 5. Use progressive disclosure in both reading and writing
 
 The lifecycle and supporting skills begin with only:
 
@@ -284,21 +314,30 @@ local entry points and publication rules, but loading and validation procedure
 belongs in the skills that perform the work. The human overview explains the
 feature rather than exposing this agent procedure.
 
+Progressive discovery helps a reader find the next relevant document.
+Progressive disclosure controls how much detail appears at each level:
+`AGENTS.md` or `README.md` gives essential orientation and routing; a
+documentation index catalogs important starting points; an overview explains
+the normal model; and focused guides or references contain complete detail.
+Essential safety, permission, prerequisite, and stop rules remain where action
+begins rather than being hidden behind a link.
+
 This applies the Agent Skills progressive-disclosure principle and uses
 Diátaxis only to diagnose mixed tutorial, how-to, reference, or explanation
 content. Neither source creates a mandatory directory taxonomy.
 
-### 6. Keep source-repository navigation local
+### 6. Give this source repository an index and a local map
 
 The distributable kit will add one focused human guide under
 `.openspec-kit/docs/` and link it from `.openspec-kit/README.md`. The guide
 explains when to use lifecycle integration versus the standalone skill and
 links to the standard, map, skills, and specifications for exact rules.
 
-Most projects need no local map: the default map routes their human orientation,
-agent routing, durable project knowledge, specifications, active work, and
-strategy. This source repository will add `docs/documentation-map.md` because
-it maintains both:
+Most projects need no local map, and small projects may use their root README
+as their complete index. This source repository will add a curated
+`docs/README.md` index because humans and agents need a common catalog of
+important durable documents. It retains `docs/documentation-map.md` because it
+also needs local placement rules for two kinds of content:
 
 - reusable installed-kit surfaces under `.openspec-kit/` and
   `.agents/skills/`; and
@@ -323,24 +362,21 @@ Its initial routing will make these distinctions explicit:
 | Accepted requirements and active or archived change records | `openspec/specs/` and `openspec/changes/` | Existing OpenSpec lifecycle owners |
 | Active or archived multi-change strategy | `roadmaps/` and `roadmaps/archive/` | Existing roadmap lifecycle owners |
 
-The local map will link the most useful actual documents within those classes,
-such as the kit README, governance contract, documentation standard, default
-map, accepted specification index, and active roadmap. This is where the
-source-repository document listing moves. It will not enumerate every
-standard, skill, change, or guide.
+The index will link the most useful actual documents within those classes,
+including the local map, kit README, governance contract, documentation
+standard, default map, accepted specification location, and active roadmap. It
+will not enumerate every standard, skill, change, or guide.
 
-The root `README.md` will link the local map for people. The project-owned
+The root `README.md` will link the index for people. The project-owned
 portion of root `AGENTS.md`, outside the synchronized managed kit block, will
-link the same map for agents. The map may route both human-facing and
-agent-facing documents, so neither audience should have to discover it
-indirectly. Projects should link a local map from the entry points
-used by its actual audiences; they are not required to add both links when the
-map serves only one audience.
+link the same index for agents. The index links the map, and the map remains
+focused on placement and local ownership differences. Projects with a local
+index or map link it from the entry points used by its actual audiences.
 
 Concretely, the source repository's existing “Orient before acting” section
 will receive one concise project-owned instruction such as “For
 project-specific documentation placement and navigation, read
-`docs/documentation-map.md`.” This local navigation remains above the managed
+`docs/README.md`.” This local navigation remains above the managed
 kit block because projects using the kit do not need it. Separately, the
 managed block and its template will receive the same plain-language correction
 so their governance sentence and three state-selection cases read as one
@@ -385,7 +421,10 @@ Validation will cover:
   the primary use case, followed by this repository's local map and delivered
   docs as the exceptional source-repository case; and
 - fresh review plus owner observations for discoverability, canonicality, and
-  standalone-action boundaries; and
+  standalone-action scope and approval boundaries;
+- an index-to-map-to-detail progressive-disclosure walkthrough;
+- focused confirmation that project-owned skills in `.agents/skills/` are not
+  mistaken for installed kit-owned skills; and
 - a cold-reader check of actual changed passages, with evidence that an
   unfamiliar intended reader can identify the purpose, actor, action, next
   step, and meaning of any necessary specialized term.
@@ -402,14 +441,15 @@ replace judgment.
 | Scope element | Audience and durable need | Canonical owner and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` and `change-review` | `UPDATE` | Guide, skill introductions, managed agent block, HA-3 | Concrete bad-to-better examples; recorded cold-reader evidence on changed passages |
-| Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work treats `.openspec-kit/` and `.agents/skills/` as read-only and routes desired kit changes to source maintenance |
+| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` and `change-review` | `UPDATE` | Guide, skill introductions, HA-3 | Separate completeness/accuracy, writing-quality, progressive-disclosure, and repetition checks; optional fresh-context supporting evidence |
+| Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work protects installed kit content and the named kit-delivered skills without freezing project-owned skills in the same parent folder |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Documentation tasks use the normal task ledger; scenario coverage plus skill/spec responsibility review |
-| Standalone project-documentation action | Owners needing one project map or focused project-owned sweep outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Project-first read-only and write-boundary scenarios; skill discovery check |
+| Standalone project-documentation action | Owners improving one document, topic, or bounded documentation area outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment, functional-mode routing, exact proposal, approval-before-write, project-first boundary, and audit-only scenarios |
 | Delivered skill set | Agents and maintainers auditing the payload | `distribution-boundary` spec | `UPDATE` | `.openspec-kit/README.md` | Seven canonical skill paths |
 | Human capability orientation | Installed-kit users | `.openspec-kit/docs/documentation-management.md` | `ADD` | `.openspec-kit/README.md` | Outcome-first overview; links resolve; guide does not restate agent procedure or the plan schema |
-| Source-repository routing and navigation | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | Root `README.md` and project-owned portion of root `AGENTS.md` | Both audiences can find the local differences without a copy of the default map |
+| Source-repository documentation index | This repository's human maintainers and agents | Project-owned `docs/README.md` | `ADD` | Root `README.md`, project-owned root `AGENTS.md`, local map | Both audiences can follow index to map and focused detail; curated catalog is not an exhaustive inventory |
+| Source-repository placement rules | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | `docs/README.md` | Local differences remain distinct from the document catalog |
 | Always-loaded state selection | Agents in projects using the kit | `.openspec-kit/templates/agents-block.md` synchronized to root `AGENTS.md` | `UPDATE` | Installed agent entry point | Managed block and template match; governance sentence and three cases pass the reader check |
 | Accepted lifecycle, recovery, and simplification behavior | Agents using the five change lifecycle actions | Current accepted specs and shared skills | `NONE` — already implemented baseline; this change only adds documentation duties | Five documentation deltas and wrapper edits | Current-baseline comparison proves no existing requirement, authority, or stop was removed or contradicted |
 | Later fast-workflow integration | Future fast-workflow users | `add-change-fast-workflow` plan | `NONE` — later independently governed outcome | Distribution, skill-count, map, `AGENTS.md`, and kit-orientation overlap | This change leaves a coherent documented baseline and does not implement fast-workflow behavior |
@@ -426,8 +466,8 @@ replace judgment.
 - **Every-scope planning could become ceremony** → allow grouped rows and
   reasoned `NONE`; forbid exhaustive file inventories.
 - **A standalone sweep could expand into lifecycle or implementation work** →
-  require an exact target, prompt-driven state block, project-owned paths, and
-  routing of findings to their owners.
+  require assessment, an exact proposed action set, owner approval,
+  project-owned paths, and routing of governed findings to their owners.
 - **Review could silently remediate documentation** → constrain review writes
   to findings and evidence and require fresh execution for fixes.
 - **Source-repository needs could distort the ordinary-project default** →
@@ -447,6 +487,10 @@ replace judgment.
 - **The project map could duplicate the default map** → include only real
   local differences, maintainer entry points, and source-repository
   navigation.
+- **The documentation index could become a generated inventory or drift from
+  reality** → keep it curated, update it in the same task as affected durable
+  documentation, and verify it during execution, standalone organization work,
+  and review.
 - **Writing quality is partly subjective** → use concrete examples and a
   repeatable reader check, record the passages reviewed, and retain
   owner-visible acceptance.

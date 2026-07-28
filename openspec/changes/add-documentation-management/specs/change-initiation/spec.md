@@ -5,8 +5,11 @@ Initiation SHALL apply the common documentation-plan contract to every scope
 element before declaring a change apply-ready. It SHALL begin with the changed
 project behavior and the people or agents who need to understand it. It SHALL
 inspect only the applicable documentation rules, locations, current entry
-points, owning documents, and direct links needed to decide the audience,
-durable need, owner, action, and proof.
+points, index or map, owning documents, related-document set, and direct links
+needed to decide the audience, durable need, owner, action, and proof.
+Initiation SHALL apply the shared assessment method directly; it SHALL NOT
+invoke the standalone `manage-documentation` workflow or its approval and
+checkpoint procedure.
 
 It SHALL place the canonical documentation plan in `design.md` when the schema
 uses that artifact. If the schema has no design artifact, it SHALL use one
@@ -32,3 +35,7 @@ an exhaustive inventory.
 #### Scenario: Documentation result is unresolved
 - **WHEN** initiation cannot determine a canonical owner, audience, placement, or material documentation result
 - **THEN** it resolves the consequential design question before declaring the plan apply-ready
+
+#### Scenario: Documentation spans several surfaces
+- **WHEN** one changed feature affects an overview, detailed procedure, agent entry point, and documentation index
+- **THEN** initiation plans the complete related-document result and its delivery tasks without treating the standalone skill as a nested lifecycle phase

@@ -16,6 +16,11 @@ fixed during execution or needs Update. For example, clearer wording within
 the planned document remains execution work, while discovering that a
 different document should own the instruction requires Update.
 
+When subagents are available and the writing risk is material, execution MAY
+ask a fresh-context subagent to assess an actual passage without its planning
+rationale. That observation SHALL remain implementation self-check evidence
+and SHALL NOT count as the later independent review.
+
 #### Scenario: Approved documentation actions are delivered
 - **WHEN** execution completes implementation whose plan contains add, update, delete, and no-op documentation entries
 - **THEN** it completes and validates the associated documentation tasks in the normal task loop, records the justified no-op, and records the task evidence
@@ -31,3 +36,7 @@ different document should own the instruction requires Update.
 #### Scenario: Planned reference is stale
 - **WHEN** a canonical document changes and an approved direct link or copy still points to obsolete or contradictory guidance
 - **THEN** execution reconciles that reference or records the exact blocker before declaring documentation work complete
+
+#### Scenario: Execution uses a fresh-context writing check
+- **WHEN** a materially rewritten instruction could rely on hidden implementation context and a subagent is available
+- **THEN** execution may record the subagent's read-only observation but still stops for the required fresh independent review

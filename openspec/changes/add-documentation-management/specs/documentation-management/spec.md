@@ -31,13 +31,21 @@ inventory of repository files.
 - **THEN** the plan is reduced to the smallest entries that preserve the complete scope decisions
 
 ### Requirement: Canonical ownership and placement
-An agent SHALL apply the universal documentation standard and default
-documentation map to decide what an intended reader needs, which document owns
-that knowledge, and where that document belongs. A project that uses an
-installed copy of the kit SHALL normally update its own README, `docs/`, agent
-instructions, or code-facing reference. It SHALL leave the installed
-`.openspec-kit/` and `.agents/skills/` files unchanged unless the selected work
-explicitly develops the kit itself in its source repository.
+An agent SHALL first classify documentation as project documentation, kit
+documentation, or an OpenSpec or roadmap record. Project documentation MAY be
+improved through governed delivery or approved standalone work when the result
+preserves established behavior and governed decisions. Kit documentation SHALL
+change only through governed work in the kit source repository. OpenSpec and
+roadmap records SHALL always be created and revised through their governed
+wrappers.
+
+A project that uses an installed copy of the kit SHALL normally update its own
+README, `docs/`, agent instructions, project-owned skills, or code-facing
+reference. It SHALL leave installed `.openspec-kit/` content and the named
+kit-delivered skills under `.agents/skills/` unchanged unless the selected work
+explicitly develops the kit itself in its source repository. It SHALL NOT
+treat unrelated project-owned skills under the same parent directory as
+installed kit content.
 
 The agent SHALL make two separate decisions:
 
@@ -54,7 +62,11 @@ ordinary project locations first, lifecycle-record locations second, and the
 installed-kit reference last. A project MAY use a suitable subfolder within a
 default location without listing that subfolder or file in a map.
 
-A project SHALL maintain `docs/documentation-map.md` only when its actual
+A project SHALL distinguish a documentation index from a documentation map.
+The index SHALL catalog important durable documents and starting points; a
+small project MAY use its root README, while a larger project MAY use
+`docs/README.md` or another project-owned index. A project SHALL maintain
+`docs/documentation-map.md` only when its actual
 documentation roots, audience entry points, or publication rules materially
 differ from the default, or when a small set of project-specific links would
 significantly improve navigation. The local map SHALL record only those
@@ -87,8 +99,12 @@ document without granting permission to edit it.
 - **THEN** the project map may link those entry points without copying the default or listing every document
 
 #### Scenario: Project work reaches an installed kit file
-- **WHEN** ordinary project work identifies desired wording or behavior changes under `.openspec-kit/` or `.agents/skills/`
+- **WHEN** ordinary project work identifies desired wording or behavior changes in installed `.openspec-kit/` content or one of the named kit-delivered skill directories
 - **THEN** the agent leaves those files unchanged and reports that the reusable kit must be changed in its source repository
+
+#### Scenario: Project owns another skill
+- **WHEN** a project-owned skill shares `.agents/skills/` with the installed kit-delivered skills
+- **THEN** documentation work classifies that named skill by ownership instead of treating the entire parent directory as read-only
 
 #### Scenario: Governed work changes the kit itself
 - **WHEN** approved work in the kit's source repository names kit-owned standards, guides, templates, or skills as editable paths
@@ -96,7 +112,7 @@ document without granting permission to edit it.
 
 #### Scenario: Source repository names actual kit documents
 - **WHEN** this repository needs people and agents to find its kit README, governance contract, documentation standards, accepted specifications, or active roadmap
-- **THEN** its local map links those actual entry points without adding the source-repository listing to the reusable default map or implying that ordinary project work may edit an installed copy
+- **THEN** its curated index links those actual entry points while its local map remains focused on placement differences and neither implies that ordinary project work may edit an installed copy
 
 #### Scenario: Documentation reveals a governance artifact issue
 - **WHEN** documentation work finds an inaccurate accepted specification, active change, or roadmap
@@ -104,10 +120,10 @@ document without granting permission to edit it.
 
 ### Requirement: Load only the documentation needed for the task
 Documentation planning, implementation, and assessment SHALL begin with only
-the applicable documentation standard, default map, project map when one
-exists, current documentation plan or explicit standalone target, affected
-change or implementation diff, canonical documents, and their direct
-links and copies.
+the applicable documentation standard, default map, project index or map when
+one exists, current documentation plan or explicit standalone target, affected
+change or implementation diff, primary documents, entry points, and direct
+links or intentional summaries.
 
 The action SHALL expand to repository-wide search, historical artifacts,
 additional guides, or deeper link traversal only when ownership is unclear, a
@@ -123,38 +139,51 @@ for mixed content, not as a mandatory directory structure.
 - **WHEN** a moved canonical document has unknown inbound links or contradictory copies
 - **THEN** documentation work expands search only far enough to reconcile the affected link and ownership set
 
+#### Scenario: One topic spans related documents
+- **WHEN** one project feature is explained by an overview, a procedure, an API reference, and agent instructions
+- **THEN** the assessment checks that documentation neighborhood and its relationships without expanding into unrelated documentation areas
+
 #### Scenario: Content mixes documentation modes
 - **WHEN** a document combines tutorial, procedural, reference, and explanatory content in a way that impairs its audience
 - **THEN** the action may split or reorganize it without imposing those categories as mandatory repository folders
 
 ### Requirement: Focused standalone documentation action
-`manage-documentation` SHALL help an owner improve one named area of the
-project's enduring documentation without starting a change lifecycle. It MAY
-create or revise a project documentation map when people or agents need better
-navigation than the default map provides. It MAY also bring one bounded
-documentation area and its direct links back in line with current project
-behavior. Before editing, it SHALL inspect the target and ownership, resolve
-the exact project documentation and links that may change, and declare
-`Phase: None` with prompt-driven mode and the exact owner instruction.
+`manage-documentation` SHALL improve the completeness, accuracy, organization,
+and effectiveness of project documentation without starting a change
+lifecycle. It SHALL assess one document, one topic or feature across related
+documents, or one bounded documentation area. It SHALL examine the applicable
+behavior or decision, primary explanation, entry points, related guides and
+references, links, and intentional summaries.
 
-The action SHALL apply the common documentation contract, perform its complete
-authorized scope, use the shared explicit-path checkpoint procedure, and stop
-without entering a lifecycle phase. A read-only audit MAY return a focused
-map, findings, or recommendation without a checkpoint.
+The skill SHALL select one or more modes: complete and correct missing or
+inaccurate content; improve clarity, effectiveness, concision, or audience fit;
+organize and connect documents, indexes, maps, entry points, or links; or
+assess only. Before any edit, it SHALL present **Proposed documentation
+changes** with the bounded result, selected modes, documents and relationships,
+accuracy basis, excluded governed surfaces, and validation. It SHALL wait for
+owner approval of that exact set.
+
+After approval, the action SHALL declare `Phase: None` with prompt-driven mode,
+perform only the approved scope, use the shared explicit-path checkpoint
+procedure, and stop without entering a lifecycle phase. An assess-only action
+SHALL return findings and recommendations without a checkpoint.
 
 `manage-documentation` SHALL NOT become a lifecycle router; edit
 implementation, accepted specifications, OpenSpec changes, evidence, or
 roadmaps; or modify installed kit-owned files in a consumer outside
 installation or upgrade authority. A request whose scope is broad or
-ambiguous SHALL be narrowed through read-only inspection before writes.
+ambiguous SHALL be narrowed through read-only inspection before writes. A
+project-wide documentation redesign, wholesale migration, implementation
+change, accepted decision change, or lifecycle-record correction SHALL route
+to the applicable change or roadmap workflow.
 
 #### Scenario: Owner requests a project map
-- **WHEN** the owner explicitly requests a documentation map for a project whose real complexity warrants one
-- **THEN** the skill creates or revises only the project-owned map and its approved orientation links, validates them, checkpoints those exact paths, and stops in prompt-driven mode
+- **WHEN** discovery finds that a project's real locations or publication rules warrant a local map
+- **THEN** the skill proposes the map and related entry-point changes and waits for exact approval before editing
 
 #### Scenario: Owner requests a focused sweep
-- **WHEN** the owner names one bounded documentation area and authorizes its project-owned paths
-- **THEN** the skill reconciles the canonical content and direct links under the shared standards without invoking a lifecycle phase
+- **WHEN** the owner names one bounded documentation area
+- **THEN** the skill identifies the applicable modes and related documents, presents the proposed changes, and edits only the set the owner approves
 
 #### Scenario: Owner requests a read-only audit
 - **WHEN** the owner asks to assess documentation without requesting changes
@@ -165,21 +194,35 @@ ambiguous SHALL be narrowed through read-only inspection before writes.
 - **THEN** it leaves that surface unchanged and identifies the workflow and authority that own the correction
 
 #### Scenario: Consumer sweep reaches installed kit files
-- **WHEN** a project documentation sweep identifies desired edits under installed `.openspec-kit/` or `.agents/skills/`
-- **THEN** the skill excludes those paths and routes the kit change through source maintenance plus installation or upgrade authority
+- **WHEN** a project documentation assessment identifies desired edits to installed kit content
+- **THEN** the skill excludes the named kit-owned paths and routes the correction through source maintenance while leaving unrelated project-owned skills eligible
 
-### Requirement: Clear documentation instructions
-Documentation instructions SHALL start with the reader's goal or the outcome
-the feature provides before describing internal procedure. They SHALL use
-ordinary language, name the actor and action directly, define any specialized
-term at first use, and include a brief example when a rule could reasonably be
-misread.
+#### Scenario: Documentation-system change is unbounded
+- **WHEN** discovery finds that the requested result requires a project-wide taxonomy redesign or wholesale migration
+- **THEN** the skill stops before editing and recommends `change-initiate` with the discovered scope and risks
+
+### Requirement: Effective documentation system
+The documentation standard SHALL separately govern: documentation authority;
+the knowledge that should last; who needs the documentation and why;
+completeness, accuracy, and currency; placement; progressive disclosure;
+relationships among documents; clear and effective writing; and unnecessary
+repetition or conflicting guidance.
+
+Documentation SHALL start with the reader's goal or the outcome the feature
+provides before describing internal procedure. It SHALL use ordinary language,
+name the actor and action directly, define any specialized term at first use,
+and include a brief example when a rule could reasonably be misread.
 
 Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
 the local instruction needed at that point and link to the owner. Independent
 review SHALL apply the cold-reader check from the change-review capability and
 record evidence from actual changed passages. Automated style scores or
 mechanical prose checks SHALL NOT substitute for reader judgment.
+
+Progressive discovery SHALL help readers find the next relevant document.
+Progressive disclosure SHALL place essential orientation first and defer
+focused detail until it is needed without hiding safety, permission,
+prerequisite, or stop rules from the point where action begins.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** a guide or skill introduction describes artifacts, phases, or loading rules before explaining what the reader can accomplish
@@ -192,3 +235,7 @@ mechanical prose checks SHALL NOT substitute for reader judgment.
 #### Scenario: Writing quality is reviewed
 - **WHEN** a change adds or materially rewrites documentation instructions
 - **THEN** fresh review records whether an unfamiliar intended reader can identify the purpose, actor, action, next step, and meaning of necessary terms from the passage itself
+
+#### Scenario: Entry point would copy the full guide
+- **WHEN** an agent entry point needs to route readers to a detailed document
+- **THEN** it keeps essential orientation and pre-action constraints locally, links to the detail, and does not copy the complete guide

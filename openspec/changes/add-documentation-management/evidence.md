@@ -347,3 +347,31 @@ HA-3.
 - This remediation does not certify itself. The only normal next action after
   the execution checkpoint is a fresh
   `change-review add-documentation-management`.
+
+## Owner-approved documentation-system refinement
+
+- **Approval:** “I approve all of the recommendations finalized in our
+  discussion.”
+- **Plan disposition:** Plan and remediate within
+  `add-documentation-management`, then return for fresh independent review.
+- **Approved result:** Reframe `manage-documentation` around completeness,
+  accuracy, organization, and effectiveness; require read-only discovery,
+  functional-mode routing, proposed documentation changes, and owner approval
+  before edits; support document, topic, and bounded-area scopes with related
+  documents considered together.
+- **Shared model:** Put the documentation governance router first; distinguish
+  maps from curated indexes and progressive discovery from progressive
+  disclosure; separate completeness and accuracy from writing quality and
+  repetition control; require OpenSpec and roadmap records to use governed
+  wrappers.
+- **Repository proof surface:** Add a curated `docs/README.md` index linked
+  from human and project-owned agent entry points, while retaining
+  `docs/documentation-map.md` for local placement differences.
+- **Boundary:** Protect installed `.openspec-kit/` content and the named
+  kit-delivered skills rather than every project-owned skill under
+  `.agents/skills/`. Optional fresh-context subagent observations may support
+  execution or review but never replace fresh independent review or reviewer
+  responsibility.
+- **Exclusions:** No new writing skill, linter, generated inventory, installer
+  behavior, repository-wide rewrite, lifecycle mutation through standalone
+  documentation work, push, or publication.
