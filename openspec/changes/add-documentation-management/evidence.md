@@ -1315,3 +1315,29 @@ to enter execution; no new outcome or roadmap decision is required.
 - **`ADM-R14` status:** Still open and blocking. The owner requested a
   practical-impact explanation; no different migration disposition was
   recorded.
+
+## Owner-authorized `ADM-R14` and `ADM-R15` plan and remediation
+
+- **Owner instruction:** “fix both now”
+- **Disposition:** Embedded `change-update` followed by bounded remediation in
+  execution, strict and focused validation, an exact execution checkpoint, and
+  fresh independent review.
+- **Starting checkpoint:** Clean `main` at
+  `d13b77ed6c92e6dc90a49572a71f82f65ab9ec9c`. The immediately preceding
+  concurrent commit changed only `.openspec-kit/GOVERNANCE.md`; it does not
+  overlap the correction paths or invalidate their focused proof.
+- **`ADM-R14` plan correction:** Add `governed-work` to the modified
+  capabilities, remove its superseded `Documentation ownership routing`
+  requirement through a delta, map every retained scenario to
+  `documentation-management`, and require migration proof before
+  synchronization removes the old owner.
+- **`ADM-R15` plan correction:** Require terminal post-review results only for
+  the proposal's planned documentation-related human-acceptance obligations.
+  Independent review still assesses every documentation-plan entry, but that
+  review evidence does not invent a new human-acceptance obligation.
+- **Stable proof:** AE-1 through AE-4 and HA-1 through HA-5 are unchanged. The
+  correction strengthens AE-1's one-owner claim and restores the approved
+  proportional-acceptance boundary.
+- **Boundary:** No accepted specification is edited during execution. No
+  acceptance, synchronization, archive, roadmap transition, installation,
+  upgrade, push, or publication is authorized.

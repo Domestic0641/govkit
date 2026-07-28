@@ -90,3 +90,10 @@
 - [x] 12.2 Update `manage-documentation` to derive focused checks for each selected prompt-driven batch from the approved deficiency proof, applicable standards, and resolved project checks without presenting a second proposal.
 - [x] 12.3 Reconstruct passage-specific cold-read coverage, preserve valid existing observations, obtain only the missing reads required by `ADM-R13`, and apply any bounded corrections they identify.
 - [x] 12.4 Reconcile `ADM-R12` and `ADM-R13`, rerun affected focused and strict validation, update evidence, checkpoint the exact paths, and stop for fresh independent review.
+
+## 13. Resolve the Accepted-Spec and Completion-Acceptance Findings
+
+- [ ] 13.1 Reconcile `ADM-R14` and `ADM-R15` across the proposal, design, delta specifications, task ledger, implementation scope, and evidence while preserving every stable AE and HA claim.
+- [ ] 13.2 Migrate the accepted `governed-work` documentation-routing requirement to `documentation-management`, map every retained scenario, and prove that synchronization will leave one accepted owner.
+- [ ] 13.3 Limit `change-complete` to the proposal's planned documentation-related human-acceptance obligations without weakening its independent-review, finding, evidence, override, or zero-mutation guards.
+- [ ] 13.4 Apply the canonical cold-read procedure to the substantive passages, run focused migration and acceptance-boundary checks plus strict validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.

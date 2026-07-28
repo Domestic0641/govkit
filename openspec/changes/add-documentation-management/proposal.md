@@ -137,6 +137,8 @@ and before the kit is installed into projects that will use it.
   documentation result and performs no fallback documentation sweep.
 - `distribution-boundary`: Adds the delivered `manage-documentation` skill to
   the canonical distributable skill set.
+- `governed-work`: Removes the superseded documentation-routing requirement
+  after mapping its retained behavior to `documentation-management`.
 
 ## Impact
 
@@ -152,7 +154,7 @@ and before the kit is installed into projects that will use it.
   `README.md` and project-owned `AGENTS.md` links.
 - Improves the synchronized managed `AGENTS.md` block and template so their
   state-selection instructions read as one complete sequence.
-- Modifies six accepted capabilities through delta specs. No application
+- Modifies seven accepted capabilities through delta specs. No application
   runtime, API, package dependency, generated documentation system, controller,
   or distribution engine is introduced.
 
@@ -333,3 +335,9 @@ execution, using the deficiency proof, applicable standards, and resolved
 project checks. The owner-facing recommendation remains the complete proposed
 change set but does not need a validation field. The same execution closes
 only the missing passage-specific cold reads and returns for fresh review.
+Fresh review at `e58eebf` then failed with `ADM-R14` and `ADM-R15`. After
+receiving the practical-impact explanation, the owner approved the
+proportional-acceptance correction and instructed Codex to “fix both now.”
+That instruction authorizes one plan-and-remediation execution that migrates
+the superseded `governed-work` routing requirement and limits completion to
+the proposal's planned documentation-related human-acceptance obligations.

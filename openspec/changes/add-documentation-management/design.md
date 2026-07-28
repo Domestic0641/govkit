@@ -257,9 +257,11 @@ decision without creating a file-by-file documentation backlog.
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
   implementation. It performs no cold-reader delegation.
-- **Completion** requires a current passing review and explicit acceptance for
-  the documentation claims where planned. It performs no fallback sweep and
-  makes no documentation implementation edits.
+- **Completion** requires a current passing review and a terminal post-review
+  result for every documentation-related human-acceptance obligation named in
+  the proposal. Review evidence for a documentation-plan entry does not create
+  a separate human-acceptance obligation. Completion performs no fallback
+  sweep and makes no documentation implementation edits.
 
 The shared criteria and row schema appear only in the documentation standard.
 Each wrapper links to that standard and states only the phase-specific action
@@ -440,6 +442,14 @@ documentation decisions and checks to the kit's existing lifecycle wrappers:
 what durable knowledge changes, where the project owns it, what must be
 updated, and how execution and review prove the result.
 
+The accepted `governed-work` specification currently contains the older
+`Documentation ownership routing` requirement. Leaving it in place would
+create a second accepted owner with broader local-map rules after
+synchronization. This change therefore removes that requirement through a
+`governed-work` delta and maps each retained scenario to the new
+`documentation-management` capability. Completion's existing migration guard
+must verify that mapping before the old requirement is removed.
+
 Transition recovery is no longer a parallel change. It is part of the accepted
 baseline. Implementation must therefore preserve the current behavior that
 qualifies roadmap items, advances an eligible successor, and reports the next
@@ -500,6 +510,7 @@ expectation without pretending that an automated score can replace judgment.
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
 | Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, guide, HA-3, AE-4 | One complete canonical cold-read procedure; authoring skills link without restating it; fresh lifecycle review without another cold reader |
 | Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work protects installed kit content and the named kit-delivered skills without freezing project-owned skills in the same parent folder |
+| Accepted documentation-routing ownership | Agents relying on one unambiguous accepted contract | Move `Documentation ownership routing` from `governed-work` to the new `documentation-management` capability | `MOVE` | `governed-work` removal delta and completion migration proof | Every old scenario is mapped to a current `documentation-management` requirement and no second accepted routing owner remains |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |
 | Lifecycle phase duties | Agents delivering governed changes | Five accepted lifecycle specs and five wrapper skills | `UPDATE` | Kit README and guide orient only | Documentation tasks use the normal task ledger; scenario coverage plus skill/spec responsibility review |
 | Standalone project-documentation action | Owners improving one document, topic, bounded area, or whole-repository documentation scope outside a lifecycle | `documentation-management` spec and `.agents/skills/manage-documentation/SKILL.md` | `ADD` | Kit README and guide | Read-only assessment first; all three lenses by default; agent-skill inspection; one or more improvements per deficiency; coherent selectable batches with one pathway each; single recommendation/approval surface; explicit-path checkpoint |
@@ -538,6 +549,9 @@ expectation without pretending that an automated score can replace judgment.
   each shared edit with current skills and accepted specs and prove that all
   existing authority, overlap, recovery, remediation, evidence, and stop
   behavior remains.
+- **Accepted specifications could retain two documentation-routing owners** →
+  remove the superseded `governed-work` requirement only after mapping every
+  retained scenario to `documentation-management`.
 - **Cancelled fast-workflow wording could remain stale** → remove active-plan
   claims while leaving the preserved future idea outside this outcome.
 - **The project map could duplicate the default map** → include only real
@@ -561,7 +575,8 @@ expectation without pretending that an automated score can replace judgment.
    simplification and recovery evidence, cancelled fast-workflow evidence, and
    Git state; treat accepted behavior as the baseline and resolve actual
    overlap.
-2. Add the new and modified delta specifications.
+2. Add the new and modified delta specifications, including explicit migration
+   of the superseded `governed-work` documentation-routing requirement.
 3. Update the documentation standard and map as the shared contract owners.
 4. Add `manage-documentation`, then make focused lifecycle-wrapper edits that
    reference the shared contract.
