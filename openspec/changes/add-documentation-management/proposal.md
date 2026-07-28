@@ -125,8 +125,9 @@ and before the kit is installed into projects that will use it.
 
 - `documentation-management`: Defines the common documentation plan,
   governance router, ownership and placement rules, index and progressive
-  disclosure model, lifecycle integration, writing checks, and the standalone
-  documentation action.
+  disclosure model, lifecycle integration, writing checks, and a standalone
+  documentation action whose substantial assessment uses one fresh-reader
+  subagent before producing recommendations.
 
 ### Modified Capabilities
 
@@ -140,10 +141,9 @@ and before the kit is installed into projects that will use it.
   every substantively new or rewritten surface.
 - `change-review`: Independently audits the delivered documentation for
   completeness, accuracy, placement, progressive disclosure, clarity,
-  effectiveness, concision, coherence, and non-duplication; obtains one
-  context-isolated fresh-reader observation for substantively new or rewritten
-  documentation, assesses every reader comment, and incorporates useful
-  comments into findings without editing the result.
+  effectiveness, concision, coherence, and non-duplication; verifies the
+  passages and execution reader evidence without delegating another read or
+  editing the result.
 - `change-completion`: Requires current passing review evidence for the
   documentation result and performs no fallback documentation sweep.
 - `distribution-boundary`: Adds the delivered `manage-documentation` skill to
@@ -204,23 +204,26 @@ and before the kit is installed into projects that will use it.
   delivered skills, and cancelled fast-workflow work remains outside the
   change.
 
-#### AE-4 — Reader checks occur during substantive writing
+#### AE-4 — Reader checks occur once in the appropriate workflow
 
 - **Check:** Exercise the compact project-documentation editorial rubric
   against a small calibration set containing clean and deliberately defective
   passages, then apply it to at least three materially different real passages
   from this change. Compare the governing agent's findings with incremental
   cold-reader findings, accepted and rejected recommendations, corrections
-  caused, and post-correction results. Inspect execution, prompt-driven
-  documentation edits, and review for correct reader placement.
+  caused, and post-correction results. Inspect standalone assessment,
+  execution, and review for correct reader placement and absence of redundant
+  calls.
 - **Expected result:** Every approval, permission, or safety defect and most
   other material seeded defects are found; clean passages receive no false
   blocking finding; the real-passage record distinguishes incremental value
   from issues the governing agent already found; no recommendation expands
-  authority; every substantively new or rewritten documentation surface gets
-  one cold read during implementation; and review obtains a separate
-  context-isolated reader observation, evaluates its comments, and routes only
-  useful comments through the independent finding process.
+  authority; a substantial standalone assessment obtains one context-isolated
+  reader before producing recommendations and incorporates useful comments
+  into those recommendations; every substantively new or rewritten
+  documentation surface in a governed change gets one cold read during
+  execution; and review verifies the passages and existing reader evidence
+  without delegating another read.
 
 ### Human Acceptance
 
@@ -374,6 +377,9 @@ The owner instructed Codex to “go ahead” with the recorded combined
 plan-and-remediate correction. This approval makes the source-repository scope
 default explicit, excludes OpenSpec and roadmap records from ordinary
 documentation assessment, requires passage-specific evidence for claimed
-writing review, and restores one review-owned fresh-reader observation whose
-comments remain subject to the independent reviewer's judgment and finding
-route.
+writing review, and requires a fresh-reader contribution to the standalone
+assessment's recommendations. The owner later clarified that “review” meant
+assessment within `manage-documentation`, not the governed `change-review`
+phase. That clarification supersedes the first remediation's reader routing:
+execution retains its post-writing cold read, while review verifies that
+evidence without delegating another reader.

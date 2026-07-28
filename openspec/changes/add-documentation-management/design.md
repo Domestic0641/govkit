@@ -256,11 +256,8 @@ decision without creating a file-by-file documentation backlog.
   surfaces, affected references, and evidence. It audits completeness, accuracy,
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
-  implementation. For substantively new or rewritten documentation, it also
-  obtains one context-isolated fresh-reader observation. The reviewer assesses
-  every reader comment, records accepted and rejected recommendations and
-  limitations, and routes only useful comments through the normal finding
-  process.
+  implementation. It verifies the delivered passages and execution's
+  cold-reader evidence without delegating another read.
 - **Completion** requires a current passing review and a terminal post-review
   result for every documentation-related human-acceptance obligation named in
   the proposal. Review evidence for a documentation-plan entry does not create
@@ -285,6 +282,11 @@ invocation starts read-only and uses these stages:
    - completeness and correctness;
    - writing quality and audience effectiveness; and
    - organization and document relationships.
+   For a substantial assessment, including a whole-repository sweep, complete
+   the governing agent's passage observations, then run one context-isolated
+   read-only fresh-reader subagent before preparing recommendations. Evaluate
+   every comment and incorporate useful comments into the applicable
+   deficiency-specific recommendations.
 3. **Recommend and route:** identify each deficiency, supporting evidence and
    applicable standard, reader or system consequence, one or more exact
    recommended improvements, affected documents and relationships, and proof.
@@ -351,11 +353,13 @@ authority, and decisions. Any workflow, permission, behavior, or governance
 change routes to `change-initiate`. Installed kit skills remain read-only in a
 consumer project; reusable corrections belong in governed kit source work.
 
-The documentation standard owns the complete cold-read procedure: qualifying
+The documentation standard owns the complete reader procedure: qualifying
 surfaces, timing, mechanical-edit exception, reader packet, preferred
-configuration, output, correction loop, expanded-scope handling, evidence, and
-limitations. `change-execute` and `manage-documentation` link to that one
-procedure at the point where writing is complete; neither skill restates it.
+configuration, output, comment disposition, expanded-scope handling,
+evidence, and limitations. `manage-documentation` links to it during
+assessment before recommendations. `change-execute` links to it after writing
+and before validation. Review applies the editorial rubric and verifies
+execution evidence without delegating another reader.
 
 The skill does not invoke or imitate initiation, execution, review, or
 completion. It cannot mutate accepted specs, active changes, roadmaps, kit
@@ -517,16 +521,17 @@ Validation will cover:
 - comparison of governing-agent findings with incremental cold-reader
   findings, accepted and rejected recommendations, corrections caused,
   and post-correction results; and
-- inspection that substantive writing receives one cold read during execution
-  or approved prompt-driven documentation work and that review obtains its own
-  context-isolated reader observation, assesses every comment, and routes only
-  useful comments into findings.
+- inspection that a substantial standalone assessment obtains one
+  context-isolated reader before recommendations, substantive lifecycle
+  writing receives one cold read during execution, and review verifies the
+  passages and execution evidence without delegating another read.
 
 No generated fixture repository or exact-prose snapshot suite is justified.
 The calibration set is small and supplementary; real changed passages remain
-the primary proof. Static checks cannot prove writing quality. Substantive
-lifecycle and prompt-driven writing therefore receives one cold read during
-implementation, independent review verifies the delivered result without
+the primary proof. Static checks cannot prove writing quality. A substantial
+standalone assessment obtains one reader before recommendations. Substantive
+lifecycle writing receives one cold read during implementation. Independent
+review verifies the delivered result and execution evidence without
 delegating another read, and human acceptance judges the result. Concrete
 examples in the writing standard help authors and readers apply the same
 expectation without pretending that an automated score can replace judgment.
@@ -536,7 +541,7 @@ expectation without pretending that an automated score can replace judgment.
 | Scope element | Audience and durable need | Canonical owner and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Common plan and quality contract | Agents planning or assessing a project's durable knowledge | `.openspec-kit/standards/documentation.md` | `UPDATE` | Five lifecycle skills, standalone skill, human guide | One complete row schema; focused duplicate-definition search |
-| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, review, guide, HA-3, AE-4 | One complete canonical reader-packet procedure; authoring skills link without restating it; fresh lifecycle review obtains a separate reader observation and evaluates its comments without editing |
+| Clear instructions and reader check | Project owners and agents using the kit | `.openspec-kit/standards/documentation.md` | `UPDATE` | Execution, standalone skill, review, guide, HA-3, AE-4 | One complete canonical reader-packet procedure; substantial standalone assessment uses it before recommendations, execution uses it after writing, and review verifies existing evidence without another delegated read |
 | Shared documentation rules and installed-kit write boundary | Agents deciding what knowledge to retain and which surfaces they may change | `.openspec-kit/standards/documentation.md` | `UPDATE` | Default map, lifecycle skills, standalone skill, guide | General rules exist once; consumer work protects installed kit content and the named kit-delivered skills without freezing project-owned skills in the same parent folder |
 | Accepted documentation-routing ownership | Agents relying on one unambiguous accepted contract | Move `Documentation ownership routing` from `governed-work` to the new `documentation-management` capability | `MOVE` | `governed-work` removal delta and completion migration proof | Every old scenario is mapped to a current `documentation-management` requirement and no second accepted routing owner remains |
 | Generic placement and local-map guidance | Projects using the default locations and projects with real local differences | `.openspec-kit/standards/documentation-map.md` | `UPDATE` | Documentation plans, optional project maps, guide | The map contains generic locations and path examples, not this repository's named kit-document list or duplicated general guidance |

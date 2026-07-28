@@ -191,10 +191,12 @@ and effectiveness of project documentation without starting a change
 lifecycle. It SHALL support one document, one topic or feature across related
 documents, one bounded documentation area, or a named whole-repository
 assessment. Every invocation SHALL begin with read-only discovery, assessment,
-and recommendation. If implementation follows, the complete sequence SHALL be
-discovery, assessment, recommendation and pathway, exact owner approval,
-approved implementation, cold reading for substantive writing, validation,
-and checkpoint.
+and recommendation. For a substantial assessment, including a whole-repository
+sweep, the sequence SHALL be governing-agent passage assessment, one
+context-isolated fresh-reader observation, comment disposition,
+recommendation and pathway, and exact owner approval when implementation is
+selected. Approved prompt-driven implementation then proceeds through
+validation and checkpoint without a second reader call.
 
 Assessment SHALL apply all three lenses together unless an explicit owner
 constraint narrows them:
@@ -219,6 +221,17 @@ SHALL name the intended reader, purpose, actor, action, next step, terminology,
 and relevant document relationship. A list of desired writing qualities
 without an observation on the actual passage SHALL NOT establish that the
 writing-quality lens was applied.
+
+After those passage observations and before the recommendation report, the
+assessment SHALL run one context-isolated read-only fresh-reader subagent when
+subagents are available. It SHALL provide only the intended audience and task,
+actual passages and directly necessary links, explicit scope constraints, and
+the editorial rubric. The governing agent SHALL evaluate every reader comment
+against the passages, applicable standards, project facts, and owner scope,
+incorporate useful comments into the applicable deficiency-specific
+recommendations, and record the reader's contribution and limitations in the
+recommendation report. If an isolated reader is unavailable, the assessment
+SHALL record that limitation rather than claim the reader check passed.
 
 For each deficiency, the recommendation SHALL identify its evidence and
 applicable standard, reader or system consequence, one or more exact
@@ -266,10 +279,12 @@ workflow or governance change to `change-initiate`. It SHALL leave installed
 kit-owned skills unchanged in a consumer project and route reusable
 corrections to governed kit source work.
 
-For substantive prompt-driven writing, the skill SHALL invoke the
-documentation standard's canonical cold-read procedure and SHALL link to it
-rather than restating it. The author SHALL retain responsibility for all three
-lenses, accuracy, scope, approval, implementation, and validation.
+After approved prompt-driven writing, the governing agent SHALL re-read the
+result and validate it against the selected recommendations. It SHALL NOT run
+a second reader by default because the assessment already obtained the
+standalone reader contribution. The governing agent SHALL retain
+responsibility for all three lenses, accuracy, scope, approval,
+implementation, and validation.
 
 `manage-documentation` SHALL NOT become a lifecycle router; edit
 implementation, accepted specifications, OpenSpec changes, evidence, or
@@ -318,9 +333,9 @@ implementation.
 - **WHEN** recommendations from focused or whole-repository assessment require a project-wide taxonomy redesign or wholesale migration
 - **THEN** the skill stops before editing and recommends `change-initiate` with the discovered scope and risks
 
-#### Scenario: Material standalone writing needs an independent reader
-- **WHEN** approved standalone work materially rewrites an important instruction or entry point
-- **THEN** one read-only cold reader checks the implemented passage before validation while the governing agent retains responsibility for the final result
+#### Scenario: Substantial standalone assessment needs an independent reader
+- **WHEN** `manage-documentation` substantially assesses one or more documents, including during a whole-repository sweep
+- **THEN** one context-isolated read-only fresh-reader subagent examines the supplied passages before the recommendation report and the governing agent incorporates useful comments into the applicable recommendations
 
 #### Scenario: Documentation assessment includes an agent skill
 - **WHEN** a project-owned skill is relevant to the requested topic or its instructions may be inaccurate
@@ -347,19 +362,13 @@ be misread. Approval, permission, prerequisite, safety, and stop boundaries
 SHALL be explicit at the point of action.
 
 Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
-the local instruction needed at that point and link to the owner. Substantive
-writing SHALL receive one cold read during execution or approved prompt-driven
-implementation. Independent review SHALL verify the delivered writing and
-authoring evidence and SHALL obtain its own context-isolated fresh-reader
-observation. When subagents are available, review SHALL run one read-only
-fresh-reader subagent with no inherited conversation and SHALL NOT substitute
-the reviewer's own reread. If the environment cannot provide an isolated
-reader, review SHALL record the missing observation and resulting limitation
-rather than claim that the reader check passed. The reviewer SHALL assess
-every reader comment, record accepted and rejected recommendations and
-limitations, and route useful comments through the normal finding process
-without editing the result. Automated style scores or mechanical prose checks
-SHALL NOT substitute for reader judgment.
+the local instruction needed at that point and link to the owner. A substantial
+standalone assessment SHALL obtain one context-isolated fresh-reader
+observation before recommendations. Substantive writing in execution SHALL
+receive one cold read before validation. Independent review SHALL verify the
+delivered writing and execution evidence without delegating another reader.
+Automated style scores or mechanical prose checks SHALL NOT substitute for
+reader judgment.
 
 Progressive discovery SHALL help people find needed knowledge efficiently and
 help agents identify the smallest relevant document set. Progressive
@@ -391,11 +400,11 @@ full hierarchy, and facts outside the packet SHALL remain the governing
 agent's responsibility.
 
 The documentation standard SHALL own the complete reader procedure, including
-qualifying surfaces, authoring and review timing, mechanical-edit exceptions,
-packet, preferred reader configuration, output, authoring correction and
-repeated-read rules, review comment disposition, expanded-scope handling,
-evidence, and limitations. Authoring and review skills SHALL link to this
-procedure without restating it.
+qualifying surfaces, standalone-assessment and execution timing,
+mechanical-edit exceptions, packet, preferred reader configuration, output,
+comment disposition, expanded-scope handling, evidence, and limitations.
+Standalone assessment and execution SHALL link to this procedure without
+restating it.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** a guide or skill introduction describes artifacts, phases, or loading rules before explaining what the reader can accomplish
@@ -407,11 +416,11 @@ procedure without restating it.
 
 #### Scenario: Writing quality is reviewed
 - **WHEN** a change adds or materially rewrites documentation instructions
-- **THEN** fresh review obtains a context-isolated reader observation and records whether an unfamiliar intended reader can identify the purpose, actor, action, object, next step, approval or stop boundary, and meaning of necessary terms from the passage itself without translating compressed terminology
+- **THEN** execution obtains one context-isolated cold-reader observation before validation and independent review verifies that evidence and the delivered passage without delegating another reader
 
-#### Scenario: Review reader comments on the delivered writing
-- **WHEN** the fresh reader reports a comprehension or editorial problem
-- **THEN** the independent reviewer assesses the comment against the actual passage and standards, records whether it is accepted or rejected with limitations, and incorporates an accepted actionable comment into the normal findings without editing the result
+#### Scenario: Standalone assessment reader comments on documentation
+- **WHEN** the fresh reader reports a comprehension or editorial problem during a substantial `manage-documentation` assessment
+- **THEN** the governing agent assesses the comment against the actual passage, standards, project facts, and owner scope and incorporates a useful comment into the applicable recommendation without editing
 
 #### Scenario: Entry point would copy the full guide
 - **WHEN** an agent entry point needs to route readers to a detailed document

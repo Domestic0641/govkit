@@ -1804,3 +1804,31 @@ certify the result. HA-1 through HA-5 remain pending. After the exact local
 checkpoint, the only normal next action for this change is a fresh independent
 `change-review add-documentation-management`. `ADM-R20` remains separately
 roadmap-owned.
+
+## Owner clarification of reader routing
+
+- **Approval:** The owner clarified that “review” in the original feedback
+  meant assessment within the invoked `manage-documentation` skill, not the
+  governed `change-review` phase, and instructed Codex to fix the error if no
+  other misunderstanding remained.
+- **Interpretation correction:** The tested session was a standalone
+  whole-repository assessment. Its fresh-reader subagent belongs after the
+  governing agent's passage assessment and before the recommendation report,
+  where useful comments become deficiency-specific recommendations.
+  `change-execute` already supplies the post-writing cold read for governed
+  changes, so `change-review` verifies the passages and execution evidence
+  without delegating another reader.
+- **Other intent check:** The explicit source-repository scope, default
+  exclusion of generated `.codex/skills/`, OpenSpec records, and roadmaps,
+  assessment-only kit boundary, and passage-specific writing evidence remain
+  aligned. No second independent misunderstanding was found.
+- **Plan-and-remediate scope:** Correct `ADM-R19`, the proposal, design,
+  documentation-management and change-review specifications, task ledger,
+  `manage-documentation`, `change-review`, documentation standard, owner
+  guide, and evidence. Preserve stable AE-1 through AE-4 and HA-1 through
+  HA-5.
+- **Starting checkpoint:** Clean `main` at
+  `13175d6d09f909d4d38ba25df38ed1fb0434b73e`.
+- **Excluded effects:** No roadmap, accepted-specification, generated-workflow,
+  completion, archive, installation, upgrade, push, or publication change is
+  authorized. `ADM-R20` remains roadmap-owned.

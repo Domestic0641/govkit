@@ -697,39 +697,41 @@ required.
   The recommendation report may remain deficiency-focused, but its coverage
   record must make a no-finding result auditable.
 
-## ADM-R19 — Review explicitly forbids the fresh-reader evidence the owner now requires
+## ADM-R19 — Standalone assessment omits the fresh-reader evidence the owner requires
 
 - **Severity:** Blocking
-- **Affected requirements and paths:** Independent documentation audit and
-  Effective documentation system;
-  `openspec/changes/add-documentation-management/proposal.md:130-136`,
-  `openspec/changes/add-documentation-management/proposal.md:198-211`,
-  `openspec/changes/add-documentation-management/design.md:250-260`,
-  `openspec/changes/add-documentation-management/specs/change-review/spec.md:3-28`,
-  and `.agents/skills/change-review/SKILL.md:70-99`
+- **Affected requirements and paths:** Standalone documentation action,
+  Effective documentation system, and Independent documentation audit;
+  `openspec/changes/add-documentation-management/proposal.md`,
+  `openspec/changes/add-documentation-management/design.md`,
+  `openspec/changes/add-documentation-management/specs/documentation-management/spec.md`,
+  `openspec/changes/add-documentation-management/specs/change-review/spec.md`,
+  `.agents/skills/manage-documentation/SKILL.md`, and
+  `.agents/skills/change-review/SKILL.md`
 - **Evidence:** The current approved design requires review to apply the
-  editorial rubric itself and says review performs no cold-reader delegation.
-  The owner has now asked for the opposite structure: the review phase should
-  run a fresh-reader subagent, assess its comments, and incorporate useful
-  comments into the review recommendations. That preference is supported by
-  this change's own execution history, where isolated readers repeatedly found
-  material wording defects, and by the tested standalone sweep, where a
-  context-rich agent claimed a style pass without passage-specific findings.
-- **Consequence:** The current review cannot obtain a passage-only,
-  context-isolated reader signal even when broad planning and repository
-  context may anchor the reviewer. It also cannot implement the owner's
-  requested evidence-to-recommendation structure without violating the
-  approved plan.
+  editorial rubric itself without another delegated read because
+  `change-execute` already obtains a cold read for substantive delivered
+  writing. The tested session instead invoked `manage-documentation`, whose
+  assessment happened outside that lifecycle and claimed a style pass without
+  a context-isolated reader or passage-specific recommendations. The owner's
+  use of “review” referred to assessment within that standalone skill, not the
+  governed `change-review` phase.
+- **Consequence:** The standalone assessment lacks the fresh-reader signal
+  that should inform its recommendations, while the first remediation placed a
+  redundant reader in lifecycle review after execution had already supplied
+  that evidence.
 - **Classification:** Owner-approved outcome-preserving planning decision with
   corresponding specification and implementation changes.
-- **Required disposition:** Use `change-update` to authorize one review-owned
-  fresh-reader observation for substantive new or rewritten documentation.
-  Give the reader only the intended audience and task, actual passages and
-  directly necessary links, scope constraints, and editorial rubric. The
-  reviewer remains responsible for accuracy and standards, evaluates every
-  reader comment, records accepted and rejected recommendations with
-  limitations, incorporates actionable accepted comments into the normal
-  finding and correction route, and never edits the reviewed result.
+- **Required disposition:** During a substantial standalone assessment,
+  including a whole-repository sweep, run one context-isolated read-only
+  fresh-reader subagent after the governing agent's passage assessment and
+  before the recommendation report. Give it only the intended audience and
+  task, actual passages and directly necessary links, scope constraints, and
+  editorial rubric. The governing agent evaluates its comments and
+  incorporates useful recommendations into the deficiency-specific
+  recommendation list. Preserve execution's post-writing cold read. Review
+  verifies the passages and execution evidence independently without
+  delegating another reader.
 
 ## ADM-R20 — The roadmap still directs agents to an already completed plan update
 
@@ -756,8 +758,8 @@ required.
 
 Use one combined `change-update` and plan-and-remediate pass for `ADM-R16`
 through `ADM-R19`. Reconcile the whole-repository source default, governed
-artifact exclusion, passage-specific writing evidence, and review-owned fresh
-reader across the proposal, design, documentation-management and review
+artifact exclusion, passage-specific writing evidence, and standalone
+assessment reader across the proposal, design, documentation-management and review
 specifications, task ledger, `manage-documentation`, `change-review`, the
 documentation standard where needed, guide, and evidence. Then return for
 fresh independent review.

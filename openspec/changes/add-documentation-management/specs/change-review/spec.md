@@ -15,22 +15,9 @@ not mutate lifecycle artifacts outside their owners.
 
 For changed instructions, review SHALL apply the shared
 project-documentation editorial rubric to actual passages and record its own
-independent result. For every substantively new or rewritten documentation
-surface, review SHALL also obtain one context-isolated fresh-reader
-observation using the documentation standard's canonical reader packet. This
-review observation is separate from authoring-time cold-read evidence.
-When subagents are available, review SHALL run one read-only fresh-reader
-subagent with no inherited conversation and SHALL NOT substitute the
-reviewer's own reread. If the environment cannot provide an isolated reader,
-review SHALL record the missing observation and resulting limitation rather
-than claim that the reader check passed.
-
-The reviewer SHALL assess every reader comment against the actual passage,
-approved scope, and applicable standards. It SHALL record accepted and
-rejected recommendations and limitations, incorporate each accepted
-actionable comment into the normal finding and correction route, and remain
-responsible for repository-wide accuracy, ownership, relationships, and the
-final review result.
+independent result. For substantively new or rewritten documentation, review
+SHALL verify the delivered passages and execution's cold-reader evidence and
+SHALL NOT delegate another reader.
 
 Review SHALL record findings and evidence only. It SHALL NOT edit planning,
 implementation, or documentation, and a documentation defect SHALL follow the
@@ -52,14 +39,6 @@ finding.
 #### Scenario: Review finds a writing defect
 - **WHEN** documentation is inaccurate, unclear, verbose, misplaced, stale, incoherent, or missing a required consumer link
 - **THEN** review records the affected standard and evidence and does not self-remediate
-
-#### Scenario: Fresh reader identifies an editorial defect
-- **WHEN** the context-isolated reader reports a comprehension or writing problem in a substantively changed surface
-- **THEN** review evaluates the comment, records its disposition and limitations, and incorporates an accepted actionable comment into the normal finding route without editing the passage
-
-#### Scenario: Fresh reader recommendation is not applicable
-- **WHEN** a reader comment conflicts with the approved scope, surrounding supplied text, factual project context, or the documentation standard
-- **THEN** review records the rejection and reason rather than changing the result or manufacturing a finding
 
 #### Scenario: A passage needs hidden context
 - **WHEN** an unfamiliar intended reader cannot explain the purpose, actor, action, or next step without reading unrelated planning records
