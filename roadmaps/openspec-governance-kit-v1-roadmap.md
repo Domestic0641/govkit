@@ -5,11 +5,11 @@
 - **Audience or user:** Project owners and coding agents maintaining
   AI-assisted software projects, with this source repository as the first
   self-hosting adopter.
-- **Functional outcome:** A complete, lightweight governance kit can guide
-  bounded changes through proportional owner-controlled planning, normal or
-  explicitly selected fast delivery, documentation, completion, installation,
-  upgrade, and evidence-led improvement without taking ownership of
-  consumer-project work.
+- **Functional outcome:** A complete, lightweight governance kit can be
+  installed in production repositories, guide bounded changes through
+  proportional owner-controlled planning, delivery, documentation, and
+  completion, receive safe upgrades, and turn real use into evidence-led
+  improvements without taking ownership of consumer-project work.
 
 ## Evidence and constraints
 
@@ -21,46 +21,35 @@
   objective, sequence, status, and next action; the linked brief owns the
   deeper rationale.
 - `establish-governance-core`, `add-change-planning-actions`,
-  `add-change-delivery-actions`, and `repair-roadmap-transition-recovery` are
-  accepted and archived. The repair made deterministic successor readiness and
-  narrow recovery part of the accepted baseline.
-- `simplify-governance-controls`, `add-documentation-management`, and
-  `add-change-fast-workflow` are active OpenSpec changes with complete
-  planning artifacts and no implementation tasks started. The owner has now
-  brought all three into this roadmap. Their proposals still describe
-  `simplify-governance-controls` and `add-change-fast-workflow` as standalone,
-  while the documentation plan contains pre-repair and pre-simplification
-  assumptions. Each plan therefore requires an outcome-preserving
-  `change-update` before execution; roadmap inclusion alone does not silently
-  rewrite or approve those plans.
-- The three active changes must execute in the order
-  `simplify-governance-controls` -> `add-documentation-management` ->
-  `add-change-fast-workflow`. Simplification defines shared authority,
-  proof-overlap, task-ledger, remediation, and acceptance semantics.
-  Documentation management must then compose with those semantics and make its
-  common plan contract work for schema-appropriate planning artifacts. The
-  fast workflow can then consume both accepted foundations without redefining
-  either.
-- The active changes are not safe parallel executions. Simplification and
-  documentation management overlap across all five lifecycle skills, accepted
-  capabilities, task/evidence responsibilities, acceptance, orientation, and
-  proof. Documentation management and the fast workflow overlap across skill
-  enumeration, distribution, documentation maps and guides, schema-aware
-  planning, review, and owner satisfaction. Simplification is also an explicit
-  execution dependency of the fast workflow. Sequence their shared writes and
-  requalify proof at every execution, review, and completion checkpoint.
-- The linked brief predates the two newly adopted workflow changes. Its
-  statements that custom schemas are rejected, V1 has nine skills, and only
-  five changes remained are no longer controlling; this roadmap owns the
-  revised sequence and bounded compact-schema decision. The brief remains
-  read-only in this action and needs a separately authorized support-material
-  alignment before the fast workflow executes.
-- The delivered skill count becomes eight after the three active changes:
-  `roadmap-develop`, the five focused change-lifecycle skills,
-  `manage-documentation`, and `change-fast`. The shared `toolkit-sync` added by
-  installation/upgrade becomes the ninth; `improvement-capture` becomes the
-  tenth. Every change must derive counts from its accepted dependency baseline
-  rather than preserve a hard-coded earlier number.
+  `add-change-delivery-actions`, `repair-roadmap-transition-recovery`, and
+  `simplify-governance-controls` are accepted and archived. Together they
+  establish planning, delivery, proportional owner authority, truthful
+  evidence, independent review, completion, and deterministic successor
+  readiness.
+- `add-documentation-management` is the only active roadmap change.
+  Implementation and bounded remediation are complete. Its first independent
+  review failed, the findings were addressed, and a fresh independent review
+  plus human acceptance remain pending.
+- On 2026-07-27 the owner removed `change-fast` from this objective because a
+  second composite delivery route is not required to install and improve the
+  working kit in production repositories. The unimplemented
+  `add-change-fast-workflow` plan was cancelled under an explicit one-time
+  override, without synchronizing its delta specifications or claiming
+  completion. Its rationale is preserved in
+  [`future-ideas.md`](future-ideas.md), the linked
+  [`future-ideas support brief`](future-ideas-brief.md), and Git history.
+- The remaining sequence is documentation management, toolkit installation,
+  toolkit upgrade, and improvement capture. Documentation establishes the
+  durable knowledge contract before distribution. Installation creates the
+  first real consumer state, upgrade proves that improvements can reach it
+  safely, and improvement capture uses evidence from those real operations.
+- This support brief is aligned in the same action. Custom OpenSpec schemas
+  remain rejected for V1 because no active outcome needs one.
+- V1 deliberately ends with nine distributed skills: `roadmap-develop`, the
+  five focused change-lifecycle skills including `change-update`,
+  `manage-documentation`, `toolkit-sync`, and `improvement-capture`. Every
+  change must derive counts from its accepted dependency baseline rather than
+  preserve an older hard-coded number.
 - The bootstrap decisions and completed review reject the old repositories'
   second-repository, controller, manifest, inventory, lock, compatibility,
   generic migration, fixture-ecosystem, and prose-validation machinery. The
@@ -69,8 +58,9 @@
   dependency-ready and have no genuine conflict across outcomes, write sets,
   decisions, proof, or safe delivery. Each governed action still targets one
   objective or change, and every transition requires governance authority.
-  The three newly adopted active plans fail that independence test and are
-  deliberately serialized.
+  The current documentation action and later distribution actions remain
+  sequenced because each needs the accepted result or real target state
+  produced by its predecessor.
 - Each item below must retain standalone present value, dependency closure, an
   honest primary real use scenario, safe delivery, and feasibility in one
   governed execution. Documentation, tests, and cleanup required for an
@@ -192,10 +182,10 @@
   success.
 - **Dependencies:** Accepted and archived governance core, planning actions,
   delivery actions, and transition-recovery evidence.
-- **Why now:** Documentation management and the fast workflow both need these
-  shared authority, correction, overlap, task, and acceptance semantics.
-  Establishing them once prevents each downstream change from preserving or
-  inventing incompatible phase-local rules.
+- **Why now:** Documentation management and every later production-repository
+  action need these shared authority, correction, overlap, task, and acceptance
+  semantics. Establishing them once prevents downstream changes from
+  preserving or inventing incompatible local rules.
 - **Boundaries:** Retain independent review and ordinary guards as defaults.
   No override of platform or system controls, truthfulness, third-party or
   external authority, or failed operations; no inferred blanket waiver,
@@ -209,8 +199,9 @@
 
 ### 5. Add documentation management
 
-- **Status:** Proposed; a complete pre-existing plan is retained, but execution
-  is gated on accepted simplification and an outcome-preserving plan update.
+- **Status:** Active; implementation and bounded remediation are complete.
+  Its plan must be aligned with the cancelled downstream fast-workflow change
+  before fresh independent review and human acceptance.
 - **OpenSpec change:** `add-documentation-management`
 - **Outcome:** Lifecycle wrappers consistently plan, implement, independently
   review, and completion-check documentation through one shared documentation
@@ -231,10 +222,10 @@
   `repair-roadmap-transition-recovery`; accepted
   `simplify-governance-controls`.
 - **Why now:** The accepted lifecycle and simplified shared controls provide a
-  stable foundation on which to add one documentation contract. Delivering it
-  before the fast workflow lets that later composite flow consume the same
-  plan, execution, review, and satisfaction semantics instead of requiring a
-  retrofit across a newly added skill and schema.
+  stable foundation on which to add one documentation contract. Finishing it
+  before installation ensures the first production repository receives a kit
+  that has already proved how to preserve both kit-owned and project-owned
+  knowledge.
 - **Boundaries:** Keep normative kit standards in
   `.openspec-kit/standards/` and explanatory human guides in
   `.openspec-kit/docs/`; use orientation links rather than physical
@@ -245,74 +236,13 @@
   or standards, let review edit implementation-owned documentation, let
   completion replace missing review, edit installed kit files in a consumer
   outside installation or upgrade authority, or add installer or sync
-  behavior. Preserve `manage-documentation` as the currently planned narrow
-  standalone prompt-driven action; do not expand it into a common
-  phase-procedure without a new owner decision. Before execution, use
-  `change-update` to:
-  - replace stale active-transition-recovery assumptions with its accepted
-    baseline and add this roadmap trace;
-  - compose the default passing-review rule with simplification's truthful
-    terminal dispositions, exact owner override, outcome-scoped corrections,
-    proof-aware overlap, and delivery-only task semantics;
-  - let the canonical documentation plan live in the authoritative
-    schema-appropriate planning artifact, defaulting to `design.md` for the
-    current `spec-driven` lifecycle, or a linked support record when cohesion
-    requires it; and
-  - state the downstream fast workflow as a consumer of the common contract
-    without implementing or prewriting that workflow.
-  Documentation completion must still require a current passing audit by
-  default, while an exact authorized waiver remains truthful as `waived`
-  rather than being contradicted or treated as a pass.
+  behavior. Preserve `manage-documentation` as the planned narrow standalone
+  prompt-driven action; do not expand it into a second lifecycle router.
+  Completion still requires a current passing audit by default, while an exact
+  authorized waiver remains truthful as `waived` rather than being treated as
+  a pass.
 
-### 6. Add change-fast workflow
-
-- **Status:** Proposed; a complete pre-existing plan is retained, but execution
-  is gated on accepted simplification, accepted documentation management, and
-  an outcome-preserving plan update.
-- **OpenSpec change:** `add-change-fast-workflow`
-- **Outcome:** One explicitly authorized `change-fast` action can turn an exact
-  recommendation for a resolved, spec-bearing, non-roadmap surgical change
-  into a compact plan, implement it, obtain fresh pinned independent review,
-  remediate within the approved outcome, and return once for owner
-  satisfaction and optional synchronization and archive.
-- **Primary real use scenario:** Use the delivered workflow on a real
-  non-roadmap surgical change whose recommendation identifies exact targets,
-  current and required behavior, exclusions, documentation consequences,
-  write and proof dependencies, risks, and proof. Observe schema-backed
-  planning, execution and review checkpoints, fresh subagent review of an
-  immutable commit, bounded remediation and re-review when needed, one final
-  satisfaction/archive decision, and honest leave-active or waiver behavior.
-- **Dependencies:** Accepted `simplify-governance-controls` and
-  `add-documentation-management`; current upstream OpenSpec and Codex
-  capabilities rechecked at execution.
-- **Why now:** Simplification supplies the shared control semantics the fast
-  lane consumes, and documentation management supplies the common durable
-  knowledge contract. Building the fast workflow after both avoids duplicating
-  normal wrappers or retrofitting a new composite phase after documentation
-  management is already complete.
-- **Boundaries:** Explicit invocation or approval only; no inference from a
-  vague request, ordinary roadmap use, removal of the normal lifecycle,
-  self-review, automatic archive, fake specifications for non-spec
-  maintenance, controller, hidden phase state, or local reimplementation of
-  upstream OpenSpec mechanics. Keep `fast-change` as one exact distributed
-  project-local schema exception while `spec-driven` remains the project
-  default. Before execution, use `change-update` to:
-  - replace the standalone trace with this roadmap relationship and preserve
-    the default rule that future roadmap-linked changes are ineligible for the
-    fast lane without an exact override;
-  - consume simplification's accepted shared rules by reference rather than
-    restating them;
-  - include the documentation plan in the compact schema's authoritative
-    proposal, map documentation actions and proof into delivery tasks, require
-    execution and fresh review to apply the common documentation contract, and
-    include remaining documentation claims in owner satisfaction;
-  - enumerate all eight then-delivered skills, including
-    `manage-documentation` and `change-fast`, and preserve the three-root
-    distribution boundary; and
-  - align the roadmap brief's stale skill-budget and custom-schema rationale
-    through separately authorized roadmap support-material maintenance.
-
-### 7. Add toolkit installation
+### 6. Add toolkit installation
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-toolkit-installation`
@@ -326,19 +256,19 @@
   state; preserve those surfaces, install only the approved payload and marked
   `AGENTS.md` block, and successfully invoke one governed action. A repository
   created only to exercise the installer is not acceptance evidence.
-- **Dependencies:** `add-change-fast-workflow`, including the accepted
-  documentation and simplification foundations.
-- **Why now:** Installation should distribute both normal and explicitly
-  selected fast delivery plus the completed documentation model, all already
-  proved in this source repository, while creating real provenance and
-  installed state needed to prove upgrade separately.
+- **Dependencies:** Accepted `add-documentation-management` and its
+  simplification, lifecycle, and documentation foundations.
+- **Why now:** Installation distributes the completed normal lifecycle and
+  documentation model after both have been proved in this source repository.
+  It also creates the real provenance and installed state needed to prove
+  upgrade separately.
 - **Boundaries:** No upgrade route, legacy migration, generic package manager,
   arbitrary file merging, release or tag automation, compatibility matrix,
-  source-repository self-copy, or modification of product package files.
-  Install the exact compact schema directory as kit-owned payload without
-  broadening distribution to project OpenSpec maintenance state.
+  source-repository self-copy, custom OpenSpec schema, or modification of
+  product package files. Do not broaden distribution to project OpenSpec
+  maintenance state.
 
-### 8. Add toolkit upgrade
+### 7. Add toolkit upgrade
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-toolkit-upgrade`
@@ -363,7 +293,7 @@
   selection during apply, release automation, or overwrite of ambiguous
   project files.
 
-### 9. Add improvement capture
+### 8. Add improvement capture
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-improvement-capture`
@@ -393,34 +323,18 @@
   exception does not relax the predecessor gate or later acceptance;
   independent changes may otherwise overlap only under the roadmap's
   conflict-and-dependency test.
-- Adopt `simplify-governance-controls`, `add-documentation-management`, and
-  `add-change-fast-workflow` as three separate roadmap items. Each has a
-  coherent independently valuable outcome and complete planning evidence, so
-  combining them would create one execution with incompatible decisions,
-  review risks, proof, and rollback. Their original standalone traces are now
-  stale planning facts; preserve the plans but reconcile each through
-  `change-update` before execution.
-- Execute the three active changes in the strict order simplification,
-  documentation management, then fast workflow. Simplification owns the
-  foundational shared semantics. Documentation management then composes with
-  that accepted baseline and establishes a schema-aware common documentation
-  contract. The fast workflow consumes both. This order minimizes repeated
-  edits and gives each change honest proof against a stable predecessor.
+- Adopt `simplify-governance-controls` and `add-documentation-management` as
+  separate roadmap items. They have independently valuable outcomes and
+  materially different decisions, proof, and acceptance needs.
 - Reject documentation management before simplification. Its current strict
   passing-review and material-Update wording would immediately need to be
   rewritten for truthful waivers, outcome-scoped correction, proof-aware
   overlap, delivery-only tasks, and proportional acceptance.
-- Reject the fast workflow before documentation management. Documentation
-  management would then have to retrofit a newly delivered composite skill,
-  compact schema, guide, distribution exception, review path, and owner gate,
-  materially expanding its existing five-wrapper integration plan. Building
-  the fast lane last makes it one new consumer of an already accepted common
-  contract.
-- Reject parallel execution of the three active changes. Their planning can
-  remain durably visible at the same time, but their shared write and
-  proof-dependency sets make concurrent implementation or review unsafe.
-  Sequence committed results and requalify only affected proof; do not create a
-  global lifecycle lock.
+- Remove `change-fast` from V1. Production installation, upgrade, and
+  evidence-led improvement depend on the normal lifecycle and documentation
+  contract, not on a second composite delivery route. The owner cancelled its
+  unimplemented OpenSpec plan without specification synchronization or a
+  completion claim and preserved it as a future idea.
 - Use a hybrid documentation architecture. The universal standard, default
   map, and common documentation-plan contract own shared rules. Each lifecycle
   wrapper owns only its distinct phase responsibility, while a narrow
@@ -429,18 +343,11 @@
   documentation skills: the former adds a second lifecycle orchestrator and
   loads irrelevant procedures, while the latter multiplies discovery and
   maintenance surfaces.
-- Generalize the documentation plan's location only as far as schema
-  composition requires. `design.md` remains the default owner for
-  `spec-driven` changes; a schema such as `fast-change` that deliberately omits
-  design may keep the complete plan in its authoritative proposal, or use one
-  linked support record when cohesion requires it. Reject requiring a fake
-  design artifact or leaving fast changes outside the documentation contract.
-- Accept one narrowly distributed `fast-change` schema as an evidenced
-  exception to the brief's earlier custom-schema rejection. Its consumer and
-  artifact graph are specific, the project default remains `spec-driven`, and
-  `.openspec-kit/distribution.txt` names only its exact schema root. Reject a
-  general schema framework, maintenance schema, or distribution of project
-  change state.
+- Keep the documentation plan in the authoritative planning artifact selected
+  by the active schema, defaulting to `design.md` for `spec-driven` changes.
+  Use one linked support record only when the complete plan would otherwise
+  make that artifact hard to use. Reject a custom schema or fake artifact
+  without an objective-backed need.
 - Keep normative standards at `.openspec-kit/standards/` and explanatory
   guides at `.openspec-kit/docs/`. The kit README and focused links provide
   discovery. Moving standards under the guide tree would create link churn
@@ -452,11 +359,8 @@
   engines.
 - Keep lifecycle and documentation work before installation. Their actual
   implementation in this source repository is the proof that the kit can
-  govern itself. Include the accepted fast workflow before installation so the
-  first consumer receives one coherent tested payload rather than requiring an
-  immediate upgrade for a workflow already selected for V1. A sync-first
-  sequence would efficiently distribute an incomplete workflow but would not
-  reduce the product risk enough to justify that ordering.
+  govern itself. Installation then distributes one coherent tested normal
+  lifecycle rather than an incomplete or speculative workflow surface.
 - Exclude `add-legacy-bridge` from the active sequence. V1 requires honest
   assessment of a legacy or broken target, not speculative migration. A bridge
   becomes eligible only when a real former adopter supplies a concrete source
@@ -467,9 +371,11 @@
   an owner-selected project with real work and separately authorized external
   writes; the source repository's lifecycle and documentation capabilities are
   proved by implementing the roadmap changes themselves.
-- Do not create `roadmaps/future-ideas.md` now. The rejected or conditional
-  paths above are directly related to this objective and have explicit revisit
-  triggers here; no separate out-of-objective idea currently needs preserving.
+- Keep out-of-objective ideas concise in
+  [`future-ideas.md`](future-ideas.md). Preserve their extensive research,
+  options, rejected paths, and reconsideration conditions in the linked
+  [`future-ideas support brief`](future-ideas-brief.md) so the active roadmap
+  remains focused.
 
 ## Revision triggers
 
@@ -490,25 +396,16 @@
 - Reconsider roadmap-transition recovery if it needs strategic inference,
   hidden state, or broad repair beyond one mechanically provable item and
   next-action pointer.
-- Revisit the three-change order only if accepted implementation evidence
-  removes a dependency or shows that the linear sequence creates a less safe
-  intermediate state. Planning completeness or separate Git commits alone do
-  not establish execution independence.
 - Route a correction back to roadmap development if reconciling any adopted
   active plan changes its outcome, roadmap item, sequence, public consequence,
   or proof rather than merely making that plan coherent with this strategy.
 - Reconsider the schema-aware documentation-plan location if a
   non-`spec-driven` schema cannot keep the complete plan discoverable,
   reviewable, and task-traceable without adding a ceremonial artifact.
-- Reconsider the compact schema if current upstream OpenSpec can directly
-  select it through Propose, cannot safely distribute or resolve the exact
-  schema root, or otherwise changes the recorded composition trade-off.
-- Requalify the fast workflow if current Codex cannot dispatch a fresh
-  read-only reviewer pinned to an immutable implementation checkpoint.
-- Align the linked brief before fast-workflow execution. Revisit this roadmap
-  if that support-material review exposes a consequential objective,
-  skill-budget, distribution, or architectural conflict rather than a stale
-  statement.
+- Reconsider a fast workflow only through a new roadmap decision after real
+  production-repository evidence satisfies the triggers in
+  [`future-ideas.md`](future-ideas.md). Do not restore the cancelled plan
+  automatically.
 - Reconsider the hybrid documentation boundary if phase responsibilities
   substantially duplicate shared rules, the standalone skill cannot
   demonstrate independent value, or wrapper-local procedures become too large
@@ -522,7 +419,8 @@
 
 ## Next governed action
 
-Invoke `change-update add-documentation-management` to reconcile its retained
-plan with the accepted simplification controls and current roadmap sequence,
-then checkpoint the coherent plan. This requires authority to edit only that
-change's planning artifacts and does not authorize implementation.
+Invoke `change-update add-documentation-management` to remove stale claims
+that `add-change-fast-workflow` remains active or follows this item, while
+preserving the documentation outcome and historical execution evidence. This
+requires authority to edit only that change's planning artifacts and does not
+authorize implementation or review.

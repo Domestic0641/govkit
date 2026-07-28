@@ -31,8 +31,9 @@ software projects. This source repository is its first self-hosting adopter.
 
 ### Functional outcome
 
-Provide a complete, lightweight governance kit that can guide one objective and
-one bounded change at a time through:
+Provide a complete, lightweight governance kit that can be installed in
+production repositories and guide one objective and one bounded change at a
+time through:
 
 - strategic research and sequencing;
 - owner-approved change planning;
@@ -40,8 +41,8 @@ one bounded change at a time through:
 - independent review and human acceptance;
 - specification synchronization and completion;
 - project documentation;
-- installation and upgrade; and
-- evidence-led improvement.
+- installation and safe upgrade; and
+- evidence-led improvement from real production use.
 
 The kit must guide project work without taking ownership of project code,
 documentation, roadmaps, OpenSpec artifacts, or decisions.
@@ -271,6 +272,13 @@ Each item is a candidate bounded OpenSpec change with:
 The roadmap does not prewrite the later proposal, requirements, design, or
 tasks.
 
+On 2026-07-27 the owner narrowed the same objective to the capabilities needed
+to install and improve the working kit in production repositories.
+`change-fast` was removed because the normal lifecycle already provides the
+delivery path this objective needs. Its unimplemented OpenSpec plan was
+cancelled without synchronizing delta specifications or claiming completion.
+The idea remains available for evidence-led reconsideration outside V1.
+
 ### Support briefs
 
 A support brief is optional. Use one when substantial research, reasoning,
@@ -291,8 +299,11 @@ cross-change trade-offs.
 
 An idea outside the active objective may enter
 `roadmaps/future-ideas.md` only when useful to preserve and explicitly approved.
-It is not an active commitment and cannot enter the current sequence
-automatically.
+That file is the concise presentation document. Extensive research, options,
+rejected paths, candidate sequences, and reconsideration conditions belong in
+the linked `roadmaps/future-ideas-brief.md` when they would overload the
+catalog. Neither file is an active commitment, and an idea cannot enter the
+current sequence automatically.
 
 ## Governed lifecycle
 
@@ -620,7 +631,8 @@ Purpose-built acceptance repositories are rejected as primary proof.
 
 ## Strategic sequence rationale
 
-The active roadmap contains five remaining changes.
+The active roadmap contains four remaining changes: documentation management,
+toolkit installation, toolkit upgrade, and improvement capture.
 
 ### Planning before delivery
 
@@ -698,8 +710,12 @@ system without credible evidence or consumers.
 A bounded legacy bridge becomes eligible only when a real former adopter
 provides a concrete source state, target state, and acceptance environment.
 Runtime and platform decisions are revisited when implementation-time primary
-evidence changes. Other useful out-of-objective ideas require explicit owner
-approval before they are preserved.
+evidence changes. A fast workflow becomes eligible for renewed roadmap
+development only when real production-repository use shows repeated material
+cost in the normal lifecycle without corresponding safety, review,
+documentation, decision, or owner-control value. Other useful
+out-of-objective ideas require explicit owner approval before they are
+preserved.
 
 ## Bootstrap evidence and lessons
 
@@ -780,6 +796,9 @@ V1 is complete only when real evidence demonstrates:
 - Current governance, standards, skill, templates, and OpenSpec artifacts in
   this repository.
 - Active roadmap and bootstrap acceptance observations.
+- The owner-approved 2026-07-27 scope reduction, cancelled
+  `add-change-fast-workflow` plan preserved at commit `916e856`, and the
+  project-owned future-ideas catalog and support brief.
 - Accepted delivery evidence showing completion changed its item from Active
   to Done but left the declared successor Proposed and the next action stale.
 - Read-only reference repositories:
@@ -835,6 +854,8 @@ Revisit this brief and the roadmap when:
 - support briefs become ceremonial, duplicated, hidden, or too rigid;
 - a canary is mistaken for primary real-use proof;
 - installed ownership boundaries prove ambiguous in a real project; or
+- production use supplies the fast-workflow evidence named in the future-ideas
+  support brief; or
 - completed-change evidence materially changes the minimum viable sequence.
 
 Revisions should update this same brief and roadmap while the objective remains
