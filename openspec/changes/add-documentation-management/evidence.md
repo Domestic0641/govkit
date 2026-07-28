@@ -1341,3 +1341,85 @@ to enter execution; no new outcome or roadmap decision is required.
 - **Boundary:** No accepted specification is edited during execution. No
   acceptance, synchronization, archive, roadmap transition, installation,
   upgrade, push, or publication is authorized.
+
+## `ADM-R14` and `ADM-R15` remediation evidence
+
+- **Plan checkpoint:** `495e634` (`change-update: reconcile documentation
+  review gaps`) records the approved migration and proportional-acceptance
+  corrections before implementation.
+- **`ADM-R14` delivery:** The new `governed-work` removal delta names the exact
+  accepted `Documentation ownership routing` requirement and maps all six of
+  its scenarios to current `documentation-management` requirements or
+  scenarios. The mapping check found six legacy scenarios, no unmapped legacy
+  scenario, nine named targets, and no missing target. The accepted
+  `governed-work` and `change-completion` specifications remain unchanged
+  during execution. Applying the validated deltas will therefore remove the
+  old routing owner while adding the new canonical owner rather than retaining
+  both.
+- **`ADM-R15` delivery:** `change-complete` now keeps its general completion
+  prerequisites and separately requires post-review final results only for
+  documentation-related human-acceptance IDs named in the proposal. It states
+  that review evidence for a documentation-plan entry does not create another
+  acceptance obligation. A normalized-text check confirmed the general
+  evidence-ID, independent-review, finding-resolution, owner-acceptance,
+  documentation-audit, override, safe-checkpoint, synchronization/archive, and
+  roadmap guards remain present; the superseded `planned documentation
+  observation` rule is absent.
+- **Stable claims:** AE-1 through AE-4 and HA-1 through HA-5 remain unchanged.
+  This remediation supplies stronger migration proof for AE-1 and preserves
+  the proposal's five post-review human-acceptance decisions without adding
+  one decision per documentation-plan entry.
+
+### Required cold-reader record
+
+- **Passages:** The new `governed-work` removal and scenario mapping, the
+  corrected `change-completion` documentation guard and scenarios, and the
+  corresponding `change-complete` prerequisite excerpt.
+- **Intended reader and task:** An agent applying, reviewing, or completing an
+  OpenSpec change must understand where the legacy routing outcomes now live
+  and which documentation evidence permits or blocks completion.
+- **Configuration:** Read-only `gpt-5.6-terra`, medium reasoning, no inherited
+  conversation. The packet contained only the audience, tasks, actual
+  passages, and editorial rubric; it excluded plans, evidence, review
+  findings, and implementation rationale.
+- **Initial findings:** The reader found the migration and completion boundary
+  materially aligned, but found that `old scenarios`, `split-and-link`,
+  `zero-mutation guards`, the acceptance timing, and the relationship between
+  general and documentation-specific prerequisites could be clearer.
+- **Accepted recommendations and corrections:** State explicitly that legacy
+  outcomes remain governed; expand split-and-link behavior in plain language;
+  state that a failed guard causes no lifecycle changes; enumerate
+  `accepted`, reasoned `not applicable`, and instructed `waived`; remove the
+  inaccurate suggestion that post-review results were already part of
+  reviewed evidence; and label the full skill list as general prerequisites
+  that documentation checks do not replace. The final terminology polish
+  expands `local-map` to project-specific documentation maps.
+- **Rejected recommendations:** None expanded behavior or authority. The
+  suggestion to add “the” before “current result” required no edit because the
+  delivered sentence already says “the current result.”
+- **Repeated result:** The same reader found all earlier material ambiguities
+  resolved and no remaining blocking clarity issue.
+- **Limitations:** The reader assessed only the supplied passages and did not
+  verify repository-wide ownership, scenario existence, accepted-spec state,
+  or OpenSpec validity. The governing execution supplied those checks
+  separately.
+
+### Focused and strict validation
+
+- `openspec validate add-documentation-management --strict` passed.
+- `openspec validate --all --strict` passed all ten reported changes and
+  specifications.
+- The six-to-nine scenario-and-target mapping check passed with no missing
+  legacy scenario or destination.
+- The acceptance-boundary check passed after normalizing Markdown whitespace;
+  its first literal-text run failed only because a required phrase crossed a
+  line break.
+- `git diff --exit-code 495e634 -- openspec/specs/governed-work/spec.md
+  openspec/specs/change-completion/spec.md` confirmed accepted specifications
+  were not edited.
+- `git diff --check` passed. Its output contained only the repository's
+  existing LF-to-CRLF checkout warnings.
+- **Remaining lifecycle work:** This remediation does not resolve its own
+  review findings. A fresh independent `change-review
+  add-documentation-management` must verify the checkpoint before any human
+  acceptance or completion action.

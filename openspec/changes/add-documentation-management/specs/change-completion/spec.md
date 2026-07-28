@@ -2,13 +2,15 @@
 
 ### Requirement: Documentation completion guard
 Completion SHALL require the current result's fresh passing independent review
-to include the documentation audit. Every documentation-related
-human-acceptance obligation named in the proposal SHALL have an honest terminal
-result recorded after that passing review for the current result. Review
-evidence for a documentation-plan entry SHALL NOT create an additional
-human-acceptance obligation unless the proposal names one. Unresolved blocking
-documentation findings, incomplete documentation tasks, invalidated evidence,
-or missing planned acceptance SHALL fail the zero-mutation guards.
+to include the documentation audit. After that review passes, `evidence.md`
+SHALL record an honest final result for the current result for every
+documentation-related human-acceptance ID named in the proposal: `accepted`,
+`not applicable` with a reason, or `waived` with the exact owner instruction
+and known limitation. Review evidence for a documentation-plan entry SHALL NOT
+create an additional human-acceptance obligation unless the proposal names
+one. Unresolved blocking documentation findings, incomplete documentation
+tasks, invalidated evidence, or missing planned acceptance SHALL cause
+completion to make no lifecycle changes.
 
 Completion SHALL NOT perform a fallback documentation sweep, edit
 documentation, revise the documentation plan, infer acceptance, or treat
@@ -16,7 +18,7 @@ specification synchronization and archive as substitutes for the
 documentation audit.
 
 #### Scenario: Documentation review is current and accepted
-- **WHEN** implementation and documentation tasks are complete, fresh review passes the documentation audit, blocking findings are resolved, and every planned documentation-related human-acceptance ID has a terminal post-review result
+- **WHEN** implementation and documentation tasks are complete, fresh review passes the documentation audit, blocking findings are resolved, and every planned documentation-related human-acceptance ID has a final result recorded after that review
 - **THEN** completion may proceed with its existing ordered lifecycle work without changing delivered documentation
 
 #### Scenario: Documentation finding remains

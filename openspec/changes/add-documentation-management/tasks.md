@@ -93,7 +93,7 @@
 
 ## 13. Resolve the Accepted-Spec and Completion-Acceptance Findings
 
-- [ ] 13.1 Reconcile `ADM-R14` and `ADM-R15` across the proposal, design, delta specifications, task ledger, implementation scope, and evidence while preserving every stable AE and HA claim.
-- [ ] 13.2 Migrate the accepted `governed-work` documentation-routing requirement to `documentation-management`, map every retained scenario, and prove that synchronization will leave one accepted owner.
-- [ ] 13.3 Limit `change-complete` to the proposal's planned documentation-related human-acceptance obligations without weakening its independent-review, finding, evidence, override, or zero-mutation guards.
-- [ ] 13.4 Apply the canonical cold-read procedure to the substantive passages, run focused migration and acceptance-boundary checks plus strict validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.
+- [x] 13.1 Reconcile `ADM-R14` and `ADM-R15` across the proposal, design, delta specifications, task ledger, implementation scope, and evidence while preserving every stable AE and HA claim.
+- [x] 13.2 Migrate the accepted `governed-work` documentation-routing requirement to `documentation-management`, map every retained scenario, and prove that synchronization will leave one accepted owner.
+- [x] 13.3 Limit `change-complete` to the proposal's planned documentation-related human-acceptance obligations without weakening its independent-review, finding, evidence, override, or zero-mutation guards.
+- [x] 13.4 Apply the canonical cold-read procedure to the substantive passages, run focused migration and acceptance-boundary checks plus strict validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.

@@ -33,11 +33,12 @@ recoverable ordering, final validation, checkpoint, and handoff.
    `openspec status --change <name> --json`,
    `openspec instructions apply --change <name> --json`, and strict OpenSpec
    validation. Read every reported context file.
-3. Require the following prerequisites unless governance supplies an exact
-   override:
+3. Require the following general completion prerequisites unless governance
+   supplies an exact override; the documentation-specific checks do not
+   replace them:
    - all implementation and proof tasks complete;
    - every automated-evidence and human-acceptance ID from the proposal has an
-     actual terminal result in the reviewed `evidence.md`; `not applicable`
+     actual terminal result in `evidence.md`; `not applicable`
      includes a reason and `waived` includes the exact owner instruction and
      known limitation;
    - a fresh passing independent review;
@@ -45,9 +46,13 @@ recoverable ordering, final validation, checkpoint, and handoff.
    - explicit owner acceptance recorded after that passing review for the
      current result;
    - the passing review includes the approved documentation plan and delivered
-     documentation result, and every planned documentation observation—each
-     documentation item the plan requires review to assess—has a terminal
-     acceptance result;
+     documentation result;
+   - every documentation-related human-acceptance ID from the proposal has an
+     honest final result recorded after that passing review for the current
+     result: `accepted`, `not applicable` with a reason, or `waived` with the
+     exact owner instruction and known limitation; review evidence for a
+     documentation-plan entry does not create a separate acceptance
+     obligation;
    - closed dependencies;
    - a safe Git checkpoint and separable exact completion-owned paths;
    - exact specification-sync and archive authority; and
