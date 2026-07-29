@@ -270,5 +270,23 @@
   and alternatives.
 - **Actor and source:** Owner response, “Both pass,” supplied after independent
   review checkpoint `9cbeb11`.
-- **Limitation:** Overall satisfaction and permission to proceed with
-  completion have not yet been supplied.
+- **Overall satisfaction and completion direction:** The owner subsequently
+  invoked `change-complete`, then approved the exact requirement-rename
+  correction and instructed the agent to “finish now.”
+
+## Completion-qualification correction
+
+- **Issue:** Completion qualification found that the change-review delta
+  modified `Findings and owner-controlled correction routing`, while the
+  accepted specification still names its predecessor `Findings and
+  low-ceremony correction routing`. Without an explicit rename, intelligent
+  synchronization could not identify the replacement safely.
+- **Approval:** The owner approved this exact correction and instructed the
+  agent to finish the change.
+- **Plan correction:** Added an OpenSpec `RENAMED Requirements` entry from the
+  accepted requirement name to the already reviewed delta requirement name.
+- **Effect:** The correction changes synchronization metadata only. It does
+  not change implementation, behavior, requirements, risks, automated
+  evidence, human acceptance claims, review findings, or acceptance results.
+- **Next step:** Strictly validate and checkpoint this exact planning
+  correction with `update:`, then requalify completion.

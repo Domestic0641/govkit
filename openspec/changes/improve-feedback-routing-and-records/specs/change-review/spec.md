@@ -1,3 +1,8 @@
+## RENAMED Requirements
+
+- FROM: `### Requirement: Findings and low-ceremony correction routing`
+- TO: `### Requirement: Findings and owner-controlled correction routing`
+
 ## MODIFIED Requirements
 
 ### Requirement: Findings and owner-controlled correction routing
