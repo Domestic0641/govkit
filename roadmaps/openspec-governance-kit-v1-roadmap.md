@@ -250,11 +250,17 @@
   plan, install the current payload and private OpenSpec runtime, and preserve
   project-owned work.
 - **Primary real use scenario:** During implementation, install from an
-  incoming source checkout into an owner-selected existing non-Node Git
-  project that has real work, code, README, CI, instructions, and OpenSpec
-  state; preserve those surfaces, install only the approved payload and marked
-  `AGENTS.md` block, and successfully invoke one governed action. A repository
-  created only to exercise the installer is not acceptance evidence.
+  incoming source checkout into the owner-selected `property-tax` repository,
+  an existing non-Node Git project with real Python code, data, generated
+  evidence, and documentation but no working kit, CI, agent instructions, or
+  OpenSpec state. Preserve every project-owned surface and the unrelated dirty
+  path observed during qualification, install only the approved payload,
+  private runtime, and marked `AGENTS.md` block, and successfully invoke one
+  governed action. Record that this target cannot prove preservation of
+  pre-existing CI, agent instructions, or OpenSpec state; assessment and
+  focused structural checks must prove those surfaces were absent rather than
+  silently treating them as preserved. A repository created or padded only to
+  exercise the installer is not acceptance evidence.
 - **Dependencies:** Accepted `add-documentation-management` and its
   simplification, lifecycle, and documentation foundations.
 - **Why now:** Installation distributes the completed normal lifecycle and
@@ -276,21 +282,36 @@
   without losing project-owned governance, roadmaps, OpenSpec artifacts, code,
   documentation, or CI.
 - **Primary real use scenario:** During implementation, upgrade the same
-  owner-selected project installed by the preceding change from one recorded
-  source commit to another using the incoming engine, verify the assessment
-  and apply use the same commit, preserve project-owned files and decisions,
-  refresh the private runtime only when its pin changes, and run one governed
-  action afterward.
+  owner-selected `property-tax` project installed by the preceding change from
+  one recorded source commit to another using the incoming engine, verify the
+  assessment and apply use the same commit, preserve project-owned files and
+  decisions, refresh the private runtime only when its pin changes, and run one
+  governed action afterward.
+- **Additional legacy acceptance:** Use the real former-adopter
+  `finance-tracker` repository to prove one bounded upgrade from its inspected
+  Roadmap Kit 0.2.0 state. The assessment must classify its `.roadmap-kit`
+  runtime and metadata, old skills and standards, roadmap scripts and
+  templates, root and local instructions, active roadmap and OpenSpec change,
+  and project-owned code and documentation before proposing a write set. The
+  approved upgrade must preserve the active objective and change, local
+  guidance, code, data, documentation, and Git state; resolve rather than
+  overwrite ambiguous ownership; remove or replace legacy kit-owned files only
+  when the approved plan establishes their ownership and successor; and run
+  one governed action afterward. This named path is acceptance evidence for
+  one observed legacy state, not a generic migration or compatibility promise.
 - **Dependencies:** `add-toolkit-installation` and the owner-selected real
-  project with recorded installation provenance.
+  `property-tax` project with recorded installation provenance; the additional
+  legacy acceptance also depends on a fresh read-only assessment and explicit
+  apply approval for the then-current `finance-tracker` state.
 - **Why now:** Upgrade has independent value, safety risks, rollback concerns,
   and proof from first installation; separating it keeps installation
   deliverable and reviewable while reusing the same narrow helper.
-- **Boundaries:** Assess legacy or broken installations but do not migrate them
-  without a real former adopter and a separately approved bounded path. No
-  generic migration language, compatibility matrix, automatic source
-  selection during apply, release automation, or overwrite of ambiguous
-  project files.
+- **Boundaries:** The owner-approved `finance-tracker` acceptance path is the
+  one bounded legacy migration earned by an inspected real former adopter. Do
+  not generalize it to other legacy states, add a compatibility matrix,
+  automatically select a source during apply, automate releases, or overwrite
+  ambiguous project files. Any material difference between its qualified and
+  implementation-time state requires renewed assessment and plan approval.
 
 ### 8. Add improvement capture
 
@@ -360,10 +381,11 @@
   implementation in this source repository is the proof that the kit can
   govern itself. Installation then distributes one coherent tested normal
   lifecycle rather than an incomplete or speculative workflow surface.
-- Exclude `add-legacy-bridge` from the active sequence. V1 requires honest
-  assessment of a legacy or broken target, not speculative migration. A bridge
-  becomes eligible only when a real former adopter supplies a concrete source
-  state, target state, and acceptance environment.
+- Do not add a separate generic `add-legacy-bridge` item. The inspected
+  `finance-tracker` Roadmap Kit 0.2.0 repository supplies the concrete source
+  state, target state, and acceptance environment needed for one bounded
+  legacy path inside toolkit upgrade. Evidence from that named path does not
+  establish broader compatibility.
 - Keep improvement capture last because its issue-to-roadmap-to-upgrade proof
   depends on actual consumer evidence and all preceding capabilities.
 - Reject purpose-built acceptance repositories. Installation and upgrade need
@@ -386,9 +408,11 @@
   that separate delivery creates an unsafe or unusable intermediate state;
   split either item further if its helper, workstreams, decisions, or real
   scenarios exceed the approved complexity budget.
-- Add one bounded legacy bridge candidate only when a real former adopter
-  needs migration and supplies representative evidence. Assessment alone does
-  not trigger migration work.
+- Reconsider whether the bounded `finance-tracker` legacy path still fits
+  toolkit upgrade if its implementation-time state materially differs from
+  the inspected Roadmap Kit 0.2.0 state or requires generalized compatibility
+  machinery. Assessment and target selection do not authorize its later
+  external writes.
 - Reassess runtime design and sequencing when implementation-time primary
   evidence shows a material OpenSpec, Codex, Node, platform, or security
   constraint not captured here.
@@ -418,7 +442,8 @@
 
 ## Next governed action
 
-Use `roadmap-develop` to qualify item 6, Add toolkit installation, after the
-owner identifies the real target project and separately authorizes assessment
-and installation planning. Keep the item `Proposed` until then; this pointer
-does not authorize initiation or installation.
+Use `change-initiate` to plan item 6, Add toolkit installation, for the
+owner-approved `property-tax` target after the owner separately authorizes
+installation planning. Keep the item `Proposed` until then; this pointer and
+the target decision do not authorize initiation, target writes, or
+installation.

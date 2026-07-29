@@ -388,7 +388,10 @@ assessed and changed without losing project-owned work.
 
 They share one narrow sync engine but remain separate roadmap changes because
 they have different starting states, present value, failure risks, rollback,
-and proof.
+and proof. The owner-selected `property-tax` repository proves the normal
+installation-to-upgrade path. The inspected `finance-tracker` Roadmap Kit 0.2.0
+repository adds one bounded legacy-upgrade acceptance path; it does not create
+a general compatibility promise.
 
 ### Runtime package contract
 
@@ -620,10 +623,20 @@ Evidence records:
 
 - Lifecycle and documentation actions are proved by using them on the actual
   remaining kit changes in this repository.
-- Installation and upgrade are proved on one owner-selected existing project
-  containing real work, code, documentation, CI, instructions, and OpenSpec
-  state.
-- The same real project carries recorded installation provenance into upgrade.
+- Installation and normal upgrade are proved on the owner-selected
+  `property-tax` repository, an existing non-Node project with real code, data,
+  generated evidence, and documentation. It has no working kit, CI, agent
+  instructions, or OpenSpec state at qualification time, so the installation
+  evidence records those limitations and does not claim to prove preservation
+  of absent surfaces.
+- The same `property-tax` repository carries recorded installation provenance
+  into normal upgrade.
+- Upgrade additionally proves one bounded legacy path on the real
+  `finance-tracker` former-adopter repository. Its inspected Roadmap Kit 0.2.0
+  state includes legacy runtime metadata and tooling, old skills and standards,
+  project-owned instructions, an active roadmap, and an active OpenSpec change.
+  Acceptance must preserve the project-owned state and prove each approved
+  legacy replacement without generalizing beyond that observed state.
 - Improvement capture starts with a problem actually observed during earlier
   implementation, installation, upgrade, or use.
 
@@ -680,7 +693,11 @@ recovery remains active.
 
 Installation creates the provenance and real target state needed to prove
 upgrade. Separating them keeps the safety decisions, rollback, and acceptance
-honest while allowing one narrow sync helper.
+honest while allowing one narrow sync helper. The normal upgrade proof remains
+the installed `property-tax` consumer. The additional `finance-tracker`
+scenario covers the materially different risk of replacing one inspected
+legacy installation without converting that evidence into a compatibility
+matrix or generic migration system.
 
 ### Improvement capture last
 
@@ -707,13 +724,16 @@ system without credible evidence or consumers.
 
 ### Conditional later work
 
-A bounded legacy bridge becomes eligible only when a real former adopter
-provides a concrete source state, target state, and acceptance environment.
-Runtime and platform decisions are revisited when implementation-time primary
-evidence changes. A fast workflow becomes eligible for renewed roadmap
-development only when real production-repository use shows repeated material
-cost in the normal lifecycle without corresponding safety, review,
-documentation, decision, or owner-control value. Other useful
+A bounded legacy path is now eligible inside toolkit upgrade because the
+owner-selected `finance-tracker` former adopter provides an inspected Roadmap
+Kit 0.2.0 source state, a current target state, and a real acceptance
+environment. It remains limited to that observed state; material drift or a
+need for generalized compatibility triggers roadmap reconsideration. Runtime
+and platform decisions are revisited when implementation-time primary evidence
+changes. A fast workflow becomes eligible for renewed roadmap development only
+when real production-repository use shows repeated material cost in the normal
+lifecycle without corresponding safety, review, documentation, decision, or
+owner-control value. Other useful
 out-of-objective ideas require explicit owner approval before they are
 preserved.
 
@@ -784,6 +804,10 @@ V1 is complete only when real evidence demonstrates:
   commit;
 - exact-commit upgrade preserving project-owned governance, roadmap, code,
   documentation, and CI;
+- one separately approved bounded upgrade of the inspected
+  `finance-tracker` Roadmap Kit 0.2.0 state that preserves its active roadmap,
+  OpenSpec change, local guidance, product work, and unrelated Git state
+  without claiming generic legacy compatibility;
 - one real improvement routed through issue, roadmap decision, delivery, and
   upgrade; and
 - no rejected controller, compatibility, migration, fixture, or hidden-state
@@ -801,6 +825,15 @@ V1 is complete only when real evidence demonstrates:
   project-owned future-ideas catalog and support brief.
 - Accepted delivery evidence showing completion changed its item from Active
   to Done but left the declared successor Proposed and the next action stale.
+- Owner-selected consumer repositories inspected read-only on 2026-07-29:
+  - `Domestic0641/property-tax` at
+    `314e75ea60c04807d0400db47b9b21ff6f2c60ec`, selected for installation and
+    normal upgrade with one unrelated deleted temporary Word file preserved as
+    pre-existing work;
+  - `Domestic0641/finance-tracker` at
+    `602163d0b5d0681805ca6cec79b2c079b64c4773`, selected for the additional
+    bounded legacy-upgrade acceptance from its Roadmap Kit 0.2.0 state, with
+    its branch two commits ahead of its remote and otherwise clean.
 - Read-only reference repositories:
   - `Domestic0641/openspec-roadmap-kit-maintenance` at
     `2974d6b04a5455fb6cc06de4008aa8be9135a53a`
@@ -844,7 +877,8 @@ Revisit this brief and the roadmap when:
 - a roadmap item lacks standalone value or cannot be proved in one governed
   execution;
 - separate installation and upgrade create an unsafe intermediate state;
-- a real former adopter supplies evidence that earns a bounded legacy bridge;
+- the `finance-tracker` legacy state materially changes or cannot be upgraded
+  without a separate change or generalized compatibility machinery;
 - implementation-time OpenSpec, Codex, Node, platform, or security evidence
   changes a decision;
 - roadmap-transition recovery requires strategic inference or repair beyond one
