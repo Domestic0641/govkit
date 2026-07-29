@@ -17,7 +17,8 @@ inferred acceptance.
 The installed `openspec-sync-specs` and `openspec-archive-change` skills own
 delta synchronization and change archive mechanics. This skill adds strict
 zero-mutation guards, capability-migration proof, acceptance, roadmap effects,
-recoverable ordering, final validation, checkpoint, and handoff.
+archive-link preservation, recoverable ordering, final validation, checkpoint,
+and handoff.
 
 ## Check every guard before mutation
 
@@ -89,6 +90,44 @@ recoverable ordering, final validation, checkpoint, and handoff.
 A request to run completion is distinct from acceptance unless it explicitly
 confirms the named post-review observations.
 
+## Preserve repository-local links while archiving
+
+As the completing agent, use this sequence before archive: inventory,
+classify, resolve, then mutate only when every affected target is proven.
+Before any synchronization, archive, roadmap, or link mutation, inventory
+every supported Markdown destination in the selected active change tree. This
+includes inline links and images and reference definitions used by links or
+images. For each destination, record the source file, literal destination,
+classification, resolved pre-archive target when applicable, expected archived
+source and target, planned destination text, and any query or fragment suffix.
+
+Classify destinations as follows:
+
+- **Repository-local relative path:** Resolve URL-encoded path segments as a
+  repository path. Preserve their encoded meaning, optional angle brackets,
+  title, query, fragment, and link or image text when calculating a rewrite.
+  Mark the target as internal when it moves with the selected change tree, or
+  outbound when it remains elsewhere in the repository.
+- **Fragment-only, external, or protocol-relative:** Leave it unchanged. It
+  does not need repository-local path rewriting.
+- **Root-relative or unsupported syntax:** Do not rewrite it. This includes a
+  repository path embedded only in an inline-HTML attribute. If the archive
+  could affect its validity and it cannot be proved unchanged, stop before
+  mutation and name the source and syntax.
+
+Resolve the archive destination and every source-to-archived-source mapping
+before mutation. For an internal target, map both source and target to their
+archived locations and retain the destination when it still reaches the mapped
+target. For an outbound target, calculate a destination from the archived
+source to the unchanged target. Preserve target identity, not a fixed number
+of parent-directory segments.
+
+Stop before mutation when a repository-local destination is unresolved,
+ambiguous, unauthorized, collides at the archive destination, uses affected
+unsupported syntax, or overlaps concurrent work or proof dependencies in a
+way the operations standard cannot separate safely. Report the exact source,
+destination, and correction or authority needed. Do not guess a target.
+
 ## Perform ordered lifecycle work
 
 Use a declared recoverable order:
@@ -99,7 +138,9 @@ Use a declared recoverable order:
    when the approved delta requires it. Do not leave an empty or contradictory
    apparent source of truth.
 3. Invoke or follow `openspec-archive-change`; do not manually fabricate
-   OpenSpec archive state. Verify the accepted specs and archived artifacts.
+   OpenSpec archive state. After its move succeeds, apply only the precomputed
+   archived link rewrites, then verify the complete inventory from archived
+   source locations. Verify the accepted specs and archived artifacts.
 4. For a roadmap-linked non-final item, apply the pre-resolved roadmap-standard
    result in one reviewed edit: mark the completed item Done, promote the
    eligible Proposed successor and its pointer or preserve the verified
@@ -120,9 +161,10 @@ Use a declared recoverable order:
    completion-owned local checkpoint.
 
 After every successful or failed completion operation, append the actual
-specification update, archive, roadmap transition, validation, and checkpoint
-result to `evidence.md` at its active or archived path. Reconcile every
-proposal label and any linked findings before claiming completion. `Not applicable` needs a reason;
+specification update, archive, roadmap transition, link-inventory and rewrite
+result, validation, and checkpoint result to `evidence.md` at its active or
+archived path. Reconcile every proposal label and any linked findings before
+claiming completion. `Not applicable` needs a reason;
 `waived` needs the exact owner instruction and known limitation.
 
 New completion checkpoints use `complete:` followed by a target-bearing
@@ -135,10 +177,14 @@ the upstream version changes.
 ## Preserve partial failure
 
 Validate every possible guard before mutation. If a later step fails after an
-earlier successful mutation, preserve the exact partial state. Report each
-completed and incomplete mutation, current accepted-spec and archive paths,
-roadmap and link state, validation result, and the bounded recovery authority
-needed. Do not use destructive rollback or fabricate success.
+earlier successful mutation, preserve the exact partial state. In particular,
+if Archive succeeds before a planned rewrite or inventory check fails, leave
+the change at its archived path; record every successful and failed rewrite,
+the affected source and intended target, and the bounded recovery needed.
+Do not move it back destructively or claim completion. Report each completed
+and incomplete mutation, current accepted-spec and archive paths, roadmap and
+link state, validation result, and the bounded recovery authority needed. Do
+not use destructive rollback or fabricate success.
 
 ## Report and stop
 

@@ -122,8 +122,10 @@ unsupported claims, outdated instructions, misleading omissions, and
 contradictions.
 
 Update documentation in the same change that alters what it explains. When
-moving or deleting a document, find and update affected inbound links,
-summaries, and intentional copies. When a focused check reveals a wider
+moving or deleting a document, find and update affected inbound and outbound
+repository-local links, summaries, and intentional copies. Preserve each
+affected link's intended target rather than assuming its existing relative
+path still works from the new location. When a focused check reveals a wider
 contradiction, expand only far enough to reconcile the affected documents.
 
 Summarize logs, screenshots, generated data, or bulky evidence instead of
