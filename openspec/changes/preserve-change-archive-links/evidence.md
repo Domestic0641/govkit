@@ -135,3 +135,52 @@
   `git diff --check` passed.
 - **Review status:** Pending fresh independent `change-review`.
 - **Human acceptance:** Pending Human Acceptance 1 after that review.
+
+## Independent review
+
+- **Reviewed checkpoint:** `9610544bfb12bafa18655bff5defbac0e3906960`.
+- **Upstream Verify — completeness:** Passed. All 18 tasks are complete, the
+  one added requirement is present in the delivered completion procedure, and
+  the execution evidence covers all four planned automated checks.
+- **Upstream Verify — correctness:** Passed. The procedure covers all seven
+  specified scenarios: outbound and internal target mapping, unchanged
+  non-repository destinations, affected unsupported syntax, unresolved
+  pre-archive destinations, post-move failure, and exact historical repair.
+  Independent path resolution reproduced the representative fixture results
+  and confirmed the four current historical links fail while their exact
+  proposed replacements resolve.
+- **Upstream Verify — coherence:** Passed. The change keeps synchronization,
+  archive destination, and move mechanics with the installed upstream skills.
+  The generated `.codex/skills/openspec-archive-change/` integration is
+  unchanged, and the implementation checkpoint contains only the four
+  execution-owned paths.
+- **Standards assessment:** Architecture, coding, change-boundary,
+  documentation placement, operations, failure recovery, distribution, and
+  Git-scope checks passed. Strict validation passed for the named change and
+  all 10 current OpenSpec items, and the implementation checkpoint passes
+  `git diff --check`.
+- **Documentation audit:** The rewritten move rule serves maintainers who move
+  durable documents; its purpose and required target-preservation action are
+  clear, and it points to the archive-specific skill instead of copying that
+  procedure. The new completion passage serves the completing agent; it names
+  the actor, gives the inventory-to-mutation sequence, defines each necessary
+  destination class, states every stop and recovery boundary before action,
+  and leaves upstream lifecycle mechanics with their canonical owners. The
+  passages are concise, correctly placed, discoverable through existing
+  workflow routing, and need no new guide, map, or index entry.
+- **Finding:** Blocking
+  [Review Finding 1](findings.md#review-finding-1-evidence-labels-do-not-use-the-required-stable-form)
+  records that the proposal uses `AE-1` through `AE-4` and `HA-1` rather than
+  the full stable labels required by the testing and evidence standard. The
+  evidence file uses the full labels, so the plan and result do not share the
+  mandatory identifiers.
+- **Overall result:** Failed independent review because of Review Finding 1.
+  The implementation behavior itself passed; a planning-only `change-update`
+  must reconcile the evidence and acceptance labels before fresh review.
+- **Limitations:** This is an instruction-driven workflow rather than an
+  executable parser. Review independently inspected the complete procedure,
+  the real upstream-archived fixture, the current upstream Archive
+  instructions, and path-resolution results; it did not claim general
+  Markdown parser conformance.
+- **Human acceptance readiness:** Not ready. Do not request or record Human
+  Acceptance 1 until the blocking finding is corrected and freshly reviewed.
