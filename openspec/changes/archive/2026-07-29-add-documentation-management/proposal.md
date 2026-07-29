@@ -11,9 +11,9 @@ and before the kit is installed into projects that will use it.
 - **Objective:** Deliver a complete, lightweight governance kit for project
   owners and coding agents maintaining AI-assisted software projects.
 - **Canonical roadmap:** [OpenSpec Governance Kit v1
-  roadmap](../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
+  roadmap](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
 - **Supporting context:** [OpenSpec Governance Kit v1
-  brief](../../../roadmaps/openspec-governance-kit-v1-brief.md), especially
+  brief](../../../../roadmaps/openspec-governance-kit-v1-brief.md), especially
   its project-first documentation architecture, lifecycle, and context-budget
   decisions.
 - **Roadmap item:** Add documentation management.

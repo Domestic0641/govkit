@@ -2409,3 +2409,105 @@ passing independent review.
   completion, fresh independent review, blocking-finding resolution,
   specification synchronization, archive mechanics, final validation,
   truthful evidence, checkpointing, push, or publication controls.
+
+## Completion
+
+- **Owner authorization and acceptance:** The owner returned `passed` for
+  HA-1 through HA-5, explicitly invoked `change-complete`, and accepted the
+  current reviewed result.
+- **Reviewed implementation:** Fresh independent review passed commit
+  `686b16c396aa5f8286ad655d60919493578d7850`. The review and acceptance
+  evidence was checkpointed through
+  `9b4fb81b8d22f23dd724efe949e31117561780da` before completion began.
+- **Override result:** The repository-required separate
+  `roadmap-develop` correction for `ADM-R20` before completion is `waived`
+  under the owner's instruction “do not worry about the stale pointer.
+  override.” The known limitation was that completion began with stale roadmap
+  readiness text and a stale next-action pointer. The waiver is not recorded
+  as a pass. No other prerequisite was waived.
+- **Automated evidence:** AE-1 through AE-4 remain `passed`. Completion
+  rechecked their terminal results, current limitations, and the passing
+  review.
+- **Human acceptance:** HA-1 through HA-5 remain `passed`. Overall
+  post-review owner acceptance is recorded above.
+
+### Specification synchronization and migration
+
+- **Accepted capabilities updated:** `change-completion`,
+  `change-execution`, `change-initiation`, `change-review`, `change-update`,
+  `distribution-boundary`, `governed-work`, and `roadmap-development`.
+- **Accepted capability added:** `documentation-management`, containing the
+  common documentation plan, canonical ownership and placement, bounded
+  loading, standalone documentation action, and effective-documentation
+  requirements.
+- **Migration proof:** The removed `governed-work` requirement
+  `Documentation ownership routing` and its six scenarios map to
+  `documentation-management`:
+  - reusable kit, project-specific, planning/strategy, and mixed-audience
+    routing map to `Canonical ownership and placement`;
+  - the project-map scenario maps to the local-map rules under `Canonical
+    ownership and placement`; and
+  - documentation-architecture growth maps to the local-navigation scenario
+    and the split-and-link rules under `Effective documentation system`.
+- **Preservation:** Intelligent synchronization retained accepted scenarios
+  not changed by the deltas. The obsolete pre-documentation-management
+  placeholder scenario was removed from `distribution-boundary` because its
+  condition and six-skill result became false when the seventh delivered
+  skill was accepted.
+- **Upstream combined-sync limitation:** The first upstream archive attempt
+  stopped with `archive_spec_update_failed` before changing files because its
+  full-replacement merge would have dropped an unmentioned
+  `distribution-boundary` scenario. Completion followed the installed
+  intelligent Sync procedure instead, verified the merged accepted specs, and
+  invoked Archive with specification updates skipped.
+
+### Archive and recovery
+
+- **Archive path:**
+  `openspec/changes/archive/2026-07-29-add-documentation-management/`.
+  Upstream Archive used its UTC date, which was July 29 while the repository's
+  local Toronto date was still July 28.
+- **Partial failure:** Upstream Archive copied all 15 change files and rewrote
+  the three archive-depth roadmap links, then Windows denied removal of the
+  active `.openspec.yaml`. The active and archive directories both remained.
+- **Forward recovery:** SHA-256 comparison found the two 15-file trees
+  byte-for-byte identical after accounting for Archive's link rewrites. The
+  active source directory was then removed under the same authorized archive
+  operation. No destructive Git rollback or fabricated success was used.
+- **Verification:** The active change path is absent, the 15-file archive is
+  present, and `openspec list --json` no longer reports
+  `add-documentation-management` as active.
+
+### Roadmap and links
+
+- **Completed item:** Roadmap item 5, Add documentation management, is `Done`
+  and links to the verified archive.
+- **Successor:** Item 6, Add toolkit installation, remains `Proposed`. Its
+  existing boundary requires the owner to identify the real target project
+  and separately authorize assessment and installation planning before it can
+  become Ready.
+- **Next-action pointer:** The stale `change-update` pointer was replaced with
+  `roadmap-develop` qualification for item 6. This is the authorized
+  mechanical completion result; no successor action was started.
+- **Affected links:** Upstream Archive preserved the proposal's two roadmap
+  links and the design's roadmap-brief link across the added archive
+  directory level. The two project-owned links in
+  `roadmaps/future-ideas-brief.md` now point to the archived findings and
+  evidence.
+- **Link result:** All 19 relative links across the archived Markdown
+  artifacts and the two affected roadmap files resolve.
+
+### Final validation
+
+- `openspec.cmd validate --all --strict` passed all 11 current active changes
+  and accepted specifications.
+- Focused checks confirmed the active path is absent, the archive contains all
+  15 files, roadmap item 5 is Done, item 6 is Proposed, the next pointer does
+  not authorize successor work, and the migrated documentation owner exists
+  once.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+- **Objective archive:** Not applicable. Item 5 is not the final roadmap item,
+  so the live roadmap and support brief remain active.
+- **External effects:** No push, publication, installation, deployment, or
+  successor action occurred.

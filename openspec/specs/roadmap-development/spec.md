@@ -44,13 +44,32 @@ It SHALL identify dependencies and material conflict surfaces and MAY recommend 
 - **THEN** the roadmap sequences, combines, or flags them for owner resolution rather than claiming safe parallel readiness
 
 ### Requirement: Owner-approved project-owned artifacts
-The kit SHALL ship blank roadmap and future-ideas templates under `.openspec-kit/templates/`, and `roadmap-develop` SHALL create or revise `roadmaps/<objective>-roadmap.md` and only necessary project-owned support material after owner approval.
+The kit SHALL ship blank roadmap and future-ideas templates under
+`.openspec-kit/templates/`, and `roadmap-develop` SHALL create or revise
+`roadmaps/<objective>-roadmap.md` and only necessary project-owned support
+material after owner approval.
 
-The skill SHALL assess whether substantial research, reasoning, recommendations, trade-offs, rejected paths, or architectural decisions need a linked project-owned support brief to remain durable without overloading the roadmap. When warranted, it SHALL propose the brief's exact path before writing and create or update it only after owner approval. The kit SHALL NOT require a support brief for every roadmap or impose a mandatory brief template. Merely retaining or copying a controlling source document SHALL NOT substitute for recording new roadmap-developed reasoning.
+Every roadmap item in the distributed roadmap template SHALL include a
+`Status` field capable of recording `Proposed`, `Ready`, `Active`, or `Done`
+so the created roadmap can express the lifecycle states used by initiation
+and completion.
+
+The skill SHALL assess whether substantial research, reasoning,
+recommendations, trade-offs, rejected paths, or architectural decisions need a
+linked project-owned support brief to remain durable without overloading the
+roadmap. When warranted, it SHALL propose the brief's exact path before writing
+and create or update it only after owner approval. The kit SHALL NOT require a
+support brief for every roadmap or impose a mandatory brief template. Merely
+retaining or copying a controlling source document SHALL NOT substitute for
+recording new roadmap-developed reasoning.
 
 #### Scenario: Bootstrap templates are installed
 - **WHEN** the distributable bootstrap payload is inspected before acceptance
 - **THEN** it contains blank templates and no pre-populated live project roadmap
+
+#### Scenario: Roadmap template records lifecycle status
+- **WHEN** `roadmap-develop` creates a roadmap from the distributed template
+- **THEN** every item can record the `Proposed`, `Ready`, `Active`, or `Done` status used by later governed actions
 
 #### Scenario: Owner approves a new roadmap
 - **WHEN** the owner approves the recommended objective and minimum sequence

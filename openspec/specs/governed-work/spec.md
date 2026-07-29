@@ -77,127 +77,26 @@ effects, or another material consequence changes.
 - **WHEN** review presents and receives approval for one exact plan-and-remediate sequence
 - **THEN** the action transitions through bounded remediation and validation and returns for independent re-review without another owner approval between those steps
 
-### Requirement: Documentation ownership routing
-Before writing durable documentation, the action SHALL classify its subject,
-audience, and owner. Reusable installed-kit governance, standards, human
-guides, and blank templates SHALL remain under `.openspec-kit/`.
-Repository- or consumer-specific setup, commands, architecture, conventions,
-operations, and troubleshooting SHALL use the project-owned documentation map:
-the root `README.md` for human orientation and links, and `/docs` for durable
-project knowledge. Normative current behavior SHALL remain in
-`openspec/specs/`; active and archived change records SHALL remain in
-`openspec/changes/<change>/` and `openspec/changes/archive/`; active and
-archived multi-change strategy and linked support documents SHALL remain in
-`roadmaps/` and `roadmaps/archive/`.
-
-The kit SHALL provide this default in
-`.openspec-kit/standards/documentation-map.md`. A project MAY maintain
-`docs/documentation-map.md` as a human-visible overlay when its documentation
-has real additional complexity or diverges from the default. The overlay MAY
-record actual audiences, canonical entry points, project-owned locations,
-synchronization or publishing rules, validation, and significant gaps; it
-SHALL NOT silently relocate kit-owned governance or lifecycle-owned OpenSpec
-and roadmap records.
-
-The default map SHALL guide placement without transferring ownership of the
-project's root README, `/docs`, or overlay to the kit. Shared authoring and
-ownership rules SHALL remain separate from the documentation map. When one
-behavior affects both kit and project audiences, the action SHALL update each
-canonical owner deliberately and link them rather than mixing ownership or
-copying the same full rule.
-
-#### Scenario: Reusable kit behavior is documented
-- **WHEN** documentation explains governance or workflow behavior installed in every consumer
-- **THEN** it is owned by the applicable `.openspec-kit/` surface and project documentation links to it when useful
-
-#### Scenario: Project-specific behavior is documented
-- **WHEN** documentation explains one project's commands, architecture, conventions, operations, or orientation
-- **THEN** human orientation and links are routed to the root `README.md`, durable project knowledge is routed under `/docs`, and both remain project-owned
-
-#### Scenario: Planning or strategy knowledge is documented
-- **WHEN** durable content is a normative requirement, active change plan or evidence, or multi-change strategy
-- **THEN** it is routed to the exact active or archive specification, OpenSpec change, or roadmap lifecycle surface rather than a generic kit or project guide
-
-#### Scenario: Project defines another documentation map
-- **WHEN** project-owned guidance explicitly defines a different canonical location for a documentation class
-- **THEN** the action follows that local exception while preserving the kit-versus-project ownership and lifecycle distinctions
-
-#### Scenario: Project documentation architecture grows
-- **WHEN** a project's audiences, documentation entry points, local locations, synchronization, publishing, or validation materially exceed the default map
-- **THEN** the project may maintain `docs/documentation-map.md` as its canonical human-visible overlay without generating an exhaustive file inventory
-
-#### Scenario: One change serves both audiences
-- **WHEN** a kit behavior change also changes how the current project uses or operates it
-- **THEN** the action updates both canonical surfaces deliberately and links them without duplicating full policy prose
-
 ### Requirement: Phase-first operating-mode routing
 Every response and action SHALL be attributable to one current governed state.
 The kit SHALL define prompt-driven, change-driven, and roadmap-driven operating
-modes. Mode SHALL describe the strategic context rather than the size,
-read/write character, complexity, or supporting technique of the immediate
-work.
+modes. A direct question or read-only request without a directly related
+unfinished phase SHALL be prompt-driven with `Phase: None`; a question that
+directly concerns an unfinished phase SHALL retain that phase.
 
-The agent SHALL establish state in this order:
+The managed root block SHALL state this distinction concisely and route the
+complete state-selection contract to governance. Governance SHALL explain the
+three state-selection routes with short practical examples without changing
+their precedence or authority.
 
-1. directly continue a current unfinished phase only when the request concerns
-   that phase or supplies its identified approval, decision, or blocker;
-2. otherwise, when the request invokes a governed skill, use only read-only
-   checks to identify its exact target, approval evidence, eligibility,
-   roadmap relationship, and allowed scope before formal entry; and
-3. otherwise establish prompt-driven mode with no formal phase.
-
-Repository status SHALL remain evidence only throughout this decision.
-`GOVERNANCE.md` SHALL provide discoverable references to the currently
-installed governed skill entry points.
-
-After the check:
-
-- roadmap development SHALL be roadmap-driven;
-- a change-targeting phase SHALL be roadmap-driven only when the selected
-  change has a durable link to an approved roadmap item;
-- a change-targeting phase SHALL be change-driven when the selected change has
-  no approved roadmap relationship; and
-- work without a formally entered or directly continued governed phase SHALL
-  be prompt-driven.
-
-An ambiguous roadmap relationship SHALL be resolved before phase entry rather
-than guessed. A current session phase SHALL mean a formally entered phase in
-the current conversation that has not completed, been superseded, or been
-abandoned. A response that supplies its identified approval, decision, or
-blocker resolution MAY directly continue it.
-
-An OpenSpec status, roadmap item, change directory, approval record, or other
-repository surface SHALL provide durable evidence only and SHALL NOT enter,
-resume, or infer a phase for the current request. Follow-up questions, comments,
-objections, research, and read-only analysis SHALL inherit a current session
-phase only when they directly concern that unfinished phase. OpenSpec Explore
-and other supporting techniques SHALL NOT determine or reclassify governance
-mode.
-
-`GOVERNANCE.md` SHALL define the canonical `Phase`, `Approval evidence`, `Mode`,
-`Change / roadmap`, `Approved scope`, and `Checkpoint / commit` schema. After
-the target check and before state-changing phase work, each governed skill
-SHALL emit that shared declaration with its phase-specific values rather than
-redefining the fields.
-Before prompt-driven state-changing work, the agent SHALL emit the same
-declaration with `Phase: None`, the exact direct permission, and the bounded
-scope.
-
-Prompt-driven writes SHALL require an exact owner instruction, remain small,
-bounded, and reversible, and follow the standards relevant to the affected
-surface. Durable changes to core project features, architecture,
-specifications, integrations, public contracts, migrations, security, or
-similarly consequential behavior SHALL normally use `change-initiate`.
-Multi-change direction or strategy SHALL normally use `roadmap-develop`.
-Either MAY remain prompt-driven only when the owner explicitly approves a
-bypass that names the target and the planning or evidence protections being
-waived. The declaration and handoff SHALL preserve that override.
-
-Every final response, including an unchanged follow-up or read-only response,
-SHALL end with all canonical fields describing the current state and checkpoint
-being handed back, followed by the canonical `Control returned because` line. The managed
-root `AGENTS.md` block SHALL trigger this always-loaded behavior and SHALL
-reference governance for the exact schema.
+The declaration before state-changing work SHALL retain all canonical fields,
+including the exact `Approved scope`. Every final response SHALL omit
+`Approved scope`, retain the other canonical state and checkpoint fields, and
+include a `Next recommended action` field before ending with the `Control
+returned because` line. Each retained field's value, the recommended action,
+and the control-return reason SHALL occupy one concise line so the footer
+remains scannable. The one-line control-return reason SHALL identify why the
+action stopped.
 
 #### Scenario: Work is routed
 - **WHEN** an agent receives a coherent piece of work
@@ -225,7 +124,19 @@ reference governance for the exact schema.
 
 #### Scenario: Direct question has no governed context
 - **WHEN** an owner asks a question without invoking or directly continuing a governed phase in the current conversation
-- **THEN** it is prompt-driven
+- **THEN** it is prompt-driven with `Phase: None`
+
+#### Scenario: Question continues an unfinished phase
+- **WHEN** an owner asks a question that directly concerns the current unfinished governed phase
+- **THEN** the response retains that phase and its existing scope
+
+#### Scenario: Footer remains brief
+- **WHEN** an agent returns control after any response
+- **THEN** the footer omits `Approved scope`, keeps every remaining field, the next recommended action, and the control-return reason on one concise line, and states why the action stopped
+
+#### Scenario: State-changing work declares full scope
+- **WHEN** an agent is ready to begin state-changing phase or prompt-driven work
+- **THEN** the pre-mutation declaration includes the exact approved scope before any file or external state changes
 
 #### Scenario: Phase transition is declared
 - **WHEN** a governed skill has checked an eligible target and is ready to begin state-changing phase work
@@ -397,11 +308,18 @@ The governance contract SHALL permit multiple active changes when their outcomes
 - **THEN** the work is sequenced, combined, or presented for owner resolution
 
 ### Requirement: Managed root instruction routing
-The kit SHALL provide `.openspec-kit/templates/agents-block.md` as one concise, clearly marked routing section and SHALL integrate the same section into this repository's project-owned root `AGENTS.md`.
+The kit SHALL provide `.openspec-kit/templates/agents-block.md` as one concise,
+clearly marked, project-neutral routing section and SHALL integrate the same
+section into this repository's root `AGENTS.md`.
+
+This source repository SHALL keep its project-owned kit-maintenance
+orientation before the marked block. The marked block SHALL remain reusable
+for governing development in any project, including this repository, without
+copying source-repository maintenance detail into consumer projects.
 
 #### Scenario: Self-hosting entry hook is read
 - **WHEN** an agent reads the source repository's root `AGENTS.md`
-- **THEN** the marked section routes governed work to the canonical governance contract, applicable standards, and selected skill without duplicating those rules
+- **THEN** the project-owned introduction explains the kit source and maintenance work before the marked block supplies the same reusable governance entry point installed in other projects
 
 ### Requirement: Opinionated architecture, implementation, and evidence standards
 The standards SHALL require decisive coherent-change criteria; simple, focused design and code that earn abstraction; risk-driven validation and fixtures; observable real-repository evidence; human acceptance for user-facing or workflow outcomes; progressively disclosed and accurate project documentation; plain-language communication; and durable recording of consequential research and decisions supported by proportional external evidence when relevant.

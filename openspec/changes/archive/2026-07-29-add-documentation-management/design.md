@@ -16,7 +16,7 @@ different: it develops the reusable kit as well as maintaining its own project
 records. The shared guidance must keep the ordinary case simple and put this
 repository's extra navigation in its local documentation map.
 
-The [roadmap brief](../../../roadmaps/openspec-governance-kit-v1-brief.md) is
+The [roadmap brief](../../../../roadmaps/openspec-governance-kit-v1-brief.md) is
 the canonical support record for the broader research and session decisions.
 It captures the project-first precedent, Agent Skills progressive-disclosure
 guidance, Diátaxis as a diagnostic model, context bloat risk, and the rejected

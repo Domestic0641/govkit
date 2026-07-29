@@ -70,13 +70,13 @@ document. Nothing in this brief is an approved roadmap commitment.
   owner asks to change it.
 - The independent review of `add-documentation-management` preserved every
   owner-feedback item in
-  [`findings.md`](../openspec/changes/add-documentation-management/findings.md).
+  [`findings.md`](../openspec/changes/archive/2026-07-29-add-documentation-management/findings.md).
   It recorded seven findings: an ambiguous second documentation workflow,
   opaque vocabulary, process-first orientation, mixed classification
   questions, missing proof that the writing check occurred, duplicated
   installed-kit guidance, and a broken `AGENTS.md` reading sequence.
 - The bounded remediation recorded in
-  [`evidence.md`](../openspec/changes/add-documentation-management/evidence.md)
+  [`evidence.md`](../openspec/changes/archive/2026-07-29-add-documentation-management/evidence.md)
   applied four immediate techniques:
   1. lead with the reader's goal or outcome;
   2. replace compressed labels with direct actor-action-next-step sentences;

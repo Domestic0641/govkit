@@ -199,9 +199,8 @@
 
 ### 5. Add documentation management
 
-- **Status:** Active; implementation and bounded remediation are complete.
-  Its plan must be aligned with the cancelled downstream fast-workflow change
-  before fresh independent review and human acceptance.
+- **Status:** Done. The accepted change is archived at
+  [`2026-07-29-add-documentation-management`](../openspec/changes/archive/2026-07-29-add-documentation-management/).
 - **OpenSpec change:** `add-documentation-management`
 - **Outcome:** Lifecycle wrappers consistently plan, implement, independently
   review, and completion-check documentation through one shared documentation
@@ -419,8 +418,7 @@
 
 ## Next governed action
 
-Invoke `change-update add-documentation-management` to remove stale claims
-that `add-change-fast-workflow` remains active or follows this item, while
-preserving the documentation outcome and historical execution evidence. This
-requires authority to edit only that change's planning artifacts and does not
-authorize implementation or review.
+Use `roadmap-develop` to qualify item 6, Add toolkit installation, after the
+owner identifies the real target project and separately authorizes assessment
+and installation planning. Keep the item `Proposed` until then; this pointer
+does not authorize initiation or installation.

@@ -283,3 +283,60 @@ changes.
   separate acceptance action
 - **THEN** the human acceptance list contains the evidence-based satisfaction
   decision instead of being empty or omitted
+
+### Requirement: Documentation impact planning
+Initiation SHALL apply the common documentation-plan contract to every scope
+element before declaring a change apply-ready. It SHALL begin with the changed
+project behavior and the people or agents who need to understand it. It SHALL
+inspect only the applicable documentation rules, locations, current entry
+points, index or map, owning documents, related-document set, and direct links
+needed to decide the audience, durable need, owner, action, and proof.
+Initiation SHALL apply the shared assessment method and its linked lens
+subsections directly; it SHALL NOT invoke the standalone
+`manage-documentation` workflow or its approval and checkpoint procedure.
+
+Planning SHALL consider completeness and correctness, writing quality and
+audience effectiveness, and organization and document relationships together
+for the documentation result. It SHALL narrow a lens only when an explicit
+owner scope constraint requires that limitation.
+
+The initiation skill MAY present the roadmap standard's existing item-status
+rules as a concise structured list, but SHALL preserve that standard as the
+canonical owner and SHALL NOT create another status or authority rule.
+
+It SHALL place the canonical documentation plan in `design.md` when the schema
+uses that artifact. If the schema has no design artifact, it SHALL use one
+existing planning artifact; if the plan would make that artifact hard to use,
+it MAY use one linked support file within the change. It SHALL map every
+non-`NONE` action and its proof into the delivery task ledger and include
+minimum human acceptance for documentation claims that cannot be established
+statically. Initiation SHALL NOT prewrite documentation or turn the plan into
+an exhaustive inventory.
+
+#### Scenario: Every scope element is assessed
+- **WHEN** initiation plans a change with user-facing, agent-facing, lifecycle, and internal scope elements
+- **THEN** the documentation plan records an action or reasoned `NONE` for each element and maps all required work and proof into the plan
+
+#### Scenario: Project map is absent
+- **WHEN** the default map resolves every affected audience and location and the project has no material local divergence
+- **THEN** initiation records the default placement and does not create an unnecessary local-map task
+
+#### Scenario: A project uses the kit but does not develop it
+- **WHEN** a change affects the project that contains an installed copy of the kit but does not change the kit itself
+- **THEN** initiation plans documentation owned by that project and leaves the installed kit files unchanged
+
+#### Scenario: Documentation result is unresolved
+- **WHEN** initiation cannot determine a canonical owner, audience, placement, or material documentation result
+- **THEN** it resolves the consequential design question before declaring the plan apply-ready
+
+#### Scenario: Documentation spans several surfaces
+- **WHEN** one changed feature affects an overview, detailed procedure, agent entry point, and documentation index
+- **THEN** initiation plans the complete related-document result and its delivery tasks without treating the standalone skill as a nested lifecycle phase
+
+#### Scenario: Documentation planning needs all three lenses
+- **WHEN** a changed workflow needs accurate instructions, clearer owner guidance, and updated entry-point links
+- **THEN** initiation plans the completeness, writing-quality, and organization results together rather than choosing only one concern
+
+#### Scenario: Roadmap status decision is presented
+- **WHEN** initiation explains whether a `Proposed`, `Ready`, or `Active` roadmap item may enter planning
+- **THEN** it presents the roadmap standard's existing result in a scannable form without changing the item's authority or copying the complete roadmap procedure
