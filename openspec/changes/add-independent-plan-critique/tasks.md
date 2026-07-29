@@ -78,3 +78,12 @@
 - [x] 11.4 Apply a context-isolated fresh-reader check to the new skill and changed standard, governance, and README passages; apply useful in-scope comments and record the packet, result, dispositions, and limitations.
 - [x] 11.5 Exercise pending, approved, retained-parent, `not needed — owner-requested`, and ineligible routes; verify skill discovery, shared-method ownership, no nested consumer invocation, no new phase or delivery authority, links, distribution, strict OpenSpec validation, and diff hygiene.
 - [x] 11.6 Record the correction evidence and invalidated review surface, checkpoint only exact remediation paths, and stop for fresh independent review.
+
+## 12. Make direct plan review review-only
+
+- [x] 12.1 Reconcile Feedback Item 13 and the approved review-only decision across the proposal, design, research, plan-review, change-initiation and change-update deltas, evidence, and delivery ledger.
+- [ ] 12.2 Carry one review-only authority envelope from `plan-review` into pending, approved, and retained-parent routes; allow only the advisory review record and prohibit plan, readiness, approval, roadmap, implementation, or delivery edits.
+- [ ] 12.3 Require the selected workflow to return after every verdict with findings, its recommendation, and explicit unchanged, investigation, plan-only, and bounded plan-and-delivery choices.
+- [ ] 12.4 Update the shared standard, initiation and Update wrappers, governance router, and owner README without changing ordinary autonomous review or roadmap-development behavior.
+- [ ] 12.5 Apply a context-isolated fresh-reader check and exercise `Ready`, correction-needed, pending, approved, and retained-parent handoffs; verify authority, links, distribution, strict OpenSpec validation, and diff hygiene.
+- [ ] 12.6 Record the correction evidence and invalidated review surface, checkpoint only exact remediation paths, and stop for fresh independent review.

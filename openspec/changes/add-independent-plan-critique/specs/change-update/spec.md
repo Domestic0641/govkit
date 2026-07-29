@@ -31,6 +31,10 @@ SHALL retain its phase and authority.
 - **WHEN** the owner invokes `change-update` directly or through `plan-review` for a named approved plan and requests independent assessment without authorizing edits
 - **THEN** Update records the review in `plan-review.md`, edits no planning or implementation artifact, and returns findings plus an exact correction proposal or a `Ready` verdict
 
+#### Scenario: Direct review always returns an owner choice
+- **WHEN** assessment was entered through `plan-review`
+- **THEN** Update returns after any verdict and asks the owner whether to leave the plan unchanged, investigate further, authorize plan-only correction, or authorize an exact bounded plan-and-delivery correction when eligible
+
 #### Scenario: Pending initial plan stays with initiation
 - **WHEN** the requested target is a complete but nonterminal initial plan
 - **THEN** Update directs the owner to invoke `change-initiate` in a fresh task for the named change and checkpoint

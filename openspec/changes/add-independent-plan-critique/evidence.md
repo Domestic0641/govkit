@@ -577,3 +577,27 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   skill, routing, documentation, evidence, and Human Acceptance 1 surface
   require fresh independent review. This execution does not certify its own
   correction.
+
+## Review-only direct-invocation approval
+
+- **Feedback:** Feedback Item 13 identifies that direct `plan-review` routing
+  could expose initiation or a retained parent phase's ordinary correction
+  authority even though the owner may have requested review only for
+  information.
+- **Owner decision:** After receiving the exact recommendation to update the
+  plan and bounded implementation so every direct review always stops for an
+  owner choice, the owner replied `proceed`.
+- **Approval disposition:** Plan and remediate. The direct review may preserve
+  its advisory `plan-review.md` record, but no route may change planning,
+  roadmap, approval, readiness, implementation, or delivery state until the
+  owner later authorizes an exact option.
+- **Approved implementation boundary:** Update `plan-review`,
+  `change-initiate`, `change-update`, the shared planning standard, governance
+  router, and owner README, plus this change's directly related plan, delta
+  specifications, tasks, findings, and evidence. Do not change ordinary
+  autonomous planning review or roadmap-development behavior.
+- **Review effect:** The direct-entry authority, handoff, documentation,
+  evidence, and Human Acceptance 1 surfaces are stale and require fresh
+  independent review after remediation. Earlier review remains valid for
+  unchanged classification, packets, reviewer selection, roadmap behavior,
+  manual transport, and post-execution review behavior.

@@ -16,9 +16,18 @@ alone SHALL NOT resume one; the skill SHALL use the applicable standalone
 initiation or Update route. A missing, ambiguous, incomplete, or ineligible
 target SHALL return the exact route or blocker without entering a phase.
 
+Every direct invocation SHALL carry review-only authority into the selected
+workflow. That workflow MAY write or update `plan-review.md`, but SHALL NOT
+edit planning artifacts, roadmap state, approval or readiness state,
+implementation, or delivery evidence from the review request. It SHALL always
+return control after the review with the verdict, findings, recommendation,
+and explicit owner choices to leave the plan unchanged, investigate further,
+authorize exact plan-only corrections, or authorize an exact bounded
+plan-and-delivery correction when eligible.
+
 #### Scenario: Pending plan routes to initiation
 - **WHEN** the owner invokes `plan-review` for a named complete plan whose initial planning is still unfinished
-- **THEN** the skill composes `change-initiate`, which owns review, reconciliation, validation, checkpointing, and the execution-approval boundary
+- **THEN** the skill composes `change-initiate` for assessment and advisory checkpointing, but initiation does not reconcile findings or change readiness until the owner makes a later exact choice
 
 #### Scenario: Approved plan routes to assessment-only Update
 - **WHEN** the owner invokes `plan-review` for a named approved or terminal plan outside an unfinished governing phase
@@ -26,7 +35,7 @@ target SHALL return the exact route or blocker without entering a phase.
 
 #### Scenario: Current governing phase retains authority
 - **WHEN** the owner invokes `plan-review` during an unfinished execution or post-execution review phase for that change
-- **THEN** the supporting skill composes read-only Update under the retained parent phase without creating another phase or delivery permission
+- **THEN** the supporting skill preserves the parent phase identity but attenuates the action to read-only Update and advisory-record authority until the owner makes a later exact choice
 
 #### Scenario: Ineligible target does not create state
 - **WHEN** the named change is missing, ambiguous, incomplete, or otherwise ineligible for independent plan review
@@ -58,4 +67,8 @@ the owner-requested trigger.
 
 #### Scenario: Review finding requires a correction
 - **WHEN** a direct plan review returns a finding that warrants a planning or implementation correction
-- **THEN** the owning workflow follows its existing disposition and approval contract while `plan-review` grants no correction or delivery authority
+- **THEN** the owning workflow returns the finding and one exact recommended correction set without editing planning or implementation and asks the owner how to proceed
+
+#### Scenario: Ready verdict still returns control
+- **WHEN** a direct plan review returns `Ready` with no recommended correction
+- **THEN** the owning workflow makes no approval or execution inference and asks whether to leave the plan unchanged, approve it plan-only when eligible, or invoke execution separately

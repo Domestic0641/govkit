@@ -65,7 +65,11 @@ owner-visible use can independently review the pending
   of one named existing OpenSpec change. It qualifies the plan state and
   composes `change-initiate`, assessment-only `change-update`, or the current
   governing phase without owning a lifecycle phase, review method,
-  disposition, planning edit, or implementation.
+  disposition, planning edit, or implementation. A direct invocation carries
+  review-only authority into the selected workflow: after recording the
+  advisory result, that workflow always returns the findings and asks the
+  owner whether to leave the plan unchanged, investigate further, correct the
+  plan only, or authorize a bounded correction-and-delivery sequence.
 - Define one shared review procedure with two transports. When the host can
   launch an isolated subagent, the governing workflow exchanges the input and
   output packets directly. When it cannot and review is required, or the owner
@@ -115,7 +119,10 @@ owner-visible use can independently review the pending
   `.agents/skills/roadmap-develop/SKILL.md`.
 - Direct supporting entry point: `.agents/skills/plan-review/SKILL.md`. The
   three consumer workflows continue applying the shared standard directly;
-  they do not invoke this entry point as a nested workflow.
+  they do not invoke this entry point as a nested workflow. When this entry
+  point selects initiation, Update, or a current governing phase, its
+  review-only authority and mandatory owner handoff override that workflow's
+  ordinary reconciliation or continuation authority for this invocation.
 - Accepted contracts: `openspec/specs/change-initiation/spec.md`,
   `openspec/specs/change-update/spec.md`, and
   `openspec/specs/roadmap-development/spec.md`, plus the new `plan-review`
@@ -146,8 +153,9 @@ owner-visible use can independently review the pending
 - **Expected result:** The shared standard owns the common method; initiation
   and roadmap development retain their existing authority and stop
   boundaries; `plan-review` only qualifies and composes the owning workflow;
-  no new lifecycle phase, hidden controller, automatic roadmap mutation, or
-  unrelated distributed surface is introduced.
+  a direct invocation never changes the plan or implementation before a new
+  exact owner choice; and no new lifecycle phase, hidden controller,
+  automatic roadmap mutation, or unrelated distributed surface is introduced.
 
 #### Automated Evidence 3: Representative plans receive the intended review, record, and invalidation behavior
 
@@ -162,8 +170,9 @@ owner-visible use can independently review the pending
   `recommended` with reasons, and consequential change and roadmap work is
   `required`; count or document length alone determines no result;
   `plan-review.md` is used only for an actual, requested, pending, declined, or
-  waived change-plan review; and only materially invalidated surfaces receive
-  fresh review.
+  waived change-plan review; direct pending, approved, and retained-parent
+  review routes all stop for an owner choice before correction; and only
+  materially invalidated surfaces receive fresh review.
 
 ### Human Acceptance
 
@@ -178,8 +187,9 @@ owner-visible use can independently review the pending
   clear roadmap updates into ceremony.
 - **Expected result:** The owner can understand why review ran or was skipped,
   request review without first choosing the owning planning workflow,
-  understand what the independent reviewer found, see how findings changed
-  the plan or recommendation, and identify what limitations remain.
+  understand what the independent reviewer found, decide whether any finding
+  should change the plan or delivery, and identify what limitations remain
+  without a review request being mistaken for correction authority.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: Missing subagent support produces an honest manual review handoff

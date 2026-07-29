@@ -227,6 +227,14 @@ planned `explore-develop` shape: a direct supporting entry point composes
 canonical behavior without becoming a nested phase or shared library
 subroutine.
 
+A later owner correction narrows that composition. An explicit `plan-review`
+request may be informational, so the selected workflow receives a one-shot
+review-only authority envelope. It may run assessment and preserve
+`plan-review.md`, but it always returns the verdict and choices before any
+planning, readiness, approval, roadmap, implementation, or delivery edit.
+This applies even when initiation or a retained parent phase would ordinarily
+have broader authority.
+
 ## Manual fresh-review fallback
 
 The governing workflow returns a self-contained review input packet and prompt
@@ -322,6 +330,12 @@ different timing, independence, and outputs. Do not edit the generated
 - **Create a standalone plan-review phase or make every consumer invoke the
   entry-point skill:** rejected because initiation and Update already own the
   relevant planning states and the shared standard owns the common method.
+- **Let the selected workflow apply obvious review corrections:** rejected
+  because a direct review request may be informational and does not itself
+  authorize remediation.
+- **Ask whether the owner is merely curious before running review:** rejected
+  because review itself is unambiguous; the useful decision is clearer after
+  the findings and exact correction consequences are known.
 - **Give the reviewer only the plan text:** misses compatibility, reuse,
   packages, feasibility, and repository reality.
 - **Require one exact model everywhere:** not portable across supported hosts.

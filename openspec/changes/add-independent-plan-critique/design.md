@@ -52,6 +52,9 @@ edit or approve the installation plan.
   `change-update` materially changes the reviewed plan.
 - Let the owner request independent assessment of an existing plan without
   pre-authorizing a correction.
+- Make every direct `plan-review` invocation review-only through its complete
+  owning-workflow route and return control for an explicit owner choice before
+  any plan or implementation correction.
 - Provide an honest manual input/output packet continuation when a required
   isolated reviewer is unavailable.
 - Preserve a low-friction path for simple, reversible, familiar, directly
@@ -360,14 +363,16 @@ one named existing OpenSpec change. It performs read-only target and state
 qualification, then composes the workflow that already owns the plan:
 
 - for a complete plan still inside initial planning, it composes
-  `change-initiate` and its ordinary pending-plan review boundary;
+  `change-initiate` at a review-only boundary rather than granting initiation's
+  ordinary reconciliation authority;
 - for a previously approved or otherwise terminal plan, it composes
   assessment-only `change-update`. Update records `plan-review.md` but edits
   no proposal, design, specification, or task until the owner approves an
   exact correction;
 - during unfinished execution or post-execution review, the owner gives the
   same request to the current governing phase, which composes read-only
-  `change-update` and preserves that phase's authority; and
+  `change-update`, preserves the phase identity, but does not inherit the
+  parent's correction or continuation authority for this review request; and
 - when the target is missing, ambiguous, incomplete, or ineligible, the
   supporting skill returns the exact route without entering a phase.
 
@@ -379,11 +384,23 @@ skill. The direct request always runs review even when autonomous
 classification was previously `not needed`; the underlying risk
 classification remains truthful.
 
+The direct request is a one-shot, attenuated authority envelope. The selected
+workflow may inspect the plan, run the reviewer, assess findings, write or
+update `plan-review.md`, validate that advisory record, and checkpoint it. It
+must not edit proposal, design, specifications, tasks, roadmap state,
+implementation, approval, or readiness. It then always returns the verdict,
+findings, its recommendation, and exact choices to leave the plan unchanged,
+investigate or discuss, authorize plan-only corrections, or authorize an
+exact bounded plan-and-delivery correction when eligible. Even a `Ready`
+verdict returns control and makes no approval or execution inference.
+
 Requiring owners to select initiation or Update before asking for review was
 rejected because plan state is discoverable and the choice adds avoidable
 friction. Making `plan-review` a phase or a common subroutine invoked by all
 three planning workflows was rejected because it would create nested
 ownership and duplicate the standard's role.
+Allowing the selected workflow to apply apparently obvious corrections was
+rejected because a standalone review request may be informational only.
 
 ### Apply the method before each workflow's approval boundary
 
@@ -577,7 +594,8 @@ method if upstream supplies it.
 ### Direct plan-review entry point
 
 - **Scope element:** Direct owner invocation for independent review of one
-  named existing OpenSpec change plan.
+  named existing OpenSpec change plan, including a review-only authority
+  envelope and mandatory owner choice before correction.
 - **Audience and lasting need:** Owners need to request review without first
   determining whether initiation, Update, execution, or review currently owns
   the plan; agents need an unambiguous state-aware route.
@@ -588,8 +606,9 @@ method if upstream supplies it.
 - **References to update:** The shared planning-and-exploration standard and
   the change-initiation and change-update capability deltas.
 - **Proof:** Fresh-reader check, pending and approved change routing
-  scenarios, retained-parent scenario, responsibility-map search, skill
-  discovery, links, distribution, and Human Acceptance 1.
+  scenarios, retained-parent scenario, `Ready` and correction-needed
+  handoffs, responsibility-map search, skill discovery, links, distribution,
+  and Human Acceptance 1.
 
 ## Implementation and Evidence Boundaries
 
@@ -650,6 +669,10 @@ strict-validation, or real-use check.
   read-only and state-aware, give it no phase or artifact ownership, and make
   it compose initiation, Update, or the current governing phase while all
   common method remains in the shared standard.
+- **A curious review request silently becomes remediation** → Carry a
+  review-only authority envelope into every selected workflow, permit only
+  the advisory record, and always return an explicit owner choice before
+  changing the plan, approval state, readiness, or implementation.
 - **A later correction relies on stale review** → Record the reviewed
   checkpoint and surfaces, invalidate only material deltas, and block
   execution until required focused or full re-review completes.
@@ -690,6 +713,10 @@ strict-validation, or real-use check.
 10. Add the owner-approved thin `plan-review` supporting entry point, update
     only its shared routing and orientation, exercise pending and approved
     change routes, and return the correction for fresh independent review.
+11. Attenuate direct `plan-review` routes to review-only authority, require an
+    owner handoff after every verdict, exercise unchanged, discussion,
+    plan-only, and bounded plan-and-delivery choices, and return for fresh
+    independent review.
 
 Rollback is an ordinary revert of the implementation checkpoint. Existing
 plans and roadmaps remain valid because `plan-review.md` is an optional

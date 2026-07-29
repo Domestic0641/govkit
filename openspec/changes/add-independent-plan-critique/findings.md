@@ -401,3 +401,28 @@
   context-isolated fresh reader found the final routing mutually exclusive and
   clear after its accepted comments were applied. Focused validation is
   recorded in `evidence.md`.
+
+## Feedback Item 13: Direct plan review must not imply correction
+
+- **Source and checkpoint:** Owner feedback after execution checkpoint
+  `fb2108fd72c87ef61766df9de43fe41845e0ad9e`.
+- **Feedback:** After `plan-review` selects and composes the controlling
+  workflow, that workflow should run the independent assessment but must not
+  apply findings automatically. A separately invoked review may be
+  informational, so the owner should always choose what happens next.
+- **Evidence and assessment:** Standalone assessment-only Update already
+  blocks edits, but the pending-plan route inherits initiation's ordinary
+  reconciliation authority and a retained execution parent may already have
+  correction authority. The direct entry point therefore needs one explicit
+  review-only authority envelope that attenuates every route until a later
+  exact owner choice.
+- **Disposition and correction route:** Owner chose implement-now by replying
+  `proceed` to the exact plan-and-remediate recommendation. Preserve advisory
+  `plan-review.md` writes, prohibit planning, roadmap, approval, readiness,
+  implementation, and delivery edits, and require a handoff after every
+  verdict with unchanged, investigation, plan-only, and bounded
+  plan-and-delivery choices.
+- **Status:** Authorized for bounded remediation; fresh independent review
+  remains required afterward.
+- **Resolution evidence:** Pending implementation and focused validation under
+  task group 12.

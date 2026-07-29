@@ -106,7 +106,7 @@ form findings before the governing planning agent edits any artifact.
 
 #### Scenario: Owner requests review of an existing pending change
 - **WHEN** the owner invokes initiation directly or through `plan-review` for a named complete but still pending plan and asks for independent review before execution
-- **THEN** initiation reviews the current checkpoint, writes `plan-review.md`, reconciles accepted findings, validates, checkpoints, and returns to the ordinary execution-approval boundary
+- **THEN** a direct initiation request follows the ordinary boundary, while a `plan-review` route writes only the advisory review record and returns every verdict for an explicit owner choice before reconciliation or readiness changes
 
 #### Scenario: Existing plan is already terminal
 - **WHEN** the owner requests independent plan review after plan-only approval or entry into execution or review
