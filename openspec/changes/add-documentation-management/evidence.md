@@ -2232,3 +2232,140 @@ roadmap-owned.
   on that successor completing first.
 - `git diff --check` passed with only expected LF-to-CRLF working-copy
   warnings.
+
+## Fresh independent review — `686b16c396aa5f8286ad655d60919493578d7850`
+
+### Result and qualification
+
+- **Result:** Passed. The implementation is complete, correct, coherent with
+  the approved plan, and ready for the proposal's human-acceptance decisions.
+- **Reviewed checkpoint:** Clean `main` at
+  `686b16c396aa5f8286ad655d60919493578d7850`.
+- **Reviewer boundary:** Planning, implementation, documentation, accepted
+  specifications, generated workflows, and roadmaps remained read-only.
+  Review writes are limited to this entry, the current dispositions in
+  [`findings.md`](findings.md), and the exact review checkpoint.
+- **Real-use input:** Owner-supplied Codex task
+  `019fab84-5192-79a1-ab01-b894060ee165`, including its isolated reader task
+  `019fab86-3495-7083-94bc-f8778a9dd288`.
+
+### Upstream verification result
+
+- **Completeness:** Passed. All 90 tasks are complete; all 15 requirements and
+  77 scenarios have delivered surfaces.
+- **Correctness:** Passed. The delivered standards, skills, guide, templates,
+  entry points, capability deltas, and evidence implement the planned
+  documentation ownership, assessment, lifecycle, reader, acceptance, state,
+  and roadmap-template behavior.
+- **Coherence:** Passed. The shared standard owns reusable rules, each
+  invoking skill owns only its local timing and action, the standalone
+  workflow does not become a lifecycle router, and the result preserves the
+  two-root distribution and existing lifecycle boundaries.
+
+### Standards and documentation assessment
+
+- The documentation plan covers every approved scope element with an action,
+  owner, references, and proof or a justified `NONE`. The implementation and
+  affected links match those entries.
+- The architecture remains direct: one standard and one default map own shared
+  behavior; lifecycle skills compose those rules without a second
+  documentation lifecycle, controller, inventory, or generated system.
+- Root `AGENTS.md` clearly separates this repository's maintenance
+  orientation from the reusable managed block. The managed block matches its
+  template exactly.
+- The kit README explains the normal workflow before listing the six
+  phase-entering skills and identifies `manage-documentation` separately as a
+  read-only-first supporting skill.
+- The documentation standard, default map, owner guide, standalone skill,
+  lifecycle skills, roadmap template, and entry points are accurate,
+  progressively disclosed, linked, and free of material conflicting
+  repetition. The rewritten initiation passage preserves all five roadmap
+  qualification cases in a table-free structure.
+- The implementation keeps installed kit sources read-only in consumer
+  projects, permits governed kit-source work here, preserves project-owned
+  skills under the shared parent folder, and leaves OpenSpec and roadmap
+  records with their owning workflows.
+
+### Real-use assessment of `manage-documentation`
+
+The supplied full-repository sweep materially demonstrates the intended
+standalone behavior:
+
+- It declared the source-repository target categories, relationships,
+  exclusions, three-lens depth, assessment-only boundary, and limitations
+  before content inspection.
+- Its initial total of 25 was an arithmetic mistake, not a scope change. The
+  agent corrected the total to 28 before reporting, stated the error and
+  limitation explicitly, and confirmed that all declared paths had been read.
+- It remained read-only, used the current repository and minimum governed
+  records only as accuracy evidence, and did not create a report artifact or
+  checkpoint.
+- It applied completeness/correctness, writing effectiveness, and
+  organization/relationship checks; validated 159 local links, the managed
+  block, seven skill frontmatters, distribution coverage, strict OpenSpec
+  state, and the clean worktree.
+- Its 28-surface coverage record names the intended reader and task through
+  concrete "reader can" observations or actionable findings. The observations
+  are concise rather than field-labeled, but they identify the passage
+  surface, reader action or comprehension result, relevant relationship, and
+  pass or finding well enough to satisfy the approved coverage contract.
+- One context-isolated reader inspected the same whole-repository writing
+  surface before recommendations. The governing agent incorporated the useful
+  orientation, routing, footer, and terminology comments; rejected comments
+  caused by packet boundaries, incorrect ownership assumptions, duplication,
+  or preference; and recorded the reader's limitations.
+- The report produced four actionable deficiencies and three coherent,
+  sequenced implementation batches, each with evidence, consequence,
+  recommendation, proof, affected relationships, and its owning route. It did
+  not infer edit authority.
+
+The whole-document reader packet was broad, but proportionate to this named
+whole-repository assessment and its claim of coverage across all 28 surfaces.
+The isolated reader took about 96 seconds and supplied material incremental
+comments. The packet and arithmetic correction are limitations for the
+owner's HA-5 proportionality decision, not proof gaps or blocking findings.
+
+### Finding dispositions
+
+- `ADM-R1` through `ADM-R19` are resolved in the reviewed implementation.
+  The current review independently confirms the last corrected
+  whole-repository scope, governed-record exclusion, passage evidence, and
+  standalone-reader behavior.
+- `ADM-R20` remains an accurate high-severity roadmap-maintenance finding:
+  the live roadmap still names a completed plan update as the next action.
+  It does not contradict the delivered implementation or its evidence, so it
+  is nonblocking for this change review. It must be corrected through
+  `roadmap-develop` before completion relies on the roadmap's current status
+  and next-action pointer.
+- No new actionable finding was identified.
+
+### Checks and limitations
+
+- `openspec.cmd status --change add-documentation-management --json` reported
+  a complete `spec-driven` plan.
+- `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported 90 of 90 tasks complete and
+  identified every proposal, design, task, and delta-specification context
+  file; the visible support records were also reviewed.
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications.
+- Direct counts found 15 requirements, 77 scenarios, and no incomplete task
+  checkbox.
+- All 147 relative links in the 18 primary delivered documentation surfaces
+  resolved, including template links evaluated from their installed root
+  context.
+- The managed root block matches its template; the distribution declaration
+  remains exactly `.agents/skills/` and `.openspec-kit/`; and all seven
+  delivered skills exist with matching frontmatter.
+- `git diff --check` passed.
+- Writing effectiveness and the proportional value of the standalone reader
+  remain owner judgments under HA-3 and HA-5. Review does not record those
+  decisions on the owner's behalf.
+
+### Acceptance readiness
+
+HA-1 through HA-5 remain pending. The supplied task provides direct real-use
+evidence for HA-4 and supporting evidence for HA-5, but the owner must still
+record an honest result for every ID and overall satisfaction after this
+passing independent review.

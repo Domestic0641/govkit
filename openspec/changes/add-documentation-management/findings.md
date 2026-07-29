@@ -767,3 +767,18 @@ fresh independent review.
 Keep `ADM-R20` separate under `roadmap-develop`; it changes the canonical
 strategy record rather than this change's implementation. The current result
 is not ready for HA-1 through HA-5 or completion.
+
+## Current disposition after review of `686b16c396aa5f8286ad655d60919493578d7850`
+
+- `ADM-R1` through `ADM-R19` are resolved in the current delivered
+  implementation. Fresh independent review confirmed the final corrections
+  for whole-repository scope, governed-record exclusion, passage-specific
+  evidence, standalone reader routing, entry-point orientation, reader
+  authority, acceptance vocabulary, and roadmap-template status.
+- `ADM-R20` remains open and high severity. It is a roadmap-maintenance defect
+  outside this change review's write authority, not a defect in the delivered
+  implementation. It does not block this review pass or the owner's human
+  acceptance decisions, but `roadmap-develop` must correct the stale live
+  roadmap status and next-action pointer before completion relies on that
+  strategy state.
+- No new actionable finding was recorded by this review.
