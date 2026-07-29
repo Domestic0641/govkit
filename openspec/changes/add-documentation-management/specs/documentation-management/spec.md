@@ -404,7 +404,10 @@ agent's responsibility.
 The documentation standard SHALL own the shared editorial rubric, restricted
 reader packet, independence rule and labeled simulated-reader fallback,
 reader limitations, and generic observation fields. It SHALL NOT prescribe a
-specific model or duplicate workflow timing and comment-handling rules.
+specific model. It SHALL prefer the fastest, lowest-cost available model and
+reasoning level suitable for the reader task and increase capability only when
+passage complexity requires it. It SHALL NOT duplicate workflow timing and
+comment-handling rules.
 Standalone assessment and execution SHALL own their respective triggers,
 timing, comment disposition, correction handling, and evidence location while
 linking to the shared procedure.

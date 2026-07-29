@@ -2010,3 +2010,19 @@ certify itself or close the review. After the exact local checkpoint, the next
 normal action remains a fresh independent
 `change-review add-documentation-management`. `ADM-R20` remains separately
 roadmap-owned.
+
+## Owner approval for portable reader downscaling
+
+- **Approval:** After confirming that an unpinned reader can use a smaller
+  model and lower reasoning effort, the owner instructed: “ok use that
+  wording.”
+- **Exact result:** Add: “Prefer the fastest, lowest-cost available model and
+  reasoning level suitable for the reader task. Increase capability only when
+  passage complexity requires it.”
+- **Disposition:** Plan and remediate within the retained review phase.
+- **Preserved boundaries:** The preference does not pin a model, promise model
+  equivalence, weaken reader isolation or packet constraints, change
+  assessment or execution timing, add a review reader, or alter scope,
+  exclusions, stable AE or HA IDs, or `ADM-R20`.
+- **Starting checkpoint:** Clean `main` at
+  `1f9840ef85179a2853d71ab25f8b24d61a7ef591`.

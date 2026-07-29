@@ -124,3 +124,9 @@
 - [x] 17.2 Simplify the documentation standard and align `manage-documentation` and `change-execute` without changing the established assessment, execution, or review routing.
 - [x] 17.3 Cold-read the corrected substantive passages, evaluate the comments within the approved scope, and record the runtime reader configuration and limitations without making it a portable requirement.
 - [x] 17.4 Run focused ownership, fallback, model-neutrality, routing, link, distribution, managed-block, strict OpenSpec, and `git diff --check` validation; update evidence; checkpoint exact paths; and stop for fresh independent review.
+
+## 18. Prefer Portable Reader Downscaling
+
+- [x] 18.1 Reconcile the owner's exact portable downscaling preference across the design, documentation-management specification, task ledger, and evidence without pinning a model or changing reader routing.
+- [ ] 18.2 Add the exact model-neutral preference to the shared reader procedure and cold-read the resulting instruction with a downscaled runtime configuration.
+- [ ] 18.3 Run focused model-portability and reader-routing checks, strict OpenSpec validation, and `git diff --check`; update evidence; checkpoint exact paths; and stop for fresh independent review.

@@ -356,7 +356,10 @@ consumer project; reusable corrections belong in governed kit source work.
 The documentation standard owns the shared editorial rubric, restricted
 reader packet, independence rule and labeled simulated-reader fallback,
 reader limitations, and generic observation fields. It does not prescribe a
-model or duplicate workflow timing and comment-handling rules.
+model. Runtime orchestration prefers the fastest, lowest-cost available model
+and reasoning level suitable for the reader task, increasing capability only
+when passage complexity requires it. The standard does not duplicate workflow
+timing and comment-handling rules.
 `manage-documentation` owns assessment timing and recommendation disposition.
 `change-execute` owns post-writing timing, correction handling, and repetition
 when a correction materially rewrites the passage. Review applies the
