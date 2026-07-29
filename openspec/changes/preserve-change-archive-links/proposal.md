@@ -66,7 +66,7 @@ None.
 
 ### Automated Evidence
 
-#### AE-1 — Archive preserves repository-local link targets
+#### Automated Evidence 1: Archive preserves repository-local link targets
 
 - **Check:** Exercise the completed procedure on the smallest faithful
   temporary change fixture containing inline and reference-style links and
@@ -77,7 +77,7 @@ None.
   move resolves to the same target afterward; internal links, fragments, and
   external URLs remain valid without unnecessary changes.
 
-#### AE-2 — Archive link failures remain guarded and recoverable
+#### Automated Evidence 2: Archive link failures remain guarded and recoverable
 
 - **Check:** Exercise an unresolved pre-archive link, an ambiguous target, and
   a simulated post-move validation failure against the completion procedure.
@@ -86,7 +86,7 @@ None.
   the precise archived partial state without destructive rollback or a false
   completion claim.
 
-#### AE-3 — The four historical repairs are exact
+#### Automated Evidence 3: The four historical repairs are exact
 
 - **Check:** Resolve the four current links from the archived delivery
   proposal and research record, then resolve the planned one-level-deeper
@@ -95,7 +95,7 @@ None.
   `openspec/roadmaps/`; the four replacements resolve to the canonical roadmap
   and support brief; no other historical content changes.
 
-#### AE-4 — Completion composes upstream Archive
+#### Automated Evidence 4: Completion composes upstream Archive
 
 - **Check:** Compare the implemented completion workflow with the installed
   upstream Archive instructions, the accepted completion specification, the
@@ -107,7 +107,7 @@ None.
 
 ### Human Acceptance
 
-#### HA-1 — The archive link plan is understandable and safe
+#### Human Acceptance 1: The archive link plan is understandable and safe
 
 - **Observation or decision:** Review one representative completion preview
   and result showing the archive destination, outbound link targets, required

@@ -191,7 +191,8 @@ outcome follow the accepted baseline without expanding scope.
 - **References to update:** The accepted `change-completion` requirement and
   the directly related documentation move rule.
 - **Proof:** Exercise the representative archive fixture, failure paths, and
-  upstream responsibility comparison in AE-1, AE-2, and AE-4.
+  upstream responsibility comparison in Automated Evidence 1, Automated
+  Evidence 2, and Automated Evidence 4.
 
 ### General move relationship rule
 
@@ -226,8 +227,8 @@ outcome follow the accepted baseline without expanding scope.
   and `research.md`.
 - **Action:** `UPDATE` during authorized completion only.
 - **References to update:** None; destination identity remains unchanged.
-- **Proof:** AE-3 plus the exact completion-owned diff and post-repair link
-  resolution.
+- **Proof:** Automated Evidence 3 plus the exact completion-owned diff and
+  post-repair link resolution.
 
 ### Generated upstream integration and project indexes
 

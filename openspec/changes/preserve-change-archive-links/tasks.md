@@ -14,10 +14,10 @@
 
 ## 3. Exercise preservation and failure behavior
 
-- [x] 3.1 Exercise AE-1 with the smallest faithful temporary change fixture containing nested inline and reference-style link and image destinations, outbound and within-tree targets, encoded or angle-bracket-wrapped paths, a title, query or fragment suffix, fragment-only reference, external URL, and root-relative or inline-HTML edge case. Record every classification and each repository-local resolved target before and after the upstream archive move.
-- [x] 3.2 Exercise AE-2 with an unresolved pre-archive destination, an ambiguous or unauthorized rewrite, and a simulated post-move validation failure. Confirm zero mutation for failed guards and exact recoverable-state reporting after a successful move.
-- [x] 3.3 Exercise AE-3 by resolving the four broken archived delivery links, resolving their planned `../../../../roadmaps/...` replacements, and preparing the exact completion-owned repair set without editing either archived record during execution.
-- [x] 3.4 Exercise AE-4 by comparing the implemented workflow with upstream Archive, the delta specification, the documentation rule, the distribution boundary, and the current generated-integration ownership contract.
+- [x] 3.1 Exercise Automated Evidence 1 with the smallest faithful temporary change fixture containing nested inline and reference-style link and image destinations, outbound and within-tree targets, encoded or angle-bracket-wrapped paths, a title, query or fragment suffix, fragment-only reference, external URL, and root-relative or inline-HTML edge case. Record every classification and each repository-local resolved target before and after the upstream archive move.
+- [x] 3.2 Exercise Automated Evidence 2 with an unresolved pre-archive destination, an ambiguous or unauthorized rewrite, and a simulated post-move validation failure. Confirm zero mutation for failed guards and exact recoverable-state reporting after a successful move.
+- [x] 3.3 Exercise Automated Evidence 3 by resolving the four broken archived delivery links, resolving their planned `../../../../roadmaps/...` replacements, and preparing the exact completion-owned repair set without editing either archived record during execution.
+- [x] 3.4 Exercise Automated Evidence 4 by comparing the implemented workflow with upstream Archive, the delta specification, the documentation rule, the distribution boundary, and the current generated-integration ownership contract.
 
 ## 4. Review documentation and integration quality
 
@@ -28,5 +28,5 @@
 ## 5. Validate and checkpoint
 
 - [x] 5.1 Run strict validation for `preserve-change-archive-links` and all OpenSpec items, focused Markdown link and anchor checks, lifecycle responsibility and phase-boundary checks, upstream-composition checks, distribution-boundary checks, and `git diff --check`.
-- [x] 5.2 Re-read every implementation-owned path against the proposal, design, delta specification, documentation plan, and AE-1 through AE-4. Record commands, results, paths, limitations, temporary-fixture provenance, and the execution checkpoint in `evidence.md`.
+- [x] 5.2 Re-read every implementation-owned path against the proposal, design, delta specification, documentation plan, and Automated Evidence 1 through Automated Evidence 4. Record commands, results, paths, limitations, temporary-fixture provenance, and the execution checkpoint in `evidence.md`.
 - [x] 5.3 Stage and checkpoint only the exact reviewed implementation, task, and evidence paths; confirm unrelated work remains unstaged; and stop for fresh independent `change-review preserve-change-archive-links`.

@@ -28,6 +28,10 @@
   claim, expected result, scope, behavior, or risk. The implementation does
   not need remediation. Return the corrected result for fresh independent
   review.
-- **Status:** Open.
-- **Final result:** Pending the planning correction and fresh independent
-  review.
+- **Status:** Corrected; pending fresh independent review.
+- **Resolution evidence:** Under the owner's instruction to fix the headings,
+  the proposal now uses `Automated Evidence 1` through `Automated Evidence 4`
+  and `Human Acceptance 1`. `design.md` and `tasks.md` use the same full
+  references. No claim, expected result, scope, implementation behavior, or
+  risk changed.
+- **Final result:** Pending fresh independent review.

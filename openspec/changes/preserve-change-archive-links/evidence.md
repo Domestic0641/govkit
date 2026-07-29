@@ -184,3 +184,24 @@
   Markdown parser conformance.
 - **Human acceptance readiness:** Not ready. Do not request or record Human
   Acceptance 1 until the blocking finding is corrected and freshly reviewed.
+
+## Planning correction for Review Finding 1
+
+- **Authority:** The owner instructed, “fix the headings and walk me through
+  the acceptance needed.”
+- **Disposition:** Plan-only correction embedded in review.
+- **Correction:** `proposal.md` now uses the full stable headings `Automated
+  Evidence 1` through `Automated Evidence 4` and `Human Acceptance 1`.
+  `design.md` and `tasks.md` use the same full references.
+- **Outcome boundary:** The evidence claims, expected results, acceptance
+  observation, requirement, implementation, scope, risk, and documentation
+  plan are unchanged. No implementation file was edited.
+- **Concurrent work:** Unrelated modifications appeared in the roadmap and
+  support brief after the clean starting check. Both target files remain at
+  their existing paths, so the edits do not affect stable-label reconciliation
+  or the reviewed link-target identity claim. The concurrent work was
+  separately checkpointed at `c232d887dc50d2573177a288e3e2a4747b31067c`
+  and is not part of this update.
+- **Review status:** Pending fresh independent re-check of Review Finding 1 and
+  the requirements, paths, validation, and acceptance readiness affected by
+  the correction.
