@@ -1,11 +1,13 @@
 ## ADDED Requirements
 
 ### Requirement: Assessment-only review of an existing approved plan
-For an owner-requested assessment-only review, `change-update` SHALL qualify the
-named change and enter an assessment-only Update action. It SHALL apply the
-independent-review section of the shared planning-and-exploration standard,
-use the current approved checkpoint as its target, write or update
-`plan-review.md`, and leave the proposal,
+For an owner-requested assessment-only review, `change-update` SHALL qualify
+the named change and enter an assessment-only Update action whether the request
+arrives directly or through the supporting `plan-review` entry point. The
+supporting entry point SHALL compose Update rather than owning the phase or
+artifacts. Update SHALL apply the independent-review section of the shared
+planning-and-exploration standard, use the current approved checkpoint as its
+target, write or update `plan-review.md`, and leave the proposal,
 design, specifications, tasks, implementation, and roadmap unchanged.
 
 The review SHALL run even when prior autonomous classification was `not
@@ -26,7 +28,7 @@ review, the governing phase MAY compose assessment-only Update read-only and
 SHALL retain its phase and authority.
 
 #### Scenario: Owner reviews an approved plan before correction
-- **WHEN** the owner invokes `change-update` for a named approved plan and requests independent assessment without authorizing edits
+- **WHEN** the owner invokes `change-update` directly or through `plan-review` for a named approved plan and requests independent assessment without authorizing edits
 - **THEN** Update records the review in `plan-review.md`, edits no planning or implementation artifact, and returns findings plus an exact correction proposal or a `Ready` verdict
 
 #### Scenario: Pending initial plan stays with initiation

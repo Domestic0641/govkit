@@ -369,3 +369,28 @@
   Acceptance 1-2 remain unrecorded and are not inferred by this review.
 - **Final result:** Passed. The change is ready for the two planned human
   acceptance decisions, but not yet for completion.
+
+## Feedback Item 12: Existing plan review needs one direct entry point
+
+- **Source and checkpoint:** Owner feedback after passing review checkpoint
+  `0192695ea3c155b1810968cc9e47987e612a7b7b`.
+- **Feedback:** Owners should be able to invoke plan review for an existing
+  change without first knowing whether `change-initiate`, `change-update`, or
+  a current governing phase owns that plan. The entry point should resemble
+  the planned thin `explore-develop` wrapper.
+- **Evidence and assessment:** The delivered method supports manual review,
+  but its public invocation depends on plan state. That preserves authority
+  but exposes an avoidable internal routing choice to owners. A thin
+  supporting `plan-review` skill can inspect state and compose the current
+  owner while the shared standard remains canonical. Having all planning
+  consumers invoke that skill would instead create nested workflow ownership
+  and duplicate the standard's role.
+- **Disposition and correction route:** Owner approved plan-and-remediate.
+  Add one non-phase-owning, read-only `plan-review` entry point for named
+  existing OpenSpec changes; keep review, dispositions, edits, checkpoints,
+  and approval with initiation, Update, or the retained governing phase; keep
+  roadmap development and all three consumers applying the shared standard
+  directly.
+- **Status:** Approved planning correction complete; bounded implementation,
+  validation, execution checkpoint, and fresh independent review remain.
+- **Resolution evidence:** Pending execution.

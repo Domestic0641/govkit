@@ -59,8 +59,9 @@ edit or approve the installation plan.
 
 **Non-Goals:**
 
-- Adding a `plan-critic` lifecycle phase or changing the post-execution
-  responsibility of `change-review`.
+- Adding a plan-review lifecycle phase, making a direct review entry point own
+  planning or implementation, or changing the post-execution responsibility
+  of `change-review`.
 - Letting roadmap review approve an objective, sequence, artifact path, or
   project-owned write on the owner's behalf.
 - Importing gstack, Superpowers, telemetry, review dashboards, hidden state,
@@ -354,22 +355,35 @@ strategic replan do not have the same convergence needs.
 
 ### Support owner-requested review of an existing change
 
-No standalone reviewer skill or new lifecycle phase is needed:
+Add `.agents/skills/plan-review/SKILL.md` as a thin supporting entry point for
+one named existing OpenSpec change. It performs read-only target and state
+qualification, then composes the workflow that already owns the plan:
 
-- for a pending initial plan, the owner starts a fresh task and invokes
-  `change-initiate <change>` with an explicit request to govern independent
-  review of the current checkpoint before execution;
-- for a previously approved plan, the owner invokes
-  `change-update <change>` and asks for assessment-only independent plan
-  review. Update records `plan-review.md` but edits no proposal, design,
-  specification, or task until the owner approves an exact correction;
+- for a complete plan still inside initial planning, it composes
+  `change-initiate` and its ordinary pending-plan review boundary;
+- for a previously approved or otherwise terminal plan, it composes
+  assessment-only `change-update`. Update records `plan-review.md` but edits
+  no proposal, design, specification, or task until the owner approves an
+  exact correction;
 - during unfinished execution or post-execution review, the owner gives the
-  same assessment request to the governing phase, which composes read-only
-  `change-update` and preserves that phase's authority.
+  same request to the current governing phase, which composes read-only
+  `change-update` and preserves that phase's authority; and
+- when the target is missing, ambiguous, incomplete, or ineligible, the
+  supporting skill returns the exact route without entering a phase.
 
-The direct review always uses the shared classification and review method,
-even when autonomous review was previously `not needed`. An explicit owner
-request is sufficient reason to run it.
+`plan-review` owns no review rubric, finding disposition, plan edit,
+implementation, checkpoint, or approval. It links the shared method and the
+owning workflows. `change-initiate`, `change-update`, and `roadmap-develop`
+continue applying the standard directly rather than invoking this supporting
+skill. The direct request always runs review even when autonomous
+classification was previously `not needed`; the underlying risk
+classification remains truthful.
+
+Requiring owners to select initiation or Update before asking for review was
+rejected because plan state is discoverable and the choice adds avoidable
+friction. Making `plan-review` a phase or a common subroutine invoked by all
+three planning workflows was rejected because it would create nested
+ownership and duplicate the standard's role.
 
 ### Apply the method before each workflow's approval boundary
 
@@ -471,6 +485,8 @@ or invalidation for later plan corrections.
 `roadmap-develop` retains objective qualification, Explore, research,
 recommendation, owner approval, project-owned roadmap and support material,
 validation, checkpoint, and strategic stop.
+`plan-review` provides read-only direct invocation and state-aware composition
+for a named existing change without owning the method or a phase.
 `change-review` retains fresh post-execution verification.
 
 No upstream planning-review mechanism with equivalent proportional
@@ -558,19 +574,22 @@ method if upstream supplies it.
   its rubric.
 - **Proof:** Fresh-reader and link checks.
 
-### Separate reviewer skill, dashboard, or external-framework guide
+### Direct plan-review entry point
 
-- **Scope element:** A new standalone user-facing or agent entry point.
-- **Audience and lasting need:** None beyond the existing
-  `change-initiate`, `change-update`, and `roadmap-develop` routes.
-- **Document and location:** None.
-- **Action:** `NONE`.
-- **Reason:** Pending-plan review belongs to initiation, approved-plan
-  assessment belongs to Update, and strategic review belongs to roadmap
-  development. A new entry point would duplicate that state-aware ownership;
-  external references remain change-local research.
-- **Proof:** Distribution and documentation-neighborhood inspection confirms
-  no undiscoverable new entry point was added.
+- **Scope element:** Direct owner invocation for independent review of one
+  named existing OpenSpec change plan.
+- **Audience and lasting need:** Owners need to request review without first
+  determining whether initiation, Update, execution, or review currently owns
+  the plan; agents need an unambiguous state-aware route.
+- **Document and location:** Add
+  `.agents/skills/plan-review/SKILL.md`; route it from
+  `.openspec-kit/GOVERNANCE.md` and `.openspec-kit/README.md`.
+- **Action:** `ADD`.
+- **References to update:** The shared planning-and-exploration standard and
+  the change-initiation and change-update capability deltas.
+- **Proof:** Fresh-reader check, pending and approved change routing
+  scenarios, retained-parent scenario, responsibility-map search, skill
+  discovery, links, distribution, and Human Acceptance 1.
 
 ## Implementation and Evidence Boundaries
 
@@ -578,6 +597,7 @@ Implementation may change only:
 
 - `.openspec-kit/standards/planning-and-exploration.md`;
 - `.openspec-kit/GOVERNANCE.md` and `.openspec-kit/README.md`;
+- `.agents/skills/plan-review/SKILL.md`;
 - `.agents/skills/change-initiate/SKILL.md`,
   `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`;
@@ -626,6 +646,10 @@ strict-validation, or real-use check.
 - **Planning findings become confused with execution defects** → Use
   `plan-review.md` only for plan review and reserve `findings.md` for
   post-execution review.
+- **The direct entry point becomes a competing workflow** → Keep it
+  read-only and state-aware, give it no phase or artifact ownership, and make
+  it compose initiation, Update, or the current governing phase while all
+  common method remains in the shared standard.
 - **A later correction relies on stale review** → Record the reviewed
   checkpoint and surfaces, invalidate only material deltas, and block
   execution until required focused or full re-review completes.
@@ -663,6 +687,9 @@ strict-validation, or real-use check.
    limitations.
 9. Checkpoint the exact implementation and evidence paths and stop for
    independent post-execution `change-review`.
+10. Add the owner-approved thin `plan-review` supporting entry point, update
+    only its shared routing and orientation, exercise pending and approved
+    change routes, and return the correction for fresh independent review.
 
 Rollback is an ordinary revert of the implementation checkpoint. Existing
 plans and roadmaps remain valid because `plan-review.md` is an optional
@@ -671,6 +698,6 @@ planning support record rather than a new Apply-required schema artifact.
 ## Open Questions
 
 None. The shared-standard ownership, proportional criteria, dedicated
-planning-review record, three consumer boundaries, owner-requested review
-route, and shared manual input/output packet protocol resolve the expanded
-scope.
+planning-review record, three consumer boundaries, thin direct supporting
+entry point, and shared manual input/output packet protocol resolve the
+expanded scope.

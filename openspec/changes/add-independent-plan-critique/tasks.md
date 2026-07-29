@@ -69,3 +69,12 @@
 - [x] 10.2 Replace the unclear reviewer-availability gate terminology with one plain-language review procedure whose automatic subagent and owner-mediated fresh-task routes differ only in packet transport.
 - [x] 10.3 Keep `change-initiate`, `change-update`, and `roadmap-develop` limited to their workflow-specific checkpoint, record, approval, and return behavior while applying the same shared review and owner-decision procedure.
 - [x] 10.4 Run a fresh-reader check and focused responsibility, terminology, link, strict OpenSpec, and diff-hygiene validation; record the correction evidence and checkpoint the exact remediation scope before fresh independent re-review.
+
+## 11. Add the direct supporting plan-review entry point
+
+- [x] 11.1 Reconcile Feedback Item 12 and the approved thin-entry-point decision across the proposal, design, research, change-initiation and change-update deltas, a new `plan-review` capability delta, documentation plan, evidence, and delivery ledger without making the entry point a phase or common-method owner.
+- [ ] 11.2 Add `.agents/skills/plan-review/SKILL.md` as a read-only target qualifier that composes pending plans through `change-initiate`, approved or terminal plans through assessment-only `change-update`, and a directly continued execution or review through its retained parent phase.
+- [ ] 11.3 Update the shared standard, governance router, and owner README with the smallest direct-entry-point guidance; keep `change-initiate`, `change-update`, and `roadmap-develop` consuming the shared standard directly.
+- [ ] 11.4 Apply a context-isolated fresh-reader check to the new skill and changed standard, governance, and README passages; apply useful in-scope comments and record the packet, result, dispositions, and limitations.
+- [ ] 11.5 Exercise pending, approved, retained-parent, `not needed — owner-requested`, and ineligible routes; verify skill discovery, shared-method ownership, no nested consumer invocation, no new phase or delivery authority, links, distribution, strict OpenSpec validation, and diff hygiene.
+- [ ] 11.6 Record the correction evidence and invalidated review surface, checkpoint only exact remediation paths, and stop for fresh independent review.

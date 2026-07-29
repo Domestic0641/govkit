@@ -94,16 +94,18 @@ prevent Apply readiness. Optional preference alone SHALL NOT block the plan.
 - **THEN** initiation prefers a reviewer more capable than the planner, recommends Codex `gpt-5.6-sol` with at least medium reasoning, uses high reasoning for highly complex or high-risk work, and records the actual configuration or limitation
 
 ### Requirement: Owner-requested review of a pending plan
-Before initial planning becomes terminal, initiation SHALL allow the owner to explicitly invoke
-`change-initiate` for a named existing change and checkpoint to request
-independent review. Initiation SHALL treat that request as sufficient reason
-to run the shared method even if autonomous classification was previously
-`not needed`. It SHALL preserve the risk classification and separately record
-the owner-requested review trigger. The fresh reviewer SHALL form findings
-before the governing planning agent edits any artifact.
+Before initial planning becomes terminal, initiation SHALL allow the owner to
+request independent review by explicitly invoking `change-initiate` or the
+supporting `plan-review` entry point for a named existing change and
+checkpoint. The supporting entry point SHALL compose initiation rather than
+owning the planning phase or artifacts. Initiation SHALL treat that request as
+sufficient reason to run the shared method even if autonomous classification
+was previously `not needed`. It SHALL preserve the risk classification and
+separately record the owner-requested review trigger. The fresh reviewer SHALL
+form findings before the governing planning agent edits any artifact.
 
 #### Scenario: Owner requests review of an existing pending change
-- **WHEN** the owner invokes initiation in a fresh task for a named complete but still pending plan and asks for independent review before execution
+- **WHEN** the owner invokes initiation directly or through `plan-review` for a named complete but still pending plan and asks for independent review before execution
 - **THEN** initiation reviews the current checkpoint, writes `plan-review.md`, reconciles accepted findings, validates, checkpoints, and returns to the ordinary execution-approval boundary
 
 #### Scenario: Existing plan is already terminal

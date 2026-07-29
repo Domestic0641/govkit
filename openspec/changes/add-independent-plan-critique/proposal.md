@@ -61,6 +61,11 @@ owner-visible use can independently review the pending
   when approved-plan corrections occur during execution or review, and allow
   an owner to request an assessment-only independent review of an existing
   approved plan before choosing any correction.
+- Add `plan-review` as a thin supporting skill for directly requesting review
+  of one named existing OpenSpec change. It qualifies the plan state and
+  composes `change-initiate`, assessment-only `change-update`, or the current
+  governing phase without owning a lifecycle phase, review method,
+  disposition, planning edit, or implementation.
 - Define one shared review procedure with two transports. When the host can
   launch an isolated subagent, the governing workflow exchanges the input and
   output packets directly. When it cannot and review is required, or the owner
@@ -82,7 +87,9 @@ owner-visible use can independently review the pending
 
 ### New Capabilities
 
-None.
+- `plan-review`: Provide one direct, state-aware entry point for manually
+  requesting independent review of an existing OpenSpec change plan while
+  preserving the owning planning workflow and shared review method.
 
 ### Modified Capabilities
 
@@ -106,12 +113,16 @@ None.
 - Consumer workflows: `.agents/skills/change-initiate/SKILL.md`,
   `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`.
+- Direct supporting entry point: `.agents/skills/plan-review/SKILL.md`. The
+  three consumer workflows continue applying the shared standard directly;
+  they do not invoke this entry point as a nested workflow.
 - Accepted contracts: `openspec/specs/change-initiation/spec.md`,
   `openspec/specs/change-update/spec.md`, and
-  `openspec/specs/roadmap-development/spec.md`.
+  `openspec/specs/roadmap-development/spec.md`, plus the new `plan-review`
+  capability.
 - Human orientation will receive one small owner-facing update in
-  `.openspec-kit/README.md`; no new lifecycle phase or standalone reviewer
-  skill is introduced.
+  `.openspec-kit/README.md`. The supporting entry point is not a lifecycle
+  phase or a second owner of the review method.
 - The implementation must compose the host's existing subagent capability
   when available and use the shared input/output packet protocol when it is
   not.
@@ -134,8 +145,9 @@ None.
   link and distribution-boundary checks, and run `git diff --check`.
 - **Expected result:** The shared standard owns the common method; initiation
   and roadmap development retain their existing authority and stop
-  boundaries; no new lifecycle phase, hidden controller, automatic roadmap
-  mutation, or unrelated distributed surface is introduced.
+  boundaries; `plan-review` only qualifies and composes the owning workflow;
+  no new lifecycle phase, hidden controller, automatic roadmap mutation, or
+  unrelated distributed surface is introduced.
 
 #### Automated Evidence 3: Representative plans receive the intended review, record, and invalidation behavior
 
@@ -143,7 +155,8 @@ None.
   representative packets covering simple reversible change and roadmap work,
   borderline planning work, a consequential cross-boundary change, and a
   roadmap with important architecture, scope, dependency, sequencing, and
-  proof decisions; exercise owner feedback before and after review and an
+  proof decisions; exercise direct `plan-review` routing for pending and
+  approved changes, owner feedback before and after review, and an
   approved-plan correction through `change-update`.
 - **Expected result:** Simple work is `not needed`, borderline work is
   `recommended` with reasons, and consequential change and roadmap work is
@@ -158,13 +171,15 @@ None.
 
 - **Observation or decision:** Review the delivered classification, bounded
   packet, model selection, alternative-design analysis, finding format, and
-  recorded dispositions from a real independent review of
+  recorded dispositions; exercise or inspect direct `plan-review` routing;
+  and review a real independent assessment of
   `add-toolkit-installation` plus one roadmap use, then decide whether the
   shared method adds useful challenge without turning small maintenance or
   clear roadmap updates into ceremony.
 - **Expected result:** The owner can understand why review ran or was skipped,
-  what the independent reviewer found, how findings changed the plan or
-  recommendation, and what limitations remain.
+  request review without first choosing the owning planning workflow,
+  understand what the independent reviewer found, see how findings changed
+  the plan or recommendation, and identify what limitations remain.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: Missing subagent support produces an honest manual review handoff

@@ -199,7 +199,7 @@ plan review.
 
 ## Direct owner-requested review
 
-No standalone review skill is needed:
+The initial design required owners to choose the owning planning workflow:
 
 - pending initial plan: start a fresh task with
   `change-initiate <change>` and ask it to independently review the current
@@ -212,6 +212,20 @@ No standalone review skill is needed:
 
 An explicit owner request runs review even when autonomous classification was
 previously `not needed`.
+
+Post-execution owner feedback identified a simpler public route. Add
+`plan-review <change>` as a thin supporting skill that discovers the named
+plan's state and composes the existing owner above. The skill does not own the
+common review method, a lifecycle phase, findings, dispositions, planning
+edits, implementation, or approval. The three planning consumers continue
+applying the shared standard directly rather than calling the entry-point
+skill.
+
+This keeps the state-aware authority of initiation and Update while removing
+the requirement that an owner know which one to invoke. It also matches the
+planned `explore-develop` shape: a direct supporting entry point composes
+canonical behavior without becoming a nested phase or shared library
+subroutine.
 
 ## Manual fresh-review fallback
 
@@ -305,8 +319,9 @@ different timing, independence, and outputs. Do not edit the generated
 - **Put every review in `design.md`:** bloats the design and makes review
   history and staleness difficult to inspect.
 - **Create an empty review file for every simple plan:** ceremonial.
-- **Create a standalone plan-review phase or skill:** unnecessary because
-  initiation and Update already own the relevant planning states.
+- **Create a standalone plan-review phase or make every consumer invoke the
+  entry-point skill:** rejected because initiation and Update already own the
+  relevant planning states and the shared standard owns the common method.
 - **Give the reviewer only the plan text:** misses compatibility, reuse,
   packages, feasibility, and repository reality.
 - **Require one exact model everywhere:** not portable across supported hosts.

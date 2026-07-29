@@ -456,3 +456,28 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   configuration or limitation. Human acceptance remains unrecorded and is
   not inferred from automated checks, execution observations, fresh-reader
   evidence, or independent review.
+
+## Owner-approved direct-entry-point correction
+
+- **Authority:** After the passing review, the owner approved `change-update`
+  and bounded implementation of the recommended thin supporting
+  `plan-review` entry point.
+- **Starting checkpoint:**
+  `0192695ea3c155b1810968cc9e47987e612a7b7b`; index and
+  worktree clean.
+- **Route:** Embedded Update followed by bounded execution. The correction
+  changes the earlier no-entry-point decision but preserves the same
+  independent-plan-review outcome, shared standard, planning owners, review
+  authority, and post-execution review boundary.
+- **Approved implementation boundary:** Add
+  `.agents/skills/plan-review/SKILL.md`; update only its directly related
+  shared-standard, governance-router, README, change-plan, delta-specification,
+  task, finding, and evidence surfaces. Do not make the skill a lifecycle
+  phase, a common method invoked by the planning consumers, or a source of
+  planning, implementation, delivery, acceptance, completion, archive, push,
+  or publication authority.
+- **Review effect:** Feedback Item 12 and the new entry-point capability,
+  documentation, routing, evidence, and acceptance surface require fresh
+  independent review after execution. The earlier passing result remains
+  valid for unchanged classification, packet, reviewer, finding,
+  owner-decision, re-review, roadmap, and manual transport behavior.
