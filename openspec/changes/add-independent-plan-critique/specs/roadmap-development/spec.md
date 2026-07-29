@@ -40,7 +40,17 @@ When independent review runs, `roadmap-develop` SHALL use the shared standard's
 bounded packet, context isolation, review dimensions, prioritized findings,
 verdict, and read-only boundary. The packet SHALL contain the completed but
 not yet approved recommendation and its focused evidence, not the planning
-conversation or private reasoning.
+conversation or private reasoning. It SHALL bound the objective and read-only
+authority while allowing the reviewer to inspect directly relevant repository
+sources and current primary documentation needed to verify architecture,
+package, framework, service, feasibility, or external-behavior claims.
+
+The reviewer SHALL challenge the premise and selected strategy, identify
+existing behavior that may already solve the problem, and compare credible
+alternative objectives, sequences, architectures, built-ins, packages,
+services, and build-versus-reuse choices. Consequential choices SHALL compare
+two or three materially distinct approaches, including minimal and durable
+routes where they differ.
 
 `roadmap-develop` SHALL own every recommendation edit and disposition. It SHALL
 reconcile accepted findings and repeat its objective, minimum-sequence,
@@ -48,6 +58,12 @@ change-boundary, dependency, conflict, parallelization, proof, support-brief,
 and artifact-path checks before requesting owner approval. Unresolved blocking
 findings and required human decisions SHALL prevent the approval request.
 Optional preference alone SHALL NOT block it.
+
+When model selection is available, roadmap development SHALL prefer a reviewer
+more capable than the planner. For Codex it SHALL recommend `gpt-5.6-sol` with
+medium reasoning as the minimum useful configuration and high reasoning for
+highly complex, cross-boundary, high-risk, or weak-evidence recommendations.
+It SHALL record the actual configuration or limitation.
 
 After the owner approves and the roadmap is written, the skill SHALL record a
 concise classification, reviewer isolation, verdict, material dispositions,
@@ -78,12 +94,20 @@ behalf.
 - **WHEN** reconciliation materially changes the objective, architecture, boundary, dependency, sequence, risk, proof, or recommendation surface the reviewer assessed
 - **THEN** roadmap development obtains a focused fresh review of the invalidated surface before requesting approval
 
+#### Scenario: Roadmap reviewer compares stronger strategies
+- **WHEN** a consequential roadmap recommendation selects among credible architectures, sequences, dependencies, packages, services, or reuse routes
+- **THEN** the reviewer compares materially distinct alternatives and grounds current dependency or ecosystem claims in primary sources
+
 ### Requirement: Honest roadmap continuation without an isolated reviewer
 When roadmap review is required and no context-isolated reviewer is available,
 `roadmap-develop` SHALL NOT create a project-owned artifact merely to preserve
-an unapproved recommendation. It SHALL return a self-contained bounded review
-packet and an exact instruction for the owner to invoke `roadmap-develop` for
-the named objective in a fresh task. The fresh owner invocation SHALL
+an unapproved recommendation. It SHALL return a self-contained copyable
+fresh-task prompt that embeds the provisional recommendation, facts,
+assumptions, options, evidence references, limitations, and packet manifest
+and instructs the owner to invoke `roadmap-develop` for the named objective in
+a fresh task. The prompt SHALL state the read-only boundary, preferred model,
+review dimensions, required output, and prohibition on inheriting the prior
+conversation. The fresh owner invocation SHALL
 re-establish roadmap-development authority. The fresh agent SHALL form its
 review before revising or presenting the recommendation and SHALL preserve the
 existing no-write-before-owner-approval boundary.
@@ -100,7 +124,7 @@ waiving a prerequisite.
 
 #### Scenario: Required roadmap review waits for a fresh task
 - **WHEN** roadmap review is required and no context-isolated reviewer is available
-- **THEN** roadmap development returns the self-contained packet and exact fresh-task invocation without writing an unapproved roadmap recommendation
+- **THEN** roadmap development returns the self-contained copyable prompt without writing an unapproved roadmap recommendation
 
 #### Scenario: Fresh task completes pending roadmap review
 - **WHEN** the owner invokes roadmap development for the named objective with the bounded packet in a fresh task

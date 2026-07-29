@@ -7,9 +7,9 @@ second agent that sees only the completed planning result and relevant
 repository evidence, while simple reversible work should not pay that cost.
 
 This is a standalone, change-driven improvement. It is not part of the active
-installation roadmap, and its execution must follow completion of
-`add-toolkit-installation` because both changes can affect `change-initiate`
-and the distributed workflow surface.
+installation roadmap. It will be implemented first so its first real
+owner-visible use can independently review the pending
+`add-toolkit-installation` plan before that change executes.
 
 **Roadmap:** None — change-driven.
 
@@ -31,23 +31,38 @@ and the distributed workflow surface.
   recommendation, applicable requirements and standards, and focused
   repository evidence, but not the planning conversation or the planner's
   private reasoning.
+- Prefer a reviewer more capable than the planner. For Codex, recommend
+  `gpt-5.6-sol` with medium reasoning as the minimum useful configuration and
+  high reasoning for highly complex, cross-boundary, high-risk, or
+  weak-evidence work; use an equivalent advanced reviewer elsewhere and
+  disclose unavailable model control.
 - Require the reviewer to assess outcome and requirement coverage,
   architecture and boundaries, objective and scope fit, unnecessary
   complexity, assumptions, compatibility, failure and recovery behavior,
   validation and acceptance, sequencing, dependencies, conflicts,
-  parallelization, proof, and rollback.
+  parallelization, proof, and rollback. It must challenge the selected design
+  with credible alternatives and inspect relevant existing code, framework
+  facilities, packages, libraries, services, and build-versus-reuse choices.
 - Keep planning ownership with the invoking workflow: the reviewer reports
   prioritized findings and a verdict, while `change-initiate` or
   `roadmap-develop` decides dispositions, reconciles accepted findings, and
   repeats its normal quality gate.
-- Record the review classification, reviewer isolation, findings and
-  dispositions, final result, and limitations in the owning plan or roadmap
-  record without creating a parallel review database.
+- Add `plan-review.md` as the dedicated change-planning review record when
+  review runs, is requested, or remains pending. Keep `findings.md` reserved
+  for post-execution review. Record a `not needed` decision concisely in an
+  existing planning artifact instead of creating an empty review file.
+- Make `change-update` preserve or invalidate that planning-review baseline
+  when approved-plan corrections occur during execution or review, and allow
+  an owner to request an assessment-only independent review of an existing
+  approved plan before choosing any correction.
 - When required isolation is unavailable, use the owning workflow's truthful
   fresh-task route: checkpoint a complete pending change plan, or return a
-  self-contained roadmap recommendation packet without writing it. Self-review
-  may be advisory but cannot satisfy independent review. Existing
-  owner-override rules remain the only route to waive required review.
+  copyable, self-contained roadmap review prompt without writing it. The
+  prompt names the owning skill, exact target and checkpoint or includes the
+  provisional recommendation, packet manifest, read boundary, review method,
+  and required output. Self-review may be advisory but cannot satisfy
+  independent review. Existing owner-override rules remain the only route to
+  waive required review.
 - Preserve a fast path for simple, reversible, established-pattern plan or
   roadmap work with direct proof and no consequential architecture,
   permission, data, external, operational, strategic, or sequencing risk.
@@ -66,24 +81,29 @@ None.
 - `roadmap-development`: Add proportional independent review of consequential
   objective, architecture, scope, sequence, dependency, risk, and proof
   recommendations before owner approval.
+- `change-update`: Add assessment-only owner-requested plan review and
+  review-baseline invalidation or focused re-review when later plan
+  corrections materially change an independently reviewed surface.
 
 ## Impact
 
 - Shared method:
   `.openspec-kit/standards/independent-plan-review.md`, linked from the
   standards router in `.openspec-kit/GOVERNANCE.md`.
-- Consumer workflows: `.agents/skills/change-initiate/SKILL.md` and
+- Consumer workflows: `.agents/skills/change-initiate/SKILL.md`,
+  `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`.
-- Accepted contracts: `openspec/specs/change-initiation/spec.md` and
+- Accepted contracts: `openspec/specs/change-initiation/spec.md`,
+  `openspec/specs/change-update/spec.md`, and
   `openspec/specs/roadmap-development/spec.md`.
 - Human orientation will receive one concise update in
   `.openspec-kit/README.md`; no new lifecycle phase or standalone reviewer
   skill is introduced.
 - The implementation must compose the host's existing subagent capability
   when available and use the owning workflow's ordinary checkpoint or
-  self-contained review packet plus a fresh owner-invoked task when it is not.
-  It must not add an orchestration controller, hidden session state, or a
-  fixed review-loop count.
+  exact copyable fresh-task prompt when it is not.
+  It must not add an orchestration controller, hidden session state, a new
+  lifecycle phase, or a fixed review-loop count.
 
 ## Evidence and Acceptance Plan
 
@@ -104,26 +124,31 @@ None.
   boundaries; no new lifecycle phase, hidden controller, automatic roadmap
   mutation, or unrelated distributed surface is introduced.
 
-#### Automated Evidence 3: Representative change and roadmap plans receive the intended review classification
+#### Automated Evidence 3: Representative plans receive the intended review, record, and invalidation behavior
 
 - **Check:** Apply the documented classification rules to focused
   representative packets covering simple reversible change and roadmap work,
   borderline planning work, a consequential cross-boundary change, and a
   roadmap with important architecture, scope, dependency, sequencing, and
-  proof decisions.
+  proof decisions; exercise owner feedback before and after review and an
+  approved-plan correction through `change-update`.
 - **Expected result:** Simple work is `not needed`, borderline work is
   `recommended` with reasons, and consequential change and roadmap work is
-  `required`; count or document length alone determines no result.
+  `required`; count or document length alone determines no result;
+  `plan-review.md` is used only for an actual, requested, pending, declined, or
+  waived change-plan review; and only materially invalidated surfaces receive
+  fresh review.
 
 ### Human Acceptance
 
 #### Human Acceptance 1: Proportional review improves change and roadmap confidence without burdening simple work
 
 - **Observation or decision:** Review the delivered classification, bounded
-  packet, finding format, and recorded dispositions from real
-  `change-initiate` and `roadmap-develop` uses, then decide whether the shared
-  method adds useful challenge without turning small maintenance or clear
-  roadmap updates into ceremony.
+  packet, model selection, alternative-design analysis, finding format, and
+  recorded dispositions from a real independent review of
+  `add-toolkit-installation` plus one roadmap use, then decide whether the
+  shared method adds useful challenge without turning small maintenance or
+  clear roadmap updates into ceremony.
 - **Expected result:** The owner can understand why review ran or was skipped,
   what the independent reviewer found, how findings changed the plan or
   recommendation, and what limitations remain.
@@ -132,7 +157,7 @@ None.
 #### Human Acceptance 2: Missing subagent support produces honest and usable workflow-specific continuations
 
 - **Observation or decision:** Review or exercise the no-isolated-reviewer
-  branches and their exact fresh-task continuation instructions.
+  branches and their exact copyable fresh-task prompts.
 - **Expected result:** Initiation durably checkpoints its plan as
   review-pending; roadmap development returns a self-contained packet without
   writing an unapproved recommendation; self-review is not mislabeled

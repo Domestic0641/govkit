@@ -20,11 +20,11 @@ standard's cold-reader method. Each workflow should reference that owner and
 define only when and where its own planning result is reviewed, reconciled,
 recorded, and handed back.
 
-This standalone change remains sequenced after `add-toolkit-installation`.
-That active roadmap change can modify both consumer skills,
-`.openspec-kit/README.md`, private OpenSpec invocation, and distribution
-evidence. Executing this change earlier would invalidate parts of that pending
-plan or create avoidable write overlap.
+This change will execute before `add-toolkit-installation`. The owner selected
+that order so the installation plan can be the first real independent-review
+target. The later installation action must requalify its plan against the
+delivered skill and standard baseline before it executes; this change does not
+edit or approve the installation plan.
 
 ## Goals / Non-Goals
 
@@ -41,8 +41,15 @@ plan or create avoidable write overlap.
   available.
 - Keep the reviewer read-only and keep every disposition and planning edit
   with the invoking workflow.
+- Prefer a reviewer more capable than the planner and give hosts concrete,
+  proportional model and reasoning guidance.
 - Make reviewer independence, findings, dispositions, final result, and
-  limitations durable in the plan or approved roadmap record.
+  limitations durable in a dedicated change-plan review record or approved
+  roadmap record.
+- Preserve or invalidate the review baseline when owner feedback or a later
+  `change-update` materially changes the reviewed plan.
+- Let the owner request independent assessment of an existing plan without
+  pre-authorizing a correction.
 - Provide an honest fresh-task continuation when a required isolated reviewer
   is unavailable.
 - Preserve a low-friction path for simple, reversible, familiar, directly
@@ -56,6 +63,8 @@ plan or create avoidable write overlap.
   project-owned write on the owner's behalf.
 - Importing gstack, Superpowers, telemetry, review dashboards, hidden state,
   or another framework's interaction model.
+- Replacing or locally forking the generated upstream OpenSpec Explore skill
+  as part of this change.
 - Making file count, item count, task count, token size, or roadmap length a
   universal review threshold.
 - Allowing the reviewer to edit artifacts, implementation, roadmap state, or
@@ -145,18 +154,19 @@ was rejected because the proportional rule would not be auditable.
 
 ### Give one isolated reviewer a bounded planning packet
 
-The shared packet contains only what is necessary to judge the completed
-planning result:
+The shared packet defines the authorized outcome and a focused evidence
+boundary; it is not limited to pasting the plan text. It contains:
 
 - the intended outcome, audience, approved constraints, and explicit
   non-goals;
 - the completed proposed plan or strategic recommendation;
 - applicable accepted requirements, standards, and owner decisions;
-- focused current implementation, documentation, history, and active-work
-  conflict evidence;
+- a manifest of focused current implementation, tests, dependencies,
+  documentation, history, and active-work conflict evidence;
 - proposed boundaries, dependencies, sequence, write set, rollback or
   reconsideration triggers, proof, and acceptance; and
-- a direct request to identify defects without editing.
+- a direct request to identify defects, challenge the selected approach, and
+  make no edit.
 
 For `change-initiate`, the completed proposal, design, delta specifications,
 task ledger, implementation boundary, and evidence dependencies form the core
@@ -170,9 +180,14 @@ artifact locations, and revision triggers form the core packet.
 
 The packet excludes the planning conversation, brainstorming transcript,
 private reasoning, unrelated repository context, and owner facts not made
-explicit in the packet. The reviewer may inspect a directly relevant source
-identified by the packet; it may not broaden into implementation, artifact
-writing, another objective, or another governed action.
+explicit in the packet. Within the authorized outcome, the reviewer may read
+the packet-listed repository sources and follow directly relevant code,
+configuration, dependency, test, history, or documentation references needed
+to verify a claim. When a framework, package, service, protocol, or current
+external behavior materially affects the recommendation, it may perform
+targeted research against current primary sources. It must cite the paths or
+sources that support a finding and may not broaden into implementation,
+artifact writing, another objective, or another governed action.
 
 The reviewer assesses:
 
@@ -181,8 +196,15 @@ The reviewer assesses:
 - architecture, ownership, interfaces, state and data flow;
 - objective fit, scope and change boundaries, dependency closure, sequencing,
   conflict, and safe parallelization;
-- unnecessary complexity and smaller credible alternatives;
-- assumptions, feasibility, compatibility, external dependencies, rollback,
+- unnecessary complexity, existing behavior that already solves the problem,
+  and the smallest credible route;
+- at least one materially credible challenger design when a real alternative
+  exists; for consequential design choices, compare two or three approaches,
+  including a minimal route and a durable architecture where they differ;
+- framework built-ins, existing project patterns, packages, libraries,
+  services, build-versus-buy or build-versus-reuse choices, maintenance,
+  compatibility, security, licensing, lock-in, and operational burden;
+- assumptions, feasibility, external dependencies, distribution, rollback,
   and reconsideration triggers;
 - failure, recovery, security, permissions, privacy, and operational behavior;
 - validation strength, primary real-use evidence, human acceptance, and
@@ -190,13 +212,33 @@ The reviewer assesses:
 - contradictions, ambiguity, unauthorized scope, speculative work, and future
   outcomes pulled forward.
 
-Use one read-only subagent with no inherited conversation and the lowest-cost
-capable model and reasoning level. Additional reviewers require a distinct
-unresolved risk, not a desire for consensus.
+Use one read-only subagent with no inherited conversation. Prefer a reviewer
+more capable than the planner. In Codex, recommend `gpt-5.6-sol` at medium
+reasoning as the minimum useful configuration. Use high reasoning for highly
+complex work, several interacting required triggers, consequential
+cross-boundary architecture, security or data migration, several credible
+designs, weak or conflicting evidence, or a high cost of choosing wrongly.
+Use an equivalent advanced model elsewhere. When model selection is
+unavailable, use the strongest available reviewer and disclose the model or
+reasoning limitation rather than claiming the preferred configuration ran.
+If the planner already uses the strongest available configuration,
+independence comes from context isolation even though model superiority is
+unavailable. Additional reviewers require a distinct unresolved risk, not a
+desire for consensus.
 
 Passing the full conversation was rejected because it weakens independence.
 Giving the reviewer no repository evidence was rejected because abstract
 review would miss compatibility, reuse, and feasibility facts.
+
+This scope matches the strongest useful parts of gstack's engineering and CEO
+plan reviews without importing their framework. In particular it preserves
+the scope challenge, existing-solution and built-in search, mandatory
+alternative consideration for consequential choices, architecture and
+dependency review, production failure analysis, distribution, test and
+performance scrutiny, and an outside voice that looks for simpler approaches,
+unstated assumptions, feasibility, sequencing, and strategic
+miscalibration. It remains proportional rather than forcing every deep-review
+section on every small plan.
 
 ### Keep the reviewer advisory and planning ownership singular
 
@@ -214,13 +256,27 @@ Every finding names the affected artifact, recommendation, requirement,
 decision, or evidence; its concrete effect; and a recommended correction.
 Preference alone is never blocking.
 
-The invoking workflow owns every edit and disposition. It records the
-classification, reviewer isolation, findings, accepted and rejected
-recommendations, resulting changes, final result, and limitations:
+The invoking workflow owns every edit and disposition. For a change plan,
+when review runs, is explicitly requested, remains pending, is declined, or
+is waived, it writes `openspec/changes/<change>/plan-review.md`. This
+planning-only support record contains:
 
-- in `design.md` for a `spec-driven` change, or one existing planning artifact
-  for schemas without design; and
-- in the approved roadmap's decision or evidence section, with material detail
+- classification and reasons;
+- reviewed checkpoint and packet manifest;
+- reviewer context isolation, model, and reasoning level;
+- prioritized findings, evidence or confidence, and verdict;
+- owner or governing-agent dispositions and resulting artifact changes;
+- focused correction checks or fresh-review runs;
+- final status and limitations.
+
+`findings.md` remains owned by post-execution `change-review`; plan review
+never writes planning findings there. A `not needed` classification is
+recorded concisely in `design.md` or one existing planning artifact and does
+not create an empty `plan-review.md`.
+
+For roadmap work, the approved roadmap records the concise classification,
+reviewer context, verdict, material dispositions, final result, and
+limitations in its decision or evidence section, with material detail
   in a support brief only when the roadmap standard's support-brief test is
   satisfied by the combined reasoning. Review metadata alone does not justify
   a ceremonial support brief.
@@ -231,13 +287,72 @@ recommendation before requesting owner approval and repeats its objective,
 minimum-sequence, evidence, conflict, and artifact-path checks. The reviewer
 never grants owner approval.
 
-Re-run review only when a correction or new evidence materially invalidates
-the earlier result. A fixed revision limit was rejected because one local
-correction and one strategic replan do not have the same convergence needs.
+`plan-review.md` is a record of review, not another Apply-required OpenSpec
+schema artifact. It must never become an implementation task ledger or a
+parallel source of requirements.
 
 Allowing the reviewer to edit was rejected because it would merge assessment
 and authorship, obscure dispositions, and conflict with the invoking
 workflow's authority.
+
+### Re-review only consequentially changed surfaces
+
+Owner feedback before the first independent review is ordinary initial
+planning input: `change-initiate` reconciles it directly, completes the plan,
+then reviews the resulting current checkpoint.
+
+After review, the governing workflow classifies the delta rather than
+blindly repeating the whole review:
+
+- editorial clarification, link repair, formatting, or an exact correction
+  that introduces no new choice does not require a new cold review; the
+  workflow records why the baseline remains valid and may ask the prior
+  reviewer only to verify the named correction;
+- a material change to objective, scope, requirements, architecture,
+  ownership, interface, state or data flow, dependency or package selection,
+  security or permissions, migration or compatibility, sequence,
+  distribution, rollback, proof, acceptance, or risk invalidates those
+  surfaces and requires a fresh context-isolated review of the current
+  bounded packet;
+- a fundamental reframe or several interacting invalidated surfaces requires
+  a full fresh review rather than a narrow correction check.
+
+A fresh review run receives the current plan and only the prior unresolved
+findings or decisions needed to understand the target; it does not inherit
+the planner conversation. The same reviewer may verify an exact correction,
+but a materially new design or owner-directed alternative uses a newly
+isolated reviewer to reduce anchoring.
+
+During unfinished initial planning, `change-initiate` owns these direct
+revisions. After plan-only approval or entry into execution or review,
+material planning revisions use `change-update`. Embedded or standalone
+Update preserves the prior `plan-review.md` baseline when the delta is
+nonmaterial, marks the affected review surface stale when it is material,
+and obtains required focused or full independent plan review before execution
+continues. Later post-execution `change-review` does not substitute for this
+pre-remediation design check.
+
+A fixed revision limit was rejected because one local correction and one
+strategic replan do not have the same convergence needs.
+
+### Support owner-requested review of an existing change
+
+No standalone reviewer skill or new lifecycle phase is needed:
+
+- for a pending initial plan, the owner starts a fresh task and invokes
+  `change-initiate <change>` with an explicit request to independently review
+  the current checkpoint before execution;
+- for a previously approved plan, the owner invokes
+  `change-update <change>` and asks for assessment-only independent plan
+  review. Update records `plan-review.md` but edits no proposal, design,
+  specification, or task until the owner approves an exact correction;
+- during unfinished execution or post-execution review, the owner gives the
+  same assessment request to the governing phase, which composes read-only
+  `change-update` and preserves that phase's authority.
+
+The direct review always uses the shared classification and review method,
+even when autonomous review was previously `not needed`. An explicit owner
+request is sufficient reason to run it.
 
 ### Apply the method before each workflow's approval boundary
 
@@ -268,14 +383,29 @@ For `required` review:
 
 - `change-initiate` finishes and internally validates the complete plan,
   records `required — pending independent review`, checkpoints its exact
-  planning paths, and returns an exact fresh-task invocation for the named
-  change and checkpoint.
+  planning paths, writes the pending status to `plan-review.md`, and returns
+  an exact copyable fresh-task prompt for the named change and checkpoint.
+- `change-update` checkpoints an authorized revised plan as review-pending
+  and returns the equivalent fresh-task prompt without resuming execution or
+  remediation.
 - `roadmap-develop`, which normally lacks authority to write a not-yet-approved
-  recommendation, returns a self-contained bounded review packet and an exact
-  fresh-task invocation for the named objective. The fresh task uses that
-  packet and current repository baseline to form findings before it revises or
-  presents the recommendation. It makes no project-owned write until the owner
-  later approves the reconciled objective, sequence, and paths.
+  recommendation, returns a self-contained copyable review prompt containing
+  the provisional recommendation and packet rather than writing it. The fresh
+  task uses that prompt and current repository baseline to form findings
+  before it revises or presents the recommendation. It makes no project-owned
+  write until the owner later approves the reconciled objective, sequence, and
+  paths.
+
+The fresh-task handoff is literally a prompt the owner sends or pastes into a
+new task. For a change in the same accessible workspace it names the owning
+skill, exact change, review status, checkpoint, and packet manifest so the
+fresh agent can read the durable artifacts. For a roadmap recommendation that
+cannot yet be written, it also embeds the complete provisional recommendation,
+facts, assumptions, options, evidence references, and limitations. Every
+prompt states the read-only reviewer boundary, preferred model configuration,
+review dimensions, required output, prohibition on inheriting the prior
+conversation, and next owning workflow action. A vague instruction such as
+"review the plan" is not a sufficient handoff.
 
 In both cases, the fresh owner invocation re-establishes the owning workflow's
 authority. Repository state alone never resumes a phase. Same-context
@@ -301,10 +431,23 @@ unapproved recommendation was rejected because it violates roadmap authority.
 Upstream OpenSpec continues to own Explore, artifact discovery, instructions,
 generation order, dependency reporting, and strict validation.
 
+OpenSpec Explore remains the preferred upstream thinking stance. It is strong
+at grounded codebase investigation, option comparison, diagrams, risks, and
+mid-change exploration, but it does not reliably require premise challenge,
+current landscape research, forced alternatives, build-versus-reuse checks,
+incremental owner decisions, a cold second opinion, or a decision-completeness
+handoff. This change puts those missing challenges in independent review at
+the approval boundary. If real use shows they must happen earlier, a separate
+change may enrich the Governance Kit wrappers or research standard; this
+change does not fork the generated Explore skill.
+
 The shared standard owns only the advisory review method.
 `change-initiate` retains target qualification, roadmap or standalone trace,
 initial artifacts, documentation and evidence planning, review
 classification and reconciliation, checkpoint, and handoff.
+`change-update` retains approved-plan correction authority, adds
+assessment-only owner-requested review, and owns review-baseline preservation
+or invalidation for later plan corrections.
 `roadmap-develop` retains objective qualification, Explore, research,
 recommendation, owner approval, project-owned roadmap and support material,
 validation, checkpoint, and strategic stop.
@@ -329,16 +472,16 @@ method if upstream supplies it.
   `.openspec-kit/standards/independent-plan-review.md`.
 - **Action:** `ADD`.
 - **References to update:** Add the standard to
-  `.openspec-kit/GOVERNANCE.md`; link it from both consumer skills and the kit
-  README.
+  `.openspec-kit/GOVERNANCE.md`; link it from all three consumer skills and
+  the kit README.
 - **Proof:** Fresh-reader check, link inspection, consumer responsibility map,
   classification scenarios, and Human Acceptance 1-2.
 
 ### Change-initiation consumption
 
 - **Scope element:** Timing after complete artifacts, change-specific packet,
-  plan record, Apply-readiness effect, checkpoint fallback, and execution
-  handoff.
+  `plan-review.md`, Apply-readiness effect, direct owner-requested review,
+  checkpoint fallback, and execution handoff.
 - **Audience and lasting need:** Planning agents need phase-specific actions
   without a copied review rubric.
 - **Document and location:** Update
@@ -347,7 +490,23 @@ method if upstream supplies it.
 - **References to update:** The shared standard and
   `openspec/specs/change-initiation/spec.md`.
 - **Proof:** Strict validation, link and responsibility inspection, and real
-  change-planning use.
+  review of the pending `add-toolkit-installation` plan.
+
+### Change-update consumption
+
+- **Scope element:** Assessment-only review of an existing approved plan,
+  preservation or invalidation of the review baseline, focused or full fresh
+  review after material correction, and stop-before-resume behavior.
+- **Audience and lasting need:** Owners and execution or review agents need a
+  truthful route for later plan feedback without mixing post-execution
+  findings with planning review.
+- **Document and location:** Update
+  `.agents/skills/change-update/SKILL.md`.
+- **Action:** `UPDATE`.
+- **References to update:** The shared standard and
+  `openspec/specs/change-update/spec.md`.
+- **Proof:** Pending-plan, approved-plan, embedded correction, nonmaterial
+  feedback, and material redesign scenarios.
 
 ### Roadmap-development consumption
 
@@ -379,12 +538,15 @@ method if upstream supplies it.
 
 ### Separate reviewer skill, dashboard, or external-framework guide
 
-- **Scope element:** Additional user-facing or agent entry points.
-- **Audience and lasting need:** None for the selected shared-standard design.
+- **Scope element:** A new standalone user-facing or agent entry point.
+- **Audience and lasting need:** None beyond the existing
+  `change-initiate`, `change-update`, and `roadmap-develop` routes.
 - **Document and location:** None.
 - **Action:** `NONE`.
-- **Reason:** A new entry point would imply another workflow and duplicate
-  consumer ownership; external references remain change-local research.
+- **Reason:** Pending-plan review belongs to initiation, approved-plan
+  assessment belongs to Update, and strategic review belongs to roadmap
+  development. A new entry point would duplicate that state-aware ownership;
+  external references remain change-local research.
 - **Proof:** Distribution and documentation-neighborhood inspection confirms
   no undiscoverable new entry point was added.
 
@@ -394,23 +556,26 @@ Implementation may change only:
 
 - `.openspec-kit/standards/independent-plan-review.md`;
 - `.openspec-kit/GOVERNANCE.md` and `.openspec-kit/README.md`;
-- `.agents/skills/change-initiate/SKILL.md` and
+- `.agents/skills/change-initiate/SKILL.md`,
+  `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`;
-- `openspec/specs/change-initiation/spec.md` and
+- `openspec/specs/change-initiation/spec.md`,
+  `openspec/specs/change-update/spec.md`, and
   `openspec/specs/roadmap-development/spec.md`;
 - focused checks or fixtures only if execution demonstrates that prose and
   real-use inspection cannot protect the classification contract; and
 - this change's artifacts and `evidence.md`.
 
-Minimum evidence dependencies are the completed and archived
-`add-toolkit-installation` result; current governance state and override rules;
-the change-boundary, roadmap, architecture, research, testing and evidence,
-documentation, and operations standards; the accepted initiation,
-roadmap-development, and review contracts; upstream OpenSpec planning and
-Explore instructions; host subagent semantics; the distribution boundary; and
-the exact implementation checkpoint. A change to those sources requires
-repeating only the affected classification, isolation, documentation,
-approval-boundary, strict-validation, or real-use check.
+Minimum evidence dependencies are the current pending
+`add-toolkit-installation` plan as the first real-use target; current
+governance state and override rules; the change-boundary, roadmap,
+architecture, research, testing and evidence, documentation, and operations
+standards; the accepted initiation, Update, roadmap-development, and review
+contracts; upstream OpenSpec planning and Explore instructions; host subagent
+and model-selection semantics; the distribution boundary; and the exact
+implementation checkpoint. A change to those sources requires repeating only
+the affected classification, isolation, documentation, approval-boundary,
+strict-validation, or real-use check.
 
 ## Risks / Trade-offs
 
@@ -434,37 +599,52 @@ approval-boundary, strict-validation, or real-use check.
 - **No subagent is available** → Use the owning workflow's fresh-task fallback
   and never mislabel self-review.
 - **Roadmap fallback creates an unapproved artifact** → Return a self-contained
-  packet instead; preserve the no-write-before-approval rule.
-- **Installation work overlaps implementation** → Do not execute until
-  `add-toolkit-installation` is completed and archived, then requalify its
-  delivered private-CLI and distribution behavior.
+  copyable prompt instead; preserve the no-write-before-approval rule.
+- **Planning findings become confused with execution defects** → Use
+  `plan-review.md` only for plan review and reserve `findings.md` for
+  post-execution review.
+- **A later correction relies on stale review** → Record the reviewed
+  checkpoint and surfaces, invalidate only material deltas, and block
+  execution until required focused or full re-review completes.
+- **Model guidance becomes host-specific fiction** → State Codex's
+  recommended configuration, allow an equivalent advanced reviewer elsewhere,
+  and disclose when selection or reasoning control is unavailable.
+- **Package suggestions are speculative or stale** → Require repository
+  evidence and current primary documentation when dependency choice matters.
+- **The installation plan drifts after this overlapping delivery** → Use it
+  as the first real review target and requalify its current planning baseline
+  before execution.
 
 ## Migration Plan
 
-1. Confirm `add-toolkit-installation` completed and archived, then re-read its
-   delivered consumer skills, runtime, distribution, and documentation.
+1. Re-read the current pending `add-toolkit-installation` plan and record its
+   exact checkpoint and overlap as a later real-use target, not a prerequisite.
 2. Add the shared independent-plan-review standard and governance router link.
-3. Update both accepted capability contracts through this change's deltas.
-4. Update `change-initiate` and `roadmap-develop` with only their
-   phase-specific consumption, record, and fallback behavior.
+3. Update the initiation, Update, and roadmap-development accepted contracts
+   through this change's deltas.
+4. Update `change-initiate`, `change-update`, and `roadmap-develop` with only
+   their phase-specific consumption, record, invalidation, and fallback
+   behavior.
 5. Add concise owner orientation without changing lifecycle routing.
-6. Exercise the three classification levels across focused change and roadmap
-   packets; perform real change-planning and roadmap uses with isolated
-   reviewers.
-7. Inspect the no-isolated-reviewer branches, fresh-task reconstruction,
+6. Exercise classification, dedicated record, owner feedback, Update
+   invalidation, and model selection across focused change and roadmap
+   packets.
+7. After implementation is available, independently review the current
+   `add-toolkit-installation` plan as the first real-use case and preserve its
+   owner-controlled correction route.
+8. Inspect the no-isolated-reviewer branches, fresh-task reconstruction,
    roadmap no-write boundary, responsibility map, links, distribution,
    strict OpenSpec validation, and exact diff; record evidence and
    limitations.
-8. Checkpoint the exact implementation and evidence paths and stop for
+9. Checkpoint the exact implementation and evidence paths and stop for
    independent post-execution `change-review`.
 
 Rollback is an ordinary revert of the implementation checkpoint. Existing
-plans and roadmaps remain valid because no schema migration or mandatory new
-artifact is introduced. New planning results record review in the owning
-workflow's selected durable location.
+plans and roadmaps remain valid because `plan-review.md` is an optional
+planning support record rather than a new Apply-required schema artifact.
 
 ## Open Questions
 
-None. The shared-standard ownership, proportional criteria, two consumer
-boundaries, and workflow-specific fresh-task fallbacks resolve the expanded
-scope.
+None. The shared-standard ownership, proportional criteria, dedicated
+planning-review record, three consumer boundaries, owner-requested review
+route, and workflow-specific fresh-task prompts resolve the expanded scope.

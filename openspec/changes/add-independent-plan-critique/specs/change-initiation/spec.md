@@ -7,6 +7,12 @@ the shared independent-plan-review standard and record review as `required`,
 provide the completed artifacts, applicable accepted requirements and
 standards, focused repository and history evidence, declared implementation
 paths, and minimum evidence dependencies as the change-specific review packet.
+The packet SHALL bound the outcome and write authority rather than prohibit
+directly relevant read-only investigation. It SHALL allow the reviewer to
+verify plan claims against relevant code, tests, dependencies, configuration,
+documentation, and history and to consult current primary sources when a
+package, framework, service, protocol, or external behavior materially affects
+the design.
 
 It SHALL require review for every shared-standard required condition, including
 material security, permission, data, migration, public-interface, external,
@@ -36,17 +42,23 @@ another size measure SHALL NOT determine the result by itself.
 When independent review runs, `change-initiate` SHALL use the shared standard's
 bounded packet, context isolation, review dimensions, prioritized findings,
 verdict, and read-only boundary. The governing planning agent SHALL own every
-plan edit and disposition. It SHALL record the classification, reviewer
-isolation, findings, accepted and rejected recommendations, resulting changes,
-final result, and limitations in `design.md` for a `spec-driven` change or in
-one existing planning artifact when the selected schema has no design
-artifact.
+plan edit and disposition. When review runs, is owner-requested, remains
+pending, is declined, or is waived, it SHALL record the reviewed checkpoint,
+packet manifest, classification, reviewer isolation and model configuration,
+prioritized findings and evidence, verdict, accepted and rejected
+recommendations, resulting artifact changes, fresh-review history, final
+result, and limitations in `plan-review.md` under the change root.
+`findings.md` SHALL remain reserved for post-execution review. A `not needed`
+classification SHALL be recorded concisely in `design.md` or one existing
+planning artifact without creating an empty `plan-review.md`.
 
 It SHALL reconcile accepted findings across affected artifacts, repeat the
-complete quality gate and strict validation, and re-run only review surfaces
-materially invalidated by correction or new evidence. Unresolved blocking
-findings and required human decisions SHALL prevent Apply readiness. Optional
-preference alone SHALL NOT block the plan.
+complete quality gate and strict validation, and apply the shared model and
+reasoning guidance. The reviewer SHALL challenge the selected approach,
+identify existing behavior that may already solve the problem, inspect
+relevant built-ins and dependency choices, and compare credible alternative
+designs. Unresolved blocking findings and required human decisions SHALL
+prevent Apply readiness. Optional preference alone SHALL NOT block the plan.
 
 #### Scenario: Isolated reviewer challenges the completed change plan
 - **WHEN** review is required or recommended and a context-isolated reviewer is available
@@ -61,15 +73,46 @@ preference alone SHALL NOT block the plan.
 - **THEN** initiation may reject it with a concise reason and SHALL NOT present preference alone as blocking
 
 #### Scenario: Material correction invalidates review
-- **WHEN** reconciliation materially changes the architecture, boundary, risk, proof, or affected plan surface the reviewer assessed
-- **THEN** initiation obtains a focused fresh review of the invalidated surface rather than relying on a fixed revision count or repeating unchanged review
+- **WHEN** reconciliation materially changes the objective, scope, requirement, architecture, interface, state or data flow, dependency or package choice, security, migration, compatibility, sequence, distribution, rollback, proof, acceptance, risk, or another reviewed surface
+- **THEN** initiation obtains a newly isolated focused review of the invalidated surface, or a full fresh review for a fundamental reframe or several interacting invalidations
+
+#### Scenario: Exact correction preserves the review baseline
+- **WHEN** owner feedback makes only an editorial clarification or exact correction that introduces no new consequential choice or affected surface
+- **THEN** initiation records why the prior review remains valid and MAY ask the prior reviewer to verify only that correction
+
+#### Scenario: Reviewer compares better designs
+- **WHEN** a completed plan contains a consequential architecture, package, framework, service, or reuse decision with a credible alternative
+- **THEN** the reviewer compares the selected route with materially distinct alternatives, including minimal and durable routes where they differ, and supports dependency findings with repository evidence or current primary sources
+
+#### Scenario: Advanced reviewer configuration
+- **WHEN** the host permits reviewer model selection
+- **THEN** initiation prefers a reviewer more capable than the planner, recommends Codex `gpt-5.6-sol` with at least medium reasoning, uses high reasoning for highly complex or high-risk work, and records the actual configuration or limitation
+
+### Requirement: Owner-requested review of a pending plan
+Before initial planning becomes terminal, the owner MAY explicitly invoke
+`change-initiate` for a named existing change and checkpoint to request
+independent review. Initiation SHALL treat that request as sufficient reason
+to run the shared method even if autonomous classification was previously
+`not needed`. The fresh reviewer SHALL form findings before the governing
+planning agent edits any artifact.
+
+#### Scenario: Owner requests review of an existing pending change
+- **WHEN** the owner invokes initiation in a fresh task for a named complete but still pending plan and asks for independent review before execution
+- **THEN** initiation reviews the current checkpoint, writes `plan-review.md`, reconciles accepted findings, validates, checkpoints, and returns to the ordinary execution-approval boundary
+
+#### Scenario: Existing plan is already terminal
+- **WHEN** the owner requests independent plan review after plan-only approval or entry into execution or review
+- **THEN** initiation routes the request to assessment-only `change-update` or the unfinished governing phase instead of reopening initial planning
 
 ### Requirement: Honest initiation continuation without an isolated reviewer
 When review is required and no context-isolated reviewer is available,
 `change-initiate` SHALL finish and internally validate the complete plan,
 record review as pending, create the ordinary exact-path planning checkpoint,
-and return an exact instruction for the owner to invoke `change-initiate` for
-the named change and checkpoint in a fresh task.
+write the pending state to `plan-review.md`, and return an exact copyable
+prompt for the owner to send in a fresh task. The prompt SHALL name
+`change-initiate`, the change and checkpoint, packet manifest, read-only review
+boundary, preferred model configuration, review dimensions, required output,
+and the requirement to form findings before editing.
 
 The fresh owner invocation SHALL re-establish planning authority. The fresh
 agent SHALL qualify the unfinished plan, form its review from the bounded
@@ -137,7 +180,7 @@ owner feedback directly without invoking Update.
 
 #### Scenario: Owner refines the pending plan
 - **WHEN** the owner provides feedback before initiation completes
-- **THEN** initiation reconciles every affected artifact, re-evaluates review classification and invalidated review surfaces, and repeats the quality gate
+- **THEN** initiation reconciles every affected artifact directly, runs first review on the resulting current plan or re-evaluates the existing review baseline, and repeats only materially invalidated independent-review surfaces plus the complete quality gate
 
 #### Scenario: Plan is incomplete or incoherent
 - **WHEN** an artifact, trace, requirement, task, proof, documentation, dependency, review obligation, or safe-delivery obligation is missing or contradictory
