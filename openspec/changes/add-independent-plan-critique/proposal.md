@@ -1,42 +1,56 @@
 ## Why
 
-`change-initiate` currently relies on the planning agent's own complete-plan
-review before owner approval. That review is necessary, but consequential
-plans can benefit from a second agent that sees only the completed plan and
-relevant repository evidence, while simple reversible changes should not pay
-that cost.
+`change-initiate` and `roadmap-develop` currently rely on their governing
+agent's own quality review before owner approval. That review is necessary,
+but consequential plans and strategic recommendations can benefit from a
+second agent that sees only the completed planning result and relevant
+repository evidence, while simple reversible work should not pay that cost.
 
 This is a standalone, change-driven improvement. It is not part of the active
 installation roadmap, and its execution must follow completion of
 `add-toolkit-installation` because both changes can affect `change-initiate`
 and the distributed workflow surface.
 
+**Roadmap:** None — change-driven.
+
 ## What Changes
 
-- Add a proportional decision to `change-initiate` that classifies independent
-  plan critique as required, recommended, or not needed from observable risk
-  and complexity rather than file count alone.
-- When critique is required, or recommended and isolation is available, give
-  one context-isolated, read-only reviewer the completed OpenSpec artifacts,
-  applicable requirements and standards, and focused repository evidence, but
-  not the planning conversation or the planner's private reasoning.
+- Add a shared independent-plan-review standard that classifies review as
+  required, recommended, or not needed from observable consequences,
+  reversibility, uncertainty, architecture, boundaries, strategic commitment,
+  risk, and proof rather than file or task count alone.
+- Make `change-initiate` apply the shared method to a completed OpenSpec plan
+  before declaring it ready for execution.
+- Make `roadmap-develop` apply the shared method to a completed strategic
+  recommendation before requesting owner approval, especially when important
+  architecture, elevated risk, significant complexity or scope, costly
+  sequencing, multiple credible strategies, or material evidence gaps are
+  present.
+- When review is required, or recommended and isolation is available, give one
+  context-isolated, read-only reviewer the completed change plan or roadmap
+  recommendation, applicable requirements and standards, and focused
+  repository evidence, but not the planning conversation or the planner's
+  private reasoning.
 - Require the reviewer to assess outcome and requirement coverage,
-  architecture and boundaries, unnecessary complexity, assumptions,
-  compatibility, failure and recovery behavior, validation and acceptance,
-  sequencing, dependencies, and rollback.
-- Keep planning ownership with `change-initiate`: the reviewer reports
-  prioritized findings and a verdict, while the governing planning agent
-  decides dispositions, reconciles accepted findings, and repeats validation.
-- Record the critique classification, reviewer isolation, findings and
-  dispositions, final result, and limitations in the plan.
-- When required isolation is unavailable, checkpoint the complete
-  critique-pending plan and return an exact fresh-task continuation
-  instruction. Self-review may be advisory but cannot satisfy an independent
-  critique. Existing owner-override rules remain the only route to waive a
-  required critique.
-- Preserve a fast path for small, reversible, established-pattern changes with
-  direct proof and no consequential architecture, permission, data, external,
-  or operational risk.
+  architecture and boundaries, objective and scope fit, unnecessary
+  complexity, assumptions, compatibility, failure and recovery behavior,
+  validation and acceptance, sequencing, dependencies, conflicts,
+  parallelization, proof, and rollback.
+- Keep planning ownership with the invoking workflow: the reviewer reports
+  prioritized findings and a verdict, while `change-initiate` or
+  `roadmap-develop` decides dispositions, reconciles accepted findings, and
+  repeats its normal quality gate.
+- Record the review classification, reviewer isolation, findings and
+  dispositions, final result, and limitations in the owning plan or roadmap
+  record without creating a parallel review database.
+- When required isolation is unavailable, use the owning workflow's truthful
+  fresh-task route: checkpoint a complete pending change plan, or return a
+  self-contained roadmap recommendation packet without writing it. Self-review
+  may be advisory but cannot satisfy independent review. Existing
+  owner-override rules remain the only route to waive required review.
+- Preserve a fast path for simple, reversible, established-pattern plan or
+  roadmap work with direct proof and no consequential architecture,
+  permission, data, external, operational, strategic, or sequencing risk.
 
 ## Capabilities
 
@@ -46,22 +60,30 @@ None.
 
 ### Modified Capabilities
 
-- `change-initiation`: Add proportional independent plan-critique selection,
+- `change-initiation`: Add proportional independent plan-review selection,
   context isolation, finding reconciliation, durable status, and a truthful
   fresh-task fallback when an isolated reviewer is unavailable.
+- `roadmap-development`: Add proportional independent review of consequential
+  objective, architecture, scope, sequence, dependency, risk, and proof
+  recommendations before owner approval.
 
 ## Impact
 
-- Primary workflow: `.agents/skills/change-initiate/SKILL.md`.
-- Accepted contract:
-  `openspec/specs/change-initiation/spec.md`.
+- Shared method:
+  `.openspec-kit/standards/independent-plan-review.md`, linked from the
+  standards router in `.openspec-kit/GOVERNANCE.md`.
+- Consumer workflows: `.agents/skills/change-initiate/SKILL.md` and
+  `.agents/skills/roadmap-develop/SKILL.md`.
+- Accepted contracts: `openspec/specs/change-initiation/spec.md` and
+  `openspec/specs/roadmap-development/spec.md`.
 - Human orientation will receive one concise update in
-  `.openspec-kit/README.md`; no new lifecycle phase or standalone critic skill
-  is introduced.
+  `.openspec-kit/README.md`; no new lifecycle phase or standalone reviewer
+  skill is introduced.
 - The implementation must compose the host's existing subagent capability
-  when available and use an ordinary checkpoint plus a fresh owner-invoked
-  task when it is not. It must not add an orchestration controller, hidden
-  session state, or a fixed review-loop count.
+  when available and use the owning workflow's ordinary checkpoint or
+  self-contained review packet plus a fresh owner-invoked task when it is not.
+  It must not add an orchestration controller, hidden session state, or a
+  fixed review-loop count.
 
 ## Evidence and Acceptance Plan
 
@@ -73,42 +95,47 @@ None.
 - **Expected result:** Strict validation passes with coherent proposal,
   requirements, design, tasks, and evidence obligations.
 
-#### Automated Evidence 2: The delivered workflow preserves its distribution and lifecycle boundaries
+#### Automated Evidence 2: The shared method preserves workflow and distribution boundaries
 
 - **Check:** Inspect the exact implementation diff, run focused repository
   link and distribution-boundary checks, and run `git diff --check`.
-- **Expected result:** Only the approved initiation contract, skill,
-  orientation, tests or checks, and evidence change; no new lifecycle phase,
-  hidden controller, roadmap mutation, or unrelated distributed surface is
-  introduced.
+- **Expected result:** The shared standard owns the common method; initiation
+  and roadmap development retain their existing authority and stop
+  boundaries; no new lifecycle phase, hidden controller, automatic roadmap
+  mutation, or unrelated distributed surface is introduced.
 
-#### Automated Evidence 3: Representative plans receive the intended critique classification
+#### Automated Evidence 3: Representative change and roadmap plans receive the intended review classification
 
 - **Check:** Apply the documented classification rules to focused
-  representative plan packets covering a simple reversible change, a
-  borderline change, and a consequential cross-boundary change.
-- **Expected result:** The simple plan is classified `not needed`, the
-  borderline plan is `recommended` with its reasons, and the consequential
-  plan is `required`; file count alone does not determine any result.
+  representative packets covering simple reversible change and roadmap work,
+  borderline planning work, a consequential cross-boundary change, and a
+  roadmap with important architecture, scope, dependency, sequencing, and
+  proof decisions.
+- **Expected result:** Simple work is `not needed`, borderline work is
+  `recommended` with reasons, and consequential change and roadmap work is
+  `required`; count or document length alone determines no result.
 
 ### Human Acceptance
 
-#### Human Acceptance 1: Proportional critique improves confidence without burdening simple work
+#### Human Acceptance 1: Proportional review improves change and roadmap confidence without burdening simple work
 
-- **Observation or decision:** Review the delivered classification,
-  independent-review packet, finding format, and recorded disposition from a
-  real planning use, then decide whether the workflow adds useful challenge
-  without turning small maintenance into ceremony.
-- **Expected result:** The owner can understand why critique ran or was
-  skipped, what the independent reviewer found, how findings changed the plan,
-  and what limitations remain.
+- **Observation or decision:** Review the delivered classification, bounded
+  packet, finding format, and recorded dispositions from real
+  `change-initiate` and `roadmap-develop` uses, then decide whether the shared
+  method adds useful challenge without turning small maintenance or clear
+  roadmap updates into ceremony.
+- **Expected result:** The owner can understand why review ran or was skipped,
+  what the independent reviewer found, how findings changed the plan or
+  recommendation, and what limitations remain.
 - **Timing:** After independent review
 
-#### Human Acceptance 2: Missing subagent support produces an honest and usable continuation
+#### Human Acceptance 2: Missing subagent support produces honest and usable workflow-specific continuations
 
 - **Observation or decision:** Review or exercise the no-isolated-reviewer
-  branch and its exact fresh-task continuation instruction.
-- **Expected result:** The plan is durably checkpointed as critique-pending,
-  self-review is not mislabeled independent, and a fresh task can reconstruct
-  and complete the same initiation without hidden state.
+  branches and their exact fresh-task continuation instructions.
+- **Expected result:** Initiation durably checkpoints its plan as
+  review-pending; roadmap development returns a self-contained packet without
+  writing an unapproved recommendation; self-review is not mislabeled
+  independent; and a fresh task can reconstruct the owning action without
+  hidden state.
 - **Timing:** After independent review

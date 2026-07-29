@@ -9,12 +9,24 @@ owner later required two constraints:
 - simple changes must not receive unnecessary autonomous review; and
 - environments without subagents need an honest continuation path.
 
+The owner then expanded the outcome to `roadmap-develop` for roadmap work with
+important architecture, elevated risk, significant complexity or scope, and
+other consequential strategic decisions. The owner requested one shared
+standard, analogous to the documentation standard's cold-reader method, with
+both workflows referencing it.
+
 ## Current project behavior
 
 `change-initiate` already performs a complete internal quality review after
 creating every Apply-required artifact. It owns all initial plan edits,
 reconciles owner feedback, validates strictly, checkpoints the plan, and stops
 before implementation.
+
+`roadmap-develop` already explores the real objective, develops facts,
+assumptions, options, recommendations, rejected paths, the minimum viable
+sequence, dependencies, conflict surfaces, proof, and proposed artifact paths.
+It asks the owner to approve that recommendation before writing project-owned
+roadmap artifacts.
 
 `change-review` is intentionally different: it independently reviews completed
 implementation after `change-execute`. Reusing that phase for pre-execution
@@ -24,8 +36,8 @@ The documentation standard already establishes a useful isolation precedent
 for a fresh-reader check: prefer a read-only subagent with no inherited
 conversation, label self-review honestly when isolation is unavailable, keep
 the specialist advisory, and leave final responsibility with the governing
-agent. Plan critique can compose that pattern without moving its
-writing-specific rubric into initiation.
+agent. Independent planning review can compose that pattern while giving its
+broader method one focused standard.
 
 ## External references
 
@@ -58,22 +70,28 @@ writing-specific rubric into initiation.
 
 ## Recommendation
 
-Extend `change-initiate`; do not add another lifecycle phase or import an
-external workflow. Use three proportional outcomes:
+Add one focused `independent-plan-review` standard; extend
+`change-initiate` and `roadmap-develop` as consumers; do not add another
+lifecycle phase or import an external workflow. Use three proportional
+outcomes:
 
 1. **Required:** Consequential risk or cross-boundary decisions make an
-   independent challenge a prerequisite to Apply readiness.
+   independent challenge a prerequisite to Apply readiness or roadmap approval.
 2. **Recommended:** Independent challenge has material expected value but does
    not meet the required threshold. Run it autonomously when isolation is
    available; otherwise present the limitation and the fresh-task option for
    an owner decision.
 3. **Not needed:** The change is small, reversible, familiar, locally bounded,
-   and directly provable, with no important new permission, data, public,
-   external, or operational consequence.
+   and directly provable, or the roadmap update is clear and mechanical, with
+   no important new architecture, permission, data, public, external,
+   operational, strategic, or sequencing consequence.
 
-When required isolation is unavailable, checkpoint and stop. The exact owner
-invocation in a fresh task re-establishes permission to continue the unfinished
-initial planning. Repository state alone does not resume a phase.
+When required isolation is unavailable, use the owning workflow's honest
+fresh-task fallback. Initiation can checkpoint a complete pending plan.
+Roadmap development must not write a not-yet-approved recommendation, so it
+returns a self-contained review packet instead. The exact owner invocation in
+a fresh task re-establishes permission. Repository state alone does not resume
+a phase.
 
 ## Rejected paths
 
@@ -82,7 +100,12 @@ initial planning. Repository state alone does not resume a phase.
 - **Let the planner critique itself and call that independent:** misstates the
   evidence and preserves the same-context rationalization risk.
 - **Create `plan-critic` as another lifecycle phase:** duplicates initiation
-  ownership, adds another approval boundary, and complicates phase routing.
+  and roadmap ownership, adds another approval boundary, and complicates phase
+  routing.
+- **Put the full method in the architecture standard:** architecture is one
+  important trigger, but the method also owns objective fit, scope, change
+  boundaries, sequencing, evidence, rollback, permissions, and operational
+  risk; a focused shared standard stays more coherent.
 - **Install gstack wholesale:** imports unrelated process, host assumptions,
   persistence, and reporting.
 - **Use a fixed one-revision limit:** convergence depends on unresolved
