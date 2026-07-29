@@ -9,9 +9,10 @@ Git state, or OpenSpec work.
 ## What Changes
 
 - Add a source-driven `toolkit-sync` supporting skill and one deterministic
-  helper that assesses an existing Git project without writing, presents the
-  exact installation plan, stops for explicit target-write approval, and
-  applies only the unchanged approved plan.
+  helper that assesses an existing Git project without writing, classifies its
+  governance state, presents the exact installation plan, stops for explicit
+  target-write approval, and applies only an unchanged approved
+  `clean-install` plan.
 - Bind assessment and installation to one clean incoming source checkout and
   exact commit. Install only the two roots declared by
   `.openspec-kit/distribution.txt`, plus the exact marked governance block in
@@ -25,15 +26,21 @@ Git state, or OpenSpec work.
   approved-plan identity, target baseline, and validation result in concise
   target-local installation state written only after successful validation.
 - Preserve project-owned instructions, skills, OpenSpec and roadmap state,
-  documentation, application files, CI, and unrelated Git changes. Report
-  collisions or ambiguous managed-block markers for an owner decision instead
-  of merging or overwriting them.
+  documentation, application files, CI, and unrelated Git changes. Recognize
+  current, legacy, damaged, partial, and ambiguous governance fingerprints
+  before apply; refuse installation and route those targets to upgrade or an
+  owner decision instead of creating a second governance system.
+- Ground the classifier in the owner-authorized read-only sample recorded in
+  `research.md`, including old Roadmap Kit states with and without
+  `.roadmap-kit/`, the distinct maintenance state, generic project governance
+  that must not be treated as legacy by name alone, and transient paths that
+  must not become evidence.
 - Add focused deterministic regression checks, installed-user documentation,
   source-maintainer index updates, and real installation evidence from the
   owner-selected `property-tax` repository.
-- Leave upgrade, legacy migration, release automation, arbitrary file merging,
-  project OpenSpec initialization, and product-package modification to later
-  work or outside this objective.
+- Leave upgrade writes, legacy reconciliation, release automation, arbitrary
+  file merging, project OpenSpec initialization, and product-package
+  modification to later work or outside this objective.
 
 ## Capabilities
 
@@ -65,6 +72,11 @@ Git state, or OpenSpec work.
   deleted `~$2_Clinton_Photos.docx` path preserved. Execution may assess this
   repository read-only, but installation writes require a separate exact
   approval of the helper's complete unchanged target plan.
+- **Read-only legacy canaries:** the owner-authorized repositories summarized
+  in `research.md`, especially `finance-tracker`, the DataSync Roadmap Kit
+  adopters, and the maintenance repository. Execution may inspect only their
+  governance metadata to prove deterministic refusal and false-positive
+  guards; it may not write, migrate, stage, or checkpoint them.
 - **Potential approved target writes:** the tracked payload under
   `.agents/skills/` and `.openspec-kit/`, the marked block in root
   `AGENTS.md`, and an explicit-path installation checkpoint. The approved plan
@@ -101,9 +113,10 @@ Git state, or OpenSpec work.
   plan-before-write, and Git-based recovery, but its release controller,
   ownership database, generated inventory, compatibility machinery, and
   fixture ecosystem were rejected as disproportionate for this kit.
-- **Future boundary:** Toolkit upgrade may reuse the narrow helper and the
-  recorded installation provenance, but this change implements no upgrade,
-  prior-version comparison, legacy replacement, or compatibility promise.
+- **Future boundary:** Toolkit upgrade will reuse the narrow assessment and
+  classification contract plus recorded installation provenance. This change
+  detects and refuses non-clean states but implements no upgrade write,
+  legacy replacement, ownership reconciliation, or compatibility promise.
 - **Non-goals:** Generic package management, release or tag automation,
   source-repository self-copy, custom OpenSpec schemas, automatic OpenSpec
   initialization, controller or lock services, arbitrary merges, product
@@ -113,26 +126,32 @@ Git state, or OpenSpec work.
 
 ### Automated Evidence
 
-#### Automated Evidence 1: Assessment is read-only and installation is bound to the approved state
+#### Automated Evidence 1: Classification is read-only, fail-closed, and bound to the approved state
 
 - **Check:** Run the focused Node regression checks against temporary Git
-  worktrees covering clean source identity, unchanged-target plan identity,
-  allowed pre-existing dirt, path collisions, malformed or duplicate managed
-  markers, target drift, and source drift.
-- **Expected result:** Assessment changes no target path; apply refuses every
-  changed or ambiguous plan and writes only the exact operations whose source,
-  target, and plan identities still match.
+  worktrees covering clean source identity, current installation, direct and
+  correlated legacy signatures, damaged or partial state, generic governance
+  that is not sufficient by itself, transient-path exclusions, unchanged
+  target plan identity, allowed pre-existing dirt, target drift, and source
+  drift.
+- **Expected result:** Assessment changes no target path, reports stable
+  fingerprint evidence, and classifies deterministically; apply accepts only
+  `clean-install`, refuses every other or changed class, and writes only the
+  exact operations whose source, target, classification, and plan identities
+  still match.
 
-#### Automated Evidence 2: Installation preserves ownership and fails recoverably
+#### Automated Evidence 2: Observed legacy canaries are refused without false confidence
 
-- **Check:** Exercise exact payload copying, managed-block creation and
-  insertion, project-skill preservation, runtime staging, state-last behavior,
-  scoped Git staging, and injected validation failure with the smallest
-  representative temporary inputs.
-- **Expected result:** Project-owned and unrelated dirty paths remain
-  byte-for-byte unchanged and unstaged; successful installation records the
-  exact provenance; failure leaves no false successful state and reports only
-  exact changed paths plus Git-based recovery guidance.
+- **Check:** Re-run governance-only assessment against the authorized
+  representative repositories in `research.md`, then exercise exact payload
+  copying, managed-block creation, project-skill preservation, runtime
+  staging, state-last behavior, scoped staging, and injected failure with the
+  smallest representative temporary inputs.
+- **Expected result:** Known adopter and maintenance states are refused,
+  legacy states without `.roadmap-kit/` are still recognized, generic project
+  governance is not classified from a shared name alone, and no canary
+  changes. For the clean path, project-owned and dirty paths remain unchanged
+  and unstaged; failure records no false success.
 
 #### Automated Evidence 3: The private runtime and installed payload are self-contained
 
@@ -171,12 +190,13 @@ Git state, or OpenSpec work.
 #### Human Acceptance 1: The installation plan makes preservation and authority clear
 
 - **Observation or decision:** Review the real `property-tax` assessment,
-  proposed operations, conflicts, preserved paths, runtime effects, validation,
-  recovery, and exact approval request.
+  classification and fingerprint evidence, proposed operations, conflicts,
+  preserved paths, runtime effects, validation, recovery, and exact approval
+  request; compare it with one blocked legacy-canary explanation.
 - **Expected result:** The owner can identify every proposed target write,
-  distinguish project-owned from kit-owned content, see that the unrelated
-  deletion is preserved, and decide whether to authorize installation without
-  hidden effects.
+  distinguish project-owned from kit-owned content, understand why a legacy
+  target cannot use install, see that the unrelated deletion is preserved, and
+  decide whether to authorize installation without hidden effects.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: One source-clone prompt produces an understandable installed kit

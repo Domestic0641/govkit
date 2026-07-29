@@ -41,14 +41,22 @@ controller, ownership registry, generated inventory, compatibility matrix, and
 large fixture system create more machinery than this outcome needs. This
 design retains the safety properties without those structures.
 
+The owner-authorized repository sample in
+[`research.md`](research.md) adds a second constraint: absence of
+`.openspec-kit/` or `.roadmap-kit/` does not prove a clean target. Former
+Roadmap Kit adopters exist with legacy instructions, skills, standards,
+roadmaps, scripts, and OpenSpec state but no old runtime root. Conversely,
+generic `AGENTS.md`, `roadmaps/`, `openspec/`, or a same-named skill can be
+project-owned and must not be treated as legacy by path or name alone.
+
 ## Goals / Non-Goals
 
 **Goals:**
 
 - Let an owner start from a real target project with one documented prompt,
   resolve a clean incoming Governance Kit source checkout to an exact commit,
-  inspect the target without writes, and approve the complete installation
-  effect.
+  inspect and classify the target without writes, and approve the complete
+  installation effect only when it is demonstrably a clean-install target.
 - Copy only tracked files under the two declared payload roots, compose the
   exact marked root `AGENTS.md` block, and preserve every project-owned or
   unrelated target path.
@@ -140,25 +148,54 @@ complete immutable source tree, and the approved plan lists the concrete
 operations for the selected target. The installed source commit is sufficient
 for the upgrade change to recover the prior payload later.
 
-### Treat existing consumer content as project-owned unless installation proves otherwise
+### Classify governance state before planning any installation write
 
-For this new-install route:
+The helper uses a small versioned set of deterministic recognizers grounded in
+`research.md`, not a generated inventory or general compatibility matrix. It
+inspects only allowlisted governance entry points and stable metadata fields
+and reports each match with a stable fingerprint identifier, source path,
+evidence type, and classification effect. It excludes `.git/`, dependencies,
+ignored caches, `.roadmap-kit/.tmp/`, nested test fixtures, generated evidence,
+and product data.
 
-- an existing `.openspec-kit/` is a conflict and routes to future upgrade or an
-  owner decision;
-- unrelated project skills under `.agents/skills/` are preserved, while any
-  collision with a delivered kit skill path blocks apply;
-- a missing root `AGENTS.md` is created from the exact canonical marked block;
-- an existing root `AGENTS.md` with no kit marker may receive the exact block
-  only after the plan shows the byte-preserving append;
-- any partial, duplicate, or existing kit marker blocks install rather than
-  guessing whether the target is new, legacy, or damaged; and
-- nested instructions, `openspec/`, roadmaps, documentation, CI, application
-  files, data, and unrelated Git changes remain read-only.
+Direct evidence such as current installed provenance, exact current managed
+markers, a Roadmap Kit manifest naming `openspec-roadmap-kit`, a lock or
+inventory that identifies old managed lifecycle paths, or the distinct
+maintenance marker can classify a target alone. Generic surfaces such as
+`AGENTS.md`, `.agents/standards/`, `.codex/skills/`, `roadmaps/`, scripts, and
+`openspec/` require a correlated semantic signature. A shared directory or
+skill name alone is never sufficient.
 
-Arbitrary merging was rejected. This installation knows only one owned root
-block and one non-overlapping set of kit skill paths; every other ambiguity is
-an owner decision or upgrade concern.
+Assessment assigns exactly one class:
+
+- `clean-install` means no current or recognized legacy kit is present, no
+  damaged evidence exists, and every observed governance-bearing surface is
+  provably compatible and non-colliding;
+- `current-installation` means valid current provenance or an exact current
+  installed signature is present;
+- `recognized-legacy` means a direct old-kit signature or sufficient
+  correlated legacy signature is present;
+- `damaged-or-partial` means kit evidence is incomplete or internally
+  inconsistent; and
+- `ambiguous` means governance evidence exists but ownership or compatibility
+  cannot be proved.
+
+Only `clean-install` can produce an apply-eligible plan. Apply recomputes the
+fingerprints and class with every other plan input, and any difference
+invalidates approval. The other classes remain read-only and route to upgrade
+or an owner decision. This prevents installation from placing current
+governance beside an older or unknown system.
+
+Within a `clean-install` target, unrelated skills and project instructions are
+preserved, delivered-skill collisions block apply, a missing root `AGENTS.md`
+may be created from the canonical block, and an existing root file may receive
+only the exact byte-preserving append shown in the plan. Nested instructions,
+OpenSpec state, roadmaps, documentation, CI, application files, data, and
+unrelated Git changes remain read-only.
+
+Arbitrary merging was rejected. The installation change establishes the
+observation and refusal contract; roadmap item 7 owns target-specific
+reconciliation.
 
 ### Keep OpenSpec private and make its invocation explicit
 
@@ -329,6 +366,11 @@ complete listed `property-tax` payload paths, root managed block,
 `install-state.json`, ignored runtime dependencies, and explicit installation
 checkpoint. The unrelated deletion must remain unstaged.
 
+The repositories recorded in `research.md` are read-only assessment canaries.
+Execution may inspect only their allowlisted governance metadata and Git state
+to validate classifications and exclusions. It may not migrate, edit, stage,
+checkpoint, or treat their product content as classifier input.
+
 Minimum evidence dependencies are the clean source commit and remote, the
 distribution declaration and tracked payload, managed-block template, runtime
 lock and package metadata, accepted governance and distribution
@@ -341,10 +383,16 @@ requires a new assessment.
 The standalone archive-link completion that advanced `main` during planning
 changed accepted completion behavior but did not overlap this change's write
 set or installation evidence. Its accepted baseline is requalified before
-execution with the other current specifications. The concurrently created
-`add-independent-plan-critique` scaffold has no proposal, declared write set,
-or evidence dependency, so it creates no current overlap; execution must
-recheck it if that change gains artifacts before implementation begins.
+execution with the other current specifications.
+
+`add-independent-plan-critique` now has a complete plan and overlaps this
+change on `change-initiate`, `.openspec-kit/README.md`, and potentially the
+shared governance router. The changes must not edit those paths concurrently.
+Before toolkit installation implementation starts, execution must require the
+other change to be completed or otherwise establish a clean, checkpointed
+baseline and reconcile its accepted behavior into this change's exact edits
+and checks. The unrelated working-tree modification in that change remains
+outside this plan and checkpoint.
 
 ## Risks / Trade-offs
 
@@ -370,6 +418,15 @@ recheck it if that change gains artifacts before implementation begins.
 - **The helper grows into the rejected upgrade controller** → expose only
   assessment and install now; defer prior-version comparison, replacement,
   migration, and compatibility to the separately approved upgrade design.
+- **A legacy target lacks the old runtime directory and is mistaken for
+  clean** → combine direct metadata recognizers with correlated semantic
+  signatures and prove the known no-runtime legacy examples are refused.
+- **Generic project governance is falsely claimed by the kit** → require
+  high-specificity evidence or multiple exact legacy relationships, report
+  the evidence, and classify unresolved ownership as ambiguous.
+- **Transient fixtures create false legacy matches** → scan only allowlisted
+  governance surfaces and exclude ignored caches, `.roadmap-kit/.tmp/`, nested
+  fixtures, generated evidence, dependencies, and product data.
 - **`property-tax` cannot prove absent-surface preservation** → record absence
   as a limitation and use focused tests only for deterministic collision
   behavior, without presenting fixtures as integration evidence.
@@ -377,18 +434,22 @@ recheck it if that change gains artifacts before implementation begins.
 ## Migration Plan
 
 1. Requalify accepted specifications, current upstream contracts, source Git
-   state, and the `property-tax` baseline.
+   state, the authorized fingerprint sample, and the `property-tax` baseline.
 2. Add the private runtime package/lock/ignore surface and launcher; install
    ignored source dependencies and verify the exact private CLI.
-3. Add the deterministic install-only helper and focused maintenance tests.
+3. Add deterministic governance classification and the install-only helper,
+   with focused maintenance tests for direct, correlated, partial, ambiguous,
+   transient, and clean states.
 4. Add `toolkit-sync`, update the managed block and OpenSpec-using skills for
    private runtime selection, and verify root/template parity.
 5. Add the installation guide, kit orientation, and source index entry; run
    the fresh-reader and link checks.
 6. Run focused helper, distribution, runtime, documentation, strict OpenSpec,
    and diff validation in the source repository and record evidence.
-7. Use the incoming source engine to reassess `property-tax`; present the
-   exact plan and stop for separate target-write approval.
+7. Use the incoming source engine to assess the authorized legacy canaries
+   read-only and prove they cannot enter install apply. Reassess
+   `property-tax`, require `clean-install`, present the exact plan, and stop for
+   separate target-write approval.
 8. After approval, apply the unchanged plan, validate the private runtime and
    installed surfaces, inspect and checkpoint only exact installation paths,
    and preserve the unrelated deletion.
@@ -405,5 +466,7 @@ checkout, or broadly delete target work.
 
 None. The roadmap fixes the target, source-driven architecture, private runtime
 location, evidence model, and installation/upgrade boundary. Current primary
-evidence supports OpenSpec 1.6.0 with Node.js 20.19.0 or newer, and the
-stateless exact-plan design resolves the remaining implementation choices.
+evidence supports OpenSpec 1.6.0 with Node.js 20.19.0 or newer. The inspected
+sample fixes the minimum classifier and false-positive guards, while any
+unrecognized ownership remains fail-closed for the separately planned upgrade
+or an owner decision.

@@ -245,9 +245,10 @@
 - **Status:** Active.
 - **OpenSpec change:** `add-toolkit-installation`
 - **Outcome:** A project with no working kit can use one source-clone prompt to
-  resolve an exact source commit, assess its repository, approve a complete
-  plan, install the current payload and private OpenSpec runtime, and preserve
-  project-owned work.
+  resolve an exact source commit, assess and classify its repository, approve
+  a complete plan only when the target is demonstrably clean, install the
+  current payload and private OpenSpec runtime, and preserve project-owned
+  work.
 - **Primary real use scenario:** During implementation, install from an
   incoming source checkout into the owner-selected `property-tax` repository,
   an existing non-Node Git project with real Python code, data, generated
@@ -269,7 +270,10 @@
 - **Boundaries:** No upgrade route, legacy migration, generic package manager,
   arbitrary file merging, release or tag automation, compatibility matrix,
   source-repository self-copy, custom OpenSpec schema, or modification of
-  product package files. Do not broaden distribution to project OpenSpec
+  product package files. Installation must fail closed for current, recognized
+  legacy, damaged, partial, or ambiguous governance and route those states to
+  the upgrade item or an owner decision; it must not install a second
+  governance system. Do not broaden distribution to project OpenSpec
   maintenance state.
 
 ### 7. Add toolkit upgrade
@@ -443,6 +447,7 @@
 
 Use `change-execute add-toolkit-installation` to approve and implement the
 current checkpointed plan. Execution may build and validate the source
-installer under that approval, but the incoming engine must reassess
-`property-tax` and receive separate exact approval for its complete unchanged
-target plan before any installation write.
+installer and fail-closed governance classifier under that approval, but the
+incoming engine must reassess `property-tax`, prove `clean-install`, and
+receive separate exact approval for its complete unchanged target plan before
+any installation write.

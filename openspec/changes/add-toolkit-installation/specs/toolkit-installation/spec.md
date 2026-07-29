@@ -9,11 +9,12 @@ approval.
 
 The plan SHALL identify the canonical source and target, source remote and
 commit, target branch/commit/status, prerequisites, tracked payload operations,
-root `AGENTS.md` operation, private-runtime effects, collisions, preserved and
-absent surfaces, validation, recovery, checkpoint paths, and one deterministic
-plan identity. The skill SHALL remain prompt-driven with `Phase: None` and
-SHALL NOT infer installation or upgrade authority from assessment, source
-selection, repository state, or skill invocation.
+governance classification and matched fingerprint evidence, root `AGENTS.md`
+operation, private-runtime effects, collisions, preserved and absent surfaces,
+validation, recovery, checkpoint paths, and one deterministic plan identity.
+The skill SHALL remain prompt-driven with `Phase: None` and SHALL NOT infer
+installation or upgrade authority from assessment, source selection,
+repository state, or skill invocation.
 
 #### Scenario: Existing project is assessed
 - **WHEN** an owner starts installation from a target Git project with the documented source-clone prompt
@@ -27,13 +28,52 @@ selection, repository state, or skill invocation.
 - **WHEN** the owner has not approved the exact target, source commit, plan identity, writes, runtime effect, and checkpoint
 - **THEN** the skill returns the read-only result with `Phase: None` and performs no installation
 
+### Requirement: Governance state is classified before installation
+Assessment SHALL inspect only allowlisted governance entry points and stable
+metadata, report every match with a stable fingerprint identifier and source
+path, and assign exactly one target class: `clean-install`,
+`current-installation`, `recognized-legacy`, `damaged-or-partial`, or
+`ambiguous`.
+
+Direct current or legacy identity evidence MAY determine a class alone.
+Generic instructions, skills, standards, roadmaps, scripts, OpenSpec state, or
+same-named workflows SHALL require a correlated semantic signature and SHALL
+NOT be treated as kit-owned by path or name alone. Scanning SHALL exclude Git
+internals, dependency directories, ignored caches, `.roadmap-kit/.tmp/`,
+nested test fixtures, generated evidence, and product data.
+
+Only `clean-install` SHALL be eligible for installation apply. Current,
+recognized legacy, damaged, partial, and ambiguous targets SHALL remain
+unchanged and route to the future upgrade workflow or an owner decision.
+
+#### Scenario: Direct current or legacy identity is present
+- **WHEN** valid current installed provenance, exact current managed identity, an old manifest naming `openspec-roadmap-kit`, an old managed-path lock or inventory, or the distinct old maintenance marker is present
+- **THEN** assessment classifies the target as current, recognized legacy, damaged or partial as applicable and refuses installation
+
+#### Scenario: Legacy runtime root is absent
+- **WHEN** no `.roadmap-kit/` root exists but exact old instruction language, lifecycle skill descriptions, standards, roadmap tooling, or related managed relationships form a sufficient legacy signature
+- **THEN** assessment reports the correlated evidence, classifies `recognized-legacy`, and refuses installation
+
+#### Scenario: Generic governance is project-owned
+- **WHEN** a target has instructions, roadmaps, OpenSpec state, standards, or a same-named skill without sufficient current or legacy identity evidence
+- **THEN** assessment preserves those surfaces and classifies `clean-install` only if compatibility and non-collision are proved, otherwise `ambiguous`
+
+#### Scenario: Transient legacy-looking content exists
+- **WHEN** old-kit-looking paths occur only inside excluded caches, `.roadmap-kit/.tmp/`, nested fixtures, dependencies, generated evidence, or product data
+- **THEN** assessment does not use them as target-governance fingerprints
+
+#### Scenario: Governance evidence is incomplete or inconsistent
+- **WHEN** marker, provenance, metadata, managed paths, or correlated signatures are partial, contradictory, or cannot establish ownership
+- **THEN** assessment classifies `damaged-or-partial` or `ambiguous`, explains the blocking evidence, and makes no target change
+
 ### Requirement: Apply is bound to the unchanged approved source and target state
 Installation SHALL accept one exact approval naming the target, source commit,
 plan identity, complete write effect, runtime/network effect, and local
 checkpoint. Before writing, the incoming helper SHALL recompute assessment and
 verify that the canonical source and target, source cleanliness and commit,
 target commit and status, prerequisites, operations, conflicts, and plan
-identity still match the approved plan.
+identity still match the approved plan and the recomputed classification is
+still exactly `clean-install`.
 
 Any source, target, prerequisite, or plan drift SHALL invalidate the approval
 and require a new read-only assessment. Installation approval SHALL NOT
@@ -41,11 +81,11 @@ authorize upgrade, release, push, publication, project OpenSpec
 initialization, destructive recovery, or any unlisted target path.
 
 #### Scenario: Approved state remains unchanged
-- **WHEN** the owner approves the exact plan and the recomputed source, target, and operation identities still match
+- **WHEN** the owner approves the exact clean-install plan and the recomputed source, target, classification, fingerprint, and operation identities still match
 - **THEN** installation may apply only the approved operations and continue through validation and the scoped local checkpoint
 
 #### Scenario: Source or target changes after approval
-- **WHEN** the source commit or cleanliness, target identity, commit or status, prerequisite, operation list, conflict set, or plan identity differs at apply time
+- **WHEN** the source commit or cleanliness, target identity, commit or status, classification, fingerprint set, prerequisite, operation list, conflict set, or plan identity differs at apply time
 - **THEN** installation refuses before writing and presents a new assessment rather than stretching the prior approval
 
 ### Requirement: Installation copies only the current governed payload
@@ -78,12 +118,14 @@ generated evidence, documentation, CI, nested guidance, and unrelated Git
 changes as project-owned. It SHALL preserve them byte-for-byte and SHALL NOT
 stage them.
 
-When root `AGENTS.md` is missing, installation MAY create it from the canonical
-marked block. When a root file exists with no kit marker, installation MAY
-plan an exact byte-preserving append of that block. Any existing full, partial,
-or duplicate kit marker SHALL block this new-install route. Existing unrelated
-project skills MAY remain under `.agents/skills/`, but collision with a
-delivered kit path SHALL block installation.
+Only after the target is classified `clean-install`, when root `AGENTS.md` is
+missing, installation MAY create it from the canonical marked block. When a
+root file exists with no kit marker, installation MAY plan an exact
+byte-preserving append only after the classifier proves the existing guidance
+is not current, legacy, damaged, or ambiguous kit governance. Any existing
+full, partial, or duplicate kit marker SHALL block this new-install route.
+Existing unrelated project skills MAY remain under `.agents/skills/`, but
+collision with a delivered kit path SHALL block installation.
 
 #### Scenario: Target has unrelated dirty work
 - **WHEN** a dirty target path does not overlap an installation operation or evidence claim and its unchanged status is included in the approved plan
