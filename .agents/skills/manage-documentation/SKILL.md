@@ -116,7 +116,8 @@ the actual passages, applicable standards, project facts, and owner scope.
 Incorporate useful comments into the applicable deficiency-specific
 recommendations, and record the reader's contribution, rejected comments with
 reasons, and limitations in the report. The reader does not determine scope,
-facts, authority, or the final recommendation set.
+facts, authority, governed intent, requirements, or the final recommendation
+set. Reject or route any comment that would change one of those boundaries.
 
 Present one recommendation report containing:
 

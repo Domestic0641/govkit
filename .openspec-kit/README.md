@@ -28,11 +28,16 @@ local map.
 ## Where to start
 
 1. Read the marked kit section in the project's root `AGENTS.md`.
-2. Use [GOVERNANCE.md](GOVERNANCE.md) to establish permission and boundaries
-   of a state-changing action.
-3. Invoke the selected skill when the action has one. The skill names the
-   shared standards it needs.
-4. For prompt-driven state-changing work without a skill, read only the
+2. Use [GOVERNANCE.md](GOVERNANCE.md) to route the request and establish its
+   permission and boundaries. A state-changing action edits files, creates a
+   commit, archives records, or changes an external system. Questions and
+   read-only inspection are still governed but normally remain prompt-driven
+   with `Phase: None`.
+3. Develop a roadmap only when one objective needs multiple sequenced changes.
+4. For one bounded outcome, initiate its plan, execute the approved plan,
+   obtain fresh independent review and owner acceptance, then complete it.
+5. Use Update only when an approved plan materially needs correction.
+6. For small prompt-driven state changes without a skill, read only the
    standards relevant to the affected surface.
 
 `GOVERNANCE.md` owns shared state, approval and scope rules, modes,
@@ -42,7 +47,25 @@ explicit-path checkpoint, and detailed handoff procedure. Repository skills
 own target checks and step-by-step workflow procedure. The managed root
 `AGENTS.md` block supplies the always-loaded routing and footer triggers.
 
-The kit installs six governed lifecycle and roadmap skills:
+## Follow the normal governed workflow
+
+Most work follows this sequence:
+
+1. `roadmap-develop` defines strategy only when several changes must be
+   sequenced.
+2. `change-initiate` plans one bounded outcome and stops before implementation.
+3. `change-execute` implements the approved plan and stops before review.
+4. `change-review` independently checks the result and prepares owner
+   acceptance.
+5. `change-complete` guards specification sync, archive, and authorized roadmap
+   effects after review and acceptance.
+
+Use `change-update` when material feedback or new facts make an approved plan
+inaccurate. It corrects that plan without itself granting implementation.
+
+### Governed roadmap and lifecycle skills
+
+The kit installs these six phase-entering governed skills:
 
 - [roadmap-develop](../.agents/skills/roadmap-develop/SKILL.md) develops
   multi-change strategy and owns owner-driven objective abandonment or
@@ -64,8 +87,12 @@ The kit installs six governed lifecycle and roadmap skills:
 Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
 
-The supporting `manage-documentation` skill assesses project documentation and
-can apply an exactly approved bounded prompt-driven update; see the
+### Supporting documentation skill
+
+`manage-documentation` is also delivered with the kit. It begins with a
+read-only assessment and does not enter a formal phase. It may apply an exactly
+approved bounded prompt-driven documentation update or route a durable change
+to `change-initiate`; see the
 [documentation-management guide](docs/documentation-management.md).
 
 ## What owners should expect

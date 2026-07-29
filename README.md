@@ -31,4 +31,6 @@ For guidance on using the installed kit, start with the
 [`AGENTS.md`](AGENTS.md) and the project
 [documentation index](docs/README.md). The index links the local placement
 map, active strategy, reusable kit documentation, and current or archived
-OpenSpec records.
+OpenSpec records. The project-owned introduction in `AGENTS.md` explains this
+source repository; its marked managed block is the reusable governance entry
+point used in every project that installs the kit.

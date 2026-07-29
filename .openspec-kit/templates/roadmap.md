@@ -14,6 +14,7 @@
 
 ### 1. <Coherent outcome>
 
+- **Status:** <`Proposed`, `Ready`, `Active`, or `Done`.>
 - **Outcome:** <What becomes true.>
 - **Primary real use scenario:** <How the outcome will be shown to work in real use.>
 - **Dependencies:** <What must already be true, or `None`.>

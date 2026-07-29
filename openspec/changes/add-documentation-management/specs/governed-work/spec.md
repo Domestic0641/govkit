@@ -15,10 +15,11 @@ their precedence or authority.
 The declaration before state-changing work SHALL retain all canonical fields,
 including the exact `Approved scope`. Every final response SHALL omit
 `Approved scope`, retain the other canonical state and checkpoint fields, and
-end with the `Control returned because` line. Each retained field's value and
-the control-return reason SHALL occupy one concise line so the footer remains
-scannable. The one-line control-return reason SHALL identify why the action
-stopped.
+include a `Next recommended action` field before ending with the `Control
+returned because` line. Each retained field's value, the recommended action,
+and the control-return reason SHALL occupy one concise line so the footer
+remains scannable. The one-line control-return reason SHALL identify why the
+action stopped.
 
 #### Scenario: Direct question has no governed context
 - **WHEN** an owner asks a question without invoking or directly continuing a governed phase in the current conversation
@@ -30,7 +31,7 @@ stopped.
 
 #### Scenario: Footer remains brief
 - **WHEN** an agent returns control after any response
-- **THEN** the footer omits `Approved scope`, keeps every remaining field and the control-return reason on one concise line, and states why the action stopped
+- **THEN** the footer omits `Approved scope`, keeps every remaining field, the next recommended action, and the control-return reason on one concise line, and states why the action stopped
 
 #### Scenario: State-changing work declares full scope
 - **WHEN** an agent is ready to begin state-changing phase or prompt-driven work

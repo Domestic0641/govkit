@@ -249,7 +249,7 @@ decision without creating a file-by-file documentation backlog.
   the planned document is an execution detail; discovering that another
   document should own the instruction requires Update. It applies the shared
   writing rubric as an author self-check. For every substantively new or
-  rewritten documentation surface, execution obtains one cold read before
+  rewritten documentation surface, execution obtains one fresh-reader check before
   validation, incorporates in-scope corrections, and records any
   recommendation that would expand the approved scope.
 - **Review** independently compares the plan, implementation diff, canonical
@@ -257,7 +257,7 @@ decision without creating a file-by-file documentation backlog.
   placement, clarity, concision, coherence, link integrity, and
   non-duplication, records findings, and never edits planning or
   implementation. It verifies the delivered passages and execution's
-  cold-reader evidence without delegating another read.
+  fresh-reader evidence without delegating another read.
 - **Completion** requires a current passing review and a terminal post-review
   result for every documentation-related human-acceptance obligation named in
   the proposal. Review evidence for a documentation-plan entry does not create
@@ -523,12 +523,12 @@ Validation will cover:
 - a compact editorial-rubric calibration using clean and deliberately
   defective passages, plus at least three materially different real passages
   from the changed skill, human guide, and agent or navigation entry points;
-- comparison of governing-agent findings with incremental cold-reader
+- comparison of governing-agent findings with incremental fresh-reader
   findings, accepted and rejected recommendations, corrections caused,
   and post-correction results; and
 - inspection that a substantial standalone assessment obtains one
   context-isolated reader before recommendations, substantive lifecycle
-  writing receives one cold read during execution, and review verifies the
+  writing receives one fresh-reader check during execution, and review verifies the
   passages and execution evidence without delegating another read.
 
 ### 9. Clarify entry points, reader authority, and compact state handoffs
@@ -555,8 +555,8 @@ that directly concerns an unfinished phase retains that phase. Governance
 will explain these cases with short examples. The declaration before
 state-changing work retains the complete field set, including the exact
 approved scope. Final footers omit `Approved scope`, keep every remaining
-field to one concise line, and use the one-line control-return reason to
-explain why the action stopped.
+field and the next recommended action to one concise line each, and use the
+one-line control-return reason to explain why the action stopped.
 
 The status rules for roadmap initiation remain owned by the roadmap standard.
 `change-initiate` will present those existing rules as a small decision table,
@@ -582,7 +582,7 @@ No generated fixture repository or exact-prose snapshot suite is justified.
 The calibration set is small and supplementary; real changed passages remain
 the primary proof. Static checks cannot prove writing quality. A substantial
 standalone assessment obtains one reader before recommendations. Substantive
-lifecycle writing receives one cold read during implementation. Independent
+lifecycle writing receives one fresh-reader check during implementation. Independent
 review verifies the delivered result and execution evidence without
 delegating another read, and human acceptance judges the result. Concrete
 examples in the writing standard help authors and readers apply the same
@@ -607,7 +607,7 @@ expectation without pretending that an automated score can replace judgment.
 | Always-loaded state selection | Agents in projects using the kit | `.openspec-kit/templates/agents-block.md` synchronized to root `AGENTS.md` | `UPDATE` | Installed agent entry point | Managed block and template match; governance sentence and three cases pass the reader check |
 | Source-maintenance versus reusable agent orientation | Agents maintaining this source repository and agents using an installed kit | Project-owned root `AGENTS.md` introduction and `.openspec-kit/templates/agents-block.md` | `UPDATE` | `docs/README.md`, `docs/documentation-map.md`, managed block synchronization | The pre-marker passage explains kit maintenance; the marked block remains project-neutral and matches its template |
 | Human workflow and skill selection | Installed-project owners | `.openspec-kit/README.md` | `UPDATE` | Governance, six governed skills, supporting documentation guide and skill | A new owner can follow the normal lifecycle before choosing a named skill; governed and supporting skills are visibly distinct |
-| Governed questions and compact footer | Owners and agents exchanging any request or response | `.openspec-kit/GOVERNANCE.md` and the synchronized managed block | `UPDATE` | Accepted `governed-work` behavior and all final handoffs | Questions without a current phase resolve to prompt-driven `Phase: None`; the transition declaration includes full scope; final footers omit scope and keep the remaining fields and stop reason concise |
+| Governed questions and compact footer | Owners and agents exchanging any request or response | `.openspec-kit/GOVERNANCE.md` and the synchronized managed block | `UPDATE` | Accepted `governed-work` behavior and all final handoffs | Questions without a current phase resolve to prompt-driven `Phase: None`; the transition declaration includes full scope; final footers omit scope and keep the remaining fields, next recommended action, and stop reason concise |
 | Planning and Update decision aids | Agents qualifying a roadmap item or plan correction | `change-initiate` and `change-update` | `UPDATE` | Roadmap standard and governance approval rules | Scannable aids preserve the canonical status and authority rules without duplicating their full procedure |
 | Reader terminology and authority | Governing agents using an isolated documentation reader | Documentation standard, owner guide, `manage-documentation`, and execution/review consumers | `UPDATE` | AE-4 and HA-3 | One preferred term is introduced; comments that alter governed intent are rejected or routed rather than applied editorially |
 | Documentation acceptance vocabulary | Completion agents and owners recording planned acceptance | `change-complete` and the `change-completion` delta | `UPDATE` | Testing and evidence standard | Planned IDs use only `passed`, `delegated`, `not applicable`, or `waived` while explicit overall owner acceptance remains a separate guard |

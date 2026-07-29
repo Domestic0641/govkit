@@ -49,10 +49,11 @@ recoverable ordering, final validation, checkpoint, and handoff.
      documentation result;
    - every documentation-related human-acceptance ID from the proposal has an
      honest final result recorded after that passing review for the current
-     result: `accepted`, `not applicable` with a reason, or `waived` with the
-     exact owner instruction and known limitation; review evidence for a
-     documentation-plan entry does not create a separate acceptance
-     obligation;
+     result: `passed`, `delegated`, `not applicable`, or `waived`;
+     `delegated` names the accepted source and its result, `not applicable`
+     states why, and `waived` records the exact owner instruction and known
+     limitation; review evidence for a documentation-plan entry does not
+     create a separate acceptance obligation;
    - closed dependencies;
    - a safe Git checkpoint and separable exact completion-owned paths;
    - exact specification-sync and archive authority; and

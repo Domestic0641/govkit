@@ -19,6 +19,14 @@ from the current request and conversation in this order:
 3. **Prompt-driven fallback:** otherwise use prompt-driven mode with
    `Phase: None`.
 
+For example:
+
+- “Why did this check fail?” is prompt-driven when no phase is unfinished.
+- “Use `change-review` on change X” lets that skill check X before review
+  begins.
+- “I approve the correction you just proposed” continues the unfinished phase
+  that requested that decision.
+
 A current phase was formally entered in this conversation and has not ended or
 been replaced. Repository status, changes, roadmaps, and approval records are
 evidence only; they never activate or resume a phase. Questions, feedback,
@@ -90,7 +98,7 @@ This directory routes work; each linked standard owns its detailed rules.
 
 ## State declaration
 
-Use this exact block for formal phase entry and every final response:
+Use this complete declaration before state-changing work:
 
 - **Phase:** `<entered or current phase; None outside a formal phase>`
 - **Approval evidence:** `<exact owner instruction, approved artifact, or recorded approval>`
@@ -99,9 +107,13 @@ Use this exact block for formal phase entry and every final response:
 - **Approved scope:** `<authorized work or exact paths>`
 - **Checkpoint / commit:** `<starting commit and current status; final commit SHA and remaining dirt when checkpointed>`
 
-Skills check their target and supply phase-specific values. The final block
-reports the state being handed back; it does not activate another phase. Add a
-field only when it clarifies the boundary.
+Skills check their target and supply phase-specific values. Keep each field on
+one line where practical. `Approved scope` may be detailed here because it
+defines the mutation boundary.
+
+Final responses use the shorter footer under
+[Handoff and final footer](#handoff-and-final-footer). A footer reports the
+state being handed back; it does not activate another phase.
 
 Change-lifecycle skills report `planning`, `update`, `execution`, `review`, or
 `completion`, matching their workflow purposes. `Apply` names the composed
@@ -203,11 +215,21 @@ Use the [operations and handoffs
 standard](standards/operations-and-handoffs.md) for durable support records,
 the explicit-path Git checkpoint, and the detailed handoff contents.
 
-Every final response ends with the required state block followed by
-`**Control returned because:** <Complete | Approval required | Blocked> —
-<concrete reason>`. This applies to questions, read-only results, approval
-requests, blockers, and completed work. Use `Phase: None` outside a formal
-phase. Place one Markdown thematic break (`---`) immediately before the state
-block so the complete footer is visually separate from the preceding outcome,
-action request, or acceptance observation. The footer reports state; it does
-not change it.
+Every final response ends with this brief footer:
+
+- **Phase:** `<current phase; None outside a formal phase>`
+- **Approval evidence:** `<concise instruction or approval reference>`
+- **Mode:** `<prompt-driven | change-driven | roadmap-driven>`
+- **Change / roadmap:** `<selected target; None when none is selected>`
+- **Checkpoint / commit:** `<current checkpoint and remaining dirt>`
+- **Next recommended action:** `<one concrete next step; None when no action is recommended>`
+
+Then add one line:
+`**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>`.
+
+Omit `Approved scope` from final footers; it belongs in the complete
+pre-mutation declaration. Keep every footer field, the recommended action, and
+the control-return reason to one concise line. Use `Phase: None` outside a
+formal phase. Place one Markdown thematic break (`---`) immediately before the
+footer so it is visually separate from the preceding result or request. The
+footer reports state; it does not change it.

@@ -21,6 +21,7 @@ that exceeds the change boundary.
 
 Each roadmap item is a candidate OpenSpec change. State:
 
+- its lifecycle status: `Proposed`, `Ready`, `Active`, or `Done`;
 - its coherent outcome;
 - why it belongs at that point in the sequence;
 - important dependencies and boundaries; and

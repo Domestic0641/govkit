@@ -16,7 +16,7 @@ not mutate lifecycle artifacts outside their owners.
 For changed instructions, review SHALL apply the shared
 project-documentation editorial rubric to actual passages and record its own
 independent result. For substantively new or rewritten documentation, review
-SHALL verify the delivered passages and execution's cold-reader evidence and
+SHALL verify the delivered passages and execution's fresh-reader evidence and
 SHALL NOT delegate another reader.
 
 Review SHALL record findings and evidence only. It SHALL NOT edit planning,

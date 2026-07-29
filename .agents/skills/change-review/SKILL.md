@@ -89,7 +89,7 @@ to the actual passage. Record:
 - whether the passage links to shared rules instead of copying them.
 
 For substantively new or rewritten documentation, verify the delivered
-passages and execution's cold-reader evidence. Do not delegate another reader;
+passages and execution's fresh-reader evidence. Do not delegate another reader;
 execution has already supplied that signal. Review remains responsible for
 its own independent judgment against the plan, standards, repository facts,
 and actual passages.

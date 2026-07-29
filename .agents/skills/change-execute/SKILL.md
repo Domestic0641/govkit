@@ -113,7 +113,7 @@ guidance, and record the result in `evidence.md`.
 
 For every substantively new or rewritten documentation surface, complete the
 standard's
-[new-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader)
+[fresh-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader)
 after writing and before validation. Use one context-isolated read-only
 subagent when available; otherwise use the standard's labeled simulated-reader
 fallback and record its limitation. Apply every useful comment that remains
@@ -121,7 +121,9 @@ within the approved result. Repeat the reader check if the correction
 substantively rewrites the surface. Route a comment that would expand
 behavior, permissions, architecture, workflow, or another approved boundary
 through the correction rules below instead of applying it as an editorial
-change. Record the observation and disposition in `evidence.md`. A small
+change. The governing agent, not the reader, remains responsible for approved
+intent and requirements. Record the observation and disposition in
+`evidence.md`. A small
 mechanical change such as an unambiguous link or typo correction does not
 require a reader observation. The reader check does not replace the later
 independent review.

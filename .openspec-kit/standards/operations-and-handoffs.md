@@ -94,6 +94,6 @@ Report:
 - checkpoint state and remaining unrelated dirt; and
 - exactly one recommended next governed action and the permission it requires.
 
-End with the canonical state block and control-return line from
+End with the brief final footer and control-return line from
 [governance](../GOVERNANCE.md#handoff-and-final-footer). The handoff reports
 state; it does not activate the recommended next action.

@@ -129,7 +129,8 @@ and before the kit is installed into projects that will use it.
   question outside an unfinished phase remains prompt-driven with
   `Phase: None`. Require the full `Approved scope` only in the declaration
   before state-changing work; omit it from final footers, keep the remaining
-  fields concise, and let the one-line control-return reason explain the stop.
+  fields and next recommended action concise, and let the one-line
+  control-return reason explain the stop.
 - Add scannable decision aids for roadmap-item planning qualification and the
   two ways `change-update` is used without changing their authority.
 - Align documentation-reader terminology and state explicitly that a reader
@@ -162,7 +163,7 @@ and before the kit is installed into projects that will use it.
   correction changes documentation obligations.
 - `change-execution`: Implements and reconciles the approved documentation
   plan as part of uninterrupted delivery, performs its authoring self-check,
-  and links to the documentation standard's canonical cold-read procedure for
+  and links to the documentation standard's canonical fresh-reader check for
   every substantively new or rewritten surface.
 - `change-review`: Independently audits the delivered documentation for
   completeness, accuracy, placement, progressive disclosure, clarity,
@@ -239,7 +240,7 @@ and before the kit is installed into projects that will use it.
   against a small calibration set containing clean and deliberately defective
   passages, then apply it to at least three materially different real passages
   from this change. Compare the governing agent's findings with incremental
-  cold-reader findings, accepted and rejected recommendations, corrections
+  fresh-reader findings, accepted and rejected recommendations, corrections
   caused, and post-correction results. Inspect standalone assessment,
   execution, and review for correct reader placement and absence of redundant
   calls.
@@ -250,7 +251,7 @@ and before the kit is installed into projects that will use it.
   authority; a substantial standalone assessment obtains one context-isolated
   reader before producing recommendations and incorporates useful comments
   into those recommendations; every substantively new or rewritten
-  documentation surface in a governed change gets one cold read during
+  documentation surface in a governed change gets one fresh-reader check during
   execution; and review verifies the passages and existing reader evidence
   without delegating another read.
 
@@ -316,7 +317,7 @@ and before the kit is installed into projects that will use it.
 #### HA-5 — Independent reader evidence earns its overhead
 
 - **Observation or decision:** Review the AE-4 calibration and real-passage
-  evidence and decide whether the cold reader found material incremental
+  evidence and decide whether the fresh reader found material incremental
   defects with acceptable false positives and overhead.
 - **Expected result:** The owner can distinguish improvements caused by the
   independent reader from issues already found by the governing agent and can
@@ -359,12 +360,12 @@ owner approved a plan-only correction that applies all three assessment lenses
 by default, separates assess-only from the lenses, permits read-only
 whole-repository assessment, uses the same project-documentation editorial
 rubric across authoring routes, relies on fresh `change-review` for lifecycle
-independence, and uses one cold-reader subagent for material standalone edits
+independence, and uses one fresh-reader subagent for material standalone edits
 that otherwise receive no independent review. The owner also approved
 calibration, real-passage, incremental-value, and non-duplication evidence
 before routine adoption.
 After execution at `9bfdd50`, the owner approved one more plan-and-remediate
-correction. It removes cold-reader delegation from review, requires a cold
+correction. It removes fresh-reader delegation from review, requires a fresh-reader
 read whenever execution or approved prompt-driven documentation work creates
 or substantively rewrites material, makes every standalone invocation begin
 with read-only assessment and a recommended prompt-driven or
@@ -373,7 +374,7 @@ skills, and moves the lens definitions into an assessment-focused standard
 section with links to their owning subsections.
 After execution at `f30826d`, the owner approved a final plan-and-remediate
 correction. It makes the documentation standard the sole owner of the complete
-cold-read procedure; makes both authoring skills link to that owner; renames
+fresh-reader procedure; makes both authoring skills link to that owner; renames
 discovery around documentation scope; permits one or more improvements per
 deficiency; makes the recommendation report the single approval surface; and
 groups mixed prompt-driven and `change-initiate` work into independently
@@ -386,7 +387,7 @@ tracks focused validation for each selected prompt-driven batch during
 execution, using the deficiency proof, applicable standards, and resolved
 project checks. The owner-facing recommendation remains the complete proposed
 change set but does not need a validation field. The same execution closes
-only the missing passage-specific cold reads and returns for fresh review.
+only the missing passage-specific fresh-reader checks and returns for fresh review.
 Fresh review at `e58eebf` then failed with `ADM-R14` and `ADM-R15`. After
 receiving the practical-impact explanation, the owner approved the
 proportional-acceptance correction and instructed Codex to “fix both now.”
@@ -410,7 +411,7 @@ writing review, and requires a fresh-reader contribution to the standalone
 assessment's recommendations. The owner later clarified that “review” meant
 assessment within `manage-documentation`, not the governed `change-review`
 phase. That clarification supersedes the first remediation's reader routing:
-execution retains its post-writing cold read, while review verifies that
+execution retains its post-writing fresh-reader check, while review verifies that
 evidence without delegating another reader.
 
 The owner then used the delivered whole-repository assessment and its isolated

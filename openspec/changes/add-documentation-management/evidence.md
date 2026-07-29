@@ -1820,8 +1820,8 @@ roadmap-owned.
   governed. Questions without an unfinished related phase are prompt-driven
   with `Phase: None`; directly related questions retain their phase. The
   pre-mutation declaration retains full approved scope. Final footers omit
-  `Approved scope`, keep remaining fields concise, and use the one-line
-  control-return reason to explain the stop.
+  `Approved scope`, name the next recommended action, keep remaining fields
+  concise, and use the one-line control-return reason to explain the stop.
 - **Reader authority:** A fresh reader is advisory. The governing agent
   rejects an editorial recommendation that changes governed intent or routes
   it through the applicable correction and approval workflow.
@@ -2111,3 +2111,65 @@ remediation does not certify itself or close the review. After the exact local
 checkpoint, the next normal action remains a fresh independent
 `change-review add-documentation-management`. `ADM-R20` remains separately
 roadmap-owned.
+
+## Full-repository assessment correction: fresh-reader evidence
+
+- **Configuration:** One context-isolated, read-only `gpt-5.6-terra` subagent
+  used low reasoning with no inherited conversation. It received only the
+  changed implementation surfaces, intended audiences and tasks, owner scope
+  constraints, and the shared editorial rubric. It was prohibited from
+  reading Git state, planning artifacts, findings, or evidence and made no
+  edits.
+- **Packet:** Root maintenance entry points; installed-kit README and
+  governance; documentation, roadmap, and handoff standards and templates;
+  and the affected initiation, Update, execution, review, completion, and
+  documentation-management skills.
+- **Comprehension result:** Passed for all five intended tasks. The reader
+  understood the kit-source versus reusable `AGENTS.md` layers, installed-kit
+  workflow and skill classification, governed question and footer rules,
+  initiation and Update aids, and the reader, acceptance-result, and roadmap
+  terminology.
+- **Editorial result:** No actionable finding. The reader found the headings,
+  tables, link labels, progressive disclosure, approval boundaries, scope
+  boundaries, and stop boundaries clear without unnecessary duplication.
+- **Accepted recommendations:** None; no correction was recommended.
+- **Rejected observation:** The report attributed the canonical
+  documentation-acceptance result vocabulary to `change-review`; the delivered
+  owner is `change-complete`. This was a reader attribution error, not a
+  passage defect, and was not applied.
+- **Governed-intent observations:** None. The reader made no suggestion that
+  would change intent, requirements, permissions, authority, architecture, or
+  workflow.
+- **Limitations:** The reader did not verify repository facts, link
+  destinations, planning alignment, Git state, strict validation, or
+  implementation completeness. The governing execution performs those checks
+  separately.
+
+## Full-repository assessment correction: final validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications.
+- Before the final task update, `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported 86 of 87 tasks complete, with
+  only this validation-and-checkpoint task remaining.
+- Focused checks passed for the two-layer source entry point, installed-kit
+  workflow, six governed skills, separate supporting documentation skill,
+  state-routing examples, full pre-mutation scope, final scope omission, next
+  recommended action, concise stop reason, initiation decision table, Update's
+  two uses, acceptance-result vocabulary, reader authority, and roadmap
+  lifecycle status.
+- The root managed block matches
+  `.openspec-kit/templates/agents-block.md` exactly. All seven delivered skills
+  exist with `name` and `description` frontmatter.
+  `.openspec-kit/distribution.txt` remains exactly `.agents/skills/` and
+  `.openspec-kit/`.
+- All relative link targets in the 18 changed implementation surfaces resolve,
+  with the distributable agent-block template evaluated in its installed root
+  context.
+- The two overlapping successor plans remain safely gated:
+  `improve-feedback-routing-and-records` requires this change to pass review,
+  acceptance, completion, and archive; `preserve-change-archive-links` depends
+  on that successor completing first.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.

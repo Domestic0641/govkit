@@ -246,7 +246,7 @@ For example:
 
 For every new or materially rewritten documentation passage, read the actual
 passage without relying on its planning artifacts. Apply this compact
-editorial rubric:
+editorial rubric. Call this the **fresh-reader check**:
 
 - The reader can identify the purpose, actor, action, object, and next step.
 - Approval, permission, safety, prerequisite, scope, and stop boundaries are
@@ -279,10 +279,17 @@ Prefer the fastest, lowest-cost available model and reasoning level suitable
 for the reader task. Increase capability only when passage complexity requires
 it.
 
-A cold reader can judge only the supplied surface. The governing agent remains
+A fresh reader can judge only the supplied surface. The governing agent remains
 responsible for repository-wide discoverability, missing inbound links,
 canonical ownership, complete hierarchy, factual accuracy outside the packet,
 and contradictions that require broader context.
+
+The reader is advisory. The governing agent may apply a comment only when it
+preserves the approved intent, requirements, behavior, permissions,
+architecture, workflow, and other governed boundaries. Reject a comment that
+does not, or route it through the correction and approval workflow that owns
+the proposed change. Never change governed intent merely because the reader
+recommended it.
 
 Record the passage, intended reader, reader configuration when known, findings,
 accepted and rejected recommendations, resulting action when applicable,

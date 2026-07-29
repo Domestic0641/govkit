@@ -36,6 +36,16 @@ Invocation allows read-only checks before formal planning:
    to decide whether the item may start normally, needs one obviously missed
    Ready-status update, or has exact approval for early planning. Route every
    ineligible or strategic case to `roadmap-develop`.
+
+   Use this summary to apply that linked rule:
+
+   | Item state and authority | Planning result | What remains unchanged |
+   | --- | --- | --- |
+   | `Ready` or `Active` | Enter normal planning after the other target checks pass. | Existing objective, sequence, and dependencies. |
+   | `Proposed` with one obviously missed status update | Make only the evidenced `Ready` and pointer correction, then apply the normal checks. | Item outcome, sequence, dependencies, and proof. |
+   | `Proposed` with exact early-planning approval | Plan only under that approval. | Status stays `Proposed`; dependency gate and normal pointer stay in place. |
+   | No roadmap relationship | Proceed only with explicit standalone-change permission. | No roadmap is invented. |
+   | Strategy or eligibility is unresolved | Return to `roadmap-develop`. | No planning phase is entered. |
 5. Apply the operations standard's starting-state and overlap checks. The
    phase-specific changed files may include the change root; an approved
    mechanical roadmap link or status transition; approved support records; and

@@ -18,6 +18,14 @@ authorized correction uses that existing approval. The skill may run embedded
 in execution or review under the applicable authority, or in a separate fresh
 session for exactly one named change.
 
+This skill is used in two ways:
+
+- **Standalone:** revise one named approved plan after exact correction
+  approval, without editing implementation.
+- **Inside execution or review:** qualify a finding read-only or reconcile the
+  plan under the parent phase's applicable authority. This does not create a
+  separate phase or grant implementation permission.
+
 ## Check the target
 
 Invocation, an exceptional execution discovery, or a review finding allows

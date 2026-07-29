@@ -18,8 +18,8 @@ different document should own the instruction requires Update.
 
 Execution SHALL apply the shared project-documentation editorial rubric as an
 author self-check. For every substantively new or rewritten documentation
-surface, it SHALL invoke the documentation standard's canonical cold-read
-procedure before validation. The execution skill SHALL link to that complete
+surface, it SHALL invoke the documentation standard's canonical fresh-reader
+check before validation. The execution skill SHALL link to that complete
 procedure rather than restating it.
 
 #### Scenario: Approved documentation actions are delivered
@@ -40,8 +40,8 @@ procedure rather than restating it.
 
 #### Scenario: Execution completes a substantive writing check
 - **WHEN** execution materially rewrites an instruction
-- **THEN** it applies the shared editorial rubric, obtains one cold read before validation, incorporates in-scope corrections, records the result and limitations, and later stops for fresh independent review
+- **THEN** it applies the shared editorial rubric, obtains one fresh-reader check before validation, incorporates in-scope corrections, records the result and limitations, and later stops for fresh independent review
 
-#### Scenario: Cold-reader recommendation expands scope
+#### Scenario: Fresh-reader recommendation expands scope
 - **WHEN** the reader recommends a behavior, permission, workflow, or documentation-system change outside the approved plan
 - **THEN** execution records the recommendation and follows the normal correction route without applying it under editorial authority

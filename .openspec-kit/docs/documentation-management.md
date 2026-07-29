@@ -4,8 +4,8 @@ Documentation management improves the completeness, accuracy, organization,
 and effectiveness of project documentation. It works in two ways:
 
 - During an approved, tracked OpenSpec change, documentation is planned,
-  delivered, cold-read after substantive writing and before validation, and
-  independently reviewed with the rest of the approved work.
+  delivered, checked by a fresh reader after substantive writing and before
+  validation, and independently reviewed with the rest of the approved work.
 - When no project behavior or recorded OpenSpec or roadmap decision needs to
   change, the standalone action can improve one document, one topic across
   related documents, one named documentation area such as operations or
@@ -45,8 +45,9 @@ implementation:
    documented, and how the result will be checked. Each documentation action
    becomes a delivery task.
 2. [change-execute](../../.agents/skills/change-execute/SKILL.md) completes
-   those tasks alongside implementation and obtains a cold read for every
-   substantively new or rewritten documentation surface before validation.
+   those tasks alongside implementation and obtains a fresh-reader check for
+   every substantively new or rewritten documentation surface before
+   validation.
 3. [change-review](../../.agents/skills/change-review/SKILL.md) checks the
    delivered documents, links, writing, and execution evidence independently
    without delegating another reader.
@@ -74,8 +75,7 @@ when you want to:
   examples, terminology, or audience fit;
 - improve organization through document structure, a curated index, a local
   map, entry points, or links; or
-- inspect relevant project-owned agent skills and their linked instructions;
-  or
+- inspect relevant project-owned agent skills and their linked instructions; or
 - receive a read-only assessment and implementation recommendation.
 
 The skill discovers the relevant surfaces, assesses them, recommends specific

@@ -12,7 +12,7 @@ worktree.
 | --- | --- |
 | Understand the repository and distributable payload | [Root README](../README.md) |
 | Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.codex/skills/`](../README.md#generated-openspec-integration) |
-| Give an agent repository-specific orientation | [Root AGENTS.md](../AGENTS.md) |
+| Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Understand active strategy | [OpenSpec Governance Kit v1 roadmap](../roadmaps/openspec-governance-kit-v1-roadmap.md) |
 | Review ideas not yet approved for the roadmap | [Future ideas](../roadmaps/future-ideas.md) |

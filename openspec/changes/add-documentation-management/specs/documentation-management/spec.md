@@ -373,7 +373,7 @@ Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
 the local instruction needed at that point and link to the owner. A substantial
 standalone assessment SHALL obtain one context-isolated fresh-reader
 observation before recommendations. Substantive writing in execution SHALL
-receive one cold read before validation. Independent review SHALL verify the
+receive one fresh-reader check before validation. Independent review SHALL verify the
 delivered writing and execution evidence without delegating another reader.
 Automated style scores or mechanical prose checks SHALL NOT substitute for
 reader judgment.
@@ -393,11 +393,11 @@ distinct audiences, tasks, responsibilities, independently useful detail, or
 poor cohesion make one document difficult to use. Size SHALL be a prompt to
 review cohesion, not a universal quota.
 
-A cold-reader packet SHALL contain the intended audience, reader task, actual
+A fresh-reader packet SHALL contain the intended audience, reader task, actual
 passage and directly necessary links, explicit owner scope constraints, and a
 compact editorial rubric derived from this requirement. It SHALL exclude
 planning rationale, implementation rationale, evidence, and unrelated
-repository context. The cold reader SHALL report comprehension, editorial
+repository context. The fresh reader SHALL report comprehension, editorial
 findings, specific recommendations, and limitations without editing.
 Its progressive-disclosure and link observations SHALL be limited to visible
 signals in the packet: essential orientation and constraints before detail,
@@ -428,7 +428,7 @@ linking to the shared procedure.
 
 #### Scenario: Writing quality is reviewed
 - **WHEN** a change adds or materially rewrites documentation instructions
-- **THEN** execution obtains one context-isolated cold-reader observation before validation and independent review verifies that evidence and the delivered passage without delegating another reader
+- **THEN** execution obtains one context-isolated fresh-reader observation before validation and independent review verifies that evidence and the delivered passage without delegating another reader
 
 #### Scenario: Standalone assessment reader comments on documentation
 - **WHEN** the fresh reader reports a comprehension or editorial problem during a substantial `manage-documentation` assessment
