@@ -2026,3 +2026,43 @@ roadmap-owned.
   exclusions, stable AE or HA IDs, or `ADM-R20`.
 - **Starting checkpoint:** Clean `main` at
   `1f9840ef85179a2853d71ab25f8b24d61a7ef591`.
+
+## Portable reader-downscaling remediation
+
+- **Plan checkpoint:** `dcb7c8e` (`change-update: prefer portable reader
+  downscaling`) reconciled the exact preference before implementation.
+- **Implementation:** The shared new-reader procedure now says: “Prefer the
+  fastest, lowest-cost available model and reasoning level suitable for the
+  reader task. Increase capability only when passage complexity requires it.”
+  No model is pinned, and no invoking skill repeats the preference.
+- **Runtime reader:** One context-isolated read-only `gpt-5.6-terra` subagent
+  used low reasoning with no inherited conversation. It received only the
+  corrected standard section, audience, reader task, owner constraints, and
+  rubric. It made no edits.
+- **Reader result and disposition:** The reader found the downscaling
+  preference explicit, concise, correctly scoped, and compatible with the
+  surrounding isolation, packet, fallback-labeling, and evidence rules. It
+  reported no material editorial finding. Its optional alternate phrasing was
+  rejected because the exact owner-approved wording was already clear and the
+  alternative provided no material improvement.
+- **Reader limitations:** The reader assessed only the supplied standard
+  section and did not verify planning alignment, broader implementation, Git
+  state, or repository facts.
+- **Validation:** Focused searches found the exact portable preference and no
+  model pin in the standard. `manage-documentation`, `change-execute`, and
+  `change-review` remain unchanged from `1f9840e`.
+  `openspec.cmd validate add-documentation-management --strict` passed;
+  `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications; `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported all 79 tasks complete; and
+  `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+### Portable-downscaling handoff
+
+The reader procedure now prefers automatic model and reasoning downscaling
+without naming a model or weakening the existing reader constraints. This
+remediation does not certify itself or close the review. After the exact local
+checkpoint, the next normal action remains a fresh independent
+`change-review add-documentation-management`. `ADM-R20` remains separately
+roadmap-owned.

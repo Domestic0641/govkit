@@ -128,5 +128,5 @@
 ## 18. Prefer Portable Reader Downscaling
 
 - [x] 18.1 Reconcile the owner's exact portable downscaling preference across the design, documentation-management specification, task ledger, and evidence without pinning a model or changing reader routing.
-- [ ] 18.2 Add the exact model-neutral preference to the shared reader procedure and cold-read the resulting instruction with a downscaled runtime configuration.
-- [ ] 18.3 Run focused model-portability and reader-routing checks, strict OpenSpec validation, and `git diff --check`; update evidence; checkpoint exact paths; and stop for fresh independent review.
+- [x] 18.2 Add the exact model-neutral preference to the shared reader procedure and cold-read the resulting instruction with a downscaled runtime configuration.
+- [x] 18.3 Run focused model-portability and reader-routing checks, strict OpenSpec validation, and `git diff --check`; update evidence; checkpoint exact paths; and stop for fresh independent review.

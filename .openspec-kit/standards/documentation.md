@@ -275,6 +275,10 @@ the governing agent may reread only the supplied packet from the intended
 reader's perspective. Label that result a simulated-reader self-check, record
 the limitation, and do not claim that it is fresh or independent.
 
+Prefer the fastest, lowest-cost available model and reasoning level suitable
+for the reader task. Increase capability only when passage complexity requires
+it.
+
 A cold reader can judge only the supplied surface. The governing agent remains
 responsible for repository-wide discoverability, missing inbound links,
 canonical ownership, complete hierarchy, factual accuracy outside the packet,
