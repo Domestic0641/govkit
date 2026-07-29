@@ -1,9 +1,4 @@
-## RENAMED Requirements
-
-- FROM: `### Requirement: Findings and low-ceremony correction routing`
-- TO: `### Requirement: Findings and owner-controlled correction routing`
-
-## MODIFIED Requirements
+## ADDED Requirements
 
 ### Requirement: Findings and owner-controlled correction routing
 Review SHALL record each material supplied feedback item and each additional
@@ -103,3 +98,7 @@ evidence can no longer support an unchanged-surface claim.
   requirements, paths, risks, tests, or evidence invalidated by the correction,
   preserves the completed review for the unchanged change surface, and expands
   scope only when the remediation has wider effects
+
+## REMOVED Requirements
+
+### Requirement: Findings and low-ceremony correction routing

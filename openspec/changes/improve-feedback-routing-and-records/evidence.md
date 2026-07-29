@@ -290,3 +290,30 @@
   evidence, human acceptance claims, review findings, or acceptance results.
 - **Next step:** Strictly validate and checkpoint this exact planning
   correction with `update:`, then requalify completion.
+
+## Archive synchronization guard
+
+- **Operation:** `openspec.cmd archive
+  improve-feedback-routing-and-records --yes --json`.
+- **Result:** Stopped safely with `archive_spec_update_failed`; OpenSpec
+  reported that the completion delta would drop the accepted scenario `A
+  planned evidence ID is missing`. It changed no file.
+- **Consolidated inspection:** Comparing every modified delta requirement with
+  its accepted counterpart found one completion scenario-header mismatch and
+  four obsolete change-review scenarios that the owner-controlled routing
+  contract intentionally replaces.
+- **Correction:** Preserve the accepted completion scenario header while
+  updating its body to full-label language. Express the change-review contract
+  as removal of `Findings and low-ceremony correction routing` and addition of
+  `Findings and owner-controlled correction routing`, rather than a rename and
+  modification that would silently drop scenarios.
+- **Migration proof:** `Verify identifies implementation-only issues` maps to
+  `Assessment recommends implementation-only correction`; `Findings expose an
+  in-scope plan defect` and `Findings expose a plan defect` map to `Assessment
+  recommends planning and remediation`; `A correction finishes` maps to
+  `Owner authorizes correction after assessment` and `Remediation completes`.
+  The existing important-new-effect and remediation scenarios remain covered
+  in the added requirement.
+- **Effect:** This is synchronization metadata only. The reviewed
+  implementation, intended contract, risks, evidence claims, findings, and
+  passed acceptance results remain unchanged.

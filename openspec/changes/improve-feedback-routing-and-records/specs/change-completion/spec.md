@@ -50,7 +50,7 @@ chat handoff SHALL NOT be the only durable completion record.
 - **THEN** it reports the remaining acceptance work and makes no completion
   change
 
-#### Scenario: A planned evidence label is missing
+#### Scenario: A planned evidence ID is missing
 - **WHEN** a full label in the proposal's Evidence and Acceptance Plan has no
   corresponding terminal result in `evidence.md`
 - **THEN** completion reports that exact missing label and makes no completion
