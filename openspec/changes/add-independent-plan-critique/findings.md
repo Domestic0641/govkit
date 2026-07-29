@@ -271,11 +271,11 @@
   implementation and planning reconciliation. A context-isolated fresh reader
   found no material documentation blocker and its four editorial comments
   were applied.
-- **Status:** Fresh independent post-remediation re-review required. Execution
-  and its fresh-reader check do not certify their own correction.
-- **Recommended route:** Invoke `change-review add-independent-plan-critique`
-  to re-check Feedback Items 1-11 and the directly invalidated documentation,
-  workflow, plan, specification, and evidence surfaces.
+- **Status:** Superseded by the passing fresh independent re-review of
+  execution checkpoint `d619e441be4bc53f3d24c111b26c4ee7a4cb2ad7`
+  recorded below.
+- **Recommended route:** Complete Human Acceptance 1-2 before invoking
+  `change-complete add-independent-plan-critique`.
 
 ## Feedback Item 9: Consequential review findings need an explicit owner-input procedure
 
@@ -295,10 +295,13 @@
   focused question, credible options, evidence and uncertainty, trade-offs,
   recommendation, readiness effect, and durable separation of reviewer
   recommendation from owner decision.
-- **Status:** Resolved in remediation; fresh independent re-review required.
+- **Status:** Resolved and independently re-reviewed.
 - **Resolution evidence:** The shared standard now defines when to seek owner
   input, what to present, what not to delegate to the owner, how to record the
-  answer, and why an unresolved consequential choice blocks readiness.
+  answer, and why an unresolved consequential choice blocks readiness. Fresh
+  review at `d619e441be4bc53f3d24c111b26c4ee7a4cb2ad7`
+  found the procedure complete and consistent with all three consumer
+  workflows.
 
 ## Feedback Item 10: Reviewer availability is transport, not a separate method
 
@@ -313,9 +316,12 @@
 - **Disposition and correction route:** Accept. Rename the section to “Choose
   how to run the review,” state the equivalence directly, and retain one short
   ordered branch only for automatic versus owner-mediated packet transport.
-- **Status:** Resolved in remediation; fresh independent re-review required.
+- **Status:** Resolved and independently re-reviewed.
 - **Resolution evidence:** The standard now owns one review procedure with
-  two transports and uses plain-language branch instructions.
+  two transports and uses plain-language branch instructions. Fresh review at
+  `d619e441be4bc53f3d24c111b26c4ee7a4cb2ad7` confirmed that
+  the automatic and owner-mediated routes differ only in packet transport and
+  preserve the same read-only reviewer contract.
 
 ## Feedback Item 11: The same shared behavior applies to all three planning consumers
 
@@ -330,7 +336,36 @@
 - **Disposition and correction route:** Accept. Apply the shared procedure to
   all three capability contracts and remove route mechanics from the three
   wrapper adapters.
-- **Status:** Resolved in remediation; fresh independent re-review required.
+- **Status:** Resolved and independently re-reviewed.
 - **Resolution evidence:** The delta specifications reference the shared
   owner-decision behavior, while each wrapper retains only its
-  workflow-specific state and authority.
+  workflow-specific state and authority. Fresh review at
+  `d619e441be4bc53f3d24c111b26c4ee7a4cb2ad7` found no
+  material duplication of the shared classification, packet, finding,
+  reviewer-selection, or owner-decision method in the three adapters.
+
+## Fresh independent re-review result
+
+- **Source and checkpoint:** Owner-invoked `change-review` of execution
+  checkpoint `d619e441be4bc53f3d24c111b26c4ee7a4cb2ad7`.
+- **Scope:** Feedback Items 1-11 and the documentation, workflow adapters,
+  planning artifacts, delta specifications, evidence, requirements, risks,
+  and checks invalidated by their remediation. The earlier result for
+  unchanged surfaces was preserved.
+- **Evidence and assessment:** All 42 delivery tasks are checked. The 11 delta
+  requirements and 49 scenarios map to the shared planning-and-exploration
+  standard, the three phase-specific adapters, governance routing, and owner
+  orientation. Strict OpenSpec validation, focused relative-link checks,
+  distribution and changed-path checks, and committed-diff whitespace checks
+  passed. Independent fresh-reader assessment found the shared method,
+  owner-decision procedure, two review transports, wrapper responsibilities,
+  and concise README orientation clear and mutually consistent.
+- **Findings:** Feedback Items 1-11 are resolved. No additional material
+  `Review Finding` was identified; optional editorial preference alone did
+  not block the result.
+- **Limitations:** This documentation-led result cannot establish behavior of
+  every future host or model configuration. The standard requires each
+  workflow to record the actual reviewer configuration or limitation. Human
+  Acceptance 1-2 remain unrecorded and are not inferred by this review.
+- **Final result:** Passed. The change is ready for the two planned human
+  acceptance decisions, but not yet for completion.

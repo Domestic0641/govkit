@@ -374,3 +374,85 @@ behavior, evidence, acceptance, architecture, or implementation scope.
 - `git diff --check` passed.
 - **Limitation:** These checks establish structural consistency and writing
   hygiene; fresh independent re-review remains required.
+
+## Fresh independent re-review
+
+- **Reviewed execution checkpoint:**
+  `d619e441be4bc53f3d24c111b26c4ee7a4cb2ad7`.
+- **Source:** Owner-invoked `change-review` after the owner-input and
+  review-transport correction.
+- **Scope:** Feedback Items 1-11 and every documentation, workflow, plan,
+  specification, evidence, requirement, risk, or check surface invalidated by
+  their remediation. The earlier review result for unchanged surfaces was
+  preserved.
+
+### Upstream Verify result
+
+- **Completeness:** Passed. `openspec instructions apply` reports 42/42 tasks
+  complete. The three delta specifications contain 11 requirements and 49
+  scenarios; every requirement maps to the shared standard, governance
+  router, owner README, or one of the three workflow adapters.
+- **Correctness:** Passed. The shared standard implements proportional
+  classification, bounded packets, outside challenge, reviewer selection,
+  automatic and owner-mediated transport, actionable findings, owner
+  decisions, re-review, and durable records. Initiation, Update, and roadmap
+  development retain their phase-specific timing, persistence, authority,
+  approval, and return behavior.
+- **Coherence:** Passed. The result composes current upstream OpenSpec
+  artifact and Explore behavior without editing generated integration,
+  adding a phase or reviewer skill, introducing hidden state, or duplicating
+  the common method in the three workflow adapters.
+
+### Standards and documentation assessment
+
+- **Architecture, boundaries, and coding conventions:** Passed. The new
+  standard is the single owner of the common method; the three adapters are
+  narrow; implementation and change-record paths stay within the approved
+  boundary; and no removable controller, abstraction, compatibility path, or
+  unrelated implementation was introduced.
+- **Testing and evidence:** Passed with the recorded limitation below. Strict
+  validation, representative classification and correction scenarios,
+  real-plan review, link and distribution checks, and diff hygiene cover the
+  planned automated claims. Planned human judgment remains separate.
+- **Documentation plan:** Passed. The new standard contains the complete
+  explanation, governance routes to it, all three consumers link rather than
+  copy the method, and the README gives concise owner orientation while
+  linking the full procedure. `plan-review.md` and post-execution
+  `findings.md` remain distinct.
+- **Fresh-reader assessment:** For agents applying the new standard, the
+  purpose, owning workflow, review sequence, packet transport, decision point,
+  stop condition, and next step are explicit. `Context-isolated`,
+  `prompt-driven`, `declined`, and `waived` are explained where they are used.
+  The three adapter passages state their workflow-specific actor, state,
+  write boundary, and return. For owners, the README passage explains why
+  review may occur, who owns decisions and edits, where change-plan review is
+  recorded, and how it differs from post-execution review; its link leads to
+  the complete shared procedure instead of repeating it.
+
+### Review checks
+
+- `openspec validate add-independent-plan-critique --strict` passed.
+- Relative Markdown targets passed across the standard, governance, README,
+  three workflow adapters, and change-local planning and evidence records.
+- The action diff from pre-execution checkpoint `4c1754c` through
+  `d619e441` changes only the approved kit implementation and
+  `add-independent-plan-critique` records.
+- `.openspec-kit/distribution.txt` continues to include both changed
+  distributable roots.
+- `git diff --check 4c1754c..d619e44` passed.
+- The review began from a clean worktree on `main`; no unrelated dirt or
+  concurrent overlap affected the result.
+
+### Findings, result, and limitations
+
+- **Findings:** Feedback Items 1-11 are resolved and freshly re-reviewed. See
+  [review findings](findings.md). No additional material review finding was
+  identified.
+- **Overall result:** Passed. The corrected implementation is ready for Human
+  Acceptance 1-2.
+- **Limitations:** This documentation-led change cannot prove behavior of
+  every future host or model configuration. The delivered method therefore
+  requires the governing workflow to record the actual reviewer
+  configuration or limitation. Human acceptance remains unrecorded and is
+  not inferred from automated checks, execution observations, fresh-reader
+  evidence, or independent review.
