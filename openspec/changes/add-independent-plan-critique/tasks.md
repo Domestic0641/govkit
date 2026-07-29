@@ -73,8 +73,8 @@
 ## 11. Add the direct supporting plan-review entry point
 
 - [x] 11.1 Reconcile Feedback Item 12 and the approved thin-entry-point decision across the proposal, design, research, change-initiation and change-update deltas, a new `plan-review` capability delta, documentation plan, evidence, and delivery ledger without making the entry point a phase or common-method owner.
-- [ ] 11.2 Add `.agents/skills/plan-review/SKILL.md` as a read-only target qualifier that composes pending plans through `change-initiate`, approved or terminal plans through assessment-only `change-update`, and a directly continued execution or review through its retained parent phase.
-- [ ] 11.3 Update the shared standard, governance router, and owner README with the smallest direct-entry-point guidance; keep `change-initiate`, `change-update`, and `roadmap-develop` consuming the shared standard directly.
-- [ ] 11.4 Apply a context-isolated fresh-reader check to the new skill and changed standard, governance, and README passages; apply useful in-scope comments and record the packet, result, dispositions, and limitations.
-- [ ] 11.5 Exercise pending, approved, retained-parent, `not needed — owner-requested`, and ineligible routes; verify skill discovery, shared-method ownership, no nested consumer invocation, no new phase or delivery authority, links, distribution, strict OpenSpec validation, and diff hygiene.
-- [ ] 11.6 Record the correction evidence and invalidated review surface, checkpoint only exact remediation paths, and stop for fresh independent review.
+- [x] 11.2 Add `.agents/skills/plan-review/SKILL.md` as a read-only target qualifier that composes pending plans through `change-initiate`, approved or terminal plans through assessment-only `change-update`, and a directly continued execution or review through its retained parent phase.
+- [x] 11.3 Update the shared standard, governance router, and owner README with the smallest direct-entry-point guidance; keep `change-initiate`, `change-update`, and `roadmap-develop` consuming the shared standard directly.
+- [x] 11.4 Apply a context-isolated fresh-reader check to the new skill and changed standard, governance, and README passages; apply useful in-scope comments and record the packet, result, dispositions, and limitations.
+- [x] 11.5 Exercise pending, approved, retained-parent, `not needed — owner-requested`, and ineligible routes; verify skill discovery, shared-method ownership, no nested consumer invocation, no new phase or delivery authority, links, distribution, strict OpenSpec validation, and diff hygiene.
+- [x] 11.6 Record the correction evidence and invalidated review surface, checkpoint only exact remediation paths, and stop for fresh independent review.

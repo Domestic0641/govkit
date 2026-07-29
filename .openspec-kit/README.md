@@ -87,12 +87,18 @@ The kit installs these six phase-entering governed skills:
 Each skill defines its eligibility and stop boundary. The operations standard
 defines the bounded local checkpoint; push remains separately authorized.
 
-### Supporting documentation skill
+### Supporting skills
 
-`manage-documentation` is also delivered with the kit. It begins with a
-read-only assessment and does not enter a formal phase. It may apply an exactly
-approved bounded prompt-driven documentation update or route a durable change
-to `change-initiate`; see the
+Use [plan-review](../.agents/skills/plan-review/SKILL.md) to request
+independent review of one existing OpenSpec change without first deciding
+whether initiation, Update, or a current governing phase owns its plan. The
+skill checks that state read-only, then composes the workflow for unfinished
+planning, plan-only approval, or an already-active execution or review. It
+does not create a phase or grant correction or delivery authority.
+
+`manage-documentation` begins with a read-only assessment and does not enter a
+formal phase. It may apply an exactly approved bounded prompt-driven
+documentation update or route a durable change to `change-initiate`; see the
 [documentation-management guide](docs/documentation-management.md).
 
 ## What owners should expect
@@ -107,7 +113,8 @@ review](standards/planning-and-exploration.md#independently-review-a-completed-p
 before approval when their consequences or expected review benefit warrant it.
 The planning workflow owns all decisions and edits. Change-plan review is
 recorded in `plan-review.md`; the later post-execution `change-review` remains
-separate.
+separate. Owners may invoke `plan-review <change>` as the direct route for an
+existing change.
 
 The owner may explicitly override a repository-required prerequisite for one
 named target and result. Use this option judiciously. Before acting, the agent

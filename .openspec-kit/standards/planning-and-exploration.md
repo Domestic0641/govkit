@@ -20,6 +20,14 @@ the final handoff. Independent review is advisory and read-only. It does not
 create a phase, approve a plan, authorize delivery, replace human judgment, or
 replace post-execution review.
 
+An owner may invoke the
+[plan-review supporting skill](../../.agents/skills/plan-review/SKILL.md) to
+request review of a named existing OpenSpec change without first selecting
+the owning planning workflow. That skill qualifies the target and composes
+initiation, assessment-only Update, or the current governing phase. It owns no
+part of this method. Planning workflows apply this standard directly rather
+than invoking the supporting entry point.
+
 ### Classify review proportionally
 
 Classify the complete planning result and record the reasons. Counts, document

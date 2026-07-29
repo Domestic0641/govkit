@@ -391,6 +391,13 @@
   and approval with initiation, Update, or the retained governing phase; keep
   roadmap development and all three consumers applying the shared standard
   directly.
-- **Status:** Approved planning correction complete; bounded implementation,
-  validation, execution checkpoint, and fresh independent review remain.
-- **Resolution evidence:** Pending execution.
+- **Status:** Resolved in bounded implementation; fresh independent review
+  remains.
+- **Resolution evidence:** `.agents/skills/plan-review/SKILL.md` now provides
+  the direct state-aware entry point. The shared standard remains canonical;
+  governance and the README route the skill; the three planning consumers do
+  not invoke it. Pending, approved, retained-parent, owner-requested
+  `not needed`, and ineligible routes were exercised or traced. A
+  context-isolated fresh reader found the final routing mutually exclusive and
+  clear after its accepted comments were applied. Focused validation is
+  recorded in `evidence.md`.

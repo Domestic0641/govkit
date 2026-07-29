@@ -481,3 +481,99 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   independent review after execution. The earlier passing result remains
   valid for unchanged classification, packet, reviewer, finding,
   owner-decision, re-review, roadmap, and manual transport behavior.
+
+## Direct plan-review entry-point execution
+
+- **Planning checkpoint:**
+  `9e2717ebe6ccfcf3896ed243235e449dda01729a`.
+- **Implementation:** Added `.agents/skills/plan-review/SKILL.md` as a
+  non-phase-owning, read-only target qualifier. It composes unfinished initial
+  planning through `change-initiate`, a plan with approval or execution
+  evidence and no current phase through assessment-only `change-update`, and
+  a current execution or post-execution review through that retained parent
+  phase.
+- **Shared ownership:** The planning-and-exploration standard remains the
+  single owner of classification, packets, reviewer selection, findings,
+  owner decisions, re-review, and durable records. Governance and the README
+  expose the entry point. Focused searches found no invocation of the
+  supporting skill in `change-initiate`, `change-update`, or
+  `roadmap-develop`.
+- **Authority boundary:** `plan-review` owns no phase or write set and grants
+  no correction, planning, implementation, delivery, acceptance, completion,
+  archive, push, or publication authority. An owner request changes only
+  whether review runs, not what the review or owning workflow may do.
+
+### Route exercises
+
+- **Pending plan:** `openspec status --change add-toolkit-installation --json`
+  reported a complete `spec-driven` plan with no execution evidence or current
+  phase. The direct entry point selects `change-initiate`; it does not review
+  or edit that change itself.
+- **Approved or executed plan with no current phase:** The durable evidence
+  and checkpoints for `add-independent-plan-critique` show that execution has
+  begun. A fresh direct invocation therefore selects standalone
+  assessment-only `change-update`.
+- **Retained parent:** This correction executed inside the current execution
+  phase for `add-independent-plan-critique`. A direct plan-review request for
+  that same change retains execution and composes assessment-only Update
+  read-only.
+- **Owner-requested `not needed`:** The skill and shared standard preserve the
+  autonomous classification as `not needed — owner-requested review`; the
+  request triggers review without changing risk or authority.
+- **Ineligible target:** `openspec status --change
+  plan-review-missing-canary --json` returned exit 1 and “Change not found.”
+  The entry point reports that target failure with `Phase: None` rather than
+  selecting a workflow.
+
+### Direct-entry documentation fresh-reader check
+
+- **Packet:** `.agents/skills/plan-review/SKILL.md`; the direct-entry passage
+  in `.openspec-kit/standards/planning-and-exploration.md`; the governance
+  supporting-skill route; and the README supporting-skills and owner-facing
+  passages.
+- **Reader:** One context-isolated read-only agent with no planning or
+  implementation conversation and no write authority. Per-agent model and
+  reasoning controls were unavailable.
+- **Initial result:** The purpose, actor, object, read-only scope, no-phase and
+  no-delivery boundaries, shared-standard links, and high-level next step were
+  clear. The reader identified one misleading README phrase, ambiguous
+  terminal-state wording, an incomplete-plan/current-phase precedence gap,
+  unbounded record and checkpoint wording, missing conflict handling, and a
+  need to state that owner-requested review does not expand permission.
+- **Disposition:** Accepted every comment. The skill now bounds inspected
+  records and checkpoints to the named change, gives current phases
+  precedence, treats conflicting durable evidence as an ambiguity, names
+  mutually exclusive route states, and limits the owner-request effect. The
+  README now says the skill composes the workflow rather than “the owner.”
+- **Repeat result:** The same isolated reader verified that the final three
+  routing branches are mutually exclusive and clear and found no remaining
+  routing ambiguity.
+- **Limitation:** The reader assessed only the delivered passages. The
+  governing execution remains responsible for repository facts, links,
+  distribution, requirements, and active-change overlap.
+
+### Direct-entry validation
+
+- `openspec validate add-independent-plan-critique --strict` passed after the
+  new `plan-review` capability and affected initiation and Update deltas were
+  added.
+- Relative Markdown targets passed for all 13 changed and directly dependent
+  documents.
+- `.openspec-kit/distribution.txt` already includes `.agents/skills/` and
+  `.openspec-kit/`; no distribution metadata change was needed.
+- The new skill has one `name: plan-review` frontmatter entry, no
+  `Phase: plan-review` declaration, and 97 lines before final editorial
+  corrections.
+- Focused searches found no planning consumer invocation of the supporting
+  skill and no second copy of the common classification or review method.
+- `strengthen-project-exploration` already requires execution-time
+  requalification of the resulting skill inventory and preservation of
+  intervening canonical skills. No edit to that pending change was needed.
+- `git diff --check` passed.
+- **Execution checkpoint:** The `execute: add direct plan review entry point`
+  commit containing this record; its SHA is reported in the execution
+  handoff.
+- **Review status:** Feedback Item 12 and its directly changed capability,
+  skill, routing, documentation, evidence, and Human Acceptance 1 surface
+  require fresh independent review. This execution does not certify its own
+  correction.

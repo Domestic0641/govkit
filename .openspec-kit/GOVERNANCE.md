@@ -55,7 +55,7 @@ strategy normally uses
 approve a bypass by naming its target and waived protections. Record it in the
 state block and handoff.
 
-Current governed skills:
+Current phase-entering skills:
 
 - [Develop a roadmap](../.agents/skills/roadmap-develop/SKILL.md).
 - [Initiate a change](../.agents/skills/change-initiate/SKILL.md).
@@ -63,6 +63,14 @@ Current governed skills:
 - [Execute a change](../.agents/skills/change-execute/SKILL.md).
 - [Review a change](../.agents/skills/change-review/SKILL.md).
 - [Complete a change](../.agents/skills/change-complete/SKILL.md).
+
+Current supporting skills:
+
+- [Review an existing change plan](../.agents/skills/plan-review/SKILL.md)
+  qualifies the target read-only, then composes initiation, assessment-only
+  Update, or the current governing phase without owning a phase.
+- [Improve project documentation](../.agents/skills/manage-documentation/SKILL.md)
+  assesses documentation read-only before any separately authorized update.
 
 Skills name the standards they require. For prompt-driven writes, read only
 the standards relevant to the affected surface.
