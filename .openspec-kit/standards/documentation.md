@@ -244,9 +244,9 @@ For example:
 
 ### Check the writing as a new reader
 
-For every new or materially rewritten instruction, read the actual passage
-without relying on its planning artifacts. Apply this compact editorial
-rubric:
+For every new or materially rewritten documentation passage, read the actual
+passage without relying on its planning artifacts. Apply this compact
+editorial rubric:
 
 - The reader can identify the purpose, actor, action, object, and next step.
 - Approval, permission, safety, prerequisite, scope, and stop boundaries are
@@ -263,58 +263,28 @@ rubric:
 - Link text states what the destination provides. When a destination is
   included in the reader packet, it contains the promised information.
 
-During a substantial standalone `manage-documentation` assessment, obtain one
-context-isolated fresh-reader observation after the governing agent records
-its passage observations and before it prepares the recommendation report.
-During execution, obtain one read-only cold-reader observation after writing
-and before validation for every substantively new or rewritten documentation
-surface. Independent review applies the rubric to the delivered passages and
-verifies execution's reader evidence without delegating another reader. Small
-mechanical changes such as an unambiguous link or typo correction do not
-require a reader observation.
-
 Provide only the intended audience, reader task, actual passage and directly
 necessary links, explicit owner scope constraints, and this rubric. Exclude
 planning and implementation rationale, evidence, and unrelated repository
 context. Ask the reader to report comprehension, editorial findings, specific
 recommendations, and limitations without editing.
 
-When subagents are available, use one read-only subagent with no inherited
-conversation for each required standalone-assessment or execution
-observation; do not substitute the governing agent's reread. If the
-environment cannot provide an isolated reader, record the missing observation
-and limitation rather than claiming it passed.
-
-When explicit configuration is supported, prefer `gpt-5.6-terra` with medium
-reasoning and no inherited conversation. This is a cost preference, not a
-portable requirement.
-
-During standalone assessment, evaluate every fresh-reader comment against the
-actual passages, owner scope, applicable standards, and project facts.
-Incorporate useful comments into the applicable deficiency-specific
-recommendations. Record the reader's contribution, rejected comments with
-reasons, and limitations in the recommendation report. The reader does not
-determine scope, facts, authority, or the final recommendation set.
-
-During execution, apply every useful recommendation that remains within the
-approved result. If the correction substantively rewrites the surface, repeat
-the cold read. Report a recommendation that expands behavior, permissions,
-architecture, workflow, or another approved boundary through the governing
-correction route; do not apply it as an editorial change.
+When an owning skill requires a reader observation, prefer one read-only
+subagent with no inherited conversation. If an isolated reader is unavailable,
+the governing agent may reread only the supplied packet from the intended
+reader's perspective. Label that result a simulated-reader self-check, record
+the limitation, and do not claim that it is fresh or independent.
 
 A cold reader can judge only the supplied surface. The governing agent remains
 responsible for repository-wide discoverability, missing inbound links,
 canonical ownership, complete hierarchy, factual accuracy outside the packet,
 and contradictions that require broader context.
 
-Record whether the observation belongs to standalone assessment or execution,
-the passage, intended reader, reader configuration when known, findings,
-accepted and rejected recommendations, execution corrections when applicable,
-final result, and limitations in the location required by the active
-workflow. For standalone assessment, that location is the recommendation
-report. When no durable execution evidence file is authorized, include the
-record in the action's handoff. Automated spelling or style tools may find
-mechanical issues, but they do not replace reader judgment.
+Record the passage, intended reader, reader configuration when known, findings,
+accepted and rejected recommendations, resulting action when applicable,
+final result, and limitations in the location required by the owning skill.
+Automated spelling or style tools may find mechanical issues, but they do not
+replace reader judgment.
 
 ## Avoid unnecessary repetition and conflicting guidance
 

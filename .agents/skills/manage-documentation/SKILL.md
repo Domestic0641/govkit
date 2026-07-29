@@ -108,9 +108,11 @@ defects.
 After completing those passage observations and before preparing the
 recommendation report, run the documentation standard's
 [fresh-reader procedure](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader).
-Use one context-isolated read-only subagent for a substantial assessment,
-including a whole-repository sweep. Evaluate every reader comment against the
-actual passages, applicable standards, project facts, and owner scope.
+For a substantial assessment, including a whole-repository sweep, use one
+context-isolated read-only subagent when available. If an isolated reader is
+unavailable, use the standard's labeled simulated-reader fallback and do not
+claim that it was fresh or independent. Evaluate every reader comment against
+the actual passages, applicable standards, project facts, and owner scope.
 Incorporate useful comments into the applicable deficiency-specific
 recommendations, and record the reader's contribution, rejected comments with
 reasons, and limitations in the report. The reader does not determine scope,
@@ -124,7 +126,8 @@ Present one recommendation report containing:
 - the declared coverage record, including passage-specific writing
   observations for every document or skill claimed as deeply reviewed in a
   substantial or whole-repository assessment;
-- the fresh reader's contribution, comment dispositions, and limitations;
+- the reader observation's contribution, comment dispositions, and
+  limitations;
 - assessment-only targets and the governed route required to correct them;
 - each deficiency and its complete record above;
 - entry points or copies to reconcile and excluded governed surfaces; and

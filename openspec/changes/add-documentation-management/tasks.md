@@ -121,6 +121,6 @@
 ## 17. Simplify Reader-Procedure Ownership
 
 - [x] 17.1 Reconcile the owner-approved responsibility boundary across the design, documentation-management specification, task ledger, and evidence: keep the shared standard workflow-neutral, let invoking skills own timing and feedback handling, allow only a labeled simulated-reader fallback, and remove the durable model pin.
-- [ ] 17.2 Simplify the documentation standard and align `manage-documentation` and `change-execute` without changing the established assessment, execution, or review routing.
-- [ ] 17.3 Cold-read the corrected substantive passages, evaluate the comments within the approved scope, and record the runtime reader configuration and limitations without making it a portable requirement.
-- [ ] 17.4 Run focused ownership, fallback, model-neutrality, routing, link, distribution, managed-block, strict OpenSpec, and `git diff --check` validation; update evidence; checkpoint exact paths; and stop for fresh independent review.
+- [x] 17.2 Simplify the documentation standard and align `manage-documentation` and `change-execute` without changing the established assessment, execution, or review routing.
+- [x] 17.3 Cold-read the corrected substantive passages, evaluate the comments within the approved scope, and record the runtime reader configuration and limitations without making it a portable requirement.
+- [x] 17.4 Run focused ownership, fallback, model-neutrality, routing, link, distribution, managed-block, strict OpenSpec, and `git diff --check` validation; update evidence; checkpoint exact paths; and stop for fresh independent review.

@@ -1937,3 +1937,76 @@ roadmap-owned.
   IDs, accepted specifications, generated workflows, completion, archive,
   installation, upgrade, push, or publication. `ADM-R20` remains
   roadmap-owned.
+
+## Reader-procedure ownership remediation
+
+- **Plan checkpoint:** `599fc30` (`change-update: simplify documentation
+  reader ownership`) reconciled the approved responsibility boundary before
+  implementation.
+- **Shared standard:** The new-reader section now contains only the editorial
+  rubric, restricted packet, real-reader preference, labeled
+  simulated-reader fallback, reader limitations, and generic observation
+  fields. It contains no standalone-assessment timing, execution timing,
+  review routing, comment disposition, or fixed model preference.
+- **Invoking skills:** `manage-documentation` owns the substantial-assessment
+  trigger, placement before recommendations, comment evaluation, and
+  recommendation-report record. `change-execute` owns the substantive-writing
+  trigger, placement after writing and before validation, in-scope correction
+  handling, repeat rule, expanded-boundary route, mechanical exception, and
+  execution evidence. `change-review` remains unchanged from `0396207`.
+- **Fallback:** When no isolated subagent is available, the governing agent
+  may reread only the restricted packet from the intended reader's
+  perspective. The result must be labeled a simulated-reader self-check, its
+  limitation must be recorded, and it cannot be reported as fresh or
+  independent.
+- **Runtime reader:** One read-only `gpt-5.6-terra` subagent used low reasoning
+  with no inherited conversation. This was a runtime choice for the narrow
+  reading task, not a durable model recommendation. The reader received only
+  the corrected standard, `manage-documentation`, and `change-execute`
+  passages, intended audience and task, owner constraints, and editorial
+  rubric. It received no planning records, evidence, Git history, roadmaps, or
+  unrelated repository context and made no edits.
+- **Reader result and disposition:** The reader passed purpose, actor, action,
+  object, next steps, terminology, references, responsibility split, timing,
+  scope, correction boundaries, fallback labeling, constraint ordering, and
+  link text. It identified one material ambiguity between the standard's
+  narrower “instruction” noun and execution's “documentation surface.”
+  The recommendation was accepted: the standard now says “documentation
+  passage.” The localized terminology correction did not substantively
+  rewrite the surface, so it did not require another reader call.
+- **Reader limitations:** The reader assessed only the supplied passages. It
+  did not assess repository-wide ownership, discoverability, factual
+  accuracy, planning alignment, Git state, or `change-review` behavior; the
+  governing remediation performed the applicable focused checks.
+
+### Focused and strict validation
+
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications.
+- `openspec.cmd instructions apply --change add-documentation-management
+  --json` reported all 76 tasks complete.
+- Focused ownership checks confirmed that the standard's new-reader section
+  contains no workflow or model-specific rule; the two invoking skills contain
+  their respective timing and feedback handling; and the simulated fallback
+  cannot be represented as fresh or independent.
+- `change-review` is unchanged from `0396207`. The established standalone
+  assessment, execution, and review routing therefore remains intact.
+- All relative links in the three corrected implementation files resolve.
+  All seven delivered skills retain `name` and `description` frontmatter.
+- `.openspec-kit/distribution.txt` remains exactly `.agents/skills/` and
+  `.openspec-kit/`. The root managed `AGENTS.md` block still matches
+  `.openspec-kit/templates/agents-block.md`.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
+### Ownership-remediation handoff
+
+The four inline comments are resolved without changing the intended reader
+routing. The shared standard is workflow-neutral, the invoking skills own
+timing and feedback handling, the self-reread fallback is explicitly
+simulated, and durable model selection is portable. This remediation does not
+certify itself or close the review. After the exact local checkpoint, the next
+normal action remains a fresh independent
+`change-review add-documentation-management`. `ADM-R20` remains separately
+roadmap-owned.
