@@ -6,13 +6,14 @@ system, and surface risks without imposing a fixed deliverable. That
 flexibility is valuable, and the Governance Kit already composes Explore from
 `change-initiate` and `roadmap-develop`.
 
-The gap is not basic brainstorming. The kit does not have one reusable owner
-for deciding when exploration should deepen, how to challenge the premise,
-when to research current external choices, how to compare minimal and durable
-designs, or how to make conclusions useful to a later governed action. The
-existing planning skills partly address those questions, but direct
-exploration has no kit-owned entry point and the method is not consistently
-shared.
+The gap is not basic brainstorming. The kit does not have one reusable
+planning-quality owner for deciding when exploration should deepen, how to
+challenge the premise, when to research current external choices, how to
+compare minimal and durable designs, how to preserve substantial exploration
+for later planning, or how a completed plan should receive independent
+challenge. The existing planning skills partly address those questions, but
+direct exploration has no kit-owned entry point and the related methods are
+not consistently shared.
 
 The current generated `.codex/skills/openspec-explore/SKILL.md` is upstream
 integration, not a distributable custom workflow. Editing or copying it would
@@ -39,17 +40,22 @@ requirement and shared workflow text can change before this plan executes.
 **Goals:**
 
 - Preserve upstream Explore as the flexible exploration engine.
-- Add one shared, proportional method for decision-useful project
-  exploration.
+- Extend one shared planning-and-exploration standard with a proportional
+  method for decision-useful project exploration.
 - Give owners one discoverable direct entry point that works before or during
   governed planning without creating a new lifecycle phase.
 - Strengthen premise challenge, audience and outcome framing, project
   grounding, current-source research, alternatives, build-versus-reuse
   analysis, and decision handoff where they matter.
+- Make the consequential handoff substantial enough for a receiving roadmap,
+  initiation, or update workflow to preserve the research and rationale in its
+  canonical planning artifacts.
 - Keep simple questions lightweight and allow exploration to remain open-ended
   when reaching a conclusion would be premature.
 - Reuse the same method in change initiation and roadmap development while
   preserving their distinct authority, artifacts, and stops.
+- Use the same method in Change Update only for consequential ambiguity inside
+  an otherwise eligible outcome-preserving correction.
 - Work honestly on hosts with or without subagent support.
 
 **Non-Goals:**
@@ -72,9 +78,17 @@ requirement and shared workflow text can change before this plan executes.
 ### Keep OpenSpec Explore and add a thin kit-owned wrapper
 
 Add `.agents/skills/explore-develop/SKILL.md` as the direct Governance Kit
-entry point. It loads the shared exploration standard and composes the
-installed upstream OpenSpec Explore skill for its curious, adaptive, grounded
-thinking stance.
+entry point. It loads the exploration section of the shared
+planning-and-exploration standard and composes the installed upstream OpenSpec
+Explore skill for its curious, adaptive, grounded thinking stance.
+
+Here, **compose** means the same wrapper pattern used by the kit's other
+OpenSpec-facing skills: the agent loads and follows the current installed
+upstream skill or instructions for upstream-owned behavior, then applies the
+kit-owned governance layer around it. It is not a second lifecycle phase, a
+subprocess, or a copy of the upstream prompt. On hosts that cannot
+programmatically invoke one skill from another, the wrapper reads and applies
+both instruction layers in the same agent task.
 
 The wrapper adds only Governance Kit behavior:
 
@@ -82,7 +96,7 @@ The wrapper adds only Governance Kit behavior:
 - proportional deepening triggers;
 - shared research, alternative, and decision-completeness expectations;
 - repository-specific source and conflict awareness;
-- a concise optional handoff; and
+- a substantial self-contained handoff for consequential exploration; and
 - exact routing to the next workflow when the owner wants durable action.
 
 It does not reproduce upstream examples, diagrams, OpenSpec artifact
@@ -97,10 +111,13 @@ of the flexible behavior already exists upstream. Adding the method only to
 the two planning skills was rejected because it would leave direct
 exploration undiscoverable and keep the reusable rules duplicated.
 
-### Put the cross-cutting method in an exploration-and-framing standard
+### Extend one planning-and-exploration standard
 
-Add `.openspec-kit/standards/exploration-and-framing.md`. It owns the method
-used by `explore-develop`, `change-initiate`, and `roadmap-develop`:
+`add-independent-plan-critique` first adds
+`.openspec-kit/standards/planning-and-exploration.md` and its independent-plan-
+review section. This change extends that same document with a separate
+exploration section used by `explore-develop`, `change-initiate`,
+`roadmap-develop`, and the bounded ambiguity path in `change-update`:
 
 - establish the actual question, desired outcome, audience, constraints, and
   decision that exploration could affect;
@@ -117,15 +134,22 @@ used by `explore-develop`, `change-initiate`, and `roadmap-develop`:
   compatibility, recovery, and proof consequences;
 - recommend only when asked or when evidence clearly supports a route, while
   preserving unresolved owner choices; and
-- produce a concise decision handoff when the discussion has become actionable
-  or needs to cross into another governed workflow.
+- produce a substantial, organized decision handoff when consequential
+  exploration becomes actionable or needs to cross into another governed
+  workflow.
 
-This does not belong solely in `architecture-and-design.md`. Architecture is
-one important lens, but the method also covers product premise, audience,
-research quality, current external landscape, scope, strategy, evidence, and
-handoff. The exploration standard links the architecture and
-research-and-decisions standards at their points of need instead of copying
-them.
+The combined standard is cohesive because both sections improve planning
+quality at different times: exploration challenges and develops choices
+before or during planning, while independent review challenges a completed
+planning result from fresh context. It keeps separate subsections, triggers,
+authority, and outputs so neither method becomes a hidden step of the other.
+
+These rules do not belong solely in `architecture-and-design.md`.
+Architecture is one important lens, but the combined method also covers
+product premise, audience, research quality, current external landscape,
+scope, strategy, evidence, independent challenge, and handoff. The standard
+links architecture and research-and-decisions at their points of need instead
+of copying them.
 
 ### Choose exploration depth from consequence and uncertainty
 
@@ -176,7 +200,8 @@ it names the correct owner and stops:
 - multi-change objective or strategy development routes to
   `roadmap-develop`;
 - one durable core outcome routes to `change-initiate`;
-- an approved-plan correction routes to `change-update`;
+- an approved-plan correction routes to `change-update`, which may reuse the
+  exploration method only within its outcome-preserving boundary;
 - implementation routes to the applicable execution workflow only after its
   normal eligibility and approval checks.
 
@@ -190,27 +215,69 @@ OpenSpec exploration guide describes Explore as read-only, and the kit needs a
 clear owner boundary. The wrapper may therefore narrow upstream behavior
 without forking it.
 
-### Make the handoff conversational, concise, and optional
+### Make consequential handoffs substantial and self-contained
 
-When exploration reaches a useful decision boundary, the response includes
-only the applicable parts of an `Exploration Handoff`:
+When exploration reaches a decision boundary that may feed roadmap
+development, change initiation, or an approved-plan correction, the response
+provides a substantial `Exploration Handoff`. It contains enough evidence and
+rationale for a receiving agent—even in a fresh task—to understand and record
+the material reasoning without repeating the investigation:
 
-- problem, desired outcome, and audience;
-- material facts and source limitations;
-- assumptions and owner decisions;
-- viable options and trade-offs;
-- recommendation and rationale, when warranted;
-- unresolved questions and revisit triggers; and
-- exact next action, if any.
+- the problem, desired outcome, audience, constraints, and decision to make;
+- the inspected project surfaces and what the current system does;
+- external sources, inspection dates when relevant, findings, and
+  limitations;
+- facts, assumptions, owner decisions, unknowns, and confidence;
+- credible options, comparative trade-offs, packages or services considered,
+  minimal and durable routes where they differ, and the do-nothing baseline;
+- the recommended route and detailed rationale, when warranted;
+- rejected paths and why they were rejected;
+- material architecture, security, data, compatibility, operational,
+  distribution, rollback, and proof consequences;
+- unresolved decisions, validation needs, risks, and revisit triggers; and
+- the exact next governed action and the planning surfaces likely to preserve
+  the result.
 
-This is a response structure, not a new file or required template. Tiny
-questions can omit it. Planning workflows may incorporate the relevant
-conclusions into their existing canonical artifacts under their own authority.
+The handoff is intentionally substantial for consequential work; "concise"
+means organized and non-repetitive, not abbreviated. It is a response
+structure, not a new project-owned file. Tiny questions can omit it.
 
-A mandatory exploration document was rejected because it would compete with
-change designs, roadmap support briefs, and research records. An entirely
-unstructured ending was rejected because important decisions and unknowns
-would be easy to lose at workflow boundaries.
+When exploration is embedded inside `change-initiate`, `roadmap-develop`, or
+`change-update`, the owning workflow must preserve the applicable detailed
+research, sources, rationale, alternatives, rejected paths, and open decisions
+in its existing canonical artifacts or an already permitted support record.
+It must not reduce the handoff to a conclusion that loses the basis for later
+review. Direct exploration remains read-only, so a subsequent fresh task
+receives the handoff as its bounded planning packet rather than relying on
+hidden conversation history.
+
+A mandatory standalone exploration document was rejected because it would
+compete with change designs, roadmap support briefs, and research records. A
+thin handoff was rejected because the receiving planning agent would have to
+redo research or preserve an unsupported conclusion.
+
+### Let Change Update explore only within its existing boundary
+
+`change-update` normally receives an exact, outcome-preserving correction and
+should remain direct when the affected planning surfaces and consequences are
+already known. It composes `explore-develop` only when an otherwise eligible
+correction still has material uncertainty about architecture, dependencies,
+packages, failure behavior, validation, or another consequential design
+choice.
+
+The embedded exploration retains the `update`, `execution`, or `review` parent
+phase and remains read-only. Update owns any correction proposal, approval,
+artifact edit, and checkpoint. If exploration indicates that the roadmap
+objective, item, sequence, change boundary, proof strategy, ultimate outcome,
+or an independent outcome must change, Update stops and routes to
+`roadmap-develop` or a new change instead of using exploration to stretch its
+authority.
+
+Always invoking exploration from Update was rejected because most corrections
+are deliberately bounded and already diagnosed. Never invoking it was
+rejected because a material discovery can preserve the outcome while still
+requiring a consequential design choice before an exact correction proposal
+is honest.
 
 ### Exploration remains useful without subagents
 
@@ -247,10 +314,11 @@ The responsibility map is:
 | Surface | Responsibility |
 |---|---|
 | Upstream OpenSpec Explore | Flexible thinking stance, codebase investigation, option exploration, visualization, and OpenSpec-aware context discovery |
-| `exploration-and-framing.md` | Shared depth triggers, framing, premise challenge, evidence distinctions, alternative analysis, decision completeness, and handoff method |
+| `planning-and-exploration.md` | Separate exploration and independent-review sections; shared depth triggers, framing, premise challenge, evidence distinctions, alternative analysis, decision handoff, and completed-plan challenge |
 | `explore-develop` | Direct invocation, upstream composition, read-only boundary, local procedure, and next-workflow routing |
 | `change-initiate` | Decide when plan uncertainty needs exploration and own all change artifacts, approval, review, and planning stops |
 | `roadmap-develop` | Decide when strategic uncertainty needs exploration and own recommendation, owner approval, roadmap artifacts, and strategic stops |
+| `change-update` | Decide when an eligible outcome-preserving correction needs bounded exploration and own the correction proposal, approval, artifacts, and update stop |
 | Governance and managed root block | Discoverability, state selection, authority, phase continuity, and canonical footer |
 | README | Concise human orientation and examples |
 | OpenSpec specifications | Observable normative behavior |
@@ -265,9 +333,9 @@ copying them.
 | Changed behavior | Audience | Canonical owner | Action | Proof |
 |---|---|---|---|---|
 | Direct governed exploration entry point | Owners and agents | `.openspec-kit/README.md` and `.openspec-kit/GOVERNANCE.md` | UPDATE concise orientation and route | Link and terminology checks plus representative invocation |
-| Reusable exploration method | Agents maintaining or using the kit | `.openspec-kit/standards/exploration-and-framing.md` | ADD focused standard | Responsibility-map review and scenario checks |
+| Reusable planning and exploration methods | Agents maintaining or using the kit | `.openspec-kit/standards/planning-and-exploration.md` | UPDATE the predecessor-created standard with a separate exploration section | Responsibility-map review and scenario checks |
 | Direct wrapper procedure | Invoking agents | `.agents/skills/explore-develop/SKILL.md` | ADD skill | Skill discovery, read-only boundary, and scenario checks |
-| Planning and roadmap consumption | Planning agents | Existing `change-initiate` and `roadmap-develop` skills | UPDATE local triggers and references only | Search for duplicate method text and exercise both routes |
+| Planning, roadmap, and bounded correction consumption | Planning agents | Existing `change-initiate`, `roadmap-develop`, and `change-update` skills | UPDATE local triggers and references only | Search for duplicate method text and exercise all three routes |
 | Installed skill inventory and positioning | Owners and maintainers | Distribution contract and README | UPDATE without hard-coded stale counts where avoidable | Distribution and stale-count checks |
 | Generated OpenSpec integration explanation | Source maintainers | Root `README.md` | NONE unless implementation changes its described boundary; the generated skill remains untouched | Confirm no generated skill edit and no inaccurate root text |
 | Documentation index | Project contributors | `docs/README.md` | NONE because the existing index already routes kit standards and workflow guidance through canonical entry points | Link check confirms no orphaned durable document |
@@ -282,6 +350,9 @@ skill are kit-owned distributable instructions; the change-local
   Keep a written responsibility map, reference upstream rather than copying
   its prompt, inspect the applicable upstream skill during implementation, and
   fail focused review on duplicated behavior.
+- **[Risk] The combined standard blurs exploration and independent review.** →
+  Keep separate named sections, timing, independence, outputs, and authority;
+  consumers link only to the section they use.
 - **[Risk] The proportional rule remains subjective.** → Use observable
   consequence and uncertainty triggers, require the agent to state why it
   deepened when that affects the answer, and test representative boundary
@@ -308,10 +379,12 @@ skill are kit-owned distributable instructions; the change-local
 1. Requalify this pending plan after the two named active changes are accepted
    and archived; reconcile changed skill inventory, reviewer integration, and
    consumer wording through `change-update`.
-2. Add the shared standard and its links to existing standards.
+2. Extend the predecessor-created planning-and-exploration standard with its
+   separate exploration section and links to existing standards.
 3. Add `explore-develop` and update governance and human routing.
-4. Replace duplicated exploration procedure in `change-initiate` and
-   `roadmap-develop` with local triggers and references to the shared method.
+4. Replace duplicated exploration procedure in `change-initiate`,
+   `roadmap-develop`, and the bounded uncertainty path in `change-update` with
+   local triggers and references to the shared method.
 5. Update accepted specifications and distribution expectations.
 6. Run focused scenario, link, distribution, generated-integration, strict
    OpenSpec, and diff checks.

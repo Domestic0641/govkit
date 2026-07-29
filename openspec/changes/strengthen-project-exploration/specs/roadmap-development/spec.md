@@ -7,10 +7,12 @@ method when a proposed revision could change the objective, sequence, scope,
 architecture, or proof of success and current evidence does not resolve
 important ambiguity, risks, trade-offs, or multiple credible approaches.
 
-Exploration SHALL retain the roadmap-development phase and apply the shared
-exploration-and-framing standard proportionally. Roadmap development SHALL
-remain the owner of the recommendation, owner approval, project-owned
-artifacts, and strategic stop.
+Exploration SHALL retain the roadmap-development phase and apply the
+exploration section of the shared planning-and-exploration standard
+proportionally. Roadmap development SHALL preserve the applicable detailed
+research and rationale in the approved roadmap or a warranted support brief
+and SHALL remain the owner of the recommendation, owner approval,
+project-owned artifacts, and strategic stop.
 
 The skill SHALL examine the actual project objective, relevant source code,
 configuration, tests, documentation, Git history, planning artifacts, other

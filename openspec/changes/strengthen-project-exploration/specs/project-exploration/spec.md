@@ -4,9 +4,14 @@
 The kit SHALL provide `explore-develop` as its primary direct entry point for
 thinking through a project idea, problem, investigation, or consequential
 choice before or during governed work. The skill SHALL compose the current
-applicable upstream OpenSpec Explore behavior and the shared
-exploration-and-framing standard rather than copy, fork, or replace the
-upstream workflow.
+applicable upstream OpenSpec Explore behavior and the exploration section of
+the shared planning-and-exploration standard rather than copy, fork, or
+replace the upstream workflow.
+
+Composition SHALL mean loading and applying current upstream-owned
+instructions inside the kit-owned wrapper, then applying the kit's state,
+depth, authority, and handoff rules. It SHALL NOT require a subprocess,
+another lifecycle phase, or a copied upstream prompt.
 
 Direct exploration SHALL remain prompt-driven with `Phase: None`. Exploration
 that directly concerns an unfinished governed phase SHALL retain that parent
@@ -24,6 +29,10 @@ new phase.
 #### Scenario: Current upstream skill already provides flexible exploration
 - **WHEN** the applicable OpenSpec Explore skill provides codebase investigation, option exploration, visualization, or OpenSpec context discovery
 - **THEN** `explore-develop` delegates or references that behavior and adds only the approved governance-specific method and boundaries
+
+#### Scenario: Host cannot programmatically invoke another skill
+- **WHEN** the host cannot call upstream Explore as a nested tool or subprocess
+- **THEN** the wrapper reads and applies the current upstream and kit-owned instruction layers in the same agent task
 
 ### Requirement: Proportional exploration depth
 Every exploration SHALL begin with the smallest relevant orientation to the
@@ -124,15 +133,26 @@ more information is available.
 `explore-develop` SHALL NOT write project-owned artifacts, modify planning
 artifacts, initiate or update a change, mutate a roadmap, implement, or
 silently enter another governed phase. When the owner wants to capture or act
-on an exploration result, it SHALL provide the smallest useful conversation
+on an exploration result, it SHALL provide a self-contained conversation
 handoff and name the exact owning workflow whose normal target and authority
 checks must run next.
 
-The handoff SHALL include only the applicable problem, outcome, audience,
-material facts and limitations, assumptions and owner decisions, viable
-options and trade-offs, recommendation, unresolved questions, revisit
-triggers, and next action. It SHALL be optional for a simple inquiry and SHALL
-NOT create a mandatory `exploration.md` or equivalent artifact.
+For consequential exploration, the handoff SHALL be substantial enough for a
+receiving roadmap, initiation, or update agent—including one in a fresh
+task—to preserve the material research and rationale without repeating the
+investigation. It SHALL include the applicable problem, outcome, audience,
+constraints, inspected project surfaces, external sources and findings,
+facts, limitations, assumptions, owner decisions, credible options and
+trade-offs, packages or services considered, recommendation and rationale,
+rejected paths, material consequences, unresolved questions, validation
+needs, risks, revisit triggers, and next action.
+
+When exploration is embedded, the owning planning workflow SHALL record the
+applicable detailed research, sources, rationale, alternatives, rejected
+paths, and open decisions in its canonical planning artifacts or a support
+record that workflow already permits. The handoff MAY remain lightweight for
+a simple inquiry and SHALL NOT create a mandatory `exploration.md` or
+equivalent artifact.
 
 #### Scenario: Exploration remains open
 - **WHEN** the owner wants to continue thinking and no durable action is requested
@@ -140,11 +160,15 @@ NOT create a mandatory `exploration.md` or equivalent artifact.
 
 #### Scenario: One durable outcome is ready to plan
 - **WHEN** the owner wants to capture one coherent core change
-- **THEN** exploration recommends `change-initiate` with a decision-ready handoff and waits for that skill to establish authority
+- **THEN** exploration recommends `change-initiate` with a self-contained planning handoff and waits for that skill to establish authority
 
 #### Scenario: Multi-change strategy is needed
 - **WHEN** the conclusion defines or changes an objective requiring several sequenced changes
-- **THEN** exploration recommends `roadmap-develop` and does not write the roadmap
+- **THEN** exploration recommends `roadmap-develop` with a self-contained strategic handoff and does not write the roadmap
+
+#### Scenario: Consequential exploration is embedded in planning
+- **WHEN** `change-initiate`, `roadmap-develop`, or an eligible `change-update` uses exploration to resolve material uncertainty
+- **THEN** the owning workflow preserves the applicable research, sources, rationale, alternatives, rejected paths, and open decisions instead of recording only the conclusion
 
 #### Scenario: Approved plan needs correction
 - **WHEN** exploration during later work identifies a material correction to an approved plan
@@ -163,7 +187,8 @@ session.
 Subagents MAY gather bounded read-only evidence when the host and governing
 workflow permit them, but that assistance SHALL NOT be labeled an independent
 plan review. Independent challenge of a completed plan SHALL remain governed
-by the separate independent-plan-review method.
+by the independent-review section of the shared planning-and-exploration
+standard.
 
 #### Scenario: No subagent facility is available
 - **WHEN** consequential exploration is needed but the host cannot create an isolated or delegated agent
@@ -171,4 +196,4 @@ by the separate independent-plan-review method.
 
 #### Scenario: Completed plan needs independent critique
 - **WHEN** exploration has informed a complete plan that meets an independent-review trigger
-- **THEN** the owning planning workflow applies the independent-plan-review standard after exploration rather than treating exploratory self-challenge as independent review
+- **THEN** the owning planning workflow applies the independent-review section of the shared planning-and-exploration standard rather than treating exploratory self-challenge as independent review

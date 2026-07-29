@@ -72,7 +72,7 @@ testing, and operational lenses.
 Those methods are valuable references, but the complete workflow assumes
 gstack-specific modes, interaction patterns, persistence, and companion
 skills. Importing it would overlap OpenSpec Explore and the Governance Kit's
-separate independent-plan-review work.
+independent-review section in the shared planning-and-exploration standard.
 
 ### Superpowers Brainstorming and Writing Plans
 
@@ -160,8 +160,9 @@ point.
 
 ## Recommendation
 
-Choose Option A. Keep upstream OpenSpec Explore, add the
-exploration-and-framing standard, and expose a thin `explore-develop` wrapper.
+Choose Option A. Keep upstream OpenSpec Explore, extend the shared
+planning-and-exploration standard with a separate exploration section, and
+expose a thin `explore-develop` wrapper.
 
 Borrow these techniques:
 

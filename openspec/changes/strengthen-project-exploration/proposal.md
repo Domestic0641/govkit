@@ -16,11 +16,12 @@ make project exploration more consistently decision-useful.
 
 ## What Changes
 
-- Add a shared exploration-and-framing standard that defines a proportional
-  method for grounding a question, challenging its premise, separating facts
-  from assumptions, investigating current project and primary-source
-  evidence, comparing credible alternatives, and handing off decisions and
-  unknowns.
+- Extend the shared planning-and-exploration standard established by
+  `add-independent-plan-critique` with a separate exploration section. That
+  section defines a proportional method for grounding a question, challenging
+  its premise, separating facts from assumptions, investigating current
+  project and primary-source evidence, comparing credible alternatives, and
+  handing off decisions and unknowns.
 - Add a thin distributed `explore-develop` skill as the Governance Kit's
   primary direct exploration entry point. It composes the installed upstream
   OpenSpec Explore skill instead of copying or locally modifying it.
@@ -36,13 +37,19 @@ make project exploration more consistently decision-useful.
 - Keep `explore-develop` read-only and outside a lifecycle phase. It may
   investigate before or during governed work, but it does not write project
   artifacts, initiate a change, revise a plan, or silently switch phases.
-- Give direct exploration a concise conversation handoff when useful:
-  problem and audience, facts and limitations, assumptions, viable options
-  and trade-offs, recommendation when warranted, open decisions, and the exact
-  next governed action.
+- Give consequential exploration a substantial, self-contained conversation
+  handoff that preserves the problem and audience, detailed research and
+  sources, facts and limitations, assumptions, viable options and trade-offs,
+  rationale, rejected paths, recommendation when warranted, open decisions,
+  and the exact next governed action. The handoff must be sufficient for
+  `roadmap-develop`, `change-initiate`, or `change-update` to record the
+  relevant reasoning in its canonical planning artifacts without reconstructing
+  the exploration.
 - Make `change-initiate` and `roadmap-develop` consume the shared method when
-  material uncertainty can change a plan or strategy, while retaining their
-  existing artifact, approval, and stop boundaries.
+  material uncertainty can change a plan or strategy. Make `change-update`
+  consume it only when an outcome-preserving correction has unresolved
+  consequential design uncertainty. Each workflow retains its existing
+  artifact, approval, and stop boundaries.
 - Update governance routing, human orientation, and the distributable skill
   contract so `explore-develop` is discoverable as a read-only-first governed
   support skill rather than a seventh lifecycle phase.
@@ -63,6 +70,10 @@ make project exploration more consistently decision-useful.
 - `roadmap-development`: Use the shared exploration method, through the
   kit-owned wrapper, for new objectives and consequential strategic
   ambiguity.
+- `change-update`: Use the shared exploration method only to resolve material
+  ambiguity inside an otherwise eligible outcome-preserving correction, and
+  stop when exploration exposes a strategy, boundary, or independent-outcome
+  change.
 - `governed-work`: Route direct exploration through a read-only-first governed
   skill while preserving `Phase: None`, parent-phase continuity, and explicit
   authority for any later write.
@@ -71,13 +82,16 @@ make project exploration more consistently decision-useful.
 
 ## Impact
 
-- New shared method:
-  `.openspec-kit/standards/exploration-and-framing.md`.
+- Shared method:
+  extend `.openspec-kit/standards/planning-and-exploration.md`, initially
+  established by `add-independent-plan-critique`, rather than adding a second
+  planning-quality standard.
 - New wrapper:
   `.agents/skills/explore-develop/SKILL.md`.
 - Consumer workflows:
   `.agents/skills/change-initiate/SKILL.md` and
-  `.agents/skills/roadmap-develop/SKILL.md`.
+  `.agents/skills/roadmap-develop/SKILL.md`, plus the bounded correction path
+  in `.agents/skills/change-update/SKILL.md`.
 - Routing and orientation:
   `.openspec-kit/GOVERNANCE.md`, the managed agent entry point, and
   `.openspec-kit/README.md`.
@@ -85,6 +99,7 @@ make project exploration more consistently decision-useful.
   `openspec/specs/project-exploration/spec.md`,
   `openspec/specs/change-initiation/spec.md`,
   `openspec/specs/roadmap-development/spec.md`,
+  `openspec/specs/change-update/spec.md`,
   `openspec/specs/governed-work/spec.md`, and
   `openspec/specs/distribution-boundary/spec.md`.
 - No local edit to generated `.codex/skills/openspec-explore/SKILL.md`, no
@@ -125,17 +140,20 @@ make project exploration more consistently decision-useful.
   dependency, and exploration during an unfinished planning phase.
 - **Expected result:** Simple work stays lightweight; consequential work
   challenges the premise, investigates relevant evidence, compares materially
-  distinct options, and states limitations; embedded exploration preserves
-  the parent phase; and every route stops before an unauthorized write or
-  lifecycle transition.
+  distinct options, states limitations, and produces a self-contained handoff
+  with enough research and rationale for downstream planning; embedded
+  exploration preserves the parent phase; and every route stops before an
+  unauthorized write or lifecycle transition.
 
 #### Automated Evidence 4: Capture requests route to the correct owner
 
 - **Check:** Exercise requests to keep exploring, develop a multi-change
-  strategy, create one durable change, revise an approved plan, and implement.
+  strategy, create one durable change, revise an approved plan with and
+  without consequential ambiguity, and implement.
 - **Expected result:** `explore-develop` remains read-only and recommends the
   exact applicable governed skill without writing an artifact or treating the
-  recommendation as approval.
+  recommendation as approval; Update explores only within an eligible
+  outcome-preserving correction and stops for changed strategy or outcome.
 
 ### Human Acceptance
 
@@ -144,10 +162,12 @@ make project exploration more consistently decision-useful.
 - **Observation or decision:** Use `explore-develop` on one real repository
   question with meaningful technical or strategic uncertainty and judge the
   resulting premise challenge, project grounding, alternatives, trade-offs,
-  recommendation, and unresolved decisions.
+  recommendation, unresolved decisions, and self-contained handoff into the
+  applicable planning workflow.
 - **Expected result:** The owner finds the exploration more decision-useful
-  than an unstructured discussion without feeling forced into a heavyweight
-  planning ceremony.
+  than an unstructured discussion; the receiving planning workflow can
+  preserve the material research and rationale without repeating the
+  investigation; and simple exploration still avoids heavyweight ceremony.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: The lightweight path and authority boundary remain clear

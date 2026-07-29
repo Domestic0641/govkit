@@ -9,8 +9,10 @@ artifact-level decision can change downstream artifacts, and Fast-forward when
 a partial plan has a clear remainder.
 
 When exploration is needed, initiation SHALL retain the planning phase, apply
-the shared exploration-and-framing standard proportionally, and keep every
-artifact edit, approval, and planning stop within `change-initiate`.
+the exploration section of the shared planning-and-exploration standard
+proportionally, preserve the applicable research and rationale in its
+canonical planning artifacts, and keep every artifact edit, approval, and
+planning stop within `change-initiate`.
 
 Every route SHALL read completed dependencies, create every Apply-required
 artifact, reconcile feedback across affected artifacts, and reach the same
