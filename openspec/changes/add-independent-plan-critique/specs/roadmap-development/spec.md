@@ -1,8 +1,8 @@
 ## ADDED Requirements
 
 ### Requirement: Proportional independent roadmap review
-After roadmap exploration produces a complete objective, audience, evidence,
-assumptions, options, recommendation, minimum sequence, boundaries,
+After roadmap exploration, `roadmap-develop` SHALL assemble the complete
+objective, audience, evidence, assumptions, options, recommendation, minimum sequence, boundaries,
 dependencies, conflict and parallelization assessment, primary real-use
 scenarios, proof limitations, rejected paths, proposed artifact locations, and
 revision triggers, `roadmap-develop` SHALL apply the independent-review
@@ -100,8 +100,8 @@ behalf.
 - **THEN** the reviewer compares materially distinct alternatives and grounds current dependency or ecosystem claims in primary sources
 
 ### Requirement: Honest roadmap continuation without an isolated reviewer
-When roadmap review is required and no context-isolated reviewer is available,
-`roadmap-develop` SHALL NOT create a project-owned artifact merely to preserve
+When required roadmap review lacks an isolated reviewer, `roadmap-develop` SHALL
+NOT create a project-owned artifact merely to preserve
 an unapproved recommendation. It SHALL return a self-contained copyable
 fresh-task prompt that embeds the provisional recommendation, facts,
 assumptions, options, evidence references, limitations, and packet manifest

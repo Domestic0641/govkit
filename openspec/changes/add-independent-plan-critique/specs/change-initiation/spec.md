@@ -90,7 +90,7 @@ prevent Apply readiness. Optional preference alone SHALL NOT block the plan.
 - **THEN** initiation prefers a reviewer more capable than the planner, recommends Codex `gpt-5.6-sol` with at least medium reasoning, uses high reasoning for highly complex or high-risk work, and records the actual configuration or limitation
 
 ### Requirement: Owner-requested review of a pending plan
-Before initial planning becomes terminal, the owner MAY explicitly invoke
+Before initial planning becomes terminal, initiation SHALL allow the owner to explicitly invoke
 `change-initiate` for a named existing change and checkpoint to request
 independent review. Initiation SHALL treat that request as sufficient reason
 to run the shared method even if autonomous classification was previously
@@ -106,8 +106,8 @@ planning agent edits any artifact.
 - **THEN** initiation routes the request to assessment-only `change-update` or the unfinished governing phase instead of reopening initial planning
 
 ### Requirement: Honest initiation continuation without an isolated reviewer
-When review is required and no context-isolated reviewer is available,
-`change-initiate` SHALL finish and internally validate the complete plan,
+When required review lacks an isolated reviewer, `change-initiate` SHALL finish
+and internally validate the complete plan,
 record review as pending, create the ordinary exact-path planning checkpoint,
 write the pending state to `plan-review.md`, and return an exact copyable
 prompt for the owner to send in a fresh task. The prompt SHALL name

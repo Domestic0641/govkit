@@ -1,0 +1,195 @@
+# Execution evidence
+
+## Execution approval and baseline
+
+- **Approval:** The owner invoked `change-execute` for
+  `add-independent-plan-critique` on 2026-07-29. The complete unchanged plan
+  was checkpointed at `5d72257cf4029e2e25cc17883ef6d466b9ece64b`, so the
+  invocation supplies plan-and-execute approval.
+- **Mode and relationship:** Change-driven. The proposal states
+  `Roadmap: None — change-driven`.
+- **Starting state:** `main` at
+  `5d72257cf4029e2e25cc17883ef6d466b9ece64b`; index and worktree clean.
+- **Approved write set:** `.openspec-kit/standards/planning-and-exploration.md`,
+  `.openspec-kit/GOVERNANCE.md`, `.agents/skills/change-initiate/SKILL.md`,
+  `.agents/skills/change-update/SKILL.md`,
+  `.agents/skills/roadmap-develop/SKILL.md`, `.openspec-kit/README.md`, and
+  execution-owned records under this change.
+- **Evidence dependencies:** applicable shared standards, accepted
+  `change-initiation`, `change-update`, and `roadmap-development`
+  specifications, upstream OpenSpec Apply and Explore behavior, distribution
+  metadata, Git history, and the pending `add-toolkit-installation` plan.
+- **Overlap result:** No pre-existing or concurrent dirt exists.
+  `add-toolkit-installation` is fixed at
+  `8effbd415f959c6b6163890943e3fb83e509c561`; it names this change as a
+  sequencing dependency and overlaps the later consumer skill, README, and
+  governance-router surfaces. It remains read-only during this execution.
+
+## Baseline observations
+
+- `openspec status --change add-independent-plan-critique --json` reported a
+  complete `spec-driven` plan.
+- `openspec instructions apply --change add-independent-plan-critique --json`
+  reported `ready`, 32 tasks, and 0 complete before execution.
+- Current governance, change-boundary, architecture, research, roadmap,
+  testing and evidence, documentation, operations, initiation, Update,
+  roadmap-development, review, upstream Apply, and upstream Explore contracts
+  were re-read before implementation.
+- The host supports context-isolated read-only subagents. Model and reasoning
+  selection are not exposed as stable per-subagent controls in this session;
+  any reviewer use must record that limitation truthfully.
+
+## Automated Evidence 3: Representative behavior
+
+### Classification matrix
+
+- **Simple reversible change — `not needed`:** a local typo or exact link
+  repair following an established pattern is bounded, easily reversed,
+  directly proved, and has no consequential boundary or design choice.
+- **Clear roadmap update — `not needed`:** an evidenced status or wording
+  correction that changes no objective, sequence, dependency, boundary, or
+  proof satisfies every skip condition.
+- **Borderline planning work — `recommended`:** a reversible new internal
+  abstraction in an unfamiliar area has material outside-challenge value but
+  no elevated consequence.
+- **Consequential cross-boundary change — `required`:**
+  `add-toolkit-installation` changes installation, distribution, external
+  repository writes, dependency execution, recovery, provenance, and trust
+  boundaries.
+- **Consequential roadmap — `required`:** a multi-environment authentication
+  objective with credible hosted-service and custom-service architectures,
+  migration and secret-management dependencies, sequencing choices, and
+  availability proof has important architecture, security, dependency, and
+  reversal-cost triggers.
+- A one-file permission change remains `required`; a long mechanical wording
+  update can remain `not needed`. Count alone therefore determines no result.
+  The simple and borderline cases need no high-reasoning escalation; the
+  installation and authentication cases warrant the advanced reviewer, with
+  high reasoning where interacting security, migration, or weak-evidence
+  choices apply.
+
+### Feedback and correction matrix
+
+- Feedback incorporated before first review becomes part of the initial
+  packet.
+- An exact spelling, link, or wording correction after review preserves the
+  baseline and may receive a prior-reviewer correction check.
+- A material owner-directed redesign makes affected objective, architecture,
+  dependency, state-flow, proof, and risk surfaces stale and receives newly
+  isolated focused review; a fundamental reframe or interacting invalidations
+  receives full fresh review.
+- Standalone assessment-only Update writes only `plan-review.md`, returns a
+  verdict or exact correction proposal, and edits no plan or implementation
+  before owner authority.
+- Embedded Update preserves its execution or review parent phase, completes
+  required focused or full pre-remediation plan review, and remains distinct
+  from later post-execution `change-review`.
+
+### Consequential roadmap exercise
+
+The authentication example above was exercised as an unwritten roadmap
+recommendation. Credible routes were: reuse the current identity provider with
+an adapter, adopt a managed identity service, or build a project-owned
+service. Relevant dependency research would be limited to current primary
+documentation for the existing provider and candidate service contracts
+because session, token, migration, secret, availability, and exit constraints
+can change the architecture and sequence. The required packet includes those
+sources, alternatives, dependencies, proof, and reconsideration triggers.
+The exercise made no project-owned write and retained owner approval for the
+objective, sequence, and artifact paths.
+
+### No-isolated-reviewer branches
+
+All consumer and shared-standard branches were inspected. The change route
+checkpoints a coherent pending plan and `plan-review.md`; the roadmap route
+embeds its unwritten recommendation and creates no project-owned artifact.
+Both prompts name the owning skill, target, packet manifest, read boundary,
+preferred reviewer, review dimensions, output, no-write rule, and no inherited
+conversation. Recommended-review proceeding is `declined`; only an exact
+override makes required review `waived`. Same-context self-review is always
+advisory. This session safely exercised fresh-task reconstruction through
+context-isolated subagents; per-agent model and reasoning selection were not
+available.
+
+## First real change case: `add-toolkit-installation`
+
+One context-isolated read-only reviewer assessed the plan at
+`8effbd415f959c6b6163890943e3fb83e509c561`. The classification was
+`required`. Model and reasoning controls were unavailable, so the strongest
+available isolated reviewer was used without claiming model superiority.
+
+The verdict was `Ready after corrections`:
+
+- **Blocking:** source Git remotes may contain credentials, but the plan does
+  not define normalization, redaction, or rejection before approval display,
+  hashing, or committed provenance.
+- **Should fix:** Git revert does not remove the ignored runtime dependency
+  tree; canonical approval-digest serialization and included fields are
+  underspecified; status-only evidence is weaker than the claimed
+  byte-preservation of allowed dirt; and committed provenance lacks a minimal
+  sensitive-data allowlist.
+- **Human judgment:** choose minimal no-write/no-stage preservation versus
+  stronger byte-identity proof, and public normalized repository provenance
+  versus an opaque non-secret source identity.
+- **Optional:** consider a small table-driven classifier corpus and document
+  expected private-runtime disk/network cost.
+
+Evidence paths included the installation proposal, design, tasks,
+`specs/toolkit-installation/spec.md`, and research record. No installation
+artifact was edited or approved. Dispositions remain pending with that
+change's owning planning workflow; this execution has no authority to decide
+or apply them.
+
+## Documentation fresh-reader check
+
+- **Packet and reader:** A context-isolated read-only reader received the new
+  standard, governance router, independent-review sections in initiation,
+  Update, and roadmap development, and the README passage. Intended readers
+  were a project owner and an agent applying the workflows.
+- **Accepted findings:** Clarified that every unresolved `Should fix` blocks
+  readiness, described `plan-review.md` as conditional rather than optional,
+  defined `declined` versus `waived`, and clarified that assessment-only
+  review is read-only for plan and implementation while permitting only its
+  support-record write.
+- **Rejected findings:** None.
+- **Result:** The reader found navigation strong and the distinction between
+  planning review and post-execution review clear after these corrections.
+- **Limitation:** Model and reasoning selection were unavailable; context
+  isolation and read-only scope were available.
+
+## Exceptional execution correction
+
+The first strict validation run exposed six approved delta requirements whose
+first parsed line lacked `SHALL` or `MUST`, although later wrapped lines
+contained the intended normative wording. This was a false plan assumption and
+an exact, outcome-preserving embedded Update correction. The affected
+change-local specification wording was made parser-valid without changing
+behavior, evidence, acceptance, architecture, or implementation scope.
+
+## Automated Evidence 1: Strict OpenSpec validation
+
+- **Command:** `openspec validate add-independent-plan-critique --strict`
+- **Result:** Passed after the exact embedded specification correction.
+- **Relevant paths:** proposal, design, tasks, and delta specifications under
+  this change.
+- **Limitation:** This proves schema validity and artifact coherence; it does
+  not replace independent post-execution review or human acceptance.
+
+## Automated Evidence 2: Workflow and distribution boundaries
+
+- Relative Markdown link checks passed for the new standard, governance
+  router, three consumer skills, README, and evidence record.
+- `.openspec-kit/distribution.txt` declares `.openspec-kit/` and
+  `.agents/skills/`; every changed distributable path remains within those
+  roots.
+- Apply context remains proposal, specifications, design, and tasks;
+  `plan-review.md` was not added as a schema requirement.
+- Focused searches and complete changed-path inspection found no new governed
+  phase, standalone reviewer skill, controller, hidden state, fixed loop
+  count, roadmap write before approval, or duplicated consumer rubric.
+- `plan-review.md` remains the conditional planning support record and
+  `findings.md` remains post-execution review state.
+- **Command:** `git diff --check`
+- **Result:** Passed with no whitespace errors.
+- **Limitation:** Markdown target checks prove local target existence, not the
+  semantic accuracy of unrelated documents outside the bounded packet.

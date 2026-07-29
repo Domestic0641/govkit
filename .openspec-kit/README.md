@@ -63,6 +63,37 @@ Most work follows this sequence:
 Use `change-update` when material feedback or new facts make an approved plan
 inaccurate. It corrects that plan without itself granting implementation.
 
+Completed change plans and roadmap recommendations receive proportional
+independent challenge before their approval boundary. The shared
+[planning-and-exploration
+standard](standards/planning-and-exploration.md#independently-review-a-completed-plan)
+classifies review as required, recommended, or not needed from consequences,
+reversibility, uncertainty, architecture, boundaries, decision cost, risk,
+and proof. File and task counts alone do not decide.
+
+`change-initiate` reviews a completed pending plan; `roadmap-develop` reviews
+a complete recommendation before asking for approval; and `change-update`
+supports owner-requested assessment of an approved plan and re-review of
+materially changed planning surfaces. The reviewer is context-isolated and
+read-only. The owning workflow decides every finding and makes every edit.
+
+Change-plan review uses the conditional `plan-review.md` support record: it is
+not an Apply-required artifact, but is created whenever review runs, is
+requested or pending, or is declined or waived.
+Post-execution `change-review` uses `findings.md`; the two records and review
+boundaries are distinct. For Codex, the recommended minimum reviewer is
+`gpt-5.6-sol` with medium reasoning, escalating to high reasoning for highly
+complex or high-risk work. Other hosts use an equivalent advanced reviewer
+and state model-control limitations truthfully.
+
+Owners can request review of a pending plan with a fresh
+`change-initiate <change>` task, or assessment of an approved plan with
+`change-update <change>`. If required reviewer isolation is unavailable, the
+owning workflow returns a copyable fresh-task prompt and preserves the pending
+change plan in a checkpoint. An unwritten roadmap recommendation is embedded
+in that prompt and remains unwritten until owner approval. This planning
+review never replaces post-execution `change-review`.
+
 ### Governed roadmap and lifecycle skills
 
 The kit installs these six phase-entering governed skills:

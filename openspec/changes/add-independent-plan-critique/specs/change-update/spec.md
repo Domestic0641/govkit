@@ -1,8 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Assessment-only review of an existing approved plan
-When the owner explicitly asks to independently review an existing approved
-plan without pre-approving a correction, `change-update` SHALL qualify the
+For an owner-requested assessment-only review, `change-update` SHALL qualify the
 named change and enter an assessment-only Update action. It SHALL apply the
 independent-review section of the shared planning-and-exploration standard,
 use the current approved checkpoint as its target, write or update
@@ -33,9 +32,8 @@ SHALL retain its phase and authority.
 - **THEN** that phase composes read-only Update, preserves its own phase authority, and does not edit the plan until the applicable correction decision is authorized
 
 ### Requirement: Later corrections preserve or invalidate planning review
-Whenever `change-update` changes a plan that has an independent-review record,
-it SHALL compare the authorized delta with the reviewed checkpoint and
-surfaces.
+Whenever `change-update` changes a reviewed plan, it SHALL compare the
+authorized delta with the reviewed checkpoint and surfaces.
 
 Editorial clarification, link repair, formatting, or an exact correction that
 introduces no new consequential choice MAY preserve the review baseline when

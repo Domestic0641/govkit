@@ -21,7 +21,8 @@ session for exactly one named change.
 This skill is used in two ways:
 
 - **Standalone:** revise one named approved plan after exact correction
-  approval, without editing implementation.
+  approval, or independently assess an approved plan without pre-authorizing a
+  correction; never edit implementation.
 - **Inside execution or review:** qualify a finding read-only or reconcile the
   plan under the parent phase's applicable authority. This does not create a
   separate phase or grant implementation permission.
@@ -90,6 +91,39 @@ If uncertainty, an architecture choice, destructive or external effects, or
 unbounded consequences prevent an exact combined proposal, recommend plan-only
 or request that material decision. Proposal generation is read-only and does
 not enter a subordinate Update workflow or grant mutation authority.
+
+## Independently assess or re-check the plan
+
+Apply the shared [independent planning-review
+method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan)
+when the owner explicitly requests assessment of an approved plan or when a
+later material correction changes an independently reviewed surface.
+
+For standalone assessment-only use, review is read-only with respect to the
+plan and implementation; the only permitted write is the `plan-review.md`
+support record. The invocation authorizes no correction to proposal,
+specifications, design, tasks, implementation, or delivered documentation.
+Construct the complete bounded packet at the approved checkpoint, obtain one
+context-isolated read-only review, record findings, evidence, verdict, and
+limitations in `plan-review.md`, and propose one consolidated exact correction
+set when needed. Stop for the applicable owner decision before editing any
+planning artifact.
+
+For every later correction, compare the exact changed decision and surfaces
+with the reviewed checkpoint and packet. Preserve a nonmaterial baseline.
+Mark materially changed objective, scope, requirement, architecture,
+ownership, interface, state or data flow, dependency or package, security,
+migration, compatibility, sequence, distribution, rollback, proof,
+acceptance, or risk surfaces stale. Before execution or remediation resumes,
+obtain a newly isolated focused review of those surfaces, or full fresh review
+for a fundamental reframe or interacting invalidations.
+
+Embedded use retains the parent execution or review phase and its authority.
+Planning review before remediation is distinct from later post-execution
+`change-review`; neither substitutes for the other. If required isolation is
+unavailable, checkpoint the coherent review-pending plan and
+`plan-review.md`, then return the shared standard's exact copyable fresh-task
+prompt. Never label same-context self-review independent.
 
 ## Use upstream update mechanics
 

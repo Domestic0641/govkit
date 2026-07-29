@@ -87,6 +87,10 @@ Read a standard when the action needs its rules:
 - [Operations and handoffs](standards/operations-and-handoffs.md): recording
   change-local support material, preparing a Git checkpoint, or handing back a
   governed action.
+- [Planning and exploration](standards/planning-and-exploration.md):
+  proportionally selecting and conducting independent review of completed
+  change plans and roadmap recommendations, and routing shared exploration
+  guidance.
 - [Research and decisions](standards/research-and-decisions.md): exploring a
   problem or resolving consequential facts, ambiguity, risks, or competing
   approaches.
