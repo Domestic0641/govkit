@@ -22,14 +22,18 @@ lifecycle, architectural, cross-boundary, difficult-recovery, or consequential
 evidence risk. It SHALL skip review only when every shared-standard `not
 needed` condition is established. File count, task count, token size, or
 another size measure SHALL NOT determine the result by itself.
+It SHALL record `recommended` only when independent review is likely to
+materially improve the plan or reduce meaningful uncertainty or defect risk,
+its expected benefit exceeds its cost, and residual consequences remain
+bounded and reversible enough that proceeding without review is reasonable.
 
 #### Scenario: Consequential change plan requires review
 - **WHEN** a completed change plan meets a shared-standard required condition
 - **THEN** initiation records `required`, obtains independent review before Apply readiness, and does not treat small file or task count as an exemption
 
 #### Scenario: Borderline change plan recommends review
-- **WHEN** a completed change plan has material expected review value but no required trigger
-- **THEN** initiation records `recommended`, identifies the reasons, and runs review autonomously when a context-isolated reviewer is available
+- **WHEN** a completed change plan has no required trigger but review's expected material benefit exceeds its cost and unreviewed residual risk remains bounded
+- **THEN** initiation records `recommended`, states the expected benefit and bounded risk, and runs review autonomously when a context-isolated reviewer is available
 
 #### Scenario: Simple change plan skips review
 - **WHEN** a completed change plan meets every shared-standard `not needed` condition
@@ -94,8 +98,9 @@ Before initial planning becomes terminal, initiation SHALL allow the owner to ex
 `change-initiate` for a named existing change and checkpoint to request
 independent review. Initiation SHALL treat that request as sufficient reason
 to run the shared method even if autonomous classification was previously
-`not needed`. The fresh reviewer SHALL form findings before the governing
-planning agent edits any artifact.
+`not needed`. It SHALL preserve the risk classification and separately record
+the owner-requested review trigger. The fresh reviewer SHALL form findings
+before the governing planning agent edits any artifact.
 
 #### Scenario: Owner requests review of an existing pending change
 - **WHEN** the owner invokes initiation in a fresh task for a named complete but still pending plan and asks for independent review before execution
@@ -109,31 +114,33 @@ planning agent edits any artifact.
 When required review lacks an isolated reviewer, `change-initiate` SHALL finish
 and internally validate the complete plan,
 record review as pending, create the ordinary exact-path planning checkpoint,
-write the pending state to `plan-review.md`, and return an exact copyable
-prompt for the owner to send in a fresh task. The prompt SHALL name
-`change-initiate`, the change and checkpoint, packet manifest, read-only review
-boundary, preferred model configuration, review dimensions, required output,
-and the requirement to form findings before editing.
+write the pending state to `plan-review.md`, and return the shared
+self-contained review input packet and copyable prompt. The fresh reviewer
+SHALL operate in prompt-driven mode with `Phase: None`, inherit no planning
+conversation, make no write or disposition, and return the shared review
+output packet.
 
-The fresh owner invocation SHALL re-establish planning authority. The fresh
-agent SHALL qualify the unfinished plan, form its review from the bounded
-packet before editing, then record dispositions, reconcile artifacts,
-validate, and checkpoint the result. Same-context self-review MAY be advisory
-but SHALL NOT satisfy independence. Repository state alone SHALL NOT resume
-planning. Only an exact governance override MAY waive required review.
+The owner SHALL return that output to the paused initiation workflow, or invoke
+initiation with both packets when the original context cannot continue.
+Initiation SHALL verify the change, checkpoint, and manifest before recording
+dispositions, reconciling artifacts, validating, and checkpointing the
+result. Same-context self-review MAY be advisory but SHALL NOT satisfy
+independence. Repository state alone SHALL NOT resume planning. Only an exact
+governance override MAY waive required review.
 
 When review is recommended and no isolated reviewer is available, initiation
-SHALL record the limitation and return the useful plan with the fresh-task
-option and the option to proceed without the recommendation. Proceeding SHALL
-be recorded as declining a recommendation, not waiving a prerequisite.
+SHALL record the limitation and return the useful plan with the manual packet
+review option and the option to proceed without the recommendation.
+Proceeding SHALL be recorded as declining a recommendation, not waiving a
+prerequisite.
 
-#### Scenario: Required change review waits for a fresh task
+#### Scenario: Required change review waits for manual review
 - **WHEN** review is required and no context-isolated reviewer is available
-- **THEN** initiation checkpoints the complete plan as review-pending, returns the exact fresh-task invocation, and does not declare the plan apply-ready
+- **THEN** initiation checkpoints the complete plan as review-pending, returns the review input packet and prompt, and does not declare the plan apply-ready
 
-#### Scenario: Fresh task completes pending change review
-- **WHEN** the owner invokes initiation for the named pending plan and checkpoint in a fresh task
-- **THEN** the fresh agent establishes authority, produces findings before editing, reconciles the plan, validates it, and checkpoints the completed initiation
+#### Scenario: Manual review output returns to initiation
+- **WHEN** the owner returns a prompt-driven read-only review output packet for the named plan and checkpoint
+- **THEN** initiation verifies packet identity, records and dispositions the result, reconciles the plan, validates it, and checkpoints completed initiation
 
 #### Scenario: Self-review is not independent
 - **WHEN** the same planning context performs another internal review
@@ -141,7 +148,7 @@ be recorded as declining a recommendation, not waiving a prerequisite.
 
 #### Scenario: Recommended change review is unavailable
 - **WHEN** review is recommended but no isolated reviewer is available
-- **THEN** initiation records the limitation and asks the owner to choose fresh-task review or proceeding without the recommendation
+- **THEN** initiation records the limitation and asks the owner to choose manual input/output packet review or proceeding without the recommendation
 
 #### Scenario: Owner waives required change review
 - **WHEN** the owner gives an exact override naming the change, result, and independent plan-review prerequisite

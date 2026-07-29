@@ -17,9 +17,10 @@
   with a short owner-facing paragraph under “What owners should expect” that
   explains proportional review, distinguishes `plan-review.md` from
   post-execution review, and links to the shared standard.
-- **Status:** Open.
-- **Remaining condition:** Apply the bounded README correction and repeat
-  documentation and link checks.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** The large workflow passage was removed.
+  `.openspec-kit/README.md` now has one short linked paragraph under “What
+  owners should expect”; fresh-reader and link checks passed.
 
 ## Feedback Item 2: Exploration should precede review in the shared standard
 
@@ -39,9 +40,10 @@
   the separate exploration change fills it, keep only the minimum truthful
   placeholder or omit the empty section if the later change can add it
   cleanly.
-- **Status:** Open.
-- **Remaining condition:** Reorder the standard without pre-implementing the
-  separately planned exploration behavior.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** The reserved exploration section now precedes
+  independent review without adding the separately planned exploration
+  method.
 
 ## Feedback Item 3: The recommended classification is too abstract
 
@@ -60,9 +62,10 @@
   has a meaningful chance of finding an overlooked alternative, unsupported
   assumption, unnecessary complexity, scope mistake, or proof gap even though
   none could cause the elevated consequences that make review required.
-- **Status:** Open.
-- **Remaining condition:** Replace the abstract sentence and retain concise
-  examples.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** `Recommended` now requires expected material
+  benefit exceeding review cost, meaningful but bounded residual risk,
+  reasonable unreviewed proceeding, and recorded benefit, cost, and risk.
 - **Follow-up assessment:** Feedback Item 7 supersedes the proposed wording
   correction. The remediation must first decide whether `recommended` is a
   useful distinct state and, if retained, define it by expected benefit,
@@ -90,9 +93,11 @@
   before edits and then writes `plan-review.md`. A pure read-only reviewer
   cannot save the record, so its result must be supplied back to the owning
   workflow.
-- **Status:** Open.
-- **Remaining condition:** Clarify the shared concept and keep each skill’s
-  exact checkpoint, write, approval, and return behavior in that skill.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** Reviewer selection now immediately precedes one
+  availability gate. The standard defines the manual input/output packet
+  exchange; consumers define their checkpoint, persistence, authority, and
+  return behavior.
 - **Follow-up assessment:** Feedback Item 8 corrects the proposed normal
   fallback. The fresh reviewer should remain prompt-driven and read-only; it
   returns an output packet to the governing workflow rather than invoking that
@@ -127,10 +132,11 @@
     owner authority, checkpoint behavior, and return/stop behavior in each
     skill; and
   - correct the inaccurate execution-evidence statement after remediation.
-- **Status:** Open.
-- **Remaining condition:** Streamline all three skills, re-read the complete
-  standard/skill responsibility map, and repeat strict validation,
-  fresh-reader, link, distribution, and diff checks.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** The three wrapper sections were reduced to
+  workflow-specific timing, state, persistence, authority, and return
+  behavior. Focused searches and the fresh reader found no material rubric
+  duplication. The inaccurate evidence claim was corrected.
 
 ## Feedback Item 6: The standard should own one reviewer-availability decision gate
 
@@ -163,9 +169,9 @@
   Each consumer skill should define only what resumable state it preserves,
   where it records the result, which writes and approvals it owns, and where
   control returns.
-- **Status:** Open.
-- **Remaining condition:** Implement the common decision gate once in the
-  standard and reduce each skill to its workflow-specific adapter.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** One ordered availability gate now lives in the
+  standard and all consumers link to it as workflow-specific adapters.
 - **Follow-up assessment:** Feedback Item 8 refines step 6. The fresh task runs
   a prompt-driven read-only review and returns an output packet. The paused or
   re-established governing workflow validates and persists that packet.
@@ -210,10 +216,10 @@
   review cost with meaningful but bounded residual risk and reasonable
   unreviewed proceeding, and retain `not needed` for negligible expected
   review value.
-- **Status:** Decided; remediation pending.
-- **Remaining condition:** Reconcile the standard, consumer procedure,
-  records, examples, and delta specifications consistently with the approved
-  three-state model.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** The approved three-state meaning is reconciled
+  across the standard, proposal, design, and change-initiation and
+  roadmap-development deltas.
 
 ## Feedback Item 8: Manual fresh review should exchange input and output packets
 
@@ -251,20 +257,22 @@
   The input and output packets are conversation handoff objects, not new
   repository artifacts or hidden state. Each consumer skill defines only what
   it freezes, what durable record it writes after return, and how it resumes.
-- **Status:** Open.
-- **Remaining condition:** Replace the earlier fresh-task description in the
-  standard and affected skills/specifications with this two-packet protocol.
+- **Status:** Resolved in remediation.
+- **Resolution evidence:** The standard, consumer adapters, proposal, design,
+  research, and delta specifications now use a governor input packet, fresh
+  prompt-driven read-only reviewer output packet, and governing-workflow
+  verification and persistence.
 
 ## Review result
 
-- **Overall result:** Does not pass.
-- **Reason:** Feedback Item 5 is a material violation of the approved
-  responsibility map and documentation anti-duplication rule. Feedback Items
-  1–4, 6, and 8 are actionable clarity, organization, and workflow-persistence
-  defects or refinements. Feedback Item 7's three-state classification
-  decision is approved and ready for remediation.
-- **Recommended route:** Implement now through bounded remediation of the
-  decided items. Reconcile planning where needed, then remediate the standard,
-  README, three consumer skills, evidence statement, and affected
-  specifications. Run a fresh independent re-check of all eight items and the
-  directly affected surfaces.
+- **Baseline result:** Did not pass at
+  `e0b2f7cbbfd39dbd8e7e401dcd3d9bdc0443f2b1`.
+- **Remediation result:** Feedback Items 1-8 are resolved by the authorized
+  implementation and planning reconciliation. A context-isolated fresh reader
+  found no material documentation blocker and its four editorial comments
+  were applied.
+- **Status:** Fresh independent post-remediation re-review required. Execution
+  and its fresh-reader check do not certify their own correction.
+- **Recommended route:** Invoke `change-review add-independent-plan-critique`
+  to re-check Feedback Items 1-8 and the directly invalidated documentation,
+  workflow, plan, specification, and evidence surfaces.

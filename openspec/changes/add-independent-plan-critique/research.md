@@ -213,20 +213,21 @@ No standalone review skill is needed:
 An explicit owner request runs review even when autonomous classification was
 previously `not needed`.
 
-## Fresh-task fallback
+## Manual fresh-review fallback
 
-Yes: the fallback packet is a prompt the owner sends or pastes into a fresh
-task.
+The governing workflow returns a self-contained review input packet and prompt
+for the owner to paste into a fresh task. For a change in the same workspace,
+the packet can reference durable artifacts by exact change and checkpoint but
+also states the manifest, review boundary, preferred model, analysis, and
+output contract. For an unwritten roadmap recommendation, it embeds the
+complete recommendation, facts, assumptions, options, evidence, and
+limitations.
 
-For a change in the same workspace, it can reference durable artifacts by
-exact change and checkpoint, but it must also state the packet manifest,
-review boundary, preferred model, required analysis, output format, and owning
-skill. For an unwritten roadmap recommendation, it embeds the complete
-provisional recommendation and its facts, assumptions, options, evidence, and
-limitations because no project-owned artifact exists yet.
-
-The fresh task must not inherit the old conversation. It forms findings before
-editing or presenting a revised recommendation.
+The fresh task inherits no planning conversation, operates read-only in
+prompt-driven mode with `Phase: None`, and returns a structured review output
+packet. It makes no disposition or edit. The owner returns that output to the
+governing workflow, which verifies packet identity before it records,
+dispositions, reconciles, validates, or resumes.
 
 ## OpenSpec Explore comparison
 

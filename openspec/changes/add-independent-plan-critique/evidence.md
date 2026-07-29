@@ -186,7 +186,9 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   `plan-review.md` was not added as a schema requirement.
 - Focused searches and complete changed-path inspection found no new governed
   phase, standalone reviewer skill, controller, hidden state, fixed loop
-  count, roadmap write before approval, or duplicated consumer rubric.
+  count, or roadmap write before approval. The initial inspection incorrectly
+  reported no duplicated consumer rubric; post-execution review identified and
+  bounded that defect in Feedback Item 5.
 - `plan-review.md` remains the conditional planning support record and
   `findings.md` remains post-execution review state.
 - **Command:** `git diff --check`
@@ -240,3 +242,66 @@ behavior, evidence, acceptance, architecture, or implementation scope.
 - **Effect:** Feedback Item 7 is decided and ready for bounded remediation.
   This decision records classification authority only; no remediation was
   performed or inferred from the approval.
+
+## Feedback remediation
+
+- **Authority:** The owner replied “ok continue” after review recommended
+  implement-now remediation of Feedback Items 1-8.
+- **Planning reconciliation:** Embedded Update retained the approved
+  three-state result while defining `recommended` through expected material
+  benefit, review cost, bounded residual risk, and reasonable unreviewed
+  proceeding. It replaced the earlier workflow-owning fresh-task design with a
+  prompt-driven read-only reviewer input/output packet protocol.
+- **Delivered structure:** Exploration now precedes review in the shared
+  standard. The standard owns classification, packet contents, reviewer
+  challenge, reviewer selection and availability, manual packet exchange,
+  findings, records, and re-review. The three consumers retain only their
+  timing, workflow-specific inputs and state, persistence, authority, and
+  return behavior.
+- **Owner orientation:** The README now gives one short explanation under
+  “What owners should expect” and links to the shared method.
+- **Review baseline:** The remediation invalidates Feedback Items 1-8 and the
+  directly affected documentation and workflow-contract surfaces. It requires
+  a fresh independent re-check after execution; this remediation does not
+  certify itself.
+
+### Remediation fresh-reader check
+
+- **Packet:** The remediated planning-and-exploration standard; independent
+  review sections in initiation, Update, and roadmap development; and the
+  README paragraph under “What owners should expect.”
+- **Reader:** One context-isolated read-only agent with no planning or
+  remediation conversation. Per-agent model and reasoning controls were not
+  available.
+- **Result:** No material blocker. The reader found chronology, three-state
+  classification, the single availability gate, two-packet manual flow,
+  standard/consumer responsibility split, README placement, and authority
+  boundaries comprehensible.
+- **Accepted editorial comments:** Require recording expected review cost or
+  burden; separate `not needed` risk classification from an owner-requested
+  review trigger; replace an ambiguous packet pronoun in initiation; and make
+  consumer durable-record timing include its approval boundary.
+- **Rejected comments:** None.
+- **Final result:** All accepted comments were applied. This reader check is
+  advisory documentation evidence and does not replace fresh independent
+  post-remediation `change-review`.
+
+### Remediation validation
+
+- `openspec validate add-independent-plan-critique --strict` passed with the
+  reconciled proposal, design, research, delta specifications, and 38/38
+  delivery tasks.
+- Relative Markdown targets passed for the standard, README, three wrappers,
+  plan, findings, and evidence.
+- All changed kit paths remain inside the `.openspec-kit/` and
+  `.agents/skills/` distribution roots.
+- Focused responsibility-map searches found the common triggers, reviewer
+  configuration, finding taxonomy, and packet protocol only in the shared
+  standard; the consumer review sections contain only their adapters.
+- Manual review scenarios cover required and recommended paths, prompt-driven
+  `Phase: None` review, read-only output, governing-workflow verification,
+  plan checkpointing, and the roadmap no-write-before-approval boundary.
+- `git diff --check` passed.
+- **Limitation:** These execution checks and the fresh-reader observation do
+  not replace the required fresh independent re-review of the remediated
+  findings and affected surfaces.

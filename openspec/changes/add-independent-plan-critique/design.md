@@ -52,8 +52,8 @@ edit or approve the installation plan.
   `change-update` materially changes the reviewed plan.
 - Let the owner request independent assessment of an existing plan without
   pre-authorizing a correction.
-- Provide an honest fresh-task continuation when a required isolated reviewer
-  is unavailable.
+- Provide an honest manual input/output packet continuation when a required
+  isolated reviewer is unavailable.
 - Preserve a low-friction path for simple, reversible, familiar, directly
   provable change and roadmap work.
 
@@ -133,8 +133,11 @@ The shared standard defines three outcomes.
 - failure can create material data loss, security exposure, availability,
   operational, financial, legal, reputational, or owner-authority effects.
 
-**Recommended** applies when no required condition exists but a fresh
-challenge has material expected value, for example:
+**Recommended** applies when no required condition exists, independent review
+is likely to materially improve the plan or reduce meaningful uncertainty or
+defect risk, its expected benefit exceeds its cost, and residual consequences
+are bounded and reversible enough that proceeding without review remains
+reasonable. Examples include:
 
 - credible alternatives exist but their consequences remain bounded;
 - the plan introduces a new abstraction or dependency;
@@ -352,8 +355,8 @@ strategic replan do not have the same convergence needs.
 No standalone reviewer skill or new lifecycle phase is needed:
 
 - for a pending initial plan, the owner starts a fresh task and invokes
-  `change-initiate <change>` with an explicit request to independently review
-  the current checkpoint before execution;
+  `change-initiate <change>` with an explicit request to govern independent
+  review of the current checkpoint before execution;
 - for a previously approved plan, the owner invokes
   `change-update <change>` and asks for assessment-only independent plan
   review. Update records `plan-review.md` but edits no proposal, design,
@@ -391,45 +394,31 @@ been requested yet.
 
 ### Degrade honestly when no isolated reviewer is available
 
-For `required` review:
+For `required` review, preserve the owning workflow's resumable state and
+return a self-contained review input packet plus a copyable prompt. For a
+change, that state is the exact checkpoint and pending `plan-review.md`. For a
+roadmap recommendation that cannot yet be written, the input packet embeds the
+complete provisional recommendation, facts, assumptions, options, evidence
+references, and limitations without creating a project-owned artifact.
 
-- `change-initiate` finishes and internally validates the complete plan,
-  records `required — pending independent review`, checkpoints its exact
-  planning paths, writes the pending status to `plan-review.md`, and returns
-  an exact copyable fresh-task prompt for the named change and checkpoint.
-- `change-update` checkpoints an authorized revised plan as review-pending
-  and returns the equivalent fresh-task prompt without resuming execution or
-  remediation.
-- `roadmap-develop`, which normally lacks authority to write a not-yet-approved
-  recommendation, returns a self-contained copyable review prompt containing
-  the provisional recommendation and packet rather than writing it. The fresh
-  task uses that prompt and current repository baseline to form findings
-  before it revises or presents the recommendation. It makes no project-owned
-  write until the owner later approves the reconciled objective, sequence, and
-  paths.
+The owner sends the input packet to a fresh task with no inherited planning
+conversation. That task operates in prompt-driven mode with `Phase: None`,
+remains read-only, and returns a review output packet containing the actual
+reviewer configuration or limitation, target and manifest, findings and
+evidence, verdict, and unresolved human decisions. It makes no disposition or
+repository write.
 
-The fresh-task handoff is literally a prompt the owner sends or pastes into a
-new task. For a change in the same accessible workspace it names the owning
-skill, exact change, review status, checkpoint, and packet manifest so the
-fresh agent can read the durable artifacts. For a roadmap recommendation that
-cannot yet be written, it also embeds the complete provisional recommendation,
-facts, assumptions, options, evidence references, and limitations. Every
-prompt states the read-only reviewer boundary, preferred model configuration,
-review dimensions, required output, prohibition on inheriting the prior
-conversation, and next owning workflow action. A vague instruction such as
-"review the plan" is not a sufficient handoff.
-
-In both cases, the fresh owner invocation re-establishes the owning workflow's
-authority. Repository state alone never resumes a phase. Same-context
-self-review may be recorded as advisory but cannot satisfy independence. If
-the owner does not want a fresh task, the governance override rule is the only
-route to waive a required review.
+The owner returns the output packet to the paused governing workflow. When the
+original context cannot continue, the owner invokes the owning workflow with
+both packets. That workflow verifies target, checkpoint, and manifest identity
+before it persists review, dispositions findings, changes any authorized
+artifact, validates, or resumes.
 
 For `recommended` review, run automatically when an isolated reviewer is
 available. If not, state the limitation and return the useful planning result
-with two clear paths: continue in a fresh task for review, or explicitly
-proceed without the recommendation. The latter is a declined recommendation,
-not a waived prerequisite.
+with two clear paths: perform the same manual input/output packet exchange, or
+proceed without review. The latter is a declined recommendation, not a waived
+prerequisite.
 
 For `not needed`, record the classification and reasons, perform the existing
 workflow quality gate, and continue normally.
@@ -527,7 +516,7 @@ method if upstream supplies it.
 ### Roadmap-development consumption
 
 - **Scope element:** Timing before owner approval, strategic packet, roadmap or
-  support-record result, no-write boundary, and packet-based fresh-task
+  support-record result, no-write boundary, and manual input/output packet
   fallback.
 - **Audience and lasting need:** Roadmap agents and owners need independent
   challenge of important objective, architecture, scope, sequence, dependency,
@@ -612,10 +601,11 @@ strict-validation, or real-use check.
   outcome and route independent outcomes to their owning workflow.
 - **Review loops indefinitely** → Re-run only when corrections invalidate the
   earlier result; stop for unresolved owner judgment rather than debating.
-- **No subagent is available** → Use the owning workflow's fresh-task fallback
-  and never mislabel self-review.
-- **Roadmap fallback creates an unapproved artifact** → Return a self-contained
-  copyable prompt instead; preserve the no-write-before-approval rule.
+- **No subagent is available** → Use the shared manual input/output packet
+  exchange and never mislabel self-review.
+- **Roadmap fallback creates an unapproved artifact** → Embed the unwritten
+  recommendation in the review input packet; preserve the
+  no-write-before-approval rule.
 - **Planning findings become confused with execution defects** → Use
   `plan-review.md` only for plan review and reserve `findings.md` for
   post-execution review.
@@ -650,7 +640,7 @@ strict-validation, or real-use check.
 7. After implementation is available, independently review the current
    `add-toolkit-installation` plan as the first real-use case and preserve its
    owner-controlled correction route.
-8. Inspect the no-isolated-reviewer branches, fresh-task reconstruction,
+8. Inspect the no-isolated-reviewer branches, manual packet reconstruction,
    roadmap no-write boundary, responsibility map, links, distribution,
    strict OpenSpec validation, and exact diff; record evidence and
    limitations.
@@ -665,4 +655,5 @@ planning support record rather than a new Apply-required schema artifact.
 
 None. The shared-standard ownership, proportional criteria, dedicated
 planning-review record, three consumer boundaries, owner-requested review
-route, and workflow-specific fresh-task prompts resolve the expanded scope.
+route, and shared manual input/output packet protocol resolve the expanded
+scope.

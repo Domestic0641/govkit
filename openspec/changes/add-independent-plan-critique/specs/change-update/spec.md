@@ -65,12 +65,13 @@ before remediation.
 
 #### Scenario: Required reviewer is unavailable during Update
 - **WHEN** required focused or full review cannot obtain an isolated reviewer
-- **THEN** Update checkpoints the authorized revised plan as review-pending, returns an exact copyable fresh-task prompt, and does not resume execution or remediation
+- **THEN** Update checkpoints the authorized revised plan as review-pending, returns the shared review input packet and prompt, and does not resume execution or remediation until it verifies and dispositions the returned read-only output packet
 
 ### Requirement: Update uses the shared reviewer and record contract
 Update SHALL use the shared packet scope, alternative-design challenge,
 read-only boundary, finding categories, verdicts, model guidance,
-`plan-review.md` structure, fresh-task prompt, and truthful limitation rules.
+`plan-review.md` structure, manual input/output packet protocol, and truthful
+limitation rules.
 For Codex, it SHALL recommend `gpt-5.6-sol` with medium reasoning as the
 minimum useful reviewer configuration and high reasoning for highly complex
 or high-risk work when model control is available.

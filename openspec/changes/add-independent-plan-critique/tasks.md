@@ -53,3 +53,12 @@
 - [x] 8.6 Verify the responsibility map, governance and consumer links, review-surface separation, owner-approval boundaries, distribution boundary, and absence of a new phase, hidden controller, standalone reviewer skill, or duplicated common rubric.
 - [x] 8.7 Run strict OpenSpec validation, focused link and distribution checks, complete changed-path review, and `git diff --check`; record every result and limitation in `evidence.md`.
 - [x] 8.8 Review and stage only the exact implementation, documentation, task, support-record, and evidence paths; confirm unrelated work remains unstaged, create the execution checkpoint, and stop before independent post-execution review.
+
+## 9. Remediate post-execution review feedback
+
+- [x] 9.1 Reconcile Feedback Items 1-8 and the approved three-state decision across the proposal, design, research, delta specifications, and delivery ledger without changing the approved outcome.
+- [x] 9.2 Put exploration before independent review, sharpen `recommended` through expected benefit, review cost, and bounded residual risk, and define one directive reviewer-availability and manual input/output packet gate in the shared standard.
+- [x] 9.3 Reduce `change-initiate`, `change-update`, and `roadmap-develop` to workflow-specific timing, state, persistence, authority, and return behavior while leaving the common method in the standard.
+- [x] 9.4 Replace the large README passage with a small owner-facing explanation under “What owners should expect.”
+- [x] 9.5 Run a context-isolated fresh-reader check over the remediated standard, wrapper passages, and README; apply useful in-scope comments and record the packet and result in `evidence.md`.
+- [x] 9.6 Verify the manual packet gate, three-state examples, responsibility map, links, distribution, strict OpenSpec validation, and diff hygiene; update findings and evidence, checkpoint the exact remediation paths, and stop before fresh independent re-review.

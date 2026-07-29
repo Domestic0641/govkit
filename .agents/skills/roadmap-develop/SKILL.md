@@ -100,47 +100,24 @@ recommended sequence, artifact paths, and any necessary support material.
 
 ## Independently challenge the recommendation
 
-Before asking for owner approval, apply the shared [independent
-planning-review
+Before asking for owner approval, apply the shared [independent planning-review
 method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan)
-to the complete strategic recommendation. Require review for important
-architecture, elevated risk, significant complexity or scope, costly
-objective, boundary or sequencing decisions, consequential dependencies,
-several credible strategies, material evidence gaps, or any other required
-trigger in the shared standard. Record the reasons; counts alone determine no
-result.
+to the complete unwritten recommendation, including its objective, audience,
+facts, assumptions, options, sequence, boundaries, dependencies, conflicts,
+proof, rejected paths, proposed artifact locations, revision triggers, and
+focused repository manifest.
 
-The review packet includes the intended audience, complete unwritten
-recommendation, facts, assumptions, options, minimum sequence, change
-boundaries, dependencies, conflict and parallelization assessment, primary
-real-use scenarios, proof and acceptance limits, rejected paths, proposed
-artifact locations, revision triggers, applicable standards, and focused
-repository manifest. Require premise and scope challenge, credible alternative
-architectures or sequences, and existing-solution, package, service, built-in,
-and reuse assessment. Ground current dependency or ecosystem claims in
-primary sources.
+Roadmap development owns classification, every disposition and recommendation
+revision, the repeated strategic quality checks, and the later owner-approval
+boundary. After approval, record the concise review result in the roadmap and
+use a support brief only when the roadmap standard independently warrants it.
 
-Use one context-isolated read-only reviewer. Roadmap development owns every
-finding disposition and recommendation revision. After reconciling accepted
-findings, repeat the objective, sequence, boundary, dependency, conflict,
-parallelization, proof, support-brief, and artifact-path checks. Independent
-review does not approve the recommendation or authorize a write.
-
-After owner approval, record the concise classification, verdict,
-dispositions, result, and limitations in the roadmap. Use a support brief for
-material detail only when the roadmap standard's support-brief test is
-independently satisfied by the combined strategic reasoning.
-
-When required review cannot obtain an isolated reviewer, do not write an
-unapproved recommendation. Return an exact copyable fresh-task prompt that
-embeds the complete provisional recommendation and packet and instructs a
-fresh `roadmap-develop` task to form findings before revision while preserving
-the later owner-approval boundary. When recommended review is unavailable,
-return the useful recommendation, disclose the limitation, and ask the owner
-to choose the fresh-task route or proceeding without review. Record
-proceeding as declining a recommendation, not waiving a prerequisite.
-Same-context self-review is never independent; only an exact governance
-override can waive required review.
+If the shared availability gate requires manual fresh review, keep the
+recommendation unwritten and return it inside the review input packet and
+prompt. After the owner supplies the read-only output packet, verify its
+objective and manifest before disposition or revision. Recommended review may
+instead be declined under the shared rule. No review result authorizes a
+project-owned write before owner approval.
 
 ## Write approved project artifacts
 

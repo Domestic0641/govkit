@@ -225,52 +225,27 @@ durable knowledge through the shared documentation contract above.
 
 ## Independently challenge the completed plan
 
-After incorporating initial owner feedback and completing the normal quality
-gate, apply the shared [independent planning-review
-method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan).
-Classify the current complete plan as `required`, `recommended`, or
-`not needed` from its consequences, reversibility, uncertainty, architecture,
-boundaries, decision cost, complexity, risk, and proof. Counts alone never
-determine the result.
+After initial owner feedback and the normal quality gate, apply the shared
+[independent planning-review
+method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan)
+to the complete proposal, design, delta specifications, tasks, implementation
+and documentation write set, evidence dependencies, and relevant repository
+manifest.
 
-For `not needed`, record the reasons concisely in `design.md` or another
-existing planning artifact and continue. For required review, or recommended
-review when an isolated reviewer is available, construct the complete change
-packet: proposal, design, delta specifications, tasks, accepted requirements
-and standards, owner decisions, implementation and documentation write set,
-evidence dependencies, relevant repository manifest, checkpoint, and explicit
-non-goals. Select one context-isolated read-only reviewer and the proportional
-advanced-model configuration from the shared standard.
+Initiation owns classification, every disposition and planning edit,
+`plan-review.md`, strict validation, readiness, and the final checkpoint. An
+explicit owner request reviews a still-pending plan even when its earlier
+classification was `not needed`; route a terminal approved plan to
+assessment-only `change-update`.
 
-The reviewer may perform only the packet's directly relevant read-only
-investigation and targeted current primary-source research. It reports
-evidenced findings and a verdict without editing. Initiation owns every
-disposition, planning edit, validation, and readiness decision. Write
-`plan-review.md` when review runs, is owner-requested, remains pending, is
-declined, or is waived. Reconcile every accepted finding across all affected
-artifacts, leave unresolved material findings blocking, then repeat strict
-validation and the complete quality gate.
-
-Owner feedback received before first review belongs in the initial packet.
-After review, preserve the baseline for nonmaterial or exact correction-only
-changes; the prior reviewer may verify only that exact correction. Use a newly
-isolated focused review for consequential changed surfaces and full fresh
-review for a fundamental reframe or interacting invalidations.
-
-An explicit owner request to independently review a pending existing change
-may invoke `change-initiate <change>` in a fresh task even when an earlier
-classification was `not needed`. Inspect the checkpoint and perform the
-read-only review under planning ownership. If initial planning is otherwise
-terminal, route assessment-only review of the approved plan to
-`change-update`.
-
-If required review cannot obtain an isolated reviewer, checkpoint the
-coherent plan with a pending `plan-review.md` and return the exact copyable
-fresh-task prompt required by the shared standard. If recommended review is
-unavailable, present the fresh-task route or proceeding without review and
-record the owner's choice truthfully as completed review or declined
-recommendation. Same-context self-review is never independent, and only the
-governance override rule can waive required review.
+If the shared availability gate requires manual fresh review, checkpoint the
+coherent plan and pending `plan-review.md`, then return the governing
+workflow's review input packet and prompt. After the owner supplies the
+read-only review output packet, verify its change, checkpoint, and manifest
+before recording dispositions, reconciling artifacts, repeating the complete
+quality gate, and continuing. Recommended review may instead be declined under
+the shared rule. Required review remains pending unless completed or exactly
+waived.
 
 ## Feedback, execution approval, checkpoint, and stop
 

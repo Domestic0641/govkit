@@ -5,6 +5,13 @@ or independently reviews a completed planning result. Exploration and
 independent review are separate methods: exploration helps form a plan;
 independent review challenges a completed result before its approval boundary.
 
+## Explore before planning
+
+This section is intentionally reserved. The project currently composes
+upstream OpenSpec Explore where its governed workflows require exploration.
+Do not treat this heading as a local replacement for upstream Explore or as
+authority to write planning artifacts.
+
 ## Independently review a completed plan
 
 The workflow that owns the planning result also owns review classification,
@@ -39,13 +46,17 @@ classification.
 - failure can cause material data loss, security exposure, availability,
   operational, financial, legal, reputational, or owner-authority effects.
 
-**Recommended** applies when no required condition exists but a fresh
-challenge has material expected value. Examples include bounded credible
+**Recommended** applies when no required condition exists, but independent
+review is likely to materially improve the plan or reduce meaningful
+uncertainty or defect risk, its expected benefit exceeds its cost, and the
+remaining consequences are bounded and reversible enough that proceeding
+without review is still reasonable. Examples include bounded credible
 alternatives, a new abstraction or dependency, an unfamiliar or unusually
 broad area, several subtle evidence or sequencing decisions, removable
-complexity, meaningful uncertainty, or a long-lived but reversible precedent.
-If the evidence falls between categories, choose `recommended` and explain
-why.
+complexity, or a long-lived but reversible precedent. State the expected
+benefit, expected review cost or burden, and bounded risk of proceeding
+without review. If the evidence falls between categories, choose
+`recommended` and explain why.
 
 **Not needed** applies only when all of these are true:
 
@@ -58,8 +69,10 @@ why.
 - no consequential assumption, boundary, design, objective, dependency,
   sequence, or proof choice needs independent challenge.
 
-An explicit owner request requires review even when autonomous classification
-would be `not needed`.
+An explicit owner request runs review even when autonomous classification
+would be `not needed`. Keep the risk classification and procedural trigger
+separate: record `not needed — owner-requested review`, not `required`, unless
+a required condition independently exists.
 
 ### Construct a bounded outcome and evidence packet
 
@@ -111,7 +124,7 @@ For consequential choices, compare two or three materially distinct routes
 when credible alternatives exist. Do not manufacture alternatives when
 evidence leaves only one credible route.
 
-### Select and identify the reviewer truthfully
+### Select the reviewer and follow the availability gate
 
 Use one context-isolated, read-only reviewer. Prefer a reviewer more capable
 than the planner. In Codex, use `gpt-5.6-sol` with medium reasoning as the
@@ -124,6 +137,46 @@ isolated reviewer and disclose the limitation. When the planner already uses
 the strongest available model, isolation still supplies an outside context;
 do not claim model superiority. Same-context self-review may be useful but is
 not independent review.
+
+After classification and packet construction, follow this gate:
+
+1. Determine whether the current host can launch a context-isolated reviewer.
+2. When it can, launch one read-only reviewer with the bounded packet and
+   continue with its output.
+3. When it cannot and review is required, prevent readiness, preserve the
+   owning workflow's resumable state, and return the manual fresh-review input
+   packet and copyable prompt defined below. Only an exact governance override
+   may waive required review.
+4. When it cannot and review is recommended, offer manual fresh review or
+   proceeding without it. Record proceeding as `declined`, not `waived`, and
+   state the limitation.
+5. Never treat same-context self-review as independent.
+
+`Declined` means the owner chose to proceed without a recommended review;
+`waived` means an exact governance override skipped a required review.
+
+For manual fresh review, use two conversation handoff packets rather than a
+repository artifact or hidden state:
+
+- The governing workflow produces a self-contained **review input packet**
+  containing the complete bounded packet, reviewed checkpoint or complete
+  unwritten recommendation, packet manifest, preferred reviewer
+  configuration, required analysis and output, and an instruction to inherit
+  no planning conversation and make no write.
+- The owner starts a fresh task with that packet. The reviewer operates
+  read-only in prompt-driven mode with `Phase: None`, verifies the named
+  packet and directly relevant evidence, and returns a **review output
+  packet** containing its actual model or limitation, reviewed target and
+  manifest, findings and evidence, verdict, unresolved human decisions, and
+  no dispositions or edits.
+- The owner returns the output packet to the paused governing workflow. If
+  that context cannot continue, the owner invokes the owning workflow with
+  both packets. The governing workflow verifies packet and checkpoint
+  identity before it records, dispositions, edits, validates, or resumes.
+
+The consumer skill defines what resumable state it preserves; whether, when,
+and at what approval boundary it writes a durable record; and where control
+returns.
 
 ### Use actionable findings and a clear verdict
 
@@ -194,39 +247,3 @@ create an empty review file.
 For a roadmap, record the concise classification, result, dispositions, and
 limitations in the approved roadmap. Use a linked support brief only when the
 roadmap standard's support-material test is independently satisfied.
-
-### Continue honestly when isolation is unavailable
-
-When required change-plan review cannot obtain an isolated reviewer, the
-owning workflow checkpoints the complete plan with a pending
-`plan-review.md`, then returns an exact copyable fresh-task prompt. The prompt
-names the owning skill, target and checkpoint, packet manifest, read boundary,
-preferred reviewer configuration, review dimensions, required output,
-prohibition on inherited conversation and writes, and the later owning
-workflow that must dispose findings. Only an exact owner override under the
-governance contract may waive required review.
-
-When recommended change-plan review is unavailable, present the fresh-task
-route or proceeding without review. Record proceeding as `declined`, not
-`waived`, and state the limitation. Never label self-review as independent.
-`Declined` means the owner chose to proceed without a recommended review;
-`waived` means an exact governance override skipped a required review.
-
-For a required roadmap review, return a self-contained copyable prompt that
-embeds the unwritten recommendation, facts, assumptions, options, evidence,
-limitations, and packet manifest. Do not create a project-owned artifact
-before owner approval. A fresh owner invocation re-establishes
-roadmap-development authority, forms findings before revising the
-recommendation, and preserves the later owner-approval boundary.
-
-For unavailable recommended roadmap review, return the useful recommendation,
-state the limitation, and ask the owner to choose fresh-task review or
-proceeding without it. Record the latter truthfully as declining a
-recommendation.
-
-## Explore before planning
-
-This section is intentionally reserved. The project currently composes
-upstream OpenSpec Explore where its governed workflows require exploration.
-Do not treat this heading as a local replacement for upstream Explore or as
-authority to write planning artifacts.

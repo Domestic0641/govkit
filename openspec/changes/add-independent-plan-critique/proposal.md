@@ -58,17 +58,20 @@ owner-visible use can independently review the pending
   when approved-plan corrections occur during execution or review, and allow
   an owner to request an assessment-only independent review of an existing
   approved plan before choosing any correction.
-- When required isolation is unavailable, use the owning workflow's truthful
-  fresh-task route: checkpoint a complete pending change plan, or return a
-  copyable, self-contained roadmap review prompt without writing it. The
-  prompt names the owning skill, exact target and checkpoint or includes the
-  provisional recommendation, packet manifest, read boundary, review method,
-  and required output. Self-review may be advisory but cannot satisfy
-  independent review. Existing owner-override rules remain the only route to
-  waive required review.
+- When in-session isolation is unavailable, use one shared manual-review gate:
+  the governing workflow preserves its resumable state and returns a
+  self-contained review input packet; the owner gives it to a fresh
+  prompt-driven, read-only reviewer; and the reviewer returns a structured
+  output packet for the governing workflow to verify, record, disposition,
+  and reconcile. Self-review may be advisory but cannot satisfy independent
+  review. Existing owner-override rules remain the only route to waive
+  required review.
 - Preserve a fast path for simple, reversible, established-pattern plan or
   roadmap work with direct proof and no consequential architecture,
   permission, data, external, operational, strategic, or sequencing risk.
+  Retain `recommended` when review's expected material benefit exceeds its
+  cost but residual risk is bounded and proceeding without review remains
+  reasonable.
 
 ## Capabilities
 
@@ -80,7 +83,8 @@ None.
 
 - `change-initiation`: Add proportional independent plan-review selection,
   context isolation, finding reconciliation, durable status, and a truthful
-  fresh-task fallback when an isolated reviewer is unavailable.
+  manual input/output packet fallback when an isolated reviewer is
+  unavailable.
 - `roadmap-development`: Add proportional independent review of consequential
   objective, architecture, scope, sequence, dependency, risk, and proof
   recommendations before owner approval.
@@ -100,12 +104,12 @@ None.
 - Accepted contracts: `openspec/specs/change-initiation/spec.md`,
   `openspec/specs/change-update/spec.md`, and
   `openspec/specs/roadmap-development/spec.md`.
-- Human orientation will receive one concise update in
+- Human orientation will receive one small owner-facing update in
   `.openspec-kit/README.md`; no new lifecycle phase or standalone reviewer
   skill is introduced.
 - The implementation must compose the host's existing subagent capability
-  when available and use the owning workflow's ordinary checkpoint or
-  exact copyable fresh-task prompt when it is not.
+  when available and use the shared input/output packet protocol when it is
+  not.
   It must not add an orchestration controller, hidden session state, a new
   lifecycle phase, or a fixed review-loop count.
 
@@ -158,13 +162,13 @@ None.
   recommendation, and what limitations remain.
 - **Timing:** After independent review
 
-#### Human Acceptance 2: Missing subagent support produces honest and usable workflow-specific continuations
+#### Human Acceptance 2: Missing subagent support produces an honest manual review handoff
 
 - **Observation or decision:** Review or exercise the no-isolated-reviewer
-  branches and their exact copyable fresh-task prompts.
+  branches, exact copyable input packets, and returned output packets.
 - **Expected result:** Initiation durably checkpoints its plan as
   review-pending; roadmap development returns a self-contained packet without
-  writing an unapproved recommendation; self-review is not mislabeled
-  independent; and a fresh task can reconstruct the owning action without
-  hidden state.
+  writing an unapproved recommendation; the fresh reviewer stays prompt-driven
+  and read-only; self-review is not mislabeled independent; and the governing
+  workflow can verify and persist the returned output without hidden state.
 - **Timing:** After independent review

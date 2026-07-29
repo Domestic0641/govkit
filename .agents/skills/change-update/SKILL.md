@@ -99,31 +99,19 @@ method](../../../.openspec-kit/standards/planning-and-exploration.md#independent
 when the owner explicitly requests assessment of an approved plan or when a
 later material correction changes an independently reviewed surface.
 
-For standalone assessment-only use, review is read-only with respect to the
-plan and implementation; the only permitted write is the `plan-review.md`
-support record. The invocation authorizes no correction to proposal,
-specifications, design, tasks, implementation, or delivered documentation.
-Construct the complete bounded packet at the approved checkpoint, obtain one
-context-isolated read-only review, record findings, evidence, verdict, and
-limitations in `plan-review.md`, and propose one consolidated exact correction
-set when needed. Stop for the applicable owner decision before editing any
-planning artifact.
+Standalone assessment may write only `plan-review.md`; it cannot correct the
+plan or implementation before the owner authorizes an exact correction.
+Embedded use retains its execution or review parent phase. Update owns packet
+qualification, comparison with the reviewed checkpoint, stale-surface
+recording, dispositions, the exact correction proposal, and the return to its
+parent or standalone approval boundary.
 
-For every later correction, compare the exact changed decision and surfaces
-with the reviewed checkpoint and packet. Preserve a nonmaterial baseline.
-Mark materially changed objective, scope, requirement, architecture,
-ownership, interface, state or data flow, dependency or package, security,
-migration, compatibility, sequence, distribution, rollback, proof,
-acceptance, or risk surfaces stale. Before execution or remediation resumes,
-obtain a newly isolated focused review of those surfaces, or full fresh review
-for a fundamental reframe or interacting invalidations.
-
-Embedded use retains the parent execution or review phase and its authority.
-Planning review before remediation is distinct from later post-execution
-`change-review`; neither substitutes for the other. If required isolation is
-unavailable, checkpoint the coherent review-pending plan and
-`plan-review.md`, then return the shared standard's exact copyable fresh-task
-prompt. Never label same-context self-review independent.
+If the shared availability gate requires manual fresh review, checkpoint the
+coherent review-pending plan and return the input packet and prompt. After the
+owner supplies the read-only output packet, verify its change, checkpoint, and
+manifest before writing `plan-review.md` or resuming correction. Required
+pre-remediation plan review remains distinct from later post-execution
+`change-review`.
 
 ## Use upstream update mechanics
 

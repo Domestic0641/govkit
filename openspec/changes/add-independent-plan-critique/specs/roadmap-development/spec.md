@@ -19,14 +19,19 @@ established, including for a clear status, wording, or mechanically determined
 sequence update with no consequential strategic effect. Roadmap item count,
 document length, or another size measure SHALL NOT determine the result by
 itself.
+It SHALL record `recommended` only when independent review is likely to
+materially improve the recommendation or reduce meaningful uncertainty or
+defect risk, its expected benefit exceeds its cost, and residual consequences
+remain bounded and reversible enough that proceeding without review is
+reasonable.
 
 #### Scenario: Consequential roadmap requires review
 - **WHEN** a completed roadmap recommendation includes important architecture, elevated risk, significant complexity or scope, costly sequencing, consequential dependency structure, several credible strategies, or material evidence gaps
 - **THEN** roadmap development records `required` and obtains independent review before requesting owner approval
 
 #### Scenario: Borderline roadmap recommends review
-- **WHEN** a roadmap recommendation has material expected review value but no required trigger
-- **THEN** roadmap development records `recommended`, identifies the reasons, and runs review autonomously when a context-isolated reviewer is available
+- **WHEN** a roadmap recommendation has no required trigger but review's expected material benefit exceeds its cost and unreviewed residual risk remains bounded
+- **THEN** roadmap development records `recommended`, states the expected benefit and bounded risk, and runs review autonomously when a context-isolated reviewer is available
 
 #### Scenario: Clear roadmap update skips review
 - **WHEN** a roadmap status, wording, or mechanically determined sequence update meets every shared-standard `not needed` condition
@@ -102,15 +107,17 @@ behalf.
 ### Requirement: Honest roadmap continuation without an isolated reviewer
 When required roadmap review lacks an isolated reviewer, `roadmap-develop` SHALL
 NOT create a project-owned artifact merely to preserve
-an unapproved recommendation. It SHALL return a self-contained copyable
-fresh-task prompt that embeds the provisional recommendation, facts,
+an unapproved recommendation. It SHALL return the shared self-contained review
+input packet and copyable prompt, embedding the provisional recommendation, facts,
 assumptions, options, evidence references, limitations, and packet manifest
-and instructs the owner to invoke `roadmap-develop` for the named objective in
-a fresh task. The prompt SHALL state the read-only boundary, preferred model,
-review dimensions, required output, and prohibition on inheriting the prior
-conversation. The fresh owner invocation SHALL
-re-establish roadmap-development authority. The fresh agent SHALL form its
-review before revising or presenting the recommendation and SHALL preserve the
+without writing it. The fresh reviewer SHALL operate in prompt-driven mode
+with `Phase: None`, inherit no planning conversation, make no write or
+disposition, and return the shared review output packet.
+
+The owner SHALL return that output to the paused roadmap workflow, or invoke
+roadmap development with both packets when the original context cannot
+continue. Roadmap development SHALL verify the objective and manifest before
+disposing findings or revising the recommendation and SHALL preserve the
 existing no-write-before-owner-approval boundary.
 
 Same-context self-review MAY be advisory but SHALL NOT satisfy independence.
@@ -119,21 +126,21 @@ governance override MAY waive required review.
 
 When review is recommended and no isolated reviewer is available,
 roadmap development SHALL state the limitation and return the useful
-recommendation with the fresh-task option and the option to proceed without
-review. Proceeding SHALL be recorded as declining a recommendation, not
-waiving a prerequisite.
+recommendation with the manual packet review option and the option to proceed
+without review. Proceeding SHALL be recorded as declining a recommendation,
+not waiving a prerequisite.
 
-#### Scenario: Required roadmap review waits for a fresh task
+#### Scenario: Required roadmap review waits for manual review
 - **WHEN** roadmap review is required and no context-isolated reviewer is available
-- **THEN** roadmap development returns the self-contained copyable prompt without writing an unapproved roadmap recommendation
+- **THEN** roadmap development returns the review input packet and prompt without writing an unapproved roadmap recommendation
 
-#### Scenario: Fresh task completes pending roadmap review
-- **WHEN** the owner invokes roadmap development for the named objective with the bounded packet in a fresh task
-- **THEN** the fresh agent establishes authority, produces findings before revising the recommendation, and preserves the later owner-approval requirement for every project-owned write
+#### Scenario: Manual review output returns to roadmap development
+- **WHEN** the owner returns a prompt-driven read-only review output packet for the named objective and manifest
+- **THEN** roadmap development verifies and dispositions the packet before revising the recommendation and preserves the later owner-approval requirement for every project-owned write
 
 #### Scenario: Recommended roadmap review is unavailable
 - **WHEN** roadmap review is recommended but no isolated reviewer is available
-- **THEN** roadmap development records the limitation and asks the owner to choose fresh-task review or proceeding without the recommendation
+- **THEN** roadmap development records the limitation and asks the owner to choose manual input/output packet review or proceeding without the recommendation
 
 #### Scenario: Owner waives required roadmap review
 - **WHEN** the owner gives an exact override naming the objective, requested roadmap result, and independent plan-review prerequisite
