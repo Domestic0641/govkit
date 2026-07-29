@@ -2388,3 +2388,24 @@ passing independent review.
 - **Overall satisfaction and completion direction:** Pending.
 - **Limitation:** These are human judgments, not automated proof. No result is
   inferred for HA-5 or overall satisfaction.
+
+## Final owner acceptance
+
+- **Actor and source:** Project owner, in the review conversation after the
+  packet-size and rejected-reader-comment walkthrough.
+- **HA-5 — Independent reader evidence earns its overhead:** `passed`. The
+  owner returned “ha5 pass.”
+- **Overall post-review acceptance:** Accepted. After returning terminal
+  `passed` results for HA-1 through HA-5, the owner explicitly invoked
+  `change-complete` for `add-documentation-management`.
+- **Roadmap-pointer override:** For completion, the owner instructed “do not
+  worry about the stale pointer. override.” This waives only the
+  repository-required prerequisite to correct `ADM-R20` through
+  `roadmap-develop` before completion. The known limitation is that the live
+  roadmap enters completion with a stale status explanation and next-action
+  pointer. Completion must still apply its authorized mechanical roadmap
+  transition and may not describe the waived prerequisite as passed.
+- **Preserved guards:** The override does not waive implementation or proof
+  completion, fresh independent review, blocking-finding resolution,
+  specification synchronization, archive mechanics, final validation,
+  truthful evidence, checkpointing, push, or publication controls.
