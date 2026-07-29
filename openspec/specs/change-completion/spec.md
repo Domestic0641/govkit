@@ -3,9 +3,7 @@
 ## Purpose
 
 Define guarded synchronization, archival, roadmap transition, and final checkpoint behavior for an accepted governed change.
-
 ## Requirements
-
 ### Requirement: Guarded completion qualification
 `change-complete` SHALL check that one named active change is eligible for
 completion. It SHALL inspect completed delivery tasks, strict OpenSpec
@@ -16,21 +14,28 @@ results SHALL be present in the change's reviewed `evidence.md`.
 
 By default, completion SHALL require an honest recorded result for every
 applicable check and SHALL require blocking delivery defects to be resolved. A
-review or acceptance obligation MAY be `passed`, `delegated`,
-`not applicable`, or `waived` as permitted by shared governance. Completion
-SHALL apply that shared waiver policy without redefining it, record every
-waived check and known limitation in `evidence.md`, and SHALL NOT describe a
-waiver as passing evidence.
+review or acceptance obligation MAY be `passed`, `delegated`, `not
+applicable`, or `waived` as permitted by shared governance. Completion SHALL
+apply that shared waiver policy without redefining it, record every waived
+check and known limitation in `evidence.md`, and SHALL NOT describe a waiver
+as passing evidence.
 
 Before honoring an exact override, completion SHALL state which
 repository-required prerequisites will be skipped and any known risk. It SHALL
-then proceed without asking the owner to confirm the same exact override again.
+then proceed without asking the owner to confirm the same exact override
+again.
 
 Completion SHALL compare the proposal's Evidence and Acceptance Plan with
-`evidence.md`. Every stable automated-evidence and human-acceptance ID SHALL
-have an actual terminal result. `not applicable` SHALL include a reason;
-`waived` SHALL include the exact owner waiver and known limitation. A missing
-ID or an unexplained disposition SHALL block completion.
+`evidence.md`. Every full stable `Automated Evidence` and `Human Acceptance`
+label SHALL have an actual terminal result. `not applicable` SHALL include a
+reason; `waived` SHALL include the exact owner waiver and known limitation. A
+missing label or unexplained disposition SHALL block completion.
+
+Completion SHALL also inspect the linked `findings.md` when one exists. Every
+blocking `Feedback Item` or `Review Finding` SHALL have a final status and
+resolution evidence or an exact accepted disposition. Completion SHALL not
+depend on coded identifiers or require historical archived labels to be
+renamed.
 
 Completion SHALL NOT implement or silently fix delivery work. It MAY perform
 only the authorized specification updates, archive, roadmap, link, validation,
@@ -50,17 +55,20 @@ chat handoff SHALL NOT be the only durable completion record.
   change
 
 #### Scenario: A planned evidence ID is missing
-- **WHEN** an ID in the proposal's Evidence and Acceptance Plan has no
+- **WHEN** a full label in the proposal's Evidence and Acceptance Plan has no
   corresponding terminal result in `evidence.md`
-- **THEN** completion reports that exact missing ID and makes no completion
+- **THEN** completion reports that exact missing label and makes no completion
   change
 
 #### Scenario: Default review has a blocking finding
-- **WHEN** an unresolved blocking finding exists and no exact owner waiver applies
-- **THEN** completion redirects to the smallest correction route without editing implementation
+- **WHEN** an unresolved blocking Feedback Item or Review Finding exists and no
+  exact owner waiver applies
+- **THEN** completion redirects to the applicable correction route without
+  editing implementation
 
 #### Scenario: One exact check is waived
-- **WHEN** the owner names one change, requests completion, and explicitly waives its missing independent review
+- **WHEN** the owner names one change, requests completion, and explicitly
+  waives its missing independent review
 - **THEN** completion records `review: waived`, preserves the known
   limitation, and continues the other applicable completion operations without
   inventing a pass
@@ -80,7 +88,8 @@ chat handoff SHALL NOT be the only durable completion record.
 #### Scenario: A completion operation fails after a waiver
 - **WHEN** applicable checks are waived but specification update, archive,
   roadmap, validation, or checkpoint work fails
-- **THEN** completion reports the exact partial state and recovery need rather than claiming the change completed
+- **THEN** completion reports the exact partial state and recovery need rather
+  than claiming the change completed
 
 #### Scenario: Archive and roadmap transition succeed
 - **WHEN** completion archives the change and applies an authorized roadmap
@@ -89,15 +98,20 @@ chat handoff SHALL NOT be the only durable completion record.
   before-and-after state, validation result, and completion checkpoint
 
 #### Scenario: Acceptance is missing
-- **WHEN** completion is invoked without explicit acceptance of the reviewed result
-- **THEN** it reports the exact remaining acceptance tasks and performs no lifecycle mutation
+- **WHEN** completion is invoked without explicit acceptance of the reviewed
+  result
+- **THEN** it reports the exact remaining Human Acceptance labels and performs
+  no lifecycle mutation
 
 #### Scenario: Finding or work remains
-- **WHEN** incomplete work or an unresolved blocking finding exists
-- **THEN** completion redirects to execution or review correction without editing the result
+- **WHEN** incomplete work or an unresolved blocking Feedback Item or Review
+  Finding exists
+- **THEN** completion redirects to execution or review correction without
+  editing the result
 
 #### Scenario: Every guard passes
-- **WHEN** implementation, validation, review, findings, acceptance, dependency, Git, and authority guards pass
+- **WHEN** implementation, validation, review, findings, acceptance,
+  dependency, Git, and authority guards pass
 - **THEN** completion may begin its ordered lifecycle mutation
 
 ### Requirement: Ordered specification and change archive

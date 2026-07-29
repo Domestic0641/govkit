@@ -317,3 +317,46 @@
 - **Effect:** This is synchronization metadata only. The reviewed
   implementation, intended contract, risks, evidence claims, findings, and
   passed acceptance results remain unchanged.
+
+## Completion result
+
+- **Authority:** The owner invoked `change-complete`, passed Human Acceptance
+  1 and Human Acceptance 2, approved the exact synchronization correction, and
+  instructed the agent to “finish now.”
+- **Specification synchronization:** Passed. OpenSpec synchronized all six
+  delta capabilities: `change-completion`, `change-execution`,
+  `change-initiation`, `change-review`, `change-update`, and `governed-work`.
+  The operation reported 5 requirements added, 8 modified, 1 removed, and 0
+  renamed.
+- **Migration proof:** The removed `Findings and low-ceremony correction
+  routing` requirement is fully replaced by `Findings and owner-controlled
+  correction routing`. Its implementation-only, planning-correction,
+  important-new-effect, correction-finish, and remediation scenarios map to
+  the added requirement's assessment, owner-authorization, decision,
+  remediation, and focused re-review scenarios as recorded above. No accepted
+  behavior is left without an owner.
+- **Archive operation:** The first synchronized-archive retry stopped with an
+  `EPERM` write-permission error before changing any file. After receiving the
+  required repository write permission, the same upstream operation succeeded.
+- **Archive path:**
+  `openspec/changes/archive/2026-07-29-improve-feedback-routing-and-records/`.
+  The archive contains the proposal, design, tasks, six delta specifications,
+  findings, evidence, README, and `.openspec.yaml`; the active change path no
+  longer exists.
+- **Roadmap result:** Not applicable. The proposal is explicitly
+  change-driven with no roadmap item, transition, successor activation, or
+  objective archive.
+- **Final validation:** `openspec.cmd validate --all --strict` passed all 10
+  remaining active specifications and changes after synchronization and
+  archive. Focused checks confirmed all six delta capabilities have their
+  added or modified requirements in accepted specs, the removed review
+  requirement is absent, all archived relative links resolve, the archive
+  contains all 13 change files, and the active path is absent. `git diff
+  --check` passed with only expected LF-to-CRLF working-copy warnings.
+- **Completion checkpoint:** Prepared for exact-path staging and the required
+  `complete:` commit; the resulting SHA is reported in the completion handoff.
+- **Limitations:** The instruction-driven routing scenarios remain supported
+  by static workflow evidence rather than a live feedback session. Operational
+  use will supply future examples for lifecycle prefixes other than the
+  already exercised `execute:`, `update:`, `review:`, and this completion's
+  `complete:`.

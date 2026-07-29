@@ -3,9 +3,7 @@
 ## Purpose
 
 Define how one authorized outcome becomes a coherent, approved, apply-ready OpenSpec change.
-
 ## Requirements
-
 ### Requirement: Governed change initiation
 `change-initiate` SHALL create or reconcile exactly one new or unfinished
 apply-ready OpenSpec plan under explicit owner authority. Before formal entry,
@@ -234,13 +232,13 @@ roadmap changes with the workflows that perform them rather than presenting
 them as unfinished Apply work.
 
 Every proposal SHALL contain an `Evidence and Acceptance Plan` section with
-one readable section per stable ID rather than a Markdown table. Automated
-evidence sections SHALL put the stable ID and claim in the heading, followed
-by the planned check and expected result. Human acceptance sections SHALL put
-the stable ID and owner-visible claim in the heading, followed by the required
-observation or decision, expected result, and timing. A change with no useful
-hands-on acceptance action SHALL still list the required human satisfaction
-decision.
+one readable section per full stable numbered label rather than a Markdown
+table. Automated evidence sections SHALL use headings such as `Automated
+Evidence 1: <claim>`, followed by the planned check and expected result. Human
+acceptance sections SHALL use headings such as `Human Acceptance 1:
+<owner-visible claim>`, followed by the required observation or decision,
+expected result, and timing. A change with no useful hands-on acceptance
+action SHALL still list the required human satisfaction decision.
 
 Initiation SHALL add this section from the distributed governance-kit proposal
 template fragment while still following the selected upstream schema's
@@ -260,7 +258,8 @@ safe execution order, and the checks that must be repeated if that state
 changes.
 
 #### Scenario: Plan separates delivery from lifecycle
-- **WHEN** a change requires implementation, independent review, human satisfaction, and archive
+- **WHEN** a change requires implementation, independent review, human
+  satisfaction, and archive
 - **THEN** its tasks end with delivery evidence while the proposal and handoff
   describe later review, acceptance, completion, and archive work without
   adding review or archive checkboxes
@@ -274,14 +273,14 @@ changes.
 
 #### Scenario: Plan identifies machine and human evidence
 - **WHEN** a change needs automated validation and owner-visible acceptance
-- **THEN** initiation assigns every obligation a stable ID in the proposal's
-  readable Evidence and Acceptance Plan sections and leaves actual results for
-  later workflows to record in `evidence.md`
+- **THEN** initiation assigns every obligation a full stable `Automated
+  Evidence` or `Human Acceptance` numbered label in readable proposal sections
+  and leaves actual results for later workflows to record in `evidence.md`
 
 #### Scenario: No separate hands-on action adds value
 - **WHEN** a change has no owner-visible behavior that benefits from a
   separate acceptance action
-- **THEN** the human acceptance list contains the evidence-based satisfaction
+- **THEN** the Human Acceptance list contains the evidence-based satisfaction
   decision instead of being empty or omitted
 
 ### Requirement: Documentation impact planning

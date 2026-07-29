@@ -3,9 +3,7 @@
 ## Purpose
 
 Define bounded, owner-approved corrections to an existing OpenSpec plan without authorizing implementation.
-
 ## Requirements
-
 ### Requirement: Outcome-preserving planning revision
 `change-update` SHALL own material corrections to an approved plan when new
 information, owner feedback, observed behavior, false assumptions, unintended
@@ -157,8 +155,10 @@ decision or the workflow that owns that change.
 
 Adding, removing, or materially changing a claim in the proposal's Evidence
 and Acceptance Plan SHALL be an explicit plan reconciliation. Update SHALL
-preserve stable IDs for unchanged claims and SHALL keep the proposal, tasks,
-specifications, and expected `evidence.md` records coherent.
+preserve full stable `Automated Evidence` and `Human Acceptance` labels for
+unchanged claims and full `Feedback Item` or `Review Finding` labels for
+durable correction inputs. It SHALL keep the proposal, tasks, specifications,
+findings, and expected `evidence.md` records coherent.
 
 #### Scenario: Existing approval covers an accuracy update
 - **WHEN** an authorized correction makes one or more planning artifacts
@@ -176,8 +176,15 @@ specifications, and expected `evidence.md` records coherent.
 #### Scenario: Review discovers a missing acceptance claim
 - **WHEN** review identifies a material owner-visible claim that the approved
   Evidence and Acceptance Plan omitted
-- **THEN** Update adds and validates the claim with a stable ID under the
-  applicable correction approval rather than letting review add it silently
+- **THEN** Update adds and validates the claim with the next full stable Human
+  Acceptance label under the applicable correction approval rather than
+  letting review add it silently
+
+#### Scenario: Correction preserves a feedback label
+- **WHEN** Update revises planning because of a durable Feedback Item or Review
+  Finding
+- **THEN** every affected task and expected evidence entry refers to that
+  unchanged full label
 
 ### Requirement: Documentation plan reconciliation
 When an approved material correction changes a scope element's audience,
@@ -208,3 +215,33 @@ phase when the use is read-only.
 #### Scenario: Earlier documentation acceptance remains valid
 - **WHEN** a correction leaves a documentation claim, delivered content, evidence, risk, and owner-visible consequence unchanged
 - **THEN** Update preserves the earlier observation and repeats only invalidated acceptance checks or owner observations
+
+### Requirement: Implement-now feedback reconciliation
+When the owner chooses immediate implementation of post-execution feedback,
+Update SHALL reconcile planning only for feedback items whose required
+correction makes the approved plan materially inaccurate. It SHALL preserve
+the full stable `Feedback Item` or `Review Finding` label, affected artifacts,
+implementation consequence, validation, acceptance impact, and evidence
+relationship.
+
+Update SHALL remain subordinate to remediation execution. It SHALL NOT ask the
+owner to choose internal wrapper mechanics after implement-now is selected.
+It SHALL request another owner decision only when the feedback does not resolve
+an important result, scope, architecture, behavior, permission, risk,
+destructive effect, or external effect.
+
+#### Scenario: Implement-now requires planning changes
+- **WHEN** an authorized Feedback Item requires an outcome-preserving
+  correction that makes the plan materially inaccurate
+- **THEN** embedded Update reconciles the affected planning set, preserves the
+  full label, and returns directly to remediation execution
+
+#### Scenario: Implement-now needs no planning change
+- **WHEN** the approved plan already describes the result required by the
+  Feedback Item
+- **THEN** Update is not invoked and execution performs direct remediation
+
+#### Scenario: Feedback does not decide an important consequence
+- **WHEN** accurate planning would require an important result or risk not
+  resolved by the owner's feedback and implement-now choice
+- **THEN** Update leaves it unapplied and requests the exact missing decision
