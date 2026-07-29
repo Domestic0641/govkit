@@ -23,7 +23,10 @@ and before the kit is installed into projects that will use it.
   project map; one standalone skill assesses a bounded documentation need,
   recommends either prompt-driven implementation or `change-initiate`, and
   improves exactly approved project documentation without changing governed
-  decisions.
+  decisions. Human and agent entry points also explain the normal governed
+  workflow before naming skills, distinguish this source repository's
+  maintenance orientation from the reusable managed agent block, and keep
+  every final governance footer brief.
 - **Dependencies and past context:** `add-change-delivery-actions`,
   `repair-roadmap-transition-recovery`, and `simplify-governance-controls` are
   accepted and archived. Their current lifecycle, recovery, authority,
@@ -115,6 +118,28 @@ and before the kit is installed into projects that will use it.
   both the human front door (`README.md`) and the project-owned part of the
   agent front door (`AGENTS.md`); let the index route to the map and focused
   documents.
+- Make the project-owned introduction in this repository's `AGENTS.md`
+  explain the kit source and maintenance work, then let the marked managed
+  block remain the reusable project-neutral entry point for governing any
+  project, including this repository.
+- Explain the normal governed workflow in the kit README before listing the
+  six phase-entering roadmap and lifecycle skills. List the supporting
+  `manage-documentation` skill separately.
+- Clarify that every request and response has a governed state, while a
+  question outside an unfinished phase remains prompt-driven with
+  `Phase: None`. Require the full `Approved scope` only in the declaration
+  before state-changing work; omit it from final footers, keep the remaining
+  fields concise, and let the one-line control-return reason explain the stop.
+- Add scannable decision aids for roadmap-item planning qualification and the
+  two ways `change-update` is used without changing their authority.
+- Align documentation-reader terminology and state explicitly that a reader
+  is advisory: the governing agent rejects or routes any comment that would
+  change approved intent, requirements, permissions, or another governed
+  boundary.
+- Align completion's documentation-related acceptance results with the
+  canonical `passed`, `delegated`, `not applicable`, or `waived` vocabulary.
+- Add the roadmap item's required lifecycle status to the distributed roadmap
+  template.
 - Preserve the current accepted lifecycle behavior while adding only the
   documentation responsibilities defined by this change. Do not revive the
   cancelled fast-workflow plan or implement future-idea behavior.
@@ -149,7 +174,11 @@ and before the kit is installed into projects that will use it.
 - `distribution-boundary`: Adds the delivered `manage-documentation` skill to
   the canonical distributable skill set.
 - `governed-work`: Removes the superseded documentation-routing requirement
-  after mapping its retained behavior to `documentation-management`.
+  after mapping its retained behavior to `documentation-management`; also
+  separates the complete phase-transition declaration from a briefer final
+  footer and clarifies always-loaded routing.
+- `roadmap-development`: Makes the distributed roadmap template record each
+  item's lifecycle status.
 
 ## Impact
 
@@ -165,7 +194,7 @@ and before the kit is installed into projects that will use it.
   `README.md` and project-owned `AGENTS.md` links.
 - Improves the synchronized managed `AGENTS.md` block and template so their
   state-selection instructions read as one complete sequence.
-- Modifies seven accepted capabilities through delta specs. No application
+- Modifies eight accepted capabilities through delta specs. No application
   runtime, API, package dependency, generated documentation system, controller,
   or distribution engine is introduced.
 
@@ -383,3 +412,18 @@ assessment within `manage-documentation`, not the governed `change-review`
 phase. That clarification supersedes the first remediation's reader routing:
 execution retains its post-writing cold read, while review verifies that
 evidence without delegating another reader.
+
+The owner then used the delivered whole-repository assessment and its isolated
+reader comments as real-use evidence. The owner clarified that this source
+repository's project-owned `AGENTS.md` introduction must orient maintainers to
+the kit source and maintenance work, while the marked managed block remains
+the reusable entry point for governing development in any project. The owner
+approved the complete assessment correction set, required it to remain inside
+`add-documentation-management`, and explicitly bypassed the ordinary objection
+that the roadmap-template and reusable-governance refinements would be split
+into separate changes. This plan-and-remediate approval covers the entry-point,
+workflow-orientation, footer, decision-aid, reader-authority, terminology,
+acceptance-vocabulary, and roadmap-template corrections plus their directly
+related planning, specifications, evidence, and validation. It does not waive
+fresh independent review, human acceptance, completion guards, archive
+mechanics, push, or publication.

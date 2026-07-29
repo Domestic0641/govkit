@@ -531,6 +531,53 @@ Validation will cover:
   writing receives one cold read during execution, and review verifies the
   passages and execution evidence without delegating another read.
 
+### 9. Clarify entry points, reader authority, and compact state handoffs
+
+This source repository's root `AGENTS.md` contains two deliberately different
+layers. The project-owned introduction explains that the repository develops
+the OpenSpec Governance Kit, identifies the maintenance and distributable
+surfaces, and routes maintainers to the project index. The marked managed block
+then supplies the project-neutral governance entry point installed in every
+project using the kit. Self-hosting uses both layers; consumer projects receive
+only their own project orientation plus the reusable block.
+
+The kit README will explain the ordinary path before presenting skill names:
+route the request, develop a roadmap only for a multi-change objective,
+initiate one bounded change, execute it, obtain independent review and owner
+acceptance, then complete it. The six phase-entering roadmap and lifecycle
+skills remain one clearly labeled list. `manage-documentation` remains a
+separately labeled supporting skill because it begins read-only and normally
+has no formal phase.
+
+Every request and response remains governed. A question or read-only request
+outside an unfinished phase is prompt-driven with `Phase: None`; a question
+that directly concerns an unfinished phase retains that phase. Governance
+will explain these cases with short examples. The declaration before
+state-changing work retains the complete field set, including the exact
+approved scope. Final footers omit `Approved scope`, keep every remaining
+field to one concise line, and use the one-line control-return reason to
+explain why the action stopped.
+
+The status rules for roadmap initiation remain owned by the roadmap standard.
+`change-initiate` will present those existing rules as a small decision table,
+not redefine them. `change-update` will introduce its two existing uses:
+standalone revision of one approved plan, and embedded qualification or
+reconciliation inside execution or review.
+
+A fresh reader is advisory. The governing agent remains responsible for facts,
+scope, authority, and the approved result. It may apply an editorial comment
+only when the comment preserves approved intent, requirements, behavior,
+permissions, architecture, workflow, and other governed boundaries. A comment
+that would change one of those boundaries is rejected as editorial advice or
+routed through the normal correction and approval workflow; it is never
+silently applied because a reader suggested it.
+
+The distributed roadmap template will add a `Status` field to every item so it
+can express the `Proposed`, `Ready`, `Active`, and `Done` states already
+required by the roadmap standard. Completion will use the canonical
+`passed`, `delegated`, `not applicable`, and `waived` results for planned
+documentation-related human-acceptance obligations.
+
 No generated fixture repository or exact-prose snapshot suite is justified.
 The calibration set is small and supplementary; real changed passages remain
 the primary proof. Static checks cannot prove writing quality. A substantial
@@ -558,6 +605,13 @@ expectation without pretending that an automated score can replace judgment.
 | Source-repository placement rules | This repository's human maintainers and agents | Project-owned `docs/documentation-map.md` | `ADD` | `docs/README.md` | Local differences remain distinct from the document catalog |
 | Generated upstream Codex integration workflows | Maintainers and agents distinguishing upstream OpenSpec integration from custom kit workflows and distributable content | Root `README.md` | `UPDATE` | Project-owned root `AGENTS.md`, `docs/README.md`, `docs/documentation-map.md` | The four entry points identify `.codex/skills/` as tracked OpenSpec-generated integration outside the payload; all 12 files and the CLI report `1.6.0`; the managed `AGENTS.md` block is unchanged |
 | Always-loaded state selection | Agents in projects using the kit | `.openspec-kit/templates/agents-block.md` synchronized to root `AGENTS.md` | `UPDATE` | Installed agent entry point | Managed block and template match; governance sentence and three cases pass the reader check |
+| Source-maintenance versus reusable agent orientation | Agents maintaining this source repository and agents using an installed kit | Project-owned root `AGENTS.md` introduction and `.openspec-kit/templates/agents-block.md` | `UPDATE` | `docs/README.md`, `docs/documentation-map.md`, managed block synchronization | The pre-marker passage explains kit maintenance; the marked block remains project-neutral and matches its template |
+| Human workflow and skill selection | Installed-project owners | `.openspec-kit/README.md` | `UPDATE` | Governance, six governed skills, supporting documentation guide and skill | A new owner can follow the normal lifecycle before choosing a named skill; governed and supporting skills are visibly distinct |
+| Governed questions and compact footer | Owners and agents exchanging any request or response | `.openspec-kit/GOVERNANCE.md` and the synchronized managed block | `UPDATE` | Accepted `governed-work` behavior and all final handoffs | Questions without a current phase resolve to prompt-driven `Phase: None`; the transition declaration includes full scope; final footers omit scope and keep the remaining fields and stop reason concise |
+| Planning and Update decision aids | Agents qualifying a roadmap item or plan correction | `change-initiate` and `change-update` | `UPDATE` | Roadmap standard and governance approval rules | Scannable aids preserve the canonical status and authority rules without duplicating their full procedure |
+| Reader terminology and authority | Governing agents using an isolated documentation reader | Documentation standard, owner guide, `manage-documentation`, and execution/review consumers | `UPDATE` | AE-4 and HA-3 | One preferred term is introduced; comments that alter governed intent are rejected or routed rather than applied editorially |
+| Documentation acceptance vocabulary | Completion agents and owners recording planned acceptance | `change-complete` and the `change-completion` delta | `UPDATE` | Testing and evidence standard | Planned IDs use only `passed`, `delegated`, `not applicable`, or `waived` while explicit overall owner acceptance remains a separate guard |
+| Roadmap item status template | Owners and agents creating a roadmap | `.openspec-kit/templates/roadmap.md` | `UPDATE` | Roadmap standard, `roadmap-develop`, and `roadmap-development` delta | A roadmap created from the template can represent every required lifecycle status |
 | Accepted lifecycle, recovery, and simplification behavior | Agents using the five change lifecycle actions | Current accepted specs and shared skills | `NONE` — already implemented baseline; this change only adds documentation duties | Five documentation deltas and wrapper edits | Current-baseline comparison proves no existing requirement, authority, or stop was removed or contradicted |
 | Cancelled fast-workflow idea | Possible future users | Preserved future-idea records | `NONE` — cancelled and outside this outcome | None | This change does not revive or implement fast-workflow behavior |
 | Installer, upgrade, generation, publishing, and synchronization behavior | Future kit consumers | Future roadmap changes | `NONE` — explicitly outside this outcome | Roadmap remains canonical | No such implementation or promise appears in changed surfaces |
@@ -614,6 +668,15 @@ expectation without pretending that an automated score can replace judgment.
   Review evaluates comments rather than applying them automatically, records
   rejected recommendations and limitations, and remains responsible for the
   independent result.
+
+- **The expanded correction could obscure the original documentation outcome**
+  â†’ keep each new decision separately mapped in the documentation plan,
+  tasks, delta specifications, and evidence; require fresh independent review
+  and preserve all existing acceptance obligations.
+- **A reader could accidentally change governed intent** â†’ make the reader
+  advisory and require the governing agent to reject or route every comment
+  that changes approved intent, requirements, permissions, workflow,
+  architecture, or another governed boundary.
 
 ## Migration Plan
 

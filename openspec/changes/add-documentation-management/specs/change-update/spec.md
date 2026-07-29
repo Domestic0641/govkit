@@ -12,6 +12,12 @@ NOT edit delivered documentation. An ordinary implementation detail that does
 not change the planned documentation result SHALL remain execution-owned and
 SHALL NOT require a ceremonial plan revision.
 
+The Update skill SHALL explain before detailed procedure that it has two uses:
+standalone revision of one approved plan, and read-only qualification or
+embedded reconciliation inside an unfinished execution or review. That
+orientation SHALL NOT grant implementation authority or create a subordinate
+phase when the use is read-only.
+
 #### Scenario: Correction changes documentation ownership
 - **WHEN** an approved correction moves a public behavior to a different canonical interface and guide
 - **THEN** Update revises the affected documentation plan entry, links, tasks, proof, and acceptance obligations before implementation continues

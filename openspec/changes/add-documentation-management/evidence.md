@@ -1805,6 +1805,51 @@ checkpoint, the only normal next action for this change is a fresh independent
 `change-review add-documentation-management`. `ADM-R20` remains separately
 roadmap-owned.
 
+## Owner-approved full-repository assessment correction
+
+- **Approval:** The owner required every selected whole-repository
+  documentation finding and clarification to be reconciled and remediated
+  through `add-documentation-management`, explicitly approved the combined
+  result, and instructed Codex to bypass objections to splitting the work into
+  separate changes.
+- **Clarified agent entry point:** This source repository's project-owned
+  `AGENTS.md` introduction explains the kit source and how to maintain it. The
+  marked managed block remains the reusable project-neutral entry point for
+  using the kit to govern development in this or any other project.
+- **Clarified state and footer behavior:** Every request and response remains
+  governed. Questions without an unfinished related phase are prompt-driven
+  with `Phase: None`; directly related questions retain their phase. The
+  pre-mutation declaration retains full approved scope. Final footers omit
+  `Approved scope`, keep remaining fields concise, and use the one-line
+  control-return reason to explain the stop.
+- **Reader authority:** A fresh reader is advisory. The governing agent
+  rejects an editorial recommendation that changes governed intent or routes
+  it through the applicable correction and approval workflow.
+- **Combined plan-and-remediate scope:** Reconcile source and reusable agent
+  entry points; kit workflow orientation and skill classification; governance
+  routing examples and compact footer; initiation and Update decision aids;
+  reader terminology and authority; completion result vocabulary; roadmap
+  template status; affected plan, eight capability deltas, tasks, evidence,
+  links, and focused validation.
+- **Waived repository objection:** The normal change-boundary recommendation
+  would separate roadmap-template and reusable-governance refinements. The
+  owner waived that repository-required separation for this named change and
+  result. The known risk is a broader independent-review and acceptance
+  surface.
+- **Not waived:** Fresh independent review, human acceptance, completion
+  guards, specification synchronization, archive mechanics, truthful evidence,
+  push, and publication remain required or separately authorized.
+- **Overlap:** `improve-feedback-routing-and-records` and
+  `preserve-change-archive-links` name overlapping future surfaces but both
+  plans explicitly wait for `add-documentation-management` to complete. They
+  are evidence dependencies, not concurrent writers.
+- **Starting checkpoint:** Clean `main` at
+  `8344d9d19c56912580b1e05ecfce7463ce66c544`.
+- **Plan validation:** `openspec.cmd validate
+  add-documentation-management --strict` passed after the reconciliation.
+  `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
 ## Owner clarification of reader routing
 
 - **Approval:** The owner clarified that “review” in the original feedback

@@ -17,6 +17,10 @@ audience effectiveness, and organization and document relationships together
 for the documentation result. It SHALL narrow a lens only when an explicit
 owner scope constraint requires that limitation.
 
+The initiation skill MAY present the roadmap standard's existing item-status
+rules as a concise decision table, but SHALL preserve that standard as the
+canonical owner and SHALL NOT create another status or authority rule.
+
 It SHALL place the canonical documentation plan in `design.md` when the schema
 uses that artifact. If the schema has no design artifact, it SHALL use one
 existing planning artifact; if the plan would make that artifact hard to use,
@@ -49,3 +53,7 @@ an exhaustive inventory.
 #### Scenario: Documentation planning needs all three lenses
 - **WHEN** a changed workflow needs accurate instructions, clearer owner guidance, and updated entry-point links
 - **THEN** initiation plans the completeness, writing-quality, and organization results together rather than choosing only one concern
+
+#### Scenario: Roadmap status decision is presented
+- **WHEN** initiation explains whether a `Proposed`, `Ready`, or `Active` roadmap item may enter planning
+- **THEN** it presents the roadmap standard's existing result in a scannable form without changing the item's authority or copying the complete roadmap procedure

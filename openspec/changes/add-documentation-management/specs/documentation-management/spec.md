@@ -235,6 +235,12 @@ agent MAY perform a simulated-reader self-check using the same restricted
 packet. It SHALL label that check as simulated, record the limitation, and
 SHALL NOT claim that the observation was fresh or independent.
 
+The reader SHALL remain advisory. The governing agent SHALL reject an
+editorial recommendation that would change approved intent, a requirement,
+behavior, permission, architecture, workflow, or another governed boundary,
+or SHALL route it through the applicable correction and approval workflow.
+It SHALL NOT apply such a change merely because the reader recommended it.
+
 For each deficiency, the recommendation SHALL identify its evidence and
 applicable standard, reader or system consequence, one or more exact
 recommended improvements, affected documents and relationships, and proof.
@@ -427,6 +433,10 @@ linking to the shared procedure.
 #### Scenario: Standalone assessment reader comments on documentation
 - **WHEN** the fresh reader reports a comprehension or editorial problem during a substantial `manage-documentation` assessment
 - **THEN** the governing agent assesses the comment against the actual passage, standards, project facts, and owner scope and incorporates a useful comment into the applicable recommendation without editing
+
+#### Scenario: Reader recommendation changes governed intent
+- **WHEN** a fresh reader recommends wording or structure that would alter an approved requirement, permission, workflow, behavior, architecture, or other governed boundary
+- **THEN** the governing agent rejects it as an editorial correction or routes it through the applicable governed correction and approval workflow without silently applying it
 
 #### Scenario: Entry point would copy the full guide
 - **WHEN** an agent entry point needs to route readers to a detailed document
