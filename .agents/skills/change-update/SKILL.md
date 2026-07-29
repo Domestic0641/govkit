@@ -106,6 +106,17 @@ qualification, comparison with the reviewed checkpoint, stale-surface
 recording, dispositions, the exact correction proposal, and the return to its
 parent or standalone approval boundary.
 
+When assessment arrived through `plan-review`, its review-only authority also
+attenuates any broader authority held by an embedded parent. After every
+verdict, Update returns the findings, its recommendation, and explicit choices
+to leave the plan unchanged, investigate further, authorize one exact
+plan-only correction set, or authorize one exact bounded plan-and-delivery
+correction set when eligible. It makes no planning, readiness, approval,
+roadmap, implementation, or delivery edit from the review request. A `Ready`
+verdict still returns control and grants no approval or execution permission.
+Any disposition in this handoff is advisory until the owner selects an exact
+option.
+
 If the shared review procedure pauses for owner-mediated fresh-task review,
 checkpoint the coherent review-pending plan. Resume only after the returned
 output passes the standard's identity checks. Required pre-remediation plan

@@ -422,7 +422,13 @@
   implementation, and delivery edits, and require a handoff after every
   verdict with unchanged, investigation, plan-only, and bounded
   plan-and-delivery choices.
-- **Status:** Authorized for bounded remediation; fresh independent review
-  remains required afterward.
-- **Resolution evidence:** Pending implementation and focused validation under
-  task group 12.
+- **Status:** Resolved in bounded remediation; fresh independent review
+  remains required.
+- **Resolution evidence:** `.agents/skills/plan-review/SKILL.md` now carries
+  the review-only envelope through every route and always returns an explicit
+  choice. Initiation and Update repeat the applicable boundary, while the
+  shared standard, governance router, and README explain it at their audience
+  level. A context-isolated fresh reader confirmed the permission and handoff
+  semantics and its useful wording clarifications were applied. Focused route,
+  link, distribution, strict OpenSpec, and diff checks are recorded in
+  `evidence.md`.

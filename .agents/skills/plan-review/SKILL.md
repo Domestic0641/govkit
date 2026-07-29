@@ -36,7 +36,8 @@ and state-aware routing.
    planning blocker without switching phases. A missing or ambiguous target
    returns without entering a phase.
 5. Apply the operations standard's read and overlap checks for the selected
-   owning workflow. `plan-review` itself has no write set.
+   owning workflow. Target qualification has no write set. After routing, the
+   owning workflow may write only the advisory record allowed below.
 
 ## Compose the workflow that owns the plan
 
@@ -45,16 +46,19 @@ unambiguous:
 
 - **Unfinished initial planning:** Apply
   [change-initiate](../change-initiate/SKILL.md). Retain or enter its planning
-  phase, review the current complete checkpoint, and return to its ordinary
-  execution-approval boundary.
+  phase and review the current complete checkpoint under the review-only
+  boundary below. Do not use initiation's ordinary reconciliation or
+  readiness authority.
 - **No current phase; plan-only approval or execution evidence exists:** Apply
   assessment-only [change-update](../change-update/SKILL.md). It may write
   `plan-review.md`, but it leaves proposal, design, specifications, tasks,
   implementation, and roadmap unchanged until the owner authorizes an exact
   correction.
 - **Current execution or post-execution review:** Retain that conversation's
-  parent phase and compose assessment-only `change-update` read-only. The
-  parent keeps its authority and stop boundary.
+  parent phase and compose assessment-only `change-update`, read-only except
+  for the advisory `plan-review.md` record. Preserve the parent phase identity,
+  but attenuate its authority to the review-only boundary below for this
+  request.
 
 When no current phase exists, use durable approval and checkpoint evidence to
 choose pending-plan initiation or standalone assessment-only Update. Do not
@@ -73,6 +77,14 @@ review even when autonomous classification is `not needed`; record that as
 independently applies. The request changes only whether review runs; it does
 not expand review, write, correction, approval, or delivery authority.
 
+Carry that review-only authority through the complete selected route. The
+owning workflow may inspect the plan, run the independent reviewer, assess the
+result, and write or update only `plan-review.md`. It must not edit proposal,
+design, specifications, tasks, roadmap state, approval or readiness state,
+implementation, or delivery evidence from this invocation. Pre-existing
+planning, execution, review, or correction authority does not override this
+narrower direct-request boundary.
+
 Do not copy the shared classification, packet, reviewer-selection, finding,
 owner-decision, re-review, or durable-record procedure into this skill. Do not
 have `change-initiate`, `change-update`, or `roadmap-develop` invoke this skill
@@ -85,13 +97,20 @@ independent merely because the owner invoked this entry point.
 
 ## Return through the owning workflow
 
-The owning workflow records the review result, evaluates findings, requests
-only consequential owner decisions, performs only authorized edits, validates,
-checkpoints, and returns control under its own handoff contract.
+After every verdict, the owning workflow records the advisory result,
+validates and checkpoints only that record when it changed, and returns
+control. Present the verdict, findings, governing-workflow recommendation,
+and the applicable explicit choices:
 
-If a correction is recommended but not authorized, return the findings and
-one exact correction proposal without editing planning or implementation. A
-direct review request does not grant delivery permission.
+- leave the plan unchanged;
+- discuss or investigate one or more findings without changing the plan;
+- authorize one exact plan-only correction set; or
+- when consequences and scope are known and bounded, authorize one exact
+  plan-and-delivery correction set.
+
+Do this even when the verdict is `Ready` or the correction appears mechanical.
+A `Ready` result does not approve the plan or invoke execution. A direct
+review request does not grant correction or delivery permission.
 
 Use the canonical governance footer. Report the selected owning phase, not
 `plan-review`. When target qualification cannot enter an owning phase, report

@@ -601,3 +601,74 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   independent review after remediation. Earlier review remains valid for
   unchanged classification, packets, reviewer selection, roadmap behavior,
   manual transport, and post-execution review behavior.
+
+## Review-only direct-invocation execution
+
+- **Planning checkpoint:**
+  `304be04` (`update: make direct plan review review-only`).
+- **Implementation:** `plan-review` now carries a one-shot review-only
+  authority envelope into initiation, standalone Update, and retained-parent
+  Update. The selected workflow may write only the advisory `plan-review.md`
+  record, must leave planning, roadmap, approval, readiness, implementation,
+  and delivery state unchanged, and returns after every verdict.
+- **Owner choices:** Every direct review handoff presents the verdict,
+  findings, governing-workflow recommendation, and applicable choices to
+  leave unchanged, investigate, authorize an exact plan-only correction, or
+  authorize an exact bounded plan-and-delivery correction. `Ready` grants no
+  approval or execution authority.
+- **Ordinary workflow boundary:** `change-initiate`, `change-update`, and
+  `roadmap-develop` still apply the shared review standard directly at their
+  ordinary review points. This correction changes only work entered through
+  the supporting direct-review skill; `roadmap-develop` was not edited.
+
+### Fresh-reader check
+
+- **Packet:** A context-isolated reader with no inherited conversation received
+  the complete `plan-review` skill and only the changed initiation, Update,
+  shared-standard, governance, and README passages. It was asked to assess the
+  direct-review permission, pending/approved/retained-parent attenuation, and
+  mandatory owner handoff using the documentation fresh-reader rubric.
+- **Result:** The reader found all three rules unmistakable and consistent. It
+  confirmed the actor and next-step chain from owner invocation through
+  routing, advisory assessment, and later owner choice.
+- **Applied recommendations:** Clarified that target qualification has no
+  write set but the selected workflow may write the advisory record; described
+  retained-parent Update as read-only except for that record; repeated the
+  owner choices in initiation; and labeled direct-review dispositions
+  advisory until selected.
+- **Rejected or deferred recommendations:** No semantic change was rejected.
+  The agent-oriented terms remain in the skills because they name governed
+  state precisely; the README supplies the plain owner explanation.
+- **Limitation:** The host did not expose the reader model or reasoning
+  configuration. The reader inspected only the supplied documentation packet
+  and made no repository edit.
+
+### Focused route and repository checks
+
+- **Pending route:** The `add-toolkit-installation` status remains a complete
+  pending plan. `plan-review` routes it to initiation, whose direct-review
+  paragraph permits only the advisory record and returns before
+  reconciliation or readiness changes.
+- **Approved route:** A plan with approval or execution evidence and no current
+  phase routes to assessment-only Update, which returns after `Ready` or a
+  correction-needed verdict without applying a disposition.
+- **Retained-parent route:** A current execution or review retains its phase
+  identity, but `plan-review` and Update both state that the direct request
+  attenuates broader parent authority.
+- **Owner handoffs:** Text inspection found unchanged, investigation,
+  plan-only, and bounded plan-and-delivery choices in the entry point and both
+  controlling wrappers. `Ready` and correction-needed results both return
+  control.
+- **Responsibility:** Focused search found no consumer invocation of
+  `plan-review`; ordinary review continues through the shared standard.
+- **Links and distribution:** Every local Markdown link in the six
+  implementation documents resolved. `.openspec-kit/distribution.txt` covers
+  both changed kit roots.
+- **Validation:** `openspec validate add-independent-plan-critique --strict`
+  passed. `git diff --check` passed with only expected line-ending warnings.
+- **Execution checkpoint:** The `execute: make direct plan review review-only`
+  commit containing this record; its SHA is reported in the execution
+  handoff.
+- **Review status:** Feedback Item 13 and its changed authority, handoff,
+  documentation, evidence, and Human Acceptance 1 surfaces require fresh
+  independent review. This execution does not certify its own remediation.

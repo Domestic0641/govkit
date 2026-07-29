@@ -28,6 +28,16 @@ initiation, assessment-only Update, or the current governing phase. It owns no
 part of this method. Planning workflows apply this standard directly rather
 than invoking the supporting entry point.
 
+A direct `plan-review` request is review-only even when the selected workflow
+already has broader planning, correction, execution, or review authority. The
+selected workflow may preserve the advisory `plan-review.md` record, but it
+must leave the plan, roadmap state, approval, readiness, implementation, and
+delivery evidence unchanged. After every verdict it returns the findings,
+recommendation, and explicit choices to leave the plan unchanged, investigate
+further, authorize an exact plan-only correction, or authorize an exact
+bounded plan-and-delivery correction when eligible. Ordinary autonomous
+planning review is unaffected.
+
 ### Classify review proportionally
 
 Classify the complete planning result and record the reasons. Counts, document

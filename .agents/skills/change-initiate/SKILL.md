@@ -238,6 +238,17 @@ explicit owner request reviews a still-pending plan even when its earlier
 classification was `not needed`; route a terminal approved plan to
 assessment-only `change-update`.
 
+When the request arrived through the supporting `plan-review` skill,
+initiation uses only that entry point's narrower review-only authority. It may
+write or update `plan-review.md`, but it must leave proposal, design,
+specifications, tasks, roadmap state, approval, readiness, implementation, and
+delivery evidence unchanged. After every verdict, including `Ready`, return
+the findings and recommendation, then ask whether to leave the plan unchanged,
+investigate further, authorize one exact plan-only correction set, or
+authorize one exact bounded plan-and-delivery correction set when eligible.
+Do not reconcile a finding or continue to the ordinary execution-approval
+boundary until the owner later authorizes an exact option.
+
 If the shared review procedure pauses for owner-mediated fresh-task review,
 checkpoint the coherent plan and pending `plan-review.md`. Resume only after
 the returned output passes the standard's identity checks. Required review

@@ -68,7 +68,9 @@ Current supporting skills:
 
 - [Review an existing change plan](../.agents/skills/plan-review/SKILL.md)
   qualifies the target read-only, then composes initiation, assessment-only
-  Update, or the current governing phase without owning a phase.
+  Update, or the current governing phase without owning a phase. Its direct
+  invocation stays review-only through that route and always returns for an
+  owner choice before any correction or delivery.
 - [Improve project documentation](../.agents/skills/manage-documentation/SKILL.md)
   assesses documentation read-only before any separately authorized update.
 
