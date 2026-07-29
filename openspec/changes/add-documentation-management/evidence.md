@@ -2369,3 +2369,22 @@ HA-1 through HA-5 remain pending. The supplied task provides direct real-use
 evidence for HA-4 and supporting evidence for HA-5, but the owner must still
 record an honest result for every ID and overall satisfaction after this
 passing independent review.
+
+## Partial owner acceptance after review `8f27f404fa63a1e6d98c777fcd7b6c52cc40697f`
+
+- **Actor and source:** Project owner, in the review conversation.
+- **HA-1 — Documentation routing is useful for an ordinary project:**
+  `passed`. The owner returned “HA1 - pass.”
+- **HA-2 — The source-repository exception is discoverable and clear:**
+  `passed`. The owner returned “HA2 - pass.”
+- **HA-3 — Documentation instructions are understandable without hidden
+  context:** `passed`. The owner returned “HA3 - pass.”
+- **HA-4 — Standalone documentation work preserves owner oversight:**
+  `passed`. The owner returned “HA4 - yes” after reviewing the supplied
+  full-repository `manage-documentation` session.
+- **HA-5 — Independent reader evidence earns its overhead:** Pending. The
+  owner requested more detail about rejected reader ideas and whether the
+  all-document packet was appropriate before deciding.
+- **Overall satisfaction and completion direction:** Pending.
+- **Limitation:** These are human judgments, not automated proof. No result is
+  inferred for HA-5 or overall satisfaction.
