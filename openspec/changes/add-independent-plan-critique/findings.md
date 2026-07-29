@@ -205,10 +205,15 @@
 
   Do not implement Feedback Item 3’s wording until this category decision is
   made.
-- **Status:** Owner decision required.
-- **Remaining condition:** Choose the three-state or binary model and then
-  reconcile the standard, consumer procedure, records, examples, and delta
-  specifications consistently.
+- **Owner decision:** Approved the recommended three-state model. Retain
+  `required`, define `recommended` by expected material benefit exceeding
+  review cost with meaningful but bounded residual risk and reasonable
+  unreviewed proceeding, and retain `not needed` for negligible expected
+  review value.
+- **Status:** Decided; remediation pending.
+- **Remaining condition:** Reconcile the standard, consumer procedure,
+  records, examples, and delta specifications consistently with the approved
+  three-state model.
 
 ## Feedback Item 8: Manual fresh review should exchange input and output packets
 
@@ -256,11 +261,10 @@
 - **Reason:** Feedback Item 5 is a material violation of the approved
   responsibility map and documentation anti-duplication rule. Feedback Items
   1–4, 6, and 8 are actionable clarity, organization, and workflow-persistence
-  defects or refinements. Feedback Item 7 requires an owner decision before
-  the classification language can be remediated coherently.
+  defects or refinements. Feedback Item 7's three-state classification
+  decision is approved and ready for remediation.
 - **Recommended route:** Implement now through bounded remediation of the
-  decided items after the owner selects the classification model in Feedback
-  Item 7. Update the plan where that decision changes the approved three-state
-  contract, then remediate the standard, README, three consumer skills,
-  evidence statement, and affected specifications. Run a fresh independent
-  re-check of all eight items and the directly affected surfaces.
+  decided items. Reconcile planning where needed, then remediate the standard,
+  README, three consumer skills, evidence statement, and affected
+  specifications. Run a fresh independent re-check of all eight items and the
+  directly affected surfaces.

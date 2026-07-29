@@ -229,3 +229,14 @@ behavior, evidence, acceptance, architecture, or implementation scope.
 - **Result:** Review still fails. Remediation is additionally blocked on the
   classification-model decision; no implementation or planning artifact was
   changed.
+
+### Owner classification decision
+
+- **Decision:** The owner approved retaining the three-state model.
+- **Approved meaning:** `required` blocks unreviewed readiness;
+  `recommended` applies when expected material review benefit exceeds review
+  cost while residual risk remains bounded and proceeding unreviewed remains
+  reasonable; `not needed` applies when expected review value is negligible.
+- **Effect:** Feedback Item 7 is decided and ready for bounded remediation.
+  This decision records classification authority only; no remediation was
+  performed or inferred from the approval.
