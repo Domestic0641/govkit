@@ -10,8 +10,8 @@ Git state, or OpenSpec work.
 
 - Add a source-driven `toolkit-sync` supporting skill and one deterministic
   helper that assesses an existing Git project without writing, presents the
-  exact installation plan, stop for explicit target-write approval, and apply
-  only the unchanged approved plan.
+  exact installation plan, stops for explicit target-write approval, and
+  applies only the unchanged approved plan.
 - Bind assessment and installation to one clean incoming source checkout and
   exact commit. Install only the two roots declared by
   `.openspec-kit/distribution.txt`, plus the exact marked governance block in
