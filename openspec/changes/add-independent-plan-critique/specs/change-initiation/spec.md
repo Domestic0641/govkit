@@ -171,6 +171,12 @@ decision, and durably record the review result, recommended-review result or
 owner disposition, or valid `not needed` disposition before declaring Apply
 readiness.
 
+When a review finding exposes a consequential choice that evidence and
+existing authority cannot settle, initiation SHALL use the shared
+owner-decision procedure before disposition. It SHALL distinguish the
+reviewer's recommendation from its own assessment and record the owner's
+answer before declaring readiness.
+
 When the change creates or revises a toolkit wrapper around OpenSpec,
 initiation SHALL inspect the current applicable upstream skills and
 instructions and map upstream-owned behavior, the kit-specific governance
@@ -190,6 +196,10 @@ owner feedback directly without invoking Update.
 #### Scenario: Owner refines the pending plan
 - **WHEN** the owner provides feedback before initiation completes
 - **THEN** initiation reconciles every affected artifact directly, runs first review on the resulting current plan or re-evaluates the existing review baseline, and repeats only materially invalidated independent-review surfaces plus the complete quality gate
+
+#### Scenario: Review exposes a consequential owner choice
+- **WHEN** a review finding requires owner preference, authority, or acceptance of a material trade-off that evidence cannot settle
+- **THEN** initiation presents the focused question, credible options, trade-offs, recommendation, and readiness effect, records the owner decision separately from the reviewer's recommendation, and keeps the plan unready until the decision is resolved
 
 #### Scenario: Plan is incomplete or incoherent
 - **WHEN** an artifact, trace, requirement, task, proof, documentation, dependency, review obligation, or safe-delivery obligation is missing or contradictory

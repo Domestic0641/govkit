@@ -305,3 +305,72 @@ behavior, evidence, acceptance, architecture, or implementation scope.
 - **Limitation:** These execution checks and the fresh-reader observation do
   not replace the required fresh independent re-review of the remediated
   findings and affected surfaces.
+
+## Owner-input and review-transport correction
+
+- **Authority:** After the read-only assessment of Feedback Items 9-11, the
+  owner instructed “implement now.”
+- **Baseline:** Remediation checkpoint
+  `4a7e466a8eee7d6c78e9b7606d26c512c51bbe68` and the earlier failed review
+  recorded in `findings.md`.
+- **Route:** Direct, outcome-preserving remediation. The approved plan already
+  assigned shared criteria and requirements to the standard and
+  workflow-specific state and authority to the three consumers.
+- **Feedback Item 9:** Added a shared owner-decision procedure. The governing
+  workflow now investigates factual issues and applies exact authorized
+  corrections itself. It asks the owner only when evidence and existing
+  authority cannot settle a consequential preference, authority, or trade-off
+  choice. The request includes the finding, governing assessment, exact
+  question, options, evidence and uncertainty, trade-offs, recommendation,
+  readiness effect, and no-decision consequence. `Pending owner decision` is
+  replaced by a final disposition only after the answer is separately
+  recorded.
+- **Feedback Item 10:** Replaced “availability gate” in live instructions with
+  “Choose how to run the review.” Automatic subagent review and
+  owner-mediated fresh-task review now explicitly use the same input,
+  reviewer authority, output, and governing-workflow handling; only packet
+  transport differs. Required review waits for the manual route when automatic
+  isolation is unavailable. Recommended review may use that route or be
+  declined.
+- **Feedback Item 11:** Kept the common method in the standard. The
+  `change-initiate`, `change-update`, and `roadmap-develop` adapters retain
+  only their checkpoint, durable record, approval, and return behavior. Their
+  delta specifications apply the same shared owner-decision procedure.
+- **Related consistency correction:** Focused validation found stale design
+  verdict names. The design and roadmap/Update scenarios now use the shared
+  `Ready`, `Ready after corrections`, `Decision required`, and `Reframe
+  required` taxonomy.
+
+### Correction fresh-reader check
+
+- **Packet:** The corrected shared standard; the three independent-review
+  wrapper sections; and the matching changed proposal, design, and delta-spec
+  passages.
+- **Reader:** One context-isolated read-only agent with no write authority.
+  Per-agent model and reasoning controls were unavailable.
+- **Initial result:** The live standard and wrappers were clear. The reader
+  found two planning-artifact transport contradictions, one stale roadmap
+  verdict, an ambiguous pending-decision disposition, and one grammatical
+  defect.
+- **Disposition:** Accepted all five comments. The proposal and design now
+  preserve the automatic route and recommended-review decline path; the
+  roadmap scenario uses `Ready`; the standard distinguishes `pending owner
+  decision` from the final disposition; and the grammar defect is corrected.
+- **Repeat result:** The same isolated reader verified all five corrections
+  and found no new contradiction in the bounded surfaces.
+- **Limitation:** This writing check is advisory and does not replace fresh
+  independent post-remediation `change-review`.
+
+### Correction validation
+
+- `openspec validate add-independent-plan-critique --strict` passed.
+- Live `.openspec-kit/` and `.agents/` instructions contain no
+  “availability gate” terminology.
+- Focused responsibility searches found reviewer configuration, common packet
+  output, finding taxonomy, and owner-decision contents only in the shared
+  standard, not copied into the three wrappers.
+- Relative Markdown targets and distribution-root checks passed for every
+  correction-owned path.
+- `git diff --check` passed.
+- **Limitation:** These checks establish structural consistency and writing
+  hygiene; fresh independent re-review remains required.

@@ -106,12 +106,10 @@ qualification, comparison with the reviewed checkpoint, stale-surface
 recording, dispositions, the exact correction proposal, and the return to its
 parent or standalone approval boundary.
 
-If the shared availability gate requires manual fresh review, checkpoint the
-coherent review-pending plan and return the input packet and prompt. After the
-owner supplies the read-only output packet, verify its change, checkpoint, and
-manifest before writing `plan-review.md` or resuming correction. Required
-pre-remediation plan review remains distinct from later post-execution
-`change-review`.
+If the shared review procedure pauses for owner-mediated fresh-task review,
+checkpoint the coherent review-pending plan. Resume only after the returned
+output passes the standard's identity checks. Required pre-remediation plan
+review remains distinct from later post-execution `change-review`.
 
 ## Use upstream update mechanics
 

@@ -264,12 +264,13 @@ The reviewer returns findings under:
 - **Should fix:** a material defect or avoidable risk needing an explicit
   disposition;
 - **Optional:** a nonblocking improvement or preference; and
-- **Human judgment:** a consequential choice only the owner can decide.
+- **Human judgment:** a consequential choice that evidence and existing
+  authority cannot settle.
 
-It returns one verdict: `clear`, `clear after corrections`, or `replan`.
-Every finding names the affected artifact, recommendation, requirement,
-decision, or evidence; its concrete effect; and a recommended correction.
-Preference alone is never blocking.
+It returns one verdict: `Ready`, `Ready after corrections`, `Decision
+required`, or `Reframe required`. Every finding names the affected artifact,
+recommendation, requirement, decision, or evidence; its concrete effect; and
+a recommended correction. Preference alone is never blocking.
 
 The invoking workflow owns every edit and disposition. For a change plan,
 when review runs, is explicitly requested, remains pending, is declined, or
@@ -280,7 +281,8 @@ planning-only support record contains:
 - reviewed checkpoint and packet manifest;
 - reviewer context isolation, model, and reasoning level;
 - prioritized findings, evidence or confidence, and verdict;
-- owner or governing-agent dispositions and resulting artifact changes;
+- governing-workflow dispositions, separately recorded owner decisions, and
+  resulting artifact changes;
 - focused correction checks or fresh-review runs;
 - final status and limitations.
 
@@ -392,14 +394,19 @@ Review after owner approval was rejected as the default because material
 findings would force the owner to reconsider an approval that should not have
 been requested yet.
 
-### Degrade honestly when no isolated reviewer is available
+### Choose one transport for the same review procedure
 
-For `required` review, preserve the owning workflow's resumable state and
-return a self-contained review input packet plus a copyable prompt. For a
-change, that state is the exact checkpoint and pending `plan-review.md`. For a
-roadmap recommendation that cannot yet be written, the input packet embeds the
-complete provisional recommendation, facts, assumptions, options, evidence
-references, and limitations without creating a project-owned artifact.
+Automatic subagent review and owner-mediated fresh-task review use the same
+input packet, reviewer authority, required output, and governing-workflow
+handling. Only packet transport differs.
+
+When the host cannot launch an isolated reviewer and review is `required`,
+preserve the owning workflow's resumable state and return a self-contained
+review input packet plus a copyable prompt. For a change, that state is the
+exact checkpoint and pending `plan-review.md`. For a roadmap recommendation
+that cannot yet be written, the input packet embeds the complete provisional
+recommendation, facts, assumptions, options, evidence references, and
+limitations without creating a project-owned artifact.
 
 The owner sends the input packet to a fresh task with no inherited planning
 conversation. That task operates in prompt-driven mode with `Phase: None`,
@@ -411,8 +418,18 @@ repository write.
 The owner returns the output packet to the paused governing workflow. When the
 original context cannot continue, the owner invokes the owning workflow with
 both packets. That workflow verifies target, checkpoint, and manifest identity
-before it persists review, dispositions findings, changes any authorized
-artifact, validates, or resumes.
+before it persists review, records dispositions for findings, changes any
+authorized artifact, validates, or resumes.
+
+After either transport, the governing workflow resolves evidence and exact
+corrections within its authority. When a finding instead exposes a
+consequential choice that evidence and existing authority cannot settle, it
+asks the owner one focused decision question. The request distinguishes the
+reviewer's recommendation from the governing workflow's assessment and
+presents the credible options, evidence, trade-offs, recommendation, and
+readiness effect. The owner decision is recorded separately before the
+finding is dispositioned. An unresolved consequential human judgment prevents
+readiness or approval.
 
 For `recommended` review, run automatically when an isolated reviewer is
 available. If not, state the limitation and return the useful planning result

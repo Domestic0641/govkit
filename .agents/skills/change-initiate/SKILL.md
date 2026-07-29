@@ -238,14 +238,10 @@ explicit owner request reviews a still-pending plan even when its earlier
 classification was `not needed`; route a terminal approved plan to
 assessment-only `change-update`.
 
-If the shared availability gate requires manual fresh review, checkpoint the
-coherent plan and pending `plan-review.md`, then return the governing
-workflow's review input packet and prompt. After the owner supplies the
-read-only review output packet, verify its change, checkpoint, and manifest
-before recording dispositions, reconciling artifacts, repeating the complete
-quality gate, and continuing. Recommended review may instead be declined under
-the shared rule. Required review remains pending unless completed or exactly
-waived.
+If the shared review procedure pauses for owner-mediated fresh-task review,
+checkpoint the coherent plan and pending `plan-review.md`. Resume only after
+the returned output passes the standard's identity checks. Required review
+remains pending unless completed or exactly waived.
 
 ## Feedback, execution approval, checkpoint, and stop
 

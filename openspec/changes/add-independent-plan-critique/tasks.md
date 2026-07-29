@@ -62,3 +62,10 @@
 - [x] 9.4 Replace the large README passage with a small owner-facing explanation under “What owners should expect.”
 - [x] 9.5 Run a context-isolated fresh-reader check over the remediated standard, wrapper passages, and README; apply useful in-scope comments and record the packet and result in `evidence.md`.
 - [x] 9.6 Verify the manual packet gate, three-state examples, responsibility map, links, distribution, strict OpenSpec validation, and diff hygiene; update findings and evidence, checkpoint the exact remediation paths, and stop before fresh independent re-review.
+
+## 10. Clarify owner decisions and review transport
+
+- [x] 10.1 Add one shared procedure for when a governing workflow must seek owner input on a consequential review finding, including the question, options, evidence, trade-offs, recommendation, readiness effect, and durable separation of reviewer recommendation from owner decision.
+- [x] 10.2 Replace the unclear reviewer-availability gate terminology with one plain-language review procedure whose automatic subagent and owner-mediated fresh-task routes differ only in packet transport.
+- [x] 10.3 Keep `change-initiate`, `change-update`, and `roadmap-develop` limited to their workflow-specific checkpoint, record, approval, and return behavior while applying the same shared review and owner-decision procedure.
+- [x] 10.4 Run a fresh-reader check and focused responsibility, terminology, link, strict OpenSpec, and diff-hygiene validation; record the correction evidence and checkpoint the exact remediation scope before fresh independent re-review.

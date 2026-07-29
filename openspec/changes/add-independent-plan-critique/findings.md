@@ -274,5 +274,63 @@
 - **Status:** Fresh independent post-remediation re-review required. Execution
   and its fresh-reader check do not certify their own correction.
 - **Recommended route:** Invoke `change-review add-independent-plan-critique`
-  to re-check Feedback Items 1-8 and the directly invalidated documentation,
+  to re-check Feedback Items 1-11 and the directly invalidated documentation,
   workflow, plan, specification, and evidence surfaces.
+
+## Feedback Item 9: Consequential review findings need an explicit owner-input procedure
+
+- **Source and checkpoint:** Owner feedback after remediation checkpoint
+  `4a7e466a8eee7d6c78e9b7606d26c512c51bbe68`.
+- **Feedback:** The standard identifies `Human judgment` findings and says
+  they block readiness, but it does not say clearly when the governing agent
+  must ask the owner or what decision request it should present.
+- **Evidence and assessment:** The research standard limits questions to
+  consequential decisions, and the review standard assigns dispositions to
+  the governing workflow. The missing bridge left owner interaction implied:
+  it did not distinguish a factual issue the agent should investigate, an
+  exact correction within existing authority, and a consequential choice
+  requiring owner preference, authority, or risk acceptance.
+- **Disposition and correction route:** Accept. Add one shared
+  owner-decision procedure that requires the finding and governing assessment,
+  focused question, credible options, evidence and uncertainty, trade-offs,
+  recommendation, readiness effect, and durable separation of reviewer
+  recommendation from owner decision.
+- **Status:** Resolved in remediation; fresh independent re-review required.
+- **Resolution evidence:** The shared standard now defines when to seek owner
+  input, what to present, what not to delegate to the owner, how to record the
+  answer, and why an unresolved consequential choice blocks readiness.
+
+## Feedback Item 10: Reviewer availability is transport, not a separate method
+
+- **Source and checkpoint:** Owner feedback after remediation checkpoint
+  `4a7e466a8eee7d6c78e9b7606d26c512c51bbe68`.
+- **Feedback:** “Shared availability gate” is unclear, and automatic subagent
+  review versus manual fresh-task review appears to be the same behavior.
+- **Evidence and assessment:** Both routes use an isolated read-only reviewer,
+  the same bounded input, the same findings and verdict, and the same
+  governing-workflow reconciliation. Only packet transport differs. The
+  availability-gate label obscured that equivalence.
+- **Disposition and correction route:** Accept. Rename the section to “Choose
+  how to run the review,” state the equivalence directly, and retain one short
+  ordered branch only for automatic versus owner-mediated packet transport.
+- **Status:** Resolved in remediation; fresh independent re-review required.
+- **Resolution evidence:** The standard now owns one review procedure with
+  two transports and uses plain-language branch instructions.
+
+## Feedback Item 11: The same shared behavior applies to all three planning consumers
+
+- **Source and checkpoint:** Owner feedback after remediation checkpoint
+  `4a7e466a8eee7d6c78e9b7606d26c512c51bbe68`.
+- **Feedback:** The common review and human-input behavior applies to
+  `change-initiate`, `change-update`, and `roadmap-develop`.
+- **Evidence and assessment:** The standard is the correct owner of reviewer
+  selection, packet exchange, output handling, finding taxonomy, and
+  owner-decision criteria. Each consumer needs only its checkpoint, durable
+  record, approval boundary, and return behavior.
+- **Disposition and correction route:** Accept. Apply the shared procedure to
+  all three capability contracts and remove route mechanics from the three
+  wrapper adapters.
+- **Status:** Resolved in remediation; fresh independent re-review required.
+- **Resolution evidence:** The delta specifications reference the shared
+  owner-decision behavior, while each wrapper retains only its
+  workflow-specific state and authority.

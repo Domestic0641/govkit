@@ -112,11 +112,9 @@ revision, the repeated strategic quality checks, and the later owner-approval
 boundary. After approval, record the concise review result in the roadmap and
 use a support brief only when the roadmap standard independently warrants it.
 
-If the shared availability gate requires manual fresh review, keep the
-recommendation unwritten and return it inside the review input packet and
-prompt. After the owner supplies the read-only output packet, verify its
-objective and manifest before disposition or revision. Recommended review may
-instead be declined under the shared rule. No review result authorizes a
+If the shared review procedure pauses for owner-mediated fresh-task review,
+keep the recommendation unwritten. Resume only after the returned output
+passes the standard's identity checks. No review result authorizes a
 project-owned write before owner approval.
 
 ## Write approved project artifacts

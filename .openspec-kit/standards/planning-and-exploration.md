@@ -124,7 +124,7 @@ For consequential choices, compare two or three materially distinct routes
 when credible alternatives exist. Do not manufacture alternatives when
 evidence leaves only one credible route.
 
-### Select the reviewer and follow the availability gate
+### Choose how to run the review
 
 Use one context-isolated, read-only reviewer. Prefer a reviewer more capable
 than the planner. In Codex, use `gpt-5.6-sol` with medium reasoning as the
@@ -138,19 +138,23 @@ the strongest available model, isolation still supplies an outside context;
 do not claim model superiority. Same-context self-review may be useful but is
 not independent review.
 
-After classification and packet construction, follow this gate:
+Automatic subagent review and owner-mediated fresh-task review are two ways
+to carry the same packet between the governing workflow and an isolated
+reviewer. They use the same reviewer authority, analysis, output, and
+governing-workflow handling. Only the transport differs.
 
-1. Determine whether the current host can launch a context-isolated reviewer.
-2. When it can, launch one read-only reviewer with the bounded packet and
-   continue with its output.
-3. When it cannot and review is required, prevent readiness, preserve the
+After classification and packet construction:
+
+1. If the current host can launch a context-isolated reviewer, send it the
+   review input packet and receive its read-only output directly.
+2. If the host cannot and review is required, prevent readiness, preserve the
    owning workflow's resumable state, and return the manual fresh-review input
-   packet and copyable prompt defined below. Only an exact governance override
-   may waive required review.
-4. When it cannot and review is recommended, offer manual fresh review or
+   packet and copyable prompt described below. Only an exact governance
+   override may waive required review.
+3. If the host cannot and review is recommended, offer manual fresh review or
    proceeding without it. Record proceeding as `declined`, not `waived`, and
    state the limitation.
-5. Never treat same-context self-review as independent.
+4. Never treat same-context self-review as independent.
 
 `Declined` means the owner chose to proceed without a recommended review;
 `waived` means an exact governance override skipped a required review.
@@ -172,7 +176,7 @@ repository artifact or hidden state:
 - The owner returns the output packet to the paused governing workflow. If
   that context cannot continue, the owner invokes the owning workflow with
   both packets. The governing workflow verifies packet and checkpoint
-  identity before it records, dispositions, edits, validates, or resumes.
+  identity before continuing.
 
 The consumer skill defines what resumable state it preserves; whether, when,
 and at what approval boundary it writes a durable record; and where control
@@ -197,10 +201,44 @@ Require one verdict:
   material replanning.
 
 The owning workflow evaluates every finding, records `accept`, `reject`,
-`defer`, or `owner decision`, explains the reason, changes only authorized
-planning artifacts, and repeats its complete quality gate. Every unresolved
-`Blocking` or `Should fix` finding, and every consequential `Human judgment`,
-prevents readiness or approval. `Optional` findings never block readiness by
+`defer`, or `pending owner decision`, and explains the reason. A reviewer
+label is advice, not a transfer of responsibility: the owning workflow
+resolves evidence and corrections within its authority and seeks owner input
+only when the answer requires owner preference, authority, or acceptance of a
+consequential trade-off.
+
+### Ask the owner when human judgment is required
+
+Ask for owner input when a review finding exposes a consequential choice that
+evidence and existing authority cannot settle. This includes a choice that
+can change the objective, scope, architecture, sequence, boundary, risk
+treatment, proof, acceptance, external effect, or another material
+consequence. Do not ask the owner to decide a factual question the workflow
+can resolve through authorized investigation, or to approve an exact
+correction already covered by existing authority.
+
+For each owner decision, the governing workflow must present:
+
+- the review finding and the governing workflow's assessment of it;
+- the exact question and why its answer changes the planning result;
+- the credible options, material trade-offs, and relevant evidence or
+  uncertainty;
+- the governing workflow's recommendation and reason; and
+- what each answer permits, what remains blocked, and what happens if no
+  decision is made.
+
+Ask only consequential questions. Closely coupled choices may be presented
+together when separating them would be misleading; otherwise ask a focused
+question rather than transferring the whole review packet to the owner for
+disposition. Record the answer as an owner decision separately from the
+reviewer's recommendation, replace `pending owner decision` with the final
+disposition, and reconcile only authorized planning artifacts.
+
+After either automatic or manual review, the governing workflow applies this
+same finding and owner-decision procedure, repeats its complete quality gate,
+and follows its normal approval boundary. Every unresolved `Blocking` or
+`Should fix` finding, and every consequential `Human judgment`, prevents
+readiness or approval. `Optional` findings never block readiness by
 themselves.
 
 ### Preserve or repeat review based on changed surfaces

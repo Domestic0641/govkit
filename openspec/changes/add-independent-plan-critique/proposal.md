@@ -49,7 +49,10 @@ owner-visible use can independently review the pending
 - Keep planning ownership with the invoking workflow: the reviewer reports
   prioritized findings and a verdict, while `change-initiate` or
   `roadmap-develop` decides dispositions, reconciles accepted findings, and
-  repeats its normal quality gate.
+  repeats its normal quality gate. When a finding exposes a consequential
+  choice that evidence and existing authority cannot settle, require the
+  governing workflow to present the decision, options, trade-offs,
+  recommendation, and readiness effect to the owner before disposition.
 - Add `plan-review.md` as the dedicated change-planning review record when
   review runs, is requested, or remains pending. Keep `findings.md` reserved
   for post-execution review. Record a `not needed` decision concisely in an
@@ -58,14 +61,16 @@ owner-visible use can independently review the pending
   when approved-plan corrections occur during execution or review, and allow
   an owner to request an assessment-only independent review of an existing
   approved plan before choosing any correction.
-- When in-session isolation is unavailable, use one shared manual-review gate:
-  the governing workflow preserves its resumable state and returns a
-  self-contained review input packet; the owner gives it to a fresh
-  prompt-driven, read-only reviewer; and the reviewer returns a structured
-  output packet for the governing workflow to verify, record, disposition,
-  and reconcile. Self-review may be advisory but cannot satisfy independent
-  review. Existing owner-override rules remain the only route to waive
-  required review.
+- Define one shared review procedure with two transports. When the host can
+  launch an isolated subagent, the governing workflow exchanges the input and
+  output packets directly. When it cannot and review is required, or the owner
+  accepts a recommended manual review, the workflow preserves resumable state
+  and the owner carries the same input packet to a fresh prompt-driven,
+  read-only reviewer and returns the same structured output. A recommended
+  review may instead be declined. The governing workflow handles either
+  output identically. Self-review may be advisory but cannot satisfy
+  independent review. Existing owner-override rules remain the only route to
+  waive required review.
 - Preserve a fast path for simple, reversible, established-pattern plan or
   roadmap work with direct proof and no consequential architecture,
   permission, data, external, operational, strategic, or sequencing risk.

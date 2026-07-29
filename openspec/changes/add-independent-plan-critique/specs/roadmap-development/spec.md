@@ -65,6 +65,11 @@ and artifact-path checks before requesting owner approval. Unresolved blocking
 findings and required human decisions SHALL prevent the approval request.
 Optional preference alone SHALL NOT block it.
 
+When a finding exposes a consequential strategic choice that evidence and
+existing authority cannot settle, roadmap development SHALL use the shared
+owner-decision procedure. It SHALL distinguish the reviewer's recommendation
+from its own assessment and record the owner's answer before disposition.
+
 When model selection is available, roadmap development SHALL prefer a reviewer
 more capable than the planner. For Codex it SHALL recommend `gpt-5.6-sol` with
 medium reasoning as the minimum useful configuration and high reasoning for
@@ -88,8 +93,12 @@ behalf.
 - **WHEN** the reviewer returns findings
 - **THEN** roadmap development records dispositions in its pending recommendation, corrects affected strategy, repeats its quality checks, and asks the owner to approve only the reconciled result
 
+#### Scenario: Roadmap review requires an owner decision
+- **WHEN** a review finding requires owner preference, authority, or acceptance of a material strategic trade-off that evidence cannot settle
+- **THEN** roadmap development presents the focused question, credible options, trade-offs, recommendation, and approval effect, records the owner decision separately from the reviewer's recommendation, and does not request roadmap approval until the choice is resolved
+
 #### Scenario: Review does not replace owner approval
-- **WHEN** independent roadmap review returns `clear`
+- **WHEN** independent roadmap review returns `Ready`
 - **THEN** roadmap development still requests the owner's approval for the objective, sequence, artifact paths, and project-owned writes
 
 #### Scenario: Approved roadmap records the review result

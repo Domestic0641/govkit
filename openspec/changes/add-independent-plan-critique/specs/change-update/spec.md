@@ -14,6 +14,12 @@ and one consolidated recommended correction set when correction is warranted.
 No planning edit or delivery permission SHALL arise until the owner approves
 an exact correction and disposition under Update's existing contract.
 
+When assessment exposes a consequential choice that evidence and existing
+authority cannot settle, Update SHALL use the shared owner-decision procedure.
+It SHALL present the focused choice and correction consequence without
+treating either the reviewer recommendation or its own recommendation as
+owner approval.
+
 For a plan still inside unfinished initial planning, Update SHALL route the
 request to a fresh `change-initiate` task. During unfinished execution or
 review, the governing phase MAY compose assessment-only Update read-only and
@@ -21,7 +27,7 @@ SHALL retain its phase and authority.
 
 #### Scenario: Owner reviews an approved plan before correction
 - **WHEN** the owner invokes `change-update` for a named approved plan and requests independent assessment without authorizing edits
-- **THEN** Update records the review in `plan-review.md`, edits no planning or implementation artifact, and returns findings plus an exact correction proposal or a clear verdict
+- **THEN** Update records the review in `plan-review.md`, edits no planning or implementation artifact, and returns findings plus an exact correction proposal or a `Ready` verdict
 
 #### Scenario: Pending initial plan stays with initiation
 - **WHEN** the requested target is a complete but nonterminal initial plan
@@ -30,6 +36,10 @@ SHALL retain its phase and authority.
 #### Scenario: Governing execution composes assessment
 - **WHEN** an unfinished execution or review phase receives an owner request to independently assess its approved plan
 - **THEN** that phase composes read-only Update, preserves its own phase authority, and does not edit the plan until the applicable correction decision is authorized
+
+#### Scenario: Assessment requires an owner decision
+- **WHEN** a review finding requires owner preference, authority, or acceptance of a material trade-off that evidence cannot settle
+- **THEN** Update presents the shared decision request, records the owner's answer separately from reviewer and governing-workflow recommendations, and leaves planning and delivery blocked until the applicable correction is authorized
 
 ### Requirement: Later corrections preserve or invalidate planning review
 Whenever `change-update` changes a reviewed plan, it SHALL compare the
