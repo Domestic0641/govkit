@@ -4,8 +4,9 @@
 When the owner explicitly asks to independently review an existing approved
 plan without pre-approving a correction, `change-update` SHALL qualify the
 named change and enter an assessment-only Update action. It SHALL apply the
-shared independent-plan-review standard, use the current approved checkpoint
-as its target, write or update `plan-review.md`, and leave the proposal,
+independent-review section of the shared planning-and-exploration standard,
+use the current approved checkpoint as its target, write or update
+`plan-review.md`, and leave the proposal,
 design, specifications, tasks, implementation, and roadmap unchanged.
 
 The review SHALL run even when prior autonomous classification was `not

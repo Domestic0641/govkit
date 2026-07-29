@@ -15,10 +15,13 @@ owner-visible use can independently review the pending
 
 ## What Changes
 
-- Add a shared independent-plan-review standard that classifies review as
-  required, recommended, or not needed from observable consequences,
-  reversibility, uncertainty, architecture, boundaries, strategic commitment,
-  risk, and proof rather than file or task count alone.
+- Add a shared planning-and-exploration standard with a separate section for
+  independent review that classifies review as required, recommended, or not
+  needed from observable consequences, reversibility, uncertainty,
+  architecture, boundaries, strategic commitment, risk, and proof rather than
+  file or task count alone. The later
+  `strengthen-project-exploration` change will add the separate exploration
+  section without changing this review method's timing or authority.
 - Make `change-initiate` apply the shared method to a completed OpenSpec plan
   before declaring it ready for execution.
 - Make `roadmap-develop` apply the shared method to a completed strategic
@@ -88,8 +91,9 @@ None.
 ## Impact
 
 - Shared method:
-  `.openspec-kit/standards/independent-plan-review.md`, linked from the
-  standards router in `.openspec-kit/GOVERNANCE.md`.
+  `.openspec-kit/standards/planning-and-exploration.md`, initially containing
+  the independent-review section and linked from the standards router in
+  `.openspec-kit/GOVERNANCE.md`.
 - Consumer workflows: `.agents/skills/change-initiate/SKILL.md`,
   `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`.

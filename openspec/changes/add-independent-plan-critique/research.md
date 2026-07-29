@@ -282,15 +282,17 @@ Do not replace OpenSpec Explore or install a second overlapping exploration
 workflow now. Continue composing upstream Explore inside `roadmap-develop` and
 `change-initiate`.
 
-The independent-review standard in this change should absorb the planning
-gaps most relevant at the approval boundary: premise and scope challenge,
-alternative designs, existing/built-in/package reuse, current primary-source
-research, feasibility, failure behavior, and proof.
+The independent-review section established by this change should absorb the
+planning gaps most relevant at the approval boundary: premise and scope
+challenge, alternative designs, existing/built-in/package reuse, current
+primary-source research, feasibility, failure behavior, and proof.
 
-If repeated real use shows that these questions need to happen earlier, create
-a separate change to enrich the Governance Kit's wrappers or research standard
-with conditional premise challenge, forced alternatives, landscape research,
-and a decision-completeness handoff. Do not edit the generated
+The separate `strengthen-project-exploration` change will extend the same
+planning-and-exploration standard with an earlier exploration section and add
+the thin Governance Kit wrapper, proportional premise challenge, alternatives,
+landscape research, and substantial decision-completeness handoff. Keeping the
+sections together gives planning quality one owner while preserving their
+different timing, independence, and outputs. Do not edit the generated
 `openspec-explore` skill locally.
 
 ## Rejected paths

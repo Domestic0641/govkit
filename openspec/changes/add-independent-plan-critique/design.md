@@ -15,10 +15,12 @@ choices without inheriting the planning conversation. However, universal
 review would burden local maintenance and clear roadmap status or wording
 updates without proportionate risk reduction.
 
-The common method belongs in one shared standard, like the documentation
-standard's cold-reader method. Each workflow should reference that owner and
-define only when and where its own planning result is reviewed, reconciled,
-recorded, and handed back.
+The common method belongs in one shared planning-and-exploration standard,
+like the documentation standard's cold-reader method. This change owns its
+independent-review section; the later `strengthen-project-exploration` change
+will add a separate exploration section. Each workflow should reference the
+applicable section and define only when and where its own planning result is
+reviewed, reconciled, recorded, and handed back.
 
 This change will execute before `add-toolkit-installation`. The owner selected
 that order so the installation plan can be the first real independent-review
@@ -75,9 +77,10 @@ edit or approve the installation plan.
 
 ## Decisions
 
-### Put the complete method in one independent-plan-review standard
+### Establish one planning-and-exploration standard
 
-Add `.openspec-kit/standards/independent-plan-review.md`. The standard owns:
+Add `.openspec-kit/standards/planning-and-exploration.md`. This change creates
+the document and its separate independent-review section, which owns:
 
 - proportional classification;
 - reviewer independence and packet construction;
@@ -87,15 +90,24 @@ Add `.openspec-kit/standards/independent-plan-review.md`. The standard owns:
 - honest behavior when an isolated reviewer is unavailable.
 
 Add it to the standards router in `.openspec-kit/GOVERNANCE.md`.
-`change-initiate` and `roadmap-develop` link to it and retain only their
-phase-specific timing, inputs, record locations, authority, and stops.
+`change-initiate`, `change-update`, and `roadmap-develop` link directly to the
+independent-review section and retain only their phase-specific timing, inputs,
+record locations, authority, and stops.
 
 Embedding the method in `change-initiate` was rejected because roadmap
 development would either duplicate it or depend on a change-specific skill.
-Putting it in the architecture standard was rejected because the review also
-covers outcome, scope, evidence, sequencing, rollback, permissions, and
-operational risk. A focused standard preserves cohesion and gives future
-planning workflows one canonical owner without creating a new action.
+Putting it solely in the architecture standard was rejected because the review
+also covers outcome, scope, evidence, sequencing, rollback, permissions, and
+operational risk. A planning-and-exploration standard preserves cohesion
+across two related planning-quality methods without making either a new
+action.
+
+The document keeps independent review and exploration in separate named
+sections because they occur at different times and have different outputs and
+independence requirements. This change must not pre-implement the exploration
+method. It establishes the shared owner and independent-review section; the
+later exploration change adds its section, direct wrapper, substantial
+handoff, and additional consumers.
 
 ### Classify review from consequences, uncertainty, and decision cost
 
@@ -437,11 +449,13 @@ mid-change exploration, but it does not reliably require premise challenge,
 current landscape research, forced alternatives, build-versus-reuse checks,
 incremental owner decisions, a cold second opinion, or a decision-completeness
 handoff. This change puts those missing challenges in independent review at
-the approval boundary. If real use shows they must happen earlier, a separate
-change may enrich the Governance Kit wrappers or research standard; this
-change does not fork the generated Explore skill.
+the approval boundary. The separate `strengthen-project-exploration` change
+will add the earlier exploration method to another section of this same
+standard and add a thin Governance Kit wrapper; this change does not fork the
+generated Explore skill or pre-implement that later section.
 
-The shared standard owns only the advisory review method.
+This change's section of the shared standard owns only the advisory review
+method.
 `change-initiate` retains target qualification, roadmap or standalone trace,
 initial artifacts, documentation and evidence planning, review
 classification and reconciliation, checkpoint, and handoff.
@@ -468,8 +482,10 @@ method if upstream supplies it.
 - **Audience and lasting need:** Every planning workflow and reviewer needs one
   canonical method; owners need consistent meaning across change and roadmap
   work.
-- **Document and location:** Add the complete method at
-  `.openspec-kit/standards/independent-plan-review.md`.
+- **Document and location:** Add
+  `.openspec-kit/standards/planning-and-exploration.md` with the complete
+  independent-review section and an explicit section boundary for later
+  exploration rules.
 - **Action:** `ADD`.
 - **References to update:** Add the standard to
   `.openspec-kit/GOVERNANCE.md`; link it from all three consumer skills and
@@ -554,7 +570,7 @@ method if upstream supplies it.
 
 Implementation may change only:
 
-- `.openspec-kit/standards/independent-plan-review.md`;
+- `.openspec-kit/standards/planning-and-exploration.md`;
 - `.openspec-kit/GOVERNANCE.md` and `.openspec-kit/README.md`;
 - `.agents/skills/change-initiate/SKILL.md`,
   `.agents/skills/change-update/SKILL.md`, and
@@ -619,7 +635,9 @@ strict-validation, or real-use check.
 
 1. Re-read the current pending `add-toolkit-installation` plan and record its
    exact checkpoint and overlap as a later real-use target, not a prerequisite.
-2. Add the shared independent-plan-review standard and governance router link.
+2. Add the shared planning-and-exploration standard, its independent-review
+   section, and governance router link without pre-implementing the later
+   exploration section.
 3. Update the initiation, Update, and roadmap-development accepted contracts
    through this change's deltas.
 4. Update `change-initiate`, `change-update`, and `roadmap-develop` with only

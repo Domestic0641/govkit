@@ -5,8 +5,9 @@ After roadmap exploration produces a complete objective, audience, evidence,
 assumptions, options, recommendation, minimum sequence, boundaries,
 dependencies, conflict and parallelization assessment, primary real-use
 scenarios, proof limitations, rejected paths, proposed artifact locations, and
-revision triggers, `roadmap-develop` SHALL apply the shared
-independent-plan-review standard before requesting owner approval.
+revision triggers, `roadmap-develop` SHALL apply the independent-review
+section of the shared planning-and-exploration standard before requesting
+owner approval.
 
 It SHALL require review when important architecture or system boundaries,
 elevated risk, significant complexity or scope, costly-to-reverse objective or

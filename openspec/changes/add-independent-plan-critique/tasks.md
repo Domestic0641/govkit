@@ -3,13 +3,13 @@
 - [ ] 1.1 Read the current pending `add-toolkit-installation` plan, record its exact checkpoint and overlapping skill, documentation, private-CLI, and distribution surfaces as the first later real-use target, and do not edit or approve that change.
 - [ ] 1.2 Re-read current governance, change boundaries, roadmaps, architecture, research, testing and evidence, documentation, operations, accepted initiation, Update, roadmap-development and review contracts, current upstream OpenSpec planning and Explore instructions, host reviewer and model-selection capabilities, and the exact Git write and evidence-dependency sets.
 
-## 2. Add the shared independent-plan-review standard
+## 2. Establish the shared planning and exploration standard
 
-- [ ] 2.1 Add `.openspec-kit/standards/independent-plan-review.md` with `required`, `recommended`, and `not needed` classification based on consequences, reversibility, uncertainty, architecture, boundaries, strategic decision cost, complexity and scope, risk, and proof; make counts warning signals only.
+- [ ] 2.1 Add `.openspec-kit/standards/planning-and-exploration.md` with a separate independent-review section containing `required`, `recommended`, and `not needed` classification based on consequences, reversibility, uncertainty, architecture, boundaries, strategic decision cost, complexity and scope, risk, and proof; make counts warning signals only.
 - [ ] 2.2 Define a bounded outcome and evidence packet that includes the complete planning result and relevant repository manifest, permits directly relevant read-only investigation and targeted current primary-source research, excludes the planner conversation and private reasoning, and prevents unrelated scope or writes.
 - [ ] 2.3 Require premise and scope challenge, existing-solution and framework built-in checks, credible alternative architectures and minimal or durable routes, package/library/service/build-versus-reuse assessment, dependencies, data and state flow, failure and recovery, distribution, security, operations, performance, testing, evidence, acceptance, and rollback in proportion to the reviewed risk.
 - [ ] 2.4 Define one context-isolated read-only reviewer; Codex `gpt-5.6-sol` medium as the recommended minimum, high reasoning for highly complex or high-risk work, equivalent advanced reviewers elsewhere, truthful model limitations, finding evidence or confidence, `Blocking` / `Should fix` / `Optional` / `Human judgment`, verdicts, consumer-owned dispositions, and focused versus full re-review.
-- [ ] 2.5 Define the copyable fresh-task prompt contract and add the shared standard to `.openspec-kit/GOVERNANCE.md`'s standards router without adding a governed phase, standalone reviewer skill, controller, or duplicate lifecycle route.
+- [ ] 2.5 Define the copyable fresh-task prompt contract and add the shared planning-and-exploration standard to `.openspec-kit/GOVERNANCE.md`'s standards router without adding a governed phase, standalone reviewer skill, controller, duplicate lifecycle route, or pre-implementing the later exploration section.
 
 ## 3. Add the change-planning review record
 

@@ -2,8 +2,9 @@
 
 ### Requirement: Proportional independent change-plan review
 After every Apply-required artifact is complete, `change-initiate` SHALL apply
-the shared independent-plan-review standard and record review as `required`,
-`recommended`, or `not needed` before declaring the plan apply-ready. It SHALL
+the independent-review section of the shared planning-and-exploration standard
+and record review as `required`, `recommended`, or `not needed` before
+declaring the plan apply-ready. It SHALL
 provide the completed artifacts, applicable accepted requirements and
 standards, focused repository and history evidence, declared implementation
 paths, and minimum evidence dependencies as the change-specific review packet.
@@ -156,8 +157,9 @@ scenario-backed requirements and the simplest credible design; map
 implementation and documentation tasks; select validation and the minimum
 risk-justified real-world acceptance tasks; account for relevant past,
 current, and future context; and remain feasible in one governed execution.
-It SHALL apply the shared independent-plan-review standard, perform and
-reconcile required review, resolve every blocking finding and required human
+It SHALL apply the independent-review section of the shared
+planning-and-exploration standard, perform and reconcile required review,
+resolve every blocking finding and required human
 decision, and durably record the review result, recommended-review result or
 owner disposition, or valid `not needed` disposition before declaring Apply
 readiness.
