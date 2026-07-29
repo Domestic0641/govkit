@@ -39,13 +39,25 @@ Invocation allows read-only checks before formal planning:
 
    Use this summary to apply that linked rule:
 
-   | Item state and authority | Planning result | What remains unchanged |
-   | --- | --- | --- |
-   | `Ready` or `Active` | Enter normal planning after the other target checks pass. | Existing objective, sequence, and dependencies. |
-   | `Proposed` with one obviously missed status update | Make only the evidenced `Ready` and pointer correction, then apply the normal checks. | Item outcome, sequence, dependencies, and proof. |
-   | `Proposed` with exact early-planning approval | Plan only under that approval. | Status stays `Proposed`; dependency gate and normal pointer stay in place. |
-   | No roadmap relationship | Proceed only with explicit standalone-change permission. | No roadmap is invented. |
-   | Strategy or eligibility is unresolved | Return to `roadmap-develop`. | No planning phase is entered. |
+   - **When the item is `Ready` or `Active`:**
+     - **Action:** Enter normal planning after the other target checks pass.
+     - **Keep unchanged:** The existing objective, sequence, and dependencies.
+   - **When a `Proposed` item has one obviously missed status update:**
+     - **Action:** Make only the evidenced status update to `Ready` and the
+       correction to the roadmap's recorded next action, then apply the normal
+       checks.
+     - **Keep unchanged:** The item outcome, sequence, dependencies, and
+       the way its result will be proved.
+   - **When a `Proposed` item has exact early-planning approval:**
+     - **Action:** Plan only under that approval.
+     - **Keep unchanged:** The `Proposed` status, the roadmap's recorded next
+       action, and the requirement that dependencies be complete.
+   - **When there is no roadmap relationship:**
+     - **Action:** Proceed only with explicit standalone-change permission.
+     - **Keep unchanged:** No roadmap is created.
+   - **When strategy or eligibility is unresolved:**
+     - **Action:** Return to `roadmap-develop`.
+     - **Keep unchanged:** Planning does not begin.
 5. Apply the operations standard's starting-state and overlap checks. The
    phase-specific changed files may include the change root; an approved
    mechanical roadmap link or status transition; approved support records; and

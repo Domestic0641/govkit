@@ -145,5 +145,5 @@
 ## 20. Replace the Initiation Decision Table
 
 - [x] 20.1 Record the owner's preference for a non-table format and reconcile the design, change-initiation requirement, task ledger, and evidence without changing the qualification outcomes, authority, or boundaries.
-- [ ] 20.2 Replace the `change-initiate` roadmap qualification table with a compact list that preserves each condition, action, and unchanged boundary.
-- [ ] 20.3 Fresh-read the rewritten passage, run focused equivalence and Markdown-table checks plus strict OpenSpec validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.
+- [x] 20.2 Replace the `change-initiate` roadmap qualification table with a compact list that preserves each condition, action, and unchanged boundary.
+- [x] 20.3 Fresh-read the rewritten passage, run focused equivalence and Markdown-table checks plus strict OpenSpec validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.

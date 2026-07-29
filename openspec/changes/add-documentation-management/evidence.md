@@ -353,6 +353,50 @@ HA-3.
 - **Starting checkpoint:** Clean `main` at
   `0e73134005225a70e0d7f87550584948975767cb`.
 
+### Non-table implementation and fresh-reader evidence
+
+- **Implementation:** The single roadmap-qualification table in
+  `change-initiate` is now five nested list items. Each condition has an
+  explicit `Action` and `Keep unchanged` line.
+- **Configuration:** One context-isolated, read-only `gpt-5.6-terra` subagent
+  used low reasoning with no inherited conversation. It received only the
+  changed passage, audience and task, the owner's non-table constraint, and
+  the editorial rubric. It did not inspect the linked standard, planning,
+  evidence, or Git and made no edits.
+- **First result:** Passed the five condition-to-action mappings, scanability,
+  concision, non-duplication, and non-table format. It found one grammatical
+  ambiguity and three terms that were insufficiently plain.
+- **Accepted comments:** Recast the passage into uniform `Action` and `Keep
+  unchanged` sub-bullets; clarified the status update; replaced `pointer`,
+  `proof`, and `dependency gate` with plain descriptions of the roadmap's
+  recorded next action, how the result will be proved, and the requirement
+  that dependencies be complete.
+- **Repeated result:** Passed all five mappings and the non-table format. The
+  repeated reader confirmed the grammar issue was resolved and reported no
+  governed-intent concern. Its two remaining plain-language observations were
+  applied as small, unambiguous wording corrections.
+- **Rejected comments:** None.
+- **Limitations:** The reader assessed only the supplied passage. The
+  governing execution separately verifies equivalence with the roadmap
+  standard, planning alignment, repository state, and validation.
+
+### Non-table correction validation
+
+- Focused structure checks found exactly five conditions, five `Action`
+  entries, and five `Keep unchanged` entries, with no Markdown table in
+  `change-initiate`.
+- Focused equivalence checks found every canonical status and route plus the
+  standalone permission, recorded-next-action, and dependency-completion
+  boundaries.
+- `openspec.cmd validate add-documentation-management --strict` passed.
+- `openspec.cmd validate --all --strict` passed all 11 reported changes and
+  specifications.
+- Before the final task update, `openspec.cmd instructions apply --change
+  add-documentation-management --json` reported 89 of 90 tasks complete, with
+  only this validation-and-checkpoint task remaining.
+- `git diff --check` passed with only expected LF-to-CRLF working-copy
+  warnings.
+
 ### Remediation handoff
 
 - Tasks 7.1 through 7.4 are complete.
