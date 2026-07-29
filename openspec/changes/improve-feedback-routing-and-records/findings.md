@@ -9,9 +9,12 @@
   canonical owner-choice rule harder to scan.
 - **Disposition and route:** Direct remediation under the owner's
   implement-now instruction.
-- **Status:** Addressed.
+- **Status:** Resolved; fresh independent review passed.
 - **Resolution evidence:** One duplicate paragraph was removed from
   `.openspec-kit/GOVERNANCE.md`.
+- **Final result:** Independent review of `c94120f` confirmed that the
+  material-feedback definition appears once and the owner-choice rule remains
+  complete and clear.
 
 ## Feedback Item 2: Roadmap checkpoint prefix
 
@@ -21,8 +24,11 @@
   but the delivered mapping and roadmap skill did not state it explicitly.
 - **Disposition and route:** Embedded `change-update` reconciles the affected
   plan and governed-work delta, followed by bounded execution remediation.
-- **Status:** Addressed; pending fresh independent review.
+- **Status:** Resolved; fresh independent review passed.
 - **Resolution evidence:** The operations standard and
   `roadmap-develop` now require `roadmap:` with an objective- or
   result-bearing summary; strict OpenSpec validation and focused prefix checks
   passed.
+- **Final result:** Independent review of `c94120f` confirmed the shared
+  `roadmap:` mapping, the roadmap-skill consumer, the reconciled plan and
+  delta, and preservation of existing Git history.

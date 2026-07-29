@@ -175,3 +175,91 @@
   execution ends with one `execute:` checkpoint that names
   `improve-feedback-routing-and-records`; fresh independent review remains the
   only next governed action.
+
+## Independent review
+
+- **Reviewed commit:** `c94120f16bb2b4b2c8fc4ae7b32ecfe37f86fcd9`
+  (`execute: remediate feedback routing and records`).
+- **Review scope:** Complete independent baseline for the standalone change,
+  with explicit re-checks of Feedback Item 1 and Feedback Item 2. The review
+  changed no planning, implementation, accepted specification, generated
+  integration, roadmap, or archived record.
+- **Overall result:** Passed. No blocking finding, warning, or optional
+  suggestion requires a durable Review Finding.
+- **Findings:** [Feedback Item 1 and Feedback Item 2](findings.md) are resolved
+  and passed fresh independent review.
+
+### Upstream Verify result
+
+- **Completeness:** Passed. All 27 delivery tasks are complete. All six delta
+  specifications were assessed, covering 13 requirements and 70 scenarios,
+  with implementation or workflow-contract evidence for every requirement.
+- **Correctness:** Passed. The owner-choice, direct-remediation, embedded
+  Update, material-new-decision, blocked-execution, ordinary-review, focused
+  re-review, findings-record, full-label, list-first, and checkpoint-prefix
+  paths match the proposal and delta specifications.
+- **Coherence:** Passed. The implementation keeps governance, operations,
+  documentation, evidence, and phase-specific procedure with their declared
+  owners; it composes upstream Apply, Verify, Sync, and Archive rather than
+  replacing them; and it adds no controller, hidden state, transcript store,
+  parallel ledger, or unrelated abstraction.
+
+### Standards and documentation assessment
+
+- **Architecture and boundaries:** Passed. The result remains one standalone,
+  reversible documentation-and-workflow change with no roadmap relationship,
+  external effect, destructive migration, or expanded distribution boundary.
+- **Coding and project conventions:** Passed as applicable. The change is
+  instruction-only; the changed skill and kit files follow the repository's
+  established Markdown structure and preserve generated `.codex/skills/`,
+  accepted specifications, archived records, and unrelated active changes.
+- **Testing and evidence:** Passed with stated limitations. Strict validation
+  passed for the named change and all 11 active OpenSpec items. Focused
+  assertions covered every routing and prefix branch, 88 relative link targets
+  and 17 local anchors resolved, and `git diff --check
+  c6b78a6..c94120f` passed.
+- **Documentation plan:** Passed. The governance passage gives owners the
+  purpose, two actions, authority boundary, and next route in ordinary
+  language. The operations passage gives agents the record trigger, full
+  labels, required fields, and separation from tasks and evidence. The
+  testing standard and template define the full labels and the action needed
+  to instantiate additional obligations. Each lifecycle passage states its
+  actor, action, stop, and next step and links shared rules instead of copying
+  them.
+- **Organization and links:** Passed. The kit README supplies concise owner
+  orientation; governance and shared standards retain canonical ownership;
+  lifecycle skills contain only phase-specific consequences; all checked
+  relative links and anchors resolve. The unchanged documentation-map and
+  project-index tables retain short repeated location or role attributes for
+  materially clearer comparison, while every changed durable instruction,
+  finding, evidence entry, decision, and independently revised record uses
+  headings or lists.
+- **Fresh-reader evidence:** Passed. Execution recorded one context-isolated
+  reader assessment and applied all in-scope recommendations. Independent
+  review confirmed that the rewritten passages expose purpose, actor, action,
+  object, permission or stop boundary, and next step without relying on the
+  planning artifacts.
+
+### Feedback re-checks
+
+- **Feedback Item 1:** Passed. `GOVERNANCE.md` contains one material-feedback
+  definition, and removing the duplicate did not narrow the owner-choice
+  trigger or either route.
+- **Feedback Item 2:** Passed. The operations standard and
+  `roadmap-develop` require `roadmap:` followed by an objective- or
+  result-bearing summary; the proposal, design, task, and governed-work delta
+  consistently describe that rule; existing history remains unchanged.
+
+### Review limitations and acceptance readiness
+
+- The routing and record behavior is instruction-driven, so the review used
+  static workflow exercises and repository inspection rather than a live
+  owner-feedback session.
+- The execution and review checkpoints directly exercise `execute:` and
+  `review:`. The `initiate:`, `update:`, `complete:`, and `roadmap:` prefixes
+  are established by contract checks and will receive operational evidence as
+  those workflows next create checkpoints.
+- Accepted-spec synchronization and archive remain intentionally deferred to
+  `change-complete`.
+- **Human Acceptance 1:** Ready for the owner's post-review observation.
+- **Human Acceptance 2:** Ready for the owner's post-review observation.
