@@ -18,7 +18,7 @@ for the documentation result. It SHALL narrow a lens only when an explicit
 owner scope constraint requires that limitation.
 
 The initiation skill MAY present the roadmap standard's existing item-status
-rules as a concise decision table, but SHALL preserve that standard as the
+rules as a concise structured list, but SHALL preserve that standard as the
 canonical owner and SHALL NOT create another status or authority rule.
 
 It SHALL place the canonical documentation plan in `design.md` when the schema

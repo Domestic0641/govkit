@@ -559,8 +559,9 @@ field and the next recommended action to one concise line each, and use the
 one-line control-return reason to explain why the action stopped.
 
 The status rules for roadmap initiation remain owned by the roadmap standard.
-`change-initiate` will present those existing rules as a small decision table,
-not redefine them. `change-update` will introduce its two existing uses:
+`change-initiate` will present those existing rules as a short list of
+condition, action, and preserved-boundary groups, not redefine them.
+`change-update` will introduce its two existing uses:
 standalone revision of one approved plan, and embedded qualification or
 reconciliation inside execution or review.
 

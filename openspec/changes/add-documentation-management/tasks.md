@@ -141,3 +141,9 @@
 - [x] 19.6 Align the documentation-related completion results with `passed`, `delegated`, `not applicable`, and `waived`; align reader terminology; repair the owner-guide list; and state that the governing agent rejects or routes reader comments that would alter governed intent or requirements.
 - [x] 19.7 Fresh-read every substantively rewritten passage, apply only comments that preserve the approved result, and record accepted and rejected comments, configuration, result, and limitations in `evidence.md`.
 - [x] 19.8 Run focused entry-point, workflow, skill-classification, state-routing, footer-line, decision-aid, acceptance-vocabulary, reader-authority, roadmap-template, managed-block, link, frontmatter, distribution, overlap, strict OpenSpec, and `git diff --check` validation; update evidence, checkpoint exact paths, and stop for fresh independent review.
+
+## 20. Replace the Initiation Decision Table
+
+- [x] 20.1 Record the owner's preference for a non-table format and reconcile the design, change-initiation requirement, task ledger, and evidence without changing the qualification outcomes, authority, or boundaries.
+- [ ] 20.2 Replace the `change-initiate` roadmap qualification table with a compact list that preserves each condition, action, and unchanged boundary.
+- [ ] 20.3 Fresh-read the rewritten passage, run focused equivalence and Markdown-table checks plus strict OpenSpec validation and `git diff --check`, update evidence, checkpoint the exact paths, and stop for fresh independent review.

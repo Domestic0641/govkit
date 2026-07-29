@@ -338,6 +338,21 @@ HA-3.
 - `git diff --check` passed with only expected LF-to-CRLF working-copy
   warnings.
 
+## Owner approval to replace the initiation decision table
+
+- **Approval:** After the execution checkpoint at `0e73134`, the owner asked to
+  replace the Markdown table in `change-initiate` with another format.
+- **Disposition:** Plan and remediate within `add-documentation-management`,
+  then return for the same fresh independent review.
+- **Exact result:** Replace only the roadmap-qualification table in
+  `change-initiate` with a compact non-table structure that preserves each
+  condition, action, and unchanged boundary.
+- **Preserved boundaries:** No qualification outcome, roadmap authority,
+  permission, status transition, dependency gate, phase boundary, evidence
+  claim, or acceptance claim changes.
+- **Starting checkpoint:** Clean `main` at
+  `0e73134005225a70e0d7f87550584948975767cb`.
+
 ### Remediation handoff
 
 - Tasks 7.1 through 7.4 are complete.
