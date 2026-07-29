@@ -17,11 +17,23 @@ The agent SHALL NOT require the owner to choose between execution and Update
 after implement-now is selected. It SHALL still request a consequential
 decision that cannot be inferred from the feedback.
 
+When direct remediation follows a completed full change review, execution
+SHALL record that review as the baseline and identify the exact remediation
+items and requirements, paths, risks, tests, or evidence made unreliable by
+the correction so a fresh independent review can remain focused.
+
 #### Scenario: Feedback fits the approved plan
 - **WHEN** the owner chooses implement-now and a feedback item identifies an
   implementation defect against an adequate plan
 - **THEN** execution performs and validates direct remediation under the exact
   correction authority
+
+#### Scenario: Direct remediation follows completed full review
+- **WHEN** direct remediation implements feedback produced by a completed full
+  change review
+- **THEN** execution records the completed review baseline and the exact
+  remediation items and evidence dependencies that the correction invalidates
+  for focused fresh independent review
 
 #### Scenario: Feedback makes the plan inaccurate
 - **WHEN** the owner chooses implement-now and the required correction

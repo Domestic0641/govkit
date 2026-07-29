@@ -34,6 +34,14 @@ implement-now instruction or exact correction approval. Corrected work SHALL
 return for fresh independent review unless the owner explicitly waives that
 check, and the correcting agent SHALL NOT certify its own work.
 
+When direct remediation implements feedback from a completed full change
+review, the fresh independent review SHALL use that completed review as its
+baseline and SHALL re-check only the remediated items and the requirements,
+paths, risks, tests, or evidence made unreliable by the correction. It SHALL
+preserve the passing result for the unchanged review surface. It SHALL expand
+the re-check when the remediation has wider effects or the earlier review
+evidence can no longer support an unchanged-surface claim.
+
 #### Scenario: Assess-first traces owner feedback
 - **WHEN** the owner selects assess-first after completed execution and
   supplies one or more material feedback items
@@ -82,3 +90,11 @@ check, and the correcting agent SHALL NOT certify its own work.
 - **WHEN** authorized remediation and its focused validation finish
 - **THEN** findings are marked addressed but the change remains review-pending
   until a fresh independent review passes
+
+#### Scenario: Direct remediation follows a completed full review
+- **WHEN** feedback from a completed full change review is implemented through
+  direct remediation
+- **THEN** a fresh independent reviewer re-checks the remediated items and any
+  requirements, paths, risks, tests, or evidence invalidated by the correction,
+  preserves the completed review for the unchanged change surface, and expands
+  scope only when the remediation has wider effects

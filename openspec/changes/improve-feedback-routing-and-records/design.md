@@ -100,6 +100,25 @@ execution. Rejected because execution normally continues to completion unless
 blocked, and incomplete work cannot receive an honest independent delivery
 review.
 
+### Remediation after a full review gets a focused re-check
+
+When a completed full change review produces feedback and the owner authorizes
+direct remediation, the correction invalidates only the review findings,
+requirements, paths, and evidence it materially affects. A fresh independent
+review checks those remediation items and any evidence made unreliable by the
+correction. It records the completed full review as the baseline and preserves
+its passing result for the unchanged change surface.
+
+This focused re-check is not a partial review of unfinished execution. It
+occurs only after a complete review has already assessed the full change and
+direct remediation has changed a bounded part of that reviewed result. The
+reviewer expands the re-check only when the remediation has a wider effect or
+makes the earlier review evidence unreliable.
+
+**Alternative considered:** Repeat the complete review baseline after every
+direct correction. Rejected because it repeats evidence for unchanged
+surfaces without improving confidence in the remediation.
+
 ### A blocker retains the execution phase
 
 When execution is blocked, affected implementation remains unchanged until the
@@ -211,9 +230,11 @@ lifecycle action clearer.
 - `testing-and-evidence.md` and the distributed proposal fragment own full
   evidence and acceptance labels.
 - `change-review` owns assess-first inspection, feedback trace, findings, and
-  the read-only stop.
+  the read-only stop, plus focused independent re-checks after direct
+  remediation of a completed full review.
 - `change-execute` owns implement-now remediation and blocked-execution
-  continuation.
+  continuation, including recording the completed review baseline and the
+  surfaces invalidated by direct remediation.
 - `change-update` owns required plan reconciliation.
 - `change-complete` checks that full labels and findings reach honest terminal
   results.

@@ -20,6 +20,9 @@ and prose-heavy Markdown tables that the owner finds difficult to read.
 - Preserve execution as one uninterrupted phase. Do not create a normal
   partial-review route. If execution is blocked, leave affected implementation
   unchanged until the blocker is resolved, then resume execution.
+- After a completed full change review, require fresh independent review of
+  directly implemented remediation items and any evidence they invalidate,
+  not the unchanged change surface that the completed review already passed.
 - Make `findings.md` the optional durable home for material feedback or
   findings supplied by the owner or produced by the agent. Give every item a
   readable section that records its source, evidence, assessment, disposition,
@@ -65,8 +68,9 @@ None.
   the approved plan materially inaccurate, while preserving feedback and
   finding labels through remediation.
 - `change-review`: Support assess-first feedback review, trace every supplied
-  item to evidence and a disposition, remain read-only, and stop before
-  correction.
+  item to evidence and a disposition, remain read-only, stop before
+  correction, and focus post-review remediation checks on the corrected items
+  without repeating the already-passed full review surface.
 - `change-completion`: Reconcile readable evidence, acceptance, feedback, and
   finding labels without depending on coded identifiers.
 
@@ -101,12 +105,16 @@ None.
 
 - **Check:** Exercise completed-execution feedback through both assess-first
   and implement-now paths, including direct remediation, embedded Update, a
-  material new decision, and a blocked execution.
+  material new decision, a blocked execution, and direct remediation after a
+  completed full review.
 - **Expected result:** Assess-first enters `change-review` and writes no
   planning or implementation files. Implement-now selects the technically
   correct correction route without another workflow-choice question. A
   material undecided consequence still returns for an owner decision, and a
-  blocker does not create partial review or unsafe implementation.
+  blocker does not create partial review or unsafe implementation. After a
+  completed full review, fresh independent review covers only the directly
+  remediated items and evidence made unreliable by them; it preserves the
+  passing result for the unchanged review surface.
 
 #### Automated Evidence 2: Feedback and findings remain traceable
 
@@ -116,7 +124,9 @@ None.
 - **Expected result:** Each material item has one readable full label, source,
   evidence, assessment, disposition, route, status, and resolution. Tasks
   contain only delivery work, evidence records what happened, and no duplicate
-  transcript or parallel ledger is created.
+  transcript or parallel ledger is created. Focused post-review remediation
+  records identify the preserved full-review baseline and the exact items and
+  evidence re-checked.
 
 #### Automated Evidence 3: Readable labels replace coded conventions
 
