@@ -131,7 +131,8 @@ Apply the [architecture](../../../.openspec-kit/standards/architecture-and-desig
 [testing and evidence](../../../.openspec-kit/standards/testing-and-evidence.md),
 and [documentation](../../../.openspec-kit/standards/documentation.md)
 standards at their points of need. Use the operations standard for the
-checkpoint and handoff.
+checkpoint and handoff. New roadmap checkpoints use `roadmap:` followed by an
+objective- or result-bearing summary.
 
 Add the roadmap, evidence, limitations, and roadmap-specific stop result to the
 shared operational handoff. Continue until the whole authorized roadmap action

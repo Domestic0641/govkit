@@ -11,7 +11,7 @@
 - [x] 2.3 Update `.openspec-kit/standards/testing-and-evidence.md` and `.openspec-kit/templates/evidence-and-acceptance-plan.md` to use full stable numbered `Automated Evidence` and `Human Acceptance` labels and readable sections throughout the lifecycle.
 - [x] 2.4 Update `.openspec-kit/standards/documentation.md` with the headings-and-lists default and concise-comparison-only table exception. Convert its documentation-plan table to a readable list so the canonical standard models its own rule.
 - [x] 2.5 Reconcile affected installed-kit orientation and canonical cross-links without copying the shared procedures.
-- [x] 2.6 Update `.openspec-kit/standards/operations-and-handoffs.md` with the new-checkpoint mapping from change-lifecycle skills to `initiate:`, `update:`, `execute:`, `review:`, and `complete:`. Require the remaining summary to name the target or result, and preserve existing Git history and the `roadmap-develop` convention.
+- [x] 2.6 Update `.openspec-kit/standards/operations-and-handoffs.md` with the new-checkpoint mapping from change-lifecycle skills to `initiate:`, `update:`, `execute:`, `review:`, and `complete:` and preserve `roadmap-develop`'s `roadmap:` convention. Require the remaining summary to name the target or result and preserve existing Git history.
 
 ## 3. Implement lifecycle behavior
 
@@ -35,7 +35,7 @@
 - [x] 5.2 Exercise Automated Evidence 2 by tracing representative owner feedback, an agent execution discovery, an additional review finding, an already-satisfied item, an implemented correction, and fresh review through findings, tasks, evidence, and resolution without duplication. For post-review direct remediation, trace the preserved full-review baseline and exact focused re-check scope.
 - [x] 5.3 Exercise Automated Evidence 3 by searching current canonical surfaces for coded evidence, acceptance, feedback, and finding conventions; verify full labels remain stable through proposal, tasks, evidence, review, acceptance, and completion; and confirm archived records are unchanged.
 - [x] 5.4 Exercise Automated Evidence 4 by inspecting every changed durable document against the list-first rule and recording why each retained Markdown table materially improves concise comparison.
-- [x] 5.5 Exercise Automated Evidence 5 by checking initiation, Update, execution, review, and completion checkpoint messages use their concise phase prefixes, retain target-bearing summaries, leave unrelated work unstaged, preserve wrapper skill names, and do not rewrite existing commits.
+- [x] 5.5 Exercise Automated Evidence 5 by checking initiation, Update, execution, review, completion, and roadmap-development checkpoint messages use their concise prefixes, retain target-bearing summaries, leave unrelated work unstaged, preserve wrapper skill names, and do not rewrite existing commits.
 
 ## 6. Validate and checkpoint
 

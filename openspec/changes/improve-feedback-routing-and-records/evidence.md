@@ -103,7 +103,7 @@
 - **Limitation:** Only the approved current canonical and entry-point surfaces
   were assessed; archived records remain historical evidence.
 
-### Automated Evidence 5: Lifecycle checkpoints use concise phase prefixes
+### Automated Evidence 5: Lifecycle and roadmap checkpoints use concise prefixes
 
 - **Result:** Passed static checkpoint exercise.
 - **Commands and observations:** The operations standard maps all five
@@ -115,6 +115,25 @@
   the five lifecycle skills.
 - **Limitation:** This execution's checkpoint will directly exercise only the
   `execute:` prefix; the remaining prefixes are contract checks.
+
+## Direct-remediation update
+
+- **Approval:** After reviewing `df903ec`, the owner supplied Feedback Item 1
+  and Feedback Item 2 and selected implement-now.
+- **Embedded Update:** Feedback Item 2 made the plan materially inaccurate:
+  the plan said the roadmap convention was preserved but omitted its required
+  `roadmap:` prefix. The update reconciles the proposal, design, task ledger,
+  and governed-work delta while preserving the change's outcome, scope, and
+  evidence labels.
+- **Remediation:** Removed the duplicate material-feedback paragraph and made
+  `roadmap:` explicit in the operations standard and `roadmap-develop`.
+- **Validation:** `openspec.cmd validate
+  improve-feedback-routing-and-records --strict` and `openspec.cmd validate
+  --all --strict` passed all 11 items. `git diff --check` passed, one
+  material-feedback definition remains, and the operations standard, roadmap
+  skill, proposal, and delta specification each contain `roadmap:`.
+- **Remaining step:** Checkpoint the exact remediation set. Fresh independent
+  review remains required afterward.
 
 ## Fresh-reader check
 

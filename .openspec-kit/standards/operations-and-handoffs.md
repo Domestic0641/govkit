@@ -78,9 +78,8 @@ Use ordinary, inspectable Git commands:
    lifecycle prefix and then names the target or result: `initiate:` for
    `change-initiate`, `update:` for `change-update`, `execute:` for
    `change-execute`, `review:` for `change-review`, and `complete:` for
-   `change-complete`. This mapping applies only to those five lifecycle skills;
-   it does not change checkpoint messages for roadmap development or any other
-   skill, and it never rewrites existing Git history.
+   `change-complete`. `roadmap-develop` uses `roadmap:` followed by its
+   objective or result. These conventions never rewrite existing Git history.
 9. Report the commit SHA, evidence and limitations, and remaining dirty paths.
 
 A governed skill invocation includes local checkpoint permission for its exact

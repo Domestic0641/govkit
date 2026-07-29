@@ -114,8 +114,9 @@ resulting SHA, evidence, limitations, and all remaining dirty paths.
 Change-lifecycle checkpoints SHALL use `initiate:` for `change-initiate`,
 `update:` for `change-update`, `execute:` for `change-execute`, `review:` for
 `change-review`, and `complete:` for `change-complete`. The mapping SHALL
-apply only to new commits. It SHALL NOT rename wrapper skills, commands,
-canonical phases, roadmap conventions, or existing Git history. Skill
+apply only to new commits. `roadmap-develop` SHALL use `roadmap:` followed by
+an objective- or result-bearing summary. The mapping SHALL NOT rename wrapper
+skills, commands, canonical phases, or existing Git history. Skill
 invocation SHALL provide narrow local commit permission but SHALL NOT
 authorize push, publication, deployment, destructive recovery, history
 rewriting, or inclusion of unrelated dirt.
@@ -131,6 +132,11 @@ rewriting, or inclusion of unrelated dirt.
 - **THEN** its commit begins with `initiate:`, `update:`, `execute:`, `review:`,
   or `complete:` respectively and the remaining summary identifies the target
   or result
+
+#### Scenario: Roadmap checkpoint is committed
+- **WHEN** roadmap development creates a new local checkpoint
+- **THEN** its commit begins with `roadmap:` and the remaining summary
+  identifies the objective or result
 
 #### Scenario: Unrelated dirty work exists
 - **WHEN** starting inspection finds unrelated staged, unstaged, deleted, or

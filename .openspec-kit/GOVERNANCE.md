@@ -171,11 +171,6 @@ authority, scope, behavior, risk, evidence, or acceptance decision. A minor
 wording comment that does not affect those boundaries can be handled in the
 current applicable workflow without this choice.
 
-Material feedback is feedback that could change the delivered result,
-authority, scope, behavior, risk, evidence, or acceptance decision. A minor
-wording comment that does not affect those boundaries can be handled in the
-current applicable workflow without this choice.
-
 ## Owner overrides
 
 The owner may explicitly waive a prerequisite that this repository requires

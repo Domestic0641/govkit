@@ -52,8 +52,8 @@ specifications, and evidence expectations.
   assess-first or implement-now.
 - No rewrite of archived changes, historical evidence labels, or the active
   `add-documentation-management` record.
-- No rename of wrapper skills, commands, formal phases, roadmap checkpoint
-  prefixes, or existing Git commits.
+- No rename of wrapper skills, commands, formal phases, or existing Git
+  commits. `roadmap-develop` retains its `roadmap:` checkpoint convention.
 - No repository-wide prose or table conversion unrelated to current canonical
   guidance and affected owner entry points.
 - No change to upstream OpenSpec artifact mechanics, Apply, Verify,
@@ -212,9 +212,9 @@ commit uses the shorter canonical phase prefix:
 
 Text after the prefix still names the target or result clearly. The shared
 operations standard owns this mapping, and each lifecycle skill applies it at
-its explicit-path checkpoint. `roadmap-develop` is unaffected because its
-prefix does not begin with `change-`. Existing commits remain immutable
-historical evidence; this convention applies to new checkpoints only.
+its explicit-path checkpoint. `roadmap-develop` retains its established
+`roadmap:` prefix. Existing commits remain immutable historical evidence; this
+convention applies to new checkpoints only.
 
 **Alternative considered:** Use the complete wrapper skill name as the commit
 prefix. Rejected because `change-` adds repetition without making the
@@ -307,10 +307,11 @@ No upstream gap requires duplicated lifecycle machinery.
 - **Document containing the complete explanation:**
   `.openspec-kit/standards/operations-and-handoffs.md`.
 - **Action:** Update.
-- **References to update:** Initiation, Update, execution, review, and
-  completion skills.
+- **References to update:** Initiation, Update, execution, review, completion,
+  and roadmap-development skills.
 - **Proof:** Inspect new checkpoint messages for all five lifecycle phases and
-  verify their summaries still identify the target or result.
+  roadmap development; verify their summaries still identify the target or
+  result.
 
 ### Historical records
 
@@ -353,8 +354,9 @@ No upstream gap requires duplicated lifecycle machinery.
    baseline materially changes the required result.
 3. Update accepted capability contracts and their canonical implementation
    owners in one execution, including the shared checkpoint-prefix mapping.
-4. Apply `initiate:`, `update:`, `execute:`, `review:`, and `complete:` to new
-   lifecycle checkpoints without rewriting existing commits.
+4. Apply `initiate:`, `update:`, `execute:`, `review:`, `complete:`, and the
+   established `roadmap:` prefix to new checkpoints without rewriting existing
+   commits.
 5. Migrate current canonical and active non-historical labels to the full
    numbered form without touching archived changes.
 6. Convert prose-heavy tables in the approved active edit set and justify any
