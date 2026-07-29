@@ -26,10 +26,9 @@
   establish planning, delivery, proportional owner authority, truthful
   evidence, independent review, completion, and deterministic successor
   readiness.
-- `add-documentation-management` is the only active roadmap change.
-  Implementation and bounded remediation are complete. Its first independent
-  review failed, the findings were addressed, and a fresh independent review
-  plus human acceptance remain pending.
+- `add-documentation-management` is accepted and archived. Its fresh
+  independent review and human acceptance passed, and toolkit installation is
+  now the active roadmap change with a complete pending plan.
 - On 2026-07-27 the owner removed `change-fast` from this objective because a
   second composite delivery route is not required to install and improve the
   working kit in production repositories. The unimplemented
@@ -243,7 +242,7 @@
 
 ### 6. Add toolkit installation
 
-- **Status:** Proposed.
+- **Status:** Active.
 - **OpenSpec change:** `add-toolkit-installation`
 - **Outcome:** A project with no working kit can use one source-clone prompt to
   resolve an exact source commit, assess its repository, approve a complete
@@ -442,8 +441,8 @@
 
 ## Next governed action
 
-Use `change-initiate` to plan item 6, Add toolkit installation, for the
-owner-approved `property-tax` target after the owner separately authorizes
-installation planning. Keep the item `Proposed` until then; this pointer and
-the target decision do not authorize initiation, target writes, or
-installation.
+Use `change-execute add-toolkit-installation` to approve and implement the
+current checkpointed plan. Execution may build and validate the source
+installer under that approval, but the incoming engine must reassess
+`property-tax` and receive separate exact approval for its complete unchanged
+target plan before any installation write.
