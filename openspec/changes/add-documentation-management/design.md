@@ -353,13 +353,15 @@ authority, and decisions. Any workflow, permission, behavior, or governance
 change routes to `change-initiate`. Installed kit skills remain read-only in a
 consumer project; reusable corrections belong in governed kit source work.
 
-The documentation standard owns the complete reader procedure: qualifying
-surfaces, timing, mechanical-edit exception, reader packet, preferred
-configuration, output, comment disposition, expanded-scope handling,
-evidence, and limitations. `manage-documentation` links to it during
-assessment before recommendations. `change-execute` links to it after writing
-and before validation. Review applies the editorial rubric and verifies
-execution evidence without delegating another reader.
+The documentation standard owns the shared editorial rubric, restricted
+reader packet, independence rule and labeled simulated-reader fallback,
+reader limitations, and generic observation fields. It does not prescribe a
+model or duplicate workflow timing and comment-handling rules.
+`manage-documentation` owns assessment timing and recommendation disposition.
+`change-execute` owns post-writing timing, correction handling, and repetition
+when a correction materially rewrites the passage. Review applies the
+editorial rubric and verifies execution evidence without delegating another
+reader.
 
 The skill does not invoke or imitate initiation, execution, review, or
 completion. It cannot mutate accepted specs, active changes, roadmaps, kit

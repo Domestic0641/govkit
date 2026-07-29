@@ -61,7 +61,7 @@
 ## 9. Resolve the Refined Workflow and Reader-Evidence Findings
 
 - [x] 9.1 Resolve `ADM-R8`: rewrite `manage-documentation` and its guide around discovery, all-three-lens assessment, deficiency-specific recommendation, approved implementation, and validation/checkpoint; treat assess-only as a disposition; support a declared whole-repository read-only assessment without inferring edit authority.
-- [x] 9.2 Resolve `ADM-R9`: add the compact project-documentation editorial rubric and one material-standalone cold-reader gate, preferring Terra with medium reasoning and no inherited conversation when supported; place the standalone reader in assessment before recommendations; preserve execution's post-writing reader; and keep review independent without another delegated read.
+- [x] 9.2 Resolve `ADM-R9`: add the compact project-documentation editorial rubric and one material-standalone cold-reader gate; place the standalone reader in assessment before recommendations; preserve execution's post-writing reader; keep runtime model selection portable; and keep review independent without another delegated read.
 - [x] 9.3 Resolve `ADM-R10`: state the human-navigation and agent-context purposes of progressive disclosure, make qualitative cohesion and split-and-link guidance project-wide, and identify the related-document method as shared by planning, standalone assessment, execution, and review.
 - [x] 9.4 Resolve `ADM-R11`: correct the assess-only introduction and invocation, replace remaining wrapper and lifecycle shorthand with direct language, and reduce the local map to the default-map applicability statement plus actual source-repository ownership differences.
 - [x] 9.5 Exercise AE-4 with a small clean/defective editorial-rubric calibration and at least three materially different real changed passages. Record governing-agent versus incremental cold-reader findings, accepted and rejected recommendations, corrections caused, post-correction results, model/configuration, available time or usage evidence, limitations, and non-duplication across standalone and lifecycle routes.
@@ -78,7 +78,7 @@
 
 ## 11. Canonicalize Cold Reading and Recommendation Approval
 
-- [x] 11.1 Make the documentation standard the sole owner of the complete cold-read procedure and replace execution and standalone copies with direct links.
+- [x] 11.1 Make the documentation standard the owner of the shared editorial rubric, restricted packet, reader-independence boundary, limitations, and generic observation fields while each invoking skill owns its timing and feedback handling.
 - [x] 11.2 Rename standalone discovery around documentation scope and permit one or more exact recommended improvements for each deficiency.
 - [x] 11.3 Make the recommendation report the single proposed-change and approval surface; continue directly from the owner's decision without presenting the set again.
 - [x] 11.4 Group mixed recommendations into the smallest coherent batches, assign one pathway to each batch, preserve independent owner selection, and make `change-initiate` absorb only inseparable dependencies.
@@ -117,3 +117,10 @@
 - [x] 16.2 Move the fresh-reader subagent into substantial `manage-documentation` assessment before recommendations, require the governing agent to incorporate useful comments into the recommendation list, remove the redundant reader from `change-review`, and preserve `change-execute`'s existing post-writing cold read.
 - [x] 16.3 Align the documentation standard and owner guide, cold-read the corrected substantive passages during remediation, and evaluate every reader comment without treating the reader as responsible for scope, facts, or final judgment.
 - [x] 16.4 Run focused reader-routing, scope, exclusion, passage-evidence, link, distribution, managed-block, strict OpenSpec, and `git diff --check` validation; update evidence; checkpoint exact paths; and stop for fresh independent review.
+
+## 17. Simplify Reader-Procedure Ownership
+
+- [x] 17.1 Reconcile the owner-approved responsibility boundary across the design, documentation-management specification, task ledger, and evidence: keep the shared standard workflow-neutral, let invoking skills own timing and feedback handling, allow only a labeled simulated-reader fallback, and remove the durable model pin.
+- [ ] 17.2 Simplify the documentation standard and align `manage-documentation` and `change-execute` without changing the established assessment, execution, or review routing.
+- [ ] 17.3 Cold-read the corrected substantive passages, evaluate the comments within the approved scope, and record the runtime reader configuration and limitations without making it a portable requirement.
+- [ ] 17.4 Run focused ownership, fallback, model-neutrality, routing, link, distribution, managed-block, strict OpenSpec, and `git diff --check` validation; update evidence; checkpoint exact paths; and stop for fresh independent review.

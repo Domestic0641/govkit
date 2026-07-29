@@ -230,8 +230,10 @@ the editorial rubric. The governing agent SHALL evaluate every reader comment
 against the passages, applicable standards, project facts, and owner scope,
 incorporate useful comments into the applicable deficiency-specific
 recommendations, and record the reader's contribution and limitations in the
-recommendation report. If an isolated reader is unavailable, the assessment
-SHALL record that limitation rather than claim the reader check passed.
+recommendation report. If an isolated reader is unavailable, the governing
+agent MAY perform a simulated-reader self-check using the same restricted
+packet. It SHALL label that check as simulated, record the limitation, and
+SHALL NOT claim that the observation was fresh or independent.
 
 For each deficiency, the recommendation SHALL identify its evidence and
 applicable standard, reader or system consequence, one or more exact
@@ -399,12 +401,13 @@ Repository-wide discoverability, missing inbound links, canonical ownership,
 full hierarchy, and facts outside the packet SHALL remain the governing
 agent's responsibility.
 
-The documentation standard SHALL own the complete reader procedure, including
-qualifying surfaces, standalone-assessment and execution timing,
-mechanical-edit exceptions, packet, preferred reader configuration, output,
-comment disposition, expanded-scope handling, evidence, and limitations.
-Standalone assessment and execution SHALL link to this procedure without
-restating it.
+The documentation standard SHALL own the shared editorial rubric, restricted
+reader packet, independence rule and labeled simulated-reader fallback,
+reader limitations, and generic observation fields. It SHALL NOT prescribe a
+specific model or duplicate workflow timing and comment-handling rules.
+Standalone assessment and execution SHALL own their respective triggers,
+timing, comment disposition, correction handling, and evidence location while
+linking to the shared procedure.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** a guide or skill introduction describes artifacts, phases, or loading rules before explaining what the reader can accomplish

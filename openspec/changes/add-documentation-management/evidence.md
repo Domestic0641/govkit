@@ -1904,3 +1904,36 @@ remediation does not certify itself or close the review finding. After the
 exact local checkpoint, the next normal action remains a fresh independent
 `change-review add-documentation-management`. `ADM-R20` remains separately
 roadmap-owned.
+
+## Owner approval to simplify reader-procedure ownership
+
+- **Approval:** After reviewing four inline comments, the owner approved the
+  exact correction that keeps the documentation standard workflow-neutral,
+  lets invoking skills define timing and feedback handling, permits a
+  governing-agent reread only as a labeled simulated-reader fallback, and
+  removes the durable model and reasoning-level preference.
+- **Disposition:** Plan and remediate within the retained review phase.
+  Reconcile the design, documentation-management specification, tasks, and
+  evidence before editing the documentation standard,
+  `manage-documentation`, or `change-execute`.
+- **Preserved result:** A substantial standalone `manage-documentation`
+  assessment still obtains its reader observation after passage observations
+  and before recommendations. `change-execute` still obtains its observation
+  after substantive writing and before validation. `change-review` still
+  verifies delivered passages and execution evidence without delegating
+  another reader.
+- **Ownership correction:** The standard owns only the shared rubric, packet,
+  independence and fallback boundary, limitations, and generic observation
+  fields. Each invoking skill owns when an observation is required and what
+  it does with the resulting comments.
+- **Portable configuration:** No durable model equivalence is assumed.
+  Runtime selection may use an available low-cost model and reasoning level
+  appropriate to the supplied reading task, while isolation and packet
+  constraints remain mandatory for a real fresh-reader observation.
+- **Starting checkpoint:** Clean `main` at
+  `03962072d876ece63b6c9595764dee6263603fbd`.
+- **Excluded effects:** The correction does not change sweep scope,
+  source-repository inclusions, OpenSpec or roadmap exclusions, stable AE or HA
+  IDs, accepted specifications, generated workflows, completion, archive,
+  installation, upgrade, push, or publication. `ADM-R20` remains
+  roadmap-owned.
