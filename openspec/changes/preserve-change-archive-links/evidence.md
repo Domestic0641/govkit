@@ -231,3 +231,23 @@
 - **Overall result:** Passed independent review. No blocking findings remain.
 - **Human acceptance readiness:** Human Acceptance 1 is ready for the owner's
   explicit result and overall satisfaction decision.
+
+## Human Acceptance 1: The archive link plan is understandable and safe
+
+- **Actor and date:** Owner, 2026-07-29.
+- **Observation presented:** The owner reviewed the combined preview covering
+  the archive destination; outbound, internal, external, fragment-only, and
+  unsupported link behavior; the four exact historical repairs; and
+  recoverable post-move failure.
+- **Expected result:** The owner can identify what moves, which links change,
+  where each link leads afterward, and what happens if validation fails
+  without calculating relative path depth.
+- **Owner response:** “ok accepted.”
+- **Result:** Passed.
+- **Overall satisfaction:** Satisfied.
+- **Limitation:** Acceptance confirms the reviewed plan and evidence; the
+  actual synchronized archive, rewrites, historical repairs, and final
+  validation remain completion work.
+- **Completion authorization:** Not inferred from acceptance. Completion and
+  archive require a separate `change-complete preserve-change-archive-links`
+  invocation.
