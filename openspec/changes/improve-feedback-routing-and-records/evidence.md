@@ -261,5 +261,14 @@
   those workflows next create checkpoints.
 - Accepted-spec synchronization and archive remain intentionally deferred to
   `change-complete`.
-- **Human Acceptance 1:** Ready for the owner's post-review observation.
-- **Human Acceptance 2:** Ready for the owner's post-review observation.
+- **Human Acceptance 1:** Passed. The owner confirmed that the feedback choice
+  is understandable and useful after receiving the review's representative
+  prompt, evidence summary, expected result, and alternatives.
+- **Human Acceptance 2:** Passed. The owner confirmed that the full labels,
+  headings, and structured findings and evidence records are easier to read
+  after receiving the review's comparison, evidence summary, expected result,
+  and alternatives.
+- **Actor and source:** Owner response, “Both pass,” supplied after independent
+  review checkpoint `9cbeb11`.
+- **Limitation:** Overall satisfaction and permission to proceed with
+  completion have not yet been supplied.
