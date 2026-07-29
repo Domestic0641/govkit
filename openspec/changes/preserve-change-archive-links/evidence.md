@@ -205,3 +205,29 @@
 - **Review status:** Pending fresh independent re-check of Review Finding 1 and
   the requirements, paths, validation, and acceptance readiness affected by
   the correction.
+
+## Fresh independent re-review
+
+- **Reviewed correction checkpoint:**
+  `eca4d41d1becba14e661f531cd8ac31e344a9394`.
+- **Scope:** Review Finding 1, the stable-label mapping across proposal,
+  design, tasks, and evidence, and the requirement, implementation, validation,
+  and acceptance readiness that the correction could affect.
+- **Result:** Passed. The proposal headings are `Automated Evidence 1` through
+  `Automated Evidence 4` and `Human Acceptance 1`; design, tasks, and evidence
+  use the same identifiers; no shorthand label remains in the corrected
+  planning artifacts.
+- **Unchanged surface:** The change-completion delta, completion skill,
+  documentation standard, four evidence claims, acceptance observation,
+  implementation behavior, scope, and risk are unchanged from execution
+  checkpoint `9610544bfb12bafa18655bff5defbac0e3906960`. The prior passing
+  completeness, correctness, coherence, standards, documentation, and
+  path-resolution assessments remain valid.
+- **Validation:** `openspec.cmd validate preserve-change-archive-links
+  --strict` passed; `openspec.cmd validate --all --strict` passed all 10
+  current items; focused label searches found all five full proposal headings
+  and no shorthand labels; `git diff --check` passed.
+- **Finding disposition:** Review Finding 1 is resolved.
+- **Overall result:** Passed independent review. No blocking findings remain.
+- **Human acceptance readiness:** Human Acceptance 1 is ready for the owner's
+  explicit result and overall satisfaction decision.

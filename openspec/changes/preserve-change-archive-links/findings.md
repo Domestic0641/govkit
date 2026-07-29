@@ -28,10 +28,14 @@
   claim, expected result, scope, behavior, or risk. The implementation does
   not need remediation. Return the corrected result for fresh independent
   review.
-- **Status:** Corrected; pending fresh independent review.
+- **Status:** Resolved; fresh independent review passed.
 - **Resolution evidence:** Under the owner's instruction to fix the headings,
   the proposal now uses `Automated Evidence 1` through `Automated Evidence 4`
   and `Human Acceptance 1`. `design.md` and `tasks.md` use the same full
   references. No claim, expected result, scope, implementation behavior, or
   risk changed.
-- **Final result:** Pending fresh independent review.
+- **Final result:** Fresh independent review of
+  `eca4d41d1becba14e661f531cd8ac31e344a9394` confirmed that proposal,
+  design, tasks, and evidence use the same full stable labels; the claims and
+  delivered behavior are unchanged; strict validation passes; and Human
+  Acceptance 1 is ready.
