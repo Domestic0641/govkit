@@ -14,15 +14,27 @@ records such as `research.md` or `findings.md` under the change root.
 These are proportionate support records, not mandatory placeholders, schema
 artifacts, transcript archives, hidden state, or a parallel task system. Later
 actions inspect relevant visible records as well as CLI-reported artifacts.
-`findings.md` is optional and exists only when actionable findings need a
-separate record.
+`findings.md` is optional. Use it when [material owner feedback](../GOVERNANCE.md#owner-choice-after-completed-execution-feedback)
+or an agent-produced finding needs an assessment, disposition, correction
+route, or resolution history.
+
+Give each material item its own readable section, not a Markdown table. Use a
+stable full label: `Feedback Item <number>` for owner or other supplied
+feedback, and `Review Finding <number>` for an additional defect discovered by
+independent review. Never renumber an existing label. Each section records a
+concise title, source and checkpoint, the feedback or finding, evidence and
+assessment, disposition and correction route, status, and resolution evidence
+or the remaining condition. Keep `findings.md` focused on judgment and routing:
+do not transcribe the conversation, copy the task ledger, or duplicate
+execution evidence.
 
 Once execution begins, maintain one change-local `evidence.md`. Planning
 artifacts state what must be proved; `evidence.md` records what actually
-happened. Keep stable proposal evidence and acceptance IDs and record the
-claim, command or observation, result, actor or source, relevant path or
-commit, and limitation. Append independent-review, human-acceptance,
-completion, archive, and roadmap-transition results as those actions occur.
+happened. Keep stable full `Automated Evidence <number>` and `Human
+Acceptance <number>` labels and record the claim, command or observation,
+result, actor or source, relevant path or commit, and limitation. Append
+independent-review, human-acceptance, completion, archive, and roadmap-transition
+results as those actions occur.
 Keep the file concise, link findings and tasks instead of copying them, and
 preserve it with the change after archive.
 
@@ -62,8 +74,13 @@ Use ordinary, inspectable Git commands:
    action-owned paths.
 6. Inspect staged names and the staged diff.
 7. Confirm unrelated pre-existing work is not staged.
-8. Create one local checkpoint commit whose message names the skill and
-   target.
+8. Create one local checkpoint commit whose message begins with the applicable
+   lifecycle prefix and then names the target or result: `initiate:` for
+   `change-initiate`, `update:` for `change-update`, `execute:` for
+   `change-execute`, `review:` for `change-review`, and `complete:` for
+   `change-complete`. This mapping applies only to those five lifecycle skills;
+   it does not change checkpoint messages for roadmap development or any other
+   skill, and it never rewrites existing Git history.
 9. Report the commit SHA, evidence and limitations, and remaining dirty paths.
 
 A governed skill invocation includes local checkpoint permission for its exact

@@ -43,14 +43,16 @@ when the complete plan would make that artifact hard to use.
 
 For each changed behavior, interface, workflow, decision, or removal, record:
 
-| Field | Decision to record |
-| --- | --- |
-| Scope element | What is changing. A removal means a behavior, interface, workflow, or document will no longer exist. |
-| Audience and lasting need | Who will need this knowledge later and what they need to accomplish or understand. |
-| Document and location | Where the complete explanation belongs. |
-| Action | `ADD`, `UPDATE`, `MOVE`, `DELETE`, `SPLIT`, or `NONE` |
-| References to update | Entry points, links, mirrors, or generated copies that must remain accurate. |
-| Proof | The focused check or human observation that will establish the result. |
+- **Scope element:** What is changing. A removal means a behavior, interface,
+  workflow, or document will no longer exist.
+- **Audience and lasting need:** Who will need this knowledge later and what
+  they need to accomplish or understand.
+- **Document and location:** Where the complete explanation belongs.
+- **Action:** `ADD`, `UPDATE`, `MOVE`, `DELETE`, `SPLIT`, or `NONE`.
+- **References to update:** Entry points, links, mirrors, or generated copies
+  that must remain accurate.
+- **Proof:** The focused check or human observation that will establish the
+  result.
 
 Use `NONE` only with a short reason why no enduring knowledge changes. Closely
 related scope elements may share an entry when every field is the same. A
@@ -230,6 +232,11 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
 - Avoid compressed policy phrases, newly coined compound adjectives, and long
   chains of abstract nouns.
 - Use headings that name a practical question or action.
+- Prefer headings and lists to Markdown tables. Use a table only when readers
+  need to compare the same small set of short values across several items and
+  a grid materially improves that comparison. Do not use tables for
+  instructions, findings, evidence, decisions, long explanations, or content
+  whose entries will be revised independently.
 - Distinguish facts, assumptions, recommendations, decisions, rejected paths,
   and unresolved items.
 

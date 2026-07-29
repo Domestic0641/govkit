@@ -145,6 +145,37 @@ execution or review, the parent phase remains the reported phase.
   action-owned paths only. It excludes unrelated work, push, publication,
   deployment, and destructive recovery.
 
+## Owner choice after completed execution feedback
+
+After a change has completed execution and receives material owner feedback,
+ask the owner to choose one route before changing planning or implementation:
+
+1. **Assess first with `change-review`:** independently assess every feedback
+   item against the approved plan, delivered result, standards, tests, and
+   evidence. Review records a disposition and recommendation but makes no
+   planning or implementation edit.
+2. **Implement now:** treat the feedback and this choice as correction
+   authority. The agent selects the smallest correct route: direct remediation,
+   embedded `change-update` followed by remediation, a needed owner decision,
+   roadmap work, or a separate change.
+
+The owner chooses whether to assess or implement; they do not need to choose
+internal correction mechanics. Implement-now does not authorize an unclear
+result, a new material consequence, expanded scope, important risk,
+destructive effect, external effect, or another action outside the feedback
+and existing approval boundary. When no material feedback intervenes, the
+normal next action remains fresh `change-review`.
+
+Material feedback is feedback that could change the delivered result,
+authority, scope, behavior, risk, evidence, or acceptance decision. A minor
+wording comment that does not affect those boundaries can be handled in the
+current applicable workflow without this choice.
+
+Material feedback is feedback that could change the delivered result,
+authority, scope, behavior, risk, evidence, or acceptance decision. A minor
+wording comment that does not affect those boundaries can be handled in the
+current applicable workflow without this choice.
+
 ## Owner overrides
 
 The owner may explicitly waive a prerequisite that this repository requires

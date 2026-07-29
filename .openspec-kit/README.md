@@ -118,6 +118,12 @@ route, the agent explains each claim, available evidence, requested
 observation or decision, expected result, and safe alternatives before asking
 for the owner's result.
 
+If material feedback arrives after execution, the owner first chooses whether
+to assess it independently with `change-review` or implement it now. The
+[governance contract](GOVERNANCE.md#owner-choice-after-completed-execution-feedback)
+explains that choice; the owner does not need to select the internal correction
+workflow.
+
 Delivery tasks end when implementation, required documentation, cleanup,
 validation, and evidence collection are complete. Later review, owner
 acceptance, completion, archive, and roadmap results are recorded in the

@@ -9,8 +9,8 @@ Use this skill only after one change has completed execution. By default it
 also requires fresh independent review, resolved blocking findings, and
 explicit post-review human acceptance. An exact owner override may give a
 named repository-required prerequisite an honest `waived` result under
-governance. Every proposal evidence and acceptance ID must have a terminal
-result in `evidence.md`.
+governance. Every full `Automated Evidence <number>` and `Human Acceptance
+<number>` label in the proposal must have a terminal result in `evidence.md`.
 Completion performs no implementation, remediation, planning revision, or
 inferred acceptance.
 
@@ -37,12 +37,13 @@ recoverable ordering, final validation, checkpoint, and handoff.
    supplies an exact override; the documentation-specific checks do not
    replace them:
    - all implementation and proof tasks complete;
-   - every automated-evidence and human-acceptance ID from the proposal has an
-     actual terminal result in `evidence.md`; `not applicable`
+   - every full `Automated Evidence` and `Human Acceptance` label from the
+     proposal has an actual terminal result in `evidence.md`; `not applicable`
      includes a reason and `waived` includes the exact owner instruction and
      known limitation;
    - a fresh passing independent review;
-   - every blocking finding resolved and freshly re-reviewed;
+   - every blocking `Feedback Item` or `Review Finding` resolved and freshly
+     re-reviewed;
    - explicit owner acceptance recorded after that passing review for the
      current result;
    - the passing review includes the approved documentation plan and delivered
@@ -121,8 +122,11 @@ Use a declared recoverable order:
 After every successful or failed completion operation, append the actual
 specification update, archive, roadmap transition, validation, and checkpoint
 result to `evidence.md` at its active or archived path. Reconcile every
-proposal ID before claiming completion. `Not applicable` needs a reason;
+proposal label and any linked findings before claiming completion. `Not applicable` needs a reason;
 `waived` needs the exact owner instruction and known limitation.
+
+New completion checkpoints use `complete:` followed by a target-bearing
+summary.
 
 Do not copy Sync's intelligent merge or Archive's artifact and move mechanics
 into this skill. Use their current instructions and reassess composition when

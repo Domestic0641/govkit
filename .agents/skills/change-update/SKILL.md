@@ -142,6 +142,12 @@ Evidence and Acceptance Plan claim is explicit plan reconciliation; preserve
 stable IDs for unchanged claims and keep the proposal, specifications, design,
 tasks, and expected `evidence.md` entries coherent.
 
+When implement-now feedback is the correction authority, reconcile planning
+only when the feedback makes the approved plan materially inaccurate. Preserve
+the full `Feedback Item <number>` or `Review Finding <number>` label in every
+affected planning artifact and expected evidence record. Do not ask the owner
+to choose between Update and execution after they selected implement-now.
+
 When a correction materially changes any of these documentation-plan
 attributes, reconcile only the affected plan entries and their tasks,
 validation, evidence, and acceptance obligations:
@@ -182,6 +188,7 @@ durable knowledge.
 Follow the shared explicit-path checkpoint and handoff contracts in
 `.openspec-kit/standards/operations-and-handoffs.md`. Add the revised plan,
 correction approval, and planning-only stop result to its required report.
+New Update checkpoints use `update:` followed by a target-bearing summary.
 
 For embedded use, return only to the governing execution or review action and
 its own continuation or stop contract; do not resume implementation from this

@@ -104,11 +104,26 @@ claim.
 
 ## Record and route findings
 
-Record each actionable finding in `findings.md` with severity, affected
-requirement, standard, or path, evidence, consequence, classification, and
-exact disposition. Link it from `evidence.md`. Blocking findings prevent a
-pass. Review itself does not fix findings, and it does not create an empty
-findings file when none exist.
+Record each material supplied feedback item and each additional actionable
+finding in `findings.md` using the operations standard's readable sections.
+Use the full stable `Feedback Item <number>` label for supplied feedback and
+`Review Finding <number>` for an additional review defect. Include source and
+checkpoint, affected requirement, standard, or path, evidence and assessment,
+effect, disposition and correction route, status, and final result. Link the
+record from `evidence.md`. Blocking findings prevent a pass. Review itself does
+not fix findings, and it does not create an empty findings file when no
+material item exists.
+
+When the owner selected assess-first after completed execution, use the
+complete independent-review baseline. Treat every supplied Feedback Item as
+explicit focus without narrowing that baseline, assess it against the plan,
+implementation, standards, tests, and evidence, and record a disposition and
+recommendation. Remain read-only and stop without Update or remediation. When
+direct remediation follows a completed full review, use that review as the
+baseline for a fresh independent re-check of only the remediated items and the
+requirements, paths, risks, tests, or evidence invalidated by the correction.
+Preserve the passing result for the unchanged surface; expand the re-check only
+when the correction has wider effects.
 
 Consolidate related findings into the smallest route:
 
@@ -166,7 +181,8 @@ Review every review-owned diff, run applicable focused checks and
 checkpoint and handoff. Record the reviewed commit and overall result in
 `evidence.md`, link any findings, and report the Verify result, standards
 assessment, findings and dispositions, limitations, acceptance readiness,
-commit SHA, and remaining unrelated dirt.
+commit SHA, and remaining unrelated dirt. New review checkpoints use `review:`
+followed by a target-bearing summary.
 
 Use the canonical governance footer. End without editing planning or
 implementation, recording acceptance on the owner's behalf, invoking

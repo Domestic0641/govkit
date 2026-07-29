@@ -198,8 +198,9 @@ Before presenting the pending plan, verify that it:
   implementation and documentation tasks, risk-driven validation, and an
   honest real-use scenario with facts for human acceptance;
 - contains the **Evidence and Acceptance Plan** from
-  `.openspec-kit/templates/evidence-and-acceptance-plan.md`, with stable IDs
-  for every automated-evidence and human-acceptance obligation; a change with
+  `.openspec-kit/templates/evidence-and-acceptance-plan.md`, with full stable
+  `Automated Evidence <number>` and `Human Acceptance <number>` labels in
+  readable sections for every obligation; a change with
   no useful hands-on action still names the human satisfaction decision;
 - keeps `tasks.md` to implementation, required documentation, cleanup,
   validation, and evidence work, leaving review, acceptance, completion,
@@ -228,7 +229,8 @@ Present the complete plan and exact checkpoint paths for owner review. The owner
 may continue giving feedback within unfinished planning; reconcile every
 affected initial artifact and repeat the quality gate. At each safe
 state-changing handoff, create the automatic local checkpoint required by the
-operations standard so the latest coherent pending plan is durable.
+operations standard so the latest coherent pending plan is durable. New
+planning checkpoints use `initiate:` followed by a target-bearing summary.
 
 The normal next action for a satisfactory plan is
 `change-execute <change>`. Its explicit invocation constitutes
