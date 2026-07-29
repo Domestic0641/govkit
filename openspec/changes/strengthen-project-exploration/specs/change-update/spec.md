@@ -15,15 +15,15 @@ A changed roadmap objective, item, sequence, boundary, or proof strategy SHALL
 route to `roadmap-develop`; an independent outcome SHALL route to a new or
 split change.
 
-When an otherwise eligible outcome-preserving correction has unresolved
-material uncertainty about architecture, dependencies, packages, failure
-behavior, validation, or another consequential design choice, Update SHALL
-compose `explore-develop` and the exploration section of the shared
-planning-and-exploration standard before producing an exact correction
+For an otherwise eligible outcome-preserving correction, Update SHALL apply
+the shared exploration classification at its correction-proposal decision
+point. When that classification selects exploration, Update SHALL compose
+`explore-develop` at the selected depth before producing an exact correction
 proposal. Embedded exploration SHALL remain read-only, retain the parent
 `update`, `execution`, or `review` phase, and preserve its applicable research
 and rationale in the correction's canonical planning artifacts after the
-correction is approved.
+correction is approved. Update SHALL NOT define a competing local selection
+threshold, risk list, or depth method.
 
 Update SHALL NOT invoke exploration for a clear, already bounded correction.
 If exploration indicates that the roadmap strategy, change boundary, proof
@@ -48,8 +48,8 @@ implementation.
 - **THEN** Update produces the exact correction proposal without invoking `explore-develop`
 
 #### Scenario: Bounded correction has consequential design uncertainty
-- **WHEN** an eligible outcome-preserving correction depends on a material unresolved architecture, dependency, package, failure, or validation choice
-- **THEN** Update uses embedded read-only exploration to resolve the choice before proposing the correction
+- **WHEN** the shared standard classifies uncertainty inside an eligible outcome-preserving correction as requiring exploration
+- **THEN** Update uses embedded read-only exploration at the selected depth before proposing the correction
 
 #### Scenario: Exploration changes the correction boundary
 - **WHEN** exploration indicates that roadmap strategy, change boundary, proof strategy, ultimate outcome, or an independent outcome must change

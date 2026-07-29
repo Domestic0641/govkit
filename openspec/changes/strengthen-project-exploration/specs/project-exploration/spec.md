@@ -49,6 +49,11 @@ complexity or scope, weak or conflicting evidence, and long-lived precedent.
 Counts and document size MAY inform judgment but SHALL NOT alone require a
 heavyweight exploration.
 
+A new roadmap objective SHALL receive at least targeted exploration because
+its audience, outcome, boundaries, sequence, and proof are not yet established.
+The same shared criteria SHALL determine whether it needs full consequential
+exploration.
+
 #### Scenario: Simple question follows an established pattern
 - **WHEN** a focused inspection resolves a bounded, reversible question with no material deepening trigger
 - **THEN** the skill answers directly without manufacturing alternatives, research, or a formal handoff
@@ -60,6 +65,10 @@ heavyweight exploration.
 #### Scenario: Size is the only signal
 - **WHEN** a question mentions many files or substantial text but has no material consequence, uncertainty, or competing design
 - **THEN** size alone does not force a ceremonial deep exploration
+
+#### Scenario: New roadmap objective establishes strategy
+- **WHEN** `roadmap-develop` begins a new objective
+- **THEN** the shared classification selects at least targeted exploration and increases depth only when the other canonical criteria require it
 
 ### Requirement: Grounded framing and premise challenge
 Consequential exploration SHALL inspect the smallest relevant current project

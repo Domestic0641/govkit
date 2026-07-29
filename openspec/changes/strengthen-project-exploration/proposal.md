@@ -50,6 +50,10 @@ make project exploration more consistently decision-useful.
   consume it only when an outcome-preserving correction has unresolved
   consequential design uncertainty. Each workflow retains its existing
   artifact, approval, and stop boundaries.
+- Replace the detailed exploration-selection and depth criteria currently
+  embedded in consumer skills with the shared standard's canonical criteria.
+  Consumers keep only their local decision point, phase-specific action,
+  artifact responsibility, and routing consequence.
 - Update governance routing, human orientation, and the distributable skill
   contract so `explore-develop` is discoverable as a read-only-first governed
   support skill rather than a seventh lifecycle phase.

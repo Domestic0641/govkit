@@ -1,18 +1,20 @@
 ## MODIFIED Requirements
 
 ### Requirement: Evidence-led roadmap development
-The `roadmap-develop` skill SHALL compose upstream OpenSpec Explore through the
-kit's `explore-develop` method for a new objective. It SHALL also use that
-method when a proposed revision could change the objective, sequence, scope,
-architecture, or proof of success and current evidence does not resolve
-important ambiguity, risks, trade-offs, or multiple credible approaches.
+The `roadmap-develop` skill SHALL apply the shared exploration classification
+at its objective and revision decision points. For a new objective, it SHALL
+compose upstream OpenSpec Explore through the kit's `explore-develop` method
+at the shared standard's required minimum targeted depth or the greater depth
+selected by that classification. For a revision, it SHALL compose Explore only
+when the shared classification selects it and at the selected depth.
 
 Exploration SHALL retain the roadmap-development phase and apply the
 exploration section of the shared planning-and-exploration standard
 proportionally. Roadmap development SHALL preserve the applicable detailed
 research and rationale in the approved roadmap or a warranted support brief
 and SHALL remain the owner of the recommendation, owner approval,
-project-owned artifacts, and strategic stop.
+project-owned artifacts, and strategic stop. It SHALL NOT define a competing
+local selection threshold, risk list, or depth method.
 
 The skill SHALL examine the actual project objective, relevant source code,
 configuration, tests, documentation, Git history, planning artifacts, other
@@ -32,8 +34,8 @@ use scenarios and their limitations.
 - **THEN** the skill uses the shared exploration method, explains material findings and questions in plain language, and distinguishes facts, assumptions, recommendations, and owner decisions
 
 #### Scenario: Strategic ambiguity triggers deeper exploration
-- **WHEN** an unclear premise, important architecture, materially different strategy, costly sequence, external dependency, or other shared deepening trigger can change the roadmap
-- **THEN** the skill challenges the premise, investigates relevant current evidence, and compares credible options before recommending a sequence
+- **WHEN** the shared standard classifies unresolved strategic uncertainty as requiring targeted or consequential exploration
+- **THEN** the skill applies the selected depth before recommending a sequence
 
 #### Scenario: Clear revision remains lightweight
 - **WHEN** a roadmap update changes only established wording, status, or sequence detail and no material exploration trigger is present

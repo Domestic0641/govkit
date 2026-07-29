@@ -151,7 +151,27 @@ scope, strategy, evidence, independent challenge, and handoff. The standard
 links architecture and research-and-decisions at their points of need instead
 of copying them.
 
-### Choose exploration depth from consequence and uncertainty
+### Use one canonical method to select exploration and its depth
+
+The exploration section of the shared standard is the sole operational owner
+of both decisions:
+
+1. whether focused orientation is sufficient or the governing workflow must
+   compose `explore-develop`; and
+2. how deeply the selected exploration must investigate, compare, and hand
+   off.
+
+Both decisions use the same consequence-and-uncertainty dimensions at
+different thresholds. No material trigger means focused orientation only. A
+bounded material trigger means targeted exploration. Several interacting
+triggers, costly reversal, weak evidence, important architecture, or broad
+consequences require full consequential exploration and its substantial
+handoff.
+
+`change-initiate`, `roadmap-develop`, and `change-update` must not retain their
+own competing lists. Each consumer states only when in its procedure to apply
+the shared classification, what the result changes locally, which artifacts
+it owns, and where an out-of-bound result routes.
 
 Every exploration begins with lightweight orientation. It deepens only when
 one or more material triggers are present:
@@ -335,7 +355,7 @@ copying them.
 | Direct governed exploration entry point | Owners and agents | `.openspec-kit/README.md` and `.openspec-kit/GOVERNANCE.md` | UPDATE concise orientation and route | Link and terminology checks plus representative invocation |
 | Reusable planning and exploration methods | Agents maintaining or using the kit | `.openspec-kit/standards/planning-and-exploration.md` | UPDATE the predecessor-created standard with a separate exploration section | Responsibility-map review and scenario checks |
 | Direct wrapper procedure | Invoking agents | `.agents/skills/explore-develop/SKILL.md` | ADD skill | Skill discovery, read-only boundary, and scenario checks |
-| Planning, roadmap, and bounded correction consumption | Planning agents | Existing `change-initiate`, `roadmap-develop`, and `change-update` skills | UPDATE local triggers and references only | Search for duplicate method text and exercise all three routes |
+| Planning, roadmap, and bounded correction consumption | Planning agents | Existing `change-initiate`, `roadmap-develop`, and `change-update` skills | REPLACE local selection and depth criteria with the canonical shared method; retain phase-specific decision points, actions, ownership, and routes only | Search for duplicate criteria and exercise all three routes |
 | Installed skill inventory and positioning | Owners and maintainers | Distribution contract and README | UPDATE without hard-coded stale counts where avoidable | Distribution and stale-count checks |
 | Generated OpenSpec integration explanation | Source maintainers | Root `README.md` | NONE unless implementation changes its described boundary; the generated skill remains untouched | Confirm no generated skill edit and no inaccurate root text |
 | Documentation index | Project contributors | `docs/README.md` | NONE because the existing index already routes kit standards and workflow guidance through canonical entry points | Link check confirms no orphaned durable document |
@@ -382,9 +402,10 @@ skill are kit-owned distributable instructions; the change-local
 2. Extend the predecessor-created planning-and-exploration standard with its
    separate exploration section and links to existing standards.
 3. Add `explore-develop` and update governance and human routing.
-4. Replace duplicated exploration procedure in `change-initiate`,
-   `roadmap-develop`, and the bounded uncertainty path in `change-update` with
-   local triggers and references to the shared method.
+4. Replace duplicated exploration-selection and depth criteria in
+   `change-initiate`, `roadmap-develop`, and the bounded uncertainty path in
+   `change-update` with their phase-specific decision points, actions,
+   ownership, routing consequences, and references to the shared method.
 5. Update accepted specifications and distribution expectations.
 6. Run focused scenario, link, distribution, generated-integration, strict
    OpenSpec, and diff checks.

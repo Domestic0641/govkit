@@ -20,11 +20,11 @@
 
 ## 4. Apply the method in planning workflows
 
-- [ ] 4.1 Update `.agents/skills/change-initiate/SKILL.md` to use `explore-develop` and the shared standard when consequential uncertainty can change the plan, while retaining planning ownership, artifact authority, review, and stop behavior.
-- [ ] 4.2 Update `.agents/skills/roadmap-develop/SKILL.md` to use `explore-develop` and the shared standard for new objectives and consequential strategic ambiguity, while retaining recommendation, owner approval, roadmap artifact, and stop behavior.
-- [ ] 4.3 Update `.agents/skills/change-update/SKILL.md` to use exploration only when an otherwise eligible outcome-preserving correction has material unresolved design uncertainty; retain Update's proposal, approval, artifact, boundary, and stop ownership.
+- [ ] 4.1 Replace `change-initiate`'s embedded exploration-selection and depth criteria with the shared standard's canonical classification; retain only its planning decision point, selected action, artifact authority, review, routing, and stop behavior.
+- [ ] 4.2 Replace `roadmap-develop`'s embedded exploration-selection and depth criteria with the shared standard's canonical classification; retain only its strategic decision point, selected action, recommendation, owner approval, roadmap artifact, routing, and stop behavior.
+- [ ] 4.3 Update `.agents/skills/change-update/SKILL.md` to apply the same shared classification at its bounded correction decision point, without copying criteria; retain Update's proposal, approval, artifact, boundary, routing, and stop ownership.
 - [ ] 4.4 Require each embedded consumer to preserve the applicable detailed research and rationale in its canonical artifacts or already permitted support record rather than storing only the conclusion.
-- [ ] 4.5 Remove duplicated exploration method text from all three consumers, preserving only their local trigger, input, consequence, and canonical references.
+- [ ] 4.5 Search all three consumers and their accepted contracts for duplicated selection thresholds, risk lists, and depth rules; remove them while preserving only phase-specific decision points, inputs, consequences, and canonical references.
 - [ ] 4.6 Confirm simple clear planning, roadmap, and correction work retains its existing fast path; embedded exploration returns to the owning phase; and Update routes changed strategy, boundary, proof, or outcome elsewhere.
 
 ## 5. Update routing, orientation, and distribution
