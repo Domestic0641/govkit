@@ -251,3 +251,93 @@
 - **Completion authorization:** Not inferred from acceptance. Completion and
   archive require a separate `change-complete preserve-change-archive-links`
   invocation.
+
+## Completion — specification synchronization and archive preflight
+
+- **Authority:** The owner invoked `change-complete
+  preserve-change-archive-links` after the recorded passing independent review
+  and Human Acceptance 1.
+- **Specification update:** Added the accepted `Change archive preserves
+  repository-local link targets` requirement and all seven scenarios from this
+  change's delta to `openspec/specs/change-completion/spec.md`. No existing
+  requirement was modified, removed, renamed, or migrated.
+- **Archive destination:**
+  `openspec/changes/archive/2026-07-29-preserve-change-archive-links/` did
+  not exist before mutation and is the resolved upstream Archive destination.
+- **Link inventory:** The selected active tree has one supported Markdown
+  destination: `evidence.md` links to
+  `findings.md#review-finding-1-evidence-labels-do-not-use-the-required-stable-form`.
+  It is fragment-only, so it remains unchanged. The archived source maps to
+  `openspec/changes/archive/2026-07-29-preserve-change-archive-links/evidence.md`
+  and its target maps to the matching archived `findings.md`; no rewrite is
+  planned. No inline images, reference definitions, repository-local paths,
+  root-relative destinations, external URLs, protocol-relative URLs, or inline
+  HTML destinations were found.
+- **Historical repair preflight:** The two links in each authorized archived
+  delivery record currently resolve under nonexistent `openspec/roadmaps/`.
+  The four precomputed `../../../../roadmaps/...` replacements resolve to the
+  existing canonical roadmap and support brief. Only these four destinations
+  are planned for repair.
+- **Guard result:** Passed. The worktree was clean, no archive collision or
+  inseparable overlap was present, and no repository-local destination was
+  unresolved or ambiguous.
+- **First Archive attempt:** `openspec.cmd archive
+  preserve-change-archive-links --yes --json` stopped before moving the
+  change with `archive_spec_update_failed`: its built-in sync saw the already
+  added requirement. The accepted-spec update remains in place; no archive or
+  link mutation occurred. The bounded recovery is to invoke the same upstream
+  Archive command with its documented `--skip-specs` option, then run strict
+  validation separately.
+
+## Completion — archive and authorized historical repairs
+
+- **Archive:** `openspec.cmd archive preserve-change-archive-links --yes
+  --skip-specs --json` moved the active change to
+  `openspec/changes/archive/2026-07-29-preserve-change-archive-links/`.
+  `--skip-specs` was necessary because this completion had already applied and
+  verified the delta; the upstream command remained the owner of destination
+  selection and the move.
+- **Archived inventory result:** The fragment-only link in archived
+  `evidence.md` still names the corresponding archived `findings.md` fragment,
+  so no current-change rewrite was needed. The complete inventory therefore
+  resolves to the intended archived target.
+- **Historical repairs:** Rewrote only the four authorized destinations in
+  `openspec/changes/archive/2026-07-26-add-change-delivery-actions/proposal.md`
+  and `research.md` from `../../../roadmaps/...` to
+  `../../../../roadmaps/...`. Each now resolves to the existing canonical
+  roadmap or support brief; no other historical content changed.
+- **Roadmap effect:** None. This is a change-driven completion with no roadmap
+  item.
+
+## Completion — final validation
+
+- **Commands:** `openspec.cmd validate --all --strict`; focused archived-tree
+  existence and fragment-target checks; focused resolution of all four
+  historical `../../../../roadmaps/...` destinations; `git diff --check`; and
+  review of the completion-owned diff.
+- **Result:** Passed. All nine current OpenSpec items passed strict validation;
+  the active change no longer exists and the archived tree exists at its
+  declared path; the fragment-only destination reaches the archived
+  `findings.md`; all four repaired historical destinations reach their
+  canonical existing roadmap or support-brief targets; and `git diff --check`
+  reported no whitespace errors.
+- **Limitations:** This completion has no repository-local relative-path
+  rewrite in its own archived tree because its only destination is
+  fragment-only. The representative fixture evidence remains the proof for
+  outbound and encoded-path rewrite behavior.
+
+## Completion — checkpoint
+
+- **Result:** The completion-owned specification update, archived change,
+  four authorized historical-link repairs, and this evidence record were
+  reviewed and checkpointed together with the message `complete: archive
+  preserve change archive links`. The concurrent roadmap edit and the active
+  `add-toolkit-installation` change remained unstaged and are unrelated to
+  this completion.
+- **Post-checkpoint repository-wide validation limitation:** A concurrent,
+  untracked `add-toolkit-installation` change appeared after this completion's
+  focused validation. `openspec.cmd validate --all --strict` then passed all
+  nine accepted specifications but failed that unrelated incomplete change
+  because it has no delta specification. The completed archive, its accepted
+  specification, focused link checks, and `git diff --check` remain passing;
+  this completion did not edit or absorb the new change.

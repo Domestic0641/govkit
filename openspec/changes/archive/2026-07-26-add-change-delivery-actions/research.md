@@ -9,8 +9,8 @@ parallel task ledger.
 Repository evidence inspected on 2026-07-26:
 
 - the canonical
-  [roadmap](../../../roadmaps/openspec-governance-kit-v1-roadmap.md) and
-  [support brief](../../../roadmaps/openspec-governance-kit-v1-brief.md);
+  [roadmap](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md) and
+  [support brief](../../../../roadmaps/openspec-governance-kit-v1-brief.md);
 - the archived `add-change-planning-actions` proposal, design, specifications,
   tasks, findings, research, review, acceptance, and completion evidence;
 - accepted `change-planning-actions`, `governed-work`,
