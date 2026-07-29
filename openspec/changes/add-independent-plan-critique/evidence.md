@@ -214,3 +214,18 @@ behavior, evidence, acceptance, architecture, or implementation scope.
 - **Limitation:** This review assessed the completed documentation and workflow
   contracts; it made no planning, skill, standard, README, or implementation
   correction and recorded no human acceptance.
+
+### Focused feedback addendum
+
+- **Checkpoint assessed:** `e0b2f7cbbfd39dbd8e7e401dcd3d9bdc0443f2b1`.
+- **Feedback Item 7:** The `recommended` classification needs an owner decision.
+  Retaining it requires a distinct expected-benefit, bounded-residual-risk,
+  and review-cost threshold; a binary required/not-required model is a
+  credible simpler alternative.
+- **Feedback Item 8:** The unavailable-reviewer fallback should use a
+  governor-produced input packet and a prompt-driven, read-only fresh
+  reviewer’s output packet. The governing workflow later verifies, persists,
+  dispositions, and reconciles the result.
+- **Result:** Review still fails. Remediation is additionally blocked on the
+  classification-model decision; no implementation or planning artifact was
+  changed.
