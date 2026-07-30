@@ -16,10 +16,14 @@ focused or full re-review requirement. It MAY write or update
 roadmap, readiness, implementation, and delivery unchanged until the owner
 authorizes an exact correction.
 
-When assessment exposes a consequential choice that evidence and existing
-authority cannot settle, Update SHALL use the shared owner-decision procedure.
-It SHALL distinguish the reviewer's suggested remedy, Update's governing
-recommendation, and the owner's decision.
+Update SHALL treat a reviewer's `Human judgment` label as advisory. It SHALL
+request an owner decision only after focused investigation shows that
+evidence, applicable requirements and standards, and existing owner decisions
+do not determine one authorized response and the remaining choice can
+materially affect the outcome, scope, architecture, behavior, permissions,
+risk treatment, external effects, proof, acceptance, or another consequential
+boundary. It SHALL distinguish the reviewer's suggested remedy, Update's
+governing recommendation, and the owner's decision.
 
 #### Scenario: Direct review supplies actionable feedback
 - **WHEN** `plan-review` returns a Blocking, Should fix, or Human judgment finding for a complete plan
@@ -33,13 +37,25 @@ recommendation, and the owner's decision.
 - **WHEN** the owner gives feedback about a complete plan without first invoking plan review
 - **THEN** Update investigates and assesses that feedback, proposes the smallest justified correction or no-change result, and preserves the same approval boundary
 
+#### Scenario: Owner gives correction direction
+- **WHEN** the owner clearly identifies the plan correction or result to apply
+- **THEN** Update treats that direction as bounded correction authority, verifies its eligibility and consequences, and does not ask whether to assess or implement it
+
+#### Scenario: Material owner input is ambiguous
+- **WHEN** owner input could reasonably be feedback or direction and either interpretation could materially change planning or implementation
+- **THEN** Update explains the two interpretations and asks which result is intended before editing
+
 #### Scenario: Governing execution composes assessment
 - **WHEN** an unfinished execution or review phase receives actionable plan feedback
 - **THEN** that phase composes assessment-only Update, preserves its own phase identity, and does not edit the plan until the applicable correction decision is authorized
 
 #### Scenario: Assessment requires an owner decision
 - **WHEN** a review finding requires owner preference, authority, or acceptance of a material trade-off that evidence cannot settle
-- **THEN** Update presents the shared decision request, records the owner's answer separately from reviewer and governing-workflow recommendations, and leaves planning and delivery blocked until the applicable correction is authorized
+- **THEN** Update presents the exact decision, credible options, material consequences, evidence and uncertainty, its recommendation, and blocked effect, records the owner's answer separately from reviewer and governing-workflow recommendations, and leaves planning and delivery blocked until the applicable correction is authorized
+
+#### Scenario: Possible human judgment is factually resolved
+- **WHEN** focused investigation, an applicable requirement or standard, or an existing owner decision determines one authorized response
+- **THEN** Update records its disposition and recommendation without asking the owner to decide the resolved question
 
 ### Requirement: Update investigates feedback proportionately
 Update SHALL use the same applicable repository inspection, accepted

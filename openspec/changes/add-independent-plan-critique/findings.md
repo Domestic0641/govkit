@@ -477,3 +477,36 @@
   passes; every in-scope comment was accepted, and the final pass found no
   remaining contradiction. Route, link, distribution, responsibility,
   validation, and diff evidence is recorded in `evidence.md`.
+
+## Feedback Item 15: Separate review, feedback, direction, and human decisions
+
+- **Source and checkpoint:** Owner documentation assessment and correction
+  approval after execution checkpoint `a0167e7`.
+- **Feedback:** Reorganize the planning-and-exploration standard around the
+  reader's path: when review runs, packet preparation, automatic or manual
+  isolated review, reviewer output, and a separate response to plan feedback.
+  Direct `plan-review` should accept only a complete Apply-ready plan before
+  execution; incomplete plans return to planning and executed changes use
+  `change-review`. Apply the same distinction between feedback and direction
+  to post-execution change feedback. Define how the governing agent decides
+  that an item requires human judgment and how it conveys its recommendation.
+- **Evidence and assessment:** The current standard interleaves direct and
+  internal triggers, transport, reviewer output, feedback assessment, owner
+  decisions, re-review, and recordkeeping. The direct entry point also accepts
+  executing and reviewed changes, which overlaps post-execution review.
+  Governance currently asks owners to choose assess-first or implement-now
+  for every material post-execution comment even when their instruction
+  already makes that intent explicit. A shared intent rule and explicit
+  human-decision test remove unnecessary questions while preserving owner
+  authority.
+- **Owner decision:** Approved the proposed correction set, explicitly
+  extended the feedback-versus-direction rule to `change-review`, requested
+  the human-review criteria, and authorized implementation.
+- **Disposition and correction route:** Plan and remediate. Reconcile the
+  shared standard, direct and consuming plan-review workflows, governance,
+  owner orientation, post-execution review, applicable capability deltas,
+  validation, and evidence. Preserve the existing independent reviewer,
+  review-only, correction-authority, and fresh re-review boundaries.
+- **Status:** In progress.
+- **Resolution evidence:** Pending this correction and fresh independent
+  review.

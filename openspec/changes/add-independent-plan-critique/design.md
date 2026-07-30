@@ -486,6 +486,60 @@ Silently treating self-review as independent was rejected because it would
 make the evidence false. Creating a roadmap file merely to checkpoint an
 unapproved recommendation was rejected because it violates roadmap authority.
 
+### Separate feedback, direction, and human decisions
+
+Independent review and feedback response are different activities. The
+reviewer identifies findings, evidence, consequences, possible remedies, and
+a verdict. The governing agent assesses that input, decides its disposition,
+forms the governing recommendation, and determines whether existing authority
+permits a correction. The shared standard will present these activities in
+separate top-level sections.
+
+Owner input is classified from its meaning:
+
+- **Feedback** asks for assessment of an observation, concern, or suggestion.
+  The agent investigates as needed, recommends no change or the smallest
+  correction, and leaves mutation for existing or separately supplied
+  authority.
+- **Direction** identifies the correction or result the owner wants. It
+  authorizes the smallest bounded route to that result without a redundant
+  assess-versus-implement question.
+- **Ambiguous material input** could reasonably be either feedback or
+  direction and could materially change planning or implementation. The agent
+  asks the owner which result is intended before mutating.
+
+The governance contract owns this shared interpretation because it applies to
+complete plans and completed implementations. Planning workflows use it when
+responding to plan feedback. `change-review` uses it when completed execution
+receives owner input. Direction remains subject to ordinary scope and safety
+limits and does not authorize an unclear result, a new important consequence,
+expanded scope, destructive or external effects, or unaccepted risk.
+
+A reviewer may flag a possible human decision, but the governing agent applies
+the final test. Human judgment is required only when focused investigation
+shows that evidence, applicable requirements and standards, and existing owner
+decisions do not determine one authorized response, and the remaining choice
+can materially change the outcome, scope, architecture, behavior,
+permissions, risk treatment, external effects, proof, acceptance, or another
+consequential boundary. Resolvable factual questions, corrections determined
+by accepted rules, and actions already covered by clear authority do not meet
+the test.
+
+When human judgment is required, the governing recommendation identifies the
+exact decision, credible options, material consequences and trade-offs,
+evidence and uncertainty, the agent's recommended option and reason, and what
+remains blocked without an answer. This replaces the longer standalone
+owner-question procedure with a definition of how the governing actor forms
+and conveys its recommendation.
+
+Direct `plan-review` is limited to a complete Apply-ready plan before
+execution. This keeps the supporting skill at the planning approval boundary.
+Incomplete targets return to planning; once execution begins, plan questions
+belong to the current lifecycle workflow, and completed execution is assessed
+through `change-review`. Allowing direct plan review during or after execution
+was rejected because it overlaps the lifecycle review and creates competing
+response routes.
+
 ### Preserve upstream and lifecycle ownership
 
 Upstream OpenSpec continues to own Explore, artifact discovery, instructions,
@@ -503,7 +557,7 @@ standard and add a thin Governance Kit wrapper; this change does not fork the
 generated Explore skill or pre-implement that later section.
 
 This change's section of the shared standard owns the advisory review method
-and the common feedback-assessment procedure that consumes review findings.
+and the common plan-feedback response that consumes review findings.
 `change-initiate` retains target qualification, roadmap or standalone trace,
 initial artifacts, documentation and evidence planning, review
 classification and reconciliation, checkpoint, and handoff.
@@ -513,10 +567,11 @@ owns review-baseline preservation or invalidation for later plan corrections.
 `roadmap-develop` retains objective qualification, Explore, research,
 recommendation, owner approval, project-owned roadmap and support material,
 validation, checkpoint, and strategic stop.
-`plan-review` provides read-only direct review of a complete named change and
-hands actionable findings to assessment-only Update without owning
-dispositions, planning edits, or a phase.
-`change-review` retains fresh post-execution verification.
+`plan-review` provides read-only direct review of a complete Apply-ready named
+change before execution and hands actionable findings to assessment-only
+Update without owning dispositions, planning edits, or a phase.
+`change-review` retains fresh post-execution verification and applies the
+governance-owned feedback-versus-direction and human-decision rules.
 
 No upstream planning-review mechanism with equivalent proportional
 classification, isolation, findings, and unavailable-reviewer continuation is
@@ -527,9 +582,10 @@ method if upstream supplies it.
 
 ### Shared independent planning review
 
-- **Scope element:** Proportional classification, bounded packet, review
-  dimensions, finding categories, dispositions, repeat conditions, durable
-  record, and unavailable-reviewer behavior.
+- **Scope element:** Proportional classification, bounded packet, automatic and
+  manual review transports, reviewer output, separate plan-feedback response,
+  human-decision test, repeat conditions, durable record, and
+  unavailable-reviewer behavior.
 - **Audience and lasting need:** Every planning workflow and reviewer needs one
   canonical method; owners need consistent meaning across change and roadmap
   work.
@@ -539,8 +595,8 @@ method if upstream supplies it.
   exploration rules.
 - **Action:** `ADD`.
 - **References to update:** Add the standard to
-  `.openspec-kit/GOVERNANCE.md`; link it from all three consumer skills and
-  the kit README.
+  `.openspec-kit/GOVERNANCE.md`; link it from the planning consumers and the
+  kit README; keep post-execution feedback interpretation in governance.
 - **Proof:** Fresh-reader check, link inspection, consumer responsibility map,
   classification scenarios, and Human Acceptance 1-2.
 
@@ -606,8 +662,9 @@ method if upstream supplies it.
 ### Direct plan-review entry point
 
 - **Scope element:** Direct owner invocation for independent review of one
-  named complete OpenSpec change plan, direct return for non-actionable
-  results, and assessment-only Update for actionable feedback.
+  named complete Apply-ready pre-execution OpenSpec change plan, direct return
+  for non-actionable results, and assessment-only Update for actionable
+  feedback.
 - **Audience and lasting need:** Owners need one review command and one
   governing correction recommendation; agents need an unambiguous
   non-duplicative handoff.
@@ -617,10 +674,28 @@ method if upstream supplies it.
 - **Action:** `ADD`.
 - **References to update:** The shared planning-and-exploration standard and
   the change-initiation and change-update capability deltas.
-- **Proof:** Fresh-reader check, complete and incomplete target scenarios,
-  `Ready`, optional, and actionable-finding handoffs, responsibility-map
-  search, skill discovery, links, distribution,
+- **Proof:** Fresh-reader check, complete, incomplete, executing, and executed
+  target scenarios, `Ready`, optional, and actionable-finding handoffs,
+  responsibility-map search, skill discovery, links, distribution,
   and Human Acceptance 1.
+
+### Shared owner-input and change-review response
+
+- **Scope element:** Feedback, direction, ambiguous material input, the
+  governing-agent human-decision test, and post-execution review routing.
+- **Audience and lasting need:** Owners need clear instructions to have their
+  intent followed without redundant questions; review agents need one test for
+  when a recommendation must return for human judgment.
+- **Document and location:** Update `.openspec-kit/GOVERNANCE.md`,
+  `.agents/skills/change-review/SKILL.md`, and the concise owner orientation in
+  `.openspec-kit/README.md`.
+- **Action:** `UPDATE`.
+- **References to update:** Add `governed-work` and `change-review` capability
+  deltas and link planning feedback handling to the governance-owned intent
+  rule.
+- **Proof:** Feedback, direction, ambiguous-input, factual-resolution,
+  consequential-choice, and post-execution review scenarios plus a
+  fresh-reader check.
 
 ## Implementation and Evidence Boundaries
 
@@ -632,6 +707,7 @@ Implementation may change only:
 - `.agents/skills/change-initiate/SKILL.md`,
   `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`;
+- `.agents/skills/change-review/SKILL.md`;
 - `openspec/specs/change-initiation/spec.md`,
   `openspec/specs/change-update/spec.md`, and
   `openspec/specs/roadmap-development/spec.md`;
@@ -643,12 +719,12 @@ Minimum evidence dependencies are the current pending
 `add-toolkit-installation` plan as the first real-use target; current
 governance state and override rules; the change-boundary, roadmap,
 architecture, research, testing and evidence, documentation, and operations
-standards; the accepted initiation, Update, roadmap-development, and review
-contracts; upstream OpenSpec planning and Explore instructions; host subagent
-and model-selection semantics; the distribution boundary; and the exact
-implementation checkpoint. A change to those sources requires repeating only
-the affected classification, isolation, documentation, approval-boundary,
-strict-validation, or real-use check.
+standards; the accepted initiation, Update, roadmap-development,
+governed-work, and review contracts; upstream OpenSpec planning and Explore
+instructions; host subagent and model-selection semantics; the distribution
+boundary; and the exact implementation checkpoint. A change to those sources
+requires repeating only the affected classification, isolation, documentation,
+approval-boundary, strict-validation, or real-use check.
 
 ## Risks / Trade-offs
 

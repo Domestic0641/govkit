@@ -66,13 +66,21 @@ owner-visible use can independently review the pending
   used during initial planning while retaining its narrower
   outcome-preserving correction authority.
 - Add `plan-review` as the direct review-only entry point for one named,
-  complete OpenSpec change plan. It runs the shared independent-review method
-  without selecting a lifecycle owner from plan state. A `Ready` result or
-  non-actionable optional advice returns directly. Blocking, `Should fix`, or
-  human-judgment findings—and optional advice the owner chooses to pursue—flow
-  immediately into assessment-only `change-update`. Update returns its
-  governing recommendation and exact choices before any correction or
-  delivery.
+  complete Apply-ready OpenSpec plan before execution begins. Incomplete plans
+  return to planning, and executing or executed changes return to their
+  lifecycle workflow. A `Ready` result or non-actionable optional advice
+  returns directly. Blocking, `Should fix`, or possible human-judgment
+  findings—and optional advice the owner chooses to pursue—flow into
+  assessment-only `change-update`. Update decides whether human judgment is
+  actually required and returns its governing recommendation before any
+  correction or delivery.
+- Distinguish feedback from direction for complete plans and completed
+  implementations. Feedback receives assessment and a recommendation;
+  direction authorizes the smallest bounded correction it clearly identifies;
+  ambiguous material input returns for clarification. The governing agent
+  requests human judgment only when evidence and existing authority cannot
+  settle a consequential choice, and it presents the decision, options,
+  consequences, evidence, recommendation, and blocked effect.
 - Define one shared review procedure with two transports. When the host can
   launch an isolated subagent, the governing workflow exchanges the input and
   output packets directly. When it cannot and review is required, or the owner
@@ -110,6 +118,11 @@ owner-visible use can independently review the pending
   owner feedback, proportionate investigation and exploration, exact
   correction recommendations, and review-baseline invalidation or focused
   re-review after authorized corrections.
+- `change-review`: Distinguish assess-first feedback from correction direction,
+  avoid a redundant route-selection question when owner intent is already
+  clear, and apply the shared human-decision test to review recommendations.
+- `governed-work`: Define the shared feedback-versus-direction interpretation
+  and the governing agent's human-decision threshold.
 
 ## Impact
 
@@ -120,6 +133,8 @@ owner-visible use can independently review the pending
 - Consumer workflows: `.agents/skills/change-initiate/SKILL.md`,
   `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`.
+- Post-execution review: `.agents/skills/change-review/SKILL.md` and the
+  completed-execution feedback rule in `.openspec-kit/GOVERNANCE.md`.
 - Direct supporting entry point: `.agents/skills/plan-review/SKILL.md`. It
   validates and reviews a complete change plan, then invokes assessment-only
   Update only when actionable feedback exists. Ordinary initiation and
@@ -156,8 +171,10 @@ owner-visible use can independently review the pending
   assessment; initiation and roadmap development retain their existing
   authority and stop boundaries; direct `plan-review` returns non-actionable
   results directly and sends actionable findings to assessment-only Update;
-  neither review nor assessment changes planning or implementation before a
-  new exact owner choice; and no new lifecycle phase, hidden controller,
+  incomplete, executing, and executed targets use their owning lifecycle
+  routes; clear feedback and direction do not trigger redundant owner-choice
+  questions; neither review nor assessment changes planning or implementation
+  without applicable authority; and no new lifecycle phase, hidden controller,
   automatic roadmap mutation, or unrelated distributed surface is introduced.
 
 #### Automated Evidence 3: Representative plans receive the intended review, record, and invalidation behavior
@@ -173,9 +190,12 @@ owner-visible use can independently review the pending
   `recommended` with reasons, and consequential change and roadmap work is
   `required`; count or document length alone determines no result;
   `plan-review.md` is used only for an actual, requested, pending, declined, or
-  waived change-plan review; non-actionable results avoid unnecessary Update,
+  waived change-plan review; direct review refuses incomplete, executing, and
+  executed targets; non-actionable results avoid unnecessary Update;
   actionable feedback receives one assessment-only Update pass before owner
-  approval; and only materially invalidated surfaces receive fresh review.
+  approval; feedback, direction, and ambiguous material input take distinct
+  routes; human judgment is requested only after the governing-agent test; and
+  only materially invalidated surfaces receive fresh review.
 
 ### Human Acceptance
 
@@ -193,7 +213,10 @@ owner-visible use can independently review the pending
   reviewer's suggested remedy from Update's governing recommendation, decide
   whether any exact correction should change the plan or delivery, and
   identify what limitations remain without a review request being mistaken
-  for correction authority.
+  for correction authority. The owner can also give clear feedback or
+  correction direction without receiving a redundant route-selection
+  question, and can see why a consequential item does or does not require
+  human judgment.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: Missing subagent support produces an honest manual review handoff

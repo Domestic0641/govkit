@@ -65,10 +65,15 @@ and artifact-path checks before requesting owner approval. Unresolved blocking
 findings and required human decisions SHALL prevent the approval request.
 Optional preference alone SHALL NOT block it.
 
-When a finding exposes a consequential strategic choice that evidence and
-existing authority cannot settle, roadmap development SHALL use the shared
-owner-decision procedure. It SHALL distinguish the reviewer's recommendation
-from its own assessment and record the owner's answer before disposition.
+Roadmap development SHALL treat a reviewer's `Human judgment` label as
+advisory. It SHALL request an owner decision only after focused investigation
+shows that evidence, applicable requirements and standards, and existing owner
+decisions do not determine one authorized response and the remaining choice
+can materially affect the objective, scope, architecture, sequence,
+dependencies, risk treatment, proof, acceptance, or another consequential
+strategic boundary. It SHALL distinguish the reviewer's recommendation from
+its own governing recommendation and record the owner's answer before
+disposition.
 
 When model selection is available, roadmap development SHALL prefer a reviewer
 more capable than the planner. For Codex it SHALL recommend `gpt-5.6-sol` with
@@ -95,7 +100,11 @@ behalf.
 
 #### Scenario: Roadmap review requires an owner decision
 - **WHEN** a review finding requires owner preference, authority, or acceptance of a material strategic trade-off that evidence cannot settle
-- **THEN** roadmap development presents the focused question, credible options, trade-offs, recommendation, and approval effect, records the owner decision separately from the reviewer's recommendation, and does not request roadmap approval until the choice is resolved
+- **THEN** roadmap development presents the exact decision, credible options, material consequences, evidence and uncertainty, its recommendation, and approval effect, records the owner decision separately from the reviewer's recommendation, and does not request roadmap approval until the choice is resolved
+
+#### Scenario: Evidence resolves a possible strategic decision
+- **WHEN** focused investigation, an applicable requirement or standard, or an existing owner decision determines one authorized response
+- **THEN** roadmap development records its disposition and does not ask the owner to decide the resolved question
 
 #### Scenario: Review does not replace owner approval
 - **WHEN** independent roadmap review returns `Ready`

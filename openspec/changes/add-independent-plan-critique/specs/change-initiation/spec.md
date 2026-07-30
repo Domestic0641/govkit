@@ -57,9 +57,9 @@ result, and limitations in `plan-review.md` under the change root.
 classification SHALL be recorded concisely in `design.md` or one existing
 planning artifact without creating an empty `plan-review.md`.
 
-It SHALL apply the shared feedback-assessment procedure, distinguish reviewer
-advice from its own dispositions, reconcile accepted findings across affected
-artifacts, repeat the complete quality gate and strict validation, and apply
+It SHALL apply the shared plan-feedback response, distinguish reviewer advice
+from its own dispositions, reconcile findings within its existing planning
+authority, repeat the complete quality gate and strict validation, and apply
 the shared model and reasoning guidance. The reviewer SHALL challenge the selected approach,
 identify existing behavior that may already solve the problem, inspect
 relevant built-ins and dependency choices, and compare credible alternative
@@ -178,11 +178,15 @@ decision, and durably record the review result, recommended-review result or
 owner disposition, or valid `not needed` disposition before declaring Apply
 readiness.
 
-When a review finding exposes a consequential choice that evidence and
-existing authority cannot settle, initiation SHALL use the shared
-owner-decision procedure before disposition. It SHALL distinguish the
-reviewer's recommendation from its own assessment and record the owner's
-answer before declaring readiness.
+Initiation SHALL treat the reviewer's `Human judgment` label as advisory.
+After focused investigation, it SHALL request an owner decision only when
+evidence, applicable requirements and standards, and existing owner decisions
+do not determine one authorized response and the remaining choice can
+materially affect the outcome, scope, architecture, behavior, permissions,
+risk treatment, external effects, proof, acceptance, or another consequential
+boundary. The request SHALL distinguish the reviewer's recommendation from
+initiation's governing recommendation and record the owner's answer before
+declaring readiness.
 
 When the change creates or revises a toolkit wrapper around OpenSpec,
 initiation SHALL inspect the current applicable upstream skills and
@@ -206,7 +210,11 @@ owner feedback directly without invoking Update.
 
 #### Scenario: Review exposes a consequential owner choice
 - **WHEN** a review finding requires owner preference, authority, or acceptance of a material trade-off that evidence cannot settle
-- **THEN** initiation presents the focused question, credible options, trade-offs, recommendation, and readiness effect, records the owner decision separately from the reviewer's recommendation, and keeps the plan unready until the decision is resolved
+- **THEN** initiation presents the exact decision, credible options, material consequences, evidence and uncertainty, its recommendation, and readiness effect, records the owner decision separately from the reviewer's recommendation, and keeps the plan unready until the decision is resolved
+
+#### Scenario: Evidence resolves a possible human decision
+- **WHEN** focused investigation, an applicable requirement or standard, or an existing owner decision determines one authorized response
+- **THEN** initiation records the governing disposition and does not transfer that factual or already-decided question to the owner
 
 #### Scenario: Plan is incomplete or incoherent
 - **WHEN** an artifact, trace, requirement, task, proof, documentation, dependency, review obligation, or safe-delivery obligation is missing or contradictory

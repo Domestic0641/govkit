@@ -4,22 +4,24 @@
 The kit SHALL provide `plan-review` as a supporting skill for an owner to
 request independent review of one named existing OpenSpec change without
 first selecting a planning workflow. The skill SHALL confirm that every
-Apply-required planning artifact is complete, freeze the reviewed checkpoint,
-and apply the shared independent-review method without routing by pending,
-approved, execution, or review state merely to choose who conducts review.
+Apply-required planning artifact is complete and coherent, confirm that
+execution has not begun, freeze the reviewed checkpoint, and apply the shared
+independent-review method directly.
 
 The skill MAY write or update only `plan-review.md`. It SHALL NOT edit planning
 artifacts, roadmap state, approval or readiness state, implementation, or
-delivery evidence. A current execution or post-execution review phase SHALL
-retain its phase identity while the direct review remains advisory.
+delivery evidence. An incomplete plan SHALL return to its planning workflow.
+An executing or executed change SHALL return to its current lifecycle
+workflow or post-execution `change-review` rather than opening a competing
+direct plan-review route.
 
 #### Scenario: Complete plan receives one direct route
-- **WHEN** the owner invokes `plan-review` for a named complete plan
+- **WHEN** the owner invokes `plan-review` for a named complete Apply-ready plan before execution
 - **THEN** the skill reviews the frozen checkpoint without first routing through initiation or Update based on plan state
 
-#### Scenario: Complete plan belongs to a current parent phase
-- **WHEN** direct review concerns a complete plan during unfinished execution or post-execution review
-- **THEN** the parent phase identity remains unchanged and the direct review gains no correction or continuation authority
+#### Scenario: Execution owns later plan questions
+- **WHEN** the named change is executing or has completed execution
+- **THEN** the skill declines direct plan review and routes the request to the current lifecycle workflow or post-execution `change-review`
 
 #### Scenario: Ineligible target does not create state
 - **WHEN** the named change is missing, ambiguous, incomplete, or otherwise ineligible for independent plan review
@@ -38,7 +40,7 @@ An explicit request SHALL trigger review even when autonomous classification
 was `not needed`, while preserving that truthful classification separately
 from the owner-requested trigger. `Ready` with no actionable finding and
 optional advice the owner does not ask to pursue SHALL return directly.
-Every `Blocking`, `Should fix`, or `Human judgment` finding SHALL flow
+Every `Blocking`, `Should fix`, or possible `Human judgment` finding SHALL flow
 immediately to assessment-only `change-update`; optional advice SHALL use the
 same route only when the owner asks to pursue it.
 
@@ -55,7 +57,7 @@ same route only when the owner asks to pursue it.
 - **THEN** the skill returns that advice without invoking Update
 
 #### Scenario: Actionable feedback enters Update assessment
-- **WHEN** direct review returns a Blocking, Should fix, or Human judgment finding
+- **WHEN** direct review returns a Blocking, Should fix, or possible Human judgment finding
 - **THEN** the skill composes assessment-only `change-update` with the complete review output and no correction authority
 
 #### Scenario: Owner pursues optional advice
@@ -66,9 +68,10 @@ same route only when the owner asks to pursue it.
 `change-initiate` and `roadmap-develop` SHALL continue applying the shared
 review and feedback-assessment rules internally at their ordinary approval
 boundaries. They SHALL NOT invoke the owner-facing `plan-review` entry point.
-The shared standard SHALL own finding assessment, dispositions, owner
-decisions, and re-review rules so initiation and Update do not define
-competing procedures.
+The shared standard SHALL own plan-feedback assessment, dispositions, human
+decision recommendations, and re-review rules so initiation and Update do not
+define competing procedures. The governance contract SHALL own the shared
+distinction among feedback, direction, and ambiguous material input.
 
 #### Scenario: Initiation reconciles internal review
 - **WHEN** initiation's internal independent reviewer returns findings

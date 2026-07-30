@@ -351,3 +351,36 @@ independent plan review, if supported hosts expose a stable reviewer API, if
 the dedicated plan-review surface proves too heavy in real use, or if repeated
 Explore sessions miss premise, alternatives, reuse, or evidence questions
 before planning often enough to justify a separate enrichment change.
+
+## Feedback, direction, and human judgment
+
+Owner input has two different effects. Feedback asks the governing agent to
+assess an observation, concern, or suggestion and recommend a response.
+Direction identifies the correction or result the owner wants and supplies
+authority to pursue that bounded result. An agent should not ask the owner to
+choose assessment or implementation when the instruction already makes that
+choice clear. When material input is ambiguous, the agent should explain the
+two interpretations and ask before changing planning or implementation.
+
+This distinction applies both to a complete plan and to a completed
+implementation. It preserves the existing review-only boundary: an
+independent reviewer always supplies feedback, never direction. It also
+preserves governance limits: direction does not authorize an unclear result,
+expanded scope, a new important consequence, destructive or external effects,
+or risk the owner has not accepted.
+
+A reviewer may identify that a finding appears to require human judgment, but
+the governing agent decides whether to request it after focused investigation.
+Human judgment is required only when evidence, applicable requirements,
+standards, and existing owner decisions do not determine one authorized
+response and the remaining choice can materially affect the outcome, scope,
+architecture, behavior, permissions, risk treatment, external effects, proof,
+acceptance, or another consequential boundary. A factual question the agent
+can investigate, a correction determined by an accepted rule, or an in-scope
+action already covered by authority is not human judgment.
+
+When the test is met, the governing agent should identify the exact decision,
+credible options, material consequences, evidence and uncertainty, its own
+recommendation, and what remains blocked without an answer. This makes human
+review a property of the governing recommendation rather than a reviewer
+label that silently transfers decision responsibility.
