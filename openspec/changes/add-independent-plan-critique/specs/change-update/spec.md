@@ -111,9 +111,10 @@ independent reviewer SHALL remain read-only.
 
 ### Requirement: Update permits one nonrecursive independent-review round
 
-Change Update MAY run at most one independent-review round for a particular
-Update, and only when human feedback initiated that Update and the supplied
-input does not already contain an independent-review result. Findings from
+Change Update SHALL NOT run more than one independent-review round for a
+particular Update. It MAY run that one round only when human feedback initiated
+the Update and the supplied input does not already contain an independent-review
+result. Findings from
 `plan-review` or `change-review` SHALL NOT trigger another independent
 reviewer. After review, Update SHALL use governing assessment, coherent
 revision, validation, and truthful recording instead of focused, full, or

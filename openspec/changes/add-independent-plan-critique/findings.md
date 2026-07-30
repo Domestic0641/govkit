@@ -598,11 +598,11 @@
   change from being an apply-ready, strictly valid delivery.
 - **Effect:** Blocking. The acceptance and completion gates cannot rely on the
   recorded automated evidence while the governing schema validation fails.
-- **Disposition and correction route:** Open. Route the delta-specification
-  correction through `change-update`, then use `change-execute` to reconcile
-  the corresponding accepted specifications, rerun strict validation, and
-  record the replacement evidence. This is a correction within the approved
-  intent; it requires no new outcome, but review does not authorize the edit.
-- **Status:** Open.
-- **Remaining condition:** A later independently invoked Change Review must
-  verify the remediated delivery and evidence.
+- **Disposition and correction route:** Accepted. Change Update corrected the
+  delta requirements and reopened task 15.7. Change Execute must reconcile the
+  matching accepted specifications, rerun strict validation, and record the
+  replacement evidence. This remains within the approved intent and requires
+  no new outcome.
+- **Status:** Plan corrected; execution pending.
+- **Remaining condition:** Execute the reopened task, then invoke a later
+  independent Change Review to verify the remediated delivery and evidence.

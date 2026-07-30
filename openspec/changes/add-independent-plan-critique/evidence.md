@@ -1063,3 +1063,20 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   correction and Change Execute for corresponding accepted-spec reconciliation,
   then invoke a fresh Change Review. No plan, implementation, acceptance, or
   completion edit was made during this review.
+
+## Update response to Review Finding 1
+
+- **Authority and intent:** The owner invoked `change-update
+  add-independent-plan-critique`. The correction preserves the approved
+  independent-review outcome and only restores the validator's required
+  normative form.
+- **Plan correction:** The two delta requirements now begin with explicit
+  `SHALL` constraints. Task 15.7 is reopened to reconcile those exact changes
+  into the matching accepted specifications and replace validation evidence.
+- **Validation:** `openspec validate add-independent-plan-critique --strict`
+  must pass before this Update checkpoint. The broader all-spec check remains
+  expected to fail until the separately authorized execution reconciliation
+  updates the accepted specifications.
+- **Status and limitation:** Review Finding 1 remains unresolved in delivery;
+  no accepted specification, workflow, acceptance, completion, or external
+  surface was changed by this Update.
