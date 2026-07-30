@@ -672,3 +672,372 @@ behavior, evidence, acceptance, architecture, or implementation scope.
 - **Review status:** Feedback Item 13 and its changed authority, handoff,
   documentation, evidence, and Human Acceptance 1 surfaces require fresh
   independent review. This execution does not certify its own remediation.
+
+## Simplified direct-review approval
+
+- **Feedback:** Feedback Item 14 identifies that state-based direct-review
+  routing obscures the distinction between open-ended reviewer discovery and
+  Update's response to feedback, while sending non-actionable results through
+  Update would duplicate work.
+- **Owner decision:** The owner approved one complete-plan direct review
+  route, internal initiation review, assessment-only Update for actionable
+  direct-review findings, one shared feedback-assessment procedure, and
+  proportionate Update investigation and exploration. The owner then
+  authorized planning reconciliation and bounded execution.
+- **Approval disposition:** Plan and remediate.
+- **Approved implementation boundary:** Update the direct-review,
+  initiation, Update, shared-standard, governance, and owner-orientation
+  surfaces plus this change's directly related plan, capability deltas, tasks,
+  findings, and evidence. Preserve ordinary roadmap review, post-execution
+  `change-review`, and the separate `strengthen-project-exploration` plan.
+- **Review effect:** Feedback Item 14 invalidates direct-review routing,
+  feedback assessment, Update investigation, documentation, evidence, and
+  Human Acceptance 1. Earlier classification, packet, reviewer-selection,
+  roadmap, manual-transport, and post-execution-review results remain valid
+  where unchanged.
+
+## Feedback Item 14 bounded execution
+
+### Planning and implementation
+
+- **Planning checkpoint:** The reconciled proposal, design, research, delta
+  specifications, tasks, findings, and evidence were strictly validated and
+  committed as `2e95dbd` (`update: simplify plan review feedback flow`).
+- **Direct review:** `.agents/skills/plan-review/SKILL.md` now freezes and
+  reviews one complete plan directly. `Ready` returns directly; Optional
+  advice records `not pursued` and returns unless the owner pursues it;
+  actionable findings compose assessment-only Update. The supporting skill
+  creates no phase, and its record checkpoints use `plan-review:`.
+- **Shared response:** The planning-and-exploration standard now defines one
+  feedback-assessment procedure. Reviewer findings and suggested remedies
+  remain advisory; the responding workflow verifies only material claims,
+  records dispositions, and forms the smallest governing correction
+  recommendation without repeating open-ended critique.
+- **Workflow roles:** Initiation performs its own internal independent review
+  and applies the shared assessment method within planning authority. A
+  separately invoked review does not reopen initiation. Update accepts direct
+  owner feedback or actionable direct-review output, owns dispositions and the
+  governing recommendation, and edits neither plan nor implementation without
+  applicable authority.
+- **Investigation boundary:** Update may inspect proportionate repository,
+  architecture, research, decision, testing, evidence, documentation, and
+  accepted-requirement context and compose upstream OpenSpec Explore
+  read-only. It stops for strategy, outcome, boundary, proof, destructive,
+  external-effect, or independent-result changes. The separate
+  `strengthen-project-exploration` change remains unchanged and owns the future
+  shared wrapper and depth method.
+- **Orientation:** Governance and the installed-user README now explain the
+  direct route, the reviewer-versus-Update responsibility split, and the
+  unchanged owner-authority boundary. Ordinary roadmap review and later
+  post-execution `change-review` remain separate.
+
+### Fresh-reader check
+
+- **Packet:** A context-isolated read-only reader received only the affected
+  shared-standard sections, complete direct-review skill, changed initiation
+  and Update passages, governance router, README passages, and the intended
+  actor and authority outcomes. It inherited no planning rationale and made no
+  repository edit.
+- **First pass:** The reader found four ambiguities: non-pursued Optional advice
+  lacked an explicit record status; active planning-phase retention was
+  inconsistent; direct-review checkpoints lacked a convention; and Update
+  metadata understated assessment. All were accepted and corrected.
+- **Second pass:** The reader found two residual scope statements: Update's
+  introduction omitted embedded planning, and a shared post-review paragraph
+  appeared to reopen a governing workflow after direct-return results. Both
+  were accepted and corrected.
+- **Final pass:** Pass. The reader confirmed embedded planning, execution, and
+  review behavior; internal planning quality gates; actionable direct routing;
+  and direct returns without reopening another workflow. It reported no
+  remaining contradiction in the scoped behavior.
+- **Limitation:** The host supplied context isolation but did not expose the
+  reader's model or reasoning configuration.
+
+### Focused route and repository checks
+
+- **Internal initiation:** Initiation invokes the shared independent-review
+  method internally, then uses the shared feedback-assessment procedure. It
+  neither invokes the public `plan-review` skill nor repeats open-ended review.
+- **Direct `Ready` and Optional:** `Ready` with no actionable finding returns
+  directly and grants no approval. Non-pursued Optional advice records its
+  response status and returns; pursued advice enters Update.
+- **Actionable and direct feedback:** `Blocking`, `Should fix`, and `Human
+  judgment` findings enter assessment-only Update with the complete review
+  output. Direct owner feedback enters the same assessment procedure without
+  requiring an independent-review pass.
+- **Retained parent:** A current planning, execution, or review phase retains
+  its identity during direct review and embedded assessment-only Update.
+  Without a parent, direct review remains `Phase: None` until actionable
+  feedback causes standalone `Phase: update`.
+- **Exploration:** Clear feedback uses focused evidence. Material uncertainty
+  may use upstream Explore read-only, while any outcome or boundary expansion
+  stops and routes to its owner.
+- **Re-review:** Exact or editorial corrections preserve the prior baseline;
+  material changes invalidate only named surfaces for focused isolated review;
+  a fundamental reframe or interacting invalidations require full fresh
+  review.
+- **No duplication or hidden workflow:** Search confirmed that initiation and
+  roadmap development do not invoke the public direct-review skill, Update
+  explicitly forbids re-running review packets received from `plan-review`,
+  only `plan-review` and post-execution `change-review` are public review
+  skills, and no `plan-review` phase exists.
+- **Real complete-plan target:** `openspec status --change
+  add-toolkit-installation --json` still reports all required planning
+  artifacts complete. The target remained read-only and unapproved.
+- **Distribution and neighboring work:** The six implementation documents are
+  under the two roots listed in `.openspec-kit/distribution.txt`.
+  `strengthen-project-exploration` is unchanged.
+- **Validation:** Strict OpenSpec validation passed. Every local Markdown link
+  target in the six changed implementation documents resolved. Focused
+  responsibility and phase searches passed. `git diff --check` passed with
+  only expected line-ending conversion warnings.
+- **Execution checkpoint:** The `execute: simplify plan review feedback flow`
+  commit containing this record; its SHA is reported in the execution
+  handoff.
+- **Review status:** Feedback Item 14 and its changed routing, assessment,
+  Update investigation, phase, checkpoint, documentation, evidence, and Human
+  Acceptance 1 surfaces require fresh independent `change-review`. This
+  execution and fresh-reader check do not certify their own remediation.
+
+## Feedback Item 15 bounded execution
+
+### Planning and implementation
+
+- **Approval:** The owner approved the proposed structural correction,
+  explicitly extended feedback-versus-direction handling to `change-review`,
+  requested the governing-agent human-review criteria, and authorized
+  implementation.
+- **Planning checkpoint:** The reconciled proposal, design, research, six
+  capability deltas, tasks, and findings passed strict OpenSpec validation and
+  were committed as `84ebcb9` (`update: streamline independent plan review
+  feedback`).
+- **Shared standard:** Planning and exploration now proceeds in reader order:
+  eligibility and classification, review packet, challenge, model, automatic
+  or owner-mediated review, reviewer output, and a separate response to plan
+  feedback. Wrapper-specific timing and return behavior stay in their skills.
+- **Direct review boundary:** `plan-review` now accepts only a complete,
+  coherent, Apply-ready pre-execution plan. Incomplete targets return to
+  planning, executing targets return to their current lifecycle workflow, and
+  completed execution uses `change-review`.
+- **Owner-input rule:** Governance defines feedback, clear direction, and
+  ambiguous material input once. Feedback receives assessment and a
+  recommendation; direction authorizes the smallest bounded correction;
+  ambiguous material input is clarified before mutation.
+- **Human judgment:** Reviewer labels are advisory. The governing agent asks
+  the owner only after focused investigation shows that evidence, applicable
+  rules, and existing decisions cannot determine one authorized response and
+  the remaining choice can materially affect a consequential boundary. Its
+  recommendation includes the decision, options, consequences, evidence and
+  uncertainty, recommended option, and blocked effect.
+- **Post-execution behavior:** `change-review` owns assessment requests;
+  `change-execute` owns clear bounded correction direction. Neither asks a
+  redundant assess-versus-implement question, and ambiguous material input
+  remains unchanged pending clarification.
+
+### Fresh-reader check
+
+- **Packet:** One context-isolated read-only reader received the rewritten
+  standard, governance rule, owner orientation, direct review skill, and only
+  the affected passages of the planning, execution, review, and roadmap
+  workflows. It received the intended actors and approved behavior boundaries,
+  inherited no implementation rationale, and made no repository edit.
+- **Result:** The reader successfully traced direct and internal review,
+  reviewer output, assessment-only Update, feedback versus direction, the
+  governing-agent human-decision test, and post-execution routing.
+- **Accepted findings:** Four comments were accepted and corrected: one stale
+  README choice rule and broken anchor, one incorrect reviewer-versus-governing
+  agent label, one ambiguous “act on” phrase for Optional advice, and one
+  undefined owner-facing use of Apply-ready.
+- **Rejected findings:** None. The reader explicitly warned against expanding
+  reviewer authority, mandatory review, redundant assessment, re-review
+  changes, or lifecycle and roadmap ownership; no such expansion was made.
+- **Limitation:** The host supplied context isolation but did not expose the
+  reader's model or reasoning configuration. The reader assessed only the
+  supplied documentation surface, not live workflow execution.
+
+### Focused route and repository checks
+
+- **Scenario matrix:** Passed direct eligible review, incomplete-plan return,
+  executing and executed lifecycle return, internal planning review, clear
+  feedback, clear direction, ambiguous material input, factual resolution,
+  consequential human judgment, post-execution assessment, and
+  post-execution correction direction.
+- **Responsibility:** The independent reviewer returns advisory findings and a
+  verdict. The governing workflow owns dispositions, the human-decision test,
+  correction recommendation, authority check, edits, validation, and
+  re-review.
+- **Links and distribution:** Every local Markdown target in the affected
+  implementation files resolves. Every implementation file remains under
+  `.agents/skills/` or `.openspec-kit/`, the declared distribution roots.
+- **Validation:** Strict OpenSpec validation, focused responsibility searches,
+  scenario assertions, local-link resolution, distribution-boundary checks,
+  and `git diff --check` pass. Expected Windows line-ending conversion
+  warnings are the only reported limitation.
+- **Execution checkpoint:** The `execute: streamline plan review feedback`
+  commit containing this record; its SHA is reported in the execution
+  handoff.
+- **Review status:** Feedback Item 15 and its changed eligibility, owner-input,
+  human-decision, post-execution routing, documentation, and evidence surfaces
+  require fresh independent `change-review`. This execution and fresh-reader
+  check do not certify their own remediation.
+
+## Feedback Item 16 approved plan update
+
+- **Approval:** The owner approved the consolidated correction set after
+  clarifying pre- and post-execution feedback classification, complete-plan
+  editing ownership, upstream Update composition, lifecycle routing, record
+  ownership, wrapper references, and the prohibition on recursive independent
+  review.
+- **Source checkpoint:** `bb85372`.
+- **Authorized scope:** Planning artifacts and support records for
+  `add-independent-plan-critique` only. No implementation, accepted
+  specification, roadmap, generated integration, publication, or delivery
+  authority was included.
+- **Consolidated result:**
+  - direct eligible Plan Review always runs with trigger `owner-requested`;
+    only governing planning workflows autonomously classify review;
+  - the shared method selects the reviewer before building one packet that
+    contains the plan, challenge, evidence, and output contract;
+  - reviewer output remains advisory and the governing workflow owns every
+    disposition, recommendation, human-decision test, record, and edit;
+  - feedback, direction, correction within existing intent, and substantive
+    change of intent use one definition before and after execution;
+  - `plan-review.md` owns human and independent-review feedback before
+    execution, while `findings.md` and `evidence.md` own the record afterward;
+  - Change Initiate creates the first complete plan and every later
+    planning-artifact edit uses Governance Kit Change Update, which explicitly
+    composes upstream `openspec-update-change`;
+  - lifecycle routing sends implementation-only alignment directly to
+    execution and plan-changing correction through Update before execution;
+  - Initiation and Roadmap Development use one autonomous internal review
+    round, and each human-feedback-initiated Update may use at most one round
+    only when independent review was not already supplied; reviewer findings
+    never trigger another reviewer; and
+  - Governance Kit wrappers name the installed upstream workflows they
+    compose and add only lifecycle governance around upstream mechanics.
+- **Planning surfaces reconciled:** Proposal, design, research, all six
+  affected capability deltas, implementation tasks, findings, and this
+  evidence record.
+- **Validation:** Strict OpenSpec validation passes. Focused scans find no
+  stale assessment-only Update, owner-mediated fresh-task, review-baseline,
+  or focused/full repeat-review route in the current proposal, design,
+  research, or capability deltas. Apply instructions report 80 tasks, with
+  the 71 prior tasks and this plan-reconciliation task complete and tasks
+  15.2-15.9 pending. `git diff --check` passes with only expected Windows
+  line-ending conversion warnings.
+- **Update checkpoint:** The `update: consolidate plan feedback workflows`
+  commit containing this record; its SHA is reported in the Update handoff.
+- **Implementation status:** Not started. Tasks 15.2-15.9 remain the exact
+  separately authorized execution scope after this plan-only checkpoint.
+
+## Feedback Item 16 execution
+
+- **Execution approval:** Owner invocation “execute” for unchanged plan
+  checkpoint `06299a2`.
+- **Mode and scope:** Change-driven execution of tasks 15.2-15.9. Authorized
+  paths are the affected Governance Kit standards, governance and owner
+  orientation, lifecycle wrapper skills, six accepted specifications, and
+  this change's tasks, findings, and evidence. Review, acceptance, archive,
+  roadmap mutation, push, and publication are excluded.
+- **Starting state:** `main` at `06299a2`, clean, six commits ahead of
+  `origin/main`; no staged, unstaged, deleted, or untracked paths and no
+  concurrent overlap.
+- **Upstream Apply state:** OpenSpec reports schema `spec-driven`, state
+  `ready`, and 72 of 80 tasks complete. The proposal, design, six delta
+  specifications, and task ledger are the schema-reported execution context.
+- **Delivered result:**
+  - Reorganized the planning-and-exploration standard into route and
+    classification, reviewer selection, packet, transport, output, governing
+    response, records, and one-round limits.
+  - Added `feedback-and-corrections.md` as the complete owner of feedback,
+    direction, intent, consequence, authority, human judgment, record, and
+    lifecycle routing details. Governance retains only compact mutation and
+    stop rules.
+  - Rewrote Change Initiate, Change Update, and direct Plan Review as short
+    workflows. Initiation creates the first complete plan; Update follows
+    upstream `openspec-update-change` for every later complete-plan edit; and
+    direct review records `owner-requested`.
+  - Reconciled execution, post-execution review, and roadmap routing. Active
+    execution remains the parent for feedback received during execution;
+    completed execution uses Change Review.
+  - Updated owner orientation, operations records, upstream responsibility
+    references, and the six affected accepted specifications, including the
+    new accepted `plan-review` capability.
+
+### Automated Evidence 1: The change remains a valid, apply-ready OpenSpec plan
+
+- **Command:** `openspec validate --all --strict`.
+- **Result:** Passed all 13 active changes and accepted specifications with
+  zero failures, including `change/add-independent-plan-critique` and
+  `spec/plan-review`.
+- **Scope:** Current OpenSpec tree after implementation.
+- **Limitation:** Structural validation does not establish owner-perceived
+  clarity or live workflow behavior.
+
+### Automated Evidence 2: The shared method preserves workflow and distribution boundaries
+
+- **Upstream responsibility audit:** Passed for eight wrappers.
+  `change-initiate` names Explore, Propose, New, Continue, and Fast Forward;
+  `change-update` names Update; execution, review, and completion retain Apply,
+  Verify, Sync, and Archive; Roadmap Develop names Explore; Plan Review states
+  that it has no upstream lifecycle counterpart; and Manage Documentation
+  composes none.
+- **Accepted-contract inspection:** Six affected accepted specifications
+  contain 61 unique requirements and 284 scenarios with no duplicate
+  requirement headings.
+- **Distribution:** Every changed distributable path remains under
+  `.agents/skills/` or `.openspec-kit/`; the new standard is included by the
+  existing `.openspec-kit/` distribution root.
+- **Links:** Resolved 93 repository-local Markdown paths and heading anchors
+  across the 11 changed owner, standard, and skill surfaces.
+- **Diff hygiene:** `git diff --check` passes. Expected Windows LF-to-CRLF
+  conversion warnings are the only reported limitation.
+
+### Automated Evidence 3: Representative plans receive the intended review, record, and lifecycle behavior
+
+- **Route matrix:** Passed 18 focused assertions covering direct
+  `owner-requested` review, autonomous classification, pre-execution human
+  feedback, active-execution assessment, post-execution assessment, both
+  intent classes, consequential within-intent approach changes, human
+  judgment, factual resolution, incomplete-plan routing, the single
+  complete-plan editor, upstream Update delegation, Initiation's one round,
+  Update's human-feedback-only round, no reviewer-triggered recursion, and
+  separate post-remediation Change Review.
+- **Task state:** Upstream Apply reports 79 of 80 tasks complete before the
+  final evidence and checkpoint task is closed.
+- **Result:** The delivered static workflow contracts follow the approved
+  lifecycle and responsibility model.
+- **Limitation:** These scenario and document assertions do not execute a live
+  host review or correction session.
+
+### Fresh-reader check
+
+- **Reader:** One context-isolated read-only `gpt-5.6-terra` reader at low
+  reasoning. It received only the delivered owner and agent passages, intended
+  audiences and tasks, approved constraints, and the documentation standard's
+  editorial rubric. It received no planning rationale or evidence and made no
+  repository edit.
+- **Comprehension:** The reader successfully traced direct Plan Review
+  eligibility and `owner-requested`, advisory ownership, pre- and
+  post-execution records, Initiation versus Update and upstream ownership, and
+  the no-recursive-review rule.
+- **Accepted finding:** The execution skill originally sent assessment
+  feedback about both active and completed execution to Change Review even
+  though Change Review is eligible only after execution completes. The
+  correction now keeps active-execution assessment with the execution parent,
+  uses embedded read-only Update qualification only when planning may change,
+  and reserves Change Review for completed execution. The shared standard and
+  owner README use the same route.
+- **Rejected findings:** None.
+- **Limitation:** The reader inspected only the named passages and directly
+  necessary links. The accepted correction was narrow and did not
+  substantively rewrite those surfaces, so another reader round was not
+  required.
+
+- **Acceptance status:** Human Acceptance 1 and Human Acceptance 2 remain for
+  post-review owner judgment. Execution observations do not record acceptance.
+- **Execution result:** Tasks 15.2-15.9 completed; implementation is ready for
+  fresh independent `change-review`.
+- **Execution checkpoint:** The `execute: consolidate plan feedback workflows`
+  commit containing this record; its SHA is reported in the execution
+  handoff.

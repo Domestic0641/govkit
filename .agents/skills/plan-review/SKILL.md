@@ -1,117 +1,93 @@
 ---
 name: plan-review
-description: Directly request independent review of one existing OpenSpec change plan without first choosing its owning planning workflow.
+description: Directly request independent review of one complete Apply-ready OpenSpec change plan before execution without first choosing its owning planning workflow.
 ---
 
-# Review an existing change plan
+# Review one complete change plan
 
-Use this supporting skill when the owner wants independent review of one named
-existing OpenSpec change plan. It provides one direct entry point and then
-composes the workflow that already owns the plan. It does not create a
-lifecycle phase or own review findings, dispositions, planning edits,
-implementation, approval, acceptance, completion, archive, push, or
-publication.
+Use this supporting skill when the owner directly requests independent review
+of one named, complete, Apply-ready OpenSpec plan before execution. It creates
+no lifecycle phase and owns no planning edit, implementation, disposition,
+approval, acceptance, completion, archive, push, or publication.
 
-The shared
-[planning-and-exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan)
-owns the review method. This skill owns only read-only target qualification
-and state-aware routing.
+There is no matching upstream OpenSpec lifecycle workflow. The shared
+[planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-result)
+owns the review method. This skill adds only direct target qualification,
+review orchestration, and the advisory pre-execution record.
 
 ## Check the named change
 
-1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and the shared
-   independent-review method linked above.
-2. Name exactly one change. Run `openspec status --change <name> --json` and
-   `openspec instructions apply --change <name> --json`. Read every reported
-   planning artifact plus that change's visible `plan-review.md`,
-   `findings.md`, `evidence.md`, approval records, and action-owned planning
-   checkpoints.
-3. Determine whether the conversation already has an unfinished planning,
-   execution, or review phase for that change. Repository state is evidence;
-   it never resumes a phase by itself.
-4. Confirm that every Apply-required planning artifact is complete and
-   coherent enough to review. An incomplete plan returns to
-   `change-initiate` when no later phase is current. If incompleteness is found
-   during current execution or review, retain that parent phase and report the
-   planning blocker without switching phases. A missing or ambiguous target
-   returns without entering a phase.
-5. Apply the operations standard's read and overlap checks for the selected
-   owning workflow. Target qualification has no write set. After routing, the
-   owning workflow may write only the advisory record allowed below.
+- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, the shared review
+  method, the
+  [feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md),
+  and the
+  [operations standard](../../../.openspec-kit/standards/operations-and-handoffs.md).
+- Run `openspec status --change <name> --json` and
+  `openspec instructions apply --change <name> --json`. Read every reported
+  planning artifact and visible `plan-review.md`, `findings.md`,
+  `evidence.md`, approval record, and planning checkpoint.
+- Confirm that every Apply-required artifact is complete and coherent and that
+  execution has not begun.
+- Return an incomplete plan to `change-initiate`, active execution to
+  `change-execute`, and completed execution to `change-review`. Create no
+  competing state.
+- Apply the operations read and overlap checks. Before writing
+  `plan-review.md`, emit the governance declaration with `Phase: None`,
+  trigger `owner-requested`, exact record path, and frozen checkpoint.
 
-## Compose the workflow that owns the plan
+## Run the requested review
 
-Choose one route and continue through it in the same task when the target is
-unambiguous:
+An eligible direct request always runs one independent review. Record trigger
+`owner-requested`; do not assign or modify the autonomous `required`,
+`recommended`, or `not needed` classification.
 
-- **Unfinished initial planning:** Apply
-  [change-initiate](../change-initiate/SKILL.md). Retain or enter its planning
-  phase and review the current complete checkpoint under the review-only
-  boundary below. Do not use initiation's ordinary reconciliation or
-  readiness authority.
-- **No current phase; plan-only approval or execution evidence exists:** Apply
-  assessment-only [change-update](../change-update/SKILL.md). It may write
-  `plan-review.md`, but it leaves proposal, design, specifications, tasks,
-  implementation, and roadmap unchanged until the owner authorizes an exact
-  correction.
-- **Current execution or post-execution review:** Retain that conversation's
-  parent phase and compose assessment-only `change-update`, read-only except
-  for the advisory `plan-review.md` record. Preserve the parent phase identity,
-  but attenuate its authority to the review-only boundary below for this
-  request.
+Apply the shared review method in order:
 
-When no current phase exists, use durable approval and checkpoint evidence to
-choose pending-plan initiation or standalone assessment-only Update. Do not
-infer an unfinished phase from repository status. If those records conflict
-or do not establish the route, report the exact ambiguity instead of guessing.
+- select the isolated reviewer;
+- build one packet containing the complete plan, challenge, evidence, and
+  output contract;
+- run automatic review or manual independent review in a fresh task;
+- verify the returned checkpoint and supplied material; and
+- receive advisory findings and a verdict.
 
-After selecting the route, use that owning skill's target check and governance
-state declaration. Do not declare a `plan-review` phase.
+The reviewer remains read-only. A possible `Human judgment` label and every
+suggested remedy are advice for the governing workflow.
 
-## Apply one shared review method
+## Preserve the advisory record
 
-The selected owning workflow applies the shared independent-review method
-directly. An explicit `plan-review` invocation is sufficient reason to run
-review even when autonomous classification is `not needed`; record that as
-`not needed — owner-requested review` unless a required condition
-independently applies. The request changes only whether review runs; it does
-not expand review, write, correction, approval, or delivery authority.
+The governing Plan Review workflow may write only `plan-review.md`. Record the
+trigger, checkpoint, packet and sources, reviewer configuration and
+limitations, findings, evidence or confidence, suggested remedies, verdict,
+and status. Preserve existing human feedback, dispositions, owner decisions,
+revisions, and validation history in that same record.
 
-Carry that review-only authority through the complete selected route. The
-owning workflow may inspect the plan, run the independent reviewer, assess the
-result, and write or update only `plan-review.md`. It must not edit proposal,
-design, specifications, tasks, roadmap state, approval or readiness state,
-implementation, or delivery evidence from this invocation. Pre-existing
-planning, execution, review, or correction authority does not override this
-narrower direct-request boundary.
+A pending manual packet may be recorded before reviewer output arrives. The
+reviewer never writes repository files.
 
-Do not copy the shared classification, packet, reviewer-selection, finding,
-owner-decision, re-review, or durable-record procedure into this skill. Do not
-have `change-initiate`, `change-update`, or `roadmap-develop` invoke this skill
-at their ordinary review boundaries; they consume the shared standard
-directly.
+Do not copy the shared classifier, packet, reviewer, finding, feedback,
+record, or correction method into this skill. `change-initiate` and
+`roadmap-develop` consume the shared method internally instead of invoking
+this direct entry point.
 
-If automatic context isolation is unavailable, follow the shared manual input
-and output packet procedure. Same-context self-review never becomes
-independent merely because the owner invoked this entry point.
+## Return or route the findings once
 
-## Return through the owning workflow
+- `Ready` with no actionable finding returns directly.
+- Optional advice returns directly unless the owner asks to pursue it; record
+  `not pursued` without treating that as a governing disposition.
+- `Blocking`, `Should fix`, possible `Human judgment`, and owner-selected
+  Optional findings go to `change-update` as feedback.
 
-After every verdict, the owning workflow records the advisory result,
-validates and checkpoints only that record when it changed, and returns
-control. Present the verdict, findings, governing-workflow recommendation,
-and the applicable explicit choices:
+Change Update verifies and dispositions actionable feedback, forms the
+governing recommendation, and applies only separately authorized correction.
+Because Plan Review already supplied independent-review output, Update never
+launches another reviewer.
 
-- leave the plan unchanged;
-- discuss or investigate one or more findings without changing the plan;
-- authorize one exact plan-only correction set; or
-- when consequences and scope are known and bounded, authorize one exact
-  plan-and-delivery correction set.
+Review grants no plan approval or execution authority. Automatic and manual
+review use the same packet and output contract; same-context self-review is not
+independent.
 
-Do this even when the verdict is `Ready` or the correction appears mechanical.
-A `Ready` result does not approve the plan or invoke execution. A direct
-review request does not grant correction or delivery permission.
+If `plan-review.md` changed, validate the record and create an explicit-path
+checkpoint using `plan-review:` followed by a target-bearing summary.
 
-Use the canonical governance footer. Report the selected owning phase, not
-`plan-review`. When target qualification cannot enter an owning phase, report
-`Phase: None` and the exact route or blocker.
+Use the canonical footer. A direct result reports `Phase: None`; a later
+standalone Update reports `Phase: update` under its own checked state.

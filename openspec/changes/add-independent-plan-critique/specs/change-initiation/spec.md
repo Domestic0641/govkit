@@ -1,216 +1,137 @@
 ## ADDED Requirements
 
 ### Requirement: Proportional independent change-plan review
-After every Apply-required artifact is complete, `change-initiate` SHALL apply
-the independent-review section of the shared planning-and-exploration standard
-and record review as `required`, `recommended`, or `not needed` before
-declaring the plan apply-ready. It SHALL
-provide the completed artifacts, applicable accepted requirements and
-standards, focused repository and history evidence, declared implementation
-paths, and minimum evidence dependencies as the change-specific review packet.
-The packet SHALL bound the outcome and write authority rather than prohibit
-directly relevant read-only investigation. It SHALL allow the reviewer to
-verify plan claims against relevant code, tests, dependencies, configuration,
-documentation, and history and to consult current primary sources when a
-package, framework, service, protocol, or external behavior materially affects
-the design.
 
-It SHALL require review for every shared-standard required condition, including
-material security, permission, data, migration, public-interface, external,
-deployment, installation, upgrade, distribution, recovery, governance,
-lifecycle, architectural, cross-boundary, difficult-recovery, or consequential
-evidence risk. It SHALL skip review only when every shared-standard `not
-needed` condition is established. File count, task count, token size, or
-another size measure SHALL NOT determine the result by itself.
-It SHALL record `recommended` only when independent review is likely to
-materially improve the plan or reduce meaningful uncertainty or defect risk,
-its expected benefit exceeds its cost, and residual consequences remain
-bounded and reversible enough that proceeding without review is reasonable.
+Change Initiate SHALL autonomously classify independent review after the first
+complete Apply-ready plan exists and before the approval boundary. It SHALL
+classify review as `required`, `recommended`, or `not needed` from
+consequences, uncertainty, reversibility, and decision cost rather than count
+or document length. It SHALL record the classification and reasons.
 
-#### Scenario: Consequential change plan requires review
-- **WHEN** a completed change plan meets a shared-standard required condition
-- **THEN** initiation records `required`, obtains independent review before Apply readiness, and does not treat small file or task count as an exemption
+Review SHALL be required when unresolved defects could materially affect
+outcome, architecture, permissions, data, public contracts, external systems,
+migration, operations, strategic sequence, dependencies, risk, proof,
+acceptance, or another difficult-to-recover boundary. Review SHALL be
+recommended when material benefit is credible but residual risk is bounded.
+Review MAY be not needed only for simple, reversible, established-pattern work
+with direct proof and no consequential boundary or unresolved alternative.
 
-#### Scenario: Borderline change plan recommends review
-- **WHEN** a completed change plan has no required trigger but review's expected material benefit exceeds its cost and unreviewed residual risk remains bounded
-- **THEN** initiation records `recommended`, states the expected benefit and bounded risk, and runs review autonomously when a context-isolated reviewer is available
+#### Scenario: Consequential plan requires review
 
-#### Scenario: Simple change plan skips review
-- **WHEN** a completed change plan meets every shared-standard `not needed` condition
-- **THEN** initiation records the skip reasons, performs its existing internal quality gate, and proceeds without autonomous independent review
+- **WHEN** the complete plan contains a consequential architecture, permission, data, public, external, migration, operational, dependency, risk, proof, or acceptance decision
+- **THEN** Change Initiate records `required` with the concrete triggers and runs independent review before Apply readiness
+
+#### Scenario: Borderline plan recommends review
+
+- **WHEN** independent challenge has credible material benefit but the residual risk of proceeding without it is bounded
+- **THEN** Change Initiate records `recommended` with reasons and follows the shared recommendation path
+
+#### Scenario: Simple plan skips review
+
+- **WHEN** the plan is simple, reversible, follows an established pattern, has direct proof, and has no consequential boundary or unresolved alternative
+- **THEN** Change Initiate records `not needed` with a concise reason and proceeds through its ordinary quality gate
 
 #### Scenario: Size alone does not trigger review
-- **WHEN** file count, task count, or plan size is the only apparent complexity signal
-- **THEN** initiation applies the shared consequence, uncertainty, boundary, reversibility, decision-cost, and proof criteria instead of assigning a category from that count
 
-### Requirement: Change-plan review reconciliation
-When independent review runs, `change-initiate` SHALL use the shared standard's
-bounded packet, context isolation, review dimensions, prioritized findings,
-verdict, and read-only boundary. The governing planning agent SHALL own every
-plan edit and disposition. When review runs, is owner-requested, remains
-pending, is declined, or is waived, it SHALL record the reviewed checkpoint,
-packet manifest, classification, reviewer isolation and model configuration,
-prioritized findings and evidence, verdict, accepted and rejected
-recommendations, resulting artifact changes, fresh-review history, final
-result, and limitations in `plan-review.md` under the change root.
-`findings.md` SHALL remain reserved for post-execution review. A `not needed`
-classification SHALL be recorded concisely in `design.md` or one existing
-planning artifact without creating an empty `plan-review.md`.
+- **WHEN** a plan is long or has many files or tasks but no consequential trigger
+- **THEN** Change Initiate does not classify review solely from those counts
 
-It SHALL reconcile accepted findings across affected artifacts, repeat the
-complete quality gate and strict validation, and apply the shared model and
-reasoning guidance. The reviewer SHALL challenge the selected approach,
-identify existing behavior that may already solve the problem, inspect
-relevant built-ins and dependency choices, and compare credible alternative
-designs. Unresolved blocking findings and required human decisions SHALL
-prevent Apply readiness. Optional preference alone SHALL NOT block the plan.
+### Requirement: Initiation uses one advisory review round
 
-#### Scenario: Isolated reviewer challenges the completed change plan
-- **WHEN** review is required or recommended and a context-isolated reviewer is available
-- **THEN** one read-only reviewer receives the bounded change packet, reports prioritized findings and a verdict, and makes no repository edit
+When review runs, Change Initiate SHALL select an isolated reviewer before
+building the shared packet containing the complete plan, challenge
+instructions, relevant evidence, and output contract. The reviewer SHALL
+remain read-only and advisory. Initiation SHALL disposition the findings,
+resolve evidence, obtain any required owner judgment, and reconcile the plan,
+but SHALL NOT launch a second independent reviewer because corrections changed
+a reviewed surface.
 
-#### Scenario: Planning agent reconciles review
-- **WHEN** the reviewer returns findings
-- **THEN** the governing planning agent records dispositions, updates every affected artifact, repeats validation, and preserves unresolved blocking or human decisions as Apply-readiness blockers
+#### Scenario: Reviewer challenges the first complete plan
 
-#### Scenario: Preference does not block readiness
-- **WHEN** a reviewer supplies only an optional preference with no material requirement, risk, decision, or proof effect
-- **THEN** initiation may reject it with a concise reason and SHALL NOT present preference alone as blocking
+- **WHEN** required or accepted recommended review runs
+- **THEN** one isolated reviewer returns prioritized findings, evidence or confidence, suggested remedies, and a verdict without editing artifacts
 
-#### Scenario: Material correction invalidates review
-- **WHEN** reconciliation materially changes the objective, scope, requirement, architecture, interface, state or data flow, dependency or package choice, security, migration, compatibility, sequence, distribution, rollback, proof, acceptance, risk, or another reviewed surface
-- **THEN** initiation obtains a newly isolated focused review of the invalidated surface, or a full fresh review for a fundamental reframe or several interacting invalidations
+#### Scenario: Initiation reconciles reviewer findings
 
-#### Scenario: Exact correction preserves the review baseline
-- **WHEN** owner feedback makes only an editorial clarification or exact correction that introduces no new consequential choice or affected surface
-- **THEN** initiation records why the prior review remains valid and MAY ask the prior reviewer to verify only that correction
+- **WHEN** the review returns actionable findings
+- **THEN** Initiation records governing dispositions and applies only authorized corrections without another independent-review round
 
-#### Scenario: Reviewer compares better designs
-- **WHEN** a completed plan contains a consequential architecture, package, framework, service, or reuse decision with a credible alternative
-- **THEN** the reviewer compares the selected route with materially distinct alternatives, including minimal and durable routes where they differ, and supports dependency findings with repository evidence or current primary sources
+#### Scenario: Reviewer flags possible human judgment
 
-#### Scenario: Advanced reviewer configuration
-- **WHEN** the host permits reviewer model selection
-- **THEN** initiation prefers a reviewer more capable than the planner, recommends Codex `gpt-5.6-sol` with at least medium reasoning, uses high reasoning for highly complex or high-risk work, and records the actual configuration or limitation
+- **WHEN** the reviewer labels a possible consequential choice
+- **THEN** Initiation applies the governing-agent test and asks the owner only if evidence and existing authority do not determine one response
 
-### Requirement: Owner-requested review of a pending plan
-Before initial planning becomes terminal, initiation SHALL allow the owner to
-request independent review by explicitly invoking `change-initiate` or the
-supporting `plan-review` entry point for a named existing change and
-checkpoint. The supporting entry point SHALL compose initiation rather than
-owning the planning phase or artifacts. Initiation SHALL treat that request as
-sufficient reason to run the shared method even if autonomous classification
-was previously `not needed`. It SHALL preserve the risk classification and
-separately record the owner-requested review trigger. The fresh reviewer SHALL
-form findings before the governing planning agent edits any artifact.
+#### Scenario: Manual review is required
 
-#### Scenario: Owner requests review of an existing pending change
-- **WHEN** the owner invokes initiation directly or through `plan-review` for a named complete but still pending plan and asks for independent review before execution
-- **THEN** a direct initiation request follows the ordinary boundary, while a `plan-review` route writes only the advisory review record and returns every verdict for an explicit owner choice before reconciliation or readiness changes
+- **WHEN** required review cannot run automatically
+- **THEN** Initiation checkpoints the current plan, records pending review, and supplies the same packet for manual independent review in a fresh task
 
-#### Scenario: Existing plan is already terminal
-- **WHEN** the owner requests independent plan review after plan-only approval or entry into execution or review
-- **THEN** initiation routes the request to assessment-only `change-update` or the unfinished governing phase instead of reopening initial planning
+#### Scenario: Self-review is available
 
-### Requirement: Honest initiation continuation without an isolated reviewer
-When required review lacks an isolated reviewer, `change-initiate` SHALL finish
-and internally validate the complete plan,
-record review as pending, create the ordinary exact-path planning checkpoint,
-write the pending state to `plan-review.md`, and return the shared
-self-contained review input packet and copyable prompt. The fresh reviewer
-SHALL operate in prompt-driven mode with `Phase: None`, inherit no planning
-conversation, make no write or disposition, and return the shared review
-output packet.
+- **WHEN** no isolated reviewer is available but the planning agent can inspect its own work
+- **THEN** any self-review is labeled advisory and does not satisfy independent review
 
-The owner SHALL return that output to the paused initiation workflow, or invoke
-initiation with both packets when the original context cannot continue.
-Initiation SHALL verify the change, checkpoint, and manifest before recording
-dispositions, reconciling artifacts, validating, and checkpointing the
-result. Same-context self-review MAY be advisory but SHALL NOT satisfy
-independence. Repository state alone SHALL NOT resume planning. Only an exact
-governance override MAY waive required review.
+### Requirement: Initiation creates the first complete plan and delegates later edits
 
-When review is recommended and no isolated reviewer is available, initiation
-SHALL record the limitation and return the useful plan with the manual packet
-review option and the option to proceed without the recommendation.
-Proceeding SHALL be recorded as declining a recommendation, not waiving a
-prerequisite.
+Change Initiate SHALL explicitly select and follow the applicable installed
+upstream workflow: `openspec-explore`, `openspec-propose`,
+`openspec-new-change`, `openspec-continue-change`, or `openspec-ff-change`.
+Those upstream workflows SHALL own their planning-artifact mechanics.
+Initiation SHALL own target qualification, initial planning authority,
+standards, autonomous review, validation, checkpoint, and handoff. Once the
+first complete plan exists, any later planning-artifact edit SHALL use
+Governance Kit Change Update and upstream `openspec-update-change`, including
+feedback received in the same session.
 
-#### Scenario: Required change review waits for manual review
-- **WHEN** review is required and no context-isolated reviewer is available
-- **THEN** initiation checkpoints the complete plan as review-pending, returns the review input packet and prompt, and does not declare the plan apply-ready
+#### Scenario: Initial artifacts do not exist
 
-#### Scenario: Manual review output returns to initiation
-- **WHEN** the owner returns a prompt-driven read-only review output packet for the named plan and checkpoint
-- **THEN** initiation verifies packet identity, records and dispositions the result, reconciles the plan, validates it, and checkpoints completed initiation
+- **WHEN** the authorized change lacks its first complete Apply-ready plan
+- **THEN** Initiation selects the suitable upstream creation workflow and remains responsible through first-plan completion
 
-#### Scenario: Self-review is not independent
-- **WHEN** the same planning context performs another internal review
-- **THEN** initiation may record it as advisory but leaves required independent review pending
+#### Scenario: Human feedback arrives after completion
 
-#### Scenario: Recommended change review is unavailable
-- **WHEN** review is recommended but no isolated reviewer is available
-- **THEN** initiation records the limitation and asks the owner to choose manual input/output packet review or proceeding without the recommendation
+- **WHEN** a complete Apply-ready plan exists and the owner supplies feedback or correction direction before execution
+- **THEN** Initiation routes any planning-artifact edit through Change Update rather than reopening direct artifact authorship
 
-#### Scenario: Owner waives required change review
-- **WHEN** the owner gives an exact override naming the change, result, and independent plan-review prerequisite
-- **THEN** initiation records the review as waived with its known limitation and SHALL NOT describe it as passed
+#### Scenario: Direct Plan Review is requested
+
+- **WHEN** the owner invokes Plan Review for the eligible completed plan
+- **THEN** the direct skill runs independently of Initiation's earlier autonomous classification and any resulting planning edit uses Change Update
 
 ## MODIFIED Requirements
 
 ### Requirement: Apply-readiness quality gate
-Before presenting a pending plan, initiation SHALL verify that all required
-artifacts agree with the selected outcome; define one coherent and safely
-deliverable change with dependency closure and explicit non-goals; contain
-scenario-backed requirements and the simplest credible design; map
-implementation and documentation tasks; select validation and the minimum
-risk-justified real-world acceptance tasks; account for relevant past,
-current, and future context; and remain feasible in one governed execution.
-It SHALL apply the independent-review section of the shared
-planning-and-exploration standard, perform and reconcile required review,
-resolve every blocking finding and required human
-decision, and durably record the review result, recommended-review result or
-owner disposition, or valid `not needed` disposition before declaring Apply
-readiness.
 
-When a review finding exposes a consequential choice that evidence and
-existing authority cannot settle, initiation SHALL use the shared
-owner-decision procedure before disposition. It SHALL distinguish the
-reviewer's recommendation from its own assessment and record the owner's
-answer before declaring readiness.
+Before inviting `change-execute`, the planning workflow SHALL confirm that the
+proposal, design when applicable, delta specifications, tasks, documentation
+plan, evidence plan, research, roadmap trace, and affected capability set are
+complete, internally consistent, and strictly valid; no unresolved planning
+decision remains; autonomous independent review has been classified and, when
+required or accepted, completed once; findings have governing dispositions;
+human decisions are resolved; and the exact current checkpoint and limitations
+are recorded. It SHALL NOT begin implementation.
 
-When the change creates or revises a toolkit wrapper around OpenSpec,
-initiation SHALL inspect the current applicable upstream skills and
-instructions and map upstream-owned behavior, the kit-specific governance
-delta, any genuine gap, and every proposed custom implementation. The plan
-SHALL reject duplicated upstream functionality unless an evidenced gap,
-composition alternatives, smallest necessary exception, maintenance risk,
-validation, and reconsideration trigger are explicit and owner-approved.
+#### Scenario: First complete plan passes
 
-Initiation SHALL run strict OpenSpec validation, report evidence and
-limitations, checkpoint each coherent pending version, and reconcile initial
-owner feedback directly without invoking Update.
+- **WHEN** all required artifacts are coherent, strict validation passes, the review requirement is satisfied, and no owner decision remains
+- **THEN** Change Initiate checkpoints the unchanged Apply-ready plan and returns control for execution approval
 
-#### Scenario: Pending plan passes
-- **WHEN** all artifacts are coherent, complete, strictly valid, apply-ready, and every required or recommended review obligation has a truthful terminal result or owner disposition
-- **THEN** initiation checkpoints the plan and invites feedback or `change-execute`
+#### Scenario: Owner correction follows completion
 
-#### Scenario: Owner refines the pending plan
-- **WHEN** the owner provides feedback before initiation completes
-- **THEN** initiation reconciles every affected artifact directly, runs first review on the resulting current plan or re-evaluates the existing review baseline, and repeats only materially invalidated independent-review surfaces plus the complete quality gate
+- **WHEN** owner feedback requires a planning-artifact edit after the first complete plan exists
+- **THEN** Change Initiate composes Change Update and re-evaluates readiness from the corrected checkpoint without directly editing the artifacts
 
-#### Scenario: Review exposes a consequential owner choice
-- **WHEN** a review finding requires owner preference, authority, or acceptance of a material trade-off that evidence cannot settle
-- **THEN** initiation presents the focused question, credible options, trade-offs, recommendation, and readiness effect, records the owner decision separately from the reviewer's recommendation, and keeps the plan unready until the decision is resolved
+#### Scenario: Evidence resolves a possible decision
 
-#### Scenario: Plan is incomplete or incoherent
-- **WHEN** an artifact, trace, requirement, task, proof, documentation, dependency, review obligation, or safe-delivery obligation is missing or contradictory
-- **THEN** initiation reconciles it within scope or reports the exact blocker instead of declaring Apply readiness
+- **WHEN** repository evidence, applicable standards, and accepted owner decisions determine one response
+- **THEN** the workflow records the resolution and does not request redundant human judgment
 
-#### Scenario: Wrapper behavior already exists upstream
-- **WHEN** current OpenSpec skills or instructions already provide a planned wrapper function
-- **THEN** initiation requires delegation to upstream and removes the duplicate custom implementation from the plan
+#### Scenario: Important decision remains
 
-#### Scenario: Upstream gap requires custom behavior
-- **WHEN** inspected upstream behavior cannot satisfy a required governed outcome through composition
-- **THEN** initiation records the gap, rejected composition route, bounded exception, maintenance risk, proof, reconsideration trigger, and exact owner approval needed
+- **WHEN** more than one credible response remains and the choice materially changes a consequential boundary
+- **THEN** the workflow presents the exact decision, options, consequences, evidence, recommendation, and blocked effect before readiness
+
+#### Scenario: Wrapper behavior exists upstream
+
+- **WHEN** the selected upstream workflow already owns an artifact or exploration mechanic
+- **THEN** Initiation follows that workflow and adds only Governance Kit qualification, authority, standards, review, validation, checkpoint, and handoff behavior

@@ -1,74 +1,117 @@
 ## ADDED Requirements
 
-### Requirement: Direct review of an existing change plan
-The kit SHALL provide `plan-review` as a supporting skill for an owner to
-request independent review of one named existing OpenSpec change without
-first selecting its owning planning workflow. The skill SHALL inspect the
-change status, current conversation phase, planning checkpoint, and durable
-records read-only, then compose the workflow that already owns review,
-dispositions, planning artifacts, validation, and handoff.
+### Requirement: Direct owner-requested plan review always runs for an eligible target
 
-It SHALL compose `change-initiate` for a complete plan still inside unfinished
-initial planning, assessment-only `change-update` for an approved or otherwise
-terminal plan, and the current execution or review phase when the request
-directly continues that phase. When no current phase exists, repository state
-alone SHALL NOT resume one; the skill SHALL use the applicable standalone
-initiation or Update route. A missing, ambiguous, incomplete, or ineligible
-target SHALL return the exact route or blocker without entering a phase.
+`plan-review` SHALL provide a read-only independent review of one named,
+complete, Apply-ready OpenSpec change plan before execution. An eligible
+direct request SHALL record trigger `owner-requested` and SHALL NOT assign the
+autonomous `required`, `recommended`, or `not needed` classification.
+Incomplete, executing, and executed targets SHALL return to their owning
+lifecycle workflow without creating competing phase state.
 
-Every direct invocation SHALL carry review-only authority into the selected
-workflow. That workflow MAY write or update `plan-review.md`, but SHALL NOT
-edit planning artifacts, roadmap state, approval or readiness state,
-implementation, or delivery evidence from the review request. It SHALL always
-return control after the review with the verdict, findings, recommendation,
-and explicit owner choices to leave the plan unchanged, investigate further,
-authorize exact plan-only corrections, or authorize an exact bounded
-plan-and-delivery correction when eligible.
+#### Scenario: Owner requests review of an eligible complete plan
 
-#### Scenario: Pending plan routes to initiation
-- **WHEN** the owner invokes `plan-review` for a named complete plan whose initial planning is still unfinished
-- **THEN** the skill composes `change-initiate` for assessment and advisory checkpointing, but initiation does not reconcile findings or change readiness until the owner makes a later exact choice
+- **WHEN** the owner invokes Plan Review for a complete Apply-ready change whose execution has not begun
+- **THEN** the skill freezes the checkpoint, records `owner-requested`, and runs one independent review
 
-#### Scenario: Approved plan routes to assessment-only Update
-- **WHEN** the owner invokes `plan-review` for a named approved or terminal plan outside an unfinished governing phase
-- **THEN** the skill composes assessment-only `change-update`, which may write `plan-review.md` but leaves planning and implementation unchanged until an exact correction is authorized
+#### Scenario: Autonomous classification was not needed
 
-#### Scenario: Current governing phase retains authority
-- **WHEN** the owner invokes `plan-review` during an unfinished execution or post-execution review phase for that change
-- **THEN** the supporting skill preserves the parent phase identity but attenuates the action to read-only Update and advisory-record authority until the owner makes a later exact choice
+- **WHEN** an eligible plan previously recorded autonomous review as `not needed` and the owner directly requests review
+- **THEN** Plan Review runs without relabeling or overriding that earlier classification
 
-#### Scenario: Ineligible target does not create state
-- **WHEN** the named change is missing, ambiguous, incomplete, or otherwise ineligible for independent plan review
-- **THEN** the skill reports the exact target issue and applicable owning route with `Phase: None` unless a current governing phase already exists
+#### Scenario: Plan is incomplete
 
-### Requirement: Supporting entry point preserves one review method and owner
-`plan-review` SHALL apply the independent-review section of the shared
-planning-and-exploration standard through the selected owning workflow. It
-SHALL NOT duplicate the classification, packet, reviewer-selection, finding,
-owner-decision, re-review, or durable-record method. It SHALL NOT own a
-lifecycle phase, finding disposition, planning or implementation edit,
-checkpoint, delivery approval, post-execution review, acceptance, completion,
-archive, push, or publication.
+- **WHEN** the named change lacks a required complete planning artifact
+- **THEN** Plan Review returns the target to Change Initiate and does not create review state
 
-`change-initiate`, `change-update`, and `roadmap-develop` SHALL continue
-applying the shared standard directly and SHALL NOT invoke `plan-review` as a
-nested common workflow. An explicit `plan-review` request SHALL trigger review
-even when the owning workflow's autonomous risk classification is `not
-needed`, while preserving that truthful risk classification separately from
-the owner-requested trigger.
+#### Scenario: Execution has begun
 
-#### Scenario: Direct request preserves the risk classification
-- **WHEN** the owner invokes `plan-review` for a plan whose autonomous classification is `not needed`
-- **THEN** the owning workflow runs review, records `not needed — owner-requested review`, and does not relabel the plan `required`
+- **WHEN** the named change is executing or executed
+- **THEN** Plan Review returns the request to Change Execute or Change Review as applicable and does not create a second lifecycle route
 
-#### Scenario: Planning consumers use the standard directly
-- **WHEN** initiation, Update, or roadmap development reaches its ordinary independent-review decision point
-- **THEN** that workflow applies the shared standard directly without invoking the supporting `plan-review` skill
+### Requirement: Direct review uses the shared advisory method
 
-#### Scenario: Review finding requires a correction
-- **WHEN** a direct plan review returns a finding that warrants a planning or implementation correction
-- **THEN** the owning workflow returns the finding and one exact recommended correction set without editing planning or implementation and asks the owner how to proceed
+Plan Review SHALL select an isolated reviewer before building one packet that
+contains the complete plan, challenge instructions, relevant evidence, and
+the required output contract. It SHALL use automatic isolated review or
+manual independent review in a fresh task as transports of that same packet.
+The reviewer SHALL remain read-only and SHALL return prioritized findings,
+evidence or confidence, suggested remedies, and a verdict.
 
-#### Scenario: Ready verdict still returns control
-- **WHEN** a direct plan review returns `Ready` with no recommended correction
-- **THEN** the owning workflow makes no approval or execution inference and asks whether to leave the plan unchanged, approve it plan-only when eligible, or invoke execution separately
+#### Scenario: Isolated reviewer is available
+
+- **WHEN** the host can provide an appropriate isolated reviewer
+- **THEN** Plan Review sends the bounded packet directly and receives the shared structured output
+
+#### Scenario: Isolated reviewer is unavailable
+
+- **WHEN** review cannot run automatically
+- **THEN** Plan Review records pending status and returns an exact copyable packet for manual independent review in a fresh task
+
+#### Scenario: Reviewer suggests a correction
+
+- **WHEN** the reviewer returns a remedy or labels a possible human decision
+- **THEN** Plan Review preserves it as advisory feedback and grants no correction or decision authority
+
+### Requirement: Plan review uses the pre-execution feedback record
+
+The governing Plan Review workflow SHALL write `plan-review.md` with the
+trigger, checkpoint, packet manifest, reviewer configuration and limitations,
+findings, evidence, verdict, and status. It SHALL preserve existing human
+feedback, governing dispositions, owner decisions, and revision history in
+that same pre-execution record. The reviewer SHALL NOT write repository files.
+
+#### Scenario: Existing human feedback is already recorded
+
+- **WHEN** Plan Review runs after pre-execution human feedback was assessed
+- **THEN** it appends the independent-review result without replacing the feedback, disposition, decision, or revision history
+
+#### Scenario: Manual review is pending
+
+- **WHEN** the review packet must be carried to a fresh task
+- **THEN** the governing workflow may record the pending packet and status before reviewer output arrives
+
+### Requirement: Direct review returns findings without recursive review
+
+Plan Review SHALL return `Ready` and non-actionable optional results directly.
+It SHALL send actionable findings or owner-selected optional advice to
+Change Update as feedback. Change Update SHALL disposition and recommend or
+apply only an authorized correction and SHALL NOT launch another independent
+review because Plan Review supplied findings.
+
+#### Scenario: Review is ready
+
+- **WHEN** the reviewer returns `Ready` with no actionable finding
+- **THEN** Plan Review records the result and returns control without invoking Update
+
+#### Scenario: Optional advice remains informational
+
+- **WHEN** the reviewer returns only optional advice and the owner has not asked to pursue it
+- **THEN** Plan Review records and returns the advice without invoking Update
+
+#### Scenario: Review returns actionable findings
+
+- **WHEN** the reviewer returns a Blocking, Should fix, or possible Human judgment finding
+- **THEN** Plan Review sends the complete advisory output to Change Update for one governing response without granting correction authority
+
+#### Scenario: Update receives direct-review findings
+
+- **WHEN** Change Update receives the Plan Review output
+- **THEN** it verifies and dispositions the feedback without starting another independent review
+
+### Requirement: Governing workflows share the method without invoking the direct entry point
+
+Change Initiate and Roadmap Develop SHALL apply the shared review method
+internally at their own approval boundaries. They SHALL retain their phase,
+record, authority, and stop rules and SHALL NOT invoke the owner-facing
+Plan Review entry point for autonomous review.
+
+#### Scenario: Initiation autonomously requires review
+
+- **WHEN** Change Initiate classifies its first complete plan as requiring independent review
+- **THEN** it runs the shared method internally and retains planning ownership
+
+#### Scenario: Roadmap development recommends review
+
+- **WHEN** Roadmap Develop autonomously classifies a strategic recommendation as `recommended`
+- **THEN** it follows its own owner-choice and no-write boundary while using the shared review packet and output contract

@@ -104,6 +104,12 @@ claim.
 
 ## Record and route findings
 
+Apply the shared
+[feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md).
+Owner input that asks for assessment is review feedback. Clear correction
+direction belongs to the smallest authorized remediation route, and ambiguous
+material input is clarified before planning or implementation changes.
+
 Record each material supplied feedback item and each additional actionable
 finding in `findings.md` using the operations standard's readable sections.
 Use the full stable `Feedback Item <number>` label for supplied feedback and
@@ -114,33 +120,31 @@ record from `evidence.md`. Blocking findings prevent a pass. Review itself does
 not fix findings, and it does not create an empty findings file when no
 material item exists.
 
-When the owner selected assess-first after completed execution, use the
-complete independent-review baseline. Treat every supplied Feedback Item as
-explicit focus without narrowing that baseline, assess it against the plan,
+When the owner asks for assessment after completed execution, use the complete
+independent-review baseline. Treat every supplied Feedback Item as explicit
+focus without narrowing that baseline, assess it against the plan,
 implementation, standards, tests, and evidence, and record a disposition and
-recommendation. Remain read-only and stop without Update or remediation. When
-direct remediation follows a completed full review, use that review as the
-baseline for a fresh independent re-check of only the remediated items and the
-requirements, paths, risks, tests, or evidence invalidated by the correction.
-Preserve the passing result for the unchanged surface; expand the re-check only
-when the correction has wider effects.
+recommendation. Remain read-only and stop without Update or remediation.
 
 Consolidate related findings into the smallest route:
 
-- implementation-only remediation against an adequate plan;
-- embedded `change-update` for important planning defects;
-- one combined correction when both are required;
+- implementation-only correction within existing intent through
+  `change-execute` when the approved plan remains adequate;
+- every planning-artifact correction through `change-update`, followed by
+  `change-execute` when delivery must change;
+- substantive change of intent through an exact governing recommendation,
+  owner authority, `change-update`, and then `change-execute`;
 - `roadmap-develop` for strategy; or
 - a separate change for an independent outcome.
 
-When correction preserves the approved result, stays within the listed files
-or directly related rules, and adds no important effect or risk, use the
-existing approval for the implementation correction, plan updates needed to
-describe it accurately, and affected evidence. Present one exact approval
-request only when the change-boundary standard says a new decision is
-required. Every correction returns for fresh independent review unless the
-owner explicitly waives that check; the remediating context and its validation
-do not certify their own result.
+Intent classification does not replace consequence or authority assessment.
+A consequential architecture or approach change may preserve the intended
+result yet still require the human judgment defined by the shared standard.
+
+Review findings never cause Change Update to launch another independent plan
+reviewer. After remediation, a separately invoked `change-review` verifies the
+current delivery as a new lifecycle action; remediation does not certify
+itself.
 
 ## Assess acceptance and return
 

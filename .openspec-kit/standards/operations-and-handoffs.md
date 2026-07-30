@@ -14,9 +14,16 @@ records such as `research.md` or `findings.md` under the change root.
 These are proportionate support records, not mandatory placeholders, schema
 artifacts, transcript archives, hidden state, or a parallel task system. Later
 actions inspect relevant visible records as well as CLI-reported artifacts.
-`findings.md` is optional. Use it when [material owner feedback](../GOVERNANCE.md#owner-choice-after-completed-execution-feedback)
-or an agent-produced finding needs an assessment, disposition, correction
-route, or resolution history.
+
+Before execution, use `plan-review.md` for material human feedback about a
+complete plan and for independent-review packets, results, governing
+dispositions, owner decisions, revisions, and validation. Once execution
+begins, use `findings.md` for material owner input or an agent-produced finding
+that needs assessment, disposition, correction routing, or resolution history.
+Use the shared
+[feedback and correction rules](feedback-and-corrections.md) for the complete
+record and lifecycle method. Both files are optional when no material item
+needs a durable record.
 
 Give each material item its own readable section, not a Markdown table. Use a
 stable full label: `Feedback Item <number>` for owner or other supplied

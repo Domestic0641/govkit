@@ -87,3 +87,38 @@
 - [x] 12.4 Update the shared standard, initiation and Update wrappers, governance router, and owner README without changing ordinary autonomous review or roadmap-development behavior.
 - [x] 12.5 Apply a context-isolated fresh-reader check and exercise `Ready`, correction-needed, pending, approved, and retained-parent handoffs; verify authority, links, distribution, strict OpenSpec validation, and diff hygiene.
 - [x] 12.6 Record the correction evidence and invalidated review surface, checkpoint only exact remediation paths, and stop for fresh independent review.
+
+## 13. Simplify direct review and feedback assessment
+
+- [x] 13.1 Record Feedback Item 14 and reconcile the approved separation among internal initiation review, direct plan review, assessment-only Update, owner authority, and proportional re-review across the proposal, design, research, and affected delta specifications.
+- [x] 13.2 Replace direct plan review's state-based routing with one complete-plan review path that returns non-actionable results directly and sends actionable findings to assessment-only Update.
+- [x] 13.3 Add one shared feedback-assessment procedure that separates reviewer findings and suggested remedies from governing dispositions and exact correction recommendations; make initiation and Update consume it without repeating open-ended review.
+- [x] 13.4 Give Update proportionate access to repository evidence, research, decision standards, and upstream OpenSpec Explore within its outcome-preserving boundary; preserve `strengthen-project-exploration` as the owner of the later shared wrapper and depth method.
+- [x] 13.5 Update governance and owner orientation with the smallest direct-review explanation, preserving roadmap review and post-execution `change-review`.
+- [x] 13.6 Run a context-isolated fresh-reader check over the changed standard, skills, governance, and README; apply useful in-scope comments and record the packet, result, dispositions, and limitations.
+- [x] 13.7 Exercise internal initiation review, direct `Ready`, Optional, actionable, direct-owner-feedback, retained-parent, exploration, and re-review routes; verify no duplicate critique, unauthorized edit, extra reviewer skill, phase, or exploration-scope transfer.
+- [x] 13.8 Run strict OpenSpec validation, focused links, distribution and responsibility checks, `git diff --check`, record evidence, checkpoint exact remediation paths, and stop for fresh independent post-execution review.
+
+## 14. Streamline review and distinguish feedback from direction
+
+- [x] 14.1 Record Feedback Item 15 and reconcile the approved structure, direct-review eligibility, feedback-versus-direction rule, and human-decision test across the proposal, design, research, and affected capability deltas.
+- [x] 14.2 Reorganize the planning-and-exploration standard into the review trigger, classification, packet, automatic and manual transports, reviewer output, and a separate plan-feedback response; remove duplicated wrapper mechanics and keep necessary authority warnings.
+- [x] 14.3 Limit direct `plan-review` to one complete Apply-ready pre-execution plan and route incomplete plans to planning and executed results to `change-review`.
+- [x] 14.4 Define feedback, direction, and ambiguous material input once in governance and apply that intent rule to plan feedback and post-execution change feedback without redundant owner-choice questions.
+- [x] 14.5 Define the governing agent's human-decision test, including the evidence and authority threshold, material decision surfaces, recommendation contents, and cases that do not require human judgment.
+- [x] 14.6 Reconcile `change-initiate`, `change-update`, `roadmap-develop`, `change-review`, `change-execute`, the kit README, and all affected links and records without copying the shared method.
+- [x] 14.7 Run a context-isolated fresh-reader check over the rewritten standard and affected owner and agent entry points; apply useful in-scope comments and record dispositions and limitations.
+- [x] 14.8 Exercise direct eligible and ineligible review, internal planning review, clear feedback, clear direction, ambiguous material input, factual resolution, consequential human judgment, and post-execution feedback routes.
+- [x] 14.9 Run strict OpenSpec validation, focused link, distribution, responsibility, and diff checks; record evidence, checkpoint exact remediation paths, and stop for fresh independent re-review.
+
+## 15. Consolidate complete-plan editing and stop recursive review
+
+- [x] 15.1 Record Feedback Item 16 and reconcile the approved direct-review trigger, lifecycle-independent feedback and intent model, pre- and post-execution records, one complete-plan editor, upstream-wrapper responsibility map, and single-round review rule across all existing planning artifacts.
+- [x] 15.2 Simplify `.openspec-kit/standards/planning-and-exploration.md`: order the method as route and classification, reviewer selection, packet, transport, output, and governing response; make records top-level; remove review-preservation and repeat-review procedures; and use “manual independent review in a fresh task.”
+- [x] 15.3 Add `.openspec-kit/standards/feedback-and-corrections.md` for feedback, direction, ambiguous material input, correction within existing intent, substantive change of intent, consequence and authority assessment, human-judgment recommendations, record routing, and correction routing; keep only compact authority and stop rules in governance.
+- [x] 15.4 Rewrite `change-initiate`, `change-update`, and `plan-review` as short logical workflows: Initiation creates the first complete plan and permits one internal review; Update owns every later complete-plan edit, explicitly composes `openspec-update-change`, and permits at most one human-feedback-only review; direct Plan Review records `owner-requested` and never triggers another reviewer.
+- [x] 15.5 Reconcile `change-execute` and `change-review` so implementation-only alignment routes directly to execution, every planning edit embeds Change Update while retaining the parent phase, intended-result changes update the plan before delivery, and post-execution items remain in `findings.md` with proof in `evidence.md`.
+- [x] 15.6 Make upstream composition explicit without duplicating mechanics: name the installed Explore, Propose, New, Continue, Fast Forward, Update, Apply, Verify, Sync, and Archive workflows in their wrappers; explicitly compose `openspec-explore` from Roadmap Develop; and preserve that Plan Review and Manage Documentation have no upstream lifecycle counterpart.
+- [x] 15.7 Update `.openspec-kit/README.md`, operations-and-handoffs routing, skill links, terminology, and accepted specifications for the new record, intent, editor, lifecycle, and no-recursion behavior.
+- [x] 15.8 Exercise direct and autonomous review triggers; pre-execution, active-execution, and post-execution feedback; both intent classes; consequential within-intent approach changes; human-judgment and factual-resolution cases; incomplete-plan routing; upstream responsibility; one-round review; and no reviewer-triggered recursion.
+- [x] 15.9 Run a context-isolated fresh-reader check and strict OpenSpec, local-link, distribution, responsibility, terminology, route-matrix, and diff-hygiene validation; record evidence, checkpoint only the exact remediation paths, and stop for independent post-execution Change Review.

@@ -432,3 +432,150 @@
   semantics and its useful wording clarifications were applied. Focused route,
   link, distribution, strict OpenSpec, and diff checks are recorded in
   `evidence.md`.
+
+## Feedback Item 14: Direct review and feedback assessment need distinct roles
+
+- **Source and checkpoint:** Owner design feedback after execution checkpoint
+  `02c2fa7`.
+- **Feedback:** Internal initiation review should remain part of
+  `change-initiate`. A separately invoked `plan-review` should review any
+  complete plan without state-based routing. Reviewer findings may include a
+  suggested remedy, but actionable feedback should flow to assessment-only
+  `change-update`, which supplies the governing disposition and exact
+  correction recommendation. Non-actionable results should not incur a
+  duplicate Update pass. Initiation and Update should use the same underlying
+  feedback-assessment rules, and Update should have proportionate access to
+  planning investigation and exploration resources within its narrower
+  authority.
+- **Evidence and assessment:** The delivered direct entry point routes by
+  pending, approved, or active state and repeats review-only exceptions in
+  initiation and Update. That obscures the simpler actor split and risks
+  duplicate analysis. The shared standard already separates reviewer advice
+  from governing dispositions and supports common owner-decision and
+  re-review rules. A complete-plan direct route plus one shared
+  feedback-assessment procedure preserves those protections with fewer
+  branches. The separate `strengthen-project-exploration` change already owns
+  the future shared wrapper and depth method, so this correction may add only
+  bounded upstream Explore access and must not edit that plan.
+- **Owner decision:** Approved the design and explicitly authorized planning
+  reconciliation plus bounded execution.
+- **Disposition and correction route:** Plan and remediate. Reconcile the
+  affected plan and capability deltas; update `plan-review`,
+  `change-initiate`, `change-update`, the shared standard, governance router,
+  and owner README; preserve ordinary roadmap review, post-execution review,
+  and the separate exploration change's ownership.
+- **Status:** Resolved in bounded remediation; fresh independent review
+  remains required.
+- **Resolution evidence:** Direct `plan-review` now reviews any complete plan
+  itself, returns `Ready` and non-pursued Optional advice directly, and sends
+  actionable findings to assessment-only Update. The shared standard gives
+  initiation and Update one feedback-assessment procedure; Update reuses the
+  review packet, owns dispositions and the governing recommendation, and may
+  investigate proportionately without crossing the change boundary. The
+  governance router and README use the same owner-facing explanation. A
+  context-isolated fresh reader identified six wording ambiguities over three
+  passes; every in-scope comment was accepted, and the final pass found no
+  remaining contradiction. Route, link, distribution, responsibility,
+  validation, and diff evidence is recorded in `evidence.md`.
+
+## Feedback Item 15: Separate review, feedback, direction, and human decisions
+
+- **Source and checkpoint:** Owner documentation assessment and correction
+  approval after execution checkpoint `a0167e7`.
+- **Feedback:** Reorganize the planning-and-exploration standard around the
+  reader's path: when review runs, packet preparation, automatic or manual
+  isolated review, reviewer output, and a separate response to plan feedback.
+  Direct `plan-review` should accept only a complete Apply-ready plan before
+  execution; incomplete plans return to planning and executed changes use
+  `change-review`. Apply the same distinction between feedback and direction
+  to post-execution change feedback. Define how the governing agent decides
+  that an item requires human judgment and how it conveys its recommendation.
+- **Evidence and assessment:** The current standard interleaves direct and
+  internal triggers, transport, reviewer output, feedback assessment, owner
+  decisions, re-review, and recordkeeping. The direct entry point also accepts
+  executing and reviewed changes, which overlaps post-execution review.
+  Governance currently asks owners to choose assess-first or implement-now
+  for every material post-execution comment even when their instruction
+  already makes that intent explicit. A shared intent rule and explicit
+  human-decision test remove unnecessary questions while preserving owner
+  authority.
+- **Owner decision:** Approved the proposed correction set, explicitly
+  extended the feedback-versus-direction rule to `change-review`, requested
+  the human-review criteria, and authorized implementation.
+- **Disposition and correction route:** Plan and remediate. Reconcile the
+  shared standard, direct and consuming plan-review workflows, governance,
+  owner orientation, post-execution review, applicable capability deltas,
+  validation, and evidence. Preserve the existing independent reviewer,
+  review-only, correction-authority, and fresh re-review boundaries.
+- **Status:** Resolved in bounded remediation; fresh independent review remains
+  required.
+- **Resolution evidence:** The shared standard now follows the review journey
+  and separates plan-feedback response. Direct `plan-review` is limited to
+  complete Apply-ready pre-execution plans. Governance, plan workflows,
+  `change-review`, and `change-execute` apply the feedback, direction,
+  ambiguous-input, and governing-agent human-decision rules. A
+  context-isolated fresh reader found four wording defects; every comment was
+  accepted and corrected. Strict validation and focused route, link,
+  distribution, responsibility, and diff checks are recorded in
+  `evidence.md`.
+
+## Feedback Item 16: Use one complete-plan editor and one review round
+
+- **Source and checkpoint:** Owner assessment and iterative design direction
+  after execution checkpoint `bb85372`.
+- **Feedback:** Simplify the review method and workflow skills; define
+  lifecycle-independent feedback classifications; make `plan-review.md` the
+  pre-execution record for human and independent-review feedback; make
+  `findings.md` the record after execution begins; use one workflow for every
+  edit to a complete plan; compose the installed upstream OpenSpec workflows
+  explicitly; and prohibit recursive independent plan review.
+- **Evidence and assessment:** The current planning standard mixes review
+  triggering, review transport, feedback assessment, recordkeeping, and
+  re-review. `change-update` repeats artifact-reconciliation behavior already
+  owned by `openspec-update-change`, overlaps its own proposal, assessment, and
+  reconciliation sections, and branches partly on conversation continuity.
+  The upstream Update skill is lifecycle-neutral: it revises existing planning
+  artifacts before or after implementation and directs an implemented change
+  back to Apply when delivery no longer matches. Current Initiation and Update
+  requirements also contain focused and full re-review loops that can recurse
+  on reviewer findings.
+- **Owner decisions:**
+  - Direct owner-requested plan review always runs and is recorded as
+    `owner-requested`; only governing workflows classify autonomous review as
+    `required`, `recommended`, or `not needed`.
+  - Select the reviewer before building the packet. Put the required challenge
+    and output inside that packet.
+  - Keep only authority and stop rules in governance. Put feedback assessment,
+    records, correction handling, and review mechanics in shared standards.
+  - Interpret feedback or direction against two intent classes:
+    `correction within existing intent` and `substantive change of intent`.
+    Existing-intent planning corrections improve how the approved meaning is
+    expressed; existing-intent execution corrections align delivery with the
+    approved plan. Intent changes alter the intended result and require an
+    exact recommendation and approval before plan and delivery changes.
+  - Use `plan-review.md` before execution for both human plan feedback and
+    independent-review results. Once execution begins, use `findings.md` and
+    `evidence.md`.
+  - `change-initiate` creates the first complete plan. Every later edit to
+    existing complete planning artifacts uses the Governance Kit
+    `change-update` wrapper, embedded when another phase governs, and delegates
+    artifact discovery and reconciliation to `openspec-update-change`.
+  - Initiation may run at most one internal independent-review round. Update
+    may run at most one independent-review round, only when human feedback
+    initiated that Update and no independent review was already supplied.
+    Reviewer findings never trigger another independent reviewer.
+  - Replace “owner-mediated fresh-task review” with “manual independent review
+    in a fresh task” and express the affected skills as short logical
+    workflows.
+- **Disposition and correction route:** Plan only. Reconcile the proposal,
+  design, research, affected capability deltas, tasks, findings, and evidence.
+  Do not edit implementation. After approval of the revised plan, execute the
+  implementation through a separately authorized remediation action.
+- **Status:** Resolved in execution; fresh independent Change Review pending.
+- **Resolution evidence:** The proposal, design, research, six affected
+  capability deltas, tasks, findings, and evidence are reconciled. Strict
+  OpenSpec validation and focused stale-route, terminology, task-state, and
+  diff-hygiene checks pass. Execution then delivered the shared standards,
+  wrapper simplification, accepted contracts, route matrix, and fresh-reader
+  correction recorded in `evidence.md`. The exact execution checkpoint is
+  reported in the handoff.

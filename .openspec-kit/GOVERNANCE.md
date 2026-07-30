@@ -67,10 +67,10 @@ Current phase-entering skills:
 Current supporting skills:
 
 - [Review an existing change plan](../.agents/skills/plan-review/SKILL.md)
-  qualifies the target read-only, then composes initiation, assessment-only
-  Update, or the current governing phase without owning a phase. Its direct
-  invocation stays review-only through that route and always returns for an
-  owner choice before any correction or delivery.
+  reviews one complete Apply-ready pre-execution plan directly. `Ready`
+  results and non-actionable optional advice return directly; actionable
+  findings go to Change Update for governing disposition. A direct review
+  authorizes no correction, and its findings never trigger another reviewer.
 - [Improve project documentation](../.agents/skills/manage-documentation/SKILL.md)
   assesses documentation read-only before any separately authorized update.
 
@@ -94,13 +94,15 @@ Read a standard when the action needs its rules:
 - [Documentation map](standards/documentation-map.md): choosing the canonical
   kit-owned, project-owned, OpenSpec, or roadmap location and applying an
   optional project-owned documentation overlay.
+- [Feedback and corrections](standards/feedback-and-corrections.md):
+  interpreting feedback and direction, classifying intended-result changes,
+  deciding human judgment, recording responses, and routing corrections.
 - [Operations and handoffs](standards/operations-and-handoffs.md): recording
   change-local support material, preparing a Git checkpoint, or handing back a
   governed action.
 - [Planning and exploration](standards/planning-and-exploration.md):
   proportionally selecting and conducting independent review of completed
-  change plans and roadmap recommendations, and routing shared exploration
-  guidance.
+  change plans and roadmap recommendations.
 - [Research and decisions](standards/research-and-decisions.md): exploring a
   problem or resolving consequential facts, ambiguity, risks, or competing
   approaches.
@@ -159,31 +161,23 @@ execution or review, the parent phase remains the reported phase.
   action-owned paths only. It excludes unrelated work, push, publication,
   deployment, and destructive recovery.
 
-## Owner choice after completed execution feedback
+## Distinguish feedback from direction
 
-After a change has completed execution and receives material owner feedback,
-ask the owner to choose one route before changing planning or implementation:
+Feedback requests assessment and does not authorize mutation. Clear direction
+authorizes only the smallest bounded correction it identifies. If material
+input could reasonably mean either, clarify it before mutation.
 
-1. **Assess first with `change-review`:** independently assess every feedback
-   item against the approved plan, delivered result, standards, tests, and
-   evidence. Review records a disposition and recommendation but makes no
-   planning or implementation edit.
-2. **Implement now:** treat the feedback and this choice as correction
-   authority. The agent selects the smallest correct route: direct remediation,
-   embedded `change-update` followed by remediation, a needed owner decision,
-   roadmap work, or a separate change.
+Direction does not authorize an unclear result, expanded scope, a new
+important consequence or risk, destructive or external effects, changed
+strategy, or an independent outcome. Stop for owner judgment when evidence,
+requirements, standards, and existing decisions do not determine one
+authorized response and the remaining choice can materially affect a
+consequential boundary.
 
-The owner chooses whether to assess or implement; they do not need to choose
-internal correction mechanics. Implement-now does not authorize an unclear
-result, a new material consequence, expanded scope, important risk,
-destructive effect, external effect, or another action outside the feedback
-and existing approval boundary. When no material feedback intervenes, the
-normal next action remains fresh `change-review`.
-
-Material feedback is feedback that could change the delivered result,
-authority, scope, behavior, risk, evidence, or acceptance decision. A minor
-wording comment that does not affect those boundaries can be handled in the
-current applicable workflow without this choice.
+Apply the shared
+[feedback and correction rules](standards/feedback-and-corrections.md) to
+interpret input, classify whether intended result changes, form and convey the
+governing recommendation, record the response, and select the lifecycle route.
 
 ## Owner overrides
 
