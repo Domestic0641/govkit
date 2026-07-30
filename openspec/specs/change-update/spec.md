@@ -54,10 +54,10 @@ implementation.
 - **THEN** Update redirects before state-changing entry
 
 ### Requirement: Seamless correction proposal and approval
-Execution or review MAY invoke Update's read-only qualification and proposal
-generation without a separate owner command when an exceptional execution
-discovery or review finding may require planning changes. This automatic
-proposal step SHALL consolidate the material discovery or finding, affected
+The governance workflow SHALL permit execution or review to invoke Update's
+read-only qualification and proposal generation without a separate owner
+command when an exceptional execution discovery or review finding may require
+planning changes. This automatic proposal step SHALL consolidate the material discovery or finding, affected
 artifacts, implementation consequence, validation, risk, and recommended
 disposition. It SHALL NOT edit planning or implementation or enter a
 state-changing subordinate Update workflow.
@@ -192,11 +192,11 @@ findings, and expected `evidence.md` records coherent.
   unchanged full label
 
 ### Requirement: Documentation plan reconciliation
-When an approved material correction changes a scope element's audience,
-durable need, canonical owner, location, action, references to update, proof,
-deferral, or required acceptance, Update SHALL reconcile the canonical
-documentation plan and every affected task, validation, evidence, and
-acceptance obligation within the approved planning set.
+Update SHALL reconcile the canonical documentation plan and every affected
+task, validation, evidence, and acceptance obligation within the approved
+planning set when an approved material correction changes a scope element's
+audience, durable need, canonical owner, location, action, references to
+update, proof, deferral, or required acceptance.
 
 Update SHALL preserve unaffected documentation entries and evidence and SHALL
 NOT edit delivered documentation. An ordinary implementation detail that does
@@ -222,9 +222,9 @@ phase when the use is read-only.
 - **THEN** Update preserves the earlier observation and repeats only invalidated acceptance checks or owner observations
 
 ### Requirement: Implement-now feedback reconciliation
-When the owner chooses immediate implementation of post-execution feedback,
 Update SHALL reconcile planning only for feedback items whose required
-correction makes the approved plan materially inaccurate. It SHALL preserve
+correction makes the approved plan materially inaccurate when the owner chooses
+immediate implementation of post-execution feedback. It SHALL preserve
 the full stable `Feedback Item` or `Review Finding` label, affected artifacts,
 implementation consequence, validation, acceptance impact, and evidence
 relationship.

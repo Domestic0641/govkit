@@ -157,9 +157,9 @@ objective was realized.
 
 ### Requirement: Proportional independent roadmap review
 
-After the strategic recommendation is complete and before requesting approval
-to write project-owned roadmap artifacts, Roadmap Develop SHALL autonomously
-classify independent review as `required`, `recommended`, or `not needed`.
+Roadmap Develop SHALL autonomously classify independent review as `required`,
+`recommended`, or `not needed` after the strategic recommendation is complete
+and before requesting approval to write project-owned roadmap artifacts.
 Classification SHALL use consequences, uncertainty, reversibility, and
 decision cost rather than roadmap size. Review SHALL be required for
 unresolved consequential objective, architecture, scope, sequence, dependency,

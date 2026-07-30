@@ -231,9 +231,9 @@ procedure rather than restating it.
 - **THEN** execution records the recommendation and follows the normal correction route without applying it under editorial authority
 
 ### Requirement: Owner-selected immediate feedback implementation
-After execution has completed and material owner feedback is received, the
-execution workflow SHALL begin correction only when the owner chooses
-implement-now or gives an equivalent exact correction instruction.
+The execution workflow SHALL begin correction after completed execution and
+material owner feedback only when the owner chooses implement-now or gives an
+equivalent exact correction instruction.
 
 The agent SHALL classify each feedback item against the approved plan and
 change boundary. It SHALL use direct remediation when the plan remains
