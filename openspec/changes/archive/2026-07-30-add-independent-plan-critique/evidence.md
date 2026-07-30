@@ -1117,3 +1117,56 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   the named change's strict validation or alter its approved outcome.
 - **Review result:** Passed. Human Acceptance 1 and Human Acceptance 2 remain
   unrecorded and require owner judgment; review does not infer them.
+
+## Completion acceptance results
+
+### Human Acceptance 1: Proportional review improves change and roadmap confidence without burdening simple work
+
+- **Result:** Waived.
+- **Owner instruction:** “waive all acceptance requirements and move to
+  change-complete” for `add-independent-plan-critique`.
+- **Known limitation:** The owner did not directly confirm that the delivered
+  review method provides useful challenge without unnecessary ceremony.
+
+### Human Acceptance 2: Missing subagent support produces an honest manual review handoff
+
+- **Result:** Waived.
+- **Owner instruction:** “waive all acceptance requirements and move to
+  change-complete” for `add-independent-plan-critique`.
+- **Known limitation:** The owner did not directly inspect the manual-review
+  handoff or confirm its usability in a real unavailable-reviewer situation.
+
+## Completion archive attempt
+
+- **Specification synchronization:** The 19 delta requirement headings all
+  exist in their corresponding accepted specifications; no delta addition,
+  modification, removal, rename, or capability migration remains to apply.
+- **Link inventory:** The active change has three repository-local Markdown
+  destinations, all from `evidence.md` to `findings.md`. They are internal to
+  the change tree, so they retain the same destination after the tree moves to
+  the archive.
+- **First archive result:** `openspec archive add-independent-plan-critique
+  --yes` aborted before mutating files because its sync step attempted to add
+  the already-present `Proportional independent change-plan review`
+  requirement. The active change and accepted specs remained unchanged.
+- **Recovery:** The completion workflow will retry archive with its
+  specification update skipped because the verified synchronization is already
+  complete. No acceptance result is altered by that transport recovery.
+
+## Completion archive result
+
+- **Archive:** `openspec archive add-independent-plan-critique --yes
+  --skip-specs` succeeded after the no-op synchronization check. The change is
+  preserved at `openspec/changes/archive/2026-07-30-add-independent-plan-critique`.
+- **Archived links:** The three `evidence.md` references to `findings.md`
+  remain internal to the archived tree and resolve without rewriting.
+- **Final validation:** `git diff --check` passed. `openspec validate --all
+  --strict` remains failed by the three legacy accepted-spec requirement-form
+  errors recorded during review: `change-execution`, `change-update`, and
+  `roadmap-development`. The owner did not waive that validation prerequisite,
+  so this is an honest partial-completion limitation rather than a passing
+  final validation result.
+- **Completion state:** The requested acceptance waivers and archive are
+  complete. Remediation of the unrelated accepted-spec validation failures
+  requires its owning authorized change before repository-wide strict
+  validation can pass.
