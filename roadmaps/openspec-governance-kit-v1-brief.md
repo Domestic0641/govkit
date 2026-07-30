@@ -12,6 +12,11 @@ It preserves the product intent, research, recommendations, architectural
 decisions, rejected paths, proof model, bootstrap learning, and revision
 triggers needed to understand and safely change that roadmap.
 
+The maintained
+[`governance and review flowchart`](openspec-governance-kit-v1-flowchart.md)
+is its visual companion. The diagram is explanatory: this brief and the
+roadmap remain authoritative when a visual simplification omits detail.
+
 The roadmap owns the active objective, sequence, status, and next governed
 action. This brief owns the deeper reasoning behind them. OpenSpec changes own
 the requirements, design, tasks, implementation evidence, and review findings
@@ -37,6 +42,9 @@ time through:
 
 - strategic research and sequencing;
 - owner-approved change planning;
+- one visible governed frame preserved across a coherent owner conversation;
+- proportional independent review of the first stable plan and delivery
+  results, followed by bounded non-independent review of later corrections;
 - uninterrupted implementation;
 - independent review and human acceptance;
 - specification synchronization and completion;
@@ -133,6 +141,15 @@ target: roadmap development and durably roadmap-linked changes are
 roadmap-driven; standalone changes are change-driven; work outside a current
 phase is prompt-driven. Repository status is evidence, not activation.
 
+The streamlined target establishes that governed frame once for a coherent
+work thread and preserves it by default. Related questions, feedback,
+directions, decisions, and authorized work receive a lightweight delta check.
+Full requalification occurs only when the target or focus changes, lifecycle
+position changes, approved-plan meaning may change materially, authority or
+consequence expands, or repository drift makes the trusted checkpoint
+unreliable. The frame remains visible in the main conversation and
+reconstructable from durable artifacts; it is not a hidden state file.
+
 The managed `AGENTS.md` block owns the always-loaded routing and footer
 triggers. `.openspec-kit/GOVERNANCE.md` owns the exact shared state, authority,
 continuation, stop, safety, and footer contracts. The operations and handoffs
@@ -159,18 +176,567 @@ safety-coupled work is sequenced, combined, or owner-resolved.
 Durable artifacts and ordinary Git inspection make this visible; the kit does
 not add hidden lifecycle state merely to enforce concurrency.
 
+## Streamlined governance and review architecture
+
+### Why the architecture changes before installation
+
+The V1 objective remains valuable, but the normal lifecycle is not yet clear
+and streamlined enough to distribute confidently. The accepted kit has strong
+safeguards, but recent self-hosted work exposed a structural usability problem:
+
+- routing and state are distributed across Governance, standards, wrappers,
+  the README, and the managed agent instructions;
+- the current wording re-establishes state too frequently instead of
+  preserving one understandable frame across a coherent work thread;
+- feedback and direction share consequence analysis but have different
+  mutation authority;
+- “intent change” does not protect consequential design, tool, mechanism,
+  structure, behavior, evidence, and rationale decisions when the high-level
+  objective remains unchanged;
+- direct Plan Review and post-execution Change Review assign finding response
+  and correction ownership differently;
+- Change Update combines too many conceptual responsibilities;
+- independent plan review is embedded in Initiation while delivery review is a
+  distinct action; and
+- the owner must remember too many overlapping rules to predict what will
+  happen.
+
+Installing that baseline would either distribute a lifecycle already known to
+need restructuring or force the first installed consumer to receive an
+immediate architectural replacement through upgrade. The minimum safer route
+is two bounded pre-installation changes with independent present value.
+
+The standalone `add-independent-plan-critique` baseline is now accepted and
+archived, and current strict OpenSpec validation passes. Its two owner-facing
+human acceptances were waived, however. The repository can rely on the
+structural review contracts as a starting point but cannot claim their
+usability has been proved.
+
+### Target owner experience
+
+An owner should be able to remain in one main conversation and say, in ordinary
+language:
+
+> Govern this change through planning, Plan Review, execution, Change Review,
+> acceptance, and completion. Surface only approvals, material design
+> decisions, remediation choices, acceptance needs, and blockers that require
+> me.
+
+The system then:
+
+- establishes the target and governed frame once;
+- preserves the frame across related turns;
+- qualifies every requested or automatic lifecycle transition;
+- invokes a wrapper only when its target is eligible;
+- keeps routine authorized work moving;
+- isolates the initial independent reviewer from planning or execution
+  context;
+- performs bounded non-independent review after a reviewed result is mutated;
+- permits independent review to use a stronger model;
+- records durable facts, findings, decisions, evidence, and checkpoints; and
+- keeps small questions, feedback, corrections, and mutations inline.
+
+The governing maxim for the streamlined architecture is:
+
+> Preserve one understandable governance context, use the smallest qualified
+> workflow, isolate only where independence creates clear value, review every
+> post-review mutation over its affected claims, and require owner approval
+> before changing the settled meaning of an approved plan.
+
+### Goals
+
+The streamlined core must:
+
+1. Make `GOVERNANCE.md` the universal intake, authority, and transition router.
+2. Establish one governed frame per coherent work thread and preserve it until
+   a material requalification trigger occurs.
+3. Reduce owner input to Question, Feedback, and Direction.
+4. Define Approval, Decision, Phase request, Correction, and Sequence as
+   contextual Direction subtypes.
+5. Reject obviously ineligible wrapper requests at the Governance layer while
+   preserving exact wrapper qualification.
+6. Protect the complete settled meaning of an approved plan.
+7. Apply one impact-reconciliation method to Feedback and Direction.
+8. Permit direct mutation only for a clear within-plan correction covered by
+   current qualified authority.
+9. Align Plan Review and Change Review as far as their different reviewed
+   objects allow.
+10. Distinguish isolated independent baseline review from bounded
+    non-independent correction review.
+11. Make the review-owning wrapper responsible for review findings,
+    dispositions, and correction-review results.
+12. Keep mutation workflows responsible for applying authorized corrections
+    and reporting their exact impact, not for certifying themselves.
+13. Use isolated workers first where isolation is inherent: initial
+    independent review.
+14. Permit independent reviewer model and reasoning selection to differ from
+    planning or execution.
+15. Remove duplicated rules and wrapper prose as part of the two changes.
+
+### Launch non-goals
+
+Do not add:
+
+- a hidden controller, session database, phase mutex, or orchestration daemon;
+- a generic subagent or worker framework;
+- an isolated worker for every upstream OpenSpec skill or command;
+- isolation for small questions, feedback, documentation edits, or bounded
+  corrections;
+- a new exploration lifecycle phase or roadmap-review wrapper;
+- automatic correction of review findings;
+- a fast-change workflow;
+- CLI authority over target selection, approval, or policy;
+- telemetry or raw transcript storage; or
+- execution of the pending exploration enhancement before the streamlined core
+  is installed and used.
+
+### The persistent governed frame
+
+The visible frame contains:
+
+- **Target:** exact roadmap objective, OpenSpec change, documentation surface,
+  or prompt-driven target.
+- **Lifecycle position:** no plan, incomplete plan, complete pre-execution
+  plan, active execution, completed execution, reviewed and accepted, or
+  completed and archived.
+- **Current phase:** none, roadmap development, planning, update, execution,
+  review, or completion.
+- **Mode:** prompt-driven, change-driven, or roadmap-driven.
+- **Authority:** assessment-only, bounded mutation, approved sequence, exact
+  correction, or pending owner decision.
+- **Approved scope:** affected paths, effects, and evidence dependencies.
+- **Trusted checkpoint:** exact repository commit or equivalent baseline.
+- **Authorized sequence:** any exact approved multi-step sequence.
+- **Outstanding decisions:** unresolved owner choices or approvals.
+
+Run full qualification when:
+
+- a new governed work thread begins or no reliable frame exists;
+- the owner changes target or focus;
+- a lifecycle boundary changes position;
+- Feedback or Direction may materially change approved-plan meaning;
+- authority, scope, risk, or consequences expand materially; or
+- repository drift invalidates the trusted checkpoint.
+
+For related turns, ask only whether target, lifecycle position, approved-plan
+meaning, authority, scope, or checkpoint reliability changed. Continue in the
+existing frame when none did. Do not reload every standard or redeclare the
+full state merely because another related message arrived.
+
+Durable reconstruction uses the roadmap and OpenSpec artifacts,
+`plan-review.md`, `findings.md`, `evidence.md`, owner decisions, and Git
+checkpoints. Conversation continuity is useful but never the only source of
+truth.
+
+### Owner input and Direction subtypes
+
+All owner input is interpreted as:
+
+1. **Question:** requests explanation, inspection, analysis, or status and
+   grants read-only authority unless it also contains clear Direction.
+2. **Feedback:** supplies an observation, concern, suggestion, possible defect,
+   or alternative and requests assessment. It does not authorize mutation.
+3. **Direction:** states a desired result, chosen option, correction, approval,
+   or requested action. It may authorize mutation only after ordinary
+   materiality, qualification, scope, consequence, and safety checks.
+
+Direction subtypes are:
+
+- **Approval:** authorizes an exact previously proposed action or correction.
+- **Decision:** resolves an outstanding choice.
+- **Phase request:** asks Governance to qualify one target for one wrapper and
+  enter it only when eligible.
+- **Correction:** states a change the owner wants.
+- **Sequence:** authorizes an exact ordered set of governed actions while
+  preserving explicitly retained gates.
+
+Governance performs coarse phase prequalification: resolve the target, compare
+the broad lifecycle position, confirm that the requested mode is plausible,
+identify apparent authority, and reject an obvious strategic or target
+mismatch. The wrapper then checks exact OpenSpec status, artifacts, checkpoint,
+phase prerequisites, allowed paths, evidence dependencies, overlap, safety,
+and approval.
+
+### Protect the complete approved-plan meaning
+
+The protected plan meaning can include:
+
+- outcome, audience, requirements, and expected behavior;
+- architecture, component ownership, interfaces, state, and data flow;
+- tools, packages, libraries, protocols, services, and build-versus-reuse
+  choices;
+- mechanisms, structures, dependencies, and sequence;
+- security, permissions, privacy, migration, failure, recovery, rollback, and
+  operational design;
+- documentation ownership and workflow;
+- evidence and human-acceptance methods; and
+- constraints, non-goals, assumptions, rationale, and explicitly rejected
+  alternatives.
+
+A change is material when it alters a settled decision and can materially
+affect behavior, requirements, architecture, ownership, interfaces, state,
+data flow, tools, dependencies, compatibility, migration, deployment,
+operations, security, permissions, privacy, failure, recovery, rollback,
+scope, sequence, proof, acceptance, or risk. Low-level choices deliberately
+left open remain execution discretion when the alternatives are materially
+equivalent.
+
+Use three correction classes:
+
+1. **Within-plan correction:** aligns wording or delivery with unchanged
+   approved-plan meaning and creates no new material consequence.
+2. **Material plan change:** alters a settled consequential element and
+   requires impact reconciliation, coherent Change Update, and normally
+   approval of the reconciled result before mutation.
+3. **Strategic or independent change:** changes the roadmap objective,
+   sequence, item boundary, or creates another outcome and routes to roadmap
+   development or a separate change.
+
+For example, “replace the custom installer with Package X” changes a settled
+mechanism and may affect dependency ownership, distribution, permissions,
+compatibility, upgrade, failure, recovery, and proof. Direction identifies the
+desired route but does not authorize an unreconciled plan and implementation
+rewrite. Impact reconciliation produces the exact recommendation, approval
+need, Change Update, later execution, and review route.
+
+### Shared impact reconciliation
+
+Feedback and Direction use the same analytical method until authority is
+decided:
+
+1. State the concern, requested change, or possible alternative.
+2. Identify the approved decisions it may affect.
+3. Recover relevant evidence, rationale, assumptions, constraints, and
+   rejected paths.
+4. Inspect current implementation, repository facts, and current primary
+   evidence only where it can change the answer.
+5. Trace requirements, behavior, architecture, implementation,
+   documentation, dependencies, operations, security, migration, failure,
+   recovery, rollback, validation, evidence, acceptance, roadmap, and active
+   work consequences.
+6. Classify no change, within-plan correction, material plan change, strategic
+   change, or independent outcome.
+7. Form one governing recommendation and exact lifecycle route.
+8. Determine what current authority permits and what owner decision remains.
+9. Produce the exact affected-surface set that later validation or bounded
+   correction review must import.
+
+Feedback stops at assessment and recommendation. Direction supplies mutation
+authority only for a clear result whose material consequences are already
+qualified and covered. Material-change Direction normally returns for approval
+after reconciliation. A second approval is unnecessary only when the initial
+Direction authorized the exact material change and complete sequence and
+reconciliation reveals no new material choice, risk, effect, or scope.
+
+Ask for owner judgment only when evidence, requirements, standards, and
+existing decisions do not determine one authorized response; more than one
+credible response remains; and the choice can materially affect an approved
+boundary. Present the exact decision, options, consequences, evidence,
+uncertainty, recommendation, and blocked result.
+
+### Two review modes
+
+Review applies to stable results, and a later mutation invalidates the affected
+review claims.
+
+#### Initial independent review
+
+The first stable complete plan or completed delivery receives the applicable
+initial review:
+
+- Plan Review runs when directly requested or when the autonomous gate resolves
+  `required` or accepted `recommended`; `not needed` launches no worker.
+- Change Review reviews completed delivery.
+- One isolated, read-only reviewer receives a frozen checkpoint and bounded
+  packet without the planning or execution conversation or private reasoning.
+- The reviewer may be stronger than the planning or execution model.
+- The reviewer returns advisory findings and a verdict only.
+
+#### Bounded correction review
+
+Every mutation made after a review checkpoint makes that review stale for the
+affected claims:
+
+- Change Update or Change Execute records the correction checkpoint, changed
+  surfaces, and impact set.
+- The owning Plan Review or Change Review wrapper reviews the changed surfaces
+  and directly imported requirements, decisions, dependencies, documentation,
+  tests, evidence, acceptance, and risk context.
+- The bounded correction reviewer remains in the main governance context. It
+  is not isolated and is not described as independent.
+- The mutation workflow never certifies its own correction.
+- Every additional mutation receives another bounded correction review.
+- If the scope cannot be bounded or the correction creates a new material
+  result, leave the correction path and requalify the plan, strategy, or
+  independent outcome.
+
+This is not recursive independent review. There is at most one isolated
+reviewer per independent-review episode, but there may be as many bounded
+correction reviews as post-review mutations require before the result becomes
+stable.
+
+Ordinary edits accumulated during initial execution are reviewed together at
+the first complete Change Review. The mutation-trigger rule begins once a
+review checkpoint exists.
+
+### Planning and delivery sequences
+
+The target planning sequence is:
+
+```text
+Governance establishes or preserves the frame
+        ↓
+Change Initiate creates the first complete plan
+        ↓
+Governance qualifies the Plan Review gate
+        ↓
+Plan Review
+  ├── not needed: no isolated reviewer
+  └── review runs: one isolated reviewer
+        ↓
+Plan Review dispositions findings
+        ↓
+authorized Change Update, when needed
+        ↓
+bounded non-independent Plan Review of the correction
+        ↺ another bounded review after every later plan mutation
+        ↓
+owner approves the stable plan
+        ↓
+Change Execute
+```
+
+The target delivery sequence is:
+
+```text
+Change Execute completes and freezes delivery
+        ↓
+Governance qualifies Change Review
+        ↓
+Change Review launches one isolated reviewer
+        ↓
+Change Review dispositions findings
+        ↓
+authorized remediation
+  ├── implementation only → Change Execute
+  └── plan change → Change Update
+                       ↓
+                 bounded Plan Review
+                       ↓
+                 Change Execute
+        ↓
+bounded non-independent Change Review
+        ↺ another bounded review after every later delivery mutation
+        ↓
+owner acceptance
+        ↓
+separately qualified Change Complete
+```
+
+Change Initiate owns the first complete plan. Change Update is the only
+Governance Kit writer of an existing complete plan. Change Execute owns
+implementation and execution evidence. Plan Review and Change Review remain
+read-only for planning and implementation. Change Complete remains separate.
+
+Roadmap development retains its current one-round internal independent
+challenge. Do not add a separate roadmap-review skill until real use proves a
+distinct owner-facing action is necessary.
+
+### Findings, dispositions, and review ownership
+
+The independent reviewer finds problems, supplies evidence or confidence,
+suggests a smallest remedy, and returns `Ready`, `Ready after corrections`,
+`Decision required`, or `Reframe required`.
+
+The review-owning wrapper:
+
+- verifies material claims only as needed;
+- records `accept`, `reject`, `defer`, or `pending owner decision`;
+- forms the governing recommendation;
+- determines the correction route;
+- verifies the identity and scope of a returned correction; and
+- performs bounded correction review.
+
+The owner supplies consequential decisions, approvals, acceptance, and
+overrides. Change Update and Change Execute mutate only under applicable
+authority. Governance owns authority, routing, transition, and stops rather
+than the technical merit of a finding.
+
+Use `plan-review.md` before execution and `findings.md` plus `evidence.md` after
+execution begins. Preserve the original finding, disposition, correction
+checkpoint, affected-surface set, bounded-review result, and limitation without
+creating another independent finding merely because correction review ran.
+
+### Isolated reviewer contract
+
+At launch, isolated workers are used for:
+
+- initial independent Plan Review;
+- initial independent Change Review; and
+- the existing independent challenge of a completed roadmap recommendation.
+
+Do not isolate routine questions, feedback assessment, bounded corrections,
+documentation edits, planning generation, Change Update, execution, completion,
+or every Explore invocation.
+
+The initial review packet contains the exact target and checkpoint, intended
+result and audience, approved plan or strategic recommendation, applicable
+requirements and standards, owner decisions, implementation and evidence when
+applicable, known limitations, challenge, output contract, read-only authority,
+permitted investigation, and prohibited writes. It excludes the planning or
+execution conversation, private reasoning, advocacy for the result, and
+mutation authority.
+
+The reviewer returns:
+
+```text
+Target:
+Reviewed checkpoint:
+Material supplied:
+Reviewer model and reasoning level:
+Limitations:
+Findings:
+  - category
+  - affected claim or path
+  - evidence or confidence
+  - consequence
+  - smallest suggested remedy
+Verdict:
+  Ready | Ready after corrections | Decision required | Reframe required
+```
+
+Use a stronger model or reasoning level for architecture, cross-component
+effects, security, permissions, data, migration, distribution, installation,
+upgrade, recovery, weak evidence, costly reversal, or interacting
+consequences. If the host cannot guarantee isolation, provide the same packet
+for a fresh read-only task and do not call same-context self-review
+independent.
+
+Efficiency controls are:
+
+- at most one isolated reviewer per independent-review episode;
+- no reviewer-triggered isolated recursion;
+- no nested workers by default;
+- exact paths and checkpoints instead of copied transcripts;
+- structured findings instead of command logs;
+- no worker for `not needed`; and
+- no isolated reviewer for bounded correction review.
+
+### Responsibility map
+
+The target ownership is:
+
+- **Managed root `AGENTS.md` block:** minimal always-loaded routing,
+  phase-request meaning, and footer trigger.
+- **`GOVERNANCE.md`:** persistent frame, input classification, authority,
+  coarse phase qualification, lifecycle transitions, stops, and safety.
+- **Shared review and response standard after the review change:** initial and
+  bounded review protocols, approved-plan materiality, impact reconciliation,
+  findings, dispositions, human judgment, records, and correction routing.
+- **Research and decision standard:** project grounding, source quality,
+  facts, assumptions, alternatives, and consequential decisions.
+- **Operations and handoffs:** records, overlap, checkpoints, and handoffs.
+- **Change Initiate:** first complete plan.
+- **Plan Review:** plan-review gate, isolated initial reviewer, plan-finding
+  disposition, and bounded plan correction review.
+- **Change Update:** authorized coherent mutation of an existing complete plan.
+- **Change Execute:** approved implementation, correction, and execution
+  evidence.
+- **Change Review:** isolated initial delivery review, dispositions, bounded
+  delivery correction review, and acceptance readiness.
+- **Change Complete:** specification sync, archive, and authorized roadmap
+  effects.
+- **Roadmap Develop:** strategy, roadmap artifacts, and internal independent
+  recommendation challenge.
+- **Upstream OpenSpec skills:** version-sensitive OpenSpec mechanics.
+- **Owner:** consequential plan approval, choices, acceptance, and overrides.
+
+The first pre-installation item must preserve
+`planning-and-exploration.md` as the complete current review-mechanics owner
+and may revise only the current input, feedback, materiality, and response
+surfaces. Creation or naming of a consolidated review-and-response standard,
+relocation of review mechanics, and changed disposition ownership belong to
+the second item. This preserves a safe intermediate state.
+
+### Documentation simplification
+
+Governance should contain only the persistent frame, input types and Direction
+subtypes, coarse qualification and transition, authority and mutation rules,
+the material-plan-change trigger, overrides, stops, safety, handoff semantics,
+and links to shared methods. Detailed packets, finding schemas, impact steps,
+and bounded-review mechanics belong in their shared standard.
+
+Each wrapper should follow one shape:
+
+1. purpose and eligible lifecycle position;
+2. upstream OpenSpec composition;
+3. phase-specific qualification;
+4. phase-specific work;
+5. permitted writes;
+6. validation and checkpoint; and
+7. stop and next eligible action.
+
+Wrappers link rather than restate input classification, impact reconciliation,
+review packets, bounded correction review, human judgment, overlap, and footer
+rules.
+
+The owner README presents Roadmap, Initiate, Execute, Review, and Complete as
+the five primary actions. Plan Review and Change Update are supporting and
+corrective actions. It explains one-session frame behavior, when isolated
+review runs, why bounded correction review is not independent, and which
+decisions remain with the owner. The managed agent block remains much shorter
+than the README and Governance contract.
+
+The removed binary PDF flowchart is not restored. The source-controlled
+Markdown flowchart linked from this brief is maintained with the roadmap and
+replaced only by an equally clear maintainable explanation.
+
+### Risks and mitigations
+
+- **Simplification becomes another governance layer:** use two bounded changes
+  and require every new rule to replace duplicated or conflicting guidance.
+- **Persistent frame becomes hidden or stale:** keep it visible,
+  reconstructable, and subject to explicit requalification triggers.
+- **Governance and wrappers duplicate qualification:** Governance owns coarse
+  eligibility; wrappers own exact prerequisites.
+- **Material-plan protection captures every implementation detail:** protect
+  only settled consequential decisions and preserve explicit discretion.
+- **Direction bypasses design review:** apply impact reconciliation to every
+  possible material challenge, including clear Direction.
+- **Review wrappers become mutation workflows:** wrappers remain read-only;
+  Update and Execute mutate.
+- **Mutation workflows certify themselves:** require the correction checkpoint
+  and impact set to return to the review-owning wrapper for bounded review.
+- **Bounded review becomes silently full review:** import only directly
+  affected context and leave the correction route when the effect cannot be
+  bounded.
+- **Isolated review increases cost:** use one reviewer, compact packets, exact
+  paths, no recursion, and no worker for small or bounded correction work.
+- **A stronger reviewer remains biased:** exclude the governing conversation
+  and private reasoning and include the frozen facts and challenge.
+- **Same-session transitions weaken owner control:** transition only when
+  qualified and authorized; preserve approval, material-change, remediation,
+  acceptance, and completion gates.
+- **Installation is delayed:** limit the prerequisite architecture to two
+  changes and defer broader exploration and worker isolation.
+- **The exploration plan becomes stale:** keep it pending and require Change
+  Update requalification after streamlined installation evidence.
+
 ## Standards model
 
-The kit currently has eight shared standards:
+The accepted baseline currently has eleven shared standards:
 
 - `architecture-and-design.md`
 - `change-boundaries.md`
 - `coding.md`
-- `testing-and-evidence.md`
 - `documentation.md`
 - `documentation-map.md`
+- `feedback-and-corrections.md`
 - `operations-and-handoffs.md`
+- `planning-and-exploration.md`
 - `research-and-decisions.md`
+- `roadmaps.md`
+- `testing-and-evidence.md`
 
 A shared standard exists only for durable, project-neutral rules needed by
 more than one action context. Skills load the exact standards needed for their
@@ -307,33 +873,38 @@ current sequence automatically.
 
 ## Governed lifecycle
 
-The intended v1 action surface is:
+The target owner-facing lifecycle has five primary actions:
 
-1. `roadmap-develop`
-2. `change-initiate`
-3. `change-update`
-4. `change-execute`
-5. `change-review`
-6. `change-complete`
-7. `manage-documentation`
-8. `toolkit-sync`
-9. `improvement-capture`
+```text
+Roadmap → Initiate → Execute → Review → Complete
+```
+
+Plan Review is the supporting review gate for complete pre-execution plans.
+Change Update is the corrective writer for every existing complete plan.
+Manage Documentation remains a narrow standalone support action. Toolkit Sync
+and Improvement Capture remain capability-specific support actions rather than
+primary lifecycle phases. The exact installed skill inventory is derived from
+the accepted baseline when installation is updated; the product model does not
+depend on a fixed count.
 
 The lifecycle is not a rigid automatic phase machine:
 
 - `roadmap-develop` researches and sequences but does not initiate a change.
-- `change-initiate` is the primary wrapper that activates one normally eligible
-  roadmap item, narrowly recovers a mechanically stale transition when durable
-  evidence is unambiguous, creates and checkpoints one apply-ready pending
-  change, and accepts feedback until the owner invokes execution.
-- `change-update` is a secondary outcome-preserving correction wrapper, not a
-  standing phase. Execution or review may use it after approval, or it may run
-  in a separate fresh session when that improves judgment.
+- `change-initiate` activates one eligible roadmap item, creates and
+  checkpoints its first complete Apply-ready plan, and returns to the Plan
+  Review gate.
+- `plan-review` records the gate result, launches one isolated reviewer when
+  initial independent review runs, dispositions findings, and performs later
+  bounded non-independent review of plan corrections.
+- `change-update` is the sole writer of an existing complete plan. It receives
+  authority, applies the coherent correction, validates it, and returns its
+  checkpoint and impact set to the review-owning wrapper.
 - `change-execute` invocation approves the current complete unchanged pending
   plan, records the planning transition, and carries the implementation through
   completion or a legitimate stop without a separate approval turn.
-- `change-review` independently assesses the implementation and records
-  findings durably.
+- `change-review` launches one isolated reviewer for the first completed
+  delivery result, dispositions findings, and performs bounded
+  non-independent review after every delivery mutation.
 - `change-complete` synchronizes accepted specs, archives the change, updates
   roadmap status and its next-action pointer deterministically, and stops.
 - `manage-documentation` handles an explicitly authorized standalone project
@@ -344,9 +915,10 @@ The lifecycle is not a rigid automatic phase machine:
 - `improvement-capture` routes real-work learning to the correct owner and
   governed surface.
 
-Session separation is useful when independent context materially improves
-review, acceptance, or authority control. It is not a reason to manufacture
-ceremonial pauses inside one approved action.
+Context isolation is required for the initial independent reviewer when review
+runs. Bounded correction review remains in the main governance context.
+Neither requirement creates a reason to manufacture ceremonial pauses inside
+one approved sequence.
 
 ## Installation, runtime, and upgrade architecture
 
@@ -449,7 +1021,9 @@ the installer does not guess or rewrite the surrounding project content.
 `change-update` is a planning-only correction, not a standing phase or
 permission to expand scope automatically. The change-boundary standard owns the
 update-versus-new and roadmap-fit classification; the skill owns qualification,
-approval, reconciliation, and its planning-only stop.
+approval, reconciliation, correction checkpoint, affected-surface set, and its
+planning-only stop. When the plan already has a review checkpoint, Update
+returns to Plan Review for bounded non-independent correction review.
 
 Planning actions reconstruct their target from durable roadmap, change,
 repository, and evidence records rather than chat memory.
@@ -485,13 +1059,19 @@ prevent drift.
 - **Initiate:** create and reconcile an apply-ready plan, including the
   documentation impact of each scope element; recover only a mechanically
   stale roadmap transition whose governing evidence is unambiguous; stop
-  before execution.
+  at the Plan Review gate before execution.
+- **Plan Review:** qualify initial review, launch one isolated reviewer when it
+  runs, disposition findings, and review every later plan correction over its
+  affected surfaces and directly imported context without launching another
+  independent reviewer.
 - **Execute:** finish all implementation, documentation, validation, evidence,
-  and approved corrections, reconciling the documentation plan with actual
-  work; stop before independent review.
-- **Review:** assess requirements, implementation, documentation, simplicity,
-  evidence, and acceptance; independently audit documentation; record
-  findings; do not edit implementation.
+  and approved corrections; reconcile the documentation plan with actual work;
+  return correction checkpoints and impact sets when remediation follows
+  review; stop before Change Review.
+- **Review:** independently assess the first completed result, disposition
+  findings, and perform bounded non-independent review after every later
+  delivery mutation; audit documentation; record findings; do not edit
+  implementation.
 - **Complete:** require passing review and acceptance, sync specs, archive,
   deterministically apply the authorized roadmap transition, and record the
   outcome; stop before the next item.
@@ -556,17 +1136,19 @@ repository or clone, not a linked source-repository worktree.
 
 ### Skill surface and complexity budget
 
-V1 deliberately has nine distributed skills: five primary actions
-(`roadmap-develop`, initiate, execute, review, complete), one corrective action
-(`change-update`), and three supporting actions (`manage-documentation`,
-`toolkit-sync`, `improvement-capture`). Installation and upgrade share one
-narrow helper executable.
+V1 presents five primary actions: Roadmap, Initiate, Execute, Review, and
+Complete. Plan Review is a supporting gate and Change Update is a corrective
+writer. Manage Documentation, Toolkit Sync, and Improvement Capture remain
+focused supporting actions. Installation derives the exact accepted skill
+inventory rather than relying on this conceptual grouping as a fixed count.
+Installation and upgrade share one narrow helper executable.
 
 Do not add a controller, lifecycle database, generated manifest/inventory,
 ownership registry, compatibility matrix, generic merge engine, release
-automation, telemetry, or fixture ecosystem without observed evidence that a
-smaller design cannot handle. Remove helpers, layers, tests, fixtures,
-documentation, or configuration when real use disproves their value.
+automation, telemetry, generic worker framework, nested worker chain, or
+fixture ecosystem without observed evidence that a smaller design cannot
+handle. Remove helpers, layers, tests, fixtures, documentation, or
+configuration when real use disproves their value.
 
 ### Consumer installation acceptance contract
 
@@ -623,6 +1205,22 @@ Evidence records:
 
 - Lifecycle and documentation actions are proved by using them on the actual
   remaining kit changes in this repository.
+- `streamline-governance-intake` is proved in one real source-repository
+  conversation that preserves a frame across related input, distinguishes
+  Feedback from Direction, reconciles a material mechanism change, applies a
+  clear within-plan correction under authority, and rejects an ineligible
+  phase request before wrapper invocation.
+- `unify-governed-review` proves its actual completed delivery through the new
+  isolated Change Review and, when remediation occurs, through bounded
+  non-independent correction review. Focused route checks prove the Plan
+  Review gate and correction-impact contract. The item does not claim that its
+  already-created plan crossed a gate that did not exist when that plan was
+  formed.
+- Updated toolkit installation supplies the first genuine complete source flow
+  through Plan Review, any bounded plan correction review, Execute, initial
+  Change Review, and any bounded delivery correction review. Its installed
+  acceptance then exercises one same-conversation governed flow in
+  `property-tax` when that repository offers a legitimate real task.
 - Installation and normal upgrade are proved on the owner-selected
   `property-tax` repository, an existing non-Node project with real code, data,
   generated evidence, and documentation. It has no working kit, CI, agent
@@ -640,12 +1238,50 @@ Evidence records:
 - Improvement capture starts with a problem actually observed during earlier
   implementation, installation, upgrade, or use.
 
+For both review modes, automated evidence covers route classification,
+affected-surface import, reviewer isolation, read-only enforcement, finding and
+disposition ownership, mutation authority, repeated bounded review after later
+mutations, no recursive isolated reviewer, strict OpenSpec validation, links,
+distribution, responsibility, duplication removal, and diff hygiene. Human
+acceptance confirms that an owner can predict why a related turn continues,
+why feedback does not mutate, why a material change stops, who reviewed a
+result, why a correction review is bounded and not independent, and what
+decision remains.
+
 Purpose-built acceptance repositories are rejected as primary proof.
+
+### Streamlined acceptance scenarios
+
+| Scenario | Expected behavior |
+|---|---|
+| Related question during planning | Preserve the frame, answer read-only, and do not rerun full routing. |
+| Explicit target shift | Re-establish the governed frame. |
+| Feedback about Package X | Run impact reconciliation, recommend, and do not mutate. |
+| Direction to fix path handling already required by the plan | Apply the smallest correction when current authority covers it and identify the affected review claims. |
+| Direction to replace a custom installer with Package X | Reconcile the material plan change and obtain approval before Change Update. |
+| Review requested before its lifecycle boundary | Governance rejects or redirects before invoking the wrapper. |
+| Complete initial plan | Enter the Plan Review gate. |
+| Plan Review is `not needed` | Launch no reviewer worker. |
+| Initial Plan Review runs | Use one isolated reviewer; Plan Review dispositions. |
+| Reviewed plan is mutated | Run bounded non-independent Plan Review over changed and directly affected surfaces. |
+| Completed initial execution | Enter Change Review and use one isolated reviewer. |
+| Delivery finding is accepted | Change Review dispositions; the mutation workflow does not self-remediate or self-certify. |
+| Approved implementation-only remediation | Change Execute, then bounded non-independent Change Review. |
+| Approved plan correction after delivery | Change Update, bounded Plan Review, Change Execute, then bounded Change Review. |
+| Another mutation follows bounded review | Invalidate the newly affected claims and run another bounded review. |
+| A correction cannot remain bounded | Requalify it as a material replan, strategic change, or independent outcome. |
+| Small documentation correction | Keep it inline when prompt-driven authority and boundaries permit. |
+| High-risk initial review | Select a stronger isolated reviewer model or reasoning level. |
+| Same-context correction review | Describe it as bounded, never independent. |
+| Same-context self-review of the initial result | Never represent it as independent review. |
 
 ## Strategic sequence rationale
 
-The active roadmap contains four remaining changes: documentation management,
-toolkit installation, toolkit upgrade, and improvement capture.
+The completed roadmap foundation is followed by five remaining active-sequence
+changes: governance intake, governed review, toolkit installation, toolkit
+upgrade, and improvement capture. The pending standalone exploration plan is
+preserved outside that minimum sequence until post-installation evidence
+requalifies it.
 
 ### Planning before delivery
 
@@ -689,6 +1325,42 @@ It does not add a second lifecycle router or physically consolidate normative
 standards with explanatory guides. Its planning may proceed while transition
 recovery remains active.
 
+### Streamlined intake before unified review
+
+Intake and material-change handling come first because every later review route
+depends on a stable target, lifecycle position, authority, input
+interpretation, protected-plan boundary, and affected-surface analysis. The
+item has standalone value: it prevents material design changes from bypassing
+reconciliation and makes related owner turns predictable without adding
+workers.
+
+Unified review follows because it consumes that impact set to scope bounded
+correction review. It separately changes reviewer isolation, finding
+disposition, Plan Review and Change Review parity, mutation return contracts,
+and proof. The two changes overlap Governance, standards, wrappers, accepted
+specifications, README and managed instructions, distribution language, and
+evidence, so their execution is sequential.
+
+The first item preserves the current review-mechanics owner. The second may
+consolidate review and response ownership only after the first safe
+intermediate state is accepted.
+
+### Review stabilization before installation
+
+Installation remains a complete but ineligible pending plan while both
+pre-installation items are incomplete. After they are Done, Change Update must
+reconcile the plan with:
+
+- the accepted persistent-frame and input model;
+- the accepted two-mode review architecture;
+- the actual skill inventory, owner orientation, and distribution contract;
+- unresolved credential, provenance, digest, recovery, and preservation
+  findings from the earlier independent plan review; and
+- the first real end-to-end normal-lifecycle proof.
+
+The corrected installation plan crosses the new Plan Review gate. Installation
+does not begin merely because this roadmap revision is accepted.
+
 ### Installation before upgrade
 
 Installation creates the provenance and real target state needed to prove
@@ -713,16 +1385,48 @@ system without credible evidence or consumers.
 - controller or package-manager architecture;
 - generated manifest, inventory, lock, ownership, or compatibility systems;
 - lifecycle database, hidden phase session, or default managed worktree;
+- generic worker or subagent framework;
+- worker-per-OpenSpec-command or nested-worker orchestration;
+- isolated workers for small questions, feedback, corrections, or bounded
+  correction review;
+- automatic remediation of review findings;
+- a new roadmap-review or exploration lifecycle phase;
 - generic migration system;
 - broad legacy bridge without a real adopter;
 - release automation;
 - fixture ecosystem, large synthetic acceptance dataset, or exact-prose tests;
-- automated backlog promotion or telemetry;
+- automated backlog promotion, raw transcript storage, or telemetry;
+- CLI target selection, approval, or policy decisions;
+- restoration of the removed binary flowchart PDF;
 - custom OpenSpec schema;
 - roadmap estimates, scoring, or database state; and
 - automatic transition into a later governed action.
 
 ### Conditional later work
+
+A near-term post-launch Change Update may requalify
+`strengthen-project-exploration`. Preserve proportional depth, premise
+challenge, current project grounding, primary-source research, alternatives,
+build-versus-reuse analysis, minimal and durable choices, and a substantial
+self-contained handoff. Reconsider the combined planning-and-exploration
+standard, the need for a direct `explore-develop` wrapper, and mandatory
+isolation. Simple exploration remains inline, exploration remains read-only,
+and the main wrapper remains the governing decision maker.
+
+Consider one isolated context-heavy planning worker only when real sessions
+show that planning routinely exhausts or pollutes the main context, repeated
+reads create material cost, isolation improves artifact quality, and owner
+decisions can return through a bounded handoff. Do not isolate Propose, New,
+Continue, or Fast Forward separately.
+
+Consider one isolated execution worker only when real evidence shows that
+execution transcripts overwhelm the main context, write boundaries and
+recovery are safe, exact diffs and validation remain inspectable, and material
+discoveries reliably return to Governance. Small execution and correction work
+stays inline.
+
+Generalize a worker contract only after at least two non-review worker types
+demonstrate the same stable needs. Do not design a worker platform in advance.
 
 A bounded legacy path is now eligible inside toolkit upgrade because the
 owner-selected `finance-tracker` former adopter provides an inspected Roadmap
@@ -733,7 +1437,14 @@ and platform decisions are revisited when implementation-time primary evidence
 changes. A fast workflow becomes eligible for renewed roadmap development only
 when real production-repository use shows repeated material cost in the normal
 lifecycle without corresponding safety, review, documentation, decision, or
-owner-control value. Other useful
+owner-control value. Evidence-led read-only CLI assistance remains in the
+future-ideas catalog and requires measured repeated discovery cost without
+policy automation.
+
+After real use, retain only concise operational evidence such as worker
+launches, repeated reads, approximate model burden when available, defects
+caught, rework avoided, owner interventions, latency, and failure modes. Do not
+add telemetry infrastructure or store raw transcripts. Other useful
 out-of-objective ideas require explicit owner approval before they are
 preserved.
 
@@ -792,6 +1503,19 @@ V1 is complete only when real evidence demonstrates:
 
 - one objective researched and sequenced through `roadmap-develop`;
 - one evidence-backed material roadmap revision;
+- one governed frame preserved across related owner turns and fully
+  requalified at every named trigger;
+- Question, Feedback, and Direction routed through one impact-reconciliation
+  model without allowing material approved-plan changes to bypass approval;
+- one Plan Review gate that launches no worker for `not needed` and one
+  isolated reviewer when initial independent review runs;
+- one initial isolated Change Review of completed delivery;
+- one plan mutation followed by bounded non-independent Plan Review over its
+  affected surfaces and directly imported context;
+- one delivery mutation followed by bounded non-independent Change Review over
+  its affected surfaces and directly imported context;
+- evidence that mutation workflows do not certify their own corrections and
+  later mutations invalidate the applicable review claims;
 - one roadmap item initiated into an apply-ready OpenSpec change;
 - one bounded planning correction when real learning requires it;
 - one complete execution, independent review, and human acceptance cycle;
@@ -810,8 +1534,9 @@ V1 is complete only when real evidence demonstrates:
   without claiming generic legacy compatibility;
 - one real improvement routed through issue, roadmap decision, delivery, and
   upgrade; and
-- no rejected controller, compatibility, migration, fixture, or hidden-state
-  machinery added merely for ceremony.
+- no rejected controller, compatibility, migration, fixture, hidden-state,
+  generic-worker, nested-worker, or worker-per-command machinery added merely
+  for ceremony.
 
 ## Evidence sources and limitations
 
@@ -820,6 +1545,18 @@ V1 is complete only when real evidence demonstrates:
 - Current governance, standards, skill, templates, and OpenSpec artifacts in
   this repository.
 - Active roadmap and bootstrap acceptance observations.
+- The owner-supplied 2026-07-30 streamlined-architecture recommendation and
+  roadmap-development instruction. Their complete decision-relevant rationale,
+  architecture, risks, acceptance scenarios, migration constraints, and
+  deferred initiatives are incorporated into this canonical brief so future
+  work does not depend on the original local download paths.
+- Accepted and archived `add-independent-plan-critique` evidence. Current
+  repository-wide strict validation passes, but its two owner-facing usability
+  acceptances were waived and are preserved as limitations rather than passes.
+- The independent review of the pending installation plan, including
+  unresolved credential-bearing remote, provenance identity, approval digest,
+  ignored runtime recovery, and preservation-proof findings that its later
+  Change Update must disposition.
 - The owner-approved 2026-07-27 scope reduction, cancelled
   `add-change-fast-workflow` plan preserved at commit `916e856`, and the
   project-owned future-ideas catalog and support brief.
@@ -873,6 +1610,26 @@ must be re-researched when they can change an implementation decision.
 
 Revisit this brief and the roadmap when:
 
+- either streamlined pre-installation item cannot deliver one safe,
+  independently useful intermediate result;
+- the persistent frame becomes hidden, stale, unreconstructable, or as costly
+  as full routing on every related turn;
+- current upstream OpenSpec or host isolation and model controls materially
+  differ from the planned reviewer architecture;
+- a reviewed mutation's affected-surface set cannot be determined reliably or
+  routinely expands into an unbounded review;
+- a mutation workflow can certify its own correction or a bounded correction
+  review is mislabeled independent;
+- isolated review burdens small work, cannot prove context separation, or
+  obscures finding and disposition ownership;
+- duplicated routing, materiality, review, or response rules grow rather than
+  shrink;
+- the pending installation or exploration plan cannot be coherently updated
+  against the accepted streamlined baseline;
+- real same-conversation source or installed use contradicts the lifecycle
+  sequence, owner-control model, or review-cost assumptions;
+- the maintained flowchart no longer matches the canonical roadmap and brief
+  or fails to provide an understandable mental model;
 - the planning-to-delivery bootstrap exception cannot complete atomically;
 - a roadmap item lacks standalone value or cannot be proved in one governed
   execution;
@@ -887,7 +1644,7 @@ Revisit this brief and the roadmap when:
   `manage-documentation` cannot demonstrate standalone value;
 - support briefs become ceremonial, duplicated, hidden, or too rigid;
 - a canary is mistaken for primary real-use proof;
-- installed ownership boundaries prove ambiguous in a real project; or
+- installed ownership boundaries prove ambiguous in a real project;
 - production use supplies the fast-workflow evidence named in the future-ideas
   support brief; or
 - completed-change evidence materially changes the minimum viable sequence.
