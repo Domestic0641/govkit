@@ -261,7 +261,7 @@
 
 ### 6. Streamline governance intake and material-change handling
 
-- **Status:** Ready.
+- **Status:** Active.
 - **OpenSpec change:** `streamline-governance-intake`
 - **Outcome:** An owner and agent establish one visible governed frame for a
   coherent work thread, preserve it across related turns, interpret all owner
@@ -672,8 +672,9 @@
 
 ## Next governed action
 
-Use `change-initiate streamline-governance-intake` to turn the Ready item into
-one complete Apply-ready OpenSpec plan. Initiation must preserve the current
-independent-review mechanics as the safe intermediate baseline, record the
-exact duplicated rules it will replace, and stop before execution. This
-roadmap approval does not initiate or approve that change.
+Use `change-execute streamline-governance-intake` to approve the current
+unchanged Apply-ready plan and implement item 6 through its execution
+checkpoint. Execution must preserve the current independent-review mechanics
+as the safe intermediate baseline, replace rather than layer duplicated rules,
+and stop before Change Review. This roadmap pointer reports the next eligible
+action and does not itself approve execution.
