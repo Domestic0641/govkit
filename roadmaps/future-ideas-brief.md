@@ -3,7 +3,24 @@
 This project-owned brief preserves research, options, rejected paths, candidate
 sequences, and reconsideration conditions for ideas summarized in
 [`future-ideas.md`](future-ideas.md). The catalog remains the presentation
-document. Nothing in this brief is an approved roadmap commitment.
+document. Nothing in this brief is an approved active-roadmap commitment.
+Activation requires either explicit requalification of an existing plan or
+development and approval of the applicable roadmap result.
+
+## Session audit disposition
+
+This audit preserves every useful idea raised by the streamlined-governance
+session without duplicating active V1 work or promoting rejected launch
+mechanisms.
+
+| Session idea group | Disposition | Owning surface or reason |
+|---|---|---|
+| Point-form operational instructions, visible frame and footer, shared human/reviewer disposition, bounded correction review, owner-response re-entry, and maintained Markdown flowchart | Active V1 | Items 6 and 7 and their canonical architecture brief already own delivery and proof. |
+| Installation, upgrade, and improvement capture | Active V1 | Items 8–10 already own these outcomes. |
+| Stronger project exploration | Preserve and requalify | The complete pending `strengthen-project-exploration` plan remains the detailed planning record; this brief preserves its post-core gate and decisions. |
+| Isolated planning, isolated execution, and a possible later shared worker contract | Preserve as one evidence-gated initiative | Each non-review worker has an independent evidence and authority gate; a generic contract is optional and later. |
+| Evaluated writing quality, CLI assistance, and fast workflow | Already preserved here | Their existing sections remain outside the active sequence. |
+| Hidden controller or session state, phase mutex, worker per command, nested workers, isolated small actions, automatic remediation, raw telemetry, binary flowchart restoration, and an unproved roadmap-review wrapper | Rejected for launch, not separate catalog candidates | They add no independently evidenced post-V1 outcome. Their reconsideration conditions remain with the related future idea where one exists. |
 
 ## Evaluated writing quality for Codex-authored governance documentation
 
@@ -13,21 +30,19 @@ document. Nothing in this brief is an approved roadmap commitment.
   owner feedback into a small, testable editorial system that can improve
   Codex-authored standards, skills, guides, plans, reviews, and handoffs across
   the kit.
-- **Why not now:** The active `add-documentation-management` change already
-  owns the immediate corrections exposed by the owner's feedback. It has added
-  concrete examples, a new-reader check, outcome-first introductions, and
-  passage-specific review evidence, but its remediation still needs fresh
-  independent review and owner acceptance. A general writing system, benchmark,
-  linter, or reusable writing skill would be a separate multi-change outcome
-  and would expand that change beyond its approved result.
-- **Evidence needed:** Accepted evidence from the current documentation change;
-  a representative set of real writing tasks and owner-rated examples; a
-  repeatable comparison of baseline and revised workflows; and evidence that
-  any added review, multiple-draft, or lint step improves reader understanding
-  enough to justify its time, prompt, and maintenance cost.
+- **Why not now:** The immediate `add-documentation-management` correction,
+  fresh independent review, and human acceptance are complete and archived.
+  A general writing system, benchmark, linter, or reusable writing skill would
+  still be a separate multi-change outcome and lacks evidence across several
+  later real writing tasks.
+- **Evidence needed:** A representative set of later real writing tasks and
+  owner-rated examples; a repeatable comparison of baseline and revised
+  workflows; and evidence that any added review, multiple-draft, or lint step
+  improves reader understanding enough to justify its time, prompt, and
+  maintenance cost.
 - **Related objective:** OpenSpec Governance Kit v1 is the source of the
-  observed failures and immediate corrections. This idea is not part of its
-  active minimum viable sequence.
+  observed failures and accepted immediate corrections. This broader idea is
+  not part of its active minimum viable sequence.
 
 ### Objective to investigate
 
@@ -307,9 +322,9 @@ This is a research-backed candidate sequence, not an approved roadmap.
   criteria without changing production workflows.
 - **Why first:** Later prompt, review, or tooling changes need a common measure
   of improvement and a safeguard against changing established preferences.
-- **Dependencies:** Fresh review and owner acceptance evidence from
-  `add-documentation-management`; access to the relevant past outputs and
-  owner feedback.
+- **Dependencies:** The archived `add-documentation-management` evidence,
+  relevant past outputs and owner feedback, and several later real writing
+  tasks that can test whether the accepted bounded rules remain insufficient.
 - **Primary real-use scenario:** Run the benchmark on actual governance-kit
   passages representing the five task types above. Have a fresh reader apply
   the rubric and show that it identifies the known failures without treating
@@ -378,6 +393,266 @@ This is a research-backed candidate sequence, not an approved roadmap.
 - Recheck current OpenAI model and Codex guidance when this idea enters roadmap
   development; the external guidance and measured model behavior are
   time-sensitive.
+
+## Requalify project exploration after the streamlined core
+
+- **Possible value:** Give owners one proportional, grounded, read-only way to
+  challenge a premise, investigate current project and primary evidence,
+  compare credible alternatives and build-versus-reuse choices, and hand
+  consequential reasoning to the applicable planning workflow without making
+  simple questions ceremonial.
+- **Current disposition:** Preserve the complete pending
+  [`proposal`](../openspec/changes/strengthen-project-exploration/proposal.md),
+  [`design`](../openspec/changes/strengthen-project-exploration/design.md), and
+  [`research`](../openspec/changes/strengthen-project-exploration/research.md)
+  as the detailed planning record. Cataloging this idea does not activate,
+  approve, cancel, or amend that plan.
+- **Why not now:** The plan predates the streamlined intake and review
+  architecture. Its combined planning-and-exploration standard, proposed
+  direct `explore-develop` wrapper, consumer responsibilities, skill
+  inventory, and isolation assumptions must be reconciled with accepted Items
+  6 and 7 and with real installed use.
+- **Related objective:** The current V1 roadmap deliberately keeps this plan
+  outside its active minimum sequence. Installation supplies the evidence gate
+  rather than an automatic successor transition.
+
+### Decisions to preserve
+
+- Keep upstream OpenSpec Explore as the flexible thinking engine; do not fork
+  or locally edit the generated upstream skill.
+- Preserve proportional depth, premise and audience challenge, current project
+  grounding, current primary-source research where a decision depends on it,
+  alternatives, do-nothing and use-what-exists baselines, build-versus-reuse
+  analysis, minimal and durable routes, facts and assumptions, limitations,
+  rejected paths, and revisit triggers.
+- Keep direct exploration read-only. It never creates a roadmap or OpenSpec
+  artifact, mutates a plan, changes phase, authorizes delivery, or begins
+  implementation.
+- Preserve a substantial, self-contained handoff for consequential
+  exploration so a later roadmap, initiation, or update workflow can record
+  the evidence and rationale without repeating the investigation.
+- Keep simple questions and established-pattern orientation inline. Do not
+  require a worker or fresh task merely to explore.
+- Keep exploration and independent review separate: exploration helps form or
+  reconsider a result; independent review challenges a frozen result.
+- Keep the current governed workflow as the decision maker and artifact owner.
+  Exploration supplies evidence and options, not dispositions or authority.
+
+### Decisions to requalify
+
+- Reinspect whether one combined `planning-and-exploration.md` standard still
+  has coherent ownership after review methods move to their streamlined
+  canonical owner.
+- Reassess whether a direct `explore-develop` wrapper provides independent
+  owner value or whether prompt-driven Explore plus the planning wrappers now
+  supply a clearer surface.
+- Reconcile the input model, material-plan protection, shared impact
+  assessment, lifecycle positions, footer, point-form skill contract, Plan
+  Review boundary, Change Update role, and distribution inventory with the
+  accepted streamlined core.
+- Make isolation conditional on demonstrated context or independence value.
+  Do not import the initial-review worker contract into ordinary exploration.
+- Recheck current OpenSpec Explore, Codex capabilities, model behavior,
+  primary external sources, and installed project patterns when
+  requalification begins. The existing research remains historical evidence,
+  not a claim that time-sensitive facts are still current.
+
+### Evidence and activation gate
+
+Reconsider this idea only after Items 6 and 7 are accepted and installation
+has produced a legitimate exploration need in this source repository or a real
+installed project. Requalification should show:
+
+- the exact question and owner outcome that ordinary Question, Roadmap,
+  Initiate, and Update routes do not handle clearly enough;
+- whether the existing pending outcome still has standalone value;
+- which accepted responsibilities, artifacts, specifications, distribution
+  surfaces, and proof obligations would change;
+- one simple scenario that remains lightweight and one consequential scenario
+  whose premise, sources, alternatives, and handoff materially improve the
+  later decision; and
+- the measured prompt, context, latency, and owner burden of any proposed
+  wrapper or isolated work.
+
+Use Change Update only when the requalified correction preserves the pending
+plan's outcome and coherent change boundary. If installed evidence changes the
+outcome, creates another independently useful result, or makes the work part
+of a multi-change objective, route to a separate change or roadmap development
+instead of stretching Update. A valid result of requalification is to retain
+only the shared exploration principles and cancel the direct wrapper plan.
+
+### Boundaries and rejected paths
+
+- no mandatory exploration artifact, raw transcript, hidden memory, or
+  automatic capture;
+- no new lifecycle phase or automatic transition from exploration into
+  planning or implementation;
+- no duplicated independent review inside exploration;
+- no mandatory isolated Explore, nested worker, or worker per research step;
+- no imported external brainstorming framework as a second primary workflow;
+  and
+- no assumption that the pending plan's prior owner decisions remain correct
+  after the streamlined core and installed evidence.
+
+## Evidence-gated isolated planning and execution workers
+
+- **Possible value:** Protect the main governed conversation from context-heavy
+  planning or execution while preserving one visible owner relationship,
+  exact authority, bounded handoffs, inspectable writes, recovery, evidence,
+  and review.
+- **Why not now:** V1 has one evidence-backed isolated role: the fresh
+  read-only reviewer. Source and installed sessions have not shown that a
+  non-review worker improves planning or delivery enough to justify its
+  context-transfer, write-boundary, recovery, model-selection, and failure
+  risks.
+- **Related objective:** The streamlined V1 core and installation provide the
+  normal lifecycle and real sessions needed to decide whether any non-review
+  worker is warranted. This initiative must not delay them.
+
+### Ownership contract to preserve
+
+The main governed workflow remains the parent and owns:
+
+- target and lifecycle eligibility;
+- owner input interpretation, authority, scope, and material decisions;
+- phase transitions, stops, and owner communication;
+- the authoritative plan, final checkpoint, evidence, and handoff;
+- disposition of reviewer findings and bounded correction review; and
+- acceptance, completion, archive, roadmap effects, and external actions.
+
+An isolated planning worker may inspect an exact packet and return a candidate
+plan, research result, affected-surface analysis, assumptions, limitations,
+and open decisions. It never approves its result, supplies owner Direction,
+changes lifecycle state, or initiates execution.
+
+An isolated execution worker may mutate only the exact authorized write set
+and return its checkpoint, diff, validation, discoveries, limitations, and
+impact set. It never replans, broadens scope, changes protected plan meaning,
+spawns nested workers, dispositions findings, reviews or certifies itself,
+accepts delivery, completes, archives, pushes, publishes, deploys, or performs
+another external action without separate authority.
+
+### Conditional evidence gates and candidate sequence
+
+Each stage is optional, separately authorized, independently useful, and
+allowed to end the initiative.
+
+#### 1. Measure representative sessions
+
+- Select real source-repository and installed-project sessions across
+  planning and execution.
+- Inspect them locally and read-only. Preserve concise redacted measurements,
+  not transcripts or unrelated project content.
+- Separate necessary judgment and safety checks from accidental repetition,
+  context pollution, mechanical discovery, and avoidable tool output.
+- Measure context size, repeated reads, model and token burden where reliable,
+  elapsed time, latency, failures, lost decisions, incorrect scope, defects,
+  rework, recovery events, and owner interventions.
+- Compare simpler alternatives first: tighter packets, less command output,
+  better canonical links, point-form procedures, read-only CLI context
+  compilation, or keeping the work inline.
+
+If the evidence does not show a material correctable problem, stop with no
+non-review worker.
+
+#### 2. Prove one coherent planning worker, if justified
+
+- Give one worker the complete bounded planning outcome rather than one worker
+  per Propose, New, Continue, or Fast Forward command.
+- Freeze the input packet and define exact permitted investigation, output,
+  prohibited writes, decisions that must return to the owner, and failure
+  recovery.
+- Let the parent workflow verify and own the candidate plan, applicable
+  independent review, approval boundary, and checkpoint.
+- Prove the worker on one real context-heavy plan and compare quality, missing
+  decisions, repeated reads, context burden, latency, cost, and owner effort
+  with the normal inline route.
+
+Acceptance of a planning worker does not authorize an execution worker.
+
+#### 3. Prove one execution worker, only after a separate safety decision
+
+- Require real evidence that execution output overwhelms the main context or
+  causes errors that a bounded worker can reduce.
+- Define exact write paths, dependency evidence, recovery behavior, command
+  boundaries, checkpoint identity, and escalation for material discoveries.
+- Keep planning changes with Change Update and consequential choices with the
+  owner. Stop rather than let the worker reinterpret scope.
+- Have the parent inspect the exact diff, validation, evidence, and impact set
+  before ordinary Change Review.
+- Prove partial failure and recovery without hidden worktrees, destructive Git
+  recovery, fabricated evidence, or self-certification.
+
+Execution-worker rejection is a valid result even when a planning worker was
+accepted.
+
+#### 4. Consider a generic worker contract only after repeated proof
+
+Generalize only when at least two accepted non-review worker types demonstrate
+the same stable needs for:
+
+- packet identity and bounded context;
+- authority and permitted reads or writes;
+- checkpoints and overlap;
+- discoveries, escalation, and owner decisions;
+- partial failure and recovery;
+- structured return, evidence, and limitations; and
+- parent verification and handoff.
+
+Do not make a generic contract the expected end state. Retaining distinct
+workers or no workers may remain clearer and safer.
+
+### Cost, model, and evidence policy
+
+Record only concise aggregate evidence needed for the decision:
+
+- worker launches and avoided launches;
+- repeated reads and context transferred;
+- input and output tokens when reliably available;
+- selected model and reasoning level;
+- latency, failures, retries, and recovery;
+- defects caught or introduced;
+- rework avoided or created; and
+- owner decisions and interventions.
+
+Recheck current model capabilities, isolation guarantees, reasoning controls,
+and prices only when this idea is activated. Do not create a standing model
+optimizer, automatic model router, telemetry subsystem, or raw transcript
+store. Lower tokens, latency, or price count only when authority, technical
+quality, evidence, recovery, and owner control remain at least as strong.
+
+### Relationship to CLI assistance
+
+This initiative and
+[evidence-led CLI assistance](#evidence-led-cli-assistance-for-governed-workflows)
+may use the same read-only session evidence, but they solve different problems:
+
+- CLI assistance compiles deterministic discovery and qualification facts.
+- Non-review workers bound context-heavy cognitive planning or authorized
+  implementation work.
+
+Evidence for one does not activate the other. Do not build duplicate
+measurement or session-storage infrastructure merely because both need a
+baseline.
+
+### Rejected paths and reconsideration
+
+- no generic worker platform before accepted non-review consumers;
+- no worker per OpenSpec command, nested worker chain, or worker for small
+  questions, feedback, corrections, or documentation edits;
+- no automatic remediation, replan, review disposition, self-review,
+  self-certification, acceptance, completion, or archive;
+- no hidden durable phase state, global lifecycle lock, raw transcripts, or
+  telemetry;
+- no worker-selected target, owner approval, scope expansion, model policy, or
+  external action; and
+- no assumption that a stronger or cheaper model automatically improves the
+  governed result.
+
+Reconsider each stage only when the preceding evidence identifies a concrete
+consumer and proves that isolation is better than a simpler inline or
+mechanical improvement. Zero non-review workers and no generic contract remain
+successful evidence-based outcomes.
 
 ## Evidence-led CLI assistance for governed workflows
 

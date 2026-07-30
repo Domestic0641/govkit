@@ -1,8 +1,9 @@
 # Future ideas
 
-Ideas here are not approved roadmap commitments. They remain outside the active
-sequence until the owner explicitly develops and approves a roadmap objective.
-Detailed research and rationale live in the
+Ideas here are not approved active-roadmap commitments. They remain outside the
+active sequence until the owner explicitly requalifies an existing plan or
+develops and approves the applicable roadmap result. Detailed research and
+rationale live in the
 [`future-ideas support brief`](future-ideas-brief.md).
 
 ## Evaluated writing quality for Codex-authored governance documentation
@@ -10,15 +11,62 @@ Detailed research and rationale live in the
 - **Possible value:** Turn recurring owner feedback into a small, testable
   editorial system that improves whether people can understand and act on
   Codex-authored standards, skills, guides, plans, reviews, and handoffs.
-- **Why not now:** `add-documentation-management` owns the immediate writing
-  corrections and still needs fresh independent review and owner acceptance.
-  A benchmark, editorial workflow, linter, or reusable writing skill would be
-  a separate multi-change outcome.
-- **Reconsider when:** Accepted documentation evidence and several real writing
-  tasks show that the bounded rules do not consistently produce clear,
-  technically faithful writing.
+- **Why not now:** The immediate documentation correction is accepted and
+  archived. A benchmark, editorial workflow, linter, or reusable writing skill
+  remains a separate multi-change outcome and lacks evidence across several
+  later real writing tasks.
+- **Reconsider when:** Several later real writing tasks show that the accepted
+  bounded rules do not consistently produce clear, technically faithful
+  writing.
 - **Supporting rationale:** See
   [Evaluated writing quality](future-ideas-brief.md#evaluated-writing-quality-for-codex-authored-governance-documentation).
+
+## Requalify project exploration after the streamlined core
+
+- **Possible value:** Provide proportional, grounded, read-only exploration
+  that challenges the premise, investigates the current project and primary
+  sources, compares credible alternatives and build-versus-reuse choices, and
+  returns a substantial decision handoff without burdening simple questions.
+- **Existing asset:** The complete pending
+  [`strengthen-project-exploration` plan](../openspec/changes/strengthen-project-exploration/proposal.md)
+  preserves the original research and design. Cataloging the idea does not
+  activate, approve, cancel, or amend that plan.
+- **Why not now:** Its combined-standard ownership, proposed direct wrapper,
+  and isolation assumptions predate the streamlined intake and review
+  architecture. Installation and real use must first provide the evidence
+  needed to requalify those decisions.
+- **Reconsider when:** Items 6 and 7 are accepted and installed use shows a
+  real exploration need. Reinspect current OpenSpec and Codex behavior, then
+  use Change Update only if the corrected result preserves the plan's outcome;
+  otherwise route the changed strategy or independent outcome normally.
+- **Supporting rationale:** See
+  [Requalify project exploration](future-ideas-brief.md#requalify-project-exploration-after-the-streamlined-core).
+
+## Evidence-gated isolated planning and execution workers
+
+- **Possible value:** Keep the main governed conversation understandable when
+  context-heavy planning or execution would otherwise exhaust it, while
+  preserving owner decisions, exact authority, inspectable writes, recovery,
+  and governing review.
+- **Why not now:** V1 needs only isolated independent reviewers. Real source
+  and installed sessions have not proved that non-review worker isolation
+  improves quality or cost enough to justify its handoff, write-boundary,
+  recovery, and model-selection risks.
+- **Evidence gate:** Measure representative sessions first. Record concise
+  aggregate evidence for context load, repeated reads, model and token burden
+  where reliable, latency, failures, defects, rework, and owner interventions.
+  Do not retain raw transcripts or add telemetry.
+- **Candidate sequence:** If evidence warrants it, separately prove one
+  coherent planning worker. Only after its acceptance and a separate safety
+  decision consider one execution worker. Consider a generic worker contract
+  only if at least two accepted non-review worker types demonstrate the same
+  stable packet, authority, checkpoint, recovery, and handoff needs.
+- **Reconsider when:** Installed use shows repeatable context or quality
+  failures that cannot be addressed more simply. Evidence may end the idea
+  after any stage; zero non-review workers and no generic contract are valid
+  outcomes.
+- **Supporting rationale:** See
+  [Evidence-gated non-review workers](future-ideas-brief.md#evidence-gated-isolated-planning-and-execution-workers).
 
 ## Evidence-led CLI assistance for governed workflows
 
@@ -61,3 +109,17 @@ Detailed research and rationale live in the
   decision, safety, documentation, review, or owner-control value.
 - **Supporting rationale:** See
   [Explicit fast workflow](future-ideas-brief.md#explicit-fast-workflow-for-small-changes).
+
+## Session audit disposition
+
+- **Already owned by active V1:** point-form skills and managed instructions,
+  the visible frame and compact footer, shared human/reviewer assessment,
+  bounded post-mutation review, owner-response re-entry, the maintained
+  Markdown flowchart, installation, upgrade, and improvement capture.
+- **Preserved beyond V1:** the five entries above. Cost and model choice is
+  evidence for non-review worker evolution rather than a separate product.
+- **Rejected launch mechanisms, not catalog candidates:** hidden controller or
+  session state, phase mutex, worker per command, nested workers, isolating
+  small questions or corrections, automatic remediation, raw telemetry,
+  restoration of the binary flowchart, and a new roadmap-review wrapper
+  without evidence of an independent owner-facing need.
