@@ -603,12 +603,13 @@
   matching accepted specifications, rerun strict validation, and record the
   replacement evidence. This remains within the approved intent and requires
   no new outcome.
-- **Status:** Resolved in execution; fresh independent Change Review pending.
+- **Status:** Resolved and independently re-reviewed.
 - **Resolution evidence and limitation:** The two matching accepted
   requirements now use the same normative form as the corrected deltas, and
   `openspec validate add-independent-plan-critique --strict` passes. The
   broader repository check still exposes separate legacy requirement-form
   errors in accepted specifications outside this change's two corrected
   requirements; that limitation is recorded in `evidence.md` and does not
-  alter this change's outcome. A later independent Change Review must verify
-  the remediated delivery and evidence.
+  alter this change's outcome. Independent Change Review at
+  `d54fd722b185e02776d595228f41b6e0dea8f0a5` verified the remediated delivery
+  and evidence.
