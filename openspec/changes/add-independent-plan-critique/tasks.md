@@ -87,3 +87,14 @@
 - [x] 12.4 Update the shared standard, initiation and Update wrappers, governance router, and owner README without changing ordinary autonomous review or roadmap-development behavior.
 - [x] 12.5 Apply a context-isolated fresh-reader check and exercise `Ready`, correction-needed, pending, approved, and retained-parent handoffs; verify authority, links, distribution, strict OpenSpec validation, and diff hygiene.
 - [x] 12.6 Record the correction evidence and invalidated review surface, checkpoint only exact remediation paths, and stop for fresh independent review.
+
+## 13. Simplify direct review and feedback assessment
+
+- [x] 13.1 Record Feedback Item 14 and reconcile the approved separation among internal initiation review, direct plan review, assessment-only Update, owner authority, and proportional re-review across the proposal, design, research, and affected delta specifications.
+- [ ] 13.2 Replace direct plan review's state-based routing with one complete-plan review path that returns non-actionable results directly and sends actionable findings to assessment-only Update.
+- [ ] 13.3 Add one shared feedback-assessment procedure that separates reviewer findings and suggested remedies from governing dispositions and exact correction recommendations; make initiation and Update consume it without repeating open-ended review.
+- [ ] 13.4 Give Update proportionate access to repository evidence, research, decision standards, and upstream OpenSpec Explore within its outcome-preserving boundary; preserve `strengthen-project-exploration` as the owner of the later shared wrapper and depth method.
+- [ ] 13.5 Update governance and owner orientation with the smallest direct-review explanation, preserving roadmap review and post-execution `change-review`.
+- [ ] 13.6 Run a context-isolated fresh-reader check over the changed standard, skills, governance, and README; apply useful in-scope comments and record the packet, result, dispositions, and limitations.
+- [ ] 13.7 Exercise internal initiation review, direct `Ready`, Optional, actionable, direct-owner-feedback, retained-parent, exploration, and re-review routes; verify no duplicate critique, unauthorized edit, extra reviewer skill, phase, or exploration-scope transfer.
+- [ ] 13.8 Run strict OpenSpec validation, focused links, distribution and responsibility checks, `git diff --check`, record evidence, checkpoint exact remediation paths, and stop for fresh independent post-execution review.

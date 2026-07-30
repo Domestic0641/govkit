@@ -432,3 +432,37 @@
   semantics and its useful wording clarifications were applied. Focused route,
   link, distribution, strict OpenSpec, and diff checks are recorded in
   `evidence.md`.
+
+## Feedback Item 14: Direct review and feedback assessment need distinct roles
+
+- **Source and checkpoint:** Owner design feedback after execution checkpoint
+  `02c2fa7`.
+- **Feedback:** Internal initiation review should remain part of
+  `change-initiate`. A separately invoked `plan-review` should review any
+  complete plan without state-based routing. Reviewer findings may include a
+  suggested remedy, but actionable feedback should flow to assessment-only
+  `change-update`, which supplies the governing disposition and exact
+  correction recommendation. Non-actionable results should not incur a
+  duplicate Update pass. Initiation and Update should use the same underlying
+  feedback-assessment rules, and Update should have proportionate access to
+  planning investigation and exploration resources within its narrower
+  authority.
+- **Evidence and assessment:** The delivered direct entry point routes by
+  pending, approved, or active state and repeats review-only exceptions in
+  initiation and Update. That obscures the simpler actor split and risks
+  duplicate analysis. The shared standard already separates reviewer advice
+  from governing dispositions and supports common owner-decision and
+  re-review rules. A complete-plan direct route plus one shared
+  feedback-assessment procedure preserves those protections with fewer
+  branches. The separate `strengthen-project-exploration` change already owns
+  the future shared wrapper and depth method, so this correction may add only
+  bounded upstream Explore access and must not edit that plan.
+- **Owner decision:** Approved the design and explicitly authorized planning
+  reconciliation plus bounded execution.
+- **Disposition and correction route:** Plan and remediate. Reconcile the
+  affected plan and capability deltas; update `plan-review`,
+  `change-initiate`, `change-update`, the shared standard, governance router,
+  and owner README; preserve ordinary roadmap review, post-execution review,
+  and the separate exploration change's ownership.
+- **Status:** In bounded remediation; fresh independent review remains
+  required.

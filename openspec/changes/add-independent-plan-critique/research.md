@@ -190,50 +190,44 @@ After review:
 - a fundamental reframe or several interacting invalidations require a full
   fresh review.
 
-During unfinished initial planning, initiation owns reconciliation. After
-plan-only approval or entry into execution or review, `change-update` owns the
-material plan revision, marks the old review surface stale, and completes
-required focused or full plan review before delivery resumes. Post-execution
-`change-review` remains necessary and does not substitute for pre-remediation
-plan review.
+During ordinary initial planning, initiation uses the shared
+feedback-assessment procedure and owns reconciliation. For a separately
+requested direct plan review, actionable findings flow to assessment-only
+`change-update` regardless of whether the complete plan is pending or already
+approved. Update forms the governing recommendation but changes nothing until
+the owner authorizes an exact correction. Later material plan revisions mark
+the old review surface stale and complete required focused or full plan review
+before delivery resumes. Post-execution `change-review` remains necessary and
+does not substitute for pre-remediation plan review.
 
 ## Direct owner-requested review
 
-The initial design required owners to choose the owning planning workflow:
-
-- pending initial plan: start a fresh task with
-  `change-initiate <change>` and ask it to independently review the current
-  checkpoint before execution;
-- approved plan: invoke `change-update <change>` for assessment-only
-  independent plan review, with no artifact correction until the owner
-  approves an exact disposition;
-- unfinished execution or review: make the same assessment request to the
-  governing phase, which composes read-only Update.
-
 An explicit owner request runs review even when autonomous classification was
-previously `not needed`.
+previously `not needed`. The public route is always
+`plan-review <change>` for one complete plan and checkpoint. The skill does
+not need to infer whether initiation, Update, execution, or review owns the
+plan merely to conduct the same advisory assessment.
 
-Post-execution owner feedback identified a simpler public route. Add
-`plan-review <change>` as a thin supporting skill that discovers the named
-plan's state and composes the existing owner above. The skill does not own the
-common review method, a lifecycle phase, findings, dispositions, planning
-edits, implementation, or approval. The three planning consumers continue
-applying the shared standard directly rather than calling the entry-point
-skill.
+The reviewer discovers issues openly. Its output contains findings, evidence,
+consequences, suggested remedies, and a verdict; the suggested remedy is not a
+disposition or exact plan-change decision. `Ready` and non-actionable optional
+advice return directly. Blocking, `Should fix`, and human-judgment findings
+flow immediately to assessment-only Update; optional advice follows only when
+the owner asks to pursue it.
 
-This keeps the state-aware authority of initiation and Update while removing
-the requirement that an owner know which one to invoke. It also matches the
-planned `explore-develop` shape: a direct supporting entry point composes
-canonical behavior without becoming a nested phase or shared library
-subroutine.
+Update treats that output as feedback. It reuses the review packet, verifies
+only material claims that need confirmation, and does not repeat the
+open-ended critique. It records `accept`, `reject`, `defer`, or `pending owner
+decision`, then produces the governing recommendation, exact affected
+artifacts, correction set, proof, and re-review effect. Review and assessment
+remain unable to edit planning, readiness, approval, roadmap, implementation,
+or delivery state until the owner authorizes an exact option.
 
-A later owner correction narrows that composition. An explicit `plan-review`
-request may be informational, so the selected workflow receives a one-shot
-review-only authority envelope. It may run assessment and preserve
-`plan-review.md`, but it always returns the verdict and choices before any
-planning, readiness, approval, roadmap, implementation, or delivery edit.
-This applies even when initiation or a retained parent phase would ordinarily
-have broader authority.
+This separation also preserves ordinary internal planning review.
+`change-initiate` and `roadmap-develop` apply the same reviewer and
+feedback-assessment rules at their own approval boundaries and reconcile
+within their existing authority. They do not invoke the owner-facing
+`plan-review` entry point.
 
 ## Manual fresh-review fallback
 
@@ -328,9 +322,15 @@ different timing, independence, and outputs. Do not edit the generated
   history and staleness difficult to inspect.
 - **Create an empty review file for every simple plan:** ceremonial.
 - **Create a standalone plan-review phase or make every consumer invoke the
-  entry-point skill:** rejected because initiation and Update already own the
-  relevant planning states and the shared standard owns the common method.
-- **Let the selected workflow apply obvious review corrections:** rejected
+  entry-point skill:** rejected because initiation and roadmap development
+  already own ordinary internal review and the shared standard owns the
+  common method.
+- **Add a second public reviewer skill:** rejected because automatic subagent
+  and owner-mediated fresh-task review are transports for the same reviewer
+  contract, not distinct workflows.
+- **Send non-actionable results through Update:** rejected because there is no
+  feedback disposition or correction proposal for Update to add.
+- **Let assessment apply obvious review corrections:** rejected
   because a direct review request may be informational and does not itself
   authorize remediation.
 - **Ask whether the owner is merely curious before running review:** rejected

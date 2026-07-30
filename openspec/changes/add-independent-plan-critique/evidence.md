@@ -672,3 +672,26 @@ behavior, evidence, acceptance, architecture, or implementation scope.
 - **Review status:** Feedback Item 13 and its changed authority, handoff,
   documentation, evidence, and Human Acceptance 1 surfaces require fresh
   independent review. This execution does not certify its own remediation.
+
+## Simplified direct-review approval
+
+- **Feedback:** Feedback Item 14 identifies that state-based direct-review
+  routing obscures the distinction between open-ended reviewer discovery and
+  Update's response to feedback, while sending non-actionable results through
+  Update would duplicate work.
+- **Owner decision:** The owner approved one complete-plan direct review
+  route, internal initiation review, assessment-only Update for actionable
+  direct-review findings, one shared feedback-assessment procedure, and
+  proportionate Update investigation and exploration. The owner then
+  authorized planning reconciliation and bounded execution.
+- **Approval disposition:** Plan and remediate.
+- **Approved implementation boundary:** Update the direct-review,
+  initiation, Update, shared-standard, governance, and owner-orientation
+  surfaces plus this change's directly related plan, capability deltas, tasks,
+  findings, and evidence. Preserve ordinary roadmap review, post-execution
+  `change-review`, and the separate `strengthen-project-exploration` plan.
+- **Review effect:** Feedback Item 14 invalidates direct-review routing,
+  feedback assessment, Update investigation, documentation, evidence, and
+  Human Acceptance 1. Earlier classification, packet, reviewer-selection,
+  roadmap, manual-transport, and post-execution-review results remain valid
+  where unchanged.

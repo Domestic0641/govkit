@@ -57,9 +57,10 @@ result, and limitations in `plan-review.md` under the change root.
 classification SHALL be recorded concisely in `design.md` or one existing
 planning artifact without creating an empty `plan-review.md`.
 
-It SHALL reconcile accepted findings across affected artifacts, repeat the
-complete quality gate and strict validation, and apply the shared model and
-reasoning guidance. The reviewer SHALL challenge the selected approach,
+It SHALL apply the shared feedback-assessment procedure, distinguish reviewer
+advice from its own dispositions, reconcile accepted findings across affected
+artifacts, repeat the complete quality gate and strict validation, and apply
+the shared model and reasoning guidance. The reviewer SHALL challenge the selected approach,
 identify existing behavior that may already solve the problem, inspect
 relevant built-ins and dependency choices, and compare credible alternative
 designs. Unresolved blocking findings and required human decisions SHALL
@@ -71,7 +72,7 @@ prevent Apply readiness. Optional preference alone SHALL NOT block the plan.
 
 #### Scenario: Planning agent reconciles review
 - **WHEN** the reviewer returns findings
-- **THEN** the governing planning agent records dispositions, updates every affected artifact, repeats validation, and preserves unresolved blocking or human decisions as Apply-readiness blockers
+- **THEN** the governing planning agent verifies the supplied evidence as needed, records dispositions and its governing recommendation without repeating the open-ended critique, updates every affected artifact, repeats validation, and preserves unresolved blocking or human decisions as Apply-readiness blockers
 
 #### Scenario: Preference does not block readiness
 - **WHEN** a reviewer supplies only an optional preference with no material requirement, risk, decision, or proof effect
@@ -93,24 +94,28 @@ prevent Apply readiness. Optional preference alone SHALL NOT block the plan.
 - **WHEN** the host permits reviewer model selection
 - **THEN** initiation prefers a reviewer more capable than the planner, recommends Codex `gpt-5.6-sol` with at least medium reasoning, uses high reasoning for highly complex or high-risk work, and records the actual configuration or limitation
 
-### Requirement: Owner-requested review of a pending plan
+### Requirement: Internal review of a pending plan
 Before initial planning becomes terminal, initiation SHALL allow the owner to
-request independent review by explicitly invoking `change-initiate` or the
-supporting `plan-review` entry point for a named existing change and
-checkpoint. The supporting entry point SHALL compose initiation rather than
-owning the planning phase or artifacts. Initiation SHALL treat that request as
-sufficient reason to run the shared method even if autonomous classification
-was previously `not needed`. It SHALL preserve the risk classification and
-separately record the owner-requested review trigger. The fresh reviewer SHALL
-form findings before the governing planning agent edits any artifact.
+request independent review through the current planning workflow for a named
+change and checkpoint. Initiation SHALL treat that request as sufficient reason
+to run the shared method even if autonomous classification was previously
+`not needed`. It SHALL preserve the risk classification, separately record the
+owner-requested trigger, and apply the same shared feedback-assessment
+procedure used by Update. The fresh reviewer SHALL form findings before the
+planning agent edits any artifact.
 
-#### Scenario: Owner requests review of an existing pending change
-- **WHEN** the owner invokes initiation directly or through `plan-review` for a named complete but still pending plan and asks for independent review before execution
-- **THEN** a direct initiation request follows the ordinary boundary, while a `plan-review` route writes only the advisory review record and returns every verdict for an explicit owner choice before reconciliation or readiness changes
+A separately invoked owner-facing `plan-review` SHALL conduct its own
+review-only route and SHALL NOT re-enter initiation. If that direct review
+returns actionable feedback, assessment-only Update owns the governing
+recommendation and later authorized correction.
 
-#### Scenario: Existing plan is already terminal
-- **WHEN** the owner requests independent plan review after plan-only approval or entry into execution or review
-- **THEN** initiation routes the request to assessment-only `change-update` or the unfinished governing phase instead of reopening initial planning
+#### Scenario: Owner requests review inside initial planning
+- **WHEN** the owner asks the current initiation workflow to independently review its complete pending plan
+- **THEN** initiation applies the ordinary internal review and feedback-assessment boundary, reconciles authorized findings, and repeats its readiness gate
+
+#### Scenario: Owner invokes the direct review skill
+- **WHEN** the owner separately invokes `plan-review` for the same complete pending plan
+- **THEN** initiation is not reopened; the supporting skill returns non-actionable results directly or sends actionable findings to assessment-only Update
 
 ### Requirement: Honest initiation continuation without an isolated reviewer
 When required review lacks an isolated reviewer, `change-initiate` SHALL finish
