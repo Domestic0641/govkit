@@ -287,7 +287,18 @@
 - **Boundaries:** Keep the current independent-review mechanics and their
   canonical owner intact. This item may revise intake, materiality, feedback,
   direction, impact reconciliation, mutation authority, and duplicated
-  response rules, but it must not create a partially populated
+  response rules. It also establishes the common concise, action-first
+  point-form structure for every kit-owned operational skill and managed agent
+  instruction: eligibility, inputs, authority gate, ordered procedure,
+  permitted writes, review or correction gate, validation and evidence,
+  checkpoint, and stop with the next eligible action. Every gate must name its
+  entry condition, passing route, correction or return route, permitted
+  mutations, and stopping point. Shared rules are linked rather than copied;
+  rationale remains in briefs, designs, and standards. The final footer stays
+  as the compact visible frame anchor and adds the current lifecycle position
+  or gate, while the complete approved scope remains in the pre-mutation state
+  declaration. The footer reports state and never activates a phase or
+  authorizes mutation. This item must not create a partially populated
   `review-and-response.md`, relocate review mechanics, change finding
   disposition ownership, remove review from Initiation, add isolated review
   workers, automate review transitions, add enhanced Explore, install the kit,
@@ -324,6 +335,15 @@
 - **Boundaries:** Preserve roadmap development's one internal independent
   challenge. Direct eligible owner-requested Plan Review always runs;
   autonomous Plan Review retains `required`, `recommended`, and `not needed`.
+  Express the Plan Review and Change Review procedures in the common
+  point-form structure established by the intake change. Each initial-review
+  and correction-review gate must state its entry condition, passing route,
+  correction or return route, mutation boundary, imported-context boundary,
+  and stop. Preserve the compact footer as the continuity anchor, including
+  the exact lifecycle gate reached, without treating it as review evidence or
+  authority. Prove through a fresh-reader scenario and focused structural
+  checks that an owner or agent can follow each gate from top to bottom and
+  that shared review rules are linked rather than duplicated.
   Use no isolated planner, execution worker, generic agent framework, nested
   worker chain, worker per OpenSpec command, automatic correction, recursive
   independent reviewer, new roadmap-review skill, enhanced Explore, or

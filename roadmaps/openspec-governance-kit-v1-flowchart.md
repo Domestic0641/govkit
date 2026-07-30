@@ -56,6 +56,42 @@ a small delta check. A target shift, lifecycle boundary, possible material plan
 change, expanded authority or consequence, or unreliable checkpoint triggers
 full requalification.
 
+## How instructions and the footer preserve the frame
+
+```mermaid
+flowchart LR
+    SD[Full state declaration<br/>phase · lifecycle · authority · approved scope · checkpoint]
+    EL[Eligibility + inputs]
+    AG{Authority gate}
+    OP[Ordered point-form procedure]
+    WR[Permitted writes]
+    RG{Review or correction gate}
+    VE[Validation + evidence]
+    CP[Trusted checkpoint]
+    ST[Stop + next eligible action]
+    FT[Compact final footer<br/>phase · lifecycle gate · approval evidence · mode · target · checkpoint · next action]
+    NT[Next related turn<br/>lightweight frame check]
+    RQ[Requalify or return to owner]
+
+    SD --> EL --> AG
+    AG -->|qualified| OP --> WR --> RG
+    AG -->|not qualified| RQ
+    RG -->|passes| VE --> CP --> ST --> FT --> NT
+    RG -->|correction, requalification,<br/>or owner decision| RQ
+    NT -->|frame still reliable| EL
+    NT -->|material delta| SD
+```
+
+Every kit-owned operational skill and managed agent instruction uses concise,
+action-first point form. Each gate names its entry condition, passing route,
+correction or return route, permitted mutations, and stopping point. Shared
+rules are linked rather than copied.
+
+The full declaration establishes or requalifies authority and records the
+approved scope. The footer is deliberately smaller: it keeps the current frame
+and lifecycle gate visible at handoff, but it never activates a phase, supplies
+approval, or authorizes mutation.
+
 ## How owner input is handled
 
 ```mermaid
@@ -245,6 +281,11 @@ crossed the new Plan Review gate.
   context and is not independent.
 - Every later mutation receives another bounded review.
 - Mutation workflows do not certify themselves.
+- Kit-owned operational skills and managed agent instructions use one concise,
+  action-first point-form sequence.
+- Every gate names its entry, pass, return, mutation, and stop conditions.
+- The full declaration carries approved scope; the compact footer carries the
+  visible lifecycle position and never grants authority.
 - Small questions, feedback, corrections, and mutations stay inline.
 - No hidden controller, generic worker system, nested worker chain, or worker
   per OpenSpec command is part of launch.

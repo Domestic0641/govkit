@@ -157,7 +157,10 @@ standard owns support records, checkpoints, and detailed handoff procedure.
 Skills own target qualification and ordered procedure; standards own reusable
 classification; guides orient humans; specifications define behavior; and
 project briefs such as this one preserve rationale rather than restating
-operational instructions.
+operational instructions. All kit-owned operational skills and managed agent
+instructions use concise, action-first point form so their procedures and gates
+can be followed from top to bottom. Generated upstream OpenSpec skills remain
+version-sensitive dependencies and are composed rather than directly rewritten.
 
 ### Authority and transition
 
@@ -627,9 +630,11 @@ Efficiency controls are:
 The target ownership is:
 
 - **Managed root `AGENTS.md` block:** minimal always-loaded routing,
-  phase-request meaning, and footer trigger.
+  phase-request meaning, state-declaration trigger, and footer trigger, written
+  as a short point-form decision ladder.
 - **`GOVERNANCE.md`:** persistent frame, input classification, authority,
-  coarse phase qualification, lifecycle transitions, stops, and safety.
+  coarse phase qualification, lifecycle transitions, stops, safety, and the
+  canonical point-form state declaration and footer.
 - **Shared review and response standard after the review change:** initial and
   bounded review protocols, approved-plan materiality, impact reconciliation,
   findings, dispositions, human judgment, records, and correction routing.
@@ -666,26 +671,60 @@ the material-plan-change trigger, overrides, stops, safety, handoff semantics,
 and links to shared methods. Detailed packets, finding schemas, impact steps,
 and bounded-review mechanics belong in their shared standard.
 
-Each wrapper should follow one shape:
+All kit-owned operational skills and managed agent instructions are concise,
+action-first, and point-form. Explanatory rationale may remain prose in briefs,
+design records, specifications, and standards; executable procedures and gates
+must not be buried in narrative paragraphs. Generated upstream OpenSpec skills
+are not edited directly. Their governed wrappers identify and compose the
+version-sensitive mechanics they use.
 
-1. purpose and eligible lifecycle position;
-2. upstream OpenSpec composition;
-3. phase-specific qualification;
-4. phase-specific work;
-5. permitted writes;
-6. validation and checkpoint; and
-7. stop and next eligible action.
+Each governed skill follows one scannable shape:
+
+1. **Eligibility:** state its purpose, target, and eligible lifecycle position.
+2. **Inputs:** identify the required artifacts, evidence, and upstream OpenSpec
+   composition.
+3. **Authority gate:** qualify the request, mode, phase, scope, and owner
+   authority before mutation.
+4. **Ordered procedure:** give short, action-first steps for the
+   phase-specific work.
+5. **Permitted writes:** name the surfaces it may and may not mutate.
+6. **Review or correction gate:** route initial review, bounded correction
+   review, requalification, or owner decision as applicable.
+7. **Validation and evidence:** name the checks and durable proof.
+8. **Checkpoint:** create or identify the trusted result and remaining dirt.
+9. **Stop and next action:** stop at the lifecycle boundary and name only the
+   next eligible action.
+
+Every gate states, in point form:
+
+- its entry condition;
+- the route when the gate passes;
+- the correction, requalification, or owner-return route when it does not;
+- the mutations permitted while resolving it; and
+- the exact stopping point.
 
 Wrappers link rather than restate input classification, impact reconciliation,
 review packets, bounded correction review, human judgment, overlap, and footer
-rules.
+rules. Structural checks detect duplicated procedural rules and stale
+narrative versions; a fresh reader must be able to follow each wrapper and
+predict its gates without reconstructing the procedure from multiple files.
+
+The full state declaration appears at phase entry, requalification, and before
+state-changing work when required. The shorter final footer remains on every
+response as the visible continuity anchor. It contains one concise point-form
+line for phase, lifecycle position or gate, approval evidence, mode, selected
+target, checkpoint, next recommended action, and the reason control returned.
+It omits `Approved scope`, which belongs in the complete pre-mutation
+declaration. The footer reports the current frame; it neither activates a
+phase, supplies approval, nor authorizes the next mutation.
 
 The owner README presents Roadmap, Initiate, Execute, Review, and Complete as
 the five primary actions. Plan Review and Change Update are supporting and
 corrective actions. It explains one-session frame behavior, when isolated
 review runs, why bounded correction review is not independent, and which
 decisions remain with the owner. The managed agent block remains much shorter
-than the README and Governance contract.
+than the README and Governance contract and links to their detail instead of
+copying it.
 
 The removed binary PDF flowchart is not restored. The source-controlled
 Markdown flowchart linked from this brief is maintained with the roadmap and
@@ -1209,13 +1248,18 @@ Evidence records:
   conversation that preserves a frame across related input, distinguishes
   Feedback from Direction, reconciles a material mechanism change, applies a
   clear within-plan correction under authority, and rejects an ineligible
-  phase request before wrapper invocation.
+  phase request before wrapper invocation. The same scenario proves that the
+  full declaration establishes the frame, each operational instruction can be
+  followed as a point-form procedure, and the compact footer preserves the
+  lifecycle position across turns without granting authority.
 - `unify-governed-review` proves its actual completed delivery through the new
   isolated Change Review and, when remediation occurs, through bounded
   non-independent correction review. Focused route checks prove the Plan
-  Review gate and correction-impact contract. The item does not claim that its
-  already-created plan crossed a gate that did not exist when that plan was
-  formed.
+  Review gate and correction-impact contract. A fresh-reader check proves that
+  each gate exposes its entry, pass, correction or return, permitted-mutation,
+  imported-context, and stop boundaries in order. The item does not claim that
+  its already-created plan crossed a gate that did not exist when that plan
+  was formed.
 - Updated toolkit installation supplies the first genuine complete source flow
   through Plan Review, any bounded plan correction review, Execute, initial
   Change Review, and any bounded delivery correction review. Its installed
@@ -1246,7 +1290,11 @@ distribution, responsibility, duplication removal, and diff hygiene. Human
 acceptance confirms that an owner can predict why a related turn continues,
 why feedback does not mutate, why a material change stops, who reviewed a
 result, why a correction review is bounded and not independent, and what
-decision remains.
+decision remains. Structural evidence also confirms that kit-owned operational
+skills and managed agent instructions use the common point-form sequence, that
+every gate names both success and return paths, that shared procedures are
+linked rather than copied, and that the footer names the current lifecycle
+position without being treated as approval.
 
 Purpose-built acceptance repositories are rejected as primary proof.
 
@@ -1274,6 +1322,8 @@ Purpose-built acceptance repositories are rejected as primary proof.
 | High-risk initial review | Select a stronger isolated reviewer model or reasoning level. |
 | Same-context correction review | Describe it as bounded, never independent. |
 | Same-context self-review of the initial result | Never represent it as independent review. |
+| Fresh reader follows a governed skill | Read eligibility through stop in order; every gate exposes entry, pass, return, mutation, and stop conditions. |
+| Final response within a governed frame | Report the compact footer, including lifecycle position or gate; do not repeat approved scope or imply new authority. |
 
 ## Strategic sequence rationale
 
