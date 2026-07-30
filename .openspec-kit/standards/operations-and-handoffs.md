@@ -14,7 +14,7 @@ records such as `research.md` or `findings.md` under the change root.
 These are proportionate support records, not mandatory placeholders, schema
 artifacts, transcript archives, hidden state, or a parallel task system. Later
 actions inspect relevant visible records as well as CLI-reported artifacts.
-`findings.md` is optional. Use it when [material owner feedback](../GOVERNANCE.md#owner-choice-after-completed-execution-feedback)
+`findings.md` is optional. Use it when [material owner input](../GOVERNANCE.md#distinguish-feedback-from-direction)
 or an agent-produced finding needs an assessment, disposition, correction
 route, or resolution history.
 

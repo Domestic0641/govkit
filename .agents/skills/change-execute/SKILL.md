@@ -141,17 +141,21 @@ Correction routing applies only when implementation exposes an exceptional
 discovery: a defect, false plan assumption, unforeseen barrier, new
 consequence, or genuine blocker.
 
-When completed execution receives material owner feedback and the owner chooses
-implement-now, treat that choice as correction authority. Select direct
+When completed execution receives clear owner direction to correct the result,
+treat that direction as bounded correction authority. Select direct
 remediation when the plan remains adequate, or embedded `change-update` when
-the plan becomes materially inaccurate; do not ask another workflow-choice
-question. Preserve every durable `Feedback Item <number>` or `Review Finding
-<number>` label through tasks and evidence. If direct remediation follows a
-completed full review, record that review as the baseline and name the exact
-remediated items and requirements, paths, risks, tests, or evidence it
-invalidates. Fresh independent review then re-checks only that bounded surface
-unless the correction has wider effects. A genuine blocker leaves the affected
-surface unchanged until resolved and never creates partial review.
+the plan becomes materially inaccurate; do not ask whether to assess or
+implement when the instruction already answers that question. Feedback that
+asks for assessment belongs to `change-review`, and ambiguous material input
+must be clarified before mutation.
+
+Preserve every durable `Feedback Item <number>` or `Review Finding <number>`
+label through tasks and evidence. If direct remediation follows a completed
+full review, record that review as the baseline and name the exact remediated
+items and requirements, paths, risks, tests, or evidence it invalidates. Fresh
+independent review then re-checks only that bounded surface unless the
+correction has wider effects. A genuine blocker leaves the affected surface
+unchanged until resolved and never creates partial review.
 
 Before choosing a route, classify each exceptional discovery:
 

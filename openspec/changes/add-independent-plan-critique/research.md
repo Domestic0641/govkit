@@ -213,7 +213,7 @@ consequences, suggested remedies, and a verdict; the suggested remedy is not a
 disposition or exact plan-change decision. `Ready` and non-actionable optional
 advice return directly. Blocking, `Should fix`, and human-judgment findings
 flow immediately to assessment-only Update; optional advice follows only when
-the owner asks to pursue it.
+the owner asks to have it assessed.
 
 Update treats that output as feedback. It reuses the review packet, verifies
 only material claims that need confirmation, and does not repeat the

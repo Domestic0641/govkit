@@ -111,6 +111,10 @@ Roadmap development owns classification, every disposition and recommendation
 revision, the repeated strategic quality checks, and the later owner-approval
 boundary. After approval, record the concise review result in the roadmap and
 use a support brief only when the roadmap standard independently warrants it.
+Treat a reviewer `Human judgment` label as possible rather than conclusive.
+Apply the shared governing-agent test after focused investigation and include
+the exact decision, options, consequences, evidence, recommendation, and
+approval effect only when owner judgment is actually required.
 
 If the shared review procedure pauses for owner-mediated fresh-task review,
 keep the recommendation unwritten. Resume only after the returned output

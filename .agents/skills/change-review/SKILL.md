@@ -104,6 +104,14 @@ claim.
 
 ## Record and route findings
 
+Apply governance's
+[feedback-versus-direction
+rule](../../../.openspec-kit/GOVERNANCE.md#distinguish-feedback-from-direction)
+before entering review. Owner input that asks for assessment is review
+feedback. Clear correction direction belongs to the smallest authorized
+remediation route without a redundant assess-versus-implement question.
+Clarify ambiguous material input before planning or implementation changes.
+
 Record each material supplied feedback item and each additional actionable
 finding in `findings.md` using the operations standard's readable sections.
 Use the full stable `Feedback Item <number>` label for supplied feedback and
@@ -114,16 +122,30 @@ record from `evidence.md`. Blocking findings prevent a pass. Review itself does
 not fix findings, and it does not create an empty findings file when no
 material item exists.
 
-When the owner selected assess-first after completed execution, use the
-complete independent-review baseline. Treat every supplied Feedback Item as
-explicit focus without narrowing that baseline, assess it against the plan,
+When the owner asks for assessment after completed execution, use the complete
+independent-review baseline. Treat every supplied Feedback Item as explicit
+focus without narrowing that baseline, assess it against the plan,
 implementation, standards, tests, and evidence, and record a disposition and
-recommendation. Remain read-only and stop without Update or remediation. When
-direct remediation follows a completed full review, use that review as the
-baseline for a fresh independent re-check of only the remediated items and the
-requirements, paths, risks, tests, or evidence invalidated by the correction.
-Preserve the passing result for the unchanged surface; expand the re-check only
-when the correction has wider effects.
+recommendation. Remain read-only and stop without Update or remediation.
+
+A reviewer label or owner concern does not by itself establish human judgment.
+After focused investigation, use `needs owner decision` only when evidence,
+applicable requirements and standards, and existing owner decisions do not
+determine one authorized response and the remaining choice can materially
+affect the outcome, scope, architecture, behavior, permissions, risk
+treatment, external effects, proof, acceptance, or another consequential
+boundary. Do not transfer a resolvable fact, rule-determined correction, or
+already-authorized action to the owner.
+
+For each needed owner decision, state the exact decision, credible options,
+material consequences, evidence and uncertainty, the governing agent's
+recommendation and reason, and what remains blocked without an answer.
+
+When direct remediation follows a completed full review, use that review as
+the baseline for a fresh independent re-check of only the remediated items and
+the requirements, paths, risks, tests, or evidence invalidated by the
+correction. Preserve the passing result for the unchanged surface; expand the
+re-check only when the correction has wider effects.
 
 Consolidate related findings into the smallest route:
 

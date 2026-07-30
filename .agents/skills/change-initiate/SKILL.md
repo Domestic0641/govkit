@@ -232,19 +232,21 @@ to the complete proposal, design, delta specifications, tasks, implementation
 and documentation write set, evidence dependencies, and relevant repository
 manifest.
 
-Initiation owns classification, every disposition and planning edit,
+Initiation owns classification, every governing disposition and planning edit,
 `plan-review.md`, strict validation, readiness, and the final checkpoint. After
 the isolated reviewer returns, apply the shared
 [feedback-assessment
 procedure](../../../.openspec-kit/standards/planning-and-exploration.md#assess-feedback-without-repeating-the-review):
 verify only material claims needed for the response, record every disposition,
-form the governing recommendation, and reconcile within initiation's planning
-authority. Do not repeat the open-ended critique.
+form the governing recommendation, apply the shared human-judgment test, and
+reconcile ordinary in-scope findings within initiation's planning authority.
+Do not repeat the open-ended critique or ask the owner to decide a factual or
+already-authorized correction.
 
 A separately invoked `plan-review` does not reopen initiation or route through
-this skill based on plan state. The supporting skill reviews any complete plan
-directly and sends only actionable findings to assessment-only
-`change-update`.
+this skill based on plan state. The supporting skill reviews an eligible
+complete Apply-ready pre-execution plan directly and sends only actionable
+findings to assessment-only `change-update`.
 
 If the shared review procedure pauses for owner-mediated fresh-task review,
 checkpoint the coherent plan and pending `plan-review.md`. Resume only after
@@ -255,9 +257,10 @@ remains pending unless completed or exactly waived.
 
 Present the complete plan and exact checkpoint paths for owner review. The owner
 may continue giving feedback within unfinished planning; reconcile every
-affected initial artifact and repeat the quality gate. At each safe
-state-changing handoff, create the automatic local checkpoint required by the
-operations standard so the latest coherent pending plan is durable. New
+affected initial artifact and repeat the quality gate. Apply governance's
+feedback-versus-direction rule when the requested result is not clear. At each
+safe state-changing handoff, create the automatic local checkpoint required by
+the operations standard so the latest coherent pending plan is durable. New
 planning checkpoints use `initiate:` followed by a target-bearing summary.
 
 The normal next action for a satisfactory plan is

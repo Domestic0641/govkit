@@ -47,9 +47,10 @@ reconciliation:
    planning decision needs exact correction approval.
 3. Name exactly one change and run `openspec status --change <name> --json`.
    Confirm that a complete plan and every required schema artifact exist.
-   Assessment-only input from direct `plan-review` may target a pending,
-   approved, executing, or reviewed plan. Plan mutation still requires the
-   applicable existing authority or exact correction approval.
+   Assessment-only input from direct `plan-review` targets an eligible
+   complete pre-execution plan. Feedback arising during execution or review
+   stays with that parent lifecycle workflow. Plan mutation still requires
+   the applicable existing authority or exact correction approval.
 4. Reconstruct durable context from its roadmap trace
    and linked support material when applicable; proposal, specs, design, tasks,
    accepted specs, visible `research.md`, findings, and evidence records;
@@ -100,7 +101,14 @@ not enter a subordinate Update workflow or grant mutation authority.
 ## Assess feedback or re-check the plan
 
 Accept either the complete output from direct `plan-review` or direct owner
-feedback about a complete plan. Apply the shared
+input about a complete plan. First apply governance's
+[feedback-versus-direction
+rule](../../../.openspec-kit/GOVERNANCE.md#distinguish-feedback-from-direction).
+Assess feedback, treat clear direction as bounded correction authority after
+the normal target and consequence checks, and clarify ambiguous material input
+before mutation. Independent-review output is always feedback.
+
+For feedback, apply the shared
 [feedback-assessment
 procedure](../../../.openspec-kit/standards/planning-and-exploration.md#assess-feedback-without-repeating-the-review).
 Reuse supplied findings, evidence, suggested remedies, verdict, and checkpoint.
@@ -114,14 +122,16 @@ decision` dispositions, and one exact governing recommendation. That
 recommendation states whether no change or one smallest correction set is
 warranted, the affected artifacts, implementation consequence, validation,
 acceptance, risk, and re-review effect. Reviewer labels and suggested remedies
-remain advice rather than Update's decision.
+remain advice rather than Update's decision. Apply the shared
+human-judgment test after focused investigation; do not ask the owner to decide
+a resolvable fact, rule-determined correction, or already-authorized action.
 
 Assessment-only use may write only `plan-review.md`; it cannot correct the plan
 or implementation before the owner authorizes an exact correction. Embedded
 use retains its planning, execution, or review parent phase. Standalone
 assessment enters `Phase: update`. A direct `plan-review` result with no
 actionable finding does not invoke this skill. Optional advice enters only
-when the owner asks to pursue it.
+when the owner asks to have it assessed.
 
 If the owner asks Update itself to perform a new independent assessment, apply
 the shared [independent planning-review
@@ -210,6 +220,9 @@ only when the feedback makes the approved plan materially inaccurate. Preserve
 the full `Feedback Item <number>` or `Review Finding <number>` label in every
 affected planning artifact and expected evidence record. Do not ask the owner
 to choose between Update and execution after they selected implement-now.
+Clear owner direction has the same bounded effect; do not add an
+assess-versus-implement question when the instruction already selects
+correction.
 
 When a correction materially changes any of these documentation-plan
 attributes, reconcile only the affected plan entries and their tasks,

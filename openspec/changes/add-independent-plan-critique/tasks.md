@@ -102,11 +102,11 @@
 ## 14. Streamline review and distinguish feedback from direction
 
 - [x] 14.1 Record Feedback Item 15 and reconcile the approved structure, direct-review eligibility, feedback-versus-direction rule, and human-decision test across the proposal, design, research, and affected capability deltas.
-- [ ] 14.2 Reorganize the planning-and-exploration standard into the review trigger, classification, packet, automatic and manual transports, reviewer output, and a separate plan-feedback response; remove duplicated wrapper mechanics and keep necessary authority warnings.
-- [ ] 14.3 Limit direct `plan-review` to one complete Apply-ready pre-execution plan and route incomplete plans to planning and executed results to `change-review`.
-- [ ] 14.4 Define feedback, direction, and ambiguous material input once in governance and apply that intent rule to plan feedback and post-execution change feedback without redundant owner-choice questions.
-- [ ] 14.5 Define the governing agent's human-decision test, including the evidence and authority threshold, material decision surfaces, recommendation contents, and cases that do not require human judgment.
-- [ ] 14.6 Reconcile `change-initiate`, `change-update`, `roadmap-develop`, `change-review`, the kit README, and all affected links and records without copying the shared method.
-- [ ] 14.7 Run a context-isolated fresh-reader check over the rewritten standard and affected owner and agent entry points; apply useful in-scope comments and record dispositions and limitations.
-- [ ] 14.8 Exercise direct eligible and ineligible review, internal planning review, clear feedback, clear direction, ambiguous material input, factual resolution, consequential human judgment, and post-execution feedback routes.
-- [ ] 14.9 Run strict OpenSpec validation, focused link, distribution, responsibility, and diff checks; record evidence, checkpoint exact remediation paths, and stop for fresh independent re-review.
+- [x] 14.2 Reorganize the planning-and-exploration standard into the review trigger, classification, packet, automatic and manual transports, reviewer output, and a separate plan-feedback response; remove duplicated wrapper mechanics and keep necessary authority warnings.
+- [x] 14.3 Limit direct `plan-review` to one complete Apply-ready pre-execution plan and route incomplete plans to planning and executed results to `change-review`.
+- [x] 14.4 Define feedback, direction, and ambiguous material input once in governance and apply that intent rule to plan feedback and post-execution change feedback without redundant owner-choice questions.
+- [x] 14.5 Define the governing agent's human-decision test, including the evidence and authority threshold, material decision surfaces, recommendation contents, and cases that do not require human judgment.
+- [x] 14.6 Reconcile `change-initiate`, `change-update`, `roadmap-develop`, `change-review`, `change-execute`, the kit README, and all affected links and records without copying the shared method.
+- [x] 14.7 Run a context-isolated fresh-reader check over the rewritten standard and affected owner and agent entry points; apply useful in-scope comments and record dispositions and limitations.
+- [x] 14.8 Exercise direct eligible and ineligible review, internal planning review, clear feedback, clear direction, ambiguous material input, factual resolution, consequential human judgment, and post-execution feedback routes.
+- [x] 14.9 Run strict OpenSpec validation, focused link, distribution, responsibility, and diff checks; record evidence, checkpoint exact remediation paths, and stop for fresh independent re-review.

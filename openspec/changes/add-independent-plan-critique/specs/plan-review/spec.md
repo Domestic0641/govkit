@@ -39,10 +39,10 @@ acceptance, completion, archive, push, or publication.
 An explicit request SHALL trigger review even when autonomous classification
 was `not needed`, while preserving that truthful classification separately
 from the owner-requested trigger. `Ready` with no actionable finding and
-optional advice the owner does not ask to pursue SHALL return directly.
+optional advice the owner does not ask to have assessed SHALL return directly.
 Every `Blocking`, `Should fix`, or possible `Human judgment` finding SHALL flow
 immediately to assessment-only `change-update`; optional advice SHALL use the
-same route only when the owner asks to pursue it.
+same route only when the owner asks to have it assessed.
 
 #### Scenario: Direct request preserves the risk classification
 - **WHEN** the owner invokes `plan-review` for a plan whose autonomous classification is `not needed`
@@ -53,15 +53,15 @@ same route only when the owner asks to pursue it.
 - **THEN** the skill records and returns the result without invoking Update or inferring plan approval or execution
 
 #### Scenario: Optional advice remains optional
-- **WHEN** direct review returns only optional advice and the owner has not asked to pursue it
+- **WHEN** direct review returns only optional advice and the owner has not asked to have it assessed
 - **THEN** the skill returns that advice without invoking Update
 
 #### Scenario: Actionable feedback enters Update assessment
 - **WHEN** direct review returns a Blocking, Should fix, or possible Human judgment finding
 - **THEN** the skill composes assessment-only `change-update` with the complete review output and no correction authority
 
-#### Scenario: Owner pursues optional advice
-- **WHEN** the owner asks to act on optional review advice
+#### Scenario: Owner requests assessment of optional advice
+- **WHEN** the owner asks to have optional review advice assessed
 - **THEN** the skill sends that advice to assessment-only Update rather than treating the reviewer's suggestion as an approved correction
 
 ### Requirement: Planning workflows share the method without the public route

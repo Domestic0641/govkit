@@ -274,8 +274,8 @@ The reviewer returns findings under:
 - **Should fix:** a material defect or avoidable risk needing an explicit
   disposition;
 - **Optional:** a nonblocking improvement or preference; and
-- **Human judgment:** a consequential choice that evidence and existing
-  authority cannot settle.
+- **Human judgment:** a possible consequential choice for the governing agent
+  to investigate and determine.
 
 It returns one verdict: `Ready`, `Ready after corrections`, `Decision
 required`, or `Reframe required`. Every finding names the affected artifact,
@@ -284,12 +284,13 @@ the smallest credible remedy or decision. That remedy is reviewer advice, not
 the governing recommendation or an authorized correction. Preference alone
 is never blocking.
 
-The shared feedback-assessment procedure requires the governing workflow to
+The shared plan-feedback response requires the governing workflow to
 verify the supplied evidence only as far as needed, avoid repeating the
 open-ended critique, and record `accept`, `reject`, `defer`, or `pending owner
 decision`. It then forms the exact correction recommendation, affected
-artifacts, validation and re-review effect, and owner decision request. The
-invoking workflow owns every edit and disposition. For a change plan,
+artifacts, validation and re-review effect, applies the human-decision test,
+and requests owner judgment only when the test is met. The invoking workflow
+owns every edit and disposition. For a change plan,
 when review runs, is explicitly requested, remains pending, is declined, or
 is waived, it writes `openspec/changes/<change>/plan-review.md`. This
 planning-only support record contains:
@@ -375,24 +376,26 @@ strategic replan do not have the same convergence needs.
 
 Add `.agents/skills/plan-review/SKILL.md` as a thin supporting entry point for
 one named existing OpenSpec change. It confirms that every required planning
-artifact is complete, freezes the reviewed checkpoint, and runs the shared
-independent-review method. It does not route by pending, approved, execution,
-or review state merely to choose who conducts the assessment.
+artifact is complete, coherent, and Apply-ready, verifies that execution has
+not begun, freezes the reviewed checkpoint, and runs the shared
+independent-review method. Incomplete plans return to planning; executing or
+executed changes use their current lifecycle or post-execution review route.
 
 `plan-review` records the reviewer's findings, evidence, suggested remedies,
 verdict, configuration, and limitations in `plan-review.md`. It owns no
 finding disposition, plan edit, implementation, approval, readiness, or
 delivery authority. `change-initiate` and `roadmap-develop` continue applying
-the same review and feedback-assessment methods internally at their ordinary
+the same review and plan-feedback methods internally at their ordinary
 approval boundaries; they do not invoke the owner-facing entry point.
 
 After a direct review:
 
 - `Ready` with no actionable finding returns directly without invoking Update;
-- optional advice returns directly unless the owner asks to pursue it; and
-- every `Blocking`, `Should fix`, or `Human judgment` finding flows
+- optional advice returns directly unless the owner asks to have it assessed;
+  and
+- every `Blocking`, `Should fix`, or possible `Human judgment` finding flows
   immediately to assessment-only `change-update`. Optional advice follows the
-  same route when the owner asks to act on it.
+  same route when the owner asks to have it assessed.
 
 Assessment-only Update receives the review output as feedback. It does not
 repeat the open-ended challenge. It verifies material claims as needed,
@@ -401,13 +404,11 @@ one governing recommendation with the exact correction set, affected
 artifacts, validation and re-review effects, and any consequential owner
 decision. It may update the advisory review record but must leave proposal,
 design, specifications, tasks, roadmap state, implementation, approval, and
-readiness unchanged until the owner authorizes an exact option. A current
-execution or post-execution review retains its parent phase identity while
-this assessment remains read-only.
+readiness unchanged until the owner authorizes an exact option.
 
-This keeps public routing uniform for every complete plan while preserving
-initial planning ownership. The reviewer discovers what may be wrong; Update
-decides what response to recommend; the owner authorizes consequential
+This keeps public routing uniform for every eligible pre-execution plan while
+preserving lifecycle ownership. The reviewer discovers what may be wrong;
+Update decides what response to recommend; the owner authorizes consequential
 corrections. A second public reviewer skill was rejected because automatic
 subagent and owner-mediated fresh-task review are transports for this same
 method, not separate workflows. Forcing non-actionable results through Update
@@ -687,8 +688,9 @@ method if upstream supplies it.
   intent followed without redundant questions; review agents need one test for
   when a recommendation must return for human judgment.
 - **Document and location:** Update `.openspec-kit/GOVERNANCE.md`,
-  `.agents/skills/change-review/SKILL.md`, and the concise owner orientation in
-  `.openspec-kit/README.md`.
+  `.agents/skills/change-review/SKILL.md`,
+  `.agents/skills/change-execute/SKILL.md`, and the concise owner orientation
+  in `.openspec-kit/README.md`.
 - **Action:** `UPDATE`.
 - **References to update:** Add `governed-work` and `change-review` capability
   deltas and link planning feedback handling to the governance-owned intent
@@ -702,12 +704,15 @@ method if upstream supplies it.
 Implementation may change only:
 
 - `.openspec-kit/standards/planning-and-exploration.md`;
+- the affected owner-input link in
+  `.openspec-kit/standards/operations-and-handoffs.md`;
 - `.openspec-kit/GOVERNANCE.md` and `.openspec-kit/README.md`;
 - `.agents/skills/plan-review/SKILL.md`;
 - `.agents/skills/change-initiate/SKILL.md`,
   `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`;
 - `.agents/skills/change-review/SKILL.md`;
+- `.agents/skills/change-execute/SKILL.md`;
 - `openspec/specs/change-initiation/spec.md`,
   `openspec/specs/change-update/spec.md`, and
   `openspec/specs/roadmap-development/spec.md`;

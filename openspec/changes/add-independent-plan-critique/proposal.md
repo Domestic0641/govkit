@@ -134,7 +134,9 @@ owner-visible use can independently review the pending
   `.agents/skills/change-update/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`.
 - Post-execution review: `.agents/skills/change-review/SKILL.md` and the
-  completed-execution feedback rule in `.openspec-kit/GOVERNANCE.md`.
+  completed-execution feedback rule in `.openspec-kit/GOVERNANCE.md`, with the
+  matching correction-routing wording in
+  `.agents/skills/change-execute/SKILL.md`.
 - Direct supporting entry point: `.agents/skills/plan-review/SKILL.md`. It
   validates and reviews a complete change plan, then invokes assessment-only
   Update only when actionable feedback exists. Ordinary initiation and

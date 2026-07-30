@@ -798,3 +798,85 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   Update investigation, phase, checkpoint, documentation, evidence, and Human
   Acceptance 1 surfaces require fresh independent `change-review`. This
   execution and fresh-reader check do not certify their own remediation.
+
+## Feedback Item 15 bounded execution
+
+### Planning and implementation
+
+- **Approval:** The owner approved the proposed structural correction,
+  explicitly extended feedback-versus-direction handling to `change-review`,
+  requested the governing-agent human-review criteria, and authorized
+  implementation.
+- **Planning checkpoint:** The reconciled proposal, design, research, six
+  capability deltas, tasks, and findings passed strict OpenSpec validation and
+  were committed as `84ebcb9` (`update: streamline independent plan review
+  feedback`).
+- **Shared standard:** Planning and exploration now proceeds in reader order:
+  eligibility and classification, review packet, challenge, model, automatic
+  or owner-mediated review, reviewer output, and a separate response to plan
+  feedback. Wrapper-specific timing and return behavior stay in their skills.
+- **Direct review boundary:** `plan-review` now accepts only a complete,
+  coherent, Apply-ready pre-execution plan. Incomplete targets return to
+  planning, executing targets return to their current lifecycle workflow, and
+  completed execution uses `change-review`.
+- **Owner-input rule:** Governance defines feedback, clear direction, and
+  ambiguous material input once. Feedback receives assessment and a
+  recommendation; direction authorizes the smallest bounded correction;
+  ambiguous material input is clarified before mutation.
+- **Human judgment:** Reviewer labels are advisory. The governing agent asks
+  the owner only after focused investigation shows that evidence, applicable
+  rules, and existing decisions cannot determine one authorized response and
+  the remaining choice can materially affect a consequential boundary. Its
+  recommendation includes the decision, options, consequences, evidence and
+  uncertainty, recommended option, and blocked effect.
+- **Post-execution behavior:** `change-review` owns assessment requests;
+  `change-execute` owns clear bounded correction direction. Neither asks a
+  redundant assess-versus-implement question, and ambiguous material input
+  remains unchanged pending clarification.
+
+### Fresh-reader check
+
+- **Packet:** One context-isolated read-only reader received the rewritten
+  standard, governance rule, owner orientation, direct review skill, and only
+  the affected passages of the planning, execution, review, and roadmap
+  workflows. It received the intended actors and approved behavior boundaries,
+  inherited no implementation rationale, and made no repository edit.
+- **Result:** The reader successfully traced direct and internal review,
+  reviewer output, assessment-only Update, feedback versus direction, the
+  governing-agent human-decision test, and post-execution routing.
+- **Accepted findings:** Four comments were accepted and corrected: one stale
+  README choice rule and broken anchor, one incorrect reviewer-versus-governing
+  agent label, one ambiguous “act on” phrase for Optional advice, and one
+  undefined owner-facing use of Apply-ready.
+- **Rejected findings:** None. The reader explicitly warned against expanding
+  reviewer authority, mandatory review, redundant assessment, re-review
+  changes, or lifecycle and roadmap ownership; no such expansion was made.
+- **Limitation:** The host supplied context isolation but did not expose the
+  reader's model or reasoning configuration. The reader assessed only the
+  supplied documentation surface, not live workflow execution.
+
+### Focused route and repository checks
+
+- **Scenario matrix:** Passed direct eligible review, incomplete-plan return,
+  executing and executed lifecycle return, internal planning review, clear
+  feedback, clear direction, ambiguous material input, factual resolution,
+  consequential human judgment, post-execution assessment, and
+  post-execution correction direction.
+- **Responsibility:** The independent reviewer returns advisory findings and a
+  verdict. The governing workflow owns dispositions, the human-decision test,
+  correction recommendation, authority check, edits, validation, and
+  re-review.
+- **Links and distribution:** Every local Markdown target in the affected
+  implementation files resolves. Every implementation file remains under
+  `.agents/skills/` or `.openspec-kit/`, the declared distribution roots.
+- **Validation:** Strict OpenSpec validation, focused responsibility searches,
+  scenario assertions, local-link resolution, distribution-boundary checks,
+  and `git diff --check` pass. Expected Windows line-ending conversion
+  warnings are the only reported limitation.
+- **Execution checkpoint:** The `execute: streamline plan review feedback`
+  commit containing this record; its SHA is reported in the execution
+  handoff.
+- **Review status:** Feedback Item 15 and its changed eligibility, owner-input,
+  human-decision, post-execution routing, documentation, and evidence surfaces
+  require fresh independent `change-review`. This execution and fresh-reader
+  check do not certify their own remediation.

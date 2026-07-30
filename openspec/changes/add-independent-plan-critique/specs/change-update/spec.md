@@ -29,8 +29,8 @@ governing recommendation, and the owner's decision.
 - **WHEN** `plan-review` returns a Blocking, Should fix, or Human judgment finding for a complete plan
 - **THEN** Update assesses the supplied finding and returns an exact governing recommendation without repeating the complete review or editing planning or implementation
 
-#### Scenario: Owner pursues optional review advice
-- **WHEN** the owner asks to act on an Optional finding
+#### Scenario: Owner requests assessment of optional review advice
+- **WHEN** the owner asks to have an Optional finding assessed
 - **THEN** Update assesses it through the same feedback procedure rather than treating the reviewer suggestion as an approved correction
 
 #### Scenario: Owner supplies feedback directly

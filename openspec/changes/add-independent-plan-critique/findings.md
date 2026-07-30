@@ -507,6 +507,14 @@
   owner orientation, post-execution review, applicable capability deltas,
   validation, and evidence. Preserve the existing independent reviewer,
   review-only, correction-authority, and fresh re-review boundaries.
-- **Status:** In progress.
-- **Resolution evidence:** Pending this correction and fresh independent
-  review.
+- **Status:** Resolved in bounded remediation; fresh independent review remains
+  required.
+- **Resolution evidence:** The shared standard now follows the review journey
+  and separates plan-feedback response. Direct `plan-review` is limited to
+  complete Apply-ready pre-execution plans. Governance, plan workflows,
+  `change-review`, and `change-execute` apply the feedback, direction,
+  ambiguous-input, and governing-agent human-decision rules. A
+  context-isolated fresh reader found four wording defects; every comment was
+  accepted and corrected. Strict validation and focused route, link,
+  distribution, responsibility, and diff checks are recorded in
+  `evidence.md`.

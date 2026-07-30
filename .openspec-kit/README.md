@@ -90,13 +90,14 @@ defines the bounded local checkpoint; push remains separately authorized.
 ### Supporting skills
 
 Use [plan-review](../.agents/skills/plan-review/SKILL.md) to request
-independent review of one complete OpenSpec change plan without first deciding
-which planning workflow owns it. The skill reviews the frozen plan directly.
-A `Ready` result or non-actionable optional advice returns directly;
-actionable findings go to assessment-only Update for dispositions and one
-governing recommendation. Neither step grants correction or delivery
-authority, and both leave planning and implementation unchanged until you
-authorize an exact correction.
+independent review of one complete Apply-ready OpenSpec change plan before
+execution begins. Apply-ready means every required planning artifact is
+complete, coherent, and ready for implementation. The skill reviews the frozen
+plan directly. Incomplete plans return to planning; executing or executed
+changes use their lifecycle workflow. A `Ready` result or non-actionable
+optional advice returns directly; actionable findings go to assessment-only
+Update for dispositions and one governing recommendation. Neither step grants
+correction or delivery authority.
 
 `manage-documentation` begins with a read-only assessment and does not enter a
 formal phase. It may apply an exactly approved bounded prompt-driven
@@ -116,10 +117,19 @@ before approval when their consequences or expected review benefit warrant it.
 The planning workflow owns all decisions and edits. Change-plan review is
 recorded in `plan-review.md`; the later post-execution `change-review` remains
 separate. Owners may invoke `plan-review <change>` as the direct route for an
-existing complete change plan. The independent reviewer discovers problems
-and may suggest remedies; Update assesses actionable feedback and recommends
-the exact response without repeating that critique. The request never treats
-curiosity as permission to correct or execute the plan.
+existing complete pre-execution plan. The independent reviewer discovers
+problems and may suggest remedies; Update assesses actionable feedback and
+recommends the exact response without repeating that critique. The request
+never treats curiosity as permission to correct or execute the plan.
+
+Tell the agent whether you want assessment or correction when it is not clear
+from your request. Feedback receives evidence-backed assessment and a
+recommendation. Clear direction authorizes the smallest bounded correction it
+identifies. If material input could reasonably mean either, the agent asks
+before changing the plan or implementation. The agent asks for human judgment
+only when evidence and existing decisions cannot settle a consequential
+choice; it then presents the options, effects, evidence, and its own
+recommendation.
 
 The owner may explicitly override a repository-required prerequisite for one
 named target and result. Use this option judiciously. Before acting, the agent
@@ -137,10 +147,11 @@ route, the agent explains each claim, available evidence, requested
 observation or decision, expected result, and safe alternatives before asking
 for the owner's result.
 
-If material feedback arrives after execution, the owner first chooses whether
-to assess it independently with `change-review` or implement it now. The
-[governance contract](GOVERNANCE.md#owner-choice-after-completed-execution-feedback)
-explains that choice; the owner does not need to select the internal correction
+After completed execution, feedback is assessed through `change-review`. Clear
+correction direction authorizes the smallest bounded remediation route, while
+ambiguous material input is clarified before mutation. The
+[governance contract](GOVERNANCE.md#distinguish-feedback-from-direction)
+defines these routes; the owner does not need to select the internal correction
 workflow.
 
 Delivery tasks end when implementation, required documentation, cleanup,
