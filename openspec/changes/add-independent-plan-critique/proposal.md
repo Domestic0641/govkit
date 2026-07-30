@@ -48,49 +48,51 @@ owner-visible use can independently review the pending
   facilities, packages, libraries, services, and build-versus-reuse choices.
 - Keep the reviewer advisory: it reports prioritized findings, evidence,
   suggested remedies, and a verdict, but never decides what planning changes
-  are made. Put one shared feedback-assessment procedure in the standard.
-  `change-initiate` and `roadmap-develop` use it internally at their normal
-  review points. A direct owner-requested `plan-review` sends actionable
-  findings to assessment-only `change-update`, which verifies the evidence,
-  recommends dispositions and one exact correction set, and returns for owner
-  approval before changing planning or delivery.
-- Add `plan-review.md` as the dedicated change-planning review record when
-  review runs, is requested, or remains pending. Keep `findings.md` reserved
-  for post-execution review. Record a `not needed` decision concisely in an
-  existing planning artifact instead of creating an empty review file.
-- Make `change-update` assess actionable findings from a direct `plan-review`
-  without repeating the open-ended critique, accept direct owner feedback
-  through the same procedure, and preserve or invalidate the planning-review
-  baseline when later corrections occur. Give Update the same proportionate
-  repository inspection, research, decision, and upstream Explore resources
-  used during initial planning while retaining its narrower
-  outcome-preserving correction authority.
-- Add `plan-review` as the direct review-only entry point for one named,
-  complete Apply-ready OpenSpec plan before execution begins. Incomplete plans
-  return to planning, and executing or executed changes return to their
-  lifecycle workflow. A `Ready` result or non-actionable optional advice
-  returns directly. Blocking, `Should fix`, or possible human-judgment
-  findings—and optional advice the owner chooses to pursue—flow into
-  assessment-only `change-update`. Update decides whether human judgment is
-  actually required and returns its governing recommendation before any
-  correction or delivery.
-- Distinguish feedback from direction for complete plans and completed
-  implementations. Feedback receives assessment and a recommendation;
-  direction authorizes the smallest bounded correction it clearly identifies;
-  ambiguous material input returns for clarification. The governing agent
-  requests human judgment only when evidence and existing authority cannot
-  settle a consequential choice, and it presents the decision, options,
-  consequences, evidence, recommendation, and blocked effect.
-- Define one shared review procedure with two transports. When the host can
-  launch an isolated subagent, the governing workflow exchanges the input and
-  output packets directly. When it cannot and review is required, or the owner
-  accepts a recommended manual review, the workflow preserves resumable state
-  and the owner carries the same input packet to a fresh prompt-driven,
-  read-only reviewer and returns the same structured output. A recommended
-  review may instead be declined. The governing workflow handles either
-  output identically. Self-review may be advisory but cannot satisfy
-  independent review. Existing owner-override rules remain the only route to
-  waive required review.
+  are made. The governing workflow dispositions the findings once and never
+  asks another independent reviewer to review the resulting corrections.
+- Separate direct and autonomous review triggers. A direct owner-requested
+  `plan-review` always runs and records trigger `owner-requested`. Only
+  `change-initiate` and `roadmap-develop` apply the proportional `required`,
+  `recommended`, or `not needed` classification at their ordinary approval
+  boundaries.
+- Organize the shared review method in execution order: decide the route and,
+  for autonomous review, classification; choose the reviewer and model; build
+  one packet containing the complete plan, challenge instructions, and output
+  contract; run automatic or manual independent review; receive findings and
+  a verdict; then return them to the governing workflow.
+- Define one shared feedback-and-correction procedure used before and after
+  execution. Feedback asks for assessment; direction asks for correction; and
+  ambiguous material input is clarified. A requested correction is then
+  classified as either within the existing intended result or a substantive
+  change to that intended result. The governing agent requests human judgment
+  only when evidence and existing authority cannot settle a consequential
+  choice.
+- Use `plan-review.md` before execution to record human feedback about a
+  complete plan, independent-review results, governing dispositions, owner
+  decisions, and revisions. Once execution begins, record material feedback
+  and findings in `findings.md` and delivery or review results in
+  `evidence.md`.
+- Make `change-update` the single Governance Kit editor for every complete
+  plan, regardless of whether execution has begun. It invokes or follows
+  `openspec-update-change` for schema-driven artifact discovery and coherent
+  planning edits, while the wrapper owns lifecycle, authority, records,
+  standards, validation, checkpoint, and return behavior. `change-initiate`
+  remains responsible for creating the first complete plan.
+- Permit `change-initiate` at most one internal independent-review round.
+  Permit `change-update` at most one independent-review round, only when human
+  feedback initiated that Update and no independent review was already
+  supplied. Review findings never trigger recursive review. Later corrections
+  receive governing assessment, validation, and truthful checkpoint recording
+  without another independent review.
+- Define one shared review procedure with automatic isolated review and manual
+  independent review in a fresh task as transports of the same packet. The
+  governing workflow verifies either output identically. Self-review may be
+  advisory but cannot satisfy independence. Existing owner-override rules
+  remain the only route to waive required review.
+- Require every Governance Kit lifecycle wrapper to name the installed
+  upstream OpenSpec workflow it composes, delegate upstream mechanics
+  explicitly, and describe only the governance-specific responsibility added
+  by the wrapper.
 - Preserve a fast path for simple, reversible, established-pattern plan or
   roadmap work with direct proof and no consequential architecture,
   permission, data, external, operational, strategic, or sequencing risk.
@@ -104,25 +106,27 @@ owner-visible use can independently review the pending
 
 - `plan-review`: Provide one direct review-only entry point for independently
   assessing a complete existing OpenSpec change plan and handing actionable
-  findings to assessment-only Update.
+  findings to lifecycle-aware Change Update.
 
 ### Modified Capabilities
 
 - `change-initiation`: Add proportional independent plan-review selection,
-  context isolation, durable status, and internal use of the shared
-  feedback-assessment procedure before Apply readiness.
+  context isolation, a single internal review round, durable status, and
+  delegation of complete-plan revisions to Change Update.
 - `roadmap-development`: Add proportional independent review of consequential
   objective, architecture, scope, sequence, dependency, risk, and proof
   recommendations before owner approval.
-- `change-update`: Add assessment-only handling of direct-review findings and
-  owner feedback, proportionate investigation and exploration, exact
-  correction recommendations, and review-baseline invalidation or focused
-  re-review after authorized corrections.
-- `change-review`: Distinguish assess-first feedback from correction direction,
-  avoid a redundant route-selection question when owner intent is already
-  clear, and apply the shared human-decision test to review recommendations.
-- `governed-work`: Define the shared feedback-versus-direction interpretation
-  and the governing agent's human-decision threshold.
+- `change-update`: Make one lifecycle-aware wrapper own every revision to a
+  complete plan, explicitly compose upstream `openspec-update-change`, apply
+  the shared intent classification and record routing, and prohibit recursive
+  independent review.
+- `change-review`: Assess post-execution feedback once, send
+  existing-intent implementation corrections to execution, send intended-result
+  changes through Change Update and then execution, and preserve all items in
+  `findings.md`.
+- `governed-work`: Define the shared feedback-versus-direction interpretation,
+  existing-intent versus changed-intent classification, governing-agent
+  human-decision threshold, and lifecycle record boundary.
 
 ## Impact
 
@@ -131,17 +135,25 @@ owner-visible use can independently review the pending
   the independent-review section and linked from the standards router in
   `.openspec-kit/GOVERNANCE.md`.
 - Consumer workflows: `.agents/skills/change-initiate/SKILL.md`,
-  `.agents/skills/change-update/SKILL.md`, and
+  `.agents/skills/change-update/SKILL.md`,
+  `.agents/skills/change-execute/SKILL.md`,
+  `.agents/skills/change-review/SKILL.md`, and
   `.agents/skills/roadmap-develop/SKILL.md`.
 - Post-execution review: `.agents/skills/change-review/SKILL.md` and the
   completed-execution feedback rule in `.openspec-kit/GOVERNANCE.md`, with the
   matching correction-routing wording in
   `.agents/skills/change-execute/SKILL.md`.
 - Direct supporting entry point: `.agents/skills/plan-review/SKILL.md`. It
-  validates and reviews a complete change plan, then invokes assessment-only
-  Update only when actionable feedback exists. Ordinary initiation and
-  roadmap review continue applying the shared method internally rather than
-  invoking the owner-facing entry point.
+  validates and reviews a complete pre-execution plan, records trigger
+  `owner-requested`, and sends actionable feedback to Change Update without
+  starting another review.
+- Upstream composition: `change-initiate` explicitly selects and delegates to
+  `openspec-explore`, `openspec-propose`, `openspec-new-change`,
+  `openspec-continue-change`, or `openspec-ff-change`; `change-update`
+  delegates existing-artifact revision to `openspec-update-change`;
+  `change-execute`, `change-review`, and `change-complete` retain their
+  existing explicit Apply, Verify, Sync, and Archive composition; and
+  `roadmap-develop` explicitly composes `openspec-explore`.
 - Accepted contracts: `openspec/specs/change-initiation/spec.md`,
   `openspec/specs/change-update/spec.md`, and
   `openspec/specs/roadmap-development/spec.md`, plus the new `plan-review`
@@ -153,7 +165,7 @@ owner-visible use can independently review the pending
   when available and use the shared input/output packet protocol when it is
   not.
   It must not add an orchestration controller, hidden session state, a new
-  lifecycle phase, or a fixed review-loop count.
+  lifecycle phase, or a recursive independent-review loop.
 
 ## Evidence and Acceptance Plan
 
@@ -171,33 +183,38 @@ owner-visible use can independently review the pending
   link and distribution-boundary checks, and run `git diff --check`.
 - **Expected result:** The shared standard owns review and feedback
   assessment; initiation and roadmap development retain their existing
-  authority and stop boundaries; direct `plan-review` returns non-actionable
-  results directly and sends actionable findings to assessment-only Update;
-  incomplete, executing, and executed targets use their owning lifecycle
-  routes; clear feedback and direction do not trigger redundant owner-choice
-  questions; neither review nor assessment changes planning or implementation
-  without applicable authority; and no new lifecycle phase, hidden controller,
-  automatic roadmap mutation, or unrelated distributed surface is introduced.
+  authority and stop boundaries; direct `plan-review` always runs for an
+  eligible owner-requested target and returns actionable findings to
+  lifecycle-aware Change Update; every edit to a complete plan uses Change
+  Update and upstream `openspec-update-change`; incomplete plans remain with
+  their artifact-creation workflow; execution remains the parent when Update
+  is embedded; clear feedback and direction do not trigger redundant
+  owner-choice questions; neither review nor assessment changes planning or
+  implementation without applicable authority; and no new lifecycle phase,
+  hidden controller, automatic roadmap mutation, or unrelated distributed
+  surface is introduced.
 
-#### Automated Evidence 3: Representative plans receive the intended review, record, and invalidation behavior
+#### Automated Evidence 3: Representative plans receive the intended review, record, and lifecycle behavior
 
 - **Check:** Apply the documented classification rules to focused
   representative packets covering simple reversible change and roadmap work,
   borderline planning work, a consequential cross-boundary change, and a
   roadmap with important architecture, scope, dependency, sequencing, and
   proof decisions; exercise direct `plan-review` with actionable and
-  non-actionable results, owner feedback before and after review, and an
-  approved-plan correction through `change-update`.
+  non-actionable results; and exercise owner feedback before execution,
+  during execution, and after completed delivery.
 - **Expected result:** Simple work is `not needed`, borderline work is
   `recommended` with reasons, and consequential change and roadmap work is
   `required`; count or document length alone determines no result;
-  `plan-review.md` is used only for an actual, requested, pending, declined, or
-  waived change-plan review; direct review refuses incomplete, executing, and
-  executed targets; non-actionable results avoid unnecessary Update;
-  actionable feedback receives one assessment-only Update pass before owner
-  approval; feedback, direction, and ambiguous material input take distinct
-  routes; human judgment is requested only after the governing-agent test; and
-  only materially invalidated surfaces receive fresh review.
+  direct owner-requested review records `owner-requested` without autonomous
+  risk classification; `plan-review.md` records human and independent-review
+  feedback before execution, while `findings.md` and `evidence.md` own the
+  record after execution begins; direct review refuses incomplete, executing,
+  and executed targets; feedback, direction, and ambiguous material input
+  take distinct routes; requested corrections are classified against the
+  intended result; human judgment is requested only after the
+  governing-agent test; every complete-plan edit uses Change Update; and no
+  reviewer finding triggers another independent review.
 
 ### Human Acceptance
 
@@ -217,8 +234,9 @@ owner-visible use can independently review the pending
   identify what limitations remain without a review request being mistaken
   for correction authority. The owner can also give clear feedback or
   correction direction without receiving a redundant route-selection
-  question, and can see why a consequential item does or does not require
-  human judgment.
+  question, understand whether it preserves or changes the intended result,
+  see why a consequential item does or does not require human judgment, and
+  confirm that corrections do not recurse through independent reviewers.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: Missing subagent support produces an honest manual review handoff

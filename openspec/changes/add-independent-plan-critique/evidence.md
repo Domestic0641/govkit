@@ -880,3 +880,52 @@ behavior, evidence, acceptance, architecture, or implementation scope.
   human-decision, post-execution routing, documentation, and evidence surfaces
   require fresh independent `change-review`. This execution and fresh-reader
   check do not certify their own remediation.
+
+## Feedback Item 16 approved plan update
+
+- **Approval:** The owner approved the consolidated correction set after
+  clarifying pre- and post-execution feedback classification, complete-plan
+  editing ownership, upstream Update composition, lifecycle routing, record
+  ownership, wrapper references, and the prohibition on recursive independent
+  review.
+- **Source checkpoint:** `bb85372`.
+- **Authorized scope:** Planning artifacts and support records for
+  `add-independent-plan-critique` only. No implementation, accepted
+  specification, roadmap, generated integration, publication, or delivery
+  authority was included.
+- **Consolidated result:**
+  - direct eligible Plan Review always runs with trigger `owner-requested`;
+    only governing planning workflows autonomously classify review;
+  - the shared method selects the reviewer before building one packet that
+    contains the plan, challenge, evidence, and output contract;
+  - reviewer output remains advisory and the governing workflow owns every
+    disposition, recommendation, human-decision test, record, and edit;
+  - feedback, direction, correction within existing intent, and substantive
+    change of intent use one definition before and after execution;
+  - `plan-review.md` owns human and independent-review feedback before
+    execution, while `findings.md` and `evidence.md` own the record afterward;
+  - Change Initiate creates the first complete plan and every later
+    planning-artifact edit uses Governance Kit Change Update, which explicitly
+    composes upstream `openspec-update-change`;
+  - lifecycle routing sends implementation-only alignment directly to
+    execution and plan-changing correction through Update before execution;
+  - Initiation and Roadmap Development use one autonomous internal review
+    round, and each human-feedback-initiated Update may use at most one round
+    only when independent review was not already supplied; reviewer findings
+    never trigger another reviewer; and
+  - Governance Kit wrappers name the installed upstream workflows they
+    compose and add only lifecycle governance around upstream mechanics.
+- **Planning surfaces reconciled:** Proposal, design, research, all six
+  affected capability deltas, implementation tasks, findings, and this
+  evidence record.
+- **Validation:** Strict OpenSpec validation passes. Focused scans find no
+  stale assessment-only Update, owner-mediated fresh-task, review-baseline,
+  or focused/full repeat-review route in the current proposal, design,
+  research, or capability deltas. Apply instructions report 80 tasks, with
+  the 71 prior tasks and this plan-reconciliation task complete and tasks
+  15.2-15.9 pending. `git diff --check` passes with only expected Windows
+  line-ending conversion warnings.
+- **Update checkpoint:** The `update: consolidate plan feedback workflows`
+  commit containing this record; its SHA is reported in the Update handoff.
+- **Implementation status:** Not started. Tasks 15.2-15.9 remain the exact
+  separately authorized execution scope after this plan-only checkpoint.

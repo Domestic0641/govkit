@@ -1,140 +1,140 @@
 ## ADDED Requirements
 
-### Requirement: Assessment-only response to planning feedback
-`change-update` SHALL accept actionable findings from a direct `plan-review`
-and direct owner feedback about a complete change plan. For plan-review input,
-Update SHALL consume the complete review output packet rather than rerun the
-open-ended independent critique. It SHALL verify material claims only as
-needed, apply the shared feedback-assessment procedure, and record its
-dispositions separately from reviewer advice.
+### Requirement: Complete-plan updates use one lifecycle-aware wrapper
 
-Update SHALL return one governing recommendation that identifies the exact
-correction or no-change result, affected planning and support artifacts,
-implementation consequence, validation and acceptance effect, risks, and
-focused or full re-review requirement. It MAY write or update
-`plan-review.md`, but SHALL leave proposal, design, specifications, tasks,
-roadmap, readiness, implementation, and delivery unchanged until the owner
-authorizes an exact correction.
+The Governance Kit SHALL use `change-update` for every authorized edit to an
+existing complete OpenSpec plan, regardless of whether execution has begun or
+whether feedback arrives in the same session. It SHALL leave incomplete
+artifact creation with `change-initiate` and its selected upstream creation
+workflow. It SHALL retain the active parent phase when embedded and SHALL NOT
+edit implementation or authorize delivery.
 
-Update SHALL treat a reviewer's `Human judgment` label as advisory. It SHALL
-request an owner decision only after focused investigation shows that
-evidence, applicable requirements and standards, and existing owner decisions
-do not determine one authorized response and the remaining choice can
-materially affect the outcome, scope, architecture, behavior, permissions,
-risk treatment, external effects, proof, acceptance, or another consequential
-boundary. It SHALL distinguish the reviewer's suggested remedy, Update's
-governing recommendation, and the owner's decision.
+#### Scenario: Complete pre-execution plan needs correction
 
-#### Scenario: Direct review supplies actionable feedback
-- **WHEN** `plan-review` returns a Blocking, Should fix, or Human judgment finding for a complete plan
-- **THEN** Update assesses the supplied finding and returns an exact governing recommendation without repeating the complete review or editing planning or implementation
+- **WHEN** authorized feedback requires an edit to an existing complete plan before execution
+- **THEN** Change Update owns the planning revision and returns to the plan approval or execution-readiness boundary without beginning execution
 
-#### Scenario: Owner requests assessment of optional review advice
-- **WHEN** the owner asks to have an Optional finding assessed
-- **THEN** Update assesses it through the same feedback procedure rather than treating the reviewer suggestion as an approved correction
+#### Scenario: Incomplete plan needs another artifact
 
-#### Scenario: Owner supplies feedback directly
-- **WHEN** the owner gives feedback about a complete plan without first invoking plan review
-- **THEN** Update investigates and assesses that feedback, proposes the smallest justified correction or no-change result, and preserves the same approval boundary
+- **WHEN** a required Apply-ready planning artifact is missing or incomplete
+- **THEN** the request remains with Change Initiate and its upstream artifact-creation workflow rather than entering Change Update
 
-#### Scenario: Owner gives correction direction
-- **WHEN** the owner clearly identifies the plan correction or result to apply
-- **THEN** Update treats that direction as bounded correction authority, verifies its eligibility and consequences, and does not ask whether to assess or implement it
+#### Scenario: Active execution needs a plan correction
 
-#### Scenario: Material owner input is ambiguous
-- **WHEN** owner input could reasonably be feedback or direction and either interpretation could materially change planning or implementation
-- **THEN** Update explains the two interpretations and asks which result is intended before editing
+- **WHEN** execution is active and an authorized response requires a planning-artifact edit
+- **THEN** execution retains parent-phase identity, embeds Change Update, and resumes only when authority covers the corrected plan and remaining delivery
 
-#### Scenario: Governing execution composes assessment
-- **WHEN** an unfinished execution or review phase receives actionable plan feedback
-- **THEN** that phase composes assessment-only Update, preserves its own phase identity, and does not edit the plan until the applicable correction decision is authorized
+#### Scenario: Delivery needs only implementation alignment
 
-#### Scenario: Assessment requires an owner decision
-- **WHEN** a review finding requires owner preference, authority, or acceptance of a material trade-off that evidence cannot settle
-- **THEN** Update presents the exact decision, credible options, material consequences, evidence and uncertainty, its recommendation, and blocked effect, records the owner's answer separately from reviewer and governing-workflow recommendations, and leaves planning and delivery blocked until the applicable correction is authorized
+- **WHEN** an execution correction aligns delivery to the unchanged approved plan
+- **THEN** the correction routes directly to Change Execute without invoking Change Update
 
-#### Scenario: Possible human judgment is factually resolved
-- **WHEN** focused investigation, an applicable requirement or standard, or an existing owner decision determines one authorized response
-- **THEN** Update records its disposition and recommendation without asking the owner to decide the resolved question
+### Requirement: Update composes upstream OpenSpec Update
 
-### Requirement: Update investigates feedback proportionately
-Update SHALL use the same applicable repository inspection, accepted
-requirements, architecture, research, testing, documentation, decision, and
-upstream OpenSpec Explore resources available to initial planning when they
-are needed to assess feedback. It SHALL use focused evidence for a clear,
-bounded correction and deepen read-only investigation or exploration only
-when uncertainty, alternatives, stakes, or weak evidence can change the
-recommendation.
+Change Update SHALL explicitly invoke or follow `openspec-update-change`.
+Upstream Update SHALL own schema inspection, discovery of existing planning
+artifact paths, artifact instructions and dependencies, and coherent revision
+of existing planning artifacts. The Governance Kit wrapper SHALL own lifecycle
+qualification, phase identity, feedback interpretation, authority, records,
+applicable standards, strict validation, checkpoint, handoff, and
+execution-resumption rules. The wrapper SHALL NOT duplicate upstream
+artifact-reconciliation mechanics.
 
-This access SHALL NOT expand Update's authority. Exploration SHALL remain
-inside an otherwise eligible outcome-preserving correction. A changed roadmap
-strategy, ultimate outcome, change boundary, proof strategy, destructive or
-external effect, or independent outcome SHALL stop Update and route to its
-owning workflow. The later `strengthen-project-exploration` change MAY replace
-this direct upstream composition with the shared wrapper and depth method
-without changing this authority boundary.
+#### Scenario: Existing artifacts need coherent revision
 
-#### Scenario: Clear feedback needs focused assessment
-- **WHEN** the feedback, affected artifacts, consequences, and proof are already known and bounded
-- **THEN** Update forms the correction recommendation without ceremonial Explore or repeated broad research
+- **WHEN** an authorized correction changes one or more existing planning artifacts
+- **THEN** Change Update uses upstream Update to discover and reconcile every affected existing artifact and applies Governance Kit validation and checkpoint rules around that work
 
-#### Scenario: Consequential feedback needs exploration
-- **WHEN** credible alternatives, unfamiliar behavior, architecture, dependencies, or weak evidence can materially change the correction recommendation
-- **THEN** Update may compose read-only upstream OpenSpec Explore and preserve the decision-relevant result in its correction proposal
+#### Scenario: Upstream proposes another planning edit
 
-#### Scenario: Exploration exceeds Update authority
-- **WHEN** investigation shows that the correction changes roadmap strategy, ultimate outcome, change boundary, proof strategy, destructive or external effects, or creates an independent outcome
-- **THEN** Update leaves the plan unchanged and routes the result to roadmap development, initiation of a separate change, or another applicable owner
+- **WHEN** upstream Update discovers a consequential additional planning change outside the exact authorized result
+- **THEN** the wrapper records the consequence and obtains the required owner decision before including that change
 
-### Requirement: Later corrections preserve or invalidate planning review
-Whenever `change-update` changes a reviewed plan, it SHALL compare the
-authorized delta with the reviewed checkpoint and surfaces.
+#### Scenario: Implemented behavior no longer matches
 
-Editorial clarification, link repair, formatting, or an exact correction that
-introduces no new consequential choice MAY preserve the review baseline when
-Update records why. A material change to objective, scope, requirements,
-architecture, ownership, interfaces, state or data flow, dependency or package
-selection, security or permissions, migration or compatibility, sequence,
-distribution, rollback, proof, acceptance, or risk SHALL mark the affected
-review surfaces stale.
+- **WHEN** upstream Update reports that implemented work may no longer match the revised plan
+- **THEN** the wrapper routes the authorized correction back to Change Execute under the applicable lifecycle authority
 
-Before an execution or remediation action continues, Update SHALL obtain a
-newly isolated focused review of stale surfaces. A fundamental reframe or
-several interacting invalidations SHALL receive a full fresh plan review.
-The same prior reviewer MAY verify an exact correction; a materially new
-design or owner-directed alternative SHALL use a newly isolated reviewer.
-Post-execution `change-review` SHALL NOT substitute for required plan review
-before remediation.
+### Requirement: Update interprets input and intended result
 
-#### Scenario: Nonmaterial correction preserves review
-- **WHEN** Update applies an exact correction that creates no new consequential choice and changes no reviewed decision surface
-- **THEN** it records the unchanged review baseline and proceeds under its existing plan-only or embedded return contract
+Change Update SHALL apply the shared feedback-and-corrections standard.
+Feedback SHALL receive assessment and a governing recommendation before
+mutation. Clear direction SHALL authorize only its smallest bounded result.
+Ambiguous material input SHALL be clarified. The governing agent SHALL
+classify a requested correction as either within the existing intended result
+or a substantive change to that intended result, then separately assess
+consequence and authority.
 
-#### Scenario: Material correction makes review stale
-- **WHEN** Update materially changes one or more reviewed planning surfaces
-- **THEN** it marks those surfaces stale in `plan-review.md` and obtains focused fresh review before delivery resumes
+#### Scenario: Feedback identifies an apparent defect
 
-#### Scenario: Fundamental redesign receives full review
-- **WHEN** the correction reframes the outcome or introduces several interacting architectural, dependency, data, security, sequence, or proof decisions
-- **THEN** Update requires a full newly isolated plan review of the current checkpoint
+- **WHEN** the owner or an advisory reviewer supplies an observation without directing correction
+- **THEN** Update verifies material claims as needed, dispositions the input, and recommends no change or one exact correction before editing planning artifacts
 
-#### Scenario: Required reviewer is unavailable during Update
-- **WHEN** required focused or full review cannot obtain an isolated reviewer
-- **THEN** Update checkpoints the authorized revised plan as review-pending, returns the shared review input packet and prompt, and does not resume execution or remediation until it verifies and dispositions the returned read-only output packet
+#### Scenario: Direction corrects expression within existing intent
 
-### Requirement: Update uses the shared reviewer and record contract
-Update SHALL use the shared packet scope, alternative-design challenge,
-read-only boundary, finding categories, verdicts, model guidance,
-`plan-review.md` structure, manual input/output packet protocol, and truthful
-limitation rules.
-For Codex, it SHALL recommend `gpt-5.6-sol` with medium reasoning as the
-minimum useful reviewer configuration and high reasoning for highly complex
-or high-risk work when model control is available.
+- **WHEN** the owner clearly directs a planning correction that improves clarity or accuracy without changing the intended result and no unresolved consequential choice remains
+- **THEN** Update applies the smallest authorized correction through upstream Update
 
-#### Scenario: Updated package choice receives grounded challenge
-- **WHEN** an approved correction introduces or replaces a package, framework facility, service, or custom implementation
-- **THEN** the reviewer compares credible reuse and design alternatives and supports its recommendation with repository evidence and current primary documentation
+#### Scenario: Direction changes intended result
 
-#### Scenario: Host cannot select the preferred reviewer
-- **WHEN** the host exposes no model or reasoning selection
-- **THEN** Update uses the strongest available isolated reviewer, records the limitation, and does not claim that the preferred configuration ran
+- **WHEN** owner input changes what the plan is intended to achieve
+- **THEN** Update states the changed intent, affected artifacts, delivery consequence, and exact recommendation and proceeds only with authority for that substantive change
+
+#### Scenario: Approach changes without changing intended result
+
+- **WHEN** a proposed architecture or approach change preserves the intended result but has a consequential effect not covered by existing authority
+- **THEN** Update treats it as within intent but requests the required human judgment before mutation
+
+#### Scenario: Evidence resolves possible human judgment
+
+- **WHEN** focused investigation shows that requirements, standards, evidence, and existing owner decisions determine one authorized response
+- **THEN** Update resolves the item without asking the owner to decide it again
+
+### Requirement: Update uses lifecycle-specific records
+
+Before execution, Change Update SHALL use `plan-review.md` to record material
+human feedback, supplied independent-review output, governing dispositions,
+owner decisions, revisions, validation, and status. Once execution begins, it
+SHALL record material feedback and findings in `findings.md` and proof in
+`evidence.md`. The governing workflow SHALL write these records; an
+independent reviewer SHALL remain read-only.
+
+#### Scenario: Human feedback changes a pre-execution plan
+
+- **WHEN** Change Update assesses or applies human feedback before execution
+- **THEN** it records the input, disposition, decision, affected planning artifacts, and result in `plan-review.md`
+
+#### Scenario: Plan correction occurs during or after execution
+
+- **WHEN** Change Update is embedded after execution has begun
+- **THEN** it preserves the correction and routing in `findings.md` and records revision and validation proof in `evidence.md`
+
+### Requirement: Update permits one nonrecursive independent-review round
+
+Change Update MAY run at most one independent-review round for a particular
+Update, and only when human feedback initiated that Update and the supplied
+input does not already contain an independent-review result. Findings from
+`plan-review` or `change-review` SHALL NOT trigger another independent
+reviewer. After review, Update SHALL use governing assessment, coherent
+revision, validation, and truthful recording instead of focused, full, or
+correction-verification review.
+
+#### Scenario: Human feedback initiates Update without independent review
+
+- **WHEN** human feedback initiated Update, independent challenge is warranted, and no independent-review result was supplied
+- **THEN** Update may run one independent-review round and then dispositions and reconciles the result without another reviewer
+
+#### Scenario: Direct Plan Review supplies findings
+
+- **WHEN** direct Plan Review sends actionable independent-review findings to Update
+- **THEN** Update assesses and recommends or applies the authorized response without launching another independent review
+
+#### Scenario: Post-execution Change Review supplies findings
+
+- **WHEN** Change Review sends a plan-changing finding to Update
+- **THEN** Update revises the authorized plan without launching another independent plan review
+
+#### Scenario: Correction changes a consequential surface
+
+- **WHEN** an authorized correction materially changes architecture, scope, proof, or another reviewed surface
+- **THEN** Update records the consequence and validates the coherent current plan but does not recurse through a focused or full independent review

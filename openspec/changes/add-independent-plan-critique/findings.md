@@ -518,3 +518,62 @@
   accepted and corrected. Strict validation and focused route, link,
   distribution, responsibility, and diff checks are recorded in
   `evidence.md`.
+
+## Feedback Item 16: Use one complete-plan editor and one review round
+
+- **Source and checkpoint:** Owner assessment and iterative design direction
+  after execution checkpoint `bb85372`.
+- **Feedback:** Simplify the review method and workflow skills; define
+  lifecycle-independent feedback classifications; make `plan-review.md` the
+  pre-execution record for human and independent-review feedback; make
+  `findings.md` the record after execution begins; use one workflow for every
+  edit to a complete plan; compose the installed upstream OpenSpec workflows
+  explicitly; and prohibit recursive independent plan review.
+- **Evidence and assessment:** The current planning standard mixes review
+  triggering, review transport, feedback assessment, recordkeeping, and
+  re-review. `change-update` repeats artifact-reconciliation behavior already
+  owned by `openspec-update-change`, overlaps its own proposal, assessment, and
+  reconciliation sections, and branches partly on conversation continuity.
+  The upstream Update skill is lifecycle-neutral: it revises existing planning
+  artifacts before or after implementation and directs an implemented change
+  back to Apply when delivery no longer matches. Current Initiation and Update
+  requirements also contain focused and full re-review loops that can recurse
+  on reviewer findings.
+- **Owner decisions:**
+  - Direct owner-requested plan review always runs and is recorded as
+    `owner-requested`; only governing workflows classify autonomous review as
+    `required`, `recommended`, or `not needed`.
+  - Select the reviewer before building the packet. Put the required challenge
+    and output inside that packet.
+  - Keep only authority and stop rules in governance. Put feedback assessment,
+    records, correction handling, and review mechanics in shared standards.
+  - Interpret feedback or direction against two intent classes:
+    `correction within existing intent` and `substantive change of intent`.
+    Existing-intent planning corrections improve how the approved meaning is
+    expressed; existing-intent execution corrections align delivery with the
+    approved plan. Intent changes alter the intended result and require an
+    exact recommendation and approval before plan and delivery changes.
+  - Use `plan-review.md` before execution for both human plan feedback and
+    independent-review results. Once execution begins, use `findings.md` and
+    `evidence.md`.
+  - `change-initiate` creates the first complete plan. Every later edit to
+    existing complete planning artifacts uses the Governance Kit
+    `change-update` wrapper, embedded when another phase governs, and delegates
+    artifact discovery and reconciliation to `openspec-update-change`.
+  - Initiation may run at most one internal independent-review round. Update
+    may run at most one independent-review round, only when human feedback
+    initiated that Update and no independent review was already supplied.
+    Reviewer findings never trigger another independent reviewer.
+  - Replace “owner-mediated fresh-task review” with “manual independent review
+    in a fresh task” and express the affected skills as short logical
+    workflows.
+- **Disposition and correction route:** Plan only. Reconcile the proposal,
+  design, research, affected capability deltas, tasks, findings, and evidence.
+  Do not edit implementation. After approval of the revised plan, execute the
+  implementation through a separately authorized remediation action.
+- **Status:** Approved plan correction applied; implementation pending.
+- **Resolution evidence:** The proposal, design, research, six affected
+  capability deltas, tasks, findings, and evidence are reconciled. Strict
+  OpenSpec validation and focused stale-route, terminology, task-state, and
+  diff-hygiene checks pass. The exact Update checkpoint is reported in the
+  handoff.

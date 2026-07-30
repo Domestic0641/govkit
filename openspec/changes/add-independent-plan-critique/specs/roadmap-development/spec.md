@@ -1,165 +1,103 @@
 ## ADDED Requirements
 
 ### Requirement: Proportional independent roadmap review
-After roadmap exploration, `roadmap-develop` SHALL assemble the complete
-objective, audience, evidence, assumptions, options, recommendation, minimum sequence, boundaries,
-dependencies, conflict and parallelization assessment, primary real-use
-scenarios, proof limitations, rejected paths, proposed artifact locations, and
-revision triggers, `roadmap-develop` SHALL apply the independent-review
-section of the shared planning-and-exploration standard before requesting
-owner approval.
 
-It SHALL require review when important architecture or system boundaries,
-elevated risk, significant complexity or scope, costly-to-reverse objective or
-sequence choices, consequential dependencies or conflicts, several credible
-strategies, unfamiliar or volatile external behavior, material evidence gaps,
-or another shared-standard required condition shapes the recommendation. It
-SHALL skip review only when every shared-standard `not needed` condition is
-established, including for a clear status, wording, or mechanically determined
-sequence update with no consequential strategic effect. Roadmap item count,
-document length, or another size measure SHALL NOT determine the result by
-itself.
-It SHALL record `recommended` only when independent review is likely to
-materially improve the recommendation or reduce meaningful uncertainty or
-defect risk, its expected benefit exceeds its cost, and residual consequences
-remain bounded and reversible enough that proceeding without review is
-reasonable.
+Roadmap Develop SHALL explicitly follow upstream `openspec-explore` for
+grounded investigation and option comparison, while retaining Governance Kit
+objective qualification, strategic research, recommendation, review,
+owner-approval, write, validation, checkpoint, and stop boundaries. After the
+strategic recommendation is complete and before requesting approval to write
+project-owned roadmap artifacts, it SHALL autonomously classify independent
+review as `required`, `recommended`, or `not needed`.
+
+Classification SHALL use consequences, uncertainty, reversibility, and
+decision cost rather than roadmap size. Review SHALL be required for
+unresolved consequential objective, architecture, scope, sequence, dependency,
+risk, external, proof, or acceptance decisions. It SHALL be recommended when
+independent challenge has credible material value but bounded residual risk.
+It MAY be not needed for a clear, reversible, well-supported update with no
+consequential choice.
 
 #### Scenario: Consequential roadmap requires review
-- **WHEN** a completed roadmap recommendation includes important architecture, elevated risk, significant complexity or scope, costly sequencing, consequential dependency structure, several credible strategies, or material evidence gaps
-- **THEN** roadmap development records `required` and obtains independent review before requesting owner approval
+
+- **WHEN** the recommendation contains an unresolved consequential objective, architecture, scope, sequence, dependency, risk, external, proof, or acceptance decision
+- **THEN** Roadmap Develop records `required` with concrete triggers and obtains independent review before requesting write approval
 
 #### Scenario: Borderline roadmap recommends review
-- **WHEN** a roadmap recommendation has no required trigger but review's expected material benefit exceeds its cost and unreviewed residual risk remains bounded
-- **THEN** roadmap development records `recommended`, states the expected benefit and bounded risk, and runs review autonomously when a context-isolated reviewer is available
+
+- **WHEN** review has credible material benefit but proceeding without it has bounded residual risk
+- **THEN** Roadmap Develop records `recommended` with reasons and presents the ordinary review choice
 
 #### Scenario: Clear roadmap update skips review
-- **WHEN** a roadmap status, wording, or mechanically determined sequence update meets every shared-standard `not needed` condition
-- **THEN** roadmap development records the reasons and proceeds through its existing quality and approval boundary without autonomous independent review
+
+- **WHEN** the update is clear, reversible, directly supported, and contains no consequential choice
+- **THEN** Roadmap Develop records `not needed` with a concise reason and continues to owner approval
 
 #### Scenario: Roadmap size alone does not trigger review
-- **WHEN** item count, document length, or support-material size is the only apparent complexity signal
-- **THEN** roadmap development applies the shared consequence, uncertainty, decision-cost, boundary, reversibility, and proof criteria instead of assigning a category from that count
 
-### Requirement: Roadmap-review authority and reconciliation
-When independent review runs, `roadmap-develop` SHALL use the shared standard's
-bounded packet, context isolation, review dimensions, prioritized findings,
-verdict, and read-only boundary. The packet SHALL contain the completed but
-not yet approved recommendation and its focused evidence, not the planning
-conversation or private reasoning. It SHALL bound the objective and read-only
-authority while allowing the reviewer to inspect directly relevant repository
-sources and current primary documentation needed to verify architecture,
-package, framework, service, feasibility, or external-behavior claims.
+- **WHEN** a roadmap has many items but no consequential review trigger
+- **THEN** Roadmap Develop does not classify review solely from item count or document length
 
-The reviewer SHALL challenge the premise and selected strategy, identify
-existing behavior that may already solve the problem, and compare credible
-alternative objectives, sequences, architectures, built-ins, packages,
-services, and build-versus-reuse choices. Consequential choices SHALL compare
-two or three materially distinct approaches, including minimal and durable
-routes where they differ.
+### Requirement: Roadmap review remains advisory and nonrecursive
 
-`roadmap-develop` SHALL own every recommendation edit and disposition. It SHALL
-reconcile accepted findings and repeat its objective, minimum-sequence,
-change-boundary, dependency, conflict, parallelization, proof, support-brief,
-and artifact-path checks before requesting owner approval. Unresolved blocking
-findings and required human decisions SHALL prevent the approval request.
-Optional preference alone SHALL NOT block it.
-
-Roadmap development SHALL treat a reviewer's `Human judgment` label as
-advisory. It SHALL request an owner decision only after focused investigation
-shows that evidence, applicable requirements and standards, and existing owner
-decisions do not determine one authorized response and the remaining choice
-can materially affect the objective, scope, architecture, sequence,
-dependencies, risk treatment, proof, acceptance, or another consequential
-strategic boundary. It SHALL distinguish the reviewer's recommendation from
-its own governing recommendation and record the owner's answer before
-disposition.
-
-When model selection is available, roadmap development SHALL prefer a reviewer
-more capable than the planner. For Codex it SHALL recommend `gpt-5.6-sol` with
-medium reasoning as the minimum useful configuration and high reasoning for
-highly complex, cross-boundary, high-risk, or weak-evidence recommendations.
-It SHALL record the actual configuration or limitation.
-
-After the owner approves and the roadmap is written, the skill SHALL record a
-concise classification, reviewer isolation, verdict, material dispositions,
-final result, and limitations in the roadmap's decision or evidence section.
-It MAY preserve material detail in a support brief when the roadmap standard's
-support-brief test is satisfied by the combined reasoning, but SHALL NOT create
-a ceremonial brief solely for review metadata. Independent review SHALL NOT
-approve the objective, sequence, artifact paths, or writes on the owner's
-behalf.
+When roadmap review runs, Roadmap Develop SHALL select an isolated reviewer
+before building the shared packet containing the complete unwritten or pending
+recommendation, challenge instructions, relevant evidence, and output
+contract. The reviewer SHALL be read-only and advisory. Roadmap Develop SHALL
+disposition findings, apply the human-judgment test, and update the pending
+recommendation only within existing authority. It SHALL NOT launch another
+independent reviewer because reconciliation changed a reviewed surface.
 
 #### Scenario: Reviewer challenges the strategic recommendation
-- **WHEN** review is required or recommended and a context-isolated reviewer is available
-- **THEN** one read-only reviewer receives the bounded roadmap packet, reports prioritized findings and a verdict, and makes no project-owned write
 
-#### Scenario: Roadmap agent reconciles findings before approval
-- **WHEN** the reviewer returns findings
-- **THEN** roadmap development records dispositions in its pending recommendation, corrects affected strategy, repeats its quality checks, and asks the owner to approve only the reconciled result
+- **WHEN** required or accepted recommended review runs
+- **THEN** one isolated reviewer returns prioritized findings, evidence or confidence, suggested remedies, and a verdict without writing roadmap artifacts
 
-#### Scenario: Roadmap review requires an owner decision
-- **WHEN** a review finding requires owner preference, authority, or acceptance of a material strategic trade-off that evidence cannot settle
-- **THEN** roadmap development presents the exact decision, credible options, material consequences, evidence and uncertainty, its recommendation, and approval effect, records the owner decision separately from the reviewer's recommendation, and does not request roadmap approval until the choice is resolved
+#### Scenario: Governing workflow reconciles findings
+
+- **WHEN** review identifies a material defect
+- **THEN** Roadmap Develop dispositions the finding and corrects or reframes the pending recommendation within authority without recursive independent review
+
+#### Scenario: Review requires owner judgment
+
+- **WHEN** evidence and existing owner decisions do not resolve more than one credible consequential strategic option
+- **THEN** Roadmap Develop presents the exact decision, options, consequences, evidence, recommendation, and blocked effect
 
 #### Scenario: Evidence resolves a possible strategic decision
-- **WHEN** focused investigation, an applicable requirement or standard, or an existing owner decision determines one authorized response
-- **THEN** roadmap development records its disposition and does not ask the owner to decide the resolved question
+
+- **WHEN** focused research determines one response under applicable requirements and accepted owner decisions
+- **THEN** Roadmap Develop records the resolution and does not ask the owner to decide it again
 
 #### Scenario: Review does not replace owner approval
-- **WHEN** independent roadmap review returns `Ready`
-- **THEN** roadmap development still requests the owner's approval for the objective, sequence, artifact paths, and project-owned writes
 
-#### Scenario: Approved roadmap records the review result
-- **WHEN** the owner approves the reconciled recommendation and roadmap artifacts are written
-- **THEN** the roadmap records the concise review result and uses a support brief for material detail only when that brief is otherwise warranted
-
-#### Scenario: Material roadmap correction invalidates review
-- **WHEN** reconciliation materially changes the objective, architecture, boundary, dependency, sequence, risk, proof, or recommendation surface the reviewer assessed
-- **THEN** roadmap development obtains a focused fresh review of the invalidated surface before requesting approval
-
-#### Scenario: Roadmap reviewer compares stronger strategies
-- **WHEN** a consequential roadmap recommendation selects among credible architectures, sequences, dependencies, packages, services, or reuse routes
-- **THEN** the reviewer compares materially distinct alternatives and grounds current dependency or ecosystem claims in primary sources
+- **WHEN** review returns `Ready` or the governing workflow reconciles its findings
+- **THEN** Roadmap Develop still requests owner approval before writing or revising project-owned roadmap artifacts
 
 ### Requirement: Honest roadmap continuation without an isolated reviewer
-When required roadmap review lacks an isolated reviewer, `roadmap-develop` SHALL
-NOT create a project-owned artifact merely to preserve
-an unapproved recommendation. It SHALL return the shared self-contained review
-input packet and copyable prompt, embedding the provisional recommendation, facts,
-assumptions, options, evidence references, limitations, and packet manifest
-without writing it. The fresh reviewer SHALL operate in prompt-driven mode
-with `Phase: None`, inherit no planning conversation, make no write or
-disposition, and return the shared review output packet.
 
-The owner SHALL return that output to the paused roadmap workflow, or invoke
-roadmap development with both packets when the original context cannot
-continue. Roadmap development SHALL verify the objective and manifest before
-disposing findings or revising the recommendation and SHALL preserve the
-existing no-write-before-owner-approval boundary.
-
-Same-context self-review MAY be advisory but SHALL NOT satisfy independence.
-Repository state alone SHALL NOT resume roadmap development. Only an exact
-governance override MAY waive required review.
-
-When review is recommended and no isolated reviewer is available,
-roadmap development SHALL state the limitation and return the useful
-recommendation with the manual packet review option and the option to proceed
-without review. Proceeding SHALL be recorded as declining a recommendation,
-not waiving a prerequisite.
+When required independent review cannot run automatically, Roadmap Develop
+SHALL preserve the no-write-before-approval boundary and return the complete
+unwritten recommendation in an exact packet for manual independent review in a
+fresh task. When recommended review is unavailable, it SHALL offer that same
+manual route or proceeding without review and record a decline truthfully.
+Self-review SHALL NOT be labeled independent.
 
 #### Scenario: Required roadmap review waits for manual review
-- **WHEN** roadmap review is required and no context-isolated reviewer is available
-- **THEN** roadmap development returns the review input packet and prompt without writing an unapproved roadmap recommendation
 
-#### Scenario: Manual review output returns to roadmap development
-- **WHEN** the owner returns a prompt-driven read-only review output packet for the named objective and manifest
-- **THEN** roadmap development verifies and dispositions the packet before revising the recommendation and preserves the later owner-approval requirement for every project-owned write
+- **WHEN** required review cannot use an isolated reviewer
+- **THEN** Roadmap Develop returns a self-contained packet with recommendation, evidence, challenge, model guidance, and output contract without writing project-owned roadmap artifacts
 
-#### Scenario: Recommended roadmap review is unavailable
-- **WHEN** roadmap review is recommended but no isolated reviewer is available
-- **THEN** roadmap development records the limitation and asks the owner to choose manual input/output packet review or proceeding without the recommendation
+#### Scenario: Manual review output returns
 
-#### Scenario: Owner waives required roadmap review
-- **WHEN** the owner gives an exact override naming the objective, requested roadmap result, and independent plan-review prerequisite
-- **THEN** roadmap development records review as waived with its known limitation and SHALL NOT describe it as passed
+- **WHEN** the owner returns an output from manual independent review in a fresh task
+- **THEN** Roadmap Develop verifies packet identity, dispositions the findings, and resumes the approval workflow without another independent-review round
+
+#### Scenario: Recommended review is unavailable
+
+- **WHEN** recommended review cannot run automatically
+- **THEN** Roadmap Develop offers the manual route or proceeding without review and records the selected path accurately
+
+#### Scenario: Owner waives required review
+
+- **WHEN** the owner explicitly waives required roadmap review for the exact target and result
+- **THEN** Roadmap Develop records the override and limitations under governance before requesting write approval
