@@ -579,3 +579,30 @@
   wrapper simplification, accepted contracts, route matrix, and fresh-reader
   correction recorded in `evidence.md`. The exact execution checkpoint is
   reported in the handoff.
+
+## Review Finding 1: Strict OpenSpec validation is no longer satisfied
+
+- **Source and checkpoint:** Independent Change Review at
+  `c010a0ae48d702dab400f92587f9a133337af750`, reviewing execution checkpoint
+  `dccf8cda6546bdb4bd1c6cac9360c1bdf1cb6900`.
+- **Affected requirement and paths:** Automated Evidence 1; the delta
+  requirements headed `Update permits one nonrecursive independent-review
+  round` in `specs/change-update/spec.md:112` and `Honest roadmap continuation
+  without an isolated reviewer` in `specs/roadmap-development/spec.md:76`.
+- **Evidence and assessment:** `openspec validate add-independent-plan-critique
+  --strict` fails because each requirement's first parsed content line does
+  not contain `SHALL` or `MUST`. `openspec validate --all --strict` also fails
+  for this change and the matching accepted `change-update` and
+  `roadmap-development` specifications. This contradicts the current
+  `evidence.md` assertion that strict validation passed and prevents the
+  change from being an apply-ready, strictly valid delivery.
+- **Effect:** Blocking. The acceptance and completion gates cannot rely on the
+  recorded automated evidence while the governing schema validation fails.
+- **Disposition and correction route:** Open. Route the delta-specification
+  correction through `change-update`, then use `change-execute` to reconcile
+  the corresponding accepted specifications, rerun strict validation, and
+  record the replacement evidence. This is a correction within the approved
+  intent; it requires no new outcome, but review does not authorize the edit.
+- **Status:** Open.
+- **Remaining condition:** A later independently invoked Change Review must
+  verify the remediated delivery and evidence.
