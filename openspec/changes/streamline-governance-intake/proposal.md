@@ -27,10 +27,13 @@ can be installed in another repository.
   the qualified phase and current authority. Route a material plan change
   through coherent Change Update after its affected surfaces and approval need
   are known; route strategy or an independent outcome to its existing owner.
-- Prequalify requested lifecycle wrappers at the Governance layer and reject
-  or redirect an obviously ineligible request before invoking the wrapper.
-  Preserve each wrapper's exact target, artifact, checkpoint, overlap, safety,
-  and permission checks.
+- Determine or requalify one reliable governed frame before lifecycle routing.
+  Coarse prequalification then compares the requested wrapper only with the
+  confirmed target, lifecycle position or gate, phase, mode, apparent
+  authority, and trusted checkpoint. Reject or redirect only clear
+  incompatibility; otherwise invoke the wrapper for exact qualification.
+  Coarse prequalification performs no independent discovery and grants no
+  phase entry or mutation authority.
 - Rewrite every kit-owned operational skill and the managed agent instruction
   as a concise, action-first, point-form procedure with the common sequence:
   eligibility, inputs, authority gate, ordered procedure, permitted writes,

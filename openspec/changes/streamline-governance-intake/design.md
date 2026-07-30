@@ -90,6 +90,11 @@ Durable reconstruction uses roadmap and OpenSpec artifacts, visible support
 records, owner decisions, and Git checkpoints. Conversation continuity helps
 preserve related work but is never the only source of truth.
 
+Frame determination or requalification precedes coarse phase
+prequalification. Current phase is one frame field and is insufficient by
+itself because the same phase label can refer to a different target or
+lifecycle position.
+
 Full qualification runs when no reliable frame exists, the target or focus
 changes, a lifecycle boundary changes, protected plan meaning may change,
 authority or consequences expand materially, or drift invalidates the trusted
@@ -120,26 +125,34 @@ Correction, and Sequence input classes. That makes owners remember internal
 workflow vocabulary and obscures the shared rule: each states a desired action
 or resolution and still requires qualification.
 
-### 3. Split coarse Governance prequalification from exact wrapper eligibility
+### 3. Make coarse prequalification a projection of the confirmed frame
 
-For a Phase request, Governance first resolves the target, compares the broad
-lifecycle position, confirms that the mode is plausible, identifies apparent
-authority, and rejects an obvious target or strategy mismatch. Only a plausible
-request invokes the wrapper. Governance rejects a lifecycle request before
-wrapper invocation only when the reliable visible frame already establishes
-that its broad lifecycle position is incompatible. When the position is
-plausible or uncertain, Governance invokes the wrapper for exact qualification
-without treating prequalification as phase entry or authority.
+Frame determination or requalification first confirms the exact target,
+lifecycle position or gate, current phase, mode, apparent authority, and
+trusted checkpoint.
+
+For a Phase request, Governance compares the requested wrapper only with those
+confirmed frame fields. It does not resolve them again and does not inspect
+exact artifact or prerequisite facts. The projection has two outcomes:
+
+- when the reliable frame clearly establishes incompatibility, reject or
+  redirect the request before wrapper invocation; and
+- otherwise, invoke the requested wrapper as a candidate for exact
+  qualification.
+
+If the frame is stale, unreliable, or insufficient, Governance requalifies it
+before coarse prequalification rather than treating missing frame facts as an
+eligibility result.
 
 The wrapper then checks exact OpenSpec status, artifacts, checkpoint,
 prerequisites, allowed paths, evidence dependencies, overlap, safety, and
-approval. A passed prequalification is not phase entry and not mutation
-authority.
+approval. Only the wrapper determines exact eligibility. Candidate status is
+not phase entry and not mutation authority.
 
-This preserves specialized checks without forcing obviously ineligible
-requests to load and begin the wrong workflow. Moving exact artifact logic
-into Governance was rejected because it would duplicate the wrappers and make
-the front door version-sensitive.
+This removes discovery overlap while preserving specialized checks and
+avoiding obviously incompatible wrapper invocation. Moving exact artifact
+logic into Governance was rejected because it would duplicate the wrappers
+and make the front door version-sensitive.
 
 ### 4. Protect settled consequential meaning and preserve deliberate discretion
 
@@ -259,7 +272,8 @@ The implementation replaces these current duplicates:
 - Root managed instructions retain only the always-loaded decision ladder,
   state-declaration trigger, plain-language reminder, and footer trigger.
   Governance owns full intake and frame semantics.
-- Governance owns input classes, Direction subtypes, authority, coarse phase
+- Governance owns input classes, Direction subtypes, authority, frame
+  determination or requalification, frame-based coarse phase
   prequalification, persistent-frame fields and triggers, the material-change
   trigger, state declaration, footer, canonical stops, safety, and links to
   shared methods.
@@ -326,8 +340,8 @@ this item and returns to Roadmap Develop or the successor change.
   footer contract.
 - **Document and location:** `.openspec-kit/GOVERNANCE.md`.
 - **Action:** UPDATE the state-selection front door into the persistent-frame,
-  three-input, coarse-prequalification, authority, and lifecycle-position
-  contract.
+  three-input, frame-determination then coarse-prequalification, authority,
+  and lifecycle-position contract.
 - **References to update:** managed instructions, kit README, all eight
   operational skills, operations handoff guidance, and affected local links.
 - **Proof:** scenario exercise, terminology and duplicate-owner search, link
@@ -355,8 +369,8 @@ this item and returns to Roadmap Develop or the successor change.
 - **Document and location:** `.openspec-kit/templates/agents-block.md` and the
   synchronized managed block in root `AGENTS.md`.
 - **Action:** UPDATE both copies together with concise point-form intake,
-  phase-request prequalification, declaration, plain-language, and footer
-  triggers.
+  frame-based phase-request prequalification, declaration, plain-language,
+  and footer triggers.
 - **References to update:** `.openspec-kit/README.md` only if its description
   of the managed block changes.
 - **Proof:** exact managed-block synchronization, size and duplication check,
@@ -489,9 +503,9 @@ correction, not silent scope expansion.
   equivalent discretion left open by the plan.
 - **Direction bypasses plan reconciliation** → Apply the same impact method to
   possible material Direction and Feedback before deciding authority.
-- **Governance duplicates wrapper checks** → Limit Governance to coarse target,
-  lifecycle, mode, and apparent-authority prequalification; keep exact
-  artifacts and path checks in wrappers.
+- **Governance duplicates wrapper checks** → Confirm the governed frame once,
+  make coarse prequalification a pure mapping over that frame, and keep exact
+  artifacts, prerequisites, and path checks in wrappers.
 - **A uniform skill structure obscures distinct workflows** → Standardize only
   section order and gate visibility; preserve every phase's target, writes,
   proof, and stop.

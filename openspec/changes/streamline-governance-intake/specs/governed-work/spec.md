@@ -15,6 +15,13 @@ the trusted checkpoint. For a related turn, it SHALL preserve the frame when
 the target, lifecycle position, protected plan meaning, authority, scope, and
 checkpoint remain reliable.
 
+Before coarse lifecycle prequalification, Governance SHALL confirm or
+requalify a reliable frame. Coarse prequalification SHALL compare the requested
+wrapper only with the frame's confirmed target, lifecycle position or gate,
+current phase, mode, apparent authority, and trusted checkpoint. It SHALL NOT
+independently rediscover or recalculate those fields. Current phase alone SHALL
+NOT determine the result.
+
 A direct Question or read-only request without a directly related unfinished
 phase SHALL be prompt-driven with `Phase: None`; a Question that directly
 concerns an unfinished phase SHALL retain that phase. Repository status,
@@ -169,12 +176,13 @@ or authorize mutation.
 The kit SHALL assign each instruction contract one canonical owner:
 
 - the managed root `AGENTS.md` block SHALL own the always-loaded intake ladder,
-  phase-request trigger, state-declaration trigger, plain-language reminder,
-  safety trigger, and final-state-footer trigger;
+  frame-based phase-request trigger, state-declaration trigger, plain-language
+  reminder, safety trigger, and final-state-footer trigger;
 - `.openspec-kit/GOVERNANCE.md` SHALL own the persistent frame, owner-input
-  classes and Direction subtypes, coarse lifecycle prequalification, exact
-  shared state schema, approval and scope rules, modes, continuation,
-  communication, material-change trigger, stops, safety, and footer semantics;
+  classes and Direction subtypes, frame determination or requalification,
+  frame-based coarse lifecycle prequalification, exact shared state schema,
+  approval and scope rules, modes, continuation, communication,
+  material-change trigger, stops, safety, and footer semantics;
 - the feedback and correction standard SHALL own protected-plan materiality,
   impact reconciliation, correction classes, affected-surface analysis, human
   judgment, records, and lifecycle correction routing while the current review
@@ -205,11 +213,11 @@ instantiation and SHALL NOT become policy stores merely to share instruction
 syntax.
 
 Shared governance SHALL use plain, directly scannable rules. Governance SHALL
-keep the frame decision path, input types, coarse prequalification, exact state
-schema, approval and scope rules, universal communication rules, canonical
-stops, safety, and footer semantics together while routing impact steps,
-correction procedure, checkpoint, handoff, roadmap-model, documentation, and
-review procedure to their canonical owners.
+keep the frame decision path, input types, frame-based coarse
+prequalification, exact state schema, approval and scope rules, universal
+communication rules, canonical stops, safety, and footer semantics together
+while routing impact steps, correction procedure, checkpoint, handoff,
+roadmap-model, documentation, and review procedure to their canonical owners.
 
 The universal communication rule SHALL require the agent to lead with the
 outcome or decision, use familiar words, define necessary terms at first use,
@@ -298,6 +306,14 @@ Approval, Decision, Phase request, Correction, and Sequence SHALL be contextual
 Direction subtypes. A subtype SHALL NOT bypass the governing checks or imply
 authority beyond its exact target, result, and effects.
 
+For a Phase request, Governance SHALL base coarse prequalification only on the
+confirmed frame and requested wrapper. If the frame is stale, unreliable, or
+insufficient, Governance SHALL requalify it first. When the reliable frame
+clearly establishes incompatibility, Governance SHALL reject or redirect the
+request. Otherwise, it SHALL invoke the wrapper for exact qualification.
+Coarse prequalification SHALL NOT inspect exact artifact or prerequisite
+facts, enter a phase, determine exact eligibility, or authorize mutation.
+
 #### Scenario: Related question is read-only
 - **WHEN** an owner asks for status or explanation about the current planning
   frame without directing a change
@@ -321,18 +337,33 @@ authority beyond its exact target, result, and effects.
 - **THEN** Governance rechecks its target, scope, lifecycle position,
   consequences, and current checkpoint before the applicable wrapper mutates
 
-#### Scenario: Phase request is obviously ineligible
-- **WHEN** an owner requests review and the reliable visible frame already
-  establishes that the target has no complete reviewable result
+#### Scenario: Frame is requalified before phase prequalification
+- **WHEN** an owner requests a lifecycle wrapper and the visible frame is
+  stale, unreliable, or insufficient
+- **THEN** Governance requalifies the frame before performing coarse
+  prequalification and does not use missing frame facts as an eligibility
+  result
+
+#### Scenario: Phase request is clearly incompatible
+- **WHEN** an owner requests review and the reliable visible frame clearly
+  establishes an incompatible target or lifecycle position
 - **THEN** Governance rejects or redirects the request before invoking the
   review wrapper and does not create review state
 
-#### Scenario: Phase eligibility needs exact qualification
-- **WHEN** an owner requests a phase whose broad lifecycle position is
-  plausible or uncertain from the reliable visible frame
+#### Scenario: Confirmed frame permits wrapper candidacy
+- **WHEN** an owner requests a phase that is not clearly incompatible with the
+  confirmed target, lifecycle position or gate, current phase, mode, apparent
+  authority, and trusted checkpoint
 - **THEN** Governance invokes the wrapper for exact artifact, checkpoint,
   prerequisite, path, evidence-dependency, overlap, safety, and approval checks
-  without treating prequalification as phase entry or mutation authority
+  without treating candidacy as exact eligibility, phase entry, or mutation
+  authority
+
+#### Scenario: Current phase alone does not decide prequalification
+- **WHEN** the current phase label appears compatible or incompatible but the
+  target and lifecycle position or gate do not establish the same result
+- **THEN** Governance uses the whole confirmed frame and does not accept or
+  reject the requested wrapper from the phase label alone
 
 #### Scenario: Sequence preserves named gates
 - **WHEN** Direction authorizes an exact ordered set of governed actions while

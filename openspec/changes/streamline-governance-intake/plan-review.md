@@ -161,3 +161,44 @@
   second reviewer. The single-round rule requires governing assessment,
   correction, strict validation, and truthful recording after reviewer
   findings.
+
+## Feedback Item 1: Derive coarse prequalification from the confirmed frame
+
+- **Source:** Owner clarification followed by explicit
+  `change-update streamline-governance-intake` Direction.
+- **Checkpoint assessed:** Apply-ready commit
+  `f2125e6cdb8748aa340b2e20cca3ee9d4904e69c`.
+- **Input:** The owner asked whether coarse prequalification could use the
+  confirmed governed frame, including phase state, instead of overlapping
+  with frame determination.
+- **Assessment:** Accept. The plan already intended a persistent reliable frame
+  and a coarse-versus-exact qualification boundary, but design decision 3
+  still said Governance first resolved several frame facts during
+  prequalification. That wording left avoidable discovery overlap. The
+  correction preserves the approved outcome and makes responsibility exact:
+  determine or requalify the frame first; then compare the requested wrapper
+  only with confirmed frame fields.
+- **Owner determination:** Coarse prequalification is a projection of the
+  confirmed target, lifecycle position or gate, current phase, mode, apparent
+  authority, and trusted checkpoint. Current phase is included but is not
+  sufficient alone. A clearly incompatible projection rejects or redirects;
+  every other result invokes the wrapper for exact qualification.
+- **Boundary retained:** The wrapper still owns exact OpenSpec status,
+  artifacts, prerequisites, checkpoint, paths, evidence dependencies, overlap,
+  safety, approval, and exact eligibility. Coarse prequalification performs no
+  independent discovery and grants no phase entry or mutation authority.
+- **Affected artifacts:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, `tasks.md`, and this feedback record. No other
+  delta specification, roadmap state, implementation file, or evidence claim
+  changes.
+- **Correction:** Revised the proposal outcome, design sequence and ownership,
+  governed-work requirements and scenarios, implementation tasks, and
+  validation cases to enforce the confirmed-frame projection.
+- **Review consequence:** No additional independent review. This is a narrow
+  owner-directed clarification within the already reviewed outcome and does
+  not add a mechanism, dependency, permission, implementation surface, or
+  material risk.
+- **Validation:** `openspec validate streamline-governance-intake --strict`
+  passed; `openspec validate --all --strict` passed all 13 current items; and
+  `git diff --check` passed with only line-ending notices.
+- **Status:** Resolved.
