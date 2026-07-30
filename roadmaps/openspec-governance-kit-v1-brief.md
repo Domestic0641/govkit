@@ -266,8 +266,9 @@ The streamlined core must:
    objects allow.
 10. Distinguish isolated independent baseline review from bounded
     non-independent correction review.
-11. Make the review-owning wrapper responsible for review findings,
-    dispositions, and correction-review results.
+11. Make the review-owning wrapper for the current gate responsible for
+    source-specific dispositions of material owner Feedback and reviewer
+    findings about its stable target, plus correction-review results.
 12. Keep mutation workflows responsible for applying authorized corrections
     and reporting their exact impact, not for certifying themselves.
 13. Use isolated workers first where isolation is inherent: initial
@@ -431,6 +432,16 @@ after reconciliation. A second approval is unnecessary only when the initial
 Direction authorized the exact material change and complete sequence and
 reconciliation reveals no new material choice, risk, effect, or scope.
 
+Independent-review output is another source of Feedback. Material owner
+Feedback and fresh reviewer findings therefore use the same consequence
+assessment, governing disposition, recommendation, authority check, and
+lifecycle routing. Preserve their identities and evidence separately:
+reviewer findings remain advisory and never supply Direction, while owner
+Feedback never becomes mutation authority merely because the owner supplied
+it. Owner Direction passes through the same consequence assessment but may
+carry bounded authority when its exact result and effects are already
+qualified.
+
 Ask for owner judgment only when evidence, requirements, standards, and
 existing decisions do not determine one authorized response; more than one
 credible response remains; and the choice can materially affect an approved
@@ -497,17 +508,34 @@ Plan Review
   ├── not needed: no isolated reviewer
   └── review runs: one isolated reviewer
         ↓
-Plan Review dispositions findings
+material owner Feedback and any isolated-review findings
         ↓
-authorized Change Update, when needed
+Plan Review uses one shared assessment and disposition method
+  ├── no correction or recorded nonblocking decline/defer → stable plan
+  ├── correction warranted → Governance qualifies authority
+  ├── pending decision or required correction → stop for owner response
+  └── material or unbounded result → requalify
+Governance qualifies authority for a warranted correction
+  ├── no authority → stop for owner response
+  └── exact authority → Change Update
         ↓
-bounded non-independent Plan Review of the correction
+correction checkpoint and affected-surface set
+  ├── no prior review checkpoint → return to the initial Plan Review gate
+  └── prior review checkpoint → bounded non-independent Plan Review
+                                      ↓
+                                shared assessment and disposition
         ↺ another bounded review after every later plan mutation
         ↓
-owner approves the stable plan
+stable corrected plan and applicable owner approval
         ↓
 Change Execute
 ```
+
+After a stop, an exact owner approval or decision returns through Governance's
+authority and scope qualification before mutation. A changed direction is
+assessed again. A decline or deferral reaches the stable-plan path only when
+Plan Review records the correction as nonblocking; an unresolved required
+correction remains stopped.
 
 The target delivery sequence is:
 
@@ -518,20 +546,32 @@ Governance qualifies Change Review
         ↓
 Change Review launches one isolated reviewer
         ↓
-Change Review dispositions findings
+material owner Feedback and isolated-review findings
         ↓
-authorized remediation
+Change Review uses the shared assessment and disposition method
+  ├── no correction or recorded nonblocking decline/defer → stable delivery
+  ├── correction warranted → Governance qualifies authority
+  ├── pending decision or required correction → stop for owner response
+  └── material or unbounded result → requalify
+Governance qualifies authority for warranted remediation
   ├── implementation only → Change Execute
   └── plan change → Change Update
                        ↓
-                 bounded Plan Review
+                 plan correction checkpoint and impact set
                        ↓
-                 Change Execute
+                 bounded Plan Review and disposition
+                   ├── another plan correction, decision, or requalification
+                   │     → remain in the Plan Review flow
+                   └── stable corrected plan plus execution authority
+                         → Change Execute
         ↓
-bounded non-independent Change Review
-        ↺ another bounded review after every later delivery mutation
+delivery correction checkpoint, changed surfaces, and impact set
         ↓
-owner acceptance
+bounded non-independent Change Review uses the shared disposition method
+  ├── stable → owner acceptance
+  ├── another warranted correction → authority → Change Execute loop
+  ├── owner decision required → stop and re-enter through authority
+  └── unbounded result → requalify
         ↓
 separately qualified Change Complete
 ```
@@ -551,10 +591,20 @@ The independent reviewer finds problems, supplies evidence or confidence,
 suggests a smallest remedy, and returns `Ready`, `Ready after corrections`,
 `Decision required`, or `Reframe required`.
 
-The review-owning wrapper:
+For a complete pre-execution plan at an active Plan Review gate, Plan Review
+dispositions both material owner Feedback about that plan and isolated-review
+findings. For completed delivery at an active Change Review gate, Change Review
+does the same. Feedback about an incomplete plan, active unfinished execution,
+or another target remains with its current governing lifecycle workflow; it
+does not become a review disposition merely because it appears in the
+conversation.
+
+The review-owning wrapper for the current gate:
 
 - verifies material claims only as needed;
-- records `accept`, `reject`, `defer`, or `pending owner decision`;
+- preserves whether the source was owner Feedback or an isolated-review
+  finding and records `accept`, `reject`, `defer`, or
+  `pending owner decision`;
 - forms the governing recommendation;
 - determines the correction route;
 - verifies the identity and scope of a returned correction; and
@@ -563,12 +613,15 @@ The review-owning wrapper:
 The owner supplies consequential decisions, approvals, acceptance, and
 overrides. Change Update and Change Execute mutate only under applicable
 authority. Governance owns authority, routing, transition, and stops rather
-than the technical merit of a finding.
+than the technical merit of feedback or a finding. Approval after a stop
+returns through Governance's authority qualification; it never jumps directly
+from the owner response into mutation.
 
 Use `plan-review.md` before execution and `findings.md` plus `evidence.md` after
-execution begins. Preserve the original finding, disposition, correction
-checkpoint, affected-surface set, bounded-review result, and limitation without
-creating another independent finding merely because correction review ran.
+execution begins. Preserve the input source, original Feedback or finding,
+disposition, owner decision, correction checkpoint, affected-surface set,
+bounded-review result, and limitation without creating another independent
+finding merely because correction review ran.
 
 ### Isolated reviewer contract
 
@@ -933,8 +986,9 @@ The lifecycle is not a rigid automatic phase machine:
   checkpoints its first complete Apply-ready plan, and returns to the Plan
   Review gate.
 - `plan-review` records the gate result, launches one isolated reviewer when
-  initial independent review runs, dispositions findings, and performs later
-  bounded non-independent review of plan corrections.
+  initial independent review runs, dispositions material owner Feedback and
+  reviewer findings about the complete plan, and performs later bounded
+  non-independent review of plan corrections.
 - `change-update` is the sole writer of an existing complete plan. It receives
   authority, applies the coherent correction, validates it, and returns its
   checkpoint and impact set to the review-owning wrapper.
@@ -942,8 +996,9 @@ The lifecycle is not a rigid automatic phase machine:
   plan, records the planning transition, and carries the implementation through
   completion or a legitimate stop without a separate approval turn.
 - `change-review` launches one isolated reviewer for the first completed
-  delivery result, dispositions findings, and performs bounded
-  non-independent review after every delivery mutation.
+  delivery result, dispositions material owner Feedback and reviewer findings
+  about completed delivery, and performs bounded non-independent review after
+  every delivery mutation.
 - `change-complete` synchronizes accepted specs, archives the change, updates
   roadmap status and its next-action pointer deterministically, and stops.
 - `manage-documentation` handles an explicitly authorized standalone project
@@ -1310,12 +1365,16 @@ Purpose-built acceptance repositories are rejected as primary proof.
 | Review requested before its lifecycle boundary | Governance rejects or redirects before invoking the wrapper. |
 | Complete initial plan | Enter the Plan Review gate. |
 | Plan Review is `not needed` | Launch no reviewer worker. |
-| Initial Plan Review runs | Use one isolated reviewer; Plan Review dispositions. |
+| Initial Plan Review runs | Use one isolated reviewer; Plan Review dispositions the advisory findings. |
+| Material owner feedback about a complete plan at Plan Review | Use the same assessment and disposition method as reviewer findings while preserving the source and lack of mutation authority. |
+| Owner approval arrives after a Plan Review stop | Recheck exact scope and authority, then enter the authorized route; do not jump directly into Change Update. |
 | Reviewed plan is mutated | Run bounded non-independent Plan Review over changed and directly affected surfaces. |
 | Completed initial execution | Enter Change Review and use one isolated reviewer. |
+| Material owner feedback about completed delivery | Change Review uses the same assessment and disposition method as reviewer findings. |
 | Delivery finding is accepted | Change Review dispositions; the mutation workflow does not self-remediate or self-certify. |
 | Approved implementation-only remediation | Change Execute, then bounded non-independent Change Review. |
-| Approved plan correction after delivery | Change Update, bounded Plan Review, Change Execute, then bounded Change Review. |
+| Approved plan correction after delivery | Change Update, bounded Plan Review disposition, and only after a stable corrected plan and execution authority, Change Execute and bounded Change Review. |
+| Bounded Change Review finds another correction | Disposition it, obtain any missing authority, then repeat Change Execute and bounded Change Review without another isolated reviewer. |
 | Another mutation follows bounded review | Invalidate the newly affected claims and run another bounded review. |
 | A correction cannot remain bounded | Requalify it as a material replan, strategic change, or independent outcome. |
 | Small documentation correction | Keep it inline when prompt-driven authority and boundaries permit. |

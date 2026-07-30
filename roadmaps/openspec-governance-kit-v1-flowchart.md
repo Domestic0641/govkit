@@ -92,47 +92,69 @@ approved scope. The footer is deliberately smaller: it keeps the current frame
 and lifecycle gate visible at handoff, but it never activates a phase, supplies
 approval, or authorizes mutation.
 
-## How owner input is handled
+## How owner input and reviewer findings are handled
 
 ```mermaid
 flowchart TD
-    X[Owner message]
-    T{Meaning}
+    X{Input source and meaning}
     Q[Question]
-    FB[Feedback]
-    D[Direction]
+    OF[Owner Feedback]
+    RF[Fresh reviewer finding<br/>advisory Feedback]
+    D[Owner Direction]
     S[Inspect and answer<br/>no mutation]
-    IR[Shared impact reconciliation]
-    C{Classification}
-    N[No change warranted]
-    W[Within-plan correction]
-    M[Material plan change]
-    ST[Strategic change]
-    IO[Independent outcome]
-    A{Current authority covers<br/>all material effects?}
-    MU[Apply smallest correction]
-    OD[Request exact owner decision]
-    UP[Change Update]
-    RD[Roadmap Develop]
-    NC[Separate change]
+    AS[Shared assessment<br/>evidence · consequences · affected claims and surfaces]
+    POS{Current lifecycle position}
+    PR[Plan Review dispositions<br/>complete pre-execution plan]
+    CR[Change Review dispositions<br/>completed delivery]
+    GW[Current governing workflow<br/>outside an active review gate]
+    R{Governing result}
+    N[No correction warranted]
+    DF[Declined or deferred<br/>and recorded nonblocking]
+    C[Correction warranted]
+    PD[Pending decision or<br/>required correction]
+    U[Material or unbounded result]
+    A{Governance rechecks exact<br/>scope, authority, and effects}
+    MU[Authorized correction workflow<br/>Change Update or Change Execute]
+    HOLD[Stop and request<br/>exact owner decision]
+    RESP{Owner response}
+    REQ[Requalify plan, strategy,<br/>or independent outcome]
+    STABLE[Stable result]
 
-    X --> T
-    T --> Q --> S
-    T --> FB --> IR
-    T --> D --> IR
-    IR --> C
-    C --> N --> S
-    C --> W --> A
-    A -->|yes| MU
-    A -->|no| OD
-    C --> M --> OD --> UP
-    C --> ST --> RD
-    C --> IO --> NC
+    X --> Q --> S
+    X --> OF --> AS
+    X --> RF --> AS
+    X --> D --> AS
+    AS --> POS
+    POS -->|complete plan at Plan Review| PR --> R
+    POS -->|completed delivery at Change Review| CR --> R
+    POS -->|outside active review gate| GW --> R
+    R --> N --> STABLE
+    R --> DF --> STABLE
+    R --> C --> A
+    R --> PD --> HOLD
+    R --> U --> REQ
+    A -->|qualified| MU
+    A -->|not yet authorized| HOLD
+    HOLD --> RESP
+    RESP -->|exact approval or decision| A
+    RESP -->|changed direction| AS
+    RESP -->|decline or defer| AS
+    RESP -->|unresolved| HOLD
 ```
 
-Feedback and Direction use the same consequence analysis. Feedback does not
-authorize mutation. Direction authorizes mutation only when the qualified
-scope and current authority cover the complete material result.
+Material owner Feedback and fresh reviewer findings use the same assessment,
+disposition, recommendation, authority, and routing method. Their sources stay
+distinct, and neither supplies mutation authority. Owner Direction uses the
+same consequence assessment and may authorize only an exact, qualified result.
+A message phrased as a question follows the operative Feedback or Direction
+route when it actually contains either; an ordinary Question remains
+read-only.
+
+Plan Review owns dispositions only for a complete pre-execution plan at its
+active gate. Change Review owns them for completed delivery. Outside those
+positions, the current governing workflow retains the input. An owner response
+after a stop always re-enters assessment or authority qualification before
+mutation.
 
 ## Plan Review
 
@@ -144,40 +166,48 @@ flowchart TD
     RR[Review runs<br/>required · accepted recommended · owner-requested]
     IP[One isolated read-only reviewer]
     V[Advisory findings and verdict]
-    DISP[Plan Review dispositions]
+    HF[Material owner Feedback<br/>about this complete plan]
+    AS[Shared assessment<br/>Plan Review records the disposition]
+    R{Plan Review result}
     STABLE[Stable plan]
-    DEC[Owner decision or correction authority]
+    AUTH{Governance rechecks<br/>scope and authority}
     HOLD[Stop<br/>owner decision or required correction remains]
+    RESP{Owner response}
     UP[Change Update mutates plan]
     IMP[Correction checkpoint + affected-surface set]
+    PRIOR{Did an initial review<br/>checkpoint already exist?}
     BR[Bounded non-independent Plan Review<br/>changed surfaces + directly imported context]
-    MORE{Another plan mutation?}
-    ESC{Effect still bounded?}
     REQ[Requalify material plan, strategy, or independent outcome]
     READY[Plan ready for approval or execution]
 
     P --> G
     G --> NN --> STABLE
-    G --> RR --> IP --> V --> DISP
-    DISP -->|no correction| STABLE
-    DISP -->|correction proposed| DEC
-    DEC -->|authorized| UP --> IMP --> BR --> ESC
-    DEC -->|optional correction declined or deferred<br/>without blocking readiness| STABLE
-    DEC -->|decision pending or required correction not authorized| HOLD
-    ESC -->|no| REQ
-    ESC -->|yes| MORE
-    MORE -->|yes — authorized mutation| UP
-    MORE -->|mutation needs authority| HOLD
-    MORE -->|no| STABLE
+    G --> RR --> IP --> V --> AS
+    HF --> AS
+    AS --> R
+    R -->|no correction or recorded<br/>nonblocking decline or defer| STABLE
+    R -->|correction warranted| AUTH
+    R -->|pending decision or required correction| HOLD
+    R -->|material or unbounded| REQ
+    AUTH -->|qualified| UP --> IMP --> PRIOR
+    AUTH -->|not yet authorized| HOLD
+    HOLD --> RESP
+    RESP -->|exact approval or decision| AUTH
+    RESP -->|changed direction, decline, or defer| AS
+    RESP -->|unresolved| HOLD
+    PRIOR -->|no| G
+    PRIOR -->|yes| BR --> AS
     STABLE --> READY
 ```
 
 The isolated reviewer runs at most once in an independent-review episode.
-Every mutation after that review receives bounded correction review. The
-bounded review remains in the main governance context and is never called
-independent. Directly imported context means only the requirements, decisions,
-dependencies, documentation, proof, acceptance, and risk needed to assess the
-changed surfaces honestly.
+Plan Review dispositions both its advisory findings and material owner
+Feedback about the same complete plan through the shared method. A correction
+made before any review checkpoint returns to the initial gate; every mutation
+after review receives bounded correction review. The bounded review remains in
+the main governance context and is never called independent. Directly imported
+context means only the requirements, decisions, dependencies, documentation,
+proof, acceptance, and risk needed to assess the changed surfaces honestly.
 
 ## Change Review
 
@@ -186,50 +216,66 @@ flowchart TD
     D[First completed frozen delivery]
     IR[One isolated read-only reviewer]
     V[Advisory findings and verdict]
-    DISP[Change Review dispositions]
+    HF[Material owner Feedback<br/>about completed delivery]
+    AS[Shared assessment<br/>Change Review records the disposition]
+    R{Change Review result}
     STABLE[Stable reviewed delivery]
-    DEC[Owner remediation authority]
+    AUTH{Governance rechecks<br/>scope and remediation authority}
     HOLD[Stop<br/>owner decision or required remediation remains]
+    RESP{Owner response}
     KIND{Correction needs a plan change?}
     UP[Change Update]
     PIMP[Plan checkpoint + impact set]
     PBR[Bounded non-independent Plan Review]
-    EX[Change Execute]
-    IIMP[Delivery checkpoint + impact set]
+    PAS[Plan Review uses the shared<br/>assessment and disposition method]
+    PRFLOW[Continue the Plan Review flow<br/>correction · decision · requalification]
+    EX[Change Execute applies<br/>the authorized correction]
+    IIMP[Delivery correction checkpoint<br/>changed surfaces + impact set]
     CBR[Bounded non-independent Change Review]
-    MORE{Another delivery mutation?}
-    ESC{Effect still bounded?}
     REQ[Requalify plan, strategy, or independent outcome]
     AC[Owner acceptance]
 
-    D --> IR --> V --> DISP
-    DISP -->|no correction| STABLE
-    DISP -->|correction proposed| DEC
-    DEC -->|optional remediation declined or deferred<br/>without blocking review| STABLE
-    DEC -->|decision pending or required remediation not authorized| HOLD
-    DEC -->|authorized| KIND
-    KIND -->|yes| UP --> PIMP --> PBR --> EX
+    D --> IR --> V --> AS
+    HF --> AS
+    AS --> R
+    R -->|no correction or recorded<br/>nonblocking decline or defer| STABLE
+    R -->|correction warranted| AUTH
+    R -->|pending decision or required correction| HOLD
+    R -->|material or unbounded| REQ
+    AUTH -->|qualified| KIND
+    AUTH -->|not yet authorized| HOLD
+    HOLD --> RESP
+    RESP -->|exact approval or decision| AUTH
+    RESP -->|changed direction, decline, or defer| AS
+    RESP -->|unresolved| HOLD
+    KIND -->|yes| UP --> PIMP --> PBR
+    PBR --> PAS
+    PAS -->|stable corrected plan<br/>plus execution authority| EX
+    PAS -->|another correction<br/>or owner decision| PRFLOW
+    PAS -->|material or unbounded| REQ
+    PRFLOW -->|later stable plan<br/>plus execution authority| EX
     KIND -->|no| EX
-    EX --> IIMP --> CBR --> ESC
-    ESC -->|no| REQ
-    ESC -->|yes| MORE
-    MORE -->|yes — authorized mutation| EX
-    MORE -->|mutation needs authority| HOLD
-    MORE -->|no| STABLE
+    EX --> IIMP --> CBR --> AS
     STABLE --> AC
 ```
 
 Ordinary edits accumulated during initial execution are reviewed together at
 the first Change Review. The bounded-review rule begins after a review
 checkpoint exists. A mutation workflow reports what changed and what it may
-affect, but it never certifies its own correction.
+affect, but it never certifies its own correction. After Change Execute, the
+bounded Change Review dispositions the returned correction: a stable result
+reaches acceptance, another warranted correction re-enters authorization and
+execution, a pending decision stops and re-enters through Governance, and an
+unbounded result is requalified. A plan-changing correction cannot resume
+execution until bounded Plan Review reaches a stable corrected plan and
+applicable execution authority.
 
 ## Who owns each decision
 
 ```mermaid
 flowchart LR
     GOV[Governance<br/>frame · authority · routing · transitions · stops]
-    REV[Review-owning wrapper<br/>review · dispositions · bounded correction review]
+    REV[Review-owning wrapper<br/>review · source-specific dispositions · bounded correction review]
     IND[Isolated reviewer<br/>advisory findings only]
     MUT[Update or Execute<br/>authorized mutation + impact set]
     OWN[Owner<br/>material approval · choice · acceptance · override]
@@ -245,8 +291,9 @@ flowchart LR
 
 The independent reviewer never accepts, rejects, defers, approves, authorizes,
 or mutates. The mutation workflow never certifies itself. The review-owning
-wrapper owns dispositions and correction review. The owner retains
-consequential choices and approval.
+wrapper owns source-specific dispositions of material owner Feedback and
+reviewer findings about its stable target, plus correction review. The owner
+retains consequential choices and approval.
 
 ## Approved roadmap sequence
 
@@ -273,6 +320,9 @@ crossed the new Plan Review gate.
 - One visible governed frame per coherent work thread.
 - Question is read-only; Feedback requests assessment; Direction may authorize
   a qualified result.
+- Material owner Feedback and isolated-review findings use one governing
+  assessment and disposition method while retaining distinct sources and
+  authority.
 - A material change to settled plan meaning is reconciled before mutation.
 - The first stable plan or delivery result may receive one isolated independent
   reviewer.
@@ -281,6 +331,10 @@ crossed the new Plan Review gate.
   context and is not independent.
 - Every later mutation receives another bounded review.
 - Mutation workflows do not certify themselves.
+- Owner approval after a stop returns through authority qualification before
+  mutation.
+- A plan-changing delivery correction reaches Change Execute only after
+  bounded Plan Review returns a stable corrected plan and execution authority.
 - Kit-owned operational skills and managed agent instructions use one concise,
   action-first point-form sequence.
 - Every gate names its entry, pass, return, mutation, and stop conditions.

@@ -314,19 +314,27 @@
   at most one isolated read-only reviewer. Every mutation after that review
   invalidates the affected review claims and receives bounded,
   non-independent review of the changed surfaces and directly imported
-  context. The review-owning wrapper verifies and dispositions findings;
-  Change Update and Change Execute apply only authorized corrections.
+  context. Material owner feedback and isolated-review findings about the
+  stable target use one consequence-assessment and disposition method while
+  preserving their source and authority differences. The review-owning wrapper
+  for the current gate verifies and dispositions that input; Governance owns
+  authority, routing, and stops; Change Update and Change Execute apply only
+  authorized corrections.
 - **Primary real use scenario:** Implement the actual
   `unify-governed-review` change under the accepted intake model, checkpoint
   its completed delivery, enter the new Change Review wrapper, launch one
   isolated reviewer, disposition any findings, and, if a correction is
   authorized, return its exact checkpoint and impact set for bounded
-  non-independent Change Review before acceptance. Focused scenarios prove the
-  Plan Review gate, correction-review scope, no-worker route, and no-recursive-
-  independent-review rule. This item does not pretend its already-created plan
-  crossed a gate that did not exist when that plan was formed; the later
-  installation change supplies the first complete real Plan Review → bounded
-  plan correction review → Execute → Change Review flow.
+  non-independent Change Review before acceptance. Focused scenarios prove
+  that material human feedback and fresh reviewer findings enter the same
+  governing assessment, that a stopped route resumes through authority
+  qualification after an owner response, and that every returned correction
+  is dispositioned before another mutation. They also prove the Plan Review
+  gate, correction-review scope, no-worker route, and no-recursive-independent-
+  review rule. This item does not pretend its already-created plan crossed a
+  gate that did not exist when that plan was formed; the later installation
+  change supplies the first complete real Plan Review → bounded plan
+  correction review → Execute → Change Review flow.
 - **Dependencies:** Accepted `streamline-governance-intake`.
 - **Why now:** The current asymmetry between Initiation's internal plan review,
   direct Plan Review, Change Update, and post-execution Change Review obscures
@@ -339,11 +347,18 @@
   point-form structure established by the intake change. Each initial-review
   and correction-review gate must state its entry condition, passing route,
   correction or return route, mutation boundary, imported-context boundary,
-  and stop. Preserve the compact footer as the continuity anchor, including
-  the exact lifecycle gate reached, without treating it as review evidence or
-  authority. Prove through a fresh-reader scenario and focused structural
-  checks that an owner or agent can follow each gate from top to bottom and
-  that shared review rules are linked rather than duplicated.
+  stop, and owner-response re-entry. Plan Review dispositions material owner
+  feedback about a complete pre-execution plan while that gate is active;
+  Change Review does the same for completed delivery. Neither owns unrelated
+  conversation input, converts feedback into authority, or bypasses the
+  current lifecycle owner. A stopped route rechecks authority before mutation.
+  A bounded Plan Review after a plan correction must reach a stable corrected
+  plan and applicable execution authority before Change Execute resumes.
+  Preserve the compact footer as the continuity anchor, including the exact
+  lifecycle gate reached, without treating it as review evidence or authority.
+  Prove through a fresh-reader scenario and focused structural checks that an
+  owner or agent can follow each gate from top to bottom and that shared review
+  rules are linked rather than duplicated.
   Use no isolated planner, execution worker, generic agent framework, nested
   worker chain, worker per OpenSpec command, automatic correction, recursive
   independent reviewer, new roadmap-review skill, enhanced Explore, or
@@ -483,11 +498,12 @@
   imported context. The mutation workflow supplies a correction checkpoint and
   impact set but never certifies its own correction. Repeated mutations receive
   repeated bounded review; they never trigger recursive independent reviewers.
-- Keep finding advice, governing disposition, owner authority, mutation, and
-  review separate. The independent reviewer advises. The review-owning wrapper
-  records `accept`, `reject`, `defer`, or `pending owner decision`. Change
-  Update or Change Execute mutates only under applicable authority. The
-  review-owning wrapper performs the later bounded correction review.
+- Keep supplied Feedback, finding advice, governing disposition, owner
+  authority, mutation, and review separate. The independent reviewer advises.
+  The review-owning wrapper for the current stable target records the source
+  and `accept`, `reject`, `defer`, or `pending owner decision`. Change Update
+  or Change Execute mutates only under applicable authority. The review-owning
+  wrapper performs the later bounded correction review.
 - Keep five primary owner actions—Roadmap, Initiate, Execute, Review, and
   Complete—and present Plan Review and Change Update as supporting and
   corrective actions. Small questions, feedback, corrections, and mutations
