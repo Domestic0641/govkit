@@ -212,12 +212,12 @@ independent reviewer because reconciliation changed a reviewed surface.
 
 ### Requirement: Honest roadmap continuation without an isolated reviewer
 
-When required independent review cannot run automatically, Roadmap Develop
-SHALL preserve the no-write-before-approval boundary and return the complete
-unwritten recommendation in an exact packet for manual independent review in a
-fresh task. When recommended review is unavailable, it SHALL offer that same
-manual route or proceeding without review and record a decline truthfully.
-Self-review SHALL NOT be labeled independent.
+Roadmap Develop SHALL preserve the no-write-before-approval boundary and return
+the complete unwritten recommendation in an exact packet for manual independent
+review in a fresh task when required independent review cannot run automatically.
+When recommended review is unavailable, it SHALL offer that same manual route or
+proceeding without review and record a decline truthfully. Self-review SHALL NOT
+be labeled independent.
 
 #### Scenario: Required roadmap review waits for manual review
 - **WHEN** required review cannot use an isolated reviewer
