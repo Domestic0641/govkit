@@ -1,132 +1,68 @@
 # Planning and exploration
 
 Use this standard to independently challenge a complete plan or strategic
-recommendation before its approval boundary. Exploration is different: it
-helps form the result before independent review begins.
+recommendation before its approval boundary. Exploration helps form a result;
+independent review challenges the completed result without inheriting the
+planning conversation.
 
 ## Use upstream OpenSpec Explore
 
-The project currently composes upstream OpenSpec Explore where a governed
-workflow needs exploration. This standard does not replace Explore or grant
-authority to write planning artifacts.
+When a governed workflow needs exploration, explicitly follow the installed
+`openspec-explore` skill. This standard does not replace Explore or authorize
+planning-artifact writes.
 
-## Independently review a completed plan
+## Independently review a completed result
 
-Independent review is a read-only challenge by a reviewer that did not inherit
-the planning conversation. The reviewer finds problems and may suggest
-remedies. The workflow responsible for the plan assesses that feedback,
-decides the response, makes authorized edits, validates the result, and
-handles its approval boundary.
+Independent review is read-only and advisory. The reviewer finds problems and
+may suggest remedies. The governing workflow assesses the output, decides the
+response, makes authorized edits, validates the result, and owns its approval
+boundary.
 
 Independent review never creates a phase, approves a plan, authorizes
 delivery, replaces owner judgment, or replaces post-execution
 `change-review`.
 
-### Decide when review runs
+Follow these steps in order.
 
-A complete change plan reaches this method in two ways:
+### 1. Determine the route and classification
 
-- **Direct owner request:** `plan-review` qualifies one named plan. The plan
-  must contain every Apply-required artifact, be coherent and Apply-ready, and
-  not have entered execution. A missing or incomplete plan returns to its
-  planning workflow. Once execution begins, the current lifecycle workflow
-  owns plan questions; completed execution uses `change-review`.
-- **Inside a governing workflow:** the workflow that creates or materially
-  updates a complete plan or strategic recommendation applies this method at
-  its own review boundary. Its skill owns the timing, authority, records,
-  validation, and return behavior.
+A complete result reaches review in one of two ways:
 
-An explicit direct request runs review even when the risk classification below
-is `not needed`. Record `not needed — owner-requested review`; do not relabel
-the plan `required`.
+- **Direct owner request:** `plan-review` qualifies one named, complete,
+  Apply-ready pre-execution plan. If eligible, review runs and the trigger is
+  `owner-requested`. Do not assign `required`, `recommended`, or
+  `not needed`.
+- **Autonomous workflow decision:** `change-initiate` or `roadmap-develop`
+  classifies its own complete result before the applicable approval boundary.
 
-Classify the complete result and record the reasons. Counts, document length,
-and task quantity are warning signals only.
+For autonomous decisions, use consequences, uncertainty, reversibility, and
+decision cost. Counts, document length, and task quantity are warning signals,
+not thresholds.
 
-**Required** applies when any material condition is present:
+Classify autonomous review as **required** when an unresolved defect could
+materially affect:
 
-- a mistake can cause significant security, privacy, permission, safety,
-  compliance, data, availability, financial, legal, reputational, or
-  owner-authority harm;
-- the result changes a public interface, migration, compatibility,
-  distribution, deployment, installation, upgrade, recovery, destructive
-  behavior, or another difficult-to-reverse effect;
-- it selects consequential architecture, ownership, boundaries, state or data
-  flow, dependencies, sequence, parallelization, or cross-component failure
-  behavior;
-- scope or coordination spans several important components, outcomes,
-  environments, stakeholders, dependencies, or operational stages; or
-- important choices rely on unfamiliar or volatile behavior, weak evidence,
-  unresolved feasibility, costly assumptions, or credible alternatives with
-  materially different consequences.
+- security, privacy, permissions, safety, compliance, data, availability,
+  financial, legal, reputational, or owner-authority boundaries;
+- public interfaces, migration, compatibility, distribution, deployment,
+  installation, upgrade, recovery, destructive behavior, or another
+  difficult-to-reverse effect;
+- architecture, ownership, state or data flow, dependencies, sequence,
+  parallelization, or cross-component failure behavior; or
+- scope, coordination, feasibility, evidence, proof, acceptance, or credible
+  alternatives with materially different consequences.
 
-**Recommended** applies only when:
+Classify review as **recommended** only when no required condition exists,
+independent challenge is likely to materially improve the result, that benefit
+exceeds review cost, and the residual risk of proceeding remains bounded and
+reversible. Record the expected benefit, review burden, and residual risk.
 
-- no required condition exists;
-- an independent challenge is likely to materially improve the result or
-  reduce meaningful uncertainty or defect risk;
-- that expected benefit exceeds the review cost; and
-- proceeding without review remains reasonable because the residual
-  consequences are bounded and reversible.
+Classify review as **not needed** only when the work is locally bounded,
+established-pattern, straightforward to reverse, directly provable, and has no
+consequential architecture, permission, data, public, external, operational,
+compatibility, strategic, sequencing, or proof choice.
 
-Record the expected benefit, review burden, and bounded risk of proceeding
-without review. If the evidence falls between categories, choose
-`recommended` and explain why.
-
-**Not needed** applies only when all of these are true:
-
-- the work is locally bounded and follows an established pattern;
-- it is straightforward to reverse;
-- it introduces no consequential architecture, permission, data, public
-  interface, external, operational, compatibility, strategic, sequencing, or
-  proof choice; and
-- focused evidence can establish the result without independent challenge.
-
-### Prepare the review packet
-
-The workflow requesting review prepares one bounded packet containing:
-
-- the intended outcome and audience, owner decisions, constraints, non-goals,
-  and exact reviewed checkpoint;
-- the complete plan or strategic recommendation;
-- applicable accepted requirements and standards;
-- the relevant implementation, tests, dependencies, configuration,
-  documentation, history, and active-work evidence;
-- proposed boundaries, dependencies, sequence, state and data flow, failure
-  and recovery behavior, rollback or reconsideration triggers, proof, and
-  acceptance; and
-- the reviewer's read-only authority, permitted investigation, required
-  output, and prohibited writes or scope expansion.
-
-The reviewer may follow directly relevant repository references and perform
-targeted current primary-source research when an external dependency or
-behavior materially affects the plan. It may not inspect the planner
-conversation or private reasoning, pursue an unrelated objective, edit the
-repository, or implement a result.
-
-### Ask the reviewer to challenge the result
-
-Ask the reviewer to assess, in proportion to risk:
-
-- whether the premise and scope solve the right problem and whether doing
-  nothing or a smaller outcome is credible;
-- requirements, owner decisions, non-goals, dependencies, and acceptance;
-- existing solutions, framework facilities, dependencies, services,
-  protocols, and build-versus-reuse choices;
-- credible alternative architectures, including minimal and more durable
-  routes when they materially differ;
-- architecture, ownership, boundaries, coupling, compatibility, data and
-  state flow, sequence, and parallelization;
-- security, privacy, permissions, distribution, deployment, operations,
-  performance, failure, recovery, migration, and rollback; and
-- feasibility, unnecessary complexity, testing, evidence, assumptions,
-  conflicts, and unresolved decisions.
-
-Compare two or three materially distinct routes for consequential choices when
-credible alternatives exist. Do not manufacture alternatives when evidence
-leaves only one credible route.
-
-### Choose the reviewer and model
+### 2. Select the reviewer
 
 Use one context-isolated, read-only reviewer. Prefer a reviewer more capable
 than the planner. In Codex, use `gpt-5.6-sol` with medium reasoning as the
@@ -135,63 +71,76 @@ high-risk, weak-evidence, security, migration, or costly-to-reverse work. Use
 an equivalent advanced reviewer elsewhere.
 
 When model or reasoning selection is unavailable, use the strongest available
-isolated reviewer and disclose the limitation. When the planner already uses
-the strongest model, isolation still supplies a fresh context; do not claim
-model superiority. Same-context self-review is not independent review.
+isolated reviewer and disclose the limitation. Isolation still adds value
+when the planner already uses the strongest model. Same-context self-review is
+not independent review.
 
-### Run the review automatically when possible
+### 3. Build one review packet
 
-When the host can launch a context-isolated reviewer, the workflow:
+After selecting the reviewer, build one bounded packet containing:
 
-1. selects the reviewer configuration;
-2. sends the complete review packet;
-3. receives the read-only review output; and
-4. verifies the reviewed target, checkpoint, and supplied material before
-   responding to the findings.
+- the intended outcome and audience, owner decisions, constraints, non-goals,
+  and exact reviewed checkpoint;
+- the complete plan or strategic recommendation;
+- applicable accepted requirements and standards;
+- relevant implementation, tests, dependencies, configuration,
+  documentation, history, and active-work evidence;
+- proposed boundaries, dependencies, sequence, state and data flow, failure
+  and recovery behavior, rollback or reconsideration triggers, proof, and
+  acceptance;
+- the challenge described below; and
+- the required output, read-only authority, permitted investigation, and
+  prohibited writes or scope expansion.
 
-The workflow and reviewer communicate directly. No owner-mediated packet
-transfer is needed.
+Require the reviewer to challenge, in proportion to risk:
 
-### Guide the owner through manual review when needed
+- whether the premise and scope solve the right problem and whether doing
+  nothing or a smaller outcome is credible;
+- requirements, owner decisions, non-goals, dependencies, and acceptance;
+- existing solutions, framework facilities, packages, services, protocols,
+  and build-versus-reuse choices;
+- credible minimal and durable alternatives when they materially differ;
+- architecture, ownership, coupling, compatibility, state and data flow,
+  sequence, and parallelization;
+- security, privacy, permissions, distribution, deployment, operations,
+  performance, failure, recovery, migration, and rollback; and
+- feasibility, unnecessary complexity, testing, evidence, assumptions,
+  conflicts, and unresolved decisions.
 
-When the host cannot launch an isolated reviewer, the workflow gives the owner
-a copyable **review input packet** containing the complete review material,
-the list of included or referenced sources, the recommended reviewer
-configuration, and the required analysis and output.
+The reviewer may follow directly relevant repository references and perform
+targeted current primary-source research when an external dependency or
+behavior materially affects the result. It may not inspect the planning
+conversation or private reasoning, pursue an unrelated outcome, edit the
+repository, or implement anything.
 
-The workflow then tells the owner to:
+### 4. Run automatic or manual independent review
 
-1. start a fresh task that did not inherit the planning conversation;
-2. select the recommended model and reasoning level when possible;
-3. supply the input packet and require read-only review; and
-4. return the resulting **review output packet** to the paused workflow.
+When the host can launch the selected isolated reviewer, send the packet
+directly and verify the returned target, checkpoint, and supplied material.
 
-The output packet identifies the actual reviewer configuration or limitation,
-reviewed target and sources, findings and evidence, verdict, and possible
-human decisions. It contains no dispositions or edits. The workflow verifies
-the target, checkpoint, and supplied material before continuing.
+Otherwise, provide the same packet for **manual independent review in a fresh
+task**. Tell the owner to start a task that did not inherit the planning
+conversation, select the recommended reviewer when possible, require read-only
+review, and return the structured output. Verify the output against the packet
+before continuing.
 
-If required review cannot run automatically, the workflow prevents readiness
-and preserves the resumable state defined by its skill. Only an exact
-governance override may waive required review.
+If required review cannot run automatically, preserve the resumable state
+defined by the governing skill. Only an exact governance override may waive
+it. If recommended review cannot run automatically, offer manual review or
+proceeding without it; record the latter as `declined`, not `waived`.
 
-If recommended review cannot run automatically, the workflow offers manual
-review or proceeding without it. Record proceeding as `declined`, not
-`waived`, and state the limitation.
+### 5. Receive findings and a verdict
 
-### Require findings and a review verdict
-
-The independent reviewer returns findings, not governing decisions. For each
-finding require:
+For each finding, require:
 
 - one category: `Blocking`, `Should fix`, `Optional`, or possible
   `Human judgment`;
-- the affected claim, artifact, or recommendation and the consequence;
-- repository paths, primary sources, or a stated confidence and evidence gap;
+- the affected claim, artifact, or recommendation and its consequence;
+- repository paths, primary sources, or stated confidence and evidence gap;
   and
 - the smallest credible suggested remedy or decision.
 
-The reviewer returns one verdict:
+Require one verdict:
 
 - `Ready` — no unresolved material finding;
 - `Ready after corrections` — exact bounded corrections are required;
@@ -199,113 +148,66 @@ The reviewer returns one verdict:
 - `Reframe required` — the premise, outcome, boundary, or architecture needs
   material replanning.
 
-The finding category, suggested remedy, and verdict are advisory. The
-reviewer does not accept, reject, defer, edit, approve, or authorize anything.
+The reviewer does not accept, reject, defer, edit, approve, authorize, or write
+repository records.
 
-## Respond to feedback about a plan
+### 6. Return the output to the governing workflow
 
-Use this section for findings from independent review and for human feedback
-about a complete plan. The workflow responsible for the plan owns the
-assessment and governing recommendation.
+The governing workflow verifies material claims only as far as needed,
+records its dispositions separately from reviewer advice, and recommends no
+change or the smallest warranted correction. It does not repeat the
+open-ended review.
 
-### Distinguish feedback from direction
-
-Apply the governance contract's shared
-[owner-input rule](../GOVERNANCE.md#distinguish-feedback-from-direction):
-
-- feedback asks the agent to assess an observation, concern, or suggestion;
-- direction clearly identifies a correction or result to apply; and
-- ambiguous material input could reasonably mean either and requires
-  clarification before mutation.
-
-Independent-review output is always feedback. A review request never grants
-correction authority. Inside an already authorized planning workflow, the
-workflow may still correct ordinary in-scope quality defects under its
-existing authority. A new consequential choice requires the applicable owner
-decision.
-
-### Assess feedback without repeating the review
-
-The workflow responding to feedback:
-
-1. receives the findings or comments, supporting evidence, suggested remedies,
-   verdict when review ran, and reviewed checkpoint;
-2. verifies only the material claims needed to decide the response instead of
-   repeating the open-ended review;
-3. records `accept`, `reject`, `defer`, or `pending owner decision` separately
-   from reviewer advice;
-4. recommends no change or the smallest exact correction, including affected
-   artifacts, implementation consequences, validation, acceptance, risk, and
-   re-review effect; and
-5. applies a correction only under existing or separately supplied authority.
+Use the shared
+[feedback and correction rules](feedback-and-corrections.md) for feedback,
+direction, intent classification, consequence and authority assessment, human
+judgment, records, and lifecycle routing.
 
 For direct `plan-review`, `Ready` and non-pursued Optional advice return
-without a second assessment. Actionable findings go to assessment-only
-`change-update`, which leaves planning and implementation unchanged until it
-has correction authority.
+directly. Actionable findings go to `change-update` as feedback. Because an
+independent review was already supplied, Update does not launch another
+reviewer.
 
-### Determine whether human judgment is required
+## Record planning review and feedback
 
-A reviewer may flag possible `Human judgment`, but the governing agent makes
-the final determination after focused investigation.
+Before execution, use `openspec/changes/<change>/plan-review.md` for both human
+feedback about a complete plan and independent-review activity. The governing
+workflow records:
 
-Human judgment is required only when:
-
-- evidence, applicable requirements and standards, and existing owner
-  decisions do not determine one authorized response; and
-- the remaining choice can materially affect the outcome, scope,
-  architecture, behavior, permissions, risk treatment, external effects,
-  proof, acceptance, or another consequential boundary.
-
-Do not ask the owner to decide a factual question the agent can investigate,
-a correction determined by an accepted requirement or standard, or an action
-already covered by clear authority.
-
-When owner judgment is required, the governing recommendation states:
-
-- the exact decision and why it matters;
-- the credible options and their material consequences;
-- the evidence, uncertainty, and relevant trade-offs;
-- the agent's recommended option and reason; and
-- what each answer permits and what remains blocked without a decision.
-
-Record the owner decision separately from the reviewer's advice and the
-governing recommendation.
-
-### Preserve or repeat review after a correction
-
-Compare an authorized correction with the reviewed checkpoint:
-
-- editorial or exact corrections with no new consequential choice preserve
-  the review baseline;
-- a material change to a reviewed decision surface requires newly isolated
-  focused review of the stale surface; and
-- a fundamental reframe or several interacting invalidations require full
-  fresh review.
-
-The workflow's skill owns when it performs this comparison, what it records,
-and how it resumes.
-
-### Record plan review and response
-
-For an OpenSpec change, use
-`openspec/changes/<change>/plan-review.md` when review runs, is explicitly
-requested, remains pending, is declined, or is waived. Record:
-
-- reviewed checkpoint and supplied sources;
-- classification and reasons;
+- the trigger or autonomous classification and reasons;
+- reviewed checkpoint, supplied sources, and packet status;
 - reviewer isolation, actual model and reasoning when known, and limitations;
 - findings, evidence or confidence, suggested remedies, and verdict;
-- the governing assessment, dispositions, recommendation, and owner decisions;
-- changed artifacts, validation, and focused or full re-review history; and
-- final status.
+- governing dispositions and recommendation, separately recorded owner
+  decisions, and resulting revisions;
+- validation and current status.
 
-Keep this record advisory. It is not an Apply-required artifact,
-implementation ledger, parallel requirement source, acceptance record, or
-post-execution finding store. For `not needed`, record the classification and
-reason in an existing planning artifact and do not create an empty review
-file.
+A pending manual packet may be recorded before reviewer output arrives. For
+autonomous `not needed`, record the classification and reason in an existing
+planning artifact and do not create an empty record.
 
 For a roadmap, record the concise classification, result, dispositions, and
-limitations in the approved roadmap. Use linked support material only when the
+limitations in the approved roadmap. Use support material only when the
 roadmap standard independently requires it.
+
+Once execution begins, use `findings.md` and `evidence.md` as defined by the
+[operations and handoffs standard](operations-and-handoffs.md).
+
+## Prevent recursive independent review
+
+- `change-initiate` may run at most one internal independent-review round for
+  the first complete plan.
+- `roadmap-develop` may run at most one internal independent-review round for
+  one recommendation.
+- `change-update` may run at most one independent-review round for one Update,
+  only when human feedback initiated it and no independent-review output was
+  supplied.
+- A direct `plan-review` runs once for each eligible owner invocation.
+- Findings from `plan-review` or `change-review` never trigger another
+  independent reviewer.
+
+After review, apply governing assessment, authorized reconciliation, strict
+validation, and truthful records. Do not run focused, full,
+correction-verification, or reviewer-triggered repeat review. A later
+post-remediation `change-review` is the ordinary delivery lifecycle, not
+recursive plan review.

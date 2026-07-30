@@ -571,9 +571,11 @@
   design, research, affected capability deltas, tasks, findings, and evidence.
   Do not edit implementation. After approval of the revised plan, execute the
   implementation through a separately authorized remediation action.
-- **Status:** Approved plan correction applied; implementation pending.
+- **Status:** Resolved in execution; fresh independent Change Review pending.
 - **Resolution evidence:** The proposal, design, research, six affected
   capability deltas, tasks, findings, and evidence are reconciled. Strict
   OpenSpec validation and focused stale-route, terminology, task-state, and
-  diff-hygiene checks pass. The exact Update checkpoint is reported in the
-  handoff.
+  diff-hygiene checks pass. Execution then delivered the shared standards,
+  wrapper simplification, accepted contracts, route matrix, and fresh-reader
+  correction recorded in `evidence.md`. The exact execution checkpoint is
+  reported in the handoff.

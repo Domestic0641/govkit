@@ -69,9 +69,8 @@ Current supporting skills:
 - [Review an existing change plan](../.agents/skills/plan-review/SKILL.md)
   reviews one complete Apply-ready pre-execution plan directly. `Ready`
   results and non-actionable optional advice return directly; actionable
-  findings compose assessment-only Update for dispositions and one governing
-  recommendation. Neither review nor assessment edits planning or
-  implementation before exact owner authority.
+  findings go to Change Update for governing disposition. A direct review
+  authorizes no correction, and its findings never trigger another reviewer.
 - [Improve project documentation](../.agents/skills/manage-documentation/SKILL.md)
   assesses documentation read-only before any separately authorized update.
 
@@ -95,13 +94,15 @@ Read a standard when the action needs its rules:
 - [Documentation map](standards/documentation-map.md): choosing the canonical
   kit-owned, project-owned, OpenSpec, or roadmap location and applying an
   optional project-owned documentation overlay.
+- [Feedback and corrections](standards/feedback-and-corrections.md):
+  interpreting feedback and direction, classifying intended-result changes,
+  deciding human judgment, recording responses, and routing corrections.
 - [Operations and handoffs](standards/operations-and-handoffs.md): recording
   change-local support material, preparing a Git checkpoint, or handing back a
   governed action.
 - [Planning and exploration](standards/planning-and-exploration.md):
   proportionally selecting and conducting independent review of completed
-  change plans and roadmap recommendations, and routing shared exploration
-  guidance.
+  change plans and roadmap recommendations.
 - [Research and decisions](standards/research-and-decisions.md): exploring a
   problem or resolving consequential facts, ambiguity, risks, or competing
   approaches.
@@ -162,59 +163,21 @@ execution or review, the parent phase remains the reported phase.
 
 ## Distinguish feedback from direction
 
-Determine what the owner asked for before responding to material input about a
-complete plan or completed implementation:
+Feedback requests assessment and does not authorize mutation. Clear direction
+authorizes only the smallest bounded correction it identifies. If material
+input could reasonably mean either, clarify it before mutation.
 
-- **Feedback** asks the agent to assess an observation, concern, or suggestion.
-  Assess it against the applicable plan, result, standards, tests, and
-  evidence; recommend no change or the smallest correction; and do not infer
-  correction authority.
-- **Direction** clearly identifies a correction or result to apply. Treat it
-  as authority for the smallest bounded route to that result. Do not ask the
-  owner whether to assess or implement when the instruction already answers
-  that question.
-- **Ambiguous material input** could reasonably be feedback or direction and
-  either interpretation could materially change planning or implementation.
-  Explain the interpretations and ask which result is intended before
-  mutating.
+Direction does not authorize an unclear result, expanded scope, a new
+important consequence or risk, destructive or external effects, changed
+strategy, or an independent outcome. Stop for owner judgment when evidence,
+requirements, standards, and existing decisions do not determine one
+authorized response and the remaining choice can materially affect a
+consequential boundary.
 
-After completed execution, feedback uses `change-review`. Clear direction lets
-the agent select the smallest correct route, such as direct remediation,
-embedded `change-update` followed by remediation, a needed owner decision,
-roadmap work, or a separate change. The owner does not need to choose internal
-wrapper mechanics.
-
-Direction does not authorize an unclear result, a new material consequence,
-expanded scope, important risk, destructive effect, external effect, changed
-strategy, or an independent outcome outside the instruction and existing
-approval boundary.
-
-Material input can change the plan or delivered result, authority, scope,
-behavior, risk, evidence, or acceptance decision. Minor wording that affects
-none of those boundaries may be handled in the current applicable workflow.
-When no material feedback intervenes after execution, the normal next action
-remains fresh `change-review`.
-
-### Determine when human judgment is required
-
-A reviewer may identify a possible human decision, but the agent governing the
-response makes the final determination after focused investigation. Ask the
-owner only when:
-
-- evidence, applicable requirements and standards, and existing owner
-  decisions do not determine one authorized response; and
-- the remaining choice can materially affect the outcome, scope,
-  architecture, behavior, permissions, risk treatment, external effects,
-  proof, acceptance, or another consequential boundary.
-
-Do not transfer a resolvable factual question, a correction determined by an
-accepted rule, or an action already covered by clear authority to the owner.
-
-When human judgment is required, present the exact decision, credible options,
-material consequences, evidence and uncertainty, the governing agent's
-recommendation and reason, and what remains blocked without an answer. Record
-the owner decision separately from reviewer advice and the agent's
-recommendation.
+Apply the shared
+[feedback and correction rules](standards/feedback-and-corrections.md) to
+interpret input, classify whether intended result changes, form and convey the
+governing recommendation, record the response, and select the lifecycle route.
 
 ## Owner overrides
 

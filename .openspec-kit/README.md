@@ -36,7 +36,8 @@ local map.
 3. Develop a roadmap only when one objective needs multiple sequenced changes.
 4. For one bounded outcome, initiate its plan, execute the approved plan,
    obtain fresh independent review and owner acceptance, then complete it.
-5. Use Update only when an approved plan materially needs correction.
+5. Use Change Update for every edit to an existing complete plan. Initial
+   artifact creation remains with Change Initiate.
 6. For small prompt-driven state changes without a skill, read only the
    standards relevant to the affected surface.
 
@@ -73,7 +74,8 @@ The kit installs these six phase-entering governed skills:
 - [change-initiate](../.agents/skills/change-initiate/SKILL.md) turns one
   outcome into a complete OpenSpec plan and stops before implementation;
 - [change-update](../.agents/skills/change-update/SKILL.md) corrects an
-  approved plan or supplies a read-only correction proposal;
+  existing complete plan before or after execution, or supplies a read-only
+  correction proposal;
 - [change-execute](../.agents/skills/change-execute/SKILL.md) implements or
   resumes the approved execution scope by composing upstream Apply and stops
   before independent review;
@@ -95,9 +97,11 @@ execution begins. Apply-ready means every required planning artifact is
 complete, coherent, and ready for implementation. The skill reviews the frozen
 plan directly. Incomplete plans return to planning; executing or executed
 changes use their lifecycle workflow. A `Ready` result or non-actionable
-optional advice returns directly; actionable findings go to assessment-only
-Update for dispositions and one governing recommendation. Neither step grants
-correction or delivery authority.
+optional advice returns directly; actionable findings go to Change Update for
+disposition and one governing recommendation. The trigger is
+`owner-requested`, not an autonomous risk classification. Neither step grants
+correction or delivery authority, and the supplied review never causes Update
+to launch another reviewer.
 
 `manage-documentation` begins with a read-only assessment and does not enter a
 formal phase. It may apply an exactly approved bounded prompt-driven
@@ -112,24 +116,30 @@ a change normally requires finished delivery work, recorded evidence, a fresh
 independent review, resolved blocking findings, and explicit owner acceptance.
 
 Completed plans receive [proportional independent
-review](standards/planning-and-exploration.md#independently-review-a-completed-plan)
+review](standards/planning-and-exploration.md#independently-review-a-completed-result)
 before approval when their consequences or expected review benefit warrant it.
 The planning workflow owns all decisions and edits. Change-plan review is
-recorded in `plan-review.md`; the later post-execution `change-review` remains
-separate. Owners may invoke `plan-review <change>` as the direct route for an
-existing complete pre-execution plan. The independent reviewer discovers
-problems and may suggest remedies; Update assesses actionable feedback and
-recommends the exact response without repeating that critique. The request
-never treats curiosity as permission to correct or execute the plan.
+recorded in `plan-review.md`; that file also records human feedback about a
+complete plan before execution. Once execution begins, `findings.md` records
+material feedback and review findings and `evidence.md` records results.
+Owners may invoke `plan-review <change>` as the direct route for an existing
+complete pre-execution plan. The independent reviewer discovers problems and
+may suggest remedies; Change Update assesses actionable feedback and
+recommends the exact response without repeating that critique or launching
+another reviewer. The request never treats curiosity as permission to correct
+or execute the plan.
 
 Tell the agent whether you want assessment or correction when it is not clear
 from your request. Feedback receives evidence-backed assessment and a
 recommendation. Clear direction authorizes the smallest bounded correction it
 identifies. If material input could reasonably mean either, the agent asks
-before changing the plan or implementation. The agent asks for human judgment
-only when evidence and existing decisions cannot settle a consequential
-choice; it then presents the options, effects, evidence, and its own
-recommendation.
+before changing the plan or implementation. A correction may preserve the
+existing intended result or change what the plan aims to achieve; the latter
+updates the plan before delivery. The agent asks for human judgment only when
+evidence and existing decisions cannot settle a consequential choice; it then
+presents the options, effects, evidence, and its own recommendation. The
+[feedback and correction standard](standards/feedback-and-corrections.md)
+contains the complete method.
 
 The owner may explicitly override a repository-required prerequisite for one
 named target and result. Use this option judiciously. Before acting, the agent
@@ -147,12 +157,14 @@ route, the agent explains each claim, available evidence, requested
 observation or decision, expected result, and safe alternatives before asking
 for the owner's result.
 
-After completed execution, feedback is assessed through `change-review`. Clear
-correction direction authorizes the smallest bounded remediation route, while
-ambiguous material input is clarified before mutation. The
-[governance contract](GOVERNANCE.md#distinguish-feedback-from-direction)
-defines these routes; the owner does not need to select the internal correction
-workflow.
+During active execution, feedback remains with execution for read-only
+assessment; Change Update qualifies a possible planning effect when needed.
+After completed execution, feedback is assessed through `change-review`.
+Clear correction direction authorizes the smallest bounded remediation route,
+while ambiguous material input is clarified before mutation.
+Implementation-only alignment uses execution directly; planning changes use
+Change Update before execution resumes. The owner does not need to select the
+internal correction workflow.
 
 Delivery tasks end when implementation, required documentation, cleanup,
 validation, and evidence collection are complete. Later review, owner
@@ -162,7 +174,7 @@ change's `evidence.md`; they do not remain as unfinished delivery tasks.
 The five change-lifecycle phase names are `planning`, `update`, `execution`,
 `review`, and `completion`. `Apply` is the upstream OpenSpec mechanism used
 inside execution, not a phase. An embedded Update retains its parent
-`execution` or `review` phase. The wrapper and capability remain named
+`planning`, `execution`, or `review` phase. The wrapper and capability remain named
 `change-initiate` and `change-initiation`.
 
 ## Roadmaps

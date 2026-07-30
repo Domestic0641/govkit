@@ -18,6 +18,10 @@ initiation or implementation.
 The [roadmap standard](../../../.openspec-kit/standards/roadmaps.md) owns the
 roadmap model, item contract, support-material role, and project-artifact
 boundaries. This skill owns objective checks and procedure.
+The installed `openspec-explore` skill owns grounded read-only investigation
+and option comparison. This wrapper adds objective qualification, strategic
+recommendation, review, owner approval, project-owned writes, validation,
+checkpoint, and stop behavior.
 
 ## Check the objective
 
@@ -37,13 +41,13 @@ boundaries. This skill owns objective checks and procedure.
 5. Emit the shared state block from `GOVERNANCE.md` with
    `Phase: roadmap development`, the exact owner instruction,
    `Mode: roadmap-driven`, the checked objective, and the allowed paths.
-6. Explicitly use upstream OpenSpec Explore for a new objective. Also use
-   Explore when a proposed revision could change the objective, sequence, scope,
-   architecture, or proof of success and current evidence does not resolve
-   important ambiguity, risks, trade-offs, or multiple credible approaches.
-   Skip Explore for clear status, wording, or sequence updates whose
-   consequences are already established. Explore may inspect and reason but
-   must not create a change or implementation.
+6. Explicitly invoke or follow installed `openspec-explore` for a new
+   objective. Also use it when a proposed revision could change the objective,
+   sequence, scope, architecture, or proof of success and current evidence
+   does not resolve important ambiguity, risks, trade-offs, or multiple
+   credible approaches. Skip it for clear status, wording, or sequence updates
+   whose consequences are already established. Explore may inspect and reason
+   but must not create a change or implementation.
 
 ## Explore and recommend
 
@@ -101,25 +105,25 @@ recommended sequence, artifact paths, and any necessary support material.
 ## Independently challenge the recommendation
 
 Before asking for owner approval, apply the shared [independent planning-review
-method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan)
+method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-result)
 to the complete unwritten recommendation, including its objective, audience,
 facts, assumptions, options, sequence, boundaries, dependencies, conflicts,
 proof, rejected paths, proposed artifact locations, revision triggers, and
 focused repository manifest.
 
 Roadmap development owns classification, every disposition and recommendation
-revision, the repeated strategic quality checks, and the later owner-approval
-boundary. After approval, record the concise review result in the roadmap and
-use a support brief only when the roadmap standard independently warrants it.
-Treat a reviewer `Human judgment` label as possible rather than conclusive.
-Apply the shared governing-agent test after focused investigation and include
-the exact decision, options, consequences, evidence, recommendation, and
-approval effect only when owner judgment is actually required.
+revision, strategic quality checks, and the later owner-approval boundary. It
+may run at most one independent-review round for one recommendation; reviewer
+findings never trigger another reviewer. Apply the shared
+[feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md)
+for dispositions and human judgment. After approval, record the concise review
+result in the roadmap and use a support brief only when the roadmap standard
+independently warrants it.
 
-If the shared review procedure pauses for owner-mediated fresh-task review,
-keep the recommendation unwritten. Resume only after the returned output
-passes the standard's identity checks. No review result authorizes a
-project-owned write before owner approval.
+If automatic isolation is unavailable, keep the recommendation unwritten and
+provide the same packet for manual independent review in a fresh task. Resume
+only after the returned output passes the standard's identity checks. No
+review result authorizes a project-owned write before owner approval.
 
 ## Write approved project artifacts
 

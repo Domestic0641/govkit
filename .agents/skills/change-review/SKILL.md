@@ -104,13 +104,11 @@ claim.
 
 ## Record and route findings
 
-Apply governance's
-[feedback-versus-direction
-rule](../../../.openspec-kit/GOVERNANCE.md#distinguish-feedback-from-direction)
-before entering review. Owner input that asks for assessment is review
-feedback. Clear correction direction belongs to the smallest authorized
-remediation route without a redundant assess-versus-implement question.
-Clarify ambiguous material input before planning or implementation changes.
+Apply the shared
+[feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md).
+Owner input that asks for assessment is review feedback. Clear correction
+direction belongs to the smallest authorized remediation route, and ambiguous
+material input is clarified before planning or implementation changes.
 
 Record each material supplied feedback item and each additional actionable
 finding in `findings.md` using the operations standard's readable sections.
@@ -128,41 +126,25 @@ focus without narrowing that baseline, assess it against the plan,
 implementation, standards, tests, and evidence, and record a disposition and
 recommendation. Remain read-only and stop without Update or remediation.
 
-A reviewer label or owner concern does not by itself establish human judgment.
-After focused investigation, use `needs owner decision` only when evidence,
-applicable requirements and standards, and existing owner decisions do not
-determine one authorized response and the remaining choice can materially
-affect the outcome, scope, architecture, behavior, permissions, risk
-treatment, external effects, proof, acceptance, or another consequential
-boundary. Do not transfer a resolvable fact, rule-determined correction, or
-already-authorized action to the owner.
-
-For each needed owner decision, state the exact decision, credible options,
-material consequences, evidence and uncertainty, the governing agent's
-recommendation and reason, and what remains blocked without an answer.
-
-When direct remediation follows a completed full review, use that review as
-the baseline for a fresh independent re-check of only the remediated items and
-the requirements, paths, risks, tests, or evidence invalidated by the
-correction. Preserve the passing result for the unchanged surface; expand the
-re-check only when the correction has wider effects.
-
 Consolidate related findings into the smallest route:
 
-- implementation-only remediation against an adequate plan;
-- embedded `change-update` for important planning defects;
-- one combined correction when both are required;
+- implementation-only correction within existing intent through
+  `change-execute` when the approved plan remains adequate;
+- every planning-artifact correction through `change-update`, followed by
+  `change-execute` when delivery must change;
+- substantive change of intent through an exact governing recommendation,
+  owner authority, `change-update`, and then `change-execute`;
 - `roadmap-develop` for strategy; or
 - a separate change for an independent outcome.
 
-When correction preserves the approved result, stays within the listed files
-or directly related rules, and adds no important effect or risk, use the
-existing approval for the implementation correction, plan updates needed to
-describe it accurately, and affected evidence. Present one exact approval
-request only when the change-boundary standard says a new decision is
-required. Every correction returns for fresh independent review unless the
-owner explicitly waives that check; the remediating context and its validation
-do not certify their own result.
+Intent classification does not replace consequence or authority assessment.
+A consequential architecture or approach change may preserve the intended
+result yet still require the human judgment defined by the shared standard.
+
+Review findings never cause Change Update to launch another independent plan
+reviewer. After remediation, a separately invoked `change-review` verifies the
+current delivery as a new lifecycle action; remediation does not certify
+itself.
 
 ## Assess acceptance and return
 

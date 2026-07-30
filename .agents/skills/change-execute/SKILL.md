@@ -141,35 +141,39 @@ Correction routing applies only when implementation exposes an exceptional
 discovery: a defect, false plan assumption, unforeseen barrier, new
 consequence, or genuine blocker.
 
-When completed execution receives clear owner direction to correct the result,
-treat that direction as bounded correction authority. Select direct
-remediation when the plan remains adequate, or embedded `change-update` when
-the plan becomes materially inaccurate; do not ask whether to assess or
-implement when the instruction already answers that question. Feedback that
-asks for assessment belongs to `change-review`, and ambiguous material input
-must be clarified before mutation.
+Apply the shared
+[feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md)
+when owner input or a finding concerns executing or executed work. Feedback
+received during active execution remains with the execution parent: assess it
+read-only against the plan and current delivery, and embed read-only
+`change-update` qualification only when planning may need to change. After
+execution completes, feedback that asks for assessment belongs to
+`change-review`. Clear direction supplies bounded correction authority, and
+ambiguous material input is clarified before mutation.
 
 Preserve every durable `Feedback Item <number>` or `Review Finding <number>`
-label through tasks and evidence. If direct remediation follows a completed
-full review, record that review as the baseline and name the exact remediated
-items and requirements, paths, risks, tests, or evidence it invalidates. Fresh
-independent review then re-checks only that bounded surface unless the
-correction has wider effects. A genuine blocker leaves the affected surface
-unchanged until resolved and never creates partial review.
+label through findings, tasks, and evidence. A genuine blocker leaves the
+affected surface unchanged until resolved.
 
 Before choosing a route, classify each exceptional discovery:
 
-- fix an implementation defect against an adequate plan when the correction is
-  needed for the same approved result and remains within the listed files or
-  directly related rules;
-- use embedded `change-update` when planning artifacts must be updated to
-  describe that authorized correction accurately, then continue without
-  another routine approval;
+- send an implementation-only correction within existing intent directly
+  through execution when it aligns delivery to an adequate unchanged plan;
+- use embedded `change-update` for every required planning-artifact edit,
+  retain execution as the parent phase, and resume only when authority covers
+  the corrected plan and remaining delivery;
+- use `change-update` before execution when a substantive change of intent is
+  authorized, then align delivery to the revised result;
 - use `change-update` read-only qualification and exact proposal generation
-  when a material plan decision exceeds existing authority;
+  when a consequential within-intent approach change or substantive intent
+  change exceeds existing authority;
 - route roadmap strategy to `roadmap-develop`;
 - keep an independent outcome in a separate change; and
 - leave optional improvements outside this execution.
+
+A later independently invoked `change-review` verifies remediated delivery as
+a separate lifecycle action. It is not recursive plan review, and execution
+does not launch another independent plan reviewer.
 
 Adding, removing, or materially changing a claim in the proposal's Evidence
 and Acceptance Plan requires explicit plan reconciliation while preserving
