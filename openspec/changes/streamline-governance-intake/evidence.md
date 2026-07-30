@@ -1,0 +1,227 @@
+# Execution evidence
+
+## Execution authority and baseline
+
+- **Approved result:** Implement the unchanged Apply-ready
+  `streamline-governance-intake` plan for V1 roadmap item 6.
+- **Approval evidence:** The owner's 2026-07-30 invocation of
+  `change-execute streamline-governance-intake` supplies plan-and-execute
+  approval for the current unchanged plan.
+- **Mode and lifecycle:** Roadmap-driven execution from a complete
+  pre-execution plan.
+- **Starting checkpoint:** `main` at
+  `bb0f3a8b47d2c5aa3b8b85a4295d9087085d9fb9`.
+- **Ordinary write set:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/README.md`,
+  `.openspec-kit/standards/feedback-and-corrections.md`,
+  `.openspec-kit/standards/operations-and-handoffs.md`,
+  `.openspec-kit/templates/agents-block.md`, the managed block in root
+  `AGENTS.md`, the eight distributed operational skills named by the plan,
+  this file, and `tasks.md`. `findings.md` is conditional and has not been
+  created.
+- **Planning-only paths:** The proposal, design, delta specifications, and
+  `.openspec.yaml` remain unchanged unless a separately qualified embedded
+  Change Update becomes necessary. `plan-review.md` remains read-only.
+- **Excluded paths:** Accepted specifications, roadmaps, generated
+  `.codex/skills/`, archived changes, the two pending plans, distribution
+  roots, external repositories, push, publication, and deployment.
+- **Starting Git state:** The index and tracked worktree were clean. Untracked
+  `output/` is unrelated, does not overlap a named write or evidence
+  dependency, and remains outside the action.
+- **Overlap result:** `add-toolkit-installation` and
+  `strengthen-project-exploration` are strict-valid complete plans with 0
+  completed tasks. Their future writes overlap this result, so both remain
+  unchanged and unexecuted until they are requalified or sequenced after this
+  change.
+- **Baseline validation:** `openspec validate
+  streamline-governance-intake --strict` passed. `openspec validate --all
+  --strict` passed all 13 current items.
+- **Limitation:** Baseline inspection establishes planning and dependency
+  readiness. Delivery proof is recorded in the numbered evidence sections
+  below as implementation and validation complete.
+
+## Automated Evidence 1: Intake, authority, and materiality routes are complete
+
+- **Claim:** Representative input routes preserve or requalify the visible
+  frame, distinguish assessment from mutation authority, identify affected
+  surfaces, and reach one eligible route or explicit stop.
+- **Observation:** Focused assertions exercised the actual canonical text for:
+  related Question, target shift, Feedback, clear within-plan correction,
+  settled-mechanism Direction, exact complete-sequence Direction, clearly
+  incompatible phase request, uncertain skill candidacy, stale-frame
+  requalification, phase-insufficient prequalification, incomplete initial
+  plan, active execution, complete pre-execution plan, completed delivery, and
+  strategy or independent-outcome routing.
+- **Command:** A PowerShell assertion set read
+  `.openspec-kit/GOVERNANCE.md` and
+  `.openspec-kit/standards/feedback-and-corrections.md` and required each
+  route's defining trigger, authority result, owner, or stop.
+- **Result:** Passed. Question remained read-only; target or stale-checkpoint
+  changes requalified the frame; Feedback granted no mutation; a qualified
+  within-plan correction could mutate directly; a settled mechanism change
+  required impact reconciliation and Change Update; exact sequence authority
+  retained every gate; clear incompatibility was rejected before skill
+  invocation; uncertain eligibility reached the skill; current phase alone
+  could not decide; and each tested lifecycle position retained its current
+  owner.
+- **Relevant paths:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/standards/feedback-and-corrections.md`, and the eight
+  `.agents/skills/*/SKILL.md` consumers.
+- **Limitation:** These deterministic assertions prove that the operational
+  contracts contain one complete route for each representative case. They do
+  not replace later independent review or owner usability judgment.
+
+## Automated Evidence 2: Operational instructions use one scannable contract
+
+- **Claim:** All eight operational skills use the required ordered sections
+  and complete gates while shared procedures retain one canonical owner.
+- **Observation:** The structural check enumerated all eight distributed
+  skills and compared their `##` headings with the required sequence:
+  Eligibility, Required inputs, Authority gate, Procedure, Permitted writes,
+  Review and correction gate, Validation and evidence, Checkpoint, and Stop
+  and next action. It also required Entry, Pass, Return, Mutations while
+  unresolved, and Stop fields; verified each upstream or local composition
+  boundary; compared the managed template and root block after line-ending
+  normalization; checked declaration and footer fields; searched stale
+  duplicated terminology; and rejected successor review-architecture terms.
+- **Command:** PowerShell structural assertions plus focused `rg` searches
+  over `.agents/skills/`, Governance, the managed block, correction standard,
+  operations handoff, and kit README.
+- **Result:** Passed for all eight skills. The managed copies are equivalent.
+  The full declaration includes `Lifecycle position / gate` and `Approved
+  scope`; the footer includes lifecycle position and omits approved scope.
+  No obsolete first-class input model, intent-only correction heading,
+  narrative legacy skill headings, bounded correction-review mechanism, or
+  new review owner remained in the distributed implementation.
+- **Relevant paths:** All eight `.agents/skills/*/SKILL.md` files,
+  `.openspec-kit/templates/agents-block.md`, root `AGENTS.md`,
+  `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/standards/feedback-and-corrections.md`,
+  `.openspec-kit/standards/operations-and-handoffs.md`, and
+  `.openspec-kit/README.md`.
+- **Limitation:** Structural assertions detect missing or duplicated contract
+  elements but do not judge every sentence's clarity. The fresh-reader result
+  below supplies that separate signal.
+
+### Documentation neighborhood and fresh-reader check
+
+- **Three-lens result:** The changed instruction set was checked for
+  completeness and accuracy against the accepted plan and current workflow
+  ownership; for owner and agent writing quality; and for organization across
+  the managed entry point, owner README, Governance, canonical standards, and
+  action-specific skills. Root `README.md`, `docs/README.md`, the default
+  documentation map, the V1 roadmap, its support brief, and its flowchart
+  remain accurate source-maintenance or strategy entry points and required no
+  edit.
+- **Reader packet:** Intended owner and coding-agent audiences; their
+  action-selection and skill-following tasks; the actual rewritten kit README,
+  Governance, managed template, correction standard, Operations handoff
+  section, and all eight skills; directly necessary links; explicit scope
+  exclusions; and the documentation standard's fresh-reader rubric. Planning
+  artifacts and implementation rationale were excluded.
+- **Reader configuration:** One context-isolated, read-only
+  `gpt-5.6-terra` reader at low reasoning with no inherited conversation.
+- **Comprehension:** The reader could identify the five primary actions,
+  Plan Review's read-only pre-execution role, Change Update's correction role,
+  owner-retained decisions, the no-automatic-transition rule, and every
+  skill's nine-section path from eligibility to next action.
+- **Accepted recommendations:** Clarified that Change Update is an
+  owner-facing supporting correction that enters `Phase: update` only when
+  standalone; defined Apply-ready and the Execute → Review/acceptance →
+  Complete gates earlier; replaced owner-facing “wrapper” with “requested
+  skill”; defined protected plan and within-plan correction at first
+  Governance use; stated how the affected-surface set bounds edits and proof;
+  and clarified packet identity, embedded Update, documentation-only batch,
+  and next-action permission wording.
+- **Rejected recommendations:** No behavioral recommendation was applied.
+  The reader explicitly rejected a new review workflow, automatic transition,
+  controller or worker system, changed review or disposition ownership,
+  reclassification of primary actions, generated `.codex/skills/` edits, and
+  new planning or documentation artifacts as outside scope.
+- **Result:** Passed after the accepted bounded editorial corrections and
+  focused checks were rerun. The corrections added short definitions and
+  local explanations without materially rewriting the supplied surfaces, so
+  the documentation standard did not require a repeat reader.
+- **Limitations:** The reader inspected only the supplied passages and direct
+  links and did not assess planning artifacts, repository state, or
+  implementation rationale. Console rendering showed typographic encoding
+  artifacts; no file-encoding defect was established.
+
+## Automated Evidence 3: The Apply-ready result remains coherent and distributable
+
+- **Claim:** Strict OpenSpec, link, distribution, scope, and diff checks pass
+  without changing generated integration, pending plans, or unrelated work.
+- **Observation:** Repository-local link and anchor validation checked 75
+  destinations across 24 changed or directly affected Markdown files.
+  Distribution checks confirmed `.openspec-kit/distribution.txt` still
+  contains only `.agents/skills/` and `.openspec-kit/`; all eight named skills
+  remain discoverable; managed copies match; and no generated integration,
+  accepted specification, roadmap, archived record, pending plan, root README,
+  or `docs/` path changed.
+- **Commands and results:** Final strict OpenSpec, scope, diff, and Git
+  validation ran after the task-ledger update:
+  - `openspec validate streamline-governance-intake --strict` passed.
+  - `openspec validate --all --strict` passed all 13 current items with 0
+    failures.
+  - A PowerShell repository-local Markdown link and anchor check passed 75
+    destinations across 24 files.
+  - Structural and requirement-trace assertions passed for all eight skills,
+    the managed copy, canonical owner links, upstream composition, lifecycle
+    fields, scenarios, distribution roots, and excluded paths.
+  - Focused `rg` searches found no obsolete state-selection heading,
+    intent-only correction heading, narrative legacy skill headings, or
+    successor bounded-review mechanism in the implementation.
+  - `git diff --check` passed. Git reported only the repository's expected
+    LF-to-CRLF working-copy notices.
+- **Relevant paths:** The exact ordinary write set recorded in the execution
+  baseline.
+- **Limitation:** Link validation covers repository-local Markdown links and
+  anchors. It does not fetch external destinations.
+
+## Final implementation reconciliation
+
+- **Observation:** Re-read the complete delivery against the proposal, five
+  delta specifications, design decisions, documentation plan, task ledger,
+  V1 roadmap item 6, its support brief and flowchart, accepted specifications,
+  and current shared standards.
+- **Result:** The delivery establishes the visible frame, three input types,
+  frame-first coarse skill prequalification, protected-plan materiality,
+  shared impact reconciliation, direct-mutation limit, lifecycle-position
+  declaration and footer, managed entry ladder, owner orientation, and common
+  nine-section skill contract. It preserves upstream composition, current
+  review mechanics and finding owners, Initiation review, accepted
+  specifications, distribution roots, and the pending-plan sequence.
+- **Complexity result:** Shared procedures have one operational owner.
+  Consumers retain only their local trigger, value, consequence, and canonical
+  link. No hidden state, controller, new worker, review-and-response standard,
+  bounded correction review, generated integration change, compatibility path,
+  or new documentation surface was introduced.
+- **Documentation no-op result:** Root `README.md`, `docs/README.md`, the
+  documentation map, roadmap, brief, and flowchart remain accurate and were
+  left unchanged as planned.
+- **Acceptance status:** Human Acceptance 1 and Human Acceptance 2 remain
+  pending post-review owner judgment. Execution does not record formal
+  acceptance.
+- **Checkpoint preparation:** All action-owned paths are ready for explicit
+  staging and the required `execute:` checkpoint. The final commit SHA is
+  reported by the execution handoff because a commit cannot contain its own
+  SHA.
+- **Staged-set result:** Explicit-path staging contained exactly 16
+  execution-owned files: eight operational skills; Governance and the kit
+  README; correction and Operations standards; managed template and root copy;
+  `tasks.md`; and this `evidence.md`. `git diff --cached --check` passed. No
+  accepted spec, roadmap, generated skill, archived record, pending-plan file,
+  root README, `docs/` file, or unrelated path was staged. Untracked `output/`
+  remained outside the index.
+
+## Human Acceptance 1: The owner can predict what a related turn will do
+
+- **Status:** Pending post-review owner judgment.
+- **Required timing:** After independent delivery review and any remediation,
+  before completion.
+
+## Human Acceptance 2: The owner can follow a governed action from entry to stop
+
+- **Status:** Pending post-review owner judgment.
+- **Required timing:** After independent delivery review and any remediation,
+  before completion.

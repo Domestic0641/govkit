@@ -108,15 +108,18 @@ phase-session file, generated inventory, or default kit-managed worktree.
 
 Report:
 
-- the phase, selected target, and roadmap relationship when present;
+- the phase, lifecycle position or current gate, selected target, and roadmap
+  relationship when present;
 - completed results and project-owned files changed;
 - artifacts and visible support records, including `evidence.md` once
   execution has begun;
 - validation, real-use evidence, review and acceptance status, and
   limitations;
 - checkpoint state and remaining unrelated dirt; and
-- exactly one recommended next governed action and the permission it requires.
+- exactly one recommended next governed action and the exact owner permission
+  required before that action can begin.
 
-End with the brief final footer and control-return line from
-[governance](../GOVERNANCE.md#handoff-and-final-footer). The handoff reports
-state; it does not activate the recommended next action.
+End with the brief final footer and control-return line defined by
+[governance](../GOVERNANCE.md#handoff-and-final-footer). Governance owns the
+footer schema. The handoff reports the current frame; it does not activate a
+gate, qualify the recommended action, or authorize it.

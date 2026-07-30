@@ -30,35 +30,28 @@ Orient before acting:
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-Use plain language in owner-facing responses and repository instructions.
-Avoid unexplained internal terms and follow the
-[documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
+Follow the [governance contract](.openspec-kit/GOVERNANCE.md):
 
-Every request and response has one state under the [governance
-contract](.openspec-kit/GOVERNANCE.md#establish-governed-state-and-mode):
-
-- If the conversation already has an unfinished phase related to the request,
-  continue only that phase.
-- Otherwise, if the owner names a governed skill, let that skill inspect its
-  named target before entering a phase.
-- Otherwise, use prompt-driven mode with `Phase: None`. This includes questions
-  and read-only requests that do not continue an unfinished phase.
-
-Repository status is evidence only and never activates a phase. Use
-[roadmap-develop](.agents/skills/roadmap-develop/SKILL.md) for strategy,
-[change-initiate](.agents/skills/change-initiate/SKILL.md) for a durable core
-change, and [change-update](.agents/skills/change-update/SKILL.md) to correct a plan.
-
-Prompt-driven work is not a planning bypass. Small reversible maintenance may
-remain direct; durable core or strategic work normally uses its governed skill
-or a recorded bypass under the [governance
-contract](.openspec-kit/GOVERNANCE.md#establish-governed-state-and-mode).
-An owner may explicitly waive a repository-required prerequisite for one named
-target and result under the [owner-override rule](.openspec-kit/GOVERNANCE.md#owner-overrides).
-
-Before state-changing work, emit the [complete state declaration](.openspec-kit/GOVERNANCE.md#state-declaration),
-including the exact approved scope. End every final response with the
-[brief footer](.openspec-kit/GOVERNANCE.md#handoff-and-final-footer), which
-omits approved scope, recommends the next action, and states why control
-returned. Do not expand scope, switch phases, or begin an unapproved action.
+- Preserve the visible governed frame for a related turn unless its target,
+  lifecycle position, protected plan meaning, authority, scope, risk,
+  consequences, or trusted checkpoint needs requalification.
+- Otherwise determine or requalify the frame before routing the request.
+- Interpret owner input as Question, Feedback, or Direction. Questions are
+  read-only; Feedback requests assessment; Direction still requires ordinary
+  qualification and authority.
+- For a requested phase, use the confirmed frame to reject only clear
+  incompatibility; otherwise invoke the requested skill for exact
+  qualification. Candidacy is not phase entry or mutation authority.
+- Repository state is evidence for the frame and never activates a phase.
+- Use `roadmap-develop` for strategy, `change-initiate` for a durable bounded
+  outcome, and `change-update` for a complete-plan correction.
+- Keep small reversible work prompt-driven only when it does not bypass needed
+  planning. Apply the governance owner-override rule only to an exact waiver.
+- Before mutation, emit the complete state declaration including lifecycle
+  position and exact approved scope. Do not expand scope or begin an
+  unapproved next action.
+- Use plain language and follow the
+  [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
+- End every final response with the governance footer. It reports the current
+  frame, omits approved scope, and grants no authority.
 <!-- END OPENSPEC GOVERNANCE KIT -->

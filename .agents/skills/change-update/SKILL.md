@@ -5,162 +5,131 @@ description: Assess feedback about one complete OpenSpec plan or apply one autho
 
 # Update a complete change plan
 
-Use this skill for every assessment or authorized edit of an existing complete
-OpenSpec plan, before or after execution begins and regardless of session
-continuity. Use `change-initiate` when required planning artifacts are missing
-or incomplete.
+## Eligibility
 
-The installed `openspec-update-change` skill owns schema status, discovery of
-existing planning artifacts, artifact instructions and dependencies, and
-coherent revision mechanics. This wrapper adds lifecycle qualification,
-feedback interpretation, authority, project standards, records, validation,
-checkpoint, and return behavior. It never edits implementation or authorizes
-delivery.
+- Use this skill for assessment or authorized correction of one existing
+  complete OpenSpec plan before or after execution begins.
+- Use Change Initiate while required first-plan artifacts are incomplete.
+- Update may be standalone or embedded in planning, execution, or review. An
+  embedded Update retains its parent phase and authority.
+- Update edits no implementation and grants no delivery authority.
 
-## Check the target and lifecycle
+For example, an execution discovery may require a planning edit. Execution
+remains the lifecycle owner while embedded Update corrects only the plan;
+Update cannot authorize the remaining delivery.
 
-Before entering or embedding Update:
+## Required inputs
 
 - Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and the
   [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
   [feedback and corrections](../../../.openspec-kit/standards/feedback-and-corrections.md),
-  and
-  [operations](../../../.openspec-kit/standards/operations-and-handoffs.md)
-  standards.
-- Name one change. Run `openspec status --change <name> --json` and inspect
-  its complete plan, roadmap trace when present, support records, relevant
-  implementation and evidence, and checkpoints.
-- Confirm that every required planning artifact exists. Return an incomplete
-  plan to `change-initiate` and its selected upstream creation workflow.
-- Determine whether Update is standalone or embedded in planning, execution,
-  or review. Embedded Update retains the parent phase and permission. It
-  grants no new implementation scope.
-- Determine whether execution has begun. Before execution, use
-  `plan-review.md`; afterward, use `findings.md` and `evidence.md`.
-- Confirm that the correction remains within the selected change and approved
-  strategy. Route changed roadmap strategy to `roadmap-develop` and an
-  independent outcome to a separate change.
-- Resolve exact planning and support-record paths and apply the operations
-  overlap check.
-- Emit the governance state declaration. Standalone work reports
-  `Phase: update`; embedded work reports the parent phase and identifies
-  subordinate Update activity.
+  [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
+  and applicable architecture, documentation, evidence, and project standards.
+- Run `openspec status --change <name> --json`; read the complete plan, roadmap
+  trace, relevant implementation, support records, evidence, and checkpoints.
+- Determine whether execution has begun. Use `plan-review.md` before execution
+  and `findings.md` plus `evidence.md` afterward.
+- Resolve exact existing planning, record, validation, evidence-dependency, and
+  checkpoint paths.
+- Compose the installed `openspec-update-change` skill for schema status,
+  artifact discovery, instructions, dependencies, and coherent revision of
+  existing planning artifacts.
 
-Read-only qualification may form an exact recommendation without entering
-Update. Mutation begins only under existing correction authority or explicit
-approval of the exact planning result.
+## Authority gate
 
-## Assess the input once
+- **Entry:** Input concerns one complete plan and may need assessment or
+  correction.
+- **Pass:** The target, lifecycle parent, protected plan meaning, correction
+  class, roadmap fit, exact affected-surface set, paths, overlap, and authority
+  are qualified.
+- **Return:** Send incomplete planning to Change Initiate, strategy to Roadmap
+  Develop, an independent outcome to a separate change, Feedback without
+  correction authority to recommendation, and unresolved consequential choice
+  to the owner.
+- **Mutations while unresolved:** Read-only impact reconciliation and exact
+  recommendation only.
+- **Stop:** Do not enter or embed mutation until authority covers the exact
+  reconciled planning result.
 
-Apply the shared
-[feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md):
+Standalone mutation reports `Phase: update`; embedded mutation reports its
+parent phase and subordinate Update activity in the Governance declaration.
 
-- interpret feedback, clear direction, or ambiguous material input;
-- classify correction within existing intent or substantive change of intent;
-- separately assess consequence and authority;
-- resolve factual and rule-determined items without unnecessary owner
-  questions; and
-- present the defined governing recommendation when human judgment is
-  required.
+## Procedure
 
-Independent-review output is feedback. Reuse its findings, evidence,
-suggested remedies, verdict, and checkpoint. Verify only the material claims
-needed to decide the response; do not repeat its open-ended challenge.
+1. Apply the shared Feedback, Direction, protected-plan, impact, human
+   judgment, record, and routing procedure.
+2. Classify no change, within-plan correction, material plan change, strategic
+   change, or independent outcome. Separately state whether intended result
+   changes.
+3. Verify only material claims needed to assess supplied independent-review
+   output; do not repeat its open-ended critique.
+4. Record the governing disposition separately from reviewer advice and form
+   one exact recommendation with the complete affected-surface set.
+5. For authorized correction, follow upstream OpenSpec Update: use its reported
+   existing artifact paths and instructions, then revise every affected
+   proposal, specification, design, task, documentation, evidence,
+   acceptance, dependency, risk, record, and roadmap-trace surface coherently.
+6. Preserve stable labels and unaffected decisions. Reconcile any added,
+   removed, or materially changed Evidence and Acceptance claim explicitly.
+7. If reconciliation exposes another material choice, effect, risk, outcome,
+   path, or strategy decision outside authority, leave it unapplied and return
+   for the exact route or owner decision.
 
-Record `accept`, `reject`, `defer`, or `pending owner decision` separately
-from reviewer advice. Recommend no change or one exact correction containing
-the affected planning, implementation, documentation, validation, evidence,
-acceptance, and risk surfaces.
+## Permitted writes
 
-For a clear authorized correction, proceed without asking whether the owner
-wanted assessment. For feedback without correction authority, preserve the
-plan and return the recommendation. For ambiguous material input or a new
-important consequence, stop for the required owner decision.
+- Edit only existing planning artifacts and the lifecycle-appropriate
+  `plan-review.md`, `findings.md`, and `evidence.md` records named by the
+  qualified affected-surface set.
+- Upstream Update owns artifact mechanics; this wrapper owns authority,
+  lifecycle identity, standards, records, validation, checkpoint, and return.
+- Do not create missing schema artifacts, edit implementation, mutate roadmap
+  strategy, authorize delivery, review or certify the correction, accept,
+  complete, archive, push, or publish.
 
-## Permit only one human-feedback review round
+## Review and correction gate
 
-Update may run one independent-review round only when:
+- **Entry:** Assessment or authorized planning mutation has an exact affected-
+  surface set.
+- **Pass:** The plan is coherent, strict-valid, within the selected change and
+  strategy, and current authority covers its return route.
+- **Return:** No-change Feedback returns its recommendation; unresolved
+  judgment returns to the owner; strategy and independent outcomes return to
+  their owners; corrected work returns to the current planning, execution, or
+  review parent.
+- **Mutations while unresolved:** Only qualified planning and record paths.
+- **Stop:** Stop before implementation or self-certification.
 
-- human feedback initiated this Update;
-- independent challenge is warranted under the shared method; and
-- the supplied input does not already contain independent-review output.
-
-Apply the shared
-[independent-review method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-result)
-for that one round. Afterward, disposition and reconcile without another
+Update may run one independent-review round only when human Feedback initiated
+the Update, the shared method warrants it, and no independent-review output was
+supplied. Plan Review or Change Review findings never trigger another
 reviewer.
 
-Findings from direct `plan-review` or post-execution `change-review` never
-trigger an Update reviewer. Consequential corrections receive governing
-assessment, coherent revision, strict validation, and truthful recording, not
-focused, full, or correction-verification repeat review.
+## Validation and evidence
 
-## Record the response
+- Re-read the affected plan for outcome, protected meaning, roadmap fit,
+  requirements, dependencies, documentation, validation, evidence, acceptance,
+  delivery consequences, and risk.
+- Run strict OpenSpec validation and focused checks over the exact affected-
+  surface set.
+- Record input source, disposition, authority, affected surfaces, revisions,
+  validation, result, limitations, and return condition in the
+  lifecycle-appropriate records.
 
-Before execution, write material human feedback and supplied review output,
-governing dispositions, recommendations, owner decisions, revisions,
-validation, status, and limitations in `plan-review.md`.
+## Checkpoint
 
-Once execution begins, preserve every material `Feedback Item <number>` or
-`Review Finding <number>` and its route in `findings.md`; record actual
-revision and validation proof in `evidence.md`.
+- Apply the operations standard's exact-path checkpoint.
+- Use `update:` followed by a target-bearing summary for a new Update
+  checkpoint.
+- Return the correction checkpoint and exact affected-surface set; report the
+  commit SHA and remaining unrelated dirt.
 
-The governing workflow writes records. An independent reviewer remains
-read-only.
+## Stop and next action
 
-## Revise through upstream OpenSpec Update
-
-For an authorized planning correction, explicitly invoke or follow the
-installed `openspec-update-change` skill:
-
-- let upstream inspect status and schema;
-- use its reported existing planning-artifact paths;
-- load the artifact instructions and dependencies it requires;
-- revise every affected existing artifact coherently; and
-- preserve its warning that implemented work may need Apply again.
-
-Do not recreate artifact discovery, generation order, templates, dependency
-logic, or reconciliation mechanics in this wrapper. Update existing artifacts
-only; never create missing schema artifacts or edit implementation.
-
-The wrapper remains responsible for:
-
-- lifecycle and parent-phase identity;
-- authority and exact approved result;
-- applicable architecture, documentation, evidence, and project standards;
-- lifecycle-specific records;
-- strict validation and exact-path checkpoint; and
-- the permitted return route.
-
-If upstream reconciliation exposes another consequential planning decision
-outside current authority, leave it unapplied and request the decision. Adding,
-removing, or materially changing an Evidence and Acceptance Plan claim requires
-explicit reconciliation while preserving stable IDs for unchanged claims.
-
-## Validate, checkpoint, and return
-
-Re-read the affected plan and confirm coherent outcome, roadmap fit,
-requirements, dependencies, documentation, validation, evidence, acceptance,
-and implementation consequences. Run strict OpenSpec validation and focused
-checks under the
-[testing and evidence standard](../../../.openspec-kit/standards/testing-and-evidence.md).
-
-Use the operations standard for the explicit-path checkpoint. New standalone
-or internal Update checkpoints use `update:` followed by a target-bearing
-summary.
-
-Return according to lifecycle:
-
-- **Complete pre-execution plan:** return to plan approval or
-  execution-readiness; do not start execution.
-- **Planning parent:** return to its quality and approval boundary.
-- **Execution parent:** return to execution only when retained or new
-  authority covers the corrected plan and remaining delivery.
-- **Review parent:** return the corrected plan to review; review itself never
-  edits implementation.
-- **Plan-only approval:** stop after the validated Update checkpoint.
-
-Report the revision, authority, records, validation, checkpoint, limitations,
-and next permitted action. Use the canonical footer. Never perform
-implementation, delivery approval, independent post-execution review,
-acceptance, completion, archive, roadmap mutation, push, or publication.
+- A complete pre-execution plan returns to its approval or execution-readiness
+  gate.
+- An embedded Update returns only to its current parent when applicable
+  authority covers the corrected plan and remaining work.
+- A plan-only Update stops at its validated checkpoint.
+- Never perform delivery, review, acceptance, completion, archive, roadmap
+  mutation, push, or publication. End with the
+  [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).

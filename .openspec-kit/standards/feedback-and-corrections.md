@@ -1,159 +1,177 @@
 # Feedback and corrections
 
-Use this standard when an owner or advisory reviewer comments on a complete
-plan or on work whose execution has begun. It defines how the governing agent
-interprets the input, determines the intended result, decides whether human
-judgment is necessary, records the response, and selects the correction route.
+Use this standard when owner input, reviewer feedback, or a delivery discovery
+may require a correction. It owns protected approved-plan meaning, impact
+reconciliation, correction classes, human judgment, durable response records,
+and lifecycle correction routing.
 
-The governance contract owns mutation authority and stop rules. Lifecycle
-skills own their phases, writes, validation, checkpoints, and handoffs.
+The [governance contract](../GOVERNANCE.md) owns input classification,
+mutation authority, scope, safety, and stops. The
+[planning and exploration standard](planning-and-exploration.md) retains the
+current independent-review method. Lifecycle skills own their local gates,
+writes, validation, checkpoints, and handoffs.
 
-## Interpret what the input asks for
+## Protect the complete approved plan
 
-Classify the input from its meaning:
+Protected approved-plan meaning includes every settled consequential element:
 
-- **Feedback** asks for assessment of an observation, concern, or suggestion.
-  Investigate as needed, then recommend no change or the smallest warranted
-  correction. Feedback does not by itself authorize mutation.
-- **Direction** states the result or correction the owner wants. It authorizes
-  the smallest clear bounded route to that result, subject to ordinary scope,
-  consequence, safety, and lifecycle rules.
-- **Ambiguous material input** could reasonably be feedback or direction and
-  the alternatives could produce materially different action. Explain the
-  interpretations and ask which result is intended before mutation.
+- outcome, audience, requirements, and behavior;
+- architecture, ownership, interfaces, state, and data flow;
+- tools, packages, protocols, services, mechanisms, and dependencies;
+- sequence, security, permissions, privacy, migration, and operations;
+- failure, recovery, rollback, compatibility, and deployment;
+- documentation ownership and workflow;
+- validation, evidence, and acceptance;
+- constraints, non-goals, assumptions, rationale, and rejected alternatives.
 
-Independent-review output is always feedback. A reviewer suggests remedies but
-does not supply direction, disposition findings, authorize correction, or
-write repository records.
+A correction is material when it changes a settled element and can materially
+affect one or more of those consequences. A low-level choice deliberately left
+open remains phase-owned discretion when credible alternatives are materially
+equivalent.
 
-Do not ask whether the owner wanted assessment or correction when their words
-already answer that question.
+Classify the result as:
 
-## Determine whether the intended result changes
+- **No change:** the input does not warrant a correction.
+- **Within-plan correction:** improves expression or aligns delivery with
+  unchanged protected plan meaning and adds no material consequence.
+- **Material plan change:** changes a settled consequential element and
+  requires complete impact reconciliation and coherent Change Update before
+  delivery aligns with it.
+- **Strategic change:** changes a roadmap objective, item, sequence,
+  dependency, boundary, or planned proof and routes to Roadmap Develop.
+- **Independent outcome:** has its own present value, risk, proof, or
+  safe-delivery boundary and routes to a separate change.
 
-After interpreting the input, classify the requested correction:
+Whether the intended result changes is one consequence, not the complete
+materiality test. Replacing a settled mechanism or package can preserve the
+high-level result while changing dependency ownership, permissions,
+compatibility, failure, recovery, proof, or acceptance.
 
-- **Correction within existing intent** preserves the intended result or
-  product. On planning surfaces it makes the approved meaning clearer, more
-  accurate, or better expressed without changing what is planned. On
-  execution surfaces it brings delivery into alignment with the approved
-  plan.
-- **Substantive change of intent** changes the intended result or product.
-  Revise the plan through `change-update` before execution aligns delivery to
-  the new result.
+## Reconcile the impact
 
-Intent classification is independent of lifecycle. Apply it before execution,
-during execution, and after completed delivery.
+Use the same analysis for possible material Feedback and Direction:
 
-Intent classification does not decide authority by itself. A consequential
-architecture, dependency, permission, external, destructive, migration,
-operational, proof, acceptance, or risk change can preserve the intended
-result while still requiring an owner decision.
+1. State the concern, requested change, or alternative.
+2. Identify the approved decisions it may affect.
+3. Recover relevant evidence, rationale, assumptions, constraints, and
+   rejected paths.
+4. Inspect current implementation and current primary evidence only where it
+   can change the answer.
+5. Trace every affected requirement, behavior, architecture, implementation,
+   documentation, dependency, operation, security, migration, failure,
+   recovery, rollback, validation, evidence, acceptance, roadmap, active-work,
+   and risk surface.
+6. Classify the result using the classes above.
+7. Form one governing recommendation and exact lifecycle route.
+8. Determine what current authority permits and what owner decision remains.
+9. Produce the exact affected-surface set for mutation, validation, and later
+   review.
 
-## Assess consequence and authority
+The affected-surface set names the changed and directly affected:
 
-For each accepted or directed correction:
+- requirements and settled decisions;
+- implementation and documentation;
+- dependencies and operations;
+- security, migration, failure, recovery, rollback, and risk;
+- validation, evidence, and acceptance;
+- roadmap trace and overlapping active work; and
+- records and checkpoints that must remain coherent.
 
-1. Identify the smallest result that resolves the input.
-2. Name the affected planning, implementation, documentation, validation,
-   evidence, acceptance, and risk surfaces.
-3. Determine whether evidence, accepted requirements, standards, and existing
-   owner decisions establish one response.
-4. Determine whether current authority covers every material consequence.
-5. Recommend no change or one exact correction route.
+This documented list bounds authorized planning edits and identifies what
+delivery, validation, evidence, and later review must reconsider. It is an
+output of assessment before it becomes a mutation boundary.
 
-Apply a correction directly only when its result and material consequences are
-clear and authorized. When the correction introduces a new outcome, expands
-scope, changes strategy, adds an important unapproved consequence, or creates
-destructive or external effects, obtain the applicable owner decision first.
+Feedback stops after assessment and recommendation. Direction permits mutation
+only when its exact result and material effects are already qualified and
+current authority covers them. Material Direction normally returns for
+approval after reconciliation. Another approval is unnecessary only when the
+original Direction authorized the exact material result and complete sequence
+and reconciliation exposes no new material choice, risk, effect, or scope.
 
-## Determine whether human judgment is required
+## Decide whether owner judgment is required
 
-A reviewer may label possible `Human judgment`, but the governing agent makes
-the decision after focused investigation.
+Owner judgment is required only when all of these are true:
 
-Human judgment is required only when all of these are true:
-
-- evidence, applicable requirements and standards, and existing owner
-  decisions do not determine one authorized response;
+- evidence, requirements, standards, and existing owner decisions do not
+  determine one authorized response;
 - more than one credible response remains; and
 - the choice can materially affect the outcome, scope, architecture,
-  behavior, permissions, risk treatment, external effects, proof, acceptance,
-  or another consequential boundary.
+  behavior, permissions, risk, external effects, proof, acceptance, or another
+  consequential boundary.
 
-A resolvable factual question, a correction determined by an accepted rule, or
-an action already covered by clear authority does not require human judgment.
+A resolvable fact, a correction determined by an accepted rule, or an action
+already covered by clear authority does not require the owner to decide it
+again.
 
-When human judgment is required, present one governing recommendation that
-states:
+When judgment is required, present:
 
 - the exact decision;
 - credible options;
 - material consequences and trade-offs;
 - relevant evidence and uncertainty;
-- the recommended option and reason; and
-- what remains blocked without an answer.
+- one recommendation and its reason; and
+- what remains blocked without the answer.
 
-Record the owner decision separately from reviewer advice and the governing
-recommendation.
+Record the owner's decision separately from feedback, reviewer advice, and the
+governing recommendation.
 
 ## Record the response
 
-Before execution begins, use
-`openspec/changes/<change>/plan-review.md` to record material human feedback
-about a complete plan and independent-review activity. Include the source and
-checkpoint, input, evidence and assessment, disposition, recommendation,
-owner decision when needed, affected artifacts, revision and validation
-result, status, and limitations.
+Before execution, use `openspec/changes/<change>/plan-review.md` for material
+human feedback about a complete plan and independent-review activity. Once
+execution begins, use `findings.md` for material owner input or actionable
+review findings and `evidence.md` for actual correction and validation proof.
 
-Once execution begins:
+Preserve the source and stable full label:
 
-- use `findings.md` for material human feedback and review findings, their
-  assessment, disposition, route, status, and resolution; and
-- use `evidence.md` for implementation, validation, review, and acceptance
-  results.
+- `Feedback Item <number>` for owner or other supplied feedback;
+- `Review Finding <number>` for an additional independent-review defect.
 
-Use stable `Feedback Item <number>` labels for supplied feedback and
-`Review Finding <number>` for additional independent-review defects. The
-governing workflow writes records. Reviewers remain read-only.
+Each durable item records its source and checkpoint, input or finding,
+evidence and assessment, governing disposition, recommendation, owner decision
+when needed, exact affected-surface set, correction route, status, resolution,
+validation, and limitations. The governing workflow writes the record.
+Reviewers remain read-only.
 
 ## Route the correction
 
-Use the smallest lifecycle route:
+- **No plan or incomplete first plan:** Change Initiate retains planning
+  ownership and its selected upstream artifact-creation workflow.
+- **Complete pre-execution plan:** Change Update assesses or coherently edits
+  the plan; direct Plan Review findings enter Update as Feedback.
+- **Active unfinished execution:** Change Execute remains the parent. It
+  assesses related input against the plan and delivery, applies only qualified
+  within-plan implementation corrections, and embeds Change Update for every
+  required planning edit.
+- **Completed delivery awaiting assessment or review:** Change Review owns the
+  read-only assessment and finding dispositions.
+- **Implementation correction after completed delivery:** Change Review routes
+  an authorized within-plan correction to Change Execute.
+- **Planning correction after completed delivery:** Change Review routes
+  through Change Update and then Change Execute when delivery must change.
+- **Strategic change:** Roadmap Develop.
+- **Independent outcome:** a separate change under its own authority.
 
-- **Incomplete initial plan:** return to `change-initiate` and its selected
-  upstream artifact-creation workflow.
-- **Existing complete plan:** use Governance Kit `change-update`, which
-  follows upstream `openspec-update-change` for coherent planning edits.
-- **Feedback during active execution:** retain execution as the parent,
-  assess the input read-only against the plan and current delivery, and embed
-  read-only `change-update` qualification only when planning may need to
-  change.
-- **Execution alignment with an unchanged plan:** use `change-execute`
-  directly.
-- **Active execution that needs a planning edit:** retain execution as the
-  parent, embed `change-update`, then resume only under applicable authority.
-- **Post-execution implementation correction within existing intent:** route
-  from `change-review` to `change-execute`.
-- **Post-execution feedback asking for assessment:** use `change-review`.
-- **Post-execution planning correction or substantive intent change:** route
-  from `change-review` through `change-update` and then `change-execute`.
-- **Changed roadmap strategy:** use `roadmap-develop`.
-- **Independent outcome:** create a separate change under its own authority.
+Update returns a coherent correction checkpoint and the exact affected-surface
+set to its planning, execution, or review parent. It does not certify its own
+correction. Execution resumes only when the corrected plan is coherent and
+applicable authority covers the remaining delivery.
 
-Do not choose a route from conversation continuity. Use planning completeness
-and whether execution has begun.
+Do not choose a route from conversation continuity alone. Use the confirmed
+target, lifecycle position, protected plan meaning, authority, and checkpoint.
 
-## Respond to independent-review findings once
+## Preserve current independent-review ownership
 
-The governing workflow:
+Independent-review output is Feedback. A reviewer finds problems, supplies
+evidence or confidence, suggests a remedy, and returns a verdict. The reviewer
+does not direct, disposition, approve, authorize, mutate, or write records.
 
-- receives the finding, evidence, suggested remedy, verdict, and checkpoint;
-- verifies only the material claims needed to decide the response;
-- records `accept`, `reject`, `defer`, or `pending owner decision`;
-- forms its own recommendation and exact correction route; and
-- applies only authorized changes.
+The governing workflow verifies only the material claims needed, records
+`accept`, `reject`, `defer`, or `pending owner decision`, forms its own
+recommendation, and applies only authorized changes. Follow the
+[single-round review rule](planning-and-exploration.md#prevent-recursive-independent-review);
+review findings never trigger another independent reviewer.
 
-Do not repeat the reviewer's open-ended critique. Follow the
-[single-round independent-review rules](planning-and-exploration.md#prevent-recursive-independent-review);
-review findings never trigger another reviewer.
+This standard does not change current Plan Review or Change Review mechanics
+or finding-disposition ownership. A separately invoked post-remediation Change
+Review is a later lifecycle action, not recursive plan review.

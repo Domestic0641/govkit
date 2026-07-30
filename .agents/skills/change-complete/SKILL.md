@@ -5,194 +5,128 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 # Complete a change
 
-Use this skill only after one change has completed execution. By default it
-also requires fresh independent review, resolved blocking findings, and
-explicit post-review human acceptance. An exact owner override may give a
-named repository-required prerequisite an honest `waived` result under
-governance. Every full `Automated Evidence <number>` and `Human Acceptance
-<number>` label in the proposal must have a terminal result in `evidence.md`.
-Completion performs no implementation, remediation, planning revision, or
-inferred acceptance.
+## Eligibility
 
-The installed `openspec-sync-specs` and `openspec-archive-change` skills own
-delta synchronization and change archive mechanics. This skill adds strict
-zero-mutation guards, capability-migration proof, acceptance, roadmap effects,
-archive-link preservation, recoverable ordering, final validation, checkpoint,
-and handoff.
+- Use this skill for exactly one executed change after fresh independent
+  review, resolved blocking findings, and explicit post-review acceptance.
+- Every proposal Automated Evidence and Human Acceptance label must have an
+  honest terminal result in `evidence.md`.
+- An exact Governance owner override may mark a named repository prerequisite
+  `waived`; it never makes a failed operation or false claim successful.
+- Completion performs no implementation, remediation, planning revision,
+  inferred acceptance, successor initiation, push, or publication.
 
-## Check every guard before mutation
+## Required inputs
 
-1. Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, the
-   [roadmap](../../../.openspec-kit/standards/roadmaps.md),
-   [testing/evidence](../../../.openspec-kit/standards/testing-and-evidence.md),
-   [documentation](../../../.openspec-kit/standards/documentation.md),
-   [documentation map](../../../.openspec-kit/standards/documentation-map.md),
-   [architecture](../../../.openspec-kit/standards/architecture-and-design.md),
-   and [operations](../../../.openspec-kit/standards/operations-and-handoffs.md)
-   standards.
-2. Name exactly one active change. Run
-   `openspec status --change <name> --json`,
-   `openspec instructions apply --change <name> --json`, and strict OpenSpec
-   validation. Read every reported context file.
-3. Require the following general completion prerequisites unless governance
-   supplies an exact override; the documentation-specific checks do not
-   replace them:
-   - all implementation and proof tasks complete;
-   - every full `Automated Evidence` and `Human Acceptance` label from the
-     proposal has an actual terminal result in `evidence.md`; `not applicable`
-     includes a reason and `waived` includes the exact owner instruction and
-     known limitation;
-   - a fresh passing independent review;
-   - every blocking `Feedback Item` or `Review Finding` resolved and freshly
-     re-reviewed;
-   - explicit owner acceptance recorded after that passing review for the
-     current result;
-   - the passing review includes the approved documentation plan and delivered
-     documentation result;
-   - every documentation-related human-acceptance ID from the proposal has an
-     honest final result recorded after that passing review for the current
-     result: `passed`, `delegated`, `not applicable`, or `waived`;
-     `delegated` names the accepted source and its result, `not applicable`
-     states why, and `waived` records the exact owner instruction and known
-     limitation; review evidence for a documentation-plan entry does not
-     create a separate acceptance obligation;
-   - closed dependencies;
-   - a safe Git checkpoint and separable exact completion-owned paths;
-   - exact specification-sync and archive authority; and
-   - exact roadmap effect and archive paths when roadmap-linked.
-4. Compare every delta with the corresponding accepted specification. For a
-   capability migration, map every removed requirement and scenario to its
-   verified new owner before permitting deletion of an empty superseded
-   capability.
-5. For a roadmap-linked non-final item, apply the [roadmap
-   standard](../../../.openspec-kit/standards/roadmaps.md#when-a-roadmap-item-may-start-and-what-happens-to-the-next-item).
-   Decide whether the one declared next item should become Ready or should
-   remain in its already approved Ready or Active state.
-6. Handle each missing prerequisite before changing repository state:
-   - If the owner's exact instruction overrides it, state what will be skipped
-     and any known risk before acting. Record it as `waived`, never `passed`,
-     and continue without asking the owner to confirm the same override again.
-   - If no exact override applies, make no specification, active-change,
-     archive, roadmap, or link change. Name what is missing and route it to
-     execution, review, acceptance, `change-update`, roadmap development, or
-     the owner.
-   - If an operation is unsafe, unauthorized, outside scope, impossible to
-     report truthfully, or fails, stop and report the exact condition. An
-     override cannot make a failed operation succeed.
-   - Send missing, conflicting, or strategic roadmap facts to
-     `roadmap-develop`; do not guess.
-7. When every guard passes, emit the governance state block with
-   `Phase: completion`, exact owner instruction and acceptance,
-   roadmap-driven or change-driven mode, selected target, precise sync,
-   archive, roadmap, link, validation, and checkpoint paths, and the starting
-   commit.
+- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and the roadmap,
+  testing/evidence, documentation, documentation-map, architecture, operations,
+  and applicable project standards.
+- Run `openspec status --change <name> --json`,
+  `openspec instructions apply --change <name> --json`, and strict validation;
+  read every reported context file.
+- Read the complete delivery, evidence, findings, review, acceptance,
+  dependencies, accepted specifications, deltas, roadmap relationship, Git
+  checkpoint, and exact completion paths.
+- Compose installed `openspec-sync-specs` for specification synchronization
+  and `openspec-archive-change` for archive mechanics.
 
-A request to run completion is distinct from acceptance unless it explicitly
-confirms the named post-review observations.
+## Authority gate
 
-## Preserve repository-local links while archiving
+- **Entry:** One active change is requested for completion.
+- **Pass:** Delivery and proof tasks are complete; every stable evidence and
+  acceptance label has a valid terminal result; fresh review passes; blocking
+  items are resolved and re-reviewed; owner acceptance is current; dependencies
+  are closed; Git state is safe; sync, archive, roadmap, link, and checkpoint
+  paths and authority are exact.
+- **Return:** Route missing work to Change Execute, review or acceptance to
+  Change Review, planning defects to Change Update, strategy to Roadmap
+  Develop, and missing permission to the owner.
+- **Mutations while unresolved:** None. An exact override may only record the
+  named prerequisite as waived after its risk is stated.
+- **Stop:** Make no specification, archive, roadmap, or link mutation until
+  every guard passes. Stop on unsafe, unauthorized, overlapping, or
+  untruthful operation.
 
-As the completing agent, use this sequence before archive: inventory,
-classify, resolve, then mutate only when every affected target is proven.
-Before any synchronization, archive, roadmap, or link mutation, inventory
-every supported Markdown destination in the selected active change tree. This
-includes inline links and images and reference definitions used by links or
-images. For each destination, record the source file, literal destination,
-classification, resolved pre-archive target when applicable, expected archived
-source and target, planned destination text, and any query or fragment suffix.
+When it passes, emit the Governance declaration with `Phase: completion`,
+`Lifecycle position / gate: accepted delivery at completion guard`, exact
+instruction and acceptance, mode, target, sync/archive/roadmap/link paths, and
+checkpoint.
 
-Classify destinations as follows:
+## Procedure
 
-- **Repository-local relative path:** Resolve URL-encoded path segments as a
-  repository path. Preserve their encoded meaning, optional angle brackets,
-  title, query, fragment, and link or image text when calculating a rewrite.
-  Mark the target as internal when it moves with the selected change tree, or
-  outbound when it remains elsewhere in the repository.
-- **Fragment-only, external, or protocol-relative:** Leave it unchanged. It
-  does not need repository-local path rewriting.
-- **Root-relative or unsupported syntax:** Do not rewrite it. This includes a
-  repository path embedded only in an inline-HTML attribute. If the archive
-  could affect its validity and it cannot be proved unchanged, stop before
-  mutation and name the source and syntax.
+1. Compare every delta with its accepted specification. For capability
+   migration, map every removed requirement and scenario to its verified new
+   owner before deleting an empty superseded capability.
+2. Apply the roadmap standard to pre-resolve the exact non-final successor
+   effect or final-objective archive effect without starting successor work.
+3. Inventory every supported Markdown link and image destination in the active
+   change. Classify fragment-only and external links as unchanged; resolve
+   repository-relative internal and outbound targets for their archived source
+   positions; preserve encoding, angle brackets, titles, queries, fragments,
+   and link text.
+4. Stop before mutation on unresolved, ambiguous, colliding, unsupported
+   affected syntax, unauthorized paths, or inseparable overlap.
+5. Follow upstream Sync and verify every accepted-spec addition, modification,
+   removal, rename, and migration.
+6. Follow upstream Archive. After its move succeeds, apply only precomputed
+   archived link rewrites and verify the inventory from archived locations.
+7. Apply only the pre-resolved roadmap effect: mark a non-final item Done and
+   promote or preserve its one eligible successor, or preserve a genuinely
+   realized final roadmap and support documents under `roadmaps/archive/`.
+8. Record every actual success, failure, validation, roadmap effect, link
+   result, and limitation in `evidence.md` at its current active or archived
+   path.
 
-Resolve the archive destination and every source-to-archived-source mapping
-before mutation. For an internal target, map both source and target to their
-archived locations and retain the destination when it still reaches the mapped
-target. For an outbound target, calculate a destination from the archived
-source to the unchanged target. Preserve target identity, not a fixed number
-of parent-directory segments.
+## Permitted writes
 
-Stop before mutation when a repository-local destination is unresolved,
-ambiguous, unauthorized, collides at the archive destination, uses affected
-unsupported syntax, or overlaps concurrent work or proof dependencies in a
-way the operations standard cannot separate safely. Report the exact source,
-destination, and correction or authority needed. Do not guess a target.
+- Write only the exact accepted-spec sync, selected change archive, precomputed
+  archive-link, authorized roadmap, evidence, validation-support, and
+  checkpoint paths.
+- Do not edit delivered implementation or documentation, revise the plan,
+  perform a fallback documentation sweep, infer strategy, abandon or supersede
+  an objective, start a successor, install, upgrade, push, publish, or deploy.
 
-## Perform ordered lifecycle work
+## Review and correction gate
 
-Use a declared recoverable order:
+- **Entry:** Completion guards or ordered operations reveal a missing fact,
+  failed check, or partial failure.
+- **Pass:** Every prerequisite and operation is honestly satisfied or exactly
+  waived where allowed, and all resulting state is coherent.
+- **Return:** Use the lifecycle owner named by the authority gate for a missing
+  prerequisite. Route strategic roadmap ambiguity to Roadmap Develop.
+- **Mutations while unresolved:** None before mutation. After a partial
+  failure, record only the exact recovery evidence required by the completion
+  contract.
+- **Stop:** Preserve the exact partial state and stop. Do not destructively
+  move an archived change back, fabricate success, or continue into
+  unqualified effects.
 
-1. Invoke or follow `openspec-sync-specs` and verify every added, modified,
-   removed, renamed, and migrated requirement in accepted specs.
-2. After full migration proof, remove an empty obsolete accepted capability
-   when the approved delta requires it. Do not leave an empty or contradictory
-   apparent source of truth.
-3. Invoke or follow `openspec-archive-change`; do not manually fabricate
-   OpenSpec archive state. After its move succeeds, apply only the precomputed
-   archived link rewrites, then verify the complete inventory from archived
-   source locations. Verify the accepted specs and archived artifacts.
-4. For a roadmap-linked non-final item, apply the pre-resolved roadmap-standard
-   result in one reviewed edit: mark the completed item Done, promote the
-   eligible Proposed successor and its pointer or preserve the verified
-   Ready/Active successor unchanged. Validate the roadmap and its affected
-   links, then stop without invoking or altering the successor action.
-5. For a genuinely final accepted item whose evidence realizes the objective,
-   mechanically preserve the roadmap and linked support documents together
-   under `roadmaps/archive/` and update project-owned inbound links. Verify
-   final-objective acceptance and exact paths first.
-6. An owner-driven abandonment or supersession decision belongs to
-   `roadmap-develop`; completion makes no strategic inference.
-7. Do not perform a fallback documentation sweep, edit delivered
-   documentation, or revise its plan. Missing or invalid documentation review
-   and acceptance evidence must fail the guards and route to review or the
-   applicable correction workflow.
-8. Run final strict and focused validation, review every completion-owned
-   diff, run `git diff --check`, and use the operations standard for the
-   completion-owned local checkpoint.
+Report every completed and incomplete mutation, current accepted-spec and
+archive paths, roadmap and link state, validation result, and bounded recovery
+authority needed.
 
-After every successful or failed completion operation, append the actual
-specification update, archive, roadmap transition, link-inventory and rewrite
-result, validation, and checkpoint result to `evidence.md` at its active or
-archived path. Reconcile every proposal label and any linked findings before
-claiming completion. `Not applicable` needs a reason;
-`waived` needs the exact owner instruction and known limitation.
+## Validation and evidence
 
-New completion checkpoints use `complete:` followed by a target-bearing
-summary.
+- Verify every proposal evidence and acceptance label, delta, accepted
+  capability, archived artifact, link, roadmap effect, and limitation.
+- Run strict OpenSpec validation, focused documentation and roadmap checks,
+  inspect the complete completion-owned diff, and run `git diff --check`.
+- Record `not applicable` with a reason and `waived` with the exact owner
+  instruction and known limitation.
 
-Do not copy Sync's intelligent merge or Archive's artifact and move mechanics
-into this skill. Use their current instructions and reassess composition when
-the upstream version changes.
+## Checkpoint
 
-## Preserve partial failure
+- Apply the operations standard's exact-path checkpoint.
+- Use `complete:` followed by a target-bearing summary.
+- Report synchronized capabilities, migration proof, archive path, roadmap
+  effect, objective status, validation, commit SHA, and remaining dirt.
 
-Validate every possible guard before mutation. If a later step fails after an
-earlier successful mutation, preserve the exact partial state. In particular,
-if Archive succeeds before a planned rewrite or inventory check fails, leave
-the change at its archived path; record every successful and failed rewrite,
-the affected source and intended target, and the bounded recovery needed.
-Do not move it back destructively or claim completion. Report each completed
-and incomplete mutation, current accepted-spec and archive paths, roadmap and
-link state, validation result, and the bounded recovery authority needed. Do
-not use destructive rollback or fabricate success.
+## Stop and next action
 
-## Report and stop
-
-Report synchronized capabilities, migration proof, verified archive path,
-roadmap effect, objective-archive status, validation and limitations, final
-commit SHA, and remaining unrelated dirt. Recommend exactly one next governed
-action only when separately authorized work remains.
-
-Use the canonical governance footer. Stop without starting a successor,
-invoking documentation management, installation, upgrade, improvement
-capture, push, publication, deployment, or release.
+- Stop after the exact completion checkpoint or at the first unresolved
+  completion guard or partial-failure boundary.
+- Recommend one next governed action only when separately authorized work
+  remains.
+- Do not start a successor, documentation management, installation, upgrade,
+  improvement capture, push, publication, deployment, or release. End with the
+  [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).
