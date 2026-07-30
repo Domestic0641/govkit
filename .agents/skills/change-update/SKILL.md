@@ -1,31 +1,33 @@
 ---
 name: change-update
-description: Apply one owner-approved, outcome-preserving correction to a named OpenSpec plan without editing implementation or authorizing delivery.
+description: Assess feedback about one complete OpenSpec plan or apply one owner-approved, outcome-preserving plan correction without editing implementation or authorizing delivery.
 ---
 
 # Update a change plan
 
 Use this secondary planning skill when new information, owner feedback,
-observed behavior, or a changed owner preference requires a material revision
-to an approved plan, or when an already authorized correction makes the plan
-inaccurate. Do not use it merely because different wording would be possible;
-use it when the approved planning record must materially change.
-It is a secondary lifecycle phase when invoked independently. Execution or
-review may use its read-only qualification and exact proposal generation
-automatically. A material planning decision still requires exact owner
+independent-review feedback, observed behavior, or a changed owner preference
+requires assessment of a complete plan or a material revision to an approved
+plan, or when an already authorized correction makes the plan inaccurate. Do
+not use it merely because different wording would be possible; use it when
+feedback needs a governing response or the approved planning record must
+materially change.
+It is a secondary lifecycle phase when invoked independently. Planning,
+execution, or review may use its read-only qualification and exact proposal
+generation automatically. A material planning decision still requires exact owner
 approval. Matching wording needed to keep a plan consistent with an already
 authorized correction uses that existing approval. The skill may run embedded
-in execution or review under the applicable authority, or in a separate fresh
-session for exactly one named change.
+in planning, execution, or review under the applicable authority, or in a
+separate fresh session for exactly one named change.
 
 This skill is used in two ways:
 
-- **Standalone:** revise one named approved plan after exact correction
-  approval, or independently assess an approved plan without pre-authorizing a
-  correction; never edit implementation.
-- **Inside execution or review:** qualify a finding read-only or reconcile the
-  plan under the parent phase's applicable authority. This does not create a
-  separate phase or grant implementation permission.
+- **Standalone:** assess feedback about one named complete plan, or revise one
+  named approved plan after exact correction approval; never edit
+  implementation.
+- **Inside planning, execution, or review:** qualify a finding read-only or
+  reconcile the plan under the parent phase's applicable authority. This does
+  not create a separate phase or grant implementation permission.
 
 ## Check the target
 
@@ -38,13 +40,16 @@ reconciliation:
    standard to classify the correction and the [operations
    standard](../../../.openspec-kit/standards/operations-and-handoffs.md) to
    check its changed files and evidence dependencies.
-2. Determine whether use is standalone or embedded in an unfinished execution
-   or review phase. Embedded use retains the governing phase. Classify whether
-   its existing permission already covers plan updates needed to describe the
-   same approved result accurately or whether an important new planning
-   decision needs exact correction approval.
+2. Determine whether use is standalone or embedded in an unfinished planning,
+   execution, or review phase. Embedded use retains the governing phase.
+   Classify whether its existing permission already covers plan updates needed
+   to describe the same approved result accurately or whether an important new
+   planning decision needs exact correction approval.
 3. Name exactly one change and run `openspec status --change <name> --json`.
-   Confirm that an approved plan and every required schema artifact exist.
+   Confirm that a complete plan and every required schema artifact exist.
+   Assessment-only input from direct `plan-review` may target a pending,
+   approved, executing, or reviewed plan. Plan mutation still requires the
+   applicable existing authority or exact correction approval.
 4. Reconstruct durable context from its roadmap trace
    and linked support material when applicable; proposal, specs, design, tasks,
    accepted specs, visible `research.md`, findings, and evidence records;
@@ -60,9 +65,9 @@ reconciliation:
    the exact allowed planning and support-record paths.
 7. Emit the shared state block from `GOVERNANCE.md` with the checked values.
    Standalone use reports `Phase: update`. Embedded use retains the parent
-   `execution` or `review` phase, notes subordinate `change-update` activity,
-   the applicable existing or exact correction authority, and no
-   implementation scope for the subordinate workflow.
+   `planning`, `execution`, or `review` phase, notes subordinate
+   `change-update` activity, the applicable existing or exact correction
+   authority, and no implementation scope for the subordinate workflow.
 
 Questions, research, and read-only analysis inherit only the unfinished current
 session phase they directly concern. This skill does not create hidden state
@@ -92,35 +97,62 @@ unbounded consequences prevent an exact combined proposal, recommend plan-only
 or request that material decision. Proposal generation is read-only and does
 not enter a subordinate Update workflow or grant mutation authority.
 
-## Independently assess or re-check the plan
+## Assess feedback or re-check the plan
 
-Apply the shared [independent planning-review
-method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan)
-when the owner explicitly requests assessment of an approved plan or when a
-later material correction changes an independently reviewed surface.
+Accept either the complete output from direct `plan-review` or direct owner
+feedback about a complete plan. Apply the shared
+[feedback-assessment
+procedure](../../../.openspec-kit/standards/planning-and-exploration.md#assess-feedback-without-repeating-the-review).
+Reuse supplied findings, evidence, suggested remedies, verdict, and checkpoint.
+Verify only material claims needed for the response; do not repeat the
+reviewer's open-ended premise, alternative, architecture, dependency, and
+proof challenge merely to produce a second review.
 
-Standalone assessment may write only `plan-review.md`; it cannot correct the
-plan or implementation before the owner authorizes an exact correction.
-Embedded use retains its execution or review parent phase. Update owns packet
-qualification, comparison with the reviewed checkpoint, stale-surface
-recording, dispositions, the exact correction proposal, and the return to its
-parent or standalone approval boundary.
+Update owns packet qualification, comparison with the reviewed checkpoint,
+stale-surface recording, `accept`, `reject`, `defer`, or `pending owner
+decision` dispositions, and one exact governing recommendation. That
+recommendation states whether no change or one smallest correction set is
+warranted, the affected artifacts, implementation consequence, validation,
+acceptance, risk, and re-review effect. Reviewer labels and suggested remedies
+remain advice rather than Update's decision.
 
-When assessment arrived through `plan-review`, its review-only authority also
-attenuates any broader authority held by an embedded parent. After every
-verdict, Update returns the findings, its recommendation, and explicit choices
-to leave the plan unchanged, investigate further, authorize one exact
-plan-only correction set, or authorize one exact bounded plan-and-delivery
-correction set when eligible. It makes no planning, readiness, approval,
-roadmap, implementation, or delivery edit from the review request. A `Ready`
-verdict still returns control and grants no approval or execution permission.
-Any disposition in this handoff is advisory until the owner selects an exact
-option.
+Assessment-only use may write only `plan-review.md`; it cannot correct the plan
+or implementation before the owner authorizes an exact correction. Embedded
+use retains its planning, execution, or review parent phase. Standalone
+assessment enters `Phase: update`. A direct `plan-review` result with no
+actionable finding does not invoke this skill. Optional advice enters only
+when the owner asks to pursue it.
 
-If the shared review procedure pauses for owner-mediated fresh-task review,
-checkpoint the coherent review-pending plan. Resume only after the returned
-output passes the standard's identity checks. Required pre-remediation plan
-review remains distinct from later post-execution `change-review`.
+If the owner asks Update itself to perform a new independent assessment, apply
+the shared [independent planning-review
+method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-plan).
+When review already arrived through `plan-review`, do not run it again.
+Required pre-remediation plan review remains distinct from later
+post-execution `change-review`.
+
+## Investigate uncertain feedback proportionately
+
+Use focused repository evidence for a clear bounded correction. When
+uncertainty, credible alternatives, stakes, or weak evidence could materially
+change the recommendation, inspect the applicable
+[architecture](../../../.openspec-kit/standards/architecture-and-design.md),
+[research and decision](../../../.openspec-kit/standards/research-and-decisions.md),
+[testing and evidence](../../../.openspec-kit/standards/testing-and-evidence.md),
+[documentation](../../../.openspec-kit/standards/documentation.md), accepted
+requirement, and repository surfaces. Compose the installed upstream OpenSpec
+Explore workflow, when available, for read-only exploration within this same
+assessment. Explore does not create another phase or grant planning or
+implementation authority.
+
+Do not create a local exploration wrapper or duplicate a general exploration
+depth method here. The separate `strengthen-project-exploration` change owns
+that future shared mechanism; until then, use direct upstream composition only
+when the feedback warrants it.
+
+If investigation would change roadmap strategy, the intended outcome, change
+boundary, proof obligation, destructive or external effects, or create an
+independent result, stop and route that decision or work to its owning
+workflow. Do not disguise scope expansion as feedback assessment.
 
 ## Use upstream update mechanics
 
@@ -221,9 +253,9 @@ Follow the shared explicit-path checkpoint and handoff contracts in
 correction approval, and planning-only stop result to its required report.
 New Update checkpoints use `update:` followed by a target-bearing summary.
 
-For embedded use, return only to the governing execution or review action and
-its own continuation or stop contract; do not resume implementation from this
-skill.
+For embedded use, return only to the governing planning, execution, or review
+action and its own continuation or stop contract; do not resume implementation
+from this skill.
 
 For plan-only approval, report the revised plan and stop without entering or
 resuming implementation, review, completion, archive, or another roadmap

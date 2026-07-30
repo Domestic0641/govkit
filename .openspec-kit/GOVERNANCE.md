@@ -67,10 +67,11 @@ Current phase-entering skills:
 Current supporting skills:
 
 - [Review an existing change plan](../.agents/skills/plan-review/SKILL.md)
-  qualifies the target read-only, then composes initiation, assessment-only
-  Update, or the current governing phase without owning a phase. Its direct
-  invocation stays review-only through that route and always returns for an
-  owner choice before any correction or delivery.
+  reviews one complete plan directly without selecting its planning workflow.
+  `Ready` results and non-actionable optional advice return directly;
+  actionable findings compose assessment-only Update for dispositions and one
+  governing recommendation. Neither review nor assessment edits planning or
+  implementation before exact owner authority.
 - [Improve project documentation](../.agents/skills/manage-documentation/SKILL.md)
   assesses documentation read-only before any separately authorized update.
 

@@ -233,21 +233,18 @@ and documentation write set, evidence dependencies, and relevant repository
 manifest.
 
 Initiation owns classification, every disposition and planning edit,
-`plan-review.md`, strict validation, readiness, and the final checkpoint. An
-explicit owner request reviews a still-pending plan even when its earlier
-classification was `not needed`; route a terminal approved plan to
-assessment-only `change-update`.
+`plan-review.md`, strict validation, readiness, and the final checkpoint. After
+the isolated reviewer returns, apply the shared
+[feedback-assessment
+procedure](../../../.openspec-kit/standards/planning-and-exploration.md#assess-feedback-without-repeating-the-review):
+verify only material claims needed for the response, record every disposition,
+form the governing recommendation, and reconcile within initiation's planning
+authority. Do not repeat the open-ended critique.
 
-When the request arrived through the supporting `plan-review` skill,
-initiation uses only that entry point's narrower review-only authority. It may
-write or update `plan-review.md`, but it must leave proposal, design,
-specifications, tasks, roadmap state, approval, readiness, implementation, and
-delivery evidence unchanged. After every verdict, including `Ready`, return
-the findings and recommendation, then ask whether to leave the plan unchanged,
-investigate further, authorize one exact plan-only correction set, or
-authorize one exact bounded plan-and-delivery correction set when eligible.
-Do not reconcile a finding or continue to the ordinary execution-approval
-boundary until the owner later authorizes an exact option.
+A separately invoked `plan-review` does not reopen initiation or route through
+this skill based on plan state. The supporting skill reviews any complete plan
+directly and sends only actionable findings to assessment-only
+`change-update`.
 
 If the shared review procedure pauses for owner-mediated fresh-task review,
 checkpoint the coherent plan and pending `plan-review.md`. Resume only after

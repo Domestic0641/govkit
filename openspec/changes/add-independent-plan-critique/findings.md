@@ -464,5 +464,16 @@
   `change-initiate`, `change-update`, the shared standard, governance router,
   and owner README; preserve ordinary roadmap review, post-execution review,
   and the separate exploration change's ownership.
-- **Status:** In bounded remediation; fresh independent review remains
-  required.
+- **Status:** Resolved in bounded remediation; fresh independent review
+  remains required.
+- **Resolution evidence:** Direct `plan-review` now reviews any complete plan
+  itself, returns `Ready` and non-pursued Optional advice directly, and sends
+  actionable findings to assessment-only Update. The shared standard gives
+  initiation and Update one feedback-assessment procedure; Update reuses the
+  review packet, owns dispositions and the governing recommendation, and may
+  investigate proportionately without crossing the change boundary. The
+  governance router and README use the same owner-facing explanation. A
+  context-isolated fresh reader identified six wording ambiguities over three
+  passes; every in-scope comment was accepted, and the final pass found no
+  remaining contradiction. Route, link, distribution, responsibility,
+  validation, and diff evidence is recorded in `evidence.md`.

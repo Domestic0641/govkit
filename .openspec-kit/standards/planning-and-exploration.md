@@ -14,29 +14,27 @@ authority to write planning artifacts.
 
 ## Independently review a completed plan
 
-The workflow that owns the planning result also owns review classification,
-the packet, every finding disposition, every artifact edit, validation, and
-the final handoff. Independent review is advisory and read-only. It does not
-create a phase, approve a plan, authorize delivery, replace human judgment, or
-replace post-execution review.
+The workflow that owns the planning result owns ordinary review
+classification, the packet, every finding disposition, every artifact edit,
+validation, and its approval handoff. Independent review is advisory and
+read-only. It does not create a phase, approve a plan, authorize delivery,
+replace human judgment, or replace post-execution review.
 
 An owner may invoke the
 [plan-review supporting skill](../../.agents/skills/plan-review/SKILL.md) to
-request review of a named existing OpenSpec change without first selecting
-the owning planning workflow. That skill qualifies the target and composes
-initiation, assessment-only Update, or the current governing phase. It owns no
-part of this method. Planning workflows apply this standard directly rather
-than invoking the supporting entry point.
+review one named complete OpenSpec change plan without selecting a planning
+workflow. That skill freezes the checkpoint and applies this method directly.
+It returns a `Ready` result or non-actionable optional advice without invoking
+another workflow. It sends `Blocking`, `Should fix`, and `Human judgment`
+findings to assessment-only Update; optional advice follows only when the
+owner asks to pursue it.
 
-A direct `plan-review` request is review-only even when the selected workflow
-already has broader planning, correction, execution, or review authority. The
-selected workflow may preserve the advisory `plan-review.md` record, but it
-must leave the plan, roadmap state, approval, readiness, implementation, and
-delivery evidence unchanged. After every verdict it returns the findings,
-recommendation, and explicit choices to leave the plan unchanged, investigate
-further, authorize an exact plan-only correction, or authorize an exact
-bounded plan-and-delivery correction when eligible. Ordinary autonomous
-planning review is unaffected.
+A direct `plan-review` request is review-only. The skill may preserve the
+advisory `plan-review.md` record, but neither review nor the resulting Update
+assessment may change the plan, roadmap state, approval, readiness,
+implementation, or delivery evidence without later exact owner authority.
+Ordinary internal initiation and roadmap review apply this standard directly
+and are unaffected.
 
 ### Classify review proportionally
 
@@ -218,12 +216,42 @@ Require one verdict:
 - `Reframe required` — the premise, outcome, boundary, or architecture needs
   material replanning.
 
-The owning workflow evaluates every finding, records `accept`, `reject`,
-`defer`, or `pending owner decision`, and explains the reason. A reviewer
-label is advice, not a transfer of responsibility: the owning workflow
-resolves evidence and corrections within its authority and seeks owner input
-only when the answer requires owner preference, authority, or acceptance of a
-consequential trade-off.
+The workflow responding to feedback evaluates every finding, records
+`accept`, `reject`, `defer`, or `pending owner decision`, and explains the
+reason. A reviewer label and suggested remedy are advice, not a transfer of
+responsibility. The responding workflow resolves evidence and corrections
+within its authority and seeks owner input only when the answer requires owner
+preference, authority, or acceptance of a consequential trade-off.
+
+Non-actionable Optional advice returned directly by `plan-review` is the one
+exception: record response status `not pursued` rather than inventing a
+governing disposition. If the owner later asks to pursue it, Update performs
+feedback assessment and replaces that response status with its disposition.
+
+### Assess feedback without repeating the review
+
+Use one feedback-assessment procedure after internal review, direct
+owner-requested review, or direct owner feedback:
+
+1. Receive the supplied findings, evidence, suggested remedies, verdict, and
+   reviewed checkpoint when review ran.
+2. Verify only the material claims needed to decide the response. Do not
+   repeat the open-ended premise, alternative, architecture, dependency, and
+   proof challenge merely to produce a second review.
+3. Record `accept`, `reject`, `defer`, or `pending owner decision` separately
+   from the reviewer advice.
+4. Form the governing recommendation: no change or the smallest exact
+   correction set, affected artifacts, implementation consequence,
+   validation, acceptance, risk, and re-review effect.
+5. Apply a correction only within the responding workflow's existing or
+   separately approved authority.
+
+`change-initiate` and `roadmap-develop` apply this procedure internally at
+their ordinary review boundaries. Assessment-only `change-update` applies it
+to actionable findings from direct `plan-review` and to direct owner feedback
+about a complete plan. A direct review result with no actionable feedback
+does not invoke Update. This division keeps discovery with the independent
+reviewer and correction recommendations with the governing workflow.
 
 ### Ask the owner when human judgment is required
 
@@ -252,9 +280,12 @@ disposition. Record the answer as an owner decision separately from the
 reviewer's recommendation, replace `pending owner decision` with the final
 disposition, and reconcile only authorized planning artifacts.
 
-After either automatic or manual review, the governing workflow applies this
-same finding and owner-decision procedure, repeats its complete quality gate,
-and follows its normal approval boundary. Every unresolved `Blocking` or
+After automatic or manual review conducted inside a planning workflow, that
+workflow applies this same finding and owner-decision procedure, repeats its
+complete quality gate, and follows its normal approval boundary. When direct
+`plan-review` routes actionable feedback to Update, Update applies the
+feedback-assessment and owner-decision procedures instead; direct-return
+results do not reopen a governing workflow. Every unresolved `Blocking` or
 `Should fix` finding, and every consequential `Human judgment`, prevents
 readiness or approval. `Optional` findings never block readiness by
 themselves.
@@ -288,7 +319,8 @@ requested, remains pending, is declined, or is waived. Record:
 - reviewed checkpoint and packet manifest;
 - classification and reasons;
 - reviewer isolation, model and reasoning when known, and limitations;
-- findings, supporting evidence or confidence, verdict, and dispositions;
+- findings, supporting evidence or confidence, verdict, and dispositions when
+  feedback assessment ran, or `not pursued` for direct Optional advice;
 - changed artifacts and validation;
 - preserved, stale, focused, or full re-review history; and
 - final status.

@@ -90,13 +90,13 @@ defines the bounded local checkpoint; push remains separately authorized.
 ### Supporting skills
 
 Use [plan-review](../.agents/skills/plan-review/SKILL.md) to request
-independent review of one existing OpenSpec change without first deciding
-whether initiation, Update, or a current governing phase owns its plan. The
-skill checks that state read-only, then composes the workflow for unfinished
-planning, plan-only approval, or an already-active execution or review. It
-does not create a phase or grant correction or delivery authority. The
-selected workflow records the advisory result, leaves the plan and
-implementation unchanged, and asks what you want to do after every verdict.
+independent review of one complete OpenSpec change plan without first deciding
+which planning workflow owns it. The skill reviews the frozen plan directly.
+A `Ready` result or non-actionable optional advice returns directly;
+actionable findings go to assessment-only Update for dispositions and one
+governing recommendation. Neither step grants correction or delivery
+authority, and both leave planning and implementation unchanged until you
+authorize an exact correction.
 
 `manage-documentation` begins with a read-only assessment and does not enter a
 formal phase. It may apply an exactly approved bounded prompt-driven
@@ -116,8 +116,10 @@ before approval when their consequences or expected review benefit warrant it.
 The planning workflow owns all decisions and edits. Change-plan review is
 recorded in `plan-review.md`; the later post-execution `change-review` remains
 separate. Owners may invoke `plan-review <change>` as the direct route for an
-existing change. That request runs review only: it never treats curiosity as
-permission to correct or execute the plan.
+existing complete change plan. The independent reviewer discovers problems
+and may suggest remedies; Update assesses actionable feedback and recommends
+the exact response without repeating that critique. The request never treats
+curiosity as permission to correct or execute the plan.
 
 The owner may explicitly override a repository-required prerequisite for one
 named target and result. Use this option judiciously. Before acting, the agent
