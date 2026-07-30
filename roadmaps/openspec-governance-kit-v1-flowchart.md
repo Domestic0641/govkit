@@ -15,11 +15,13 @@ be updated when either canonical artifact changes the model.
 flowchart TD
     O[Owner stays in one main conversation]
     F[Visible governed frame<br/>target · lifecycle · authority · scope · checkpoint]
-    I{Owner input}
+    OM[Owner message]
+    T{Meaning}
     Q[Question<br/>read-only answer]
     FB[Feedback<br/>assess and recommend]
     D[Direction<br/>approval · decision · phase request · correction · sequence]
-    IR[Impact reconciliation<br/>affected decisions, consequences, authority, review claims]
+    RF[Fresh reviewer finding<br/>advisory Feedback from active review]
+    IA[Input assessment and disposition<br/>collapsed here · detailed zoom below]
     R{Qualified route}
 
     RM[Roadmap]
@@ -30,11 +32,14 @@ flowchart TD
     AC[Owner acceptance]
     CO[Complete]
 
-    O --> F --> I
-    I --> Q --> F
-    I --> FB --> IR
-    I --> D --> IR
-    IR --> R
+    O --> F --> OM --> T
+    T --> Q --> F
+    T --> FB --> IA
+    T --> D --> IA
+    PR -. fresh finding .-> RF
+    CR -. fresh finding .-> RF
+    RF -->|returns to its active review wrapper| IA
+    IA --> R
     R --> RM
     R --> IN
     R --> PR
@@ -55,6 +60,15 @@ The frame is established once for a coherent work thread. Related turns receive
 a small delta check. A target shift, lifecycle boundary, possible material plan
 change, expanded authority or consequence, or unreliable checkpoint triggers
 full requalification.
+
+The whole model intentionally collapses evidence recovery, consequence
+assessment, source-specific disposition, authority qualification, stops, and
+correction routing into one `Input assessment and disposition` box. The
+detailed zoom below expands that box. It does not add another router.
+
+A fresh reviewer finding is advisory Feedback produced within active Plan
+Review or Change Review. It returns to that same review-owning wrapper for
+disposition; it is not owner input, Direction, or a new lifecycle request.
 
 ## How instructions and the footer preserve the frame
 
@@ -92,21 +106,23 @@ approved scope. The footer is deliberately smaller: it keeps the current frame
 and lifecycle gate visible at handoff, but it never activates a phase, supplies
 approval, or authorizes mutation.
 
-## How owner input and reviewer findings are handled
+## Detailed zoom: how input and reviewer findings are handled
 
 ```mermaid
 flowchart TD
     X{Input source and meaning}
     Q[Question]
     OF[Owner Feedback]
-    RF[Fresh reviewer finding<br/>advisory Feedback]
+    RF[Fresh reviewer finding<br/>advisory Feedback from active review]
     D[Owner Direction]
     S[Inspect and answer<br/>no mutation]
     AS[Shared assessment<br/>evidence · consequences · affected claims and surfaces]
     POS{Current lifecycle position}
-    PR[Plan Review dispositions<br/>complete pre-execution plan]
-    CR[Change Review dispositions<br/>completed delivery]
-    GW[Current governing workflow<br/>outside an active review gate]
+    IN[Change Initiate owns assessment<br/>no plan or incomplete initial plan]
+    PR[Plan Review dispositions<br/>complete pre-execution plan<br/>authorized correction → Change Update → Plan Review]
+    EX[Change Execute remains parent<br/>active unfinished execution<br/>plan change → embedded Update qualification]
+    CR[Change Review dispositions<br/>completed delivery awaiting review]
+    GW[Current eligible workflow<br/>roadmap · prompt-driven · reviewed or accepted<br/>completed · archived · other]
     R{Governing result}
     N[No correction warranted]
     DF[Declined or deferred<br/>and recorded nonblocking]
@@ -114,7 +130,7 @@ flowchart TD
     PD[Pending decision or<br/>required correction]
     U[Material or unbounded result]
     A{Governance rechecks exact<br/>scope, authority, and effects}
-    MU[Authorized correction workflow<br/>Change Update or Change Execute]
+    MU[Authorized correction through<br/>the lifecycle route named above]
     HOLD[Stop and request<br/>exact owner decision]
     RESP{Owner response}
     REQ[Requalify plan, strategy,<br/>or independent outcome]
@@ -125,9 +141,11 @@ flowchart TD
     X --> RF --> AS
     X --> D --> AS
     AS --> POS
+    POS -->|no plan or incomplete initial plan| IN --> R
     POS -->|complete plan at Plan Review| PR --> R
-    POS -->|completed delivery at Change Review| CR --> R
-    POS -->|outside active review gate| GW --> R
+    POS -->|active unfinished execution| EX --> R
+    POS -->|completed delivery awaiting review| CR --> R
+    POS -->|roadmap, prompt-driven,<br/>reviewed, accepted, completed, or other| GW --> R
     R --> N --> STABLE
     R --> DF --> STABLE
     R --> C --> A
@@ -155,6 +173,12 @@ active gate. Change Review owns them for completed delivery. Outside those
 positions, the current governing workflow retains the input. An owner response
 after a stop always re-enters assessment or authority qualification before
 mutation.
+
+An incomplete initial plan remains with Change Initiate. Active unfinished
+execution remains with Change Execute; only a possible protected-plan change
+qualifies embedded Change Update, followed by the applicable Plan Review
+correction route before execution resumes. Do not collapse those distinct
+positions into the phrase `incomplete change`.
 
 ## Plan Review
 
@@ -318,6 +342,8 @@ crossed the new Plan Review gate.
 ## Invariants to remember
 
 - One visible governed frame per coherent work thread.
+- The detailed input-and-findings diagram expands the whole model's collapsed
+  assessment box; it is not another router.
 - Question is read-only; Feedback requests assessment; Direction may authorize
   a qualified result.
 - Material owner Feedback and isolated-review findings use one governing
@@ -335,6 +361,8 @@ crossed the new Plan Review gate.
   mutation.
 - A plan-changing delivery correction reaches Change Execute only after
   bounded Plan Review returns a stable corrected plan and execution authority.
+- An incomplete initial plan remains with Change Initiate; active unfinished
+  execution remains with Change Execute.
 - Kit-owned operational skills and managed agent instructions use one concise,
   action-first point-form sequence.
 - Every gate names its entry, pass, return, mutation, and stop conditions.

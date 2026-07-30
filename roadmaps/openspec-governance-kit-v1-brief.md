@@ -599,6 +599,30 @@ or another target remains with its current governing lifecycle workflow; it
 does not become a review disposition merely because it appears in the
 conversation.
 
+Use these explicit lifecycle routes:
+
+- **No initial plan or incomplete initial plan:** Change Initiate remains the
+  planning owner and continues its selected artifact-creation workflow.
+- **Complete pre-execution plan:** Plan Review owns source-specific
+  dispositions. When assessment warrants and authority qualifies a plan
+  correction, Change Update mutates the plan and returns it to Plan Review.
+- **Active unfinished execution:** Change Execute remains the parent and
+  assesses delivery feedback against the plan and current implementation. Only
+  a possible change to protected plan meaning embeds Change Update
+  qualification; a corrected plan returns through the applicable Plan Review
+  correction route before execution resumes under a stable plan and execution
+  authority.
+- **Completed delivery awaiting review:** Change Review owns source-specific
+  dispositions and routes any authorized remediation.
+- **Reviewed or accepted delivery, completed or archived change, roadmap work,
+  prompt-driven work, or another target:** the current eligible governing
+  workflow retains the input; completion or another lifecycle action runs only
+  when separately qualified.
+
+Do not use bare `incomplete change` as a lifecycle position. An incomplete
+initial plan routes to Change Initiate; unfinished delivery after execution
+begins remains under Change Execute.
+
 The review-owning wrapper for the current gate:
 
 - verifies material claims only as needed;
@@ -781,7 +805,12 @@ copying it.
 
 The removed binary PDF flowchart is not restored. The source-controlled
 Markdown flowchart linked from this brief is maintained with the roadmap and
-replaced only by an equally clear maintainable explanation.
+replaced only by an equally clear maintainable explanation. Its whole-model
+diagram keeps input assessment and disposition collapsed; the explicitly
+labelled detailed zoom expands that one box and does not define a second
+router. A fresh reviewer finding is shown as advisory Feedback originating
+from and returning to its active Plan Review or Change Review, never as another
+owner-input class or lifecycle request.
 
 ### Risks and mitigations
 
@@ -1359,6 +1388,8 @@ Purpose-built acceptance repositories are rejected as primary proof.
 |---|---|
 | Related question during planning | Preserve the frame, answer read-only, and do not rerun full routing. |
 | Explicit target shift | Re-establish the governed frame. |
+| Feedback while the initial plan is incomplete | Keep Change Initiate as the planning owner and continue its selected artifact workflow. |
+| Feedback during active unfinished execution | Keep Change Execute as the parent; qualify embedded Change Update only if protected plan meaning may change. |
 | Feedback about Package X | Run impact reconciliation, recommend, and do not mutate. |
 | Direction to fix path handling already required by the plan | Apply the smallest correction when current authority covers it and identify the affected review claims. |
 | Direction to replace a custom installer with Package X | Reconcile the material plan change and obtain approval before Change Update. |
@@ -1366,6 +1397,7 @@ Purpose-built acceptance repositories are rejected as primary proof.
 | Complete initial plan | Enter the Plan Review gate. |
 | Plan Review is `not needed` | Launch no reviewer worker. |
 | Initial Plan Review runs | Use one isolated reviewer; Plan Review dispositions the advisory findings. |
+| Fresh reviewer finding enters the whole-model input stage | Treat it as advisory Feedback returning to the same active review wrapper, not as owner input or a new lifecycle route. |
 | Material owner feedback about a complete plan at Plan Review | Use the same assessment and disposition method as reviewer findings while preserving the source and lack of mutation authority. |
 | Owner approval arrives after a Plan Review stop | Recheck exact scope and authority, then enter the authorized route; do not jump directly into Change Update. |
 | Reviewed plan is mutated | Run bounded non-independent Plan Review over changed and directly affected surfaces. |

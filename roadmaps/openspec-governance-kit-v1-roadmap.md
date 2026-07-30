@@ -351,7 +351,16 @@
   feedback about a complete pre-execution plan while that gate is active;
   Change Review does the same for completed delivery. Neither owns unrelated
   conversation input, converts feedback into authority, or bypasses the
-  current lifecycle owner. A stopped route rechecks authority before mutation.
+  current lifecycle owner. The whole-model diagram must keep input assessment
+  collapsed and identify its input-and-findings diagram as a detailed zoom,
+  not a second router. A fresh reviewer finding originates from and returns to
+  its active Plan Review or Change Review as advisory Feedback. The zoom must
+  distinguish no plan or an incomplete initial plan under Change Initiate,
+  a complete pre-execution plan at Plan Review, active unfinished execution
+  under Change Execute, completed delivery awaiting Change Review, and
+  reviewed, accepted, completed, roadmap, prompt-driven, or other targets
+  under their current eligible workflow. A stopped route rechecks authority
+  before mutation.
   A bounded Plan Review after a plan correction must reach a stable corrected
   plan and applicable execution authority before Change Execute resumes.
   Preserve the compact footer as the continuity anchor, including the exact
