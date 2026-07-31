@@ -1393,21 +1393,24 @@ Evidence records:
   followed as a point-form procedure, and the compact footer preserves the
   lifecycle position across turns without granting authority.
 - `unify-governed-review` proves its substantively revised plan through a new
-  fresh independent Plan Review episode and proves its actual completed
-  delivery through automatic Change Review. When remediation occurs, it proves
-  bounded or renewed-independent correction review selected from the returned
-  impact. Focused route checks prove proportional Plan Review rigor, two-stage
-  finding disposition, automatic bounded correction authority, and the
-  correction-impact contract. A fresh-reader check proves that
-  each gate exposes its entry, pass, correction or return, permitted-mutation,
-  imported-context, and stop boundaries in order. The item does not claim that
-  its already-created plan crossed a gate that did not exist when that plan
-  was formed.
-- Updated toolkit installation supplies the first genuine complete source flow
-  through Plan Review, any bounded plan correction review, Execute, initial
-  Change Review, and any bounded delivery correction review. Its installed
-  acceptance then exercises one same-conversation governed flow in
-  `property-tax` when that repository offers a legitimate real task.
+  fresh independent Plan Review episode. Its completed delivery stops under
+  the currently governing Execute contract and then receives separately
+  invoked fresh Change Review as the delivery-side bootstrap exception. When
+  remediation occurs, it proves bounded or renewed-independent correction
+  review selected from the returned impact. Focused route checks prove
+  proportional Plan Review rigor, two-stage finding disposition, automatic
+  bounded correction authority, and the correction-impact contract. A fresh-
+  reader check proves that each gate exposes its entry, pass, correction or
+  return, permitted-mutation, imported-context, and stop boundaries in order.
+  The item does not claim that its already-created plan crossed a gate that did
+  not exist when that plan was formed or that a skill edited during execution
+  governed the action that edited it.
+- Updated toolkit installation supplies the first genuine automatic
+  execution-to-review transition and complete source flow through Plan Review,
+  any bounded plan correction review, Execute, initial Change Review, and any
+  bounded delivery correction review. Its installed acceptance then exercises
+  one same-conversation governed flow in `property-tax` when that repository
+  offers a legitimate real task.
 - Installation and normal upgrade are proved on the owner-selected
   `property-tax` repository, an existing non-Node project with real code, data,
   generated evidence, and documentation. It has no working kit, CI, agent

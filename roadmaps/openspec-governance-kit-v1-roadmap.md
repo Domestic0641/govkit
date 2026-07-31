@@ -330,18 +330,19 @@
   owner.
 - **Primary real use scenario:** Implement the actual
   `unify-governed-review` change under the accepted intake model, checkpoint
-  its completed delivery, automatically enter Change Review, obtain findings
-  through upstream Verify and one fresh isolated reviewer, disposition them,
-  and automatically route any already-authorized bounded correction through
-  Change Execute before proportionally reviewing its exact impact. This
-  material planning revision itself receives a new fresh independent Plan
-  Review episode. Focused scenarios prove new-roadmap review, mandatory first-
-  plan review, proportional Plan Review rigor through adversarial Explore,
-  bounded and renewed-independent review after later mutations, two-stage
-  human and agent finding disposition, automatic bounded correction under
-  existing authority, and stops for protected-meaning changes. The later
-  installation change supplies the first installed-source use of the complete
-  route.
+  its completed delivery, stop under the currently governing Execute contract,
+  then separately invoke fresh Change Review as the one delivery-side
+  bootstrap exception. That review obtains findings through upstream Verify
+  and one fresh isolated reviewer and dispositions them without claiming that
+  this delivery proved the not-yet-active automatic handoff. This material
+  planning revision itself receives a new fresh independent Plan Review
+  episode. Focused scenarios prove new-roadmap review, mandatory first-plan
+  review, proportional Plan Review rigor through adversarial Explore, bounded
+  and renewed-independent review after later mutations, two-stage human and
+  agent finding disposition, automatic bounded correction under existing
+  authority, and stops for protected-meaning changes. The later installation
+  change supplies the first genuine automatic execution-to-review transition
+  and the first installed-source use of the complete route.
 - **Dependencies:** Accepted `streamline-governance-intake`.
 - **Why now:** The current asymmetry between Initiation's internal plan review,
   direct Plan Review, Change Update, and post-execution Change Review obscures
@@ -405,6 +406,16 @@
   of mandatory first-result review with proportional rigor and authorized the
   exact one-file planning override needed to add the missing
   `roadmap-development` delta. No reviewer received mutation authority.
+- **Bootstrap proof correction:** `not needed` for another independent roadmap
+  review because the current accepted Execute stop, current skill boundary,
+  and Governance non-activation rule determine one truthful proof route. Fresh
+  Plan Review Finding 9 identified the mismatch; Roadmap Develop accepted the
+  finding as evidence without relabeling that plan reviewer as a roadmap
+  reviewer. The owner approved the exact correction: this change uses a
+  separately invoked fresh Change Review, while installation supplies the
+  first genuine automatic execution-to-review transition. The target
+  architecture, roadmap outcome, sequence, dependency, and item status are
+  unchanged.
 
 <a id="6-add-toolkit-installation"></a>
 
