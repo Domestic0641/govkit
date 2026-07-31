@@ -309,69 +309,102 @@
 
 - **Status:** Ready.
 - **OpenSpec change:** `unify-governed-review`
-- **Outcome:** Complete plans and completed delivery use parallel review
-  workflows with two explicit modes. An initial review of a frozen result uses
-  at most one isolated read-only reviewer. Every mutation after that review
-  invalidates the affected review claims and receives bounded,
-  non-independent review of the changed surfaces and directly imported
-  context. Material owner feedback and isolated-review findings about the
-  stable target use one consequence-assessment and disposition method while
-  preserving their source and authority differences. The review-owning wrapper
-  for the current gate verifies and dispositions that input; Governance owns
-  authority, routing, and stops; Change Update and Change Execute apply only
-  authorized corrections.
+- **Outcome:** Every completed Roadmap Develop, Change Initiate, Change Update,
+  or Change Execute mutation reaches automatic review before its roadmap,
+  plan, or delivery result becomes stable. A new roadmap, first complete plan,
+  and first completed delivery always receive a fresh context-independent
+  review. Later review is bounded to the changed surfaces and directly
+  affected context when that scope remains reliable; a widespread,
+  unbounded, or substantively recreated result starts a new independent review
+  episode. Every Plan Review selects proportional rigor from scope, risk,
+  complexity, uncertainty, invalidated claims, and credible alternative value,
+  with an adversarial premise-review mode that may compose read-only OpenSpec
+  Explore. Plan Review and Change Review use parallel two-stage wrappers:
+  receive human or agent-produced review input, then assess and disposition
+  every item. Their governing disposition may automatically route a bounded
+  correction through the mutation workflow when the presiding workflow's
+  already-qualified authority covers unchanged protected meaning, exact paths,
+  and effects. Material or unbounded correction stops for impact
+  reconciliation, authority, or human judgment. Reviewers remain read-only and
+  advisory; Governance remains the authority, routing, transition, and stop
+  owner.
 - **Primary real use scenario:** Implement the actual
   `unify-governed-review` change under the accepted intake model, checkpoint
-  its completed delivery, enter the new Change Review wrapper, launch one
-  isolated reviewer, disposition any findings, and, if a correction is
-  authorized, return its exact checkpoint and impact set for bounded
-  non-independent Change Review before acceptance. Focused scenarios prove
-  that material human feedback and fresh reviewer findings enter the same
-  governing assessment, that a stopped route resumes through authority
-  qualification after an owner response, and that every returned correction
-  is dispositioned before another mutation. They also prove the Plan Review
-  gate, correction-review scope, no-worker route, and no-recursive-independent-
-  review rule. This item does not pretend its already-created plan crossed a
-  gate that did not exist when that plan was formed; the later installation
-  change supplies the first complete real Plan Review → bounded plan
-  correction review → Execute → Change Review flow.
+  its completed delivery, automatically enter Change Review, obtain findings
+  through upstream Verify and one fresh isolated reviewer, disposition them,
+  and automatically route any already-authorized bounded correction through
+  Change Execute before proportionally reviewing its exact impact. This
+  material planning revision itself receives a new fresh independent Plan
+  Review episode. Focused scenarios prove new-roadmap review, mandatory first-
+  plan review, proportional Plan Review rigor through adversarial Explore,
+  bounded and renewed-independent review after later mutations, two-stage
+  human and agent finding disposition, automatic bounded correction under
+  existing authority, and stops for protected-meaning changes. The later
+  installation change supplies the first installed-source use of the complete
+  route.
 - **Dependencies:** Accepted `streamline-governance-intake`.
 - **Why now:** The current asymmetry between Initiation's internal plan review,
   direct Plan Review, Change Update, and post-execution Change Review obscures
   who reviews, who dispositions, and who may mutate. Review is also the first
   worker use where context isolation has inherent value.
-- **Boundaries:** Preserve roadmap development's one internal independent
-  challenge. Direct eligible owner-requested Plan Review always runs;
-  autonomous Plan Review retains `required`, `recommended`, and `not needed`.
-  Express the Plan Review and Change Review procedures in the common
-  point-form structure established by the intake change. Each initial-review
-  and correction-review gate must state its entry condition, passing route,
-  correction or return route, mutation boundary, imported-context boundary,
-  stop, and owner-response re-entry. Plan Review dispositions material owner
-  feedback about a complete pre-execution plan while that gate is active;
-  Change Review does the same for completed delivery. Neither owns unrelated
-  conversation input, converts feedback into authority, or bypasses the
-  current lifecycle owner. The whole-model diagram must keep input assessment
-  collapsed and identify its input-and-findings diagram as a detailed zoom,
-  not a second router. A fresh reviewer finding originates from and returns to
-  its active Plan Review or Change Review as advisory Feedback. The zoom must
-  distinguish no plan or an incomplete initial plan under Change Initiate,
-  a complete pre-execution plan at Plan Review, active unfinished execution
-  under Change Execute, completed delivery awaiting Change Review, and
-  reviewed, accepted, completed, roadmap, prompt-driven, or other targets
+- **Boundaries:** Roadmap Develop retains internal review ownership without a
+  separate roadmap-review skill. A new roadmap, first complete plan, and first
+  completed delivery cannot use `not needed` or a declined-review path; an
+  exact override remains the only waiver route. Later roadmap, plan, and
+  delivery mutations always receive review, but isolation and rigor stay
+  proportional to the exact mutation and its effects. One fresh reviewer is
+  used per independent-review episode. A reviewer finding never starts another
+  episode; the governing workflow must first determine that an authorized
+  correction has substantively recreated the result, close the prior episode,
+  freeze the new result, and route it to one new independent episode. Repeated
+  unbounded reframing stops for lifecycle reconciliation or owner judgment.
+  Direct eligible owner-requested Plan Review always runs.
+  Express Plan Review and Change Review as parallel two-stage wrappers in the
+  common point-form structure established by the intake change. Stage 1
+  receives distinct human Feedback, qualified human Direction, upstream
+  verification output when applicable, and isolated-reviewer findings. Stage 2
+  assesses and dispositions every item through one method without collapsing
+  its source or authority. Each review gate must state its entry condition,
+  passing route, correction or return route, mutation boundary, imported-
+  context boundary, stop, and owner-response re-entry. Neither wrapper owns
+  unrelated conversation input, converts feedback into authority, or bypasses
+  the current lifecycle owner. The whole-model diagram must keep input
+  assessment collapsed and identify its input-and-findings diagram as a
+  detailed zoom, not a second router. A fresh reviewer finding originates from
+  and returns to its active Plan Review or Change Review as advisory Feedback.
+  The zoom must distinguish no plan or an incomplete initial plan under Change
+  Initiate, a complete pre-execution plan at Plan Review, active unfinished
+  execution under Change Execute, completed delivery awaiting Change Review,
+  and reviewed, accepted, completed, roadmap, prompt-driven, or other targets
   under their current eligible workflow. A stopped route rechecks authority
   before mutation.
-  A bounded Plan Review after a plan correction must reach a stable corrected
-  plan and applicable execution authority before Change Execute resumes.
-  Preserve the compact footer as the continuity anchor, including the exact
-  lifecycle gate reached, without treating it as review evidence or authority.
-  Prove through a fresh-reader scenario and focused structural checks that an
-  owner or agent can follow each gate from top to bottom and that shared review
-  rules are linked rather than duplicated.
+  A Plan Review after a plan correction must select bounded or renewed-
+  independent mode from the returned correction identity, apply proportional
+  rigor, and reach a stable corrected plan with applicable execution authority
+  before Change Execute resumes. In the highest adversarial mode, read-only
+  OpenSpec Explore may challenge premises and generate credible alternatives
+  but may not create artifacts, implement, auto-capture, or inspect the
+  planning conversation. Preserve the compact footer as the continuity anchor
+  without treating it as review evidence or authority. Prove through a fresh-
+  reader scenario and focused structural checks that an owner or agent can
+  follow each gate from top to bottom and that shared review rules are linked
+  rather than duplicated.
   Use no isolated planner, execution worker, generic agent framework, nested
-  worker chain, worker per OpenSpec command, automatic correction, recursive
-  independent reviewer, new roadmap-review skill, enhanced Explore, or
-  completion automation.
+  worker chain, worker per OpenSpec command, reviewer self-mutation, recursive
+  reviewer-triggered episode, new roadmap-review skill, general expansion of
+  Explore, or completion automation. Automatic correction is limited to the
+  presiding workflow's existing qualified authority and must return through
+  review.
+- **Strategic review of this revision:** Required because the correction
+  changes lifecycle sequencing, reviewer isolation, correction authority,
+  accepted roadmap-development behavior, and proof. A context-isolated,
+  read-only reviewer assessed checkpoint `2d1d21d` and returned `Decision
+  required`. The governing disposition accepts its episode-convergence,
+  two-stage source/authority, adversarial-Explore, and pending-plan migration
+  recommendations. The owner resolved its universal-review judgment in favor
+  of mandatory first-result review with proportional rigor and authorized the
+  exact one-file planning override needed to add the missing
+  `roadmap-development` delta. No reviewer received mutation authority.
 
 <a id="6-add-toolkit-installation"></a>
 
