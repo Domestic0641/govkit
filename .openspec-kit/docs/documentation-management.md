@@ -84,10 +84,20 @@ The skill discovers the relevant surfaces, assesses them, recommends specific
 improvements, and groups them into coherent batches with one pathway each.
 For a substantial assessment, including a whole-repository sweep, it first
 records passage-specific observations, then runs one context-isolated
-read-only fresh-reader subagent. The governing agent evaluates every comment
-and incorporates useful comments into the applicable recommendations. The
-report also records rejected comments with reasons and the reader's
-limitations.
+read-only agent selected through the shared `fresh-reader` profile. Under the
+Codex mapping, an ordinary passage requests `gpt-5.6-terra` with low reasoning;
+routing-, permission-, safety-, or relationship-heavy passages escalate
+proportionally. The governing agent evaluates every comment and incorporates
+useful comments into the applicable recommendations. The report records the
+profile, harness, requested and actual settings when known, escalation or
+fallback, rejected comments with reasons, and limitations. If isolation is
+unavailable, it uses the documentation standard's labeled simulated-reader
+self-check and never claims fresh or independent observation.
+
+The [review and response standard](../standards/review-and-response.md#select-an-isolated-agent-profile)
+defines profile selection and harness mapping. The documentation standard
+continues to own the reader packet, editorial rubric, trigger, advisory
+boundary, and comment disposition.
 
 The recommendation report is the complete proposed change set. You may select
 one independent batch, several batches, all batches, or none; the agent does

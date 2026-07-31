@@ -30,6 +30,7 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 - Read the
   [documentation standard](../../../.openspec-kit/standards/documentation.md),
   [documentation map](../../../.openspec-kit/standards/documentation-map.md),
+  [review and response standard](../../../.openspec-kit/standards/review-and-response.md),
   [operations standard](../../../.openspec-kit/standards/operations-and-handoffs.md),
   and the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one
@@ -84,10 +85,15 @@ prompt-driven mode, exact project-owned paths, and checkpoint.
    pass observation for every document or skill claimed as deeply reviewed,
    including intended reader and task, purpose, actor, action, next step,
    terminology, relationship, result, and limitation.
-5. Run the standard's fresh-reader procedure before the report. Prefer one
-   context-isolated read-only subagent; otherwise label the simulated-reader
-   fallback and its limitation. Evaluate and disposition every comment against
-   scope, facts, standards, and governed intent.
+5. Run the standard's fresh-reader procedure before the report. Select the
+   shared `fresh-reader` profile; under Codex request `gpt-5.6-terra` with low
+   reasoning for an ordinary passage and escalate proportionally for routing,
+   permission, safety, or relationship complexity. Prefer one context-isolated
+   read-only subagent; otherwise label the simulated-reader fallback and its
+   limitation. Record profile, harness, requested and actual settings when
+   known, escalation, fallback, findings, and limitations. Evaluate and
+   disposition every comment against scope, facts, standards, and governed
+   intent.
 6. Present one report with scope, lenses, project reality, coverage, reader
    contribution, assessment-only targets, deficiencies, exact improvement
    batches, dependencies, sequence, proof, exclusions, and one pathway per

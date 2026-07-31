@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "required_profiles": [
+    "independent-review",
+    "fresh-reader"
+  ],
+  "profiles": {
+    "independent-review": {
+      "role": "independent-reviewer",
+      "purpose": "challenge a frozen governed result",
+      "minimum_capability": "advanced-critical-reasoning",
+      "isolation": "fresh-context",
+      "context": "bounded-packet",
+      "permissions": "read-only",
+      "record": [
+        "profile",
+        "harness",
+        "requested-model",
+        "requested-reasoning",
+        "actual-model-when-known",
+        "actual-reasoning-when-known",
+        "override-or-fallback",
+        "limitations"
+      ],
+      "fallback": "best-suitable-isolated-or-manual-fresh-task"
+    },
+    "fresh-reader": {
+      "role": "documentation-fresh-reader",
+      "purpose": "test comprehension of a supplied documentation surface",
+      "minimum_capability": "passage-suitable-semantic-reading",
+      "isolation": "fresh-context",
+      "context": "restricted-reader-packet",
+      "permissions": "read-only",
+      "record": [
+        "profile",
+        "harness",
+        "requested-model",
+        "requested-reasoning",
+        "actual-model-when-known",
+        "actual-reasoning-when-known",
+        "override-or-fallback",
+        "limitations"
+      ],
+      "fallback": "best-suitable-isolated-or-labeled-simulated-reader"
+    }
+  },
+  "harnesses": {
+    "codex": {
+      "enabled": true,
+      "profiles": {
+        "independent-review": {
+          "model": "gpt-5.6-sol",
+          "reasoning": "medium",
+          "escalations": [
+            {
+              "when": "deep-or-adversarial-or-equivalent-high-risk-review",
+              "reasoning": "high"
+            }
+          ]
+        },
+        "fresh-reader": {
+          "model": "gpt-5.6-terra",
+          "reasoning": "low",
+          "escalations": [
+            {
+              "when": "consequential-routing-permission-safety-or-relationships",
+              "reasoning": "medium"
+            },
+            {
+              "when": "complexity-exceeds-reader-model",
+              "model_floor": "independent-review"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

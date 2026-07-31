@@ -21,19 +21,15 @@ dispositions, owner decisions, revisions, and validation. Once execution
 begins, use `findings.md` for material owner input or an agent-produced finding
 that needs assessment, disposition, correction routing, or resolution history.
 Use the shared
-[feedback and correction rules](feedback-and-corrections.md) for the complete
-record and lifecycle method. Both files are optional when no material item
-needs a durable record.
+[review and response rules](review-and-response.md) for review entry, both
+finding stages, dispositions, correction returns, acceptance, and convergence.
+Both files are optional when no material item needs a durable record.
 
-Give each material item its own readable section, not a Markdown table. Use a
-stable full label: `Feedback Item <number>` for owner or other supplied
-feedback, and `Review Finding <number>` for an additional defect discovered by
-independent review. Never renumber an existing label. Each section records a
-concise title, source and checkpoint, the feedback or finding, evidence and
-assessment, disposition and correction route, status, and resolution evidence
-or the remaining condition. Keep `findings.md` focused on judgment and routing:
-do not transcribe the conversation, copy the task ledger, or duplicate
-execution evidence.
+Give each material item its own readable section, not a Markdown table. Keep
+the stable labels, source, assessment, disposition, route, status, and
+resolution fields required by the shared standard. Keep `findings.md` focused
+on judgment and routing: do not transcribe the conversation, copy the task
+ledger, or duplicate execution evidence.
 
 Once execution begins, maintain one change-local `evidence.md`. Planning
 artifacts state what must be proved; `evidence.md` records what actually

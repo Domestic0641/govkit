@@ -909,9 +909,9 @@ The accepted baseline currently has eleven shared standards:
 - `coding.md`
 - `documentation.md`
 - `documentation-map.md`
-- `feedback-and-corrections.md`
 - `operations-and-handoffs.md`
 - `planning-and-exploration.md`
+- `review-and-response.md`
 - `research-and-decisions.md`
 - `roadmaps.md`
 - `testing-and-evidence.md`

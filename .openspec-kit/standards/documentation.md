@@ -313,15 +313,21 @@ compatible request and one incompatible request in the restricted packet. Ask
 the reader to report the state it reconstructed, any missing or stale value,
 the criterion it applied, and the resulting route or stop.
 
-When an owning skill requires a reader observation, prefer one read-only
-subagent with no inherited conversation. If an isolated reader is unavailable,
-the governing agent may reread only the supplied packet from the intended
-reader's perspective. Label that result a simulated-reader self-check, record
-the limitation, and do not claim that it is fresh or independent.
+When an owning skill requires a reader observation, select the semantic
+`fresh-reader` profile through the shared
+[isolated-agent profile interface](review-and-response.md#select-an-isolated-agent-profile).
+Use one read-only subagent with no inherited conversation. For an ordinary
+bounded passage the Codex mapping requests `gpt-5.6-terra` with low reasoning;
+escalate for consequential routing, permission, safety, or document-
+relationship work as the profile configuration directs. The shared profile
+owns only selection and fallback. This standard retains the reader rubric,
+restricted packet, trigger, advisory boundary, and comment handling.
 
-Prefer the fastest, lowest-cost available model and reasoning level suitable
-for the reader task. Increase capability only when passage complexity requires
-it.
+If an isolated reader is unavailable, the governing agent may reread only the
+supplied packet from the intended reader's perspective. Label that result a
+simulated-reader self-check, record the requested and actual configuration
+when known plus the fallback and limitation, and do not claim that it is fresh
+or independent.
 
 A fresh reader can judge only the supplied surface. The governing agent remains
 responsible for repository-wide discoverability, missing inbound links,
@@ -335,9 +341,11 @@ does not, or route it through the correction and approval workflow that owns
 the proposed change. Never change governed intent merely because the reader
 recommended it.
 
-Record the passage, intended reader, reader configuration when known, findings,
-accepted and rejected recommendations, resulting action when applicable,
-final result, and limitations in the location required by the owning skill.
+Record the passage, intended reader, semantic profile, harness, requested and
+actual model and reasoning when known, escalation or override, fallback,
+findings, accepted and rejected recommendations, resulting action when
+applicable, final result, and limitations in the location required by the
+owning skill.
 Automated spelling or style tools may find mechanical issues, but they do not
 replace reader judgment.
 

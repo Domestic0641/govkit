@@ -1,133 +1,132 @@
 ---
 name: change-review
-description: Independently verify one completed OpenSpec change against its plan, applicable standards, evidence, and acceptance needs without editing planning or implementation.
+description: Verify one completed OpenSpec delivery through fresh or bounded two-stage review, resolve proof and acceptance readiness, and route corrections without mutating delivery.
 ---
 
-# Review a change
+# Review completed delivery
 
 ## Eligibility
 
-- Use this skill only after Change Execute has completed and checkpointed one
-  change.
-- Review is a fresh independent action. It verifies delivery and prepares
-  owner acceptance without editing planning, implementation, or delivered
-  documentation.
-- Return incomplete or unsafe execution to Change Execute. Repository status
-  alone never activates review.
+- Use this skill after Change Execute checkpoints first delivery or a later
+  delivery correction. Automatic handoff and an exact owner request for an
+  eligible completed delivery are both valid entries.
+- Return unfinished implementation to Change Execute and incomplete planning
+  to its planning owner.
+- Review is read-only for planning, implementation, delivered documentation,
+  accepted specs, and roadmap strategy.
 
 ## Required inputs
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading
-  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
-  contract. If an input below contradicts the inherited frame, stop and read
-  Governance before requalification or mutation.
-- Read the architecture, coding, testing/evidence, documentation,
-  documentation-map, change-boundary, operations, and applicable project
-  standards.
+- Read root `AGENTS.md`; inherit a reliable frame or read full
+  [Governance](../../../.openspec-kit/GOVERNANCE.md) when requalification is
+  required.
+- Read the [review and response](../../../.openspec-kit/standards/review-and-response.md),
+  [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
+  testing/evidence, documentation, architecture, change-boundary, roadmap, and
+  applicable project standards.
 - Run `openspec status --change <name> --json` and
-  `openspec instructions apply --change <name> --json`; read every reported
-  context file.
-- Reconstruct the approved plan and roadmap trace, completed tasks and
-  delivery, execution evidence and limitations, findings, execution
-  checkpoint, current Git scope, stable evidence and acceptance labels, and
-  exact review-owned paths.
-- Compose the installed `openspec-verify-change` skill for completeness,
-  correctness, and coherence assessment.
+  `openspec instructions verify --change <name> --json`; use any reported
+  store id on follow-up commands. Compose the installed
+  `openspec-verify-change` skill for upstream verification.
+- Read the approved plan and review checkpoint, roadmap trace, tasks, complete
+  delivery, `evidence.md`, `findings.md`, execution return packet, history,
+  dependencies, overlap, and review-owned paths.
+- Load and validate `.openspec-kit/config/isolated-agent-profiles.json` before
+  launching a fresh reviewer.
 
 ## Authority gate
 
-- **Entry:** One completed execution checkpoint is named for fresh review.
-- **Pass:** All execution work is complete, the checkpoint and delivery scope
-  are trustworthy, evidence dependencies are current, review paths are
-  separable, and exact owner invocation authorizes review.
-- **Return:** Send incomplete, changed, ambiguous, or unsafe delivery to Change
-  Execute or the applicable owner.
+- **Entry:** One completed execution checkpoint or correction checkpoint is
+  named.
+- **Pass:** Delivery is complete; the approved plan, execution checkpoint,
+  impact identity, evidence dependencies, roadmap trace, record paths,
+  overlap, and review authority are trustworthy.
+- **Return:** Send incomplete delivery to Change Execute, planning drift to
+  the applicable planning route, unreliable correction identity to fresh
+  review or requalification, and missing authority to the owner.
 - **Mutations while unresolved:** None.
 - **Stop:** Do not enter review or write review records before the gate passes.
 
-When it passes, emit the Governance declaration with `Phase: review`,
-`Lifecycle position / gate: completed execution at Change Review`, exact
-invocation, mode, change and roadmap item, review-only paths, and checkpoint.
-Review inherits no planning or implementation authority.
+When it passes, emit the Governance declaration with `Phase: review`, exact
+delivery checkpoint, review-only authority and paths, mode, change and roadmap
+item, and trusted baseline.
 
-## Procedure
+## Select mode and complete Stage 1
 
-1. Follow upstream Verify for plan-task completeness, requirement correctness,
-   and design coherence.
-2. Independently assess roadmap and proposal fidelity; every requirement and
-   scenario; architecture and upstream composition; removable complexity;
-   coding and project rules; failure, safety, permission, and operations;
-   documentation; validation; real-use evidence; acceptance readiness; Git
-   scope; and other applicable mandatory standards.
-3. Audit every documentation-plan entry against delivered behavior, owning
-   documents, links and copies, and execution evidence. Apply all three
-   documentation lenses and the editorial rubric to actual rewritten passages.
-4. Verify execution's fresh-reader evidence for substantive writing. Do not
-   delegate another reader; review supplies its own independent judgment.
-5. Distinguish material defects and proof gaps from optional preference.
-6. Record and route findings through the gate below.
-7. After review passes, present one concise overview of each remaining Human
-   Acceptance label with its claim, evidence, requested observation or
-   decision, expected result, and safe alternatives. Accept a combined owner
-   response or guide the owner item by item.
+1. Use fresh mode for first delivery or a substantively recreated result. Use
+   bounded same-context mode only after verifying a reliable `bounded episode
+   continuation`; never label bounded review independent.
+2. Run upstream Verify Change as the baseline completeness, correctness, and
+   coherence assessment. Independently verify the actual result and limitation
+   for every Automated Evidence label.
+3. For fresh mode, select `independent-review`. Under Codex request
+   `gpt-5.6-sol` with medium reasoning and high reasoning for equivalent
+   high-risk review. Give one context-isolated, read-only reviewer the frozen
+   delivery packet without implementation-conversation access. Use the manual
+   fresh-task fallback when an isolated reviewer is unavailable.
+4. Receive Verify output, isolated findings, and human input in Stage 1;
+   preserve source, stable label, evidence, confidence or limitation, remedy,
+   and affected surface. Every Automated Evidence proof gap becomes an item.
+5. For roadmap-driven work, reconstruct the governing roadmap item and trace,
+   approved plan, actual delivery, and relevant new evidence.
+
+## Complete Stage 2, alignment, and acceptance
+
+1. Apply the shared complete impact assessment and disposition to every item.
+   Record recommendation, disposition, correction class, affected surfaces,
+   authority, and route.
+2. Route an implementation-only bounded correction through Change Execute
+   only under existing qualified authority. Route a plan-changing correction
+   through Change Update and automatic Plan Review before Change Execute.
+   Route strategy to Roadmap Develop and independent outcomes separately.
+3. For roadmap-driven work, assess whether plan and delivery still serve the
+   roadmap and whether delivery evidence makes roadmap meaning stale. When
+   roadmap and plan both require correction, record one end state and route
+   Roadmap Develop before dependent Change Update unless owner judgment must
+   determine the order.
+4. Verify each mutation return and select bounded continuation, a new fresh
+   episode, or requalification. Mutation workflows never certify themselves.
+5. After both stages are stable, determine acceptance readiness. Present every
+   remaining Human Acceptance label with relevant evidence, requested
+   observation or decision, expected result, and safe alternatives. Accept a
+   combined response or guide the owner item by item. Preserve unaffected
+   results and never infer acceptance.
 
 ## Permitted writes
 
-- Write only review-owned `findings.md` entries when needed, review and
-  acceptance entries in `evidence.md`, concise task evidence notes when
-  applicable, and the exact review checkpoint.
-- Do not create an empty findings file.
-- Never edit the approved plan, implementation, delivered documentation,
-  accepted specifications, roadmap, or archive.
-- Never infer or record acceptance on the owner's behalf.
-
-## Review and correction gate
-
-- **Entry:** Independent assessment or material owner Feedback identifies a
-  possible defect, proof gap, or correction.
-- **Pass:** No blocking finding remains and the delivered result is supported
-  by the plan, standards, and evidence.
-- **Return:** Route implementation-only within-plan correction to Change
-  Execute; every planning correction through Change Update and then Change
-  Execute when delivery changes; strategy to Roadmap Develop; and an
-  independent outcome to a separate change.
-- **Mutations while unresolved:** Review records findings, dispositions, and
-  evidence only. Planning and delivery remain read-only.
-- **Stop:** Stop at every blocking finding, unresolved owner decision, or
-  required remediation. Review never fixes or certifies a correction.
-
-Apply the shared
-[feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md).
-Preserve full stable Feedback Item and Review Finding labels with source,
-checkpoint, affected requirement or path, evidence, effect, disposition,
-route, status, and result. Review findings never cause Update to launch
-another independent reviewer. A separately invoked Change Review after
-remediation is a new lifecycle action.
+- Write only review-owned `findings.md` entries when material items exist,
+  review and acceptance results in `evidence.md`, and the exact review
+  checkpoint.
+- Do not edit planning, implementation, delivered documentation, accepted
+  specs, roadmap strategy, tasks, or archives; do not push or publish.
 
 ## Validation and evidence
 
-- Record upstream Verify result, standards assessment, documentation
-  observations, findings and dispositions, review checkpoint, limitations,
-  and acceptance readiness in `evidence.md`.
-- Human Acceptance results must be `passed`, `delegated`, `not applicable`, or
-  `waived` with the required source, reason, instruction, and limitation.
-- Review every review-owned diff, run focused checks and `git diff --check`,
-  and preserve stable proposal labels.
+- Record Verify results, profile and harness, requested and actual selectors
+  when known, fallback, mode, sources, Stage 2 dispositions, bidirectional
+  roadmap alignment, evidence verification, acceptance status, and
+  limitations.
+- Re-read the complete delivery against the approved plan, roadmap trace,
+  tasks, stable evidence labels, applicable standards, and every changed or
+  directly affected surface.
+- Run strict OpenSpec validation, focused delivery checks, link and scope
+  checks, and `git diff --check`.
 
 ## Checkpoint
 
-- Apply the operations standard's exact-path checkpoint.
-- Use `review:` followed by a target-bearing summary.
-- Report the reviewed commit, result, findings, acceptance status, commit SHA,
-  limitations, and remaining unrelated dirt.
+- Apply the operations standard's explicit-path checkpoint.
+- Stage only review-owned record paths, inspect the staged diff, and use
+  `review:` followed by a target-bearing summary.
+- Report the reviewed delivery commit, review commit, findings, evidence,
+  acceptance, limitations, and unrelated dirt.
 
 ## Stop and next action
 
-- If review passes but acceptance remains, the next action is the named owner
-  acceptance decision within this review gate.
-- After passing review and complete explicit acceptance, the one eligible next
-  action is separately invoked `change-complete <change>`.
-- Do not edit delivery, invoke remediation or completion, archive, mutate a
-  roadmap, push, or publish. End with the
+- Stop only at a stable reviewed result awaiting or resolving Human
+  Acceptance, one exact correction or owner decision, or a concrete blocker.
+- After passing review and explicit acceptance of every required label, the
+  one eligible next action is separately invoked
+  `change-complete <change>`.
+- Do not complete, synchronize, archive, mutate roadmap state, begin successor
+  work, push, or publish. End with the
   [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).

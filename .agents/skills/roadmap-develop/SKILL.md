@@ -1,150 +1,139 @@
 ---
 name: roadmap-develop
-description: Research, propose, and maintain the minimum viable strategic roadmap for one longer-term project objective, or preserve an approved future idea, without initiating implementation.
+description: Research, propose, maintain, and internally review the minimum viable strategic roadmap for one longer-term project objective without initiating implementation.
 ---
 
 # Develop a roadmap
 
 ## Eligibility
 
-- Use this skill for one tangible objective serving an identified audience when
-  delivery needs several sequenced OpenSpec changes and durable strategy.
-- Also use it to revise that objective's active roadmap after consequential
-  learning, or to record an exact owner decision to abandon or supersede it.
-- Use it to preserve one explicitly approved out-of-objective future idea
-  without creating an active objective or adding the idea to an active
-  sequence.
-- Keep research or architecture for one sufficient change in that change.
-- This action is roadmap-driven and ends before Change Initiate or execution.
+- Use this skill for one objective that needs multiple sequenced OpenSpec
+  changes or for an authorized correction to its active roadmap.
+- An owner may also request review of an eligible current roadmap without
+  authorizing mutation. A pending strategic recommendation is not a manual
+  review target.
+- Route one bounded deliverable to Change Initiate, a complete-plan correction
+  to Change Update, and implementation to Change Execute.
+- Do not create a separate roadmap-review skill or start delivery.
 
 ## Required inputs
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading
-  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
-  contract. If an input below contradicts the inherited frame, stop and read
-  Governance before requalification or mutation.
-- Read the [roadmap](../../../.openspec-kit/standards/roadmaps.md),
-  [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
-  [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
+- Read root `AGENTS.md`; inherit a reliable frame or read full Governance when
+  required.
+- Read roadmap, change-boundary, research, architecture, operations,
+  documentation, testing/evidence,
+  [review-and-response](../../../.openspec-kit/standards/review-and-response.md),
   and applicable project standards.
-- Identify one exact new or existing objective or one future idea proposed for
-  preservation, its audience or potential beneficiary, current roadmap and
-  support material when present, repository evidence, active work, constraints,
-  and owner decisions.
-- Resolve exact roadmap, support-record, future-ideas, evidence, validation,
-  and checkpoint paths and their evidence dependencies.
-- Compose the installed `openspec-explore` skill for a new objective and when a
-  consequential revision has unresolved facts, risks, trade-offs, or credible
-  alternatives. Explore remains read-only and creates no change.
+- Read the objective Direction, existing roadmap and support briefs, current
+  behavior and accepted specs, active changes, predecessor evidence,
+  dependencies, decisions, links, history, and overlap.
+- Resolve exact roadmap, support, review-record, evidence-dependency, and
+  checkpoint paths. Load and validate the isolated-agent profile
+  configuration before fresh review.
 
 ## Authority gate
 
-- **Entry:** One objective may need roadmap development, strategic revision,
-  abandonment, or supersession, or one out-of-objective idea may be useful to
-  preserve for later reconsideration.
-- **Pass:** The objective serves an identified audience, needs several
-  sequenced changes, and belongs in roadmap development, or the owner has
-  explicitly approved preserving one future idea without activating it. The
-  exact action has owner authority and passes the operations overlap check.
-- **Return:** Send one sufficient outcome to Change Initiate. Return unclear
-  objective, strategy, future-idea value or status, artifact-path,
-  abandonment, or supersession choices for the exact owner decision.
-- **Mutations while unresolved:** None. Exploration and qualification remain
-  read-only.
-- **Stop:** Do not declare roadmap development or write project artifacts until
-  the gate passes.
+- **Entry:** One strategic objective, authorized roadmap mutation, or eligible
+  current-roadmap review is named.
+- **Pass:** Target, strategic authority or review-only authority, exact paths,
+  dependencies, overlap, risks, effects, and checkpoint are qualified.
+- **Return:** Send bounded change work to its lifecycle owner, manual review
+  correction without mutation authority to owner approval, and ambiguous or
+  conflicting strategy to owner judgment.
+- **Mutations while unresolved:** Research and assessment only.
+- **Stop:** Do not mutate project-owned roadmap or support surfaces before the
+  exact authority gate passes.
 
-When it passes, emit the Governance state declaration with
-`Phase: roadmap development`, the lifecycle position or gate, exact approval,
-roadmap-driven mode, objective or future idea, allowed paths, and trusted
-checkpoint.
+Before mutation emit the Governance declaration with `Phase: roadmap
+development`, exact objective and authority, approved paths, mode, and
+checkpoint. Review-only entry declares review-record writes only.
 
-## Procedure
+## Develop or update the strategy
 
-1. Inspect only project evidence relevant to the objective or future idea:
-   behavior, configuration, tests, documentation, history, accepted specs,
-   active work, constraints, lessons, and current primary external evidence
-   when needed.
-2. Separate facts, assumptions, consequential decisions, ambiguities, risks,
-   options, trade-offs, recommendation, rejected paths, and limitations.
-3. For an objective, propose the minimum viable sequence. Give each candidate
-   one coherent outcome, primary real-use scenario, sequence reason,
-   dependencies, and boundaries without prewriting its proposal, requirements,
-   design, or tasks. For direct future-idea capture, preserve the idea
-   concisely with its evidence, value, boundaries, and reconsideration trigger
-   without proposing or activating a sequence.
-4. Assess conflict across outcomes, write sets, decisions, proof, and safe
-   delivery. Sequence only real dependencies or inseparable overlap; do not
-   impose a repository-wide one-change lock.
-5. Prefer the smallest current design. Preserve useful out-of-objective ideas
-   only through an explicitly approved `roadmaps/future-ideas.md` update.
-6. Apply the roadmap standard's support-brief test. Propose an exact path only
-   when substantial reasoning would otherwise overload the roadmap or be lost.
-7. Run the review and approval gate below before any project-owned write.
-8. After approval, write the exact roadmap or future-ideas entry and approved
-   support material using the applicable template, then record decisions,
-   proof, limitations, and revision triggers.
+1. Inspect the real project and perform proportionate primary-source research
+   only where it can change the decision.
+2. Separate facts, assumptions, recommendations, owner decisions, rejected
+   paths, uncertainty, and revisit triggers.
+3. Use the change-boundary standard to define the minimum sequence of
+   independently valuable, safe, provable roadmap items and real dependencies.
+4. Give each item status, outcome, reason for sequence, dependencies,
+   boundaries, and primary real-use proof without prewriting its change plan.
+5. Preserve substantial reasoning in an approved support brief only when the
+   roadmap cannot remain usable without it. Keep future ideas outside the
+   active sequence unless separately approved.
+6. For a correction, apply the shared impact assessment and mutate only the
+   owner-approved affected surfaces.
+7. Validate and checkpoint the mutation before internal review.
+
+## Select review mode and complete both stages
+
+- Every roadmap or governed support-surface mutation enters internal review
+  automatically before the result is stable. An eligible owner-requested
+  review follows the same method but supplies no mutation authority.
+- A new roadmap uses fresh mode. A later reliable bounded correction may use
+  bounded same-context review. A substantively recreated or unbounded strategy
+  closes the episode and starts one new fresh review.
+- For fresh mode select `independent-review`; under Codex request
+  `gpt-5.6-sol` with medium reasoning and high reasoning for equivalent
+  high-risk review. Give one context-isolated, read-only reviewer a frozen
+  packet. Use the manual fresh-task route if isolation is unavailable; only an
+  exact owner override may waive mandatory fresh review.
+- Stage 1 preserves human and agent input, source, stable label, evidence,
+  confidence, remedy, and affected surface. Stage 2 applies the complete
+  shared impact assessment, recommendation, disposition, authority result,
+  affected-surface set, and route.
+- Apply an exact bounded correction automatically only when already-qualified
+  Roadmap Develop authority covers it. Manual review without mutation
+  authority, material change, unbounded impact, or human judgment stops.
+- Roadmap review establishes strategy readiness. It does not perform or record
+  delivery Human Acceptance.
 
 ## Permitted writes
 
-- After approval, create or revise `roadmaps/<objective>-roadmap.md`, approved
-  linked support material, and an approved future-ideas entry.
-- For exact abandonment or supersession authority, preserve the roadmap and
-  linked support material together under `roadmaps/archive/` and update
-  affected project-owned inbound links.
-- Do not create an OpenSpec change, initiate or implement an item, infer
-  successful realization, or start a replacement objective.
+- Write only owner-approved roadmap and support paths, concise review records
+  in those approved surfaces, authorized future-idea paths, and exact
+  checkpoints.
+- The reviewer remains read-only. Do not create OpenSpec artifacts, edit
+  implementation, accepted specs, another change, or unapproved strategy.
+- Do not initiate, execute, complete, archive a change, push, or publish.
 
 ## Review and correction gate
 
-- **Entry:** The complete objective recommendation or future-idea preservation
-  recommendation is unwritten and ready for challenge.
-- **Pass:** One review round required by the
-  [independent planning-review method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-result)
-  is complete, governing dispositions are resolved, and the owner approves
-  the exact objective and sequence or future-idea entry, plus its paths and
-  necessary support material.
-- **Return:** Resolve rule-determined findings; apply the shared
-  [feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md);
-  return consequential choices or the complete recommendation for owner
-  approval. If isolation is unavailable, provide the same packet for manual
-  review in a fresh task.
-- **Mutations while unresolved:** No project-owned artifact write. The
-  recommendation may be refined in conversation.
-- **Stop:** Stop at pending required review, unresolved owner judgment, or
-  missing artifact-path approval. Never launch a second reviewer for findings
-  from the first round.
-
-Roadmap Develop owns classification, dispositions, recommendation revision,
-quality checks, and the owner-approval boundary. The reviewer remains
-read-only and advisory.
+- Verify every correction return against Git and durable records. Continue
+  bounded review only for reliable bounded impact; renew fresh review only
+  after Roadmap Develop freezes a substantively recreated authorized result.
+- Findings never launch another reviewer or grant authority. Preserve source
+  and record the governing disposition separately.
+- Stop when repeated reframing does not converge, when an owner decision or
+  path approval remains, or when review cannot run and has not been exactly
+  waived.
 
 ## Validation and evidence
 
-- Re-read the result against the approved recommendation and the
-  architecture, research, testing/evidence, documentation, roadmap, and
-  project standards.
-- Validate the applicable objective, audience, sequence, dependencies,
-  boundaries, conflicts, primary real-use proof, or future-idea evidence,
-  non-activation status, and reconsideration trigger, plus links, decisions,
-  rejected paths, and limitations.
-- Record the concise review classification and result in the roadmap or
-  future-ideas entry. Use support material only when independently warranted.
+- Re-read the objective, roadmap, support reasoning, items, sequence,
+  dependencies, proof, acceptance consequences, links, and active overlaps.
+- Record review mode, episode, profile, harness, requested and actual settings
+  when known, fallback, Stage 1 sources, Stage 2 results, authority,
+  corrections, validation, and limitations.
+- Run focused roadmap, link, terminology, scope, and `git diff --check`
+  validation.
 
 ## Checkpoint
 
-- Apply the operations standard's explicit-path checkpoint and handoff.
-- Stage only reviewed roadmap-action paths.
-- Use `roadmap:` followed by an objective- or result-bearing summary.
-- Report the commit SHA and remaining unrelated dirt.
+- Apply the operations standard's explicit-path checkpoint at each safe
+  roadmap mutation or review-record handoff.
+- Stage only exact Roadmap Develop paths, inspect the staged diff, and use
+  `roadmap:` followed by the objective or result.
+- Report the strategy checkpoint, review checkpoint, result, limitations, and
+  unrelated dirt.
 
 ## Stop and next action
 
-- Stop when the complete approved roadmap action is checkpointed or a canonical
-  stop applies.
-- For an approved Ready item, the one normal next action is separately invoked
-  `change-initiate <item-or-change>`.
-- Do not invoke initiation, implementation, installation, push, publication,
-  deployment, or another objective. End with the
+- Return a stable reviewed roadmap, one exact owner decision, or a concrete
+  blocker. A review-only request with a warranted correction stops for exact
+  mutation authority.
+- The next eligible action for one Ready or qualified Active item is
+  separately invoked Change Initiate. Review and roadmap status do not
+  authorize it.
+- Do not begin another lifecycle action, push, publish, or deploy. End with the
   [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).
