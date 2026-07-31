@@ -681,3 +681,21 @@
   and known proof limitation.
 - **Review gate:** No blocking finding or unresolved owner decision remains.
   The reviewed delivery is eligible for separately invoked Change Complete.
+
+## Lifecycle-skill feedback review after `9c61a9c`
+
+- **Authority and scope:** The owner supplied additional Feedback while
+  reviewing the delivered Roadmap Develop, Change Initiate, Change Execute,
+  and Manage Documentation skills. Change Review assessed those exact
+  passages, their shared standards, the item 6 plan, proposed roadmap item 7,
+  and the pending `strengthen-project-exploration` plan. Planning,
+  implementation, delivered skills and standards, accepted specifications, and
+  roadmap state remained read-only.
+- **Result:** Feedback Item 4 accepts three bounded item 6 wording corrections,
+  records four no-change dispositions where the requested behavior or canonical
+  linkage already exists, and defers the material roadmap draft-before-review
+  decision to the required future Change Update of
+  `strengthen-project-exploration`.
+- **Current status:** The three item 6 corrections remain pending exact owner
+  remediation authority. This review record does not authorize Change Execute,
+  alter either plan, or certify a future correction.

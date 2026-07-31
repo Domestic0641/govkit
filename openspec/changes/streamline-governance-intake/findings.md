@@ -184,3 +184,99 @@
   ownership set.
 - **Route and status:** Nonblocking deferral to proposed V1 roadmap item 7.
   No Change Update or Change Execute remediation is warranted for item 6.
+
+## Feedback Item 4: Clarify roadmap, initiation, execution, and documentation routes
+
+- **Source and checkpoint:** Owner Feedback during Change Review of
+  `streamline-governance-intake` at
+  `9c61a9c0b4056d468d5304aed076fd90bf94f66e`.
+- **Feedback:** The owner reviewed `roadmap-develop`, `change-initiate`,
+  `change-execute`, and `manage-documentation` and questioned future-idea
+  capture, roadmap draft timing before independent review, explicit upstream
+  Explore composition, complete-plan routing, placement of upstream workflow
+  selection, local independent-review detail, partial-execution eligibility,
+  and routing documentation-governance defects into an existing change.
+- **Evidence and assessment:**
+  - `roadmap-develop` already resolves and permits an approved
+    `roadmaps/future-ideas.md` edit, while the roadmap standard already permits
+    an approved unrelated idea to enter that catalog. Its Eligibility and
+    Authority gate nevertheless describe only a multi-change objective or
+    strategic revision. This is a real local routing inconsistency: direct
+    future-idea capture should be an eligible narrow Roadmap Develop action
+    without creating an active roadmap objective.
+  - Roadmap Develop currently reviews a complete but project-unwritten
+    recommendation, and the roadmap standard prohibits the project-owned
+    roadmap write until owner approval. A complete bounded conversation packet
+    can be independently reviewed, so this is not proof that current review is
+    invalid. The owner identifies a real traceability and fidelity risk,
+    however: a reviewer can receive a reconstruction rather than the exact
+    candidate artifact later approved. Changing draft-write authority and
+    checkpoint timing would materially change the roadmap workflow and the
+    protected item 6 instruction to preserve the current internal challenge.
+  - `roadmap-develop` already explicitly composes installed
+    `openspec-explore`, and the shared planning standard says governed
+    exploration explicitly follows that upstream skill. The pending
+    `strengthen-project-exploration` plan further makes this composition
+    normative and proportional. No item 6 defect exists on this point.
+  - The quoted Change Initiate route to Change Review is not present in the
+    delivered skill. Its Eligibility and Authority gate correctly route an
+    existing complete-plan edit to Change Update, implementation to Change
+    Execute, and strategy to Roadmap Develop. Change Review is for completed
+    delivery, while direct Plan Review is an owner-requested independent
+    assessment of a complete pre-execution plan.
+  - “Select and follow the installed upstream OpenSpec workflow” is an action,
+    not an input. The Procedure already consumes the selected workflow. Moving
+    selection into Procedure while retaining upstream availability and
+    artifact context under Required inputs would improve the common operational
+    structure without changing behavior.
+  - Change Initiate links the complete shared independent-review method and
+    names classification, one-round limits, record ownership, dispositions,
+    readiness, correction routing, and stops. Its local contract is not
+    semantically incomplete. Proposed item 7 intentionally owns the unified
+    review architecture and should reconsider local presentation there rather
+    than duplicate the shared method in item 6.
+  - Change Execute already states, “Unchanged approved partial execution is
+    eligible for its remaining scope without reapproval,” and Procedure step 1
+    defines the required resume reconciliation. No correction is needed.
+  - Manage Documentation correctly says active-change defects return to that
+    change’s owner, but its Eligibility, Procedure, Permitted writes, and Stop
+    sections still name Change Initiate as the only governed route. This can
+    misroute a selected documentation-governance batch when a complete plan
+    already exists. The local passages should name the current lifecycle owner
+    and explicitly identify Change Update for a complete-plan correction.
+- **Classification and disposition:** Accept three bounded item 6
+  delivery-wording corrections: make approved standalone future-idea capture
+  eligible in Roadmap Develop; move Change Initiate’s upstream workflow
+  selection action into Procedure; and replace Manage Documentation’s
+  Change-Initiate-only route with lifecycle-aware routing that includes Change
+  Update for complete plans. These preserve the already documented owners and
+  capabilities and require no planning correction. Record no change for
+  explicit Explore composition, current complete-plan routing, current
+  independent-review linkage, or partial-execution eligibility. Defer the
+  material roadmap draft-before-review timing change for coherent assessment
+  with `strengthen-project-exploration`; item 7 may change review routing but
+  does not by itself own roadmap artifact-write authority.
+- **Recommendation:** Authorize one implementation-only Change Execute
+  remediation for the three bounded wording corrections, followed by bounded
+  Change Review of their affected routes. Separately require the future Change
+  Update of `strengthen-project-exploration` to decide whether Roadmap Develop
+  writes and checkpoints an explicitly pending draft before independent review
+  and final owner approval.
+- **Affected-surface set:** For item 6 remediation,
+  `.agents/skills/roadmap-develop/SKILL.md`,
+  `.agents/skills/change-initiate/SKILL.md`, and
+  `.agents/skills/manage-documentation/SKILL.md`, plus focused route,
+  section-placement, link, distribution, strict OpenSpec, and diff checks and
+  this change’s `findings.md` and `evidence.md`. For the deferred material
+  decision, the `strengthen-project-exploration` plan must reconsider its
+  roadmap-development specification and planning artifacts together with
+  `.agents/skills/roadmap-develop/SKILL.md`,
+  `.openspec-kit/standards/roadmaps.md`,
+  `.openspec-kit/standards/planning-and-exploration.md`, roadmap draft and
+  support-record paths, checkpoint timing, reviewer packet identity, and owner
+  approval semantics.
+- **Route and status:** Three bounded item 6 corrections are pending exact
+  owner remediation authority. The roadmap draft-timing decision is a
+  nonblocking deferral to the required future Change Update of
+  `strengthen-project-exploration`. All other observations are resolved as no
+  change.
