@@ -1,6 +1,6 @@
 ---
 name: roadmap-develop
-description: Research, propose, and maintain the minimum viable strategic roadmap for one longer-term project objective without initiating implementation.
+description: Research, propose, and maintain the minimum viable strategic roadmap for one longer-term project objective, or preserve an approved future idea, without initiating implementation.
 ---
 
 # Develop a roadmap
@@ -11,6 +11,9 @@ description: Research, propose, and maintain the minimum viable strategic roadma
   delivery needs several sequenced OpenSpec changes and durable strategy.
 - Also use it to revise that objective's active roadmap after consequential
   learning, or to record an exact owner decision to abandon or supersede it.
+- Use it to preserve one explicitly approved out-of-objective future idea
+  without creating an active objective or adding the idea to an active
+  sequence.
 - Keep research or architecture for one sufficient change in that change.
 - This action is roadmap-driven and ends before Change Initiate or execution.
 
@@ -21,9 +24,10 @@ description: Research, propose, and maintain the minimum viable strategic roadma
   [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
   [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
   and applicable project standards.
-- Identify one exact new or existing objective, its audience, current roadmap
-  and support material when present, repository evidence, active work,
-  constraints, and owner decisions.
+- Identify one exact new or existing objective or one future idea proposed for
+  preservation, its audience or potential beneficiary, current roadmap and
+  support material when present, repository evidence, active work, constraints,
+  and owner decisions.
 - Resolve exact roadmap, support-record, future-ideas, evidence, validation,
   and checkpoint paths and their evidence dependencies.
 - Compose the installed `openspec-explore` skill for a new objective and when a
@@ -32,14 +36,16 @@ description: Research, propose, and maintain the minimum viable strategic roadma
 
 ## Authority gate
 
-- **Entry:** One objective may need roadmap development or a strategic
-  revision, abandonment, or supersession.
+- **Entry:** One objective may need roadmap development, strategic revision,
+  abandonment, or supersession, or one out-of-objective idea may be useful to
+  preserve for later reconsideration.
 - **Pass:** The objective serves an identified audience, needs several
-  sequenced changes, belongs in roadmap development, has exact owner authority,
-  and passes the operations overlap check.
+  sequenced changes, and belongs in roadmap development, or the owner has
+  explicitly approved preserving one future idea without activating it. The
+  exact action has owner authority and passes the operations overlap check.
 - **Return:** Send one sufficient outcome to Change Initiate. Return unclear
-  objective, strategy, artifact-path, abandonment, or supersession choices for
-  the exact owner decision.
+  objective, strategy, future-idea value or status, artifact-path,
+  abandonment, or supersession choices for the exact owner decision.
 - **Mutations while unresolved:** None. Exploration and qualification remain
   read-only.
 - **Stop:** Do not declare roadmap development or write project artifacts until
@@ -47,18 +53,23 @@ description: Research, propose, and maintain the minimum viable strategic roadma
 
 When it passes, emit the Governance state declaration with
 `Phase: roadmap development`, the lifecycle position or gate, exact approval,
-roadmap-driven mode, objective, allowed paths, and trusted checkpoint.
+roadmap-driven mode, objective or future idea, allowed paths, and trusted
+checkpoint.
 
 ## Procedure
 
-1. Inspect only project evidence relevant to the objective: behavior,
-   configuration, tests, documentation, history, accepted specs, active work,
-   constraints, lessons, and current primary external evidence when needed.
+1. Inspect only project evidence relevant to the objective or future idea:
+   behavior, configuration, tests, documentation, history, accepted specs,
+   active work, constraints, lessons, and current primary external evidence
+   when needed.
 2. Separate facts, assumptions, consequential decisions, ambiguities, risks,
    options, trade-offs, recommendation, rejected paths, and limitations.
-3. Propose the minimum viable sequence. Give each candidate one coherent
-   outcome, primary real-use scenario, sequence reason, dependencies, and
-   boundaries without prewriting its proposal, requirements, design, or tasks.
+3. For an objective, propose the minimum viable sequence. Give each candidate
+   one coherent outcome, primary real-use scenario, sequence reason,
+   dependencies, and boundaries without prewriting its proposal, requirements,
+   design, or tasks. For direct future-idea capture, preserve the idea
+   concisely with its evidence, value, boundaries, and reconsideration trigger
+   without proposing or activating a sequence.
 4. Assess conflict across outcomes, write sets, decisions, proof, and safe
    delivery. Sequence only real dependencies or inseparable overlap; do not
    impose a repository-wide one-change lock.
@@ -83,11 +94,13 @@ roadmap-driven mode, objective, allowed paths, and trusted checkpoint.
 
 ## Review and correction gate
 
-- **Entry:** The complete recommendation is unwritten and ready for challenge.
+- **Entry:** The complete objective recommendation or future-idea preservation
+  recommendation is unwritten and ready for challenge.
 - **Pass:** One review round required by the
   [independent planning-review method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-result)
   is complete, governing dispositions are resolved, and the owner approves
-  the exact objective, sequence, paths, and necessary support material.
+  the exact objective and sequence or future-idea entry, plus its paths and
+  necessary support material.
 - **Return:** Resolve rule-determined findings; apply the shared
   [feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md);
   return consequential choices or the complete recommendation for owner
@@ -108,9 +121,10 @@ read-only and advisory.
 - Re-read the result against the approved recommendation and the
   architecture, research, testing/evidence, documentation, roadmap, and
   project standards.
-- Validate objective, audience, sequence, dependencies, boundaries,
-  conflicts, primary real-use proof, links, decisions, rejected paths,
-  limitations, and revision triggers.
+- Validate the applicable objective, audience, sequence, dependencies,
+  boundaries, conflicts, primary real-use proof, or future-idea evidence,
+  non-activation status, and reconsideration trigger, plus links, decisions,
+  rejected paths, and limitations.
 - Record the concise review classification and result in the roadmap. Use
   support material only when independently warranted.
 

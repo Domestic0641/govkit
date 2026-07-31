@@ -34,10 +34,6 @@ description: Turn one authorized roadmap item or standalone outcome into a check
   boundaries the plan must enable without implementing.
 - Resolve exact change-root, planning, documentation, support-record,
   validation, evidence-dependency, mechanical roadmap, and checkpoint paths.
-- Select and follow the installed upstream OpenSpec workflow: Explore for
-  unresolved consequential alternatives, Propose for a clear new change, New
-  plus Continue when an artifact decision can change later artifacts, or
-  Fast-forward when every remaining required artifact is clear.
 
 ## Authority gate
 
@@ -64,9 +60,12 @@ never implies execution permission.
 1. Confirm one coherent outcome, present value, dependency closure,
    independent proof, safe delivery, roadmap fit, and compatibility with later
    boundaries.
-2. Use the selected upstream workflow, current `openspec status`, and applicable
-   `openspec instructions` output. Follow upstream artifact order, templates,
-   dependencies, and generated paths.
+2. Select and follow the installed upstream OpenSpec workflow using current
+   `openspec status` and applicable `openspec instructions` output: Explore for
+   unresolved consequential alternatives, Propose for a clear new change, New
+   plus Continue when an artifact decision can change later artifacts, or
+   Fast-forward when every remaining required artifact is clear. Follow
+   upstream artifact order, templates, dependencies, and generated paths.
 3. Keep related Questions read-only in the planning frame and treat Feedback
    received before the first complete plan as planning input. Reconcile
    possible settled consequential changes through the shared

@@ -16,7 +16,9 @@ description: Improve the completeness, accuracy, organization, and effectiveness
   documentation-only batch: one named, limited set of edits that changes no
   behavior or governed decision. Route behavior, workflow, permission,
   architecture, accepted-decision, taxonomy-migration, or kit-governance
-  changes to Change Initiate.
+  changes to the current lifecycle owner. Use Change Initiate when no complete
+  plan exists and Change Update when an existing complete plan needs
+  correction.
 
 ## Required inputs
 
@@ -87,7 +89,9 @@ prompt-driven mode, exact project-owned paths, and checkpoint.
    batch.
 7. Stop for owner selection. If the owner later selects batches, do not repeat
    the report; implement only selected prompt-driven batches in their recorded
-   sequence and route selected governed batches unchanged to Change Initiate.
+   sequence and route each selected governed batch unchanged to its current
+   lifecycle owner, including Change Initiate before a complete plan exists or
+   Change Update for a complete-plan correction.
 8. Re-read approved edits against their recommendations and reader
    contribution before validation. Do not run a second reader by default.
 
@@ -100,8 +104,9 @@ prompt-driven mode, exact project-owned paths, and checkpoint.
 - Project-owned skill wording may change prompt-driven only when behavior,
   authority, permissions, workflow, and decisions remain unchanged.
 - Leave installed kit-owned files unchanged in a consumer project. In this
-  source repository, route substantive distributable-kit changes through
-  Change Initiate.
+  source repository, route substantive distributable-kit changes through the
+  current lifecycle owner, including Change Initiate before a complete plan
+  exists or Change Update for a complete-plan correction.
 - Do not create, update, execute, review, complete, or archive an OpenSpec
   change from this skill.
 
@@ -140,8 +145,9 @@ prompt-driven mode, exact project-owned paths, and checkpoint.
 
 - Stop after the complete recommendation report, the exact approved
   documentation checkpoint, or a canonical stop.
-- For a governed batch, the next action is separately invoked Change Initiate
-  with the recorded scope and dependencies.
+- For a governed batch, the next action is the one separately invoked
+  lifecycle owner identified in the report, such as Change Initiate before a
+  complete plan exists or Change Update for a complete-plan correction.
 - Remain at `Phase: None`; do not enter planning, execution, review,
   completion, roadmap development, installation, upgrade, push, publication,
   or deployment. End with the

@@ -735,6 +735,49 @@
   the corrected plan returns to Change Execute candidacy. Delivery and fresh
   post-delivery Change Review require separate qualification.
 
+## Feedback Item 4 execution authority and scope
+
+- **Owner instruction:** “Execute Feedback Item 4’s three bounded item 6
+  corrections and perform bounded Change Review.”
+- **Starting checkpoint:** `46952fe88d10229536046ab6c4e7ea7648688daa`,
+  with Feedback Item 5 fully executed, all 46 Apply tasks complete, and a clean
+  worktree.
+- **Execution-owned paths:** `.agents/skills/roadmap-develop/SKILL.md`,
+  `.agents/skills/change-initiate/SKILL.md`,
+  `.agents/skills/manage-documentation/SKILL.md`, `findings.md`, and this
+  record.
+- **Excluded effects:** No roadmap draft-timing change, planning edit,
+  accepted-specification or roadmap mutation, generated-skill edit, pending
+  change execution, review-architecture change, push, or publication.
+- **Status:** The three authorized implementation-only corrections are applied
+  and await focused validation, execution checkpoint, and bounded Change
+  Review.
+
+### Feedback Item 4 execution validation
+
+- **Fresh-reader check:** One context-isolated read-only reader received only
+  the three corrected skills and the three target questions. It passed direct
+  approved future-idea capture with non-activation and authority boundaries,
+  upstream workflow selection in Change Initiate Procedure, and lifecycle-aware
+  Manage Documentation routing without implied lifecycle invocation.
+- **Comment dispositions:** The reader’s two unrelated editorial comments were
+  rejected after direct UTF-8 inspection. Roadmap Develop steps 5 and 6 are
+  clean and nonduplicated, and Change Initiate’s em dashes are correctly stored;
+  the observations came from rendered line and console-encoding artifacts.
+- **Focused checks:** All three skills retain the required nine-section order.
+  Assertions passed for skill-discovery wording, explicit future-idea approval
+  and non-activation, upstream selection’s presence in Procedure and absence
+  from Required inputs, current-owner routing, Change Update routing for an
+  existing complete plan, and separate lifecycle invocation. All 16
+  repository-local links and fragments in the three skills resolve.
+- **Broad checks:** `openspec validate streamline-governance-intake --strict`
+  passed. `openspec validate --all --strict` passed all 13 current items with
+  0 failures. `git diff --check` passed with only expected LF-to-CRLF
+  working-copy notices.
+- **Result and limitation:** The three corrections implement only Feedback Item
+  4’s approved behavior. These checks do not decide the deferred roadmap
+  draft-before-review question or independently certify the remediation.
+
 ## Feedback Item 5 execution
 
 - **Authority and checkpoint:** The owner's invocation

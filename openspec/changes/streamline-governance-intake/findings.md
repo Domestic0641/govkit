@@ -281,6 +281,25 @@
   `strengthen-project-exploration`. All other observations are resolved as no
   change.
 
+### Feedback Item 4 execution
+
+- **Authority and checkpoint:** The owner authorized the three bounded item 6
+  corrections and their bounded Change Review after Feedback Item 5 was
+  checkpointed and fully executed at
+  `46952fe88d10229536046ab6c4e7ea7648688daa`.
+- **Implemented corrections:** Roadmap Develop now admits explicitly approved
+  direct future-idea preservation without activating an objective or sequence;
+  Change Initiate selects and follows its upstream OpenSpec workflow in
+  Procedure rather than Required inputs; and Manage Documentation routes
+  governed batches to the current lifecycle owner, explicitly including Change
+  Update for a complete-plan correction.
+- **Unchanged boundaries:** The deferred roadmap draft-before-review decision,
+  current Explore composition, complete-plan and review ownership, partial
+  execution eligibility, accepted specifications, roadmaps, generated skills,
+  and pending changes remain unchanged.
+- **Status:** Implemented and validated. The execution checkpoint and bounded
+  Change Review remain.
+
 ## Feedback Item 5: Avoid routine loading of the full Governance procedure
 
 - **Source and checkpoint:** Owner Direction after the Governance optimization
