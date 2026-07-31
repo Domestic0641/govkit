@@ -17,10 +17,18 @@ marked kit block in `AGENTS.md`.
 
 ## Keep one thread understandable
 
-The [governance contract](GOVERNANCE.md) keeps a visible governed frame for a
-coherent work thread. The frame names the target, lifecycle position, phase,
-mode, authority, scope and evidence dependencies, trusted checkpoint,
-authorized sequence, and outstanding decisions.
+The managed `AGENTS.md` kernel keeps ordinary related Questions and small
+read-only prompt-driven actions lightweight when the visible governed frame
+remains reliable. It loads the complete
+[governance contract](GOVERNANCE.md) before frame reconstruction,
+state-changing work, lifecycle-skill qualification, possible protected-plan
+change, an owner override, or another consequential decision beyond the
+kernel.
+
+The complete contract defines the frame for a coherent work thread. The frame
+names the target, lifecycle position, phase, mode, authority, scope and
+evidence dependencies, trusted checkpoint, authorized sequence, and
+outstanding decisions.
 
 A related message normally preserves that frame:
 
@@ -129,8 +137,10 @@ can be material even when the high-level goal stays the same.
 - The selected skill owns exact eligibility, phase-specific procedure,
   permitted writes, evidence, checkpoint, and stop.
 
-The root managed `AGENTS.md` block is only the short always-loaded routing
-ladder. Follow these contracts and the selected skill for complete procedure.
+The root managed `AGENTS.md` block is the short always-loaded kernel. It
+handles only its stated ordinary cases and tells the agent when to load
+Governance. For a governed action, follow Governance, the applicable
+standards, and the selected skill for the complete procedure.
 
 ## Understand records and lifecycle boundaries
 

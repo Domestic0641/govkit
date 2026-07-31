@@ -315,5 +315,8 @@
   accepted-spec or roadmap mutation, pending-plan execution, generated
   integration edit, external state, push, or publication.
 - **Status:** Exact planning correction approved and applied through embedded
-  Change Update; implementation requires a separately qualified Change
-  Execute invocation.
+  Change Update. Separately qualified Change Execute has delivered the
+  conditional-loading kernel, Governance concision pass, README explanation,
+  fresh-reader correction, and required validation. Execution is resolved;
+  fresh independent Change Review and the expanded Human Acceptance 1 remain
+  later gates.

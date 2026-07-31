@@ -216,14 +216,15 @@
 
 ## Human Acceptance 1: The owner can predict what a related turn will do
 
-- **Status:** Waived by the owner after passing Change Review.
-- **Waiver source:** Owner instruction “waive both” at review checkpoint
-  `9c61a9c0b4056d468d5304aed076fd90bf94f66e`.
-- **Known limitation:** Completion will not include an explicit owner
-  observation that the related Question, Feedback, within-plan Direction,
-  material Direction, and incompatible phase-request routes are predictable in
-  practice. Automated Evidence 1 and 4 and independent review remain the
-  available proof; the waiver is not a pass.
+- **Status:** Pending fresh post-delivery review and owner judgment.
+- **Earlier waiver:** Owner instruction “waive both” at review checkpoint
+  `9c61a9c0b4056d468d5304aed076fd90bf94f66e` waived the earlier routing
+  observation. Feedback Item 5 expanded this acceptance claim to include
+  conditional loading, so the earlier waiver does not cover the new
+  observation.
+- **Required observation:** The owner can predict which representative turns
+  use only the managed kernel, which load Governance, and why each route,
+  authority result, and stop applies.
 - **Required timing:** After independent delivery review and any remediation,
   before completion.
 
@@ -733,3 +734,163 @@
 - **Return condition:** After strict validation and an `update:` checkpoint,
   the corrected plan returns to Change Execute candidacy. Delivery and fresh
   post-delivery Change Review require separate qualification.
+
+## Feedback Item 5 execution
+
+- **Authority and checkpoint:** The owner's invocation
+  `change-execute streamline-governance-intake` approves execution of the
+  unchanged corrected plan at
+  `344c1a3785d85e7a4742ecfe8f2986ca6671163a`.
+- **Mode and lifecycle:** Roadmap-driven active execution for V1 item 6.
+- **Approved write set:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/templates/agents-block.md`, the managed block in root
+  `AGENTS.md`, `.openspec-kit/README.md`, `tasks.md`, `findings.md`, and this
+  record.
+- **Evidence dependencies:** The corrected plan and Feedback Item 5; current
+  Governance, managed instructions, kit README, operational-skill consumers,
+  shared standards, accepted specifications, V1 roadmap trace, distribution
+  boundary, both older overlapping plans, Git history, and the checks
+  invalidated by conditional loading and Governance compression.
+- **Starting state:** `main` at `344c1a3`; the index and worktree were clean.
+  `add-toolkit-installation` and `strengthen-project-exploration` remain
+  Apply-ready with zero completed tasks, so their overlapping future writes
+  remain sequenced after this execution.
+- **Baseline measurements:** Governance contains 2,519 words across 385
+  physical lines. The synchronized managed template contains 220 words across
+  28 physical lines.
+- **Baseline validation:** Target strict validation passed; all 13 current
+  OpenSpec items passed strict validation with 0 failures; the managed copies
+  matched after line-ending normalization; and accepted specifications,
+  shared standards, distributed skills, pending plans, roadmaps, generated
+  integration, and distribution roots are unchanged from the last execution
+  checkpoint.
+- **Scope boundary:** Feedback Items 3-4, successor review ownership, accepted
+  specifications, roadmaps, pending-plan delivery, generated integration,
+  push, publication, and external state remain outside this execution.
+- **Status:** Qualification and baseline reconciliation complete; conditional
+  loading delivery and invalidated proof are in progress.
+
+### Conditional-loading implementation and concision result
+
+- **Managed kernel:** Replaced the unconditional Governance link with a
+  self-contained 364-word kernel. It preserves all nine visible frame fields,
+  classifies Question, Feedback, and Direction, handles only ordinary related
+  Questions and small read-only prompt-driven actions directly, and names
+  every required Governance-loading trigger: reconstruction or
+  requalification, durable-state mutation, lifecycle-skill qualification,
+  possible protected-plan change, owner override, and another consequential
+  authority, safety, stop, or handoff decision beyond the kernel.
+- **Synchronized copy:** The template and root managed block match after
+  line-ending normalization. A comparison with `HEAD:AGENTS.md` confirms all
+  project-owned content outside the markers is unchanged.
+- **Owner orientation:** The kit README now explains which ordinary cases use
+  the kernel and which consequential cases load Governance. It remains
+  orientation rather than another operational contract.
+- **Governance concision:** Governance decreased from 2,519 words and 385
+  physical lines to 2,353 words and 369 lines: 166 words, or 6.6%, removed.
+  The pass tightened frame definitions, the transition between preservation
+  and reconstruction, coarse prequalification, authority wording, phase
+  explanation, prompt-driven routing, and repeated owner cautions.
+- **Requirement trace:** All nine frame fields and sources, source precedence,
+  unknown and conflicting-value handling, requalification triggers, input
+  classes, lifecycle owners, six compatibility dimensions, incompatibility
+  and candidate outcomes, exact-skill boundary, authority conditions,
+  declaration and footer surfaces, stops, overrides, direct skill and standard
+  links, and established `handoff-and-final-footer` and
+  `clear-communication` anchors remain present.
+
+### Automated Evidence 5 reader check
+
+- **Packet and configuration:** One context-isolated, read-only subagent at
+  low reasoning received only the actual managed template, Governance, the
+  two changed kit README passages, the directly necessary documentation
+  rubric, the intended fresh coding-agent audience and task, the approved
+  scope constraints, and seven representative requests. Planning artifacts,
+  findings, evidence, Git state, linked skills, and conversation history were
+  excluded.
+- **Observed ordinary routes:** With a reliable active-execution frame,
+  “Which validation failed?” remained a kernel-only related Question. With a
+  reliable prompt-driven frame, inspecting whether the README links
+  Governance remained a kernel-only small read-only action.
+- **Observed Governance triggers:** A missing frame required Governance before
+  recommending a next action; a typo edit triggered durable-state mutation;
+  `change-review streamline-governance-intake` triggered lifecycle-skill
+  qualification; suggesting Package X triggered possible protected-plan
+  reconciliation; and the incomplete waiver request triggered the override
+  contract and stopped for its missing exact target, result, and prerequisite.
+- **Comprehension:** The reader correctly described the kernel as a lightweight
+  router, reconstructed the full procedure's ordered path, distinguished
+  candidacy from exact skill eligibility, preserved Question and Feedback
+  authority boundaries, and found no critical routing or safety defect. It
+  judged the kernel self-contained for its allowed cases and Governance
+  substantially clear and complete after compression.
+- **Accepted comments:** The kernel now names all nine formal frame fields,
+  separates protected meaning, risk, and consequence as reliability tests,
+  says “small read-only” rather than the ambiguous “small reversible,” and
+  uses “outstanding owner decisions.” Governance now states field-source
+  precedence and conflicting-value handling and clarifies that its seven-line
+  pre-mutation block is the complete required declaration surface while the
+  other frame values remain visible in conversation and durable records.
+- **Rejected or deferred comments:** None. Each accepted comment was a bounded
+  within-plan clarification that preserved the approved schema, loading
+  behavior, canonical owners, and exact skill boundary.
+- **Repeat-reader decision:** No repeat reader was required. The accepted
+  comments changed isolated phrases and added two concise clarification
+  paragraphs; they did not materially rewrite the passages or change any
+  route exercised by the reader.
+- **Limitations:** The reader did not verify word counts, managed-copy
+  synchronization, Git scope, inbound links, exact skill eligibility, or
+  cross-document repository state. Focused repository checks cover those
+  claims.
+
+### Revalidated structural and repository evidence
+
+- **Automated Evidence 1:** Eleven focused Governance route assertions plus
+  the correction-standard owners passed for related Questions, Feedback,
+  direct within-plan mutation, material correction, lifecycle ownership,
+  phase-insufficient prequalification, incompatibility, candidate handoff, and
+  exact skill qualification.
+- **Automated Evidence 2:** All eight distributed skills retain the nine
+  ordered sections and five gate fields. The 364-word managed copies match,
+  project-owned root instructions are preserved, and the kit README contains
+  the conditional-loading explanation.
+- **Automated Evidence 4:** Seven documentation-standard assertions passed for
+  field meaning, authoritative source, precedence, uncertain-value handling,
+  complete route outcomes, and paired compatible/incompatible reader cases.
+- **Automated Evidence 5:** Ten kernel assertions passed for both ordinary
+  cases, all loading triggers, declaration, stop, and footer duties.
+- **Link result:** A repository-local Markdown path and anchor check passed 93
+  destinations across 26 changed or directly affected files, treating the
+  managed template as a root-installed copy.
+- **Status:** Tasks 10.2 and 10.3 are complete. Final scope, terminology,
+  distribution, strict OpenSpec, diff, task-ledger, and checkpoint checks
+  remain in task 10.4.
+
+### Final validation and acceptance reconciliation
+
+- **Strict OpenSpec:** `openspec validate
+  streamline-governance-intake --strict` passed. `openspec validate --all
+  --strict` passed all 13 current items with 0 failures.
+- **Scope and distribution:** The working diff contains exactly the seven
+  approved execution paths. `.openspec-kit/distribution.txt` still names only
+  `.agents/skills/` and `.openspec-kit/`; all eight delivered skills remain
+  discoverable; no accepted specification, roadmap, pending plan, generated
+  integration, archive, external state, or unrelated path changed.
+- **Terminology and encoding:** The old unconditional managed instruction is
+  absent. All seven action-owned files decode as strict UTF-8 without errors.
+- **Diff result:** `git diff --check` passed with only expected LF-to-CRLF
+  working-copy notices.
+- **Human Acceptance 1:** Pending fresh post-delivery review and owner
+  judgment because Feedback Item 5 added conditional-loading behavior not
+  covered by the earlier waiver.
+- **Human Acceptance 2:** Its existing exact waiver remains current because
+  this delivery changes neither the operational-skill structure nor the
+  end-to-end skill-following observation.
+- **Execution result:** Automated Evidence 1-5 now cover the corrected plan.
+  All 46 delivery tasks are complete. The exact seven-path staged-set result
+  and local `execute:` checkpoint are recorded below and in the handoff.
+- **Staged-set result:** Explicit-path staging contains exactly the seven
+  execution-owned files named in the authority record. `git diff --cached
+  --check` passed; no tracked path remains unstaged, and no unrelated or
+  untracked path is present. The resulting `execute:` commit SHA is reported
+  by the handoff because a commit cannot contain its own SHA.

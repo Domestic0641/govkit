@@ -30,28 +30,44 @@ Orient before acting:
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-Follow the [governance contract](.openspec-kit/GOVERNANCE.md):
+Use this always-loaded kernel to decide whether the complete
+[governance contract](.openspec-kit/GOVERNANCE.md) is needed.
 
-- Preserve the visible governed frame for a related turn unless its target,
-  lifecycle position, protected plan meaning, authority, scope, risk,
-  consequences, or trusted checkpoint needs requalification.
-- Otherwise determine or requalify the frame before routing the request.
-- Interpret owner input as Question, Feedback, or Direction. Questions are
-  read-only; Feedback requests assessment; Direction still requires ordinary
-  qualification and authority.
-- For a requested phase, use the confirmed frame to reject only clear
-  incompatibility; otherwise invoke the requested skill for exact
-  qualification. Candidacy is not phase entry or mutation authority.
-- Repository state is evidence for the frame and never activates a phase.
-- Use `roadmap-develop` for strategy, `change-initiate` for a durable bounded
-  outcome, and `change-update` for a complete-plan correction.
-- Keep small reversible work prompt-driven only when it does not bypass needed
-  planning. Apply the governance owner-override rule only to an exact waiver.
-- Before mutation, emit the complete state declaration including lifecycle
-  position and exact approved scope. Do not expand scope or begin an
-  unapproved next action.
+- Preserve the latest visible governed frame for related work: target,
+  lifecycle position or gate, phase, mode, authority, approved scope and
+  evidence dependencies, trusted checkpoint, authorized sequence, and
+  outstanding owner decisions. Load Governance if a field, protected plan
+  meaning, risk, or consequence may no longer be reliable.
+- Interpret input as Question, Feedback, or Direction. A Question is
+  read-only. Feedback requests assessment and grants no mutation authority.
+  Direction still requires qualification, scope, permission, and safety.
+- Handle an ordinary related Question or small read-only prompt-driven action
+  from this kernel when a reliable frame exists and none of the loading
+  triggers below applies. Preserve the current frame and perform only the
+  requested read-only work. A state-changing action uses the mutation trigger.
+- Read the complete governance contract before:
+  - reconstructing or requalifying a missing, changed, stale, or conflicting
+    frame;
+  - changing repository, document, external, or other durable state;
+  - prequalifying, entering, or continuing a governed lifecycle skill;
+  - reconciling a possible change to protected approved-plan meaning;
+  - applying an owner override; or
+  - making another consequential authority, safety, stop, or handoff decision
+    whose complete rule is not in this kernel.
+- Repository state is evidence and never activates a phase. After loading the
+  contract, use `roadmap-develop` for strategy, `change-initiate` for a durable
+  bounded outcome, `change-update` for a complete-plan correction,
+  `change-execute` for approved delivery, `change-review` for completed
+  delivery, and `change-complete` only after review and explicit acceptance.
+- Before mutation, emit the contract's complete state declaration, including
+  lifecycle position and exact approved scope. Change only the qualified
+  scope; do not begin an unapproved next action.
+- Return control only when the authorized action is complete, one exact owner
+  decision remains, or a concrete blocker prevents safe progress.
 - Use plain language and follow the
   [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
-- End every final response with the governance footer. It reports the current
-  frame, omits approved scope, and grants no authority.
+- End every final response with the governance footer. For a kernel-only
+  related turn, preserve its current fields and update only changed values. If
+  no reliable footer exists, read the complete contract. The footer omits
+  approved scope and grants no authority.
 <!-- END OPENSPEC GOVERNANCE KIT -->
