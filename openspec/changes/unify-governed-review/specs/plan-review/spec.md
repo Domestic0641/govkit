@@ -61,8 +61,9 @@ to Stage 1.
 In Stage 1, Plan Review SHALL receive human review input and agent-led review
 findings, preserve their distinct sources and stable labels, and record the
 claim, evidence, confidence or limitation, remedy, and affected surface. In
-Stage 2, it SHALL assess and disposition every item against protected meaning,
-consequence, and authority.
+Stage 2, it SHALL apply the complete shared impact-assessment method, record
+the governing recommendation and disposition, produce the exact affected-
+surface set, and determine authority and lifecycle route.
 
 Plan Review MAY route a bounded Change Update automatically when existing
 qualified planning authority covers the exact correction and no consequential
@@ -82,6 +83,41 @@ mutate planning artifacts.
 - **WHEN** evidence shows a finding is already satisfied, mistaken, optional, declined, or deferred without blocking stability
 - **THEN** Plan Review records the disposition and preserves the stable plan
 
+#### Scenario: Manual review has no correction authority
+- **WHEN** an owner-requested Plan Review identifies a warranted correction and the request did not separately authorize mutation
+- **THEN** Plan Review records the impact assessment and recommendation and stops for exact owner approval before Change Update
+
+### Requirement: Plan Review previews planned evidence and acceptance gates
+
+Plan Review SHALL assess every planned Automated Evidence and Human Acceptance
+label for a clear claim, proportional and feasible method, expected result,
+timing, stable identity, relationship to material risk, and coverage without
+duplication. It SHALL treat those entries as planned proof, not observed
+results.
+
+Before returning a stable plan, Plan Review SHALL give the owner a concise
+acceptance preview that distinguishes what execution must prove automatically
+from what the owner will later observe or decide, explains why each human gate
+remains necessary, and invites feedback or a request for more detail. Feedback
+on the preview SHALL enter Stage 1 and Stage 2. Plan Review SHALL NOT perform,
+infer, waive, or record Human Acceptance before delivery.
+
+#### Scenario: Evidence and acceptance plan is ready
+- **WHEN** every planned evidence and acceptance label is coherent, proportional, feasible, and sufficient
+- **THEN** Plan Review summarizes the automatic proof and later owner obligations and invites feedback before returning the stable plan
+
+#### Scenario: Owner requests more acceptance detail
+- **WHEN** the owner asks how a planned Human Acceptance gate will work
+- **THEN** Plan Review explains its claim, requested observation or decision, expected result, timing, and safe alternatives without treating the question as acceptance
+
+#### Scenario: Owner proposes a different acceptance gate
+- **WHEN** feedback would materially add, remove, or change an acceptance claim
+- **THEN** Plan Review performs impact assessment and routes an authorized Change Update before reviewing the corrected plan
+
+#### Scenario: Owner agrees with the preview
+- **WHEN** the owner confirms that the planned acceptance approach is understandable and appropriate
+- **THEN** Plan Review may record that feedback but records no acceptance result
+
 ## MODIFIED Requirements
 
 ### Requirement: Direct owner-requested plan review always runs for an eligible target
@@ -90,7 +126,9 @@ mutate planning artifacts.
 plan before execution. An eligible direct owner request SHALL always run and
 SHALL use the same mode, proportional-rigor, two-stage, authority, correction,
 and convergence contract as an automatic entry. It SHALL NOT create competing
-phase state or bypass a required fresh episode.
+phase state or bypass a required fresh episode. The request authorizes review-
+owned findings, recommendations, records, and checkpoint only; it SHALL NOT by
+itself authorize Change Update or execution.
 
 Incomplete, executing, and executed targets SHALL return to their owning
 lifecycle workflow.

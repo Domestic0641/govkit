@@ -33,6 +33,38 @@ activate a review workflow.
 - **WHEN** a review wrapper writes only its record or checkpoint without changing reviewed evidence
 - **THEN** the write does not recursively trigger another review
 
+### Requirement: Eligible human-triggered review always runs without implied mutation authority
+
+An owner MAY manually trigger review of a lifecycle-eligible roadmap,
+complete plan, or completed delivery whether or not a mutation caused the
+entry. The owning Roadmap Develop, Plan Review, or Change Review wrapper SHALL
+run the request through its applicable mode, rigor, two stages, records, and
+convergence rules and MAY generate review-owned findings, recommendations,
+dispositions, and checkpoints.
+
+The review request by itself SHALL authorize no roadmap, planning,
+implementation, acceptance, or completion mutation. Unless the same Direction
+separately authorizes an exact correction or the presiding workflow already
+has qualified authority, Stage 2 SHALL stop for human approval before routing
+any recommended correction. Lifecycle-ineligible targets SHALL return to their
+current owner rather than create competing review state.
+
+#### Scenario: Owner requests review without a preceding mutation
+- **WHEN** the owner requests review of an eligible stable roadmap, complete plan, or completed delivery
+- **THEN** the owning wrapper performs review and records findings and recommendations even though no automatic mutation handoff occurred
+
+#### Scenario: Manual review recommends a correction
+- **WHEN** a manually triggered review identifies a warranted correction and the request supplied no mutation authority
+- **THEN** Stage 2 records impact and recommendation and stops for exact owner approval before mutation
+
+#### Scenario: Review request also authorizes an exact bounded correction
+- **WHEN** the owner's Direction separately and clearly authorizes the exact correction and qualification finds no new material effect or choice
+- **THEN** Stage 2 may route the mutation under that authority and requires review of the returned result
+
+#### Scenario: Human requests review at the wrong lifecycle position
+- **WHEN** the target is not an eligible roadmap, complete pre-execution plan, or completed delivery
+- **THEN** Governance returns it to the current lifecycle owner without suppressing the request or creating a competing review wrapper
+
 ### Requirement: Review mode follows result identity and episode boundaries
 
 A new roadmap, first complete plan, and first completed delivery SHALL receive
@@ -100,10 +132,23 @@ Review SHALL obtain agent findings through its proportional review process.
 Change Review SHALL compose upstream `openspec-verify-change` and SHALL add an
 isolated reviewer when fresh mode requires one.
 
-Stage 2 SHALL assess, evaluate, and disposition every item against evidence,
-protected meaning, consequence, and authority. It SHALL record one governing
-disposition and route a stable result, bounded correction, exact owner
-decision, missing authority, or lifecycle requalification.
+Stage 2 SHALL perform the shared impact assessment before disposition. For
+every item it SHALL state the concern or alternative; verify the claim;
+identify affected approved decisions; recover relevant evidence, rationale,
+assumptions, constraints, and rejected paths; inspect current delivery evidence
+when relevant; trace the changed and directly affected requirements, behavior,
+architecture, implementation, documentation, dependencies, operations,
+security, migration, failure, recovery, rollback, validation, evidence,
+acceptance, roadmap, overlap, and risk surfaces; classify no change, bounded
+correction, material plan change, strategic change, or independent outcome;
+record `accept`, `reject`, `defer`, or `pending owner decision`; form one
+governing recommendation; determine available authority and any owner
+decision; and produce the exact affected-surface set and lifecycle route.
+
+Impact assessment and recommendation SHALL inform authority qualification but
+SHALL NOT themselves grant authority. Stage 2 SHALL route a stable result,
+bounded correction, exact owner decision, missing authority, or lifecycle
+requalification only after this method is complete.
 
 #### Scenario: Human and agent findings concern the same defect
 - **WHEN** Stage 1 receives human Feedback and an agent finding about the same surface
@@ -116,6 +161,14 @@ decision, missing authority, or lifecycle requalification.
 #### Scenario: Qualified human Direction is supplied
 - **WHEN** Stage 1 receives Direction that exactly authorizes one correction
 - **THEN** Stage 2 still verifies scope, protected meaning, consequences, and safety before routing mutation
+
+#### Scenario: Finding is rejected after impact assessment
+- **WHEN** verified evidence shows a received finding is incorrect, already satisfied, or would harm protected meaning
+- **THEN** Stage 2 records `reject`, the evidence and recommendation, and no mutation
+
+#### Scenario: Finding requires a material plan change
+- **WHEN** impact assessment shows that the proposed correction changes a settled consequential plan element
+- **THEN** Stage 2 records the complete affected-surface set and routes Change Update only after the exact authority is qualified
 
 ### Requirement: Bounded corrections may use existing presiding-workflow authority
 
@@ -168,6 +221,38 @@ or one exact owner decision, authority gap, or requalification remains.
 #### Scenario: Bounded review finds another defect
 - **WHEN** Stage 2 routes another authorized bounded correction
 - **THEN** the correction returns through the mutation workflow and receives another review without reviewer-triggered recursion
+
+### Requirement: Plan and Change Review have lifecycle-specific acceptance responsibilities
+
+Plan Review SHALL assess the planned Automated Evidence and Human Acceptance
+obligations for completeness, proportionality, feasibility, stable labels,
+claims, expected results, timing, and coverage of material risk. Before it
+returns a stable plan, it SHALL summarize those later obligations for the
+owner and invite feedback or a request for more detail. It SHALL NOT record a
+pre-delivery response as acceptance or satisfy an acceptance gate.
+
+Change Review Stage 1 SHALL independently verify the actual results for every
+Automated Evidence label and SHALL send any proof gap through Stage 2. After
+Stage 2 is stable, Change Review SHALL determine acceptance readiness, present
+every remaining Human Acceptance label with relevant evidence, expected
+result, and safe alternatives, and accept a combined owner response or guide
+the owner item by item. It SHALL NOT infer acceptance.
+
+#### Scenario: Plan Review reaches an acceptance preview
+- **WHEN** the plan otherwise passes review
+- **THEN** Plan Review summarizes what execution must prove automatically and what the owner will later observe or decide and invites questions or feedback
+
+#### Scenario: Owner questions a planned acceptance gate
+- **WHEN** the owner provides feedback on the Plan Review acceptance preview
+- **THEN** the input re-enters Stage 1 and Stage 2 and any material plan correction returns through Change Update and Plan Review
+
+#### Scenario: Delivery review reaches acceptance readiness
+- **WHEN** Change Review Stage 1 has verified Automated Evidence and Stage 2 has no blocking item
+- **THEN** Change Review presents and resolves only the remaining Human Acceptance obligations
+
+#### Scenario: Pre-delivery owner agreement is available
+- **WHEN** the owner agrees during Plan Review that the proposed acceptance gates are appropriate
+- **THEN** Plan Review records feedback or plan readiness but does not record any Human Acceptance result
 
 ### Requirement: Stops re-enter authority qualification before mutation
 

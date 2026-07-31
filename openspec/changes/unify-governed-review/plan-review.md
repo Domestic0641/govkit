@@ -290,7 +290,77 @@
   links and Mermaid fence structure pass; and `git diff --check` passes. No
   Mermaid renderer is installed, so rendered syntax remains an execution proof
   obligation.
-- **Current status:** The Change Update checkpoint is pending. Once created,
-  that exact corrected checkpoint SHALL enter one fresh context-independent
-  Plan Review before execution; the earlier plan reviewer and roadmap reviewer
-  do not satisfy that gate.
+- **Resolution checkpoint:** Change Update completed at
+  `d535260d7a128968c4c5786aefa587cbc7748aed`. The later owner direction in
+  `Feedback Item 2` supersedes that checkpoint for Plan Review readiness.
+
+## Feedback Item 2: Add manual review, complete impact assessment, and acceptance parity
+
+- **Source and classification:** Owner Feedback followed by explicit Direction
+  to proceed. This is a material complete-plan correction within roadmap item
+  7; it does not change the roadmap objective, sequence, or outcome.
+- **Stage 1 input:** The owner clarified that humans may manually trigger
+  roadmap, plan, or completed-delivery review; such review may generate
+  findings and recommendations but, without separate workflow authority,
+  cannot implement them without human approval. The owner also identified that
+  Stage 2 must preserve the existing `impact assessment` method used to test
+  protected approved meaning, form disposition recommendations, determine
+  authority, and produce the affected-surface set. Finally, the owner proposed
+  acceptance parity: Plan Review should summarize planned human acceptance
+  gates and invite feedback, while Change Review retains delivery-time
+  acceptance resolution.
+- **Evidence and assessment:** The accepted
+  `feedback-and-corrections.md#reconcile-the-impact` procedure already requires
+  concern identification, protected-decision recovery, evidence inspection,
+  complete consequence tracing, correction classification, one governing
+  recommendation, authority and owner-decision analysis, and an exact affected-
+  surface set. Because this change deletes that standard, Stage 2 must migrate
+  the whole method or lose a required authority input. The accepted Change
+  Review specification already owns independent Automated Evidence
+  verification, acceptance readiness, presentation of remaining Human
+  Acceptance labels, guided or combined owner response, and truthful results.
+  The accepted plan contract defines those labels before delivery, but the
+  revised Plan Review did not yet require an owner-facing preview.
+- **Stage 2 governing disposition:** `accept`. Add eligible human-triggered
+  review alongside automatic mutation review; make review permission distinct
+  from mutation authority; name Stage 2 `impact assessment and disposition`
+  and migrate the complete procedure; require a governing recommendation,
+  correction class, affected-surface set, authority result, and route; require
+  Plan Review to assess and preview planned Automated Evidence and Human
+  Acceptance without recording acceptance; and preserve Change Review as the
+  owner that verifies actual Automated Evidence and resolves Human Acceptance
+  after delivery.
+- **Authority:** The owner's `please proceed` authorizes this exact planning
+  correction. It grants no implementation, review, acceptance, completion,
+  roadmap, or external authority.
+- **Correction route:** Standalone Change Update over existing proposal,
+  design, tasks, delta specifications, and this record; then strict validation,
+  an `update:` checkpoint, and return to the still-required fresh Plan Review.
+- **Affected-surface set:** proposal; design decisions, diagrams,
+  documentation plan, risks, and migration; governed-review, governed-work,
+  roadmap-development, plan-review, and change-review deltas; implementation
+  task routes and proof cases; future review-and-response standard; Roadmap
+  Develop, Plan Review, Change Review, owner guidance, records, Automated
+  Evidence and Human Acceptance handling; and this durable record. Change
+  initiation, mutation-return mechanics, roadmap strategy, implementation,
+  accepted specifications, and pending changes remain unchanged.
+- **Evidence-label disposition:** Stable labels `Automated Evidence 1-3` and
+  `Human Acceptance 1-2` remain unchanged. Their checks and observations are
+  expanded to prove manual trigger authority, complete Stage 2 impact
+  assessment, Plan Review acceptance preview, and Change Review acceptance
+  resolution; no acceptance claim is added or removed.
+- **Correction identity:** `substantively recreated result` relative to
+  `d535260` because the correction affects shared trigger, assessment,
+  authority, wrapper, proof, and acceptance contracts. No fresh Plan Review
+  has begun, so the final corrected checkpoint remains the single target for
+  the already-required fresh independent episode.
+- **Validation:** `openspec validate unify-governed-review --strict` passes;
+  `openspec validate --all --strict` passes all 13 current items; upstream
+  Apply instructions discover eight delta capabilities and 39 pending tasks
+  in state `ready`; all 13 change-local files decode as strict UTF-8; relative
+  links and four Mermaid fence pairs pass; exact Change Update scope and
+  `git diff --check` pass. No Mermaid renderer is installed, so rendered syntax
+  remains an execution proof obligation.
+- **Current status:** The correction is coherent and strict-valid; its Change
+  Update checkpoint is pending. That final checkpoint remains subject to one
+  fresh context-independent Plan Review before execution.

@@ -52,10 +52,14 @@ Roadmap item 7 requires:
 **Goals:**
 
 - Make mutation-to-review transitions explicit and automatic.
+- Let an owner trigger review of any lifecycle-eligible roadmap, complete plan,
+  or completed delivery without treating the request as mutation authority.
 - Separate review independence from review rigor.
 - Give every Plan Review a recorded, proportional rigor profile.
 - Define independent-review episode identity, renewal, and convergence.
 - Make Plan Review and Change Review visibly parallel two-stage wrappers.
+- Preserve the complete impact-assessment and governing-recommendation method
+  inside Stage 2.
 - Preserve input source, evidentiary weight, authority, and stable labels.
 - Use existing qualified workflow authority for bounded corrections without
   treating a finding as authority.
@@ -63,6 +67,8 @@ Roadmap item 7 requires:
 - Apply the same architecture to Roadmap Develop without a new review skill.
 - Give owners one predictable route from finding to correction, stop, or
   stable result.
+- Give owners a Plan Review preview of later evidence and acceptance gates and
+  retain actual evidence resolution and Human Acceptance with Change Review.
 
 **Non-Goals:**
 
@@ -95,7 +101,7 @@ returns, and convergence for the already-qualified review owner.
 Governance, create hidden lifecycle state, and make review own unrelated
 input.
 
-### 2. Every governed mutation has an automatic review successor
+### 2. Automatic mutations and manual owner requests both enter review
 
 The following transitions are normative:
 
@@ -111,6 +117,15 @@ Review-owned record and checkpoint writes do not recursively trigger review
 unless they alter evidence on which a reviewed claim depends. A review result
 becomes stable only after all blocking items are dispositioned and every
 required correction return has itself been reviewed.
+
+An owner may also explicitly request review of a lifecycle-eligible roadmap,
+complete plan, or completed delivery even when no mutation caused the entry.
+That request always runs through the same owning wrapper, mode, rigor when
+applicable, two stages, records, and convergence rules. It authorizes only
+review-owned inspection, findings, recommendations, and records. It does not
+grant Roadmap Develop, Change Update, or Change Execute authority. Unless the
+same Direction separately authorizes an exact correction, a manually triggered
+review must stop for owner approval before any recommended mutation.
 
 **Why:** review is a retained lifecycle successor, not an optional quality
 suggestion, for governed result mutations.
@@ -172,10 +187,18 @@ Both wrappers use this structure:
 
 1. **Stage 1 - receive findings.** Preserve a stable label, source, claim,
    evidence, confidence or limitation, suggested remedy, and affected surface.
-2. **Stage 2 - assess, evaluate, and dispose.** Verify the claim, classify
-   protected-meaning and consequence effects, record one governing
-   disposition, determine authority, and return a stable result, correction
-   route, owner decision, or requalification.
+2. **Stage 2 - impact assessment and disposition.** For every item, state the
+   concern or alternative; verify the claim; identify affected approved
+   decisions; recover evidence, rationale, assumptions, constraints, and
+   rejected paths; inspect current delivery evidence when relevant; trace all
+   changed and directly affected requirement, behavior, architecture,
+   implementation, documentation, dependency, operation, security, migration,
+   failure, recovery, rollback, validation, evidence, acceptance, roadmap,
+   overlap, and risk surfaces; classify no change, bounded correction,
+   material plan change, strategic change, or independent outcome; record one
+   governing disposition and recommendation; determine available authority
+   and any owner decision; and produce the exact affected-surface set and
+   lifecycle route.
 
 Plan Review obtains agent findings through its selected proportional review
 process. Change Review composes upstream `openspec-verify-change` for
@@ -187,6 +210,11 @@ Human Feedback and agent findings are advisory. Qualified human Direction may
 supply exact authority. Existing presiding-workflow authority is assessed
 separately and may already cover a bounded correction. Source identity is
 never collapsed merely because the same disposition method applies.
+
+Impact assessment produces the recommendation and authority question; it does
+not itself supply authority. `accept`, `reject`, `defer`, and `pending owner
+decision` describe the governing disposition of the finding, not permission
+to mutate.
 
 ### 6. Stage 2 may route bounded correction under existing authority
 
@@ -205,6 +233,15 @@ If any condition fails, the wrapper stops with the exact authority, decision,
 or lifecycle requalification required. A finding never grants authority. The
 reviewer and wrapper remain read-only; the mutation workflow performs the
 write.
+
+A manually triggered review gains no mutation authority from the trigger. If
+no separately qualified roadmap, planning, or execution authority exists, its
+Stage 2 generates findings, impact assessments, recommendations, and
+dispositions but stops for approval before correction. If the owner's
+Direction separately grants exact correction authority, or a presiding
+workflow already has it, Stage 2 may route the bounded correction subject to
+the same proof. An automatic review following an authorized mutation commonly
+has that presiding-workflow authority available, but must still qualify it.
 
 **Why:** limited automatic correction preserves an authorized workflow's
 ability to fix errors and optimizations without converting review advice into
@@ -251,6 +288,12 @@ advisory. Bounded correction may use already-qualified Roadmap Develop
 authority, but new protected strategy, paths, or consequences require owner
 approval. Roadmap artifacts remain owner-approved project-owned writes.
 
+An owner may also request review of an eligible current roadmap without
+authorizing a roadmap mutation. Roadmap Develop may record findings,
+recommendations, and review status, but every correction from that manual
+review waits for separately qualified owner approval unless the same Direction
+already authorizes the exact roadmap correction.
+
 When mandatory isolation cannot run, Roadmap Develop returns an exact frozen
 packet for a fresh manual task. Same-context self-review is never represented
 as independent. Only an exact recorded owner override may waive the fresh
@@ -272,6 +315,16 @@ complete plan always runs and uses the same proportional process.
 Plan Review writes only its review record and checkpoint. It does not edit the
 plan or authorize execution.
 
+Before returning a stable plan, Plan Review also assesses the Evidence and
+Acceptance Plan as planned proof. It verifies that every Automated Evidence and
+Human Acceptance label has a clear claim, proportional method, expected
+result, timing, feasibility, and relationship to material risk. It then gives
+the owner a concise acceptance preview: what execution must prove
+automatically, what the owner will later observe or decide, and why each human
+gate remains necessary. The owner may provide feedback or request detail; that
+input re-enters Stage 1 and Stage 2. Plan Review never records a pre-delivery
+response as acceptance or attempts to satisfy an acceptance gate.
+
 ### 10. Change Review owns the completed-delivery gate
 
 Every completed Change Execute result enters Change Review automatically.
@@ -290,7 +343,14 @@ Stage 2 routes:
 - an independent outcome to a separate change.
 
 Acceptance remains blocked while a required correction, owner decision,
-unreliable correction identity, or stale affected review claim remains.
+unreliable correction identity, or stale affected review claim remains. Stage
+1 independently verifies the actual results for every Automated Evidence label
+and sends any proof gap through Stage 2. After Stage 2 is stable, Change Review
+determines acceptance readiness, presents the remaining Human Acceptance
+labels with their evidence, expected results, and safe alternatives, and
+accepts a combined response or guides the owner item by item. It never infers
+acceptance. This is the delivery-time resolution of the obligations Plan
+Review previously previewed.
 
 ### 11. Stops always re-enter Governance qualification
 
@@ -302,7 +362,8 @@ jumps directly to mutation.
 ### 12. Records preserve both stages and stable labels
 
 Before execution, `plan-review.md` preserves review episodes, mode and rigor,
-Stage 1 human and agent inputs, Stage 2 dispositions, authority results,
+Stage 1 human and agent inputs, Stage 2 impact assessments, recommendations,
+dispositions, affected-surface sets, authority results, acceptance previews,
 correction identities, stops, and the stable-plan checkpoint. After execution,
 `findings.md` and `evidence.md` preserve Change Review verification, isolated
 findings, human input, dispositions, corrections, review returns, limitations,
@@ -315,14 +376,18 @@ acceptance, and completion results stay in their lifecycle records.
 
 ## Flowcharts
 
-### Automatic mutation-to-review sequence
+### Automatic and human-triggered review sequence
 
 ```mermaid
 flowchart LR
-    RM[Roadmap Develop mutation] --> RMR[Automatic internal roadmap review]
-    IN[First complete plan] --> PR[Automatic Plan Review]
+    RM[Roadmap Develop mutation] --> RMR[Internal roadmap review]
+    IN[First complete plan] --> PR[Plan Review]
     UP[Change Update mutation] --> PR
-    EX[Change Execute mutation] --> CR[Automatic Change Review]
+    EX[Change Execute mutation] --> CR[Change Review]
+    HR[Eligible human review request] --> OWN{Owning review wrapper}
+    OWN --> RMR
+    OWN --> PR
+    OWN --> CR
     RMR --> RS[Stable roadmap]
     PR --> PS[Stable plan]
     CR --> DS[Stable reviewed delivery]
@@ -336,7 +401,7 @@ flowchart TD
     H[Human review input]
     A[Agent-led review findings]
     S1[Stage 1: receive and preserve source]
-    S2[Stage 2: assess, evaluate, dispose]
+    S2[Stage 2: impact assessment<br/>recommendation - disposition - authority - route]
     OK[Stable reviewed result]
     B[Bounded correction]
     M[Material, unbounded, or authority gap]
@@ -370,11 +435,12 @@ flowchart TD
     A[Adversarial premise review]
     E[Read-only OpenSpec Explore]
     S[Stage 1 then Stage 2]
+    AP[Acceptance preview<br/>planned automated and human obligations]
 
     P --> M
     M -->|yes| F --> R
     M -->|no and reliable boundary| B --> R
-    R --> V --> S
+    R --> V --> S --> AP
     R --> C --> S
     R --> D --> S
     R --> A --> E --> S
@@ -388,7 +454,7 @@ flowchart TD
     M{First, substantively recreated, or unbounded?}
     F[Fresh isolated review]
     B[Bounded same-context review]
-    V[Stage 1: Verify Change plus findings]
+    V[Stage 1: Verify Change<br/>Automated Evidence plus findings]
     S[Stage 2: disposition]
     K{Correction changes protected plan meaning?}
     U[Change Update]
@@ -396,13 +462,14 @@ flowchart TD
     E[Change Execute]
     I[Correction checkpoint and identity]
     OK[Stable reviewed delivery]
+    HA[Guide remaining Human Acceptance]
     H[Stop for authority or decision]
 
     D --> M
     M -->|yes| F --> V
     M -->|no and reliable boundary| B --> V
     V --> S
-    S -->|stable| OK
+    S -->|stable| OK --> HA
     S -->|correction| K
     S -->|material, unbounded, or authority missing| H
     K -->|yes| U --> P
@@ -416,8 +483,9 @@ flowchart TD
 ### Scope element: Shared review and response contract
 
 - **Audience and need:** all governed workflows need one durable operational
-  source for automatic review, modes, rigor, stages, authority, correction
-  return, and convergence.
+  source for automatic and manual review entry, modes, rigor, stages, complete
+  impact assessment, recommendations, authority, correction return,
+  acceptance responsibility, and convergence.
 - **Document:** `.openspec-kit/standards/review-and-response.md`.
 - **References to update:** Governance, operations and handoffs, planning and
   exploration, six affected operational skills, and the kit README.
@@ -428,19 +496,24 @@ flowchart TD
 
 - **Audience and need:** agents and owners need to predict mode, rigor,
   independence, alternative exploration, correction authority, and stops for
-  every complete-plan mutation.
+  every complete-plan mutation or eligible human request, and need a usable
+  preview of planned evidence and acceptance gates.
 - **Documents:** `.agents/skills/plan-review/SKILL.md` and
   `.openspec-kit/standards/planning-and-exploration.md`.
 - **Proof:** all four rigor tiers, fresh and bounded modes, read-only Explore,
-  no authoring-context access, and no artifact/mutation routes.
+  manual invocation without mutation authority, no authoring-context access,
+  no artifact/mutation routes, and acceptance-preview checks.
 
 ### Scope element: Change Review and Verify composition
 
 - **Audience and need:** reviewers and owners need to trace verification,
-  isolated findings, human input, correction routes, and acceptance.
+  isolated findings, human input, manual invocation, impact assessment,
+  correction routes, Automated Evidence resolution, and Human Acceptance.
 - **Document:** `.agents/skills/change-review/SKILL.md`.
 - **Proof:** first and later delivery routes, two stages, implementation-only
-  and plan-changing correction, renewed episodes, and acceptance blocking.
+  and plan-changing correction, renewed episodes, manual review without
+  mutation authority, Automated Evidence verification, guided Human
+  Acceptance, and acceptance blocking.
 
 ### Scope element: Mutation return contracts
 
@@ -535,6 +608,13 @@ repository, or managed root block is an execution write.
 - **Automatic correction exceeds authority** -> require Stage 2 to prove exact
   scope, protected-meaning preservation, effects, risk, and inherited
   authority before routing mutation.
+- **Manual review is mistaken for correction approval** -> state that the
+  request authorizes review-owned findings, recommendations, and records only;
+  require separate exact mutation authority.
+- **Stage 2 becomes a shallow verdict step** -> migrate the complete impact-
+  assessment sequence, governing recommendation, correction classification,
+  affected-surface output, and authority determination into the canonical
+  standard.
 - **Human and AI input are collapsed** -> preserve source, evidentiary weight,
   and authority even though the disposition method is shared.
 - **Adversarial Explore becomes a planner** -> enforce read-only probe output,
@@ -548,6 +628,10 @@ repository, or managed root block is an execution write.
   and exploration after this result instead of editing them now.
 - **Distributed rules diverge** -> give the new standard one canonical owner
   and link consumers instead of copying procedures.
+- **Plan Review preview is mistaken for acceptance** -> summarize planned
+  obligations and invite feedback, but reserve evidence results, human
+  acceptance status, and satisfaction decisions for Change Review after
+  delivery.
 
 ## Migration Plan
 
@@ -557,8 +641,9 @@ repository, or managed root block is an execution write.
    before deleting the prior feedback-and-corrections standard.
 3. Update Governance, operations, and planning/exploration links and
    boundaries.
-4. Rewrite Plan Review and Change Review around automatic entry, mode
-   selection, both stages, authority, and convergence.
+4. Rewrite Plan Review and Change Review around automatic and human-triggered
+   entry, mode selection, Stage 2 impact assessment and recommendation,
+   authority, acceptance responsibility, and convergence.
 5. Update Initiate, Update, Execute, and Roadmap Develop handoffs and return
    identities.
 6. Reconcile owner orientation and the exact standards inventory.

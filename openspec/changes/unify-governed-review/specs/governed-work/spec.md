@@ -8,10 +8,19 @@ enter the same two-stage handling method. The method SHALL preserve source,
 stable label, evidence, confidence or limitation, and suggested remedy.
 
 Stage 2 SHALL use one evidence, protected-meaning, consequence, and disposition
-method while keeping authority distinct: Feedback and agent findings SHALL be
-advisory; qualified Direction MAY supply exact authority; and the presiding
-workflow MAY already possess authority for a bounded correction. No source
-SHALL be converted into a broader authority class for convenience.
+method while keeping authority distinct. That method SHALL include the full
+impact assessment, correction classification, governing recommendation,
+affected-surface set, disposition, authority determination, and lifecycle
+route. Feedback and agent findings SHALL be advisory; qualified Direction MAY
+supply exact authority; and the presiding workflow MAY already possess
+authority for a bounded correction. No source or recommendation SHALL be
+converted into a broader authority class for convenience.
+
+A human request to perform review SHALL authorize review-owned inspection,
+findings, recommendations, dispositions, records, and checkpoints only. It
+SHALL NOT imply permission for roadmap, planning, implementation, acceptance,
+or completion mutation unless the same Direction separately grants that exact
+qualified authority.
 
 #### Scenario: Human and AI reviewers suggest the same optimization
 - **WHEN** both sources propose a bounded improvement
@@ -25,15 +34,21 @@ SHALL be converted into a broader authority class for convenience.
 - **WHEN** an agent finding recommends a substantively different plan
 - **THEN** the review wrapper records impact and recommendation and stops for human authority or judgment
 
+#### Scenario: Human triggers review without correction authority
+- **WHEN** the owner requests review but does not direct implementation of its recommendations
+- **THEN** the owning wrapper may generate findings and recommendations but every correction waits for qualified owner approval
+
 ## MODIFIED Requirements
 
 ### Requirement: Shared rules have one operational owner
 
 Cross-cutting operational rules SHALL have one canonical owner and SHALL be
 linked rather than copied. The shared review-and-response standard SHALL own
-automatic governed-mutation review, fresh and bounded modes, episode identity
-and convergence, proportional Plan Review rigor, both finding stages, source
-and authority preservation, correction returns, and owner-response re-entry.
+automatic governed-mutation and human-triggered review, fresh and bounded
+modes, episode identity and convergence, proportional Plan Review rigor, both
+finding stages, complete impact assessment, governing recommendations, source
+and authority preservation, acceptance responsibility, correction returns,
+and owner-response re-entry.
 
 Governance SHALL own lifecycle qualification, input meaning, authority, scope,
 routing, transitions, declarations, and stops. Roadmap Develop, Plan Review,

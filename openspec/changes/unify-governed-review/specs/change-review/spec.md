@@ -30,14 +30,42 @@ affected review claim remains.
 - **WHEN** both stages leave no blocking item, stale affected claim, or required decision
 - **THEN** Change Review records a stable reviewed checkpoint and proceeds to remaining Human Acceptance
 
+### Requirement: Eligible owner-requested delivery review always runs
+
+An owner MAY manually trigger Change Review for one lifecycle-eligible
+completed delivery whether or not a new mutation caused the entry and whether
+or not the result has a prior review checkpoint. Change Review SHALL run the
+applicable fresh or bounded mode, receive human and agent findings, and produce
+review-owned findings, impact assessments, recommendations, dispositions,
+evidence, and a checkpoint.
+
+The review request SHALL NOT by itself authorize planning or implementation
+mutation. Unless the same Direction separately authorizes an exact correction
+or existing qualified authority is present from a presiding workflow, Change
+Review SHALL stop for owner approval before routing Change Update or Change
+Execute.
+
+#### Scenario: Owner requests review of completed delivery
+- **WHEN** completed delivery is lifecycle-eligible and the owner requests review without a new execution mutation
+- **THEN** Change Review runs and records findings and recommendations under the same contract as automatic entry
+
+#### Scenario: Manual delivery review recommends remediation
+- **WHEN** the review request granted no mutation authority and Stage 2 finds a warranted correction
+- **THEN** Change Review records the impact assessment and recommendation and stops for exact owner approval
+
+#### Scenario: Review is requested during active execution
+- **WHEN** the target is unfinished execution rather than completed delivery
+- **THEN** the request returns to Change Execute without creating competing Change Review state
+
 ### Requirement: Change Review uses two-stage verification and disposition
 
 In Stage 1, Change Review SHALL use upstream `openspec-verify-change` as the
 baseline completeness, correctness, and coherence assessment; add the isolated
 reviewer findings required by fresh mode; receive human review input; and
-preserve every source and stable label. In Stage 2, it SHALL assess, evaluate,
-and disposition every item against evidence, protected plan meaning,
-consequence, and authority.
+preserve every source and stable label. In Stage 2, it SHALL apply the complete
+shared impact-assessment method, record the governing recommendation and
+disposition, produce the exact affected-surface set, and determine authority
+and lifecycle route.
 
 Stage 2 MAY route a bounded correction automatically when existing qualified
 authority covers it. Otherwise it SHALL stop for exact owner authority,
@@ -59,6 +87,38 @@ review findings SHALL grant mutation authority.
 #### Scenario: Authority is missing
 - **WHEN** a warranted correction expands scope, effects, risk, or protected meaning beyond qualified authority
 - **THEN** Stage 2 stops with impact, recommendation, and the exact authority or decision required
+
+### Requirement: Change Review resolves delivered evidence and Human Acceptance
+
+In Stage 1, Change Review SHALL independently verify the actual result and
+limitation for every stable Automated Evidence label. Execution-produced
+evidence SHALL be input, not self-certification, and every proof gap SHALL
+enter Stage 2 for impact assessment and disposition.
+
+After Stage 2 has no blocking finding, required correction, pending decision,
+or stale affected claim, Change Review SHALL determine acceptance readiness
+and present every remaining Human Acceptance label with
+its claim, high-level relevant evidence, requested observation or decision,
+expected result, and safe alternatives. It SHALL accept one combined owner
+response or guide the owner one label at a time, preserve unaffected earlier
+results, repeat only invalidated observations, and SHALL NOT infer acceptance.
+These are the delivery-time obligations previewed by Plan Review.
+
+#### Scenario: Automated Evidence is complete
+- **WHEN** Stage 1 independently verifies every planned automated claim and its limitations and Stage 2 has no blocking item
+- **THEN** it records those results and opens only the remaining Human Acceptance obligations
+
+#### Scenario: Automated Evidence is inadequate
+- **WHEN** an execution-produced result does not prove its stable Automated Evidence claim
+- **THEN** Stage 1 records a proof gap and Stage 2 dispositions it before opening Human Acceptance
+
+#### Scenario: Human Acceptance remains
+- **WHEN** review passes and one or more owner-visible claims remain unresolved
+- **THEN** Change Review presents all remaining labels and lets the owner respond together or request guided handling
+
+#### Scenario: Prior acceptance remains valid after remediation
+- **WHEN** remediation does not change a claim, behavior, evidence, risk, or owner-visible consequence
+- **THEN** Change Review preserves that result and repeats only invalidated Human Acceptance
 
 ## MODIFIED Requirements
 

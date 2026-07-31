@@ -17,6 +17,11 @@ without giving findings or reviewers mutation power.
 - Require every completed Roadmap Develop, Change Initiate, Change Update, and
   Change Execute mutation to enter review automatically before its roadmap,
   complete plan, or delivery result becomes stable.
+- Let an owner manually trigger review of an eligible roadmap, complete plan,
+  or completed delivery even when no mutation caused the entry. The request
+  authorizes review-owned findings, recommendations, and records only; without
+  separately qualified roadmap, planning, or execution authority, no
+  correction may be implemented until the owner approves it.
 - Require a new roadmap, first complete plan, and first completed delivery to
   receive one fresh context-independent review. Later mutations use bounded
   same-context review only when their changed and directly affected surfaces
@@ -31,9 +36,12 @@ without giving findings or reviewers mutation power.
 - Give Plan Review and Change Review parallel two-stage structures. Stage 1
   receives human review input and agent-led findings; Plan Review obtains its
   agent findings through proportional review, while Change Review composes
-  upstream Verify Change and any required isolated review. Stage 2 assesses,
-  evaluates, and dispositions every item through the same method while
-  preserving source and authority.
+  upstream Verify Change and any required isolated review. Stage 2 performs
+  the shared impact assessment for every item: verify the claim, recover
+  protected decisions and evidence, trace the complete affected-surface set,
+  classify the correction, form a governing recommendation and disposition,
+  and determine the exact authority need and lifecycle route while preserving
+  source and authority.
 - Permit Stage 2 to route a bounded correction automatically through Change
   Update or Change Execute when the presiding workflow's already-qualified
   authority covers the exact correction and protected meaning is unchanged.
@@ -52,28 +60,40 @@ without giving findings or reviewers mutation power.
   internal strategic review, Plan Review owns complete plans, Change Review
   owns completed delivery, and no roadmap-review skill or hidden controller is
   added.
+- Give the wrappers lifecycle-appropriate acceptance responsibilities. Plan
+  Review assesses the proposed Automated Evidence and Human Acceptance gates,
+  summarizes the later obligations for the owner, and invites feedback or a
+  request for detail without recording acceptance. Change Review independently
+  verifies delivered Automated Evidence, determines acceptance readiness, and
+  presents and resolves the remaining Human Acceptance gates with the owner.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `governed-review`: Defines automatic mutation-to-review transitions, fresh
-  and bounded modes, independent-review episodes, two-stage finding handling,
-  proportional rigor, source and authority preservation, correction returns,
-  and convergence controls.
+- `governed-review`: Defines automatic mutation and eligible human review
+  triggers, fresh and bounded modes, independent-review episodes, two-stage
+  finding handling, complete impact assessment and recommendations,
+  proportional rigor, source and authority preservation, acceptance
+  responsibilities, correction returns, and convergence controls.
 
 ### Modified Capabilities
 
 - `roadmap-development`: Makes every roadmap mutation enter internal review,
-  requires fresh independent review of a new roadmap or substantively
-  recreated strategy, permits bounded review of reliable corrections, and
-  preserves advisory, nonrecursive, owner-approved roadmap writes.
+  permits eligible owner-triggered review without mutation authority, requires
+  fresh independent review of a new roadmap or substantively recreated
+  strategy, permits bounded review of reliable corrections, and preserves
+  advisory, nonrecursive, owner-approved roadmap writes.
 - `plan-review`: Makes Plan Review the automatic complete-plan review gate,
   applies proportional rigor to every review, permits read-only Explore in its
-  adversarial tier, and owns both stages of human and agent finding handling.
+  adversarial tier, owns both stages of human and agent finding handling, and
+  previews planned evidence and acceptance obligations without resolving them
+  before delivery.
 - `change-review`: Makes Change Review the automatic completed-delivery review
-  gate, composes Verify Change in Stage 1, selects fresh or bounded mode from
-  correction identity, and blocks acceptance until Stage 2 is stable.
+  gate and eligible manual delivery-review entry, composes Verify Change in
+  Stage 1, selects fresh or bounded mode from correction identity, verifies
+  Automated Evidence, and guides the owner through Human Acceptance only after
+  Stage 2 is stable.
 - `change-initiation`: Freezes the first complete plan and hands it
   automatically to fresh independent Plan Review without reviewing or
   reopening authorship.
@@ -123,24 +143,28 @@ without giving findings or reviewers mutation power.
 
 - **Check:** Exercise new-roadmap, first-plan, first-delivery, bounded plan and
   delivery correction, substantively recreated plan and delivery, repeated
-  correction, and unbounded-impact scenarios. Exercise every Plan Review rigor
-  tier, including adversarial read-only Explore.
+  correction, unbounded-impact, and manual human-trigger scenarios. Exercise
+  every Plan Review rigor tier, including adversarial read-only Explore.
 - **Expected result:** Every governed mutation enters review automatically;
-  first results use one context-isolated reviewer; later review stays bounded
-  only with a reliable impact set; renewed episodes are explicit and
-  nonrecursive; and Plan Review rigor is proportional in both modes.
+  every eligible human review request runs even without a mutation; first
+  results use one context-isolated reviewer; later review stays bounded only
+  with a reliable impact set; renewed episodes are explicit and nonrecursive;
+  Plan Review rigor is proportional in both modes; and manual review creates
+  no mutation authority.
 
 #### Automated Evidence 2: Two-stage review preserves ownership and authority
 
 - **Check:** Exercise human Feedback, qualified human Direction, agent
   findings, upstream Verify Change output, no-correction disposition, bounded
   correction under existing authority, missing authority, material choice,
-  owner response after a stop, and correction return routes.
+  owner response after a stop, correction return routes, complete impact
+  assessment, governing recommendation, and affected-surface generation.
 - **Expected result:** Stage 1 preserves every source; Stage 2 dispositions
-  every item consistently; only qualified Direction or inherited workflow
-  authority permits mutation; reviewers and wrappers remain read-only; Update
-  and Execute return exact correction identities; and no workflow
-  self-certifies.
+  every item through the migrated impact-assessment method and records a
+  recommendation, correction class, authority result, and route; only
+  qualified Direction or inherited workflow authority permits mutation;
+  reviewers and wrappers remain read-only; Update and Execute return exact
+  correction identities; and no workflow self-certifies.
 
 #### Automated Evidence 3: The real change uses the new Plan and Change Review gates
 
@@ -161,10 +185,13 @@ without giving findings or reviewers mutation power.
 - **Observation or decision:** From owner guidance and the Plan Review
   procedure, predict the mode and rigor for a first plan, small correction,
   substantively recreated plan, and alternative-rich high-risk plan; identify
-  when Explore may run and who can authorize a correction.
+  when Explore may run, who can authorize a correction, and what Automated
+  Evidence and Human Acceptance obligations will follow delivery.
 - **Expected result:** The owner distinguishes independence from rigor, sees
-  that every plan mutation is reviewed, and identifies the exact boundary
-  between automatic bounded correction and a required owner decision.
+  that automatic and human-triggered review share one contract, identifies the
+  boundary between automatic bounded correction and a required owner decision,
+  and can question or refine the acceptance plan without that preview being
+  recorded as acceptance.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: An owner can predict two-stage delivery disposition
@@ -172,8 +199,9 @@ without giving findings or reviewers mutation power.
 - **Observation or decision:** From owner guidance and Change Review, trace
   human and agent findings through Stage 1, Stage 2, implementation-only
   correction, plan-changing correction, renewed independent review, and
-  acceptance.
+  verification of Automated Evidence and guided Human Acceptance.
 - **Expected result:** The owner identifies the preserved input source,
-  disposition owner, mutation authority, review mode, and exact point where a
-  material consequence returns to human judgment.
+  disposition owner, mutation authority, review mode, verified Automated
+  Evidence, remaining Human Acceptance, and exact point where a material
+  consequence returns to human judgment.
 - **Timing:** After independent review
