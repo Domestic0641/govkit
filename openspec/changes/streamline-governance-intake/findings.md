@@ -286,7 +286,7 @@
 - **Authority and checkpoint:** The owner authorized the three bounded item 6
   corrections and their bounded Change Review after Feedback Item 5 was
   checkpointed and fully executed at
-  `46952fe88d10229536046ab6c4e7ea7648688daa`.
+  `46952fec80fc76bbcc9dcd661cfe734ad35a5b44`.
 - **Implemented corrections:** Roadmap Develop now admits explicitly approved
   direct future-idea preservation without activating an objective or sequence;
   Change Initiate selects and follows its upstream OpenSpec workflow in
@@ -344,7 +344,7 @@
 
 - **Source and checkpoint:** Bounded non-independent Change Review of Feedback
   Item 4 execution checkpoint
-  `52801ea7af56d9cb92335767280312cff0ca752f`.
+  `52801ea126c9d1e2c7cfabb8ba3fada055fad7d3`.
 - **Finding:** Roadmap Develop Eligibility, Authority, and Permitted writes
   correctly admit an explicitly approved future-idea entry without activating
   an objective or sequence, but Procedure step 8 still directs every approved
@@ -366,5 +366,5 @@
 - **Route and status:** Returned to Change Execute under the owner’s existing
   Feedback Item 4 authority. Procedure step 8 and Validation now branch between
   the roadmap and future-ideas entry without changing any other behavior.
-  Implemented and validated pending execution checkpoint and repeated bounded
-  Change Review.
+  Repeated bounded Change Review at `eb6c306` verified the correction and the
+  complete Feedback Item 4 result. Resolved.

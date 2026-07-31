@@ -739,7 +739,7 @@
 
 - **Owner instruction:** “Execute Feedback Item 4’s three bounded item 6
   corrections and perform bounded Change Review.”
-- **Starting checkpoint:** `46952fe88d10229536046ab6c4e7ea7648688daa`,
+- **Starting checkpoint:** `46952fec80fc76bbcc9dcd661cfe734ad35a5b44`,
   with Feedback Item 5 fully executed, all 46 Apply tasks complete, and a clean
   worktree.
 - **Execution-owned paths:** `.agents/skills/roadmap-develop/SKILL.md`,
@@ -941,7 +941,7 @@
 ## Feedback Item 4 bounded review at `52801ea`
 
 - **Review scope:** The three corrected skills at execution checkpoint
-  `52801ea7af56d9cb92335767280312cff0ca752f`, Feedback Item 4, directly
+  `52801ea126c9d1e2c7cfabb8ba3fada055fad7d3`, Feedback Item 4, directly
   imported roadmap, feedback, lifecycle, and accepted-specification context,
   all 46 completed tasks, execution validation, and Git scope.
 - **Completeness:** Apply reports 46 of 46 tasks complete. All three authorized
@@ -979,3 +979,35 @@
   no second fresh-reader run was warranted.
 - **Status:** Implemented and validated pending execution checkpoint and
   repeated bounded review.
+
+## Feedback Item 4 repeated bounded review at `eb6c306`
+
+- **Review scope and mode:** Read-only bounded, non-independent correction
+  review of final Feedback Item 4 delivery at
+  `eb6c30695d35bac1bcf52060d41bd9cfaf651eec`, including all three corrected
+  skills, Review Finding 2, directly imported standards and accepted
+  specifications, Apply state, validation, and Git scope. This review does not
+  replace the fresh full Change Review still required for Feedback Item 5.
+- **Completeness:** Apply remains 46 of 46 tasks complete. The three authorized
+  skill corrections and Review Finding 2 remediation are present at exact
+  execution checkpoints with no missing delivery surface.
+- **Correctness:** Roadmap Develop is discoverable for direct approved
+  future-idea capture; requires explicit approval; prevents objective and
+  sequence activation; and branches both its write and review-record
+  destinations to the future-ideas entry. Change Initiate selects and follows
+  upstream OpenSpec in Procedure. Manage Documentation routes governed batches
+  to a separately invoked current lifecycle owner, including Change Update for
+  an existing complete-plan correction, while prohibiting lifecycle mutation
+  from the supporting skill.
+- **Coherence:** All three skills retain the common nine-section contract and
+  align with their canonical roadmap, lifecycle, feedback, and documentation
+  owners. No accepted specification, plan, roadmap, generated integration,
+  pending change, or deferred draft-timing decision changed.
+- **Validation:** Twelve focused final-behavior assertions passed. Apply reports
+  46/46 complete. Target strict validation passed; all 13 current OpenSpec
+  items passed strict validation with 0 failures; and `git diff --check`
+  passed.
+- **Verdict:** Feedback Item 4 and Review Finding 2 pass bounded Change Review
+  with no remaining defect or decision. The existing Human Acceptance 2 waiver
+  remains a limitation rather than a pass; Feedback Item 5’s fresh full Change
+  Review and expanded Human Acceptance 1 remain outstanding.
