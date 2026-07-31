@@ -1011,3 +1011,58 @@
   with no remaining defect or decision. The existing Human Acceptance 2 waiver
   remains a limitation rather than a pass; Feedback Item 5’s fresh full Change
   Review and expanded Human Acceptance 1 remain outstanding.
+
+## Fresh full Change Review at `2b1264d`
+
+- **Authority, scope, and checkpoint:** The owner's invocation
+  `change-review streamline-governance-intake` authorized independent,
+  read-only review of the complete delivery at
+  `2b1264dcd4455b82d0c70027e5cc7fff4e58fcab` and assessment of the owner's
+  related continuation feedback. Review writes are limited to `findings.md`
+  and this evidence record.
+- **Completeness:** OpenSpec reports all four planning artifacts complete and
+  all 46 Apply tasks complete. Feedback Item 5 delivery is checkpointed at
+  `46952fe`; Feedback Item 4 corrections and Review Finding 2 remediation are
+  checkpointed and verified through `eb6c306` and `2b1264d`. No planned
+  delivery path is missing.
+- **Correctness against the approved plan:** The 364-word managed kernel is
+  below its 450-word limit, its managed root copy remains synchronized, and it
+  implements the approved loading boundary. The kernel requires Governance for
+  mutation and lifecycle-skill work, and each of the eight operational skills
+  independently requires Governance under Required inputs. That behavior
+  matches the current proposal, governed-work delta, tasks, and Automated
+  Evidence 5.
+- **Coherence and clarified objective:** The owner clarified that a complete,
+  reliable governed frame should continue across related Questions, Feedback,
+  comments, Directions, already-authorized within-phase work, and an exact
+  separately invoked next lifecycle action without automatically reloading
+  full Governance. The current plan and delivery cannot meet that objective:
+  their unconditional mutation and lifecycle loading triggers defeat
+  established-frame reuse. Feedback Item 6 records the safe scenario boundary,
+  retained gates, affected surfaces, and required Change Update route.
+- **Verification:** `openspec validate streamline-governance-intake --strict`
+  passed. `openspec validate --all --strict` passed all 13 current items with
+  zero failures. Git scope from the Feedback Item 5 Update baseline
+  `344c1a3` contains only the ten expected planning, delivery, validation, and
+  review-record paths, and the worktree was clean before these review-owned
+  edits. The managed template and root copy match after line-ending
+  normalization, and `git diff --check` passed after the review-record edits.
+  The existing reader proof remains trustworthy for the cases it exercised,
+  but it did not exercise active governed continuation or exact next-phase
+  progression.
+- **Acceptance:** Human Acceptance 1 remains pending and is not presented for
+  acceptance because the owner's feedback rejects the current loading boundary
+  for established governed work. Human Acceptance 2's exact earlier waiver
+  remains current; this review does not convert that waiver into a pass.
+- **Verdict and route:** Blocking accepted Feedback Item 6. There is no
+  implementation defect against the unchanged plan, so Change Execute cannot
+  correct it directly. A separately invoked
+  `change-update streamline-governance-intake` must reconcile the complete
+  plan, followed by separately qualified Change Execute and fresh independent
+  Change Review. Planning, implementation, delivered documentation, accepted
+  specifications, roadmaps, pending changes, and external state remain
+  unchanged by this review.
+- **Limitations:** This review used repository state, current contracts,
+  recorded evidence, and local validation only. It did not repeat the
+  context-isolated reader run because review identified a planning-boundary
+  decision that must be corrected before new delivery proof can be meaningful.

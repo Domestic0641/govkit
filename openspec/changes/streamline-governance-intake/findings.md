@@ -275,8 +275,9 @@
   `.openspec-kit/standards/planning-and-exploration.md`, roadmap draft and
   support-record paths, checkpoint timing, reviewer packet identity, and owner
   approval semantics.
-- **Route and status:** Three bounded item 6 corrections are pending exact
-  owner remediation authority. The roadmap draft-timing decision is a
+- **Route and status:** The three bounded item 6 corrections were implemented
+  and verified through repeated bounded Change Review at `eb6c306`; Review
+  Finding 2 is resolved. The roadmap draft-timing decision remains a
   nonblocking deferral to the required future Change Update of
   `strengthen-project-exploration`. All other observations are resolved as no
   change.
@@ -297,8 +298,8 @@
   current Explore composition, complete-plan and review ownership, partial
   execution eligibility, accepted specifications, roadmaps, generated skills,
   and pending changes remain unchanged.
-- **Status:** Implemented and validated. The execution checkpoint and bounded
-  Change Review remain.
+- **Status:** Implemented, checkpointed, and verified by repeated bounded
+  Change Review at `eb6c306`. Resolved.
 
 ## Feedback Item 5: Avoid routine loading of the full Governance procedure
 
@@ -368,3 +369,90 @@
   the roadmap and future-ideas entry without changing any other behavior.
   Repeated bounded Change Review at `eb6c306` verified the correction and the
   complete Feedback Item 4 result. Resolved.
+
+## Feedback Item 6: Continue a qualified governed frame without reloading Governance
+
+- **Source and checkpoint:** Owner Feedback during fresh full Change Review of
+  `streamline-governance-intake` at
+  `2b1264dcd4455b82d0c70027e5cc7fff4e58fcab`.
+- **Feedback:** Once full Governance has established and verified a governed
+  frame, the agent should be able to handle related Questions, Feedback,
+  comments, and Directions and progress through the governed workflow without
+  reloading full Governance, provided the frame has not changed and the
+  requested action does not require a new frame. For example, an eligible
+  Change Initiate result should be able to proceed to separately authorized
+  Change Execute under the established frame.
+- **Current evidence:**
+  - The managed kernel requires full Governance before every durable state
+    change and before prequalifying, entering, or continuing a governed
+    lifecycle skill.
+  - All eight operational skills unconditionally require reading root
+    `AGENTS.md` and `.openspec-kit/GOVERNANCE.md`.
+  - The approved proposal, governed-work delta, tasks, and Automated Evidence 5
+    intentionally treat mutation and lifecycle-skill qualification as
+    full-Governance triggers.
+  - Governance already keeps a related Question read-only in the current
+    phase, assesses related Feedback there, and lets related Direction continue
+    through impact and authority checks. The stricter loading boundary, rather
+    than the underlying frame model, prevents governed continuation.
+- **Assessment:** Accept as a material plan correction within roadmap item 6.
+  The delivered implementation is complete and correct against the unchanged
+  approved plan, but that plan cannot achieve the clarified objective because
+  it reloads Governance for the very mutations and lifecycle continuations the
+  established frame is intended to govern. “The owner did not request a new
+  frame” is necessary but not sufficient: kernel-only continuation is safe
+  only while every requalification field remains reliable and the requested
+  action is already covered by the frame's authority or authorized sequence.
+- **Kernel-sufficient scenarios:** Full Governance need not reload when a
+  complete visible frame remains reliable and:
+  - the agent answers or investigates an ordinary related Question without
+    mutation;
+  - the agent receives and assesses related Feedback, a comment, or a proposed
+    Direction without yet mutating;
+  - the agent resumes the active workflow after that related read-only
+    exchange;
+  - the agent performs an already-authorized remaining action within the
+    current phase, protected plan, scope, risk, consequences, and evidence
+    dependencies; or
+  - the owner separately invokes the exact next lifecycle action recorded by
+    the current gate or authorized sequence, such as Change Initiate to Change
+    Execute, and the next skill's own exact eligibility and authority gate
+    passes.
+- **Full-Governance scenarios:** Reload or fully requalify when:
+  - no complete reliable frame is visible, or frame fields are missing, stale,
+    conflicting, or invalidated by repository drift;
+  - the target, focus, lifecycle route, protected plan meaning, authority,
+    scope, risk, consequences, evidence dependencies, or trusted checkpoint
+    changes materially;
+  - the request expands permissions, introduces an external or destructive
+    effect, needs an owner override or waiver, changes strategy, or creates an
+    independent outcome;
+  - the requested lifecycle action is not the recorded eligible next action,
+    would skip a retained gate, or depends on an unresolved consequential owner
+    decision; or
+  - exact skill qualification discovers facts that make the preserved frame
+    unreliable.
+- **Retained safeguards:** A preserved frame does not auto-enter a phase,
+  approve mutation, or authorize the next action. Required owner invocation or
+  approval remains required; each operational skill still performs its exact
+  eligibility, authority, overlap, safety, evidence, declaration, checkpoint,
+  and stop gates. The correction removes redundant full-Governance loading,
+  not lifecycle gates.
+- **Planning affected-surface set:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, applicable lifecycle delta specifications,
+  `tasks.md`, this record, and `evidence.md`. Change Update must decide the
+  exact persisted-frame handoff and fallback wording without changing review
+  ownership or silently authorizing phase transitions.
+- **Delivery affected-surface set:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/templates/agents-block.md`, the synchronized managed root
+  `AGENTS.md` block, `.openspec-kit/README.md`, all eight operational skills'
+  conditional Required-input rules, directly affected standards and accepted
+  specifications, scenario and fresh-reader evidence, Human Acceptance 1,
+  repository-local links, strict OpenSpec validation, diff, and execution
+  checkpoint evidence. Accepted specifications and roadmap state remain
+  completion-owned, not review- or update-owned.
+- **Disposition and route:** Blocking accepted Feedback. A separately invoked
+  `change-update streamline-governance-intake` must reconcile the complete plan
+  before any implementation changes. The corrected unchanged plan then returns
+  to Change Execute and fresh independent Change Review. This review neither
+  edits the plan nor authorizes implementation.
