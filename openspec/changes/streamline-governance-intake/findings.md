@@ -140,7 +140,11 @@
   stale-checkpoint variation that requires requalification. Re-run focused
   intake assertions, repository-local links, strict OpenSpec validation, and
   diff checks.
-- **Route and status:** Return the exact implementation-only correction to
-  Change Execute under the owner's already-recorded sequence authority.
-  Review stops without editing Governance and remains blocked pending
-  remediation and a fresh separately invoked Change Review.
+- **Route and result:** Review returned the exact implementation-only
+  correction to Change Execute under the owner's already-recorded sequence
+  authority. Execution replaced the unconditional opening with an establish-
+  once and preserve-related-messages rule while retaining all ten ordered
+  steps and every existing decision input and outcome.
+- **Status:** Remediated at the execution checkpoint recorded in
+  `evidence.md`; a fresh separately invoked Change Review must verify the
+  correction before acceptance.

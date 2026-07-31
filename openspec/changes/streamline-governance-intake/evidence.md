@@ -521,3 +521,54 @@
   recorded execution evidence; it did not delegate another reader or repeat
   exact skill qualification, external publication, installation, or pending-
   plan execution.
+
+## Review Finding 1 remediation
+
+- **Authority and checkpoint:** The owner's approved review → narrow-
+  remediation sequence authorized the exact within-plan correction recorded
+  by Review Finding 1 at review checkpoint
+  `32b6487da2e6fb25d88d16f0e335ae87c2f15e0f`.
+- **Execution scope:** `.openspec-kit/GOVERNANCE.md`, Review Finding 1 in
+  `findings.md`, and this remediation evidence. The approved plan, frame
+  schema, lifecycle owners, authority rules, operational skills, managed
+  instructions, and shared standards remained unchanged.
+- **Correction:** Replaced “Process every owner request in order” and the
+  unconditional instruction to follow every step for every message with an
+  establish-once rule. A first target or requalification trigger completes the
+  ordered procedure; a related later message classifies its input, preserves
+  every reliable field, and performs only the qualification, authority,
+  action, or stop steps it requires.
+- **Related-turn scenario:** Starting from a reliable active-execution frame,
+  the later Question “Why did that validation fail?” keeps the same target,
+  lifecycle position, phase, mode, authority, scope, checkpoint, sequence, and
+  outstanding decisions; remains read-only; requires no requested-skill
+  prequalification or mutation declaration; and returns to the still-approved
+  execution work.
+- **Requalification variation:** “Stop change A and review completed change B”
+  changes the target and lifecycle position, while a stale checkpoint makes
+  the trusted baseline unreliable. Either condition invokes the complete
+  ordered procedure, reconstructs unknown or changed fields, and precedes
+  compatibility routing without inventing exact skill eligibility.
+- **Simulated-reader self-check:** A restricted reread of the revised opening,
+  steps 1 through 5, the two messages above, and the documentation rubric
+  produced the preservation and requalification routes described above. No
+  context-isolated subagent was used because current collaboration
+  instructions prohibit delegation; this is not claimed as fresh or
+  independent evidence.
+- **Focused structural result:** The new establish-once heading, first-target
+  and trigger rule, related-message classification, reliable-field
+  preservation, and conditional later-step rule are present; the old
+  unconditional sentence is absent; and all ten numbered steps plus the
+  `Handoff and final footer` and `Clear communication` anchors remain present.
+- **Validation:** Focused structural assertions passed for the corrected
+  opening and all ten retained steps. All 23 repository-local destinations
+  linked from Governance exist and their fragments resolve. The managed
+  template and root copy remain equivalent; both distribution roots and all
+  eight delivered skills remain present; no consumer refers to the replaced
+  heading; and the established footer and communication anchors retain all
+  inbound consumers. Target strict OpenSpec validation passed, all 13 current
+  items passed strict validation with 0 failures, and `git diff --check`
+  passed with only expected LF-to-CRLF working-copy notices.
+- **Status:** Implementation remediation and invalidated proof are complete.
+  Human Acceptance 1 and Human Acceptance 2 remain pending until fresh post-
+  remediation Change Review.

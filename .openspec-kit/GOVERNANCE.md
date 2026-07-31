@@ -49,10 +49,13 @@ Roadmaps, OpenSpec artifacts, support records, owner decisions, and Git
 checkpoints provide evidence for the frame. They never activate a phase,
 approve an action, or authorize mutation by themselves.
 
-## Process every owner request in order
+## Establish the frame once and process later messages within it
 
-Follow these steps for every message. Complete an earlier step before relying
-on its result in a later one.
+For the first message about a target, or when a requalification trigger occurs,
+complete the ordered procedure below. For a related later message, classify it
+as Question, Feedback, or Direction, preserve every reliable frame field, and
+perform only the qualification, authority, action, or stop steps that the
+message requires.
 
 ### 1. Identify the message and apparent target
 
