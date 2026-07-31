@@ -210,3 +210,94 @@
 - **Identity:** `substantively recreated result`. This is first delivery and
   replaces cross-cutting review ownership and lifecycle contracts, so it
   requires fresh Change Review rather than bounded same-context review.
+
+## Fresh Change Review of delivery `e3f7e22`
+
+- **Entry and mode:** Owner-requested fresh Change Review of first delivery
+  checkpoint `e3f7e22e8fab01849aa6b4eb3316615a60aec5bd`. The starting worktree
+  and index were clean; `main` was one commit ahead of `origin/main`.
+- **Authority:** Review-only inspection, findings, evidence, and checkpoint
+  writes. No implementation, planning, accepted-specification, roadmap,
+  acceptance, completion, push, or publication authority was inferred.
+- **Upstream Verify baseline:** OpenSpec reports all 44 tasks complete. The
+  nine delta capabilities contain 47 requirements and 187 scenarios, and the
+  delivery contains the exact 19 planned paths. Completeness passes at the
+  task and path level. Correctness and coherence do not pass because the
+  delivered Change Review required-input command is unsupported and current
+  owner Feedback changes the intended isolation boundary. The upstream skill's
+  supported Apply context was used after the wrapper's invalid Verify-artifact
+  probe failed.
+- **Stage 1 sources:** Execution evidence; upstream Verify inspection; the
+  governing review's direct repository and Git checks; owner Feedback in
+  `Feedback Item 5`; and `Review Finding 1` and `Review Finding 2` in
+  `findings.md`.
+- **Independent-review profile:** Requested semantic profile
+  `independent-review`, Codex harness, `gpt-5.6-sol`, medium reasoning. One
+  context-isolated read-only reviewer was launched with the frozen packet, but
+  the owner then reported that an already-fresh Change Review should not
+  launch a nested reviewer. The reviewer was interrupted and supplied no
+  result. The governing task had no implementation conversation, but it is not
+  represented as an independent adviser under the delivered owner/adviser
+  split. No passing independent-review claim is made.
+- **Stage 2 disposition and roadmap alignment:** The bootstrap checkpoint and
+  separately invoked review are truthful. The delivered contracts otherwise
+  implement the approved roadmap and plan, but the owner selected a different
+  isolation boundary: first or substantively recreated Plan Review and Change
+  Review results run as fresh lifecycle-review subagents with review-record-
+  only authority and no nested reviewer; smaller reliable corrections receive
+  bounded review in that same review session. This materially conflicts with
+  approved roadmap and plan meaning and routes through Roadmap Develop followed
+  by Change Update and fresh Plan Review. Item 7's outcome remains aligned;
+  its `Ready` status and `change-initiate` pointer are stale and require
+  bounded roadmap reconciliation. The unsupported CLI instruction is a
+  bounded implementation-only correction. All three items remain open because
+  the owner decision did not expand this review-only phase into mutation.
+
+### Independent validation
+
+- `openspec validate unify-governed-review --strict`: passed.
+- `openspec validate --all --strict`: 13 passed, 0 failed.
+- `git diff --check a1a904a..e3f7e22`: passed.
+- Repository-local Markdown target checks passed for all 17 delivered Markdown
+  files; all 17 decoded as strict UTF-8.
+- Mermaid CLI 11.16.0 rendered all four `design.md` diagrams from standard
+  input without creating repository files.
+- Twenty-four focused route assertions passed for fresh, bounded, recreated,
+  and unbounded modes; all four Plan Review rigor tiers; read-only adversarial
+  Explore; manual review authority; both stages; implementation, plan, and
+  roadmap correction routes; alignment; Automated Evidence; Human Acceptance;
+  non-self-certification; and profile defaults and fallback.
+- The canonical profile configuration passed the shared contract. Mutations
+  containing an unknown required profile, missing enabled-harness mapping,
+  unsupported reasoning value, or empty fallback were rejected. An
+  illustrative Pi Agent-shaped complete mapping passed shape validation only;
+  no adapter was installed, enabled, or claimed.
+- `openspec instructions verify --change unify-governed-review --json` failed
+  because `verify` is not an artifact in the installed `spec-driven` schema;
+  `openspec instructions --help` and the upstream Verify skill confirm Apply
+  instructions are the supported context source.
+
+### Evidence and acceptance status
+
+- **Automated Evidence 1:** The execution's structural mode, rigor, route, and
+  profile claims were independently reproduced against the delivered plan.
+  The result is not stable because the recorded owner decision changes fresh
+  Plan Review and Change Review from an in-context owner plus isolated adviser
+  to fresh lifecycle-review subagents with review-record-only authority.
+- **Automated Evidence 2:** Source preservation, Stage 2 disposition,
+  authority, correction-return, and roadmap-alignment text passed focused
+  inspection. The real Change Review entry exposed the unsupported instruction
+  command, so the delivered procedure is not yet executable end to end.
+- **Automated Evidence 3:** The one-off execution stop and separately invoked
+  review match the approved bootstrap exception. The label remains pending
+  because review has open findings, no passing independent-review result, and
+  no stable corrected delivery.
+- **Human Acceptance 1 and Human Acceptance 2:** Not opened. Stage 2 is not
+  stable, the selected review architecture is not yet reflected in the
+  roadmap, plan, or delivery, and acceptance cannot be inferred.
+- **Review result:** Exact roadmap, planning, and delivery correction authority
+  is required. Acceptance and Change Complete remain blocked.
+- **Limitations:** The interrupted isolated reviewer produced no advisory
+  output. The review verified normative and repository behavior locally; it
+  did not execute a later automatic Change Execute-to-Change Review handoff,
+  mutate any governed delivery surface, or test an uninstalled harness.
