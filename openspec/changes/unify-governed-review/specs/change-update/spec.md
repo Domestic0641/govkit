@@ -4,64 +4,67 @@
 
 The Governance Kit SHALL use `change-update` for every authorized edit to an
 existing complete OpenSpec plan, regardless of whether execution has begun or
-whether feedback arrives in the same session. It SHALL leave incomplete
-artifact creation with `change-initiate` and its selected upstream creation
-workflow. It SHALL retain the active parent phase when embedded, SHALL NOT edit
-implementation or authorize delivery, and SHALL NOT review or certify its own
-correction.
+feedback arrives in the same session. It SHALL leave incomplete artifact
+creation with Change Initiate and the selected upstream creation workflow,
+retain the active parent phase when embedded, edit no implementation, authorize
+no delivery, and review or certify no correction.
 
-Every correction SHALL return an exact checkpoint, changed planning surfaces,
-affected-surface set, invalidated review and evidence claims, and limitations.
-When the plan already has a review checkpoint, the result SHALL return to
-bounded Plan Review. Without a prior review checkpoint, it SHALL return to the
-initial Plan Review gate.
+Every completed update SHALL return the prior plan and review checkpoints,
+correction checkpoint, changed planning surfaces, directly affected context,
+invalidated and preserved claims, limitations, unresolved uncertainty, and
+one justified identity: `bounded episode continuation`, `substantively
+recreated result`, or `unbounded - requalification required`. It SHALL hand
+the result automatically to Plan Review.
 
 #### Scenario: Complete pre-execution plan needs correction
-- **WHEN** Plan Review dispositions and authorizes an edit to an existing complete plan before execution
-- **THEN** Change Update owns the planning revision and returns its exact correction identity to the applicable Plan Review path without beginning execution
+- **WHEN** an authorized response requires an existing complete plan to change before execution
+- **THEN** Change Update owns the revision and automatically returns its correction identity to Plan Review
 
 #### Scenario: Incomplete plan needs another artifact
-- **WHEN** a required Apply-ready planning artifact is missing or incomplete
-- **THEN** the request remains with Change Initiate and its upstream artifact-creation workflow rather than entering Change Update
+- **WHEN** a required Apply-ready artifact is missing or incomplete
+- **THEN** the request remains with Change Initiate unless an exact owner override waives that prerequisite for a named path
 
 #### Scenario: Active execution needs a plan correction
 - **WHEN** execution is active and an authorized response requires a planning-artifact edit
-- **THEN** execution retains parent-phase identity, embeds Change Update, and resumes only after Plan Review returns a stable corrected plan and authority covers remaining delivery
+- **THEN** execution retains parent identity, embeds Change Update, and resumes only after Plan Review returns a stable corrected plan and applicable authority
 
-#### Scenario: Completed delivery needs a plan correction
-- **WHEN** Change Review dispositions remediation that requires an existing planning artifact to change
-- **THEN** Change Update returns the correction to initial Plan Review when no applicable plan-review checkpoint exists or bounded Plan Review when one does before any Change Execute remediation resumes
+#### Scenario: Update is widespread
+- **WHEN** a correction substantively recreates the complete plan
+- **THEN** Change Update records that identity and Plan Review starts a fresh independent episode
 
 #### Scenario: Delivery needs only implementation alignment
-- **WHEN** an execution correction aligns delivery to the unchanged approved plan
+- **WHEN** correction aligns delivery to unchanged protected plan meaning
 - **THEN** the correction routes directly to Change Execute without invoking Change Update
 
 ### Requirement: Update uses lifecycle-specific records
 
-Before execution, Change Update SHALL use `plan-review.md` to record material
-human feedback, supplied independent-review output, governing dispositions,
-owner decisions, revisions, correction checkpoint, affected-surface set,
-validation, and return status. Once execution begins, it SHALL record material
-feedback and findings in `findings.md`, proof in `evidence.md`, and the exact
-plan-correction identity needed by initial or bounded Plan Review. The
-governing workflow SHALL write these records; an independent reviewer SHALL
+Before execution, Change Update SHALL use `plan-review.md` to preserve material
+human and agent review input, Stage 2 dispositions, authority, owner decisions,
+revisions, correction identity, validation, and status. Once execution begins,
+it SHALL record material feedback and findings in `findings.md` and proof in
+`evidence.md`. The governing workflow SHALL write records; reviewers SHALL
 remain read-only.
 
 #### Scenario: Human feedback changes a pre-execution plan
-- **WHEN** Plan Review routes authorized human feedback to Change Update before execution
-- **THEN** Update records the input, disposition, decision, changed artifacts, correction checkpoint, impact set, and Plan Review return in `plan-review.md`
+- **WHEN** Change Update applies a qualified correction derived from human input before execution
+- **THEN** it records source, disposition, authority, affected artifacts, correction identity, and result in `plan-review.md`
 
-#### Scenario: Plan correction occurs during or after execution
-- **WHEN** Change Update is embedded after execution has begun
-- **THEN** it preserves the correction and routing in `findings.md`, records revision and validation proof in `evidence.md`, and returns the exact correction identity to Plan Review
+#### Scenario: Agent finding changes a pre-execution plan
+- **WHEN** Plan Review routes a bounded correction derived from an agent finding under existing authority
+- **THEN** Change Update preserves the finding label and records the separately qualified authority and returned impact
+
+#### Scenario: Plan correction occurs after execution begins
+- **WHEN** Change Update is embedded during or after execution
+- **THEN** it preserves correction and routing in `findings.md` and revision proof in `evidence.md`
 
 ## REMOVED Requirements
 
 ### Requirement: Update permits one nonrecursive independent-review round
 
-**Reason:** Change Update is a mutation workflow and may not select or launch a
-reviewer or certify its own correction under the unified review architecture.
+**Reason:** Change Update is a mutation workflow and may not launch or certify
+review. Every complete-plan mutation now returns automatically to Plan Review,
+which selects bounded or renewed-independent mode and proportional rigor.
 
-**Migration:** Material owner feedback about a complete plan is dispositioned
-by Plan Review. Initial independent review runs only in Plan Review, and every
-returned post-review Update receives bounded non-independent Plan Review.
+**Migration:** Human or agent input is dispositioned by the active Plan Review
+or Change Review wrapper. Change Update applies only an authorized plan
+correction and returns an exact correction identity.

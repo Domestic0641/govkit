@@ -1,754 +1,580 @@
 ## Context
 
-The current repository has a safe but asymmetric review baseline:
+The accepted intake architecture already owns the visible governed frame,
+Question/Feedback/Direction classification, protected-plan meaning, authority
+qualification, material-change routing, declarations, stops, and handoffs.
+Review must build on that architecture rather than introduce another router.
 
-- Change Initiate classifies and runs autonomous independent plan review.
-- Direct Plan Review runs only when the owner asks for it, returns actionable
-  findings to Change Update, and does not disposition them.
-- Change Update may run an independent reviewer for some human-feedback
-  updates and validates its own planning correction.
-- Change Review independently reviews completed delivery, dispositions
-  findings, and sends remediation to Change Update or Change Execute.
-- Every remediation currently returns to a separately invoked fresh Change
-  Review, even when a prior review checkpoint can bound what became stale.
+The current review contracts are asymmetric:
 
-Roadmap item 7 replaces that asymmetry with one review architecture for two
-different reviewed objects: complete plans and completed delivery. Early
-planning began from predecessor review checkpoint `4b520ba7`, which still had
-a blocking documentation-routing defect. During this planning action,
-`streamline-governance-intake` corrected and bounded-reviewed that defect,
-clarified point-form declarations, passed both human acceptances, and reached
-review checkpoint `e137aa4`. Completion recovered its partial accepted-spec
-synchronization, archived the change, marked roadmap item 6 Done and item 7
-Ready, and produced accepted checkpoint `5c4ab5d`. The final accepted shape
-used by this plan contains:
+- Roadmap Develop may classify review as optional and reviews an unwritten
+  recommendation before the write.
+- Change Initiate and direct Plan Review divide plan-review ownership.
+- Change Update returns only to an initial-or-bounded rule derived from the
+  existence of an earlier checkpoint.
+- Change Review independently reviews the first delivery but assumes every
+  later correction remains bounded.
+- Human feedback and isolated-review findings share parts of an assessment
+  method but do not enter visibly parallel stages.
+- Findings are advisory, yet the rules do not distinguish that fact from the
+  separate authority a presiding workflow may already possess to apply a
+  bounded correction.
 
-- one visible governed frame with target, lifecycle position, phase, mode,
-  authority, scope, evidence dependencies, checkpoint, sequence, and owner
-  decisions;
-- Question, Feedback, and Direction as the only top-level input meanings;
-- a complete protected-plan boundary and shared consequence reconciliation;
-- Governance as the authority, routing, transition, and stop owner;
-- common action-first skill sections and explicit gate fields;
-- exact affected-surface sets for material corrections; and
-- a compact footer that reports the frame without granting authority.
-
-This plan does not reopen those intake decisions. It consumes them. Review
-begins only after Governance has preserved or requalified the frame and the
-current review wrapper has passed its exact gate.
+Roadmap revision `4b5ce79c0a006dda95849de1b92444af26204408`
+resolved these issues. Its isolated strategic review returned `Decision
+required`; the owner chose mandatory first-result review with proportional
+rigor and authorized one exact planning override to add the missing
+`roadmap-development` delta. This design reconciles the complete plan to that
+decision and therefore requires a new fresh Plan Review before execution.
 
 ### Roadmap trace
 
-- **Objective:** deliver the OpenSpec Governance Kit V1 as a predictable,
-  installable, self-hosted governance workflow.
-- **Item:** 7, `Unify governed review and lifecycle routing`, in the
-  [V1 roadmap](../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
-- **Canonical reasoning:** the
-  [V1 support brief](../../../roadmaps/openspec-governance-kit-v1-brief.md).
-- **Visual reference:** the maintained
-  [governance and review flowchart](../../../roadmaps/openspec-governance-kit-v1-flowchart.md).
-- **Predecessor:** `streamline-governance-intake`; Review Finding 3 and the
-  point-form correction are resolved, both human acceptances passed, and
-  completion checkpoint
-  `5c4ab5d80c5cf8d6c85d76d99c9fb812d23b233b` is the clean accepted baseline.
-  The change is archived, roadmap item 6 is Done, and item 7 is Ready.
-- **Present value:** owners and agents can predict who reviews, who
-  dispositions, who may mutate, how feedback from people or reviewers is
-  treated, and what must happen after a reviewed result changes.
-- **Primary real-use scenario:** deliver this change, enter its new initial
-  Change Review, disposition any human or isolated-review input, route an
-  authorized correction when needed, and review the returned correction
-  through bounded non-independent Change Review without another isolated
-  reviewer.
-- **Later boundary:** `add-toolkit-installation` supplies the first complete
-  source flow through Plan Review, possible bounded plan correction review,
-  Execute, initial Change Review, and possible bounded delivery correction
-  review. `strengthen-project-exploration` must later reconcile its planned
-  extension of `planning-and-exploration.md` with the standard ownership
-  established here.
+Roadmap item 7 requires:
 
-### Constraints
-
-- Preserve roadmap development's one internal independent challenge.
-- Keep direct eligible owner-requested Plan Review unconditional.
-- Keep autonomous Plan Review classifications `required`, `recommended`, and
-  `not needed`.
-- Use at most one isolated reviewer for an initial review episode.
-- Keep bounded correction review in the main governance context.
-- Preserve source identity and authority: owner Feedback and reviewer findings
-  are both Feedback, but they are not interchangeable records; owner Direction
-  may carry authority only after qualification.
-- Keep review wrappers read-only for planning and implementation.
-- Keep mutation workflows unable to certify their own corrections.
-- Keep the whole-model input assessment collapsed. The detailed diagrams below
-  are zooms into that existing box, not another lifecycle router.
-- Preserve the mechanically advanced Ready status for item 7 and perform no
-  additional roadmap mutation during Initiation.
+- automatic review after every governed roadmap, complete-plan, or completed-
+  delivery mutation;
+- fresh context-independent review for a new roadmap, first complete plan,
+  first completed delivery, and any substantively recreated result;
+- bounded same-context review for a later mutation only while its changed and
+  directly affected context is reliable;
+- proportional rigor for every Plan Review, including a highest adversarial
+  mode that may compose read-only OpenSpec Explore;
+- parallel two-stage Plan Review and Change Review wrappers;
+- the same disposition method for human and agent findings while preserving
+  their sources and authority;
+- automatic routing of bounded corrections only within already-qualified
+  presiding-workflow authority; and
+- no reviewer self-mutation, reviewer-triggered recursion, roadmap-review
+  skill, or hidden controller.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Give stable plans and completed delivery parallel review gates with the same
-  two review modes and source-preserving disposition method.
-- Make Plan Review own autonomous and owner-requested plan review, plan
-  feedback dispositions, bounded plan correction review, and stable-plan
-  return.
-- Make Change Review own initial delivery review, delivery feedback
-  dispositions, bounded delivery correction review, and acceptance readiness.
-- Give one shared standard operational ownership of protected-plan review
-  consequences, initial review, bounded review, reviewer output, dispositions,
-  human judgment, records, and correction routing.
-- Require every post-review Update or Execute mutation to return an exact
-  checkpoint and impact set to its review owner.
-- Make owner responses after a stop re-enter Governance assessment or
-  authority qualification before mutation.
-- Keep the final procedures executable from their common section order and
-  exact gate fields.
-- Prove the result through the actual Change Review of this change, focused
-  route and structure checks, and fresh-reader understanding.
+- Make mutation-to-review transitions explicit and automatic.
+- Separate review independence from review rigor.
+- Give every Plan Review a recorded, proportional rigor profile.
+- Define independent-review episode identity, renewal, and convergence.
+- Make Plan Review and Change Review visibly parallel two-stage wrappers.
+- Preserve input source, evidentiary weight, authority, and stable labels.
+- Use existing qualified workflow authority for bounded corrections without
+  treating a finding as authority.
+- Keep review wrappers read-only and mutation workflows non-certifying.
+- Apply the same architecture to Roadmap Develop without a new review skill.
+- Give owners one predictable route from finding to correction, stop, or
+  stable result.
 
 **Non-Goals:**
 
-- No generic worker, orchestration, controller, session database, or hidden
-  phase state.
-- No isolated planner, execution worker, bounded-correction worker, nested
-  worker, or worker per OpenSpec command.
-- No automatic finding remediation, owner-decision inference, acceptance,
-  completion, archive, or successor initiation.
-- No roadmap-review skill or change to roadmap development's review episode.
-- No enhanced Explore behavior or execution of
-  `strengthen-project-exploration`.
-- No installation, upgrade, toolkit synchronization, or execution of
-  `add-toolkit-installation`.
-- No claim that this change's already-created plan passed the new Plan Review
-  gate before that gate existed. The plan receives the current Initiation
-  review required by the governing baseline; if a delivery-time plan
-  correction occurs without an applicable prior Plan Review checkpoint, it
-  enters initial Plan Review rather than mislabeling that review as bounded.
-  The later installation work supplies the first end-to-end use of the new
-  plan gate from the outset.
+- A general worker or multi-agent framework.
+- An isolated planner or execution worker.
+- A roadmap-review entry point separate from Roadmap Develop.
+- Reviewer or review-wrapper mutation.
+- Automatic correction that changes protected meaning, expands scope, or
+  exceeds existing qualified authority.
+- General expansion of OpenSpec Explore, access to the authoring conversation,
+  artifact creation from review Explore, or Explore-led implementation.
+- Automatic acceptance, completion, installation, upgrade, or execution of
+  another change.
+- Editing pending installation or exploration plans during this change.
 
 ## Decisions
 
-### 1. Build on the accepted intake model instead of adding a review router
+### 1. Governance remains the only lifecycle and authority router
 
-Governance remains the only universal frame, authority, routing, transition,
-and stop owner. The new shared review standard begins after Governance has
-classified input and the applicable Plan Review or Change Review gate has
-qualified the target.
+Governance qualifies the target, phase, lifecycle position, scope, authority,
+effects, and stops before a review or mutation workflow acts. Repository state
+does not activate review. The shared review standard starts only after a
+governing workflow has produced or received an eligible stable result.
 
-The review standard does not decide which lifecycle wrapper is eligible from
-raw conversation alone. It defines what the active review owner does with a
-stable target, feedback or findings, a returned correction, and an owner
-response. Plan Review and Change Review state only their local entry,
-permitted records, pass, return, mutation, validation, checkpoint, and stop
-effects.
+The review standard does not interpret raw conversation into lifecycle state.
+It defines review mode, rigor, Stage 1 inputs, Stage 2 dispositions, correction
+returns, and convergence for the already-qualified review owner.
 
-**Why:** this preserves the final `streamline-governance-intake` ownership
-model and prevents a second router from competing with Governance.
+**Alternative rejected:** a central review controller. It would duplicate
+Governance, create hidden lifecycle state, and make review own unrelated
+input.
 
-**Alternative rejected:** create a review controller that receives all input
-and dispatches lifecycle work. It would duplicate Governance, require hidden
-state or broad reconstruction, and wrongly make review own unrelated
-conversation input.
+### 2. Every governed mutation has an automatic review successor
 
-### 2. Consolidate review and response rules in one shared standard
+The following transitions are normative:
 
-Add `.openspec-kit/standards/review-and-response.md` as the complete operational
-owner of:
+- Roadmap Develop mutation -> Roadmap Develop internal review;
+- first Change Initiate plan -> fresh Plan Review;
+- every Change Update plan mutation -> bounded or renewed-independent Plan
+  Review;
+- first Change Execute delivery -> fresh Change Review; and
+- every later Change Execute delivery mutation -> bounded or renewed-
+  independent Change Review.
 
-- protected approved-plan meaning and consequence materiality;
-- shared impact reconciliation for Feedback and Direction;
-- initial independent review classification and packets;
-- reviewer isolation, model choice, findings, and verdicts;
-- Plan Review and Change Review disposition rules;
-- bounded non-independent correction review;
-- affected-surface import and correction-return contracts;
-- human-judgment criteria;
-- pre- and post-execution record rules;
-- owner-response re-entry; and
-- the no-recursive-independent-review boundary.
+Review-owned record and checkpoint writes do not recursively trigger review
+unless they alter evidence on which a reviewed claim depends. A review result
+becomes stable only after all blocking items are dispositioned and every
+required correction return has itself been reviewed.
 
-Delete `feedback-and-corrections.md` after moving its complete rules and update
-every inbound link. Reduce `planning-and-exploration.md` to its upstream
-Explore composition and exploration-oriented boundary, with a direct link to
-the new review standard for independent review. This preserves a coherent
-location for the later `strengthen-project-exploration` plan without leaving
-two review owners.
+**Why:** review is a retained lifecycle successor, not an optional quality
+suggestion, for governed result mutations.
 
-Operations retains exact-path checkpoints, overlap, handoffs, and the local
-record placement summary. Governance retains input classification, authority,
-routing, stops, and the state declaration/footer. Specifications define
-observable behavior but do not copy the operational procedure.
+### 3. Review mode is distinct from review rigor
 
-**Why:** materiality, findings, dispositions, and correction review are one
-decision system. Keeping them in separate standards creates cross-links and
-ownership ambiguity exactly where a fresh agent must predict the route.
+Mode answers whether context separation is required:
 
-**Alternative rejected:** keep both current standards and add a third bounded
-review standard. That would layer another policy surface and preserve the
-current split.
+- **fresh independent:** one context-isolated, read-only reviewer receives a
+  frozen packet; and
+- **bounded same-context:** the governing context reviews only changed and
+  directly affected surfaces.
 
-### 3. Make Plan Review the complete pre-execution review owner
+A new roadmap, first complete plan, and first completed delivery always use
+fresh mode. A later correction uses bounded mode only when its correction
+identity is reliable and protected meaning, consequences, dependencies, and
+invalidated claims remain bounded. A widespread, unbounded, or substantively
+recreated result closes the current episode and starts a new fresh episode.
 
-Change Initiate remains responsible for one complete coherent plan,
-documentation and evidence planning, strict validation, roadmap trace, and the
-frozen initiation checkpoint. It stops at Plan Review and does not select a
-reviewer or disposition review output after handoff.
+Rigor answers how deeply Plan Review challenges the plan. Every Plan Review,
+fresh or bounded, records scope, risk, complexity, uncertainty, reversibility,
+invalidated claims, and credible alternative value, then selects:
 
-Plan Review then owns:
+1. **Verification** for direct correctness and coherence checks.
+2. **Focused challenge** for one or more bounded risks or alternatives.
+3. **Deep challenge** for consequential interactions, uncertainty, or several
+   credible approaches.
+4. **Adversarial premise review** for high-risk, hard-to-reverse, complex, or
+   alternative-rich plans whose assumptions should be actively challenged.
 
-- autonomous `required`, `recommended`, or `not needed` classification;
-- direct `owner-requested` review, which always runs for an eligible target;
-- the one initial isolated reviewer when review runs;
-- material owner Feedback and reviewer-finding dispositions about the stable
-  complete plan;
-- correction routing to Change Update;
-- initial re-entry when correction happened before a review checkpoint;
-- bounded non-independent review when correction happened after a review
-  checkpoint; and
-- return of a stable plan to plan approval or execution readiness.
+Cost cannot waive the first fresh review; it calibrates rigor and packet size.
+An exact owner override is the only waiver route and must record target,
+result, reason, consequences, and limitations.
 
-Plan Review creates no lifecycle phase. It writes only `plan-review.md` and its
-review checkpoint. It never edits planning artifacts or implementation.
+### 4. Adversarial Plan Review may compose Explore only as a read-only probe
 
-**Why:** one wrapper must own both the initial review result and the later
-decision about whether a corrected plan is stable. Sending raw findings to
-Update makes the mutation workflow both disposition owner and effective
-self-reviewer.
+In the highest rigor tier, Plan Review may invoke or follow
+`openspec-explore` to investigate alternative approaches, counterexamples,
+premise failure, hidden coupling, and decision reversibility. The review packet
+contains the frozen plan and evidence but not the authoring conversation or
+private reasoning.
 
-**Alternative rejected:** leave autonomous review inside Initiation and use
-Plan Review only for direct requests. That preserves two plan-review owners and
-two correction return contracts.
+In this composition, Explore:
 
-### 4. Make Change Review the complete completed-delivery review owner
+- remains read-only;
+- creates no OpenSpec or roadmap artifacts;
+- does not implement or auto-capture a future idea;
+- returns evidence, alternatives, trade-offs, and uncertainty to Plan Review
+  Stage 1; and
+- has no disposition or mutation authority.
 
-Change Review distinguishes:
+**Alternative rejected:** turning adversarial review into a second planner.
+That would blur authorship and review, expand Explore globally, and allow a
+review helper to change the target it must assess.
 
-- **initial review:** first completed frozen delivery, one isolated read-only
-  reviewer, full plan/requirements/standards/evidence assessment; and
-- **bounded correction review:** delivery changed after a Change Review
-  checkpoint, same governance context, only changed surfaces and directly
-  imported context, no isolated reviewer.
+### 5. Plan Review and Change Review use parallel two-stage wrappers
 
-In both modes, Change Review owns material owner Feedback and reviewer-finding
-dispositions about completed delivery. It writes findings and evidence, keeps
-planning and delivery read-only, routes authorized mutation, and blocks
-acceptance while any affected review claim is stale.
+Both wrappers use this structure:
 
-An implementation-only correction routes to Change Execute and returns to
-bounded Change Review. A plan-changing correction routes to Change Update,
-then initial Plan Review when no applicable plan-review checkpoint exists or
-bounded Plan Review when one does. Change Execute may resume only after Plan
-Review returns a stable corrected plan and applicable execution authority.
-The resulting delivery correction returns to bounded Change Review.
+1. **Stage 1 - receive findings.** Preserve a stable label, source, claim,
+   evidence, confidence or limitation, suggested remedy, and affected surface.
+2. **Stage 2 - assess, evaluate, and dispose.** Verify the claim, classify
+   protected-meaning and consequence effects, record one governing
+   disposition, determine authority, and return a stable result, correction
+   route, owner decision, or requalification.
 
-**Why:** the review owner must verify the identity and consequences of the
-result it reviewed. A new isolated reviewer after every bounded remediation is
-more expensive, discards useful stable context, and obscures which claims
-actually became stale.
+Plan Review obtains agent findings through its selected proportional review
+process. Change Review composes upstream `openspec-verify-change` for
+requirements, task, implementation, evidence, and coherence verification and
+adds one isolated reviewer in fresh mode. Human review input can enter either
+wrapper at Stage 1.
 
-**Alternative rejected:** keep every post-remediation Change Review fresh and
-independent. It gives useful independence but repeats the full review, cannot
-express a stable unaffected claim set, and does not create Plan Review/Change
-Review parity.
+Human Feedback and agent findings are advisory. Qualified human Direction may
+supply exact authority. Existing presiding-workflow authority is assessed
+separately and may already cover a bounded correction. Source identity is
+never collapsed merely because the same disposition method applies.
 
-### 5. Preserve feedback source and separate assessment from authority
+### 6. Stage 2 may route bounded correction under existing authority
 
-The shared method accepts three relevant inputs at an active review gate:
+A review owner may automatically route Change Update or Change Execute only
+when Stage 2 proves all of the following:
 
-- material owner Feedback;
-- a fresh isolated-review finding, which is advisory Feedback; and
-- owner Direction.
+- the correction is warranted and exact;
+- protected plan or roadmap meaning is unchanged;
+- paths, scope, permissions, external effects, destructive effects, risk, and
+  acceptance consequences remain inside authority already qualified for the
+  presiding workflow;
+- no consequential human choice remains; and
+- the mutation workflow will return an exact correction identity for review.
 
-All three use the same evidence and consequence assessment. The review owner
-records `accept`, `reject`, `defer`, or `pending owner decision` as its own
-governing disposition. Source and authority stay distinct:
+If any condition fails, the wrapper stops with the exact authority, decision,
+or lifecycle requalification required. A finding never grants authority. The
+reviewer and wrapper remain read-only; the mutation workflow performs the
+write.
 
-- owner Feedback requests assessment only;
-- reviewer findings supply advice only;
-- owner Direction may authorize only the smallest exact result whose scope and
-  effects Governance qualifies; and
-- the review owner's disposition recommends and routes but does not itself
-  grant mutation authority.
+**Why:** limited automatic correction preserves an authorized workflow's
+ability to fix errors and optimizations without converting review advice into
+power or silently changing substantive intent.
 
-Input about an incomplete plan remains with Change Initiate. Input during
-active unfinished execution remains with Change Execute. Input about roadmap,
-prompt-driven, reviewed, accepted, completed, archived, or another target
-remains with its current eligible owner.
+### 7. Correction identity controls episode continuation or renewal
 
-**Why:** using one assessment method removes duplicated reasoning without
-turning every human suggestion into Direction or every reviewer remedy into
-authority.
+Change Update and Change Execute return:
 
-### 6. Make correction identity the mutation/review interface
-
-Change Update and Change Execute return a compact, exact correction identity:
-
-- prior review checkpoint;
+- prior review and mutation checkpoints;
 - correction checkpoint;
-- changed planning, implementation, documentation, and record surfaces;
-- affected requirements and settled decisions;
-- directly affected dependencies and operations;
-- invalidated validation, evidence, and acceptance claims;
-- failure, recovery, rollback, and risk consequences;
-- unaffected claims that remain stable; and
-- limitations or a reason the correction cannot be bounded.
+- exact changed surfaces;
+- directly affected requirements, decisions, dependencies, documentation,
+  proof, evidence, acceptance, failure, recovery, security, permissions,
+  external effects, and risk;
+- invalidated review claims and preserved unaffected claims;
+- limitations and unresolved uncertainty; and
+- one justified identity: `bounded episode continuation`, `substantively
+  recreated result`, or `unbounded - requalification required`.
 
-The review owner verifies this identity against Git, plan, records, and
-evidence. It imports only the additional context required to assess the changed
-claims honestly. A mutation workflow may validate its implementation or plan,
-but that validation is delivery evidence, not correction-review certification.
+The review owner verifies the return against Git and durable records. The
+mutation workflow may validate its work but cannot certify review scope or
+pass its own correction.
 
-Every further mutation of the reviewed plan, delivery, or an evidence
-dependency that invalidates a review claim produces another correction
-identity and another bounded review. Ordinary review-record and checkpoint
-writes do not recursively trigger correction review unless they change
-reviewed evidence. If the affected set cannot be bounded reliably, review
-requalifies a material plan, strategy, or independent outcome.
+A bounded correction stays in the same episode. A governing workflow may
+close an episode and freeze a substantively recreated result for one new
+independent episode. Reviewer findings do not directly start reviewers, and
+repeated reframing without convergence stops for lifecycle or owner judgment.
 
-**Why:** a stable return contract makes bounded review inspectable and prevents
-same-context correction review from becoming either a ceremonial diff glance
-or an unbounded repeat of initial review.
+### 8. Roadmap Develop owns strategic review parity
 
-### 7. Re-enter Governance after every stop
+Roadmap Develop retains one workflow and one owner. After any approved roadmap
+or support-surface mutation it automatically reviews the result before calling
+it stable:
 
-When Plan Review or Change Review stops for missing authority, a required
-correction, owner judgment, or an unbounded result, a later owner response does
-not jump directly into Update or Execute.
+- a new roadmap uses one fresh isolated reviewer;
+- a later reliably bounded correction may use same-context review; and
+- a widespread, unbounded, or substantively recreated strategy starts one new
+  independent episode.
 
-- Exact approval or decision returns to Governance scope and authority
-  qualification.
-- Changed Direction returns to impact assessment.
-- Decline or deferral returns to disposition; it becomes nonblocking only when
-  the review owner records that result.
-- Unresolved input remains stopped.
+Roadmap review uses the same Stage 1 source preservation, Stage 2 disposition,
+authority, correction-return, episode, and convergence rules. The reviewer is
+advisory. Bounded correction may use already-qualified Roadmap Develop
+authority, but new protected strategy, paths, or consequences require owner
+approval. Roadmap artifacts remain owner-approved project-owned writes.
 
-**Why:** this directly composes the final intake model and prevents a stopped
-proposal from becoming stale or overbroad mutation authority.
+When mandatory isolation cannot run, Roadmap Develop returns an exact frozen
+packet for a fresh manual task. Same-context self-review is never represented
+as independent. Only an exact recorded owner override may waive the fresh
+review requirement.
 
-### 8. Use these flowcharts as the implementation design
+### 9. Plan Review owns the complete pre-execution gate
 
-The diagrams adapt the roadmap flowcharts into the exact change-local plan.
-They zoom into the whole model's existing input-assessment box and do not
-define another router.
+Change Initiate freezes and checkpoints the first complete Apply-ready plan,
+then hands it automatically to Plan Review and becomes terminal for that
+change. Plan Review selects fresh mode and proportional rigor, completes both
+stages, and returns a stable plan or a correction/decision route.
 
-#### Shared feedback and correction loop
+Every later complete-plan mutation belongs to Change Update and returns
+automatically to Plan Review. Plan Review decides bounded continuation versus
+renewed independence from the returned correction identity, not merely from
+whether an old checkpoint exists. Direct owner-requested review of an eligible
+complete plan always runs and uses the same proportional process.
+
+Plan Review writes only its review record and checkpoint. It does not edit the
+plan or authorize execution.
+
+### 10. Change Review owns the completed-delivery gate
+
+Every completed Change Execute result enters Change Review automatically.
+Fresh mode runs upstream Verify Change and one context-isolated reviewer;
+bounded mode runs Verify over the correction identity and directly affected
+context without claiming independence.
+
+Stage 2 routes:
+
+- implementation-only correction through Change Execute when existing
+  qualified authority covers it;
+- plan-changing correction through Change Update and automatic Plan Review,
+  then Change Execute only after a stable corrected plan and applicable
+  execution authority;
+- strategic correction to Roadmap Develop; and
+- an independent outcome to a separate change.
+
+Acceptance remains blocked while a required correction, owner decision,
+unreliable correction identity, or stale affected review claim remains.
+
+### 11. Stops always re-enter Governance qualification
+
+After a stop, an exact owner approval or decision returns to Governance scope
+and authority qualification. Changed Direction, decline, or deferral returns
+to shared assessment. Unresolved input remains stopped. No owner response
+jumps directly to mutation.
+
+### 12. Records preserve both stages and stable labels
+
+Before execution, `plan-review.md` preserves review episodes, mode and rigor,
+Stage 1 human and agent inputs, Stage 2 dispositions, authority results,
+correction identities, stops, and the stable-plan checkpoint. After execution,
+`findings.md` and `evidence.md` preserve Change Review verification, isolated
+findings, human input, dispositions, corrections, review returns, limitations,
+acceptance, and completion readiness.
+
+Existing `Feedback Item N` and `Review Finding N` labels remain stable through
+correction. Passing review with no material item does not require an empty
+`findings.md`. Delivery tasks remain implementation and evidence work; review,
+acceptance, and completion results stay in their lifecycle records.
+
+## Flowcharts
+
+### Automatic mutation-to-review sequence
+
+```mermaid
+flowchart LR
+    RM[Roadmap Develop mutation] --> RMR[Automatic internal roadmap review]
+    IN[First complete plan] --> PR[Automatic Plan Review]
+    UP[Change Update mutation] --> PR
+    EX[Change Execute mutation] --> CR[Automatic Change Review]
+    RMR --> RS[Stable roadmap]
+    PR --> PS[Stable plan]
+    CR --> DS[Stable reviewed delivery]
+```
+
+### Parallel two-stage wrapper
 
 ```mermaid
 flowchart TD
-    SRC{Source and meaning}
-    HF[Human Feedback]
-    AF[AI reviewer finding<br/>advisory Feedback]
-    DIR[Human Direction]
-    AS[Shared assessment<br/>evidence, consequences, affected surfaces]
-    POS{Stable target at active gate}
-    PR[Plan Review dispositions<br/>complete pre-execution plan]
-    CR[Change Review dispositions<br/>completed delivery]
-    OTHER[Current lifecycle owner<br/>incomplete plan, active execution, roadmap, other]
-    RESULT{Governing result}
-    STABLE[No correction or<br/>recorded nonblocking result]
-    AUTH{Governance rechecks<br/>scope and authority}
-    HOLD[Stop for exact owner<br/>decision or authority]
-    RESP{Owner response}
-    MUT[Authorized Change Update<br/>or Change Execute]
-    RETURN[Correction checkpoint<br/>changed surfaces + impact set]
-    BOUNDED[Bounded non-independent review<br/>by the same review owner]
-    REFRAME[Requalify plan, strategy,<br/>or independent outcome]
+    W{Plan Review or Change Review}
+    H[Human review input]
+    A[Agent-led review findings]
+    S1[Stage 1: receive and preserve source]
+    S2[Stage 2: assess, evaluate, dispose]
+    OK[Stable reviewed result]
+    B[Bounded correction]
+    M[Material, unbounded, or authority gap]
+    Q{Existing presiding-workflow authority?}
+    MUT[Change Update or Change Execute]
+    IMP[Correction checkpoint and identity]
+    HOLD[Stop for owner decision, authority, or requalification]
 
-    SRC --> HF --> AS
-    SRC --> AF --> AS
-    SRC --> DIR --> AS
-    AS --> POS
-    POS -->|plan at Plan Review| PR --> RESULT
-    POS -->|delivery at Change Review| CR --> RESULT
-    POS -->|another lifecycle position| OTHER
-    RESULT -->|no correction| STABLE
-    RESULT -->|correction warranted| AUTH
-    RESULT -->|decision required| HOLD
-    RESULT -->|material or unbounded| REFRAME
-    AUTH -->|qualified| MUT --> RETURN --> BOUNDED --> RESULT
-    AUTH -->|not authorized| HOLD
-    HOLD --> RESP
-    RESP -->|exact approval or decision| AUTH
-    RESP -->|changed Direction, decline, or defer| AS
-    RESP -->|unresolved| HOLD
+    W --> A --> S1
+    H --> S1
+    S1 --> S2
+    S2 -->|no correction or nonblocking disposition| OK
+    S2 -->|bounded correction warranted| B --> Q
+    S2 -->|material or unbounded| M --> HOLD
+    Q -->|yes| MUT --> IMP --> W
+    Q -->|no| HOLD
 ```
 
-#### Final Plan Review process
+### Plan Review mode and rigor
 
 ```mermaid
 flowchart TD
-    PLAN[First complete frozen plan]
-    GATE{Plan Review gate}
-    CLASS{Trigger}
-    NONE[Not needed<br/>record reason, no reviewer]
-    RECOMMEND{Recommended review<br/>owner choice}
-    DECLINED[Declined<br/>record nonblocking, no reviewer]
-    INITIAL[Required, accepted recommended,<br/>or owner-requested]
-    ISO[One isolated read-only reviewer]
-    OUT[Advisory findings and verdict]
-    HF[Material human Feedback<br/>about this stable plan]
-    DISP[Plan Review shared assessment<br/>and source-specific disposition]
-    RESULT{Result}
-    STABLE[Stable plan]
-    HOLD[Stop for owner decision<br/>or required correction]
-    RESP{Owner response}
-    AUTH{Governance qualifies<br/>scope and authority}
-    UPDATE[Change Update]
-    IMPACT[Plan correction checkpoint<br/>changed surfaces + impact set]
-    PRIOR{Prior review checkpoint?}
-    BOUNDED[Bounded Plan Review<br/>same context, no isolated reviewer]
-    REFRAME[Requalify material plan,<br/>strategy, or outcome]
-    READY[Plan approval or<br/>execution readiness]
+    P[Complete-plan mutation]
+    M{First, substantively recreated, or unbounded?}
+    F[Fresh context-independent episode]
+    B[Bounded same-context review]
+    R{Proportional rigor}
+    V[Verification]
+    C[Focused challenge]
+    D[Deep challenge]
+    A[Adversarial premise review]
+    E[Read-only OpenSpec Explore]
+    S[Stage 1 then Stage 2]
 
-    PLAN --> GATE --> CLASS
-    CLASS -->|not needed| NONE --> STABLE
-    CLASS -->|recommended| RECOMMEND
-    RECOMMEND -->|accepted| INITIAL
-    RECOMMEND -->|declined| DECLINED --> STABLE
-    CLASS -->|required or owner-requested| INITIAL --> ISO --> OUT --> DISP
-    HF --> DISP
-    DISP --> RESULT
-    RESULT -->|no correction or nonblocking result| STABLE
-    RESULT -->|correction warranted| AUTH
-    RESULT -->|decision or required correction| HOLD
-    RESULT -->|material or unbounded| REFRAME
-    AUTH -->|qualified| UPDATE --> IMPACT --> PRIOR
-    AUTH -->|not authorized| HOLD
-    HOLD --> RESP
-    RESP -->|exact approval or decision| AUTH
-    RESP -->|changed Direction, decline, or defer| DISP
-    RESP -->|unresolved| HOLD
-    PRIOR -->|no| GATE
-    PRIOR -->|yes| BOUNDED --> DISP
-    STABLE --> READY
+    P --> M
+    M -->|yes| F --> R
+    M -->|no and reliable boundary| B --> R
+    R --> V --> S
+    R --> C --> S
+    R --> D --> S
+    R --> A --> E --> S
 ```
 
-#### Final Change Review process
+### Change Review correction loop
 
 ```mermaid
 flowchart TD
-    DELIVERY[First completed frozen delivery]
-    ISO[One isolated read-only reviewer]
-    OUT[Advisory findings and verdict]
-    HF[Material human Feedback<br/>about completed delivery]
-    DISP[Change Review shared assessment<br/>and source-specific disposition]
-    RESULT{Result}
-    STABLE[Stable reviewed delivery]
-    HOLD[Stop for owner decision<br/>or required remediation]
-    RESP{Owner response}
-    AUTH{Governance qualifies<br/>scope and authority}
-    KIND{Plan change needed?}
-    UPDATE[Change Update]
-    PIMPACT[Plan checkpoint + impact set]
-    PPRIOR{Applicable prior<br/>Plan Review checkpoint?}
-    PINITIAL[Initial Plan Review]
-    PBOUND[Bounded Plan Review]
-    EXEC[Change Execute]
-    DIMPACT[Delivery checkpoint<br/>changed surfaces + impact set]
-    DBOUND[Bounded Change Review<br/>same context, no isolated reviewer]
-    REFRAME[Requalify plan, strategy,<br/>or independent outcome]
-    ACCEPT[Owner acceptance]
+    D[Completed-delivery mutation]
+    M{First, substantively recreated, or unbounded?}
+    F[Fresh isolated review]
+    B[Bounded same-context review]
+    V[Stage 1: Verify Change plus findings]
+    S[Stage 2: disposition]
+    K{Correction changes protected plan meaning?}
+    U[Change Update]
+    P[Automatic Plan Review]
+    E[Change Execute]
+    I[Correction checkpoint and identity]
+    OK[Stable reviewed delivery]
+    H[Stop for authority or decision]
 
-    DELIVERY --> ISO --> OUT --> DISP
-    HF --> DISP
-    DISP --> RESULT
-    RESULT -->|no correction or nonblocking result| STABLE
-    RESULT -->|correction warranted| AUTH
-    RESULT -->|decision or required remediation| HOLD
-    RESULT -->|material or unbounded| REFRAME
-    AUTH -->|qualified| KIND
-    AUTH -->|not authorized| HOLD
-    HOLD --> RESP
-    RESP -->|exact approval or decision| AUTH
-    RESP -->|changed Direction, decline, or defer| DISP
-    RESP -->|unresolved| HOLD
-    KIND -->|yes| UPDATE --> PIMPACT --> PPRIOR
-    PPRIOR -->|no| PINITIAL
-    PPRIOR -->|yes| PBOUND
-    PINITIAL -->|stable plan + execution authority| EXEC
-    PINITIAL -->|another correction or decision| HOLD
-    PBOUND -->|stable plan + execution authority| EXEC
-    PBOUND -->|another correction or decision| HOLD
-    KIND -->|no| EXEC
-    EXEC --> DIMPACT --> DBOUND --> DISP
-    STABLE --> ACCEPT
+    D --> M
+    M -->|yes| F --> V
+    M -->|no and reliable boundary| B --> V
+    V --> S
+    S -->|stable| OK
+    S -->|correction| K
+    S -->|material, unbounded, or authority missing| H
+    K -->|yes| U --> P
+    P -->|stable plan and execution authority| E
+    K -->|no and authority exists| E
+    E --> I --> D
 ```
-
-### 9. Keep review isolation narrow and explicit
-
-Initial Plan Review, initial Change Review, and roadmap development's existing
-internal challenge may use isolated reviewers. Bounded correction review,
-feedback assessment, Change Update, Change Execute, completion, documentation
-edits, and ordinary questions remain in the main governance context.
-
-The initial reviewer is selected before packet construction, receives an exact
-frozen checkpoint, and returns only categorized findings and one verdict. A
-stronger model or reasoning level may be selected when risk warrants it.
-Reviewer findings never trigger another isolated reviewer. Same-context
-self-review is never called independent.
-
-**Why:** isolation adds value when challenging a frozen result without the
-author's conversation. It adds cost and loses useful stable context for bounded
-correction review.
-
-### 10. Preserve one visible record history per lifecycle side
-
-Before execution, `plan-review.md` preserves:
-
-- autonomous or owner-requested trigger;
-- initial review packet and reviewer configuration;
-- human Feedback and isolated-review findings with stable labels;
-- governing dispositions and owner decisions;
-- Change Update correction identities;
-- bounded Plan Review results; and
-- current stable-plan status and limitations.
-
-After execution begins, `findings.md` preserves material Feedback Items and
-Review Findings, dispositions, routes, and resolution state. `evidence.md`
-preserves actual Change Review, correction, bounded-review, acceptance, and
-lifecycle proof.
-
-Passing review with no material item still creates no empty findings file.
-Tasks remain delivery-only and contain no review, acceptance, completion,
-archive, or roadmap-transition checkbox.
 
 ## Documentation Plan
 
 ### Scope element: Shared review and response contract
 
-- **Audience and lasting need:** agents maintaining or using the kit need one
-  executable source for initial review, bounded correction review,
-  source-preserving dispositions, correction returns, and owner-response
-  re-entry.
-- **Document and location:**
-  `.openspec-kit/standards/review-and-response.md`.
-- **Action:** `ADD`.
-- **References to update:** Governance, operations, planning and exploration,
-  the six review-related skills, roadmap development, and the kit README.
-  Delete `feedback-and-corrections.md` only after all inbound links move.
-- **Proof:** structural ownership and link checks, focused route scenarios,
-  strict validation, and a fresh-reader procedure check.
+- **Audience and need:** all governed workflows need one durable operational
+  source for automatic review, modes, rigor, stages, authority, correction
+  return, and convergence.
+- **Document:** `.openspec-kit/standards/review-and-response.md`.
+- **References to update:** Governance, operations and handoffs, planning and
+  exploration, six affected operational skills, and the kit README.
+- **Proof:** direct-link, duplication, terminology, responsibility, and
+  executable-path checks.
 
-### Scope element: Plan Review procedure
+### Scope element: Plan Review and adversarial Explore
 
-- **Audience and lasting need:** agents invoking or receiving a complete plan
-  need to identify trigger, reviewer mode, disposition owner, correction
-  return, stable-plan result, and stop.
-- **Document and location:** `.agents/skills/plan-review/SKILL.md`.
-- **Action:** `UPDATE`.
-- **References to update:** Change Initiate, Change Update, Change Execute,
-  Change Review, Governance, the kit README, and shared standards.
-- **Proof:** section/gate structure checks and plan-flow scenarios covering
-  `not needed`, initial isolated review, human and reviewer feedback, owner
-  response, Update return, and repeated bounded review.
+- **Audience and need:** agents and owners need to predict mode, rigor,
+  independence, alternative exploration, correction authority, and stops for
+  every complete-plan mutation.
+- **Documents:** `.agents/skills/plan-review/SKILL.md` and
+  `.openspec-kit/standards/planning-and-exploration.md`.
+- **Proof:** all four rigor tiers, fresh and bounded modes, read-only Explore,
+  no authoring-context access, and no artifact/mutation routes.
 
-### Scope element: Change Review procedure
+### Scope element: Change Review and Verify composition
 
-- **Audience and lasting need:** agents reviewing delivery and owners deciding
-  remediation or acceptance need to distinguish initial and bounded modes and
-  understand plan-changing remediation.
-- **Document and location:** `.agents/skills/change-review/SKILL.md`.
-- **Action:** `UPDATE`.
-- **References to update:** Change Update, Change Execute, Plan Review,
-  Governance, the kit README, and shared standards.
-- **Proof:** section/gate structure checks and delivery-flow scenarios covering
-  initial review, both feedback sources, implementation-only remediation,
-  plan-changing remediation, repeated bounded review, and acceptance blocking.
+- **Audience and need:** reviewers and owners need to trace verification,
+  isolated findings, human input, correction routes, and acceptance.
+- **Document:** `.agents/skills/change-review/SKILL.md`.
+- **Proof:** first and later delivery routes, two stages, implementation-only
+  and plan-changing correction, renewed episodes, and acceptance blocking.
 
-### Scope element: Mutation workflow return contracts
+### Scope element: Mutation return contracts
 
-- **Audience and lasting need:** agents applying plan or delivery corrections
-  need exact output obligations and a clear prohibition on self-certification.
-- **Document and location:** `.agents/skills/change-update/SKILL.md` and
+- **Audience and need:** Update and Execute need an exact, non-certifying
+  interface back to review.
+- **Documents:** `.agents/skills/change-update/SKILL.md` and
   `.agents/skills/change-execute/SKILL.md`.
-- **Action:** `UPDATE`.
-- **References to update:** Plan Review, Change Review, operations, and shared
-  review rules.
-- **Proof:** focused correction-identity assertions and representative
-  plan/delivery return scenarios.
+- **Proof:** checkpoint, changed/affected surfaces, invalidated/preserved
+  claims, limitations, episode identity, and automatic handoff checks.
 
 ### Scope element: First-plan and roadmap review ownership
 
-- **Audience and lasting need:** planning agents need to know where initial
-  authorship stops and which existing internal roadmap review remains.
-- **Document and location:** `.agents/skills/change-initiate/SKILL.md`,
-  `.agents/skills/roadmap-develop/SKILL.md`, and
-  `.openspec-kit/standards/planning-and-exploration.md`.
-- **Action:** `UPDATE`.
-- **References to update:** Plan Review and the kit README.
-- **Proof:** ownership and no-recursive-review checks plus strict validation.
+- **Audience and need:** authors need clear terminal and review boundaries.
+- **Documents:** `.agents/skills/change-initiate/SKILL.md` and
+  `.agents/skills/roadmap-develop/SKILL.md`.
+- **Proof:** mandatory fresh first review, bounded later review, no separate
+  roadmap-review skill, no recursive reviewer, and owner-approved writes.
 
-### Scope element: Owner lifecycle orientation
+### Scope element: Owner orientation
 
-- **Audience and lasting need:** owners need a concise explanation of when an
-  isolated reviewer runs, why correction review is bounded and not
-  independent, who dispositions feedback, and which decisions remain theirs.
-- **Document and location:** `.openspec-kit/README.md`.
-- **Action:** `UPDATE`.
-- **References to update:** direct links to the new shared standard and review
-  skills.
-- **Proof:** documentation-neighborhood audit, link checks, and one
-  context-isolated fresh-reader observation.
+- **Audience and need:** owners need a concise mental model of review mode,
+  rigor, stages, source, authority, and correction.
+- **Document:** `.openspec-kit/README.md`.
+- **Proof:** context-isolated fresh-reader observation and link checks.
 
-### Scope element: Managed agent entry point and maintained roadmap flowchart
+### Scope element: Canonical standards inventory
 
-- **Audience and lasting need:** all agents need concise routing; roadmap
-  readers need the approved target model.
-- **Document and location:** `.openspec-kit/templates/agents-block.md`, the
-  synchronized root managed block, and the V1 roadmap flowchart.
-- **Action:** `NONE`.
-- **References to update:** none unless execution finds a direct contradiction.
-- **Proof:** compare the final implementation to these surfaces. The managed
-  block already routes review through lifecycle owners without copying review
-  mechanics, and the roadmap flowchart already depicts the target architecture
-  implemented by this plan. Any material contradiction requires Change Update
-  before adding an unplanned write.
-
-### Scope element: Canonical roadmap support inventory
-
-- **Audience and lasting need:** roadmap readers need the standards inventory
-  to name the shared review standard that the approved target architecture
-  actually delivers.
-- **Document and location:** the `Standards model` inventory in
+- **Audience and need:** maintainers need the factual accepted-standards list
+  to match the distributed payload.
+- **Document:** only the `Standards model` count and inventory in
   `roadmaps/openspec-governance-kit-v1-brief.md`.
-- **Action:** `UPDATE`.
-- **References to update:** only the count and filenames in that factual
-  inventory; do not change roadmap outcome, sequence, status, proof, or other
-  strategy.
-- **Proof:** compare the inventory with the delivered standard files and run
-  focused roadmap-support link, scope, and diff checks.
+- **Proof:** exact-passage diff, filename, distribution, and link checks.
+- **Boundary:** roadmap outcome, sequence, status, proof architecture, and the
+  maintained flowchart are already revised target artifacts and are not
+  execution writes.
 
 ## Implementation Write Set and Evidence Dependencies
 
 ### Planned implementation writes
 
 - `.openspec-kit/GOVERNANCE.md`;
-- `.openspec-kit/README.md`;
 - `.openspec-kit/standards/review-and-response.md`;
-- `.openspec-kit/standards/feedback-and-corrections.md` (delete after
-  migration);
 - `.openspec-kit/standards/planning-and-exploration.md`;
 - `.openspec-kit/standards/operations-and-handoffs.md`;
+- deletion of `.openspec-kit/standards/feedback-and-corrections.md` after
+  migration;
+- `.agents/skills/roadmap-develop/SKILL.md`;
 - `.agents/skills/change-initiate/SKILL.md`;
 - `.agents/skills/plan-review/SKILL.md`;
 - `.agents/skills/change-update/SKILL.md`;
 - `.agents/skills/change-execute/SKILL.md`;
 - `.agents/skills/change-review/SKILL.md`;
-- `.agents/skills/roadmap-develop/SKILL.md`;
-- `roadmaps/openspec-governance-kit-v1-brief.md` (only the standards-model
-  count and inventory);
+- `.openspec-kit/README.md`;
+- only the `Standards model` count and inventory in
+  `roadmaps/openspec-governance-kit-v1-brief.md`;
 - `openspec/changes/unify-governed-review/tasks.md`;
 - `openspec/changes/unify-governed-review/evidence.md`; and
-- `openspec/changes/unify-governed-review/findings.md` only when a material
-  execution item warrants it.
+- `openspec/changes/unify-governed-review/findings.md` only when Change Review
+  produces a material finding.
 
-Planning artifacts may change only through Change Update after Initiation
-creates its checkpoint. Execution does not edit accepted specifications,
-roadmap outcome, sequence or status, the maintained flowchart, predecessor
-records, pending plans, generated `.codex/skills/`, root project
-documentation, installation state, external repositories, or archives. Its
-only roadmap-support write is the exact factual standards inventory above.
+No accepted specification, roadmap outcome/sequence/status, maintained
+flowchart, generated `.codex/skills/`, pending-plan artifact, archive, external
+repository, or managed root block is an execution write.
 
 ### Evidence dependencies
 
-- V1 roadmap item 7, the canonical support brief, and the maintained
-  flowchart;
-- accepted `governed-work`, `plan-review`, `change-initiation`,
-  `change-update`, `change-execution`, and `change-review` specifications;
-- the current predecessor delivery, review finding, accepted specifications,
-  Governance, standards, skills, README, and managed instruction baseline;
-- all current inbound links to `feedback-and-corrections.md` and
-  `planning-and-exploration.md`;
-- the unchanged pending `add-toolkit-installation` and
-  `strengthen-project-exploration` plans and their overlapping future write
-  sets;
-- the exact execution and later review checkpoints;
-- stable proposal evidence and acceptance labels; and
-- current Git status and unrelated dirt.
-
-Any concurrent change to an implementation write or evidence-dependency path
-requires the overlap analysis to determine whether only a focused check must
-be repeated or work must stop and be sequenced.
+- roadmap checkpoint `4b5ce79c0a006dda95849de1b92444af26204408` and its
+  recorded isolated strategic review;
+- this corrected plan's required fresh independent Plan Review checkpoint;
+- accepted `roadmap-development`, `governed-work`, `plan-review`,
+  `change-initiation`, `change-update`, `change-execution`, and
+  `change-review` specifications;
+- accepted intake completion `5c4ab5d80c5cf8d6c85d76d99c9fb812d23b233b`;
+- current upstream OpenSpec Explore, Update, Apply, Verify, and validation
+  behavior;
+- current pending installation and exploration overlap state;
+- execution and later Change Review checkpoints;
+- primary real source-repository route evidence; and
+- Mermaid, link, UTF-8, distribution, scope, and diff validation.
 
 ## Risks / Trade-offs
 
-- **The shared standard becomes too broad** -> keep Governance, operations,
-  lifecycle skills, and project documentation ownership explicit; use the
-  shared standard only for review and response rules that must stay coherent.
+- **Automatic review creates ceremony** -> keep all first reviews mandatory
+  but calibrate Plan Review rigor and packet size proportionally; keep later
+  review bounded when the impact is reliable.
 - **Bounded review becomes ceremonial** -> require an exact correction
-  identity, verify it against Git and records, import directly affected
-  context, and requalify when the scope cannot be bounded honestly.
-- **Bounded review silently becomes full review** -> record the changed
-  surfaces and imported context; treat repeated full import as a reconsideration
-  trigger rather than calling it bounded.
-- **Same-context review is mislabeled independent** -> reserve
-  `independent` for the initial isolated reviewer and use
-  `bounded non-independent` consistently in standards, skills, records, and
-  owner documentation.
-- **The mutation workflow effectively certifies itself** -> require return to
-  the review-owning wrapper and keep review wrappers read-only for planning
-  and delivery.
-- **Owner Feedback is mistaken for authority** -> preserve source and meaning,
-  record the review owner's disposition separately, and re-enter Governance
-  before mutation.
-- **Plan-changing delivery remediation bypasses Plan Review** -> make stable
-  initial or bounded Plan Review, selected from the applicable prior
-  checkpoint, plus execution authority explicit prerequisites for resuming
-  Change Execute.
-- **Standard relocation breaks later plans** -> keep a focused
-  `planning-and-exploration.md` surface for later exploration work and record
-  both pending plans as reconciliation dependencies.
-- **The accepted intake baseline drifts before execution** -> re-read
-  predecessor completion checkpoint `5c4ab5d` and current accepted specs at
-  execution qualification and use Change Update if protected plan meaning or
-  an affected path changed.
-- **The flowcharts drift from prose** -> treat the diagrams as design
-  projections, verify every node and transition against specs and procedures,
-  and update the planning artifact through Change Update if the design changes.
+  identity and directly affected context rather than a diff glance.
+- **Bounded review silently becomes full review** -> renew independence when
+  the result is widespread, substantively recreated, or cannot be bounded.
+- **Independent review recurses** -> only a governing workflow may close an
+  episode and freeze one new result; reviewer findings never launch reviewers.
+- **Automatic correction exceeds authority** -> require Stage 2 to prove exact
+  scope, protected-meaning preservation, effects, risk, and inherited
+  authority before routing mutation.
+- **Human and AI input are collapsed** -> preserve source, evidentiary weight,
+  and authority even though the disposition method is shared.
+- **Adversarial Explore becomes a planner** -> enforce read-only probe output,
+  frozen packet input, no authoring conversation, no artifacts, and no
+  implementation.
+- **Mutation workflows certify themselves** -> require every correction
+  identity to return to the review owner.
+- **Universal isolation cannot run** -> use an exact manual fresh-task packet
+  or an explicit recorded override; never mislabel same-context review.
+- **Pending plans inherit stale review assumptions** -> requalify installation
+  and exploration after this result instead of editing them now.
+- **Distributed rules diverge** -> give the new standard one canonical owner
+  and link consumers instead of copying procedures.
 
 ## Migration Plan
 
-1. At execution qualification, verify accepted and archived
-   `streamline-governance-intake` completion checkpoint `5c4ab5d` and re-read
-   its final roadmap transition, resolved Review Finding 3, point-form
-   correction, and acceptance results.
-2. Reconcile the approved plan through Change Update if the predecessor's
-   accepted final shape changes an assumption, path, review consequence, or
-   proof obligation recorded here.
-3. Add the shared review-and-response standard, move complete review and
-   correction rules into it, and keep Governance and operations boundaries
-   intact.
-4. Rewrite Plan Review and Change Review around their initial and bounded
-   gates.
-5. Update Initiate, Update, Execute, and Roadmap Develop to compose the shared
-   standard and exact return contracts.
-6. Remove the old feedback-and-corrections standard only after all inbound
-   references point to the new canonical owner; reduce planning and
-   exploration without removing the future exploration extension point.
-7. Update owner orientation and the support brief's exact standards-model
-   count and inventory; verify that the remaining brief, managed block,
-   roadmap, and roadmap flowchart remain accurate without edits.
-8. Run focused route, ownership, structure, record, link, strict-validation,
-   and fresh-reader checks; record actual results in `evidence.md`.
-9. Checkpoint execution and stop before initial Change Review.
-10. Use the new Change Review itself for the first real isolated delivery
-    review. If remediation is authorized, prove the bounded correction loop
-    through Change Execute and bounded Change Review.
+1. Verify the accepted intake dependency, roadmap checkpoint, corrected plan
+   review checkpoint, pending-plan state, and exact execution scope.
+2. Add the shared review-and-response standard and move complete shared rules
+   before deleting the prior feedback-and-corrections standard.
+3. Update Governance, operations, and planning/exploration links and
+   boundaries.
+4. Rewrite Plan Review and Change Review around automatic entry, mode
+   selection, both stages, authority, and convergence.
+5. Update Initiate, Update, Execute, and Roadmap Develop handoffs and return
+   identities.
+6. Reconcile owner orientation and the exact standards inventory.
+7. Exercise the automated evidence, fresh-reader check, strict validation,
+   exact scope, and source checkpoint.
+8. Stop at automatic fresh Change Review. After acceptance and completion,
+   requalify `add-toolkit-installation` and `strengthen-project-exploration`
+   under the new contracts before either executes.
 
-Rollback is Git revert of the exact execution checkpoint before accepted-spec
-synchronization or distribution. Because the migration changes only
-source-controlled Markdown procedures and records, rollback restores the prior
-review ownership without data migration. If partial execution leaves both old
-and new standards referenced, stop without checkpointing that unsafe state;
-restore coherence within the approved write set before continuing.
+Rollback uses the pre-execution Git checkpoint and restores the old standard
+and consumers together. A partial state containing both operational owners is
+not releasable.
 
 ## Open Questions
 
-No owner design decision remains for the planning checkpoint. The dependency
-is accepted, archived, and Done at `5c4ab5d`; item 7 is Ready. Execution
-qualification must verify that checkpoint and the accepted review contracts
-have not drifted. A material difference routes to Change Update; an unchanged
-baseline permits execution under the approved plan.
+No owner decision remains in this plan. Execution qualification must verify
+that the fresh Plan Review checkpoint is current and that upstream Explore and
+Verify composition still support the specified read-only and evidence
+boundaries. Any drift that changes those assumptions returns to Change Update.

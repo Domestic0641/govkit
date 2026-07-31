@@ -1,0 +1,107 @@
+## MODIFIED Requirements
+
+### Requirement: Proportional independent roadmap review
+
+After every authorized mutation to a project-owned roadmap or its governed
+support surfaces, Roadmap Develop SHALL enter internal review automatically
+before representing the strategic result as stable. A new roadmap SHALL
+receive one fresh context-independent review. A later mutation MAY use bounded
+same-context review only when its correction identity proves the changed and
+directly affected strategy remains reliable and bounded. A widespread,
+unbounded, or substantively recreated strategy SHALL start one new independent-
+review episode.
+
+Roadmap review depth SHALL remain proportional to consequences, uncertainty,
+reversibility, decision cost, invalidated claims, and credible alternative
+value rather than roadmap size. The mandatory fresh mode SHALL NOT be waived
+by a `recommended` or `not needed` classification; only an exact recorded owner
+override may waive it.
+
+#### Scenario: Owner approves a new roadmap
+- **WHEN** Roadmap Develop writes and checkpoints an owner-approved new roadmap
+- **THEN** it automatically obtains one fresh context-independent review before representing the roadmap as stable
+
+#### Scenario: Clear bounded roadmap correction completes
+- **WHEN** an authorized roadmap correction is reversible, directly supported, and has a reliable changed and affected surface set
+- **THEN** Roadmap Develop may review it in the governing context with proportional depth
+
+#### Scenario: Strategic mutation recreates the roadmap
+- **WHEN** an authorized correction changes objective, sequence, architecture, scope, dependencies, or proof so widely that the prior review is not an honest baseline
+- **THEN** Roadmap Develop closes the prior episode and starts one fresh independent-review episode
+
+#### Scenario: Roadmap size alone does not determine review
+- **WHEN** a roadmap has many items but low uncertainty and no consequential alternative
+- **THEN** Roadmap Develop does not select review depth solely from item count or document length
+
+### Requirement: Roadmap review remains advisory and nonrecursive
+
+For fresh review, Roadmap Develop SHALL select an isolated reviewer before
+building a frozen packet containing the checkpointed roadmap result, relevant
+support surfaces, challenge instructions, evidence, and output contract. For
+bounded review it SHALL inspect only changed and directly affected context.
+The reviewer SHALL remain read-only and advisory.
+
+Roadmap Develop SHALL use two stages: Stage 1 SHALL preserve human and agent
+review inputs and their sources; Stage 2 SHALL assess and disposition every
+finding against evidence, protected strategy, consequence, and authority. It
+MAY automatically apply a bounded correction when already-qualified Roadmap
+Develop authority covers unchanged protected meaning, exact paths, and
+effects. A material or unbounded correction SHALL stop for owner approval,
+judgment, or requalification.
+
+A reviewer finding SHALL NOT directly launch another isolated reviewer. Only
+Roadmap Develop may close an episode and freeze one substantively recreated
+authorized result for a new independent episode. Repeated reframing without
+convergence SHALL stop.
+
+#### Scenario: Reviewer challenges the strategic result
+- **WHEN** fresh roadmap review runs
+- **THEN** one isolated reviewer returns prioritized findings, evidence or confidence, remedies, and a verdict without writing roadmap artifacts
+
+#### Scenario: Bounded defect fits existing authority
+- **WHEN** Stage 2 verifies an error or optimization that preserves protected strategy and fits qualified Roadmap Develop authority
+- **THEN** Roadmap Develop applies the exact correction and reviews its returned impact without requesting redundant authority
+
+#### Scenario: Review requires owner judgment
+- **WHEN** evidence and prior decisions do not resolve more than one credible consequential strategic option
+- **THEN** Roadmap Develop presents the exact decision, options, consequences, evidence, recommendation, and blocked effect
+
+#### Scenario: Correction substantively recreates strategy
+- **WHEN** an authorized correction makes the prior episode an invalid review baseline
+- **THEN** Roadmap Develop records episode closure and starts one new independent episode rather than a reviewer-triggered recursive round
+
+#### Scenario: Review does not replace write approval
+- **WHEN** review identifies a new protected strategic change or a new project-owned path
+- **THEN** Roadmap Develop obtains exact owner approval before that mutation
+
+### Requirement: Honest roadmap continuation without an isolated reviewer
+
+When mandatory fresh review cannot run automatically, Roadmap Develop SHALL
+preserve the checkpointed result as review-pending and return an exact packet
+for independent review in a fresh task. It SHALL NOT represent same-context
+self-review as independent or the roadmap as stable.
+
+When the owner supplies manual independent-review output, Roadmap Develop SHALL
+verify packet identity, process it through both stages, and resume without
+launching another reviewer. An owner MAY waive mandatory fresh review only by
+an exact override naming the target and result and accepting the recorded
+consequences and limitations.
+
+Bounded same-context review SHALL NOT require an isolated worker when its
+boundary remains reliable.
+
+#### Scenario: Mandatory fresh review waits for manual review
+- **WHEN** an isolated reviewer is unavailable for a new or substantively recreated roadmap
+- **THEN** Roadmap Develop returns a self-contained packet and leaves the checkpointed roadmap review-pending
+
+#### Scenario: Manual review output returns
+- **WHEN** the owner returns output from an independent fresh task
+- **THEN** Roadmap Develop verifies packet identity and dispositions findings without another independent-review round
+
+#### Scenario: Bounded review needs no isolated worker
+- **WHEN** a later roadmap correction has a reliable bounded identity
+- **THEN** Roadmap Develop completes proportional same-context review without mislabeling it independent
+
+#### Scenario: Owner waives mandatory fresh review
+- **WHEN** the owner explicitly waives fresh review for one exact roadmap target and checkpoint
+- **THEN** Roadmap Develop records the override, consequences, and limitations before representing the result as stable

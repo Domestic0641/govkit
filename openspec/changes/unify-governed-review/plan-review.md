@@ -1,5 +1,12 @@
 ## Required independent review of the first complete plan
 
+> Historical review record: this section and Review Findings 1-7 describe the
+> original first-plan episode. The owner-directed material revision recorded in
+> `Feedback Item 1` substantively recreates the plan, so the earlier readiness
+> result is superseded for execution eligibility. It remains durable evidence
+> and does not satisfy the fresh Plan Review now required for the corrected
+> checkpoint.
+
 - **Classification:** `required`.
 - **Reason:** The plan changes cross-cutting review ownership, six lifecycle
   contracts, shared standards, reviewer isolation, correction return paths,
@@ -197,7 +204,7 @@
 - **Status:** Corrected through embedded Change Update; validation recorded
   below.
 
-## Correction validation and current readiness
+## Historical correction validation and superseded readiness
 
 - **OpenSpec:** `openspec validate unify-governed-review --strict` passes.
   `openspec validate --all --strict` passes all 13 current items with zero
@@ -221,6 +228,69 @@
   format; and Git shows only this untracked change root.
 - **Owner decisions:** None. Every finding has one standards- and
   roadmap-determined correction within the authorized planning outcome.
-- **Current result:** All accepted review corrections are coherent and
+- **Historical result:** All accepted review corrections were coherent and
   strict-valid. The plan is Apply-ready at the initiation gate and awaits its
   exact `initiate:` checkpoint.
+
+## Feedback Item 1: Make review automatic, proportional, two-stage, and authority-aware
+
+- **Source and classification:** Owner Feedback followed by qualified owner
+  Direction. The input is strategic and materially changes lifecycle
+  sequencing, review mode, review rigor, Roadmap Develop behavior, Explore
+  composition, and bounded-correction authority.
+- **Stage 1 input:** The owner required automatic review after every Roadmap
+  Develop, Change Initiate, Change Update, and Change Execute mutation;
+  mandatory context-independent review for every new roadmap, first complete
+  plan, and first completed delivery; bounded later review only over the
+  mutation and directly affected context; renewed independence for widespread
+  or substantively recreated results; proportional rigor for every Plan
+  Review; adversarial Plan Review access to read-only OpenSpec Explore;
+  parallel two-stage Plan Review and Change Review wrappers; equivalent intake
+  and disposition for human and AI review input; and automatic bounded
+  correction under already-qualified presiding-workflow authority.
+- **Strategic review input:** A context-isolated, read-only roadmap reviewer
+  assessed checkpoint `2d1d21daf55e075696e5cfd4701bf909553b0a48` and returned
+  `Decision required`. It identified the missing roadmap-development delta,
+  episode-convergence ambiguity, source/authority ambiguity, proportional-
+  rigor and Explore boundaries, and pending-plan migration needs. It also
+  surfaced the human-judgment question whether first-result review must remain
+  universal despite its cost.
+- **Stage 2 governing disposition:** `accept` the architecture and all bounded
+  reviewer corrections. The owner resolved the judgment in favor of mandatory
+  first-result isolation with proportional rigor. Findings remain advisory;
+  they grant no authority. The governing workflow may route bounded
+  corrections only under separately qualified presiding-workflow authority.
+- **Authorized workflow sequence:** Roadmap Develop first, then Change Update,
+  then stop at a fresh Plan Review. Roadmap Develop checkpoint
+  `4b5ce79c0a006dda95849de1b92444af26204408` records the revised strategy,
+  isolated review disposition, owner judgment, and pending-plan migration.
+- **Exact override:** The owner expressly waived Change Update's existing-
+  artifacts-only prerequisite only for
+  `openspec/changes/unify-governed-review/specs/roadmap-development/spec.md`.
+  No other missing artifact or path is authorized. The recorded risk is schema
+  drift; mitigation is the one-file limit, coherent reconciliation across the
+  complete plan, strict validation, and a fresh independent Plan Review.
+- **Correction:** Proposal, design, tasks, seven existing delta specifications,
+  and this record are reconciled; the authorized roadmap-development delta is
+  added. Evidence labels `Automated Evidence 1-3` and `Human Acceptance 1-2`
+  remain stable while their checks now cover the revised claims.
+- **Affected-surface set:** all planning artifacts under this change root,
+  including eight delta capabilities; the future shared standard; Governance,
+  operations, planning/exploration, six affected operational skills, kit README,
+  factual support-brief standards inventory, execution evidence, automatic
+  fresh Change Review, and later requalification of the two pending plans.
+- **Correction identity:** `substantively recreated result`. The prior
+  independent-review episode is closed for readiness purposes because the
+  mutation changes core review triggers, authority, roadmap behavior, plan
+  rigor, Explore composition, implementation paths, tests, and acceptance.
+- **Validation:** `openspec validate unify-governed-review --strict` passes;
+  `openspec validate --all --strict` passes all 13 current items; upstream
+  Apply instructions discover eight delta capabilities and 37 pending tasks
+  in state `ready`; all 13 change-local files decode as strict UTF-8; relative
+  links and Mermaid fence structure pass; and `git diff --check` passes. No
+  Mermaid renderer is installed, so rendered syntax remains an execution proof
+  obligation.
+- **Current status:** The Change Update checkpoint is pending. Once created,
+  that exact corrected checkpoint SHALL enter one fresh context-independent
+  Plan Review before execution; the earlier plan reviewer and roadmap reviewer
+  do not satisfy that gate.
