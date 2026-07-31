@@ -216,13 +216,27 @@
 
 ## Human Acceptance 1: The owner can predict what a related turn will do
 
-- **Status:** Pending post-review owner judgment.
+- **Status:** Waived by the owner after passing Change Review.
+- **Waiver source:** Owner instruction “waive both” at review checkpoint
+  `9c61a9c0b4056d468d5304aed076fd90bf94f66e`.
+- **Known limitation:** Completion will not include an explicit owner
+  observation that the related Question, Feedback, within-plan Direction,
+  material Direction, and incompatible phase-request routes are predictable in
+  practice. Automated Evidence 1 and 4 and independent review remain the
+  available proof; the waiver is not a pass.
 - **Required timing:** After independent delivery review and any remediation,
   before completion.
 
 ## Human Acceptance 2: The owner can follow a governed action from entry to stop
 
-- **Status:** Pending post-review owner judgment.
+- **Status:** Waived by the owner after passing Change Review.
+- **Waiver source:** Owner instruction “waive both” at review checkpoint
+  `9c61a9c0b4056d468d5304aed076fd90bf94f66e`.
+- **Known limitation:** Completion will not include an explicit owner
+  observation that one representative rewritten skill can be followed from
+  eligibility through its gates, permitted writes, checkpoint, and stop.
+  Structural checks and independent review remain the available proof; the
+  waiver is not a pass.
 - **Required timing:** After independent delivery review and any remediation,
   before completion.
 
@@ -657,3 +671,13 @@
   focused review with no blocking defect. This assessment does not design or
   approve item 7’s eventual wording and does not satisfy Human Acceptance 1 or
   Human Acceptance 2, which remain pending.
+
+## Owner acceptance waivers at `9c61a9c`
+
+- **Owner instruction:** “waive both,” referring to Human Acceptance 1 and
+  Human Acceptance 2 presented after passing Change Review.
+- **Result:** Human Acceptance 1 and Human Acceptance 2 are both recorded as
+  `waived`, not `passed`. Each acceptance section records its unmet observation
+  and known proof limitation.
+- **Review gate:** No blocking finding or unresolved owner decision remains.
+  The reviewed delivery is eligible for separately invoked Change Complete.
