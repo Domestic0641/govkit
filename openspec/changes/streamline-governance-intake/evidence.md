@@ -225,3 +225,115 @@
 - **Status:** Pending post-review owner judgment.
 - **Required timing:** After independent delivery review and any remediation,
   before completion.
+
+## Feedback Item 1 remediation
+
+- **Authority:** The owner approved the exact previously proposed correction
+  after execution checkpoint
+  `7cb41e646f8565df8cb3c0ee8376a324272a3a4d`.
+- **Route:** Change Execute remediation under the unchanged approved plan.
+- **Approved result:** Make target identification the first operational intake
+  step; define the governed frame, each field, and its normal source; explain
+  how to preserve or reconstruct it; and define deterministic broad skill
+  compatibility while leaving exact artifact, prerequisite, path, overlap,
+  safety, and approval checks with each skill.
+- **Write set:** `.openspec-kit/GOVERNANCE.md`, `findings.md`, `tasks.md`, and
+  this `evidence.md`.
+- **Evidence dependencies:** Managed template, kit README, correction and
+  Operations standards, all eight skills, delta specifications, V1 strategy,
+  Git checkpoint, and the focused automated and reader checks invalidated by
+  the correction.
+- **Starting state:** `main` at
+  `7cb41e646f8565df8cb3c0ee8376a324272a3a4d`; tracked index and worktree
+  clean; unrelated untracked `output/` excluded.
+- **Status:** Remediation in progress. Human Acceptance 1 and Human Acceptance
+  2 remain pending after fresh independent review.
+
+### Corrected procedure and affected surface
+
+- **Implementation:** Governance is now a ten-step front-door procedure:
+  identify the message and apparent target; find the visible frame; preserve,
+  reconstruct, or requalify it; determine mode and broad lifecycle owner;
+  prequalify a requested skill; determine authority; declare state; act; stop;
+  and return control.
+- **Frame definition:** The contract defines target, lifecycle position or
+  gate, phase, mode, authority, approved scope and evidence dependencies,
+  checkpoint, authorized sequence, and outstanding decisions, including each
+  field's normal evidence source.
+- **Compatibility method:** Coarse prequalification projects only confirmed
+  target, lifecycle position or gate, phase, mode, apparent authority, and
+  checkpoint. It rejects before invocation only when those reliable values
+  prove a contradiction; otherwise it sends the requested skill forward as a
+  candidate for exact qualification. It performs none of the exact discovery
+  reserved to the skill.
+- **Scope result:** Only `.openspec-kit/GOVERNANCE.md` and the three
+  change-local execution records changed. The managed entry block and
+  `.openspec-kit/README.md` were inspected and remain accurate. No roadmap,
+  accepted specification, generated skill, archive, pending plan, or
+  distribution-root change occurred.
+
+### Remediation fresh-reader evidence
+
+- **Packet:** `.openspec-kit/GOVERNANCE.md`; intended owner task of predicting
+  request routing; intended agent task of deterministic intake; constraints
+  preserving workflow ownership, avoiding a controller or lifecycle database,
+  and retaining exact qualification in action skills; and the documentation
+  standard's completeness, accuracy, and effectiveness lenses. Planning
+  history and conversation context were excluded.
+- **Configuration:** One context-isolated, read-only `gpt-5.6-terra` reader at
+  low reasoning with no inherited conversation and no file-write authority.
+- **Comprehension:** The reader accurately restated the ten-step loop,
+  target-first intake, visible-frame reconstruction, broad lifecycle mapping,
+  proven-contradiction versus candidate prequalification, exact authority
+  boundary, declaration, execution, stop, and footer.
+- **Accepted recommendations:** Added a bridge from a qualified prompt-driven
+  direct mutation to existing repository instructions and shared standards;
+  clarified that documentation belonging to an active governed change remains
+  with that change's lifecycle owner; linked protected-plan meaning at its
+  first procedural use; and retained link-compatible footer and communication
+  headings.
+- **Rejected recommendations:** A controller, persistent lifecycle store,
+  intake database, duplicated exact qualification tests, or another lifecycle
+  phase remained out of scope.
+- **Encoding observation:** The reader's console rendered typographic
+  characters as mojibake. A direct UTF-8 read found no replacement or common
+  mojibake code points, so no file-encoding defect was established.
+- **Result and limitation:** Passed after bounded local clarifications. No
+  repeat reader was required because the accepted edits did not materially
+  rewrite the reviewed procedure. The reader did not inspect skills,
+  standards, repository state, or planning history; automated and manual
+  cross-document checks cover those dependencies.
+
+### Revalidated automated evidence
+
+- **Automated Evidence 1:** Focused assertions over the actual Governance text
+  passed for target-first classification, all nine frame fields and their
+  sources, preservation and reconstruction triggers, lifecycle owners,
+  six-field projection, clear incompatibility, candidate handoff, no exact
+  discovery, prompt-driven direct action, documentation precedence, complete
+  declaration, and final footer. This reruns the intake and scenario proof
+  invalidated by the correction.
+- **Automated Evidence 2:** The ten numbered steps occur exactly in order;
+  the existing nine-section structure and gate fields of all eight skills
+  remain unchanged; the managed root and template blocks are equivalent; the
+  kit README still points to Governance; and the legacy
+  `#handoff-and-final-footer` and `#clear-communication` consumers remain
+  valid. This reruns the structural, terminology, and managed-copy proof.
+- **Automated Evidence 3:** A repository-local Markdown link and anchor check
+  passed 83 destinations across 27 changed or directly affected files.
+  `.openspec-kit/distribution.txt` still contains only `.agents/skills/` and
+  `.openspec-kit/`. `openspec validate streamline-governance-intake --strict`
+  passed, and `openspec validate --all --strict` passed all 13 items with 0
+  failures. `git diff --check` passed with only expected LF-to-CRLF
+  working-copy notices.
+- **Remaining limitation:** These checks establish contract content,
+  cross-document links, plan validity, and scope. Human Acceptance 1 and Human
+  Acceptance 2 remain pending post-review owner judgment.
+- **Staged-set result:** Explicit-path staging contains exactly four
+  remediation-owned files: `.openspec-kit/GOVERNANCE.md`, `findings.md`,
+  `tasks.md`, and `evidence.md`. `git diff --cached --check` passed, there are
+  no unstaged tracked changes, and unrelated untracked `output/` remains
+  outside the index. The resulting `execute:` commit SHA is reported in the
+  execution handoff because a commit cannot contain its own SHA.
+- **Status:** Remediation execution complete and ready for its local
+  checkpoint.

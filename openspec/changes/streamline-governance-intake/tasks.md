@@ -53,3 +53,9 @@
 - [x] 7.3 Re-read the complete implementation against the proposal, all delta requirements and scenarios, the design decisions, documentation plan, task ledger, accepted strategy, and current standards; remove avoidable complexity and reconcile every changed or directly affected surface.
 - [x] 7.4 Record Automated Evidence 1, Automated Evidence 2, and Automated Evidence 3 with their exact commands or observations, results, relevant paths or outputs, checkpoints when applicable, and limitations in `evidence.md`; leave Human Acceptance 1 and Human Acceptance 2 pending for post-review owner judgment.
 - [x] 7.5 Run `git diff --check`, inspect the exact action-owned diff and staged names, confirm no unrelated or pending-plan path is staged, update the task ledger only from actual proof, and prepare the exact execution-owned set for the required `execute:` checkpoint.
+
+## 8. Remediate Feedback Item 1
+
+- [x] 8.1 Record and implement Feedback Item 1 by restructuring `.openspec-kit/GOVERNANCE.md` as an ordered request-handling procedure that identifies the apparent target first, defines every governed-frame field and its normal source, explains preservation and reconstruction, and makes coarse skill compatibility deterministic without duplicating exact skill qualification.
+- [x] 8.2 Inspect the managed entry block and kit README for affected summaries, run one context-isolated fresh-reader check over the rewritten Governance procedure, apply every useful within-plan comment, and rerun the invalidated scenario, structure, terminology, managed-copy, and repository-local link checks.
+- [x] 8.3 Reconcile Feedback Item 1, Automated Evidence 1-3, and limitations in `findings.md` and `evidence.md`; run target and all-item strict validation plus `git diff --check`; inspect and stage only the exact remediation-owned files; and create the required `execute:` checkpoint.
