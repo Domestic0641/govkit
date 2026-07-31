@@ -110,6 +110,36 @@ rationale live in the
 - **Supporting rationale:** See
   [Explicit fast workflow](future-ideas-brief.md#explicit-fast-workflow-for-small-changes).
 
+## Bounded representation recovery during change completion
+
+- **Possible value:** Let Change Complete recover from a demonstrated
+  representation-only specification-sync failure, such as inconsistent line
+  endings or a leading UTF-8 byte-order mark, without abandoning otherwise
+  valid accepted delivery or broadening into semantic repair authority.
+- **Evidence and boundary:** Completion of `streamline-governance-intake`
+  required preservation of an existing accepted scenario during sync and then
+  exposed a parser failure caused by mixed line endings and a leading marker
+  before `## Purpose`. Any future rule must apply only before archive, to the
+  exact synchronized accepted-spec paths, and only when decoded requirement
+  and scenario content is unchanged. It must record the failure and recovery,
+  rerun focused and all-item strict validation plus `git diff --check`, and
+  stop for ambiguous, undecodable, or potentially semantic changes. It must
+  not authorize delta, plan, implementation, roadmap, or archive-content
+  repair.
+- **Why not now:** The observed case establishes one bounded recovery need,
+  but not a general encoding-repair policy. The active roadmap sequence should
+  remain focused on governed review, installation, upgrade, and improvement
+  capture.
+- **Reconsider when:** A later completion encounters the same verified
+  representation-only failure, or review of the archived evidence shows that
+  the current stop boundary creates repeated unnecessary recovery work. Assess
+  a separately scoped correction against current OpenSpec behavior and parser
+  evidence before creating a change.
+- **Review status:** `waived` by the owner for this minor future-idea entry;
+  it has not received the ordinary independent roadmap review. Known
+  limitation: the entry is preserved as a hypothesis, not a reviewed
+  recommendation or active-roadmap commitment.
+
 ## Session audit disposition
 
 - **Already owned by active V1:** point-form skills and managed instructions,
