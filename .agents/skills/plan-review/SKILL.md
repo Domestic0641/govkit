@@ -18,7 +18,12 @@ description: Directly request independent review of one complete Apply-ready Ope
 
 ## Required inputs
 
-- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, the
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading
+  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
+  contract. If an input below contradicts the inherited frame, stop and read
+  Governance before requalification or mutation.
+- Read the
   [independent-review method](../../../.openspec-kit/standards/planning-and-exploration.md#independently-review-a-completed-result),
   [feedback and correction rules](../../../.openspec-kit/standards/feedback-and-corrections.md),
   and [operations](../../../.openspec-kit/standards/operations-and-handoffs.md).

@@ -22,7 +22,12 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 ## Required inputs
 
-- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, the
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading
+  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
+  contract. If an input below contradicts the inherited frame, stop and read
+  Governance before requalification or mutation.
+- Read the
   [documentation standard](../../../.openspec-kit/standards/documentation.md),
   [documentation map](../../../.openspec-kit/standards/documentation-map.md),
   [operations standard](../../../.openspec-kit/standards/operations-and-handoffs.md),

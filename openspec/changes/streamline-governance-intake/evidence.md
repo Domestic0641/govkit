@@ -1133,3 +1133,192 @@
   `update:` checkpoint, the plan returns to separately invoked Change Execute.
   Execute must requalify current artifacts, overlap, evidence dependencies, and
   delivery authority before mutation.
+
+## Feedback Item 6 execution
+
+- **Authority and checkpoint:** The owner's separate
+  `change-execute streamline-governance-intake` invocation approves the
+  corrected plan at Update checkpoint
+  `cb4470082a35118a676d452cd224cbedb6e800d3`.
+- **Mode and lifecycle:** Roadmap-driven active execution for V1 item 6.
+- **Requalification result:** The schema is `spec-driven`; every required
+  artifact is complete; upstream Apply initially reported 46 of 51 tasks
+  complete; the corrected proposal, five delta specifications, design, task
+  ledger, findings, evidence, accepted-specification dependencies, V1 roadmap
+  trace, support brief, flowchart, and action-owned history agree on the
+  controlled frame-advancement result.
+- **Overlap and Git result:** The index and tracked worktree were clean at
+  entry. `add-toolkit-installation` remains Apply-ready at 0 of 23 tasks and
+  `strengthen-project-exploration` remains Apply-ready at 0 of 33 tasks. Their
+  future writes overlap Governance, managed instructions, or lifecycle skills,
+  so both remain unchanged and sequenced after this execution.
+- **Approved implementation paths:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/README.md`, `.openspec-kit/templates/agents-block.md`, the
+  synchronized managed root `AGENTS.md` block, and all eight operational
+  `.agents/skills/*/SKILL.md` files.
+- **Approved records and checkpoint paths:** `tasks.md`, `findings.md`, this
+  record, and the exact local execution checkpoint.
+- **Read-only evidence dependencies:** Accepted specifications and shared
+  standards, root `README.md`, `docs/README.md`, distribution declaration, V1
+  roadmap and support material, the two pending plans, generated upstream
+  OpenSpec skills, and Git history and status.
+- **Implemented behavior:** The managed kernel now permits a complete reliable
+  frame to carry related read-only input, already-authorized work in the active
+  phase, an exact recorded owner decision, and a separately invoked exact next
+  lifecycle action without rereading Governance. Governance remains the
+  complete fallback and canonical procedure. The README explains the same
+  boundary for owners. Each operational skill reads root `AGENTS.md`, inherits
+  a reliable frame when the kernel permits, otherwise reads Governance, and
+  falls back to Governance if task-specific input contradicts an inherited
+  field.
+- **Retained behavior:** Every selected skill still performs its exact
+  artifact, prerequisite, authority, overlap, safety, evidence, declaration,
+  checkpoint, and stop checks. Frame reuse does not invoke a skill, enter a
+  phase, authorize mutation, bypass review or acceptance, or create another
+  state store.
+- **Initial focused checks:** The managed template and root block match after
+  line-ending normalization; the kernel contains 441 words, below its
+  450-word limit; all eight skills retain the required nine ordered sections
+  and five gate fields; no skill retains the unconditional
+  `AGENTS.md`-plus-Governance input; the implementation diff contains exactly
+  the twelve approved implementation paths; and `git diff --check` passes
+  with only expected LF-to-CRLF working-copy notices.
+- **Scenario matrix:** A fifteen-case PowerShell assertion set passed. The
+  kernel handles a related Question, Feedback or proposed Direction,
+  already-authorized active-phase delivery, and the exact
+  Roadmap-to-Initiate, Initiate-to-Execute, Update-to-Execute,
+  Execute-to-Review, and accepted Review-to-Complete routes while retaining
+  each next skill's gate. Governance is required for a missing, stale, or
+  conflicting frame; drift; possible protected-plan change; an unrecorded
+  route or retained-gate bypass; new permission, external, or destructive
+  effects; an override; and a skill-input contradiction.
+- **Progress:** Tasks 11.1 through 11.4 are complete. Final validation, the
+  exact staged set, and the local execution checkpoint remain pending.
+
+### Feedback Item 6 documentation and fresh-reader check
+
+- **Three-lens result:** Completeness and correctness were checked against the
+  corrected proposal, delta requirements, current frame semantics, lifecycle
+  gates, and excluded effects. Writing quality was checked for the coding
+  agent following the kernel and selected skill and for the owner choosing an
+  action. Organization was checked across the managed entry point, canonical
+  Governance fallback, owner README, eight local skill consumers, their
+  standards links, and intentional synchronized root copy. The explanation
+  remains with its planned owners and creates no duplicate state store or
+  operational contract.
+- **Reader packet:** One context-isolated read-only agent with no inherited
+  conversation received only the actual managed template, Governance, kit
+  README, Change Execute and Change Review skills, the documentation
+  standard's fresh-reader rubric, intended audiences and tasks, scope
+  constraints, and representative continuation and fallback requests.
+  Planning artifacts, evidence, findings, Git state, and unrelated repository
+  context were excluded.
+- **Comprehension:** The reader reconstructed all nine frame fields and
+  correctly distinguished kernel-only related Questions, Feedback assessment,
+  proposed Direction, already-authorized execution, separately invoked
+  Execute-to-Review advancement, and the full-Governance fallback for missing
+  or stale frames, drift, possible plan change, unrecorded routes, permission
+  or external effects, overrides, and skill-input contradictions. It found no
+  automatic transition or critical routing or safety defect.
+- **Accepted recommendations:** The kernel and Governance now say they route
+  an explicit owner request for the recorded exact next action rather than
+  implying that frame reuse invokes a skill. Governance expressly distinguishes
+  an anticipated recorded lifecycle advance or exact recorded decision from
+  an unexpected transition that needs requalification. Change Execute now says
+  exact owner invocation supplies plan-and-execute approval only after its gate
+  passes and that repository status or a pending plan alone never activates
+  execution.
+- **Rejected recommendations:** The compact footer was not expanded with
+  approved scope, authority, evidence dependencies, sequence, or outstanding
+  decisions. The approved footer intentionally omits scope, Governance says
+  the remaining frame values stay in conversation and durable records, and the
+  kernel already requires Governance when any field or declaration is missing
+  or unreliable. No additional duplicated persistence rule was useful.
+- **Repeat-reader decision:** No repeat reader was required. The accepted
+  changes were bounded clarifications of invocation and anticipated-transition
+  wording and did not change the tested routes or materially rewrite the
+  packet.
+- **Limitations:** The reader inspected only the supplied packet and did not
+  verify repository state, links, exact artifacts, or Change Complete's skill.
+  The governing execution separately inspected Change Complete and all other
+  operational skills and exercised its accepted Review-to-Complete guard in
+  the automated route matrix.
+
+### Re-exercised Automated Evidence 1 through 5
+
+- **Automated Evidence 1:** A seventeen-case PowerShell route matrix passed for
+  related Questions; Feedback and comments; proposed Direction; an exact
+  recorded owner decision; already-authorized planning and execution;
+  Roadmap-to-Initiate, Initiate-to-Execute, Update-to-Execute,
+  Execute-to-Review, and accepted Review-to-Complete requests; missing or
+  stale frames and drift; material plan change; unrecorded route or gate
+  bypass; permission, external, or destructive effects; override; and
+  skill-input contradiction. Each case records the initial kernel or
+  Governance source, authority, retained exact gate, and route or stop.
+- **Automated Evidence 2:** All eight operational skills retain the required
+  nine ordered sections and Entry, Pass, Return, Mutations while unresolved,
+  and Stop fields. Each Required inputs section uses the same conditional
+  Governance trigger while preserving every task-specific source and exact
+  gate. Managed copies match and the root's project-owned content is
+  unchanged.
+- **Automated Evidence 3:** Target strict validation passed; all 13 current
+  OpenSpec items passed strictly with zero failures; the distribution file
+  still names only `.agents/skills/` and `.openspec-kit/`; all eight delivered
+  skills remain discoverable; repository-local link and anchor validation
+  passed 87 destinations across 15 changed Markdown files; and accepted
+  specifications, roadmaps, pending plans, generated integration, archives,
+  and external state remain unchanged.
+- **Automated Evidence 4:** The context-isolated reader reconstructed the
+  frame and correctly classified the representative compatible continuation
+  and incompatible or unreliable fallback requests without planning history.
+  Its accepted and rejected recommendations are recorded above.
+- **Automated Evidence 5:** The synchronized kernel measures 441 words by the
+  same `Measure-Object -Word` method used by the prior 364-word baseline and
+  remains below the 450-word limit. Governance measures 2,549 words against
+  the prior 2,353-word checkpoint; the added text defines the newly approved
+  frame-continuation exception, recorded-transition boundary, and conditional
+  skill fallback rather than restoring duplicate routine loading. The route
+  matrix proves both kernel-only governed continuation and every required
+  full-Governance fallback.
+- **Acceptance preparation:** Human Acceptance 1 remains pending for the owner
+  to judge the representative kernel-only and fallback routes after fresh
+  independent review. Human Acceptance 2 remains pending for the owner to
+  follow one conditionally loaded skill from inherited frame through exact
+  gate, declaration, permitted writes, checkpoint, stop, and separately
+  invoked next action. Their earlier waivers remain historical and are not
+  treated as current proof.
+
+### Final Feedback Item 6 validation
+
+- **Documentation:** The three-lens assessment and context-isolated reader
+  check pass after the accepted bounded clarifications. No material reader
+  comment, canonical-owner conflict, duplicate rule, or additional
+  documentation path remains.
+- **Managed and structural checks:** The template and managed root block match
+  after line-ending normalization; project-owned root instructions are
+  unchanged; the kernel measures 441 words; all eight skills retain their
+  ordered sections and complete gate fields; and conditional-loading
+  terminology and recorded-transition exceptions pass focused assertions.
+- **Links and distribution:** Repository-local validation passes 87
+  destinations across all 15 changed Markdown files. The distribution
+  declaration remains exactly `.agents/skills/` and `.openspec-kit/`, and all
+  eight delivered skills remain present.
+- **OpenSpec:** `openspec validate streamline-governance-intake --strict`
+  passes. `openspec validate --all --strict` passes all 13 current items with
+  zero failures.
+- **Scope and encoding:** The working diff contains exactly the 12 approved
+  implementation paths and three change-local execution records. All 15 files
+  decode as strict UTF-8. No accepted specification, roadmap, pending plan,
+  generated integration, archive, external state, or unrelated path changed.
+- **Diff:** `git diff --check` passes with only expected LF-to-CRLF
+  working-copy notices.
+- **Completion status:** Upstream Apply reports all 51 delivery tasks
+  complete. Human Acceptance 1 and Human Acceptance 2 remain pending for fresh
+  post-execution Change Review and owner judgment; execution does not record
+  acceptance.
+- **Staged-set result:** Explicit-path staging contains exactly the 12
+  approved implementation paths and three execution records. `git diff
+  --cached --check` passes, no tracked path remains unstaged, and no accepted
+  spec, roadmap, pending plan, generated integration, archive, or unrelated
+  path is staged. The resulting `execute:` commit SHA is reported by the
+  handoff because a commit cannot contain its own SHA.

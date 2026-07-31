@@ -17,13 +17,19 @@ marked kit block in `AGENTS.md`.
 
 ## Keep one thread understandable
 
-The managed `AGENTS.md` kernel keeps ordinary related Questions and small
-read-only prompt-driven actions lightweight when the visible governed frame
-remains reliable. It loads the complete
-[governance contract](GOVERNANCE.md) before frame reconstruction,
-state-changing work, lifecycle-skill qualification, possible protected-plan
-change, an owner override, or another consequential decision beyond the
-kernel.
+The managed `AGENTS.md` kernel lets a complete reliable governed frame carry
+related read-only input, already-authorized work in the active phase, an exact
+recorded owner decision, and a separately invoked exact next lifecycle action
+without rereading the complete [governance contract](GOVERNANCE.md). The
+selected skill still performs its exact eligibility, authority, overlap,
+safety, evidence, declaration, checkpoint, and stop checks.
+
+The kernel loads the complete contract before frame reconstruction or
+requalification, a possible protected-plan change, a material expansion of
+the target, route, authority, scope, risk, consequences, evidence,
+permissions, or external effects, an unrecorded route or retained-gate bypass,
+an owner override, or resolution of a skill input that contradicts the
+inherited frame.
 
 The complete contract defines the frame for a coherent work thread. The frame
 names the target, lifecycle position, phase, mode, authority, scope and
@@ -34,13 +40,14 @@ A related message normally preserves that frame:
 
 - a Question receives a read-only answer;
 - Feedback receives assessment and a recommendation; and
-- Direction may authorize only an exact result after its effects and ordinary
-  permission checks are known.
+- Direction may continue already-qualified work or authorize only an exact
+  result after its effects and ordinary permission checks are known.
 
 The frame is requalified when the target or lifecycle position changes,
-protected plan meaning may change, authority or consequences expand, or the
-checkpoint is no longer reliable. Repository records help reconstruct the
-frame but never activate a phase.
+protected plan meaning may change, authority, scope, risk, consequences, or
+evidence dependencies expand materially, or the checkpoint is no longer
+reliable. Repository records help reconstruct the frame but never activate a
+phase.
 
 The complete state declaration appears before mutation and includes approved
 scope. The shorter footer reports the current lifecycle position at handoff
@@ -139,8 +146,9 @@ can be material even when the high-level goal stays the same.
 
 The root managed `AGENTS.md` block is the short always-loaded kernel. It
 handles only its stated ordinary cases and tells the agent when to load
-Governance. For a governed action, follow Governance, the applicable
-standards, and the selected skill for the complete procedure.
+Governance. For a governed action, apply that loading test, then follow the
+reliable frame or Governance as applicable, the selected skill, and its
+task-specific standards.
 
 ## Understand records and lifecycle boundaries
 

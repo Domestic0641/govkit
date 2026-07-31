@@ -55,6 +55,15 @@ requalification trigger occurs. For a related later message, classify it,
 preserve every reliable frame field, and perform only the qualification,
 authority, action, or stop steps it requires.
 
+After this contract establishes or requalifies a complete reliable frame, use
+the managed `AGENTS.md` kernel for the related continuation cases it names.
+Do not reread this contract merely to resume already-authorized in-phase work,
+apply an exact recorded owner decision, or route the owner's separate request
+for the exact next lifecycle action recorded by the current gate or authorized
+sequence. Frame reuse preserves qualified facts; by itself it never supplies
+missing approval, invokes a skill, enters a phase, or skips that skill's exact
+gate.
+
 ### 1. Identify the message and apparent target
 
 Identify the message's operative meaning, apparent target, and focus before
@@ -103,10 +112,12 @@ Fully reconstruct or requalify it when:
 
 - no reliable frame exists;
 - the target or focus changes;
-- the lifecycle position or gate changes;
+- the lifecycle position or gate changes unexpectedly or outside the recorded
+  next action or authorized sequence;
 - protected approved-plan meaning may change;
 - authority, scope, risk, or consequences expand materially;
-- an outstanding decision is resolved or replaced; or
+- an outstanding decision is resolved or replaced without a previously
+  qualified exact option and return route; or
 - repository drift makes the trusted checkpoint unreliable.
 
 Use the sources in [Understand the governed frame](#understand-the-governed-frame).
@@ -151,7 +162,11 @@ exact prerequisites pass.
 ### 5. Prequalify a requested skill
 
 Run this step when Direction requests a governed skill or lifecycle action,
-after steps 1 through 4 produce a reliable frame.
+after steps 1 through 4 produce a reliable frame. If the current reliable
+frame already records that skill as the exact next lifecycle action and its
+projection below is unchanged, the route is already prequalified; invoke the
+skill for its full gate without repeating this contract. If the projection has
+changed, requalify before invoking it.
 
 Project only these confirmed frame fields:
 
@@ -264,6 +279,12 @@ Follow the selected skill and only its qualified scope:
 - [Change Review](../.agents/skills/change-review/SKILL.md)
 - [Change Complete](../.agents/skills/change-complete/SKILL.md)
 - [Manage Documentation](../.agents/skills/manage-documentation/SKILL.md)
+
+Every selected skill reads root `AGENTS.md`. It reads this complete contract
+when the managed kernel requires it; otherwise it inherits the reliable frame
+and reads its task-specific artifacts, standards, and evidence. If exact skill
+inputs contradict an inherited field, stop frame reuse and return to
+requalification before mutation.
 
 For a qualified prompt-driven direct action, follow repository instructions
 and applicable standards, mutate only the declared scope, and retain

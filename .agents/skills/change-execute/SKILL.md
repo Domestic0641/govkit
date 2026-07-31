@@ -8,10 +8,11 @@ description: Implement or resume one approved OpenSpec change through its comple
 ## Eligibility
 
 - Use this skill to implement or resume exactly one complete OpenSpec plan.
-- A complete unchanged pending plan is eligible; this invocation supplies
-  plan-and-execute approval.
+- An exact owner invocation naming a complete unchanged pending plan supplies
+  plan-and-execute approval only after this skill's gate passes.
 - Unchanged approved partial execution is eligible for its remaining scope
   without reapproval.
+- Repository status or a pending plan alone never activates execution.
 - Send changed planning to Change Update, completed delivery to Change Review,
   missing first-plan artifacts to Change Initiate, and strategy to Roadmap
   Develop.
@@ -20,8 +21,12 @@ description: Implement or resume one approved OpenSpec change through its comple
 
 ## Required inputs
 
-- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and the
-  [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading
+  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
+  contract. If an input below contradicts the inherited frame, stop and read
+  Governance before requalification or mutation.
+- Read the [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
   [architecture](../../../.openspec-kit/standards/architecture-and-design.md),
   [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
   coding, testing/evidence, documentation, documentation-map, and applicable
@@ -42,8 +47,9 @@ description: Implement or resume one approved OpenSpec change through its comple
 
 - **Entry:** One complete plan may enter or resume execution.
 - **Pass:** The plan is unchanged, dependency-ready, approved by this
-  invocation or a durable earlier execution approval, current progress is
-  trustworthy, exact paths are separable, and overlap and safety checks pass.
+  exact owner invocation or a durable earlier execution approval, current
+  progress is trustworthy, exact paths are separable, and overlap and safety
+  checks pass.
 - **Return:** Route changed planning, completed delivery, missing dependencies,
   ambiguous ownership, unsafe overlap, or missing authority to its named owner.
 - **Mutations while unresolved:** None. Qualification and proportionate resume

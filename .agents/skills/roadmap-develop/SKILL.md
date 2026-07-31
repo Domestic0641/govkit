@@ -19,8 +19,12 @@ description: Research, propose, and maintain the minimum viable strategic roadma
 
 ## Required inputs
 
-- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and the
-  [roadmap](../../../.openspec-kit/standards/roadmaps.md),
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading
+  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
+  contract. If an input below contradicts the inherited frame, stop and read
+  Governance before requalification or mutation.
+- Read the [roadmap](../../../.openspec-kit/standards/roadmaps.md),
   [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
   [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
   and applicable project standards.

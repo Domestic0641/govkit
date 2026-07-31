@@ -20,8 +20,12 @@ Update cannot authorize the remaining delivery.
 
 ## Required inputs
 
-- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and the
-  [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading
+  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
+  contract. If an input below contradicts the inherited frame, stop and read
+  Governance before requalification or mutation.
+- Read the [change-boundary](../../../.openspec-kit/standards/change-boundaries.md),
   [feedback and corrections](../../../.openspec-kit/standards/feedback-and-corrections.md),
   [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
   and applicable architecture, documentation, evidence, and project standards.

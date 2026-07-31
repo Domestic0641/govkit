@@ -41,27 +41,35 @@ Use this always-loaded kernel to decide whether the complete
 - Interpret input as Question, Feedback, or Direction. A Question is
   read-only. Feedback requests assessment and grants no mutation authority.
   Direction still requires qualification, scope, permission, and safety.
-- Handle an ordinary related Question or small read-only prompt-driven action
-  from this kernel when a reliable frame exists and none of the loading
-  triggers below applies. Preserve the current frame and perform only the
-  requested read-only work. A state-changing action uses the mutation trigger.
+- When that complete frame remains reliable, use this kernel without rereading
+  Governance to handle related read-only input, resume already-authorized work
+  in the active phase, apply an exact recorded owner decision, or route an
+  explicit owner request for the exact next lifecycle action named by the
+  current gate or authorized sequence. The selected skill still performs its
+  exact eligibility, authority, overlap, safety, evidence, declaration,
+  checkpoint, and stop checks. Frame reuse by itself never invokes a skill,
+  enters a phase, grants authority, or skips a retained gate.
 - Read the complete governance contract before:
   - reconstructing or requalifying a missing, changed, stale, or conflicting
     frame;
-  - changing repository, document, external, or other durable state;
-  - prequalifying, entering, or continuing a governed lifecycle skill;
+  - acting after the target, focus, lifecycle route, authority, scope, risk,
+    consequences, evidence dependencies, or checkpoint changes materially;
   - reconciling a possible change to protected approved-plan meaning;
+  - expanding permissions or external or destructive effects;
+  - taking an unrecorded lifecycle route or bypassing a retained gate;
   - applying an owner override; or
-  - making another consequential authority, safety, stop, or handoff decision
-    whose complete rule is not in this kernel.
-- Repository state is evidence and never activates a phase. After loading the
-  contract, use `roadmap-develop` for strategy, `change-initiate` for a durable
-  bounded outcome, `change-update` for a complete-plan correction,
+  - resolving a skill input that contradicts the inherited frame, or another
+    consequential decision whose complete rule and qualified result are not
+    already established.
+- Repository state is evidence and never activates a phase. Use
+  `roadmap-develop` for strategy, `change-initiate` for a durable bounded
+  outcome, `change-update` for a complete-plan correction,
   `change-execute` for approved delivery, `change-review` for completed
   delivery, and `change-complete` only after review and explicit acceptance.
-- Before mutation, emit the contract's complete state declaration, including
-  lifecycle position and exact approved scope. Change only the qualified
-  scope; do not begin an unapproved next action.
+- Before mutation, emit the complete state declaration established for the
+  frame, including lifecycle position and exact approved scope. If that
+  declaration or its authority is not reliable, read Governance first. Change
+  only the qualified scope; do not begin an unapproved next action.
 - Return control only when the authorized action is complete, one exact owner
   decision remains, or a concrete blocker prevents safe progress.
 - Use plain language and follow the

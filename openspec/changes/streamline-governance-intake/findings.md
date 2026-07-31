@@ -487,3 +487,32 @@
   exact-path `update:` checkpoint remains before handoff. Delivery remains
   blocking and returns to separately invoked Change Execute after that
   checkpoint.
+
+### Feedback Item 6 execution
+
+- **Authority and checkpoint:** The owner separately invoked
+  `change-execute streamline-governance-intake` against the corrected Update
+  checkpoint `cb4470082a35118a676d452cd224cbedb6e800d3`.
+- **Implemented correction:** The managed kernel, synchronized root block,
+  Governance, and kit README now let a complete reliable frame carry related
+  read-only input, already-authorized active-phase work, an exact recorded
+  owner decision, and a separately invoked exact next lifecycle action. All
+  eight operational skills now read Governance conditionally and retain their
+  task-specific inputs and exact gates.
+- **Retained safeguards:** Missing, changed, stale, conflicting, or
+  drift-invalidated frame facts; possible protected-plan changes;
+  consequential expansions; unrecorded routes; retained-gate bypasses;
+  overrides; and skill-input contradictions still require Governance before
+  requalification or mutation. No automatic transition, footer authority,
+  review change, new state store, accepted-spec edit, roadmap mutation, or
+  pending-plan execution was introduced.
+- **Current proof:** Managed copies match; the kernel is 441 words; all eight
+  skills retain the nine-section structure and five gate fields; the exact
+  twelve implementation paths pass `git diff --check`; and the fifteen-case
+  initial matrix and seventeen-case final matrix pass. The isolated reader
+  found no critical defect or automatic transition and its three useful
+  within-plan clarifications are applied. Target and all-item strict validation
+  pass.
+- **Status:** All Feedback Item 6 execution tasks and required proof are
+  complete. The exact `execute:` checkpoint is ready for fresh independent
+  Change Review.

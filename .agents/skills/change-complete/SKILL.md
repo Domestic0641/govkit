@@ -18,9 +18,13 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 ## Required inputs
 
-- Read root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, and the roadmap,
-  testing/evidence, documentation, documentation-map, architecture, operations,
-  and applicable project standards.
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading
+  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
+  contract. If an input below contradicts the inherited frame, stop and read
+  Governance before requalification or mutation.
+- Read the roadmap, testing/evidence, documentation, documentation-map,
+  architecture, operations, and applicable project standards.
 - Run `openspec status --change <name> --json`,
   `openspec instructions apply --change <name> --json`, and strict validation;
   read every reported context file.
