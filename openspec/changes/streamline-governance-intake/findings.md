@@ -145,6 +145,7 @@
   authority. Execution replaced the unconditional opening with an establish-
   once and preserve-related-messages rule while retaining all ten ordered
   steps and every existing decision input and outcome.
-- **Status:** Remediated at the execution checkpoint recorded in
-  `evidence.md`; a fresh separately invoked Change Review must verify the
-  correction before acceptance.
+- **Status:** Verified resolved by the optimization-focused post-remediation
+  Change Review of checkpoint
+  `0e431807ae0a06eaf08ed56ea90819adee2f2af1`. No related-turn ambiguity or
+  proof gap remains.

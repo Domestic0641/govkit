@@ -572,3 +572,47 @@
 - **Status:** Implementation remediation and invalidated proof are complete.
   Human Acceptance 1 and Human Acceptance 2 remain pending until fresh post-
   remediation Change Review.
+
+## Governance optimization review at `0e43180`
+
+- **Scope and authority:** The owner invoked Change Review for Governance
+  optimization only. Review inspected `.openspec-kit/GOVERNANCE.md`, Review
+  Finding 1, its remediation evidence, directly affected governed-work and
+  change-execution requirements, canonical ownership boundaries, and links.
+  Planning, implementation, delivered documentation, accepted specifications,
+  roadmaps, and other change surfaces remained read-only.
+- **Completeness:** All 42 Apply tasks remain complete. Governance contains all
+  nine frame fields, input classes, requalification triggers, lifecycle
+  owners, coarse compatibility inputs and outcomes, authority rules,
+  declaration and footer schemas, stops, overrides, shared-owner links, and
+  communication rules required by the approved plan.
+- **Correctness:** Review Finding 1 is resolved. A related Question preserves
+  every reliable frame field and performs only its required read-only work. A
+  changed target or unreliable checkpoint triggers complete reconstruction
+  before compatibility routing. The old unconditional every-message
+  instruction is absent.
+- **Coherence and optimization:** No blocking defect or required remediation
+  remains. The document is 2,519 words across 385 physical lines. Its length
+  mainly comes from decision-relevant state, authority, routing, and exact
+  schemas that the approved plan assigns to Governance. Removing 40–50% would
+  require moving or weakening protected semantics and would be a material
+  plan change.
+- **Optional bounded compression:** A later behavior-preserving pass could
+  tighten the transition between steps 2 and 3, consolidate the candidate and
+  exact-qualification explanation in step 5, and remove repeated lifecycle
+  cautions after the skill links in step 8. It must retain every field source,
+  uncertain-value rule, trigger, compatibility dimension and outcome,
+  authority condition, direct skill link, stop, and established anchor. The
+  credible reduction is approximately 150–300 words, or 6–12%; this is an
+  optional preference rather than a review finding.
+- **Validation:** Focused assertions passed for establish-once intake,
+  related-message classification, reliable-field preservation, conditional
+  later steps, related-Question handling, target and checkpoint triggers, and
+  removal of the unconditional instruction. All 23 Governance-local links and
+  fragments resolve. Target strict validation passed, all 13 current OpenSpec
+  items passed strict validation with 0 failures, and `git diff --check`
+  passed before review-record edits.
+- **Verdict and limitation:** The Governance optimization surface passes with
+  Review Finding 1 verified resolved and no new finding. This intentionally
+  narrowed review does not record Human Acceptance 1 or Human Acceptance 2 and
+  does not independently re-review unrelated delivery surfaces.
