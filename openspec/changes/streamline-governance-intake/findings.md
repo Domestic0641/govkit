@@ -439,20 +439,51 @@
   and stop gates. The correction removes redundant full-Governance loading,
   not lifecycle gates.
 - **Planning affected-surface set:** `proposal.md`, `design.md`,
-  `specs/governed-work/spec.md`, applicable lifecycle delta specifications,
-  `tasks.md`, this record, and `evidence.md`. Change Update must decide the
-  exact persisted-frame handoff and fallback wording without changing review
+  `specs/governed-work/spec.md`, `specs/change-initiation/spec.md`,
+  `specs/change-execution/spec.md`, `specs/change-update/spec.md`, `tasks.md`,
+  this record, and `evidence.md`. Change Update must decide the exact
+  persisted-frame handoff and fallback wording without changing review
   ownership or silently authorizing phase transitions.
 - **Delivery affected-surface set:** `.openspec-kit/GOVERNANCE.md`,
   `.openspec-kit/templates/agents-block.md`, the synchronized managed root
   `AGENTS.md` block, `.openspec-kit/README.md`, all eight operational skills'
-  conditional Required-input rules, directly affected standards and accepted
-  specifications, scenario and fresh-reader evidence, Human Acceptance 1,
-  repository-local links, strict OpenSpec validation, diff, and execution
-  checkpoint evidence. Accepted specifications and roadmap state remain
-  completion-owned, not review- or update-owned.
+  conditional Required-input rules, `tasks.md`, this record, `evidence.md`,
+  scenario and fresh-reader evidence, Human Acceptance 1-2, repository-local
+  links, strict OpenSpec validation, diff, and execution checkpoint evidence.
+  Shared standards, accepted specifications, roadmaps, and pending plans are
+  evidence dependencies and remain read-only unless execution finds a direct
+  contradiction that requires another Change Update.
 - **Disposition and route:** Blocking accepted Feedback. A separately invoked
   `change-update streamline-governance-intake` must reconcile the complete plan
-  before any implementation changes. The corrected unchanged plan then returns
-  to Change Execute and fresh independent Change Review. This review neither
-  edits the plan nor authorizes implementation.
+  before any implementation changes. The corrected plan then returns to Change
+  Execute and fresh independent Change Review. This review neither edits the
+  plan nor authorizes implementation.
+
+### Feedback Item 6 plan update
+
+- **Authority and checkpoint:** The owner invoked
+  `change-update streamline-governance-intake` against review checkpoint
+  `8b11ceec8f43ab324bfedf4da5c36616e4ca1043`.
+- **Applied decision:** A complete reliable frame may carry related read-only
+  input, already-authorized in-phase work, an exact previously qualified owner
+  decision, and a separately invoked exact next lifecycle action without
+  rereading full Governance. The next skill still performs its exact gate and
+  updates the lifecycle position only after that gate passes.
+- **Fallback boundary:** Full Governance remains required for reconstruction,
+  an unreliable or drift-invalidated field, possible protected-plan change,
+  consequential expansion, an unrecorded lifecycle route, a retained-gate
+  bypass, an override, or a skill-input contradiction.
+- **Planning result:** The proposal, design, governed-work, change-initiation,
+  change-execution, and change-update deltas, tasks, and lifecycle records now
+  describe the same controlled frame-advancement rule. No automatic
+  transition, review-mechanics change, strategy change, accepted-spec edit, or
+  implementation authority was added.
+- **Acceptance consequence:** Human Acceptance 1 remains pending and expands
+  to cover active governed continuation. Human Acceptance 2 also returns to
+  pending because conditional Governance loading changes the representative
+  skill's entry path; its earlier waiver remains historical but does not cover
+  the expanded observation.
+- **Status and route:** Planning correction applied and strict-valid. The
+  exact-path `update:` checkpoint remains before handoff. Delivery remains
+  blocking and returns to separately invoked Change Execute after that
+  checkpoint.

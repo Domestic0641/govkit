@@ -14,8 +14,10 @@ their stated evidence rather than merely readable.
 - Make `.openspec-kit/GOVERNANCE.md` the universal intake, authority, and
   transition router. Establish one visible governed frame for a coherent work
   thread, preserve it across related turns, and requalify it only when the
-  target, lifecycle position, protected plan meaning, authority, scope, risk,
-  consequences, or trusted checkpoint materially changes.
+  target, lifecycle route, protected plan meaning, authority, scope, risk,
+  consequences, or trusted checkpoint becomes unreliable. Let the exact next
+  lifecycle skill advance the lifecycle position under its own gate without
+  reconstructing the otherwise reliable frame.
 - Interpret all owner input as Question, Feedback, or Direction. Treat
   Approval, Decision, Phase request, Correction, and Sequence as contextual
   Direction subtypes without allowing any subtype to bypass qualification,
@@ -43,11 +45,13 @@ their stated evidence rather than merely readable.
   with the next eligible action. Make every gate state its entry, pass, return
   or correction route, permitted mutations, and stop.
 - Make the managed agent instruction the self-contained always-loaded
-  governance kernel. Let an ordinary related Question or small reversible
-  prompt-driven action use that kernel directly, and require the complete
-  Governance contract before frame reconstruction, state-changing work,
-  lifecycle-skill qualification, possible protected-plan change, an override,
-  or another governed action that needs its full semantics.
+  governance kernel. Let related Questions, Feedback, comments, and proposed
+  Direction; already-authorized work in the active phase; and a separately
+  invoked exact next lifecycle action use that kernel directly while the
+  verified frame remains reliable. Require the complete Governance contract
+  before frame reconstruction, material requalification, possible protected-
+  plan change, an override, an unrecorded lifecycle route, or another governed
+  action whose consequential semantics are not already established.
 - Optimize the managed kernel and complete Governance contract for context
   efficiency without deleting functional value. Keep the managed block within
   a defined compact budget, remove only demonstrably redundant Governance
@@ -83,21 +87,24 @@ their stated evidence rather than merely readable.
 - `governed-work`: Define the persistent governed frame, Question/Feedback/
   Direction intake, coarse lifecycle prequalification, protected approved-plan
   meaning, material-change reconciliation, direct-mutation limit, common
-  operational-skill shape, executable agent-procedure standard, conditional
-  loading kernel, context-efficient full procedure, and lifecycle-position
-  footer.
+  operational-skill shape, executable agent-procedure standard, frame-reliable
+  conditional loading and controlled lifecycle advancement, context-efficient
+  full procedure, and lifecycle-position footer.
 - `change-initiation`: Preserve Change Initiation as the owner of an incomplete
   first plan and require possible material changes discovered during planning
   to reconcile all affected plan surfaces before mutation while retaining the
-  current independent-review gate.
+  current independent-review gate. Permit related planning work and the exact
+  separately invoked next action to reuse the verified frame.
 - `change-update`: Replace intent-only correction qualification with
   protected-plan materiality and a complete affected-surface reconciliation;
   allow direct coherent plan mutation only after the qualified authority
-  covers the reconciled result.
+  covers the reconciled result; and preserve a reliable parent frame across a
+  qualified Update and its exact return route.
 - `change-execution`: Preserve execution as the parent for related questions,
   feedback, and clear within-plan corrections, while requiring a possible
   material plan change to stop delivery and pass through reconciled Change
-  Update before execution resumes.
+  Update before execution resumes. Permit already-authorized execution and the
+  exact separately invoked review action to reuse the verified frame.
 - `distribution-boundary`: Correct the accepted delivered-skill inventory to
   the eight skills already present: the six phase-entering roadmap and
   lifecycle skills plus supporting `plan-review` and
@@ -117,7 +124,8 @@ their stated evidence rather than merely readable.
   read.
 - **Operational skills:** the eight distributed
   `.agents/skills/{roadmap-develop,change-initiate,plan-review,change-update,change-execute,change-review,change-complete,manage-documentation}/SKILL.md`
-  files. Generated `.codex/skills/` integration remains unchanged.
+  files, including conditional Governance inputs that preserve exact local
+  qualification. Generated `.codex/skills/` integration remains unchanged.
 - **OpenSpec contracts:** delta specifications for `governed-work`,
   `change-initiation`, `change-update`, `change-execution`, and
   `distribution-boundary`; accepted specs remain unchanged until authorized
@@ -186,37 +194,43 @@ their stated evidence rather than merely readable.
 
 - **Planned check:** Measure the managed block and Governance before and after
   delivery, trace all required semantics, and give a context-isolated reader
-  only the managed kernel plus an ordinary related Question, a small
-  reversible prompt-driven action, and representative reconstruction,
-  mutation, lifecycle-skill, material-correction, and override triggers.
+  only the managed kernel plus an ordinary related Question, related Feedback,
+  an already-authorized in-phase mutation, a separately invoked exact next
+  lifecycle action, and representative missing-frame, drift, unrecorded-route,
+  material-correction, permission or external-effect, and override triggers.
 - **Expected result:** The managed block remains at or below 450 words; the
-  ordinary cases route safely without loading full Governance; every governed
-  trigger requires the full contract before its consequential decision; and
-  Governance becomes shorter only where requirement trace and scenario
-  evidence prove no functional value was lost.
+  reliable-frame cases route safely without loading full Governance; the next
+  skill retains its exact gate and updates the lifecycle position without
+  automatic transition; every requalification trigger loads the full contract
+  before its consequential decision; and Governance becomes shorter only
+  where requirement trace and scenario evidence prove no functional value was
+  lost.
 
 ### Human Acceptance 1: The owner can predict what a related turn will do
 
 - **Required observation or decision:** After independent delivery review, the
   owner examines concise representative turns covering a related question,
-  Feedback, a clear within-plan Direction, a material mechanism Direction, and
-  an ineligible phase request, including which cases use only the managed
-  kernel and which load full Governance, then states whether the frame,
-  authority, loading decision, stop, and next route are understandable and
-  useful.
+  Feedback or comment, a clear within-plan Direction, already-authorized active
+  work, an exact next lifecycle request, a material mechanism Direction, and an
+  ineligible phase request, including which cases use only the managed kernel
+  and which load full Governance, then states whether the frame, authority,
+  loading decision, stop, and next route are understandable and useful.
 - **Expected result:** The owner can predict why a turn continues, why
-  Feedback does not mutate, why the material change stops, and why the
-  ineligible wrapper is not invoked, without paying the full Governance
-  context cost for ordinary work.
+  Feedback does not mutate, why governed work and its exact next action can
+  reuse a reliable frame, why the material change stops, and why the ineligible
+  wrapper is not invoked, without paying the full Governance context cost for
+  already-qualified work.
 - **Timing:** After independent review and any remediation, before completion.
 
 ### Human Acceptance 2: The owner can follow a governed action from entry to stop
 
 - **Required observation or decision:** After independent delivery review, the
-  owner reads one representative rewritten operational skill and its final
-  footer without using the planning artifacts, then states whether each gate,
-  permitted mutation, stopping point, and next eligible action is clear.
-- **Expected result:** The owner can follow the action from eligibility through
-  checkpoint and distinguish the compact state footer from approval or phase
+  owner reads the managed kernel, one representative rewritten operational
+  skill, and its final footer without using the planning artifacts, then states
+  whether the skill's inherited-frame or full-Governance input route, each
+  gate, permitted mutation, stopping point, and next eligible action is clear.
+- **Expected result:** The owner can follow the action from inherited-frame or
+  requalification entry through checkpoint and distinguish frame reuse and the
+  compact state footer from approval, automatic transition, or phase
   authority.
 - **Timing:** After independent review and any remediation, before completion.

@@ -9,11 +9,20 @@ checkpoint, any authorized sequence, and outstanding owner decisions.
 The kit SHALL define prompt-driven, change-driven, and roadmap-driven operating
 modes. It SHALL establish or fully requalify the frame when a new governed
 thread begins, no reliable frame exists, the target or focus changes, a
-lifecycle boundary changes, protected plan meaning may change, authority,
-scope, risk, or consequences expand materially, or repository drift invalidates
-the trusted checkpoint. For a related turn, it SHALL preserve the frame when
-the target, lifecycle position, protected plan meaning, authority, scope, and
-checkpoint remain reliable.
+lifecycle route changes unexpectedly, protected plan meaning may change,
+authority, scope, risk, or consequences expand materially, or repository drift
+invalidates the trusted checkpoint. For a related turn, it SHALL preserve the
+frame when the target, protected plan meaning, authority, scope, risk,
+consequences, evidence dependencies, and checkpoint remain reliable.
+
+When the visible frame names one exact next lifecycle action or authorized
+sequence and the owner supplies any required invocation or approval, the next
+skill SHALL inherit the reliable frame without rereading full Governance. The
+skill SHALL still perform its exact qualification and SHALL update lifecycle
+position, phase, authority evidence, scope, and checkpoint only after its gate
+passes. An inherited frame, footer, or recommended next action SHALL NOT
+automatically invoke a skill, enter a phase, authorize mutation, or bypass a
+retained gate.
 
 Before coarse lifecycle prequalification, Governance SHALL confirm or
 requalify a reliable frame. Coarse prequalification SHALL compare the requested
@@ -82,9 +91,17 @@ or authorize mutation.
 - **THEN** the agent continues in the visible frame without reloading every
   standard or repeating the full declaration
 
+#### Scenario: Exact next action advances the governed frame
+- **WHEN** the owner separately invokes the exact next lifecycle action named
+  by a reliable current gate or authorized sequence
+- **THEN** the next skill inherits the reliable frame without rereading full
+  Governance, performs its exact gate, and updates the lifecycle position and
+  declaration only when that gate passes
+
 #### Scenario: Material trigger requalifies the governed frame
 - **WHEN** a related turn may change protected plan meaning, authority, scope,
-  risk, consequences, lifecycle position, or checkpoint reliability
+  risk, consequences, lifecycle route, or checkpoint reliability beyond the
+  qualified frame
 - **THEN** the agent performs the applicable qualification before mutation and
   reports the resulting current frame
 
@@ -125,8 +142,9 @@ or authorize mutation.
 #### Scenario: Phase transition is declared
 - **WHEN** a governed skill has checked an eligible target and is ready to
   begin state-changing phase work
-- **THEN** it emits the canonical declaration with phase-specific, lifecycle,
-  and checkpoint values before that work begins
+- **THEN** it emits the canonical declaration with inherited reliable fields
+  and updated phase-specific, lifecycle, authority, scope, and checkpoint
+  values before that work begins
 
 #### Scenario: Prompt-driven write is declared
 - **WHEN** an exact owner instruction authorizes a small bounded reversible
@@ -222,13 +240,25 @@ roadmap-model, documentation, and review procedure to their canonical owners.
 
 The managed block SHALL be a self-contained always-loaded kernel of no more
 than 450 words. When a reliable frame exists and no requalification or
-materiality trigger fires, the kernel SHALL allow an ordinary related Question
-or small reversible prompt-driven action to proceed without reading the full
-Governance contract. It SHALL require Governance before reconstructing or
-requalifying a frame, performing state-changing work, prequalifying or entering
-a lifecycle skill, reconciling possible protected-plan change, applying an
-owner override, or making another consequential routing, authority, stop, or
-handoff decision whose complete semantics are not present in the kernel.
+materiality trigger fires, the kernel SHALL allow related read-only input,
+already-authorized remaining work inside the active phase, an exact previously
+qualified owner decision, and a separately invoked exact next lifecycle action
+to proceed without reading the full Governance contract. Every operational
+skill SHALL read root `AGENTS.md`; it SHALL read full Governance only when the
+kernel's loading test requires it and SHALL otherwise inherit the reliable
+frame while still reading its task-specific artifacts, standards, and
+evidence.
+
+The kernel SHALL require Governance before reconstructing or requalifying a
+frame; acting from a missing, stale, conflicting, or drift-invalidated field;
+reconciling possible protected-plan change; expanding target, lifecycle route,
+authority, scope, risk, consequences, evidence dependencies, permissions, or
+external or destructive effects; entering an unrecorded lifecycle route or
+bypassing a retained gate; applying an owner override; or making another
+consequential routing, authority, stop, or handoff decision whose complete rule
+and qualified result are not already present in the frame. Exact skill
+qualification SHALL fall back to Governance when its current inputs contradict
+the inherited frame.
 
 Governance SHALL remain the canonical complete procedure. A concision pass
 SHALL remove only prose whose absence preserves every decision-relevant field
@@ -260,19 +290,27 @@ the repository for stale terminology before completion.
 - **THEN** the managed `AGENTS.md` block states the concise trigger while
   Governance owns the complete shared semantics
 
-#### Scenario: Ordinary work uses only the managed kernel
-- **WHEN** a related Question or small reversible prompt-driven action has a
-  reliable frame and raises no reconstruction, mutation, lifecycle, materiality,
-  override, or other consequential trigger
+#### Scenario: Reliable-frame work uses only the managed kernel
+- **WHEN** related read-only input, already-authorized in-phase work, or an
+  exact separately invoked next lifecycle action has a reliable frame and
+  raises no requalification, materiality, override, or other unqualified
+  consequential trigger
 - **THEN** the agent applies the managed kernel without reading the complete
-  Governance contract
+  Governance contract while preserving every exact skill gate
 
-#### Scenario: Consequential work loads the complete contract
-- **WHEN** an agent must reconstruct a frame, perform state-changing work,
-  qualify a lifecycle skill, reconcile possible protected-plan change, apply
-  an override, or make another consequential decision beyond the kernel
+#### Scenario: Requalification work loads the complete contract
+- **WHEN** an agent must reconstruct a frame, resolve unreliable fields,
+  reconcile possible protected-plan change, expand a consequential boundary,
+  enter an unrecorded route, apply an override, or make another consequential
+  decision not already qualified in the frame
 - **THEN** the managed block requires the agent to read Governance before that
   decision or action
+
+#### Scenario: Skill input invalidates an inherited frame
+- **WHEN** an operational skill's exact artifact, checkpoint, overlap, safety,
+  evidence, or approval checks contradict an inherited frame field
+- **THEN** the skill stops frame reuse and reads Governance before
+  requalification or mutation
 
 #### Scenario: Governance is shortened without semantic loss
 - **WHEN** delivery removes or combines Governance prose for context efficiency
@@ -417,11 +455,23 @@ facts, enter a phase, determine exact eligibility, or authorize mutation.
 - **THEN** the agent assesses the input and recommends no change or one exact
   route without treating the Feedback as mutation authority
 
+#### Scenario: Related feedback stays in the active frame
+- **WHEN** an owner supplies a comment, Feedback, or proposed Direction about
+  the active workflow and the complete visible frame remains reliable
+- **THEN** the current workflow assesses it without rereading full Governance
+  and loads Governance only if assessment exposes a requalification trigger
+
 #### Scenario: Direction names a clear correction
 - **WHEN** an owner directs a correction whose result and consequences are
   clear
 - **THEN** the agent applies the ordinary materiality, scope, authority, and
   safety checks before choosing the smallest permitted route
+
+#### Scenario: Recorded owner decision resumes qualified work
+- **WHEN** an owner selects one exact previously qualified option whose
+  consequences and return route are recorded in the reliable frame
+- **THEN** the active workflow applies the recorded authority and resumes
+  without rereading full Governance unless the current skill finds a conflict
 
 #### Scenario: Approval follows a stopped proposal
 - **WHEN** an owner approves one exact previously proposed action after a stop

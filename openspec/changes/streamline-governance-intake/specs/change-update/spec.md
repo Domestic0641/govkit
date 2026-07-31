@@ -23,6 +23,13 @@ labels and unaffected decisions. It SHALL mutate only after the current
 authority covers the exact reconciled result and SHALL return the correction
 checkpoint and affected-surface set to the current review or execution owner.
 
+When Update inherits a complete reliable frame from its lifecycle parent or a
+separately invoked exact Update route, it SHALL perform its planning-specific
+qualification without rereading full Governance. Its correction checkpoint
+SHALL preserve the reliable frame facts and identify the exact return action.
+The parent or separately invoked next skill SHALL still run its own exact gate
+and SHALL load Governance if its current inputs contradict the inherited frame.
+
 #### Scenario: Feedback identifies an apparent defect
 - **WHEN** the owner or an advisory reviewer supplies an observation without
   directing correction
@@ -61,6 +68,20 @@ checkpoint and affected-surface set to the current review or execution owner.
   sequence and reconciliation reveals no new choice, effect, risk, or scope
 - **THEN** Update applies the coherent plan revision and returns to the
   authorized parent route without requesting the same approval again
+
+#### Scenario: Qualified Update reuses the parent frame
+- **WHEN** a reliable review or execution frame routes one exact material plan
+  correction to Change Update
+- **THEN** Update inherits that frame without rereading full Governance,
+  performs its exact plan qualification, and returns the correction checkpoint
+  and affected-surface set without resuming delivery
+
+#### Scenario: Corrected plan reaches the recorded next action
+- **WHEN** standalone Update checkpoints a coherent correction and the owner
+  separately invokes its recorded exact next lifecycle action
+- **THEN** the next skill inherits the reliable corrected frame, performs its
+  own exact gate, and loads Governance only if current inputs require
+  requalification
 
 #### Scenario: Reconciliation expands beyond current authority
 - **WHEN** accurate planning requires an additional material consequence,

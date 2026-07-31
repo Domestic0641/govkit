@@ -40,6 +40,8 @@ later pending plans can be requalified against an honest inventory.
 **Goals:**
 
 - Give every coherent work thread one visible, reconstructable governed frame.
+- Let already-qualified governed work and its exact next lifecycle action reuse
+  that frame until a material requalification trigger occurs.
 - Make Question, Feedback, and Direction the complete owner-input model.
 - Protect all settled consequential plan meaning, not only the high-level
   outcome or intent.
@@ -98,9 +100,19 @@ itself because the same phase label can refer to a different target or
 lifecycle position.
 
 Full qualification runs when no reliable frame exists, the target or focus
-changes, a lifecycle boundary changes, protected plan meaning may change,
-authority or consequences expand materially, or drift invalidates the trusted
-checkpoint. A related turn otherwise checks only whether those facts changed.
+changes, the expected lifecycle route no longer applies, protected plan meaning
+may change, authority or consequences expand materially, or drift invalidates
+the trusted checkpoint. A related turn otherwise checks only whether those
+facts changed.
+
+An expected lifecycle advance is not a new work thread. When the visible frame
+names one exact next action or authorized sequence and the owner supplies any
+required invocation or approval, the next skill inherits the reliable target,
+mode, protected plan meaning, authority evidence, evidence dependencies, and
+starting checkpoint. Its exact eligibility and authority gate verifies the
+advance, updates the lifecycle position and phase in the declaration, and
+stops if inherited facts no longer hold. This is controlled frame advancement,
+not automatic transition or authority from a footer.
 
 This is simpler and safer than a session file or controller: it keeps the
 state observable, uses existing durable records, and introduces no competing
@@ -359,7 +371,7 @@ procedures already owned by this change. It does not change review mechanics,
 create another reviewer, or make the documentation standard a lifecycle
 router.
 
-### 12. Keep the full contract canonical but load it only on consequential routes
+### 12. Keep the full contract canonical but reuse a reliable frame
 
 The managed `AGENTS.md` block is the only automatically discovered
 project-level kit instruction. It will become a self-contained governance
@@ -368,17 +380,44 @@ rule, Question/Feedback/Direction distinction, prompt-driven boundary,
 high-level lifecycle routes, mutation declaration trigger, safety and stop
 limits, and footer obligation.
 
-An ordinary related Question or small reversible prompt-driven action with a
-reliable frame and no material trigger can use the kernel directly. The kernel
-requires the complete Governance contract before:
+The kernel can handle these cases without reloading the complete Governance
+contract while the complete visible frame remains reliable:
+
+- an ordinary related Question, inspection, Feedback, comment, or proposed
+  Direction that remains read-only;
+- resumption after that related read-only exchange;
+- an already-authorized remaining mutation inside the active phase's protected
+  plan, scope, risk, consequences, and evidence dependencies;
+- an exact previously qualified owner decision whose options and effects are
+  already recorded; and
+- a separately invoked exact next lifecycle action named by the current gate
+  or authorized sequence.
+
+The next lifecycle skill still runs its exact artifact, prerequisite,
+checkpoint, overlap, safety, evidence, approval, declaration, and stop checks.
+It updates the lifecycle position only after those checks pass. Neither the
+kernel nor the prior footer invokes the skill, authorizes mutation, or skips a
+retained review, acceptance, completion, or owner-decision gate.
+
+The kernel requires the complete Governance contract before:
 
 - reconstructing or requalifying a frame;
-- state-changing work;
-- coarse or exact lifecycle-skill qualification;
+- acting when a frame field is missing, stale, conflicting, or invalidated by
+  drift;
 - reconciling possible protected-plan change;
+- expanding target, lifecycle route, authority, scope, risk, consequences,
+  evidence dependencies, permissions, or external or destructive effects;
+- entering a lifecycle route that is not the exact recorded next action or
+  would bypass a retained gate;
 - applying an owner override; or
 - another consequential authority, stop, or handoff decision whose full rule
-  is not present in the kernel.
+  and qualified result are not already present in the frame.
+
+Every operational skill reads root `AGENTS.md`. Its Required inputs read full
+Governance only when the kernel's loading test requires it; otherwise the skill
+inherits the verified frame and reads its task-specific artifacts, standards,
+and evidence before exact qualification. If those inputs contradict the
+inherited frame, the skill stops and loads Governance for requalification.
 
 `.openspec-kit/GOVERNANCE.md` remains the canonical complete procedure and
 keeps its current ownership. Delivery performs a bounded concision audit over
@@ -435,10 +474,11 @@ would not materially reduce routine context cost.
 - **Document and location:** `.openspec-kit/templates/agents-block.md` and the
   synchronized managed block in root `AGENTS.md`.
 - **Action:** UPDATE both copies together with concise point-form intake,
-  frame preservation, direct handling for ordinary related Questions and small
-  reversible prompt-driven actions, explicit full-Governance loading triggers,
-  declaration, plain-language, safety, stop, and footer rules. Keep the managed
-  block at or below 450 words.
+  frame preservation, direct handling for related read-only input,
+  already-authorized in-phase work, and an exact separately invoked next
+  lifecycle action; explicit full-Governance requalification triggers;
+  declaration, plain-language, safety, stop, and footer rules. Keep the
+  managed block at or below 450 words.
 - **References to update:** `.openspec-kit/README.md` only if its description
   of the managed block changes.
 - **Proof:** exact managed-block synchronization, size and duplication check,
@@ -466,8 +506,10 @@ would not materially reduce routine context cost.
 - **Document and location:** all eight distributed
   `.agents/skills/*/SKILL.md` files named in the proposal.
 - **Action:** UPDATE structure and replace duplicated shared procedure with
-  local triggers, values, consequences, and links. Preserve phase-specific
-  behavior and each skill's current owner.
+  local triggers, values, consequences, and links. Make each Required inputs
+  section load Governance conditionally from the managed-kernel test while
+  preserving task-specific evidence and exact qualification. Preserve phase-
+  specific behavior and each skill's current owner.
 - **References to update:** kit README action summaries and skill links only
   where rewritten terminology changes them.
 - **Proof:** structural section-order assertions, gate completeness review,
@@ -607,9 +649,15 @@ correction, not silent scope expansion.
   structural assertions and strict validation with a context-isolated
   fresh-reader check, independent delivery review, and two owner acceptance
   decisions.
-- **Kernel omits a trigger and bypasses the full contract** → Enumerate every
-  consequential loading condition in the managed block and exercise ordinary
-  and governed cases with only the kernel initially supplied.
+- **Kernel reuses a stale or underqualified frame** → Enumerate every
+  reliability and consequential loading condition in the managed block, make
+  exact skills fall back to Governance when inherited facts conflict, and
+  exercise both safe continuation and forced-requalification cases with only
+  the kernel initially supplied.
+- **Frame reuse becomes automatic phase transition** → Require separate owner
+  invocation or recorded sequence authority, retain every exact skill gate,
+  and update lifecycle position only in the next skill's declaration after its
+  checks pass.
 - **Compression removes functional value** → Trace every required field,
   source, trigger, route, authority condition, schema, link, and anchor before
   accepting a shorter passage; size reduction alone never passes evidence.
@@ -643,6 +691,11 @@ correction, not silent scope expansion.
    conditional-loading kernel, apply the bounded Governance concision audit,
    rerun invalidated evidence and acceptance preparation, and checkpoint the
    exact remediation set for fresh Change Review.
+10. After Feedback Item 6, revise the kernel, Governance, README, and all eight
+    operational skills so a reliable frame carries qualified work and its
+    exact next action without another full-Governance read; rerun the
+    continuation, fallback, reader, validation, and acceptance preparation
+    before fresh Change Review.
 
 Rollback is one local Git revert of the execution checkpoint before completion.
 The change adds no data, runtime dependency, migration, or external state.

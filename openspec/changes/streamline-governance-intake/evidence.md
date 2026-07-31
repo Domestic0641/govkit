@@ -223,21 +223,24 @@
   conditional loading, so the earlier waiver does not cover the new
   observation.
 - **Required observation:** The owner can predict which representative turns
-  use only the managed kernel, which load Governance, and why each route,
-  authority result, and stop applies.
+  use only the managed kernel, including active governed work and exact next
+  actions; which load Governance; and why each route, authority result, and
+  stop applies.
 - **Required timing:** After independent delivery review and any remediation,
   before completion.
 
 ## Human Acceptance 2: The owner can follow a governed action from entry to stop
 
-- **Status:** Waived by the owner after passing Change Review.
-- **Waiver source:** Owner instruction “waive both” at review checkpoint
-  `9c61a9c0b4056d468d5304aed076fd90bf94f66e`.
-- **Known limitation:** Completion will not include an explicit owner
-  observation that one representative rewritten skill can be followed from
-  eligibility through its gates, permitted writes, checkpoint, and stop.
-  Structural checks and independent review remain the available proof; the
-  waiver is not a pass.
+- **Status:** Pending fresh post-delivery review and owner judgment.
+- **Earlier waiver:** Owner instruction “waive both” at review checkpoint
+  `9c61a9c0b4056d468d5304aed076fd90bf94f66e` waived the earlier skill-following
+  observation. Feedback Item 6 expands that claim to the inherited-frame
+  versus full-Governance entry path, so the earlier waiver remains historical
+  and does not cover the new observation.
+- **Required observation:** The owner can follow one representative skill from
+  its conditional input route through exact gates, permitted writes,
+  checkpoint, stop, and separately invoked next action without mistaking frame
+  reuse or the footer for phase or mutation authority.
 - **Required timing:** After independent delivery review and any remediation,
   before completion.
 
@@ -1066,3 +1069,67 @@
   recorded evidence, and local validation only. It did not repeat the
   context-isolated reader run because review identified a planning-boundary
   decision that must be corrected before new delivery proof can be meaningful.
+
+## Feedback Item 6 plan update
+
+- **Source, authority, and parent:** The owner invoked
+  `change-update streamline-governance-intake` after fresh Change Review
+  accepted Feedback Item 6 as a blocking material plan correction. This is a
+  standalone Update at review checkpoint
+  `8b11ceec8f43ab324bfedf4da5c36616e4ca1043`; it edits planning and lifecycle
+  records only and grants no delivery authority.
+- **Disposition:** The intended roadmap item 6 outcome is unchanged. The
+  correction replaces mutation-based and lifecycle-invocation-based loading
+  with a frame-reliability boundary. A complete reliable frame may carry
+  related read-only input, already-authorized active-phase work, an exact
+  previously qualified owner decision, and a separately invoked exact next
+  lifecycle action. Full Governance remains the fallback for reconstruction,
+  unreliable fields, protected-plan change, consequential expansion,
+  unrecorded routes, retained-gate bypass, overrides, and skill-input
+  contradictions.
+- **Planning affected-surface set:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, `specs/change-initiation/spec.md`,
+  `specs/change-execution/spec.md`, `specs/change-update/spec.md`, `tasks.md`,
+  `findings.md`, and this record. All are existing schema-reported artifacts or
+  lifecycle-appropriate records.
+- **Delivery consequence:** Change Execute must revise the managed kernel and
+  synchronized root block, Governance, the kit README, and all eight
+  operational skills' Required inputs; collect continuation and fallback
+  scenarios; repeat the materially affected fresh-reader check; and rerun the
+  exact validation named in tasks 11.1 through 11.5. The correction retains
+  task-specific qualification, approval, overlap, safety, declaration,
+  evidence, checkpoint, stop, and separately invoked lifecycle actions.
+- **Preserved boundaries:** No implementation, shared standard, accepted
+  specification, roadmap, pending change, generated integration, review
+  mechanic, external state, push, or publication is changed by Update.
+  Automated transition, footer authority, hidden state, and gate bypass remain
+  excluded. The roadmap's next-action pointer still identifies Change Execute;
+  its word “unchanged” becomes historical after this Update, but Update lacks
+  roadmap-write authority and makes no strategic change.
+- **Evidence and acceptance reconciliation:** Automated Evidence 5 is
+  materially revised to prove reliable-frame continuation, exact next-action
+  advancement, and forced fallback. Automated Evidence 1 through 4 remain
+  historical results but must be rerun where the changed loading interface can
+  affect their claims. Human Acceptance 1 remains pending with expanded
+  representative cases. Human Acceptance 2 returns to pending because the
+  correction changes the representative skill's entry and Required-input
+  behavior; its exact prior waiver remains historical but does not cover the
+  expanded inherited-frame versus full-Governance observation.
+- **Independent-review decision:** No additional plan reviewer ran. Feedback
+  Item 6 was supplied and dispositioned during Change Review, and the
+  nonrecursive review rule prohibits using that review output to trigger
+  another independent reviewer. Fresh independent Change Review remains
+  required after corrected delivery.
+- **Validation:** Target strict validation passed. All 13 current OpenSpec
+  items passed strict validation with zero failures. Upstream Apply reports
+  46 of 51 tasks complete, with only tasks 11.1 through 11.5 pending. Focused
+  assertions confirmed the proposal and design decision, governed-work
+  fallback and no-automatic-transition rules, and the Initiate-to-Execute,
+  Update return, and Execute-to-Review scenarios. All nine affected files
+  decode as strict UTF-8, contain no repository-local Markdown links requiring
+  revalidation, and are the only changed paths. Both overlapping pending plans
+  remain unexecuted with zero completed tasks. `git diff --check` passed.
+- **Return condition:** After coherent strict validation and the exact-path
+  `update:` checkpoint, the plan returns to separately invoked Change Execute.
+  Execute must requalify current artifacts, overlap, evidence dependencies, and
+  delivery authority before mutation.

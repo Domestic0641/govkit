@@ -7,6 +7,15 @@ Feedback in the planning frame, use its selected upstream artifact-creation
 workflow for authorized planning input, and SHALL NOT redirect incomplete-plan
 Feedback to Plan Review or Change Update.
 
+While that planning frame remains reliable, Initiation SHALL handle related
+read-only input and continue already-authorized planning without rereading full
+Governance. After Initiation checkpoints a complete eligible plan, a separately
+invoked Change Execute SHALL inherit the reliable target, roadmap relationship,
+approved plan meaning, authority evidence, dependencies, and checkpoint,
+perform its own exact gate, and update the lifecycle position only if that gate
+passes. Initiation SHALL NOT invoke execution or treat its footer as execution
+authority.
+
 When planning input may change a settled consequential element already recorded
 in an artifact, Initiation SHALL apply the shared protected-plan and impact-
 reconciliation method across every affected requirement, design decision,
@@ -27,6 +36,12 @@ plan passes its Apply-readiness gate.
 - **THEN** Initiation assesses it as planning input and recommends or applies
   only an authorized correction without invoking Plan Review or Change Update
 
+#### Scenario: Authorized planning continues in the established frame
+- **WHEN** Initiation has a reliable planning frame and related input changes
+  no protected meaning, authority, scope, risk, consequence, or checkpoint
+- **THEN** it handles the input and continues approved planning without
+  rereading full Governance
+
 #### Scenario: Planning direction changes a settled mechanism
 - **WHEN** Direction during Initiation replaces a settled mechanism already
   recorded in the incomplete plan
@@ -38,6 +53,13 @@ plan passes its Apply-readiness gate.
   valid after intake reconciliation
 - **THEN** Initiation applies the unchanged independent-review method and
   retains planning ownership through its existing review and checkpoint gate
+
+#### Scenario: Exact execution request inherits the planning frame
+- **WHEN** Initiation has checkpointed a complete eligible plan and the owner
+  separately invokes Change Execute as the recorded exact next action
+- **THEN** Execute inherits the reliable frame without rereading full
+  Governance, runs its exact eligibility and authority gate, and enters
+  execution only if that gate passes
 
 #### Scenario: Input changes roadmap strategy
 - **WHEN** reconciliation would change the roadmap objective, item outcome,
