@@ -433,6 +433,27 @@ loading boundary. Merely shortening Governance without changing its
 unconditional loading trigger was rejected because a modest safe reduction
 would not materially reduce routine context cost.
 
+### 13. Route documentation-governance corrections through the current lifecycle owner
+
+Manage Documentation remains a supporting, phase-free, assessment-first
+workflow. It may implement only an exactly approved prompt-driven
+documentation-only batch that preserves behavior and governed decisions. When
+an assessed correction changes behavior, workflow, permission, architecture,
+an accepted decision, lifecycle records, or distributable kit governance, the
+skill identifies but does not invoke the current lifecycle owner:
+
+- Change Initiate when no complete plan exists;
+- Change Update when an existing complete plan needs correction; or
+- the already active lifecycle workflow when work is underway.
+
+This is lifecycle-aware routing, not a general Change Update implementation
+path and not authority for Manage Documentation to create, update, execute, or
+review a change. The accepted documentation-management contract, skill,
+installed-user README, and documentation-management guide must describe the
+same distinction. Always sending governed documentation work to Change
+Initiate was rejected because it bypasses the existing complete-plan owner and
+can create competing planning state.
+
 ## Documentation Plan
 
 ### Scope element: Universal governance intake and visible frame
@@ -497,6 +518,26 @@ would not materially reduce routine context cost.
   skills.
 - **Proof:** owner-oriented fresh-reader check, link validation, and
   duplication inspection.
+
+### Scope element: Documentation-governance lifecycle routing
+
+- **Audience and lasting need:** Owners using the documentation entry points
+  need one accurate route for substantive documentation or kit-governance
+  corrections; agents need to preserve the current lifecycle owner without
+  treating Manage Documentation as a lifecycle router.
+- **Document and location:** `.openspec-kit/README.md` and
+  `.openspec-kit/docs/documentation-management.md`.
+- **Action:** UPDATE Change-Initiate-only wording so both guides distinguish
+  prompt-driven documentation-only work, Change Initiate before a complete
+  plan, Change Update for an existing complete-plan correction, and the active
+  lifecycle owner when work is underway.
+- **References to update:** Keep
+  `.agents/skills/manage-documentation/SKILL.md`, Governance, and the
+  `documentation-management` delta aligned; no other owner guide copies the
+  route.
+- **Proof:** paired no-plan and complete-plan route assertions, the
+  documentation three-lens and fresh-reader checks, repository-local link
+  validation, strict OpenSpec validation, scope inspection, and bounded review.
 
 ### Scope element: Operational procedures
 
@@ -577,6 +618,7 @@ The exact planned ordinary execution write set is:
 
 - `.openspec-kit/GOVERNANCE.md`;
 - `.openspec-kit/README.md`;
+- `.openspec-kit/docs/documentation-management.md`;
 - `.openspec-kit/standards/documentation.md`;
 - `.openspec-kit/standards/feedback-and-corrections.md`;
 - `.openspec-kit/standards/operations-and-handoffs.md`;
@@ -661,6 +703,10 @@ correction, not silent scope expansion.
 - **Compression removes functional value** → Trace every required field,
   source, trigger, route, authority condition, schema, link, and anchor before
   accepting a shorter passage; size reduction alone never passes evidence.
+- **Owner guidance sends an existing plan back to Initiation** → Keep Manage
+  Documentation phase-free, distinguish the no-plan and complete-plan routes
+  in the accepted contract and both owner entry points, and verify both cases
+  against the skill and Governance.
 
 - **Readable prose still hides non-executable decisions:** Require
   decision-field provenance and ordered outcomes, then make the isolated
@@ -696,6 +742,9 @@ correction, not silent scope expansion.
     exact next action without another full-Governance read; rerun the
     continuation, fallback, reader, validation, and acceptance preparation
     before fresh Change Review.
+11. After Review Finding 3, align the documentation-management delta and owner
+    guides with the already delivered lifecycle-aware skill route, rerun the
+    affected proof, and checkpoint the correction for bounded review.
 
 Rollback is one local Git revert of the execution checkpoint before completion.
 The change adds no data, runtime dependency, migration, or external state.

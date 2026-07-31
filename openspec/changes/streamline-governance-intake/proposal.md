@@ -44,6 +44,12 @@ their stated evidence rather than merely readable.
   review or correction gate, validation and evidence, checkpoint, and stop
   with the next eligible action. Make every gate state its entry, pass, return
   or correction route, permitted mutations, and stop.
+- Make Manage Documentation route a substantive documentation, workflow, or
+  kit-governance correction to the current lifecycle owner without invoking
+  that owner itself: Change Initiate before a complete plan exists, Change
+  Update for a correction to an existing complete plan, and the active
+  lifecycle workflow when work is already underway. Align the accepted
+  documentation-management contract and owner guides with that route.
 - Make the managed agent instruction the self-contained always-loaded
   governance kernel. Let related Questions, Feedback, comments, and proposed
   Direction; already-authorized work in the active phase; and a separately
@@ -109,6 +115,11 @@ their stated evidence rather than merely readable.
   the eight skills already present: the six phase-entering roadmap and
   lifecycle skills plus supporting `plan-review` and
   `manage-documentation`.
+- `documentation-management`: Preserve assessment-first documentation
+  management and its prompt-driven boundary while routing substantive
+  documentation, workflow, permission, architecture, accepted-decision, or
+  kit-governance corrections to the current lifecycle owner instead of always
+  starting a new plan.
 
 ## Impact
 
@@ -119,16 +130,18 @@ their stated evidence rather than merely readable.
   `.openspec-kit/standards/operations-and-handoffs.md`.
 - **Managed and owner entry points:** `.openspec-kit/templates/agents-block.md`,
   the synchronized managed block in root `AGENTS.md`, and
-  `.openspec-kit/README.md`. The managed block becomes the compact
-  always-loaded kernel and names when the full Governance contract must be
-  read.
+  `.openspec-kit/README.md`, plus the directly affected
+  `.openspec-kit/docs/documentation-management.md` route explanation. The
+  managed block becomes the compact always-loaded kernel and names when the
+  full Governance contract must be read.
 - **Operational skills:** the eight distributed
   `.agents/skills/{roadmap-develop,change-initiate,plan-review,change-update,change-execute,change-review,change-complete,manage-documentation}/SKILL.md`
   files, including conditional Governance inputs that preserve exact local
   qualification. Generated `.codex/skills/` integration remains unchanged.
 - **OpenSpec contracts:** delta specifications for `governed-work`,
   `change-initiation`, `change-update`, `change-execution`, and
-  `distribution-boundary`; accepted specs remain unchanged until authorized
+  `distribution-boundary`, plus the lifecycle-aware route correction in
+  `documentation-management`; accepted specs remain unchanged until authorized
   completion.
 - **Roadmap trace:** item 6 in
   `roadmaps/openspec-governance-kit-v1-roadmap.md` is Active. The approved
@@ -151,8 +164,9 @@ their stated evidence rather than merely readable.
 
 - **Planned check:** Exercise the roadmap's representative Question, Feedback,
   Direction, within-plan correction, material mechanism change, target shift,
-  and ineligible phase-request scenarios against the canonical governance,
-  correction, and phase-specific instructions.
+  ineligible phase-request, and documentation-governance routing scenarios
+  against the canonical governance, correction, and phase-specific
+  instructions.
 - **Expected result:** Each scenario preserves or requalifies the frame
   correctly, distinguishes assessment from mutation authority, traces the
   complete affected-surface set, and reaches one eligible route or explicit

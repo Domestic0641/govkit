@@ -1483,3 +1483,56 @@
   history, evidence, and validation. It did not run installation, external
   publication, either pending change, or owner usability acceptance; none can
   resolve the documented contract contradiction.
+
+## Review Finding 3 plan update
+
+- **Source, authority, and parent:** The owner directed the exact Change
+  Update, Change Execute, and bounded Change Review sequence after Review
+  Finding 3 blocked the delivery at review checkpoint
+  `4b520ba7053a5847c1af92aed59cd782ad3b36e3`.
+- **Disposition:** Preserve the lifecycle-aware Manage Documentation route and
+  correct the missing plan and specification coverage. The correction changes
+  no roadmap outcome or intended result; it reconciles a governed routing
+  decision whose incomplete documentation and accepted-contract effects made
+  the prior plan materially inaccurate.
+- **Planning affected-surface set:** `proposal.md`, `design.md`, the new
+  `specs/documentation-management/spec.md` file inside the existing `specs`
+  artifact, `tasks.md`, `findings.md`, and this record.
+- **Upstream composition limitation:** Upstream OpenSpec Update can revise the
+  existing `specs` artifact but its helper forbids adding a concrete file under
+  a completed glob. The schema's own `specs` instructions require one file per
+  modified capability. The local Change Update contract and the owner's exact
+  correction authority therefore supply the smallest coherent fallback: add
+  only the required `documentation-management` delta without creating a new
+  schema artifact.
+- **Delivery consequence:** Change Execute must align the kit README and
+  documentation-management guide, collect paired lifecycle-route and
+  fresh-reader evidence, repeat the affected validation, and checkpoint only
+  the exact delivery and record paths. The current skill behavior remains the
+  reference and needs no implementation edit.
+- **Evidence and acceptance reconciliation:** Automated Evidence 1-5 must be
+  rerun only where the corrected routing contract or guides can affect their
+  claims. Human Acceptance 1 and Human Acceptance 2 remain pending and
+  unchanged because this correction makes existing routing legible rather than
+  adding another owner-visible claim.
+- **Review consequence:** The owner authorized bounded review of the corrected
+  surfaces and directly imported context after execution. Update does not
+  certify the correction or record acceptance.
+- **Update validation:** `openspec status` reports all four planning artifacts
+  complete and includes the new concrete delta path. Target strict validation
+  passes. The two modified requirements preserve all 19 accepted scenario
+  labels while changing only the lifecycle-owner route and its local
+  consequences. Focused plan inspection confirms the proposal, design,
+  documentation plan, tasks, finding, evidence, and delta identify the same
+  correction and preserved boundaries. `git diff --check` passes.
+- **Concurrent-work limitation:** During Update, an unrelated untracked
+  `openspec/changes/unify-governed-review/proposal.md` appeared. It changes no
+  current correction path and its planned future `.openspec-kit/README.md`
+  write remains sequenced after acceptance of this item, so it does not
+  invalidate the target evidence. It is incomplete and has no delta yet;
+  therefore `openspec validate --all --strict` reports 13 passing items and
+  that one expected failure. Update leaves the unrelated change untouched and
+  does not claim a global pass.
+- **Return condition:** The corrected plan is complete, coherent, target
+  strict-valid, and ready for its exact `update:` checkpoint. The owner's
+  authorized sequence then permits Change Execute to run its own gate.

@@ -602,3 +602,31 @@
 - **Mutations and status:** Review changed no planning, implementation,
   delivered documentation, accepted specification, roadmap, or task ledger.
   **Status: Open and blocking.**
+
+### Review Finding 3 plan update
+
+- **Authority and checkpoint:** The owner directed the exact
+  Update → Execute → bounded-review sequence against review checkpoint
+  `4b520ba7053a5847c1af92aed59cd782ad3b36e3` and required correction of the
+  missing specification.
+- **Correction class and decision:** Material plan correction with unchanged
+  roadmap outcome and unchanged owner-visible lifecycle-aware route. The
+  corrected plan makes the already delivered Manage Documentation behavior,
+  accepted contract, owner guides, tasks, and proof coherent.
+- **Planning affected-surface set:** `proposal.md`, `design.md`,
+  `specs/documentation-management/spec.md`, `tasks.md`, this finding, and
+  `evidence.md`.
+- **Delivery affected-surface set:** `.openspec-kit/README.md`,
+  `.openspec-kit/docs/documentation-management.md`, `tasks.md`, this finding,
+  `evidence.md`, focused route and terminology checks, documentation
+  three-lens and fresh-reader evidence, links, distribution, target and
+  all-item strict OpenSpec validation, scope, UTF-8, diff, execution
+  checkpoint, and bounded review.
+- **Preserved boundaries:** Manage Documentation remains phase-free,
+  assessment-first, and unable to invoke a lifecycle workflow or edit
+  governed records. No accepted specification, roadmap, implementation skill,
+  generated integration, pending change, external state, push, or publication
+  changes during Update.
+- **Status and route:** Planning reconciliation is authorized. After strict
+  validation and the exact `update:` checkpoint, the corrected plan returns
+  to the owner's authorized Change Execute step.
