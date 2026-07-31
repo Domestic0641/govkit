@@ -5,7 +5,9 @@ rules across several surfaces, so an owner cannot reliably predict whether a
 related turn will preserve the current work, request a decision, or invoke a
 different workflow. This roadmap item creates the stable intake and
 material-change baseline needed before review routing can be unified or the kit
-can be installed in another repository.
+can be installed in another repository. Effective review of that baseline also
+requires a shared standard that makes agent-facing procedures executable from
+their stated evidence rather than merely readable.
 
 ## What Changes
 
@@ -40,6 +42,12 @@ can be installed in another repository.
   review or correction gate, validation and evidence, checkpoint, and stop
   with the next eligible action. Make every gate state its entry, pass, return
   or correction route, permitted mutations, and stop.
+- Strengthen the documentation standard for agent-facing normative
+  procedures. Require decision-relevant structures to define their fields,
+  sources, reconstruction, and uncertain-value handling; require routing
+  decisions to expose their inputs, criteria, outcomes, next route or stop,
+  and requalification condition; and make the fresh-reader check exercise
+  representative compatible and incompatible requests.
 - Keep the compact final footer as the visible frame anchor and add the current
   lifecycle position or gate. Keep the complete approved scope only in the
   pre-mutation state declaration; the footer reports state and supplies no
@@ -64,7 +72,8 @@ can be installed in another repository.
 - `governed-work`: Define the persistent governed frame, Question/Feedback/
   Direction intake, coarse lifecycle prequalification, protected approved-plan
   meaning, material-change reconciliation, direct-mutation limit, common
-  operational-skill shape, and lifecycle-position footer.
+  operational-skill shape, executable agent-procedure standard, and
+  lifecycle-position footer.
 - `change-initiation`: Preserve Change Initiation as the owner of an incomplete
   first plan and require possible material changes discovered during planning
   to reconcile all affected plan surfaces before mutation while retaining the
@@ -85,6 +94,7 @@ can be installed in another repository.
 ## Impact
 
 - **Canonical governance and shared rules:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/standards/documentation.md`,
   `.openspec-kit/standards/feedback-and-corrections.md`, and only directly
   affected links or local consequences in
   `.openspec-kit/standards/operations-and-handoffs.md`.
@@ -145,6 +155,17 @@ can be installed in another repository.
   current OpenSpec items pass strictly, all affected links resolve, the
   distribution roots remain unchanged, generated integration and unrelated
   plans remain untouched, and the diff is clean.
+
+### Automated Evidence 4: Agent-facing procedures are executable
+
+- **Planned check:** Give a context-isolated fresh reader the actual
+  Governance procedure, its directly necessary sources, and representative
+  compatible and incompatible requests without planning rationale, then ask
+  it to reconstruct the decision state and report each route or stop.
+- **Expected result:** The reader identifies every decision-relevant field and
+  source needed for the cases, handles missing or stale values without
+  invention, and reaches the documented candidate or incompatibility outcome
+  without importing hidden procedure.
 
 ### Human Acceptance 1: The owner can predict what a related turn will do
 

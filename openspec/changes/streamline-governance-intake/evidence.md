@@ -337,3 +337,50 @@
   execution handoff because a commit cannot contain its own SHA.
 - **Status:** Remediation execution complete and ready for its local
   checkpoint.
+
+## Feedback Item 2 plan update
+
+- **Source and authority:** The owner directed that stronger procedure-review
+  standards be added to the active change, supplied the rationale that
+  effective review requires strong standards, and approved the six exact
+  planning and record revisions proposed by Change Update.
+- **Classification:** Material plan change; intended result unchanged. The
+  correction strengthens the documentation-quality and evidence mechanism for
+  the same visible-frame, deterministic-routing, and executable operational
+  procedure outcome. It remains coherent with V1 roadmap item 6 and creates no
+  independent or strategic result.
+- **Planning write set:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, `tasks.md`, `findings.md`, and this record.
+- **Delivery consequence:** Execution must update
+  `.openspec-kit/standards/documentation.md`, inspect its direct consumers,
+  collect new Automated Evidence 4, repeat invalidated evidence, and create a
+  new `execute:` checkpoint. This Update does not authorize or perform that
+  delivery.
+- **Evidence and acceptance reconciliation:** Automated Evidence 1-3 remain
+  historical results for checkpoints `7cb41e6` and `9906c57` but are not
+  sufficient for the expanded plan. Automated Evidence 4 is added for
+  task-based state reconstruction and compatible/incompatible routing. Human
+  Acceptance 1 and Human Acceptance 2 remain pending and unchanged because
+  they already cover owner predictability and end-to-end procedure clarity.
+- **Review consequence:** The existing single independent plan-review round
+  is not repeated. Change Update does not certify its own correction; the
+  revised delivery must return through Change Execute and then receive fresh
+  independent Change Review.
+- **Validation:** `openspec validate streamline-governance-intake --strict`
+  passed. `openspec validate --all --strict` passed all 13 current items with
+  0 failures. Focused coherence assertions traced the approved result through
+  all six planning and record surfaces. `openspec instructions apply` reports
+  38 of 42 tasks complete and only tasks 9.1 through 9.4 pending.
+  `git diff --check` passed with only expected LF-to-CRLF working-copy
+  notices.
+- **Scope result:** The working diff contains exactly the six approved plan
+  and record paths. No implementation, accepted specification, roadmap,
+  archived change, pending plan, generated skill, external state, or
+  unrelated path changed.
+- **Staged-set result:** Explicit-path staging contains exactly `proposal.md`,
+  `design.md`, `specs/governed-work/spec.md`, `tasks.md`, `findings.md`, and
+  `evidence.md`. `git diff --cached --check` passed, and there are no unstaged
+  tracked changes. The resulting `update:` commit SHA is reported by the
+  handoff because a commit cannot contain its own SHA.
+- **Status:** Planning correction validated and ready for the `update:`
+  checkpoint; implementation remains pending.

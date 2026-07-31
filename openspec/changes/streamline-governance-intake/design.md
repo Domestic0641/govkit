@@ -49,6 +49,8 @@ later pending plans can be requalified against an honest inventory.
   wrapper responsible for exact eligibility.
 - Make every distributed operational skill readable from eligibility through
   stop in one consistent point-form order.
+- Give reviewers a shared, task-based standard for determining whether an
+  agent-facing normative procedure is executable from its stated evidence.
 - Remove conflicting and duplicated procedure while retaining each canonical
   owner.
 - Preserve a safe, validated, reversible intermediate state for the successor
@@ -331,6 +333,32 @@ not change:
 Any implementation discovery that requires one of those changes is outside
 this item and returns to Roadmap Develop or the successor change.
 
+### 11. Review normative procedures by executing their decisions
+
+The documentation standard will own a generic rubric for agent-facing
+normative procedures. When a procedure depends on a named state, frame,
+classification, or record, it defines every decision-relevant field, its
+meaning, normal authoritative source, source precedence when relevant, the
+method for reconstruction or requalification, and the handling of a missing,
+conflicting, or stale value.
+
+A routing, permission, or stop decision states the input, criterion, possible
+outcomes, next route or stop, and requalification condition. The procedure
+itself retains its domain-specific fields and rules; the documentation
+standard does not copy the governed-frame schema or create a fixed template,
+table, diagram, or state machine.
+
+The fresh-reader check will test use as well as comprehension. For a procedure
+whose purpose includes compatibility routing, the restricted reader packet
+includes one representative compatible request and one incompatible request.
+The reader must reconstruct the necessary decision state and report the route
+or stop using only the supplied procedure and directly necessary sources.
+
+This strengthens the proof method for the Governance and operational
+procedures already owned by this change. It does not change review mechanics,
+create another reviewer, or make the documentation standard a lifecycle
+router.
+
 ## Documentation Plan
 
 ### Scope element: Universal governance intake and visible frame
@@ -405,6 +433,23 @@ this item and returns to Roadmap Develop or the successor change.
   canonical-owner search, scenario exercise, fresh-reader check, and
   independent review.
 
+### Scope element: Executable agent-procedure standard
+
+- **Audience and lasting need:** Agents authoring and reviewing normative
+  procedures need a shared test for whether a fresh agent can reconstruct
+  decision state and follow routing rules without hidden context.
+- **Document and location:** `.openspec-kit/standards/documentation.md`.
+- **Action:** UPDATE clear-writing and fresh-reader guidance with the bounded
+  field-provenance, ordered-decision, and representative task-execution rules
+  in Decision 11.
+- **References to update:** Inspect Governance, `manage-documentation`, all
+  eight operational skills, and the documentation-management guide as direct
+  consumers; leave them unchanged unless an existing promise becomes
+  inaccurate.
+- **Proof:** focused rule assertions, one context-isolated compatible and
+  incompatible request dry run, direct-consumer and canonical-owner
+  inspection, link validation, and strict OpenSpec validation.
+
 ### Scope element: Handoff reporting
 
 - **Audience and lasting need:** Agents reconstructing or receiving a handoff
@@ -449,6 +494,7 @@ The exact planned ordinary execution write set is:
 
 - `.openspec-kit/GOVERNANCE.md`;
 - `.openspec-kit/README.md`;
+- `.openspec-kit/standards/documentation.md`;
 - `.openspec-kit/standards/feedback-and-corrections.md`;
 - `.openspec-kit/standards/operations-and-handoffs.md`;
 - `.openspec-kit/templates/agents-block.md`;
@@ -474,8 +520,10 @@ owned by Initiation and later Completion, not ordinary execution.
 
 Minimum evidence dependencies are:
 
-- the five accepted specifications modified by this plan, including
-  `openspec/specs/distribution-boundary/spec.md`;
+- the five accepted specifications modified by the original plan, including
+  `openspec/specs/distribution-boundary/spec.md`, plus the accepted
+  `openspec/specs/documentation-management/spec.md` as the current
+  documentation-quality baseline;
 - `.openspec-kit/standards/planning-and-exploration.md`,
   `change-boundaries.md`, `architecture-and-design.md`,
   `documentation.md`, `documentation-map.md`, and
@@ -519,6 +567,15 @@ correction, not silent scope expansion.
   fresh-reader check, independent delivery review, and two owner acceptance
   decisions.
 
+- **Readable prose still hides non-executable decisions:** Require
+  decision-field provenance and ordered outcomes, then make the isolated
+  reader actually classify representative compatible and incompatible
+  requests.
+- **A general writing rule becomes a rigid governance template:** Keep the
+  standard generic, require only fields that affect the procedure's decisions,
+  and reject mandatory diagrams, matrices, fixed field lists, or copied domain
+  rules.
+
 ## Migration Plan
 
 1. Freeze the current accepted governance and review baseline and confirm the
@@ -528,11 +585,13 @@ correction, not silent scope expansion.
    handoff consequence.
 4. Rewrite all eight operational skills against the canonical owners and
    common section order.
-5. Remove obsolete terminology and duplicated procedures; do not retain a
+5. Add the executable-procedure rubric to the documentation standard and
+   inspect its direct consumers without copying domain rules into the standard.
+6. Remove obsolete terminology and duplicated procedures; do not retain a
    compatibility path for old prose.
-6. Run scenario, structure, link, distribution, strict OpenSpec, and diff
-   checks plus the fresh-reader procedure.
-7. Checkpoint the exact execution write set for independent Change Review.
+7. Run scenario, structure, link, distribution, strict OpenSpec, and diff
+   checks plus the task-based fresh-reader procedure.
+8. Checkpoint the exact execution write set for independent Change Review.
 
 Rollback is one local Git revert of the execution checkpoint before completion.
 The change adds no data, runtime dependency, migration, or external state.

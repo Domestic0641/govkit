@@ -291,6 +291,58 @@ the repository for stale terminology before completion.
 
 ## ADDED Requirements
 
+### Requirement: Agent-facing governance procedures are executable
+The documentation standard SHALL require an agent-facing normative governance
+or lifecycle procedure that relies on a named state, frame, classification, or
+record to define every field that affects a decision. The procedure SHALL
+state each field's meaning, normal authoritative source, source precedence
+when multiple sources can conflict, method of reconstruction or
+requalification, and handling of a missing, conflicting, or stale value.
+
+Every decision that routes, permits, rejects, or stops work SHALL state its
+input, criterion, possible outcomes, next route or stop, and any condition
+that requires requalification. When a procedure selects a lifecycle workflow
+or skill, it SHALL name the compatibility dimensions it actually compares and
+the outcomes that establish clear incompatibility. Exact domain qualification
+SHALL remain with its canonical owner.
+
+The shared rule SHALL remain generic. It SHALL NOT copy a governed-frame
+field list, require a fixed template, table, diagram, or formal state machine,
+or duplicate domain procedure in the documentation standard.
+
+For a new or materially rewritten procedure with routing risk, the
+fresh-reader check SHALL ask the reader to use only the passage and directly
+necessary sources to reconstruct the decision state and classify at least one
+representative compatible request and one incompatible request, including the
+resulting route or stop.
+
+#### Scenario: Decision state can be reconstructed
+- **WHEN** a governance procedure relies on a named frame whose fields affect
+  routing
+- **THEN** it explains each decision-relevant field, source, reconstruction or
+  requalification method, and uncertain-value handling before requiring the
+  agent to route work
+
+#### Scenario: Routing decision is complete
+- **WHEN** a procedure tells an agent to select, reject, or redirect a
+  lifecycle skill
+- **THEN** it states the compared inputs, decision criterion, possible
+  outcomes, next route or stop, and requalification trigger while leaving
+  exact skill qualification with that skill
+
+#### Scenario: Fresh reader executes representative decisions
+- **WHEN** a materially rewritten agent-facing procedure can route a request
+  as compatible or incompatible
+- **THEN** the restricted fresh-reader check requires the reader to
+  reconstruct the necessary state and classify one representative case of
+  each outcome without planning rationale or hidden context
+
+#### Scenario: Simple documentation avoids procedural machinery
+- **WHEN** documentation does not define normative state or route, permit,
+  reject, or stop work
+- **THEN** it remains subject to the ordinary writing rubric without gaining a
+  mandatory decision template, matrix, diagram, or state machine
+
 ### Requirement: Owner input uses Question, Feedback, and Direction
 The kit SHALL interpret every owner input as Question, Feedback, or Direction.
 A Question SHALL request explanation, inspection, analysis, or status and grant

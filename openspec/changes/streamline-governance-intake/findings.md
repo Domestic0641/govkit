@@ -58,3 +58,41 @@
   this change's `findings.md`, `tasks.md`, and `evidence.md`. The managed entry
   block and kit README remain accurate and required no edit.
 - **Status:** Resolved.
+
+## Feedback Item 2: Make procedure review task-based
+
+- **Source and checkpoint:** Owner Direction after remediation checkpoint
+  `9906c579522e280a40e6fd98960b146941a369e9`.
+- **Feedback:** Stronger shared documentation standards are necessary to
+  review the Governance and lifecycle procedures effectively. The standard
+  should require reconstructable decision state, complete routing decisions,
+  and a fresh-reader task dry run rather than relying on prose comprehension
+  alone.
+- **Assessment:** Accept. The existing documentation standard covers clear
+  language, term definition, actor/action/next-step wording, and fresh-reader
+  comprehension, but it does not reliably require field provenance,
+  reconstruction, explicit compatibility criteria, or task execution.
+- **Correction class:** Material plan change with unchanged intended result.
+  It strengthens the quality and proof mechanism for the same streamlined
+  governance outcome and remains within V1 roadmap item 6.
+- **Owner decision:** Add the correction to the active change because strong
+  standards are required for effective procedure review. The owner approved
+  the exact proposal, governed-work specification, design, tasks, findings,
+  and evidence planning revisions.
+- **Planning affected-surface set:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, `tasks.md`, this record, and `evidence.md`.
+- **Delivery affected-surface set:**
+  `.openspec-kit/standards/documentation.md`, direct-consumer inspection,
+  Automated Evidence 1-4, Human Acceptance 1-2, repository-local links,
+  strict OpenSpec validation, diff, and a new execution checkpoint.
+- **Boundaries:** No fixed template, matrix, diagram, state machine,
+  Governance-specific field list, review-mechanics change, new reviewer,
+  controller, worker, accepted-spec edit, roadmap mutation, or automatic
+  transition.
+- **Resolution evidence:** The six approved planning and record surfaces are
+  coherent. Target strict validation passed; all 13 current OpenSpec items
+  passed strictly; focused trace assertions passed; and the Apply task ledger
+  now reports 38 of 42 tasks complete with only the four new delivery tasks
+  pending.
+- **Status:** Plan corrected and validated; delivery remains pending and
+  requires a separately qualified return to Change Execute.
