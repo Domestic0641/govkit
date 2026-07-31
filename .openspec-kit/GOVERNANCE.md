@@ -245,7 +245,8 @@ choice, risk, effect, or scope appears and every retained gate passes.
 After exact skill qualification and before state-changing work, emit this
 declaration. For a prompt-driven direct mutation, emit it after repository
 instructions and applicable standards establish scope, permission, overlap,
-safety, and evidence needs.
+safety, and evidence needs. Render it as the point-form list below, with every
+field on its own line; do not collapse the fields into a prose paragraph.
 
 - **Phase:** `<current phase; None outside a formal phase>`
 - **Lifecycle position / gate:** `<current lifecycle position or gate>`

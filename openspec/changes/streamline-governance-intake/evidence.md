@@ -216,7 +216,8 @@
 
 ## Human Acceptance 1: The owner can predict what a related turn will do
 
-- **Status:** Pending fresh post-delivery review and owner judgment.
+- **Status:** Passed by explicit owner judgment after bounded correction
+  review.
 - **Earlier waiver:** Owner instruction “waive both” at review checkpoint
   `9c61a9c0b4056d468d5304aed076fd90bf94f66e` waived the earlier routing
   observation. Feedback Item 5 expanded this acceptance claim to include
@@ -231,7 +232,8 @@
 
 ## Human Acceptance 2: The owner can follow a governed action from entry to stop
 
-- **Status:** Pending fresh post-delivery review and owner judgment.
+- **Status:** Passed by explicit owner judgment after bounded correction
+  review.
 - **Earlier waiver:** Owner instruction “waive both” at review checkpoint
   `9c61a9c0b4056d468d5304aed076fd90bf94f66e` waived the earlier skill-following
   observation. Feedback Item 6 expands that claim to the inherited-frame
@@ -1628,3 +1630,32 @@
   for the two retained human acceptance decisions, not completion.
 - **Acceptance:** Human Acceptance 1 and Human Acceptance 2 remain pending.
   Review records no inferred, delegated, waived, or not-applicable result.
+
+## Point-form declaration correction and owner acceptance
+
+- **Authority:** The owner directed “apply it now” for the previously assessed
+  bounded correction and explicitly recorded both Human Acceptance conditions
+  as `PASSED`.
+- **Correction:** Governance now says to render the complete state declaration
+  as its displayed point-form list, with every field on its own line, and not
+  to collapse the fields into a prose paragraph. This clarifies existing
+  Design Decision 9 and task 5.4 without changing declaration fields,
+  lifecycle semantics, authority, scope, or routing.
+- **Acceptance results:** Human Acceptance 1 is `passed`: the owner can predict
+  what a related turn will do, including kernel-only continuation and full
+  Governance fallback. Human Acceptance 2 is `passed`: the owner can follow a
+  governed action from conditional entry through its gate, declaration,
+  permitted writes, checkpoint, stop, and separately invoked next action.
+  These explicit current results supersede the pending statuses; earlier
+  waivers remain historical.
+- **Exact execution paths:** `.openspec-kit/GOVERNANCE.md`, `tasks.md`,
+  `findings.md`, and this record. No declaration template, skill, managed
+  block, accepted specification, roadmap, implementation, pending change, or
+  unrelated path requires correction because Governance already owns the
+  canonical field list.
+- **Execution validation:** Focused assertions find the explicit one-field-per-
+  line rule and every canonical declaration field; both current acceptance
+  sections say `Passed by explicit owner judgment`; target strict validation
+  passes; all-item strict validation passes 14 of 14 items; all four execution
+  files decode as strict UTF-8; exact scope inspection passes; and `git diff
+  --check` passes.

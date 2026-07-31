@@ -94,3 +94,9 @@
 - [x] 13.2 Update `.openspec-kit/README.md` and `.openspec-kit/docs/documentation-management.md` so substantive documentation, workflow, permission, architecture, accepted-decision, lifecycle-record, or kit-governance corrections route without automatic invocation to Change Initiate before a complete plan, Change Update for an existing complete-plan correction, or the active lifecycle owner when work is underway.
 - [x] 13.3 Apply the documentation three-lens and context-isolated fresh-reader checks to the corrected owner passages and their relationship with Governance, `manage-documentation`, and the `documentation-management` delta; exercise representative prompt-driven, no-plan, complete-plan, and active-work routes and disposition every reader comment.
 - [x] 13.4 Re-run affected route, terminology, structural, link, distribution, target and all-item strict OpenSpec, scope, UTF-8, and diff checks; reconcile Review Finding 3 and Automated Evidence 1-5 without changing Human Acceptance 1-2; stage only the exact execution-owned paths and create the required `execute:` checkpoint for bounded Change Review.
+
+## 14. Preserve point-form gate declarations
+
+- [x] 14.1 Apply the owner's bounded presentation correction in Governance so every state-declaration field renders on its own line and the point-form fields cannot be collapsed into prose.
+- [x] 14.2 Record the owner's explicit `PASSED` results for Human Acceptance 1 and Human Acceptance 2 without changing either acceptance claim or its required observation.
+- [x] 14.3 Run focused declaration-format, strict OpenSpec, scope, UTF-8, and diff checks; record the correction and acceptance evidence; create the exact `execute:` checkpoint and perform the authorized bounded correction review.

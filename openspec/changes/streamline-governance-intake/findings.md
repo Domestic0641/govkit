@@ -667,3 +667,18 @@
 - **Status:** **Resolved and bounded-review verified.** Human Acceptance 1 and
   Human Acceptance 2 remain pending, so the change stays at the review gate
   and is not eligible for completion.
+
+## Feedback Item 8: Preserve point-form gate declarations
+
+- **Feedback:** The owner observed that a bounded-review gate declaration was
+  collapsed into one prose paragraph even though its fields should have line
+  breaks.
+- **Assessment and disposition:** Accept as a bounded presentation correction
+  within existing plan intent. Design Decision 9 and task 5.4 already require
+  point-form declarations; the fields and their semantics were correct, but
+  their rendering was not.
+- **Correction:** Governance now explicitly requires the declaration to use
+  the displayed point-form list with every field on its own line and forbids
+  collapsing the fields into prose.
+- **Status:** Corrected in execution; pending bounded verification at the new
+  execution checkpoint.
