@@ -30,25 +30,27 @@ Orient before acting:
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-Use this always-loaded kernel to decide whether the complete
-[governance contract](.openspec-kit/GOVERNANCE.md) is needed.
+Full [Governance](.openspec-kit/GOVERNANCE.md) establishes or requalifies the
+governed frame and owns authority, scope, routing, declarations, stops, and
+handoffs. This kernel permits only related read-only input and qualified
+continuation with a reliable, complete frame. Always read full Governance for
+these triggers or when unsure this kernel permits an action.
 
 - Preserve the latest visible governed frame for related work: target,
   lifecycle position or gate, phase, mode, authority, approved scope and
   evidence dependencies, trusted checkpoint, authorized sequence, and
   outstanding owner decisions. Load Governance if a field, protected plan
   meaning, risk, or consequence may no longer be reliable.
-- Interpret input as Question, Feedback, or Direction. A Question is
-  read-only. Feedback requests assessment and grants no mutation authority.
-  Direction still requires qualification, scope, permission, and safety.
-- When that complete frame remains reliable, use this kernel without rereading
-  Governance to handle related read-only input, resume already-authorized work
-  in the active phase, apply an exact recorded owner decision, or route an
-  explicit owner request for the exact next lifecycle action named by the
-  current gate or authorized sequence. The selected skill still performs its
-  exact eligibility, authority, overlap, safety, evidence, declaration,
-  checkpoint, and stop checks. Frame reuse by itself never invokes a skill,
-  enters a phase, grants authority, or skips a retained gate.
+- Classify input as Question, Feedback, or Direction. Question is read-only;
+  Feedback requests assessment only; Direction requires qualification, scope,
+  permission, and safety.
+- With a reliable, complete frame, this kernel may handle related read-only
+  input, resume authorized active-phase work, apply a recorded owner
+  decision, or hand off an explicit owner request for the recorded next
+  lifecycle action. The selected skill runs exact eligibility, authority,
+  overlap, safety, evidence, declaration, checkpoint, and stop checks. Frame
+  reuse alone never invokes a skill, enters a phase, grants authority, or
+  skips a retained gate.
 - Read the complete governance contract before:
   - reconstructing or requalifying a missing, changed, stale, or conflicting
     frame;

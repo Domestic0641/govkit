@@ -516,3 +516,43 @@
 - **Status:** All Feedback Item 6 execution tasks and required proof are
   complete. The exact `execute:` checkpoint is ready for fresh independent
   Change Review.
+
+## Feedback Item 7: Clarify the managed kernel's opening
+
+- **Source and checkpoint:** Owner correction Direction after execution
+  checkpoint `f9b2c4e989758272b706d80845a2966b81518ff8`.
+- **Direction:** Reframe the kernel opening so it explains what Governance
+  does, what the kernel allows, and when Governance must load, and explicitly
+  require full Governance whenever the agent is unsure whether an action is
+  permitted by the kernel.
+- **Assessment and classification:** Accept as an exact within-plan
+  documentation correction. It improves the required always-loaded
+  orientation without changing the governed frame, input classes, authority,
+  lifecycle route, permissions, loading triggers, skill gates, declaration,
+  stop, footer, risk, evidence, or acceptance behavior.
+- **Affected-surface set:** `.openspec-kit/templates/agents-block.md`, the
+  synchronized managed root `AGENTS.md` block, `tasks.md`, this finding,
+  `evidence.md`, focused kernel and managed-copy assertions, fresh-reader
+  evidence, repository-local links, strict OpenSpec validation, diff, and the
+  exact execution checkpoint. Governance and the kit README are read-only
+  accuracy references.
+- **Authority and route:** The owner's exact Direction authorizes Change
+  Execute remediation of the two planned kernel copies and their execution
+  records. No Change Update, roadmap decision, or additional owner judgment is
+  required.
+- **Implementation:** The opening now states Governance's complete role first,
+  limits the kernel to related read-only input and qualified continuation while
+  the frame remains reliable, points to the existing loading triggers, and
+  says uncertainty about kernel permission requires Governance. The remaining
+  rules retain frame fields, input classification, permitted continuations,
+  exact skill gates, triggers, declaration, stop, writing, and footer duties.
+- **Reader disposition:** A context-isolated reader correctly explained the
+  four-part opening and routed reliable read-only input, authorized
+  continuation, materially changed facts, and uncertain permission. Its useful
+  recommendations to use `reliable, complete` consistently, join the
+  uncertainty fallback to the trigger lead, and distinguish handoff from skill
+  invocation are applied. Additional unpacking, a repeated authority sentence,
+  and an example were unnecessary because the retained rules already supply
+  those constraints at the 450-word boundary.
+- **Status:** Complete and strict-valid. The exact remediation set is ready for
+  its `execute:` checkpoint and fresh independent Change Review.

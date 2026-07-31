@@ -1322,3 +1322,103 @@
   spec, roadmap, pending plan, generated integration, archive, or unrelated
   path is staged. The resulting `execute:` commit SHA is reported by the
   handoff because a commit cannot contain its own SHA.
+
+## Feedback Item 7 execution
+
+- **Authority and checkpoint:** The owner's exact correction Direction
+  authorizes within-plan Change Execute remediation against
+  `f9b2c4e989758272b706d80845a2966b81518ff8`.
+- **Approved result:** Make the managed kernel explain Governance's role, the
+  kernel's permitted boundary, the full-Governance loading conditions, and the
+  mandatory full-Governance fallback whenever permission under the kernel is
+  uncertain.
+- **Classification:** Within-plan documentation correction with no material
+  consequence. The governed frame, authority, lifecycle routes, permissions,
+  safety, protected-plan meaning, skill gates, declaration, stop, footer,
+  evidence, and acceptance obligations remain unchanged.
+- **Write set:** `.openspec-kit/templates/agents-block.md`, the synchronized
+  managed root `AGENTS.md` block, `tasks.md`, `findings.md`, this record, and
+  the exact execution checkpoint.
+- **Evidence dependencies:** Current Governance, kit README, corrected
+  governed-work delta, documentation standard, all eight skill consumers,
+  distribution declaration, root project instructions outside the managed
+  markers, Git checkpoint, and the invalidated kernel framing, reader, link,
+  strict-validation, scope, UTF-8, and diff checks.
+- **Implementation:** The new opening names Governance's complete role before
+  describing the always-loaded kernel, limits kernel permission to related
+  read-only input and qualified continuation under a reliable frame, and says
+  to read Governance for every listed trigger or whenever unsure an action is
+  permitted. The remaining kernel preserves all prior fields, routes,
+  triggers, safeguards, declaration, stop, writing, and footer duties.
+- **Word budget and synchronization:** The template measures exactly 450 words
+  with `Measure-Object -Word`, and the root managed block matches it after
+  line-ending normalization.
+
+### Feedback Item 7 documentation and reader proof
+
+- **Three lenses — completeness and correctness:** The opening now states
+  Governance's frame-requalification and authority role, the kernel's two
+  permitted categories, the existing loading triggers, and the mandatory
+  uncertainty fallback. Direct comparison with Governance, the kit README,
+  the governed-work delta, and the retained kernel rules found no missing
+  trigger, widened permission, changed route, or contradictory promise.
+- **Three lenses — audience effectiveness:** An agent receives the governing
+  distinction before the detailed ladder: full Governance owns qualification
+  and consequential control, while the kernel handles only reliable related
+  read-only input and qualified continuation. The instruction to load full
+  Governance when unsure is direct and unconditional.
+- **Three lenses — organization and relationships:** The concise opening
+  precedes frame preservation and routing details, links to the canonical full
+  contract, and leaves complete semantics with their existing owner. The
+  template and managed root copy remain synchronized; Governance and the kit
+  README remain accurate without edits.
+- **Reader packet and configuration:** One context-isolated, read-only reader
+  received only `.openspec-kit/templates/agents-block.md` and the directly
+  relevant fresh-reader rubric, with no inherited planning or execution
+  context. It was asked to explain the opening and route four representative
+  cases.
+- **Reader result:** The reader found all four requested ideas clear and
+  correctly routed (1) a reliable related Question to kernel-only read-only
+  handling, (2) authorized continuation to kernel handling plus exact skill
+  gates, (3) unrecorded or materially changed facts to full Governance with no
+  authority until qualification, and (4) uncertainty about permission
+  immediately to full Governance with no authority.
+- **Recommendation dispositions:** Applied `reliable, complete` consistently,
+  joined the mandatory uncertainty fallback to the loading-trigger lead, and
+  changed `route` to `hand off` so the kernel does not appear to invoke a
+  skill. Rejected extra expansion of qualified continuation, a second explicit
+  authority-source sentence, and an example because the retained exact-gate
+  and no-authority rules already answer those points and the kernel is at its
+  approved word limit. The applied corrections are bounded wording
+  clarifications, not a material rewrite, so the reader check did not require
+  repetition.
+- **Reader limitation:** The isolated reader did not inspect repository state,
+  managed-copy synchronization, links, scope, encoding, or OpenSpec validity;
+  the governed execution checked those independently below.
+
+### Feedback Item 7 final validation
+
+- **Focused framing and safeguards:** PowerShell assertions pass for
+  Governance's role, the kernel's permitted boundary, every loading-trigger
+  category, the uncertainty fallback, exact skill gates, no authority or
+  automatic phase entry, pre-mutation declaration, and footer limits.
+- **Managed surface and budget:** The normalized managed blocks match,
+  project-owned root `AGENTS.md` content is unchanged from
+  `f9b2c4e989758272b706d80845a2966b81518ff8`, and the template measures exactly
+  450 words.
+- **Links, scope, encoding, and distribution:** Both repository-local
+  destinations in the changed kernel resolve. The working diff contains
+  exactly the two managed surfaces and three change-local execution records;
+  all five decode as strict UTF-8. Distribution roots remain exactly
+  `.agents/skills/` and `.openspec-kit/`; Governance, the kit README, accepted
+  specifications, roadmaps, pending plans, generated integration, archives,
+  and external state are unchanged.
+- **OpenSpec and diff:** `openspec validate
+  streamline-governance-intake --strict` passes; `openspec validate --all
+  --strict` passes all 13 current items with zero failures; and `git diff
+  --check` passes with only expected LF-to-CRLF working-copy notices.
+- **Completion status:** Upstream Apply reports all 54 delivery tasks complete.
+  Human Acceptance 1 and Human Acceptance 2 remain pending for fresh
+  post-execution Change Review and owner judgment. Explicit-path staging and
+  the resulting `execute:` SHA are verified and reported at handoff because a
+  commit cannot contain its own SHA.
