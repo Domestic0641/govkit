@@ -69,10 +69,16 @@ Roadmap item 7 requires:
   stable result.
 - Give owners a Plan Review preview of later evidence and acceptance gates and
   retain actual evidence resolution and Human Acceptance with Change Review.
+- Make Change Review assess bidirectional roadmap, approved-plan, and delivery
+  alignment for roadmap-driven changes and coordinate corrections when more
+  than one governed surface must change.
 
 **Non-Goals:**
 
 - A general worker or multi-agent framework.
+- A Pi Agent or other non-Codex harness adapter in this delivery.
+- A runtime model broker or a promise that a requested selector is always
+  available from the host.
 - An isolated planner or execution worker.
 - A roadmap-review entry point separate from Roadmap Develop.
 - Reviewer or review-wrapper mutation.
@@ -332,6 +338,14 @@ Fresh mode runs upstream Verify Change and one context-isolated reviewer;
 bounded mode runs Verify over the correction identity and directly affected
 context without claiming independence.
 
+For a roadmap-driven change, Stage 1 also reconstructs the governing roadmap
+item and its trace into the approved plan. Stage 2 tests alignment in both
+directions: whether the approved change and actual delivery still implement
+the roadmap outcome, constraints, sequence, dependencies, and proof; and
+whether delivery evidence or changed project reality makes the roadmap's
+approved meaning stale. Alignment is an assessment responsibility, not
+authority to rewrite either surface.
+
 Stage 2 routes:
 
 - implementation-only correction through Change Execute when existing
@@ -341,6 +355,18 @@ Stage 2 routes:
   execution authority;
 - strategic correction to Roadmap Develop; and
 - an independent outcome to a separate change.
+
+When one finding requires both strategic and plan correction, Change Review
+records one coordinated impact assessment, the complete affected-surface set,
+the protected meaning at risk on each surface, the recommended end state, and
+the dependency order. Roadmap Develop qualifies and checkpoints the strategic
+correction first when it changes the governing outcome or constraints; Change
+Update then reconciles the complete plan to the stable roadmap and returns it
+through automatic Plan Review. Change Execute resumes only when both governed
+surfaces are aligned and applicable authority covers the remaining delivery.
+If the order cannot be determined without a consequential choice, Change
+Review stops for owner judgment. Change Review never mutates the roadmap or
+plan itself.
 
 Acceptance remains blocked while a required correction, owner decision,
 unreliable correction identity, or stale affected review claim remains. Stage
@@ -373,6 +399,117 @@ Existing `Feedback Item N` and `Review Finding N` labels remain stable through
 correction. Passing review with no material item does not require an empty
 `findings.md`. Delivery tasks remain implementation and evidence work; review,
 acceptance, and completion results stay in their lifecycle records.
+
+### 13. Isolated agents use semantic profiles with harness mappings
+
+The kit will add one declarative configuration surface at
+`.openspec-kit/config/isolated-agent-profiles.json`. A shared profile contract
+in `review-and-response.md` defines the fields and fallback behavior. The
+configuration separates:
+
+- a stable semantic profile selected by a workflow;
+- role-owned task, packet, authority, and output rules; and
+- a harness mapping that resolves the profile to requested model and reasoning
+  settings.
+
+The initial profiles are `independent-review` and `fresh-reader`. Both require
+fresh context, read-only advisory behavior, a bounded packet, requested and
+actual configuration records when the host exposes them, escalation rules,
+fallback disclosure, and limitations. They do not have the same capability
+floor: independent review needs advanced critical reasoning, while a fresh
+reader uses the least expensive model and reasoning level suitable for the
+passage.
+
+The versioned configuration shape is deliberately small:
+
+```json
+{
+  "version": 1,
+  "required_profiles": ["independent-review", "fresh-reader"],
+  "profiles": {
+    "independent-review": {
+      "role": "independent-reviewer",
+      "purpose": "challenge a frozen governed result",
+      "minimum_capability": "advanced-critical-reasoning",
+      "isolation": "fresh-context",
+      "context": "bounded-packet",
+      "permissions": "read-only",
+      "fallback": "best-suitable-isolated-or-manual-fresh-task"
+    },
+    "fresh-reader": {
+      "role": "documentation-fresh-reader",
+      "purpose": "test comprehension of a supplied documentation surface",
+      "minimum_capability": "passage-suitable-semantic-reading",
+      "isolation": "fresh-context",
+      "context": "restricted-reader-packet",
+      "permissions": "read-only",
+      "fallback": "best-suitable-isolated-or-labeled-simulated-reader"
+    }
+  },
+  "harnesses": {
+    "codex": {
+      "enabled": true,
+      "profiles": {
+        "independent-review": {
+          "model": "gpt-5.6-sol",
+          "reasoning": "medium",
+          "escalations": [
+            {"when": "deep-or-adversarial-review", "reasoning": "high"}
+          ]
+        },
+        "fresh-reader": {
+          "model": "gpt-5.6-terra",
+          "reasoning": "low",
+          "escalations": [
+            {
+              "when": "consequential-routing-permission-safety-or-relationships",
+              "reasoning": "medium"
+            },
+            {
+              "when": "complexity-exceeds-reader-model",
+              "model_floor": "independent-review"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+The delivered file will encode escalation conditions as declarative entries,
+not executable workflow logic. Required validation checks the version, both
+semantic profiles, common fields, a complete mapping for each enabled
+harness, supported reasoning values, and nonempty fallback. Unknown optional
+harness mappings are allowed only when they satisfy the same schema; an
+unknown required profile or incomplete enabled-harness mapping fails closed.
+
+The initial supported harness is Codex. Its mapping requests
+`gpt-5.6-sol` with medium reasoning for `independent-review`, escalating to
+high reasoning for Deep challenge, Adversarial premise review, or equivalent
+high-risk review. It requests `gpt-5.6-terra` with low reasoning for
+`fresh-reader`, escalating to medium reasoning for routing-, permission-,
+safety-, or relationship-heavy passages and to the independent-review floor
+only when that complexity cannot be handled reliably by the reader model.
+Host inability to honor a selector does not permit false configuration claims:
+the workflow uses the best suitable isolated fallback, records the requested
+and actual configuration when known, and states the limitation.
+
+Future Pi Agent or other harness support adds a mapping under the same schema;
+it does not require changes to review mode, rigor, reader packets, authority,
+or workflow skills. The configuration schema is therefore harness-extensible,
+but this change delivers and tests only the Codex mapping plus schema-level
+validation of an illustrative future mapping.
+
+Documentation retains ownership of the fresh-reader editorial rubric, packet,
+trigger rules, and comment handling. The shared review standard and profile
+file own only the common selection interface and mappings. This preserves the
+accepted rule that the documentation standard itself does not prescribe a
+specific model.
+
+**Alternative rejected:** embedding Codex model names independently in each
+skill or standard. That would keep the current selectors inconsistent and
+force workflow edits whenever another harness or model mapping is introduced.
 
 ## Flowcharts
 
@@ -456,6 +593,9 @@ flowchart TD
     B[Bounded same-context review]
     V[Stage 1: Verify Change<br/>Automated Evidence plus findings]
     S[Stage 2: disposition]
+    R{Roadmap correction required?}
+    RD[Roadmap Develop<br/>plus internal review]
+    C{Plan or delivery correction also required?}
     K{Correction changes protected plan meaning?}
     U[Change Update]
     P[Automatic Plan Review]
@@ -470,8 +610,12 @@ flowchart TD
     M -->|no and reliable boundary| B --> V
     V --> S
     S -->|stable| OK --> HA
-    S -->|correction| K
+    S -->|correction| R
     S -->|material, unbounded, or authority missing| H
+    R -->|yes and authorized| RD --> C
+    R -->|no| K
+    C -->|no - recheck alignment| V
+    C -->|yes| K
     K -->|yes| U --> P
     P -->|stable plan and execution authority| E
     K -->|no and authority exists| E
@@ -488,9 +632,28 @@ flowchart TD
   acceptance responsibility, and convergence.
 - **Document:** `.openspec-kit/standards/review-and-response.md`.
 - **References to update:** Governance, operations and handoffs, planning and
-  exploration, six affected operational skills, and the kit README.
+  exploration, documentation, seven affected operational skills, and the kit
+  README.
 - **Proof:** direct-link, duplication, terminology, responsibility, and
   executable-path checks.
+
+### Scope element: Isolated-agent profile configuration
+
+- **Audience and need:** maintainers and workflow authors need one predictable
+  place to configure model and reasoning selection for independent reviewers
+  and fresh readers without embedding harness details in workflow meaning.
+- **Documents:** `.openspec-kit/config/isolated-agent-profiles.json`, the
+  profile contract in `.openspec-kit/standards/review-and-response.md`, and the
+  role-owned fresh-reader rules in `.openspec-kit/standards/documentation.md`.
+- **Consumers:** Roadmap Develop, Plan Review, Change Review, Change Execute,
+  Manage Documentation, planning/exploration guidance, and documentation-
+  management owner guidance.
+- **Proof:** schema and known-profile validation; Codex default, escalation,
+  fallback, and requested-versus-actual record cases; unknown-profile and
+  malformed-mapping failures; plus an illustrative Pi Agent-shaped mapping
+  that validates against the schema but is not installed or enabled.
+- **Boundary:** this is a declarative selection interface, not a general
+  subagent framework, runtime broker, or non-Codex adapter.
 
 ### Scope element: Plan Review and adversarial Explore
 
@@ -508,11 +671,13 @@ flowchart TD
 
 - **Audience and need:** reviewers and owners need to trace verification,
   isolated findings, human input, manual invocation, impact assessment,
-  correction routes, Automated Evidence resolution, and Human Acceptance.
+  roadmap/change/delivery alignment, coordinated multi-surface correction
+  routes, Automated Evidence resolution, and Human Acceptance.
 - **Document:** `.agents/skills/change-review/SKILL.md`.
 - **Proof:** first and later delivery routes, two stages, implementation-only
-  and plan-changing correction, renewed episodes, manual review without
-  mutation authority, Automated Evidence verification, guided Human
+  and plan-changing correction, aligned and drifted roadmap-driven results,
+  coordinated roadmap-plus-plan correction, renewed episodes, manual review
+  without mutation authority, Automated Evidence verification, guided Human
   Acceptance, and acceptance blocking.
 
 ### Scope element: Mutation return contracts
@@ -556,16 +721,20 @@ flowchart TD
 
 - `.openspec-kit/GOVERNANCE.md`;
 - `.openspec-kit/standards/review-and-response.md`;
+- `.openspec-kit/config/isolated-agent-profiles.json`;
 - `.openspec-kit/standards/planning-and-exploration.md`;
 - `.openspec-kit/standards/operations-and-handoffs.md`;
+- `.openspec-kit/standards/documentation.md`;
 - deletion of `.openspec-kit/standards/feedback-and-corrections.md` after
   migration;
+- `.openspec-kit/docs/documentation-management.md`;
 - `.agents/skills/roadmap-develop/SKILL.md`;
 - `.agents/skills/change-initiate/SKILL.md`;
 - `.agents/skills/plan-review/SKILL.md`;
 - `.agents/skills/change-update/SKILL.md`;
 - `.agents/skills/change-execute/SKILL.md`;
 - `.agents/skills/change-review/SKILL.md`;
+- `.agents/skills/manage-documentation/SKILL.md`;
 - `.openspec-kit/README.md`;
 - only the `Standards model` count and inventory in
   `roadmaps/openspec-governance-kit-v1-brief.md`;
@@ -585,7 +754,7 @@ repository, or managed root block is an execution write.
 - this corrected plan's required fresh independent Plan Review checkpoint;
 - accepted `roadmap-development`, `governed-work`, `plan-review`,
   `change-initiation`, `change-update`, `change-execution`, and
-  `change-review` specifications;
+  `change-review`, and `documentation-management` specifications;
 - accepted intake completion `5c4ab5d80c5cf8d6c85d76d99c9fb812d23b233b`;
 - current upstream OpenSpec Explore, Update, Apply, Verify, and validation
   behavior;
@@ -608,6 +777,10 @@ repository, or managed root block is an execution write.
 - **Automatic correction exceeds authority** -> require Stage 2 to prove exact
   scope, protected-meaning preservation, effects, risk, and inherited
   authority before routing mutation.
+- **Roadmap and change corrections diverge** -> require one bidirectional
+  alignment assessment and recommended end state, route strategic correction
+  through Roadmap Develop before dependent Change Update, and block execution
+  until both stable surfaces agree.
 - **Manual review is mistaken for correction approval** -> state that the
   request authorizes review-owned findings, recommendations, and records only;
   require separate exact mutation authority.
@@ -628,6 +801,19 @@ repository, or managed root block is an execution write.
   and exploration after this result instead of editing them now.
 - **Distributed rules diverge** -> give the new standard one canonical owner
   and link consumers instead of copying procedures.
+- **Harness mappings become workflow semantics** -> workflows select stable
+  semantic profiles; only the central configuration maps profiles to model
+  and reasoning selectors.
+- **Requested selectors are unavailable or silently substituted** -> define
+  deterministic fallback, record requested and actual configuration when
+  known, and disclose limitations rather than claiming the requested profile
+  ran.
+- **A future-harness extension becomes a generic worker framework** -> bound
+  the schema to the two isolated advisory roles, validate one illustrative
+  extension shape, and deliver only the Codex mapping.
+- **Reader cost optimization weakens high-consequence documentation checks** ->
+  keep the lowest-cost-suitable default but require escalation for complex
+  routing, permission, safety, and relationship passages.
 - **Plan Review preview is mistaken for acceptance** -> summarize planned
   obligations and invite feedback, but reserve evidence results, human
   acceptance status, and satisfaction decisions for Change Review after
@@ -639,15 +825,17 @@ repository, or managed root block is an execution write.
    review checkpoint, pending-plan state, and exact execution scope.
 2. Add the shared review-and-response standard and move complete shared rules
    before deleting the prior feedback-and-corrections standard.
-3. Update Governance, operations, and planning/exploration links and
-   boundaries.
+3. Add the isolated-agent profile configuration and update Governance,
+   operations, planning/exploration, and documentation links and boundaries.
 4. Rewrite Plan Review and Change Review around automatic and human-triggered
    entry, mode selection, Stage 2 impact assessment and recommendation,
    authority, acceptance responsibility, and convergence.
 5. Update Initiate, Update, Execute, and Roadmap Develop handoffs and return
    identities.
-6. Reconcile owner orientation and the exact standards inventory.
-7. Exercise the automated evidence, fresh-reader check, strict validation,
+6. Reconcile Manage Documentation, documentation owner guidance, owner
+   orientation, and the exact standards inventory.
+7. Exercise profile validation and fallback, the automated evidence,
+   fresh-reader check, strict validation,
    exact scope, and source checkpoint.
 8. Stop at automatic fresh Change Review. After acceptance and completion,
    requalify `add-toolkit-installation` and `strengthen-project-exploration`
@@ -662,4 +850,8 @@ not releasable.
 No owner decision remains in this plan. Execution qualification must verify
 that the fresh Plan Review checkpoint is current and that upstream Explore and
 Verify composition still support the specified read-only and evidence
-boundaries. Any drift that changes those assumptions returns to Change Update.
+boundaries. It must also verify the named Codex model and reasoning selectors
+against the host surface before writing the delivered mapping; an unavailable
+selector uses the planned truthful fallback, while a materially different
+default mapping returns to Change Update. Any drift that changes these
+assumptions returns to Change Update.

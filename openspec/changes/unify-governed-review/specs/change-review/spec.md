@@ -9,10 +9,12 @@ correction identity, complete both review stages, and keep planning,
 implementation, and delivered documentation read-only.
 
 A first or substantively recreated delivery SHALL receive one context-isolated
-reviewer. A reliable bounded correction MAY remain in the governing context.
-Acceptance SHALL remain blocked while any blocking finding, required
-correction, pending decision, unreliable correction identity, or stale
-affected review claim remains.
+reviewer selected through the shared `independent-review` profile. Change
+Review SHALL record the profile, harness, requested and actual model and
+reasoning when known, fallback, and limitations. A reliable bounded correction
+MAY remain in the governing context. Acceptance SHALL remain blocked while
+any blocking finding, required correction, pending decision, unreliable
+correction identity, or stale affected review claim remains.
 
 #### Scenario: First completed delivery arrives
 - **WHEN** Change Execute checkpoints first completed delivery
@@ -87,6 +89,53 @@ review findings SHALL grant mutation authority.
 #### Scenario: Authority is missing
 - **WHEN** a warranted correction expands scope, effects, risk, or protected meaning beyond qualified authority
 - **THEN** Stage 2 stops with impact, recommendation, and the exact authority or decision required
+
+### Requirement: Change Review assesses bidirectional roadmap alignment
+
+For this requirement, a roadmap-driven change is one whose approved plan names
+a governing roadmap item or durable roadmap trace. For every such change,
+Change Review SHALL include that item and trace in its qualified review scope.
+Stage 1 SHALL gather the approved roadmap meaning, approved complete plan, actual
+delivery, and relevant new evidence. Stage 2 SHALL assess alignment in both
+directions: whether the change and delivery still serve the roadmap outcome,
+constraints, sequence, dependencies, and proof; and whether delivery evidence
+or changed project reality means the roadmap is now stale or misleading.
+
+When alignment requires correction, Change Review SHALL identify the protected
+meaning and affected surfaces on the roadmap, plan, and delivery separately;
+classify each required correction; form one coordinated recommended end state;
+determine authority for each mutation; and record the dependency order and
+review-return obligations. Change Review SHALL NOT mutate roadmap or planning
+artifacts.
+
+A strategic correction SHALL route through Roadmap Develop. A plan correction
+SHALL route through Change Update and automatic Plan Review. When both are
+materially required, Roadmap Develop SHALL normally establish the stable
+strategic target before Change Update reconciles the plan, and Change Execute
+SHALL resume only after both governed surfaces are aligned and applicable
+authority covers the remaining delivery. If evidence does not determine a
+single end state or safe order, Change Review SHALL stop for owner judgment
+and exact authority.
+
+#### Scenario: Roadmap, plan, and delivery remain aligned
+- **WHEN** the delivered change still satisfies the governing roadmap outcome and no new evidence invalidates roadmap meaning
+- **THEN** Change Review records alignment and requires no roadmap or plan correction
+
+#### Scenario: Change has drifted from the roadmap
+- **WHEN** the approved plan or delivered result no longer serves the governing roadmap outcome or constraints
+- **THEN** Stage 2 recommends and routes the warranted plan or delivery correction under separately qualified authority
+
+#### Scenario: Delivery evidence makes the roadmap stale
+- **WHEN** the change is correctly delivered but evidence shows the governing roadmap outcome, sequence, dependency, or proof is no longer sound
+- **THEN** Stage 2 records the strategic impact and routes the proposed correction to Roadmap Develop without rewriting the roadmap
+
+#### Scenario: Roadmap and change both need material correction
+- **WHEN** maintaining alignment requires changes to protected meaning in both the roadmap and complete plan
+- **THEN** Change Review records one coordinated impact assessment and recommended end state, routes Roadmap Develop before the dependent Change Update, and blocks resumed execution until both corrected surfaces pass their reviews
+
+#### Scenario: Two aligned end states remain credible
+- **WHEN** evidence cannot resolve which material roadmap-and-plan alignment should govern
+- **THEN** Change Review presents the options, consequences, recommendation, and exact owner decision required before either mutation
 
 ### Requirement: Change Review resolves delivered evidence and Human Acceptance
 

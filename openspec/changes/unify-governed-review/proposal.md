@@ -52,10 +52,16 @@ without giving findings or reviewers mutation power.
   checkpoint, changed surfaces, directly affected context, invalidated claims,
   limitations, and an episode-continuation or episode-renewal identity. They
   never certify their own correction.
+- Add one declarative isolated-agent profile surface shared by independent
+  reviewers and documentation fresh readers. Workflows select semantic
+  profiles rather than embedding model names; harness mappings select model
+  and reasoning, declare fallback and escalation, and record requested and
+  actual configuration when known. Deliver a Codex mapping now and leave Pi
+  Agent and other harness mappings as compatible future extensions.
 - Consolidate the shared review, source-preserving disposition, correction,
   episode, and convergence rules in one review-and-response standard, then
-  align Governance, operations, planning and exploration, all six affected
-  operational skills, and owner guidance.
+  align Governance, operations, planning and exploration, documentation, all
+  seven affected operational skills, and owner guidance.
 - Preserve one review owner per lifecycle side: Roadmap Develop keeps its
   internal strategic review, Plan Review owns complete plans, Change Review
   owns completed delivery, and no roadmap-review skill or hidden controller is
@@ -66,6 +72,13 @@ without giving findings or reviewers mutation power.
   request for detail without recording acceptance. Change Review independently
   verifies delivered Automated Evidence, determines acceptance readiness, and
   presents and resolves the remaining Human Acceptance gates with the owner.
+- For every roadmap-driven delivery, require Change Review to assess
+  bidirectional alignment among the roadmap, approved change plan, and actual
+  result. If evidence shows one or both approved meanings must change, produce
+  one coordinated impact assessment and recommendation, then route strategic
+  correction through Roadmap Develop and plan correction through Change
+  Update and Plan Review in dependency order under separately qualified
+  authority.
 
 ## Capabilities
 
@@ -92,8 +105,9 @@ without giving findings or reviewers mutation power.
 - `change-review`: Makes Change Review the automatic completed-delivery review
   gate and eligible manual delivery-review entry, composes Verify Change in
   Stage 1, selects fresh or bounded mode from correction identity, verifies
-  Automated Evidence, and guides the owner through Human Acceptance only after
-  Stage 2 is stable.
+  bidirectional roadmap/change/delivery alignment and Automated Evidence,
+  coordinates any required roadmap and plan correction routes, and guides the
+  owner through Human Acceptance only after Stage 2 is stable.
 - `change-initiation`: Freezes the first complete plan and hands it
   automatically to fresh independent Plan Review without reviewing or
   reopening authorship.
@@ -106,6 +120,10 @@ without giving findings or reviewers mutation power.
 - `governed-work`: Assigns the shared review architecture one canonical owner
   while preserving Governance authority, wrapper disposition, workflow
   mutation, and owner-decision boundaries.
+- `documentation-management`: Keeps the fresh-reader rubric and packet under
+  documentation ownership while selecting the shared `fresh-reader` profile,
+  recording effective configuration and fallback, and permitting future
+  harness mappings without changing editorial workflow meaning.
 
 ## Impact
 
@@ -115,11 +133,15 @@ without giving findings or reviewers mutation power.
 - **Primary implementation surfaces:** `.openspec-kit/GOVERNANCE.md`;
   `.openspec-kit/standards/review-and-response.md`,
   `planning-and-exploration.md`, `feedback-and-corrections.md`, and
-  `operations-and-handoffs.md`; `.agents/skills/roadmap-develop/SKILL.md`;
+  `operations-and-handoffs.md`; `.openspec-kit/standards/documentation.md`;
+  `.openspec-kit/config/isolated-agent-profiles.json`;
+  `.openspec-kit/docs/documentation-management.md`;
+  `.agents/skills/roadmap-develop/SKILL.md`;
   the `change-initiate`, `plan-review`, `change-update`, `change-execute`, and
-  `change-review` skills; `.openspec-kit/README.md`; and only the factual
-  standards-inventory passage of the V1 support brief during execution.
-- **Planning and proof surfaces:** this change's proposal, eight delta
+  `change-review` skills; `.agents/skills/manage-documentation/SKILL.md`;
+  `.openspec-kit/README.md`; and only the factual standards-inventory passage
+  of the V1 support brief during execution.
+- **Planning and proof surfaces:** this change's proposal, nine delta
   specifications, design, tasks, `plan-review.md`, later `findings.md`, and
   `evidence.md`.
 - **Dependencies:** `streamline-governance-intake` is accepted, archived, and
@@ -129,7 +151,8 @@ without giving findings or reviewers mutation power.
   it. `strengthen-project-exploration` must be requalified against the new
   review ownership and narrow adversarial-Explore composition before
   execution.
-- **Non-goals:** no generic worker framework, isolated planner or execution
+- **Non-goals:** no generic worker framework, Pi Agent or non-Codex harness
+  adapter in this delivery, runtime model broker, isolated planner or execution
   worker, nested reviewer chain, reviewer self-mutation, automatic correction
   outside existing qualified authority, roadmap-review skill, general Explore
   expansion, completion automation, hidden lifecycle state, installation,
@@ -144,13 +167,20 @@ without giving findings or reviewers mutation power.
 - **Check:** Exercise new-roadmap, first-plan, first-delivery, bounded plan and
   delivery correction, substantively recreated plan and delivery, repeated
   correction, unbounded-impact, and manual human-trigger scenarios. Exercise
-  every Plan Review rigor tier, including adversarial read-only Explore.
+  every Plan Review rigor tier, including adversarial read-only Explore; the
+  `independent-review` and `fresh-reader` profiles; Codex default, escalation,
+  unavailable-selector fallback, and recorded requested-versus-actual
+  configuration; and validation of an illustrative future-harness mapping
+  without enabling that harness.
 - **Expected result:** Every governed mutation enters review automatically;
   every eligible human review request runs even without a mutation; first
   results use one context-isolated reviewer; later review stays bounded only
   with a reliable impact set; renewed episodes are explicit and nonrecursive;
-  Plan Review rigor is proportional in both modes; and manual review creates
-  no mutation authority.
+  Plan Review rigor is proportional in both modes; semantic profile selection
+  is separate from harness-specific model and reasoning mapping; both isolated-
+  agent roles use the same validated interface; fallback is disclosed; a future
+  harness can add mappings without workflow rewrites; and manual review
+  creates no mutation authority.
 
 #### Automated Evidence 2: Two-stage review preserves ownership and authority
 
@@ -159,12 +189,17 @@ without giving findings or reviewers mutation power.
   correction under existing authority, missing authority, material choice,
   owner response after a stop, correction return routes, complete impact
   assessment, governing recommendation, and affected-surface generation.
+  For a roadmap-driven change, exercise aligned delivery, change drift,
+  roadmap drift, and one finding that requires coordinated material
+  corrections to both roadmap and change plan.
 - **Expected result:** Stage 1 preserves every source; Stage 2 dispositions
   every item through the migrated impact-assessment method and records a
   recommendation, correction class, authority result, and route; only
   qualified Direction or inherited workflow authority permits mutation;
   reviewers and wrappers remain read-only; Update and Execute return exact
-  correction identities; and no workflow self-certifies.
+  correction identities; Change Review assesses roadmap/change/delivery
+  alignment and routes strategic and plan corrections in dependency order
+  without mutating either; and no workflow self-certifies.
 
 #### Automated Evidence 3: The real change uses the new Plan and Change Review gates
 
@@ -185,23 +220,27 @@ without giving findings or reviewers mutation power.
 - **Observation or decision:** From owner guidance and the Plan Review
   procedure, predict the mode and rigor for a first plan, small correction,
   substantively recreated plan, and alternative-rich high-risk plan; identify
-  when Explore may run, who can authorize a correction, and what Automated
-  Evidence and Human Acceptance obligations will follow delivery.
+  when Explore may run, how the semantic reviewer profile maps to Codex model
+  and reasoning and reports fallback, who can authorize a correction, and what
+  Automated Evidence and Human Acceptance obligations will follow delivery.
 - **Expected result:** The owner distinguishes independence from rigor, sees
   that automatic and human-triggered review share one contract, identifies the
   boundary between automatic bounded correction and a required owner decision,
-  and can question or refine the acceptance plan without that preview being
-  recorded as acceptance.
+  distinguishes review rigor from host model selection, and can question or
+  refine the acceptance plan without that preview being recorded as
+  acceptance.
 - **Timing:** After independent review
 
 #### Human Acceptance 2: An owner can predict two-stage delivery disposition
 
 - **Observation or decision:** From owner guidance and Change Review, trace
   human and agent findings through Stage 1, Stage 2, implementation-only
-  correction, plan-changing correction, renewed independent review, and
-  verification of Automated Evidence and guided Human Acceptance.
+  correction, plan-changing correction, roadmap drift, coordinated roadmap-
+  plus-plan correction, renewed independent review, and verification of
+  Automated Evidence and guided Human Acceptance.
 - **Expected result:** The owner identifies the preserved input source,
   disposition owner, mutation authority, review mode, verified Automated
-  Evidence, remaining Human Acceptance, and exact point where a material
-  consequence returns to human judgment.
+  Evidence, remaining Human Acceptance, the dependency order that restores
+  roadmap/change alignment, and exact point where a material consequence
+  returns to human judgment.
 - **Timing:** After independent review

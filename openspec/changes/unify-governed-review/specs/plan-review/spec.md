@@ -10,9 +10,9 @@ stages, and return only a stable plan, exact correction route, owner decision,
 or requalification.
 
 The first complete plan and every substantively recreated or unbounded plan
-SHALL use one fresh context-isolated reviewer. A reliable bounded correction
-MAY remain in the current context. Plan Review SHALL keep planning and
-implementation read-only.
+SHALL use one fresh context-isolated reviewer selected through the shared
+`independent-review` profile. A reliable bounded correction MAY remain in the
+current context. Plan Review SHALL keep planning and implementation read-only.
 
 #### Scenario: First complete plan arrives
 - **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
@@ -44,6 +44,14 @@ packet without the authoring conversation, create no artifact, perform no
 implementation or auto-capture, and return only advisory evidence and options
 to Stage 1.
 
+The selected rigor SHALL drive the profile's proportional reasoning
+escalation but SHALL remain distinct from model availability and context
+independence. Under the initial Codex mapping, Verification and Focused
+challenge SHALL request `gpt-5.6-sol` with medium reasoning, while Deep
+challenge and Adversarial premise review SHALL request high reasoning. A
+different effective selector or fallback SHALL be recorded without weakening
+the declared review tier.
+
 #### Scenario: Small bounded correction is directly provable
 - **WHEN** the changed and affected surfaces are narrow, reversible, and have direct proof
 - **THEN** Plan Review may select Verification even though review remains mandatory
@@ -55,6 +63,14 @@ to Stage 1.
 #### Scenario: Plan length is high but risk is low
 - **WHEN** a plan has many files or tasks but little uncertainty or consequential alternative value
 - **THEN** Plan Review does not select rigor from size alone
+
+#### Scenario: Deep challenge selects a stronger reasoning setting
+- **WHEN** Plan Review selects Deep challenge under the Codex mapping
+- **THEN** it requests the `independent-review` profile with high reasoning and records requested and actual settings when known
+
+#### Scenario: Host substitutes the requested reviewer
+- **WHEN** Codex cannot provide the mapped model or reasoning setting
+- **THEN** Plan Review preserves its declared rigor, uses the best suitable isolated fallback, and records the substitution and confidence limitation
 
 ### Requirement: Plan Review owns both finding stages and correction disposition
 
@@ -153,7 +169,8 @@ lifecycle workflow.
 
 The governing Plan Review workflow SHALL write `plan-review.md` with each
 episode, mode, rigor assessment, checkpoint, packet manifest, reviewer
-configuration and limitations, Stage 1 human and agent inputs, Stage 2
+profile, harness, requested and actual configuration when known, overrides,
+fallback and limitations, Stage 1 human and agent inputs, Stage 2
 dispositions, authority results, correction identities, evidence, verdict,
 and status. It SHALL preserve prior feedback, decisions, and revision history.
 The reviewer and Explore probe SHALL NOT write repository files.

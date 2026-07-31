@@ -45,11 +45,14 @@ NOT by itself authorize any roadmap or support-surface mutation.
 
 ### Requirement: Roadmap review remains advisory and nonrecursive
 
-For fresh review, Roadmap Develop SHALL select an isolated reviewer before
-building a frozen packet containing the checkpointed roadmap result, relevant
-support surfaces, challenge instructions, evidence, and output contract. For
-bounded review it SHALL inspect only changed and directly affected context.
-The reviewer SHALL remain read-only and advisory.
+For fresh review, Roadmap Develop SHALL select an isolated reviewer through
+the shared `independent-review` profile before building a frozen packet
+containing the checkpointed roadmap result, relevant support surfaces,
+challenge instructions, evidence, and output contract. It SHALL record the
+profile, harness, requested and actual model and reasoning when known,
+fallback, and limitations. For bounded review it SHALL inspect only changed
+and directly affected context. The reviewer SHALL remain read-only and
+advisory.
 
 Roadmap Develop SHALL use two stages: Stage 1 SHALL preserve human and agent
 review inputs and their sources; Stage 2 SHALL apply the complete shared impact-

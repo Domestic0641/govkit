@@ -364,3 +364,132 @@
 - **Current status:** The correction is coherent and strict-valid; its Change
   Update checkpoint is pending. That final checkpoint remains subject to one
   fresh context-independent Plan Review before execution.
+
+## Feedback Item 3: Unify isolated-agent model and reasoning configuration
+
+- **Source and classification:** Owner Feedback followed by explicit Direction
+  to mutate the plan. This is a material complete-plan correction within
+  roadmap item 7. The owner also supplied an exact override to create only the
+  missing documentation-management delta required for coherent capability
+  ownership.
+- **Stage 1 input:** The owner asked how model and reasoning selections for
+  independent reviewers are configured, requested the same configuration
+  surface for documentation fresh-reader subagents, and required the design to
+  allow future Pi Agent or other harness profiles while accepting Codex-only
+  support in this delivery.
+- **Evidence and assessment:** Current planning guidance embeds a Codex
+  independent-review recommendation (`gpt-5.6-sol`, medium or high reasoning),
+  while the accepted documentation contract separately asks for the fastest,
+  lowest-cost suitable reader without naming a model. Roadmap Develop, Plan
+  Review, Change Review, Change Execute, and Manage Documentation launch or
+  consume isolated agents but have no common selector, fallback, validation,
+  or requested-versus-actual record contract. Embedding another selector in
+  each consumer would increase drift and require workflow rewrites for another
+  harness. A stable semantic-profile layer plus additive harness mappings
+  resolves that gap without making profile selection a source of authority.
+- **Stage 2 governing disposition:** `accept`. Add one declarative
+  `.openspec-kit/config/isolated-agent-profiles.json` surface and a canonical
+  shared interface for `independent-review` and `fresh-reader`; keep their
+  minimum capability and escalation distinct; initially map only Codex;
+  require explicit fallback and truthful effective-configuration records; and
+  preserve documentation ownership of reader packet, rubric, triggers, and
+  comment handling. Permit future Pi Agent and other mappings through the same
+  schema without implementing or claiming those adapters now.
+- **Authority:** The owner's direction authorizes this exact planning
+  correction. The owner expressly overrides Change Update's existing-file
+  restriction only for
+  `openspec/changes/unify-governed-review/specs/documentation-management/spec.md`.
+  It grants no implementation, review, acceptance, completion, roadmap,
+  external, or other artifact-creation authority.
+- **Override impact and control:** Creating the one delta risks capability-
+  ownership or schema drift. The correction limits creation to the exact path,
+  adds only a new requirement rather than rewriting accepted documentation
+  semantics, retains editorial ownership in `documentation-management`, and
+  centralizes only the common profile interface and harness mapping.
+- **Correction route:** Standalone Change Update over the existing proposal,
+  design, tasks, affected deltas, and this record plus the one authorized new
+  delta; then strict validation, an `update:` checkpoint, and return to the
+  still-required fresh Plan Review.
+- **Affected-surface set:** proposal; design decisions, documentation plan,
+  implementation write set, risks, and migration; governed-review,
+  governed-work, roadmap-development, plan-review, change-review, and new
+  documentation-management deltas; task routes and proof cases; future shared
+  standard and profile configuration; documentation standard and guidance;
+  Roadmap Develop, Plan Review, Change Review, Change Execute, Manage
+  Documentation; owner orientation; evidence; and this durable record.
+  Roadmap strategy, implementation, accepted specifications, pending changes,
+  archives, and generated `.codex/skills/` remain unchanged.
+- **Evidence-label disposition:** Stable labels `Automated Evidence 1-3` and
+  `Human Acceptance 1-2` remain unchanged. Automated Evidence 1 expands to
+  cover semantic-profile selection, Codex mappings, escalation, fallback,
+  requested-versus-actual records, schema validation, and one non-enabled
+  future-harness mapping shape. No acceptance claim is added or removed.
+- **Correction identity:** `substantively recreated result` relative to
+  `204e274` because the correction adds a cross-cutting configuration and
+  capability contract, new implementation surfaces, and new proof cases. No
+  fresh Plan Review has begun, so this corrected checkpoint remains the single
+  target for the mandatory independent episode.
+- **Validation:** `openspec validate unify-governed-review --strict` passes;
+  `openspec validate --all --strict` passes all 13 current items; upstream
+  Apply instructions discover nine delta capabilities and 44 pending tasks in
+  state `ready`; all 14 change-local files decode as strict UTF-8; relative
+  Markdown link targets, the versioned JSON example, four Mermaid fence pairs,
+  exact 10-path Change Update scope, and `git diff --check` pass. No Mermaid
+  renderer is installed, so rendered syntax remains an execution proof
+  obligation.
+- **Current status:** The correction is coherent and strict-valid; its Change
+  Update checkpoint is pending. The result cannot enter execution before its
+  fresh context-independent Plan Review.
+
+## Feedback Item 4: Add bidirectional roadmap alignment to Change Review
+
+- **Source and classification:** Owner Direction during the authorized Change
+  Update. This is a material refinement of Change Review scope within roadmap
+  item 7 and does not authorize roadmap, implementation, review, or acceptance
+  mutation.
+- **Stage 1 input:** For roadmap-driven changes, the owner requires Change
+  Review to assess whether the approved change and delivered result remain
+  aligned with the roadmap and whether new delivery evidence instead means the
+  roadmap must change. Material alignment corrections may need coordinated
+  changes to protected meaning in both the roadmap and the change.
+- **Evidence and assessment:** Existing Stage 2 impact assessment already
+  traces roadmap consequences and routes strategic correction to Roadmap
+  Develop, but Change Review did not explicitly qualify the roadmap item and
+  trace as review input or require bidirectional alignment. Treating only the
+  change as mutable could preserve a stale roadmap; treating only the roadmap
+  as authoritative could force an obsolete plan. Review must identify one
+  aligned recommended end state while preserving separate owners and
+  authorities for strategy, planning, and delivery.
+- **Stage 2 governing disposition:** `accept`. For each roadmap-driven change,
+  include roadmap meaning and trace in Change Review; assess roadmap-to-change
+  and evidence-to-roadmap alignment; classify roadmap, plan, and delivery
+  corrections separately; and, when both roadmap and plan meaning must change,
+  record one coordinated impact assessment, recommended end state, affected-
+  surface set, authority needs, dependency order, and review returns.
+- **Authority and route:** Change Review remains read-only. Strategic mutation
+  routes to Roadmap Develop; dependent plan mutation routes to Change Update
+  and automatic Plan Review; delivery resumes through Change Execute only
+  after both governed surfaces are stable and applicable authority is
+  qualified. Roadmap Develop normally runs first when it changes the governing
+  outcome or constraints. Multiple credible end states or uncertain ordering
+  stop for owner judgment.
+- **Affected-surface set:** proposal; Change Review design, documentation plan,
+  risks, tasks, delta specification, owner guidance, shared Stage 2 contract,
+  Automated Evidence 2, future Change Review skill and evidence records, and
+  this durable record. Roadmap artifacts, accepted specifications,
+  implementation, and pending changes remain unchanged.
+- **Evidence-label disposition:** Stable labels remain unchanged. Automated
+  Evidence 2 expands to cover aligned delivery, change drift, roadmap drift,
+  and coordinated roadmap-plus-plan correction. Human Acceptance remains
+  delivery-focused and is blocked until alignment corrections are stable.
+- **Correction identity:** remains `substantively recreated result` relative
+  to `204e274`; this addition expands review scope and lifecycle coordination
+  inside the same not-yet-reviewed corrected plan.
+- **Validation:** The strict OpenSpec, Apply discovery, UTF-8, relative-link,
+  JSON example, Mermaid-fence, exact-scope, and diff checks recorded for
+  Feedback Item 3 include this alignment correction and all nine deltas. The
+  changed Change Review diagram has four balanced Mermaid diagrams overall;
+  rendered syntax remains pending because no Mermaid renderer is installed.
+- **Current status:** The correction is coherent and strict-valid; its Change
+  Update checkpoint is pending. The result still requires one fresh context-
+  independent Plan Review before execution.

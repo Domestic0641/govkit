@@ -96,6 +96,49 @@ lifecycle requalification or owner judgment.
 - **WHEN** a reviewer finding leads to a correction that may substantively recreate the result
 - **THEN** the finding returns to Stage 2 and cannot itself launch a reviewer
 
+### Requirement: Isolated advisory agents use one harness-extensible profile interface
+
+Every workflow that launches an isolated independent reviewer or documentation
+fresh reader SHALL select a stable semantic profile from one declarative
+configuration surface rather than embed a harness-specific model or reasoning
+selector. The common profile contract SHALL define role, purpose, minimum
+capability, isolation and context-inheritance rule, read-only and mutation
+boundary, packet boundary, escalation conditions, fallback, and the requested-
+versus-actual configuration record.
+
+The initial configuration SHALL define `independent-review` and
+`fresh-reader`. Harness mappings SHALL be additive so a future Pi Agent or
+other harness mapping can resolve the same semantic profiles without changing
+review mode, rigor, workflow authority, packets, or disposition behavior. This
+change SHALL provide and claim support only for a Codex mapping.
+
+When a host cannot honor a requested model or reasoning selector, the workflow
+SHALL choose the best suitable available isolated agent that meets the role's
+minimum capability when possible, SHALL NOT misrepresent the effective
+configuration, and SHALL record the requested and actual settings when known,
+fallback, limitation, and any material effect on confidence. Profile selection
+SHALL NOT grant mutation authority.
+
+#### Scenario: Independent review launches in Codex
+- **WHEN** a fresh roadmap, plan, or delivery review requires an isolated reviewer
+- **THEN** the owning workflow selects `independent-review` and resolves its model and reasoning through the Codex mapping
+
+#### Scenario: Fresh reader launches in Codex
+- **WHEN** documentation work requires a context-isolated fresh-reader observation
+- **THEN** the owning workflow selects `fresh-reader` through the same configuration interface while retaining the documentation-owned reader task and packet
+
+#### Scenario: Requested selector is unavailable
+- **WHEN** the host cannot provide the mapped model or reasoning setting
+- **THEN** the workflow uses the best suitable isolated fallback, records requested and actual configuration when known, and discloses the limitation
+
+#### Scenario: Another harness is configured later
+- **WHEN** a maintainer adds a valid Pi Agent or other harness mapping for both semantic profiles
+- **THEN** workflows can use that mapping without changing their review, authority, packet, or disposition contracts
+
+#### Scenario: Harness has no mapping
+- **WHEN** a workflow requires an isolated profile in a harness with no valid mapping
+- **THEN** it uses the explicit fallback or manual fresh-task route and does not claim native support for that harness
+
 ### Requirement: Plan Review rigor is proportional in every mode
 
 Every Plan Review SHALL record a rigor assessment based on scope, risk,

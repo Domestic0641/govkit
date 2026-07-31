@@ -48,7 +48,10 @@ automatic governed-mutation and human-triggered review, fresh and bounded
 modes, episode identity and convergence, proportional Plan Review rigor, both
 finding stages, complete impact assessment, governing recommendations, source
 and authority preservation, acceptance responsibility, correction returns,
-and owner-response re-entry.
+owner-response re-entry, and the common isolated-agent profile interface. The
+declarative profile configuration SHALL own harness-specific model and
+reasoning mappings. Documentation SHALL retain ownership of the fresh-reader
+rubric, packet, triggers, and comment handling.
 
 Governance SHALL own lifecycle qualification, input meaning, authority, scope,
 routing, transitions, declarations, and stops. Roadmap Develop, Plan Review,
@@ -60,6 +63,10 @@ acceptance, and overrides.
 #### Scenario: Review behavior is needed by several skills
 - **WHEN** Roadmap Develop, Plan Review, and Change Review require the same mode, stage, authority, or convergence rule
 - **THEN** the shared standard owns the rule and each skill links it with only local entry, write, record, and stop behavior
+
+#### Scenario: Two isolated roles need model and reasoning selection
+- **WHEN** an independent reviewer and a fresh reader run in the same harness
+- **THEN** each workflow selects its semantic profile through the shared interface while role-owned standards retain task and packet meaning
 
 #### Scenario: Raw owner input arrives
 - **WHEN** a message must be classified and routed before a review target is eligible
