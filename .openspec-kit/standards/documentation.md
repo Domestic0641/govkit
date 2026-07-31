@@ -251,6 +251,33 @@ For example:
   set,” write “leave the installed kit files unchanged and report that the kit
   must be corrected in its source repository.”
 
+### Make agent-facing procedures executable
+
+An agent-facing normative procedure must provide enough information for a
+fresh agent to perform its decisions without relying on hidden context.
+
+When the procedure relies on a named state, frame, classification, or record,
+define every field that affects a decision. State:
+
+- what the field means;
+- its normal authoritative source;
+- which source takes precedence when sources can conflict;
+- how to reconstruct or requalify it; and
+- what to do when its value is missing, conflicting, or stale.
+
+Write the procedure as an ordered decision path. For every decision that
+routes, permits, rejects, or stops work, state the input, criterion, possible
+outcomes, next route or stop, and any condition that requires
+requalification. When the procedure selects a workflow or skill, name only the
+compatibility dimensions it actually compares and the outcomes that establish
+clear incompatibility. Leave exact domain qualification with its canonical
+owner.
+
+Keep this rule proportional. Documentation that does not define normative
+state or route, permit, reject, or stop work uses the ordinary writing rubric
+without gaining procedural machinery. Do not require a fixed template, table,
+diagram, formal state machine, or copied domain-specific field list.
+
 ### Check the writing as a new reader
 
 For every new or materially rewritten documentation passage, read the actual
@@ -271,12 +298,20 @@ editorial rubric. Call this the **fresh-reader check**:
   are not hidden behind a link.
 - Link text states what the destination provides. When a destination is
   included in the reader packet, it contains the promised information.
+- For an agent-facing procedure with routing risk, the reader can reconstruct
+  the decision state and correctly classify representative compatible and
+  incompatible requests, including the resulting route or stop.
 
 Provide only the intended audience, reader task, actual passage and directly
 necessary links, explicit owner scope constraints, and this rubric. Exclude
 planning and implementation rationale, evidence, and unrelated repository
 context. Ask the reader to report comprehension, editorial findings, specific
 recommendations, and limitations without editing.
+
+For an agent-facing procedure with routing risk, include one representative
+compatible request and one incompatible request in the restricted packet. Ask
+the reader to report the state it reconstructed, any missing or stale value,
+the criterion it applied, and the resulting route or stop.
 
 When an owning skill requires a reader observation, prefer one read-only
 subagent with no inherited conversation. If an isolated reader is unavailable,

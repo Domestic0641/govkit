@@ -384,3 +384,104 @@
   handoff because a commit cannot contain its own SHA.
 - **Status:** Planning correction validated and ready for the `update:`
   checkpoint; implementation remains pending.
+
+## Feedback Item 2 execution
+
+- **Authority:** The owner's invocation
+  `change-execute streamline-governance-intake` approves execution of the
+  unchanged corrected plan at
+  `356210cde811ea4ceb050d1fe754a2e4e8ef070c`.
+- **Mode and lifecycle:** Roadmap-driven active execution for V1 item 6.
+- **Write set:** `.openspec-kit/standards/documentation.md`, `tasks.md`,
+  `findings.md`, and this record. Governance, `manage-documentation`, all
+  eight operational skills, and the documentation-management guide are
+  read-only direct consumers unless a newly discovered inaccuracy requires
+  Change Update.
+- **Evidence dependencies:** The corrected proposal, governed-work delta,
+  design, task ledger, Feedback Item 2, current Governance procedure, accepted
+  documentation-management and governed-work specifications, shared
+  standards, direct consumers, V1 strategy, both unexecuted overlapping
+  plans, Git checkpoint, and invalidated Automated Evidence 1-4 checks.
+- **Starting state:** `main` at
+  `356210cde811ea4ceb050d1fe754a2e4e8ef070c`; tracked index and worktree
+  clean; no pre-existing target edit or inseparable overlap.
+- **Baseline:** The change and all 13 current OpenSpec items passed strict
+  validation. Apply reported 38 of 42 tasks complete, with only tasks 9.1
+  through 9.4 pending. Human Acceptance 1 and Human Acceptance 2 remain
+  pending after independent Change Review.
+- **Direct-consumer audit:** Read Governance, the documentation-management
+  guide, `manage-documentation`, and all eight operational skills. Governance
+  already defines the governed-frame fields, their sources, reconstruction
+  triggers, uncertain-value handling, ordered intake, compatibility criterion,
+  outcomes, and exact-qualification boundary. Change Execute still delegates
+  substantive-writing proof to the standard's fresh-reader check; Manage
+  Documentation still applies the standard and its reader procedure; the
+  guide's statement that the standard owns reader checks remains accurate; and
+  all eight skills retain their common nine-section contract. No existing
+  promise became inaccurate, so no consumer edit or Change Update was needed.
+- **Automated Evidence 4 reader packet:** One context-isolated, read-only
+  `gpt-5.6-terra` reader at low reasoning received only the actual
+  `.openspec-kit/GOVERNANCE.md`, the intended fresh coding-agent audience, the
+  coarse-routing task and boundary, a complete-plan request for Change
+  Execute, an active-execution request for Change Complete, and a stale
+  checkpoint or changed-target variation. Planning history, findings,
+  evidence, Git history, unrelated sources, and exact qualification checks
+  were excluded.
+- **Automated Evidence 4 observations:** For the compatible request, the
+  reader reconstructed all nine frame fields, kept unstated evidence
+  dependencies, sequence, and owner decisions unknown, applied the six-field
+  projection, and routed Change Execute only as a candidate for exact
+  qualification. For the incompatible request, it reconstructed the active
+  execution frame, found the lifecycle contradiction independently of phase,
+  rejected or redirected Change Complete before invocation, and named Change
+  Execute as the current broad owner. For the variation, it required full
+  reconstruction or requalification around the changed target or unreliable
+  checkpoint before compatibility classification and did not invent values.
+- **Reader comments and dispositions:** The reader found no material
+  ambiguity. Its optional suggestion to repeat a stale-checkpoint or
+  changed-target cross-reference next to prequalification was not applied:
+  the immediately preceding reconstruction step already names both triggers,
+  and prequalification expressly requires reliable completion of steps 1
+  through 4. No useful within-plan correction remained.
+- **Automated Evidence 4 result and limitation:** Passed. A fresh agent could
+  reconstruct decision state and produce the compatible route, incompatible
+  stop or redirect, and requalification outcome without hidden context. The
+  reader intentionally did not inspect repository records, approvals,
+  artifacts, paths, dependencies, overlap, safety, or other exact
+  prerequisites, so the result proves only the documented coarse procedure.
+- **Revalidated Automated Evidence 1:** Passed focused assertions for all ten
+  ordered intake steps, all nine frame fields, input classification,
+  reconstruction triggers, lifecycle owners, phase-insufficient
+  prequalification, the clear-incompatibility and candidate outcomes, the
+  exact-qualification boundary, and correction routes.
+- **Revalidated Automated Evidence 2:** Passed the exact nine-section order
+  and five gate fields for all eight skills, normalized managed-root/template
+  equivalence, declaration and footer requirements, and successor-term
+  exclusions. The new standard also passed focused assertions for field
+  provenance, reconstruction, uncertain-value handling, complete decision
+  routes, canonical exact qualification, proportional boundaries, the paired
+  reader task, strict UTF-8 decoding, and absence of common mojibake
+  sequences.
+- **Revalidated Automated Evidence 3:** The repository-local Markdown link
+  and anchor check passed 102 destinations across 33 changed or directly
+  affected files. Distribution still contains only `.agents/skills/` and
+  `.openspec-kit/`; all eight operational skills remain discoverable; the
+  working diff contains exactly the four approved execution paths; and
+  generated integration, accepted specifications, roadmaps, archives,
+  pending plans, and unrelated paths remain unchanged.
+  `openspec validate streamline-governance-intake --strict` passed;
+  `openspec validate --all --strict` passed all 13 items with 0 failures; and
+  `git diff --check` passed with only expected LF-to-CRLF working-copy
+  notices.
+- **Acceptance reconciliation:** Automated Evidence 1-4 now cover the
+  expanded plan. Human Acceptance 1 and Human Acceptance 2 remain pending and
+  unchanged for post-review owner judgment about predictable routing and
+  end-to-end procedure clarity.
+- **Staged-set result:** Explicit-path staging contained exactly
+  `.openspec-kit/standards/documentation.md`, `tasks.md`, `findings.md`, and
+  this record. `git diff --cached --check` passed, no tracked path remained
+  unstaged, and unrelated untracked `output/` remained outside the index. The
+  resulting `execute:` commit SHA is reported in the execution handoff because
+  a commit cannot contain its own SHA.
+- **Status:** Feedback Item 2 execution is complete and ready for its local
+  checkpoint.

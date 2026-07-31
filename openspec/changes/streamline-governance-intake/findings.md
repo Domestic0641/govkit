@@ -89,10 +89,15 @@
   Governance-specific field list, review-mechanics change, new reviewer,
   controller, worker, accepted-spec edit, roadmap mutation, or automatic
   transition.
-- **Resolution evidence:** The six approved planning and record surfaces are
-  coherent. Target strict validation passed; all 13 current OpenSpec items
-  passed strictly; focused trace assertions passed; and the Apply task ledger
-  now reports 38 of 42 tasks complete with only the four new delivery tasks
-  pending.
-- **Status:** Plan corrected and validated; delivery remains pending and
-  requires a separately qualified return to Change Execute.
+- **Resolution evidence:** The approved documentation standard now requires
+  reconstructable decision fields and sources, uncertain-value handling,
+  complete routing decisions, proportional boundaries, and a paired
+  compatible/incompatible fresh-reader exercise. Direct-consumer inspection
+  found no inaccurate promise and required no expanded path. One
+  context-isolated reader reconstructed all nine Governance frame fields,
+  routed the compatible Execute request only as a candidate, rejected
+  Complete during active execution, and required requalification for a stale
+  checkpoint or changed target. Its only optional cross-reference suggestion
+  duplicated adjacent requirements and was not applied.
+- **Status:** Resolved in execution; final invalidated checks and checkpoint
+  are recorded in `evidence.md`.
