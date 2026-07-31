@@ -339,3 +339,30 @@
   fresh-reader correction, and required validation. Execution is resolved;
   fresh independent Change Review and the expanded Human Acceptance 1 remain
   later gates.
+
+## Review Finding 2: Keep direct future-idea capture off the active-roadmap path
+
+- **Source and checkpoint:** Bounded non-independent Change Review of Feedback
+  Item 4 execution checkpoint
+  `52801ea7af56d9cb92335767280312cff0ca752f`.
+- **Finding:** Roadmap Develop Eligibility, Authority, and Permitted writes
+  correctly admit an explicitly approved future-idea entry without activating
+  an objective or sequence, but Procedure step 8 still directs every approved
+  action to “write the exact roadmap,” and Validation still records every
+  review result “in the roadmap.”
+- **Consequence:** A literal agent following the direct future-idea branch
+  could create or require an active roadmap artifact even though the correction
+  expressly prohibits objective or sequence activation.
+- **Classification and disposition:** Blocking within-plan implementation
+  defect. Accept the smallest wording correction in
+  `.agents/skills/roadmap-develop/SKILL.md`: branch the final write and review
+  record destinations between the roadmap and the future-ideas entry. No plan,
+  standard, specification, route, authority, or deferred draft-timing decision
+  changes.
+- **Affected-surface set:** `.agents/skills/roadmap-develop/SKILL.md`, this
+  finding, `evidence.md`, the future-idea non-activation assertions, local
+  links, target and all-item strict OpenSpec validation, diff check, execution
+  checkpoint, and repeated bounded review.
+- **Route and status:** Return the exact correction to Change Execute under the
+  owner’s existing Feedback Item 4 authority; then repeat bounded Change
+  Review. Open pending remediation.
