@@ -1422,3 +1422,64 @@
   post-execution Change Review and owner judgment. Explicit-path staging and
   the resulting `execute:` SHA are verified and reported at handoff because a
   commit cannot contain its own SHA.
+
+## Fresh independent Change Review at `676200e`
+
+- **Authority, target, and scope:** The owner's invocation
+  `change-review streamline-governance-intake` authorized fresh independent
+  review of roadmap item 6 at completed execution checkpoint
+  `676200e25f55d54dce4aec6029fe6ce192a83291`. Review-owned writes are limited
+  to Review Finding 3 in `findings.md`, this evidence entry, and the exact
+  `review:` checkpoint.
+- **Upstream Verify result:** Completeness passes with all 54 of 54 Apply tasks
+  complete. All ten delta requirements and 87 scenarios have corresponding
+  delivered instruction surfaces and recorded proof. Correctness and coherence
+  do not pass because one delivered lifecycle route conflicts with the
+  accepted documentation-management contract and its owner-facing consumers;
+  Review Finding 3 is blocking.
+- **Roadmap, proposal, architecture, and scope assessment:** The visible-frame,
+  Question/Feedback/Direction, protected-plan, conditional-loading, exact-skill
+  gate, common skill structure, distribution, and no-automatic-transition
+  results remain faithful to roadmap item 6 and the approved plan. The
+  cumulative delivery changes only approved planning, implementation, and
+  record paths; accepted specifications, roadmaps, generated OpenSpec skills,
+  archives, pending-plan files, root README, and `docs/` remain unchanged.
+- **Standards and documentation assessment:** Architecture, upstream
+  composition, coding, change-boundary, operations, testing/evidence, managed
+  copy, structural, distribution, link, and diff checks pass. The
+  documentation three-lens audit fails completeness, accuracy, and
+  relationship coherence for the Manage Documentation route:
+  `.agents/skills/manage-documentation/SKILL.md` names Change Update for an
+  existing complete-plan correction, while `.openspec-kit/README.md`,
+  `.openspec-kit/docs/documentation-management.md`, and the accepted
+  `Focused standalone documentation action` requirement still direct the
+  substantive batch to Change Initiate.
+- **Independent documentation observation:** The delivered skill's
+  lifecycle-aware route is understandable and agrees with Governance, but the
+  two owner-facing entry points let a reader predict a different action. The
+  execution fresh-reader packets for Feedback Items 4, 6, and 7 did not include
+  the accepted documentation-management requirement and both guide passages
+  together, so their passing observations do not close this contradiction.
+  Review supplied its own judgment and did not delegate another reader.
+- **Validation:** `openspec validate streamline-governance-intake --strict`
+  passed; `openspec validate --all --strict` passed all 13 current items.
+  All eight operational skills have the required nine ordered sections and
+  five gate fields; the managed template matches the root block and measures
+  450 words; all nine frame fields are present; 94 repository-local Markdown
+  path or anchor destinations across the 24 changed Markdown files resolve;
+  cumulative and worktree `git diff --check` passed; and both overlapping
+  pending plans remain unexecuted at zero completed tasks. Strict validation
+  does not detect Review Finding 3 because the required
+  `documentation-management` delta is absent.
+- **Findings and route:** Review Finding 3 is open and blocking. The smallest
+  coherent route is separately invoked Change Update for the plan and delta,
+  followed by Change Execute for the affected consumers and evidence, then
+  fresh Change Review. Review edits no plan, implementation, delivered
+  documentation, accepted specification, roadmap, or task ledger.
+- **Acceptance readiness:** Human Acceptance 1 and Human Acceptance 2 remain
+  pending and are not presented for owner judgment while a blocking route
+  contradiction remains. No acceptance result is inferred or recorded.
+- **Limitations:** Review used repository-local requirements, instructions,
+  history, evidence, and validation. It did not run installation, external
+  publication, either pending change, or owner usability acceptance; none can
+  resolve the documented contract contradiction.

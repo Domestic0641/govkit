@@ -556,3 +556,49 @@
   those constraints at the 450-word boundary.
 - **Status:** Complete and strict-valid. The exact remediation set is ready for
   its `execute:` checkpoint and fresh independent Change Review.
+
+## Review Finding 3: Reconcile documentation-governance routing
+
+- **Source and checkpoint:** Fresh independent Change Review of completed
+  execution checkpoint
+  `676200e25f55d54dce4aec6029fe6ce192a83291`.
+- **Finding:** The delivered `manage-documentation` skill routes a substantive
+  documentation, workflow, or kit-governance correction to the current
+  lifecycle owner, including Change Update when a complete plan already
+  exists. The active change contains no `documentation-management` delta for
+  that changed route. The accepted documentation-management requirement and
+  its owner-facing guide still say that a change-driven or substantive
+  workflow or governance batch uses Change Initiate, and the kit README repeats
+  that behavior or governance changes require Change Initiate.
+- **Affected requirement and paths:** Accepted requirement `Focused standalone
+  documentation action` in
+  `openspec/specs/documentation-management/spec.md`;
+  `.agents/skills/manage-documentation/SKILL.md`;
+  `.openspec-kit/README.md`; and
+  `.openspec-kit/docs/documentation-management.md`. The proposal, delta
+  capability set, documentation plan, task ledger, and evidence omit the
+  accepted-contract and guide reconciliation required by the delivered route.
+- **Evidence and effect:** The skill's lifecycle-aware route is consistent with
+  Governance's rule that active-change documentation stays with the current
+  lifecycle owner and with the owner's recorded Feedback Item 4 decision.
+  However, a fresh owner following either guide can still be sent to Change
+  Initiate for a correction to an existing complete plan, while the skill sends
+  the same correction to Change Update. Strict OpenSpec validation passes
+  because no delta currently asks it to reconcile the accepted
+  documentation-management contract. The execution record's claim that direct
+  consumers remained accurate is therefore unsupported.
+- **Classification and disposition:** Blocking material planning and delivery
+  coherence defect. Accept. This is not an optional wording preference: the
+  repository currently exposes conflicting lifecycle routes and the approved
+  plan does not authorize or specify their complete reconciliation.
+- **Correction route:** Change Update must reconcile the owner's retained
+  lifecycle-aware decision across the proposal, a
+  `documentation-management` delta, design documentation plan, tasks, evidence
+  and acceptance effects, and exact delivery paths. Change Execute must then
+  align the accepted-contract consumers, at minimum the kit README and
+  documentation-management guide, and rerun affected route, reader, link,
+  strict-validation, scope, and diff evidence. A separately invoked fresh
+  Change Review must verify the corrected result.
+- **Mutations and status:** Review changed no planning, implementation,
+  delivered documentation, accepted specification, roadmap, or task ledger.
+  **Status: Open and blocking.**
