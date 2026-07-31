@@ -682,3 +682,13 @@
   collapsing the fields into prose.
 - **Status:** Corrected in execution; pending bounded verification at the new
   execution checkpoint.
+
+### Feedback Item 8 bounded review
+
+- **Checkpoint and result:** Bounded Change Review verified
+  `17de16d00958e38401dcc61e0d5a011e6620e9de`. The canonical declaration retains
+  all seven fields, explicitly requires one field per line, and forbids prose
+  collapse. The correction changes no lifecycle, authority, scope, routing, or
+  checkpoint meaning.
+- **Status:** **Resolved and bounded-review verified.** No new finding remains.
+  Human Acceptance 1 and Human Acceptance 2 are both explicitly passed.

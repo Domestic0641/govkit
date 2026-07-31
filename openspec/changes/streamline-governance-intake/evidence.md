@@ -1659,3 +1659,28 @@
   passes; all-item strict validation passes 14 of 14 items; all four execution
   files decode as strict UTF-8; exact scope inspection passes; and `git diff
   --check` passes.
+
+## Point-form declaration bounded Change Review
+
+- **Checkpoint and scope:** Review inspected execution checkpoint
+  `17de16d00958e38401dcc61e0d5a011e6620e9de`, its four exact paths, the
+  canonical declaration passage, Design Decision 9, task 5.4, the new task 14
+  ledger, and the two acceptance records. It made no delivery or planning
+  edit.
+- **Completeness:** Upstream Apply reports `all_done`, 61 of 61 tasks complete,
+  and no remaining task. The execution commit contains exactly Governance,
+  tasks, findings, and evidence.
+- **Correctness and coherence:** The declaration still contains Phase,
+  Lifecycle position / gate, Approval evidence, Mode, Change / roadmap,
+  Approved scope, and Checkpoint / commit as separate point-form entries. The
+  new sentence requires those entries to render one per line and forbids the
+  observed prose collapse. It clarifies existing design and task intent
+  without changing governance behavior.
+- **Acceptance:** The owner's explicit current results record Human Acceptance
+  1 and Human Acceptance 2 as `passed`. No acceptance inference or conversion
+  from the historical waivers occurred.
+- **Validation and verdict:** Target strict validation passes; all-item strict
+  validation passes 14 of 14 items; exact commit scope and declaration-format
+  assertions pass; and `git diff --check` passes. No critical issue, warning,
+  suggestion, or new finding remains. Feedback Item 8 is resolved and
+  bounded-review verified.
