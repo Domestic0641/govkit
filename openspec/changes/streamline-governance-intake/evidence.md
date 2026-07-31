@@ -1587,3 +1587,44 @@
   diff portions affected across Automated Evidence 1-5. Their unaffected
   historical results remain intact. Human Acceptance 1 and Human Acceptance 2
   remain pending and unchanged.
+
+## Review Finding 3 bounded Change Review
+
+- **Mode and independence:** The owner explicitly authorized a bounded review
+  of the corrected surfaces and directly imported context after execution.
+  Review supplied its own read-only judgment and did not delegate another
+  reader. This correction review does not claim or import the unapproved
+  successor review architecture in `unify-governed-review`.
+- **Checkpoint and scope:** Review inspected exact execution checkpoint
+  `5ba510e247135b65d1d41f43ec45d6d97ee9fc9f`. Its commit contains only the
+  README, documentation-management guide, task ledger, finding, and evidence
+  paths authorized by the corrected plan. The unrelated untracked successor
+  change remains outside scope.
+- **Completeness:** `openspec instructions apply` reports `all_done`, 58 of 58
+  tasks complete, and no remaining task. Both planned owner-facing
+  documentation surfaces changed, and the execution record covers the reader,
+  route, link, distribution, strict-validation, scope, UTF-8, diff, and
+  checkpoint obligations.
+- **Correctness:** The two modified documentation-management requirements are
+  represented in delivery. Bounded wording-only work remains prompt-driven
+  after exact approval; substantive work with no complete plan goes to Change
+  Initiate; an existing complete-plan correction goes to Change Update; and a
+  defect found during active work stays with its current lifecycle owner.
+  README and guide state that these governed routes are reported without
+  automatic invocation, agreeing with Governance and
+  `manage-documentation`.
+- **Coherence:** The implementation follows Decision 13 and the documentation
+  plan without broadening Manage Documentation, editing the skill, changing an
+  accepted specification directly, or making Change Update a general
+  documentation implementation path. The active delta is the normal vehicle
+  for the accepted-spec correction at completion.
+- **Validation:** Target strict validation passes; all-item strict validation
+  passes 14 of 14 items; the execution commit's exact path list matches the
+  plan; repository-local links and route assertions pass; and the tracked
+  worktree has no review-input drift. The only visible workspace state outside
+  the checkpoint is the unrelated untracked successor change.
+- **Review result:** No critical issue, warning, suggestion, or new finding.
+  Review Finding 3 is resolved and verified. The corrected delivery is ready
+  for the two retained human acceptance decisions, not completion.
+- **Acceptance:** Human Acceptance 1 and Human Acceptance 2 remain pending.
+  Review records no inferred, delegated, waived, or not-applicable result.
