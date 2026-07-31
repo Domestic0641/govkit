@@ -26,6 +26,12 @@ required`; the owner chose mandatory first-result review with proportional
 rigor and authorized one exact planning override to add the missing
 `roadmap-development` delta. This design reconciles the complete plan to that
 decision and therefore requires a new fresh Plan Review before execution.
+Roadmap proof correction `f7bcabdcdc2a211bb062942811c0fc6982e928c4`
+then recorded the delivery-side bootstrap: this change stops under the
+currently installed Execute contract and receives separately invoked fresh
+Change Review, while installation supplies the first genuine automatic
+execution-to-review transition. The correction did not change the target
+architecture, outcome, dependency order, or status.
 
 ### Roadmap trace
 
@@ -751,6 +757,9 @@ repository, or managed root block is an execution write.
 
 - roadmap checkpoint `4b5ce79c0a006dda95849de1b92444af26204408` and its
   recorded isolated strategic review;
+- roadmap proof-correction checkpoint
+  `f7bcabdcdc2a211bb062942811c0fc6982e928c4` and its recorded
+  delivery-side bootstrap;
 - this corrected plan's required fresh independent Plan Review checkpoint;
 - accepted `roadmap-development`, `governed-work`, `plan-review`,
   `change-initiation`, `change-update`, `change-execution`, and
@@ -837,9 +846,12 @@ repository, or managed root block is an execution write.
 7. Exercise profile validation and fallback, the automated evidence,
    fresh-reader check, strict validation,
    exact scope, and source checkpoint.
-8. Stop at automatic fresh Change Review. After acceptance and completion,
-   requalify `add-toolkit-installation` and `strengthen-project-exploration`
-   under the new contracts before either executes.
+8. Under the currently installed Execute contract, checkpoint and stop; the
+   owner then separately invokes fresh Change Review for this bootstrap
+   delivery. After acceptance and completion, requalify
+   `add-toolkit-installation` and `strengthen-project-exploration` under the
+   new contracts before either executes. Installation supplies the first
+   genuine automatic execution-to-review transition.
 
 Rollback uses the pre-execution Git checkpoint and restores the old standard
 and consumers together. A partial state containing both operational owners is

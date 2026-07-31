@@ -17,9 +17,9 @@ value rather than roadmap size. The mandatory fresh mode SHALL NOT be waived
 by a `recommended` or `not needed` classification; only an exact recorded owner
 override may waive it.
 
-An owner MAY manually trigger review of an eligible current roadmap or
-pending strategic recommendation even when no roadmap mutation caused the
-entry. Roadmap Develop SHALL perform that review and MAY generate review-owned
+An owner MAY manually trigger review of an eligible stable or current roadmap
+even when no roadmap mutation caused the entry. Roadmap Develop SHALL perform
+that review and MAY generate review-owned
 findings, recommendations, dispositions, and records, but the request SHALL
 NOT by itself authorize any roadmap or support-surface mutation.
 

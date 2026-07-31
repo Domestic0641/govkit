@@ -701,3 +701,46 @@
 - **Result:** `Ready after corrections`. Review Findings 8 and 9 block stable
   plan return; Review Finding 10 should be reconciled in the same correction.
   No Plan Review acceptance preview is opened while the plan remains unstable.
+
+## Owner disposition and Change Update return
+
+- **Authority:** On 2026-07-31 the owner explicitly approved the mutations
+  proposed for Review Findings 8, 9, and 10.
+- **Review Finding 8 disposition:** `Accept`. The change-initiation,
+  change-update, and change-execution deltas now modify every retained
+  lifecycle requirement that encoded superseded review ownership or a
+  separately invoked steady-state handoff. Read-only and implementation-only
+  Update assessments no longer invent a correction checkpoint or trigger
+  Plan Review.
+- **Review Finding 9 disposition:** `Accept`. Roadmap Develop first corrected
+  the proof strategy at checkpoint
+  `f7bcabdcdc2a211bb062942811c0fc6982e928c4`. This change's execution
+  will checkpoint and stop under the currently installed contract, after
+  which the owner separately invokes fresh Change Review. Installation is the
+  first eligible genuine automatic execution-to-review proof.
+- **Review Finding 10 disposition:** `Accept`. Manual roadmap review is now
+  limited consistently to an eligible stable or current roadmap; a pending
+  strategic recommendation is not a review target.
+- **Affected planning surfaces:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/change-initiation/spec.md`, `specs/change-update/spec.md`,
+  `specs/change-execution/spec.md`, `specs/roadmap-development/spec.md`, and
+  this review record. No implementation, accepted specification, pending
+  plan, or additional roadmap surface changed in Change Update.
+- **Correction identity:** `substantively recreated result`. The plan adds
+  six complete normative lifecycle modifications and changes the real-use
+  proof boundary, so the prior review is not an honest bounded baseline.
+- **Invalidated claims:** the prior claims that this delivery could prove its
+  own automatic execution-to-review transport, that all retained lifecycle
+  requirements already agreed with the new handoffs, and that a pending
+  strategic recommendation was an eligible manual roadmap-review target.
+- **Preserved claims:** the intended result, automatic steady-state
+  architecture, two-stage review model, reviewer read-only boundary,
+  qualified correction authority, item sequence, dependencies, stable
+  evidence and acceptance labels, and non-goals.
+- **Validation:** `openspec validate unify-governed-review --strict` passes;
+  `openspec validate --all --strict` passes all 13 current changes and
+  specifications; `git diff --check` passes; the task ledger remains 44
+  pending and zero complete. No Mermaid renderer is available, and this
+  correction changes no Mermaid block.
+- **Required return:** after validation and checkpoint, the corrected plan
+  requires a separately invoked fresh Plan Review before execution.

@@ -61,6 +61,68 @@ handoff.
 - **WHEN** a first plan is long or has many tasks but little consequential uncertainty
 - **THEN** Plan Review does not select review rigor solely from those counts
 
+### Requirement: Initiation creates the first complete plan and delegates later edits
+
+Change Initiate SHALL explicitly select and follow the applicable installed
+upstream planning workflow. Those upstream workflows SHALL own their artifact
+mechanics. Initiation SHALL own target qualification, initial planning
+authority, standards, validation, freeze, checkpoint, and handoff, but SHALL
+NOT own or perform independent review. Once the first complete plan exists,
+Initiation SHALL automatically hand its frozen checkpoint to fresh Plan Review
+and become terminal for that change. Any later planning-artifact edit SHALL
+use Change Update, including feedback received in the same session.
+
+#### Scenario: Initial artifacts do not exist
+- **WHEN** the authorized change lacks its first complete Apply-ready plan
+- **THEN** Initiation selects the suitable upstream creation workflow and remains responsible through first-plan completion and checkpoint
+
+#### Scenario: Human feedback arrives after completion
+- **WHEN** a complete Apply-ready plan exists and the owner supplies feedback or correction direction before execution
+- **THEN** any planning-artifact edit uses Change Update and returns automatically to Plan Review
+
+#### Scenario: First plan becomes complete
+- **WHEN** the first complete Apply-ready plan passes Initiation's validation gate
+- **THEN** Initiation freezes it, hands it automatically to fresh Plan Review, and performs no review or later edit
+
+### Requirement: Initiation preserves the governed frame and protected plan meaning
+
+Change Initiation SHALL remain the planning owner while the first complete
+Apply-ready plan is incomplete. It SHALL preserve related Questions and
+Feedback in that frame, use its selected upstream artifact-creation workflow
+for authorized planning input, and SHALL NOT redirect incomplete-plan
+Feedback to Plan Review or Change Update.
+
+While that frame remains reliable, Initiation SHALL handle related read-only
+input and continue already-authorized planning without rereading full
+Governance. It SHALL reconcile consequential planning input across every
+affected requirement, decision, task, documentation action, evidence and
+acceptance claim, dependency, risk, and roadmap trace before mutation. After
+Initiation checkpoints the complete plan, Plan Review SHALL inherit the
+reliable target, roadmap relationship, protected plan meaning, authority
+evidence, dependencies, and checkpoint and run its own exact gate. Initiation
+SHALL NOT review the plan, invoke execution, or treat its footer as review or
+execution authority.
+
+#### Scenario: Question arrives while the plan is incomplete
+- **WHEN** the owner asks a related Question before every Apply-required artifact is complete
+- **THEN** Initiation answers read-only, preserves the planning frame, and continues authorized planning when work remains
+
+#### Scenario: Feedback arrives while the plan is incomplete
+- **WHEN** the owner supplies Feedback about an incomplete first plan
+- **THEN** Initiation assesses it as planning input and applies only an authorized correction without invoking Plan Review or Change Update
+
+#### Scenario: Planning direction changes a settled mechanism
+- **WHEN** Direction during Initiation replaces a settled mechanism already recorded in the incomplete plan
+- **THEN** Initiation reconciles all affected planning surfaces and obtains any missing decision before changing the artifacts
+
+#### Scenario: First complete plan reaches its gate
+- **WHEN** every Apply-required artifact is complete, coherent, and strictly valid
+- **THEN** Initiation checkpoints and freezes the plan and automatically hands it to fresh Plan Review, which owns review and stability
+
+#### Scenario: Execution is requested after stable review
+- **WHEN** fresh Plan Review has returned a stable unchanged plan and the owner invokes Change Execute
+- **THEN** Execute inherits the reliable frame and runs its own eligibility, authority, overlap, and safety gate
+
 ## REMOVED Requirements
 
 ### Requirement: Initiation uses one advisory review round

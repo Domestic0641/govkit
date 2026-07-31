@@ -33,6 +33,67 @@ launch a reviewer, or represent delivery as reviewed.
 
 ## MODIFIED Requirements
 
+### Requirement: Uninterrupted approved execution
+
+Execution SHALL complete all approved implementation, documentation, cleanup,
+validation, evidence, and task work while no canonical stop applies. It SHALL
+continue as far as safely possible, use risk-justified checks, update task
+status only as work is proved, and create the explicit-path checkpoint at its
+safe terminal handoff.
+
+After that checkpoint, Execute SHALL end execution work and automatically hand
+the frozen result and exact review-impact packet to Change Review. Execute
+SHALL NOT perform, launch, or certify the independent reviewer itself, treat
+review as execution work, or infer push, publication, deployment, destructive
+recovery, or unrelated-path authority. A genuine blocker SHALL leave affected
+surfaces unchanged until the proper owner or workflow resolves it; normal task
+progress SHALL NOT create a partial-review route.
+
+#### Scenario: Approved work remains
+- **WHEN** incomplete approved work remains and no canonical stop prevents progress
+- **THEN** execution continues through the remaining work rather than pausing for convenience
+
+#### Scenario: A genuine blocker limits progress
+- **WHEN** a concrete safety, access, external-state, or inseparable-work condition prevents part of execution
+- **THEN** execution completes other safe in-scope work and returns the exact blocker without entering partial review
+
+#### Scenario: Execution completes
+- **WHEN** all approved implementation and proof obligations are complete
+- **THEN** execution checkpoints only its owned paths and automatically hands the frozen result to fresh Change Review without performing review itself
+
+### Requirement: Execution preserves the governed frame and material plan boundary
+
+Change Execute SHALL remain the parent phase for related Questions, Feedback,
+and Direction while approved execution is unfinished. While its frame remains
+reliable, Execute SHALL handle related read-only input and authorized delivery
+without rereading full Governance. A clear within-plan correction MAY be
+applied only when current scope and authority cover it; every required
+planning edit SHALL use Change Update and automatic Plan Review before
+execution resumes.
+
+After Execute checkpoints complete delivery, Change Review SHALL inherit the
+reliable target, protected plan meaning, evidence dependencies, authority
+evidence, checkpoint, and exact impact identity automatically and SHALL run
+its own eligibility, authority, mode, and reviewer gates. Execute SHALL end
+its mutation phase before that handoff and SHALL NOT perform or certify review
+or treat its footer as review authority.
+
+#### Scenario: Related input arrives during unfinished execution
+- **WHEN** a related Question or Feedback arrives while approved execution remains
+- **THEN** Execute answers or assesses it without mutation solely from Feedback and continues authorized work when no stop applies
+
+#### Scenario: Direction fixes delivery already required by the plan
+- **WHEN** Direction identifies an authorized correction that aligns delivery to unchanged protected plan meaning
+- **THEN** Execute applies the smallest correction and includes its exact impact in the later review handoff
+
+#### Scenario: Direction replaces a settled mechanism
+- **WHEN** Direction changes protected plan meaning
+- **THEN** Execute stops the affected mutation and uses Change Update and automatic Plan Review before any authorized delivery resumes
+
+#### Scenario: Exact review handoff inherits the execution frame
+- **WHEN** Execute has checkpointed complete delivery
+- **THEN** Change Review receives the reliable frame and frozen impact packet automatically and enters review only after its own exact gate passes
+
 ### Requirement: Owner-selected immediate feedback implementation
 
 After completed execution, material owner Feedback and agent review findings

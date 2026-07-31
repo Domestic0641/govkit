@@ -2,9 +2,9 @@
 
 - [ ] 1.1 Verify archived `streamline-governance-intake` completion checkpoint `5c4ab5d80c5cf8d6c85d76d99c9fb812d23b233b`, its Done roadmap state, accepted specifications, and resolved review record before implementation; use Change Update if any protected dependency has drifted.
 - [ ] 1.2 Re-read roadmap item 7, the canonical support brief, maintained flowchart, all nine delta specifications, this design and documentation plan, applicable shared standards, current OpenSpec Apply instructions, and starting Git state.
-- [ ] 1.3 Confirm roadmap revision checkpoint `4b5ce79c0a006dda95849de1b92444af26204408`, its isolated review disposition, universal first-result decision, and single planning-file override; verify the corrected plan has passed a fresh independent Plan Review before execution.
+- [ ] 1.3 Confirm roadmap revision checkpoint `4b5ce79c0a006dda95849de1b92444af26204408`, roadmap proof-correction checkpoint `f7bcabdcdc2a211bb062942811c0fc6982e928c4`, the isolated review disposition, universal first-result decision, bootstrap exception, and single planning-file override; verify the corrected plan has passed a fresh independent Plan Review before execution.
 - [ ] 1.4 Confirm `add-toolkit-installation` and `strengthen-project-exploration` remain unexecuted and record their post-delivery requalification needs without editing either pending plan.
-- [ ] 1.5 Resolve the exact execution write set, conditional `findings.md`, evidence dependencies, automatic Change Review boundary, and rollback checkpoint; exclude accepted specifications, roadmap strategy, maintained flowchart, generated `.codex/skills/`, pending plans, archives, external repositories, and the managed root block.
+- [ ] 1.5 Resolve the exact execution write set, conditional `findings.md`, evidence dependencies, bootstrap Change Review boundary, and rollback checkpoint; preserve the current Execute contract's checkpoint-and-stop followed by separately invoked fresh Change Review, and exclude accepted specifications, roadmap strategy, maintained flowchart, generated `.codex/skills/`, pending plans, archives, external repositories, and the managed root block.
 
 ## 2. Establish one shared review-and-response owner
 
@@ -61,4 +61,4 @@
 - [ ] 7.4 Run `openspec validate unify-governed-review --strict`, `openspec validate --all --strict`, repository-local Markdown link and anchor checks, Mermaid syntax checks, strict UTF-8 decoding, exact-scope assertions, and `git diff --check`; correct only approved implementation or execution-record paths.
 - [ ] 7.5 Re-read the delivery against proposal, nine deltas, design, documentation plan, roadmap target, task ledger, accepted intake, and applicable standards; remove avoidable complexity and reconcile every changed or directly affected surface.
 - [ ] 7.6 Record Automated Evidence 1 and 2 results and leave Automated Evidence 3 and both Human Acceptance labels pending for their later workflows; mark implementation tasks complete only when their results and proof exist.
-- [ ] 7.7 Stage only exact execution-owned paths, inspect staged names and diff, create `execute: unify governed review`, report unrelated dirt, and stop at automatic fresh Change Review.
+- [ ] 7.7 Stage only exact execution-owned paths, inspect staged names and diff, create `execute: unify governed review`, report unrelated dirt, and stop under the currently installed Execute contract so the owner can separately invoke fresh Change Review; do not claim this bootstrap transport was automatic.

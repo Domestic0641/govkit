@@ -129,7 +129,10 @@ without giving findings or reviewers mutation power.
 
 - **Roadmap trace:** V1 roadmap item 7, the canonical support brief, and the
   maintained flowchart were revised and independently challenged at roadmap
-  checkpoint `4b5ce79c0a006dda95849de1b92444af26204408`.
+  checkpoint `4b5ce79c0a006dda95849de1b92444af26204408`. The truthful
+  first-delivery proof was then corrected under owner authority at roadmap
+  checkpoint `f7bcabdcdc2a211bb062942811c0fc6982e928c4` without changing
+  the target architecture, sequence, or outcome.
 - **Primary implementation surfaces:** `.openspec-kit/GOVERNANCE.md`;
   `.openspec-kit/standards/review-and-response.md`,
   `planning-and-exploration.md`, `feedback-and-corrections.md`, and
@@ -204,14 +207,20 @@ without giving findings or reviewers mutation power.
 #### Automated Evidence 3: The real change uses the new Plan and Change Review gates
 
 - **Check:** Run a fresh independent Plan Review of this materially revised
-  plan. After execution, automatically enter Change Review, compose Verify
-  Change, and use one fresh isolated delivery reviewer. If Stage 2 routes an
-  authorized correction, execute it and review the returned impact in bounded
-  or renewed-independent mode as its identity requires.
+  plan. For this bootstrap delivery, complete execution under the currently
+  installed Execute contract, checkpoint and stop, then have the owner
+  separately invoke Change Review, compose Verify Change, and use one fresh
+  isolated delivery reviewer. After installation makes the new contracts
+  active, use `add-toolkit-installation` as the first genuine automatic
+  execution-to-review transition. If Stage 2 routes an authorized correction,
+  execute it and review the returned impact in bounded or renewed-independent
+  mode as its identity requires.
 - **Expected result:** The revised plan and first delivery each receive a
-  context-independent review; bounded corrections use existing qualified
-  authority when available; material corrections stop; and stable results
-  emerge without reviewer-triggered recursion.
+  context-independent review without mislabeling this delivery's transport as
+  automatic; installation demonstrates the first genuine automatic delivery
+  handoff; bounded corrections use existing qualified authority when
+  available; material corrections stop; and stable results emerge without
+  reviewer-triggered recursion.
 
 ### Human Acceptance
 
