@@ -29,8 +29,10 @@ roadmaps unless you explicitly ask to assess them. The agent may consult the
 minimum current record needed to check a documentation fact without treating
 that record as part of the documentation sweep. The included kit-source
 surfaces are assessment targets only in this standalone action; correcting
-`.openspec-kit/` or a named kit-delivered skill requires governed kit-source
-work through `change-initiate`.
+`.openspec-kit/` or a named kit-delivered skill goes to the current lifecycle
+owner without automatic invocation: Change Initiate before a complete plan,
+Change Update for an existing complete-plan correction, or the active
+lifecycle workflow when work is underway.
 
 Most projects use the default [documentation
 map](../standards/documentation-map.md) without extra configuration.
@@ -95,27 +97,32 @@ document relationships together unless you explicitly narrow the request.
 
 For a bounded documentation-only correction that preserves project behavior,
 agent workflow, permissions, architecture, and recorded decisions, the batch
-uses prompt-driven implementation. If a batch changes one of those boundaries
-or requires a broad taxonomy or migration, it uses `change-initiate`.
-Change-driven work includes only that batch and inseparable dependencies;
-independent prompt-driven batches remain separately selectable.
+uses prompt-driven implementation. If a batch changes one of those
+boundaries, an accepted decision or lifecycle record, or requires a broad
+taxonomy or migration, it goes to the current lifecycle owner without
+automatic invocation: Change Initiate before a complete plan, Change Update
+for an existing complete-plan correction, or the active lifecycle workflow
+when work is underway. Governed work includes only that batch and inseparable
+dependencies; independent prompt-driven batches remain separately selectable.
 
 After your decision, the agent implements selected prompt-driven batches that
-are safe in the recorded sequence and routes selected change-driven batches to
-`change-initiate`. It re-reads and validates prompt-driven edits against the
-selected recommendations and the assessment's reader contribution without
-running a second reader by default.
+are safe in the recorded sequence and reports selected governed batches
+unchanged to their current lifecycle owner without invoking it. It re-reads
+and validates prompt-driven edits against the selected recommendations and the
+assessment's reader contribution without running a second reader by default.
 
 This focused action does not create or execute an OpenSpec change, edit
 implementation, revise accepted requirements or change records, or alter a
 roadmap. If it finds a problem in an active change, it reports the problem to
-that change's owning workflow rather than offering `change-update` as a
-general documentation route.
+that change's owning workflow. Change Update is the route for correcting an
+existing complete plan, not a general standalone documentation implementation
+route.
 
 Prompt-driven wording or organization edits may change a project-owned agent
 skill only when its behavior and authority remain the same. Substantive skill
-workflow, permission, or governance changes use `change-initiate`. Installed
-kit skills remain unchanged in a project that merely uses the kit.
+workflow, permission, or governance changes go to the current lifecycle owner
+without automatic invocation. Installed kit skills remain unchanged in a
+project that merely uses the kit.
 
 ## How indexes and maps differ
 

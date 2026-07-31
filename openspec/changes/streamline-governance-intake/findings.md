@@ -630,3 +630,23 @@
 - **Status and route:** Planning reconciliation is authorized. After strict
   validation and the exact `update:` checkpoint, the corrected plan returns
   to the owner's authorized Change Execute step.
+
+### Review Finding 3 execution
+
+- **Execution authority and scope:** The corrected plan at
+  `41dcd1f17f56e93033f2ba892ccec747f9316168` and the owner's exact sequence
+  authorized only the kit README, documentation-management guide, task ledger,
+  this finding, evidence, validation, and an `execute:` checkpoint.
+- **Delivered correction:** Both owner-facing entry points now preserve
+  prompt-driven documentation-only work and send substantive governed
+  corrections, without automatic invocation, to Change Initiate before a
+  complete plan, Change Update for an existing complete-plan correction, or
+  the active lifecycle workflow when work is underway.
+- **Reader and route result:** The three-lens audit and one context-isolated
+  reader found no actionable comments or contradictions. The reader correctly
+  predicted the prompt-driven, no-plan, complete-plan, and active-work routes
+  and confirmed that Manage Documentation reports rather than invokes the
+  governed route.
+- **Status and route:** The implementation defect is corrected and execution
+  evidence passes. **Status: resolved in execution, pending the owner's
+  authorized bounded Change Review.**

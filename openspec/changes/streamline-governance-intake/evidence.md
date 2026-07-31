@@ -1536,3 +1536,54 @@
 - **Return condition:** The corrected plan is complete, coherent, target
   strict-valid, and ready for its exact `update:` checkpoint. The owner's
   authorized sequence then permits Change Execute to run its own gate.
+
+## Review Finding 3 execution
+
+- **Gate and checkpoint:** Change Execute requalified the corrected plan at
+  `41dcd1f17f56e93033f2ba892ccec747f9316168`, the accepted
+  documentation-management contract, its direct consumers, Governance, the
+  documentation standard, pending work, and repository state. The exact
+  execution write set was `.openspec-kit/README.md`,
+  `.openspec-kit/docs/documentation-management.md`, `tasks.md`, `findings.md`,
+  this record, and one `execute:` checkpoint.
+- **Delivered result:** The README and guide now distinguish an approved
+  bounded prompt-driven documentation-only update from governed corrections.
+  Governed corrections are reported unchanged, without automatic invocation,
+  to Change Initiate before a complete plan, Change Update for an existing
+  complete-plan correction, or the active lifecycle workflow when work is
+  underway. Change Update is explicitly not a general standalone
+  documentation implementation route.
+- **Three-lens assessment:** Completeness and accuracy pass because all three
+  lifecycle positions and the report-without-invocation boundary are present.
+  Reader clarity and effectiveness pass because the decision can be made from
+  the kind of correction and current lifecycle position. Organization and
+  relationships pass because the concise README entry links to the detailed
+  guide, while the guide agrees with Governance, `manage-documentation`, and
+  the delta instead of restating their full procedures.
+- **Context-isolated reader:** One read-only reader inspected only the
+  corrected passages and directly necessary contracts. It predicted bounded
+  wording-only work as prompt-driven after exact approval, substantive work
+  with no complete plan as Change Initiate, an existing complete-plan
+  correction as Change Update, and active work as its current lifecycle
+  owner. It confirmed that Manage Documentation reports rather than invokes
+  the route. It returned no actionable comments or contradictions. Its only
+  nuance was expected: Governance's gate map resolves the exact active
+  lifecycle owner.
+- **Focused validation:** Stale owner guidance that always selected Change
+  Initiate is absent from both corrected documents. Twenty-seven
+  repository-local links in those documents resolve. Target strict validation
+  passes; all-item strict validation passes all 14 current items; the
+  distribution boundary remains the two roots `.agents/skills/` and
+  `.openspec-kit/`; all eight delivered skill directories remain present; the
+  changed execution files decode as strict UTF-8; and `git diff --check`
+  passes.
+- **Concurrent work:** The unrelated untracked
+  `openspec/changes/unify-governed-review/` plan gained delta files during
+  execution and now strict-validates. It does not modify any correction path,
+  remains untracked and unstaged here, and supplies no authority or behavior
+  to this change.
+- **Evidence and acceptance:** The correction re-exercises the route,
+  documentation, link, distribution, strict-validation, scope, encoding, and
+  diff portions affected across Automated Evidence 1-5. Their unaffected
+  historical results remain intact. Human Acceptance 1 and Human Acceptance 2
+  remain pending and unchanged.

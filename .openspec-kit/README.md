@@ -95,8 +95,12 @@ or certifies its own correction.
 
 [Manage Documentation](../.agents/skills/manage-documentation/SKILL.md) begins
 with a read-only documentation assessment. A later exact approval may
-authorize a bounded prompt-driven documentation-only update; behavior or
-governance changes require Change Initiate. See the
+authorize a bounded prompt-driven documentation-only update. Substantive
+documentation, workflow, permission, architecture, accepted-decision, or
+kit-governance corrections go to the current lifecycle owner without
+automatic invocation: Change Initiate before a complete plan, Change Update
+for an existing complete-plan correction, or the active lifecycle workflow
+when work is underway. See the
 [documentation-management guide](docs/documentation-management.md).
 
 The kit technically has six phase-entering roadmap and lifecycle skills plus
