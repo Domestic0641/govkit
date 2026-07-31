@@ -177,7 +177,8 @@ The kit SHALL assign each instruction contract one canonical owner:
 
 - the managed root `AGENTS.md` block SHALL own the always-loaded intake ladder,
   frame-based phase-request trigger, state-declaration trigger, plain-language
-  reminder, safety trigger, and final-state-footer trigger;
+  reminder, safety trigger, final-state-footer trigger, and explicit conditions
+  for loading the complete Governance contract;
 - `.openspec-kit/GOVERNANCE.md` SHALL own the persistent frame, owner-input
   classes and Direction subtypes, frame determination or requalification,
   frame-based coarse lifecycle prequalification, exact shared state schema,
@@ -219,6 +220,24 @@ communication rules, canonical stops, safety, and footer semantics together
 while routing impact steps, correction procedure, checkpoint, handoff,
 roadmap-model, documentation, and review procedure to their canonical owners.
 
+The managed block SHALL be a self-contained always-loaded kernel of no more
+than 450 words. When a reliable frame exists and no requalification or
+materiality trigger fires, the kernel SHALL allow an ordinary related Question
+or small reversible prompt-driven action to proceed without reading the full
+Governance contract. It SHALL require Governance before reconstructing or
+requalifying a frame, performing state-changing work, prequalifying or entering
+a lifecycle skill, reconciling possible protected-plan change, applying an
+owner override, or making another consequential routing, authority, stop, or
+handoff decision whose complete semantics are not present in the kernel.
+
+Governance SHALL remain the canonical complete procedure. A concision pass
+SHALL remove only prose whose absence preserves every decision-relevant field
+and source, uncertain-value rule, requalification trigger, input class,
+lifecycle owner, compatibility dimension and outcome, authority condition,
+declaration and footer field, stop, override boundary, direct operational link,
+and established inbound anchor. Delivery SHALL record before-and-after size
+and requirement trace rather than treating a word-count target as proof.
+
 The universal communication rule SHALL require the agent to lead with the
 outcome or decision, use familiar words, define necessary terms at first use,
 prefer short scannable structure, and omit repetition or routine narration
@@ -240,6 +259,26 @@ the repository for stale terminology before completion.
 - **WHEN** a rule must apply even when no skill is invoked
 - **THEN** the managed `AGENTS.md` block states the concise trigger while
   Governance owns the complete shared semantics
+
+#### Scenario: Ordinary work uses only the managed kernel
+- **WHEN** a related Question or small reversible prompt-driven action has a
+  reliable frame and raises no reconstruction, mutation, lifecycle, materiality,
+  override, or other consequential trigger
+- **THEN** the agent applies the managed kernel without reading the complete
+  Governance contract
+
+#### Scenario: Consequential work loads the complete contract
+- **WHEN** an agent must reconstruct a frame, perform state-changing work,
+  qualify a lifecycle skill, reconcile possible protected-plan change, apply
+  an override, or make another consequential decision beyond the kernel
+- **THEN** the managed block requires the agent to read Governance before that
+  decision or action
+
+#### Scenario: Governance is shortened without semantic loss
+- **WHEN** delivery removes or combines Governance prose for context efficiency
+- **THEN** before-and-after measurement, requirement trace, representative
+  routing scenarios, and link checks prove that every required input, decision,
+  outcome, authority boundary, stop, schema, link, and anchor remains usable
 
 #### Scenario: Shared instruction interface changes
 - **WHEN** a state field, checkpoint rule, handoff contract, input class, or

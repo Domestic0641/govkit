@@ -42,6 +42,17 @@ their stated evidence rather than merely readable.
   review or correction gate, validation and evidence, checkpoint, and stop
   with the next eligible action. Make every gate state its entry, pass, return
   or correction route, permitted mutations, and stop.
+- Make the managed agent instruction the self-contained always-loaded
+  governance kernel. Let an ordinary related Question or small reversible
+  prompt-driven action use that kernel directly, and require the complete
+  Governance contract before frame reconstruction, state-changing work,
+  lifecycle-skill qualification, possible protected-plan change, an override,
+  or another governed action that needs its full semantics.
+- Optimize the managed kernel and complete Governance contract for context
+  efficiency without deleting functional value. Keep the managed block within
+  a defined compact budget, remove only demonstrably redundant Governance
+  prose, and prove every decision field, trigger, route, authority rule, stop,
+  schema, link, and established anchor remains usable.
 - Strengthen the documentation standard for agent-facing normative
   procedures. Require decision-relevant structures to define their fields,
   sources, reconstruction, and uncertain-value handling; require routing
@@ -72,8 +83,9 @@ their stated evidence rather than merely readable.
 - `governed-work`: Define the persistent governed frame, Question/Feedback/
   Direction intake, coarse lifecycle prequalification, protected approved-plan
   meaning, material-change reconciliation, direct-mutation limit, common
-  operational-skill shape, executable agent-procedure standard, and
-  lifecycle-position footer.
+  operational-skill shape, executable agent-procedure standard, conditional
+  loading kernel, context-efficient full procedure, and lifecycle-position
+  footer.
 - `change-initiation`: Preserve Change Initiation as the owner of an incomplete
   first plan and require possible material changes discovered during planning
   to reconcile all affected plan surfaces before mutation while retaining the
@@ -100,7 +112,9 @@ their stated evidence rather than merely readable.
   `.openspec-kit/standards/operations-and-handoffs.md`.
 - **Managed and owner entry points:** `.openspec-kit/templates/agents-block.md`,
   the synchronized managed block in root `AGENTS.md`, and
-  `.openspec-kit/README.md`.
+  `.openspec-kit/README.md`. The managed block becomes the compact
+  always-loaded kernel and names when the full Governance contract must be
+  read.
 - **Operational skills:** the eight distributed
   `.agents/skills/{roadmap-develop,change-initiate,plan-review,change-update,change-execute,change-review,change-complete,manage-documentation}/SKILL.md`
   files. Generated `.codex/skills/` integration remains unchanged.
@@ -118,9 +132,10 @@ their stated evidence rather than merely readable.
   and lifecycle skills, so those plans cannot execute concurrently against
   this write set.
 - **Excluded effects:** no review-mechanics relocation, new
-  `review-and-response.md`, disposition-ownership change, isolated review
-  worker, automated transition, enhanced exploration, toolkit installation,
-  controller, external publication, push, or deployment.
+  `review-and-response.md`, separate governance-procedure file,
+  disposition-ownership change, isolated review worker, automated transition,
+  enhanced exploration, toolkit installation, controller, external
+  publication, push, or deployment.
 
 ## Evidence and Acceptance Plan
 
@@ -167,16 +182,32 @@ their stated evidence rather than merely readable.
   invention, and reaches the documented candidate or incompatibility outcome
   without importing hidden procedure.
 
+### Automated Evidence 5: Routine work avoids unnecessary Governance context
+
+- **Planned check:** Measure the managed block and Governance before and after
+  delivery, trace all required semantics, and give a context-isolated reader
+  only the managed kernel plus an ordinary related Question, a small
+  reversible prompt-driven action, and representative reconstruction,
+  mutation, lifecycle-skill, material-correction, and override triggers.
+- **Expected result:** The managed block remains at or below 450 words; the
+  ordinary cases route safely without loading full Governance; every governed
+  trigger requires the full contract before its consequential decision; and
+  Governance becomes shorter only where requirement trace and scenario
+  evidence prove no functional value was lost.
+
 ### Human Acceptance 1: The owner can predict what a related turn will do
 
 - **Required observation or decision:** After independent delivery review, the
   owner examines concise representative turns covering a related question,
   Feedback, a clear within-plan Direction, a material mechanism Direction, and
-  an ineligible phase request, then states whether the frame, authority, stop,
-  and next route are understandable and useful.
+  an ineligible phase request, including which cases use only the managed
+  kernel and which load full Governance, then states whether the frame,
+  authority, loading decision, stop, and next route are understandable and
+  useful.
 - **Expected result:** The owner can predict why a turn continues, why
   Feedback does not mutate, why the material change stops, and why the
-  ineligible wrapper is not invoked.
+  ineligible wrapper is not invoked, without paying the full Governance
+  context cost for ordinary work.
 - **Timing:** After independent review and any remediation, before completion.
 
 ### Human Acceptance 2: The owner can follow a governed action from entry to stop

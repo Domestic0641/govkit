@@ -699,3 +699,37 @@
 - **Current status:** The three item 6 corrections remain pending exact owner
   remediation authority. This review record does not authorize Change Execute,
   alter either plan, or certify a future correction.
+
+## Feedback Item 5 plan update
+
+- **Source and authority:** The owner made context efficiency an acceptance
+  requirement, invoked Change Update, added concise writing without functional
+  loss, and approved the exact six-artifact correction batch.
+- **Classification:** Material plan change with expanded owner-visible
+  context-efficiency behavior and unchanged governance outcome. It remains one
+  coherent result under V1 roadmap item 6 and does not change roadmap strategy
+  or create an independent outcome.
+- **Planning affected-surface set:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, `tasks.md`, `findings.md`, and this record.
+- **Delivery consequence:** Execution must make the managed template and root
+  copy a synchronized self-contained kernel of no more than 450 words, update
+  the kit README's loading explanation, apply a requirement-traced concision
+  audit to Governance, collect Automated Evidence 5, and repeat every
+  invalidated routing, procedure, link, distribution, strict-validation, diff,
+  and reader check. No implementation is authorized by this Update.
+- **Evidence reconciliation:** Automated Evidence 1-4 remain historical proof
+  for earlier checkpoints but do not establish conditional loading or
+  post-compression semantic preservation. Automated Evidence 5 is added.
+  Human Acceptance 1 now includes whether the owner can predict when the
+  kernel is sufficient and when full Governance loads. Its earlier waiver does
+  not cover that expanded observation, so Human Acceptance 1 returns to
+  pending after fresh delivery review. Human Acceptance 2 and its exact waiver
+  remain unchanged.
+- **Canonical ownership and exclusions:** Governance remains the full
+  canonical procedure; the managed block owns its always-loaded kernel and
+  full-contract triggers. No new procedure file, skill or standard rewrite,
+  review-mechanics change, accepted-spec edit, roadmap mutation, pending-plan
+  execution, generated integration edit, push, or publication is planned.
+- **Return condition:** After strict validation and an `update:` checkpoint,
+  the corrected plan returns to Change Execute candidacy. Delivery and fresh
+  post-delivery Change Review require separate qualification.

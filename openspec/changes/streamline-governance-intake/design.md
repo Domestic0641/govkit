@@ -359,6 +359,41 @@ procedures already owned by this change. It does not change review mechanics,
 create another reviewer, or make the documentation standard a lifecycle
 router.
 
+### 12. Keep the full contract canonical but load it only on consequential routes
+
+The managed `AGENTS.md` block is the only automatically discovered
+project-level kit instruction. It will become a self-contained governance
+kernel capped at 450 words. The kernel retains the universal frame-preservation
+rule, Question/Feedback/Direction distinction, prompt-driven boundary,
+high-level lifecycle routes, mutation declaration trigger, safety and stop
+limits, and footer obligation.
+
+An ordinary related Question or small reversible prompt-driven action with a
+reliable frame and no material trigger can use the kernel directly. The kernel
+requires the complete Governance contract before:
+
+- reconstructing or requalifying a frame;
+- state-changing work;
+- coarse or exact lifecycle-skill qualification;
+- reconciling possible protected-plan change;
+- applying an owner override; or
+- another consequential authority, stop, or handoff decision whose full rule
+  is not present in the kernel.
+
+`.openspec-kit/GOVERNANCE.md` remains the canonical complete procedure and
+keeps its current ownership. Delivery performs a bounded concision audit over
+its frame-discovery transitions, prequalification explanation, authority
+wording, repeated lifecycle cautions, and action links. It records size before
+and after but accepts a rewrite only when requirement trace, paired routing
+scenarios, and link validation show no functional value was removed.
+
+Keeping the full procedure in Governance was chosen over creating another
+standard or procedure file. It preserves every current skill and handoff link,
+avoids another policy owner, and solves the context problem at the actual
+loading boundary. Merely shortening Governance without changing its
+unconditional loading trigger was rejected because a modest safe reduction
+would not materially reduce routine context cost.
+
 ## Documentation Plan
 
 ### Scope element: Universal governance intake and visible frame
@@ -369,11 +404,14 @@ router.
 - **Document and location:** `.openspec-kit/GOVERNANCE.md`.
 - **Action:** UPDATE the state-selection front door into the persistent-frame,
   three-input, frame-determination then coarse-prequalification, authority,
-  and lifecycle-position contract.
+  and lifecycle-position contract, then apply a bounded concision pass that
+  preserves every requirement, decision input, outcome, authority boundary,
+  schema, link, and established anchor.
 - **References to update:** managed instructions, kit README, all eight
   operational skills, operations handoff guidance, and affected local links.
 - **Proof:** scenario exercise, terminology and duplicate-owner search, link
-  validation, fresh-reader check, and independent review.
+  validation, before-and-after size and requirement trace, fresh-reader check,
+  and independent review.
 
 ### Scope element: Impact reconciliation and protected plan meaning
 
@@ -397,12 +435,15 @@ router.
 - **Document and location:** `.openspec-kit/templates/agents-block.md` and the
   synchronized managed block in root `AGENTS.md`.
 - **Action:** UPDATE both copies together with concise point-form intake,
-  frame-based phase-request prequalification, declaration, plain-language,
-  and footer triggers.
+  frame preservation, direct handling for ordinary related Questions and small
+  reversible prompt-driven actions, explicit full-Governance loading triggers,
+  declaration, plain-language, safety, stop, and footer rules. Keep the managed
+  block at or below 450 words.
 - **References to update:** `.openspec-kit/README.md` only if its description
   of the managed block changes.
 - **Proof:** exact managed-block synchronization, size and duplication check,
-  fresh-reader check, and link validation.
+  kernel-only ordinary and consequential routing cases, fresh-reader check,
+  and link validation.
 
 ### Scope element: Owner lifecycle orientation
 
@@ -566,6 +607,12 @@ correction, not silent scope expansion.
   structural assertions and strict validation with a context-isolated
   fresh-reader check, independent delivery review, and two owner acceptance
   decisions.
+- **Kernel omits a trigger and bypasses the full contract** → Enumerate every
+  consequential loading condition in the managed block and exercise ordinary
+  and governed cases with only the kernel initially supplied.
+- **Compression removes functional value** → Trace every required field,
+  source, trigger, route, authority condition, schema, link, and anchor before
+  accepting a shorter passage; size reduction alone never passes evidence.
 
 - **Readable prose still hides non-executable decisions:** Require
   decision-field provenance and ordered outcomes, then make the isolated
@@ -592,6 +639,10 @@ correction, not silent scope expansion.
 7. Run scenario, structure, link, distribution, strict OpenSpec, and diff
    checks plus the task-based fresh-reader procedure.
 8. Checkpoint the exact execution write set for independent Change Review.
+9. After the optimization review, revise the managed block into the
+   conditional-loading kernel, apply the bounded Governance concision audit,
+   rerun invalidated evidence and acceptance preparation, and checkpoint the
+   exact remediation set for fresh Change Review.
 
 Rollback is one local Git revert of the execution checkpoint before completion.
 The change adds no data, runtime dependency, migration, or external state.

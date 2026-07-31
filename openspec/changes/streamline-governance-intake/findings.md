@@ -280,3 +280,40 @@
   nonblocking deferral to the required future Change Update of
   `strengthen-project-exploration`. All other observations are resolved as no
   change.
+
+## Feedback Item 5: Avoid routine loading of the full Governance procedure
+
+- **Source and checkpoint:** Owner Direction after the Governance optimization
+  review, reconciled against current checkpoint
+  `7c6f357b431ddebbe8f4ac37655d36d4ca21e04e`.
+- **Feedback and decision:** The 2,519-word Governance contract is too heavy to
+  serve as routine always-read context. The owner invoked Change Update,
+  approved a conditional-loading design, and required both the managed kernel
+  and full contract to be written as concisely as possible without losing
+  functional value.
+- **Assessment:** Accept as a material plan change with expanded owner-visible
+  context-efficiency behavior and unchanged governance outcome. The current
+  managed block is automatically discovered but unconditionally directs the
+  agent to Governance; therefore the existing two-surface organization does
+  not avoid the full procedure's routine context cost.
+- **Governing correction:** Keep Governance as the canonical complete
+  procedure. Make the managed block a self-contained kernel of no more than
+  450 words that handles ordinary related Questions and small reversible
+  prompt-driven actions, and requires Governance before reconstruction,
+  mutation, lifecycle-skill qualification, possible protected-plan change,
+  overrides, or other consequential decisions. Apply a requirement-traced
+  concision audit to both surfaces without a forced Governance word quota.
+- **Planning affected-surface set:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, `tasks.md`, this record, and `evidence.md`.
+- **Delivery affected-surface set:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/templates/agents-block.md`, the managed root `AGENTS.md`
+  block, `.openspec-kit/README.md` only for its loading explanation,
+  Automated Evidence 1-5, Human Acceptance 1-2, links, strict OpenSpec
+  validation, diff, and execution checkpoint evidence.
+- **Boundaries:** No new governance-procedure file, canonical-owner change,
+  skill or shared-standard rewrite, lifecycle or review-mechanics change,
+  accepted-spec or roadmap mutation, pending-plan execution, generated
+  integration edit, external state, push, or publication.
+- **Status:** Exact planning correction approved and applied through embedded
+  Change Update; implementation requires a separately qualified Change
+  Execute invocation.
