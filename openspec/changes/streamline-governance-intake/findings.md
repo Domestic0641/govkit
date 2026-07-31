@@ -101,3 +101,46 @@
   duplicated adjacent requirements and was not applied.
 - **Status:** Resolved in execution; final invalidated checks and checkpoint
   are recorded in `evidence.md`.
+
+## Review Finding 1: Make related-turn preservation operationally primary
+
+- **Source and checkpoint:** Independent Change Review of execution checkpoint
+  `1d71bc3b1cb6d4fff7eb62850ae36de09a3b5491`, incorporating the owner's
+  supplied independent review and exact Direction to follow the recommended
+  narrow-remediation course.
+- **Finding:** Governance says to “Follow these steps for every message” before
+  it later explains that a related turn preserves reliable frame values. A
+  literal reader can therefore repeat the complete ten-step intake on every
+  related Question or Feedback even when no requalification trigger changed.
+  Automated Evidence 4 proved single-request compatibility routing but did not
+  exercise a two-message related-turn continuation.
+- **Affected requirement and path:** The related-turn preservation and related
+  Question scenarios in the `governed-work` and `change-execution` delta
+  specifications; `.openspec-kit/GOVERNANCE.md` under “Process every owner
+  request in order”; Automated Evidence 1 and 4.
+- **Evidence and effect:** The managed always-loaded block leads with frame
+  preservation, but Governance's full procedure leads with unconditional
+  repetition. The later preservation rule prevents state invention and wrong
+  rerouting, yet it does not make clear that a related message should perform
+  only the classification, authority, action, or stop work that the message
+  requires. The result is unnecessary intake work and an owner-visible
+  mismatch with the persistent-frame goal.
+- **Classification and disposition:** Blocking within-plan instruction
+  correction. Accept. The approved plan already requires persistent related-
+  turn handling, concise governance, and executable routing; no protected plan
+  meaning, canonical owner, lifecycle behavior, or evidence architecture
+  changes.
+- **Exact remediation:** Replace the unconditional opening with a concise rule
+  that establishes or fully requalifies the frame for a first target or
+  requalification trigger, preserves reliable fields for a related later
+  message, and performs only the later steps that message requires. Retain the
+  ordered ten-step procedure and every existing decision input and outcome.
+- **Proof required:** Exercise one two-message related Question that preserves
+  the execution frame without full reconstruction and one changed-target or
+  stale-checkpoint variation that requires requalification. Re-run focused
+  intake assertions, repository-local links, strict OpenSpec validation, and
+  diff checks.
+- **Route and status:** Return the exact implementation-only correction to
+  Change Execute under the owner's already-recorded sequence authority.
+  Review stops without editing Governance and remains blocked pending
+  remediation and a fresh separately invoked Change Review.

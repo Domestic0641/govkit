@@ -485,3 +485,39 @@
   a commit cannot contain its own SHA.
 - **Status:** Feedback Item 2 execution is complete and ready for its local
   checkpoint.
+
+## Independent Change Review at `1d71bc3`
+
+- **Authority and scope:** The owner approved the recommended review and
+  narrow-remediation sequence for `streamline-governance-intake`. Review
+  inspected execution checkpoint
+  `1d71bc3b1cb6d4fff7eb62850ae36de09a3b5491` and wrote only review-owned
+  findings and evidence.
+- **Completeness:** All 42 Apply tasks are complete. The implementation covers
+  the five delta-specification files, all eight distributed operational
+  skills, canonical Governance and shared standards, managed instructions,
+  owner orientation, and the planned evidence records.
+- **Correctness and coherence:** Target and all-item strict OpenSpec validation
+  passed. The eight skills retain their canonical owners and common section
+  order; managed instructions and their template are equivalent after
+  normalization; the distribution roots and excluded successor architecture
+  remain unchanged. Automated Evidence 1-4 support field reconstruction,
+  compatibility routing, authority, shared procedure ownership, and direct-
+  consumer coherence.
+- **Independent documentation observation:** Automated Evidence 4 used one
+  request at a time. It did not test the interaction between Governance's
+  unconditional “Follow these steps for every message” instruction and the
+  later related-turn preservation rule. A two-message read shows that a
+  literal agent can repeat unnecessary full intake while retaining correct
+  state and routing.
+- **Finding and verdict:** Review Finding 1 is a blocking within-plan
+  instruction defect. Review returns the exact opening clarification and
+  paired related-turn/requalification proof to Change Execute. Planning,
+  implementation, and delivered documentation remain unchanged by review.
+- **Acceptance status:** Human Acceptance 1 and Human Acceptance 2 remain
+  pending. Review does not request or record acceptance while the blocking
+  finding remains unresolved.
+- **Limitations:** Review independently assessed the delivered passages and
+  recorded execution evidence; it did not delegate another reader or repeat
+  exact skill qualification, external publication, installation, or pending-
+  plan execution.
