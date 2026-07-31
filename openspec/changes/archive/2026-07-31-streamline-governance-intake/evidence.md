@@ -1684,3 +1684,75 @@
   assertions pass; and `git diff --check` passes. No critical issue, warning,
   suggestion, or new finding remains. Feedback Item 8 is resolved and
   bounded-review verified.
+
+## Completion synchronization partial-failure boundary
+
+- **Attempt:** Completion began from accepted review checkpoint
+  `e137aa40d2733ed7ab355f2238619cca652775d4` after all 61 tasks, fresh review,
+  and both explicit human acceptances passed. Upstream archive preflight
+  correctly stopped before writes because the `change-update` delta did not
+  repeat an existing accepted scenario.
+- **Partial synchronization:** A preservation merge then synchronized
+  `change-execution`, `change-initiation`, and `change-update`, retaining the
+  accepted `Direction corrects expression within existing intent` scenario in
+  the latter. Strict validation of all 14 current items and `git diff --check`
+  passed after those writes.
+- **Stop:** The next capability, `distribution-boundary`, has a delta heading
+  `Repository-scoped skill location` that does not match an accepted-spec
+  heading. Completion stopped before further specification, archive, roadmap,
+  link, or checkpoint mutation. The unrelated untracked
+  `openspec/changes/unify-governed-review/` remains untouched.
+- **Recovery authority:** Requalify the accepted-spec mapping and resume only
+  the remaining exact synchronization, archive, roadmap effect, validation,
+  evidence, and completion checkpoint paths. Do not treat this change as
+  archived or item 6 as Done.
+
+## Completion recovery validation boundary
+
+- **Verified cause:** The earlier `distribution-boundary` match failure was
+  formatting-only: the delta heading had a trailing carriage return and the
+  accepted heading did not. The headings otherwise match exactly.
+- **Partial recovery:** The remaining delta requirements were merged while
+  preserving accepted scenarios. The accepted `distribution-boundary`,
+  `documentation-management`, and `governed-work` files visibly retain their
+  single `Purpose` and `Requirements` sections and every requirement has at
+  least one scenario.
+- **Stop:** `openspec validate --all --strict` now reports those same three
+  accepted specs invalid with the generic missing-Purpose-and-Requirements
+  error. No archive, roadmap, link, or checkpoint operation ran after that
+  result. The observed parser result must be reconciled before another write.
+- **Recovery authority:** Inspect and correct only the exact accepted-spec
+  encoding or structural condition that causes the three strict-validation
+  failures, then rerun target and all-item validation before resuming the
+  remaining completion sequence. The unrelated untracked successor change
+  remains excluded.
+
+## Completion recovery diagnosis
+
+- **Cause:** The three failing accepted specs contained mixed line endings:
+  their required `Purpose` and `Requirements` headers used bare LF while newly
+  merged content used CRLF. The OpenSpec validator accepts the corresponding
+  uniformly CRLF accepted specs. The requirement and scenario content is
+  intact; recovery is a content-preserving line-ending normalization of only
+  the three failing synchronization paths.
+
+## Completion result
+
+- **Accepted-spec synchronization:** All six delta capabilities are now
+  synchronized into `openspec/specs/`: `change-execution`,
+  `change-initiation`, `change-update`, `distribution-boundary`,
+  `documentation-management`, and `governed-work`. The existing
+  `change-update` scenario omitted by its delta was retained.
+- **Validation:** After normalizing the three directly affected files to a
+  parser-compatible encoding, `openspec validate --all --strict` passed all
+  14 current items and `git diff --check` passed.
+- **Archive:** The active change was archived at
+  `openspec/changes/archive/2026-07-31-streamline-governance-intake/` using
+  `openspec archive --skip-specs` because the guarded manual synchronization
+  had already completed.
+- **Roadmap transition:** V1 roadmap item 6 is `Done`; its declared successor,
+  `unify-governed-review`, is `Ready` because its sole dependency is done and
+  no completion-time conflict or owner decision blocks readiness. The roadmap
+  pointer now names Change Initiate as the next eligible action. The unrelated
+  untracked successor planning directory remains excluded from this change's
+  checkpoint and supplies no automatic authority.

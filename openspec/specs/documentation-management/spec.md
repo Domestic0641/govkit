@@ -147,8 +147,11 @@ default and SHALL state that exception directly. It SHALL exclude generated
 with an installed kit SHALL retain the project-owned default and exclude
 installed kit content. Including `.openspec-kit/` and the named kit skill
 directories in the source-repository assessment SHALL NOT authorize
-standalone edits to those distributable sources; their correction SHALL route
-to `change-initiate` as governed kit-source work.
+standalone edits to those distributable sources. Manage Documentation SHALL
+report their correction to the current lifecycle owner without invoking it:
+Change Initiate before a complete plan exists, Change Update for an existing
+complete-plan correction, or the active lifecycle workflow when work is
+already underway.
 
 OpenSpec specifications, active or archived changes, evidence, and roadmap
 records SHALL remain outside a documentation assessment, editorial review, and
@@ -184,12 +187,11 @@ structure.
 
 #### Scenario: Included kit source needs correction
 - **WHEN** the source-repository assessment finds a defect in `.openspec-kit/` or a named kit-delivered skill
-- **THEN** the standalone action reports a `change-initiate` batch for governed kit-source work rather than treating inclusion in the assessment as prompt-driven edit authority
+- **THEN** the standalone action reports the correction to Change Initiate before a complete plan exists, Change Update for an existing complete-plan correction, or the active lifecycle workflow when work is underway, without treating inclusion in the assessment as prompt-driven edit authority or invoking that workflow
 
 #### Scenario: Governed record supplies an accuracy fact
 - **WHEN** a project document makes a claim whose accuracy depends on one current accepted requirement, change plan, evidence record, or roadmap decision
 - **THEN** the agent reads only the necessary record as source material, does not count or editorially review it as project documentation, and routes any discovered defect to its governing workflow
-
 ### Requirement: Focused standalone documentation action
 `manage-documentation` SHALL improve the completeness, accuracy, organization,
 and effectiveness of project documentation without starting a change
@@ -259,42 +261,43 @@ A bounded, reversible documentation-only batch that preserves behavior, agent
 workflow, permissions, architecture, and governed decisions MAY use
 prompt-driven implementation. A batch that changes behavior, workflow,
 permission, architecture, an accepted decision, or requires a broad taxonomy
-or wholesale migration SHALL use `change-initiate`. A change-driven pathway
-SHALL govern only that batch and any inseparable dependencies; independent
-prompt-driven batches SHALL remain separately selectable. A finding in an
-active change SHALL be reported to that change's owning workflow;
-`change-update` SHALL NOT be offered as a general standalone implementation
-route.
+or wholesale migration SHALL route to the current lifecycle owner without
+invoking it: Change Initiate before a complete plan exists, Change Update for
+an existing complete-plan correction, or the active lifecycle workflow when
+work is already underway. A governed pathway SHALL cover only that batch and
+any inseparable dependencies; independent prompt-driven batches SHALL remain
+separately selectable. Change Update SHALL NOT become a general standalone
+implementation route for documentation work.
 
 The skill SHALL present the recommendation report once and wait for the
 owner's decision. The owner MAY select one independent batch, several batches,
-all batches, or none. It SHALL NOT present a second proposed-change list. For a
-selected prompt-driven batch, it SHALL declare `Phase: None`, perform only that
-approved scope, and use the shared explicit-path checkpoint procedure. For a
-selected change-driven batch, it SHALL route the recorded scope and
-dependencies to `change-initiate` without editing them. Without approval, it
-SHALL stop without mutation or checkpoint unless the owner separately approves
-a durable report file.
+all batches, or none. It SHALL NOT present a second proposed-change list. For
+a selected prompt-driven batch, it SHALL declare `Phase: None`, perform only
+that approved scope, and use the shared explicit-path checkpoint procedure.
+For a selected governed batch, it SHALL route the recorded scope and
+dependencies unchanged to the current lifecycle owner without editing them.
+Without approval, it SHALL stop without mutation or checkpoint unless the
+owner separately approves a durable report file.
 
 Before implementing a selected prompt-driven batch, the agent SHALL derive its
 focused checks from the deficiency proof, applicable standards, resolved
 project checks, and validation dependencies, then track the actual results as
 execution evidence or in the action handoff. This execution-facing validation
-SHALL NOT require a second owner-facing proposal. A selected change-driven
-batch SHALL receive its validation obligations through `change-initiate`.
+SHALL NOT require a second owner-facing proposal. A selected governed batch
+SHALL receive its validation obligations through its current lifecycle owner.
 
 The skill SHALL inspect relevant agent skills and directly linked instructions
 or assets when they are part of the requested documentation surface or needed
 to assess accuracy and relationships. Prompt-driven work MAY edit a
 project-owned skill only when wording or organization preserves its behavior,
 authority, permissions, and decisions. It SHALL route any substantive skill
-workflow or governance change to `change-initiate`. It SHALL leave installed
-kit-owned skills unchanged in a consumer project and route reusable corrections
-to governed kit source work.
+workflow or governance change to the current lifecycle owner without invoking
+it. It SHALL leave installed kit-owned skills unchanged in a consumer project
+and route reusable corrections to governed kit source work.
 
 After approved prompt-driven writing, the governing agent SHALL re-read the
-result and validate it against the selected recommendations. It SHALL NOT run
-a second reader by default because the assessment already obtained the
+result and validate it against the selected recommendations. It SHALL NOT run a
+second reader by default because the assessment already obtained the
 standalone reader contribution. The governing agent SHALL retain
 responsibility for all three lenses, accuracy, scope, approval,
 implementation, and validation.
@@ -307,8 +310,7 @@ A whole-repository assessment SHALL differ only in its declared target set,
 exclusions, depth, limitations, and passage-specific coverage record. A
 project-wide documentation redesign, wholesale migration, implementation
 change, accepted decision change, or lifecycle-record correction SHALL route
-to `change-initiate` or the already active owning workflow before
-implementation.
+to the current lifecycle owner before implementation.
 
 #### Scenario: Owner requests a project map
 - **WHEN** discovery finds that a project's real locations or publication rules warrant a local map
@@ -319,8 +321,8 @@ implementation.
 - **THEN** the skill applies all three lenses unless the owner narrows them, reports the exact recommended batches and pathways once, and follows only the batches the owner selects
 
 #### Scenario: Recommendations use mixed pathways
-- **WHEN** one assessment produces independent prompt-driven and change-driven batches
-- **THEN** the owner may select either or both, each follows its recorded pathway, and `change-initiate` absorbs only inseparable dependencies
+- **WHEN** one assessment produces independent prompt-driven and governed batches
+- **THEN** the owner may select either or both, each follows its recorded pathway, and the current lifecycle owner absorbs only inseparable dependencies
 
 #### Scenario: Owner requests a read-only audit
 - **WHEN** the owner asks to assess documentation without requesting changes
@@ -336,7 +338,7 @@ implementation.
 
 #### Scenario: Finding belongs to a governed artifact
 - **WHEN** the standalone action finds a problem whose correction requires implementation, a plan, an accepted specification, an active change, or a roadmap mutation
-- **THEN** it leaves that surface unchanged and identifies the workflow and authority that own the correction
+- **THEN** it leaves that surface unchanged and identifies the current lifecycle workflow and authority that own the correction
 
 #### Scenario: Consumer sweep reaches installed kit files
 - **WHEN** a project documentation assessment identifies desired edits to installed kit content
@@ -344,7 +346,7 @@ implementation.
 
 #### Scenario: Documentation-system change is unbounded
 - **WHEN** recommendations from focused or whole-repository assessment require a project-wide taxonomy redesign or wholesale migration
-- **THEN** the skill stops before editing and recommends `change-initiate` with the discovered scope and risks
+- **THEN** the skill stops before editing and identifies the current lifecycle owner with the discovered scope and risks
 
 #### Scenario: Substantial standalone assessment needs an independent reader
 - **WHEN** `manage-documentation` substantially assesses one or more documents, including during a whole-repository sweep
@@ -352,12 +354,11 @@ implementation.
 
 #### Scenario: Documentation assessment includes an agent skill
 - **WHEN** a project-owned skill is relevant to the requested topic or its instructions may be inaccurate
-- **THEN** the skill inspects that skill and directly linked material, proposes prompt-driven wording or organization edits only when behavior is preserved, and routes substantive workflow or permission changes to `change-initiate`
+- **THEN** the skill inspects that skill and directly linked material, proposes prompt-driven wording or organization edits only when behavior is preserved, and routes substantive workflow or permission changes to the current lifecycle owner
 
 #### Scenario: Standalone edit is mechanical
 - **WHEN** approved standalone work only corrects a typo or updates an unambiguous link
 - **THEN** the governing agent performs the normal self-check without spending a subagent call
-
 ### Requirement: Effective documentation system
 The documentation standard SHALL separately govern: documentation authority;
 the knowledge that should last; who needs the documentation and why;

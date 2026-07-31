@@ -261,7 +261,7 @@
 
 ### 6. Streamline governance intake and material-change handling
 
-- **Status:** Active.
+- **Status:** Done.
 - **OpenSpec change:** `streamline-governance-intake`
 - **Outcome:** An owner and agent establish one visible governed frame for a
   coherent work thread, preserve it across related turns, interpret all owner
@@ -307,7 +307,7 @@
 
 ### 7. Unify governed review and lifecycle routing
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **OpenSpec change:** `unify-governed-review`
 - **Outcome:** Complete plans and completed delivery use parallel review
   workflows with two explicit modes. An initial review of a frozen result uses
@@ -672,9 +672,8 @@
 
 ## Next governed action
 
-Use `change-execute streamline-governance-intake` to approve the current
-unchanged Apply-ready plan and implement item 6 through its execution
-checkpoint. Execution must preserve the current independent-review mechanics
-as the safe intermediate baseline, replace rather than layer duplicated rules,
-and stop before Change Review. This roadmap pointer reports the next eligible
-action and does not itself approve execution.
+Use `change-initiate unify-governed-review` to qualify and complete the next
+roadmap item's planning gate. Its existing untracked planning materials remain
+outside this completion checkpoint and must pass Change Initiate's exact gate
+before they supply planning or execution authority. This roadmap pointer
+reports the next eligible action and does not itself approve it.
