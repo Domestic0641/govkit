@@ -493,3 +493,211 @@
 - **Current status:** The correction is coherent and strict-valid; its Change
   Update checkpoint is pending. The result still requires one fresh context-
   independent Plan Review before execution.
+
+## Owner-requested fresh Plan Review of corrected checkpoint `4a73aae`
+
+- **Trigger:** `owner-requested` direct Plan Review.
+- **Target:** complete pre-execution plan for `unify-governed-review`, V1
+  roadmap item 7.
+- **Reviewed checkpoint:**
+  `4a73aaed7817b403340f345eb79557ed01e02e86` on `main`. The worktree was
+  clean, OpenSpec reported every required planning artifact complete and
+  Apply-ready, and all 44 execution tasks were unchecked.
+- **Packet identity:** the reviewed commit plus the frozen SHA-256 manifest
+  below. The packet included all planning artifacts, this record's prior
+  history, roadmap and accepted-specification dependencies, current
+  operational skills and shared standards, upstream Explore and Verify
+  behavior, pending-change overlap state, OpenSpec status and Apply
+  instructions, and Git history and scope.
+- **Review depth:** a deep cross-boundary challenge of premise, ownership,
+  lifecycle transitions, bootstrap feasibility, authority, convergence,
+  upstream composition, proof, acceptance, and overlap. The plan's future
+  named rigor tiers are not yet delivered and were not represented as active
+  procedure.
+- **Reviewer configuration:** one read-only Codex reviewer in an owner-
+  confirmed fresh task that inherited no authoring conversation. The owner
+  directed that no subagent be dispatched. The host did not expose the exact
+  model or reasoning selector, so no `gpt-5.6-sol` or reasoning-level claim is
+  made.
+- **Permitted investigation:** repository-local read-only inspection and
+  validation. No external research was needed because current local skills,
+  accepted requirements, roadmap records, and Git established the material
+  claims.
+- **Limitations:** no Mermaid renderer is installed, so the four diagrams were
+  checked structurally and against their prose and requirement routes rather
+  than rendered. This is a plan review, so no delivery behavior or future
+  profile selector was executed. Strict OpenSpec validation checks schema and
+  structure but did not detect the semantic requirement conflicts below.
+- **Reviewer verdict:** `Ready after corrections`.
+- **Status:** actionable advisory findings are open. Plan Review grants no
+  planning, roadmap, implementation, acceptance, or completion authority and
+  stops at the separately qualified Change Update route.
+
+### Frozen packet manifest
+
+- `aaab1efc65ce3b56fbc0b9d37a5389df7eca4b46c3ac11725c22c732283a16d9`
+  `.openspec.yaml`
+- `146f7817b8c908bb4c1be3ef8a9023256b9caba19784bf44bb5d220d1036f4eb`
+  `design.md`
+- `3eff8af476be90be0b040673f61c537c6abbf4df4faed828dd5bb7fe60a9913c`
+  `plan-review.md` before this review result
+- `e86b7b6d9713b0a70992a6f448027e58eb827893c2bde268471b3cca6c0ba3d6`
+  `proposal.md`
+- `18b2b6b93ad9e37529ad2f3fec02df5dd917dce39b09f7c0779128cc14689247`
+  `specs/change-execution/spec.md`
+- `1d060301098213e84d691db065bb451095225b0cbe22aa49f75784803ea40767`
+  `specs/change-initiation/spec.md`
+- `23405250acff80b883e938fc05a8cba061117c8229b0831360d2300a6f1b024e`
+  `specs/change-review/spec.md`
+- `470bb8430e22903987730699d931e80c429283bcf248501aeaf676a16bc2ef4c`
+  `specs/change-update/spec.md`
+- `4b90326386ada19e54c32d080b5586de438943f91261a6a307ae3069675b7542`
+  `specs/documentation-management/spec.md`
+- `90f8563d609e3493cb98eb40311f12d4eebbc86cf39135aaa0ca38d12dac2ff4`
+  `specs/governed-review/spec.md`
+- `bcacefb76f96ab2c605fffa830ddc192af90602afb0e3bf1ab46ce85d5cc5e2a`
+  `specs/governed-work/spec.md`
+- `d09308234259032597a74e46be802d70cb66410c75b1e27d4f190a3d1026e989`
+  `specs/plan-review/spec.md`
+- `ad5ccefa65e26d3e60b870a50b8ee19333f699cc52dc84b4ccabe5a6fe9ce5bd`
+  `specs/roadmap-development/spec.md`
+- `485eadf82e9f56733e091caf9440e6bb389b062c74281dbddeca33dd9b2bffd2`
+  `tasks.md`
+
+### Supplied sources and dependency state
+
+- V1 roadmap item 7, canonical support brief, maintained flowchart, and
+  strategic review checkpoint
+  `4b5ce79c0a006dda95849de1b92444af26204408`.
+- Accepted `roadmap-development`, `plan-review`, `change-initiation`,
+  `change-update`, `change-execution`, `change-review`, `governed-work`, and
+  `documentation-management` specifications.
+- Governance; architecture, change-boundary, planning and exploration,
+  feedback and corrections, operations and handoffs, testing and evidence,
+  documentation, and roadmap standards; and the distribution declaration.
+- Current Roadmap Develop, Change Initiate, Plan Review, Change Update, Change
+  Execute, Change Review, and Manage Documentation skills, plus installed
+  upstream OpenSpec Explore and Verify Change skills.
+- Accepted intake completion checkpoint
+  `5c4ab5d80c5cf8d6c85d76d99c9fb812d23b233b`.
+- `add-toolkit-installation` and `strengthen-project-exploration`, each still
+  complete but unexecuted with zero completed delivery tasks.
+
+## Review Finding 8: Reconcile retained accepted lifecycle requirements with automatic review
+
+- **Category:** Blocking.
+- **Affected claim:** Every roadmap, complete-plan, or completed-delivery
+  mutation enters its owning review automatically, with Plan Review rather
+  than Initiation owning complete-plan review.
+- **Finding:** Several accepted requirements that remain effective are not
+  modified by the deltas and still require the superseded ownership and
+  separately invoked handoffs. In `change-initiation`, `Initiation creates the
+  first complete plan and delegates later edits` still assigns autonomous
+  review to Initiation, while `Initiation preserves the governed frame and
+  protected plan meaning` still makes Initiation retain planning ownership
+  through review classification and its existing review gate. In
+  `change-update`, `Seamless correction proposal and approval` still lets a
+  plan-only Update stop before review, and `Update interprets input and
+  intended result` still describes a separately invoked next action. In
+  `change-execution`, `Uninterrupted approved execution` and `Execution
+  preserves the governed frame and material plan boundary` still require a
+  stop before independently and separately invoked Change Review and
+  explicitly forbid Execute from invoking review.
+- **Evidence and consequence:** The new `governed-review` requirement,
+  capability deltas, design, proposal, and tasks require the opposite
+  automatic transitions. Strict OpenSpec validation passes because it does not
+  resolve semantic contradictions across differently named requirements.
+  Implementation could satisfy the new skills or the retained accepted
+  requirements, but not both, leaving review ownership and execution
+  eligibility indeterminate.
+- **Suggested remedy:** Add coherent `MODIFIED` requirements for every retained
+  initiation, update, and execution requirement above. Preserve unfinished-
+  phase ownership and review-wrapper read-only boundaries, but replace the old
+  autonomous-review and separate-invocation consequences with the new
+  mutation-to-review handoff. In the Update delta, narrow `Every completed
+  update` to every checkpointed plan mutation so a read-only no-change
+  assessment does not require a nonexistent correction checkpoint or trigger
+  review. Reconcile the affected design, tasks, route checks, and evidence
+  cases.
+- **Confidence:** High; the conflicting normative text is present in the
+  current accepted specifications and absent from the corresponding delta
+  modifications.
+- **Status:** Open advisory finding; route to Change Update for governing
+  assessment and the exact affected-surface set.
+
+## Review Finding 9: Define a truthful bootstrap for the first automatic Change Review proof
+
+- **Category:** Blocking.
+- **Affected claim:** Automated Evidence 3, task 7.7, the design migration,
+  and roadmap item 7 state that this change's completed execution will enter
+  fresh Change Review automatically and thereby prove the new handoff.
+- **Finding:** The Change Execute skill and accepted execution contract that
+  will govern this change when execution starts require Execute to stop before
+  independent review and require a separately invoked Change Review. Editing
+  that skill during its own execution does not retroactively replace the
+  procedure that qualified and governs the active action; repository state
+  never activates a phase or successor. The plan already handled the same
+  bootstrap fact for first-plan review through this separately invoked fresh
+  Plan Review, but it does not handle it for first delivery review.
+- **Evidence and consequence:** Current `.agents/skills/change-execute/SKILL.md`
+  ends before review, forbids invoking it, and names separately invoked
+  `change-review` as the next action. Current accepted Change Execution says
+  the same. Therefore task 7.7 and Automated Evidence 3 cannot truthfully pass
+  as written during this delivery, even if the delivered skill is correct.
+  Treating a one-off override as a normal automatic handoff would not prove the
+  claimed behavior.
+- **Suggested remedy:** Record this delivery as the bootstrap exception:
+  current Execute checkpoints and stops, then the owner separately invokes
+  fresh Change Review. Reconcile the roadmap and support-brief primary proof
+  through Roadmap Develop, then reconcile this plan through Change Update so
+  the next eligible change, already identified as installation, supplies the
+  first genuine automatic execution-to-review transition. Keep this change's
+  post-execution review as valid fresh delivery review, but do not label its
+  transport automatic.
+- **Confidence:** High; this follows the currently governing skill stop,
+  accepted execution requirements, and Governance's rule that repository
+  state grants no phase or authority.
+- **Status:** Open advisory finding; Change Update must assess the strategic
+  proof consequence and route Roadmap Develop before dependent plan correction
+  when required.
+
+## Review Finding 10: Use one eligibility boundary for manual roadmap review
+
+- **Category:** Should fix.
+- **Affected claim:** Eligible owner-requested review uses one predictable
+  lifecycle boundary and does not create competing review state.
+- **Finding:** `governed-review` and the design limit manual roadmap review to
+  a lifecycle-eligible stable or current roadmap, while the
+  `roadmap-development` delta also permits a `pending strategic
+  recommendation`. That pre-write target has no roadmap mutation or stable
+  roadmap checkpoint and would still be followed by mandatory fresh review
+  after the new roadmap is written.
+- **Evidence and consequence:** The two requirements give Roadmap Develop
+  different entry sets and leave the pending recommendation's mode, packet
+  identity, record location, approval boundary, and relationship to mandatory
+  post-write fresh review undefined. Implementations could reject the request,
+  review it twice, or create a competing pre-write episode.
+- **Suggested remedy:** Use the governed-review and design boundary of an
+  eligible stable/current roadmap, or explicitly extend the shared contract
+  with the pending-recommendation mode, checkpoint, record, approval, and
+  post-write episode consequences. The first option is the smaller result and
+  matches the rest of the corrected plan.
+- **Confidence:** High for the inconsistency; medium for which eligible set the
+  owner ultimately prefers.
+- **Status:** Open advisory finding; route with the other plan feedback.
+
+## Current review validation and result
+
+- `openspec validate unify-governed-review --strict` passes.
+- `openspec validate --all --strict` passes all 13 current changes and
+  specifications with zero failures.
+- Upstream Apply reports nine delta capabilities, 44 pending tasks, zero
+  completed tasks, and state `ready`.
+- The plan packet matches clean Git checkpoint `4a73aae`; no execution
+  `findings.md` or `evidence.md` exists, and both overlapping pending plans
+  remain unexecuted.
+- All four Mermaid blocks have matching fences and were compared with their
+  neighboring decisions and scenarios. Render validation remains unavailable.
+- **Result:** `Ready after corrections`. Review Findings 8 and 9 block stable
+  plan return; Review Finding 10 should be reconciled in the same correction.
+  No Plan Review acceptance preview is opened while the plan remains unstable.
