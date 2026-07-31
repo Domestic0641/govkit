@@ -78,9 +78,9 @@ checkpoint.
 6. Apply the roadmap standard's support-brief test. Propose an exact path only
    when substantial reasoning would otherwise overload the roadmap or be lost.
 7. Run the review and approval gate below before any project-owned write.
-8. After approval, write the exact roadmap and approved support material using
-   the roadmap template and record decisions, proof, limitations, and revision
-   triggers.
+8. After approval, write the exact roadmap or future-ideas entry and approved
+   support material using the applicable template, then record decisions,
+   proof, limitations, and revision triggers.
 
 ## Permitted writes
 
@@ -125,8 +125,8 @@ read-only and advisory.
   boundaries, conflicts, primary real-use proof, or future-idea evidence,
   non-activation status, and reconsideration trigger, plus links, decisions,
   rejected paths, and limitations.
-- Record the concise review classification and result in the roadmap. Use
-  support material only when independently warranted.
+- Record the concise review classification and result in the roadmap or
+  future-ideas entry. Use support material only when independently warranted.
 
 ## Checkpoint
 

@@ -363,6 +363,8 @@
   finding, `evidence.md`, the future-idea non-activation assertions, local
   links, target and all-item strict OpenSpec validation, diff check, execution
   checkpoint, and repeated bounded review.
-- **Route and status:** Return the exact correction to Change Execute under the
-  owner’s existing Feedback Item 4 authority; then repeat bounded Change
-  Review. Open pending remediation.
+- **Route and status:** Returned to Change Execute under the owner’s existing
+  Feedback Item 4 authority. Procedure step 8 and Validation now branch between
+  the roadmap and future-ideas entry without changing any other behavior.
+  Implemented and validated pending execution checkpoint and repeated bounded
+  Change Review.

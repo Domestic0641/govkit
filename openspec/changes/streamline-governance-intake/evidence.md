@@ -959,3 +959,23 @@
   does not claim a new isolated review. Review Finding 2 routes the exact
   implementation-only correction to Change Execute and blocks a passing
   verdict until repeated bounded review.
+
+### Review Finding 2 execution
+
+- **Starting checkpoint and authority:** Review checkpoint `bbf0da1` and the
+  owner’s existing Feedback Item 4 correction authority.
+- **Correction:** Roadmap Develop Procedure step 8 now writes the applicable
+  roadmap or future-ideas entry, and Validation records the review result in
+  that same applicable destination.
+- **Scope:** `.agents/skills/roadmap-develop/SKILL.md`, `findings.md`, and this
+  record only. No plan, standard, specification, roadmap, future-ideas data,
+  other skill, or deferred decision changed.
+- **Validation:** Focused assertions passed for the branched Procedure and
+  Validation destinations and retained non-activation rule. All six local
+  Roadmap Develop links resolve. Target strict validation passed, all 13
+  current OpenSpec items passed strict validation with 0 failures, and
+  `git diff --check` passed with only expected LF-to-CRLF notices. The two
+  destination sentences did not materially rewrite the reader-tested route, so
+  no second fresh-reader run was warranted.
+- **Status:** Implemented and validated pending execution checkpoint and
+  repeated bounded review.
