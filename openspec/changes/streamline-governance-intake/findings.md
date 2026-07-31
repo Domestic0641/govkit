@@ -149,3 +149,38 @@
   Change Review of checkpoint
   `0e431807ae0a06eaf08ed56ea90819adee2f2af1`. No related-turn ambiguity or
   proof gap remains.
+
+## Feedback Item 3: Clarify feedback-record and disposition ownership
+
+- **Source and checkpoint:** Owner Feedback during Change Review of delivery
+  checkpoint `0e431807ae0a06eaf08ed56ea90819adee2f2af1`, assessed against
+  current review checkpoint `b48d36e401ce3405783b683beaeb0d2d863c4581`.
+- **Feedback:** The owner questioned whether the “Record the response” section
+  in `.openspec-kit/standards/feedback-and-corrections.md` should route all
+  post-execution feedback to Change Review, identify `plan-review.md` more
+  explicitly as the pre-execution disposition surface, and treat direct Plan
+  Review as the receiver of all feedback about a complete plan.
+- **Evidence and assessment:** The concern identifies a real current-versus-
+  target distinction, but not a missing current route. The record section names
+  `plan-review.md` before execution and `findings.md` plus `evidence.md` after
+  execution begins. The later route section distinguishes unfinished execution
+  under Change Execute from completed delivery under Change Review and sends
+  complete-plan feedback and direct Plan Review findings to Change Update.
+  The independent-review section names the governing disposition values.
+  Direct `plan-review` remains an explicit owner-requested advisory entry point.
+  The V1 flowchart instead depicts the approved target architecture whose
+  unified Plan Review ownership belongs to proposed roadmap item 7.
+- **Classification and disposition:** No correction to the current delivered
+  standard. Reject replacing the post-execution sentence with an unconditional
+  Change Review route because that would misroute feedback during unfinished
+  execution. Defer unified Plan Review disposition ownership and any associated
+  record-section refactor to `unify-governed-review`. Do not duplicate the
+  existing lifecycle routes in the record paragraph immediately before that
+  successor refactors them.
+- **Affected-surface set:** No current delivery mutation. The successor must
+  reconsider the feedback standard, planning-review standard, Plan Review,
+  Change Update, Change Execute, Change Review, owner orientation, accepted
+  specifications, and the maintained flowchart as one coherent review-
+  ownership set.
+- **Route and status:** Nonblocking deferral to proposed V1 roadmap item 7.
+  No Change Update or Change Execute remediation is warranted for item 6.

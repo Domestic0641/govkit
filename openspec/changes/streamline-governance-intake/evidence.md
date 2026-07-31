@@ -616,3 +616,44 @@
   Review Finding 1 verified resolved and no new finding. This intentionally
   narrowed review does not record Human Acceptance 1 or Human Acceptance 2 and
   does not independently re-review unrelated delivery surfaces.
+
+## Feedback-record ownership review at `b48d36e`
+
+- **Authority and scope:** The owner continued Change Review to assess whether
+  `.openspec-kit/standards/feedback-and-corrections.md` omitted current record
+  and disposition ownership. Review inspected the delivered standard, its six
+  direct skill consumers, the current Plan Review and Change Update
+  specifications, operations and planning standards, the V1 roadmap and
+  flowchart, and the item 6 plan. Planning, implementation, delivered
+  documentation, accepted specifications, and roadmap state remained read-only.
+- **Upstream verification:** All 42 Apply tasks remain complete. The target
+  change is strict-valid, and `openspec validate --all --strict` passed all 13
+  current items with 0 failures.
+- **Completeness and correctness:** The standard names `plan-review.md` as the
+  complete-plan record before execution, names `findings.md` and `evidence.md`
+  after execution begins, distinguishes active unfinished execution from
+  completed delivery in its lifecycle routes, and names `accept`, `reject`,
+  `defer`, and `pending owner decision` as governing dispositions. The direct
+  Plan Review, Change Update, Change Execute, and Change Review skills retain
+  the corresponding current ownership boundaries.
+- **Documentation relationship:** The owner’s confusion is explained by the
+  maintained flowchart’s different purpose: it is an explanatory projection of
+  the approved target architecture, while proposed roadmap item 7 owns unified
+  Plan Review disposition and correction-review behavior. Item 6 expressly
+  preserves the current asymmetry as its safe intermediate boundary. Repeating
+  all lifecycle owners in the record paragraph would add short-lived
+  duplication immediately before item 7 refactors the same surfaces.
+- **Finding disposition:** Feedback Item 3 is recorded as a nonblocking
+  deferral to `unify-governed-review`. An unconditional post-execution Change
+  Review sentence is rejected because Change Execute owns feedback during
+  unfinished execution. No item 6 remediation or planning correction is
+  warranted.
+- **Validation:** Focused assertions passed for the pre-execution record,
+  active-execution route, completed-delivery route, disposition values, direct
+  Plan Review trigger, Change Update disposition ownership, Execute-to-Review
+  handoff, flowchart target label, and proposed successor status.
+  `git diff --check` passed before these review-record edits.
+- **Verdict and limitation:** The delivered current-state standard passes this
+  focused review with no blocking defect. This assessment does not design or
+  approve item 7’s eventual wording and does not satisfy Human Acceptance 1 or
+  Human Acceptance 2, which remain pending.
