@@ -356,8 +356,9 @@
   completed delivery cannot use `not needed` or a declined-review path; an
   exact override remains the only waiver route. Later roadmap, plan, and
   delivery mutations always receive review, but isolation and rigor stay
-  proportional to the exact mutation and its effects. One fresh reviewer is
-  used per independent-review episode. A reviewer finding never starts another
+  proportional to the exact mutation and its effects. One fresh isolated
+  review workflow context is used per independent-review episode. A finding
+  never starts another
   episode; the governing workflow must first determine that an authorized
   correction has substantively recreated the result, close the prior episode,
   freeze the new result, and route it to one new independent episode. Repeated
@@ -366,7 +367,7 @@
   Express Plan Review and Change Review as parallel two-stage wrappers in the
   common point-form structure established by the intake change. Stage 1
   receives distinct human Feedback, qualified human Direction, upstream
-  verification output when applicable, and isolated-reviewer findings. Stage 2
+  verification output when applicable, and review-workflow findings. Stage 2
   assesses and dispositions every item through one method without collapsing
   its source or authority. Each review gate must state its entry condition,
   passing route, correction or return route, mutation boundary, imported-
@@ -374,8 +375,9 @@
   unrelated conversation input, converts feedback into authority, or bypasses
   the current lifecycle owner. The whole-model diagram must keep input
   assessment collapsed and identify its input-and-findings diagram as a
-  detailed zoom, not a second router. A fresh reviewer finding originates from
-  and returns to its active Plan Review or Change Review as advisory Feedback.
+  detailed zoom, not a second router. A fresh review-workflow finding
+  originates from and remains with its active Plan Review or Change Review for
+  disposition.
   The zoom must distinguish no plan or an incomplete initial plan under Change
   Initiate, a complete pre-execution plan at Plan Review, active unfinished
   execution under Change Execute, completed delivery awaiting Change Review,
@@ -548,15 +550,15 @@
   security, migration, failure, recovery, evidence, acceptance, constraints,
   and rationale-protected rejected paths. Preserve explicitly open,
   materially equivalent implementation discretion.
-- Use two review modes. Initial Plan Review and Change Review use one isolated
-  independent reviewer when review runs. A mutation after review receives
+- Use two review modes. Initial Plan Review and Change Review each run as one
+  fresh isolated lifecycle-review context. A mutation after review receives
   bounded, non-independent review of every invalidated surface and directly
   imported context. The mutation workflow supplies a correction checkpoint and
   impact set but never certifies its own correction. Repeated mutations receive
-  repeated bounded review; they never trigger recursive independent reviewers.
+  repeated bounded review; findings never trigger recursive fresh contexts.
 - Keep supplied Feedback, finding advice, governing disposition, owner
-  authority, mutation, and review separate. The independent reviewer advises.
-  The review-owning wrapper for the current stable target records the source
+  authority, mutation, and review separate. The review-owning workflow for the
+  current stable target records the source
   and `accept`, `reject`, `defer`, or `pending owner decision`. Change Update
   or Change Execute mutates only under applicable authority. The review-owning
   wrapper performs the later bounded correction review.
@@ -666,7 +668,7 @@
 - Reconsider bounded correction review if an affected-surface set cannot be
   determined reliably, imported context regularly expands to full review, or
   the process allows a mutation workflow to certify itself.
-- Reconsider the review architecture if independent reviewer isolation cannot
+- Reconsider the review architecture if lifecycle-review isolation cannot
   be proved, small work incurs worker overhead, or repeated bounded reviews
   obscure rather than clarify the current stable result.
 - Return to roadmap development if the installation or exploration plan cannot

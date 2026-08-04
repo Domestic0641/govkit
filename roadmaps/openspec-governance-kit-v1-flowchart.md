@@ -94,8 +94,8 @@ flowchart TD
     CR[Change Review]
     H[Human review input]
     AR[Agent-led review]
-    PV[Proportional plan challenge<br/>isolated reviewer when required]
-    VV[Upstream Verify Change<br/>plus isolated reviewer when required]
+    PV[Proportional Plan Review challenge<br/>fresh context or bounded episode]
+    VV[Change Review challenge<br/>upstream Verify plus fresh context or bounded episode]
     ST1[Stage 1: receive findings<br/>preserve source and evidence]
     ST2[Stage 2: assess, evaluate,<br/>and dispose of every finding]
     N[No correction<br/>or recorded nonblocking disposition]
@@ -177,10 +177,10 @@ Explore to investigate premises and alternatives, but Explore is read-only in
 this role: it cannot create artifacts, mutate the plan, implement work, or
 receive the authoring conversation.
 
-The independent reviewer runs at most once in an episode. A returned bounded
-correction stays in the episode. Only a governing workflow can close that
-episode and freeze a substantively recreated or unbounded plan as the input to
-one new independent episode; a reviewer finding cannot recursively do so.
+One fresh isolated Plan Review context runs per fresh episode. A reliable
+bounded correction returns to that review episode. A substantively recreated
+or unbounded plan closes the prior episode and, after Change Update freezes it,
+starts one new fresh Plan Review context; a finding cannot recursively do so.
 
 ## Change Review: verification, isolation, and correction loops
 
@@ -232,13 +232,13 @@ independent mode from the correction identity and impact set.
 flowchart LR
     GOV[Governance<br/>frame - authority - routing - transitions - stops]
     REV[Review wrapper<br/>Stage 1 intake - Stage 2 disposition - review-mode selection]
-    IND[Isolated reviewer or Explore<br/>advisory findings only]
+    ADV[Verify or Explore<br/>read-only advisory input]
     MUT[Roadmap Develop, Update, or Execute<br/>authorized mutation plus impact set]
     OWN[Owner<br/>material approval - choice - acceptance - override]
 
     GOV --> REV
-    REV --> IND
-    IND --> REV
+    REV --> ADV
+    ADV --> REV
     REV -->|bounded correction within<br/>existing authority| MUT
     REV -->|authority or judgment needed| OWN
     OWN --> GOV
@@ -247,9 +247,11 @@ flowchart LR
     REV --> GOV
 ```
 
-The independent reviewer never accepts, rejects, defers, approves, authorizes,
-or mutates. The mutation workflow never certifies itself. The owner retains
-consequential choices, authority expansion, acceptance, and explicit override.
+The review workflow dispositions findings and writes only review records and
+its checkpoint; it never mutates reviewed meaning or delivery. Verify and
+Explore remain advisory. The mutation workflow never certifies itself. The
+owner retains consequential choices, authority expansion, acceptance, and
+explicit override.
 
 ## Approved roadmap sequence
 

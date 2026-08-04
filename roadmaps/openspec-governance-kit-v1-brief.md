@@ -442,10 +442,10 @@ Direction authorized the exact material change and complete sequence and
 reconciliation reveals no new material choice, risk, effect, or scope.
 
 Independent-review output is another source of Feedback. Material owner
-Feedback and fresh reviewer findings therefore use the same consequence
+Feedback and fresh review-workflow findings therefore use the same consequence
 assessment, governing disposition, recommendation, authority check, and
 lifecycle routing. Preserve their identities and evidence separately:
-reviewer findings remain advisory and never supply Direction, while owner
+review-workflow findings never supply Direction, while owner
 Feedback never becomes mutation authority merely because the owner supplied
 it. Owner Direction passes through the same consequence assessment but may
 carry bounded authority when its exact result and effects are already
@@ -537,7 +537,7 @@ automatic Plan Review transition
 Plan Review selects fresh independent mode
 and proportional rigor
         ↓
-Stage 1 receives human input and reviewer findings
+Stage 1 receives human input and review-workflow findings
         ↓
 Stage 2 assesses and dispositions every item
   ├── no correction or recorded nonblocking decline/defer → stable plan
@@ -614,20 +614,24 @@ Governance Kit writer of an existing complete plan. Change Execute owns
 implementation and execution evidence. Plan Review and Change Review remain
 read-only for planning and implementation. Change Complete remains separate.
 
-Roadmap development retains internal review ownership without adding a
-separate roadmap-review skill. Its first new roadmap uses one fresh isolated
-episode. Every later roadmap mutation receives exact-scope review; a reliably
-bounded correction stays in context, while a substantively recreated or
-unbounded roadmap starts one new isolated episode.
+Roadmap Develop retains review ownership without adding a separate roadmap-
+review skill. Authoring mode freezes and checkpoints strategic meaning but
+cannot certify it. Review mode receives the frozen result: its first new or
+substantively recreated roadmap runs in one fresh isolated context, owns both
+stages, writes only roadmap-review records and its checkpoint, and never
+mutates roadmap meaning. Every later mutation receives exact-scope review; a
+reliably bounded correction returns to the same review episode, while a
+substantively recreated or unbounded roadmap closes that episode and starts
+one new fresh review context.
 
 ### Findings, dispositions, and review ownership
 
-The independent reviewer finds problems, supplies evidence or confidence,
-suggests a smallest remedy, and returns `Ready`, `Ready after corrections`,
-`Decision required`, or `Reframe required`.
+The fresh review workflow identifies problems, records evidence or confidence,
+suggests a smallest remedy, dispositions every item, and returns `Ready`,
+`Ready after corrections`, `Decision required`, or `Reframe required`.
 
 For a complete pre-execution plan at an active Plan Review gate, Plan Review
-dispositions both material owner Feedback about that plan and isolated-review
+  dispositions both material owner Feedback about that plan and review-workflow
 findings. For completed delivery at an active Change Review gate, Change Review
 does the same. Feedback about an incomplete plan, active unfinished execution,
 or another target remains with its current governing lifecycle workflow; it
@@ -659,7 +663,7 @@ initial plan routes to Change Initiate; unfinished delivery after execution
 begins remains under Change Execute.
 
 Both review wrappers use the same two stages. Stage 1 receives distinct human
-Feedback, qualified human Direction, isolated-review findings, and, for Change
+Feedback, qualified human Direction, review-workflow findings, and, for Change
 Review, upstream Verify output. Stage 2:
 
 - verifies material claims only as needed;
@@ -709,8 +713,9 @@ execution, completion, or every Explore invocation.
 The initial review packet contains the exact target and checkpoint, intended
 result and audience, approved plan or strategic recommendation, applicable
 requirements and standards, owner decisions, implementation and evidence when
-applicable, known limitations, challenge, output contract, read-only authority,
-permitted investigation, and prohibited writes. It excludes the planning or
+applicable, known limitations, challenge, output contract, review-record-and-
+checkpoint-only authority, permitted investigation, and prohibited writes. It
+excludes the planning or
 execution conversation, private reasoning, advocacy for the result, and
 mutation authority.
 
@@ -749,7 +754,7 @@ Convergence and efficiency controls are:
 - exact paths and checkpoints instead of copied transcripts;
 - structured findings instead of command logs;
 - proportional rigor within both fresh and bounded Plan Review; and
-- no isolated reviewer for a reliably bounded correction review.
+- no fresh isolated context for a reliably bounded correction review.
 
 ### Responsibility map
 
@@ -859,9 +864,9 @@ Markdown flowchart linked from this brief is maintained with the roadmap and
 replaced only by an equally clear maintainable explanation. Its whole-model
 diagram keeps input assessment and disposition collapsed; the explicitly
 labelled detailed zoom expands that one box and does not define a second
-router. A fresh reviewer finding is shown as advisory Feedback originating
-from and returning to its active Plan Review or Change Review, never as another
-owner-input class or lifecycle request.
+  router. A fresh review-workflow finding remains within its active Plan Review
+  or Change Review for Stage 2 disposition; it is never another owner-input
+  class or lifecycle request.
 
 ### Risks and mitigations
 
@@ -875,26 +880,28 @@ owner-input class or lifecycle request.
   only settled consequential decisions and preserve explicit discretion.
 - **Direction bypasses design review:** apply impact reconciliation to every
   possible material challenge, including clear Direction.
-- **Review wrappers become mutation workflows:** wrappers remain read-only;
-  Update and Execute mutate.
+- **Review workflows mutate reviewed meaning or delivery:** they write only
+  review records and checkpoints; authoring, Update, and Execute mutate the
+  governed result.
 - **Mutation workflows certify themselves:** require the correction checkpoint
   and impact set to return to the review-owning wrapper for proportional review.
 - **Bounded review becomes silently full review:** import only directly
   affected context and start a new independent episode when the effect cannot
   remain bounded.
-- **Independent episodes recurse:** reviewer findings never start an episode;
-  only a governing workflow may close the prior episode and freeze a
-  substantively recreated authorized result for one new reviewer.
+- **Independent episodes recurse:** findings never start an episode; the
+  governing review workflow closes the prior episode only after a mutation
+  return proves a substantively recreated result, which authoring freezes for
+  one new fresh review context.
 - **Isolated review increases cost:** keep first-result isolation mandatory but
-  use proportional rigor, compact packets, exact paths, one reviewer per
-  episode, and no isolated worker for reliably bounded correction work.
+  use proportional rigor, compact packets, exact paths, one fresh review
+  context per episode, and same-context review for reliable bounded returns.
 - **Automatic correction exceeds authority:** require Stage 2 to prove that
   protected meaning, exact paths, risk, and effects remain within already-
   qualified authority before routing mutation, and review every return.
 - **Adversarial Explore becomes another planner:** permit only read-only premise
   and alternative investigation; prohibit artifact creation, auto-capture,
   implementation, and access to the authoring conversation.
-- **A stronger reviewer remains biased:** exclude the governing conversation
+- **A stronger review context remains biased:** exclude the governing conversation
   and private reasoning and include the frozen facts and challenge.
 - **Same-session transitions weaken owner control:** transition only when
   qualified and authorized; preserve approval, material-change, remediation,
@@ -1480,15 +1487,15 @@ Purpose-built acceptance repositories are rejected as primary proof.
 | Later plan mutation is reliably bounded | Review the changed and directly affected surfaces in context with proportional rigor. |
 | Later plan mutation substantively recreates the plan | Close the old episode and automatically start one fresh isolated Plan Review episode. |
 | Adversarial Plan Review | Compose OpenSpec Explore read-only to challenge premises and alternatives without artifact creation or planning-conversation access. |
-| Fresh reviewer finding enters the whole-model input stage | Treat it as advisory Feedback returning to the same active review wrapper, not as owner input or a new lifecycle route. |
-| Material owner feedback about a complete plan at Plan Review | Use the same assessment and disposition method as reviewer findings while preserving the source and lack of mutation authority. |
+| Fresh review workflow finds a defect | Preserve it in Stage 1 and disposition it in the same active review workflow; it is not owner input or a new lifecycle route. |
+| Material owner feedback about a complete plan at Plan Review | Use the same assessment and disposition method as review-workflow findings while preserving the source and lack of mutation authority. |
 | Owner approval arrives after a Plan Review stop | Recheck exact scope and authority, then enter the authorized route; do not jump directly into Change Update. |
 | Completed initial execution | Automatically enter one fresh isolated Change Review context that composes upstream Verify and owns both stages, records, and its checkpoint. |
-| Material owner feedback about completed delivery | Change Review uses the same assessment and disposition method as reviewer findings. |
-| Delivery finding is accepted and existing authority covers it | Change Review Stage 2 routes Change Execute automatically; the reviewer and review wrapper remain read-only. |
+| Material owner feedback about completed delivery | Change Review uses the same assessment and disposition method as review-workflow findings. |
+| Delivery finding is accepted and existing authority covers it | Change Review Stage 2 routes Change Execute automatically; Change Review writes only review records and its checkpoint. |
 | Approved implementation-only remediation | Change Execute, then proportional bounded or renewed-independent Change Review. |
 | Approved plan correction after delivery | Change Update, proportional Plan Review disposition, and only after a stable corrected plan and execution authority, Change Execute and proportional Change Review. |
-| Bounded Change Review finds another correction | Stage 2 dispositions it, uses existing authority or obtains missing authority, then repeats correction and review without reviewer-triggered recursion. |
+| Bounded Change Review finds another correction | Stage 2 dispositions it, uses existing authority or obtains missing authority, then repeats correction and review in the same episode without finding-triggered recursion. |
 | Another mutation follows review | Invalidate newly affected claims and select bounded or renewed-independent review from the correction identity. |
 | A correction cannot remain bounded | Requalify it as a material replan, strategic change, or independent outcome. |
 | Small documentation correction | Keep it inline when prompt-driven authority and boundaries permit. |

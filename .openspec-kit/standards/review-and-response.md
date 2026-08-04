@@ -7,9 +7,10 @@ responsibilities, isolated-agent profiles, and convergence.
 
 [Governance](../GOVERNANCE.md) remains the only owner of lifecycle state,
 input classification, authority, scope, routing, declarations, transitions,
-and stops. Reviewers are read-only advisers. Roadmap Develop, Plan Review, and
-Change Review own dispositions; Change Update and Change Execute own approved
-mutations.
+and stops. Roadmap Develop review mode, Plan Review, and Change Review own
+dispositions, review records, and review checkpoints while remaining read-only
+for reviewed meaning and delivery. Change Update and Change Execute own
+approved mutations.
 
 In this standard, the **review owner** is Roadmap Develop in review mode, Plan
 Review, or Change Review. For a fresh result, that workflow runs in one
@@ -97,7 +98,7 @@ unchanged when the host substitutes another model or reasoning setting.
 ## Receive every review item in Stage 1
 
 Stage 1 preserves human Feedback, qualified human Direction, upstream
-verification output, isolated-review findings, and read-only Explore results
+verification output, review-workflow findings, and read-only Explore results
 without collapsing their source or authority.
 
 New Direction first returns to Governance qualification. Stage 1 records it
@@ -250,8 +251,11 @@ maps two semantic profiles to harness selectors:
   using the least expensive suitable capability.
 
 Each profile declares its role, purpose, minimum capability, fresh-context
-isolation, bounded packet, read-only permission, record fields, escalation,
-and fallback. Every enabled harness must map both required profiles. Unknown
+isolation, bounded packet, role-scoped permission, record fields, escalation,
+and fallback. `independent-review` permits only review-owned record and
+checkpoint writes and forbids mutation of reviewed meaning or delivery;
+`fresh-reader` remains read-only. Every enabled harness must map both required
+profiles. Unknown
 required profiles, missing common fields, incomplete enabled-harness mappings,
 unsupported reasoning values, or empty fallback values fail closed. A future
 harness mapping is valid only when it satisfies the same contract; its

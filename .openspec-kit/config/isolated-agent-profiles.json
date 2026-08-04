@@ -6,12 +6,12 @@
   ],
   "profiles": {
     "independent-review": {
-      "role": "independent-reviewer",
-      "purpose": "challenge a frozen governed result",
+      "role": "lifecycle-review-owner",
+      "purpose": "review and disposition a frozen governed result",
       "minimum_capability": "advanced-critical-reasoning",
       "isolation": "fresh-context",
       "context": "bounded-packet",
-      "permissions": "read-only",
+      "permissions": "review-record-and-checkpoint-only",
       "record": [
         "profile",
         "harness",
