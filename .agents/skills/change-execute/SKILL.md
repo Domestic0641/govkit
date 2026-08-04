@@ -15,8 +15,8 @@ description: Implement or resume one approved OpenSpec change through complete d
 - Send changed planning to Change Update, incomplete planning to Change
   Initiate, strategy to Roadmap Develop, and completed delivery to Change
   Review.
-- End execution after checkpoint and automatic Change Review handoff; never
-  review or certify delivery itself.
+- End execution after creating the provisional episode tip and automatic fresh
+  Change Review handoff; never review or certify delivery itself.
 
 ## Required inputs
 
@@ -74,6 +74,10 @@ Record authority and scope in `evidence.md`.
 6. Mark each task complete immediately after implementation and required proof
    exist. Keep review, acceptance, completion, archive, and roadmap results
    outside `tasks.md`.
+7. After complete delivery, create one unpublished `execute:` provisional
+   episode tip and freeze its immutable base, current tree, packet, target
+   generation, evidence dependencies, and predecessor links. Hand that packet
+   to one terminal fresh Change Review invocation.
 
 ## Permitted writes
 
@@ -98,7 +102,9 @@ Record authority and scope in `evidence.md`.
   in-scope work while one affected surface waits, unless the blocker is
   inseparable.
 - Execution validates its mutations but never certifies review or launches an
-  independent reviewer.
+  independent advisory reviewer. Its automatic handoff starts Change Review
+  itself as the isolated lifecycle-review owner; that workflow launches no
+  nested reviewer.
 
 ## Validation and impact return
 
@@ -107,24 +113,41 @@ Record authority and scope in `evidence.md`.
   applicable standards. Run strict OpenSpec validation and `git diff --check`.
 - Record every Automated Evidence observation honestly. Leave independent
   review and Human Acceptance pending for their workflows.
-- Return prior execution and review checkpoints, correction checkpoint, exact
+- Return the immutable episode base, current unpublished provisional tree,
+  prior execution and review checkpoints, predecessor/successor links, exact
   changed delivery surfaces, directly affected context, invalidated and
   preserved proof and risk claims, limitations, and one justified identity:
-  `bounded episode continuation`, `substantively recreated result`, or
+  `bounded episode continuation`, `new-session fresh renewal required`, or
   `unbounded - requalification required`.
 
 ## Checkpoint
 
-- Apply the operations standard's explicit-path checkpoint.
-- Stage and inspect only exact execution-owned paths and confirm unrelated
-  dirt is excluded.
-- Use `execute:` followed by a target-bearing summary. Report the commit,
-  evidence, impact packet, limitations, and remaining dirt.
+- Apply the operations standard's episode-atomic explicit-path checkpoint.
+- Stage and inspect only exact execution-owned paths, confirm unrelated dirt
+  is excluded, and create one unpublished `execute:` provisional tip with a
+  target-bearing summary.
+- Record episode id, delivery generation, session label, immutable base,
+  provisional/final tree, message, and predecessor/successor links. Change
+  Review may add only review records and safe checkpointing. The presiding
+  main-agent context routes and applies any authorized consolidated
+  remediation through Change Execute and performs every bounded recheck
+  without resuming the isolated review owner.
+- Before amendment verify expected `HEAD`, tree and parent, no publication ref
+  or dependent commit, exact path scope, reliable base and dependencies,
+  focused validation, and `git diff --check`. Preserve the `execute:` message;
+  fail closed otherwise.
+- Finalize one durable execution episode commit and report it with evidence,
+  impact packet, links, limitations, and remaining dirt. Finalize before any
+  cross-lifecycle correction or qualified stop; resumed delivery opens a
+  linked successor and never amends the predecessor.
 
 ## Stop and next action
 
-- After all execution-owned work is checkpointed, end execution and hand the
-  frozen result and exact impact packet automatically to Change Review.
+- After all execution-owned work is in the provisional tip, end execution and
+  hand the frozen result and exact impact packet automatically to Change
+  Review. First delivery and a new delivery generation use one terminal fresh
+  invocation; a reliable bounded continuation returns to the presiding main-
+  agent context without dispatching a reviewer.
 - Stop earlier only for one named owner decision or a concrete safety, access,
   external-state, or inseparable-overlap blocker.
 - Do not perform or certify review, acceptance, completion, archive, roadmap

@@ -57,13 +57,19 @@ checkpoint. Review-only entry declares review-record writes only.
   explicit checkpoint, and hands that result to review mode. It cannot declare
   its own authored result reviewed or stable.
 - **Review mode** reviews one frozen roadmap result. It writes only roadmap-
-  review records and its review checkpoint, never mutates roadmap meaning, and
-  never launches a nested reviewer.
-- A new roadmap or substantively recreated roadmap result starts review mode
-  in one fresh context-isolated lifecycle-review context. A reliable bounded
-  correction returns to the same review context and episode. An unbounded or
-  substantively recreated return closes the prior episode and starts one new
-  fresh review context after authoring mode freezes it.
+  review records and performs safe episode checkpointing, never mutates
+  roadmap meaning, and never launches a nested reviewer.
+- A new roadmap or objectively new strategy generation starts review mode in
+  one fresh context-isolated lifecycle-review context. Generation changes
+  require invalidation of the core outcome, principal requirements,
+  architecture or authority model, major risk, or proof strategy; file count,
+  wording, formatting, record placement, or permission cleanup is not enough.
+- Record `(top-level session, Roadmap Develop, target, generation)`. The fresh
+  invocation is terminal after both stages, its record, and one consolidated
+  packet. The presiding main-agent context applies authorized corrections and
+  performs every bounded recheck without resuming or following up with the
+  isolated reviewer. A successor generation waits as a frozen packet for a
+  new top-level session.
 - These are two contracts of Roadmap Develop, not a separate `roadmap-review`
   skill.
 
@@ -82,28 +88,34 @@ checkpoint. Review-only entry declares review-record writes only.
    active sequence unless separately approved.
 6. For a correction, apply the shared impact assessment and mutate only the
    owner-approved affected surfaces.
-7. Validate and checkpoint the mutation before handing the frozen result to
-   review mode.
+7. Validate the mutation, create one unpublished `roadmap:` provisional
+   episode tip, and hand its base, tree, packet, and dependencies to review
+   mode.
 
 ## Review the frozen strategy
 
 - Every roadmap or governed support-surface mutation enters internal review
   automatically before the result is stable. An eligible owner-requested
   review follows the same method but supplies no mutation authority.
-- A new roadmap uses fresh mode. A later reliable bounded correction may use
-  bounded same-context review. A substantively recreated or unbounded strategy
-  closes the episode and starts one new fresh review.
+- A new roadmap uses fresh mode. A later reliable correction uses bounded
+  main-context review. A new strategy generation closes the predecessor and
+  returns a frozen successor packet for a new top-level session; unbounded
+  impact requires requalification.
 - For fresh mode select `independent-review`; under Codex request
   `gpt-5.6-sol` with medium reasoning and high reasoning for equivalent
   high-risk review. Start Roadmap Develop review mode itself in one context-
   isolated, review-only context with the frozen packet. It owns both stages,
-  review-record writes, and the review checkpoint and does not launch another
-  reviewer. Use the manual fresh-task route if isolation is unavailable; only
+  review-record writes and safe episode checkpointing under
+  `review-record-and-checkpoint-only`, and it does not launch another reviewer.
+  Use the manual fresh-task route if isolation is unavailable; only
   an exact owner override may waive mandatory fresh review.
 - Stage 1 preserves human and agent input, source, stable label, evidence,
   confidence, remedy, and affected surface. Stage 2 applies the complete
   shared impact assessment, recommendation, disposition, authority result,
   affected-surface set, and route.
+- Complete Stage 1 before routing one consolidated correction batch. The
+  presiding main agent may route one further batch only for a defect newly
+  introduced or exposed by that batch; another blocking cycle stops.
 - Apply an exact bounded correction automatically only when already-qualified
   Roadmap Develop authority covers it. Manual review without mutation
   authority, material change, unbounded impact, or human judgment stops.
@@ -125,8 +137,9 @@ checkpoint. Review-only entry declares review-record writes only.
 ## Review and correction gate
 
 - Verify every correction return against Git and durable records. Continue
-  bounded review only for reliable bounded impact; renew fresh review only
-  after Roadmap Develop freezes a substantively recreated authorized result.
+  bounded main-context review only for reliable bounded impact. A new
+  generation or unsafe amendment finalizes the current episode and returns
+  the exact new-session or requalification boundary.
 - Findings never launch another reviewer or grant authority. Review mode
   preserves the source and records the governing disposition itself.
 - Stop when repeated reframing does not converge, when an owner decision or
@@ -145,12 +158,14 @@ checkpoint. Review-only entry declares review-record writes only.
 
 ## Checkpoint
 
-- Apply the operations standard's explicit-path checkpoint at each safe
-  roadmap mutation or review-record handoff.
-- Stage only exact Roadmap Develop paths, inspect the staged diff, and use
-  `roadmap:` followed by the objective or result.
-- Report the strategy checkpoint, review checkpoint, result, limitations, and
-  unrelated dirt.
+- Apply the operations standard's episode-atomic explicit-path checkpoint.
+- Record episode id, target generation, session label, immutable base,
+  provisional and final tree, `roadmap:` message, and predecessor/successor
+  links. Amend only a verified unpublished, dependency-free, scope-clean
+  `HEAD`; otherwise fail closed.
+- Fold the initial mutation, review record, consolidated correction, bounded
+  recheck, and permitted follow-up into one final roadmap commit. Report that
+  commit, result, limitations, links, and unrelated dirt.
 
 ## Stop and next action
 

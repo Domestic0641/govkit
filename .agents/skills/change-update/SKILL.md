@@ -62,9 +62,12 @@ parent phase and subordinate Update activity in the Governance declaration.
    acceptance, dependency, risk, record, and roadmap-trace surface.
 5. Preserve stable labels and unaffected decisions. Stop if reconciliation
    exposes an unapproved choice, effect, risk, outcome, path, or strategy.
-6. Validate and checkpoint every plan mutation, then return it automatically
-   to Plan Review. Execution may resume only after Plan Review returns a stable
-   plan and applicable execution authority remains.
+6. Validate every plan mutation. When Update owns the current episode, create
+   or amend its safe unpublished `update:` provisional tip. When called from
+   another lifecycle owner, require that predecessor to finalize first, open a
+   linked successor episode, then return it automatically to Plan Review.
+   Execution may resume only after Plan Review returns a stable plan and
+   applicable execution authority remains.
 
 ## Permitted writes
 
@@ -78,19 +81,22 @@ parent phase and subordinate Update activity in the Governance declaration.
 
 ## Correction return
 
-Every checkpointed plan mutation returns:
+Every plan mutation return contains:
 
-- prior plan and review checkpoints and the correction checkpoint;
+- immutable episode base, current unpublished provisional tree, prior plan and
+  review checkpoints, and predecessor/successor links;
 - exact changed planning surfaces and directly affected context;
 - invalidated and preserved proof, acceptance, dependency, risk, failure,
   recovery, security, permission, and external-effect claims;
 - limitations and unresolved uncertainty; and
-- `bounded episode continuation`, `substantively recreated result`, or
+- `bounded episode continuation`, `new-session fresh renewal required`, or
   `unbounded - requalification required`, with reasons.
 
 Update hands that packet automatically to Plan Review and never certifies the
-identity or result. No-change and implementation-only assessments produce no
-mutation return.
+identity or result. A fresh Plan Review invocation is terminal; the presiding
+main-agent context performs bounded review of a reliable return without
+resuming or following up with the isolated reviewer. No-change and
+implementation-only assessments produce no mutation return.
 
 ## Validation and evidence
 
@@ -104,11 +110,17 @@ mutation return.
 
 ## Checkpoint
 
-- Apply the operations standard's explicit-path checkpoint.
-- Stage only exact Update-owned paths, inspect the staged diff, and use
-  `update:` followed by a target-bearing summary.
-- Report prior checkpoints, correction commit, affected surfaces, identity,
-  limitations, and unrelated dirt.
+- Apply the operations standard's episode-atomic explicit-path checkpoint.
+- Stage only exact Update-owned paths, inspect the staged diff, and use one
+  unpublished `update:` provisional tip with a target-bearing summary.
+- Record episode id, target generation, session label, immutable base,
+  provisional/final tree, message, and predecessor/successor links. Amend only
+  while expected `HEAD` is unpublished, dependency-free, scope-clean, based on
+  a reliable ancestor, and focused validation plus `git diff --check` pass.
+- Fold the correction, Plan Review record, main-context bounded recheck, and
+  permitted newly introduced-defect follow-up into one final Update commit.
+  Report that commit, affected surfaces, identity, limitations, links, and
+  unrelated dirt.
 
 ## Stop and next action
 

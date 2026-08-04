@@ -71,35 +71,65 @@ repeat only the affected check. If work or ownership cannot be separated
 safely, put the actions in sequence or return for an owner decision. Do not
 create a repository-wide inventory, global lock, or default managed worktree.
 
-## Automatic explicit-path checkpoint
+## Episode-atomic explicit-path checkpoint
 
-Use ordinary, inspectable Git commands:
+Use ordinary, inspectable Git commands. A Roadmap Develop, Change Initiate,
+Change Update, or Change Execute mutation opens one review episode owned by
+that lifecycle mutation owner. The initial mutation, review record,
+consolidated correction batch, bounded recheck, and at most one follow-up for
+a defect newly introduced or exposed by that batch finalize as one durable
+commit. Intermediate handoffs and record writes do not create extra commits.
 
 1. Resolve the Git root and inspect the starting branch, commit, staged,
    unstaged, deleted, and untracked state.
 2. Name the exact action-owned paths and evidence dependencies, identify
    overlapping pre-existing or concurrent work, and apply the overlap rules
    above.
-3. Review every action-owned changed file and the relevant diff.
-4. Run focused validation and `git diff --check`.
-5. At each safe state-changing skill handoff, stage only the exact
-   action-owned paths.
-6. Inspect staged names and the staged diff.
-7. Confirm unrelated pre-existing work is not staged.
-8. Create one local checkpoint commit whose message begins with the applicable
-   lifecycle prefix and then names the target or result: `initiate:` for
-   `change-initiate`, `update:` for `change-update`, `execute:` for
-   `change-execute`, `review:` for `change-review`, and `complete:` for
-   `change-complete`. `roadmap-develop` uses `roadmap:` followed by its
-   objective or result. These conventions never rewrite existing Git history.
-9. Report the commit SHA, evidence and limitations, and remaining dirty paths.
+3. For a review episode, record its id, mutation owner, target, generation,
+   top-level session id or stable declared label, immutable base, expected
+   provisional and final tree, lifecycle prefix and message, and predecessor
+   and successor links. Roadmap, plan, and delivery are separate targets.
+4. Review every action-owned changed file and the relevant diff. Run focused
+   validation and `git diff --check`.
+5. Stage only exact episode-owned paths, inspect staged names and the staged
+   diff, and confirm unrelated work is excluded.
+6. Create the unpublished provisional tip with the mutation owner's prefix:
+   `roadmap:`, `initiate:`, `update:`, or `execute:`. A manual record-only
+   review may instead create one `review:` episode commit. `complete:` remains
+   the prefix for completion.
+7. Give the isolated fresh review owner the immutable base, exact provisional
+   tree and frozen packet. The fresh invocation completes both stages and its
+   review records, returns one consolidated packet, and terminates. Do not
+   resume or follow up with it. The presiding main-agent context applies any
+   authorized same-owner correction and performs every bounded recheck.
+8. Immediately before amending the provisional tip, verify all of the
+   following and fail closed if any fact is missing or false:
+   - the expected commit is unpublished `HEAD`, with the expected tree and
+     parent;
+   - no known local or remote publishing ref contains the tip and no reachable
+     dependent commit names it as a parent;
+   - staged, unstaged, untracked, and deleted paths are all episode-owned;
+   - the recorded base is an ancestor and every evidence dependency remains
+     reliable; and
+   - focused validation and `git diff --check` pass.
+9. Amend only that safe provisional tip, preserving its mutation-owner prefix
+   and message. During the episode report the immutable base and current tree;
+   report the final commit SHA only after the last amendment.
+10. Finalize the current episode before a cross-lifecycle mutation handoff, a
+    qualified stop, renewed-fresh return, unsafe-amend boundary, or owner
+    response wait. The next mutation owner or later qualified response opens a
+    linked successor episode from the finalized commit and never reopens the
+    predecessor.
+11. Report the final commit, evidence, predecessor and successor links,
+    limitations, and remaining dirty paths.
 
 A governed skill invocation includes local checkpoint permission for its exact
 action-owned paths. It never implies push, publication, deployment, destructive
-recovery, or permission to include unrelated dirt. A pending plan returned for
-owner feedback is a safe state-changing handoff when its artifacts are coherent
-and validation passes; commit that version so a fresh session can reconstruct
-it. A read-only or no-op action creates no commit.
+recovery, history rewriting outside the safe unpublished episode tip, or
+permission to include unrelated dirt. A pending result returned at a qualified
+stop finalizes its safe episode so a fresh session can reconstruct it. A
+read-only or no-op action creates no commit; a manual review that writes a
+record may create the one permitted record-only episode commit.
 
 Do not automatically commit a failed validation, unsafe partial state, or
 inseparable overlap. A lifecycle workflow may commit an evidence-only recovery

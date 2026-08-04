@@ -65,8 +65,9 @@ Planning permission never implies execution permission.
 6. Add stable Automated Evidence and Human Acceptance labels from the kit
    template. Leave observed results for execution evidence.
 7. Complete every Apply-required artifact, validate, freeze the first complete
-   plan and packet dependencies, checkpoint it, and hand it automatically to
-   fresh Plan Review.
+   plan and packet dependencies, create one unpublished `initiate:`
+   provisional episode tip, and hand its immutable base and current tree
+   automatically to fresh Plan Review.
 
 ## Permitted writes
 
@@ -93,7 +94,12 @@ Planning permission never implies execution permission.
   judgment, or a strategically invalid plan.
 
 Initiation does not select a reviewer, choose review rigor, disposition
-findings, or mutate after handoff. Plan Review owns all of those actions.
+findings, or mutate plan meaning after handoff. Fresh Plan Review is one
+terminal isolated invocation that owns both stages and its record without a
+nested reviewer. The presiding main-agent context performs any authorized
+same-owner bounded correction and recheck. A correction that requires Change
+Update first finalizes the Initiation episode and opens a linked `update:`
+successor.
 
 ## Validation and evidence
 
@@ -106,11 +112,18 @@ findings, or mutate after handoff. Plan Review owns all of those actions.
 
 ## Checkpoint
 
-- Apply the operations standard's explicit-path checkpoint.
-- Stage only initiation-owned paths, inspect the staged diff, and use
-  `initiate:` followed by a target-bearing summary.
-- Report the complete plan, validation, roadmap trace, commit, and unrelated
-  dirt in the handoff packet.
+- Apply the operations standard's episode-atomic explicit-path checkpoint.
+- Stage only initiation-owned paths, inspect the staged diff, and create the
+  unpublished `initiate:` tip with a target-bearing summary.
+- Record episode id, first-plan generation, session label, immutable base,
+  current and final tree, message, and predecessor/successor links. Permit
+  amendment only while the tip remains unpublished, dependency-free,
+  scope-clean `HEAD` with reliable base and passing validation.
+- Finalize one durable Initiation episode commit containing the first plan,
+  Plan Review record, and any permitted same-owner correction. Report the
+  plan, validation, roadmap trace, final commit, links, and unrelated dirt. A
+  correction requiring Change Update finalizes this episode and opens the
+  linked `update:` successor.
 
 ## Stop and next action
 

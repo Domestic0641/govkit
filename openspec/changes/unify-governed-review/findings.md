@@ -120,3 +120,88 @@
 - **Authority and route:** Change Review cannot mutate roadmap state. Route to
   Roadmap Develop with exact owner authority.
 - **Status:** Resolved by the stable reviewed roadmap at `cdf090bc9c8db5ab5033bceea272de2768564cd4`; Item 7 is `Active` and the next action is Change Update.
+
+## Review Finding 3: Plan Review still instructs a nested-reviewer launch
+
+- **Source and reviewed target:** Fresh Change Review workflow inspection of
+  `.agents/skills/plan-review/SKILL.md` at corrected delivery tip
+  `a81b2e46c36c4eabba6d41c8940ae8911cba7579`.
+- **Finding and evidence:** The required-input section says to validate the
+  selected profile and harness mapping "before launching an isolated
+  reviewer." The same skill, the shared review standard, the corrected delta,
+  and the roadmap require fresh Plan Review itself to be the terminal isolated
+  lifecycle-review owner and prohibit a nested reviewer. The equivalent
+  Change Review instruction was corrected to "before entering fresh Change
+  Review," but this direct Plan Review consumer was missed.
+- **Assessment and consequence:** High confidence. The instruction can recreate
+  the exact nested-review behavior this delivery is intended to remove. It
+  invalidates the claim that all review owners and direct consumers consistently
+  implement terminal fresh ownership, and therefore affects Automated Evidence
+  1-3, review topology, profile use, documentation accuracy, and execution of a
+  future fresh Plan Review. It does not change the approved architecture,
+  authority model, security, permissions, external effects, rollback, or risk.
+- **Governing recommendation and disposition:** `accept`; bounded
+  implementation correction. Replace only that instruction with wording that
+  validates the configuration before entering fresh Plan Review, then rerun
+  exact nested-review, terminal-invocation, profile, link, strict-validation,
+  and diff checks.
+- **Affected-surface set, authority, and route:**
+  `.agents/skills/plan-review/SKILL.md`; direct-consumer topology assertions;
+  Automated Evidence 1-3; and the delivery impact return. The correction is
+  within the stable plan and corrected execution write set, but this isolated
+  review invocation has record/checkpoint authority only. Route one exact
+  implementation-only correction through Change Execute to the presiding main
+  agent for bounded review.
+- **Correction identity and status:** `bounded episode continuation`; resolved
+  by Change Execute in the presiding main-agent context. The exact required-
+  input phrase now validates the profile before entering fresh Plan Review.
+  Focused nested-review, terminal-invocation, profile, strict OpenSpec, and
+  diff checks passed. Every other delivery and proof claim is preserved,
+  subject to the separate roadmap-alignment finding below.
+
+## Review Finding 4: Roadmap support and flowchart retain superseded review topology
+
+- **Source and reviewed target:** Bidirectional roadmap/plan/delivery alignment
+  assessment against V1 item 7, its canonical support brief, and maintained
+  flowchart at corrected delivery tip
+  `a81b2e46c36c4eabba6d41c8940ae8911cba7579`.
+- **Finding and evidence:** V1 item 7 now defines objective target generations,
+  terminal fresh lifecycle-review invocations, main-agent bounded rechecks,
+  new-session renewal, and linked successor episodes. The canonical support
+  brief still repeatedly says "substantively recreated," "bounded same-context
+  review," and "returns to the same review context and episode," including a
+  route that starts another fresh episode in the current flow. The maintained
+  flowchart repeats those predicates, sends correction returns back through
+  the review-workflow node, and does not show predecessor finalization before
+  cross-lifecycle Plan Update or Roadmap Develop successors. Its own header
+  says it must be updated when the canonical model changes.
+- **Assessment and consequence:** High confidence. The delivery contracts and
+  current roadmap item point to the corrected architecture, but the owner-facing
+  strategic rationale and visual operating model direct a different route.
+  This invalidates the execution evidence claim that the already-updated
+  roadmap target architecture remains aligned and the Automated Evidence 2
+  roadmap-alignment result. It affects owner guidance, lifecycle routing,
+  episode/history safety, failure and recovery, validation, evidence, Human
+  Acceptance 1-2, and the pending installation handoff. It does not invalidate
+  the roadmap outcome, dependency order, item status, or delivered shared
+  contracts.
+- **Governing recommendation and disposition:** `accept`; bounded roadmap
+  support correction under already-settled strategic meaning. Reconcile every
+  current normative passage and diagram to objective generation identity,
+  terminal fresh invocation, main-agent bounded review, predecessor
+  finalization, and linked cross-lifecycle successors. Preserve historical
+  review records as historical evidence.
+- **Affected-surface set, authority, and route:**
+  `roadmaps/openspec-governance-kit-v1-brief.md`,
+  `roadmaps/openspec-governance-kit-v1-flowchart.md`, their focused Mermaid,
+  link, terminology, and route checks; plan evidence dependencies and any live
+  proposal/design/acceptance wording that depends on the stale model;
+  Automated Evidence 2-3; and Human Acceptance 1-2. The current review and
+  execution authority excludes roadmap mutation. Finalize this delivery
+  episode, obtain exact Roadmap Develop authority for the bounded support
+  correction, then have Change Update assess the dependent complete plan and
+  route any required planning reconciliation through Plan Review before
+  resumed delivery.
+- **Correction identity and status:** Cross-lifecycle linked successor required;
+  open and acceptance-blocking. The roadmap item itself remains aligned, so no
+  owner design choice or new delivery generation is presently indicated.

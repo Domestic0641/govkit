@@ -8,17 +8,17 @@ responsibilities, isolated-agent profiles, and convergence.
 [Governance](../GOVERNANCE.md) remains the only owner of lifecycle state,
 input classification, authority, scope, routing, declarations, transitions,
 and stops. Roadmap Develop review mode, Plan Review, and Change Review own
-dispositions, review records, and review checkpoints while remaining read-only
-for reviewed meaning and delivery. Change Update and Change Execute own
+dispositions, review records, and safe episode checkpointing while remaining
+read-only for reviewed meaning and delivery. Change Update and Change Execute own
 approved mutations.
 
 In this standard, the **review owner** is Roadmap Develop in review mode, Plan
 Review, or Change Review. For a fresh result, that workflow runs in one
 context-isolated lifecycle-review context and owns both review stages, records,
-and the review checkpoint. It is not an authoring or execution context and does
-not launch a nested independent reviewer. Verify, an Explore probe, and a fresh
-reader are advisory inputs. None of those advisers records, dispositions,
-routes, or mutates the result.
+and safe episode checkpointing. It is not an authoring or execution context and
+does not launch a nested independent reviewer. Verify, an Explore probe, and a
+fresh reader are advisory inputs. None of those advisers records,
+dispositions, routes, or mutates the result.
 
 ## Enter the owning review process
 
@@ -38,39 +38,57 @@ a workflow.
 An owner may request review of an eligible current roadmap, complete
 pre-execution plan, or completed delivery without a preceding mutation. The
 request authorizes review inspection, findings, recommendations, dispositions,
-records, and a review checkpoint only. It does not authorize roadmap,
+records, and safe episode checkpointing only. It does not authorize roadmap,
 planning, implementation, acceptance, or completion mutation. A correction
 needs separately qualified Direction or authority already held by the
 presiding workflow.
 
-## Select fresh or bounded mode
+## Select fresh or bounded mode and target generation
 
 Review operates in one of two modes:
 
 - **Fresh independent review:** the review-owning workflow runs in one
   context-isolated, review-only context that receives a frozen bounded packet
   and no authoring or execution conversation. It owns Stage 1, Stage 2, its
-  review records, and its checkpoint without launching a nested reviewer.
-- **Bounded same-context review:** the governing workflow reviews only the
-  returned mutation and its directly affected context. Do not call this mode
-  independent.
+  review records, and safe episode checkpointing without launching a nested
+  reviewer.
+- **Bounded main-context review:** the presiding main-agent context reviews
+  only the returned mutation and its directly affected context. It dispatches
+  no reviewer and does not call this mode independent.
 
 Fresh mode selects the `independent-review` profile. The similarly named
 `fresh-reader` profile is only for documentation-comprehension assessment and
 never satisfies independent review of a roadmap, plan, or delivery.
 
 A new roadmap, first complete plan, and first completed delivery always use
-fresh mode. A later correction may use bounded mode only when the mutation
-return reliably identifies the changed surfaces, directly affected context,
-invalidated claims, preserved claims, and limitations.
+fresh mode. A later result is a new target generation only when its core
+outcome, principal requirements, architecture or authority model, major risk,
+or proof strategy changes enough to invalidate the prior judgment. File count,
+wording, terminology, formatting, record placement, and permission cleanup do
+not establish a new generation. A later correction may use bounded mode only
+when the mutation return reliably identifies the changed surfaces, directly
+affected context, invalidated claims, preserved claims, and limitations.
 
-Use one review episode for a stable result and its reliable bounded
-corrections. The mutation workflow returns a reliable bounded correction to
-the same review context and episode. A widespread correction, a substantively
-recreated result, or an impact that cannot be bounded closes the prior episode.
-Freeze the new result and start one new fresh review context. A finding never
-launches another reviewer directly. Stop for lifecycle requalification or
-owner judgment when repeated reframing does not converge.
+Record the fresh-review budget key as `(top-level session, lifecycle owner,
+target, generation)`. Roadmap, plan, and delivery are distinct targets. One
+target generation may launch at most one fresh lifecycle-review invocation in
+one top-level session. If correction during active fresh review creates a
+successor generation, finalize the predecessor episode and return a frozen
+successor packet for a new top-level session even though that generation has
+not consumed its own allowance.
+
+The fresh invocation is terminal after it completes Stage 1, Stage 2, its
+review records, and one consolidated packet. Never resume, follow up with, or
+replace it for bounded work. The presiding main-agent context applies every
+authorized correction and performs every bounded recheck. A finding never
+launches another reviewer directly.
+
+Use one mutation-owner review episode for a stable result and its reliable
+same-owner bounded corrections. Complete Stage 1 before forming one
+consolidated correction batch. After the main-context bounded recheck, permit
+at most one further batch for a defect newly introduced or newly exposed by
+the first batch. Another blocking cycle stops for owner judgment,
+requalification, or the exact missing authority.
 
 ## Calibrate Plan Review rigor
 
@@ -208,19 +226,57 @@ state or safe order.
 
 Every Change Update or Change Execute mutation return contains:
 
-- prior review and mutation checkpoints;
-- the correction checkpoint;
+- the immutable episode base and current unpublished provisional tree;
+- prior review and mutation checkpoints and predecessor/successor links;
 - exact changed surfaces and directly affected context;
 - invalidated and preserved validation, evidence, acceptance, failure,
   recovery, security, permission, external-effect, and risk claims;
 - limitations and unresolved uncertainty; and
-- one justified identity: `bounded episode continuation`, `substantively
-  recreated result`, or `unbounded - requalification required`.
+- one justified identity: `bounded episode continuation`, `new-session fresh
+  renewal required`, or `unbounded - requalification required`.
 
 The review owner verifies this identity against Git and durable records.
 Mutation workflows validate their work but never certify their review scope or
-result. Repeat review after every returned mutation until stable or until one
-exact owner decision, authority gap, or requalification remains.
+result. The presiding main-agent context performs bounded review after every
+returned mutation until stable or until the one permitted newly introduced-
+defect batch is spent, one exact owner decision or authority gap remains, or
+requalification or new-session renewal is required.
+
+## Finalize one commit per review episode
+
+One lifecycle mutation owner owns each roadmap, plan, or delivery review
+episode. Its initial mutation, review record, consolidated correction batch,
+main-context bounded recheck, and permitted newly introduced-defect follow-up
+finalize as one durable commit. A manual record-only review may create one
+episode commit.
+
+Record the episode id, lifecycle owner, target, generation, top-level session
+id or stable declared label, immutable base, provisional and final tree,
+lifecycle prefix and commit message, and predecessor and successor links.
+During the episode return the immutable base and current tree; report the
+final commit only after the last amendment.
+
+The mutation owner may amend the provisional tip only when all of these facts
+are verified immediately before amendment:
+
+- it is unpublished `HEAD` with the expected tree and parent;
+- no known publishing ref contains it and no reachable dependent commit names
+  it as a parent;
+- staged, unstaged, untracked, and deleted paths are all episode-owned;
+- the base remains an ancestor and evidence dependencies remain reliable; and
+- focused validation and `git diff --check` pass.
+
+Missing evidence fails closed. Preserve the mutation owner's `roadmap:`,
+`initiate:`, `update:`, or `execute:` prefix and message. Do not absorb
+unrelated paths or rewrite a published, dependent, non-`HEAD`, or unreliable
+tip.
+
+Finalize the current episode before a cross-lifecycle mutation handoff,
+qualified stop, renewed-fresh return, or unsafe-amend boundary. The next
+mutation owner or a later qualified owner response opens a linked successor
+episode from the finalized commit and never reopens the predecessor. A
+presiding main-agent context may bounded-review a reliable linked successor
+for the same target generation without dispatching a reviewer.
 
 ## Keep acceptance with its lifecycle owner
 
@@ -302,12 +358,14 @@ recorded owner decision when needed, exact affected-surface set, correction
 route, status, resolution evidence, validation, and limitations. Keep records
 concise and link delivery proof rather than copying it.
 
-Only the governing review owner writes review records and the review
-checkpoint. A separately consulted adviser, Verify, Explore probe, or fresh
-reader never writes repository records or launches a reviewer. The review
-owner never launches a nested independent reviewer; after an authorized
-mutation return, it either continues the same bounded episode or closes that
-episode so one new fresh review context can start.
+Only the governing review owner writes review records and performs safe
+episode checkpointing. A separately consulted adviser, Verify, Explore probe,
+or fresh reader never writes repository records or launches a reviewer. The
+review owner never launches a nested independent reviewer. A fresh invocation
+ends after its one consolidated packet; the presiding main agent performs all
+bounded rechecks. A new-generation return closes the predecessor and waits as
+a frozen packet for a new top-level session rather than opening or resuming a
+reviewer in the current session.
 
 After a stop, exact owner approval or a decision re-enters Governance
 qualification. Changed Direction, decline, or deferral re-enters Stage 2

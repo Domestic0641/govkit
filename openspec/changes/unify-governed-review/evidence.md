@@ -325,3 +325,313 @@
 - **Pending proof:** Automated Evidence 1-3 and both Human Acceptance labels
   remain unresolved until the corrected implementation and fresh Change Review
   complete. This record is planning evidence, not delivery proof or acceptance.
+
+## Corrected execution authority and episode baseline
+
+- **Target and authority:** On 2026-08-04 the owner invoked
+  `change-execute unify-governed-review` for the unchanged stable plan at
+  `48b200c1882f213fa38b936beec5ad00e2b0fa25`. That exact Direction supplies
+  plan-and-execute approval for remaining tasks 8.1-8.7 after the Execute gate
+  passed.
+- **Lifecycle and roadmap:** Roadmap-driven execution for OpenSpec Governance
+  Kit V1 item 7. The item is `Active`; the accepted intake dependency is an
+  ancestor of the baseline. The roadmap's Change Update pointer describes the
+  now-completed correction route; the stable Plan Review record at `48b200c`
+  establishes the current Apply-ready gate.
+- **Scope:** Only the implementation, documentation, validation, task-ledger,
+  `evidence.md`, conditional `findings.md`, and checkpoint paths listed in the
+  corrected plan. Accepted specs, roadmap strategy/status/flowchart, generated
+  `.codex/skills`, pending plans, archives, external repositories, and the
+  managed root block remain excluded.
+- **Overlap and dependencies:** The worktree and index were clean at entry and
+  `origin/main` matched `HEAD`. `add-toolkit-installation` and
+  `strengthen-project-exploration` remain unexecuted with zero delivery tasks;
+  their plan artifacts are evidence dependencies only and do not overlap this
+  execution write set.
+- **Episode:** Corrected-delivery episode
+  `execute/unify-governed-review/delivery-generation-2/session-2026-08-04`.
+  Immutable base `48b200c1882f213fa38b936beec5ad00e2b0fa25`; lifecycle owner
+  Change Execute; target delivery generation 2; provisional commit message
+  `execute: unify governed review`; predecessor delivery checkpoint
+  `e3f7e22e8fab01849aa6b4eb3316615a60aec5bd`. The provisional and final tree,
+  final commit, Change Review result, and any successor links remain pending.
+
+## Corrected-delivery fresh-reader check
+
+- **Packet and reader task:** The rewritten owner guidance, shared review and
+  operations contracts, and checkpoint/stop sections of Roadmap Develop,
+  Initiate, Plan Review, Update, Execute, and Change Review. The reader had to
+  reconstruct a clean unpublished first-delivery correction path and reject a
+  pushed, dependent-tip amendment or isolated-reviewer resumption.
+- **Profile and harness:** `fresh-reader`, Codex; requested and actual model
+  `gpt-5.6-terra`; requested and actual reasoning `medium` because the packet
+  contains consequential routing, permission, safety, and cross-document
+  relationships. One context-isolated read-only agent received no authoring
+  conversation and changed no file. No override or fallback was used.
+- **Result:** Pass after bounded editorial corrections. The reader correctly
+  reconstructed the terminal fresh Change Review, Change Execute-owned
+  remediation, main-agent bounded recheck, safe amendment predicates,
+  finalized-predecessor rule, linked successor, new-session renewal, and
+  requalification route.
+- **Accepted recommendations:** Clarify that Execute sends first or new-
+  generation delivery to fresh review but reliable bounded continuation to
+  main-context review; state that the main agent routes remediation through
+  Change Execute; make fail-closed history behavior explicit in owner
+  guidance; and repeat the Change Update successor boundary in Initiate's
+  checkpoint section.
+- **Repeat decision:** The corrections are short actor and route
+  clarifications and do not materially rewrite the supplied architecture, so
+  the reader observation was not repeated. Focused route, terminology, link,
+  and diff checks are rerun below.
+- **Limitations:** The restricted reader assessed comprehension of the named
+  passages only. It did not inspect full Governance, Git history, runtime CLI
+  behavior, or planning artifacts.
+
+## Corrected delivery implementation and validation
+
+### Automated Evidence 1 corrected-delivery result
+
+- **Status:** Passed for the corrected contract and focused decision cases.
+- **Implementation:** The shared review and operations contracts, owner
+  guidance, and Roadmap Develop, Initiate, Plan Review, Update, Execute, and
+  Change Review skills now define objective target generations; distinct
+  roadmap, plan, and delivery budget keys; one terminal fresh lifecycle-review
+  owner with no nested reviewer; main-agent bounded rechecks; one consolidated
+  correction batch and one newly introduced-defect follow-up; and
+  new-session renewal instead of same-session recursive review.
+- **Episode behavior:** One lifecycle mutation owner records the episode id,
+  target generation, session label, immutable base, provisional/final tree,
+  prefix/message, and predecessor/successor links. Initial mutation, review
+  record, bounded correction and recheck, and permitted follow-up finalize as
+  one commit. Cross-lifecycle work and later qualified owner responses use
+  linked successor episodes and never reopen a finalized predecessor.
+- **Command or observation:** A 36-assertion structural exercise checked the
+  shared contracts, all six affected lifecycle skills, owner guidance, exact
+  profile identifier, supported Verify context, terminal invocation,
+  no-reviewer-follow-up, main-context review, convergence budget, episode
+  commit, and removal of old correction identities. A 21-case decision
+  exercise covered first roadmap/plan/delivery, bounded plan/delivery,
+  unused/used successor generations, unbounded impact, safe amendment, five
+  unsafe amendment states, four mutation routes, missing authority, and a
+  consequential choice. All passed; three roadmap/plan/delivery budget keys
+  remained distinct.
+- **Profile validation:** The canonical configuration passed. Unknown required
+  profile, incomplete enabled-harness mapping, unsupported reasoning, and
+  empty fallback cases were rejected. One complete illustrative Pi Agent-
+  shaped mapping passed schema validation without installation, enablement, or
+  a support claim.
+- **Limitation:** These exercises prove the normative decision surface and
+  declarative profile behavior. They are not a runtime worker broker and do
+  not prove an external harness.
+
+### Automated Evidence 2 corrected-delivery result
+
+- **Status:** Passed for lifecycle ownership, authority, and correction
+  topology.
+- **Result:** Review-owned workflows remain read-only for reviewed meaning and
+  delivery and use the exact `review-record-and-checkpoint-only` permission.
+  Stage 1 completes before one consolidated packet. The presiding main agent
+  routes authorized implementation correction through Change Execute,
+  plan correction through Change Update and Plan Review, and strategic
+  correction through Roadmap Develop. Each mutation owner finalizes before a
+  cross-lifecycle handoff; resumed delivery opens a linked successor.
+- **Amend safety:** The contracts require expected `HEAD`, tree, and parent;
+  no publishing ref or dependent commit; exact staged, unstaged, untracked,
+  and deleted scope; reliable base and dependencies; focused validation; and
+  `git diff --check`. Published, non-`HEAD`, dependent, unrelated-path,
+  unreliable-base, and failed-check cases all returned `finalize-or-stop`.
+- **Verify and store path:** OpenSpec CLI `1.6.0` supports store discovery and
+  reported no registered stores. The change resolved from the nearest local
+  root. `openspec status --change unify-governed-review --json` and the
+  installed Verify workflow's supported `openspec instructions apply --change
+  unify-governed-review --json` context entry both passed. Store propagation
+  was not applicable and is not claimed; a required unsupported store fails
+  closed in the delivered Change Review contract.
+- **Roadmap record placement:** The dedicated project-owned
+  `roadmaps/openspec-governance-kit-v1-review.md` remains linked from both the
+  roadmap and human-oriented support brief. No roadmap strategy, status,
+  maintained flowchart, or review-history placement changed during execution.
+
+### Validation observations
+
+- `openspec validate unify-governed-review --strict`: passed.
+- `openspec validate --all --strict`: all 13 items passed.
+- Strict UTF-8 and repository-local Markdown target/anchor checks: all 10
+  corrected execution-owned Markdown files passed, covering 40 local targets
+  and 8 anchors.
+- Mermaid CLI rendered all four `design.md` diagrams and all seven maintained
+  roadmap flowchart diagrams: 11 passed. Temporary render output remained
+  outside the repository under the operating-system temporary directory.
+- Exact permission and terminology scans found the canonical permission in
+  configuration and consumers, no alternate permission literal, no
+  `openspec instructions verify` path, and no old `substantively recreated
+  result` identity in distributed Markdown or JSON.
+- The context-isolated fresh-reader check passed after the bounded editorial
+  clarifications recorded above.
+- `git diff --check`: passed. CRLF notices reflect checkout conversion and are
+  not whitespace errors.
+- **Pending:** Task 8.7's provisional execution tip, terminal fresh Change
+  Review, any authorized bounded remediation, final episode commit, Automated
+  Evidence 3, and both Human Acceptance labels remain unresolved.
+
+## Terminal fresh Change Review of corrected delivery generation 2
+
+- **Entry and frozen packet:** Fresh Change Review for corrected delivery tip
+  `a81b2e46c36c4eabba6d41c8940ae8911cba7579`, immutable base
+  `48b200c1882f213fa38b936beec5ad00e2b0fa25`, predecessor delivery
+  `e3f7e22e8fab01849aa6b4eb3316615a60aec5bd`, and episode
+  `execute/unify-governed-review/delivery-generation-2/session-2026-08-04`.
+  The fresh-budget key is `(session-2026-08-04, Change Review,
+  unify-governed-review delivery, generation 2)`. The worktree and index were
+  clean and the tip was unpublished `HEAD` with direct parent equal to the
+  immutable base.
+- **Mode and configuration:** Fresh independent review. This invocation is the
+  one terminal context-isolated lifecycle-review owner, owns both stages and
+  the review records, and launched no nested reviewer. Semantic profile
+  `independent-review`; Codex harness; requested and actual model
+  `gpt-5.6-sol`; requested and actual reasoning `medium`; no escalation,
+  override, or fallback. Permission remained exactly
+  `review-record-and-checkpoint-only`.
+- **Store and supported entry path:** OpenSpec CLI `1.6.0` supports store
+  discovery and reported no registered stores. The target resolved from the
+  nearest local root, so store propagation was not applicable and is not
+  claimed. `openspec status --change unify-governed-review --json` and
+  `openspec instructions apply --change unify-governed-review --json` both
+  succeeded and supplied the installed Verify workflow's context.
+
+### Stage 1 and upstream Verify baseline
+
+- **Sources:** The stable Plan Review checkpoint and complete plan; all nine
+  delta capabilities; roadmap item 7, support brief, flowchart, and review
+  record; the complete `48b200c..a81b2e4` delivery; tasks, findings, evidence,
+  profile configuration, dependencies, applicable standards, Git history;
+  upstream Verify; and direct review-workflow inspection.
+- **Completeness:** OpenSpec reports every schema artifact complete. The task
+  ledger has 50 complete tasks and one intentionally pending review-owned task,
+  8.7. That checkbox is not missing implementation: its remaining result is
+  this review, any returned remediation, and episode finalization, which Change
+  Review is forbidden to mark. The nine delta capabilities contain 48
+  requirement headings and 196 scenario headings. The corrected delivery
+  changes exactly the 11 declared execution-owned paths.
+- **Correctness and coherence:** The shared review/operations contracts,
+  Change Review, Change Execute, Change Update, Roadmap Develop, Change
+  Initiate, profile configuration, and owner README implement the corrected
+  architecture. Upstream Verify's otherwise-passing result is limited by two
+  review-workflow findings: `Review Finding 3` identifies a direct Plan Review
+  instruction that still tells agents to launch an isolated reviewer, and
+  `Review Finding 4` identifies stale canonical roadmap support and flowchart
+  routes. No additional critical, warning, or suggestion item was found.
+
+### Independent Automated Evidence verification
+
+- **Automated Evidence 1:** Partially verified, not passed as a complete
+  delivery claim. Objective generation, separate roadmap/plan/delivery budget
+  keys, terminal fresh invocation, main-agent bounded review, convergence,
+  episode identity, amend safety, successor topology, and profile-schema cases
+  are present in the shared contracts and principal consumers. The direct Plan
+  Review required-input instruction contradicts the no-nested-reviewer result,
+  so the 36-assertion claim omitted a material consumer and must be rerun after
+  `Review Finding 3` is corrected. The structural exercises remain normative
+  Markdown/JSON checks, not a runtime worker-broker proof.
+- **Automated Evidence 2:** Not passed for the complete roadmap-driven claim.
+  Source preservation, Stage 2 disposition, authority separation, correction
+  routes, and linked-successor rules pass in the delivered contracts. V1 item
+  7 also aligns with those contracts. Its canonical support brief and
+  maintained flowchart, however, still prescribe the superseded
+  substantively-recreated/same-review-context topology and omit reliable
+  cross-lifecycle episode closure. `Review Finding 4` therefore invalidates
+  the recorded bidirectional roadmap-alignment result until Roadmap Develop
+  reconciles those surfaces and the dependent plan is reassessed.
+- **Automated Evidence 3:** The corrected delivery did use the real local-root
+  status/apply entry path and one terminal fresh Change Review invocation, so
+  that bootstrap portion is observed. The label remains pending: this review
+  found blocking corrections, the episode is stopping for a cross-lifecycle
+  successor, and `add-toolkit-installation` has not yet demonstrated the first
+  genuine automatic execution-to-review transition. No store or external
+  harness proof is inferred.
+
+### Stage 2 consolidated correction packet
+
+- **Review Finding 3:** Verified; `accept`; bounded implementation correction.
+  Route the exact Plan Review wording correction through Change Execute under
+  the stable corrected plan, then have the presiding main agent bounded-review
+  the return. Expected identity: `bounded episode continuation`. Preserved
+  claims are all corrected delivery behavior except the exact terminal-review
+  consumer coverage invalidated above.
+- **Review Finding 4:** Verified; `accept`; bounded roadmap support correction
+  with cross-lifecycle consequences. Finalize this delivery episode, obtain
+  exact Roadmap Develop authority, reconcile the canonical brief and
+  maintained flowchart, then use Change Update to assess and, if needed,
+  reconcile the dependent complete plan before Plan Review and resumed
+  delivery. Identity: linked successor episodes; no new delivery generation or
+  unbounded requalification is currently warranted because item 7 already
+  settles the target architecture.
+- **Combined affected surfaces and proof:**
+  `.agents/skills/plan-review/SKILL.md`;
+  `roadmaps/openspec-governance-kit-v1-brief.md`;
+  `roadmaps/openspec-governance-kit-v1-flowchart.md`; directly dependent live
+  planning wording; topology, nested-review, generation, route, episode,
+  profile, Markdown/link/UTF-8, Mermaid, strict OpenSpec, exact-scope, and
+  `git diff --check` validation; Automated Evidence 1-3; Human Acceptance 1-2;
+  installation requalification; and predecessor/successor episode records.
+  Security, privacy, data, migration, deployment, external effects, accepted
+  specs, roadmap item outcome/dependencies/status, and unrelated work are
+  unaffected.
+- **Authority and stop:** This review may write only findings/evidence records;
+  the frozen invocation instruction expressly withholds staging and commit
+  authority, so these two record edits return uncheckpointed to the presiding
+  parent for its own amendment-safety verification and episode finalization.
+  This invocation has no implementation, planning, roadmap, acceptance,
+  completion, push, or publication authority. Stage 1 is complete and both
+  items are dispositioned in this one packet. The roadmap route crosses
+  lifecycle mutation owners, so the current execution episode must finalize
+  and stop before successor work.
+
+### Validation, acceptance, and result
+
+- `openspec validate unify-governed-review --strict`: passed.
+- `openspec validate --all --strict`: 13 passed, 0 failed.
+- `git diff --check 48b200c..a81b2e4`: passed before review-record writes.
+- `git diff --check` over the two review-record writes passed; strict UTF-8
+  decoding passed; the worktree contains no other changed path.
+- OpenSpec profile configuration parsed with both required profiles and a
+  complete enabled Codex mapping. The local-root store result and exact
+  permission literal were independently reproduced.
+- **Human Acceptance 1 and Human Acceptance 2:** Not opened and not inferred.
+  Stage 2 has blocking corrections, so acceptance readiness has not been
+  reached. After stable successor delivery, present both labels with their
+  requested observations, expected results, evidence, and safe alternatives.
+- **Review result:** `Corrections required`. No Human Acceptance or Change
+  Complete route is available. This terminal fresh invocation returns this one
+  consolidated packet and must not be resumed or followed up.
+
+### Main-context bounded return for Review Finding 3
+
+- **Mutation and identity:** Change Execute replaced the one stale Plan Review
+  required-input phrase with “before entering fresh Plan Review.” Exact changed
+  surface: `.agents/skills/plan-review/SKILL.md`; directly affected context:
+  profile selection, terminal fresh ownership, nested-review prohibition, and
+  Automated Evidence 1 consumer coverage. Identity: `bounded episode
+  continuation`.
+- **Authority:** The correction is an exact implementation-only alignment to
+  the stable plan and falls within the owner-approved execution write set. It
+  changes no protected plan or roadmap meaning, permission, external effect,
+  risk, evidence label, or acceptance obligation.
+- **Bounded review:** The presiding main-agent context inspected the one-line
+  return and its direct consumers without dispatching or resuming a reviewer.
+  The skill now states both that fresh Plan Review is the context-isolated
+  lifecycle-review owner and that no nested reviewer is launched. No newly
+  introduced or newly exposed defect was found, so the single permitted
+  follow-up batch was not used.
+- **Validation:** Focused nested-review and terminal-invocation scan passed;
+  target strict validation passed; all-item strict validation passed `13/13`;
+  and `git diff --check` passed.
+- **Preserved and invalidated claims:** Review Finding 3's direct-consumer gap
+  is restored, and the terminal lifecycle-review/profile claims are preserved.
+  Review Finding 4 still invalidates complete bidirectional roadmap alignment,
+  Automated Evidence 2's terminal result, Automated Evidence 3 completion,
+  acceptance readiness, and task 8.7 completion.
+- **Return:** The current execution episode must finalize before the
+  cross-lifecycle Roadmap Develop correction. The later roadmap action opens a
+  linked successor from this final execution commit; this bounded return does
+  not authorize that action.

@@ -86,7 +86,7 @@ Review owns completed delivery.
 An owner may also request review of an eligible current roadmap, complete
 pre-execution plan, or completed delivery without a preceding mutation. That
 request authorizes inspection, findings, recommendations, dispositions,
-records, and a review checkpoint only. It does not authorize roadmap,
+records, and safe episode checkpointing only. It does not authorize roadmap,
 planning, implementation, acceptance, or completion mutation.
 
 A bounded correction may proceed automatically only when the presiding
@@ -97,11 +97,25 @@ route needed. Findings are advice, not authority.
 
 ## Distinguish review mode from rigor
 
-Fresh mode gives a frozen packet to one context-isolated, read-only reviewer.
-It is required for a new roadmap, first complete plan, first delivery, and a
-substantively recreated result. Bounded mode reviews a later mutation in the
-governing context only when its changed surfaces, directly affected context,
-and invalidated claims are reliable. Bounded review is not independent.
+Fresh mode runs the owning Roadmap Develop review mode, Plan Review, or Change
+Review workflow in one context-isolated review-only context. That workflow
+owns both stages, its review records, and safe episode checkpointing and does
+not launch a nested reviewer. Safe episode checkpointing means record writes
+and amendments only to the verified unpublished, dependency-free provisional
+tip. Fresh review is required for a new roadmap, first complete
+plan, first delivery, and an objectively new target generation whose core
+outcome, principal requirements, architecture or authority model, major risk,
+or proof strategy invalidates prior judgment. File count, wording, formatting,
+record placement, and permission cleanup do not create a new generation.
+
+The fresh invocation returns one consolidated packet and terminates. It is
+never resumed or followed up for correction review. Bounded mode reviews a
+later mutation in the presiding main-agent context only when its changed
+surfaces, directly affected context, and invalidated claims are reliable; it
+dispatches no reviewer and is not independent. The fresh budget key contains
+the top-level session, lifecycle owner, target, and generation, with roadmap,
+plan, and delivery treated as separate targets. A successor generation created
+during fresh review waits as a frozen packet for a new top-level session.
 
 Every Plan Review also selects proportional rigor:
 
@@ -114,8 +128,31 @@ Every Plan Review also selects proportional rigor:
 Only Adversarial premise review may compose OpenSpec Explore, and then only as
 a read-only probe with no authoring conversation, artifacts, auto-capture, or
 implementation. A reviewer finding never launches another reviewer. Only the
-governing workflow may begin a new episode after an authorized mutation
-substantively recreates the result.
+governing workflow may return a new-generation packet after an authorized
+mutation invalidates the prior judgment.
+
+## Keep one durable commit per review episode
+
+One lifecycle mutation owner owns each roadmap, plan, or delivery review
+episode. The initial mutation, review record, one consolidated correction
+batch, the main-agent bounded recheck, and at most one follow-up for a newly
+introduced or exposed defect finalize as one durable commit. Intermediate
+handoffs and record writes create no extra commits.
+
+The workflow may amend its provisional tip only while that tip is unpublished
+`HEAD`, has no dependent commit or unrelated path, and its recorded base and
+evidence dependencies remain reliable. It verifies the expected tree and
+parent, publication and dependency state, exact path scope, focused checks,
+and `git diff --check` immediately before amendment. Missing evidence stops
+the amendment. If any predicate fails, finalize or stop; never rewrite the
+tip. The [operations checkpoint](standards/operations-and-handoffs.md#episode-atomic-explicit-path-checkpoint)
+defines the complete procedure.
+
+A cross-lifecycle correction or qualified stop finalizes the current episode.
+Roadmap, plan, later owner-response, and resumed-delivery work open linked
+successor episodes and never reopen a finalized predecessor. Stage 1 completes
+before the consolidated correction batch; one newly introduced-defect
+follow-up is the limit before an owner or requalification stop.
 
 ## Follow both review stages
 

@@ -30,7 +30,7 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   `plan-review.md`, applicable accepted specs, dependencies, history, active
   overlap, and the checkpoint or mutation-return packet.
 - Load `.openspec-kit/config/isolated-agent-profiles.json` and validate the
-  selected profile and harness mapping before launching an isolated reviewer.
+  selected profile and harness mapping before entering fresh Plan Review.
 
 ## Authority gate
 
@@ -51,25 +51,32 @@ target and roadmap item, record path, and trusted checkpoint.
 
 ## Select mode, rigor, and complete Stage 1
 
-1. Select fresh mode for the first complete plan, a substantively recreated
-   result, or an unbounded result. Select bounded same-context mode only after
-   verifying a reliable `bounded episode continuation` return.
+1. Select fresh mode for the first complete plan or an objectively new plan
+   generation. A new generation requires invalidation of the core outcome,
+   principal requirements, architecture or authority model, major risk, or
+   proof strategy. File count, wording, terminology, formatting, record
+   placement, and permission cleanup are insufficient. Select bounded main-
+   context mode only after verifying a reliable `bounded episode continuation`
+   return; requalify an unbounded return.
 2. Calibrate and record Verification, Focused challenge, Deep challenge, or
    Adversarial premise review from scope, risk, complexity, uncertainty,
    reversibility, invalidated claims, and credible alternative value.
-3. For fresh mode, select `independent-review`. Under Codex request
-   `gpt-5.6-sol` with medium reasoning, or high reasoning for Deep,
-   Adversarial, or equivalent high-risk review. Build one frozen packet and
-   launch one context-isolated, read-only reviewer. If unavailable, return the
-   same packet for manual review in a fresh task unless an exact override
+3. Record `(top-level session, Plan Review, change plan, generation)`. For
+   fresh mode, select `independent-review`. Under Codex request `gpt-5.6-sol`
+   with medium reasoning, or high reasoning for Deep, Adversarial, or
+   equivalent high-risk review. Run Plan Review itself as the one context-
+   isolated lifecycle-review owner. It owns both stages, `plan-review.md`, and
+   safe episode checkpointing, launches no nested reviewer, and terminates
+   after one consolidated packet. If isolation is unavailable, return the
+   same packet for manual Plan Review in a fresh task unless an exact override
    waives it.
 4. At Adversarial rigor, optionally compose `openspec-explore` only through
    the narrow read-only procedure in the planning standard. Explore receives
    no authoring conversation, creates no artifact, implements nothing,
    performs no auto-capture, and returns advisory input only.
-5. Receive human input and agent findings in Stage 1. Preserve each source,
+5. Receive human input and review-workflow findings in Stage 1. Preserve each source,
    stable label, claim, evidence, confidence or limitation, remedy, and
-   affected surface. Reviewers and Explore never write records.
+   affected surface. Verify, Explore, and fresh readers never write records.
 
 ## Complete Stage 2 and route corrections
 
@@ -77,21 +84,29 @@ target and roadmap item, record path, and trusted checkpoint.
 2. Record one governing recommendation, disposition, correction class,
    affected-surface set, authority result, and lifecycle route separately from
    reviewer advice.
-3. Route an exact bounded correction to Change Update automatically only when
-   existing qualified planning authority covers it. A manual review request
-   alone supplies no mutation authority.
-4. Verify every returned correction identity against Git. Continue bounded
-   review only for a reliable bounded return; start one new fresh episode for
-   a substantively recreated plan; requalify an unbounded result.
-5. Before stable return, assess every planned Automated Evidence and Human
+3. Complete Stage 1 before returning one consolidated correction packet. The
+   fresh isolated invocation then terminates and cannot be resumed or followed
+   up. A manual review request alone supplies no mutation authority.
+4. The presiding main-agent context routes an exact correction to Change
+   Update only when existing qualified planning authority covers it. Finalize
+   the predecessor episode first; Change Update opens a linked `update:`
+   successor and returns its base, tree, affected surfaces, claims, and
+   identity. The main agent verifies that return and performs bounded review
+   without dispatching a reviewer.
+5. Permit one further correction batch only for a defect newly introduced or
+   exposed by the consolidated batch. Another blocking cycle stops. A new
+   plan generation returns a frozen packet for a new top-level session even
+   when its own fresh allowance is unused.
+6. Before stable return, assess every planned Automated Evidence and Human
    Acceptance label. Preview what execution must prove and what the owner must
    later observe or decide, explain why each human gate remains, and invite
    feedback or questions. Never record the preview as acceptance.
 
 ## Permitted writes
 
-- Write only `openspec/changes/<change>/plan-review.md` and its exact review
-  checkpoint.
+- Write only `openspec/changes/<change>/plan-review.md` and perform safe
+  episode checkpointing under the exact
+  `review-record-and-checkpoint-only` permission.
 - Preserve all prior episodes, stable labels, decisions, corrections, and
   limitations.
 - Do not edit planning, implementation, roadmap strategy, accepted specs,
@@ -110,12 +125,19 @@ target and roadmap item, record path, and trusted checkpoint.
 
 ## Checkpoint
 
-- Apply the operations standard's explicit-path checkpoint only when the
-  review record changed.
-- Stage only `plan-review.md`, inspect its staged diff, and use `plan-review:`
-  followed by a target-bearing summary.
-- Report the reviewed plan checkpoint, review checkpoint, mode, rigor,
-  configuration, result, limitations, and unrelated dirt.
+- Apply the operations standard's episode-atomic checkpoint. Fold the review
+  record and any authorized same-owner bounded correction into the existing
+  safe unpublished mutation-owner tip; do not create an intermediate record-
+  only commit.
+- Before amendment verify expected `HEAD`, tree and parent, no publication ref
+  or dependent commit, exact path scope, reliable base and dependencies,
+  focused validation, and `git diff --check`. Preserve the mutation owner's
+  prefix and message. If any condition fails, finalize or stop without
+  rewriting history.
+- Report episode id, target generation, session label, immutable base, final
+  tree and commit, predecessor/successor links, mode, rigor, configuration,
+  result, limitations, and unrelated dirt. A manual record-only review may use
+  one `review:` episode commit.
 
 ## Stop and next action
 

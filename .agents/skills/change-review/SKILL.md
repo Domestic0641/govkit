@@ -24,15 +24,22 @@ description: Verify one completed OpenSpec delivery through fresh or bounded two
   [operations](../../../.openspec-kit/standards/operations-and-handoffs.md),
   testing/evidence, documentation, architecture, change-boundary, roadmap, and
   applicable project standards.
-- Run `openspec status --change <name> --json` and
-  `openspec instructions verify --change <name> --json`; use any reported
-  store id on follow-up commands. Compose the installed
-  `openspec-verify-change` skill for upstream verification.
+- Determine whether the target is the nearest local OpenSpec root or a named
+  or reliably detected store. For a local root, run
+  `openspec status --change <name> --json` followed by
+  `openspec instructions apply --change <name> --json`, the installed Verify
+  workflow's supported context entry. When a store applies, first verify that
+  the CLI supports store discovery and `--store`; discover and propagate the
+  id to status, instructions, and applicable follow-ups. Fail closed when a
+  required store is unsupported, and never substitute a same-named local
+  change. Record local-root store handling as not applicable without claiming
+  store proof. Compose the installed `openspec-verify-change` skill for
+  upstream verification.
 - Read the approved plan and review checkpoint, roadmap trace, tasks, complete
   delivery, `evidence.md`, `findings.md`, execution return packet, history,
   dependencies, overlap, and review-owned paths.
 - Load and validate `.openspec-kit/config/isolated-agent-profiles.json` before
-  launching a fresh reviewer.
+  entering fresh Change Review.
 
 ## Authority gate
 
@@ -53,22 +60,32 @@ item, and trusted baseline.
 
 ## Select mode and complete Stage 1
 
-1. Use fresh mode for first delivery or a substantively recreated result. Use
-   bounded same-context mode only after verifying a reliable `bounded episode
-   continuation`; never label bounded review independent.
+1. Use fresh mode for first delivery or an objectively new delivery
+   generation. A new generation requires invalidation of the core outcome,
+   principal requirements, architecture or authority model, major risk, or
+   proof strategy; file count, wording, terminology, formatting, record
+   placement, or permission cleanup is not enough. Use bounded main-context
+   mode only after verifying a reliable `bounded episode continuation`; never
+   label bounded review independent.
 2. Run upstream Verify Change as the baseline completeness, correctness, and
    coherence assessment. Independently verify the actual result and limitation
    for every Automated Evidence label.
-3. For fresh mode, select `independent-review`. Under Codex request
-   `gpt-5.6-sol` with medium reasoning and high reasoning for equivalent
-   high-risk review. Give one context-isolated, read-only reviewer the frozen
-   delivery packet without implementation-conversation access. Use the manual
-   fresh-task fallback when an isolated reviewer is unavailable.
-4. Receive Verify output, isolated findings, and human input in Stage 1;
+3. Record `(top-level session, Change Review, delivery, generation)`. For
+   fresh mode, select `independent-review`. Under Codex request `gpt-5.6-sol`
+   with medium reasoning and high reasoning for equivalent high-risk review.
+   Run Change Review itself as the one context-isolated lifecycle-review owner
+   with the frozen delivery packet and no implementation conversation. It owns
+   both stages, review records, and safe episode checkpointing and launches no
+   nested reviewer. Use the manual fresh-task fallback when isolation is
+   unavailable.
+4. Receive Verify output, review-workflow findings, and human input in Stage 1;
    preserve source, stable label, evidence, confidence or limitation, remedy,
    and affected surface. Every Automated Evidence proof gap becomes an item.
 5. For roadmap-driven work, reconstruct the governing roadmap item and trace,
    approved plan, actual delivery, and relevant new evidence.
+6. Complete all of Stage 1 before Stage 2 forms one consolidated correction
+   packet. The isolated fresh invocation terminates after returning that
+   packet and cannot be resumed or followed up.
 
 ## Complete Stage 2, alignment, and acceptance
 
@@ -84,9 +101,17 @@ item, and trusted baseline.
    roadmap and plan both require correction, record one end state and route
    Roadmap Develop before dependent Change Update unless owner judgment must
    determine the order.
-4. Verify each mutation return and select bounded continuation, a new fresh
-   episode, or requalification. Mutation workflows never certify themselves.
-5. After both stages are stable, determine acceptance readiness. Present every
+4. Before a cross-lifecycle roadmap or plan correction, finalize the current
+   delivery episode. Roadmap Develop, Change Update, and resumed Change Execute
+   open linked successor episodes in dependency order and never amend the
+   predecessor.
+5. The presiding main-agent context verifies each mutation return. It performs
+   bounded review without dispatching a reviewer, may route one further batch
+   only for a defect newly introduced or exposed by the consolidated batch,
+   and stops after another blocking cycle. A new delivery generation returns
+   a frozen packet for a new top-level session; unbounded impact requires
+   requalification. Mutation workflows never certify themselves.
+6. After both stages are stable, determine acceptance readiness. Present every
    remaining Human Acceptance label with relevant evidence, requested
    observation or decision, expected result, and safe alternatives. Accept a
    combined response or guide the owner item by item. Preserve unaffected
@@ -95,8 +120,9 @@ item, and trusted baseline.
 ## Permitted writes
 
 - Write only review-owned `findings.md` entries when material items exist,
-  review and acceptance results in `evidence.md`, and the exact review
-  checkpoint.
+  review and acceptance results in `evidence.md`, and safe episode
+  checkpointing under the exact `review-record-and-checkpoint-only`
+  permission.
 - Do not edit planning, implementation, delivered documentation, accepted
   specs, roadmap strategy, tasks, or archives; do not push or publish.
 
@@ -114,11 +140,17 @@ item, and trusted baseline.
 
 ## Checkpoint
 
-- Apply the operations standard's explicit-path checkpoint.
-- Stage only review-owned record paths, inspect the staged diff, and use
-  `review:` followed by a target-bearing summary.
-- Report the reviewed delivery commit, review commit, findings, evidence,
-  acceptance, limitations, and unrelated dirt.
+- Apply the operations standard's episode-atomic explicit-path checkpoint.
+- Fold review-owned records into the safe unpublished `execute:` provisional
+  tip; do not create an intermediate review-record commit. Before amendment
+  verify expected `HEAD`, tree and parent, no publication ref or dependent
+  commit, exact path scope, reliable base and dependencies, focused
+  validation, and `git diff --check`. Preserve the execution message and fail
+  closed otherwise.
+- Report episode id, delivery generation, session label, immutable base, final
+  tree and commit, predecessor/successor links, findings, evidence,
+  acceptance, limitations, and unrelated dirt. A manually requested
+  record-only review may create one `review:` episode commit.
 
 ## Stop and next action
 
