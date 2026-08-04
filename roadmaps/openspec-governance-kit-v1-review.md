@@ -225,3 +225,21 @@ human-oriented source for critical context, decisions, and recommendations.
   episode history in this record, freeze the two-file correction, and return it
   to this same review context and episode.
 - **Verdict:** `Ready after corrections`, not yet `Ready`.
+
+#### Bounded heading return at `7a24d83`
+
+- **Mode and scope:** Bounded Stage 1 and Stage 2 continuation in this same
+  Roadmap Develop review context and episode. Git confirms the returned change
+  is limited to the support brief and this dedicated record.
+- **Stage 1 result:** The support brief no longer contains an empty roadmap-
+  review section, and this record now places `## Roadmap review episodes`
+  directly above its level-three episode headings. Strategic brief content and
+  the complete review history remain intact. The thirteen unstaged
+  `unify-governed-review` plan edits remain separate and untouched.
+- **Stage 2 disposition:** `accept resolution`; the record-placement correction
+  is complete and introduces no new directly affected inconsistency, owner
+  decision, or requalification need.
+- **Validation:** Exact two-file return, heading hierarchy, strategic-content
+  preservation, focused links, strict UTF-8 decoding, diff hygiene, and
+  unrelated-dirt separation passed.
+- **Verdict:** `Ready`.
