@@ -327,9 +327,9 @@
   correction through the mutation workflow when the presiding workflow's
   already-qualified authority covers unchanged protected meaning, exact paths,
   and effects. Material or unbounded correction stops for impact
-  reconciliation, authority, or human judgment. Reviewers remain read-only and
-  advisory; Governance remains the authority, routing, transition, and stop
-  owner.
+  reconciliation, authority, or human judgment. Review workflows write only
+  review records and checkpoints and never mutate reviewed meaning or delivery;
+  Governance remains the authority, routing, transition, and stop owner.
 - **Primary real use scenario:** Implement the actual
   `unify-governed-review` change under the accepted intake model, checkpoint
   its completed delivery, stop under the currently governing Execute contract,

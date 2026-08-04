@@ -85,15 +85,14 @@ The full declaration establishes or requalifies authority and records approved
 scope. The footer keeps the lifecycle position visible at handoff, but never
 activates a phase, supplies approval, or authorizes mutation.
 
-## The parallel two-stage review wrappers
+## The parallel two-stage review workflows
 
 ```mermaid
 flowchart TD
-    S{Review wrapper}
+    S{Review workflow}
     PR[Plan Review]
     CR[Change Review]
     H[Human review input]
-    AR[Agent-led review]
     PV[Proportional Plan Review challenge<br/>fresh context or bounded episode]
     VV[Change Review challenge<br/>upstream Verify plus fresh context or bounded episode]
     ST1[Stage 1: receive findings<br/>preserve source and evidence]
@@ -120,18 +119,19 @@ flowchart TD
     A -->|no| HOLD
 ```
 
-Stage 1 may receive human input, agent findings, or both. Plan Review obtains
-agent findings through its proportional review process. Change Review composes
-upstream Verify Change with any required isolated delivery review. Stage 2 uses
+Stage 1 may receive human input, workflow findings, or both. Plan Review forms
+findings through its proportional review process. Change Review composes
+upstream Verify Change in its fresh or bounded review context. Stage 2 uses
 the same assessment and disposition method for both sources while preserving
 their identity and evidentiary weight.
 
 A finding never supplies mutation authority. When a bounded correction
 preserves protected meaning and falls within authority already qualified for
 the presiding workflow, Stage 2 may route it automatically to the owning
-mutation workflow. Otherwise the wrapper stops for new authority or human
-judgment. Reviewers and review wrappers remain read-only; Change Update and
-Change Execute perform mutations and return them for review.
+mutation workflow. Otherwise the review workflow stops for new authority or
+human judgment. Review workflows write only review records and checkpoints and
+remain read-only for reviewed meaning or delivery; Change Update and Change
+Execute perform mutations and return them for review.
 
 ## Plan Review: mode and proportional rigor
 
@@ -191,7 +191,7 @@ flowchart TD
     FI[Fresh isolated Change Review context<br/>owns Stage 1, Stage 2, records, checkpoint]
     BR[Bounded same-context review<br/>changed and directly affected surfaces]
     UV[Stage 1: upstream Verify Change]
-    ST1[Stage 1: receive verification,<br/>reviewer, and human findings]
+    ST1[Stage 1: receive verification,<br/>workflow, and human findings]
     ST2[Stage 2: disposition each finding]
     OK[Stable reviewed delivery]
     KIND{Correction changes<br/>protected plan meaning?}
@@ -231,7 +231,7 @@ independent mode from the correction identity and impact set.
 ```mermaid
 flowchart LR
     GOV[Governance<br/>frame - authority - routing - transitions - stops]
-    REV[Review wrapper<br/>Stage 1 intake - Stage 2 disposition - review-mode selection]
+    REV[Review workflow<br/>Stage 1 intake - Stage 2 disposition - review-mode selection]
     ADV[Verify or Explore<br/>read-only advisory input]
     MUT[Roadmap Develop, Update, or Execute<br/>authorized mutation plus impact set]
     OWN[Owner<br/>material approval - choice - acceptance - override]
@@ -290,8 +290,9 @@ the new review and Explore ownership rules before execution is considered.
   while their sources and authority remain distinct.
 - Findings do not grant authority. Bounded corrections may be routed under
   already-qualified presiding-workflow authority; material changes stop.
-- Reviewers and review wrappers remain read-only. Mutation workflows return a
-  correction identity and affected-surface set and never certify themselves.
+- Review workflows write only review records and checkpoints and never mutate
+  reviewed meaning or delivery. Mutation workflows return a correction
+  identity and affected-surface set and never certify themselves.
 - Later review is bounded only while changed and directly affected context is
   reliable; otherwise a governing workflow starts a new independent episode.
 - Reviewer findings never trigger recursive isolated review.

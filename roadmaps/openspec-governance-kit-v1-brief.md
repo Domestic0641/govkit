@@ -489,7 +489,7 @@ roadmap, plan, or delivery result.
 #### Bounded same-context review
 
 When a later mutation preserves protected meaning and its affected set remains
-reliable, review stays in the main governance context:
+reliable, it returns to the same review context and episode:
 
 - Roadmap Develop authoring mode, Change Update, or Change Execute records the prior review
   checkpoint, correction checkpoint, changed surfaces, affected claims,
@@ -667,7 +667,7 @@ Feedback, qualified human Direction, review-workflow findings, and, for Change
 Review, upstream Verify output. Stage 2:
 
 - verifies material claims only as needed;
-- preserves whether the source was owner Feedback or an isolated-review
+- preserves whether the source was owner Feedback or a review-workflow
   finding and records `accept`, `reject`, `defer`, or
   `pending owner decision`;
 - forms the governing recommendation;
