@@ -20,12 +20,12 @@ flowchart TD
     R{Qualified route}
 
     RM[Roadmap Develop<br/>roadmap mutation]
-    RMR[Automatic roadmap review]
+    RMR[Roadmap Develop review mode<br/>fresh context or bounded episode]
     IN[Change Initiate<br/>first complete plan]
     UP[Change Update<br/>later complete-plan mutation]
-    PR[Automatic Plan Review]
+    PR[Automatic Plan Review<br/>fresh workflow owns both stages]
     EX[Change Execute<br/>completed-delivery mutation]
-    CR[Automatic Change Review]
+    CR[Automatic Change Review<br/>fresh workflow owns both stages]
     AC[Owner acceptance]
     CO[Change Complete]
 
@@ -139,7 +139,7 @@ Change Execute perform mutations and return them for review.
 flowchart TD
     P[Every complete-plan mutation]
     E{First plan, unbounded effect,<br/>or substantively recreated result?}
-    FI[Fresh independent episode<br/>one context-isolated reviewer]
+    FI[Fresh isolated Plan Review context<br/>owns Stage 1, Stage 2, records, checkpoint]
     BR[Bounded same-context review<br/>changed and directly affected surfaces]
     RP{Proportional rigor for this review}
     V[Verification]
@@ -188,7 +188,7 @@ one new independent episode; a reviewer finding cannot recursively do so.
 flowchart TD
     D[Every completed-delivery mutation]
     E{First delivery, unbounded effect,<br/>or substantively recreated result?}
-    FI[Fresh independent episode<br/>one context-isolated reviewer]
+    FI[Fresh isolated Change Review context<br/>owns Stage 1, Stage 2, records, checkpoint]
     BR[Bounded same-context review<br/>changed and directly affected surfaces]
     UV[Stage 1: upstream Verify Change]
     ST1[Stage 1: receive verification,<br/>reviewer, and human findings]
@@ -257,7 +257,7 @@ consequential choices, authority expansion, acceptance, and explicit override.
 flowchart LR
     B[Accepted V1 foundation]
     GI[6. Streamline governance intake<br/>Done]
-    UR[7. Unify governed review<br/>Ready - plan correction active]
+    UR[7. Unify governed review<br/>Active - strategic correction reviewed;<br/>plan correction next]
     TI[8. Toolkit installation<br/>Proposed - pending plan needs requalification]
     TU[9. Toolkit upgrade<br/>Proposed]
     IC[10. Improvement capture<br/>Proposed]

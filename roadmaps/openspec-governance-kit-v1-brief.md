@@ -471,13 +471,17 @@ a fresh independent episode. A later mutation starts another episode when its
 affected set cannot be bounded reliably or when it substantively recreates the
 roadmap, plan, or delivery result.
 
-- One context-isolated, read-only reviewer receives the frozen result and a
-  bounded packet without the authoring conversation or private reasoning.
-- The reviewer may be stronger than the planning or execution model.
-- The reviewer returns advisory findings and a verdict only.
+- The fresh Roadmap Develop review mode, Plan Review, or Change Review workflow
+  is itself one context-isolated, review-only lifecycle context. It receives
+  the frozen result and a bounded packet without the authoring or execution
+  conversation or private reasoning.
+- That fresh workflow owns complete Stage 1 and Stage 2 processing, its review
+  records, and its checkpoint. It may use a stronger model or reasoning level
+  than the authoring or execution context, but it never launches a nested
+  reviewer.
 - The episode identity records its target, frozen checkpoint, reviewed
   surfaces, directly imported context, and limitations.
-- A reviewer finding never starts another episode. The governing workflow must
+- A finding never starts another episode. The governing workflow must
   first disposition the finding, obtain any missing authority, close the prior
   episode when the authorized correction substantively recreates the result,
   and freeze the new result for exactly one new episode.
@@ -487,7 +491,7 @@ roadmap, plan, or delivery result.
 When a later mutation preserves protected meaning and its affected set remains
 reliable, review stays in the main governance context:
 
-- Roadmap Develop, Change Update, or Change Execute records the prior review
+- Roadmap Develop authoring mode, Change Update, or Change Execute records the prior review
   checkpoint, correction checkpoint, changed surfaces, affected claims,
   invalidated evidence, and limitations.
 - The owning review wrapper examines only those surfaces and the directly
@@ -533,7 +537,7 @@ automatic Plan Review transition
 Plan Review selects fresh independent mode
 and proportional rigor
         ↓
-Stage 1 receives human input and isolated-review findings
+Stage 1 receives human input and reviewer findings
         ↓
 Stage 2 assesses and dispositions every item
   ├── no correction or recorded nonblocking decline/defer → stable plan
@@ -572,7 +576,7 @@ Change Execute completes and freezes delivery
         ↓
 automatic Change Review transition
         ↓
-Stage 1 composes upstream Verify and one isolated reviewer
+Fresh Change Review context composes upstream Verify
         ↓
 Stage 1 receives human input and agent-produced findings
         ↓
@@ -687,9 +691,9 @@ disposition, owner decision, correction checkpoint, affected-surface set,
 bounded-review result, and limitation without creating another independent
 finding merely because correction review ran.
 
-### Isolated reviewer contract
+### Isolated lifecycle-review contract
 
-Isolated workers are used for:
+Fresh isolated lifecycle-review contexts are used for:
 
 - every new-roadmap review episode;
 - every first-complete-plan review episode;
@@ -710,13 +714,13 @@ permitted investigation, and prohibited writes. It excludes the planning or
 execution conversation, private reasoning, advocacy for the result, and
 mutation authority.
 
-The reviewer returns:
+The fresh review workflow records:
 
 ```text
 Target:
 Reviewed checkpoint:
 Material supplied:
-Reviewer model and reasoning level:
+Review workflow model and reasoning level:
 Limitations:
 Findings:
   - category
@@ -737,11 +741,11 @@ independent.
 
 Convergence and efficiency controls are:
 
-- at most one isolated reviewer per independent-review episode;
-- no reviewer-triggered isolated recursion: only the governing workflow may
+- exactly one isolated review workflow context per independent-review episode;
+- no finding-triggered isolated recursion: only the governing workflow may
   close an episode and start a new one after an authorized mutation
   substantively recreates the result;
-- no nested workers by default;
+- no nested independent reviewer;
 - exact paths and checkpoints instead of copied transcripts;
 - structured findings instead of command logs;
 - proportional rigor within both fresh and bounded Plan Review; and
@@ -1393,9 +1397,11 @@ Evidence records:
   followed as a point-form procedure, and the compact footer preserves the
   lifecycle position across turns without granting authority.
 - `unify-governed-review` proves its substantively revised plan through a new
-  fresh independent Plan Review episode. Its completed delivery stops under
+  fresh isolated Plan Review context. Its completed delivery stops under
   the currently governing Execute contract and then receives separately
-  invoked fresh Change Review as the delivery-side bootstrap exception. When
+  invoked fresh isolated Change Review context as the delivery-side bootstrap
+  exception. The review workflow itself owns both stages, records, and its
+  checkpoint without launching a nested reviewer. When
   remediation occurs, it proves bounded or renewed-independent correction
   review selected from the returned impact. Focused route checks prove
   proportional Plan Review rigor, two-stage finding disposition, automatic
@@ -1470,14 +1476,14 @@ Purpose-built acceptance repositories are rejected as primary proof.
 | Direction to replace a custom installer with Package X | Reconcile the material plan change and obtain approval before Change Update. |
 | Review requested before its lifecycle boundary | Governance rejects or redirects before invoking the wrapper. |
 | New roadmap is written | Automatically run one fresh isolated roadmap review before the roadmap becomes stable. |
-| Complete initial plan | Automatically enter Plan Review and use one isolated reviewer; proportional rigor still controls review depth. |
+| Complete initial plan | Automatically enter one fresh isolated Plan Review context; that workflow owns both stages, records, and its checkpoint while proportional rigor controls review depth. |
 | Later plan mutation is reliably bounded | Review the changed and directly affected surfaces in context with proportional rigor. |
 | Later plan mutation substantively recreates the plan | Close the old episode and automatically start one fresh isolated Plan Review episode. |
 | Adversarial Plan Review | Compose OpenSpec Explore read-only to challenge premises and alternatives without artifact creation or planning-conversation access. |
 | Fresh reviewer finding enters the whole-model input stage | Treat it as advisory Feedback returning to the same active review wrapper, not as owner input or a new lifecycle route. |
 | Material owner feedback about a complete plan at Plan Review | Use the same assessment and disposition method as reviewer findings while preserving the source and lack of mutation authority. |
 | Owner approval arrives after a Plan Review stop | Recheck exact scope and authority, then enter the authorized route; do not jump directly into Change Update. |
-| Completed initial execution | Automatically enter Change Review, compose upstream Verify, and use one isolated reviewer. |
+| Completed initial execution | Automatically enter one fresh isolated Change Review context that composes upstream Verify and owns both stages, records, and its checkpoint. |
 | Material owner feedback about completed delivery | Change Review uses the same assessment and disposition method as reviewer findings. |
 | Delivery finding is accepted and existing authority covers it | Change Review Stage 2 routes Change Execute automatically; the reviewer and review wrapper remain read-only. |
 | Approved implementation-only remediation | Change Execute, then proportional bounded or renewed-independent Change Review. |

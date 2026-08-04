@@ -307,19 +307,21 @@
 
 ### 7. Unify governed review and lifecycle routing
 
-- **Status:** Ready.
+- **Status:** Active.
 - **OpenSpec change:** `unify-governed-review`
 - **Outcome:** Every completed Roadmap Develop, Change Initiate, Change Update,
   or Change Execute mutation reaches automatic review before its roadmap,
   plan, or delivery result becomes stable. A new roadmap, first complete plan,
   and first completed delivery always receive a fresh context-independent
-  review. Later review is bounded to the changed surfaces and directly
+  review whose lifecycle-review workflow is itself the isolated context and
+  owns both stages, review records, and its checkpoint without a nested
+  reviewer. Later review is bounded to the changed surfaces and directly
   affected context when that scope remains reliable; a widespread,
   unbounded, or substantively recreated result starts a new independent review
   episode. Every Plan Review selects proportional rigor from scope, risk,
   complexity, uncertainty, invalidated claims, and credible alternative value,
   with an adversarial premise-review mode that may compose read-only OpenSpec
-  Explore. Plan Review and Change Review use parallel two-stage wrappers:
+  Explore. Plan Review and Change Review use symmetric two-stage wrappers:
   receive human or agent-produced review input, then assess and disposition
   every item. Their governing disposition may automatically route a bounded
   correction through the mutation workflow when the presiding workflow's
@@ -332,8 +334,9 @@
   `unify-governed-review` change under the accepted intake model, checkpoint
   its completed delivery, stop under the currently governing Execute contract,
   then separately invoke fresh Change Review as the one delivery-side
-  bootstrap exception. That review obtains findings through upstream Verify
-  and one fresh isolated reviewer and dispositions them without claiming that
+  bootstrap exception. That fresh Change Review context composes upstream
+  Verify, owns both review stages and its records, and dispositions findings
+  without launching a nested reviewer or claiming that
   this delivery proved the not-yet-active automatic handoff. This material
   planning revision itself receives a new fresh independent Plan Review
   episode. Focused scenarios prove new-roadmap review, mandatory first-plan
@@ -716,8 +719,7 @@
 
 ## Next governed action
 
-Use `change-initiate unify-governed-review` to qualify and complete the next
-roadmap item's planning gate. Its existing untracked planning materials remain
-outside this completion checkpoint and must pass Change Initiate's exact gate
-before they supply planning or execution authority. This roadmap pointer
-reports the next eligible action and does not itself approve it.
+Use `change-update unify-governed-review` to reconcile its complete plan with
+the reviewed strategic correction. The corrected plan must then cross fresh
+Plan Review before execution resumes. This roadmap pointer reports the next
+eligible action and does not itself approve it.

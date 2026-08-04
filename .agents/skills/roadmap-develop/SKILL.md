@@ -3,7 +3,7 @@ name: roadmap-develop
 description: Research, propose, maintain, and internally review the minimum viable strategic roadmap for one longer-term project objective without initiating implementation.
 ---
 
-# Develop a roadmap
+# Develop and review a roadmap
 
 ## Eligibility
 
@@ -48,7 +48,24 @@ Before mutation emit the Governance declaration with `Phase: roadmap
 development`, exact objective and authority, approved paths, mode, and
 checkpoint. Review-only entry declares review-record writes only.
 
-## Develop or update the strategy
+## Select the operating mode
+
+- **Authoring mode** researches and forms strategic meaning. It writes only
+  authorized roadmap and support surfaces, validates them, freezes them at an
+  explicit checkpoint, and hands that result to review mode. It cannot declare
+  its own authored result reviewed or stable.
+- **Review mode** reviews one frozen roadmap result. It writes only roadmap-
+  review records and its review checkpoint, never mutates roadmap meaning, and
+  never launches a nested reviewer.
+- A new roadmap or substantively recreated roadmap result starts review mode
+  in one fresh context-isolated lifecycle-review context. A reliable bounded
+  correction returns to the same review context and episode. An unbounded or
+  substantively recreated return closes the prior episode and starts one new
+  fresh review context after authoring mode freezes it.
+- These are two contracts of Roadmap Develop, not a separate `roadmap-review`
+  skill.
+
+## Author the strategy
 
 1. Inspect the real project and perform proportionate primary-source research
    only where it can change the decision.
@@ -63,9 +80,10 @@ checkpoint. Review-only entry declares review-record writes only.
    active sequence unless separately approved.
 6. For a correction, apply the shared impact assessment and mutate only the
    owner-approved affected surfaces.
-7. Validate and checkpoint the mutation before internal review.
+7. Validate and checkpoint the mutation before handing the frozen result to
+   review mode.
 
-## Select review mode and complete both stages
+## Review the frozen strategy
 
 - Every roadmap or governed support-surface mutation enters internal review
   automatically before the result is stable. An eligible owner-requested
@@ -75,9 +93,11 @@ checkpoint. Review-only entry declares review-record writes only.
   closes the episode and starts one new fresh review.
 - For fresh mode select `independent-review`; under Codex request
   `gpt-5.6-sol` with medium reasoning and high reasoning for equivalent
-  high-risk review. Give one context-isolated, read-only reviewer a frozen
-  packet. Use the manual fresh-task route if isolation is unavailable; only an
-  exact owner override may waive mandatory fresh review.
+  high-risk review. Start Roadmap Develop review mode itself in one context-
+  isolated, review-only context with the frozen packet. It owns both stages,
+  review-record writes, and the review checkpoint and does not launch another
+  reviewer. Use the manual fresh-task route if isolation is unavailable; only
+  an exact owner override may waive mandatory fresh review.
 - Stage 1 preserves human and agent input, source, stable label, evidence,
   confidence, remedy, and affected surface. Stage 2 applies the complete
   shared impact assessment, recommendation, disposition, authority result,
@@ -90,11 +110,13 @@ checkpoint. Review-only entry declares review-record writes only.
 
 ## Permitted writes
 
-- Write only owner-approved roadmap and support paths, concise review records
-  in those approved surfaces, authorized future-idea paths, and exact
-  checkpoints.
-- The reviewer remains read-only. Do not create OpenSpec artifacts, edit
-  implementation, accepted specs, another change, or unapproved strategy.
+- Authoring mode writes only owner-approved roadmap and support paths,
+  authorized future-idea paths, and its exact checkpoint. Review mode writes
+  only concise roadmap-review records in approved surfaces and its exact
+  checkpoint.
+- Review mode remains read-only with respect to roadmap meaning. Do not create
+  OpenSpec artifacts, edit implementation, accepted specs, another change, or
+  unapproved strategy.
 - Do not initiate, execute, complete, archive a change, push, or publish.
 
 ## Review and correction gate
@@ -102,8 +124,8 @@ checkpoint. Review-only entry declares review-record writes only.
 - Verify every correction return against Git and durable records. Continue
   bounded review only for reliable bounded impact; renew fresh review only
   after Roadmap Develop freezes a substantively recreated authorized result.
-- Findings never launch another reviewer or grant authority. Preserve source
-  and record the governing disposition separately.
+- Findings never launch another reviewer or grant authority. Review mode
+  preserves the source and records the governing disposition itself.
 - Stop when repeated reframing does not converge, when an owner decision or
   path approval remains, or when review cannot run and has not been exactly
   waived.
@@ -132,8 +154,8 @@ checkpoint. Review-only entry declares review-record writes only.
 - Return a stable reviewed roadmap, one exact owner decision, or a concrete
   blocker. A review-only request with a warranted correction stops for exact
   mutation authority.
-- The next eligible action for one Ready or qualified Active item is
-  separately invoked Change Initiate. Review and roadmap status do not
-  authorize it.
+- The next eligible action for one Ready or qualified Active item is the
+  lifecycle action named by its current gate and reviewed roadmap pointer.
+  Review and roadmap status do not authorize that action.
 - Do not begin another lifecycle action, push, publish, or deploy. End with the
   [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).

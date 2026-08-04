@@ -11,10 +11,13 @@ and stops. Reviewers are read-only advisers. Roadmap Develop, Plan Review, and
 Change Review own dispositions; Change Update and Change Execute own approved
 mutations.
 
-In this standard, the **review owner** is the governing Roadmap Develop, Plan
-Review, or Change Review workflow. A **reviewer** is an isolated adviser;
-Verify, an Explore probe, and a fresh reader are other advisory inputs. None
-of those advisers records, dispositions, routes, or mutates the result.
+In this standard, the **review owner** is Roadmap Develop in review mode, Plan
+Review, or Change Review. For a fresh result, that workflow runs in one
+context-isolated lifecycle-review context and owns both review stages, records,
+and the review checkpoint. It is not an authoring or execution context and does
+not launch a nested independent reviewer. Verify, an Explore probe, and a fresh
+reader are advisory inputs. None of those advisers records, dispositions,
+routes, or mutates the result.
 
 ## Enter the owning review process
 
@@ -43,8 +46,10 @@ presiding workflow.
 
 Review operates in one of two modes:
 
-- **Fresh independent review:** one context-isolated, read-only reviewer
-  receives a frozen bounded packet and no authoring conversation.
+- **Fresh independent review:** the review-owning workflow runs in one
+  context-isolated, review-only context that receives a frozen bounded packet
+  and no authoring or execution conversation. It owns Stage 1, Stage 2, its
+  review records, and its checkpoint without launching a nested reviewer.
 - **Bounded same-context review:** the governing workflow reviews only the
   returned mutation and its directly affected context. Do not call this mode
   independent.
@@ -59,11 +64,12 @@ return reliably identifies the changed surfaces, directly affected context,
 invalidated claims, preserved claims, and limitations.
 
 Use one review episode for a stable result and its reliable bounded
-corrections. A widespread correction, a substantively recreated result, or an
-impact that cannot be bounded closes the prior episode. Freeze the new result
-and start one new fresh episode. A reviewer finding never launches another
-reviewer directly. Stop for lifecycle requalification or owner judgment when
-repeated reframing does not converge.
+corrections. The mutation workflow returns a reliable bounded correction to
+the same review context and episode. A widespread correction, a substantively
+recreated result, or an impact that cannot be bounded closes the prior episode.
+Freeze the new result and start one new fresh review context. A finding never
+launches another reviewer directly. Stop for lifecycle requalification or
+owner judgment when repeated reframing does not converge.
 
 ## Calibrate Plan Review rigor
 
@@ -289,9 +295,12 @@ recorded owner decision when needed, exact affected-surface set, correction
 route, status, resolution evidence, validation, and limitations. Keep records
 concise and link delivery proof rather than copying it.
 
-A reviewer, Verify, Explore probe, or fresh reader never writes repository
-records or launches another reviewer. Only the governing review owner may
-close an episode and start a fresh one after an authorized mutation return.
+Only the governing review owner writes review records and the review
+checkpoint. A separately consulted adviser, Verify, Explore probe, or fresh
+reader never writes repository records or launches a reviewer. The review
+owner never launches a nested independent reviewer; after an authorized
+mutation return, it either continues the same bounded episode or closes that
+episode so one new fresh review context can start.
 
 After a stop, exact owner approval or a decision re-enters Governance
 qualification. Changed Direction, decline, or deferral re-enters Stage 2
