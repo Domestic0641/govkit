@@ -201,3 +201,26 @@ human-oriented source for critical context, decisions, and recommendations.
   preserved roadmap state, profile permissions, and diff hygiene passed.
   Mermaid was not rerun because no Mermaid source changed.
 - **Verdict:** `Ready`.
+
+#### Bounded record-placement return at `6bd295f`
+
+- **Mode and scope:** Bounded Stage 1 and Stage 2 continuation in this same
+  Roadmap Develop review context and episode. The net correction from
+  `26abc78` changes exactly the roadmap, support brief, this dedicated record,
+  Roadmap Develop skill, operations standard, and shared review standard.
+- **Stage 1 result:** The dedicated record has the complete prior episode
+  history; the support brief retains all strategic content from `26abc78` plus
+  only its intended record link; the roadmap and brief both link this record;
+  and the updated contracts keep operational review history separate from
+  governing strategy. Current unstaged OpenSpec plan edits do not overlap this
+  review-record write or invalidate these placement claims.
+- **Remaining evidence:** The support brief still ends with an empty
+  `## Roadmap review episodes` heading, while this record begins its episodes
+  directly at level three. The review section was therefore not fully moved,
+  and this record's heading hierarchy is incomplete.
+- **Stage 2 disposition:** `accept`; bounded record-placement correction with
+  no change to protected strategy. Roadmap Develop authoring mode must remove
+  the empty heading from the brief, add that same level-two heading above the
+  episode history in this record, freeze the two-file correction, and return it
+  to this same review context and episode.
+- **Verdict:** `Ready after corrections`, not yet `Ready`.
