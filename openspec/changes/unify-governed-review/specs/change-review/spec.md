@@ -4,17 +4,28 @@
 
 Change Review SHALL automatically receive first completed delivery and every
 later completed-delivery mutation from Change Execute. It SHALL select fresh
-independent or bounded same-context mode from the result and verified
+independent or bounded main-context mode from the result and verified
 correction identity, complete both review stages, and keep planning,
 implementation, and delivered documentation read-only.
 
-A first or substantively recreated delivery SHALL receive one context-isolated
+A first completed delivery for a reviewed plan generation or an objectively
+new delivery generation SHALL receive one context-isolated
 Change Review workflow selected through the shared `independent-review` profile. Change
 Review SHALL record the profile, harness, requested and actual model and
 reasoning when known, fallback, and limitations. A reliable bounded correction
-MAY return to the same review context and episode. Acceptance SHALL remain blocked while
+MAY return to the presiding main-agent context and episode. New-generation eligibility
+SHALL require a core outcome, principal requirement, architecture or authority
+model, major risk, or proof-strategy change that invalidates prior judgment;
+surface volume or cleanup alone SHALL NOT qualify. Change Review SHALL record a
+budget key distinct from roadmap and plan targets. A successor delivery
+generation created during active fresh Change Review SHALL wait for a new top-
+level session. Acceptance SHALL remain blocked while
 any blocking finding, required correction, pending decision, unreliable
 correction identity, or stale affected review claim remains.
+The isolated fresh Change Review invocation SHALL be terminal after completing
+both stages, writing its review records, and returning one consolidated packet.
+It SHALL NOT be resumed or followed up. The presiding main-agent context SHALL
+perform every bounded Change Review recheck without dispatching a reviewer.
 
 #### Scenario: First completed delivery arrives
 - **WHEN** Change Execute checkpoints first completed delivery
@@ -24,9 +35,9 @@ correction identity, or stale affected review claim remains.
 - **WHEN** Change Execute returns a verified bounded-continuation impact set
 - **THEN** Change Review assesses changed and directly affected context without calling that review independent
 
-#### Scenario: Delivery is substantively recreated
-- **WHEN** Change Execute returns a substantively recreated result
-- **THEN** Change Review closes the prior episode and starts one fresh independent episode
+#### Scenario: Delivery requires renewed fresh review
+- **WHEN** Change Execute creates a new delivery generation during active fresh Change Review
+- **THEN** Change Review closes the episode and stops with a frozen packet for a new top-level session
 
 #### Scenario: Reviewed delivery is stable
 - **WHEN** both stages leave no blocking item, stale affected claim, or required decision
@@ -39,7 +50,7 @@ completed delivery whether or not a new mutation caused the entry and whether
 or not the result has a prior review checkpoint. Change Review SHALL run the
 applicable fresh or bounded mode, receive human and agent findings, and produce
 review-owned findings, impact assessments, recommendations, dispositions,
-evidence, and a checkpoint.
+evidence, and episode checkpointing.
 
 The review request SHALL NOT by itself authorize planning or implementation
 mutation. Unless the same Direction separately authorizes an exact correction
@@ -76,6 +87,22 @@ Stage 2 MAY route a bounded correction automatically when existing qualified
 authority covers it. Otherwise it SHALL stop for exact owner authority,
 judgment, strategic routing, or a separate outcome. Neither verification nor
 review findings SHALL grant mutation authority.
+
+Stage 1 SHALL complete before Stage 2 forms one consolidated correction batch.
+The presiding main-agent context SHALL inspect the returned delivery and MAY
+route one further batch only for a defect newly introduced or newly exposed by
+the first batch. Another blocking cycle SHALL stop. The initial execution,
+review records, permitted correction batches, and bounded rechecks SHALL share
+one unpublished provisional tip and finalize one durable delivery-episode
+commit.
+
+Before routing a roadmap or plan mutation owner, Change Review SHALL finalize
+the current delivery episode. Roadmap Develop and Change Update SHALL own
+separate linked successor episode commits, and resumed Change Execute SHALL
+open a successor delivery episode after those dependencies stabilize. The
+presiding main-agent context MAY bounded-review that successor when delivery-
+generation meaning remains reliable without resuming the isolated reviewer. A later owner response after a finalized
+stop SHALL likewise open a successor rather than amend the predecessor.
 
 When a user names a store or the environment reliably detects one, Change
 Review SHALL first verify that the installed CLI supports store discovery and
@@ -200,19 +227,20 @@ plan, roadmap trace, tasks, implementation, evidence and limitations, prior
 review and findings, Git scope, standards, changed and affected surfaces,
 correction identity, and review-owned paths.
 
-First delivery and a substantively recreated result SHALL enter fresh
-independent review. A reliable bounded continuation SHALL enter same-context
+First delivery for a reviewed plan generation and an objectively new target
+generation SHALL enter fresh independent review, subject to the one-fresh-per-
+generation-per-top-level-session limit. A reliable bounded continuation SHALL enter main-context
 review of changed and directly affected surfaces. Repository state alone SHALL
 NOT activate either mode, and review SHALL NOT inherit implementation mutation
 authority.
 
 #### Scenario: First delivery enters review
 - **WHEN** Change Execute completes and checkpoints first delivery
-- **THEN** review reconstructs the result independently and declares only review-record-and-checkpoint write authority
+- **THEN** review reconstructs the result independently and declares only review-record and episode-checkpoint write authority
 
 #### Scenario: Remediation enters bounded review
 - **WHEN** Change Execute returns a verified bounded correction identity
-- **THEN** Change Review remains in the same review context and episode and inspects only changed and directly affected surfaces
+- **THEN** the presiding main agent remains in the episode and inspects only changed and directly affected surfaces without dispatching a reviewer
 
 #### Scenario: Implementation is incomplete
 - **WHEN** qualification finds incomplete required execution or correction work
@@ -220,7 +248,7 @@ authority.
 
 #### Scenario: Correction identity is unreliable
 - **WHEN** the checkpoint or affected-surface set cannot support bounded review
-- **THEN** Change Review refuses a bounded pass and routes a fresh episode or requalification
+- **THEN** Change Review refuses a bounded pass and routes requalification or a frozen new-session review packet
 
 ### Requirement: Findings and owner-controlled correction routing
 
@@ -273,12 +301,12 @@ workflows SHALL NOT certify their corrections.
 - **THEN** Change Review resolves the item without requesting another owner choice
 
 #### Scenario: Remediation completes
-- **WHEN** Change Execute returns its correction checkpoint and identity
-- **THEN** Change Review verifies bounded continuation or starts a new episode as required
+- **WHEN** Change Execute returns its amended episode tip and correction identity
+- **THEN** Change Review verifies bounded continuation or stops with a new-session packet as required
 
-#### Scenario: Another correction follows bounded review
-- **WHEN** bounded Change Review dispositions another authorized correction
-- **THEN** the next delivery returns for review while verified unaffected claims remain valid
+#### Scenario: Follow-up correction follows bounded review
+- **WHEN** bounded Change Review finds a defect newly introduced or exposed by the consolidated batch
+- **THEN** one follow-up delivery batch may return while unaffected claims remain valid, after which another blocking cycle stops
 
 #### Scenario: Owner responds after a stop
 - **WHEN** the owner supplies a decision, approval, changed direction, decline, or deferral

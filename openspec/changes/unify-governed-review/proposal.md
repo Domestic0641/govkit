@@ -22,12 +22,29 @@ without giving findings or reviewers mutation power.
   authorizes review-owned findings, recommendations, and records only; without
   separately qualified roadmap, planning, or execution authority, no
   correction may be implemented until the owner approves it.
-- Require a new roadmap, first complete plan, and first completed delivery to
-  enter one fresh context-isolated review workflow that owns both stages,
-  review records, and its checkpoint without a nested reviewer. Later mutations use bounded
-  same-context review only when their changed and directly affected surfaces
-  are reliable; unbounded or substantively recreated results start a new
-  independent-review episode.
+- Require a genuinely new roadmap, first complete plan, and first completed
+  delivery for a reviewed plan generation to enter one fresh context-isolated
+  review workflow that owns both stages and its review records without a
+  nested reviewer. A later result is fresh-eligible only when its core outcome,
+  principal requirements, architecture or authority model, major risk, or
+  proof strategy changes enough to invalidate the prior judgment. The durable
+  budget key is top-level session plus lifecycle owner, target, and generation;
+  roadmap, plan, and delivery are distinct targets. A generation created by a
+  correction inside fresh review is renewed-fresh work and returns a frozen
+  successor packet for a new session rather than launching there.
+- Make every fresh reviewer invocation terminal after it returns one complete
+  Stage 1 and Stage 2 record and consolidated findings packet. The presiding
+  main-agent context applies any authorized correction and performs every
+  bounded recheck itself; it never resumes, follows up with, or replaces the
+  isolated reviewer for bounded work.
+- Make one review episode the durable checkpoint unit. Its initial mutation,
+  review record, consolidated correction batch, bounded recheck, and at most
+  one newly introduced-defect follow-up batch share one unpublished
+  provisional commit and finalize one durable commit when stable or safely
+  stopped. Intermediate returns and review-record edits create no standalone
+  commits. A cross-lifecycle correction or qualified stop finalizes the current
+  episode; each next mutation owner opens one linked successor episode and
+  commit, and a later response never rewrites the finalized predecessor.
 - Apply proportional rigor to every Plan Review. Calibration uses scope, risk,
   complexity, uncertainty, invalidated claims, and the value of credible
   alternatives. The highest adversarial-premise tier may compose
@@ -46,14 +63,14 @@ without giving findings or reviewers mutation power.
 - Permit Stage 2 to route a bounded correction automatically through Change
   Update or Change Execute when the presiding workflow's already-qualified
   authority covers the exact correction and protected meaning is unchanged.
-  Review workflows write only their records and checkpoints and never mutate
-  reviewed meaning or delivery. A
+  Review workflows write only their records and never mutate reviewed meaning
+  or delivery; they may checkpoint exact returned paths without editing them. A
   material choice, authority gap, or unbounded consequence stops for owner
   judgment or new authority.
-- Require mutation workflows to return a prior checkpoint, correction
-  checkpoint, changed surfaces, directly affected context, invalidated claims,
-  limitations, and an episode-continuation or episode-renewal identity. They
-  never certify their own correction.
+- Require mutation workflows to return the episode base, current provisional
+  tree, changed surfaces, directly affected context, invalidated claims,
+  limitations, and a bounded-continuation, new-session-renewal, or
+  requalification identity. They never certify their own correction.
 - Add one declarative isolated-agent profile surface shared by lifecycle review
   owners and documentation fresh readers. Workflows select semantic
   profiles rather than embedding model names; harness mappings select model
@@ -98,7 +115,8 @@ without giving findings or reviewers mutation power.
   permits eligible owner-triggered review without mutation authority, requires
   fresh isolated review mode for a new roadmap or substantively recreated
   strategy, permits same-episode bounded review of reliable corrections, and
-  separates roadmap authoring writes from review-record/checkpoint writes.
+  separates roadmap authoring writes from review-record writes, and finalizes
+  both through one episode-atomic roadmap commit.
   Operational findings and dispositions live in a dedicated project-owned
   roadmap review record linked from the roadmap and support brief, leaving the
   brief human-oriented strategy and decision context.
@@ -135,8 +153,8 @@ without giving findings or reviewers mutation power.
 - **Roadmap trace:** V1 roadmap item 7, the canonical support brief, its
   dedicated roadmap review record, maintained flowchart, shared review
   contract, Roadmap Develop contract, and profile permissions were reconciled
-  and reviewed through roadmap checkpoint
-  `cdf090bc9c8db5ab5033bceea272de2768564cd4`. Item 7 is `Active` and points
+  and reviewed through episode-atomic roadmap checkpoint
+  `9c430f63505481cf93002abcda98644321d30856`. Item 7 is `Active` and points
   to this Change Update without changing its approved outcome, dependencies,
   or sequence. The bounded per-action wording correction at `b1f61d2` aligns
   the brief with the already-approved automatic Change Review handoff and is
@@ -179,22 +197,26 @@ without giving findings or reviewers mutation power.
 #### Automated Evidence 1: Governed mutations enter the correct review mode and rigor
 
 - **Check:** Exercise new-roadmap, first-plan, first-delivery, bounded plan and
-  delivery correction, substantively recreated plan and delivery, repeated
-  correction, unbounded-impact, and manual human-trigger scenarios. Exercise
+  delivery correction, successor plan and delivery generations, cross-
+  lifecycle correction, stop/re-entry, unsafe-amend, repeated correction,
+  unbounded-impact, and manual human-trigger scenarios. Exercise
   every Plan Review rigor tier, including adversarial read-only Explore; the
   `independent-review` and `fresh-reader` profiles; Codex default, escalation,
   unavailable-selector fallback, and recorded requested-versus-actual
   configuration; and validation of an illustrative future-harness mapping
   without enabling that harness.
 - **Expected result:** Every governed mutation enters review automatically;
-  every eligible human review request runs even without a mutation; first
-  results use one context-isolated review workflow; later review stays bounded only
-  with a reliable impact set; renewed episodes are explicit and nonrecursive;
+  every eligible human review request runs even without a mutation; each new
+  target generation uses at most one context-isolated review workflow in one
+  top-level session; later review stays bounded only with a reliable impact
+  set; renewed fresh need returns a frozen packet for a new session;
   Plan Review rigor is proportional in both modes; semantic profile selection
   is separate from harness-specific model and reasoning mapping; both isolated-
   agent roles use the same validated interface; fallback is disclosed; a future
   harness can add mappings without workflow rewrites; and manual review
-  creates no mutation authority.
+  creates no mutation authority; each episode finalizes one durable commit;
+  and cross-lifecycle work uses linked successor commits without rewriting a
+  predecessor.
 
 #### Automated Evidence 2: Two-stage review preserves ownership and authority
 
@@ -210,10 +232,12 @@ without giving findings or reviewers mutation power.
   every item through the migrated impact-assessment method and records a
   recommendation, correction class, authority result, and route; only
   qualified Direction or inherited workflow authority permits mutation;
-  review workflows mutate only review records and checkpoints; Update and Execute return exact
+  review workflows mutate only review records; Update and Execute return exact
   correction identities; Change Review assesses roadmap/change/delivery
   alignment and routes strategic and plan corrections in dependency order
-  without mutating either; and no workflow self-certifies.
+  without mutating either; all Stage 1 findings precede one consolidated
+  correction batch; at most one follow-up batch repairs newly introduced or
+  newly exposed defects before a mandatory stop; and no workflow self-certifies.
 
 #### Automated Evidence 3: The real change uses the new Plan and Change Review gates
 
@@ -228,14 +252,17 @@ without giving findings or reviewers mutation power.
   claiming store proof. After installation makes the new contracts
   active, use `add-toolkit-installation` as the first genuine automatic
   execution-to-review transition. If Stage 2 routes an authorized correction,
-  execute it and review the returned impact in bounded or renewed-independent
-  mode as its identity requires.
+  execute one consolidated batch and have the presiding main agent review the
+  returned impact in bounded mode without dispatching a reviewer. If renewed
+  fresh review is warranted, freeze a packet and
+  stop for a new top-level session.
 - **Expected result:** The revised plan and first delivery each receive a
   context-independent review without mislabeling this delivery's transport as
   automatic; installation demonstrates the first genuine automatic delivery
-  handoff; bounded corrections use existing qualified authority when
-  available; material corrections stop; and stable results emerge without
-  reviewer-triggered recursion.
+  handoff; each bootstrap review episode produces one commit rather than a
+  commit per mutation or record handoff; bounded corrections use existing
+  qualified authority when available; material corrections stop; and stable
+  results emerge without reviewer-triggered recursion.
 
 ### Human Acceptance
 
@@ -252,7 +279,8 @@ without giving findings or reviewers mutation power.
   boundary between automatic bounded correction and a required owner decision,
   distinguishes review rigor from host model selection, and can question or
   refine the acceptance plan without that preview being recorded as
-  acceptance.
+  acceptance, and can identify the one-commit episode and new-session renewal
+  boundaries.
 - **Timing:** After corrected delivery reaches stable Change Review acceptance readiness
 
 #### Human Acceptance 2: An owner can predict two-stage delivery disposition

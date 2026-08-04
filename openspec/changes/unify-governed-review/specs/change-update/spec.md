@@ -9,12 +9,16 @@ creation with Change Initiate and the selected upstream creation workflow,
 retain the active parent phase when embedded, edit no implementation, authorize
 no delivery, and review or certify no correction.
 
-Every checkpointed complete-plan mutation SHALL return the prior plan and review checkpoints,
-correction checkpoint, changed planning surfaces, directly affected context,
+Every complete-plan mutation SHALL return the episode base, current unpublished
+provisional tree, changed planning surfaces, directly affected context,
 invalidated and preserved claims, limitations, unresolved uncertainty, and
-one justified identity: `bounded episode continuation`, `substantively
-recreated result`, or `unbounded - requalification required`. It SHALL hand
-the result automatically to Plan Review.
+one justified identity: `bounded episode continuation`, `new-session fresh
+renewal required`, or `unbounded - requalification required`. It SHALL amend
+the scope-clean provisional plan-episode tip when safe and hand
+the result automatically to Plan Review. When invoked from another lifecycle
+review, Change Update SHALL begin only after that predecessor episode is
+finalized, SHALL own one linked `update:` successor episode commit, and SHALL
+return its final commit and successor link without amending the predecessor.
 
 #### Scenario: Complete pre-execution plan needs correction
 - **WHEN** an authorized response requires an existing complete plan to change before execution
@@ -28,9 +32,9 @@ the result automatically to Plan Review.
 - **WHEN** execution is active and an authorized response requires a planning-artifact edit
 - **THEN** execution retains parent identity, embeds Change Update, and resumes only after Plan Review returns a stable corrected plan and applicable authority
 
-#### Scenario: Update is widespread
-- **WHEN** a correction substantively recreates the complete plan
-- **THEN** Change Update records that identity and Plan Review starts a fresh independent episode
+#### Scenario: Update creates a new target generation during review
+- **WHEN** a correction during active fresh Plan Review changes a generation criterion enough to invalidate prior judgment
+- **THEN** Change Update records new-session fresh renewal and Plan Review stops with a frozen successor packet
 
 #### Scenario: Delivery needs only implementation alignment
 - **WHEN** correction aligns delivery to unchanged protected plan meaning
@@ -104,8 +108,8 @@ remains one coherent change, Update SHALL reconcile every affected planning,
 proof, acceptance, dependency, risk, record, and roadmap-trace surface while
 preserving stable labels and unaffected decisions.
 
-After any checkpointed plan mutation, Update SHALL return the correction
-checkpoint, affected-surface set, invalidated and preserved claims, and exact
+After any plan mutation, Update SHALL return the episode base, provisional
+tree, affected-surface set, invalidated and preserved claims, and exact
 correction identity automatically to Plan Review. A no-change or
 implementation-only assessment SHALL return its recommendation without a
 checkpoint or review trigger. Plan Review, rather than Update or a separately
@@ -160,7 +164,9 @@ remain read-only.
 
 **Reason:** Change Update is a mutation workflow and may not launch or certify
 review. Every complete-plan mutation now returns automatically to Plan Review,
-which selects bounded or renewed-independent mode and proportional rigor.
+whose presiding main agent selects bounded review without dispatching a
+reviewer or stops with a new-session renewal
+packet and applies proportional rigor.
 
 **Migration:** Human or agent input is dispositioned by the active Plan Review
 or Change Review wrapper. Change Update applies only an authorized plan

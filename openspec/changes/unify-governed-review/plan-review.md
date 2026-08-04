@@ -1204,3 +1204,473 @@
   the existing authorized sequence, subject to ordinary Change Execute
   eligibility, authority, overlap, safety, and evidence gates. This Plan
   Review authorizes no execution by itself.
+
+## Change Update episode: episode-atomic review correction
+
+- **Input and authority:** The owner directed bounded roadmap, plan, and
+  delivery corrections for episode-atomic review commits, objective fresh-
+  review eligibility, one fresh context per target generation per top-level
+  session, consolidated correction batches, and a finite convergence limit.
+  The exact override waives intermediate mutation-handoff and review-record
+  commits for this target and permits one provisional amend-only plan episode
+  tip. It does not waive Plan Review, validation, scope or authority checks,
+  Human Acceptance, Change Complete, or publication and unrelated-work
+  prohibitions.
+- **Episode base:** Roadmap episode commit
+  `9c430f63505481cf93002abcda98644321d30856`. The worktree was clean at entry.
+- **Correction identity:** `new plan generation`. The prior plan made fresh
+  review renewal depend materially on edit breadth and allowed checkpoint-per-
+  handoff behavior. This correction changes the governance and durability
+  architecture, so one fresh Plan Review is objectively warranted. Under the
+  override it is the only fresh Plan Review context permitted for this target
+  generation in this top-level session.
+- **Changed planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, this
+  `plan-review.md`, and the deltas for `governed-review`, `governed-work`,
+  `roadmap-development`, `plan-review`, `change-initiation`, `change-update`,
+  `change-execution`, and `change-review`.
+- **Reconciled meaning:** A target generation is new only when a core outcome,
+  principal requirement, architecture or authority model, major risk, or proof
+  strategy invalidates prior judgment. Surface volume and cleanup are
+  insufficient. One generation receives one fresh context per top-level
+  session; renewed fresh need produces a frozen new-session packet. Stage 1
+  completes before one consolidated correction batch, followed by a bounded
+  same-context recheck and at most one newly introduced-defect follow-up.
+  Initial mutation, records, corrections, and rechecks finalize as one durable
+  episode commit, with amendment allowed only for a scope-clean unpublished
+  dependency-free `HEAD` whose base remains reliable.
+- **Preserved meaning:** Review remains mandatory and non-self-certifying;
+  findings remain advisory; Governance retains lifecycle and authority
+  routing; review workflows do not mutate roadmap, plan, or delivery meaning;
+  Plan Review retains proportional rigor and acceptance preview; Change Review
+  retains Verify composition, delivery evidence resolution, roadmap alignment,
+  Human Acceptance, and the completion boundary.
+- **Validation before fresh review:** Target strict validation passes; all-item
+  strict validation passes `13/13`; strict UTF-8 and local Markdown-link checks
+  pass; all four design Mermaid diagrams render; and `git diff --check` passes.
+- **Handoff:** Create one unpublished provisional `update:` tip containing the
+  complete correction and this record. The single fresh Plan Review workflow
+  owns both stages, launches no nested reviewer, may write only this record and
+  checkpoint the existing episode tip, and returns either a stable verdict or
+  one consolidated correction packet for same-context bounded recheck. Renewed
+  fresh need stops for a new top-level session.
+
+## Fresh Plan Review of episode-atomic generation `80d8cad`
+
+- **Trigger and authority:** Automatic fresh Plan Review handoff from the
+  Change Update generation at
+  `80d8cadeb526eaa70ceb63cb04e4b603f3d9fc9a`. The owner-authorized episode
+  override permits this workflow to append only this record and amend it into
+  the existing unpublished tip. It waives the separate reviewer launch and
+  intermediate review-record commit, but not review, validation, scope,
+  authority, Human Acceptance, completion, publication, or unrelated-work
+  boundaries.
+- **Mode and episode:** Fresh independent review. This context is the isolated
+  lifecycle-review owner, owns both stages and this record, and launched no
+  nested reviewer. The frozen generation has tree
+  `fa1efe8ea91fd3970441161b2893ad774f051277` and direct episode base
+  `9c430f63505481cf93002abcda98644321d30856`.
+- **Rigor:** `Adversarial premise review`. The generation changes
+  cross-lifecycle review ownership, authority-preserving correction routes,
+  convergence, and Git-history semantics. Failure is difficult to unwind,
+  nested correction routes create consequential interactions, and several
+  credible episode-boundary designs exist. File count and plan length did not
+  determine this tier. No Explore probe was used because the repository's
+  exact Git topology and normative routes exposed the material alternatives
+  directly.
+- **Configuration:** Semantic profile `independent-review`; Codex harness;
+  requested model `gpt-5.6-sol`; requested reasoning `high`. The host did not
+  expose actual model or reasoning values, so no actual-selector claim is
+  made. The exact owner override supplied the fresh isolated workflow
+  directly; no fallback or additional reviewer was used.
+- **Packet identity and safety:** `HEAD` matched the named provisional tip,
+  its direct parent matched the roadmap episode base, and the worktree and
+  index were clean. The commit changes only twelve declared change-local
+  planning paths, is the leaf of all locally known history, and is contained
+  only by local `main`. `origin/main` and the other advertised remote branch
+  remain behind and do not contain the tip. The pre-review SHA-256 of this
+  record was
+  `644fee0d7c538744f8f4ccca7f2ba25f06a1ff99543249172b6e25f8584af739`.
+- **Packet and sources:** Every proposal, design, task, delta, and prior review
+  episode under this change; retained findings and evidence; V1 roadmap item
+  7, its support brief, maintained flow, and dedicated review record;
+  relevant accepted specifications; Governance and applicable standards;
+  current operational skills and profile configuration; pending-change
+  overlap; OpenSpec status and validation; and Git history and the complete
+  `9c430f6..80d8cad` diff.
+
+### Stage 1 findings
+
+#### Review Finding 16: Episode-atomic commits are not closed under nested lifecycle correction or stop re-entry
+
+- **Source and reviewed target:** Review-workflow finding against generation
+  `80d8cad`; high confidence from direct comparison of the one-commit episode
+  requirement, Change Review's roadmap-and-plan correction routes, Git's
+  linear parent relation, and the stop/re-entry contract.
+- **Claim and concern:** The plan requires each roadmap, plan, or delivery
+  review episode to own one amend-only `HEAD` commit, including its mutation,
+  review record, correction batches, and rechecks. It also requires an active
+  delivery review to route a plan correction through Change Update and Plan
+  Review, or a strategic correction through Roadmap Develop before Change
+  Update, and then resume Change Execute. It does not define a realizable Git
+  topology or episode transition for those nested routes. A child plan or
+  roadmap commit makes the delivery tip non-`HEAD` and dependent, so it can no
+  longer be amended. Amending the delivery tip instead would collapse two or
+  three lifecycle episodes, owners, record sets, and checkpoint prefixes into
+  one commit. The same gap appears when an episode finalizes at an owner or
+  authority stop and the later qualified response resumes correction.
+- **Evidence and affected surface:** Proposal one-commit and safely-stopped
+  promises; design decisions 7, 10, and 11; the Change Review roadmap/plan
+  correction loop; `governed-review` one-commit, convergence, and stop
+  requirements; plan, update, execution, and delivery-review episode
+  requirements; operations behavior planned by tasks 8.1 and 8.3; rollback,
+  proof, acceptance, and tasks 8.6-8.7. Current operations only supports a
+  new explicit-path commit at each handoff and therefore supplies no hidden
+  resolution.
+- **Confidence and limitation:** High for the contradiction. This review did
+  not implement competing branch or worktree designs because both are outside
+  review authority and generalized orchestration is a non-goal.
+- **Suggested remedy:** Define one lifecycle episode as owning one commit and
+  close it before a correction crosses to another lifecycle mutation owner.
+  The roadmap or plan correction then receives its own episode commit; later
+  delivery resumes in a successor delivery episode linked to the stopped
+  result. State whether the same review context may perform a bounded review
+  of that successor and which claims remain valid. Define how an exact owner
+  response continues from a safely stopped commit without reopening or
+  rewriting a finalized episode. Also define the durable identities: episode
+  base, exact provisional Git tree for each return, final commit reported
+  after creation, retained commit message/prefix, and linked predecessor and
+  successor episodes.
+- **Input classification:** Review finding, advisory; it supplies no mutation
+  authority.
+
+#### Review Finding 17: New-generation eligibility and the one-fresh budget give conflicting routes
+
+- **Source and reviewed target:** Review-workflow finding against generation
+  `80d8cad`; high confidence from direct comparison of the shared, Plan
+  Review, Change Review, Update, Execute, and Roadmap Develop deltas.
+- **Claim and concern:** The plan says every objectively new plan or delivery
+  generation receives fresh review and separately limits each generation to
+  one fresh context per top-level session. Its correction scenarios instead
+  send a newly created generation to a new top-level session because the prior
+  generation already consumed fresh review. A successor generation has not
+  consumed its own per-generation allowance, so both `fresh now` and `freeze
+  for a new session` satisfy different controlling statements. The packet
+  also does not define whether plan and delivery generations use separate
+  budget keys, which could accidentally make a fresh Plan Review suppress the
+  required first-delivery Change Review.
+- **Evidence and affected surface:** Proposal mode and renewal promises;
+  design decision 3 and both mode diagrams; `governed-review` mode scenarios;
+  the Plan Review, Change Review, Change Update, Change Execute, and Roadmap
+  Develop generation clauses; tasks 8.2-8.3 and 8.6; Automated Evidence 1 and
+  3; Human Acceptance 1; and new-session packet and convergence records.
+- **Confidence and limitation:** High for the conflicting route. The roadmap
+  target consistently values a new-session stop for genuine renewed-fresh
+  need, so no new strategic choice appears necessary if the plan makes that
+  selected consequence explicit.
+- **Suggested remedy:** Define the generation identity and fresh-budget key
+  explicitly, including lifecycle owner, target, generation, and top-level
+  session. State that the first roadmap, first plan, and first delivery are
+  distinct review targets. If a correction invalidates reviewed generation
+  `G`, close `G`, create a successor-generation packet, and require that
+  successor's fresh review to start in a new top-level session; do not imply
+  that `G+1` already consumed its own context. Reconcile every scenario and
+  diagram to that one route.
+- **Input classification:** Review finding, advisory; it supplies no mutation
+  authority.
+
+#### Review Finding 18: The plan defines two incompatible permission identifiers
+
+- **Source and reviewed target:** Review-workflow finding against generation
+  `80d8cad`; high confidence from the design example and the delivered profile
+  configuration that task 8 will update.
+- **Claim and concern:** The design's canonical JSON example changes the
+  independent-review permission to
+  `review-record-and-episode-checkpoint-only`, while the actual declarative
+  configuration and prior accepted plan use
+  `review-record-and-checkpoint-only`. No migration, schema change, or
+  consumer update selects one identifier. A literal validator or consumer can
+  therefore accept the design and reject the file, or preserve the file and
+  violate the example.
+- **Evidence and affected surface:** Design decision 13 and JSON example;
+  profile contract and actual configuration; task 8.3 profile reconciliation;
+  task 8.6 profile validation; owner guidance and every review owner that
+  records the effective permission.
+- **Confidence and limitation:** High. The semantic boundary is otherwise
+  consistent: review records and episode checkpointing are allowed, reviewed
+  meaning and delivery mutation are not.
+- **Suggested remedy:** Preserve the existing
+  `review-record-and-checkpoint-only` identifier unless the plan intentionally
+  specifies and tests a schema migration. Align the design example, task, and
+  validators to the selected literal and remove the nearby duplicated
+  `records and record` wording while editing that passage.
+- **Input classification:** Review finding, advisory; it supplies no mutation
+  authority.
+
+### Stage 2 dispositions and consolidated correction packet
+
+- **Review Finding 16 assessment and disposition:** The concern is verified.
+  It affects architecture, ownership, Git operations, failure and recovery,
+  rollback, validation, evidence, acceptance timing, and convergence, but not
+  roadmap item 7's outcome. `accept`; blocking `material plan change` within
+  the authorized item. Governing recommendation: use explicit episode closure
+  and successor episodes at cross-lifecycle or qualified-stop boundaries,
+  preserve one owner and one commit per episode, and make identity and amend
+  safety executable. Route through Change Update and return the exact bounded
+  impact to this review episode.
+- **Review Finding 17 assessment and disposition:** The concern is verified.
+  It affects mode selection, isolation, recursion prevention, review packets,
+  proof, and owner predictability. `accept`; blocking `bounded correction` of
+  the already selected new-session-renewal decision. Governing recommendation:
+  define generation and budget scope once, distinguish roadmap/plan/delivery
+  targets, and reconcile all routes to successor review in a new top-level
+  session. Route in the same Change Update batch.
+- **Review Finding 18 assessment and disposition:** The concern is verified.
+  It affects the machine-readable profile contract, validators, review-owner
+  permissions, and documentation accuracy. `accept`; blocking `bounded
+  correction`. Governing recommendation: retain the existing literal, align
+  its example and consumers, and test exact-string consistency in the same
+  batch.
+- **Authority result:** This review may change only this record. The owner-
+  directed episode correction already establishes the target and planning
+  result, and the three findings reconcile that result without changing the
+  roadmap outcome, sequence, authority boundary, accepted non-goals, or
+  acceptance claims. The parent Change Update workflow must verify its exact
+  mutation authority, then may apply one consolidated batch. No additional
+  owner design decision is required by the current evidence.
+- **Exact changed and affected surfaces:** `proposal.md`; `design.md` decisions
+  3, 7, 10, 11, and 13, diagrams, risks, migration, rollback, and open
+  questions; `tasks.md` 8.1-8.3 and 8.6-8.7; deltas for `governed-review`,
+  `roadmap-development`, `plan-review`, `change-initiation`, `change-update`,
+  `change-execution`, and `change-review`; this record; the planned shared
+  review and operations contracts; Roadmap Develop, Initiate, Plan Review,
+  Update, Execute, and Change Review skills; profile validation and owner
+  guidance; Automated Evidence 1-3; and Human Acceptance 1. Accepted specs,
+  roadmap strategy, maintained roadmap flow, current implementation,
+  successor plans, and Human Acceptance results remain outside the correction
+  write set.
+- **Required correction content:** (1) settle the linear Git topology for a
+  delivery finding that routes through roadmap and/or plan correction; (2)
+  settle stop-finalization and later owner-response continuation; (3) specify
+  exact tree, base, final-commit, message-prefix, predecessor/successor, and
+  fail-closed publication/dependency safety evidence; (4) define generation
+  and fresh-budget scope and one new-session route; and (5) use one profile
+  permission identifier. Preserve the one-commit-per-episode objective without
+  using branches, worktrees, a controller, or shared mutation authority as an
+  unstated solution.
+- **Correction identity and return:** Expected `bounded episode
+  continuation`. The core outcome, lifecycle-review-owner architecture,
+  review/mutation authority separation, two-stage method, proportional rigor,
+  major risk, proof labels, acceptance labels, roadmap dependencies, and
+  non-goals remain reliable. Return exact changed surfaces, directly affected
+  context, provisional tree, invalidated and preserved claims, validation,
+  and limitations to this same review context for one bounded recheck. If the
+  correction instead introduces shared multi-owner commits, branch/worktree
+  orchestration, or changes the roadmap's new-session decision, identify it
+  as unbounded and stop for requalification.
+- **Invalidated claims:** The current plan has not yet proved that every
+  cross-lifecycle correction can preserve one commit per episode, that a
+  safely stopped episode can resume coherently, that new-generation routing is
+  deterministic, or that the profile example matches the delivered schema.
+  The reported strict, link, UTF-8, Mermaid, and diff checks remain valid only
+  for structure and syntax and do not establish those semantic claims.
+- **Preserved claims:** Mandatory review, one fresh lifecycle-review owner with
+  no nested reviewer, review-record-only meaning changes, advisory findings,
+  separately qualified mutation authority, symmetric stages, complete impact
+  assessment, Plan Review rigor and acceptance preview, Change Review Verify
+  composition and roadmap alignment, stable evidence and acceptance labels,
+  bootstrap limitations, and the no-push/no-publication/no-controller
+  boundaries remain supported.
+- **Tests required after correction:** Exercise clean normal episode
+  finalization; one bounded same-lifecycle correction; an owner/authority stop
+  and later qualified response; unsafe published, non-`HEAD`, dependent,
+  unrelated-path, and unreliable-base cases; delivery review routing only a
+  plan correction; delivery review routing roadmap then plan correction;
+  resumed delivery and linked successor evidence; first roadmap, first plan,
+  first delivery, bounded correction, successor generation, and new-session
+  renewal decision cases; separate plan/delivery budget keys; exact profile
+  literal validation; target and all-item strict OpenSpec validation; focused
+  route, link, UTF-8, Mermaid, scope, history, and `git diff --check` checks.
+- **Automated Evidence preview:** Automated Evidence 1 must prove the corrected
+  generation table, atomic episode boundaries, safety failures, and one
+  durable commit for each actual episode. Automated Evidence 2 must prove the
+  roadmap-plus-plan delivery correction topology and preserved authority and
+  claims across successor episodes. Automated Evidence 3 must use this plan
+  review and the later execution/Change Review path without claiming automatic
+  bootstrap transport or store support that did not run.
+- **Human Acceptance preview:** Human Acceptance 1 still asks the owner to
+  predict Plan Review mode, rigor, profile, authority, proof, and the corrected
+  episode/new-session boundary. Human Acceptance 2 still asks the owner to
+  trace delivery findings through roadmap, plan, delivery, evidence, and the
+  human-decision boundary. Both remain necessary because automated assertions
+  cannot prove owner comprehension, and neither opens before corrected
+  delivery reaches stable Change Review acceptance readiness. This preview is
+  not acceptance; questions or feedback remain welcome through the active
+  review workflow.
+- **Independent validation:** OpenSpec status reports every Apply-required
+  artifact complete. Target strict validation passed; all-item strict
+  validation passed `13/13`; strict UTF-8 decoding passed for all 16
+  change-local Markdown/YAML files checked; focused local Markdown targets
+  passed; all four design Mermaid diagrams rendered successfully; and
+  `git diff --check 9c430f6..HEAD` passed. The enabled Codex profile mapping is
+  structurally complete. No live handoff, store, external harness, delivery,
+  Human Acceptance, completion, push, or publication was exercised.
+- **Verdict:** `Ready after corrections`, not `Ready`. Review Findings 16-18
+  form one blocking correction packet. Stage 1 is complete, and no other
+  supplied or discovered item remains undispositioned.
+
+## Consolidated Change Update return for Review Findings 16-18
+
+- **Authority and episode:** The owner-authorized Change Update applied the
+  complete fresh-review packet as one bounded batch. Episode base remains
+  `9c430f63505481cf93002abcda98644321d30856`; the provisional `update:` tip is
+  the amended descendant of reviewed commit `57ff181`. No new reviewer,
+  independent episode, owner choice, roadmap mutation, implementation, or
+  unrelated path was introduced.
+- **Review Finding 16 — resolved:** The plan now makes one mutation owner the
+  episode boundary. Same-owner initial mutation, review record, consolidated
+  remediation, bounded recheck, and permitted follow-up may amend one safe
+  provisional tip. A cross-lifecycle mutation or qualified stop finalizes the
+  predecessor; Roadmap Develop, Change Update, and resumed Change Execute each
+  own linked successor commits in dependency order. The same review context may
+  bounded-review a reliable successor, but no finalized predecessor is
+  reopened. Stop/re-entry follows the same successor rule.
+- **Review Finding 17 — resolved:** The recorded fresh-budget key is `(top-
+  level session, lifecycle owner, target, generation)`, so roadmap, plan, and
+  delivery are distinct review targets. A successor generation created by a
+  correction during active fresh review is explicitly renewed-fresh work and
+  waits for a new top-level session even though its own generation allowance
+  is unused. This separates objective freshness from permission to launch it
+  inside the current session.
+- **Review Finding 18 — resolved:** The plan preserves the existing exact
+  `review-record-and-checkpoint-only` identifier and defines its meaning as
+  review-record writes plus safe episode checkpointing, never reviewed-result
+  mutation. The design example, tasks, shared delta, configuration expectation,
+  validators, and consumers now agree; duplicated nearby wording was removed.
+- **Git identity and safety contract:** Each episode records owner, target,
+  generation, session label, base, provisional/final tree, lifecycle prefix and
+  message, and predecessor/successor links. Immediately before amendment the
+  workflow must verify expected `HEAD`/tree/parent, no known publishing ref or
+  dependent commit, exact staged/unstaged/untracked/deleted scope, base
+  ancestry, dependency reliability, focused validation, and `git diff
+  --check`. Missing evidence fails closed. Returns use immutable base plus
+  current tree; the final SHA is reported only after the last amendment to
+  avoid a self-referential commit identity.
+- **Changed surfaces:** `proposal.md`; `design.md`; `tasks.md`; deltas for
+  `governed-review`, `governed-work`, `roadmap-development`, `plan-review`,
+  `change-initiation`, `change-update`, `change-execution`, and
+  `change-review`; and this record.
+- **Invalidated and preserved claims:** The correction invalidates only the
+  earlier same-tip cross-owner topology, ambiguous successor-generation budget,
+  and alternate permission literal. It preserves the roadmap outcome,
+  lifecycle-review-owner architecture, authority separation, two-stage method,
+  proportional rigor, evidence and acceptance labels, non-goals, and the
+  bootstrap restrictions.
+- **Validation:** Target and all-item strict OpenSpec validation pass (`13/13`);
+  strict UTF-8 and focused local-link checks pass; all four design Mermaid
+  diagrams render; and `git diff --check` passes. Cross-lifecycle, stop/re-entry,
+  unsafe-amend, generation-budget, and exact-profile cases remain required
+  delivery evidence under tasks 8.1-8.7 rather than being falsely claimed as
+  implemented here.
+- **Return identity:** `bounded episode continuation`. Return these exact
+  surfaces and limitations to the same isolated Plan Review context for its
+  bounded recheck. No renewed fresh review is warranted.
+
+## Bounded recheck of consolidated correction for Review Findings 16-18
+
+- **Review identity and boundary:** This is the same-context bounded recheck of
+  reviewed tip `57ff1810074a5012bd4539f3a1f4e0d9ab5ecb7c`, not a fresh review
+  or a new reviewer episode. The returned provisional tip is
+  `44406c86236cd1d564511379066f84d8dfcae66a`, with immutable base/parent
+  `9c430f63505481cf93002abcda98644321d30856` and returned tree
+  `1012888e78f61f1a22ae2b41d27dfde25a4dc37a`. Stage 1 remains closed. This
+  recheck examines Findings 16-18, their changed surfaces, and only directly
+  affected lifecycle consistency.
+- **Review Finding 16 — accepted as resolved:** The corrected requirements
+  make the lifecycle mutation owner the atomic episode boundary. A handoff to
+  Roadmap Develop or Change Update, or a qualified stop, finalizes the current
+  episode; later roadmap, plan, owner-response, and resumed `execute:` work
+  opens linked successor episodes without amending a predecessor. Same-context
+  bounded review is permitted only for a reliable linked successor. Required
+  episode identity, base/tree, prefix/message, links, publication/dependency,
+  path-scope, ancestry, validation, and fail-closed amend checks now make that
+  topology executable rather than aspirational.
+- **Review Finding 17 — accepted as resolved:** Fresh-review accounting now
+  records `(top-level session, lifecycle owner, target, generation)` and treats
+  roadmap, plan, and delivery as distinct targets. A successor generation
+  created during active fresh review closes the predecessor and waits in a
+  frozen packet for a new top-level session even though the successor has not
+  consumed its own fresh allowance. The eligibility rule and launch budget no
+  longer conflict.
+- **Review Finding 18 — accepted as resolved:** Configuration, validation, and
+  consumers consistently use the exact
+  `review-record-and-checkpoint-only` permission literal. Its meaning remains
+  limited to review-record writes and safe episode checkpointing and grants no
+  reviewed-result mutation authority.
+- **Directly affected consistency:** Proposal, design, tasks, and the eight
+  changed delta specifications consistently preserve separate mutation owners,
+  linked predecessor/successor commits, stop/re-entry behavior, the renewed-
+  fresh new-session boundary, and the unchanged authority separation. No
+  newly introduced or newly exposed blocking defect was found. The single
+  permitted follow-up packet is not used, and renewed fresh review is not
+  warranted.
+- **Stage 2 disposition and authority:** All three blocking findings are
+  resolved by the authorized consolidated Change Update batch. No remaining
+  correction, owner decision, authority expansion, roadmap mutation,
+  implementation, acceptance action, or external effect is requested. The
+  plan remains bounded to the approved roadmap outcome and is Apply-ready.
+- **Invalidated and preserved claims:** The correction restores the previously
+  invalidated cross-lifecycle atomicity, safe stop/re-entry, deterministic
+  successor-generation routing, and exact-profile-schema claims. Mandatory
+  review, lifecycle-review ownership, no nested reviewer, review/mutation
+  authority separation, two stages, proportional rigor, complete impact
+  assessment, evidence and acceptance labels, bootstrap limits, and non-goals
+  remain preserved.
+- **Validation:** Target strict validation passes; all-item strict validation
+  passes `13/13`; strict UTF-8 and focused local-link checks pass; all four
+  design Mermaid diagrams render; and `git diff --check` passes. These checks
+  establish plan structure and syntax only. Delivery, live handoff, store and
+  external-harness behavior, publication, Human Acceptance, and completion
+  remain unexercised and are correctly retained as implementation/review
+  evidence obligations.
+- **Acceptance preview:** Automated Evidence 1-3 and Human Acceptance 1-2
+  remain coherent and unchanged in purpose. This bounded recheck does not
+  perform or infer Human Acceptance.
+- **Verdict:** `Ready`. Findings 16-18 are closed, every supplied item is
+  dispositioned, Stage 2 is stable, and no blocker remains in the reviewed
+  plan generation.
+
+## Owner clarification: bounded review belongs to the main-agent context
+
+- **Source and classification:** The owner directed an immediate bounded plan
+  correction after observing that the isolated fresh Plan Review was resumed
+  for correction rechecks. This is qualified Direction for the exact planning
+  clarification; execution remains aborted and outside this update.
+- **Observed failure:** This top-level session created only one distinct fresh
+  reviewer context, but resumed it through follow-up turns and used it for the
+  bounded correction recheck. That did not create another fresh context, yet
+  it violated the intended ownership boundary and recreated review-loop
+  overhead. Historical entries above remain factual records of what occurred,
+  not normative examples of the corrected workflow.
+- **Governing correction:** A fresh isolated reviewer invocation is terminal
+  after it completes Stage 1 and Stage 2, writes its record, and returns one
+  consolidated packet. It cannot be resumed, followed up with, or replaced for
+  bounded work. The presiding main-agent context applies authorized correction
+  batches and performs every bounded recheck and permitted newly introduced-
+  defect follow-up itself, without dispatching a reviewer. In this contract,
+  `same context` means the presiding main-agent context.
+- **Changed surfaces:** `proposal.md`, `design.md`, `tasks.md`, this record, and
+  the deltas for `governed-review`, `roadmap-development`, `plan-review`,
+  `change-initiation`, `change-update`, `change-execution`, and
+  `change-review`.
+- **Impact and identity:** `bounded episode continuation`. The correction does
+  not change the outcome, generation criteria, review requirement, authority
+  model, rigor, stages, episode commits, convergence budget, evidence labels,
+  acceptance labels, or implementation scope. It changes only who performs a
+  bounded recheck and makes the fresh invocation terminal.
+- **Main-context bounded disposition:** The presiding main agent inspected the
+  corrected statements and their direct consumers. They now consistently
+  prohibit isolated-reviewer follow-up, assign bounded rechecks to the main
+  agent, and retain the new-session stop when genuinely fresh judgment becomes
+  necessary. No fresh reviewer was dispatched for this correction.
+- **Status:** `Ready` after the validation recorded for this update. Execution
+  remains paused for a separately invoked fresh top-level session.

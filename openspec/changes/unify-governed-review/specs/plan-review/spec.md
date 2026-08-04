@@ -4,17 +4,34 @@
 
 Plan Review SHALL automatically receive the first complete plan from Change
 Initiate and every later complete-plan mutation from Change Update. It SHALL
-select fresh independent or bounded same-context mode from the result and its
+select fresh independent or bounded main-context mode from the result and its
 verified correction identity, apply proportional rigor, complete both review
 stages, and return only a stable plan, exact correction route, owner decision,
 or requalification.
 
-The first complete plan and every substantively recreated or unbounded plan
-SHALL use one fresh context-isolated Plan Review workflow selected through the
-shared `independent-review` profile. That workflow SHALL own both stages,
-`plan-review.md`, and its checkpoint without launching a nested reviewer. A
-reliable bounded correction MAY return to the same review context and episode.
-Plan Review SHALL keep planning and implementation read-only.
+The first complete plan and every objectively new plan generation SHALL use
+one fresh context-isolated Plan Review workflow selected through the shared
+`independent-review` profile. New-generation eligibility SHALL require a core
+outcome, principal requirement, architecture or authority model, major risk,
+or proof-strategy change that invalidates prior judgment. That workflow SHALL
+own both stages and `plan-review.md` without launching a nested reviewer. A
+reliable bounded correction MAY return to the presiding main-agent context and episode.
+Plan Review SHALL keep planning and implementation read-only and SHALL allow
+at most one fresh context for its lifecycle target and generation in a top-level
+session. Its recorded budget key SHALL be distinct from roadmap and delivery
+review targets. A successor plan generation created during this fresh review
+SHALL wait for a new top-level session.
+The isolated fresh Plan Review invocation SHALL be terminal after it completes
+both stages, writes `plan-review.md`, and returns one consolidated packet. It
+SHALL NOT be resumed or followed up. The presiding main-agent context SHALL
+perform every bounded Plan Review recheck without dispatching a reviewer.
+The initial complete-plan mutation, Plan Review record, same-owner correction
+batch, bounded recheck, and permitted follow-up SHALL share one unpublished
+provisional tip and SHALL finalize one durable mutation-owner episode commit
+when stable or stopped. Before Plan Review routes Change Update, it SHALL
+finalize the predecessor; Change Update SHALL own a linked successor commit,
+and the presiding main-agent context MAY bounded-review the reliable successor
+without dispatching a reviewer.
 
 #### Scenario: First complete plan arrives
 - **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
@@ -24,9 +41,9 @@ Plan Review SHALL keep planning and implementation read-only.
 - **WHEN** Change Update returns a verified bounded episode-continuation identity
 - **THEN** Plan Review assesses only changed and directly affected context with proportional rigor
 
-#### Scenario: Update recreates the plan
-- **WHEN** Change Update returns a substantively recreated plan
-- **THEN** Plan Review closes the prior episode and starts one fresh independent episode
+#### Scenario: Update creates a new generation during fresh review
+- **WHEN** Change Update changes a generation criterion enough to invalidate prior judgment during the active fresh Plan Review
+- **THEN** Plan Review freezes a packet and stops for fresh review in a new top-level session
 
 #### Scenario: Plan becomes stable
 - **WHEN** both stages leave no blocking finding, required correction, stale claim, or owner decision
@@ -145,7 +162,7 @@ plan before execution. An eligible direct owner request SHALL always run and
 SHALL use the same mode, proportional-rigor, two-stage, authority, correction,
 and convergence contract as an automatic entry. It SHALL NOT create competing
 phase state or bypass a required fresh episode. The request authorizes review-
-owned findings, recommendations, records, and checkpoint only; it SHALL NOT by
+owned findings, recommendations, records, and episode checkpointing only; it SHALL NOT by
 itself authorize Change Update or execution.
 
 Incomplete, executing, and executed targets SHALL return to their owning
@@ -170,13 +187,14 @@ lifecycle workflow.
 ### Requirement: Plan review uses the pre-execution feedback record
 
 The governing Plan Review workflow SHALL write `plan-review.md` with each
-episode, mode, rigor assessment, checkpoint, packet manifest, review
+episode, mode, rigor assessment, episode base and provisional tip, packet manifest, review
 profile, harness, requested and actual configuration when known, overrides,
 fallback and limitations, Stage 1 human and agent inputs, Stage 2
 dispositions, authority results, correction identities, evidence, verdict,
 and status. It SHALL preserve prior feedback, decisions, and revision history.
 Explore SHALL NOT write repository files. Plan Review SHALL write only its
-review record and checkpoint and SHALL NOT mutate planning or delivery.
+review record, MAY amend that record into the scope-clean unpublished episode
+tip, and SHALL NOT mutate planning or delivery.
 
 #### Scenario: Existing human feedback is recorded
 - **WHEN** Plan Review receives or resumes after pre-execution human input
@@ -189,10 +207,13 @@ review record and checkpoint and SHALL NOT mutate planning or delivery.
 ### Requirement: Direct review returns findings without recursive review
 
 Plan Review SHALL disposition all review findings in Stage 2. It SHALL route
-only an authorized warranted correction to Change Update and SHALL review the
-returned plan in bounded or renewed-independent mode as its correction identity
-requires. A finding SHALL NOT directly launch another review context, and Change
-Update SHALL NOT certify the correction.
+only an authorized warranted correction to Change Update after completing
+Stage 1 and consolidating all dispositions into one batch. It SHALL review the
+returned plan in bounded main-context mode and MAY route one further batch only
+for a defect newly introduced or exposed by the first batch. A finding SHALL
+NOT directly launch another review context, and Change Update SHALL NOT certify
+the correction. Another blocking cycle or renewed fresh need SHALL stop with an
+exact packet for owner judgment, requalification, or a new top-level session.
 
 #### Scenario: Review is ready
 - **WHEN** Stage 2 has no actionable finding or unresolved material input
@@ -206,9 +227,9 @@ Update SHALL NOT certify the correction.
 - **WHEN** Plan Review verifies a warranted correction
 - **THEN** it records the disposition and routes only a qualified Change Update
 
-#### Scenario: Update returns a substantively recreated plan
-- **WHEN** the correction identity cannot honestly continue the current episode
-- **THEN** the governing workflow starts one new independent episode rather than a finding-triggered recursive round
+#### Scenario: Update return requires renewed fresh review
+- **WHEN** the correction identity cannot honestly continue the current generation
+- **THEN** the governing workflow stops with a frozen packet for a new top-level session rather than launching another reviewer
 
 ### Requirement: Governing workflows share the method without invoking the direct entry point
 

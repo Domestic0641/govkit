@@ -25,13 +25,15 @@ resolved these issues. Its isolated strategic review returned `Decision
 required`; the owner chose mandatory first-result review with proportional
 rigor and authorized one exact planning override to add the missing
 `roadmap-development` delta. This design reconciles the complete plan to that
-decision and therefore requires a new fresh Plan Review before execution.
-Roadmap proof correction `f7bcabdcdc2a211bb062942811c0fc6982e928c4`
-then recorded the delivery-side bootstrap: this change stops under the
-currently installed Execute contract and receives separately invoked fresh
-Change Review, while installation supplies the first genuine automatic
-execution-to-review transition. The correction did not change the target
-architecture, outcome, dependency order, or status.
+decision and therefore requires the single fresh Plan Review for this plan
+generation before execution.
+Roadmap episode checkpoint `9c430f63505481cf93002abcda98644321d30856`
+then made the lifecycle strategy operationally finite: each target generation
+gets at most one fresh context in a top-level session, all corrections are
+batched, and one unpublished provisional commit is finalized per review
+episode. This change uses the exact bootstrap override recorded by the owner;
+installation still supplies the first genuine automatic execution-to-review
+transition under the installed contracts.
 
 ### Roadmap trace
 
@@ -40,8 +42,10 @@ Roadmap item 7 requires:
 - automatic review after every governed roadmap, complete-plan, or completed-
   delivery mutation;
 - fresh context-independent review for a new roadmap, first complete plan,
-  first completed delivery, and any substantively recreated result;
-- bounded same-context review for a later mutation only while its changed and
+  first completed delivery for a reviewed plan generation, or an objectively
+  new generation whose protected outcome, requirements, architecture or
+  authority, major risk, or proof strategy invalidates prior judgment;
+- bounded main-context review for a later mutation only while its changed and
   directly affected context is reliable;
 - proportional rigor for every Plan Review, including a highest adversarial
   mode that may compose read-only OpenSpec Explore;
@@ -63,13 +67,15 @@ Roadmap item 7 requires:
 - Separate review independence from review rigor.
 - Give every Plan Review a recorded, proportional rigor profile.
 - Define independent-review episode identity, renewal, and convergence.
+- Make the episode, rather than each mutation handoff or record write, the
+  durable commit unit.
 - Make Plan Review and Change Review visibly symmetric two-stage workflows.
 - Preserve the complete impact-assessment and governing-recommendation method
   inside Stage 2.
 - Preserve input source, evidentiary weight, authority, and stable labels.
 - Use existing qualified workflow authority for bounded corrections without
   treating a finding as authority.
-- Let review workflows write only review records and checkpoints while keeping
+- Let review workflows write only review records while keeping
   reviewed meaning and delivery read-only; keep mutation workflows non-certifying.
 - Apply the same architecture to Roadmap Develop without a new review skill.
 - Give owners one predictable route from finding to correction, stop, or
@@ -120,13 +126,13 @@ The following transitions are normative:
 
 - Roadmap Develop mutation -> Roadmap Develop internal review;
 - first Change Initiate plan -> fresh Plan Review;
-- every Change Update plan mutation -> bounded or renewed-independent Plan
-  Review;
+- every Change Update plan mutation -> bounded Plan Review or a frozen
+  new-session renewal packet;
 - first Change Execute delivery -> fresh Change Review; and
-- every later Change Execute delivery mutation -> bounded or renewed-
-  independent Change Review.
+- every later Change Execute delivery mutation -> bounded Change Review or a
+  frozen new-session renewal packet.
 
-Review-owned record and checkpoint writes do not recursively trigger review
+Review-owned record writes and episode-tip amendments do not recursively trigger review
 unless they alter evidence on which a reviewed claim depends. A review result
 becomes stable only after all blocking items are dispositioned and every
 required correction return has itself been reviewed.
@@ -148,16 +154,33 @@ suggestion, for governed result mutations.
 Mode answers whether context separation is required:
 
 - **fresh independent:** the review-owning workflow runs in one context-isolated
-  review-only context, receives a frozen packet, and owns both stages, records,
-  and its checkpoint without a nested reviewer; and
-- **bounded same-context:** the governing context reviews only changed and
-  directly affected surfaces.
+  review-only context, receives a frozen packet, and owns both stages and its
+  records without a nested reviewer; and
+- **bounded main-context:** the presiding main-agent context reviews only
+  changed and directly affected surfaces without dispatching any reviewer.
 
-A new roadmap, first complete plan, and first completed delivery always use
-fresh mode. A later correction uses bounded mode only when its correction
-identity is reliable and protected meaning, consequences, dependencies, and
-invalidated claims remain bounded. A widespread, unbounded, or substantively
-recreated result closes the current episode and starts a new fresh episode.
+A new roadmap, first complete plan, and first completed delivery for a reviewed
+plan generation always use fresh mode. A later result is fresh-eligible only
+when its core outcome, principal requirements, architecture or authority
+model, major risk, or proof strategy changes enough to invalidate prior
+judgment. File count, wording, terminology, formatting, record placement, and
+permission cleanup alone are insufficient. A correction uses bounded mode
+when its identity is reliable and affected meaning remains bounded. The review
+record defines the budget key as `(top-level session, lifecycle owner, target,
+generation)`: roadmap, plan, and delivery are separate targets, so fresh Plan
+Review never consumes first-delivery Change Review. A new generation created
+by correction during an active fresh review is renewed-fresh work. Close the
+predecessor and return its successor-generation packet for a new top-level
+session even though that successor has not yet consumed its own fresh context.
+This provenance rule prevents a fresh reviewer from spawning another fresh
+reviewer in the same session.
+
+The isolated fresh invocation is terminal. It completes both stages, writes
+its review record, returns one consolidated packet, and ends. It cannot be
+resumed or followed up for correction review. The presiding main agent applies
+authorized corrections and owns all bounded rechecks, including any permitted
+newly introduced-defect follow-up. “Same context” always means that main-agent
+context, never the isolated reviewer context.
 
 Rigor answers how deeply Plan Review challenges the plan. Every Plan Review,
 fresh or bounded, records scope, risk, complexity, uncertainty, reversibility,
@@ -247,7 +270,7 @@ when Stage 2 proves all of the following:
 If any condition fails, the review workflow stops with the exact authority,
 decision, or lifecycle requalification required. A finding never grants
 authority. The review workflow writes only its review-owned records and
-checkpoint and remains read-only for reviewed meaning and delivery; the
+  record and remains read-only for reviewed meaning and delivery; the
 mutation workflow performs the correction.
 
 A manually triggered review gains no mutation authority from the trigger. If
@@ -263,29 +286,64 @@ has that presiding-workflow authority available, but must still qualify it.
 ability to fix errors and optimizations without converting review advice into
 power or silently changing substantive intent.
 
-### 7. Correction identity controls episode continuation or renewal
+### 7. Correction identity and episode durability control convergence
 
 Change Update and Change Execute return:
 
-- prior review and mutation checkpoints;
-- correction checkpoint;
+- the episode base and current unpublished provisional tree;
 - exact changed surfaces;
 - directly affected requirements, decisions, dependencies, documentation,
   proof, evidence, acceptance, failure, recovery, security, permissions,
   external effects, and risk;
 - invalidated review claims and preserved unaffected claims;
 - limitations and unresolved uncertainty; and
-- one justified identity: `bounded episode continuation`, `substantively
-  recreated result`, or `unbounded - requalification required`.
+- one justified identity: `bounded episode continuation`, `new-session fresh
+  renewal required`, or `unbounded - requalification required`.
 
 The review owner verifies the return against Git and durable records. The
 mutation workflow may validate its work but cannot certify review scope or
 pass its own correction.
 
-A bounded correction stays in the same episode. A governing workflow may
-close an episode and freeze a substantively recreated result for one new
-independent episode. Reviewer findings do not directly start reviewers, and
-repeated reframing without convergence stops for lifecycle or owner judgment.
+A roadmap, plan, or delivery review episode has one lifecycle mutation owner
+and one durable commit. Its initial
+mutation, review record, consolidated correction batch, bounded recheck, and
+at most one follow-up batch for a newly introduced or newly exposed defect use
+one provisional tip. That tip may be amended only while it is unpublished
+`HEAD`, has no dependent commit, contains no unrelated path, and its base is
+reliable. Otherwise the workflow stops instead of rewriting history. A manual
+record-only review may create one episode commit. Record the episode id,
+lifecycle owner, target and generation, top-level session id when exposed (or
+a declared stable session label), base commit, provisional and final tree,
+commit prefix and message, and predecessor/successor episode links.
+
+Crossing to another lifecycle mutation owner closes and finalizes the current
+episode first. The roadmap or plan correction opens its own successor episode;
+resumed delivery opens another `execute:` successor after those dependencies
+are stable. The presiding main-agent context may bounded-review linked successor
+delivery episodes while generation meaning remains reliable, but it never
+amends a finalized predecessor or combines multiple lifecycle owners in one
+commit. A stop for owner judgment, authority, requalification, unsafe amendment,
+or renewed fresh review also finalizes the current safe episode. A later
+qualified response opens a linked successor from that final commit.
+
+Amendment safety is executable and fail-closed. Immediately before each amend,
+resolve `HEAD`, its tree and parent; verify the expected episode commit is
+`HEAD`; verify no known local or remote ref makes the tip published and no
+reachable commit names it as a parent; inspect staged, unstaged, untracked, and
+deleted paths against the declared episode set; verify the recorded base is an
+ancestor and its reviewed dependencies remain reliable; and rerun focused
+validation plus `git diff --check`. Preserve the mutation owner's lifecycle
+prefix and commit message. Because amendment changes the commit id, returns
+identify the immutable episode base and exact current tree; only the final
+checkpoint reports the final commit SHA. Missing evidence fails closed.
+
+Stage 1 completes before mutation. Stage 2 dispositions all findings and forms
+one consolidated correction batch. The presiding main-agent context performs
+the bounded recheck without a reviewer. One further batch is permitted only for defects newly
+introduced or exposed by the first batch; another blocking cycle stops for
+owner judgment or lifecycle requalification. A fresh reviewer may never launch
+another reviewer. Renewed fresh need freezes a successor packet for a new top-level
+session rather than opening a second fresh context in the current session.
 
 ### 8. Roadmap Develop owns strategic review parity
 
@@ -294,14 +352,16 @@ or support-surface mutation it automatically reviews the result before calling
 it stable:
 
 - a new roadmap uses one fresh isolated Roadmap Develop review-mode context;
-- a later reliably bounded correction may use same-context review; and
-- a widespread, unbounded, or substantively recreated strategy starts one new
-  independent episode.
+- a later reliably bounded correction may use main-context review; and
+- an objectively new strategy generation is fresh-eligible, but renewed fresh
+  need in the same top-level session stops with a new-session packet. After a
+  fresh roadmap reviewer returns, Roadmap Develop's presiding main-agent
+  context performs every bounded recheck without resuming that reviewer.
 
 Roadmap review uses the same Stage 1 source preservation, Stage 2 disposition,
 authority, correction-return, episode, and convergence rules. Authoring mode
 mutates and freezes strategic meaning but cannot certify it; review mode writes
-only roadmap-review records and its checkpoint and never mutates roadmap
+  only roadmap-review records and never mutates roadmap
 meaning. Bounded correction may use already-qualified Roadmap Develop authority,
 but new protected strategy, paths, or consequences require owner approval.
 
@@ -332,12 +392,12 @@ change. Plan Review selects fresh mode and proportional rigor, completes both
 stages, and returns a stable plan or a correction/decision route.
 
 Every later complete-plan mutation belongs to Change Update and returns
-automatically to Plan Review. Plan Review decides bounded continuation versus
-renewed independence from the returned correction identity, not merely from
-whether an old checkpoint exists. Direct owner-requested review of an eligible
-complete plan always runs and uses the same proportional process.
+automatically to the presiding main-agent context for bounded Plan Review. If the return
+objectively creates a new generation, Plan Review freezes a renewal packet for
+a new top-level session. Direct owner-requested review of an eligible complete
+plan always runs and uses the same proportional process.
 
-Plan Review writes only its review record and checkpoint. It does not edit the
+Plan Review writes only its review record. It does not edit the
 plan or authorize execution.
 
 Before returning a stable plan, Plan Review also assesses the Evidence and
@@ -398,6 +458,15 @@ If the order cannot be determined without a consequential choice, Change
 Review stops for owner judgment. Change Review never mutates the roadmap or
 plan itself.
 
+Before either cross-lifecycle route, Change Review finalizes its current
+delivery episode commit. Roadmap Develop and Change Update each create and
+finalize their own linked episode commits in dependency order. Resumed Change
+Execute creates a successor delivery episode whose base includes those commits;
+the presiding main-agent context may perform its bounded recheck when protected
+delivery-generation meaning remains reliable. The evidence record links every
+predecessor, successor, base, final commit, preserved claim, and invalidated
+claim so no earlier tip is rewritten.
+
 Acceptance remains blocked while a required correction, owner decision,
 unreliable correction identity, or stale affected review claim remains. Stage
 1 independently verifies the actual results for every Automated Evidence label
@@ -420,7 +489,7 @@ jumps directly to mutation.
 Before execution, `plan-review.md` preserves review episodes, mode and rigor,
 Stage 1 human and agent inputs, Stage 2 impact assessments, recommendations,
 dispositions, affected-surface sets, authority results, acceptance previews,
-correction identities, stops, and the stable-plan checkpoint. After execution,
+  correction identities, stops, and the stable-plan episode commit. After execution,
 `findings.md` and `evidence.md` preserve Change Review verification, workflow
 findings, human input, dispositions, corrections, review returns, limitations,
 acceptance, and completion readiness.
@@ -446,8 +515,8 @@ The initial profiles are `independent-review` and `fresh-reader`. Both require
 fresh context, a bounded packet, requested and actual configuration records
 when the host exposes them, escalation rules, fallback disclosure, and
 limitations. Their permissions are role-scoped: the lifecycle-review owner may
-write only its review records and checkpoint while remaining read-only for the
-reviewed result; the documentation fresh reader remains fully read-only. They
+write only its review records and may checkpoint the episode tip without
+editing the reviewed result; the documentation fresh reader remains fully read-only. They
 also have different capability floors: independent review needs advanced
 critical reasoning, while a fresh reader uses the least expensive model and
 reasoning level suitable for the passage.
@@ -576,7 +645,7 @@ flowchart TD
     M[Material, unbounded, or authority gap]
     Q{Existing presiding-workflow authority?}
     MUT[Change Update or Change Execute]
-    IMP[Correction checkpoint and identity]
+    IMP[Amend episode tip and return identity]
     HOLD[Stop for owner decision, authority, or requalification]
 
     W --> A --> S1
@@ -594,9 +663,10 @@ flowchart TD
 ```mermaid
 flowchart TD
     P[Complete-plan mutation]
-    M{First, substantively recreated, or unbounded?}
-    F[Fresh context-independent episode]
-    B[Bounded same-context review]
+    M{Initial fresh target<br/>or renewed generation?}
+    F[One fresh context for initial target]
+    B[Bounded review in presiding main context]
+    N[Stop with packet for a new session]
     R{Proportional rigor}
     V[Verification]
     C[Focused challenge]
@@ -607,8 +677,9 @@ flowchart TD
     AP[Acceptance preview<br/>planned automated and human obligations]
 
     P --> M
-    M -->|yes| F --> R
-    M -->|no and reliable boundary| B --> R
+    M -->|initial target| F --> R
+    M -->|renewed generation created in review| N
+    M -->|reliable bounded continuation| B --> R
     R --> V --> S --> AP
     R --> C --> S
     R --> D --> S
@@ -620,9 +691,9 @@ flowchart TD
 ```mermaid
 flowchart TD
     D[Completed-delivery mutation]
-    M{First, substantively recreated, or unbounded?}
-    F[Fresh isolated review]
-    B[Bounded same-context review]
+    M{Initial delivery target<br/>or renewed generation?}
+    F[One fresh isolated review for initial delivery target]
+    B[Bounded review in presiding main context]
     V[Stage 1: Verify Change<br/>Automated Evidence plus findings]
     S[Stage 2: disposition]
     R{Roadmap correction required?}
@@ -632,14 +703,16 @@ flowchart TD
     U[Change Update]
     P[Automatic Plan Review]
     E[Change Execute]
-    I[Correction checkpoint and identity]
+    I[Finalize current owner episode<br/>open linked successor]
+    N[Stop with packet for a new session]
     OK[Stable reviewed delivery]
     HA[Guide remaining Human Acceptance]
     H[Stop for authority or decision]
 
     D --> M
-    M -->|yes| F --> V
-    M -->|no and reliable boundary| B --> V
+    M -->|initial delivery target| F --> V
+    M -->|renewed generation created in review| N
+    M -->|reliable bounded continuation| B --> V
     V --> S
     S -->|stable| OK --> HA
     S -->|correction| R
@@ -706,9 +779,10 @@ flowchart TD
   roadmap/change/delivery alignment, coordinated multi-surface correction
   routes, Automated Evidence resolution, and Human Acceptance.
 - **Document:** `.agents/skills/change-review/SKILL.md`.
-- **Proof:** first and later delivery routes, two stages, implementation-only
+- **Proof:** first and later delivery routes, one fresh context per generation
+  per top-level session, two stages, implementation-only
   and plan-changing correction, aligned and drifted roadmap-driven results,
-  coordinated roadmap-plus-plan correction, renewed episodes, manual review
+  coordinated roadmap-plus-plan correction, new-session renewal, manual review
   without mutation authority, Automated Evidence verification, guided Human
   Acceptance, and acceptance blocking.
 
@@ -718,8 +792,9 @@ flowchart TD
   interface back to review.
 - **Documents:** `.agents/skills/change-update/SKILL.md` and
   `.agents/skills/change-execute/SKILL.md`.
-- **Proof:** checkpoint, changed/affected surfaces, invalidated/preserved
-  claims, limitations, episode identity, and automatic handoff checks.
+- **Proof:** episode base, provisional tree, changed/affected surfaces,
+  invalidated/preserved claims, limitations, identity, main-context bounded
+  handoff, and one-commit episode checks.
 
 ### Scope element: First-plan and roadmap review ownership
 
@@ -727,7 +802,8 @@ flowchart TD
 - **Documents:** `.agents/skills/change-initiate/SKILL.md` and
   `.agents/skills/roadmap-develop/SKILL.md`, plus the project-owned roadmap
   review record and links from the roadmap and support brief.
-- **Proof:** mandatory fresh first review, bounded later review, no separate
+- **Proof:** mandatory fresh first review, objective generation tests, bounded
+  later review, new-session renewal, no separate
   roadmap-review skill, no recursive reviewer, owner-approved writes, and
   operational findings kept out of the human-oriented strategy brief.
 
@@ -783,11 +859,9 @@ repository, or managed root block is an execution write.
 
 ### Evidence dependencies
 
-- roadmap checkpoint `4b5ce79c0a006dda95849de1b92444af26204408` and its
-  recorded isolated strategic review;
-- roadmap proof-correction checkpoint
-  `f7bcabdcdc2a211bb062942811c0fc6982e928c4` and its recorded
-  delivery-side bootstrap;
+- episode-atomic roadmap checkpoint
+  `9c430f63505481cf93002abcda98644321d30856` and its recorded
+  strategic review and bootstrap override;
 - this corrected plan's required fresh independent Plan Review checkpoint;
 - accepted `roadmap-development`, `governed-work`, `plan-review`,
   `change-initiation`, `change-update`, `change-execution`, and
@@ -807,10 +881,20 @@ repository, or managed root block is an execution write.
   review bounded when the impact is reliable.
 - **Bounded review becomes ceremonial** -> require an exact correction
   identity and directly affected context rather than a diff glance.
-- **Bounded review silently becomes full review** -> renew independence when
-  the result is widespread, substantively recreated, or cannot be bounded.
-- **Independent review recurses** -> only a governing workflow may close an
-  episode and freeze one new result; findings never launch review contexts.
+- **Bounded review silently becomes full review** -> use objective target-
+  generation criteria; renewed fresh need freezes a packet for a new session.
+- **Independent review recurses** -> allow one fresh context per target
+  generation per top-level session; findings never launch review contexts.
+- **Review creates commit floods** -> amend one unpublished, dependency-free,
+  scope-clean provisional tip and finalize one durable episode commit; close
+  before crossing mutation owners and link successor episodes.
+- **A correction owner makes the prior tip non-HEAD** -> finalize the
+  predecessor before handoff, give each lifecycle mutation owner a successor
+  commit, and never reopen the predecessor.
+- **A stopped episode is resumed by rewriting history** -> finalize the safe
+  stop and open a linked successor after the response is requalified.
+- **Correction cycles do not converge** -> complete Stage 1 first, apply one
+  consolidated batch, allow one newly introduced-defect follow-up, then stop.
 - **Automatic correction exceeds authority** -> require Stage 2 to prove exact
   scope, protected-meaning preservation, effects, risk, and inherited
   authority before routing mutation.
@@ -833,7 +917,7 @@ repository, or managed root block is an execution write.
 - **Mutation workflows certify themselves** -> require every correction
   identity to return to the review owner.
 - **Universal isolation cannot run** -> use an exact manual fresh-task packet
-  or an explicit recorded override; never mislabel same-context review.
+  or an explicit recorded override; never mislabel main-context review.
 - **Pending plans inherit stale review assumptions** -> requalify installation
   and exploration after this result instead of editing them now.
 - **Distributed rules diverge** -> give the new standard one canonical owner
@@ -875,16 +959,22 @@ repository, or managed root block is an execution write.
 7. Exercise profile validation and fallback, the automated evidence,
    fresh-reader check, strict validation,
    exact scope, and source checkpoint.
-8. Under the currently installed Execute contract, checkpoint and stop; the
-   owner then separately invokes fresh Change Review for this bootstrap
-   delivery. After acceptance and completion, requalify
+8. Use the recorded bootstrap override to build one unpublished execution
+   episode tip and invoke the single terminal fresh Change Review context.
+   Fold its record and any authorized consolidated bounded remediation into
+   that tip, with the presiding main agent performing bounded rechecks;
+   if another lifecycle mutation owner is required, finalize the current
+   episode and use linked successor commits; if renewed fresh review is
+   warranted, stop with a new-session packet. After
+   acceptance and completion, requalify
    `add-toolkit-installation` and `strengthen-project-exploration` under the
    new contracts before either executes. Installation supplies the first
    genuine automatic execution-to-review transition.
 
-Rollback uses the pre-execution Git checkpoint and restores the old standard
-and consumers together. A partial state containing both operational owners is
-not releasable.
+Rollback uses each recorded episode base and predecessor/successor chain and
+restores the old standard and consumers together. It never amends a finalized
+predecessor. A partial state containing both operational owners is not
+releasable.
 
 ## Open Questions
 

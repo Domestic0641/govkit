@@ -3,17 +3,22 @@
 ### Requirement: Every completed execution mutation returns exact review impact
 
 Change Execute SHALL automatically hand first delivery or any later authorized
-delivery correction to Change Review after checkpointing it.
-For a later correction it SHALL return the prior execution and review
-checkpoints, correction checkpoint, exact changed delivery surfaces, directly
+delivery correction to Change Review through the current provisional
+delivery-episode tip. For a later correction it SHALL return the episode base,
+current unpublished provisional tree, exact changed delivery surfaces, directly
 affected requirements and decisions, invalidated and preserved validation,
 evidence, acceptance, failure, recovery, security, permission, external-effect,
 and risk claims, limitations, and one justified identity: `bounded episode
-continuation`, `substantively recreated result`, or `unbounded -
+continuation`, `new-session fresh renewal required`, or `unbounded -
 requalification required`.
 
 Change Execute SHALL validate its work but SHALL NOT certify the review scope,
 perform or certify Change Review, or represent delivery as reviewed.
+When delivery resumes after a finalized delivery stop or linked roadmap or
+plan correction, Change Execute SHALL open a successor `execute:` episode from
+the latest dependency commit and SHALL record the predecessor, successor,
+base, provisional tree, final commit, and preserved and invalidated claims. It
+SHALL NOT amend the finalized predecessor.
 
 #### Scenario: First delivery completes
 - **WHEN** Change Execute checkpoints the first completed delivery
@@ -23,9 +28,9 @@ perform or certify Change Review, or represent delivery as reviewed.
 - **WHEN** Change Execute completes a correction whose effects remain reliably bounded
 - **THEN** it returns a bounded continuation identity and impact set for Change Review verification
 
-#### Scenario: Remediation recreates delivery
-- **WHEN** an authorized correction changes delivery so widely that the prior review is no longer an honest baseline
-- **THEN** it returns a substantively recreated identity for a new independent Change Review episode
+#### Scenario: Remediation creates a new delivery generation
+- **WHEN** an authorized correction changes a protected generation criterion enough that prior judgment is invalid
+- **THEN** it returns a new-session fresh-renewal identity rather than launching another reviewer
 
 #### Scenario: Consequences cannot be bounded
 - **WHEN** execution cannot determine a reliable affected-surface set
@@ -38,10 +43,10 @@ perform or certify Change Review, or represent delivery as reviewed.
 Execution SHALL complete all approved implementation, documentation, cleanup,
 validation, evidence, and task work while no canonical stop applies. It SHALL
 continue as far as safely possible, use risk-justified checks, update task
-status only as work is proved, and create the explicit-path checkpoint at its
-safe terminal handoff.
+status only as work is proved, and create one explicit-path provisional
+episode tip at its safe terminal handoff.
 
-After that checkpoint, Execute SHALL end execution work and automatically hand
+After that provisional checkpoint, Execute SHALL end execution work and automatically hand
 the frozen result and exact review-impact packet to Change Review. Execute
 SHALL NOT perform, launch, or certify Change Review itself, treat
 review as execution work, or infer push, publication, deployment, destructive
@@ -106,7 +111,8 @@ Execute, plan-changing correction through Change Update and automatic Plan
 Review before Change Execute, and strategic or independent outcomes to their
 owners. Change Execute SHALL preserve stable `Feedback Item` and `Review
 Finding` labels and SHALL return every delivery mutation automatically to
-Change Review in the mode its correction identity requires.
+Change Review in bounded main-context mode without a reviewer or with a new-session renewal stop
+as its correction identity requires.
 
 The agent SHALL NOT require another workflow-choice question when exact
 Direction or existing qualified authority covers the route. It SHALL request
@@ -117,8 +123,8 @@ any consequential decision or expanded authority that cannot be inferred.
 - **THEN** it routes Change Execute automatically and reviews the returned impact
 
 #### Scenario: Direct remediation follows first review
-- **WHEN** remediation implements a finding disposition after the first Change Review checkpoint
-- **THEN** execution records the baseline, exact remediation, invalidated claims, and bounded or recreated identity
+- **WHEN** remediation implements the consolidated finding dispositions after the first Change Review pass
+- **THEN** execution amends the safe unpublished episode tip and records the base, exact remediation, invalidated claims, and bounded or new-session-renewal identity
 
 #### Scenario: Feedback makes the plan inaccurate
 - **WHEN** required delivery correction materially changes approved planning while preserving the broader result

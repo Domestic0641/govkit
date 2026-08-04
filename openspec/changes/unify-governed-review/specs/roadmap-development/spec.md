@@ -6,10 +6,14 @@ Roadmap Develop SHALL enter review mode automatically after every authorized
 mutation to a project-owned roadmap or its governed support surfaces
 before representing the strategic result as stable. A new roadmap SHALL
 receive one fresh context-independent Roadmap Develop review-mode context. A
-later mutation MAY use bounded same-context review only when its correction identity proves the changed and
-directly affected strategy remains reliable and bounded. A widespread,
-unbounded, or substantively recreated strategy SHALL start one new independent-
-review episode.
+later mutation MAY use bounded main-context review only when its correction identity proves the changed and
+directly affected strategy remains reliable and bounded. A later strategy
+SHALL be fresh-eligible only when its core outcome, principal requirements,
+architecture or authority model, major risk, or proof strategy changes enough
+to invalidate prior judgment. Roadmap Develop SHALL record a budget key that
+distinguishes the roadmap target from plan and delivery targets. A successor
+roadmap generation created during active fresh review SHALL stop with a frozen
+packet for a new top-level session.
 
 Roadmap review depth SHALL remain proportional to consequences, uncertainty,
 reversibility, decision cost, invalidated claims, and credible alternative
@@ -29,11 +33,11 @@ NOT by itself authorize any roadmap or support-surface mutation.
 
 #### Scenario: Clear bounded roadmap correction completes
 - **WHEN** an authorized roadmap correction is reversible, directly supported, and has a reliable changed and affected surface set
-- **THEN** Roadmap Develop returns it to the same review context and episode with proportional depth
+- **THEN** Roadmap Develop returns it to the presiding main-agent context and episode with proportional depth and no reviewer dispatch
 
-#### Scenario: Strategic mutation recreates the roadmap
-- **WHEN** an authorized correction changes objective, sequence, architecture, scope, dependencies, or proof so widely that the prior review is not an honest baseline
-- **THEN** Roadmap Develop closes the prior episode and starts one fresh independent-review episode
+#### Scenario: Strategic mutation creates a new generation
+- **WHEN** an authorized correction changes a protected generation criterion enough that the prior review is not an honest baseline
+- **THEN** Roadmap Develop uses fresh review only if unused for that generation and session, otherwise stops with a new-session packet
 
 #### Scenario: Roadmap size alone does not determine review
 - **WHEN** a roadmap has many items but low uncertainty and no consequential alternative
@@ -47,14 +51,14 @@ NOT by itself authorize any roadmap or support-surface mutation.
 
 For fresh review, Roadmap Develop SHALL enter review mode itself as one isolated
 lifecycle-review context through the shared `independent-review` profile after
-authoring mode builds and checkpoints a frozen packet
+authoring mode builds a frozen packet
 containing the checkpointed roadmap result, relevant support surfaces,
 challenge instructions, evidence, and output contract. It SHALL record the
 profile, harness, requested and actual model and reasoning when known,
 fallback, and limitations. For bounded review it SHALL inspect only changed
 and directly affected context in the same review episode. Review mode SHALL
-write only roadmap-review records and its checkpoint and SHALL NOT mutate
-roadmap meaning.
+write only roadmap-review records, MAY checkpoint the exact episode tip, and
+SHALL NOT mutate roadmap meaning.
 
 Roadmap review episodes, findings, dispositions, evidence limitations, and
 verdicts SHALL be written to the smallest dedicated project-owned roadmap
@@ -74,10 +78,15 @@ effects. A manually triggered review without separate mutation authority and
 every material or unbounded correction SHALL stop for owner approval,
 judgment, or requalification.
 
-A finding SHALL NOT directly launch another review context. Only Roadmap
-Develop review mode may close an episode after authoring mode freezes one
-substantively recreated authorized result for a new independent episode. Repeated reframing without
-convergence SHALL stop.
+A finding SHALL NOT directly launch another review context. The isolated fresh
+review invocation SHALL be terminal after both stages and one consolidated
+packet; it SHALL NOT be resumed or followed up. Stage 1 SHALL
+complete before one consolidated correction batch. The presiding main-agent
+context SHALL perform the bounded recheck without a reviewer and MAY allow one further batch only for defects
+newly introduced or exposed by the first batch; another blocking cycle SHALL
+stop. Renewed fresh need SHALL return a packet for a new top-level session.
+The initial mutation, review record, correction batches, and bounded rechecks
+SHALL finalize as one durable roadmap-episode commit.
 
 #### Scenario: Reviewer challenges the strategic result
 - **WHEN** fresh roadmap review runs
@@ -99,9 +108,9 @@ convergence SHALL stop.
 - **WHEN** evidence and prior decisions do not resolve more than one credible consequential strategic option
 - **THEN** Roadmap Develop presents the exact decision, options, consequences, evidence, recommendation, and blocked effect
 
-#### Scenario: Correction substantively recreates strategy
-- **WHEN** an authorized correction makes the prior episode an invalid review baseline
-- **THEN** Roadmap Develop records episode closure and starts one new independent episode rather than a finding-triggered recursive round
+#### Scenario: Correction requires renewed fresh strategy review
+- **WHEN** an authorized correction makes the prior generation an invalid review baseline after fresh review was used in this session
+- **THEN** Roadmap Develop records episode closure and returns a frozen packet for a new top-level session
 
 #### Scenario: Review does not replace write approval
 - **WHEN** review identifies a new protected strategic change or a new project-owned path
@@ -112,7 +121,7 @@ convergence SHALL stop.
 Roadmap Develop SHALL preserve the checkpointed result as review-pending when
 mandatory fresh review mode cannot run automatically and return an exact
 packet for Roadmap Develop review mode in a fresh task. It SHALL NOT represent
-same-context self-review as independent or the roadmap as stable.
+main-context bounded review as independent or the roadmap as stable.
 
 When the owner supplies manual fresh-review output, Roadmap Develop SHALL verify
 packet identity, process it through both stages, and resume without launching
@@ -120,11 +129,11 @@ another review context. An owner MAY waive mandatory fresh review only by
 an exact override naming the target and result and accepting the recorded
 consequences and limitations.
 
-Bounded same-context review SHALL NOT require an isolated worker when its
+Bounded main-context review SHALL NOT use an isolated worker when its
 boundary remains reliable.
 
 #### Scenario: Mandatory fresh review waits for manual review
-- **WHEN** isolated Roadmap Develop review mode is unavailable for a new or substantively recreated roadmap
+- **WHEN** isolated Roadmap Develop review mode is unavailable for a fresh-eligible roadmap generation
 - **THEN** Roadmap Develop returns a self-contained packet and leaves the checkpointed roadmap review-pending
 
 #### Scenario: Manual review output returns
@@ -133,7 +142,7 @@ boundary remains reliable.
 
 #### Scenario: Bounded review needs no isolated worker
 - **WHEN** a later roadmap correction has a reliable bounded identity
-- **THEN** Roadmap Develop completes proportional same-context review without mislabeling it independent
+- **THEN** Roadmap Develop's presiding main agent completes proportional bounded review without dispatching a reviewer or mislabeling it independent
 
 #### Scenario: Owner waives mandatory fresh review
 - **WHEN** the owner explicitly waives fresh review for one exact roadmap target and checkpoint

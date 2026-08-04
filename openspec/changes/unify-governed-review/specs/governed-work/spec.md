@@ -18,7 +18,8 @@ authority for a bounded correction. No source or recommendation SHALL be
 converted into a broader authority class for convenience.
 
 A human request to perform review SHALL authorize review-owned inspection,
-findings, recommendations, dispositions, records, and checkpoints only. It
+findings, recommendations, dispositions, records, and exact episode
+checkpointing only. It
 SHALL NOT imply permission for roadmap, planning, implementation, acceptance,
 or completion mutation unless the same Direction separately grants that exact
 qualified authority.
@@ -46,7 +47,9 @@ qualified authority.
 Cross-cutting operational rules SHALL have one canonical owner and SHALL be
 linked rather than copied. The shared review-and-response standard SHALL own
 automatic governed-mutation and human-triggered review, fresh and bounded
-modes, episode identity and convergence, proportional Plan Review rigor, both
+modes, objective target-generation identity, one-fresh-per-generation-per-
+top-level-session limits, mutation-owner episode commits, linked cross-
+lifecycle successors, stop/re-entry and convergence, proportional Plan Review rigor, both
 finding stages, complete impact assessment, governing recommendations, source
 and authority preservation, acceptance responsibility, correction returns,
 owner-response re-entry, and the common isolated-agent profile interface. The

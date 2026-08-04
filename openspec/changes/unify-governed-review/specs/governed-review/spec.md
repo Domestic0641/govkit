@@ -9,7 +9,7 @@ stable. Roadmap Develop SHALL own roadmap review internally, Plan Review SHALL
 own complete-plan review, and Change Review SHALL own completed-delivery
 review.
 
-Review-owned record and checkpoint writes SHALL NOT trigger review unless they
+Review-owned record writes and episode-tip amendments SHALL NOT trigger review unless they
 change evidence supporting a reviewed claim. Repository state alone SHALL NOT
 activate a review workflow.
 
@@ -68,31 +68,41 @@ current owner rather than create competing review state.
 ### Requirement: Review mode follows result identity and episode boundaries
 
 A new roadmap, first complete plan, and first completed delivery SHALL enter
-fresh review in one context-isolated review-owning workflow. That workflow owns
-both stages, review-owned records, and its checkpoint, and SHALL NOT launch a
-nested reviewer. A later
-mutation MAY receive bounded same-context review only when the mutation
+fresh review for a reviewed plan generation in one context-isolated review-owning
+workflow. That workflow owns both stages and review-owned records and SHALL NOT
+launch a nested reviewer. A later
+mutation MAY receive bounded main-context review only when the mutation
 workflow returns a reliable correction identity whose changed and directly
 affected surfaces remain bounded.
 
-When an authorized correction is widespread, unbounded, or substantively
-recreates the roadmap, plan, or delivery result, the governing workflow SHALL
-close the prior review episode, freeze the recreated result, and start one new
-fresh independent-review context. A finding SHALL NOT directly start another
-review context. Repeated reframing that cannot converge SHALL stop for
-lifecycle requalification or owner judgment.
+A later result SHALL be a new target generation only when its core outcome,
+principal requirements, architecture or authority model, major risk, or proof
+strategy changes enough to invalidate prior judgment. File count, wording,
+terminology, formatting, record placement, and permission cleanup alone SHALL
+NOT establish a new generation. The workflow SHALL record a fresh-budget key
+containing top-level session, lifecycle owner, target, and generation; roadmap,
+plan, and delivery SHALL be distinct targets. When correction during active
+fresh review creates a successor generation, the workflow SHALL close the
+predecessor and stop with a frozen successor packet for fresh review in a new
+top-level session even though the successor has not consumed its own context.
+A finding SHALL NOT directly start another review context.
+Every isolated fresh reviewer invocation SHALL be terminal after completing
+both stages, writing its record, and returning one consolidated packet. It
+SHALL NOT be resumed, followed up, or replaced for bounded review. The
+presiding main-agent context SHALL perform every bounded recheck and permitted
+follow-up without dispatching a reviewer.
 
 #### Scenario: First result reaches review
 - **WHEN** a new roadmap, first complete plan, or first completed delivery enters review
-- **THEN** the owning review workflow starts one fresh context and owns both stages, review records, and its checkpoint
+- **THEN** the owning review workflow starts one fresh context and owns both stages and review records
 
 #### Scenario: Reliable bounded correction returns
 - **WHEN** a mutation returns exact changed and directly affected surfaces that preserve protected meaning and remain reliably bounded
-- **THEN** the review owner continues the current episode with bounded same-context review
+- **THEN** the presiding main agent continues the current episode with bounded review and dispatches no reviewer
 
-#### Scenario: Correction substantively recreates the result
-- **WHEN** the authorized mutation changes the result so widely that the prior review is no longer an honest baseline
-- **THEN** the governing workflow records episode closure and starts one fresh episode over the frozen recreated result
+#### Scenario: Correction creates a new generation after fresh review was used
+- **WHEN** the authorized mutation inside active fresh review changes a protected generation criterion enough to invalidate prior judgment
+- **THEN** the governing workflow records episode closure and stops with a frozen packet for fresh review in a new top-level session
 
 #### Scenario: Reviewer finding warrants broad correction
 - **WHEN** a review-workflow finding leads to a correction that may substantively recreate the result
@@ -114,6 +124,10 @@ The initial configuration SHALL define `independent-review` and
 other harness mapping can resolve the same semantic profiles without changing
 review mode, rigor, workflow authority, packets, or disposition behavior. This
 change SHALL provide and claim support only for a Codex mapping.
+The `independent-review` permission identifier SHALL remain exactly
+`review-record-and-checkpoint-only` across configuration, validation, and
+consumers; its meaning permits review-record writes and safe episode
+checkpointing but no reviewed-result mutation.
 
 When a host cannot honor a requested model or reasoning selector, the workflow
 SHALL choose the best suitable available isolated agent that meets the role's
@@ -125,6 +139,10 @@ SHALL NOT grant mutation authority.
 #### Scenario: Independent review launches in Codex
 - **WHEN** a fresh roadmap, plan, or delivery review requires an isolated context
 - **THEN** the owning workflow selects `independent-review` and resolves its model and reasoning through the Codex mapping
+
+#### Scenario: Profile permission is validated
+- **WHEN** configuration and review consumers are checked
+- **THEN** they use the exact `review-record-and-checkpoint-only` identifier and preserve its non-mutation boundary
 
 #### Scenario: Fresh reader launches in Codex
 - **WHEN** documentation work requires a context-isolated fresh-reader observation
@@ -228,7 +246,8 @@ review.
 
 If those conditions do not hold, the wrapper SHALL stop for the exact missing
 authority, human decision, strategic route, or independent outcome. Reviewers
-and review workflows SHALL write only review records and checkpoints while
+and review workflows SHALL write only review records and may checkpoint only
+the exact episode tip while
 remaining read-only for reviewed meaning and delivery, and mutation workflows SHALL NOT
 certify their own corrections.
 
@@ -246,16 +265,19 @@ certify their own corrections.
 
 ### Requirement: Mutation returns identify impact and convergence
 
-The owning mutation workflow SHALL return the prior review and mutation
-checkpoints after a reviewed plan or delivery is mutated, including the correction checkpoint,
+The owning mutation workflow SHALL return the episode base and current
+unpublished provisional tree after a reviewed plan or delivery is mutated, including the
 changed surfaces, directly affected context, invalidated and preserved review
 claims, limitations, unresolved uncertainty, and one justified identity:
-`bounded episode continuation`, `substantively recreated result`, or
+`bounded episode continuation`, `new-session fresh renewal required`, or
 `unbounded - requalification required`.
 
 The review owner SHALL verify that identity against Git and durable records.
-It SHALL repeat review after every returned mutation until the result is stable
-or one exact owner decision, authority gap, or requalification remains.
+It SHALL complete Stage 1 before mutation, disposition all findings into one
+  consolidated correction batch, and the presiding main-agent context SHALL
+  perform the bounded recheck without a reviewer. It MAY permit one further batch only for a defect newly introduced or
+newly exposed by the first batch. Another blocking cycle SHALL stop for one
+exact owner decision, authority gap, requalification, or new-session review.
 
 #### Scenario: Mutation claims a bounded continuation
 - **WHEN** Update or Execute returns `bounded episode continuation`
@@ -265,9 +287,59 @@ or one exact owner decision, authority gap, or requalification remains.
 - **WHEN** the return records unresolved or unbounded impact
 - **THEN** the review owner refuses a bounded pass and routes requalification
 
-#### Scenario: Bounded review finds another defect
-- **WHEN** Stage 2 routes another authorized bounded correction
-- **THEN** the correction returns through the mutation workflow and receives another review without finding-triggered recursion
+#### Scenario: Bounded recheck finds another defect
+- **WHEN** the first bounded recheck finds a defect newly introduced or exposed by the consolidated batch
+- **THEN** Stage 2 may route one follow-up batch and SHALL stop if another blocking cycle remains
+
+### Requirement: One review episode finalizes one durable commit
+
+One lifecycle mutation owner SHALL own each roadmap, plan, or delivery review
+episode, and the episode SHALL finalize one durable
+commit containing its initial mutation, review records, consolidated correction
+batch, bounded recheck, and any permitted newly introduced-defect follow-up.
+The workflow MAY amend a provisional tip only while it is unpublished `HEAD`,
+has no dependent commit, contains no unrelated path, and its episode base
+remains reliable. It SHALL stop rather than rewrite published history, cross a
+dependent commit, or absorb unrelated work. A manual record-only review MAY
+create one episode commit.
+
+Immediately before amendment, the workflow SHALL verify the expected `HEAD`,
+tree and parent; absence of known publishing refs and dependent commits; exact
+staged, unstaged, untracked and deleted path scope; base ancestry and dependency
+reliability; focused validation; and `git diff --check`. It SHALL preserve the
+mutation owner's lifecycle prefix and message, return the immutable base and
+current tree during the episode, and report the final commit only after the
+last amendment. Missing evidence SHALL fail closed.
+
+The episode record SHALL include its id, lifecycle owner, target, generation,
+top-level session identifier or stable declared label, base commit, provisional
+and final tree, commit prefix and message, and predecessor/successor links. A
+cross-lifecycle mutation handoff or qualified stop SHALL finalize the current
+episode. The next mutation owner or a later qualified response SHALL open a
+linked successor episode from the finalized commit and SHALL NOT reopen or
+amend the predecessor. The presiding main-agent context MAY bounded-review a
+linked successor for the same reliable generation without dispatching an
+isolated reviewer.
+
+#### Scenario: Fresh review returns corrections
+- **WHEN** the isolated fresh reviewer returns one consolidated correction packet
+- **THEN** that invocation ends and the presiding main agent applies authorized corrections and performs the bounded recheck itself
+
+#### Scenario: Review record changes during an active episode
+- **WHEN** the unpublished episode tip is scope-clean and remains dependency-free `HEAD`
+- **THEN** the workflow amends the review record into that tip rather than creating a record-only commit
+
+#### Scenario: Episode tip cannot be amended safely
+- **WHEN** the provisional tip is published, is not `HEAD`, has a dependent commit, contains unrelated paths, or has an unreliable base
+- **THEN** the workflow stops with the exact boundary and does not rewrite history
+
+#### Scenario: Correction crosses lifecycle owners
+- **WHEN** Change Review routes a roadmap or plan correction before delivery resumes
+- **THEN** it finalizes the current delivery episode and links separate roadmap, plan, and successor-delivery episode commits in dependency order
+
+#### Scenario: Owner responds after a finalized stop
+- **WHEN** a qualified owner response permits work after an episode finalized at a stop
+- **THEN** the applicable mutation owner opens a linked successor episode without amending the stopped commit
 
 ### Requirement: Plan and Change Review have lifecycle-specific acceptance responsibilities
 
