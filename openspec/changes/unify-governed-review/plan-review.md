@@ -1083,3 +1083,97 @@
   context and episode for bounded review of only changed and directly affected
   surfaces. Do not start a fresh episode unless the return proves the prior
   core judgment unreliable.
+
+## Bounded review of consolidated correction `3b5ac7d`
+
+- **Mode and episode:** One bounded same-context continuation of the fresh
+  episode opened at `47d085e` and checkpointed at `ca3cfbb`. No new fresh
+  episode or nested reviewer was started.
+- **Correction identity:** Git confirms
+  `3b5ac7d79d756f35309e3efff90bb15e6dd2d313` descends from review checkpoint
+  `ca3cfbb892a735f4b58d9d40322c9e0b0e4b10c4` through support-brief correction
+  `b1f61d218d99d74ea7438321c21cb90f854ebe6d`. The consolidated return changes
+  the nine declared change-local plan and support files plus the one bounded
+  roadmap support-brief surface. The changes preserve the core outcome,
+  requirements, lifecycle-review-owner architecture, authority model, risk,
+  proof strategy, stable labels, and non-goals, so `bounded episode
+  continuation` is verified.
+
+### Stage 1 resolution evidence
+
+- **Review Finding 11 — resolved:** `design.md`, task 2.6, and the delivered
+  profile now agree that `independent-review` is a lifecycle-review owner with
+  `review-record-and-checkpoint-only` permission while `fresh-reader` remains
+  read-only. Reviewed meaning and delivery remain outside review mutation
+  authority.
+- **Review Finding 12 — resolved:** The active deltas, design, and tasks use
+  symmetric review-workflow source wording, return reliable remediation to the
+  same review context and episode, preserve review-owned checkpoint writes,
+  and contain one valid `SHALL` in the corrected execution requirement. No
+  active plan surface retains the rejected main-context or isolated-adviser
+  route.
+- **Review Finding 13 — resolved with the recorded environment limitation:**
+  The plan requires status before `instructions apply`, uses store discovery
+  and `--store` only when a store applies and the installed CLI supports them,
+  fails closed for an unsupported required store, and forbids a false store-
+  proof claim. OpenSpec `1.1.1` successfully executes the local-root status and
+  Apply-instructions path for this change but exposes no store command or
+  `--store` capability, so store handling is truthfully `not applicable` to
+  this reviewed local result rather than passed.
+- **Review Finding 14 — correction content resolved; owning review evidence
+  remains missing:** `b1f61d2` correctly changes the support brief's active
+  per-action map to automatic Execute-to-Change Review handoff, makes Change
+  Review itself the fresh isolated context, permits only review-owned record
+  and checkpoint writes, and forbids a nested reviewer. The canonical roadmap
+  outcome and maintained flow remain aligned. However, `b1f61d2` changes only
+  the governed support brief, and the dedicated roadmap review record contains
+  no Stage 1, Stage 2, or verdict entry for that Roadmap Develop support-
+  surface mutation. Plan Review cannot certify a roadmap support mutation on
+  behalf of Roadmap Develop.
+- **Review Finding 15 — resolved:** Both stable Human Acceptance labels retain
+  their claims, observations, and expected results and now open only after
+  corrected delivery reaches stable Change Review acceptance readiness. The
+  current Plan Review preview remains non-accepting, and retained evidence
+  leaves both labels unresolved.
+
+### Stage 2 dispositions and result
+
+- **Findings 11, 12, 13, and 15:** `accept resolution`; no further plan
+  correction, owner decision, or requalification is required. Their exact
+  corrected surfaces and directly affected validation remain bounded and
+  coherent.
+- **Finding 14:** `accept partial resolution`; the strategic wording is
+  correct, but its mandatory owning review proof is absent. This is an
+  evidence/record correction, not a request to alter the approved strategy.
+  Roadmap Develop review mode must review frozen support checkpoint `b1f61d2`,
+  append its disposition and verdict to
+  `roadmaps/openspec-governance-kit-v1-review.md`, and checkpoint only that
+  review-owned result. The human-oriented brief must not become the review
+  log. This Plan Review has no authority to perform or record that roadmap
+  review.
+- **Authority and return:** The latest Direction authorizes only this bounded
+  Plan Review record and checkpoint. It supplies no roadmap-review-record
+  mutation authority or cross-lifecycle certification. After Roadmap Develop
+  supplies the missing review checkpoint, return only that evidence and the
+  directly affected roadmap-trace claim to this same Plan Review context and
+  episode. No new Change Update or fresh Plan Review is warranted unless that
+  owning review changes protected strategy or invalidates the verified
+  bounded identity.
+- **Automated Evidence and Human Acceptance:** Automated Evidence 1 and 2 must
+  still be rerun during corrected delivery; Automated Evidence 3 must exercise
+  the local status-plus-Apply path and retain the bootstrap and store
+  limitations. Human Acceptance 1 and 2 remain pending for post-delivery
+  Change Review. No proof or acceptance result was promoted by this planning
+  review.
+- **Validation:** OpenSpec status reports the required plan complete and Apply
+  state `ready` with tasks 45-49 pending; local status and Apply instructions
+  execute successfully; target strict validation passes; all-item strict
+  validation passes `13/13`; the profile roles and permissions match the
+  correction; focused stale-route inspection passes except for historical
+  records and unrelated main-context wording; and correction-range
+  `git diff --check` passes. The consolidated Change Update record reports all
+  four Mermaid diagrams rendered successfully.
+- **Verdict:** `Ready after corrections`, not `Ready`. The plan meaning and
+  consolidated planning correction are stable, but execution eligibility
+  remains blocked solely on the missing Roadmap Develop review record and
+  checkpoint for `b1f61d2`.
