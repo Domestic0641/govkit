@@ -45,7 +45,7 @@ Roadmap item 7 requires:
   directly affected context is reliable;
 - proportional rigor for every Plan Review, including a highest adversarial
   mode that may compose read-only OpenSpec Explore;
-- parallel two-stage Plan Review and Change Review wrappers;
+- symmetric two-stage Plan Review and Change Review workflows;
 - the same disposition method for human and agent findings while preserving
   their sources and authority;
 - automatic routing of bounded corrections only within already-qualified
@@ -88,7 +88,7 @@ Roadmap item 7 requires:
   available from the host.
 - An isolated planner or execution worker.
 - A roadmap-review entry point separate from Roadmap Develop.
-- Reviewer or review-wrapper mutation.
+- Review-workflow mutation of reviewed meaning or delivery.
 - Automatic correction that changes protected meaning, expands scope, or
   exceeds existing qualified authority.
 - General expansion of OpenSpec Explore, access to the authoring conversation,
@@ -197,7 +197,7 @@ review helper to change the target it must assess.
 
 ### 5. Plan Review and Change Review use symmetric two-stage workflows
 
-Both wrappers use this structure:
+Both review workflows use this structure:
 
 1. **Stage 1 - receive findings.** Preserve a stable label, source, claim,
    evidence, confidence or limitation, suggested remedy, and affected surface.
@@ -244,10 +244,11 @@ when Stage 2 proves all of the following:
 - no consequential human choice remains; and
 - the mutation workflow will return an exact correction identity for review.
 
-If any condition fails, the wrapper stops with the exact authority, decision,
-or lifecycle requalification required. A finding never grants authority. The
-reviewer and wrapper remain read-only; the mutation workflow performs the
-write.
+If any condition fails, the review workflow stops with the exact authority,
+decision, or lifecycle requalification required. A finding never grants
+authority. The review workflow writes only its review-owned records and
+checkpoint and remains read-only for reviewed meaning and delivery; the
+mutation workflow performs the correction.
 
 A manually triggered review gains no mutation authority from the trigger. If
 no separately qualified roadmap, planning, or execution authority exists, its
@@ -353,10 +354,19 @@ response as acceptance or attempts to satisfy an acceptance gate.
 
 Every completed Change Execute result enters Change Review automatically.
 Fresh mode runs as one context-isolated Change Review workflow and composes
-upstream Verify through its supported `openspec instructions apply --change
-<name> --json` context mechanism;
-bounded mode runs Verify over the correction identity and directly affected
-context without claiming independence.
+upstream Verify by running `openspec status --change <name> --json` first and
+then its supported `openspec instructions apply --change <name> --json`
+context mechanism; bounded mode runs Verify over the correction identity and
+directly affected context without claiming independence.
+
+The nearest local OpenSpec root is the executable baseline in the currently
+installed CLI. When the user names a store or the environment reliably detects
+one, Change Review first verifies that the installed CLI supports store
+discovery and `--store` propagation. A capable CLI uses the discovered store id
+on status, instructions, and every applicable follow-up. If a store target is
+required but that capability is absent, review fails closed instead of silently
+reading the local root. When no store applies, review records the local-root
+result and the exact capability limitation without claiming store proof.
 
 For a roadmap-driven change, Stage 1 also reconstructs the governing roadmap
 item and its trace into the approved plan. Stage 2 tests alignment in both
@@ -433,12 +443,14 @@ configuration separates:
   settings.
 
 The initial profiles are `independent-review` and `fresh-reader`. Both require
-fresh context, read-only advisory behavior, a bounded packet, requested and
-actual configuration records when the host exposes them, escalation rules,
-fallback disclosure, and limitations. They do not have the same capability
-floor: independent review needs advanced critical reasoning, while a fresh
-reader uses the least expensive model and reasoning level suitable for the
-passage.
+fresh context, a bounded packet, requested and actual configuration records
+when the host exposes them, escalation rules, fallback disclosure, and
+limitations. Their permissions are role-scoped: the lifecycle-review owner may
+write only its review records and checkpoint while remaining read-only for the
+reviewed result; the documentation fresh reader remains fully read-only. They
+also have different capability floors: independent review needs advanced
+critical reasoning, while a fresh reader uses the least expensive model and
+reasoning level suitable for the passage.
 
 The versioned configuration shape is deliberately small:
 
@@ -448,12 +460,12 @@ The versioned configuration shape is deliberately small:
   "required_profiles": ["independent-review", "fresh-reader"],
   "profiles": {
     "independent-review": {
-      "role": "independent-reviewer",
-      "purpose": "challenge a frozen governed result",
+      "role": "lifecycle-review-owner",
+      "purpose": "review a frozen governed result and own its review record",
       "minimum_capability": "advanced-critical-reasoning",
       "isolation": "fresh-context",
       "context": "bounded-packet",
-      "permissions": "read-only",
+      "permissions": "review-record-and-checkpoint-only",
       "fallback": "best-suitable-isolated-or-manual-fresh-task"
     },
     "fresh-reader": {
@@ -834,8 +846,9 @@ repository, or managed root block is an execution write.
   known, and disclose limitations rather than claiming the requested profile
   ran.
 - **A future-harness extension becomes a generic worker framework** -> bound
-  the schema to the two isolated advisory roles, validate one illustrative
-  extension shape, and deliver only the Codex mapping.
+  the schema to the isolated lifecycle-review-owner and fresh-reader roles,
+  validate one illustrative extension shape, and deliver only the Codex
+  mapping.
 - **Reader cost optimization weakens high-consequence documentation checks** ->
   keep the lowest-cost-suitable default but require escalation for complex
   routing, permission, safety, and relationship passages.
@@ -877,8 +890,8 @@ not releasable.
 
 No owner decision remains in this plan. Execution qualification must verify
 that the fresh Plan Review checkpoint is current and that upstream Explore and
-Verify composition still support the specified read-only and evidence
-boundaries. It must also verify the named Codex model and reasoning selectors
+Verify composition still support the specified role-scoped write, reviewed-
+meaning, and evidence boundaries. It must also verify the named Codex model and reasoning selectors
 against the host surface before writing the delivered mapping; an unavailable
 selector uses the planned truthful fallback, while a materially different
 default mapping returns to Change Update. Any drift that changes these

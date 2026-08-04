@@ -96,8 +96,7 @@ or treat its footer as review authority.
 
 ### Requirement: Owner-selected immediate feedback implementation
 
-After completed execution, material owner Feedback and review-workflow findings SHALL
-SHALL enter Change Review Stage 1 and remain advisory. Qualified owner
+After completed execution, material owner Feedback and review-workflow findings SHALL enter Change Review Stage 1 and remain advisory. Qualified owner
 Direction or the presiding execution workflow's existing authority MAY permit
 correction only after Change Review Stage 2 verifies the exact scope,
 protected-plan effect, consequence, and authority.

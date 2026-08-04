@@ -54,9 +54,10 @@
 - **Status and limitation:** Strategic correction, including separation of
   operational roadmap review history from the human-oriented support brief,
   is stable at roadmap review checkpoint
-  `cdf090bc9c8db5ab5033bceea272de2768564cd4`; the material plan
-  correction is applied in the current Change Update and remains pending fresh
-  Plan Review and delivery. The prior review launched the
+  `cdf090bc9c8db5ab5033bceea272de2768564cd4`. The bounded support-brief handoff
+  correction is frozen at `b1f61d2` and included with Review Findings 11-15 in
+  the current Plan Review episode's one consolidated Change Update return. The
+  material plan correction remains pending bounded review and delivery. The prior review launched the
   configured isolated adviser before this Feedback arrived, then interrupted
   it without using an output. This review does not claim a passing independent-
   review result.

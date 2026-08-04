@@ -61,11 +61,12 @@ Execute.
 
 ### Requirement: Change Review uses two-stage verification and disposition
 
-In Stage 1, Change Review SHALL use upstream `openspec-verify-change` through
-the installed workflow's supported `openspec instructions apply --change
-<name> --json` context entry as the
-baseline completeness, correctness, and coherence assessment; add the isolated
-review-workflow findings formed in fresh mode; receive human review input; and
+In Stage 1, Change Review SHALL use upstream `openspec-verify-change` by first
+running `openspec status --change <name> --json` and then the installed
+workflow's supported `openspec instructions apply --change <name> --json`
+context entry as the baseline completeness, correctness, and coherence
+assessment; form its review-workflow findings in fresh mode; receive human
+review input; and
 preserve every source and stable label. In Stage 2, it SHALL apply the complete
 shared impact-assessment method, record the governing recommendation and
 disposition, produce the exact affected-surface set, and determine authority
@@ -75,6 +76,23 @@ Stage 2 MAY route a bounded correction automatically when existing qualified
 authority covers it. Otherwise it SHALL stop for exact owner authority,
 judgment, strategic routing, or a separate outcome. Neither verification nor
 review findings SHALL grant mutation authority.
+
+When a user names a store or the environment reliably detects one, Change
+Review SHALL first verify that the installed CLI supports store discovery and
+`--store` propagation. With a capable CLI it SHALL discover the store id and
+propagate it to status, instructions, and every applicable follow-up. If a
+store target is required but the installed CLI lacks that capability, Change
+Review SHALL fail closed rather than silently use the nearest local root. When
+no store applies, it SHALL record the local-root result and exact capability
+limitation and SHALL NOT claim store-handling proof.
+
+#### Scenario: Local-root verification has no applicable store
+- **WHEN** Change Review verifies that the change resolves from the nearest local OpenSpec root and no store is named or detected
+- **THEN** it runs status and Apply instructions locally and records store handling as not applicable for that result
+
+#### Scenario: Required store is unsupported by the installed CLI
+- **WHEN** the target requires a store but the installed CLI cannot discover stores or propagate `--store`
+- **THEN** Change Review stops with the exact capability limitation and does not verify a same-named local-root change as a substitute
 
 #### Scenario: Verify and review workflow agree
 - **WHEN** both agent sources report the same implementation defect
@@ -190,11 +208,11 @@ authority.
 
 #### Scenario: First delivery enters review
 - **WHEN** Change Execute completes and checkpoints first delivery
-- **THEN** review reconstructs the result independently and declares only review-record write authority
+- **THEN** review reconstructs the result independently and declares only review-record-and-checkpoint write authority
 
 #### Scenario: Remediation enters bounded review
 - **WHEN** Change Execute returns a verified bounded correction identity
-- **THEN** review remains in the main governance context and inspects only changed and directly affected surfaces
+- **THEN** Change Review remains in the same review context and episode and inspects only changed and directly affected surfaces
 
 #### Scenario: Implementation is incomplete
 - **WHEN** qualification finds incomplete required execution or correction work
@@ -206,8 +224,8 @@ authority.
 
 ### Requirement: Findings and owner-controlled correction routing
 
-Change Review SHALL preserve material human input, Verify output, and isolated-
-review findings with distinct sources, record governing dispositions in
+Change Review SHALL preserve material human input, Verify output, and review-
+workflow findings with distinct sources, record governing dispositions in
 `findings.md`, and record proof in `evidence.md`. Feedback and findings SHALL
 remain advisory; qualified Direction and presiding-workflow authority SHALL be
 assessed separately.

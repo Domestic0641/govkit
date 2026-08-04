@@ -306,12 +306,22 @@
 
 - **Roadmap baseline:** The strategic correction and Roadmap Develop review
   converged at `cdf090bc9c8db5ab5033bceea272de2768564cd4`; item 7 is `Active`
-  and its reviewed pointer names Change Update.
+  and its reviewed pointer names Change Update. The directly affected
+  per-action handoff wording was corrected at `b1f61d2` and is part of the
+  current Plan Review episode's consolidated bounded return.
 - **Plan reconciliation:** Change Update reconciled fresh lifecycle-review
   ownership, record/checkpoint permissions, same-episode bounded returns,
   Roadmap Develop authoring/review modes, and supported Verify context across
-  the existing complete plan. The correction is a substantively recreated
-  result and requires fresh Plan Review.
+  the existing complete plan. Fresh Plan Review checkpoint `ca3cfbb` recorded
+  Findings 11-15 together. Their correction preserves the reviewed outcome,
+  architecture, authority model, risk, and proof strategy and returns as one
+  bounded episode continuation rather than a renewed fresh episode.
+- **Installed context limitation:** OpenSpec `1.1.1` runs local-root `status`
+  and `instructions apply` for this change, but has no `store` command and
+  exposes no `--store` option on status or instructions. This planning result
+  therefore proves only the local-root path; the corrected plan fails closed
+  for a required store on an incapable CLI and claims no store propagation
+  proof.
 - **Pending proof:** Automated Evidence 1-3 and both Human Acceptance labels
   remain unresolved until the corrected implementation and fresh Change Review
   complete. This record is planning evidence, not delivery proof or acceptance.

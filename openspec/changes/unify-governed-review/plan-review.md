@@ -1031,3 +1031,55 @@
   the same four-diagram set before this plan correction. No store-capable CLI,
   live automatic handoff, corrected delivery, Human Acceptance, external
   harness, push, or publication was exercised.
+
+## Consolidated Change Update return for Review Findings 11-15
+
+- **Direction and batch boundary:** On 2026-08-04 the owner directed Plan
+  Review to retain this episode, consolidate every authorized bounded plan
+  correction into one Change Update batch, create one correction checkpoint,
+  and review only the changed and directly affected return. No individual
+  wording, terminology, formatting, or record-placement edit is a separate
+  governed mutation return.
+- **Prior review checkpoint:**
+  `ca3cfbb892a735f4b58d9d40322c9e0b0e4b10c4` records Findings 11-15 and their
+  dispositions together. The bounded roadmap wording correction is frozen at
+  `b1f61d2` and remains inside this episode's affected context; no second fresh
+  Plan Review episode is authorized or warranted.
+- **Consolidated correction:** The plan now gives `independent-review` the
+  lifecycle-review-owner role and review-record-and-checkpoint-only permission
+  while leaving `fresh-reader` read-only; uses symmetric review-workflow source
+  and same-episode return wording; repairs the duplicated normative keyword;
+  requires status before Apply instructions; conditions store discovery and
+  propagation on an applicable store and capable CLI, fails closed for an
+  unsupported required store, and records local-root limitations truthfully;
+  aligns the roadmap trace with the corrected support wording; and opens both
+  retained Human Acceptance labels only after corrected delivery reaches
+  stable Change Review acceptance readiness.
+- **Changed planning surfaces:** `design.md`, `proposal.md`, `tasks.md`,
+  `specs/change-execution/spec.md`, `specs/change-review/spec.md`,
+  `specs/governed-review/spec.md`, `findings.md`, `evidence.md`, and this
+  review record. No delivery, accepted specification, pending successor plan,
+  archive, generated skill, or additional roadmap surface changed in this
+  Change Update batch.
+- **Correction identity:** `bounded episode continuation`. The correction
+  preserves the core outcome, principal requirements, lifecycle-review-owner
+  architecture, authority model, major risk, proof strategy, stable labels,
+  and non-goals. The prior review's core judgment remains a reliable baseline.
+- **Invalidated claims:** Adviser-only permissions, main-context bounded
+  return, isolated-review source wording, unconditional store proof, and
+  pre-delivery Human Acceptance timing are replaced by the accepted
+  dispositions. No delivery evidence or acceptance result is promoted.
+- **Validation:** Installed OpenSpec `1.1.1` successfully ran local-root
+  `status` and `instructions apply`; `store` is unknown and status and
+  instructions expose no `--store`, so the local result records that exact
+  limitation and claims no store proof. Target strict validation passed; all-
+  item strict validation passed `13/13`; focused stale-language, relative-link,
+  strict UTF-8, and diff-hygiene checks passed; and all four Mermaid diagrams
+  rendered successfully. One intermediate strict check exposed the corrected
+  `SHALL` on a parser-sensitive line boundary; the same batch repaired it and
+  the final strict checks pass.
+- **Return:** Freeze all changed planning surfaces in one Change Update
+  checkpoint and return that single checkpoint to this same Plan Review
+  context and episode for bounded review of only changed and directly affected
+  surfaces. Do not start a fresh episode unless the return proves the prior
+  core judgment unreliable.

@@ -138,7 +138,9 @@ without giving findings or reviewers mutation power.
   and reviewed through roadmap checkpoint
   `cdf090bc9c8db5ab5033bceea272de2768564cd4`. Item 7 is `Active` and points
   to this Change Update without changing its approved outcome, dependencies,
-  or sequence.
+  or sequence. The bounded per-action wording correction at `b1f61d2` aligns
+  the brief with the already-approved automatic Change Review handoff and is
+  included in this Plan Review episode's consolidated correction boundary.
 - **Primary implementation surfaces:** `.openspec-kit/GOVERNANCE.md`;
   `.openspec-kit/standards/review-and-response.md`,
   `planning-and-exploration.md`, `feedback-and-corrections.md`, and
@@ -219,7 +221,11 @@ without giving findings or reviewers mutation power.
   plan. For this bootstrap delivery, complete execution under the currently
   installed Execute contract, checkpoint and stop, then have the owner
   separately invoke Change Review, which itself is the fresh isolated context
-  and composes Verify through its supported context entry. After installation makes the new contracts
+  and composes Verify by running status first and then its supported Apply
+  context entry. Use store discovery and `--store` only when a store applies
+  and the installed CLI supports them; otherwise fail closed for a required
+  store or record the local-root result and capability limitation without
+  claiming store proof. After installation makes the new contracts
   active, use `add-toolkit-installation` as the first genuine automatic
   execution-to-review transition. If Stage 2 routes an authorized correction,
   execute it and review the returned impact in bounded or renewed-independent
@@ -247,7 +253,7 @@ without giving findings or reviewers mutation power.
   distinguishes review rigor from host model selection, and can question or
   refine the acceptance plan without that preview being recorded as
   acceptance.
-- **Timing:** After independent review
+- **Timing:** After corrected delivery reaches stable Change Review acceptance readiness
 
 #### Human Acceptance 2: An owner can predict two-stage delivery disposition
 
@@ -261,4 +267,4 @@ without giving findings or reviewers mutation power.
   Evidence, remaining Human Acceptance, the dependency order that restores
   roadmap/change alignment, and exact point where a material consequence
   returns to human judgment.
-- **Timing:** After independent review
+- **Timing:** After corrected delivery reaches stable Change Review acceptance readiness

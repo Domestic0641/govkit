@@ -98,12 +98,13 @@ lifecycle requalification or owner judgment.
 - **WHEN** a review-workflow finding leads to a correction that may substantively recreate the result
 - **THEN** the finding returns to Stage 2 and cannot itself launch a review context
 
-### Requirement: Isolated advisory agents use one harness-extensible profile interface
+### Requirement: Isolated review roles use one harness-extensible profile interface
 
 Every applicable workflow SHALL select a stable semantic profile from one
-declarative configuration when it enters fresh lifecycle review or launches a documentation fresh reader
-configuration surface rather than embed a harness-specific model or reasoning
-selector. The common profile contract SHALL define role, purpose, minimum
+declarative configuration surface when it enters fresh lifecycle review or
+launches a documentation fresh reader rather than embed a harness-specific
+model or reasoning selector. The common profile contract SHALL define role,
+purpose, minimum
 capability, isolation and context-inheritance rule, role-scoped write and mutation
 boundary, packet boundary, escalation conditions, fallback, and the requested-
 versus-actual configuration record.
@@ -167,7 +168,7 @@ the plan.
 - **WHEN** Plan Review selects Adversarial premise review
 - **THEN** it may use read-only OpenSpec Explore and receives only evidence and alternatives back into Stage 1
 
-### Requirement: Plan and Change Review use parallel two-stage finding handling
+### Requirement: Plan and Change Review use symmetric two-stage finding handling
 
 Plan Review and Change Review SHALL each use two explicit stages. Stage 1
 SHALL receive human review input and review-workflow findings, preserve a stable
@@ -201,7 +202,7 @@ requalification only after this method is complete.
 
 #### Scenario: Verify Change reports an implementation defect
 - **WHEN** Change Review Stage 1 receives an upstream verification finding
-- **THEN** it preserves that agent source and Stage 2 dispositions it with any human or isolated-review input
+- **THEN** it preserves that agent source and Stage 2 dispositions it with any human or review-workflow input
 
 #### Scenario: Qualified human Direction is supplied
 - **WHEN** Stage 1 receives Direction that exactly authorizes one correction
