@@ -782,3 +782,252 @@
 - **Return:** Freeze and checkpoint this plan, then automatically enter one
   fresh isolated Plan Review workflow. Execution remains blocked until that
   workflow returns a stable reviewed plan.
+
+## Fresh Plan Review of lifecycle-review ownership correction `47d085e`
+
+- **Trigger and authority:** Authorized fresh Plan Review of the complete
+  corrected plan at
+  `47d085e1219430a1cb8c1091bad8d215f8b11254`. This review may inspect the
+  frozen result, disposition findings, append this record, and create its
+  exact review checkpoint. It has no roadmap, planning, delivery, evidence,
+  acceptance, completion, push, or publication mutation authority.
+- **Mode and episode:** Fresh independent review in one isolated Plan Review
+  lifecycle context. This context owns Stage 1, Stage 2, this record, and the
+  review checkpoint and launched no nested reviewer. The Change Update return
+  identifies the plan as a `substantively recreated result`, so this is a new
+  episode rather than a continuation of the superseded episode above.
+- **Rigor:** `Deep challenge`. The correction is cross-cutting lifecycle-
+  authority architecture with consequential interactions among three review
+  owners, three mutation workflows, profile permissions, operational CLI
+  composition, roadmap records, retained delivery evidence, and acceptance.
+  The owner already selected the architecture and no unresolved credible
+  premise alternative remains, so Adversarial premise review and Explore
+  would add no proportional value.
+- **Configuration:** Semantic profile `independent-review`; Codex harness;
+  requested model `gpt-5.6-sol`; requested reasoning `high` for Deep
+  challenge. The host did not expose the actual model or reasoning selector,
+  so no actual-selector claim is made. No fallback or override was used.
+- **Frozen packet:** The reviewed commit; every proposal, design, delta,
+  task, and prior `plan-review.md` episode under this change; retained
+  `findings.md` and `evidence.md`; roadmap item 7, its human-oriented support
+  brief, maintained flowchart, and dedicated operational roadmap review
+  record; accepted affected specifications; Governance and applicable shared
+  standards; operational skills and isolated-agent profiles; upstream Verify
+  instructions; OpenSpec status and Apply instructions; dependencies,
+  overlap, Git history, and current worktree state.
+- **Packet identity and overlap:** `HEAD` and the named frozen checkpoint were
+  identical and the index and worktree were clean at entry. No concurrent or
+  unrelated dirt overlapped the review record or evidence dependencies.
+
+### Review Finding 11: The design still grants the review owner adviser-only permissions
+
+- **Stage 1 input:** Review-workflow finding at `47d085e`, high confidence.
+  The corrected proposal, deltas, shared contract, and installed profile make
+  the fresh Plan Review, Change Review, or Roadmap Develop review-mode
+  workflow the isolated owner of both stages, its review record, and its
+  checkpoint. `design.md` nevertheless says the reviewer and wrapper remain
+  read-only, says both profiles require read-only advisory behavior, and its
+  JSON example still declares role `independent-reviewer` with permission
+  `read-only`. Task 2.6 likewise describes a common read-only field rather
+  than a role-scoped permission boundary.
+- **Stage 2 assessment:** The stale design would permit an implementation to
+  recreate the rejected owner-plus-adviser split or forbid the exact
+  `plan-review.md`, `findings.md`, `evidence.md`, and review-checkpoint writes
+  the corrected requirements require. Strict validation does not compare the
+  prose example with the delta or delivered JSON.
+- **Governing recommendation and disposition:** `accept`; blocking bounded
+  correction. Preserve the selected architecture and replace only the stale
+  role, purpose, permission, and advisory wording with lifecycle-review-owner
+  and review-record-and-checkpoint-only semantics. Keep `fresh-reader`
+  read-only and keep mutation of reviewed meaning and delivery forbidden.
+- **Affected-surface set:** `design.md` decisions 6 and 13, its JSON example
+  and profile-risk wording; `tasks.md` task 2.6; profile coherence checks; and
+  directly affected validation and evidence obligations. The proposal,
+  selected architecture, profile names, selectors, and stable evidence and
+  acceptance labels remain unchanged.
+- **Authority and route:** This exact correction is determined by the owner-
+  selected architecture but is not authorized by this review-only request.
+  Obtain exact Change Update authority, apply the bounded correction, and
+  return it as `bounded episode continuation` to this same Plan Review context
+  and episode.
+
+### Review Finding 12: Same-episode return and symmetric source wording remain inconsistent
+
+- **Stage 1 input:** Review-workflow finding at `47d085e`, high confidence.
+  The `change-review` delta still says bounded remediation remains in the
+  `main governance context` and preserves `isolated-review findings`; the
+  `governed-review` delta still refers to `isolated-review input` and names
+  parallel rather than symmetric handling; the design retains parallel-
+  wrapper and fully read-only-wrapper wording; task 4.7 still asks to exercise
+  isolated findings; and the `change-execution` delta contains the malformed
+  normative phrase `SHALL SHALL enter Change Review Stage 1`.
+- **Stage 2 assessment:** These are directly affected normative and planning
+  surfaces, not harmless historical quotations. They conflict with the
+  correction return recorded in this file: reliable bounded work returns to
+  the same review context and episode, the review workflow forms its own
+  findings, and review-owned record/checkpoint writes remain permitted.
+- **Governing recommendation and disposition:** `accept`; blocking bounded
+  correction. Reconcile the active deltas, design, and task wording to the
+  symmetric two-stage, same-episode, no-nested-review model and repair the
+  duplicated normative keyword without changing behavior.
+- **Affected-surface set:** `design.md`; `tasks.md` task 4.7 and directly
+  affected task 8 wording if needed; `specs/change-review/spec.md`,
+  `specs/governed-review/spec.md`, and
+  `specs/change-execution/spec.md`; focused stale-language, requirement,
+  route, and write-boundary checks. Historical findings and review episodes
+  retain their original wording.
+- **Authority and route:** No planning mutation authority is present. Route
+  the exact correction through Change Update and return it as `bounded episode
+  continuation` to this same Plan Review context and episode.
+
+### Review Finding 13: The store-handling proof is not executable on the installed CLI
+
+- **Stage 1 input:** Review-workflow finding at `47d085e`, high confidence for
+  the local environment and medium confidence for uninstalled store-enabled
+  environments. `openspec status --change unify-governed-review --json` and
+  `openspec instructions apply --change unify-governed-review --json` both
+  succeed locally. The installed CLI reports version `1.1.1` and exposes
+  neither the `store` command nor a `--store` option, while the generated
+  upstream Verify skill reports generation by OpenSpec `1.6.0` and instructs
+  conditional store discovery and propagation. The plan promises to preserve
+  and exercise store handling without defining how this capability mismatch
+  is detected or how its proof is reported truthfully.
+- **Stage 2 assessment:** The local nearest-root verification path is
+  executable, but a test that claims store propagation against this CLI would
+  be false. Task wording alone does not establish the fail-closed or
+  not-applicable result for a named store when the installed command lacks
+  that feature.
+- **Governing recommendation and disposition:** `accept`; blocking bounded
+  operational-plan correction. Require Change Review to run status first and
+  use the returned schema/context, then use `instructions apply`. Require
+  store discovery and `--store` propagation only when a named or detected
+  store and a capable CLI are actually present; otherwise fail closed for a
+  store target and record the local-root result and exact limitation without
+  claiming store proof.
+- **Affected-surface set:** `design.md` Change Review composition, execution
+  assumptions, and proof; `specs/change-review/spec.md`; `tasks.md` tasks 8.3
+  and 8.4; proposal Automated Evidence 3 method and expected result as needed;
+  the future Change Review skill; and delivery evidence for the real entry
+  path. No upstream generated skill or CLI is an authorized write.
+- **Authority and route:** No planning or upstream-tool mutation authority is
+  present. Route the exact plan correction through Change Update and return
+  it as `bounded episode continuation` to this same Plan Review context and
+  episode. A CLI upgrade or generated-skill refresh would be a separate
+  qualified outcome if later required.
+
+### Review Finding 14: The strategic support brief still describes the rejected handoff
+
+- **Stage 1 input:** Review-workflow finding at `47d085e`, high confidence.
+  The human-oriented support brief's active per-action responsibility map says
+  Execute stops before Change Review and says Review uses a fresh reviewer for
+  first or substantively recreated results. Those are steady-state statements,
+  not the preserved bootstrap exception. They contradict roadmap item 7's
+  automatic handoff and its isolated lifecycle-review-owner architecture.
+  The dedicated roadmap review record's final `Ready` verdict says the last
+  ownership inconsistency was resolved, so that operational evidence is now
+  incomplete for this newly identified directly affected passage.
+- **Stage 2 assessment:** This is a bounded strategic-expression defect in a
+  governing support surface. Leaving it unchanged would make the human
+  strategy brief instruct the nested reviewer and separate steady-state
+  handoff that the roadmap, change plan, and delivery are intended to remove.
+- **Governing recommendation and disposition:** `accept`; blocking strategic
+  correction. Roadmap Develop should update only the stale per-action handoff
+  and reviewer wording, check directly related roadmap/flowchart language,
+  and append the new review result to the dedicated operational roadmap review
+  record rather than moving operational history into the brief. Preserve item
+  7's outcome, `Active` status, dependencies, sequence, bootstrap exception,
+  and next-action meaning.
+- **Affected-surface set:**
+  `roadmaps/openspec-governance-kit-v1-brief.md`,
+  `roadmaps/openspec-governance-kit-v1-review.md`, and only directly affected
+  wording in `roadmaps/openspec-governance-kit-v1-roadmap.md` or the maintained
+  flowchart if Roadmap Develop verifies another live contradiction. After the
+  strategic checkpoint is stable, reconcile the plan's roadmap checkpoint and
+  dependent wording through Change Update.
+- **Authority and route:** This review has no roadmap mutation authority.
+  Obtain exact Roadmap Develop authority, freeze and review the strategic
+  correction under Roadmap Develop's own mode/episode rules, then route the
+  dependent bounded plan reconciliation through Change Update back to this
+  same Plan Review episode.
+
+### Review Finding 15: Human Acceptance timing can be mistaken for this pre-delivery review
+
+- **Stage 1 input:** Review-workflow finding at `47d085e`, high confidence.
+  `Human Acceptance 1` and `Human Acceptance 2` retain stable labels and useful
+  owner-visible claims, but both state timing only as `After independent
+  review`. This plan now contains a pre-delivery fresh independent Plan Review
+  and a later fresh Change Review. The shared requirements explicitly forbid
+  Plan Review from resolving Human Acceptance and reserve it for Change Review
+  after Automated Evidence and Stage 2 are stable.
+- **Stage 2 assessment:** The methods and expected results are proportional,
+  but the timing is ambiguous enough to invite acceptance during this plan
+  review. Retained evidence correctly leaves both labels pending, so the plan
+  should make that same boundary explicit without renumbering or changing the
+  claims.
+- **Governing recommendation and disposition:** `accept`; blocking bounded
+  correction. Preserve both full labels, observations, and expected results;
+  change only their timing to the post-delivery Change Review acceptance-
+  readiness gate and keep the current preview explicitly non-accepting.
+- **Affected-surface set:** `proposal.md` Human Acceptance 1 and 2 timing;
+  directly affected design acceptance wording, tasks, and evidence-status
+  assertions only if needed for coherence. Existing evidence remains
+  unresolved and no acceptance result changes.
+- **Authority and route:** No planning or acceptance mutation authority is
+  present. Route the exact correction through Change Update and return it as
+  `bounded episode continuation` to this same Plan Review context and episode.
+
+### Stage 2 result, proof preview, and required return
+
+- **Disposition completeness:** Review Findings 11-15 are each `accept` with
+  one governing recommendation, correction class, affected-surface set,
+  authority result, lifecycle route, and expected correction identity. No
+  supplied human review item was omitted, and no finding or agreement was
+  treated as mutation authority.
+- **Governing result:** `Ready after corrections`. The outcome and owner-
+  selected lifecycle-review architecture are sound, but the plan is not
+  stable or execution-eligible until the bounded strategic correction and
+  plan corrections above are applied, reviewed, and checkpointed.
+- **Required sequence:** Obtain exact authority for Roadmap Develop to correct
+  and review the strategic support wording first. Then authorize Change Update
+  to reconcile the stable roadmap checkpoint and Review Findings 11-13 and 15
+  across the exact planning surfaces. Return the Change Update checkpoint as
+  `bounded episode continuation` to this same Plan Review context and episode;
+  do not start a nested or replacement reviewer. If the mutation workflow
+  instead proves the result substantively recreated or unbounded, close this
+  episode and requalify one new fresh Plan Review context.
+- **Automated Evidence preview:** `Automated Evidence 1` must re-prove fresh
+  lifecycle-review ownership, profile permissions, no nested reviewer, and
+  same-episode returns. `Automated Evidence 2` must re-prove source
+  preservation, review-only record writes, mutation non-certification, and
+  the symmetric Stage 2 routes. `Automated Evidence 3` must exercise the local
+  `status` plus `instructions apply` path, report store capability truthfully,
+  preserve this delivery's separately invoked bootstrap limitation, and leave
+  installation as the first genuine automatic execution-to-review proof.
+  Prior delivered passes are invalidated for the corrected ownership claims.
+- **Human Acceptance preview:** `Human Acceptance 1` will ask the owner to
+  predict Plan Review mode, rigor, Explore, profile, authority, and later proof
+  obligations. `Human Acceptance 2` will ask the owner to trace delivery
+  sources, dispositions, correction routes, alignment, evidence, and the
+  human-decision boundary. Both remain necessary because automation cannot
+  prove owner comprehension, and neither opens until corrected delivery
+  reaches Change Review acceptance readiness. This preview records no
+  acceptance and invites later feedback or questions through the active
+  review workflow.
+- **Validation:** `openspec status --change unify-governed-review --json`
+  reports every required artifact complete and Apply state `ready` with tasks
+  45-49 pending. `openspec instructions apply --change
+  unify-governed-review --json` resolves proposal, design, specs, and tasks
+  and reports `44/49` complete. Target strict OpenSpec validation passed;
+  all-item strict validation passed `13/13`; strict UTF-8 decoding passed for
+  all 20 frozen packet files checked; focused relative Markdown targets
+  passed; the profile JSON parsed and its enabled Codex mappings were
+  complete; focused stale-language and route inspection produced the findings
+  above; and pre-record `git diff --check` passed on a clean worktree.
+- **Limitations:** Strict OpenSpec validates artifact structure but not the
+  semantic contradictions above. Mermaid rendering was attempted but did not
+  complete in the available review window; the four blocks have balanced
+  fences and were compared structurally with their neighboring decisions and
+  scenarios, while the prior delivery evidence records a successful render of
+  the same four-diagram set before this plan correction. No store-capable CLI,
+  live automatic handoff, corrected delivery, Human Acceptance, external
+  harness, push, or publication was exercised.
