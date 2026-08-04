@@ -1976,3 +1976,57 @@ needed.
   affected active-change evidence. It did not review or mutate the complete
   change plan or delivery, establish Human Acceptance, run external research,
   or prove host runtime handoff behavior.
+
+### Re-review of corrected strategic result `afef7ba`
+
+- **Mode and episode:** Fresh independent Roadmap Develop review mode for
+  `afef7ba`. This context owned both review stages, this record, and the review
+  checkpoint; it launched no nested reviewer.
+- **Configuration:** `independent-review` profile; Codex harness; requested and
+  actual model `gpt-5.6-sol`; requested and actual reasoning `medium`; no
+  fallback or override.
+- **Packet:** The frozen roadmap, brief and prior episode, flowchart, Roadmap
+  Develop and shared review contracts, profile configuration, active-change
+  findings and evidence as source evidence only, and relevant Git history.
+
+#### Resolution of prior Review Finding 1: Lifecycle-review ownership
+
+- **Stage 1 and evidence:** `not resolved`. The core contracts now correctly
+  make the fresh lifecycle-review workflow own both stages, records, and its
+  checkpoint without a nested reviewer. The brief nevertheless says bounded
+  review and correction review stay in the "main governance context" and still
+  refers to isolated-review input, while the governing skill and shared
+  standard require a reliable bounded correction to return to the same review
+  context and episode. The flowchart also retains an unused `Agent-led review`
+  node and says review wrappers remain read-only without limiting that phrase
+  to reviewed meaning or delivery.
+- **Stage 2 disposition:** `accept`; bounded expression correction with
+  unchanged protected strategy. Exact affected surfaces are the bounded-review
+  mode, governed-lifecycle, and responsibility-map passages in this brief; the
+  reviewer/advisory wording in roadmap item 7's outcome; and the parallel-
+  wrapper prose and invariants plus unused Mermaid node in
+  `openspec-governance-kit-v1-flowchart.md`. Route Roadmap Develop authoring
+  mode to reconcile those surfaces, freeze one checkpoint, and return the
+  correction to this same review episode. Preserve the outcome, dependencies,
+  sequence, item 7 `Active` status, and Change Update pointer.
+
+#### Resolution of prior Review Finding 2: Review-profile permission
+
+- **Stage 1 and evidence:** `resolved`. The independent-review profile now
+  grants `review-record-and-checkpoint-only`, the shared standard constrains
+  those writes while forbidding mutation of reviewed meaning or delivery, and
+  `fresh-reader` remains `read-only`. The Codex mapping still requests
+  `gpt-5.6-sol` with medium reasoning and the recorded high-risk escalation.
+- **Stage 2 disposition:** `accept resolution`; no correction or route remains.
+
+- **Overall Stage 2 result:** `Ready after corrections`, not yet `Ready`.
+- **Validation:** Profile parsing and contract assertions, focused local links,
+  item 7 status and next-action pointer, correction-range `git diff --check`,
+  and rendering all seven changed Mermaid diagrams passed. Strict validation
+  of `unify-governed-review` currently fails on eleven downstream delta
+  requirements that lack normative `SHALL` or `MUST` wording; those active-plan
+  surfaces are outside this roadmap-review write authority and remain for the
+  already-recorded Change Update after strategy stabilizes.
+- **Limitations:** The review did not mutate strategy, inspect the complete
+  active plan beyond its findings and evidence, establish delivery or Human
+  Acceptance, test a live lifecycle handoff, or run external research.
