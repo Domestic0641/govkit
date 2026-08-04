@@ -2054,3 +2054,23 @@ needed.
   only those two brief passages, freeze another bounded checkpoint, and return
   it to this same review context and episode.
 - **Verdict:** `Ready after corrections`, not yet `Ready`.
+
+#### Bounded return at `d0f2de7`
+
+- **Mode and scope:** Bounded Stage 1 and Stage 2 continuation in this same
+  Roadmap Develop review context and episode. Git confirms an exact one-file
+  correction to this brief; Mermaid source was unaffected.
+- **Stage 1 result:** The two sentences recorded at `2c25f67` are resolved:
+  fresh Change Review is itself the isolated review context, and a reliable
+  bounded correction returns to the same review context and episode. Prior
+  profile-permission resolution, roadmap outcome wording, Item 7 `Active`
+  status, dependencies, sequence, and Change Update pointer remain intact.
+- **Remaining evidence:** The directly affected responsibility map still says
+  Change Review receives human or `isolated-review input`. That wording retains
+  the superseded separate-adviser model instead of saying that the review
+  workflow forms and dispositions its own findings.
+- **Stage 2 disposition:** `accept`; bounded expression correction with no
+  change to protected strategy. Roadmap Develop authoring mode must replace
+  only that responsibility-map phrase, freeze another bounded checkpoint, and
+  return it to this same review context and episode.
+- **Verdict:** `Ready after corrections`, not yet `Ready`.
