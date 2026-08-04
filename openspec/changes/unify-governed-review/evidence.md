@@ -301,3 +301,17 @@
   output. The review verified normative and repository behavior locally; it
   did not execute a later automatic Change Execute-to-Change Review handoff,
   mutate any governed delivery surface, or test an uninstalled harness.
+
+## Planning correction evidence
+
+- **Roadmap baseline:** The strategic correction and Roadmap Develop review
+  converged at `cdf090bc9c8db5ab5033bceea272de2768564cd4`; item 7 is `Active`
+  and its reviewed pointer names Change Update.
+- **Plan reconciliation:** Change Update reconciled fresh lifecycle-review
+  ownership, record/checkpoint permissions, same-episode bounded returns,
+  Roadmap Develop authoring/review modes, and supported Verify context across
+  the existing complete plan. The correction is a substantively recreated
+  result and requires fresh Plan Review.
+- **Pending proof:** Automated Evidence 1-3 and both Human Acceptance labels
+  remain unresolved until the corrected implementation and fresh Change Review
+  complete. This record is planning evidence, not delivery proof or acceptance.

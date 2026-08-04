@@ -2,11 +2,11 @@
 
 ### Requirement: Proportional independent roadmap review
 
-After every authorized mutation to a project-owned roadmap or its governed
-support surfaces, Roadmap Develop SHALL enter internal review automatically
+Roadmap Develop SHALL enter review mode automatically after every authorized
+mutation to a project-owned roadmap or its governed support surfaces
 before representing the strategic result as stable. A new roadmap SHALL
-receive one fresh context-independent review. A later mutation MAY use bounded
-same-context review only when its correction identity proves the changed and
+receive one fresh context-independent Roadmap Develop review-mode context. A
+later mutation MAY use bounded same-context review only when its correction identity proves the changed and
 directly affected strategy remains reliable and bounded. A widespread,
 unbounded, or substantively recreated strategy SHALL start one new independent-
 review episode.
@@ -29,7 +29,7 @@ NOT by itself authorize any roadmap or support-surface mutation.
 
 #### Scenario: Clear bounded roadmap correction completes
 - **WHEN** an authorized roadmap correction is reversible, directly supported, and has a reliable changed and affected surface set
-- **THEN** Roadmap Develop may review it in the governing context with proportional depth
+- **THEN** Roadmap Develop returns it to the same review context and episode with proportional depth
 
 #### Scenario: Strategic mutation recreates the roadmap
 - **WHEN** an authorized correction changes objective, sequence, architecture, scope, dependencies, or proof so widely that the prior review is not an honest baseline
@@ -45,14 +45,24 @@ NOT by itself authorize any roadmap or support-surface mutation.
 
 ### Requirement: Roadmap review remains advisory and nonrecursive
 
-For fresh review, Roadmap Develop SHALL select an isolated reviewer through
-the shared `independent-review` profile before building a frozen packet
+For fresh review, Roadmap Develop SHALL enter review mode itself as one isolated
+lifecycle-review context through the shared `independent-review` profile after
+authoring mode builds and checkpoints a frozen packet
 containing the checkpointed roadmap result, relevant support surfaces,
 challenge instructions, evidence, and output contract. It SHALL record the
 profile, harness, requested and actual model and reasoning when known,
 fallback, and limitations. For bounded review it SHALL inspect only changed
-and directly affected context. The reviewer SHALL remain read-only and
-advisory.
+and directly affected context in the same review episode. Review mode SHALL
+write only roadmap-review records and its checkpoint and SHALL NOT mutate
+roadmap meaning.
+
+Roadmap review episodes, findings, dispositions, evidence limitations, and
+verdicts SHALL be written to the smallest dedicated project-owned roadmap
+review record and linked from the roadmap and relevant support brief. The
+record SHALL identify itself as operational evidence rather than canonical
+strategy. Roadmap Develop SHALL NOT use a human-oriented strategic support
+brief as the review log, and SHALL NOT introduce a generalized artifact system
+or separate top-level roadmap-review skill solely to provide this surface.
 
 Roadmap Develop SHALL use two stages: Stage 1 SHALL preserve human and agent
 review inputs and their sources; Stage 2 SHALL apply the complete shared impact-
@@ -64,14 +74,18 @@ effects. A manually triggered review without separate mutation authority and
 every material or unbounded correction SHALL stop for owner approval,
 judgment, or requalification.
 
-A reviewer finding SHALL NOT directly launch another isolated reviewer. Only
-Roadmap Develop may close an episode and freeze one substantively recreated
-authorized result for a new independent episode. Repeated reframing without
+A finding SHALL NOT directly launch another review context. Only Roadmap
+Develop review mode may close an episode after authoring mode freezes one
+substantively recreated authorized result for a new independent episode. Repeated reframing without
 convergence SHALL stop.
 
 #### Scenario: Reviewer challenges the strategic result
 - **WHEN** fresh roadmap review runs
-- **THEN** one isolated reviewer returns prioritized findings, evidence or confidence, remedies, and a verdict without writing roadmap artifacts
+- **THEN** one isolated Roadmap Develop review-mode context owns both stages, records its findings and verdict, and does not mutate roadmap meaning
+
+#### Scenario: Roadmap has a human-oriented support brief
+- **WHEN** Roadmap Develop records review findings for a roadmap whose support brief preserves critical strategic context
+- **THEN** it writes the operational history to the linked dedicated roadmap review record and leaves the brief focused on strategy, decisions, and recommendations
 
 #### Scenario: Bounded defect fits existing authority
 - **WHEN** Stage 2 verifies an error or optimization that preserves protected strategy and fits qualified Roadmap Develop authority
@@ -87,22 +101,22 @@ convergence SHALL stop.
 
 #### Scenario: Correction substantively recreates strategy
 - **WHEN** an authorized correction makes the prior episode an invalid review baseline
-- **THEN** Roadmap Develop records episode closure and starts one new independent episode rather than a reviewer-triggered recursive round
+- **THEN** Roadmap Develop records episode closure and starts one new independent episode rather than a finding-triggered recursive round
 
 #### Scenario: Review does not replace write approval
 - **WHEN** review identifies a new protected strategic change or a new project-owned path
 - **THEN** Roadmap Develop obtains exact owner approval before that mutation
 
-### Requirement: Honest roadmap continuation without an isolated reviewer
+### Requirement: Honest roadmap continuation when isolated review mode is unavailable
 
-When mandatory fresh review cannot run automatically, Roadmap Develop SHALL
-preserve the checkpointed result as review-pending and return an exact packet
-for independent review in a fresh task. It SHALL NOT represent same-context
-self-review as independent or the roadmap as stable.
+Roadmap Develop SHALL preserve the checkpointed result as review-pending when
+mandatory fresh review mode cannot run automatically and return an exact
+packet for Roadmap Develop review mode in a fresh task. It SHALL NOT represent
+same-context self-review as independent or the roadmap as stable.
 
-When the owner supplies manual independent-review output, Roadmap Develop SHALL
-verify packet identity, process it through both stages, and resume without
-launching another reviewer. An owner MAY waive mandatory fresh review only by
+When the owner supplies manual fresh-review output, Roadmap Develop SHALL verify
+packet identity, process it through both stages, and resume without launching
+another review context. An owner MAY waive mandatory fresh review only by
 an exact override naming the target and result and accepting the recorded
 consequences and limitations.
 
@@ -110,7 +124,7 @@ Bounded same-context review SHALL NOT require an isolated worker when its
 boundary remains reliable.
 
 #### Scenario: Mandatory fresh review waits for manual review
-- **WHEN** an isolated reviewer is unavailable for a new or substantively recreated roadmap
+- **WHEN** isolated Roadmap Develop review mode is unavailable for a new or substantively recreated roadmap
 - **THEN** Roadmap Develop returns a self-contained packet and leaves the checkpointed roadmap review-pending
 
 #### Scenario: Manual review output returns

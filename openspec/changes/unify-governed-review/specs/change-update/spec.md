@@ -114,7 +114,7 @@ stable. Later execution remains separately qualified and may resume only when
 the stable plan and applicable authority cover it.
 
 #### Scenario: Feedback identifies an apparent defect
-- **WHEN** the owner or an advisory reviewer supplies an observation without directing correction
+- **WHEN** the owner or a review workflow supplies an observation without directing correction
 - **THEN** Update assesses the affected surfaces read-only and recommends no change or one exact correction before editing planning artifacts
 
 #### Scenario: Direction corrects expression within existing plan meaning
@@ -139,7 +139,7 @@ Before execution, Change Update SHALL use `plan-review.md` to preserve material
 human and agent review input, Stage 2 dispositions, authority, owner decisions,
 revisions, correction identity, validation, and status. Once execution begins,
 it SHALL record material feedback and findings in `findings.md` and proof in
-`evidence.md`. The governing workflow SHALL write records; reviewers SHALL
+`evidence.md`. The governing workflow SHALL write records; advisory inputs SHALL
 remain read-only.
 
 #### Scenario: Human feedback changes a pre-execution plan

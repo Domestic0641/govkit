@@ -51,8 +51,12 @@
   Change Execute. The corrected delivery must receive review under the
   corrected mechanism. No current acceptance result remains valid for the
   changed isolation claim.
-- **Status and limitation:** Owner decision recorded; correction remains open
-  pending separately qualified mutation authority. The review launched the
+- **Status and limitation:** Strategic correction, including separation of
+  operational roadmap review history from the human-oriented support brief,
+  is stable at roadmap review checkpoint
+  `cdf090bc9c8db5ab5033bceea272de2768564cd4`; the material plan
+  correction is applied in the current Change Update and remains pending fresh
+  Plan Review and delivery. The prior review launched the
   configured isolated adviser before this Feedback arrived, then interrupted
   it without using an output. This review does not claim a passing independent-
   review result.
@@ -86,7 +90,7 @@
   authority. Route through Change Execute after exact approval; if Feedback
   Item 5 is approved, include this correction in the later execution that
   implements the stable corrected plan.
-- **Status:** Open and acceptance-blocking.
+- **Status:** Accepted and planned for Change Execute; remains acceptance-blocking until the corrected Change Review entry path passes.
 
 ## Review Finding 2: Roadmap lifecycle state did not advance at initiation
 
@@ -114,4 +118,4 @@
   pointer, roadmap validation, and completion's roadmap pre-resolution.
 - **Authority and route:** Change Review cannot mutate roadmap state. Route to
   Roadmap Develop with exact owner authority.
-- **Status:** Open and completion-blocking.
+- **Status:** Resolved by the stable reviewed roadmap at `cdf090bc9c8db5ab5033bceea272de2768564cd4`; Item 7 is `Active` and the next action is Change Update.

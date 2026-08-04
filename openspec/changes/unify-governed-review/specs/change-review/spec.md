@@ -9,10 +9,10 @@ correction identity, complete both review stages, and keep planning,
 implementation, and delivered documentation read-only.
 
 A first or substantively recreated delivery SHALL receive one context-isolated
-reviewer selected through the shared `independent-review` profile. Change
+Change Review workflow selected through the shared `independent-review` profile. Change
 Review SHALL record the profile, harness, requested and actual model and
 reasoning when known, fallback, and limitations. A reliable bounded correction
-MAY remain in the governing context. Acceptance SHALL remain blocked while
+MAY return to the same review context and episode. Acceptance SHALL remain blocked while
 any blocking finding, required correction, pending decision, unreliable
 correction identity, or stale affected review claim remains.
 
@@ -34,7 +34,7 @@ correction identity, or stale affected review claim remains.
 
 ### Requirement: Eligible owner-requested delivery review always runs
 
-An owner MAY manually trigger Change Review for one lifecycle-eligible
+An owner SHALL be able to manually trigger Change Review for one lifecycle-eligible
 completed delivery whether or not a new mutation caused the entry and whether
 or not the result has a prior review checkpoint. Change Review SHALL run the
 applicable fresh or bounded mode, receive human and agent findings, and produce
@@ -61,9 +61,11 @@ Execute.
 
 ### Requirement: Change Review uses two-stage verification and disposition
 
-In Stage 1, Change Review SHALL use upstream `openspec-verify-change` as the
+In Stage 1, Change Review SHALL use upstream `openspec-verify-change` through
+the installed workflow's supported `openspec instructions apply --change
+<name> --json` context entry as the
 baseline completeness, correctness, and coherence assessment; add the isolated
-reviewer findings required by fresh mode; receive human review input; and
+review-workflow findings formed in fresh mode; receive human review input; and
 preserve every source and stable label. In Stage 2, it SHALL apply the complete
 shared impact-assessment method, record the governing recommendation and
 disposition, produce the exact affected-surface set, and determine authority
@@ -74,7 +76,7 @@ authority covers it. Otherwise it SHALL stop for exact owner authority,
 judgment, strategic routing, or a separate outcome. Neither verification nor
 review findings SHALL grant mutation authority.
 
-#### Scenario: Verify and isolated reviewer agree
+#### Scenario: Verify and review workflow agree
 - **WHEN** both agent sources report the same implementation defect
 - **THEN** Stage 1 preserves both sources and Stage 2 records one evidence-backed disposition
 
@@ -92,7 +94,7 @@ review findings SHALL grant mutation authority.
 
 ### Requirement: Change Review assesses bidirectional roadmap alignment
 
-For this requirement, a roadmap-driven change is one whose approved plan names
+For this requirement, a roadmap-driven change SHALL be one whose approved plan names
 a governing roadmap item or durable roadmap trace. For every such change,
 Change Review SHALL include that item and trace in its qualified review scope.
 Stage 1 SHALL gather the approved roadmap meaning, approved complete plan, actual
@@ -221,7 +223,7 @@ effect, consequence, authority, and review-return mode:
 - strategic change SHALL route to Roadmap Develop; and
 - an independent outcome SHALL route to a separate change.
 
-Change Review findings SHALL NOT directly launch another reviewer. Mutation
+Change Review findings SHALL NOT directly launch another review context. Mutation
 workflows SHALL NOT certify their corrections.
 
 #### Scenario: Owner requests assessment

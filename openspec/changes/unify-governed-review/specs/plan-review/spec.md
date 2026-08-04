@@ -10,9 +10,11 @@ stages, and return only a stable plan, exact correction route, owner decision,
 or requalification.
 
 The first complete plan and every substantively recreated or unbounded plan
-SHALL use one fresh context-isolated reviewer selected through the shared
-`independent-review` profile. A reliable bounded correction MAY remain in the
-current context. Plan Review SHALL keep planning and implementation read-only.
+SHALL use one fresh context-isolated Plan Review workflow selected through the
+shared `independent-review` profile. That workflow SHALL own both stages,
+`plan-review.md`, and its checkpoint without launching a nested reviewer. A
+reliable bounded correction MAY return to the same review context and episode.
+Plan Review SHALL keep planning and implementation read-only.
 
 #### Scenario: First complete plan arrives
 - **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
@@ -68,13 +70,13 @@ the declared review tier.
 - **WHEN** Plan Review selects Deep challenge under the Codex mapping
 - **THEN** it requests the `independent-review` profile with high reasoning and records requested and actual settings when known
 
-#### Scenario: Host substitutes the requested reviewer
+#### Scenario: Host substitutes the requested review model
 - **WHEN** Codex cannot provide the mapped model or reasoning setting
 - **THEN** Plan Review preserves its declared rigor, uses the best suitable isolated fallback, and records the substitution and confidence limitation
 
 ### Requirement: Plan Review owns both finding stages and correction disposition
 
-In Stage 1, Plan Review SHALL receive human review input and agent-led review
+In Stage 1, Plan Review SHALL receive human review input and form workflow
 findings, preserve their distinct sources and stable labels, and record the
 claim, evidence, confidence or limitation, remedy, and affected surface. In
 Stage 2, it SHALL apply the complete shared impact-assessment method, record
@@ -168,12 +170,13 @@ lifecycle workflow.
 ### Requirement: Plan review uses the pre-execution feedback record
 
 The governing Plan Review workflow SHALL write `plan-review.md` with each
-episode, mode, rigor assessment, checkpoint, packet manifest, reviewer
+episode, mode, rigor assessment, checkpoint, packet manifest, review
 profile, harness, requested and actual configuration when known, overrides,
 fallback and limitations, Stage 1 human and agent inputs, Stage 2
 dispositions, authority results, correction identities, evidence, verdict,
 and status. It SHALL preserve prior feedback, decisions, and revision history.
-The reviewer and Explore probe SHALL NOT write repository files.
+Explore SHALL NOT write repository files. Plan Review SHALL write only its
+review record and checkpoint and SHALL NOT mutate planning or delivery.
 
 #### Scenario: Existing human feedback is recorded
 - **WHEN** Plan Review receives or resumes after pre-execution human input
@@ -188,7 +191,7 @@ The reviewer and Explore probe SHALL NOT write repository files.
 Plan Review SHALL disposition all review findings in Stage 2. It SHALL route
 only an authorized warranted correction to Change Update and SHALL review the
 returned plan in bounded or renewed-independent mode as its correction identity
-requires. A finding SHALL NOT directly launch another reviewer, and Change
+requires. A finding SHALL NOT directly launch another review context, and Change
 Update SHALL NOT certify the correction.
 
 #### Scenario: Review is ready
@@ -205,7 +208,7 @@ Update SHALL NOT certify the correction.
 
 #### Scenario: Update returns a substantively recreated plan
 - **WHEN** the correction identity cannot honestly continue the current episode
-- **THEN** the governing workflow starts one new independent episode rather than a reviewer-triggered recursive round
+- **THEN** the governing workflow starts one new independent episode rather than a finding-triggered recursive round
 
 ### Requirement: Governing workflows share the method without invoking the direct entry point
 

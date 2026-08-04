@@ -14,7 +14,7 @@ The current review contracts are asymmetric:
   existence of an earlier checkpoint.
 - Change Review independently reviews the first delivery but assumes every
   later correction remains bounded.
-- Human feedback and isolated-review findings share parts of an assessment
+- Human feedback and review-workflow findings share parts of an assessment
   method but do not enter visibly parallel stages.
 - Findings are advisory, yet the rules do not distinguish that fact from the
   separate authority a presiding workflow may already possess to apply a
@@ -63,13 +63,14 @@ Roadmap item 7 requires:
 - Separate review independence from review rigor.
 - Give every Plan Review a recorded, proportional rigor profile.
 - Define independent-review episode identity, renewal, and convergence.
-- Make Plan Review and Change Review visibly parallel two-stage wrappers.
+- Make Plan Review and Change Review visibly symmetric two-stage workflows.
 - Preserve the complete impact-assessment and governing-recommendation method
   inside Stage 2.
 - Preserve input source, evidentiary weight, authority, and stable labels.
 - Use existing qualified workflow authority for bounded corrections without
   treating a finding as authority.
-- Keep review wrappers read-only and mutation workflows non-certifying.
+- Let review workflows write only review records and checkpoints while keeping
+  reviewed meaning and delivery read-only; keep mutation workflows non-certifying.
 - Apply the same architecture to Roadmap Develop without a new review skill.
 - Give owners one predictable route from finding to correction, stop, or
   stable result.
@@ -146,8 +147,9 @@ suggestion, for governed result mutations.
 
 Mode answers whether context separation is required:
 
-- **fresh independent:** one context-isolated, read-only reviewer receives a
-  frozen packet; and
+- **fresh independent:** the review-owning workflow runs in one context-isolated
+  review-only context, receives a frozen packet, and owns both stages, records,
+  and its checkpoint without a nested reviewer; and
 - **bounded same-context:** the governing context reviews only changed and
   directly affected surfaces.
 
@@ -193,7 +195,7 @@ In this composition, Explore:
 That would blur authorship and review, expand Explore globally, and allow a
 review helper to change the target it must assess.
 
-### 5. Plan Review and Change Review use parallel two-stage wrappers
+### 5. Plan Review and Change Review use symmetric two-stage workflows
 
 Both wrappers use this structure:
 
@@ -212,11 +214,12 @@ Both wrappers use this structure:
    and any owner decision; and produce the exact affected-surface set and
    lifecycle route.
 
-Plan Review obtains agent findings through its selected proportional review
-process. Change Review composes upstream `openspec-verify-change` for
-requirements, task, implementation, evidence, and coherence verification and
-adds one isolated reviewer in fresh mode. Human review input can enter either
-wrapper at Stage 1.
+Plan Review forms findings through its selected proportional review process.
+Change Review composes upstream `openspec-verify-change` for requirements,
+tasks, implementation, evidence, and coherence verification. In fresh mode the
+owning Plan Review or Change Review workflow is itself the isolated context;
+neither launches a nested reviewer. Human review input can enter either
+workflow at Stage 1.
 
 Human Feedback and agent findings are advisory. Qualified human Direction may
 supply exact authority. Existing presiding-workflow authority is assessed
@@ -289,16 +292,25 @@ Roadmap Develop retains one workflow and one owner. After any approved roadmap
 or support-surface mutation it automatically reviews the result before calling
 it stable:
 
-- a new roadmap uses one fresh isolated reviewer;
+- a new roadmap uses one fresh isolated Roadmap Develop review-mode context;
 - a later reliably bounded correction may use same-context review; and
 - a widespread, unbounded, or substantively recreated strategy starts one new
   independent episode.
 
 Roadmap review uses the same Stage 1 source preservation, Stage 2 disposition,
-authority, correction-return, episode, and convergence rules. The reviewer is
-advisory. Bounded correction may use already-qualified Roadmap Develop
-authority, but new protected strategy, paths, or consequences require owner
-approval. Roadmap artifacts remain owner-approved project-owned writes.
+authority, correction-return, episode, and convergence rules. Authoring mode
+mutates and freezes strategic meaning but cannot certify it; review mode writes
+only roadmap-review records and its checkpoint and never mutates roadmap
+meaning. Bounded correction may use already-qualified Roadmap Develop authority,
+but new protected strategy, paths, or consequences require owner approval.
+
+Roadmap review episodes, findings, dispositions, and limitations belong in the
+smallest dedicated project-owned roadmap review record, linked from the roadmap
+and its support brief. That operational record is not canonical strategy. The
+human-oriented brief remains focused on critical context, design and strategy
+decisions, and recommendations; it does not become a review log. This is a
+placement convention within Roadmap Develop, not a new artifact framework or a
+top-level Roadmap Review skill.
 
 An owner may also request review of an eligible current roadmap without
 authorizing a roadmap mutation. Roadmap Develop may record findings,
@@ -340,7 +352,9 @@ response as acceptance or attempts to satisfy an acceptance gate.
 ### 10. Change Review owns the completed-delivery gate
 
 Every completed Change Execute result enters Change Review automatically.
-Fresh mode runs upstream Verify Change and one context-isolated reviewer;
+Fresh mode runs as one context-isolated Change Review workflow and composes
+upstream Verify through its supported `openspec instructions apply --change
+<name> --json` context mechanism;
 bounded mode runs Verify over the correction identity and directly affected
 context without claiming independence.
 
@@ -397,7 +411,7 @@ Before execution, `plan-review.md` preserves review episodes, mode and rigor,
 Stage 1 human and agent inputs, Stage 2 impact assessments, recommendations,
 dispositions, affected-surface sets, authority results, acceptance previews,
 correction identities, stops, and the stable-plan checkpoint. After execution,
-`findings.md` and `evidence.md` preserve Change Review verification, isolated
+`findings.md` and `evidence.md` preserve Change Review verification, workflow
 findings, human input, dispositions, corrections, review returns, limitations,
 acceptance, and completion readiness.
 
@@ -527,7 +541,7 @@ flowchart LR
     IN[First complete plan] --> PR[Plan Review]
     UP[Change Update mutation] --> PR
     EX[Change Execute mutation] --> CR[Change Review]
-    HR[Eligible human review request] --> OWN{Owning review wrapper}
+    HR[Eligible human review request] --> OWN{Owning review workflow}
     OWN --> RMR
     OWN --> PR
     OWN --> CR
@@ -536,13 +550,13 @@ flowchart LR
     CR --> DS[Stable reviewed delivery]
 ```
 
-### Parallel two-stage wrapper
+### Symmetric two-stage workflow
 
 ```mermaid
 flowchart TD
     W{Plan Review or Change Review}
     H[Human review input]
-    A[Agent-led review findings]
+    A[Review-workflow findings]
     S1[Stage 1: receive and preserve source]
     S2[Stage 2: impact assessment<br/>recommendation - disposition - authority - route]
     OK[Stable reviewed result]
@@ -646,7 +660,7 @@ flowchart TD
 ### Scope element: Isolated-agent profile configuration
 
 - **Audience and need:** maintainers and workflow authors need one predictable
-  place to configure model and reasoning selection for independent reviewers
+  place to configure model and reasoning selection for lifecycle review owners
   and fresh readers without embedding harness details in workflow meaning.
 - **Documents:** `.openspec-kit/config/isolated-agent-profiles.json`, the
   profile contract in `.openspec-kit/standards/review-and-response.md`, and the
@@ -676,7 +690,7 @@ flowchart TD
 ### Scope element: Change Review and Verify composition
 
 - **Audience and need:** reviewers and owners need to trace verification,
-  isolated findings, human input, manual invocation, impact assessment,
+  review-workflow findings, human input, manual invocation, impact assessment,
   roadmap/change/delivery alignment, coordinated multi-surface correction
   routes, Automated Evidence resolution, and Human Acceptance.
 - **Document:** `.agents/skills/change-review/SKILL.md`.
@@ -699,9 +713,11 @@ flowchart TD
 
 - **Audience and need:** authors need clear terminal and review boundaries.
 - **Documents:** `.agents/skills/change-initiate/SKILL.md` and
-  `.agents/skills/roadmap-develop/SKILL.md`.
+  `.agents/skills/roadmap-develop/SKILL.md`, plus the project-owned roadmap
+  review record and links from the roadmap and support brief.
 - **Proof:** mandatory fresh first review, bounded later review, no separate
-  roadmap-review skill, no recursive reviewer, and owner-approved writes.
+  roadmap-review skill, no recursive reviewer, owner-approved writes, and
+  operational findings kept out of the human-oriented strategy brief.
 
 ### Scope element: Owner orientation
 
@@ -782,7 +798,7 @@ repository, or managed root block is an execution write.
 - **Bounded review silently becomes full review** -> renew independence when
   the result is widespread, substantively recreated, or cannot be bounded.
 - **Independent review recurses** -> only a governing workflow may close an
-  episode and freeze one new result; reviewer findings never launch reviewers.
+  episode and freeze one new result; findings never launch review contexts.
 - **Automatic correction exceeds authority** -> require Stage 2 to prove exact
   scope, protected-meaning preservation, effects, risk, and inherited
   authority before routing mutation.

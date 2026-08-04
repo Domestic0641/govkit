@@ -2,9 +2,10 @@
 
 ### Requirement: Human and agent review input share disposition but not authority
 
-At an active Plan Review or Change Review gate, human Feedback, qualified human
-Direction, upstream verification output, and isolated-review findings SHALL
-enter the same two-stage handling method. The method SHALL preserve source,
+Review input SHALL enter the same two-stage handling method at an active Plan
+Review or Change Review gate, including human Feedback, qualified human
+Direction, upstream verification output, and review-workflow findings. The
+method SHALL preserve source,
 stable label, evidence, confidence or limitation, and suggested remedy.
 
 Stage 2 SHALL use one evidence, protected-meaning, consequence, and disposition
@@ -22,9 +23,9 @@ SHALL NOT imply permission for roadmap, planning, implementation, acceptance,
 or completion mutation unless the same Direction separately grants that exact
 qualified authority.
 
-#### Scenario: Human and AI reviewers suggest the same optimization
+#### Scenario: Human and review workflow suggest the same optimization
 - **WHEN** both sources propose a bounded improvement
-- **THEN** the review wrapper preserves both sources, records one disposition, and relies only on separately qualified authority for mutation
+- **THEN** the review workflow preserves both sources, records one disposition, and relies only on separately qualified authority for mutation
 
 #### Scenario: Human Direction authorizes an exact correction
 - **WHEN** the owner clearly directs one correction within the current lifecycle target
@@ -32,7 +33,7 @@ qualified authority.
 
 #### Scenario: AI finding proposes a material replan
 - **WHEN** an agent finding recommends a substantively different plan
-- **THEN** the review wrapper records impact and recommendation and stops for human authority or judgment
+- **THEN** the review workflow records impact and recommendation and stops for human authority or judgment
 
 #### Scenario: Human triggers review without correction authority
 - **WHEN** the owner requests review but does not direct implementation of its recommendations
@@ -65,7 +66,7 @@ acceptance, and overrides.
 - **THEN** the shared standard owns the rule and each skill links it with only local entry, write, record, and stop behavior
 
 #### Scenario: Two isolated roles need model and reasoning selection
-- **WHEN** an independent reviewer and a fresh reader run in the same harness
+- **WHEN** a lifecycle review owner and a fresh reader run in the same harness
 - **THEN** each workflow selects its semantic profile through the shared interface while role-owned standards retain task and packet meaning
 
 #### Scenario: Raw owner input arrives

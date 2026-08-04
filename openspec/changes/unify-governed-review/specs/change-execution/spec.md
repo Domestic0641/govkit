@@ -2,8 +2,8 @@
 
 ### Requirement: Every completed execution mutation returns exact review impact
 
-When Change Execute checkpoints first delivery or any later authorized
-delivery correction, it SHALL automatically hand the result to Change Review.
+Change Execute SHALL automatically hand first delivery or any later authorized
+delivery correction to Change Review after checkpointing it.
 For a later correction it SHALL return the prior execution and review
 checkpoints, correction checkpoint, exact changed delivery surfaces, directly
 affected requirements and decisions, invalidated and preserved validation,
@@ -13,7 +13,7 @@ continuation`, `substantively recreated result`, or `unbounded -
 requalification required`.
 
 Change Execute SHALL validate its work but SHALL NOT certify the review scope,
-launch a reviewer, or represent delivery as reviewed.
+perform or certify Change Review, or represent delivery as reviewed.
 
 #### Scenario: First delivery completes
 - **WHEN** Change Execute checkpoints the first completed delivery
@@ -43,7 +43,7 @@ safe terminal handoff.
 
 After that checkpoint, Execute SHALL end execution work and automatically hand
 the frozen result and exact review-impact packet to Change Review. Execute
-SHALL NOT perform, launch, or certify the independent reviewer itself, treat
+SHALL NOT perform, launch, or certify Change Review itself, treat
 review as execution work, or infer push, publication, deployment, destructive
 recovery, or unrelated-path authority. A genuine blocker SHALL leave affected
 surfaces unchanged until the proper owner or workflow resolves it; normal task
@@ -74,7 +74,7 @@ execution resumes.
 After Execute checkpoints complete delivery, Change Review SHALL inherit the
 reliable target, protected plan meaning, evidence dependencies, authority
 evidence, checkpoint, and exact impact identity automatically and SHALL run
-its own eligibility, authority, mode, and reviewer gates. Execute SHALL end
+its own eligibility, authority, mode, and review gates. Execute SHALL end
 its mutation phase before that handoff and SHALL NOT perform or certify review
 or treat its footer as review authority.
 
@@ -96,7 +96,7 @@ or treat its footer as review authority.
 
 ### Requirement: Owner-selected immediate feedback implementation
 
-After completed execution, material owner Feedback and agent review findings
+After completed execution, material owner Feedback and review-workflow findings SHALL
 SHALL enter Change Review Stage 1 and remain advisory. Qualified owner
 Direction or the presiding execution workflow's existing authority MAY permit
 correction only after Change Review Stage 2 verifies the exact scope,

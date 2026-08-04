@@ -2,8 +2,8 @@
 
 ### Requirement: Every governed result mutation enters review automatically
 
-Every completed mutation produced by Roadmap Develop, Change Initiate, Change
-Update, or Change Execute SHALL enter its owning review process automatically
+Every governed result mutation SHALL enter its owning review process
+automatically after Roadmap Develop, Change Initiate, Change Update, or Change Execute completes it
 before the roadmap, complete plan, or completed delivery is represented as
 stable. Roadmap Develop SHALL own roadmap review internally, Plan Review SHALL
 own complete-plan review, and Change Review SHALL own completed-delivery
@@ -30,12 +30,12 @@ activate a review workflow.
 - **THEN** it automatically hands the result to Change Review with its impact identity
 
 #### Scenario: Review record changes
-- **WHEN** a review wrapper writes only its record or checkpoint without changing reviewed evidence
+- **WHEN** a review workflow writes only its record or checkpoint without changing reviewed evidence
 - **THEN** the write does not recursively trigger another review
 
 ### Requirement: Eligible human-triggered review always runs without implied mutation authority
 
-An owner MAY manually trigger review of a lifecycle-eligible roadmap,
+An owner SHALL be able to manually trigger review of a lifecycle-eligible roadmap,
 complete plan, or completed delivery whether or not a mutation caused the
 entry. The owning Roadmap Develop, Plan Review, or Change Review wrapper SHALL
 run the request through its applicable mode, rigor, two stages, records, and
@@ -63,12 +63,14 @@ current owner rather than create competing review state.
 
 #### Scenario: Human requests review at the wrong lifecycle position
 - **WHEN** the target is not an eligible roadmap, complete pre-execution plan, or completed delivery
-- **THEN** Governance returns it to the current lifecycle owner without suppressing the request or creating a competing review wrapper
+- **THEN** Governance returns it to the current lifecycle owner without suppressing the request or creating a competing review workflow
 
 ### Requirement: Review mode follows result identity and episode boundaries
 
-A new roadmap, first complete plan, and first completed delivery SHALL receive
-fresh context-independent review with one isolated read-only reviewer. A later
+A new roadmap, first complete plan, and first completed delivery SHALL enter
+fresh review in one context-isolated review-owning workflow. That workflow owns
+both stages, review-owned records, and its checkpoint, and SHALL NOT launch a
+nested reviewer. A later
 mutation MAY receive bounded same-context review only when the mutation
 workflow returns a reliable correction identity whose changed and directly
 affected surfaces remain bounded.
@@ -76,13 +78,13 @@ affected surfaces remain bounded.
 When an authorized correction is widespread, unbounded, or substantively
 recreates the roadmap, plan, or delivery result, the governing workflow SHALL
 close the prior review episode, freeze the recreated result, and start one new
-fresh independent-review episode. A reviewer finding SHALL NOT directly start
-another reviewer. Repeated reframing that cannot converge SHALL stop for
+fresh independent-review context. A finding SHALL NOT directly start another
+review context. Repeated reframing that cannot converge SHALL stop for
 lifecycle requalification or owner judgment.
 
 #### Scenario: First result reaches review
 - **WHEN** a new roadmap, first complete plan, or first completed delivery enters review
-- **THEN** the owning workflow creates a fresh independent-review episode with one context-isolated reviewer
+- **THEN** the owning review workflow starts one fresh context and owns both stages, review records, and its checkpoint
 
 #### Scenario: Reliable bounded correction returns
 - **WHEN** a mutation returns exact changed and directly affected surfaces that preserve protected meaning and remain reliably bounded
@@ -93,16 +95,16 @@ lifecycle requalification or owner judgment.
 - **THEN** the governing workflow records episode closure and starts one fresh episode over the frozen recreated result
 
 #### Scenario: Reviewer finding warrants broad correction
-- **WHEN** a reviewer finding leads to a correction that may substantively recreate the result
-- **THEN** the finding returns to Stage 2 and cannot itself launch a reviewer
+- **WHEN** a review-workflow finding leads to a correction that may substantively recreate the result
+- **THEN** the finding returns to Stage 2 and cannot itself launch a review context
 
 ### Requirement: Isolated advisory agents use one harness-extensible profile interface
 
-Every workflow that launches an isolated independent reviewer or documentation
-fresh reader SHALL select a stable semantic profile from one declarative
+Every applicable workflow SHALL select a stable semantic profile from one
+declarative configuration when it enters fresh lifecycle review or launches a documentation fresh reader
 configuration surface rather than embed a harness-specific model or reasoning
 selector. The common profile contract SHALL define role, purpose, minimum
-capability, isolation and context-inheritance rule, read-only and mutation
+capability, isolation and context-inheritance rule, role-scoped write and mutation
 boundary, packet boundary, escalation conditions, fallback, and the requested-
 versus-actual configuration record.
 
@@ -120,7 +122,7 @@ fallback, limitation, and any material effect on confidence. Profile selection
 SHALL NOT grant mutation authority.
 
 #### Scenario: Independent review launches in Codex
-- **WHEN** a fresh roadmap, plan, or delivery review requires an isolated reviewer
+- **WHEN** a fresh roadmap, plan, or delivery review requires an isolated context
 - **THEN** the owning workflow selects `independent-review` and resolves its model and reasoning through the Codex mapping
 
 #### Scenario: Fresh reader launches in Codex
@@ -168,12 +170,12 @@ the plan.
 ### Requirement: Plan and Change Review use parallel two-stage finding handling
 
 Plan Review and Change Review SHALL each use two explicit stages. Stage 1
-SHALL receive human review input and agent-led findings, preserve a stable
+SHALL receive human review input and review-workflow findings, preserve a stable
 label, source, claim, evidence, confidence or limitation, suggested remedy,
 and affected surface, and SHALL NOT collapse Feedback into Direction. Plan
 Review SHALL obtain agent findings through its proportional review process.
-Change Review SHALL compose upstream `openspec-verify-change` and SHALL add an
-isolated reviewer when fresh mode requires one.
+Change Review SHALL compose upstream `openspec-verify-change`; when fresh mode
+is required, Change Review itself SHALL be the isolated lifecycle-review context.
 
 Stage 2 SHALL perform the shared impact assessment before disposition. For
 every item it SHALL state the concern or alternative; verify the claim;
@@ -225,7 +227,8 @@ review.
 
 If those conditions do not hold, the wrapper SHALL stop for the exact missing
 authority, human decision, strategic route, or independent outcome. Reviewers
-and review wrappers SHALL remain read-only, and mutation workflows SHALL NOT
+and review workflows SHALL write only review records and checkpoints while
+remaining read-only for reviewed meaning and delivery, and mutation workflows SHALL NOT
 certify their own corrections.
 
 #### Scenario: Review finds a bounded accuracy defect
@@ -237,13 +240,13 @@ certify their own corrections.
 - **THEN** Stage 2 stops with an impact assessment, recommendation, and exact authority or human decision required
 
 #### Scenario: Agent finding suggests a fix
-- **WHEN** an AI reviewer supplies a suggested remedy
+- **WHEN** the review workflow records a suggested remedy
 - **THEN** Stage 2 treats the remedy as advice and relies only on separately qualified authority before routing mutation
 
 ### Requirement: Mutation returns identify impact and convergence
 
-After a reviewed plan or delivery is mutated, the owning mutation workflow
-SHALL return the prior review and mutation checkpoints, correction checkpoint,
+The owning mutation workflow SHALL return the prior review and mutation
+checkpoints after a reviewed plan or delivery is mutated, including the correction checkpoint,
 changed surfaces, directly affected context, invalidated and preserved review
 claims, limitations, unresolved uncertainty, and one justified identity:
 `bounded episode continuation`, `substantively recreated result`, or
@@ -263,7 +266,7 @@ or one exact owner decision, authority gap, or requalification remains.
 
 #### Scenario: Bounded review finds another defect
 - **WHEN** Stage 2 routes another authorized bounded correction
-- **THEN** the correction returns through the mutation workflow and receives another review without reviewer-triggered recursion
+- **THEN** the correction returns through the mutation workflow and receives another review without finding-triggered recursion
 
 ### Requirement: Plan and Change Review have lifecycle-specific acceptance responsibilities
 
@@ -299,8 +302,8 @@ the owner item by item. It SHALL NOT infer acceptance.
 
 ### Requirement: Stops re-enter authority qualification before mutation
 
-When a review wrapper stops for authority, correction, or owner judgment, a
-later owner response SHALL re-enter shared assessment or Governance authority
+A later owner response SHALL re-enter shared assessment or Governance authority
+qualification after a review workflow stops for authority, correction, or owner judgment
 qualification before mutation. Exact approval or decision SHALL re-enter
 authority qualification; changed Direction, decline, or deferral SHALL
 re-enter assessment; unresolved input SHALL remain stopped.

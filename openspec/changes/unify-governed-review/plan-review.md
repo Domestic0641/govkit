@@ -744,3 +744,41 @@
   correction changes no Mermaid block.
 - **Required return:** after validation and checkpoint, the corrected plan
   requires a separately invoked fresh Plan Review before execution.
+
+## Change Update return for lifecycle-review ownership correction
+
+- **Source and disposition:** Owner Direction accepted Feedback Item 5 and
+  Review Findings 1-2 and authorized Roadmap Develop, complete-plan
+  reconciliation, fresh Plan Review, execution, and fresh Change Review in
+  sequence. Roadmap Develop returned a stable strategic result, including the
+  owner-selected dedicated operational roadmap review record, at
+  `cdf090bc9c8db5ab5033bceea272de2768564cd4`.
+- **Intended result:** Unchanged roadmap item 7 outcome. Fresh Roadmap Develop
+  review mode, Plan Review, and Change Review are each the isolated lifecycle-
+  review context, own both stages plus review-record/checkpoint writes, and do
+  not launch a nested reviewer. Reliable bounded corrections return to the
+  same review episode; substantively recreated or unbounded results start one
+  new fresh context after the prior episode closes.
+- **Affected planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, all
+  directly affected delta specifications, this record, `findings.md`, and
+  `evidence.md`. Stable labels and unrelated decisions are preserved.
+- **Operational correction:** Change Review composes the installed Verify
+  workflow using `openspec status --change <name> --json` followed by
+  `openspec instructions apply --change <name> --json`, including applicable
+  store selection and `--store` propagation. The delivery must exercise this
+  real entry path.
+- **Correction identity:** `substantively recreated result`. Review ownership,
+  permissions, permitted writes, isolation, correction returns, roadmap mode,
+  and operational proof change across the complete plan, so the prior plan-
+  review episode is not an honest baseline.
+- **Invalidated claims:** all claims that fresh review adds a nested read-only
+  adviser, that the review owner cannot write its records/checkpoint, that a
+  bounded correction returns merely to the main governance context, and that
+  Change Review can request a `verify` artifact.
+- **Preserved claims:** outcome, roadmap dependencies and sequence, two-stage
+  assessment, proportional rigor, mutation/review separation, acceptance
+  labels, non-goals, Codex selector, fresh-reader behavior, and bootstrap
+  transport limitation.
+- **Return:** Freeze and checkpoint this plan, then automatically enter one
+  fresh isolated Plan Review workflow. Execution remains blocked until that
+  workflow returns a stable reviewed plan.
