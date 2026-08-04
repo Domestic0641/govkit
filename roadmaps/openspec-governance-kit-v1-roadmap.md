@@ -319,10 +319,16 @@
   and first completed delivery always receive a fresh context-independent
   review whose lifecycle-review workflow is itself the isolated context and
   owns both stages, review records, and its checkpoint without a nested
-  reviewer. Later review is bounded to the changed surfaces and directly
-  affected context when that scope remains reliable; a widespread,
-  unbounded, or substantively recreated result starts a new independent review
-  episode. Every Plan Review selects proportional rigor from scope, risk,
+  reviewer. Fresh eligibility belongs to one target generation: a genuinely
+  new roadmap, the first complete plan, the first completed delivery for a
+  reviewed plan generation, or a later result whose core outcome, principal
+  requirements, architecture or authority model, major risk, or proof strategy
+  changes enough that the prior judgment is no longer reliable. Later review
+  is bounded to the changed surfaces and directly affected context when that
+  scope remains reliable. At most one fresh review context may run for one
+  target generation in a top-level session; a result that genuinely needs
+  renewed fresh review stops with a frozen packet for a new session instead of
+  recursively opening another context. Every Plan Review selects proportional rigor from scope, risk,
   complexity, uncertainty, invalidated claims, and credible alternative value,
   with an adversarial premise-review mode that may compose read-only OpenSpec
   Explore. Plan Review and Change Review use symmetric two-stage wrappers:
@@ -332,14 +338,23 @@
   already-qualified authority covers unchanged protected meaning, exact paths,
   and effects. Material or unbounded correction stops for impact
   reconciliation, authority, or human judgment. Review workflows write only
-  review records and checkpoints and never mutate reviewed meaning or delivery;
-  Governance remains the authority, routing, transition, and stop owner.
+  review records and never mutate reviewed meaning or delivery. One review
+  episode accumulates its initial mutation, review record, consolidated
+  correction batches, and bounded rechecks in one unpublished provisional
+  commit and finalizes one durable commit when the episode becomes stable or
+  stops. Review-record edits and intermediate returns do not create standalone
+  commits. Governance remains the authority, routing, transition, and stop
+  owner.
 - **Primary real use scenario:** Implement the actual
   `unify-governed-review` change under the accepted intake model, checkpoint
   its completed delivery, stop under the currently governing Execute contract,
   then separately invoke fresh Change Review as the one delivery-side
-  bootstrap exception. That fresh Change Review context composes upstream
-  Verify, owns both review stages and its records, and dispositions findings
+  bootstrap exception. The bounded roadmap correction and its review form one
+  roadmap episode commit; the material plan correction and its one fresh Plan
+  Review form one update episode commit; and corrected delivery plus its one
+  fresh Change Review form one execution episode commit. That Change Review
+  context composes upstream Verify, owns both review stages and its records,
+  and dispositions findings
   without launching a nested reviewer or claiming that
   this delivery proved the not-yet-active automatic handoff. This material
   planning revision itself receives a new fresh independent Plan Review
@@ -361,12 +376,15 @@
   exact override remains the only waiver route. Later roadmap, plan, and
   delivery mutations always receive review, but isolation and rigor stay
   proportional to the exact mutation and its effects. One fresh isolated
-  review workflow context is used per independent-review episode. A finding
-  never starts another
-  episode; the governing workflow must first determine that an authorized
-  correction has substantively recreated the result, close the prior episode,
-  freeze the new result, and route it to one new independent episode. Repeated
-  unbounded reframing stops for lifecycle reconciliation or owner judgment.
+  review workflow context is used per independent-review episode and target
+  generation. A finding never starts another episode or fresh context in the
+  same top-level session. The review owner completes Stage 1 before routing one
+  consolidated correction batch; it may route one follow-up batch only for a
+  defect introduced or first exposed by that correction. Remaining blocking
+  work stops for lifecycle reconciliation or owner judgment. When an
+  authorized correction genuinely invalidates the core review judgment, the
+  workflow closes the episode and returns a frozen packet for a new top-level
+  session rather than launching another fresh reviewer itself.
   Direct eligible owner-requested Plan Review always runs.
   Express Plan Review and Change Review as parallel two-stage wrappers in the
   common point-form structure established by the intake change. Stage 1

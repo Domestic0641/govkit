@@ -471,10 +471,13 @@ and, for Plan Review, a proportional rigor profile.
 
 #### Fresh independent review episode
 
-A new roadmap, first complete plan, and first completed delivery always start
-a fresh independent episode. A later mutation starts another episode when its
-affected set cannot be bounded reliably or when it substantively recreates the
-roadmap, plan, or delivery result.
+A genuinely new roadmap, the first complete plan, and the first completed
+delivery for a reviewed plan generation always start a fresh independent
+episode. A later mutation is fresh-eligible only when it changes the core
+outcome, principal requirements, architecture or authority model, major risk,
+or proof strategy enough that the prior review judgment is no longer reliable.
+File count, wording, terminology, formatting, record placement, or review-
+permission cleanup does not establish that condition by itself.
 
 - The fresh Roadmap Develop review mode, Plan Review, or Change Review workflow
   is itself one context-isolated, review-only lifecycle context. It receives
@@ -486,26 +489,45 @@ roadmap, plan, or delivery result.
   reviewer.
 - The episode identity records its target, frozen checkpoint, reviewed
   surfaces, directly imported context, and limitations.
-- A finding never starts another episode. The governing workflow must
-  first disposition the finding, obtain any missing authority, close the prior
-  episode when the authorized correction substantively recreates the result,
-  and freeze the new result for exactly one new episode.
+- A finding never starts another episode. Only one fresh context may run for a
+  target generation in one top-level session. When an authorized correction
+  genuinely invalidates the core judgment, the workflow closes the episode and
+  returns a frozen packet for a new top-level session instead of launching
+  another fresh context itself.
 
 #### Bounded same-context review
 
 When a later mutation preserves protected meaning and its affected set remains
 reliable, it returns to the same review context and episode:
 
-- Roadmap Develop authoring mode, Change Update, or Change Execute records the prior review
-  checkpoint, correction checkpoint, changed surfaces, affected claims,
+- Roadmap Develop authoring mode, Change Update, or Change Execute records the
+  episode base, current provisional tree, changed surfaces, affected claims,
   invalidated evidence, and limitations.
 - The owning review wrapper examines only those surfaces and the directly
   affected requirements, decisions, dependencies, documentation, validation,
   evidence, acceptance, failure, recovery, and risk context.
 - The mutation workflow never certifies its own correction.
-- Every additional mutation receives another review.
-- Repeated inability to bound the result triggers lifecycle reconciliation or
-  owner judgment rather than an uncontrolled reviewer loop.
+- Stage 1 completes before the review owner routes the complete known finding
+  set as one consolidated correction batch. One follow-up batch is permitted
+  only for defects introduced or first exposed by that correction.
+- Remaining blocking work triggers lifecycle reconciliation or owner judgment
+  rather than another automatic correction or reviewer loop.
+
+#### Episode-atomic checkpoints
+
+One review episode produces one durable commit. Its initial mutation creates
+one unpublished provisional tip. Review-record updates, the consolidated
+correction batch, and its bounded recheck amend that same tip after exact-path,
+overlap, and validation checks. The episode finalizes the commit only when it
+is stable or stops at a safe recoverable boundary. Intermediate record writes
+and mutation returns are not separate commits.
+
+The provisional commit may be amended only while it is the unpublished `HEAD`,
+has no dependent commit, contains no unrelated path, and repository drift has
+not invalidated its base. Review workflows remain read-only for reviewed
+meaning: they may checkpoint exact returned mutation paths but do not edit
+them. A manual review with no reviewed-surface mutation may still produce one
+record-only episode commit.
 
 #### Proportional Plan Review rigor
 
@@ -751,12 +773,16 @@ independent.
 
 Convergence and efficiency controls are:
 
-- exactly one isolated review workflow context per independent-review episode;
-- no finding-triggered isolated recursion: only the governing workflow may
-  close an episode and start a new one after an authorized mutation
-  substantively recreates the result;
+- exactly one isolated review workflow context per target generation and top-
+  level session;
+- no finding-triggered isolated recursion: renewed fresh review returns as a
+  frozen packet for a new top-level session;
 - no nested independent reviewer;
-- exact paths and checkpoints instead of copied transcripts;
+- one durable commit per review episode, with intermediate state folded into
+  its unpublished provisional tip;
+- Stage 1 completion before one consolidated correction batch and no more than
+  one follow-up batch for newly introduced or exposed defects;
+- exact paths and episode bases instead of copied transcripts;
 - structured findings instead of command logs;
 - proportional rigor within both fresh and bounded Plan Review; and
 - no fresh isolated context for a reliably bounded correction review.
@@ -886,20 +912,21 @@ labelled detailed zoom expands that one box and does not define a second
 - **Direction bypasses design review:** apply impact reconciliation to every
   possible material challenge, including clear Direction.
 - **Review workflows mutate reviewed meaning or delivery:** they write only
-  review records and checkpoints; authoring, Update, and Execute mutate the
-  governed result.
-- **Mutation workflows certify themselves:** require the correction checkpoint
-  and impact set to return to the review-owning wrapper for proportional review.
+  review records; authoring, Update, and Execute mutate the governed result.
+  Review may checkpoint exact returned paths without editing them.
+- **Mutation workflows certify themselves:** require the episode base,
+  provisional tree, and impact set to return to the review-owning wrapper for
+  proportional review.
 - **Bounded review becomes silently full review:** import only directly
-  affected context and start a new independent episode when the effect cannot
-  remain bounded.
-- **Independent episodes recurse:** findings never start an episode; the
-  governing review workflow closes the prior episode only after a mutation
-  return proves a substantively recreated result, which authoring freezes for
-  one new fresh review context.
+  affected context and return a frozen new-session packet when the effect
+  cannot remain bounded.
+- **Independent episodes recurse:** findings never start an episode; a target
+  generation receives at most one fresh context in a top-level session, and a
+  genuinely recreated result returns for a new-session review.
 - **Isolated review increases cost:** keep first-result isolation mandatory but
   use proportional rigor, compact packets, exact paths, one fresh review
-  context per episode, and same-context review for reliable bounded returns.
+  context per target generation and top-level session, and same-context review
+  for reliable bounded returns.
 - **Automatic correction exceeds authority:** require Stage 2 to prove that
   protected meaning, exact paths, risk, and effects remain within already-
   qualified authority before routing mutation, and review every return.

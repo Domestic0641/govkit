@@ -102,9 +102,9 @@ flowchart TD
     M[Material choice, authority gap,<br/>or unbounded consequence]
     A{Existing presiding-workflow<br/>authority covers correction?}
     MUT[Route to Change Update<br/>or Change Execute]
-    IMP[Correction checkpoint<br/>changed and affected surfaces]
+    IMP[Amend provisional episode commit<br/>changed and affected surfaces]
     HOLD[Stop for exact owner<br/>authority or decision]
-    STABLE[Stable reviewed result]
+    STABLE[Finalize one episode commit]
 
     S --> PR
     S --> CR
@@ -152,7 +152,7 @@ flowchart TD
     OK[Stable complete plan]
     AUTH{Correction remains within<br/>qualified planning authority?}
     UP[Change Update]
-    IMP[Plan checkpoint plus<br/>correction identity and impact set]
+    IMP[Amend update episode tip<br/>correction identity and impact set]
     HOLD[Stop for owner authority,<br/>choice, or requalification]
 
     P --> E
@@ -177,10 +177,11 @@ Explore to investigate premises and alternatives, but Explore is read-only in
 this role: it cannot create artifacts, mutate the plan, implement work, or
 receive the authoring conversation.
 
-One fresh isolated Plan Review context runs per fresh episode. A reliable
-bounded correction returns to that review episode. A substantively recreated
-or unbounded plan closes the prior episode and, after Change Update freezes it,
-starts one new fresh Plan Review context; a finding cannot recursively do so.
+One fresh isolated Plan Review context runs per target generation and top-level
+session. A reliable bounded correction returns to that review episode and is
+folded into its single commit. If correction invalidates the core judgment or
+cannot be bounded, the episode closes and returns a frozen packet for a new
+top-level session; it does not launch another fresh context itself.
 
 ## Change Review: verification, isolation, and correction loops
 
@@ -199,7 +200,7 @@ flowchart TD
     UP[Change Update]
     PR[Automatic Plan Review]
     EX[Change Execute]
-    IMP[Delivery checkpoint plus<br/>correction identity and impact set]
+    IMP[Amend execution episode tip<br/>correction identity and impact set]
     HOLD[Stop for owner authority,<br/>choice, or requalification]
     AC[Owner acceptance]
 
@@ -223,8 +224,9 @@ Ordinary edits accumulated during initial execution are reviewed together at
 the first Change Review. A plan-changing delivery correction cannot resume
 execution until automatic Plan Review returns a stable corrected plan and the
 applicable execution authority is qualified. Each later delivery mutation
-returns automatically to Change Review, which selects bounded or renewed
-independent mode from the correction identity and impact set.
+returns automatically to the same Change Review episode when bounded. A
+renewed fresh review is a new-top-level-session handoff, not a recursive
+context launched by the current review.
 
 ## Who owns each decision
 
@@ -284,6 +286,8 @@ the new review and Explore ownership rules before execution is considered.
   reviewed automatically.
 - A new roadmap, first complete plan, and first completed delivery always
   receive one fresh context-independent review.
+- One target generation receives at most one fresh review context in a top-
+  level session; renewed fresh review is handed to a new session.
 - Every Plan Review uses proportional rigor; its adversarial tier may compose
   read-only OpenSpec Explore to challenge premises and alternatives.
 - Human and agent findings enter Stage 1 and receive the same Stage 2 method,
@@ -294,8 +298,11 @@ the new review and Explore ownership rules before execution is considered.
   reviewed meaning or delivery. Mutation workflows return a correction
   identity and affected-surface set and never certify themselves.
 - Later review is bounded only while changed and directly affected context is
-  reliable; otherwise a governing workflow starts a new independent episode.
+  reliable; otherwise the workflow returns a frozen packet for fresh review in
+  a new top-level session.
 - Reviewer findings never trigger recursive isolated review.
+- One review episode produces one durable commit and routes one consolidated
+  correction batch plus at most one newly introduced-defect follow-up batch.
 - A plan-changing delivery correction reaches Change Execute only after Plan
   Review returns a stable corrected plan and execution authority.
 - The full declaration carries approved scope; the compact footer carries the

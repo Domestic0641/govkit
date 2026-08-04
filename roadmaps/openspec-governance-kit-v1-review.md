@@ -243,3 +243,48 @@ human-oriented source for critical context, decisions, and recommendations.
   preservation, focused links, strict UTF-8 decoding, diff hygiene, and
   unrelated-dirt separation passed.
 - **Verdict:** `Ready`.
+
+### Episode-atomic review correction at base `86f2156`
+
+- **Source and authority:** Owner Direction on 2026-08-04 authorized bounded
+  roadmap, plan, and delivery corrections for episode-atomic commits,
+  objective fresh eligibility, one fresh context per target generation per
+  top-level session, consolidated correction batches, and a finite
+  convergence rule. For this result only, the owner waived separate commits
+  for intermediate mutation handoffs and review-record writes and waived a
+  second same-session fresh context. Review, validation, scope, authority,
+  acceptance, completion, and publication boundaries remain in force.
+- **Mode and packet:** Bounded same-context Roadmap Develop review of item 7,
+  this human-oriented support brief, and the maintained flowchart against
+  clean base `86f215633909a7cd87d7a68b299151185def8011`. No fresh roadmap
+  context was eligible because the objective, outcome, dependencies, sequence,
+  major risk, and proof purpose remain unchanged.
+- **Stage 1:** The prior strategy allowed a reviewer-mediated correction to
+  classify its own return as substantively recreated, open another fresh
+  context in the same top-level session, and create a commit for every
+  mutation/record handshake. Session evidence showed 21 commits, including 10
+  review-record-only commits, and three fresh contexts while the result was
+  still one correction sequence.
+- **Stage 2 disposition:** `accept`; bounded strategic correction. Fresh
+  eligibility is now tied to target generation and invalidation of the core
+  review judgment, not size or wording. One fresh context is allowed per
+  generation and top-level session; renewal returns a packet to a new session.
+  Stage 1 routes one consolidated correction batch, permits one follow-up only
+  for a newly introduced or exposed defect, and then stops. Each roadmap,
+  plan, or delivery review episode finalizes one durable commit by amending one
+  unpublished provisional tip.
+- **Affected surfaces:** V1 item 7 outcome, proof scenario, and boundaries;
+  the review architecture and convergence passages in the support brief; the
+  maintained review flow diagrams and invariants; this review record; and the
+  dependent complete `unify-governed-review` plan. No roadmap status,
+  dependency, sequence, acceptance result, successor item, or implementation
+  changed in this episode.
+- **Validation and limitation:** Focused wording, responsibility, hierarchy,
+  strict UTF-8, repository-local link, and diff-hygiene checks passed. Mermaid
+  CLI rendered all seven diagrams in the maintained flowchart successfully.
+  This bounded review establishes the strategic target only; Change Update,
+  one fresh Plan Review, delivery, one fresh Change Review, and Human
+  Acceptance remain required.
+- **Verdict:** `Ready` after the exact bounded corrections above; the episode
+  is represented by one final roadmap commit rather than separate authoring
+  and record commits.
