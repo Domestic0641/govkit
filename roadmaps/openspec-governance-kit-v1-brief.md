@@ -780,8 +780,8 @@ The target ownership is:
 - **Change Execute:** approved implementation, correction, and execution
   evidence.
 - **Change Review:** automatic completed-delivery review gate, Stage 1 upstream
-  Verify and human or isolated-review input, Stage 2 disposition, proportional
-  later review, and acceptance readiness.
+  Verify, human input, and review-workflow findings, Stage 2 disposition,
+  proportional later review, and acceptance readiness.
 - **Change Complete:** specification sync, archive, and authorized roadmap
   effects.
 - **Roadmap Develop:** strategy, roadmap artifacts, and automatic proportional
