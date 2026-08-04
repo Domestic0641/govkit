@@ -1264,11 +1264,13 @@ prevent drift.
 - **Execute:** finish all implementation, documentation, validation, evidence,
   and approved corrections; reconcile the documentation plan with actual work;
   return correction checkpoints and impact sets when remediation follows
-  review; stop before Change Review.
+  review; hand the completed-delivery result automatically to Change Review
+  without reviewing or certifying it.
 - **Review:** automatically assess every completed-delivery mutation, compose
-  upstream Verify, use a fresh reviewer for first or substantively recreated
-  results, disposition all findings, audit documentation, and remain read-only
-  for implementation.
+  upstream Verify, make the Change Review workflow itself the fresh isolated
+  context for first or substantively recreated results, disposition all
+  findings, audit documentation, write only review-owned records and its
+  checkpoint, and never mutate implementation or launch a nested reviewer.
 - **Complete:** require passing review and acceptance, sync specs, archive,
   deterministically apply the authorized roadmap transition, and record the
   outcome; stop before the next item.
