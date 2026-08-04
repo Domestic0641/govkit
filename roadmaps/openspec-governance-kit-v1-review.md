@@ -7,6 +7,7 @@ It is operational evidence, not canonical roadmap strategy or supporting design
 meaning. The [support brief](openspec-governance-kit-v1-brief.md) remains the
 human-oriented source for critical context, decisions, and recommendations.
 
+## Roadmap review episodes
 
 ### Review of strategic correction `97489c8`
 
