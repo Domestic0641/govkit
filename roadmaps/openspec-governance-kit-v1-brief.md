@@ -2030,3 +2030,25 @@ needed.
 - **Limitations:** The review did not mutate strategy, inspect the complete
   active plan beyond its findings and evidence, establish delivery or Human
   Acceptance, test a live lifecycle handoff, or run external research.
+
+#### Bounded return at `0b67a63`
+
+- **Mode and scope:** Bounded Stage 1 and Stage 2 continuation in the same
+  Roadmap Develop review context and episode. Git confirms the correction
+  changed exactly the roadmap, this brief, and the maintained flowchart.
+- **Stage 1 result:** The roadmap outcome now limits review-workflow writes to
+  records and checkpoints; the flowchart removes the unused `Agent-led review`
+  node and nested isolated delivery-review route, uses the same-context return,
+  and distinguishes review-record writes from reviewed-meaning or delivery
+  mutation. Item 7 remains `Active`; its outcome, dependencies, sequence, and
+  Change Update pointer are preserved. Prior Review Finding 2 remains resolved.
+- **Remaining evidence:** Prior Review Finding 1 is not fully resolved. This
+  brief's governed-lifecycle summary still says Change Review composes an
+  "applicable isolated review" in Stage 1, and its isolation summary still says
+  bounded correction review remains in the "main governance context." Both are
+  directly affected stale statements under the recorded correction boundary.
+- **Stage 2 disposition:** `accept`; bounded expression correction with no
+  change to protected strategy. Roadmap Develop authoring mode must correct
+  only those two brief passages, freeze another bounded checkpoint, and return
+  it to this same review context and episode.
+- **Verdict:** `Ready after corrections`, not yet `Ready`.
