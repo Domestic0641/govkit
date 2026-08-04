@@ -1093,8 +1093,9 @@ sequences do carry completed governed mutations automatically into review:
   plan, records the planning transition, and carries the implementation through
   completion or a legitimate stop without a separate approval turn.
 - `change-review` automatically receives every completed delivery mutation,
-  composes upstream Verify and applicable isolated review in Stage 1, and
-  dispositions every human or agent-produced item in Stage 2 before acceptance.
+  composes upstream Verify in Stage 1, and dispositions every human or agent-
+  produced item in Stage 2 before acceptance. For fresh mode, Change Review
+  itself is the isolated review context.
 - `change-complete` synchronizes accepted specs, archives the change, updates
   roadmap status and its next-action pointer deterministically, and stops.
 - `manage-documentation` handles an explicitly authorized standalone project
@@ -1107,8 +1108,9 @@ sequences do carry completed governed mutations automatically into review:
 
 Context isolation is required for every new roadmap, first complete plan,
 first completed delivery, and substantively recreated result. Reliably bounded
-correction review remains in the main governance context. Neither requirement
-creates a ceremonial owner pause inside one already-authorized sequence.
+correction review returns to the same review context and episode. Neither
+requirement creates a ceremonial owner pause inside one already-authorized
+sequence.
 
 ## Installation, runtime, and upgrade architecture
 
