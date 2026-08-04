@@ -26,6 +26,10 @@
   frame, owner-input routes, lifecycle gates, independent baseline review,
   bounded correction review, and the revised delivery sequence without
   becoming a second source of policy.
+- The project-owned
+  [`roadmap review record`](openspec-governance-kit-v1-review.md) preserves
+  Roadmap Develop episodes, findings, dispositions, validation, and limitations
+  without mixing operational review history into the strategic support brief.
 - `establish-governance-core`, `add-change-planning-actions`,
   `add-change-delivery-actions`, `repair-roadmap-transition-recovery`, and
   `simplify-governance-controls` are accepted and archived. Together they

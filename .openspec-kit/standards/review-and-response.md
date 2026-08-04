@@ -286,6 +286,9 @@ to Stage 1. This narrow composition does not expand ordinary Explore.
 
 ## Preserve records and prevent recursive review
 
+Roadmap Develop review mode records episodes in the dedicated project-owned
+roadmap review record linked from the roadmap and its human-oriented support
+brief; it does not put the operational history into those strategic surfaces.
 Before execution, `plan-review.md` records episodes, mode, rigor, packet,
 configuration, Stage 1 inputs, Stage 2 assessment and dispositions, authority,
 correction identity, acceptance preview, validation, and status. After

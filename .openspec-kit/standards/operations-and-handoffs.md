@@ -5,6 +5,15 @@ and governed-action handoffs. The governance contract owns approval and scope
 rules, modes, continuation, stops, safety, the canonical state block, and the
 final control-return semantics.
 
+## Durable roadmap review records
+
+When Roadmap Develop review needs a durable episode, findings, dispositions,
+validation, or limitation record, use one dedicated project-owned file linked
+from the roadmap and its support brief. Keep that operational audit trail out
+of the canonical roadmap and human-oriented strategic brief. The record is
+evidence and does not become a second source of strategy, lifecycle state, or
+authority.
+
 ## Durable change-local records
 
 Schema artifacts remain authoritative. When substantial research, findings,

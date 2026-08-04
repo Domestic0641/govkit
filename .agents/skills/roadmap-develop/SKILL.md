@@ -27,8 +27,10 @@ description: Research, propose, maintain, and internally review the minimum viab
 - Read the objective Direction, existing roadmap and support briefs, current
   behavior and accepted specs, active changes, predecessor evidence,
   dependencies, decisions, links, history, and overlap.
-- Resolve exact roadmap, support, review-record, evidence-dependency, and
-  checkpoint paths. Load and validate the isolated-agent profile
+- Resolve exact roadmap, support, dedicated roadmap-review-record, evidence-
+  dependency, and checkpoint paths. Keep review records out of the roadmap and
+  human-oriented support brief when a separate linked project-owned record
+  exists or is owner-authorized. Load and validate the isolated-agent profile
   configuration before fresh review.
 
 ## Authority gate
@@ -112,8 +114,9 @@ checkpoint. Review-only entry declares review-record writes only.
 
 - Authoring mode writes only owner-approved roadmap and support paths,
   authorized future-idea paths, and its exact checkpoint. Review mode writes
-  only concise roadmap-review records in approved surfaces and its exact
-  checkpoint.
+  only the dedicated linked project-owned roadmap-review record and its exact
+  checkpoint. Do not place episode history in the roadmap or human-oriented
+  strategy/support brief merely because those files are already approved.
 - Review mode remains read-only with respect to roadmap meaning. Do not create
   OpenSpec artifacts, edit implementation, accepted specs, another change, or
   unapproved strategy.
