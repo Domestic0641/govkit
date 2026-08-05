@@ -1201,3 +1201,264 @@ result is identical; no distinct request or question is omitted.
   observed automatic Execute-to-Change-Review continuation and remains
   `delegated` only for the downstream installed-project demonstration. Human
   Acceptance 1-2 remain pending owner judgment and are not inferred.
+
+## Owner feedback and prior-finding audit at `2387179`
+
+- **Entry and review mode:** The owner supplied feedback and requested a
+  complete audit while the delivery remained acceptance-ready. The input
+  enters Change Review Stage 2 directly. The prior isolated delivery review
+  remains a reliable baseline, so this is bounded Stage 1 in the presiding
+  context; no isolated reviewer was dispatched.
+- **Authority:** The current request authorizes review inspection,
+  dispositions, records, and checkpointing. Several comments are questions or
+  alternatives rather than exact mutation decisions. This review therefore
+  records one correction packet and does not infer plan, roadmap, or delivery
+  mutation authority.
+
+### Feedback Item 52: Make human comments an unmistakable review entry point
+
+- **Input:** State in the shared introduction and each owning review that
+  human feedback and comments enter review directly.
+- **Assessment and disposition:** `accept`. The current shared standard states
+  the route, but only after the automatic-entry explanation. Roadmap Develop,
+  Plan Review, and Change Review mention supplied input inside their
+  procedures without presenting it consistently as an entry condition. This
+  is a clarity gap against earlier Feedback Items 32 and 47.
+- **Governing response:** Introduce automatic mutation returns and eligible
+  human input as the two review entry paths. Say explicitly that human input
+  enters Stage 2 under its original source and authority; it is not converted
+  into a Stage 1 finding. Mirror the lifecycle-specific entry in the
+  eligibility or opening section of each owning review.
+- **Class and route:** Plan clarification plus delivery correction through
+  Change Update -> Plan Review -> Change Execute -> Change Review.
+
+### Feedback Item 53: Expand what Stage 1 inspects and challenges
+
+- **Input:** Make Stage 1 verify that the claimed mutation occurred and inspect
+  errors, omissions, inaccuracies, unintended consequences, incomplete work,
+  unnecessary complexity, redundancy, maintainability, compliance, fidelity
+  to underlying human intent, and governance gaps.
+- **Assessment and disposition:** `accept`. The current three-sentence section
+  names assumptions, alternatives, risks, proof, and effects but does not give
+  a sufficiently broad, reusable inspection rubric for roadmap, plan, and
+  delivery review.
+- **Governing response:** Add one scannable checklist covering: claimed result
+  versus actual target; completeness and correctness; omissions, inaccuracies,
+  unintended effects, and unfinished work; simplicity, redundancy, clarity,
+  and maintainability; compliance with project and kit instructions,
+  standards, and documentation; faithful interpretation of the owner's
+  underlying intent without over-literal or over-broad substitution; and
+  governance integrity including authority, scope, evidence, checkpoint,
+  dependency, route, and acceptance gaps. Preserve Stage 1 as advisory and
+  target-neutral.
+- **Class and route:** Plan clarification plus delivery correction through the
+  same consolidated route as Item 52.
+
+### Feedback Item 54: Define protected meaning and related key terms early
+
+- **Input:** Define protected meaning near the start as canonical intent
+  preserved in roadmaps, planning artifacts, and approved review or governance
+  recommendations.
+- **Assessment and disposition:** `accept` with a precision correction.
+  Protected meaning is settled consequential intent and constraints that an
+  approval preserves. Its authoritative sources depend on the target and may
+  include the canonical roadmap, complete stable plan, accepted specifications,
+  and recorded owner decisions or accepted review dispositions. A finding or
+  recommendation remains advisory until accepted or incorporated; delivery
+  evidence may expose an error but does not silently redefine intent.
+- **Governing response:** Add a short key-terms section near the common model,
+  define `review target`, `review baseline`, and `protected meaning`, and keep
+  the detailed impact dimensions in Stage 2.
+- **Class and route:** Plan clarification plus delivery correction.
+
+### Feedback Item 55: Separate change shape from post-mutation continuation
+
+- **Input:** Reconsider whether mutation-return classification and same-session
+  continuation belong in `change-boundaries.md`.
+- **Assessment and disposition:** `accept in part`. The return identity belongs
+  in Change Boundaries because it classifies the size and integrity of the
+  mutation: bounded, effectively new, or unbounded. Whether review accepts the
+  return and continues is a review/operations consequence, not a change-shape
+  rule. The current combined heading obscures that ownership split.
+- **Governing response:** Keep and rename the mutation-impact classification in
+  Change Boundaries. Move the continuation, review acceptance, and repeated-
+  proof consequences to Review and Response, with commit mechanics remaining
+  in Operations. Update consumers to link the correct owner.
+- **Class and route:** Material plan correction because Task 10.4 explicitly
+  placed same-session continuation in Change Boundaries; then delivery.
+
+### Feedback Item 56: Keep roadmap-effect classification with roadmap semantics
+
+- **Input:** Decide whether `Classify roadmap effects from a change` belongs in
+  Change Update or review Stage 2 and identify its consumers.
+- **Assessment and disposition:** `no change` to canonical ownership. The
+  taxonomy defines roadmap meaning, so `roadmaps.md` is the correct owner.
+  Roadmap Develop, Plan Review, Change Update, Change Execute, and Change
+  Review all link it. Stage 2 applies the classes to choose a route; Change
+  Update may carry only the item-local projection allowed by the taxonomy.
+- **Governing response:** Clarify those consumers and consequences in the
+  section introduction and the Stage 2 route without copying the taxonomy.
+- **Class and route:** Local documentation correction within the consolidated
+  plan/delivery route; no roadmap strategy mutation.
+
+### Feedback Item 57: Give Change Initiate an executable upstream selection rule
+
+- **Input:** Explain when Change Initiate uses `openspec-propose`,
+  `openspec-new-change`, or `openspec-continue-change`, and whether
+  `openspec-ff-change` is deprecated.
+- **Assessment and disposition:** `accept`. The current skill names all four
+  workflows but says only to select a compatible path. The installed OpenSpec
+  1.6.0 skills establish: `propose` creates a new change and all Apply-required
+  artifacts; `new-change` creates only the scaffold and stops;
+  `continue-change` creates one next artifact; and `ff-change` also creates all
+  artifacts. The installed `ff-change` metadata contains no deprecation
+  marker, so this review must not call it deprecated, although it is
+  functionally redundant with `propose`.
+- **Governing response:** Use `propose` by default for a new one-pass complete
+  plan; use `continue-change` for an existing incomplete artifact set; use
+  `new-change` only when the owner explicitly requests scaffold-first or
+  schema-selection work, followed by `continue-change` until complete; and
+  retain `ff-change` only as an explicitly requested compatibility path while
+  it remains installed. State that the outer Change Initiate gate, not an
+  upstream skill's stop text, controls completion and Plan Review entry.
+- **Class and route:** Material plan correction because the approved plan
+  currently requires all names but does not define this precedence; then
+  delivery.
+
+### Feedback Item 58: Make first-plan isolation deterministic without giving Initiate the choice
+
+- **Input:** Clarify Procedure 4 because the first Plan Review following Change
+  Initiate always uses isolated Stage 1.
+- **Assessment and disposition:** `accept`. Change Initiate still must not
+  select or dispatch Stage 1. Its packet identifies a first complete plan;
+  Plan Review Preflight owns the decision and, under the shared rule, must
+  select isolated Stage 1 for that identity.
+- **Governing response:** State both facts together in Change Initiate and Plan
+  Review so responsibility and deterministic outcome cannot be confused.
+- **Class and route:** Local plan/delivery clarification.
+
+### Feedback Item 59: Separate record keeping from correction-cycle limits
+
+- **Input:** Split `Preserve records without recursive review`, explain why
+  review items must be recorded, identify recording surfaces, and state an
+  explicit mutation-review cycle limit.
+- **Assessment and disposition:** `accept`. Record ownership and convergence
+  are separate concepts. The current rule already allows a consolidated first
+  correction and one follow-up only for a defect newly introduced or exposed
+  by it. That is two correction cycles after the initial review; a third is
+  prohibited and requires an owner decision or requalification.
+- **Governing response:** Create `Record review items and decisions` and
+  `Limit repeated correction and review` sections. Explain that Stage 1
+  findings and Stage 2 dispositions/recommendations must be durable before
+  they can be routed, resolved, deferred, rejected, or audited. Then state the
+  two-cycle limit in plain language and keep review-record writes from
+  reopening claims unless they change supporting evidence or assumptions.
+- **Class and route:** Plan clarification plus delivery correction. Prefer two
+  cycles, not three, because it matches the current convergence contract and
+  permits one repair of a defect introduced or exposed by the first batch.
+
+### Feedback Item 60: Replace the opaque Plan Review successor sentence
+
+- **Input:** Explain “Finalize the source run and open a linked successor only
+  when Operations identifies a cross-owner boundary.”
+- **Assessment and disposition:** `accept`; this is also an implementation gap
+  from earlier Feedback Item 48, which required that exact language to be
+  replaced.
+- **Governing response:** Say directly: before Plan Review sends a plan
+  mutation to Change Update, finish and checkpoint the current run; Change
+  Update starts a linked successor and never amends the finalized predecessor.
+  Review-record writes and same-owner bounded rechecks stay in the current run
+  while amendment remains safe.
+- **Class and route:** Local plan/delivery correction.
+
+### Feedback Item 61: Preserve the source review across Change Update
+
+- **Input:** Give Stage 2 context in Change Update and correct Procedure 5 for
+  post-execution corrections.
+- **Assessment and disposition:** `accept` with a route clarification. Change
+  Update is invoked by Plan Review before execution or by Change Review after
+  execution finds that the stable plan must change. Every plan mutation still
+  goes first to Plan Review because only Plan Review can establish a stable
+  corrected plan. For a post-execution source, stable Plan Review is followed
+  by Change Execute remediation and then return to the original Change Review;
+  Update must preserve that ultimate return route in its packet.
+- **Governing response:** Add the two source contexts to eligibility, replace
+  “follow upstream Update” with the exact `openspec-update-change` instruction,
+  and make Procedure 5 distinguish immediate Plan Review from the ultimate
+  source-review return.
+- **Class and route:** Local plan/delivery correction; it does not make
+  executed work eligible for a pre-execution acceptance result.
+
+### Feedback Item 62: Make skill references conditional without hiding them
+
+- **Input:** Reconsider mandatory `Load these rules` blocks at the top of every
+  skill; perhaps retain only always-needed target context there and put other
+  sources at the bottom for consultation as needed.
+- **Assessment and disposition:** `pending owner decision`. Moving all
+  references to the bottom would weaken their role as procedural constraints
+  and risks repeating the earlier omissions corrected by Feedback Item 47.
+  Requiring every linked standard to be read up front is also unnecessarily
+  broad and makes the skills feel heavier than their procedures require.
+- **Governing recommendation:** Keep a short early `Required context` section
+  for root instructions, conditional Governance loading, schema-reported or
+  target-specific artifacts, and the exact current packet. Follow it with
+  `Consult when applicable`, retaining exact anchored standard and upstream
+  workflow links with the trigger for each. Do not move them to an easily
+  skipped appendix. Apply the structure consistently to all eight delivered
+  skills, including Change Complete, while preserving one canonical owner per
+  shared rule.
+- **Class and route:** Material plan correction if accepted because the current
+  governed-work requirement and Task 10.3 mandate a compact `Load these rules`
+  block in each affected skill.
+
+### Review Finding 15: Earlier clarity corrections are not fully consistent in the delivered files
+
+- **Source:** Bounded Stage 1 audit of every Feedback Item 1-51, Plan Review
+  Finding 1-18, delivery Review Finding 1-14, and the labeled UR/PR bounded
+  findings against current normative files at `2387179`.
+- **Evidence:** The major architecture, profile, authority, checkpoint,
+  roadmap-alignment, evidence, acceptance, and automatic-entry corrections are
+  present. Four earlier clarity results are incomplete or regressed: Feedback
+  Item 48's opaque Plan Review sentence and “follow upstream Update” remain;
+  Feedback Item 38's discouraged `shared-context` qualifier remains in Change
+  Review and Operations; Feedback Items 14 and 47 restored upstream names but
+  not an executable Change Initiate selection rule; and Feedback Items 32 and
+  47 made human input technically routable without making it consistently
+  prominent in each owning review. The combined record/recursion heading also
+  weakens the otherwise implemented Feedback Items 16 and 39.
+- **Disposition:** `accept`. Treat these as one consolidated consistency
+  correction covered by Feedback Items 52, 57, 59-61 rather than reopening
+  every historical label.
+- **Themes and owner preferences:** Use action-first plain language; define a
+  term before relying on it; name the actor, entry condition, authority,
+  mutation owner, return route, and stop explicitly; preserve canonical
+  ownership and link shared rules instead of copying them; separate procedure
+  from permission and continuation; keep records durable without turning them
+  into hidden state; scope review and repeated proof to actual impact; prefer
+  small maintainable mechanisms over ceremony; and follow underlying human
+  intent without literalism or unauthorized interpretation.
+- **Consistency result:** Those principles are strong in the shared lifecycle
+  architecture but uneven in skill introductions, reference loading, return
+  language, and a few compound sections. No prior authority, safety, profile,
+  evidence, acceptance, or roadmap-strategy result was found missing.
+
+### Stage 2 consolidated result for Items 52-62 and Review Finding 15
+
+- **Result:** `Corrections required`. Items 52-61 are accepted as one coherent
+  correction; Item 56 keeps its current canonical owner while clarifying use.
+  Item 62 requires one owner decision on the recommended two-tier reference
+  structure. Review Finding 15 confirms the rest of the historical finding set
+  is materially implemented.
+- **Protected-meaning effect:** Items 52-54, 56, 58-61 preserve the approved
+  functional outcome and clarify already-required behavior. Items 55, 57, and
+  62 change explicit planning decisions about rule ownership or upstream
+  composition and therefore require Change Update before delivery.
+- **Exact route after owner decision:** Finalize this record-only review run;
+  Change Update reconciles proposal, design, tasks, and directly affected
+  deltas; Plan Review verifies the corrected plan; Change Execute updates the
+  shared standards, owning skills, affected guidance, deterministic checks,
+  tasks, and evidence; bounded Change Review verifies the result. No roadmap
+  objective, item outcome, sequence, dependency, boundary, status, or later
+  item changes.
+- **Acceptance status:** Human Acceptance 1-2 close again until the correction
+  and bounded Change Review are stable. Change Complete is not eligible.

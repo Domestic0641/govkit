@@ -1529,3 +1529,50 @@
 - **Limitations:** Prompt contracts and this observed agent run do not enforce
   behavior in a host that ignores repository instructions. No external
   installation, push, publication, deployment, or non-Codex harness ran.
+
+## Owner-feedback audit at delivery `2387179`
+
+- **Baseline and mode:** Clean unpublished `main` at
+  `238717929f6938337189799ac15a223405bda022`; prior isolated delivery review
+  and bounded correction review remain the target-specific baseline. The
+  owner requested a current feedback assessment and historical finding audit,
+  so bounded Stage 1 ran in the presiding context without another reviewer.
+- **Coverage:** The audit enumerated Feedback Items 1-51, historical Plan
+  Review Findings 1-18, delivery Review Findings 1-14, and the labeled UR-S1,
+  PR-S1, PR-S2, and PR-BR findings in `plan-review.md` and `findings.md`. It
+  compared their accepted results with Governance, the shared standards, all
+  eight delivered skills, current proposal/design/tasks/delta specifications,
+  roadmap item 7, the current support brief, and owner-facing README.
+- **Passing themes:** Automatic and manual review eligibility; Preflight;
+  isolated versus bounded Stage 1; proportional rigor and profiles; source and
+  authority preservation; response classes; roadmap/plan/delivery alignment;
+  acceptance ownership; automatic Execute-to-Change-Review continuation;
+  checkpoint ownership; fresh-reader separation; exact profile configuration;
+  and reproducible Automated Evidence remain implemented.
+- **Partial or regressed themes:** Human input is routable but not prominent in
+  each owning review; Stage 1 lacks the requested broad inspection checklist;
+  `shared-context` remains in two live procedural passages; the exact opaque
+  Plan Review successor sentence and “follow upstream Update” remain despite
+  Feedback Item 48; Change Initiate names upstream creation workflows without
+  an executable selection rule; and record ownership and review convergence
+  remain combined under one heading.
+- **Upstream creation evidence:** Installed OpenSpec 1.6.0 defines
+  `openspec-propose` and `openspec-ff-change` as full Apply-ready artifact
+  creation, `openspec-new-change` as scaffold-only with a stop, and
+  `openspec-continue-change` as one-artifact continuation. No installed
+  metadata marks `openspec-ff-change` deprecated.
+- **Routing evidence:** Change Boundaries currently owns both mutation return
+  identity and same-session continuation; Review and Response and Operations
+  also own the review and checkpoint consequences. The roadmap-effect
+  taxonomy is linked from Roadmap Develop, Plan Review, Change Update, Change
+  Execute, and Change Review, supporting continued canonical ownership in
+  `roadmaps.md`.
+- **Review result:** The complete disposition and proposed route are recorded
+  as Feedback Items 52-62 and Review Finding 15 in `findings.md`. Because
+  Items 55, 57, and 62 touch explicit approved-plan decisions and Item 62 still
+  needs owner selection, no plan or delivery mutation ran. Human Acceptance
+  1-2 are no longer open.
+- **Limitations:** The local `openspec` executable is not on `PATH` in this
+  environment. This assessment used repository artifacts, installed generated
+  skill contracts, Git, and direct text inspection; strict OpenSpec validation
+  remains required after any authorized correction.
