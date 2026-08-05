@@ -162,7 +162,9 @@ without giving findings or reviewers mutation power.
   dedicated roadmap review record, maintained flowchart, shared review
   contract, Roadmap Develop contract, and profile permissions were reconciled
   and reviewed through governed-workflow-run roadmap checkpoint
-  `8dfde9ca1338c5c41b4e37fc4f9242f68a76ffe8`. Item 7 is `Active` and points
+  `02784c50f811aaa4d0c65b1ee107fcd426162336`, which follows strategic target
+  checkpoint `8dfde9c` and resolves the last stale active decision block. Item
+  7 is `Active` and points
   to this Change Update without changing its approved outcome, dependencies,
   or sequence. The bounded per-action wording correction at `b1f61d2` aligns
   the brief with the already-approved automatic Change Review handoff and is

@@ -317,8 +317,8 @@ the managed root block are excluded from delivery writes.
 
 ## Evidence dependencies
 
-- corrected roadmap checkpoint `8dfde9c`, followed by the bounded successor
-  required by Review Finding 6;
+- corrected roadmap checkpoint `02784c5`, whose predecessor `8dfde9c`
+  established the target and whose bounded successor resolved Review Finding 6;
 - this corrected plan's final Update commit and Plan Review result;
 - accepted intake completion `5c4ab5d`;
 - current upstream Explore, Update, Apply, Verify, status, validation, and
@@ -349,16 +349,13 @@ the managed root block are excluded from delivery writes.
 
 ## Migration and rollback
 
-1. Finalize the current Update run after recording this Plan Review's Stage 2
-   corrections.
-2. Correct the one stale active roadmap decision block through a linked Roadmap
-   Develop run; do not alter item outcome, status, dependencies, or sequence.
-3. Open a successor Change Update run to refresh the roadmap checkpoint and any
+1. Use corrected roadmap checkpoint `02784c5` as the stable strategic dependency.
+2. Finalize this successor Change Update after refreshing the checkpoint and
    directly dependent wording; bounded Plan Review verifies that return.
-4. Change Execute implements Task 9 from the stable plan in one `execute:` run,
+3. Change Execute implements Task 9 from the stable plan in one `execute:` run,
    validates and records evidence, and hands its exact scope packet to Change
    Review pre-flight.
-5. Change Review uses isolated read-only Stage 1 for the new delivery review
+4. Change Review uses isolated read-only Stage 1 for the new delivery review
    version, shared-context Stage 2 for dispositions/records/checkpoints, and
    opens Human Acceptance only when stable.
 
