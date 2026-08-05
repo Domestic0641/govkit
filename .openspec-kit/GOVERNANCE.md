@@ -105,7 +105,7 @@ durable records to verify or reconstruct its facts.
 ### 3. Preserve, reconstruct, or requalify the frame
 
 Preserve the frame only when its target, lifecycle position,
-[protected plan meaning](standards/review-and-response.md#complete-shared-context-stage-2),
+[protected plan meaning](standards/review-and-response.md#stage-2--assess-decide-and-route),
 authority, scope, risk, consequences, and checkpoint remain reliable.
 
 Fully reconstruct or requalify it when:
@@ -142,11 +142,13 @@ Use one mode:
 Identify the workflow that owns the verified lifecycle position:
 
 - Multi-change objective or strategic correction: Roadmap Develop.
-- No plan or incomplete first plan: Change Initiate.
+- No plan or incomplete first plan: Change Initiate, including related input.
 - Complete pre-execution plan: Plan Review for independent assessment, Change
   Update for correction, or Change Execute for approved delivery.
-- Active unfinished execution: Change Execute; embedded Change Update only
-  when protected plan meaning may need correction.
+- Active unfinished execution: Change Execute. Preserve related input there;
+  send plan-changing input to Plan Review Stage 2 for assessment, then route
+  an authorized correction through Change Update and back to Plan Review.
+  Resume only after the corrected plan is stable.
 - Completed execution awaiting review: Change Review; Change Execute only for
   an exact authorized within-plan remediation.
 - Passing review with acceptance outstanding: Change Review.
@@ -212,7 +214,7 @@ A protected approved plan includes its settled outcome, requirements, design,
 mechanisms, dependencies, risks, proof, and other consequential decisions. A
 within-plan correction preserves that meaning without an important new effect.
 The
-[review and response standard](standards/review-and-response.md#complete-shared-context-stage-2)
+[review and response standard](standards/review-and-response.md#stage-2--assess-decide-and-route)
 defines the complete boundary and impact-reconciliation method.
 
 Apply these authority rules:
@@ -261,6 +263,12 @@ values in the conversation and durable records. The declaration establishes or
 requalifies the visible frame but does not enter a phase, approve work, qualify
 a skill, or authorize mutation. Owner Direction and the qualifying workflow
 supply those facts.
+
+Use exactly this point-form Markdown presentation: one bullet per field, bold
+labels, the listed order, and one lifecycle-specific value per line. Do not
+replace it with prose or a comma-separated summary. A declaration includes
+`Approved scope`; the final footer omits it, adds `Next recommended action`,
+and keeps `Control returned because` as a separate line.
 
 Lifecycle phases are `planning`, `update`, `execution`, `review`, and
 `completion`; Roadmap Develop reports `roadmap development`. Supporting

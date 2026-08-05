@@ -34,11 +34,32 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 - Compose installed `openspec-sync-specs` for specification synchronization
   and `openspec-archive-change` for archive mechanics.
 
+## Load these rules
+
+- Root `AGENTS.md` and Governance when required: completion authority,
+  canonical declaration, stops, and footer.
+- `.openspec-kit/standards/testing-and-evidence.md`: terminal evidence and explicit Human
+  Acceptance requirements.
+- `.openspec-kit/standards/roadmaps.md`: exact successor or final-objective roadmap effect.
+- `.openspec-kit/standards/documentation.md` and
+  `.openspec-kit/standards/documentation-map.md`: archive-link and
+  durable documentation integrity.
+- `.openspec-kit/standards/architecture-and-design.md`: accepted capability ownership and
+  migration coherence.
+- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, exact-path completion
+  checkpoint, and handoff.
+- Installed `openspec-sync-specs` and `openspec-archive-change`: accepted-spec
+  synchronization and archive mechanics.
+- Complete delivery, evidence, findings, review, acceptance, dependencies,
+  accepted specs, deltas, roadmap, Git state, and completion paths: exact
+  completion guard and effects.
+
 ## Authority gate
 
 - **Entry:** One active change is requested for completion.
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
-  acceptance label has a valid terminal result; fresh review passes; blocking
+  acceptance label has a valid terminal result; the applicable isolated or
+  bounded review passes; blocking
   items are resolved and re-reviewed; owner acceptance is current; dependencies
   are closed; Git state is safe; sync, archive, roadmap, link, and checkpoint
   paths and authority are exact.
@@ -51,10 +72,17 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
   every guard passes. Stop on unsafe, unauthorized, overlapping, or
   untruthful operation.
 
-When it passes, emit the Governance declaration with `Phase: completion`,
-`Lifecycle position / gate: accepted delivery at completion guard`, exact
-instruction and acceptance, mode, target, sync/archive/roadmap/link paths, and
-checkpoint.
+When it passes, emit Governance's
+[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+with these exact values:
+
+- **Phase:** completion
+- **Lifecycle position / gate:** accepted delivery at completion guard
+- **Approval evidence:** `<exact completion instruction and Human Acceptance>`
+- **Mode:** `<change-driven or roadmap-driven>`
+- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Approved scope:** `<exact sync, archive, roadmap, link, evidence, and checkpoint paths>`
+- **Checkpoint / commit:** `<trusted accepted-delivery base and current status>`
 
 ## Procedure
 

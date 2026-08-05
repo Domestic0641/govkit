@@ -43,6 +43,24 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 - Resolve exact project-owned paths, validation, evidence dependencies, and
   checkpoint paths.
 
+## Load these rules
+
+- Root `AGENTS.md` and Governance when required: prompt-driven authority,
+  canonical declaration, governed-route boundary, stops, and footer.
+- `.openspec-kit/standards/documentation.md`: three assessment lenses, writing rules,
+  fresh-reader rubric, packet, timing, and comment disposition.
+- `.openspec-kit/standards/documentation-map.md`: default locations and local-map criteria.
+- `.openspec-kit/standards/isolated-agent-profiles.md`: `fresh-reader` semantic selector,
+  validation, fallback, and truthful settings; it does not create lifecycle
+  review.
+- `.openspec-kit/standards/review-and-response.md`: identify active-change and governed
+  correction ownership without exposing a standalone review route.
+- `.openspec-kit/standards/operations-and-handoffs.md`: overlap and exact-path checkpoint for
+  an approved prompt-driven batch.
+- The project documentation index or local map, relevant behavior or decision,
+  owning documents, entry points, relationships, links, and copies: exact
+  reader surface and factual baseline.
+
 For a whole-repository assessment of this kit source repository, include root
 `README.md`, the project-owned portion of root `AGENTS.md`, `docs/`,
 `.openspec-kit/`, and the eight kit-delivered skill directories. Exclude
@@ -66,10 +84,17 @@ kit behavior.
 - **Stop:** The initial request always stops after the recommendation report.
   Do not infer edit authority from assessment scope.
 
-Before an approved prompt-driven batch mutates files, emit the Governance
-declaration with `Phase: None`, lifecycle position
-`approved documentation-only update`, the selected batch as approval evidence,
-prompt-driven mode, exact project-owned paths, and checkpoint.
+Before an approved prompt-driven batch mutates files, emit Governance's
+[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+with these exact values:
+
+- **Phase:** None
+- **Lifecycle position / gate:** approved documentation-only update
+- **Approval evidence:** `<owner-selected recorded edit batch>`
+- **Mode:** prompt-driven
+- **Change / roadmap:** None
+- **Approved scope:** `<exact project-owned documentation paths and links>`
+- **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Procedure
 

@@ -28,9 +28,9 @@ requalification. Repository state is evidence; it never activates a phase.
 1. [Roadmap Develop](../.agents/skills/roadmap-develop/SKILL.md) develops and
    internally reviews strategy for an objective needing several changes.
 2. [Change Initiate](../.agents/skills/change-initiate/SKILL.md) creates the
-   first complete plan and hands it to Plan Review pre-flight.
+   first complete plan and hands it to Plan Review Preflight.
 3. [Change Execute](../.agents/skills/change-execute/SKILL.md) implements one
-   stable approved plan and hands delivery to Change Review pre-flight.
+   stable approved plan and hands delivery to Change Review Preflight.
 4. [Change Review](../.agents/skills/change-review/SKILL.md) verifies delivery,
    dispositions findings, and guides remaining Human Acceptance.
 5. [Change Complete](../.agents/skills/change-complete/SKILL.md) synchronizes
@@ -54,29 +54,38 @@ Every roadmap, complete-plan, and completed-delivery mutation enters its owning
 review before stability. An owner may also request review without granting
 mutation authority.
 
-The review stays in the source mutation workflow's shared context:
+The presiding review owner uses one common procedure:
 
-1. **Pre-flight** verifies the scope packet and chooses isolated or bounded
-   Stage 1.
-2. **Stage 1** receives supplied input and challenges the result. For a first
-   result or new **review version**, it uses one isolated read-only agent;
-   reliable bounded corrections use the shared context.
-3. **Shared-context Stage 2** verifies and dispositions every item, owns review
-   records and checkpoints, routes corrections, and performs bounded rechecks.
+1. **Preflight — scope the review** verifies the target-specific review
+   baseline, changed and preserved coverage, rigor, packet, and limitations,
+   then chooses isolated or bounded Stage 1.
+2. **Stage 1 — inspect and challenge** inspects the scoped target and primary
+   evidence. A first result uses one isolated read-only agent; reliable later
+   corrections use bounded Stage 1. Supplied human input goes directly to
+   Stage 2 rather than being turned into a reviewer finding.
+3. **Stage 2 — assess, decide, and route** verifies every item, states what a
+   response would change, assigns `no change`, `local correction`, `plan
+   correction`, `strategic correction`, or `separate outcome`, owns review
+   records and checkpoints, and routes corrections.
 
-A review version is a result whose consequential protected meaning may rely on
-one independent judgment. Any change that invalidates a relied-upon claim
-creates a new version; named dimensions are examples, not a closed list.
+A review baseline names the exact earlier roadmap, plan, or delivery checkpoint
+and consequential claims covered by independent judgment. Later review becomes
+isolated again only for replacement-level reframing, extensive interacting
+modifications, or cumulative effects that cannot be bounded reliably.
 
 The scope packet names immutable base/current working commit, prior/current
 checkpoints, implemented findings or completed tasks, exact changed paths,
 direct effects, invalidated/preserved claims, limits, and uncertainty. Bounded
-review reopens only those labels and direct effects unless prior proof is
-invalidated.
+review checks every changed surface and repeats earlier proof only when its
+evidence or assumptions changed.
 
 If Stage 1 returns no item requiring disposition or correction, Stage 2 records
 supplied nonblocking items, performs scoped validation and the applicable
 evidence or acceptance step, and returns stable.
+
+The documentation fresh-reader check is separate editorial evidence. It keeps
+its own rubric, restricted packet, timing, and comment handling and is never
+Roadmap, Plan, or Change Review Stage 1.
 
 ## Distinguish isolation from rigor
 
@@ -112,17 +121,33 @@ automatically only when exact already-qualified authority covers it and no
 consequential choice remains. Otherwise it returns the exact decision or
 authority required.
 
+A stable Plan Review result does not start execution. Change Execute begins
+only in a separately qualified owner session when the plan or retained gate
+requires that fresh-session boundary.
+
 Plan Review previews planned Automated Evidence and Human Acceptance without
 accepting. Change Review verifies delivered Automated Evidence, dispositions
 proof gaps, and presents remaining Human Acceptance only when stable. It never
 infers acceptance.
 
+For roadmap-driven work, the roadmap is the sole canonical roadmap-layer
+state. Briefs and manually maintained flowcharts are noncanonical snapshots.
+Roadmap effects are `support-only`, `item-local alignment`, or `strategic`:
+support drift normally does not edit the roadmap; an exact current-item
+projection may travel through Change Update and Plan Review only when every
+protected roadmap relationship stays unchanged; strategic effects return to
+Roadmap Develop.
+
 ## Follow the canonical contracts
 
 - [Governance](GOVERNANCE.md): frame, input meaning, authority, scope,
   lifecycle routing, declarations, transitions, stops, footer.
-- [Review and response](standards/review-and-response.md): pre-flight, stages,
+- [Review and response](standards/review-and-response.md): Preflight, stages,
   rigor, protected meaning, dispositions, corrections, acceptance, convergence.
+- [Change boundaries](standards/change-boundaries.md): coherent change scope,
+  correction identity, and same-session continuation.
+- [Roadmaps](standards/roadmaps.md): functional items, canonical roadmap state,
+  support snapshots, and alignment classes.
 - [Isolated-agent profiles](standards/isolated-agent-profiles.md): semantic
   profiles, mappings, validation, fallback.
 - [Operations and handoffs](standards/operations-and-handoffs.md): records,

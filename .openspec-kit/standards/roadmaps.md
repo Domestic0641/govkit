@@ -68,6 +68,11 @@ the objective remains active; Git preserves its history.
 The live roadmap, linked support briefs, and future-ideas file are
 project-owned. Keep active material under `roadmaps/`.
 
+The roadmap is the only canonical roadmap-layer state. A linked support brief
+may preserve reasoning and a manually maintained flowchart may help readers,
+but both are noncanonical snapshots. Correct them when they are factually
+wrong or misleading; do not rewrite them merely to mirror every roadmap edit.
+
 When the final accepted roadmap item realizes the objective, the completion
 workflow may mechanically preserve the roadmap and linked support documents
 together under `roadmaps/archive/` after final acceptance and link checks.
@@ -126,3 +131,31 @@ item is credible, or the objective, outcome, sequence, dependency, boundary,
 planned proof, or acceptance must change. These rules explain the permitted
 roadmap state; they do not by themselves authorize planning, completion, or
 the next lifecycle action.
+
+## Classify roadmap effects from a change
+
+For every roadmap-driven plan or delivery, classify its roadmap effect:
+
+- **Support-only:** a noncanonical brief, flowchart, or other support surface
+  is stale while the roadmap remains accurate. Correct the support surface
+  through Roadmap Develop only when leaving it unchanged would mislead; do not
+  edit the roadmap merely for synchronization.
+- **Item-local alignment:** the current item's exact projection needs an
+  update, while objective, functional outcome, sequence, dependencies,
+  boundaries, status, and later items remain unchanged. Change Update may
+  carry this projection with the complete plan, and Plan Review verifies the
+  bundle in both directions.
+- **Strategic:** the objective, functional outcome, sequence, dependency,
+  boundary, status, important architecture, primary proof, or another item's
+  meaning changes or remains uncertain. Roadmap Develop owns the correction.
+
+Roadmap Develop Review is record-only. When Stage 2 finds an authorized local
+roadmap correction, it routes the exact result to Roadmap Develop Authoring;
+Authoring applies it and returns the changed paths, direct effects, and
+invalidated or preserved claims for bounded Review recheck.
+
+Change Review compares roadmap, stable plan, delivery, and evidence in both
+directions. Support-only drift normally needs no roadmap edit. When both
+strategy and plan require material correction, Stage 2 records one recommended
+end state and routes Roadmap Develop before the dependent Change Update unless
+the owner must choose between credible end states.

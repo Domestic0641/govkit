@@ -1131,3 +1131,150 @@
 - **Plan Review result:** `Stable / ready for fresh-session execution`.
   Execution, acceptance, completion, archive, push, publication, and external
   effects remain unauthorized in this session.
+
+## Task 10 corrected delivery
+
+- **Run and baseline:** Fresh owner-invoked Change Execute run for roadmap item
+  7 from clean `main` checkpoint
+  `27ea1fae07b06e79f05941e09ed4b64350901a51`. The accepted intake checkpoint
+  `5c4ab5d`, corrected roadmap checkpoint `614144e`, and terminal Plan Review
+  result are ancestors or current baseline evidence. `add-toolkit-installation`
+  and `strengthen-project-exploration` remain unexecuted with `0/23` and
+  `0/33` delivery tasks complete and were read-only overlap dependencies.
+- **Delivered scope:** Governance; review, roadmap, change-boundary,
+  operations, and planning/exploration standards; eight lifecycle and
+  documentation skills; owner README; project documentation index; Task 10
+  ledger; and this evidence record. No accepted specification, roadmap,
+  noncanonical roadmap snapshot, generated `.codex/skills`, pending plan,
+  archive, external repository, managed root block, push, publication, or
+  deployment changed.
+
+### Automated Evidence 1: Governed mutations enter the correct review mode and rigor
+
+- **Status:** Passed for the corrected contracts and deterministic route
+  exercises; independent delivery review remains the next lifecycle action.
+- **Observed checks:** Structural assertions found the exact named Preflight,
+  Stage 1, and Stage 2 procedures, target-specific baseline, contained packet,
+  one-isolated-Stage-1 invariant without a user-facing budget, four rigor
+  tiers, no-item fast path, five response classes, exact continuation
+  identities, and fresh-reader separation. Decision cases selected isolated
+  Stage 1 for first plan, first delivery, and effectively new target; bounded
+  Stage 1 for a reliable return; and requalification for an unbounded return.
+- **Profiles and declarations:** The profile JSON accepted the two read-only
+  profiles and rejected unknown, incomplete enabled-Codex, and mutating
+  variants. Seven required skills contain exact `Load these rules` blocks and
+  every accepted upstream workflow name. Roadmap Develop, all five change
+  phases, Plan Review, and Manage Documentation contain the seven canonical
+  declaration fields in order; declarations retain `Approved scope`, while
+  Governance's footer omits it, adds `Next recommended action`, and retains a
+  separate `Control returned because` line.
+- **Limitation:** Markdown contracts and decision assertions prove the
+  documented route, not enforcement by an external runtime or future harness.
+
+### Automated Evidence 2: Two-stage review preserves ownership and authority
+
+- **Status:** Passed for the corrected Stage 1/Stage 2, roadmap, and correction
+  boundaries.
+- **Observed checks:** Human input enters the owning Stage 2 under its original
+  source and qualified authority; Stage 1 independently inspects the scoped
+  target and primary evidence and cannot decide, record, mutate, or route.
+  Stage 2 applies `no change`, `local correction`, `plan correction`,
+  `strategic correction`, or `separate outcome`, and the no-item path skips the
+  item loop. Roadmap Review is record-only and routes an exact authorized local
+  mutation to Authoring for bounded return. The roadmap standard distinguishes
+  support-only, item-local alignment, and strategic effects and preserves the
+  roadmap as the sole canonical roadmap-layer state.
+- **Correction and proof scope:** Change Update and Execute return the exact
+  three continuation identities, keep action authority separate from
+  same-session continuation, finalize before cross-owner work, inspect every
+  changed surface, and repeat only proof whose evidence or assumptions change.
+  Plan and Change Review scope evidence and acceptance to the whole first or
+  effectively new target or to changed surfaces and dependent proof for a
+  bounded return.
+- **Limitation:** No implementation correction, owner decision, Human
+  Acceptance observation, external effect, or successor workflow ran in this
+  Execute phase.
+
+### Automated Evidence 3: The real change uses the new Plan and Change Review gates
+
+- **Status:** Execution portion passed; effectively-new corrected delivery is
+  pending automatic Change Review Preflight. The installed-project automatic
+  execution-to-review demonstration remains `delegated` to
+  `add-toolkit-installation`, which depends on this accepted change.
+- **Observed checks:** OpenSpec 1.6.0 status resolved the nearest repository
+  root, schema `spec-driven`, complete planning artifacts, and the exact Apply
+  context. Before Task 10 completion Apply reported `60/71`; after the ledger
+  update it reports all 71 tasks complete. No store was named or detected, so
+  store propagation was not applicable and is not claimed. The corrected plan
+  received the recorded isolated Plan Review at `86bfd78` and terminal bounded
+  result at `27ea1fa` before this fresh execution session.
+- **Next proof:** Change Review must independently inspect this completed
+  delivery, verify Automated Evidence 1-3, disposition any proof gap, and only
+  then determine whether Human Acceptance 1-2 may open. Execute records no
+  review verdict or acceptance.
+
+### Documentation fresh-reader check
+
+- **Packet and reader:** Owner orientation, shared review procedure, roadmap
+  and continuation rules, Governance routing/declaration sections, Roadmap
+  Develop, Plan Review, Change Review, Change Execute, and Manage
+  Documentation. The intended reader reconstructed one compatible bounded
+  Change Update return and one incompatible manual Change Review request during
+  unfinished execution.
+- **Profile and settings:** Semantic profile `fresh-reader`, Codex harness;
+  requested and actual `gpt-5.6-terra` with low reasoning. One fresh-context,
+  read-only agent received no planning conversation or implementation history,
+  edited nothing, and returned one advisory packet. No fallback or override
+  was used.
+- **Result:** Passed after one bounded clarification. The reader correctly
+  reconstructed Preflight, both stages, isolation/bounded selection, direct
+  human Stage 2 input, record-only roadmap Review, mutation authority, fresh-
+  reader separation, and canonical declaration fields.
+- **Finding and disposition:** Accepted the concern that unfinished-execution
+  plan-input wording obscured the complete route. Governance, the review
+  standard, and Change Execute now state: preserve the input, send it to Plan
+  Review Stage 2 for assessment, run an authorized Change Update, return to
+  Plan Review, and resume only after stability. The reader's shorter
+  Update-then-Review recommendation was expanded to retain the required initial
+  Stage 2 assessment. Focused route and terminology checks were rerun; the
+  three-sentence correction did not materially rewrite the reader packet, so
+  the observation was not repeated.
+- **Limitation:** The restricted reader assessed comprehension and document
+  relationships only, not planning truth, Git history, profile validation,
+  repository-wide discoverability, or live lifecycle execution.
+
+### Execution validation and impact return
+
+- **Validation:** Target strict OpenSpec validation passed. All-item strict
+  validation passed `13/13`. All modified delta requirement titles match their
+  accepted capabilities. Changed files decode as strict UTF-8 and local
+  Markdown targets resolve. The three current design Mermaid diagrams rendered
+  through Mermaid CLI. Profile, route, upstream-name, declaration-order,
+  stale-term, distribution-boundary, exact-scope, and `git diff --check`
+  checks passed.
+- **Completed labels:** Tasks 10.1-10.11; Automated Evidence 1 and 2 passed;
+  Automated Evidence 3 is pending Change Review with its installation
+  demonstration delegated. Human Acceptance 1 and 2 remain pending and no
+  acceptance is inferred.
+- **Changed/directly affected behavior:** Review is now introduced and owned as
+  a shared library; Preflight uses a target-specific baseline and contained
+  packet; human input and reviewer findings retain distinct routes; response,
+  roadmap alignment, continuation, proof scope, and declaration presentation
+  have exact owners. The documentation fresh reader remains editorial only.
+- **Invalidated claims:** The prior delivered terminology, broad review packet,
+  user-facing review-version budget, implied shared-context qualifiers,
+  ambiguous human-input path, and prose declaration summaries no longer
+  describe the current kit.
+- **Preserved claims:** Governance retains lifecycle and authority ownership;
+  review remains read-only for reviewed meaning; mutation owners remain
+  separate; every first result receives isolated challenge; Plan Review only
+  previews acceptance; Change Review owns delivered proof and Human
+  Acceptance; one governed workflow run finalizes one commit; and no hidden
+  controller, generic worker, external adapter, or automatic correction beyond
+  qualified authority is introduced.
+- **Return identity:** `effectively new target — isolated Stage 1 required`.
+  The correction rewrites the shared procedure and all lifecycle entry/load/
+  declaration surfaces, so the completed delivery requires isolated Change
+  Review Stage 1. The exact working commit is created by this Execute run and
+  reported in its handoff; Change Review, acceptance, completion, archive,
+  push, publication, and deployment remain pending or unauthorized.

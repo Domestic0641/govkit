@@ -3,7 +3,7 @@
 Use this standard for support records, Git checkpoints, and governed-action
 handoffs. Governance owns approval, scope, lifecycle, continuation, stops,
 safety, declarations, and control return. The review standard owns review
-pre-flight, stages, dispositions, and correction routing.
+Preflight, stages, dispositions, and correction routing.
 
 ## Keep durable records in their owning location
 
@@ -55,7 +55,7 @@ Use ordinary, inspectable Git commands:
 1. Resolve the Git root and inspect branch, commit, staged, unstaged, deleted,
    and untracked state.
 2. Name exact run-owned paths and evidence dependencies. Resolve overlap.
-3. Record run id, mutation owner, target, review version, session label,
+3. Record run id, mutation owner, target, review baseline, session label,
    immutable base, expected working/final tree, prefix/message, and predecessor
    and successor links.
 4. Review every owned file and relevant diff. Run focused validation and
@@ -64,10 +64,10 @@ Use ordinary, inspectable Git commands:
 6. Create one unpublished **working commit** with `roadmap:`, `initiate:`,
    `update:`, or `execute:`. A manual record-only review may use `review:`;
    completion uses `complete:`.
-7. Give isolated Stage 1 the immutable base, exact working commit/tree, frozen
-   scope packet, rigor, and output contract. It writes nothing and terminates
-   after one advisory packet. Shared-context Stage 2 writes records, routes
-   corrections, and performs bounded rechecks.
+7. Give isolated Stage 1 the immutable base, exact working commit/tree,
+   target-specific baseline, frozen contained scope packet, rigor, and output
+   contract. It writes nothing and terminates after one advisory packet. Stage
+   2 writes records, routes corrections, and performs bounded rechecks.
 8. Immediately before amendment, verify all of the following; missing evidence
    fails closed:
    - expected working commit is unpublished `HEAD` with expected tree/parent;

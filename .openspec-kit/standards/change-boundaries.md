@@ -94,6 +94,27 @@ dependencies, boundaries, or planned proof must change. Use a separate change
 when the correction has become an independent outcome or no longer fits one
 coherent execution.
 
+## Classify a mutation return and same-session continuation
+
+After Change Update or Change Execute mutates an approved target, return one
+identity:
+
+- `bounded run continuation` when every changed surface and direct effect is
+  known, protected meaning stays stable, and earlier review and proof can be
+  rechecked only where their evidence or assumptions changed;
+- `effectively new target — isolated Stage 1 required` when replacement-level
+  reframing, extensive interacting modifications, or cumulative effects make
+  the target equivalent to a first review; or
+- `unbounded — requalification required` when scope, authority, effects, or
+  evidence dependencies cannot be bounded reliably.
+
+Same-session continuation is an operational consequence, not mutation
+authority. Continue only when current authority covers the exact action and
+the owning review workflow accepts the return identity. A different mutation
+owner finalizes the source governed workflow run and opens a linked successor;
+it does not amend the predecessor. Review every changed surface and repeat
+prior proof only when a dependent claim or assumption changed.
+
 ## Change versus roadmap
 
 Use the [roadmap standard](roadmaps.md) when one functional objective

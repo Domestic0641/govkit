@@ -2,7 +2,7 @@
 
 Use this standard when a governed workflow needs ordinary exploration or when
 Roadmap or Plan Review needs read-only Explore during higher-intensity Stage 1.
-The review standard owns review entry, pre-flight, rigor, stages, dispositions,
+The review standard owns review entry, Preflight, rigor, stages, dispositions,
 profiles, correction returns, and convergence.
 
 ## Use upstream OpenSpec Explore
@@ -29,7 +29,7 @@ authoring conversation or private reasoning. Explore:
 - returns only evidence, options, uncertainty, and limitations to Stage 1.
 
 Explore does not disposition, route, authorize, write a review record, or
-checkpoint. Shared-context Stage 2 owns those actions. This narrow composition
+checkpoint. Stage 2 owns those actions. This narrow composition
 does not expand ordinary Explore.
 
 The pending `strengthen-project-exploration` change is an extension point, not

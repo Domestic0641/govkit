@@ -26,6 +26,7 @@ worktree.
 | Improve documentation | [Documentation-management guide](../.openspec-kit/docs/documentation-management.md) |
 | Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
+| Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
 | Configure isolated Stage 1 reviewers and documentation fresh readers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Find the reusable workflow procedures | [Kit-delivered skills](../.agents/skills/) |
 
