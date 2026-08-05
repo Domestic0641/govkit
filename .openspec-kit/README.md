@@ -51,8 +51,10 @@ Supporting actions:
 ## Understand the review procedure
 
 Every roadmap, complete-plan, and completed-delivery mutation enters its owning
-review before stability. An owner may also request review without granting
-mutation authority.
+review before stability. Human Feedback, Direction, comments, or a review
+request about an eligible roadmap, complete plan, or completed delivery enters
+the owning review's Stage 2 directly without granting mutation authority.
+Human input remains human input; it is not converted into a Stage 1 finding.
 
 Automatic entry is continuous: the mutation workflow checkpoints and freezes
 its scope packet, ends only its mutation phase, and the presiding agent enters

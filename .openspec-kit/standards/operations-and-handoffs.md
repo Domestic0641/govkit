@@ -47,8 +47,8 @@ A **governed workflow run** begins with an owner invocation or automatic
 handoff, includes one mutation owner's work, required review, and authorized
 same-owner corrections, and ends stable, stopped, or handed to another
 mutation owner. Its initial mutation, review record, consolidated correction
-batch, shared-context bounded recheck, and at most one newly introduced-defect
-follow-up finalize as one durable commit.
+batch, bounded recheck in the presiding context, and at most one newly
+introduced-defect follow-up finalize as one durable commit.
 
 Use ordinary, inspectable Git commands:
 

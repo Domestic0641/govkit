@@ -1508,3 +1508,52 @@ result is identical; no distinct request or question is omitted.
   continuation. The owner's approved sequence retains exact Change Execute
   authority for Task 11 and requires automatic bounded Change Review before
   Human Acceptance reopens.
+
+## Task 11 documentation fresh-reader findings
+
+### FR-11-01: Change Initiate did not state workflow precedence locally
+
+- **Evidence:** The skill listed the four creation workflows and told the
+  agent to use “the precedence above,” but the list itself did not define an
+  order or resolve overlap between an existing partial plan and a requested
+  creation mode.
+- **Disposition:** `accept`. The procedure now gives a deterministic order:
+  continue an existing incomplete artifact set; otherwise honor an explicit
+  scaffold-first or compatibility request; otherwise use Propose. Explore may
+  precede authoring but does not replace the selected creation path.
+
+### FR-11-02: Change Update omitted the active-execution Plan Review source
+
+- **Evidence:** Eligibility named pre-execution Plan Review and completed-
+  delivery Change Review while also allowing plan correction after execution
+  begins. Governance, Plan Review, and Change Execute separately route
+  plan-changing input from unfinished execution through Plan Review Stage 2.
+- **Disposition:** `accept`. Eligibility now names Plan Review both for a
+  pre-execution complete plan and for plan-changing input preserved by active
+  Change Execute. Completed delivery continues to use Change Review, and every
+  plan mutation still returns first to Plan Review.
+
+### FR-11-03: Conditional references could be read as optional after trigger
+
+- **Evidence:** `Consult when applicable` correctly avoided unconditional
+  loading but did not say whether a matching trigger made the listed source
+  mandatory.
+- **Disposition:** `accept`. Every delivered skill now states that a listed
+  reference is required when its trigger applies and should not be loaded
+  merely because it appears in the list.
+
+## Task 11 bounded Change Review findings
+
+### Review Finding 16: The convergence rule was explained twice
+
+- **Evidence:** The delivered Review and Response standard gave the complete
+  two-cycle rule in both the correction-routing section and the dedicated
+  repeated-correction section. The duplicate explanation increased the chance
+  of later drift without adding a distinct decision.
+- **Disposition:** `accept` as an implementation-only maintainability
+  correction within the approved Task 11 scope. Keep the full rule in `Limit
+  repeated correction and review`; make the earlier route say only that Stage
+  2 performs the bounded recheck and applies that convergence limit.
+- **Resolution:** Applied in the first bounded review correction cycle. No
+  authority, route, evidence dependency, acceptance condition, or protected
+  meaning changed.

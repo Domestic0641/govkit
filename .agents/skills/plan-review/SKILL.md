@@ -13,17 +13,26 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   Return incomplete planning to Initiate and direct attempts to review
   executing/delivered implementation to Execute or Change Review; this does
   not reject the active lifecycle owner's required plan-input route.
-- Run `openspec status --change <name> --json` and current validation. Read all
-  schema-reported plan artifacts, roadmap trace, records, dependencies,
-  overlap, history, and the mutation scope packet.
-- Load and validate the isolated-agent profile configuration when Preflight
-  selects isolation.
+- Eligible human Feedback, Direction, comments, or a review request concerning
+  the complete plan enters Plan Review Stage 2 directly after Preflight
+  preserves its source and qualified authority.
+- Run `openspec status --change <name> --json` and current validation.
 
-## Load these rules
+## Required context
 
-- Root `AGENTS.md` and Governance's
-  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
-  review entry, authority, declaration, correction route, stops, and footer.
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading Governance; otherwise read
+  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
+  for review entry, authority, declaration, correction route, stops, and
+  footer.
+- Schema-reported plan artifacts, roadmap trace, review records, dependencies,
+  overlap, history, and mutation scope packet: the exact review target.
+
+## Consult when applicable
+
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
 - The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),
   [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
   [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
@@ -33,7 +42,7 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   and installed `openspec-explore`: Deep and Adversarial Stage 1.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
-  isolated reviewer validation and fallback.
+  load and validate the profile configuration when Preflight selects isolation.
 - The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
   [roadmap alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change),
   [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
@@ -44,8 +53,6 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
   working commit, handoffs, and finalization.
-- Schema-reported plan artifacts, roadmap trace, review records, dependencies,
-  overlap, history, and mutation scope packet: the exact review target.
 
 ## Authority gate and declaration
 
@@ -92,8 +99,11 @@ with these exact values:
 - If no item requires disposition or correction, record supplied nonblocking
   items, run scoped validation and the acceptance preview, and return stable.
 - Route an exact authorized plan correction to Change Update. Finalize the
-  source run and open a linked successor only when Operations identifies a
-  cross-owner boundary. Every Update return re-enters Plan Review Preflight:
+  current Plan Review run before sending the plan mutation; Change Update
+  starts a linked successor and never amends the finalized predecessor.
+  Review-record writes and same-owner bounded rechecks stay in the current run
+  while amendment remains safe. Every Update return re-enters Plan Review
+  Preflight:
   use bounded Stage 1 only for a reliable bounded continuation, isolated Stage
   1 for an effectively new target, and requalification for an unbounded return.
 - Allow one newly introduced/exposed-defect batch, then stop.

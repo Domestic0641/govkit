@@ -13,12 +13,20 @@ description: Research, author, maintain, and internally review one strategic roa
 - Resolve exact roadmap, optional support brief, dedicated review record,
   maintained flowchart, links, dependencies, write paths, and evidence paths.
 
-## Load these rules
+## Required context
 
-- Root `AGENTS.md` and Governance's
-  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
-  authority, lifecycle route, declaration, stops, and footer when the kernel
-  requires requalification.
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading Governance; otherwise read
+  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
+  for authority, lifecycle route, declaration, stops, and footer.
+- The objective's roadmap, linked support, project evidence, overlap, and
+  history: exact target, dependencies, risks, and current truth.
+
+## Consult when applicable
+
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
 - The roadmap standard's [bounded item model](../../../.openspec-kit/standards/roadmaps.md#define-bounded-items),
   [canonical ownership](../../../.openspec-kit/standards/roadmaps.md#own-and-preserve-roadmap-files),
   and [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
@@ -44,8 +52,6 @@ description: Research, author, maintain, and internally review one strategic roa
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
   records, working commit, finalization, and return.
-- The objective's roadmap, linked support, project evidence, overlap, and
-  history: exact target, dependencies, risks, and current truth.
 
 ## Modes and authority
 
@@ -56,6 +62,10 @@ Roadmap Develop has two modes:
   narrow directly supported corrections need not.
 - **Review** contains Preflight, Stage 1, and Stage 2. It writes
   only the dedicated review record and remains read-only for roadmap meaning.
+
+Eligible human Feedback, Direction, comments, or a review request about the
+roadmap enters Review Stage 2 directly under its original source and qualified
+authority; it does not require a preceding roadmap mutation.
 
 An owner review request supplies review-only authority. Every roadmap or
 support-surface mutation needs exact qualified write authority and enters

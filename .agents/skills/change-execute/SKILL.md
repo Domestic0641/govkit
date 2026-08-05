@@ -13,14 +13,24 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 - Run `openspec status --change <name> --json` and `openspec instructions apply
   --change <name> --json`; compose installed `openspec-apply-change`.
 
-## Load these rules
+## Required context
 
-- Root `AGENTS.md` and Governance's
-  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
-  execution authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading Governance; otherwise read
+  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
+  for execution authority, lifecycle route, declaration, stops, and footer.
+- Run status and supported Apply instructions. Read the stable plan, roadmap,
+  records, delivery history, overlap, evidence dependencies, and project
+  standards.
+
+## Consult when applicable
+
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
 - The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
-  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-a-mutation-return-and-same-session-continuation):
-  stable plan boundary and continuation.
+  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-correction-impact-after-mutation):
+  stable plan boundary and mutation impact.
 - The architecture standard's [upstream composition](../../../.openspec-kit/standards/architecture-and-design.md#compose-upstream-behavior)
   and the [coding rules](../../../.openspec-kit/standards/coding.md#coding):
   structure, implementation quality, and smallest credible design.
@@ -44,8 +54,6 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
   records, working commit, finalization, and exact return.
 - Installed `openspec-apply-change`: status, context discovery, task execution,
   and ledger mechanics.
-- The stable plan, roadmap, records, delivery history, overlap, evidence
-  dependencies, and project standards: exact delivery boundary and proof.
 
 ## Authority gate and declaration
 

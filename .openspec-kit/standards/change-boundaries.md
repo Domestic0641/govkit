@@ -94,7 +94,7 @@ dependencies, boundaries, or planned proof must change. Use a separate change
 when the correction has become an independent outcome or no longer fits one
 coherent execution.
 
-## Classify a mutation return and same-session continuation
+## Classify correction impact after mutation
 
 After Change Update or Change Execute mutates an approved target, return one
 identity:
@@ -108,12 +108,10 @@ identity:
 - `unbounded — requalification required` when scope, authority, effects, or
   evidence dependencies cannot be bounded reliably.
 
-Same-session continuation is an operational consequence, not mutation
-authority. Continue only when current authority covers the exact action and
-the owning review workflow accepts the return identity. A different mutation
-owner finalizes the source governed workflow run and opens a linked successor;
-it does not amend the predecessor. Review every changed surface and repeat
-prior proof only when a dependent claim or assumption changed.
+This classification describes the mutation's shape; it does not authorize
+continuation or decide review scope. The owning review verifies the identity
+and owns continuation and evidence-dependent recheck. The operations standard
+owns working-commit and linked-successor mechanics.
 
 ## Change versus roadmap
 

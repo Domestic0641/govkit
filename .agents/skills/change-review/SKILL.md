@@ -10,6 +10,9 @@ description: Verify one completed OpenSpec delivery through isolated or bounded 
 - Use after Change Execute completes first delivery or a later correction, or
   for an exact owner request to review eligible completed delivery. Return
   incomplete execution to Change Execute and planning/strategy to their owners.
+- Eligible human Feedback, Direction, comments, or a review request concerning
+  completed delivery enters Change Review Stage 2 directly after Preflight
+  preserves its source and qualified authority.
 - For automatic entry, the frozen Execute result and scope packet are
   sufficient review-entry authority. Enter Preflight immediately without a
   new owner invocation; Change Review still performs its own eligibility,
@@ -18,14 +21,22 @@ description: Verify one completed OpenSpec delivery through isolated or bounded 
   workflow's supported `openspec instructions apply --change <name> --json`
   context path. Use store discovery and `--store` only when applicable and
   supported; otherwise fail closed for a required store.
+
+## Required context
+
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading Governance; otherwise read
+  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
+  for review entry, authority, declaration, correction route, stops, and
+  footer.
 - Read the complete plan, stable Plan Review, roadmap trace, tasks, delivery,
   findings, evidence, history, dependencies, overlap, and delivery scope packet.
 
-## Load these rules
+## Consult when applicable
 
-- Root `AGENTS.md` and Governance's
-  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
-  review entry, authority, declaration, correction route, stops, and footer.
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
 - The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),
   [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
   [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
@@ -35,7 +46,7 @@ description: Verify one completed OpenSpec delivery through isolated or bounded 
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   isolated Stage 1 validation and fallback.
 - The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
-  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-a-mutation-return-and-same-session-continuation),
+  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-correction-impact-after-mutation),
   plus the roadmap standard's [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
   delivery/plan boundary and bidirectional alignment.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
@@ -48,9 +59,6 @@ description: Verify one completed OpenSpec delivery through isolated or bounded 
   working commit, cross-owner successor, and finalization.
 - Installed `openspec-verify-change`: Stage 1 delivery verification. Discover
   its context by running status and supported Apply instructions first.
-- The complete plan, stable Plan Review, roadmap trace, tasks, delivery,
-  findings, evidence, history, dependencies, overlap, and scope packet: exact
-  reviewed result and proof dependencies.
 
 ## Authority gate and declaration
 
@@ -98,11 +106,12 @@ with these exact values:
   need correction.
 - Route implementation-only correction to Change Execute only under exact
   already-qualified authority. Otherwise recommend that the owner invoke
-  Execute. Route plan correction through Update -> Plan Review -> Execute;
+  Execute. Route plan correction through Update -> Plan Review -> Execute ->
+  the originating Change Review;
   strategic correction through Roadmap Develop.
 - Finalize the source run before any cross-owner route. Linked mutation-owner
-  runs return exact scope packets for bounded shared-context recheck. Allow one
-  newly introduced/exposed-defect batch, then stop.
+  runs return exact scope packets for bounded recheck in the presiding context.
+  Allow one newly introduced/exposed-defect batch, then stop.
 
 ## Evidence and acceptance
 

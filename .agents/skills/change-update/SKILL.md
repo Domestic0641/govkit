@@ -9,19 +9,34 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 
 - Use only for an authorized correction to one existing complete plan, before
   or after execution begins. Use Change Initiate for incomplete planning.
+- The correction originates in governed Stage 2: Plan Review for a
+  pre-execution complete plan or plan-changing input preserved by active
+  Change Execute, or Change Review when completed delivery exposes a plan
+  defect. Governance may also supply an exact qualified correction packet
+  directly.
 - Change Update is mutation-only: it does not own Stage 2 assessment,
   disposition, review, delivery, or certification.
 - Run `openspec status --change <name> --json` and compose installed
   `openspec-update-change` for artifact discovery and mechanics.
 
-## Load these rules
+## Required context
 
-- Root `AGENTS.md` and Governance's
-  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
-  correction authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
+  the complete reliable frame without rereading Governance; otherwise read
+  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
+  for correction authority, lifecycle route, declaration, stops, and footer.
+- Run status and read the complete plan, roadmap trace, records, history,
+  overlap, and qualified correction packet, including its source review and
+  ultimate return route.
+
+## Consult when applicable
+
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
 - The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
-  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-a-mutation-return-and-same-session-continuation):
-  protected plan meaning and continuation.
+  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-correction-impact-after-mutation):
+  protected plan meaning and mutation impact.
 - The review standard's [Stage 2 route](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections)
   and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
   exact correction packet and Plan Review return.
@@ -36,8 +51,6 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
   records, working commit, cross-owner successor, and handoff.
 - Installed `openspec-update-change`: schema artifact discovery and update
   mechanics; it creates no Governance Kit phase.
-- The complete plan, roadmap trace, records, history, overlap, and qualified
-  correction packet: exact permitted mutation and affected context.
 
 ## Authority gate and declaration
 
@@ -62,7 +75,8 @@ with these exact values:
 
 1. Verify the qualified correction packet and that no unresolved strategic
    choice, independent outcome, path, effect, or risk remains.
-2. Follow upstream Update and reconcile every affected proposal, requirement,
+2. Invoke `openspec-update-change`, follow its artifact discovery and revision
+   instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,
    and roadmap-trace surface. Edit only existing planning artifacts.
    For roadmap-driven work, carry an item-local roadmap projection only when
@@ -72,7 +86,7 @@ with these exact values:
    consequence.
 4. Validate every mutation and create the `update:` working commit through
    Operations.
-5. Return automatically to Plan Review with:
+5. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
    - implemented finding labels;
@@ -82,6 +96,9 @@ with these exact values:
    - limitations/uncertainty; and
    - `bounded run continuation`, `effectively new target — isolated Stage 1
      required`, or `unbounded — requalification required`.
+   Preserve the ultimate source-review route. When Change Review supplied the
+   correction, stable Plan Review gates Change Execute remediation, whose
+   completed delivery returns automatically to that originating Change Review.
 
 ## Writes, validation, and checkpoint
 

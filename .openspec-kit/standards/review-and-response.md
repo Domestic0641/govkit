@@ -11,6 +11,14 @@ completed delivery. A manual review request authorizes review findings,
 recommendations, records, and checkpointing only; it does not authorize a
 roadmap, plan, delivery, acceptance, or completion mutation.
 
+These are the two review entry points:
+
+- **Automatic entry:** a completed governed mutation returns directly to its
+  owning review.
+- **Human entry:** eligible Feedback, Direction, comments, or a review request
+  enters the owning review's Stage 2 under its original source and qualified
+  authority. Human input is not converted into a Stage 1 finding.
+
 The common procedure is:
 
 1. **Preflight — scope the review:** verify the target-specific baseline,
@@ -26,7 +34,26 @@ Roadmap Develop Authoring, Change Initiate, Change Update, and Change Execute
 own authorized mutations. Review remains read-only for the roadmap, plan, or
 delivery meaning it assesses.
 
+## Key terms
+
+- **Review target:** the exact roadmap, complete plan, or completed delivery
+  being assessed.
+- **Review baseline:** the prior independently reviewed checkpoint and the
+  consequential claims that review covered.
+- **Protected meaning:** the settled consequential intent and constraints that
+  current approval preserves. Recover it from the authoritative roadmap,
+  stable complete plan, accepted specifications, and recorded owner decisions
+  or accepted review dispositions. A finding or recommendation remains
+  advisory until accepted or incorporated. Delivery evidence may expose a
+  defect but does not silently redefine intent.
+
 ## Enter the owning review
+
+Human input is a first-class review entry. Eligible roadmap input enters
+Roadmap Develop Review Stage 2, complete-plan input enters Plan Review Stage 2,
+and completed-delivery input enters Change Review Stage 2. Preserve the source
+and qualified authority; do not require a preceding mutation or manufacture a
+Stage 1 finding to carry the comment.
 
 Automatic entry follows the mutation:
 
@@ -44,9 +71,7 @@ mutation workflow does not choose isolated or bounded Stage 1, dispatch a
 reviewer, perform review, or certify the result; Preflight and the owning review
 retain those decisions.
 
-Eligible human input enters the owning Stage 2 directly: roadmap input enters
-Roadmap Develop Review, complete-plan input enters Plan Review, and completed-
-delivery input enters Change Review. Incomplete first-plan input stays with
+Incomplete first-plan input stays with
 Change Initiate. Input during unfinished execution stays with Change Execute
 until a complete reviewable delivery exists; plan-changing input is preserved
 and enters Plan Review Stage 2 for assessment. An authorized correction runs
@@ -54,10 +79,7 @@ Change Update and returns to Plan Review before execution resumes. Feedback
 remains assessment-only. Qualified Direction carries only the authority
 Governance established for its exact effect.
 
-A review-record write reopens review only when it changes evidence or an
-assumption supporting a reviewed claim. Recording an unchanged disposition or
-checkpoint does not recursively trigger review. Repository state alone never
-activates a workflow.
+Repository state alone never activates a workflow.
 
 ## Preflight — scope the review
 
@@ -134,9 +156,23 @@ no reviewer.
 
 ## Stage 1 — inspect and challenge
 
-Stage 1 inspects the scoped target and primary evidence. It challenges
-assumptions, credible alternatives, failure paths, risks, proof, and direct
-effects. It returns only material findings and limitations; it does not
+Stage 1 inspects the scoped roadmap, plan, or delivery and its primary
+evidence. It checks:
+
+- whether the mutation or work actually produced the result it claims;
+- completeness and correctness, including omissions, inaccuracies, unintended
+  consequences, and unfinished work;
+- unnecessary complexity, redundancy, obscurity, and maintainability;
+- compliance with applicable project and kit instructions, standards, and
+  documentation;
+- whether the result follows the owner's underlying intent without an
+  over-literal or over-broad interpretation;
+- assumptions, credible alternatives, failure paths, risks, proof, and direct
+  effects; and
+- governance integrity, including authority, scope, evidence, checkpoint,
+  dependency, route, acceptance, and other decision gaps.
+
+Stage 1 returns only material findings and limitations. It does not
 disposition, authorize, route, mutate, write records, stage, or checkpoint.
 
 Preserve each material item under its original source. Use `Feedback Item
@@ -212,10 +248,13 @@ changed paths and direct effects, invalidated and preserved claims,
 limitations, and `bounded run continuation`, `effectively new target —
 isolated Stage 1 required`, or `unbounded — requalification required`.
 
+Change Boundaries classifies the mutation impact. The owning review verifies
+and accepts or rejects that identity, decides whether continuation is safe,
+and repeats only proof whose evidence or assumptions changed. Operations owns
+the working-commit and linked-successor mechanics.
+
 The mutation owner validates but never certifies the return. Stage 2 performs
-the bounded recheck. Permit one further correction batch only for a defect
-newly introduced or exposed by the consolidated batch; another blocking cycle
-stops.
+the bounded recheck and applies the convergence limit below.
 
 ## Scope proof and acceptance to the target
 
@@ -254,7 +293,11 @@ cross-owner correction, finalize the source run and open a linked successor.
 Never reopen a finalized predecessor. A manual record-only review may create
 one `review:` run commit.
 
-## Preserve records without recursive review
+## Record review items and decisions
+
+Stage 1 findings and Stage 2 dispositions or recommendations must be recorded
+before they can be routed, resolved, deferred, rejected, accepted, or audited.
+Use the lifecycle's owning surface:
 
 Roadmap Develop Review records material work in the dedicated linked roadmap
 review record. Before execution, use `plan-review.md`. After execution begins,
@@ -267,3 +310,16 @@ disposition or governing response, owner decision when needed, affected
 surfaces, route, status, resolution evidence, validation, and limitation.
 Isolated Stage 1, Verify, Explore, and fresh readers never write repository
 records or launch reviewers. Stage 2 owns review records and checkpoint writes.
+
+## Limit repeated correction and review
+
+A review-record write reopens review only when it changes evidence or an
+assumption supporting a reviewed claim. Recording an unchanged disposition or
+checkpoint does not reopen the claim.
+
+After initial inspection, permit one consolidated mutation -> review cycle and
+one follow-up mutation -> review cycle only for a defect newly introduced or
+exposed by the first correction. A third correction cycle is not permitted;
+another blocking result stops for an owner decision or requalification. This
+convergence limit is separate from record keeping: a durable record does not
+by itself trigger another review.

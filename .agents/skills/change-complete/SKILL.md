@@ -16,15 +16,13 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 - Completion performs no implementation, remediation, planning revision,
   inferred acceptance, successor initiation, push, or publication.
 
-## Required inputs
+## Required context
 
 - Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
   the complete reliable frame without rereading
   [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
   contract. If an input below contradicts the inherited frame, stop and read
   Governance before requalification or mutation.
-- Read the roadmap, testing/evidence, documentation, documentation-map,
-  architecture, operations, and applicable project standards.
 - Run `openspec status --change <name> --json`,
   `openspec instructions apply --change <name> --json`, and strict validation;
   read every reported context file.
@@ -34,25 +32,26 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 - Compose installed `openspec-sync-specs` for specification synchronization
   and `openspec-archive-change` for archive mechanics.
 
-## Load these rules
+## Consult when applicable
 
-- Root `AGENTS.md` and Governance when required: completion authority,
-  canonical declaration, stops, and footer.
-- `.openspec-kit/standards/testing-and-evidence.md`: terminal evidence and explicit Human
-  Acceptance requirements.
-- `.openspec-kit/standards/roadmaps.md`: exact successor or final-objective roadmap effect.
-- `.openspec-kit/standards/documentation.md` and
-  `.openspec-kit/standards/documentation-map.md`: archive-link and
-  durable documentation integrity.
-- `.openspec-kit/standards/architecture-and-design.md`: accepted capability ownership and
-  migration coherence.
-- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, exact-path completion
-  checkpoint, and handoff.
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
+- The testing standard's [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
+  terminal Automated Evidence and explicit Human Acceptance.
+- The roadmap standard's [lifecycle progression rules](../../../.openspec-kit/standards/roadmaps.md#move-from-an-item-to-a-change):
+  exact successor or final-objective roadmap effect.
+- The documentation standard's [current-document rules](../../../.openspec-kit/standards/documentation.md#keep-documentation-complete-accurate-and-current)
+  and the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
+  archive-link and durable documentation integrity.
+- The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design):
+  accepted capability ownership and migration coherence.
+- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
+  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
+  exact-path completion checkpoint and return.
 - Installed `openspec-sync-specs` and `openspec-archive-change`: accepted-spec
   synchronization and archive mechanics.
-- Complete delivery, evidence, findings, review, acceptance, dependencies,
-  accepted specs, deltas, roadmap, Git state, and completion paths: exact
-  completion guard and effects.
 
 ## Authority gate
 
@@ -98,9 +97,9 @@ with these exact values:
    and link text.
 4. Stop before mutation on unresolved, ambiguous, colliding, unsupported
    affected syntax, unauthorized paths, or inseparable overlap.
-5. Follow upstream Sync and verify every accepted-spec addition, modification,
+5. Invoke `openspec-sync-specs` and verify every accepted-spec addition, modification,
    removal, rename, and migration.
-6. Follow upstream Archive. After its move succeeds, apply only precomputed
+6. Invoke `openspec-archive-change`. After its move succeeds, apply only precomputed
    archived link rewrites and verify the inventory from archived locations.
 7. Apply only the pre-resolved roadmap effect: mark a non-final item Done and
    promote or preserve its one eligible successor, or preserve a genuinely

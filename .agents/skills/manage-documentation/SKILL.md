@@ -20,20 +20,14 @@ description: Improve the completeness, accuracy, organization, and effectiveness
   plan exists and Change Update when an existing complete plan needs
   correction.
 
-## Required inputs
+## Required context
 
 - Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
   the complete reliable frame without rereading
   [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
   contract. If an input below contradicts the inherited frame, stop and read
   Governance before requalification or mutation.
-- Read the
-  [documentation standard](../../../.openspec-kit/standards/documentation.md),
-  [documentation map](../../../.openspec-kit/standards/documentation-map.md),
-  [review and response standard](../../../.openspec-kit/standards/review-and-response.md),
-  [isolated-agent profile standard](../../../.openspec-kit/standards/isolated-agent-profiles.md),
-  [operations standard](../../../.openspec-kit/standards/operations-and-handoffs.md),
-  and the project documentation index or local map when present.
+- Read the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one
   bounded documentation area, or an explicitly named whole-repository
   read-only assessment.
@@ -43,12 +37,11 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 - Resolve exact project-owned paths, validation, evidence dependencies, and
   checkpoint paths.
 
-## Load these rules
+## Consult when applicable
 
-- Root `AGENTS.md` and Governance's
-  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
-  prompt-driven authority, declaration, governed-route boundary, stops, and
-  footer.
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
 - The documentation standard's [three assessment lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
   [writing rules](../../../.openspec-kit/standards/documentation.md#write-clearly-and-effectively),
   and [fresh-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader):

@@ -105,7 +105,7 @@ durable records to verify or reconstruct its facts.
 ### 3. Preserve, reconstruct, or requalify the frame
 
 Preserve the frame only when its target, lifecycle position,
-[protected plan meaning](standards/review-and-response.md#stage-2--assess-decide-and-route),
+[protected plan meaning](standards/review-and-response.md#key-terms),
 authority, scope, risk, consequences, and checkpoint remain reliable.
 
 Fully reconstruct or requalify it when:
@@ -210,12 +210,14 @@ phase, proves no eligibility, approves nothing, and grants no mutation.
 
 ### 6. Determine what authority permits
 
-A protected approved plan includes its settled outcome, requirements, design,
-mechanisms, dependencies, risks, proof, and other consequential decisions. A
-within-plan correction preserves that meaning without an important new effect.
-The
-[review and response standard](standards/review-and-response.md#stage-2--assess-decide-and-route)
-defines the complete boundary and impact-reconciliation method.
+[Protected meaning](standards/review-and-response.md#key-terms) is settled
+consequential intent and constraints recovered from authoritative roadmaps,
+stable plans, accepted specifications, and recorded owner decisions or
+accepted dispositions. A finding remains advisory until accepted or
+incorporated, and delivery evidence does not silently redefine intent. A
+within-plan correction preserves protected meaning without an important new
+effect. The [review and response standard](standards/review-and-response.md#stage-2--assess-decide-and-route)
+defines the complete impact-reconciliation method.
 
 Apply these authority rules:
 

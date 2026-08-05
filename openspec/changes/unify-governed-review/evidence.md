@@ -1597,3 +1597,79 @@
 - **Result:** Stable Apply-ready corrected plan. Automated Evidence 1-3 and
   Human Acceptance 1-2 remain pending for the Task 11 delivery and bounded
   Change Review.
+
+## Task 11 execution evidence
+
+- **Run and scope:** Change Execute started from stable corrected-plan
+  checkpoint `dd8e80442b5ce12f3f60b923935abeeab1be5d63`. It changed the six
+  directly affected kit surfaces, all eight delivered lifecycle/documentation
+  skills, and this change's task, finding, and evidence records only. Roadmap
+  strategy, accepted specifications, pending changes, archives, generated
+  `.codex/skills/`, external repositories, push, publication, and deployment
+  remained outside the run.
+- **Implemented result:** The shared review contract now exposes automatic and
+  human entry, defines its common terms before use, gives Stage 1 a broad
+  roadmap/plan/delivery-neutral inspection checklist, and separates durable
+  records from the two-cycle convergence limit. Change Boundaries owns only
+  correction-impact shape; Review owns continuation and affected proof;
+  Operations owns commit mechanics; and Roadmaps owns the five-consumer effect
+  taxonomy. Change Initiate has deterministic upstream selection. Change
+  Update preserves its source review and immediate Plan Review return. Every
+  delivered skill uses early required target context plus triggered references
+  that become mandatory only when their condition applies.
+- **Fresh-reader check:** One context-isolated, read-only documentation reader
+  reviewed the affected contracts with semantic profile `fresh-reader`.
+  Requested harness settings were `gpt-5.6-terra`, medium reasoning; actual
+  runtime selector details were not exposed. It found three clarity defects:
+  unspecified Change Initiate precedence, omission of active-execution Plan
+  Review as a Change Update source, and ambiguity about whether a triggered
+  conditional reference is required. FR-11-01 through FR-11-03 record the
+  accepted dispositions and exact corrections. No second reader was launched.
+- **Validation:** Strict validation passed for `unify-governed-review` and all
+  13 current OpenSpec items. A repository-local Markdown target-and-anchor
+  check passed 179 links across the 16 changed Markdown paths. Strict UTF-8
+  decoding passed for repository Markdown. All eight skills contain exactly
+  the required two-tier headings and the triggered-reference rule. Focused
+  routing/terminology assertions found no live `Load these rules`,
+  `shared-context`, stale mutation-return anchor, or “Follow upstream Update”
+  wording and confirmed the human-entry, two-cycle, workflow-selection,
+  active-execution, and originating-review routes. Exact changed-path scope
+  and `git diff --check` passed.
+- **Return identity and acceptance:** `bounded run continuation`. The corrected
+  plan's protected meaning and roadmap item 7 remain unchanged, and the prior
+  reviewed delivery supplies a reliable baseline. Human Acceptance 1-2 remain
+  pending until the automatic bounded Change Review verifies this delivery;
+  Execute infers neither result.
+
+## Automatic bounded Change Review of Task 11
+
+- **Observed transition and Preflight:** After Change Execute checkpointed
+  working commit `bc84aa4`, the presiding agent entered Change Review without
+  another owner prompt. The stable corrected-plan checkpoint `dd8e804`, prior
+  reviewed delivery, 17 exact changed paths, implemented Task 11 labels, and
+  bounded impact packet remained reliable. Preflight therefore selected
+  bounded Stage 1 in the presiding context and dispatched no isolated reviewer.
+- **Stage 1:** Inspected every changed surface and its dependent review entry,
+  protected-meaning, workflow-selection, correction-route, reference-loading,
+  record, convergence, evidence, and acceptance claims. Review Finding 16
+  identified one avoidable duplicate explanation of the convergence rule. The
+  first bounded correction cycle kept the full rule in its dedicated section,
+  replaced the earlier copy with a short pointer, and wrapped one directly
+  affected Operations sentence. No other omission, inaccuracy, unintended
+  effect, unfinished work, compliance failure, intent mismatch, authority gap,
+  or maintainability defect remained.
+- **Validation and evidence:** Supported status and Apply context report schema
+  `spec-driven`, complete planning artifacts, and `81/81` tasks. Strict target
+  validation and all-item validation `13/13` pass. The 179-link local Markdown
+  target/anchor check, strict repository-Markdown UTF-8 decoding, exact 17-path
+  scope check, eight-skill two-tier/conditional-Governance assertions, focused
+  entry/route/terminology/convergence checks, and `git diff --check` pass.
+  Automated Evidence 1-3 pass for the claims affected by Task 11; their earlier
+  unaffected proof and recorded external-installation limitation remain
+  unchanged.
+- **Stage 2 result:** `Stable / acceptance ready`. Feedback Items 52-62,
+  Review Finding 15, fresh-reader findings FR-11-01 through FR-11-03, and Review
+  Finding 16 are implemented and resolved. Protected meaning, roadmap item 7,
+  prior acceptance criteria, and completion authority remain unchanged. Human
+  Acceptance 1-2 are open for explicit owner judgment and are not inferred
+  from the correction approval.

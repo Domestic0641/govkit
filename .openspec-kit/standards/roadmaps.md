@@ -134,6 +134,13 @@ the next lifecycle action.
 
 ## Classify roadmap effects from a change
 
+This taxonomy is canonical here because it describes roadmap meaning. Roadmap
+Develop uses it while authoring or reviewing strategy; Plan Review applies it
+to plan alignment; Change Update may carry only an allowed item-local
+projection; Change Execute reports the delivery's roadmap effect; and Change
+Review applies it in Stage 2 to choose the correction route. Consumers link
+this section rather than copying the classes.
+
 For every roadmap-driven plan or delivery, classify its roadmap effect:
 
 - **Support-only:** a noncanonical brief, flowchart, or other support surface
