@@ -405,3 +405,49 @@ human-oriented source for critical context, decisions, and recommendations.
   sequence render, and `git diff --check` pass. Result `Ready`; finalize one
   `roadmap:` commit and return its exact packet to bounded shared-context Change
   Review. Human Acceptance 1-2 remain pending and are not inferred here.
+
+## Strategic roadmap-layer correction from owner feedback
+
+- **Entry and authority:** Change Review Feedback Items 29-31, 34, and 45,
+  approved by the owner on 2026-08-05, authorize this exact strategic
+  correction. The objective, item 7 functional outcome, sequence,
+  dependencies, status, later items, and successor eligibility are protected.
+- **Authoring scope:** The canonical V1 roadmap plus one-time status notices in
+  its support brief and flowchart. The roadmap becomes the only canonical
+  roadmap-layer artifact; both support surfaces become noncanonical context
+  snapshots without a synchronization obligation. Item 7 retains only its
+  functional result, key strategic decisions, roadmap/change boundary,
+  primary real use, and exclusions.
+- **Run checkpoint:** Immutable base and linked predecessor
+  `4e4132723475d38f52f8a382fbec4a84933adea8`; initial working commit
+  `8ec80fc3782ec70e86cb6535a1f3f90d7c516727`. The exact Authoring paths are
+  the roadmap, brief, and flowchart; this file is the only Review-owned path.
+- **Preflight and Stage 1:** The roadmap/support ownership change creates a new
+  roadmap review baseline. Focused review dispatched one isolated read-only
+  `stage-1-reviewer` using Codex `gpt-5.6-sol` with high reasoning. The frozen
+  packet contained the exact three-path diff, protected claims, feedback
+  labels, directly affected standards, and review record. The reviewer wrote
+  nothing and returned one terminal advisory packet.
+- **Finding RD-S1-01:** `accept`; high-severity protected-outcome regression.
+  The condensed functional result made mandatory review sound optional, and
+  the strategic decision could make first-result independent review
+  discretionary. The bounded correction now states that every completed
+  governed mutation enters review before stability and that every first or
+  effectively new result uses one isolated read-only Stage 1. Feedback Item 34
+  still raises the renewal threshold for later results.
+- **Stage 2 and preserved claims:** No other item requires correction or
+  decision. Stage 2 confirms unchanged objective and audience, item 7 status
+  and dependency, sequence and later-item eligibility, functional roadmap
+  granularity, three safe alignment classes, noncanonical snapshot ownership,
+  and the Change Update to Plan Review to fresh-session return route.
+- **Validation and limitations:** Strict OpenSpec validation, exact diff and
+  Markdown-link inspection, UTF-8 decoding, and `git diff --check` pass.
+  Mermaid bodies were not rerendered because this run changed only their
+  explicit noncanonical status. The frozen reviewer packet used shorthand
+  names for the review and operations standards; the reviewer inspected their
+  actual current equivalents, `review-and-response.md` and
+  `operations-and-handoffs.md`.
+- **Result and return:** `Ready`. Amend the authorized correction and this
+  record into the safe working commit, finalize the Roadmap Develop run, and
+  hand the exact strategic baseline to Change Update. No execution,
+  acceptance, completion, or external-effect authority is granted.

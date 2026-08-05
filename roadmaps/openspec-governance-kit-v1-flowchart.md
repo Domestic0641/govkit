@@ -1,13 +1,12 @@
 # OpenSpec Governance Kit v1 governance and review flowchart
 
-This is the visual companion to the
-[V1 roadmap](openspec-governance-kit-v1-roadmap.md) and its
-[canonical support brief](openspec-governance-kit-v1-brief.md). It gives owners
-and agents a stable mental model of the approved target architecture.
+This is a noncanonical visual context snapshot preserved as of reviewed
+delivery `26c8c14`. It gives owners and agents a historical mental model of the
+target architecture without a continuing synchronization obligation.
 
-The roadmap owns objective, sequence, status, and next action. The support
-brief owns the complete rationale and rules. This page is explanatory and must
-be updated when either canonical artifact changes the model.
+The [V1 roadmap](openspec-governance-kit-v1-roadmap.md) is the only canonical
+roadmap-layer artifact and controls if this snapshot differs. The linked
+[support brief](openspec-governance-kit-v1-brief.md) is also noncanonical.
 
 ## The whole model
 

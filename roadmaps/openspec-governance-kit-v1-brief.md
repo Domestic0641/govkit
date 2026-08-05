@@ -6,26 +6,26 @@ The complete original v4 rebuild brief is preserved verbatim in
 [historical roadmap references](references/README.md). It remains useful source
 evidence when this synthesis omits detail, but it is not current authority.
 
-This is the canonical project-owned background brief for
-[`openspec-governance-kit-v1-roadmap.md`](openspec-governance-kit-v1-roadmap.md).
-It preserves the product intent, research, recommendations, architectural
-decisions, rejected paths, proof model, bootstrap learning, and revision
-triggers needed to understand and safely change that roadmap.
+This is a noncanonical project-owned context snapshot preserved as of reviewed
+delivery `26c8c14`. It contains useful product intent, research,
+recommendations, architectural decisions, rejected paths, proof history, and
+bootstrap learning, but it has no continuing synchronization obligation.
+[`openspec-governance-kit-v1-roadmap.md`](openspec-governance-kit-v1-roadmap.md)
+is the only canonical roadmap-layer artifact and controls if this snapshot
+differs.
 
-The maintained
+The linked
 [`governance and review flowchart`](openspec-governance-kit-v1-flowchart.md)
-is its visual companion. The diagram is explanatory: this brief and the
-roadmap remain authoritative when a visual simplification omits detail.
+is another noncanonical context snapshot.
 
 Roadmap Develop findings, dispositions, validation, and episode history live
 in the separate
 [`roadmap review record`](openspec-governance-kit-v1-review.md). That
 operational record is evidence, not part of this brief's strategic meaning.
 
-The roadmap owns the active objective, sequence, status, and next governed
-action. This brief owns the deeper reasoning behind them. OpenSpec changes own
-the requirements, design, tasks, implementation evidence, and review findings
-for individual deliverables.
+The roadmap owns active roadmap state. This brief owns no current state.
+OpenSpec changes own the requirements, design, tasks, implementation evidence,
+and review findings for individual deliverables.
 
 This brief supersedes the former v4 rebuild brief and standalone Codex
 bootstrap runbook under `docs/`. Their completed command sequences, staged
