@@ -20,12 +20,12 @@ flowchart TD
     R{Qualified route}
 
     RM[Roadmap Develop<br/>roadmap mutation]
-    RMR[Roadmap Develop review mode<br/>fresh context or bounded episode]
+    RMR[Roadmap Develop review mode<br/>shared pre-flight and Stage 2]
     IN[Change Initiate<br/>first complete plan]
     UP[Change Update<br/>later complete-plan mutation]
-    PR[Automatic Plan Review<br/>fresh workflow owns both stages]
+    PR[Automatic Plan Review<br/>shared pre-flight and Stage 2]
     EX[Change Execute<br/>completed-delivery mutation]
-    CR[Automatic Change Review<br/>fresh workflow owns both stages]
+    CR[Automatic Change Review<br/>shared pre-flight and Stage 2]
     AC[Owner acceptance]
     CO[Change Complete]
 
@@ -45,10 +45,10 @@ flowchart TD
 
 Every completed mutation to a governed roadmap, complete plan, or delivery
 result enters review automatically. A new roadmap, first complete plan, and
-first completed delivery always receive a fresh context-independent review.
-Later review is bounded to changed and directly affected context when that
-boundary is reliable; an unbounded or substantively recreated result starts a
-new independent-review episode.
+first completed delivery always receive a fresh context-independent Stage 1.
+Review pre-flight and Stage 2 remain in the shared source-workflow context.
+Later Stage 1 is bounded to changed and directly affected context when that
+boundary is reliable; a new review version receives fresh Stage 1.
 
 The frame is established once for a coherent work thread. Related turns receive
 a small delta check. A target shift, lifecycle boundary, possible material plan
@@ -93,35 +93,46 @@ flowchart TD
     PR[Plan Review]
     CR[Change Review]
     H[Human review input]
-    PV[Proportional Plan Review challenge<br/>fresh context or bounded episode]
-    VV[Change Review challenge<br/>upstream Verify plus fresh context or bounded episode]
-    ST1[Stage 1: receive findings<br/>preserve source and evidence]
-    ST2[Stage 2: assess, evaluate,<br/>and dispose of every finding]
+    PFP[Plan Review pre-flight<br/>scope and review version]
+    PFC[Change Review pre-flight<br/>scope and review version]
+    PV[Plan Review Stage 1<br/>isolated fresh or shared bounded]
+    VV[Change Review Stage 1<br/>Verify plus isolated fresh or shared bounded]
+    ST1[Gather findings<br/>preserve source and evidence]
+    NONE{Any item requiring<br/>disposition or correction?}
+    ST2[Shared-context Stage 2<br/>assess and decide]
     N[No correction<br/>or recorded nonblocking disposition]
     B[Bounded correction warranted<br/>protected meaning preserved]
     M[Material choice, authority gap,<br/>or unbounded consequence]
     A{Existing presiding-workflow<br/>authority covers correction?}
-    MUT[Route to Change Update<br/>or Change Execute]
-    IMP[Amend provisional episode commit<br/>changed and affected surfaces]
+    OWNER{Mutation owner changes?}
+    FIN[If mutation owner changes:<br/>finalize source run]
+    MUT[Route to linked Change Update<br/>or same-owner Change Execute]
+    IMP[Update the working commit<br/>and review-scope packet]
     HOLD[Stop for exact owner<br/>authority or decision]
-    STABLE[Finalize one episode commit]
+    STABLE[Finalize one workflow-run commit]
 
     S --> PR
     S --> CR
     H --> ST1
-    PR --> PV --> ST1
-    CR --> VV --> ST1
-    ST1 --> ST2
+    PR --> PFP --> PV --> ST1
+    CR --> PFC --> VV --> ST1
+    ST1 --> NONE
+    NONE -->|no; scoped checks pass| N
+    NONE -->|yes| ST2
     ST2 --> N --> STABLE
     ST2 --> B --> A
     ST2 --> M --> HOLD
-    A -->|yes| MUT --> IMP --> S
+    A -->|yes| OWNER
+    OWNER -->|yes| FIN --> MUT
+    OWNER -->|no| MUT
+    MUT --> IMP --> S
     A -->|no| HOLD
 ```
 
 Stage 1 may receive human input, workflow findings, or both. Plan Review forms
 findings through its proportional review process. Change Review composes
-upstream Verify Change in its fresh or bounded review context. Stage 2 uses
+upstream Verify Change. Fresh Stage 1 uses a read-only isolated reviewer;
+bounded Stage 1 stays in the shared context. Stage 2 always uses
 the same assessment and disposition method for both sources while preserving
 their identity and evidentiary weight.
 
@@ -129,92 +140,105 @@ A finding never supplies mutation authority. When a bounded correction
 preserves protected meaning and falls within authority already qualified for
 the presiding workflow, Stage 2 may route it automatically to the owning
 mutation workflow. Otherwise the review workflow stops for new authority or
-human judgment. Review workflows write only review records and checkpoints and
-remain read-only for reviewed meaning or delivery; Change Update and Change
-Execute perform mutations and return them for review.
+human judgment. The shared review context writes review records; isolated Stage
+1 writes nothing. Change Update and Change Execute perform mutations and
+return them for review.
 
-## Plan Review: mode and proportional rigor
+## Plan Review: pre-flight, scope, and proportional intensity
 
 ```mermaid
 flowchart TD
     P[Every complete-plan mutation]
-    E{First plan, unbounded effect,<br/>or substantively recreated result?}
-    FI[Fresh isolated Plan Review context<br/>owns Stage 1, Stage 2, records, checkpoint]
-    BR[Bounded same-context review<br/>changed and directly affected surfaces]
-    RP{Proportional rigor for this review}
+    PF[Shared-context pre-flight<br/>verify review-scope packet]
+    E{First plan or<br/>new review version?}
+    FI[Fresh Stage 1<br/>isolated read-only reviewer]
+    BR[Bounded Stage 1 in shared context<br/>implemented findings and direct effects]
+    RP{Proportional intensity}
     V[Verification]
     FC[Focused challenge]
-    DC[Deep challenge]
+    DC[Deep challenge<br/>read-only Explore]
     AP[Adversarial premise review]
     OE[Read-only OpenSpec Explore<br/>alternative approaches and premises]
-    ST1[Stage 1: receive human<br/>and agent findings]
-    ST2[Stage 2: disposition each finding]
+    ST1[Gather human and agent findings]
+    NONE{Any item requiring<br/>disposition or correction?}
+    ST2[Shared-context Stage 2<br/>assess and decide]
     OK[Stable complete plan]
     AUTH{Correction remains within<br/>qualified planning authority?}
-    UP[Change Update]
-    IMP[Amend update episode tip<br/>correction identity and impact set]
+    OWNER{Source mutation owner<br/>already Change Update?}
+    FIN[Finalize source run<br/>when owner changes]
+    UP[Change Update run]
+    IMP[Update working commit<br/>and review-scope packet]
     HOLD[Stop for owner authority,<br/>choice, or requalification]
 
-    P --> E
-    E -->|yes| FI --> RP
-    E -->|no, boundary reliable| BR --> RP
-    RP --> V --> ST1
-    RP --> FC --> ST1
-    RP --> DC --> ST1
-    RP --> AP --> OE --> ST1
-    ST1 --> ST2
+    P --> PF --> RP
+    RP --> V --> E
+    RP --> FC --> E
+    RP --> DC --> OE --> E
+    RP --> AP --> OE
+    E -->|yes| FI --> ST1
+    E -->|no, boundary reliable| BR --> ST1
+    ST1 --> NONE
+    NONE -->|no; scoped checks pass| OK
+    NONE -->|yes| ST2
     ST2 -->|no correction or<br/>nonblocking disposition| OK
     ST2 -->|bounded correction| AUTH
     ST2 -->|material, unbounded,<br/>or authority missing| HOLD
-    AUTH -->|yes| UP --> IMP --> P
+    AUTH -->|yes| OWNER
+    OWNER -->|yes| UP --> IMP --> P
+    OWNER -->|no| FIN --> UP
     AUTH -->|no| HOLD
 ```
 
-Every Plan Review selects rigor proportional to scope, risk, complexity,
+Every Plan Review selects intensity proportional to scope, risk, complexity,
 uncertainty, and the value of credible alternatives. This calibration applies
-to fresh and bounded reviews alike. The highest tier may compose OpenSpec
+to fresh and bounded Stage 1 alike. Deep and Adversarial review compose OpenSpec
 Explore to investigate premises and alternatives, but Explore is read-only in
 this role: it cannot create artifacts, mutate the plan, implement work, or
 receive the authoring conversation.
 
-One fresh isolated Plan Review context runs per target generation and top-level
-session. A reliable bounded correction returns to that review episode and is
-folded into its single commit. If correction invalidates the core judgment or
-cannot be bounded, the episode closes and returns a frozen packet for a new
-top-level session; it does not launch another fresh context itself.
+One fresh isolated Stage 1 runs per review version and governed workflow run.
+A reliable bounded correction returns through shared-context pre-flight and is
+reviewed only over its implemented findings and direct effects. If correction
+creates a new review version, pre-flight starts a new isolated Stage 1 without
+resuming the prior reviewer.
 
 ## Change Review: verification, isolation, and correction loops
 
 ```mermaid
 flowchart TD
     D[Every completed-delivery mutation]
-    E{First delivery, unbounded effect,<br/>or substantively recreated result?}
-    FI[Fresh isolated Change Review context<br/>owns Stage 1, Stage 2, records, checkpoint]
-    BR[Bounded same-context review<br/>changed and directly affected surfaces]
+    PF[Shared-context pre-flight<br/>verify review-scope packet]
+    E{First delivery or<br/>new review version?}
+    FI[Fresh Stage 1<br/>isolated read-only reviewer]
+    BR[Bounded Stage 1 in shared context<br/>implemented tasks and direct effects]
     UV[Stage 1: upstream Verify Change]
     ST1[Stage 1: receive verification,<br/>workflow, and human findings]
-    ST2[Stage 2: disposition each finding]
+    NONE{Any item requiring<br/>disposition or correction?}
+    ST2[Shared-context Stage 2<br/>assess and decide]
     OK[Stable reviewed delivery]
     KIND{Correction changes<br/>protected plan meaning?}
     AUTH{Existing authority<br/>covers correction?}
-    UP[Change Update]
+    FIN[Finalize Change Execute run]
+    UP[Linked Change Update run]
     PR[Automatic Plan Review]
     EX[Change Execute]
-    IMP[Amend execution episode tip<br/>correction identity and impact set]
+    IMP[Update working commit<br/>and review-scope packet]
     HOLD[Stop for owner authority,<br/>choice, or requalification]
     AC[Owner acceptance]
 
-    D --> E
+    D --> PF --> E
     E -->|yes| FI --> UV
     E -->|no, boundary reliable| BR --> UV
-    UV --> ST1 --> ST2
+    UV --> ST1 --> NONE
+    NONE -->|no; scoped checks pass| OK
+    NONE -->|yes| ST2
     ST2 -->|no correction or<br/>nonblocking disposition| OK --> AC
     ST2 -->|correction warranted| KIND
     ST2 -->|material, unbounded,<br/>or authority missing| HOLD
     KIND -->|yes| AUTH
     KIND -->|no| AUTH
     AUTH -->|no| HOLD
-    AUTH -->|yes, plan change| UP --> PR
+    AUTH -->|yes, plan change| FIN --> UP --> PR
     PR -->|stable corrected plan<br/>and execution authority| EX
     AUTH -->|yes, delivery only| EX
     EX --> IMP --> D
@@ -224,16 +248,16 @@ Ordinary edits accumulated during initial execution are reviewed together at
 the first Change Review. A plan-changing delivery correction cannot resume
 execution until automatic Plan Review returns a stable corrected plan and the
 applicable execution authority is qualified. Each later delivery mutation
-returns automatically to the same Change Review episode when bounded. A
-renewed fresh review is a new-top-level-session handoff, not a recursive
-context launched by the current review.
+returns automatically through Change Review pre-flight when bounded. Review is
+limited to the implemented tasks or findings and their direct effects. A new
+review version receives a new isolated Stage 1, never a resumed reviewer.
 
 ## Who owns each decision
 
 ```mermaid
 flowchart LR
     GOV[Governance<br/>frame - authority - routing - transitions - stops]
-    REV[Review workflow<br/>Stage 1 intake - Stage 2 disposition - review-mode selection]
+    REV[Review workflow in shared context<br/>pre-flight - Stage 2 - records - routing]
     ADV[Verify or Explore<br/>read-only advisory input]
     MUT[Roadmap Develop, Update, or Execute<br/>authorized mutation plus impact set]
     OWN[Owner<br/>material approval - choice - acceptance - override]
@@ -249,9 +273,9 @@ flowchart LR
     REV --> GOV
 ```
 
-The review workflow dispositions findings and writes only review records and
-its checkpoint; it never mutates reviewed meaning or delivery. Verify and
-Explore remain advisory. The mutation workflow never certifies itself. The
+The shared review workflow dispositions findings and writes review records; it
+never mutates reviewed meaning or delivery. Isolated Stage 1, Verify, and
+Explore remain read-only and advisory. The mutation workflow never certifies itself. The
 owner retains consequential choices, authority expansion, acceptance, and
 explicit override.
 
@@ -273,8 +297,8 @@ flowchart LR
 
 Installation remains unexecuted until both pre-installation changes are Done,
 its existing plan is reconciled through Change Update, and its corrected plan
-crosses a fresh Plan Review episode when that reconciliation substantively
-recreates the result. The pending exploration plan must be requalified against
+receives fresh Plan Review Stage 1 when that reconciliation creates a new
+review version. The pending exploration plan must be requalified against
 the new review and Explore ownership rules before execution is considered.
 
 ## Invariants to remember
@@ -285,24 +309,25 @@ the new review and Explore ownership rules before execution is considered.
 - Every governed roadmap, complete-plan, or completed-delivery mutation is
   reviewed automatically.
 - A new roadmap, first complete plan, and first completed delivery always
-  receive one fresh context-independent review.
-- One target generation receives at most one fresh review context in a top-
-  level session; renewed fresh review is handed to a new session.
-- Every Plan Review uses proportional rigor; its adversarial tier may compose
-  read-only OpenSpec Explore to challenge premises and alternatives.
+  receive isolated, read-only Stage 1; Stage 2 stays in the shared context.
+- One review version receives at most one isolated Stage 1 per governed
+  workflow run; findings never resume or recursively dispatch that reviewer.
+- Every Roadmap and Plan Review uses proportional intensity; Deep and
+  Adversarial Stage 1 compose read-only OpenSpec Explore.
 - Human and agent findings enter Stage 1 and receive the same Stage 2 method,
   while their sources and authority remain distinct.
 - Findings do not grant authority. Bounded corrections may be routed under
   already-qualified presiding-workflow authority; material changes stop.
-- Review workflows write only review records and checkpoints and never mutate
-  reviewed meaning or delivery. Mutation workflows return a correction
-  identity and affected-surface set and never certify themselves.
-- Later review is bounded only while changed and directly affected context is
-  reliable; otherwise the workflow returns a frozen packet for fresh review in
-  a new top-level session.
+- Shared-context review workflows write review records and never mutate
+  reviewed meaning or delivery. Isolated Stage 1 writes nothing. Mutation
+  workflows return a review-scope packet and never certify themselves.
+- Later Stage 1 is bounded only while implemented findings or tasks and their
+  directly affected context are reliable; otherwise pre-flight expands scope,
+  selects fresh Stage 1, or stops.
 - Reviewer findings never trigger recursive isolated review.
-- One review episode produces one durable commit and routes one consolidated
-  correction batch plus at most one newly introduced-defect follow-up batch.
+- One governed workflow run produces one durable commit and routes one
+  consolidated correction batch plus at most one newly introduced-defect
+  follow-up batch.
 - A plan-changing delivery correction reaches Change Execute only after Plan
   Review returns a stable corrected plan and execution authority.
 - The full declaration carries approved scope; the compact footer carries the

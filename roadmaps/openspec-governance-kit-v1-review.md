@@ -288,3 +288,62 @@ human-oriented source for critical context, decisions, and recommendations.
 - **Verdict:** `Ready` after the exact bounded corrections above; the episode
   is represented by one final roadmap commit rather than separate authoring
   and record commits.
+
+### Governed review responsibility correction at base `269d579`
+
+- **Source, authority, and override:** Owner Feedback Items 6-27 were assessed
+  in completed-delivery review and approved on 2026-08-04. The owner authorized
+  Roadmap Develop, Change Update, Plan Review, Change Execute, and Change
+  Review in that order. For `unify-governed-review`, the owner explicitly
+  waived the current requirement that fresh isolated review own Stage 2 or
+  write review records and checkpoints. The bootstrap instead uses isolated,
+  read-only Stage 1 and shared-context Stage 2. All other authority, scope,
+  validation, convergence, acceptance, checkpoint, and publication safeguards
+  remain active.
+- **Governed workflow run:** Roadmap Develop correction for item 7. Immutable
+  base `269d579002ce24e76b8b46fe9d249db10ba605cb`; initial unpublished working
+  commit `fde2e4e4b76cf1e928553a7f5660b1e5ee97f998`; final tree and commit pending
+  the safe amendment below. Exact authoring paths are the roadmap, canonical
+  support brief, and maintained flowchart. This record is the only additional
+  review-owned path.
+- **Review version and pre-flight:** This is a new roadmap review version
+  because review ownership, isolation, disposition, profile permissions,
+  correction routing, and checkpoint responsibility change enough to
+  invalidate the prior independent judgment. Shared-context pre-flight selected
+  Deep challenge and one isolated Stage 1 with read-only Explore.
+- **Stage 1 configuration and limits:** Semantic profile
+  `independent-review`; Codex harness; requested and actual model
+  `gpt-5.6-sol`; requested and actual reasoning `high`; no fallback or override
+  beyond the owner-approved responsibility bootstrap. The reviewer received
+  only item 7, the current strategic brief and flowchart, and directly
+  necessary historical findings. It wrote no file, record, checkpoint, or
+  disposition and did not inspect the dependent complete plan or delivery.
+- **Stage 1 findings:** Five material findings were returned: cross-owner
+  routes omitted explicit source-run finalization and linked successors;
+  `review version` was narrower than protected-meaning invalidation; pre-flight
+  lacked a fail-closed trust boundary for incomplete scope packets; the
+  no-material-item shortcut could bypass disposition of supplied nonblocking
+  input; and current guidance retained legacy terminology plus an incorrect
+  intensity-versus-dispatch order.
+- **Shared-context Stage 2 disposition:** `accept` all five findings. The
+  consolidated correction makes invalidation of any relied-upon review claim
+  the controlling review-version test; treats the named protected dimensions
+  as non-exhaustive examples; requires fresh Stage 1 or requalification for an
+  omitted, unreconstructable, discriminator-changing, or uncertain scope;
+  records every supplied item while allowing the shortcut only when none
+  requires disposition or correction; finalizes a source run before a linked
+  cross-owner run; selects review intensity before dispatch; and removes the
+  remaining current legacy terms.
+- **Bounded Stage 1 and Stage 2 return:** The shared context reviewed only the
+  three corrected roadmap surfaces and the five accepted findings. Every
+  finding is resolved, all other reviewed strategy is preserved, and no defect
+  was newly introduced or exposed. No follow-up correction batch is used.
+- **Validation:** All seven maintained Mermaid diagrams render under Mermaid
+  CLI 11.16.0. Strict UTF-8 decoding, repository-local Markdown targets,
+  terminology and responsibility scans, exact-path inspection, and
+  `git diff --check` pass. The roadmap objective, item 7 `Active` status,
+  dependencies, sequence, and next-action boundary remain unchanged.
+- **Result and limitation:** `Ready`. This roadmap result establishes the
+  corrected strategic target only. The dependent complete plan, implementation,
+  delivery evidence, and acceptance remain for the authorized successor
+  workflows and are not certified here.
