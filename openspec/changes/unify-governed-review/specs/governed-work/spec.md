@@ -87,13 +87,17 @@ agent profile standard and declarative configuration SHALL own shared profile
 semantics and harness-specific model and reasoning mappings. Documentation SHALL retain ownership of the fresh-reader
 rubric, packet, triggers, timing, and comment handling outside lifecycle review.
 
-Every affected skill SHALL contain a compact `Load these rules` block naming
-each applicable standard path and section plus why it is loaded. The block SHALL
-name every applicable upstream workflow exactly while leaving detailed shared
-procedure in the standards. In particular, Roadmap Develop SHALL name
+Every delivered skill SHALL keep an early `Required context` section naming
+root instructions, conditional Governance loading, target-specific artifacts,
+and the current packet that must always be established. It SHALL follow with
+`Consult when applicable`, retaining exact anchored standard sections and
+installed upstream workflows with the trigger for each. These references SHALL
+remain visible near the procedure rather than moving to a detached appendix,
+and detailed shared procedure SHALL stay in the standards. In particular,
+Roadmap Develop SHALL name
 `openspec-explore`; Change Initiate SHALL name `openspec-explore`,
 `openspec-propose`, `openspec-new-change`, `openspec-continue-change`, and
-`openspec-ff-change`; Change Update SHALL say to invoke
+`openspec-ff-change` while stating their selection precedence; Change Update SHALL say to invoke
 `openspec-update-change` and follow its artifact discovery and revision
 instructions; Change Execute SHALL name `openspec-apply-change`; and Change
 Review SHALL name `openspec-verify-change`.
@@ -111,7 +115,7 @@ acceptance, and overrides.
 
 #### Scenario: A skill relies on a shared or upstream rule
 - **WHEN** an affected skill needs a standard section or installed OpenSpec action
-- **THEN** its `Load these rules` block names the exact path or workflow and purpose without copying the shared procedure
+- **THEN** `Consult when applicable` names the exact path or workflow, trigger, and purpose without copying the shared procedure or requiring unrelated rules up front
 
 #### Scenario: Two isolated roles need model and reasoning selection
 - **WHEN** a lifecycle review owner and a fresh reader run in the same harness

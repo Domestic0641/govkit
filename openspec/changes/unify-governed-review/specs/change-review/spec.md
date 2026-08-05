@@ -22,6 +22,10 @@ target, checkpoint, covered consequential claims, changed and preserved
 coverage, mode, rigor, profile when isolated, packet, and limitations.
 Acceptance SHALL remain blocked while any blocking finding, required correction, pending decision, unreliable
 correction identity, or stale affected review claim remains.
+
+Eligible human Feedback, Direction, comments, or a review request concerning a
+completed delivery SHALL be an explicit Change Review entry and SHALL enter
+Stage 2 directly after Preflight preserves source and qualified authority.
 The isolated Stage 1 invocation SHALL be terminal after returning one labeled
 advisory packet and SHALL write no review record or checkpoint.
 It SHALL NOT be resumed or followed up. The presiding main-agent context SHALL
@@ -279,7 +283,8 @@ effect, consequence, authority, and review-return mode:
   SHALL route to Change Execute and return automatically to Change Review;
 - planning-artifact correction SHALL route through Change Update, automatic
   proportional Plan Review, and then Change Execute only after a stable plan
-  and applicable execution authority;
+  and applicable execution authority, after which the corrected delivery SHALL
+  return to this originating Change Review;
 - exact item-local roadmap alignment MAY travel with Change Update only under
   the protected alignment boundary and SHALL be verified by Plan Review;
 - strategic roadmap change SHALL route to Roadmap Develop; and

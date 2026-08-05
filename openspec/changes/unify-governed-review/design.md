@@ -44,14 +44,33 @@ cross-owner alignment runs, and unclear review vocabulary.
 
 ### 1. The procedure has three named parts
 
+The procedure has two explicit entry paths: an automatic return from a
+completed governed mutation and eligible human Feedback, Direction, comments,
+or a review request. Human input enters the owning Stage 2 under its original
+source and qualified authority; it is never converted into a Stage 1 finding.
+
+A **review target** is the exact roadmap, complete plan, or completed delivery
+being assessed. Its **review baseline** is the prior independently reviewed
+checkpoint and consequential claim set. **Protected meaning** is the settled
+consequential intent and constraints preserved by current approval, recovered
+from the authoritative roadmap, stable complete plan, accepted specifications,
+and recorded owner decisions or accepted dispositions. Findings and
+recommendations remain advisory until accepted or incorporated.
+
 - **Preflight — scope the review:** qualify the lifecycle target and
   checkpoint, establish the target-specific review baseline, identify changed
   and preserved coverage, choose bounded or isolated Stage 1, calibrate rigor,
   select a profile when isolated, validate the contained packet, and record
   limitations.
 - **Stage 1 — inspect and challenge:** inspect the scoped target and primary
-  evidence, challenge assumptions, alternatives, risks, and affected claims,
-  and return only material labeled findings and limitations.
+  evidence and verify that the mutation achieved its claimed result. Inspect
+  completeness and correctness; omissions, inaccuracies, unintended effects,
+  and unfinished work; unnecessary complexity, redundancy, clarity, and
+  maintainability; compliance with project and kit instructions, standards,
+  and documentation; fidelity to the owner's underlying intent without
+  over-literal or over-broad substitution; and governance integrity including
+  authority, scope, evidence, checkpoint, dependency, route, and acceptance
+  gaps. Return only material labeled findings and limitations.
 - **Stage 2 — assess, decide, and route:** the presiding review owner assesses
   supplied human input and Stage 1 findings, decides the governed response and
   authority, owns records and corrections, and returns control.
@@ -120,7 +139,12 @@ item needing disposition or correction, skip the item loop, run scoped
 validation and applicable evidence or acceptance-readiness checks, and return
 stable. A finding never grants authority or launches a reviewer.
 
-### 5. The scope packet is a primary review input
+### 5. Mutation impact and review continuation have separate owners
+
+Change Boundaries classifies the mutation's impact and whether its shape is
+bounded, effectively new, or unbounded. Review and Response decides whether
+the owning review can accept that return identity and continue. Operations
+owns the checkpoint and linked-successor mechanics.
 
 Every mutation return identifies:
 
@@ -196,9 +220,11 @@ handoff, and stop conditions.
 
 When another mutation skill owns a correction, finish and checkpoint the
 current run before starting the linked successor. Same-owner correction stays
-inside the current run. Never reopen a finalized predecessor. One consolidated
-correction batch is followed by bounded recheck; one further batch is allowed only
-for a defect newly introduced or exposed by the first batch.
+inside the current run. Never reopen a finalized predecessor. Review permits
+two correction cycles after its initial inspection: one consolidated
+correction followed by bounded recheck, then one follow-up only for a defect
+newly introduced or exposed by the first correction. Another blocking cycle
+stops for owner decision or requalification.
 
 ### 9. Acceptance stays with Plan and Change Review
 
@@ -232,18 +258,29 @@ Documentation retains the fresh-reader rubric, packet, comment boundary, and
 simulated-reader fallback. Fresh-reader work remains an execution or
 documentation copy-and-comprehension check, not lifecycle Stage 1.
 
-### 11. Skills load exact standards and upstream workflows
+### 11. Skills distinguish required context from conditional references
 
-Each affected skill gets a compact `Load these rules` block that names the
-exact standard paths and sections it needs and why. Shared procedure stays in
-the standards rather than being copied into skills. Applicable upstream actions
-are named exactly:
+Each delivered skill keeps two compact sections near its beginning:
+
+- **Required context** names root instructions, conditional Governance loading,
+  schema-reported or target-specific artifacts, and the current packet that
+  must always be established for the action.
+- **Consult when applicable** retains exact anchored standard sections and
+  installed upstream workflow names with the condition that makes each one
+  relevant.
+
+This preserves visible procedural constraints without requiring every
+reference to be loaded before its decision point or hiding them in an appendix.
+Shared procedure stays in the standards rather than being copied into skills.
+Applicable upstream actions are named exactly:
 
 - Roadmap Develop explicitly composes `openspec-explore` for new or materially
   ambiguous strategic work and for Deep or Adversarial Stage 1;
-- Change Initiate explicitly chooses among `openspec-explore`,
-  `openspec-propose`, `openspec-new-change`, `openspec-continue-change`, and
-  `openspec-ff-change` according to the accepted initiation contract;
+- Change Initiate uses `openspec-propose` by default for a new complete plan,
+  `openspec-continue-change` for an existing incomplete artifact set,
+  `openspec-new-change` only for explicitly requested scaffold-first or schema
+  selection followed by continuation, and `openspec-ff-change` only as an
+  explicitly requested compatibility path while it remains installed;
 - Change Update says to invoke `openspec-update-change` and follow its artifact
   discovery and revision instructions;
 - Change Execute explicitly composes `openspec-apply-change`; and
@@ -279,14 +316,17 @@ The minimum exact standard map is:
 - Change Review: `review-and-response.md`, `operations-and-handoffs.md`,
   `change-boundaries.md`, `architecture-and-design.md`, `documentation.md`,
   `testing-and-evidence.md`, `roadmaps.md`, and
-  `isolated-agent-profiles.md` when isolation is selected; and
+  `isolated-agent-profiles.md` when isolation is selected;
+- Change Complete: `testing-and-evidence.md`, `roadmaps.md`,
+  `documentation.md`, `documentation-map.md`, `architecture-and-design.md`,
+  and `operations-and-handoffs.md`; and
 - Manage Documentation: `documentation.md`, `documentation-map.md`,
   `review-and-response.md`, `isolated-agent-profiles.md`, and
   `operations-and-handoffs.md`.
 
-Each block links the exact relevant headings rather than loading an entire
-standard by an informal nickname. Root instructions and Governance remain
-explicit prerequisites where their existing kernel requires them.
+Each conditional reference links the exact relevant heading rather than naming
+an entire standard informally. Root instructions, target-specific evidence,
+and Governance where the kernel requires it remain explicit prerequisites.
 
 ### 12. Phase declarations reuse the canonical footer presentation
 
@@ -376,14 +416,15 @@ flowchart LR
 ### Governance, roadmap, and correction-boundary contracts
 
 - **Audience and need:** lifecycle workflow authors need one declaration
-  schema, one roadmap-alignment classifier, and one correction/continuation
-  boundary rather than prose variants in individual skills.
+  schema, one roadmap-alignment classifier, one mutation-impact boundary, and
+  one review-continuation rule rather than prose variants in individual skills.
 - **Documents:** `.openspec-kit/GOVERNANCE.md`,
   `.openspec-kit/standards/roadmaps.md`, and
   `.openspec-kit/standards/change-boundaries.md`.
 - **Proof:** canonical point-form declaration scans, roadmap Authoring/Review
-  authority routes, alignment-class cases, continuation identity cases, and
-  exact inbound links from affected skills and the shared review standard.
+  authority routes, alignment-class cases, mutation-impact and continuation
+  cases, and exact inbound links from affected skills and the shared review
+  standard.
 
 ### Neutral isolated-agent profile contract
 

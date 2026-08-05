@@ -11,6 +11,13 @@ creation with Change Initiate and the selected upstream creation workflow,
 retain the active parent phase when embedded, edit no implementation, authorize
 no delivery, and review or certify no correction.
 
+The qualified correction packet SHALL identify its source review: Plan Review
+for a pre-execution complete plan, or Change Review when completed delivery
+exposes a plan defect. Every plan mutation SHALL return first to Plan Review.
+For a Change Review source, the packet SHALL also preserve the ultimate route
+through Change Execute remediation and back to that Change Review after Plan
+Review stabilizes the corrected plan.
+
 Every complete-plan mutation SHALL return the governed-workflow-run base,
 current unpublished working commit, the implemented finding labels, changed
 planning surfaces, directly affected context,
@@ -126,6 +133,10 @@ checkpoint or review trigger. Plan Review, rather than Update or a separately
 invoked arbitrary next action, SHALL determine whether the corrected plan is
 stable. Later execution remains separately qualified and may resume only when
 the stable plan and applicable authority cover it.
+
+For a post-execution source, Change Update SHALL NOT treat stable Plan Review
+as a delivery-review result. Stable Plan Review gates Change Execute
+remediation, which then returns automatically to the originating Change Review.
 
 #### Scenario: Feedback identifies an apparent defect
 - **WHEN** the owner or a review workflow supplies an observation without a qualified correction packet

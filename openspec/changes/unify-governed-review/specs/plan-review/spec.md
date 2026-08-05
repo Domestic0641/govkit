@@ -9,6 +9,10 @@ packet, establish the plan-specific review baseline, select isolated or bounded 
 stages, and return only a stable plan, exact correction route, owner decision,
 or requalification.
 
+Eligible human Feedback, Direction, comments, or a review request concerning a
+complete plan SHALL be an explicit Plan Review entry and SHALL enter Stage 2
+directly after Preflight preserves source and authority.
+
 The first complete plan and every later plan made effectively new by
 replacement-level reframing, extensive interacting modifications, or
 cumulative unbounded effects SHALL use one context-isolated read-only Stage 1
@@ -24,8 +28,11 @@ perform every bounded Plan Review recheck without dispatching a reviewer.
 The initial complete-plan mutation, Plan Review record, same-owner correction
 batch, bounded recheck, and permitted follow-up SHALL share one unpublished
 working commit and SHALL finalize one durable governed-workflow-run commit
-when stable or stopped. Before Plan Review routes Change Update, it SHALL
-finalize the predecessor; Change Update SHALL own a linked successor commit,
+when stable or stopped. Before Plan Review sends a plan mutation to Change
+Update, it SHALL finish and checkpoint the current run. Change Update SHALL
+start a linked successor and SHALL NOT amend the finalized predecessor;
+review-record writes and same-owner bounded rechecks SHALL stay in the current
+run while amendment remains safe. Change Update SHALL own the successor commit,
 and the presiding main-agent context MAY bounded-review the reliable successor
 without dispatching a reviewer.
 Plan Review SHALL record execution permission and same-session continuation
@@ -225,7 +232,8 @@ Plan Review SHALL disposition all human and Stage 1 items in Stage 2. It SHALL r
 only an authorized warranted correction to Change Update after completing
 Stage 1 and consolidating all dispositions into one batch. It SHALL review the
 returned plan through bounded Stage 1 and Stage 2 and MAY route one further batch only
-for a defect newly introduced or exposed by the first batch. A finding SHALL
+for a defect newly introduced or exposed by the first batch. These are the only
+two correction cycles after initial inspection. A finding SHALL
 NOT directly launch another review context, and Change Update SHALL NOT certify
 the correction. Another blocking cycle SHALL stop with an exact packet for
 owner judgment or requalification. An effectively new plan is classified by

@@ -78,10 +78,12 @@ handoff.
 
 Change Initiate SHALL explicitly select and follow the applicable installed
 upstream planning workflow: `openspec-explore` for required pre-authoring
-exploration, `openspec-propose` for one-step complete proposal creation,
-`openspec-new-change` to start stepwise artifact creation,
-`openspec-continue-change` to create the next artifact, or
-`openspec-ff-change` to complete remaining artifacts quickly. Those upstream
+exploration; `openspec-propose` by default for a new one-pass complete plan;
+`openspec-continue-change` for an existing incomplete artifact set;
+`openspec-new-change` only when the owner explicitly requests scaffold-first or
+schema-selection work, followed by `openspec-continue-change` until complete;
+or `openspec-ff-change` only when explicitly requested as an installed
+compatibility path. Those upstream
 workflows SHALL own their artifact mechanics. Initiation SHALL own target qualification, initial planning
 authority, standards, validation, freeze, working commit, and handoff, but SHALL
 NOT own or perform independent review. Once the first complete plan exists,
@@ -91,7 +93,7 @@ use Change Update, including feedback received in the same session.
 
 #### Scenario: Initial artifacts do not exist
 - **WHEN** the authorized change lacks its first complete Apply-ready plan
-- **THEN** Initiation selects the suitable upstream creation workflow and remains responsible through first-plan completion and checkpoint
+- **THEN** Initiation defaults to `openspec-propose` unless the request requires the explicit scaffold-first or compatibility route and remains responsible through first-plan completion and checkpoint
 
 #### Scenario: Human feedback arrives after completion
 - **WHEN** a complete Apply-ready plan exists and the owner supplies feedback or correction direction before execution
@@ -99,7 +101,7 @@ use Change Update, including feedback received in the same session.
 
 #### Scenario: First plan becomes complete
 - **WHEN** the first complete Apply-ready plan passes Initiation's validation gate
-- **THEN** Initiation freezes it in the working commit, hands it automatically to Plan Review Preflight, and performs no review or later edit
+- **THEN** Initiation freezes it in the working commit and hands it automatically to Plan Review Preflight; Preflight owns mode selection and must select isolated Stage 1 for that first-plan identity
 
 ### Requirement: Initiation preserves the governed frame and protected plan meaning
 

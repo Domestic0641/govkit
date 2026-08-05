@@ -1462,3 +1462,49 @@ result is identical; no distinct request or question is omitted.
   item changes.
 - **Acceptance status:** Human Acceptance 1-2 close again until the correction
   and bounded Change Review are stable. Change Complete is not eligible.
+
+## Change Update and bounded Plan Review of correction `e4c89e1`
+
+- **Change Update return:** Owner approval authorized the exact planning
+  correction recorded above. Change Update revised proposal, design, tasks,
+  and the governed-work, governed-review, Plan Review, Change Initiation,
+  Change Update, and Change Review deltas. It preserved roadmap item 7's
+  objective, outcome, sequence, dependencies, boundaries, status, and later
+  items and returned `bounded run continuation` from finalized predecessor
+  `143c084` in linked working commit `e4c89e1`.
+- **Preflight:** The prior isolated and bounded plan reviews remain a reliable
+  plan baseline. The nine changed planning paths and their direct effects are
+  exact, so Plan Review selected bounded Stage 1 with Focused challenge in the
+  presiding context and dispatched no reviewer.
+- **Stage 1 scope:** Human-input entry, protected-meaning definition, Stage 1
+  inspection breadth, mutation-impact ownership, roadmap-effect consumers,
+  initiation workflow precedence, first-plan isolation ownership, record and
+  cycle separation, successor wording, post-execution return routing, and the
+  two-tier skill reference structure.
+
+### PR-BR-04: The minimum skill-reference map omitted Change Complete
+
+- **Evidence:** The corrected governed-work delta and Task 11.9 cover all eight
+  delivered skills, but Design Decision 11's minimum exact standard map listed
+  only seven and omitted Change Complete.
+- **Disposition:** `accept` as an exact newly exposed plan-completeness defect.
+  Add Change Complete and its six applicable standards without changing the
+  approved two-tier structure or any lifecycle behavior.
+- **Resolution:** Change Update applied the exact design correction inside the
+  same safe unpublished working commit. No other changed or dependent plan
+  surface was inconsistent.
+
+### Plan Review Stage 2 result
+
+- **Disposition:** Feedback Items 52-62 and Review Finding 15 are coherently
+  represented. PR-BR-04 is resolved. The plan now defines the two explicit
+  review entries, common terms, broad Stage 1 checklist, canonical rule owners,
+  two-cycle convergence, upstream selection, and post-execution return path.
+- **Proof and acceptance preview:** Automated Evidence 1-3 must rerun only for
+  affected entry, terminology, routing, reference, and convergence claims.
+  Human Acceptance 1-2 remain delivery-time observations and are not satisfied
+  by this approval or Plan Review.
+- **Result:** `Stable / Apply-ready`. The correction remains a bounded plan
+  continuation. The owner's approved sequence retains exact Change Execute
+  authority for Task 11 and requires automatic bounded Change Review before
+  Human Acceptance reopens.

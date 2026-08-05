@@ -1576,3 +1576,24 @@
   environment. This assessment used repository artifacts, installed generated
   skill contracts, Git, and direct text inspection; strict OpenSpec validation
   remains required after any authorized correction.
+
+## Planning correction and bounded Plan Review evidence
+
+- **Run:** Finalized manual-review predecessor `143c084`; linked Change Update
+  working commit `e4c89e1`; nine planning paths changed before the returned
+  design-map correction and review-record amendment.
+- **Schema and context:** OpenSpec 1.6.0 status reports schema `spec-driven`, all
+  proposal/design/spec/task artifacts present, and the exact existing output
+  paths used by Change Update. Supported Apply context reports the pre-update
+  ledger complete and exposes Task 11 after correction.
+- **Validation:** `npx --yes @fission-ai/openspec@1.6.0 validate
+  unify-governed-review --strict` passed. The corresponding `validate --all
+  --strict` passed all 13 current items. `git diff --check` passed.
+- **Bounded review:** Plan Review inspected every changed path and directly
+  affected claim with Focused challenge in the presiding context. PR-BR-04
+  exposed the one omitted Change Complete map entry; the exact correction was
+  applied. No roadmap, implementation, accepted specification, pending change,
+  archive, external repository, push, publication, or deployment changed.
+- **Result:** Stable Apply-ready corrected plan. Automated Evidence 1-3 and
+  Human Acceptance 1-2 remain pending for the Task 11 delivery and bounded
+  Change Review.

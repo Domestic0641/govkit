@@ -13,6 +13,12 @@ Review-owned record writes and working-commit amendments SHALL NOT trigger revie
 change evidence supporting a reviewed claim. Repository state alone SHALL NOT
 activate a review workflow.
 
+Automatic mutation return and eligible human Feedback, Direction, comments,
+or review requests SHALL be the two explicit entry paths. The owning Roadmap
+Develop Review, Plan Review, or Change Review SHALL state its human-input entry
+in its eligibility or opening contract and send the input directly to Stage 2
+under its original source and qualified authority.
+
 #### Scenario: New roadmap is written
 - **WHEN** Roadmap Develop checkpoints an owner-approved new roadmap
 - **THEN** Roadmap Develop automatically reviews that roadmap before representing it as stable
@@ -100,6 +106,14 @@ target and review baseline. A finding SHALL NOT start another reviewer. Any
 internal isolated-review key needed to enforce that invariant SHALL exist only
 in the operational record contract and SHALL NOT be exposed as a user-facing
 budget concept.
+
+The standard SHALL define `review target`, `review baseline`, and `protected
+meaning` before Stage 2 relies on them. Protected meaning SHALL mean the
+settled consequential intent and constraints preserved by current approval and
+recovered from the authoritative roadmap, stable complete plan, accepted
+specifications, and recorded owner decisions or accepted dispositions. An
+unaccepted finding or recommendation SHALL remain advisory, and delivery
+evidence SHALL NOT silently redefine intent.
 
 #### Scenario: First result reaches review
 - **WHEN** a new roadmap, first complete plan, or first completed delivery enters review
@@ -200,8 +214,15 @@ the plan.
 
 Roadmap Develop review mode, Plan Review, and Change Review SHALL each use two
 explicit stages after Preflight. **Stage 1 — inspect and challenge** SHALL
-inspect the scoped target and primary evidence; challenge assumptions,
-alternatives, risks, and affected claims; and return only material findings and
+inspect the scoped target and primary evidence; verify the claimed mutation or
+result actually occurred; inspect completeness, correctness, omissions,
+inaccuracies, unintended effects, unfinished work, unnecessary complexity,
+redundancy, clarity, maintainability, compliance with project and kit
+instructions, standards, and documentation, fidelity to underlying human
+intent without over-literal or over-broad substitution, and governance
+integrity including authority, scope, evidence, checkpoint, dependency, route,
+and acceptance gaps; challenge assumptions, alternatives, risks, and affected
+claims; and return only material findings and
 limitations with a stable label, source, claim, evidence, confidence or
 limitation, smallest remedy, and affected surface. Plan Review SHALL obtain
 agent findings through its proportional review process. Change Review SHALL
@@ -226,6 +247,11 @@ correction` SHALL route the exact same-owner mutation. `plan correction` SHALL
 route Change Update and Plan Review. `strategic correction` SHALL route
 Roadmap Develop. `separate outcome` SHALL route a distinct change or roadmap
 item rather than expanding the reviewed target.
+
+Change Boundaries SHALL own the mutation-impact identity: bounded,
+effectively new, or unbounded. Review and Response SHALL own whether the review
+accepts that identity, continues, and repeats dependent proof. Operations SHALL
+own checkpoint and linked-successor mechanics.
 
 Stage 1 SHALL inspect existing evidence and identify gaps. Stage 2 SHALL decide
 each gap's consequence, owner, invalidation, and route. Whole-plan review SHALL

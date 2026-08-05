@@ -28,6 +28,12 @@ impact, and makes the roadmap/change boundary executable.
   and route**. Preflight records a target-specific **review baseline**, changed
   and preserved coverage, bounded or isolated Stage 1 selection, rigor,
   isolated profile when applicable, exact packet, and limitations.
+- Define the common terms before the procedure uses them. **Protected meaning**
+  is the settled consequential intent and constraints preserved by current
+  approval, recovered from the authoritative roadmap, stable complete plan,
+  accepted specifications, and recorded owner decisions or accepted review
+  dispositions. Advisory findings do not become protected merely because they
+  are recorded, and delivery evidence does not silently redefine intent.
 - Require every pre-mutation phase declaration to use Governance's canonical
   point-form presentation: one Markdown bullet per field, bold labels,
   canonical order, and one lifecycle-specific value per line. Preserve
@@ -40,8 +46,10 @@ impact, and makes the roadmap/change boundary executable.
   Stage 2, records, authority decisions, correction routing, and control.
 - Send human Feedback and qualified Direction about an eligible roadmap,
   complete plan, or completed delivery directly to the owning Stage 2. Stage 1
-  discovers additional material defects and alternatives from the scoped
-  target and primary evidence. If neither supplied input nor Stage 1 produces
+  independently verifies the claimed result and inspects completeness,
+  correctness, omissions, unintended effects, simplicity, maintainability,
+  compliance, fidelity to underlying human intent, and governance integrity
+  across the scoped roadmap, plan, or delivery. If neither supplied input nor Stage 1 produces
   an item needing disposition or correction, skip the item loop, perform only
   scoped validation and applicable evidence or acceptance-readiness checks,
   and return the stable result.
@@ -77,6 +85,11 @@ impact, and makes the roadmap/change boundary executable.
   limitations, and a `bounded run continuation`, `effectively new target —
   isolated Stage 1 required`, or `unbounded — requalification required`
   identity. They never certify their own correction.
+- Keep mutation-impact classification in Change Boundaries. Review and Response
+  owns whether review accepts that identity and continues, while Operations
+  owns checkpoint and linked-successor mechanics. State plainly that review
+  permits two correction cycles: one consolidated correction and one follow-up
+  only for a defect introduced or exposed by the first.
 - Add one neutral declarative isolated-agent profile surface. Lifecycle review
   selects the read-only `stage-1-reviewer` profile only for an isolated Stage
   1. Documentation and execution retain the separate fresh-reader rubric,
@@ -90,8 +103,8 @@ impact, and makes the roadmap/change boundary executable.
   entry, target, authority, records, and lifecycle-specific behavior. Centralize
   reusable governed-workflow-run checkpoint mechanics in
   `.openspec-kit/standards/operations-and-handoffs.md`, roadmap alignment
-  classes in `.openspec-kit/standards/roadmaps.md`, and correction-boundary and
-  continuation rules in `.openspec-kit/standards/change-boundaries.md`; then
+  classes in `.openspec-kit/standards/roadmaps.md`, and mutation-impact
+  classification in `.openspec-kit/standards/change-boundaries.md`; then
   align Governance, operations, planning and exploration, documentation, all
   affected operational skills, and owner guidance.
 - Preserve one review owner per lifecycle side: Roadmap Develop has explicit
@@ -145,12 +158,18 @@ impact, and makes the roadmap/change boundary executable.
   owner through Human Acceptance only after Stage 2 is stable.
 - `change-initiation`: Freezes the first complete plan and hands it
   automatically to Plan Review Preflight without reviewing or
-  reopening authorship.
+  reopening authorship. It defaults new one-pass planning to
+  `openspec-propose`, continues an existing incomplete artifact set with
+  `openspec-continue-change`, uses scaffold-first `openspec-new-change` only
+  when explicitly requested, and retains `openspec-ff-change` only as an
+  explicitly requested installed compatibility path.
 - `change-update`: Remains a mutation-only planning workflow, explicitly
   invokes `openspec-update-change`, may bundle exact current-item roadmap
   alignment under the narrow strategic boundary, and returns every complete-
   plan mutation automatically to Plan Review with an exact scope packet and
-  review-baseline identity without duplicating or certifying review.
+  review-baseline identity without duplicating or certifying review. A
+  post-execution source route continues from stable Plan Review through Change
+  Execute and back to the originating Change Review.
 - `change-execution`: Returns every completed delivery or remediation
   automatically to Change Review with exact impact and waits for stable Plan
   Review before applying plan-changing remediation.
