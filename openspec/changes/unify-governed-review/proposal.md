@@ -81,15 +81,18 @@ impact, and makes the roadmap/change boundary executable.
   material choice, authority gap, or unbounded consequence stops for owner
   judgment or new authority.
 - Require mutation workflows to return the run base, current working commit,
-  scope packet, changed surfaces, directly affected context, invalidated claims,
-  limitations, and a `bounded run continuation`, `effectively new target —
-  isolated Stage 1 required`, or `unbounded — requalification required`
-  identity. They never certify their own correction.
-- Keep mutation-impact classification in Change Boundaries. Review and Response
-  owns whether review accepts that identity and continues, while Operations
-  owns checkpoint and linked-successor mechanics. State plainly that review
-  permits two correction cycles: one consolidated correction and one follow-up
-  only for a defect introduced or exposed by the first.
+  changed surfaces, directly affected context, affected evidence and
+  assumptions, limitations, and unresolved uncertainty. Review Preflight alone
+  classifies that factual packet as `bounded`, `effectively new`, or
+  `unbounded` and selects bounded Stage 1, isolated Stage 1, or Governance
+  requalification. The correcting workflow checks its own work but never
+  decides that review passed.
+- Keep the within-change versus roadmap versus separate-outcome boundary in
+  Change Boundaries, the review-scope classification and dependent-proof
+  decision in Review and Response, and detailed Git checkpoint mechanics in
+  Operations. State plainly that review permits two correction cycles: one
+  consolidated correction and one follow-up only for a defect introduced or
+  exposed by the first.
 - Add one neutral declarative isolated-agent profile surface. Lifecycle review
   selects the read-only `stage-1-reviewer` profile only for an isolated Stage
   1. Documentation and execution retain the separate fresh-reader rubric,
@@ -102,9 +105,9 @@ impact, and makes the roadmap/change boundary executable.
   independent operational entry. Governance and the owning skill qualify
   entry, target, authority, records, and lifecycle-specific behavior. Centralize
   reusable governed-workflow-run checkpoint mechanics in
-  `.openspec-kit/standards/operations-and-handoffs.md`, roadmap alignment
-  classes in `.openspec-kit/standards/roadmaps.md`, and mutation-impact
-  classification in `.openspec-kit/standards/change-boundaries.md`; then
+  `.openspec-kit/standards/operations-and-handoffs.md`, roadmap-impact
+  classes in `.openspec-kit/standards/roadmaps.md`, and review-scope
+  classification in Review and Response Preflight; then
   align Governance, operations, planning and exploration, documentation, all
   affected operational skills, and owner guidance.
 - Preserve one review owner per lifecycle side: Roadmap Develop has explicit
@@ -118,12 +121,16 @@ impact, and makes the roadmap/change boundary executable.
   request for detail without recording acceptance. Change Review independently
   verifies delivered Automated Evidence, determines acceptance readiness, and
   presents and resolves the remaining Human Acceptance gates with the owner.
-- For every roadmap-driven delivery, classify roadmap effects as
-  `support-only`, `item-local alignment`, or `strategic`. Support-only drift
-  normally needs no roadmap edit. Change Update may carry the exact current-
-  item projection when objective, outcome, sequence, dependencies, boundaries,
-  status, and later items remain unchanged, and Plan Review verifies that
-  bundle. Strategic change remains Roadmap Develop work.
+- Stage 2 classifies whether each accepted response that could change plan or
+  roadmap meaning means `no roadmap change`, `current-item roadmap update`, or
+  `strategic roadmap change`. An exact authorized current-item roadmap path may
+  travel with Change Update when objective, outcome, sequence, dependencies,
+  boundaries, status, and later items remain unchanged, and Plan Review
+  verifies that bundle. A strategic roadmap finding in Plan or Change Review
+  runs Roadmap Develop -> Change Update -> Plan Review -> Change Execute ->
+  Change Review. Because a material roadmap-and-plan correction necessarily
+  changes the execution surface, the route never bypasses Change Execute. If
+  execution authority is unavailable, it stops before Change Execute.
 
 ## Capabilities
 
@@ -139,7 +146,7 @@ impact, and makes the roadmap/change boundary executable.
 
 - `roadmap-development`: Defines functional-result authoring plus Authoring and
   Review modes; makes every Roadmap Develop-owned roadmap mutation enter
-  Review while exact item-local alignment is verified by Plan Review; routes eligible
+  Review while an exact current-item roadmap update is verified by Plan Review; routes eligible
   owner input directly to Stage 2; requires isolated Stage 1 for a new or
   effectively new roadmap; permits reliable bounded review; explicitly
   composes `openspec-explore` where required; and keeps operational findings in
@@ -147,27 +154,29 @@ impact, and makes the roadmap/change boundary executable.
   artifact; briefs and manual flowcharts are noncanonical context snapshots.
 - `plan-review`: Makes Plan Review the automatic complete-plan review gate,
   applies proportional rigor, sends eligible owner input to Stage 2, uses
-  isolated read-only Stage 1 only for a first or effectively new plan, owns
-  Stage 2, and previews planned evidence and acceptance obligations without
-  resolving them before delivery.
+  isolated read-only Stage 1 only for a first or effectively new plan, checks
+  plan-to-roadmap alignment in Stage 1, owns Stage 2 roadmap-impact
+  classification, and previews planned evidence and acceptance obligations
+  without resolving them before delivery.
 - `change-review`: Makes Change Review the automatic completed-delivery review
   gate and eligible manual delivery-review entry, sends owner input to Stage
-  2, explicitly composes `openspec-verify-change` in Stage 1, verifies scoped
-  roadmap/change/delivery alignment and Automated Evidence, coordinates
-  support-only, item-local, and strategic correction routes, and guides the
-  owner through Human Acceptance only after Stage 2 is stable.
+  2, explicitly composes `openspec-verify-change` in Stage 1, preserves the
+  Plan Review roadmap-alignment result unless delivery or new evidence
+  invalidates it, classifies roadmap impact in Stage 2, verifies Automated
+  Evidence, and guides the owner through Human Acceptance only after Stage 2
+  is stable.
 - `change-initiation`: Freezes the first complete plan and hands it
   automatically to Plan Review Preflight without reviewing or
   reopening authorship. It defaults new one-pass planning to
   `openspec-propose`, continues an existing incomplete artifact set with
-  `openspec-continue-change`, uses scaffold-first `openspec-new-change` only
-  when explicitly requested, and retains `openspec-ff-change` only as an
-  explicitly requested installed compatibility path.
+  `openspec-continue-change`, and uses item-by-item `openspec-new-change` plus
+  continuation only when the owner explicitly requests it or confirms it after
+  the agent explains why material uncertainty makes intermediate review useful.
 - `change-update`: Remains a mutation-only planning workflow, explicitly
-  invokes `openspec-update-change`, may bundle exact current-item roadmap
-  alignment under the narrow strategic boundary, and returns every complete-
-  plan mutation automatically to Plan Review with an exact scope packet and
-  review-baseline identity without duplicating or certifying review. A
+  invokes `openspec-update-change`, may bundle an explicitly authorized exact
+  current-item roadmap update under the narrow strategic boundary, and returns
+  every complete-plan mutation automatically to Plan Review with an exact
+  factual scope packet without selecting or certifying review mode. A
   post-execution source route continues from stable Plan Review through Change
   Execute and back to the originating Change Review.
 - `change-execution`: Returns every completed delivery or remediation
@@ -278,10 +287,11 @@ impact, and makes the roadmap/change boundary executable.
   recommendation, correction class, authority result, and route; only
   qualified Direction or inherited workflow authority permits mutation;
   review workflows mutate only review records; Update and Execute return exact
-  correction identities; Change Review assesses roadmap/change/delivery
-  alignment, ignores support-only synchronization, permits only protected
-  item-local alignment in a Change Update package verified by Plan Review, and
-  routes strategic correction to Roadmap Develop; all Stage 1 findings precede one consolidated
+  factual scope packets and Preflight classifies review scope; Plan Review
+  checks plan-to-roadmap alignment, Change Review preserves that result unless
+  new delivery evidence invalidates it, and Stage 2 classifies `no roadmap
+  change`, `current-item roadmap update`, or `strategic roadmap change`; all
+  Stage 1 findings precede one consolidated
   correction batch; at most one follow-up batch repairs newly introduced or
   newly exposed defects before a mandatory stop; and no workflow self-certifies.
 

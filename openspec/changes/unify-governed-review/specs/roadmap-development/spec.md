@@ -24,13 +24,20 @@ The roadmap SHALL be the only canonical roadmap-layer artifact. Briefs and
 manual flowcharts MAY be retained as noncanonical as-of context snapshots
 without a synchronization obligation and SHALL NOT own active state.
 
-Before starting a roadmap correction, qualification SHALL classify its effect
-as `support-only`, `item-local alignment`, or `strategic`. Support-only drift
-SHALL normally require no roadmap update. Change Update MAY include an exact
-current-item roadmap projection in one correction package only when objective,
-functional outcome, sequence, dependencies, boundaries, status, and later
-items remain unchanged; Plan Review SHALL verify that bundled alignment. Any
-uncertainty or strategic effect SHALL remain Roadmap Develop work.
+Stage 2 SHALL use the roadmap-impact taxonomy to decide whether an accepted
+response that could change plan or roadmap meaning requires `no roadmap
+change`, a `current-item roadmap update`, or a `strategic roadmap change`.
+No roadmap change SHALL mean the canonical roadmap remains accurate, including
+when only a noncanonical support document is stale. Change Update MAY include
+an explicitly authorized existing roadmap path and exact current-item update
+only when objective, functional outcome, sequence, dependencies, boundaries,
+status, and later items remain unchanged; Plan Review SHALL verify the roadmap
+and plan together. Any uncertainty or strategic roadmap change SHALL first
+use Roadmap Develop; when Plan or Change Review identified it for an active
+change, the stable roadmap SHALL then route through Change Update and Plan
+Review, then through Change Execute and Change Review. A material
+roadmap-and-plan correction SHALL NOT bypass Change Execute; missing execution
+authority SHALL stop the route before Change Execute.
 
 New or materially ambiguous roadmap authoring SHALL normally compose
 `openspec-explore`. Roadmap review depth SHALL remain proportional to consequences, uncertainty,
@@ -67,11 +74,11 @@ NOT by itself authorize any roadmap or support-surface mutation.
 - **WHEN** an eligible roadmap exists and the owner asks to review it without authorizing a correction
 - **THEN** Roadmap Develop preserves the request for Stage 2, independently inspects the roadmap in Stage 1 as applicable, and records findings and recommendations without mutating strategy
 
-#### Scenario: Current-item alignment preserves strategy
+#### Scenario: Current-item roadmap update preserves strategy
 - **WHEN** a complete-plan correction needs only the exact current roadmap item projection and preserves every protected roadmap relationship
 - **THEN** Change Update may bundle that roadmap path and Plan Review verifies it without a separate Roadmap Develop run
 
-#### Scenario: Roadmap effect is strategic or uncertain
+#### Scenario: Roadmap change is strategic or uncertain
 - **WHEN** correction may change objective, functional outcome, sequence, dependencies, boundaries, status, or later items
 - **THEN** qualification routes it to Roadmap Develop before plan mutation depends on it
 

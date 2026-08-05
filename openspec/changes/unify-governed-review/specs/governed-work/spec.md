@@ -96,8 +96,9 @@ remain visible near the procedure rather than moving to a detached appendix,
 and detailed shared procedure SHALL stay in the standards. In particular,
 Roadmap Develop SHALL name
 `openspec-explore`; Change Initiate SHALL name `openspec-explore`,
-`openspec-propose`, `openspec-new-change`, `openspec-continue-change`, and
-`openspec-ff-change` while stating their selection precedence; Change Update SHALL say to invoke
+`openspec-propose`, `openspec-new-change`, and `openspec-continue-change` while
+stating that Propose is the default and item-by-item planning requires explicit
+owner request or confirmation; Change Update SHALL say to invoke
 `openspec-update-change` and follow its artifact discovery and revision
 instructions; Change Execute SHALL name `openspec-apply-change`; and Change
 Review SHALL name `openspec-verify-change`.
@@ -127,7 +128,7 @@ acceptance, and overrides.
 
 #### Scenario: Bounded correction is warranted
 - **WHEN** Stage 2 proves an exact correction fits existing authority
-- **THEN** the review owner routes the mutation workflow and does not mutate or certify the return itself
+- **THEN** the review owner routes the mutation workflow, receives its factual result, and retains the decisions about review scope and stability
 
 ### Requirement: Owner controls post-execution feedback handling
 

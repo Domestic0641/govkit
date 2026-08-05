@@ -29,11 +29,11 @@ under its original source and qualified authority.
 
 #### Scenario: Complete plan is updated
 - **WHEN** Change Update checkpoints an authorized complete-plan correction
-- **THEN** it automatically hands the result to Plan Review with its correction identity
+- **THEN** it automatically hands the factual changed-surface and evidence packet to Plan Review Preflight
 
 #### Scenario: Delivery mutation completes
 - **WHEN** Change Execute checkpoints first delivery or a later correction
-- **THEN** it automatically hands the result to Change Review with its impact identity
+- **THEN** it automatically hands the factual changed-surface and evidence packet to Change Review Preflight
 
 #### Scenario: Review record changes
 - **WHEN** a review workflow writes only its record or checkpoint without changing reviewed evidence
@@ -85,6 +85,15 @@ review; changed and preserved coverage; bounded or isolated Stage 1 selection;
 rigor; semantic profile when isolated; exact packet; limitations; and any
 unresolved uncertainty.
 
+The mutation workflow SHALL return facts rather than select review mode: its
+run base and working commit, exact changed paths and direct effects, affected
+claims, evidence and assumptions, limitations, and unresolved uncertainty.
+Preflight alone SHALL compare those facts with the review baseline and classify
+the result as `bounded`, `effectively new`, or `unbounded`. `bounded` SHALL use
+Stage 1 in the presiding context over changed and dependent scope;
+`effectively new` SHALL use isolated Stage 1; and `unbounded` SHALL stop for
+Governance requalification.
+
 The first review of a roadmap, complete plan, or completed delivery SHALL use
 one isolated read-only Stage 1. A later target SHALL use isolated Stage 1 only
 when replacement-level reframing, extensive interacting modifications, or
@@ -120,7 +129,7 @@ evidence SHALL NOT silently redefine intent.
 - **THEN** Preflight records its baseline, mode, rigor, profile, packet, and limitations and starts one isolated read-only Stage 1
 
 #### Scenario: Reliable bounded correction returns
-- **WHEN** a mutation identifies every changed surface and proves the dependent context and evidence remain reliably bounded
+- **WHEN** a mutation's factual return identifies every changed surface and Preflight verifies the dependent context and evidence remain reliably bounded
 - **THEN** Preflight selects bounded Stage 1 and dispatches no reviewer
 
 #### Scenario: Later target is effectively new
@@ -242,16 +251,34 @@ record `accept`, `reject`, `defer`, or `pending owner decision`; form one
 governing response; determine available authority and any owner decision; and
 produce the exact affected-surface set and lifecycle route.
 
+For every accepted response that could change complete-plan or roadmap
+meaning, Stage 2 SHALL also classify roadmap impact as `no roadmap change`,
+`current-item roadmap update`, or `strategic roadmap change` and include that
+result, its evidence, authority, exact roadmap paths, and route in the
+governing recommendation.
+
 `no change` SHALL record the reason and perform no mutation. `local
 correction` SHALL route the exact same-owner mutation. `plan correction` SHALL
 route Change Update and Plan Review. `strategic correction` SHALL route
 Roadmap Develop. `separate outcome` SHALL route a distinct change or roadmap
 item rather than expanding the reviewed target.
 
-Change Boundaries SHALL own the mutation-impact identity: bounded,
-effectively new, or unbounded. Review and Response SHALL own whether the review
-accepts that identity, continues, and repeats dependent proof. Operations SHALL
-own checkpoint and linked-successor mechanics.
+`no roadmap change` SHALL require no canonical roadmap edit. An explicitly
+authorized `current-item roadmap update` MAY travel through Change Update only
+when the correction packet names the existing roadmap path and proves that the
+objective, outcome, sequence, dependencies, boundaries, status, and later
+items remain unchanged; Plan Review SHALL verify the roadmap and plan together.
+A `strategic roadmap change` identified by Plan or Change Review for the active
+change SHALL route through Roadmap Develop, Change Update, Plan Review, Change
+Execute, and Change Review in that order. Because a material roadmap-and-plan
+correction necessarily changes the execution surface, the route SHALL NOT
+bypass Change Execute. If execution authority is unavailable, it SHALL stop
+before Change Execute.
+
+Change Boundaries SHALL own only whether a proposed correction remains within
+the current change, requires roadmap work, or has become a separate outcome.
+Review Preflight SHALL own review-scope classification and Stage 1 selection.
+Operations SHALL contain the detailed Git checkpoint procedure.
 
 Stage 1 SHALL inspect existing evidence and identify gaps. Stage 2 SHALL decide
 each gap's consequence, owner, invalidation, and route. Whole-plan review SHALL
@@ -304,12 +331,13 @@ If those conditions do not hold, the wrapper SHALL stop for the exact missing
 authority, human decision, strategic route, or independent outcome. Isolated
 Stage 1 SHALL remain read-only. Stage 2 MAY write only review
 records and checkpoint them through the operations standard while remaining
-read-only for reviewed meaning and delivery. Mutation workflows SHALL NOT
-certify their own corrections.
+read-only for reviewed meaning and delivery. A mutation workflow SHALL check
+its own work and return facts, while Preflight selects Stage 1 and Stage 2
+decides whether the corrected target is stable.
 
 #### Scenario: Review finds a bounded accuracy defect
 - **WHEN** Stage 2 verifies an error whose exact correction preserves the authorized plan and remains within presiding-workflow authority
-- **THEN** it routes the owning mutation workflow automatically and reviews the returned correction identity
+- **THEN** it routes the owning mutation workflow automatically and sends the returned factual packet through Preflight before deciding stability
 
 #### Scenario: Review proposes a materially different approach
 - **WHEN** a correction would change protected intent, architecture, risk, external effect, or another consequential decision outside existing authority
@@ -319,16 +347,17 @@ certify their own corrections.
 - **WHEN** the review workflow records a suggested remedy
 - **THEN** Stage 2 treats the remedy as advice and relies only on separately qualified authority before routing mutation
 
-### Requirement: Mutation returns identify impact and convergence
+### Requirement: Mutation returns provide facts for Preflight and convergence
 
 The owning mutation workflow SHALL return the governed-workflow-run base and
 current unpublished working commit after a reviewed plan or delivery is mutated, including the
 changed surfaces, directly affected context, invalidated and preserved review
-claims, limitations, unresolved uncertainty, and one justified identity:
-`bounded run continuation`, `effectively new target — isolated Stage 1
-required`, or `unbounded — requalification required`.
+claims, affected evidence and assumptions, limitations, and unresolved
+uncertainty. It SHALL NOT select review mode.
 
-The review owner SHALL verify that identity against Git and durable records.
+Preflight SHALL verify those facts against Git, durable records, and the
+review baseline and classify the return as bounded, effectively new, or
+unbounded before selecting Stage 1.
 It SHALL review every changed surface and repeat earlier proof only when the
 change alters evidence or assumptions that proof relied on. Merely recording
 an already-decided disposition SHALL NOT reopen the reviewed claim.
@@ -338,9 +367,9 @@ bounded recheck without a reviewer. It MAY permit one further batch only for a d
 newly exposed by the first batch. Another blocking cycle SHALL stop for one
 exact owner decision, authority gap, requalification, or new-session review.
 
-#### Scenario: Mutation claims a bounded continuation
-- **WHEN** Update or Execute returns `bounded run continuation`
-- **THEN** the review owner verifies the boundary before limiting review to changed and directly affected context
+#### Scenario: Preflight classifies a bounded return
+- **WHEN** Update or Execute returns complete facts whose effects remain reliably bounded against the review baseline
+- **THEN** Preflight records `bounded` before limiting Stage 1 to changed and directly affected context
 
 #### Scenario: Mutation cannot bound its consequences
 - **WHEN** the return records unresolved or unbounded impact

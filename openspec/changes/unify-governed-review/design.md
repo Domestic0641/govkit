@@ -139,12 +139,13 @@ item needing disposition or correction, skip the item loop, run scoped
 validation and applicable evidence or acceptance-readiness checks, and return
 stable. A finding never grants authority or launches a reviewer.
 
-### 5. Mutation impact and review continuation have separate owners
+### 5. Preflight classifies the returned review scope
 
-Change Boundaries classifies the mutation's impact and whether its shape is
-bounded, effectively new, or unbounded. Review and Response decides whether
-the owning review can accept that return identity and continue. Operations
-owns the checkpoint and linked-successor mechanics.
+Change Boundaries decides whether a proposed correction stays within the
+current change, needs roadmap work, or has become a separate outcome. After a
+mutation, Review Preflight alone classifies the factual return against the
+target-specific review baseline and selects the next review scope. Operations
+contains only the detailed Git checkpoint procedure.
 
 Every mutation return identifies:
 
@@ -155,14 +156,20 @@ Every mutation return identifies:
 - invalidated and preserved claims across requirements, behavior, architecture,
   documentation, dependencies, operations, failure/recovery, security,
   permissions, external effects, risk, validation, evidence, and acceptance;
-- limitations and unresolved uncertainty; and
-- `bounded run continuation`, `effectively new target — isolated Stage 1
-  required`, or `unbounded — requalification required`.
+- limitations and unresolved uncertainty.
+
+Preflight records one result:
+
+- `bounded`: use Stage 1 in the presiding context over changed surfaces and
+  dependent proof;
+- `effectively new`: use isolated Stage 1; or
+- `unbounded`: stop for Governance requalification.
 
 Review every changed surface. Repeat earlier proof only when the change alters
 evidence or assumptions that proof relied on. Merely recording an already-
 decided disposition does not reopen the reviewed claim. Update and Execute
-validate their mutations but do not disposition or certify the return.
+check their mutations and return the facts; Preflight selects Stage 1 and
+Stage 2 decides whether the correction is stable.
 
 ### 6. Roadmap Develop uses Authoring and Review modes
 
@@ -182,11 +189,23 @@ no authoring conversation or private reasoning, and has no disposition power.
 
 ### 7. Correction routes follow mutation and roadmap ownership
 
-- Support-only roadmap drift normally needs no roadmap edit.
-- Change Update may bundle an exact current-item roadmap projection when it
-  preserves objective, functional outcome, sequence, dependencies, boundaries,
-  status, and later items; Plan Review verifies the bundle.
-- Any uncertain or strategic roadmap correction belongs to Roadmap Develop.
+Stage 2 classifies whether an accepted response that could change plan or
+roadmap meaning requires `no roadmap change`, a `current-item roadmap update`,
+or a `strategic roadmap change`.
+
+- No roadmap change means the canonical roadmap remains accurate. A stale
+  noncanonical support document may need correction but does not force roadmap
+  synchronization.
+- Change Update may bundle an explicitly authorized existing roadmap path and
+  exact current-item update when it preserves objective, functional outcome,
+  sequence, dependencies, boundaries, status, and later items; Plan Review
+  checks plan-to-roadmap alignment and verifies the bundle.
+- Any uncertain or strategic roadmap change belongs to Roadmap Develop. When
+  Plan or Change Review identifies it for the active change, the route is
+  Roadmap Develop -> Change Update -> Plan Review -> Change Execute -> Change
+  Review. A material roadmap-and-plan correction necessarily changes the
+  execution surface, so the route never bypasses Change Execute. Missing
+  execution authority stops the route before Change Execute.
 - In Roadmap Develop Review mode, Stage 2 remains record-only. When existing
   qualified authority covers a bounded correction, Stage 2 routes it to
   Authoring mode; Authoring mutates and returns the exact impact to Review for
@@ -278,9 +297,9 @@ Applicable upstream actions are named exactly:
   ambiguous strategic work and for Deep or Adversarial Stage 1;
 - Change Initiate uses `openspec-propose` by default for a new complete plan,
   `openspec-continue-change` for an existing incomplete artifact set,
-  `openspec-new-change` only for explicitly requested scaffold-first or schema
-  selection followed by continuation, and `openspec-ff-change` only as an
-  explicitly requested compatibility path while it remains installed;
+  and item-by-item `openspec-new-change` followed by continuation only when the
+  owner explicitly requests it or confirms it after the agent explains why
+  material uncertainty makes intermediate review useful;
 - Change Update says to invoke `openspec-update-change` and follow its artifact
   discovery and revision instructions;
 - Change Execute explicitly composes `openspec-apply-change`; and
@@ -491,7 +510,7 @@ writes.
 - this corrected plan's final Update commit and Plan Review result;
 - accepted intake completion `5c4ab5d`;
 - current `openspec-explore`, `openspec-propose`, `openspec-new-change`,
-  `openspec-continue-change`, `openspec-ff-change`,
+  `openspec-continue-change`,
   `openspec-update-change`, `openspec-apply-change`,
   `openspec-verify-change`, status, validation, and local-root/store behavior;
 - pending installation and exploration plans as read-only overlap evidence;

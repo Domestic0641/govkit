@@ -1673,3 +1673,36 @@
   prior acceptance criteria, and completion authority remain unchanged. Human
   Acceptance 1-2 are open for explicit owner judgment and are not inferred
   from the correction approval.
+
+## Feedback Items 63-67 qualification evidence
+
+- **Baseline:** Clean reviewed delivery `4e90c37`; the two erroneous later
+  review commits and their compensating revert were removed at the owner's
+  direction before this correction was approved.
+- **Historical wording:** Earlier Change Initiate versions established Propose
+  as the default and New plus Continue as an exception when intermediate
+  artifact review could materially affect later artifacts. The owner restored
+  that intent, added mandatory confirmation when the agent proposes the
+  exception, and removed Fast-forward from current normative use.
+- **Contract audit:** Current plan and delivery surfaces mixed plan alignment,
+  roadmap-impact classification, and post-mutation review scoping. They also
+  placed bounded/effectively-new/unbounded definitions in Change Boundaries
+  while Review Preflight selected Stage 1, and used abstract certification and
+  commit-ownership wording without the observable sequence.
+- **Qualified result:** The owner confirmed Propose-only one-pass planning,
+  explicitly authorized roadmap paths for bundled current-item updates,
+  exclusive Preflight classification, and the invariant strategic route.
+  The approved correction has no roadmap-strategy effect and requires Change
+  Update, bounded Plan Review, delivery, and bounded Change Review.
+
+## Task 12 planning correction and bounded Plan Review evidence
+
+- **Run:** Stable reviewed delivery `4e90c37`; Change Update checkpoint
+  `6644322`; thirteen planning paths in the approved correction.
+- **Bounded finding:** PR-BR-05 found that the plan still allowed a material
+  strategic roadmap-and-plan correction to bypass Change Execute. The owner
+  clarified that such a correction necessarily changes the execution surface.
+- **Correction:** The plan now requires Roadmap Develop -> Change Update ->
+  Plan Review -> Change Execute -> Change Review. When execution authority is
+  unavailable, the route stops before Change Execute rather than returning
+  directly to Change Review.

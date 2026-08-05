@@ -22,9 +22,9 @@ Every complete-plan mutation SHALL return the governed-workflow-run base,
 current unpublished working commit, the implemented finding labels, changed
 planning surfaces, directly affected context,
 invalidated and preserved claims, limitations, unresolved uncertainty, and
-one justified identity: `bounded run continuation`, `effectively new target —
-isolated Stage 1 required`, or `unbounded — requalification required`. It SHALL amend
-the scope-clean working commit when safe and hand
+one factual packet containing changed paths, direct effects, affected claims,
+evidence and assumptions, limitations, and unresolved uncertainty. It SHALL
+amend the scope-clean working commit when safe and hand
 the result automatically to Plan Review. When invoked from another lifecycle
 review, Change Update SHALL begin only after that predecessor governed workflow
 run is finalized, SHALL own one linked `update:` successor run commit, and SHALL
@@ -32,7 +32,7 @@ return its final commit and successor link without amending the predecessor.
 
 #### Scenario: Complete pre-execution plan needs correction
 - **WHEN** an authorized response requires an existing complete plan to change before execution
-- **THEN** Change Update owns the revision and automatically returns its correction identity to Plan Review
+- **THEN** Change Update owns the revision and automatically returns its factual scope packet to Plan Review Preflight
 
 #### Scenario: Incomplete plan needs another artifact
 - **WHEN** a required Apply-ready artifact is missing or incomplete
@@ -117,17 +117,20 @@ remains one coherent change, Update SHALL reconcile every affected planning,
 proof, acceptance, dependency, risk, record, and roadmap-trace surface while
 preserving stable labels and unaffected decisions.
 
-A qualified `item-local alignment` packet MAY include the existing canonical
-roadmap path and exact current item projection in the same Update run only when
+A qualified `current-item roadmap update` packet MAY include the explicitly
+authorized existing canonical roadmap path and exact current item update in
+the same Update run only when
 objective, functional outcome, sequence, dependencies, boundaries, status, and
 later items remain unchanged. Change Update SHALL edit no noncanonical support
 snapshot merely for synchronization. Plan Review SHALL inspect and verify the
-bundled roadmap alignment. Any uncertainty or strategic effect SHALL stop and
+bundled roadmap alignment. Any uncertainty or strategic roadmap change SHALL stop and
 route to Roadmap Develop before the plan depends on it.
 
 After any plan mutation, Update SHALL return the run base, working commit,
-implemented findings, affected-surface set, invalidated and preserved claims, and exact
-correction identity automatically to Plan Review. A no-change or
+implemented findings, affected-surface set, invalidated and preserved claims,
+affected evidence and assumptions, limitations, and unresolved uncertainty
+automatically to Plan Review. Preflight alone SHALL classify the returned plan
+as bounded, effectively new, or unbounded and select the review scope. A no-change or
 implementation-only assessment SHALL NOT start Change Update or create a
 checkpoint or review trigger. Plan Review, rather than Update or a separately
 invoked arbitrary next action, SHALL determine whether the corrected plan is
@@ -158,9 +161,9 @@ remediation, which then returns automatically to the originating Change Review.
 - **WHEN** Update receives a complete reliable frame from its lifecycle parent or an exact direct route
 - **THEN** it preserves those facts, performs its own gate, and returns every mutation automatically to Plan Review with the exact next-action boundary
 
-#### Scenario: Item-local roadmap alignment is bundled
+#### Scenario: Current-item roadmap update is bundled
 - **WHEN** the qualified correction packet proves an exact current-item projection preserves every protected roadmap relationship
-- **THEN** Change Update may edit that roadmap path with the plan and Plan Review verifies both in one review package
+- **THEN** Change Update may edit the explicitly authorized roadmap path with the plan and Plan Review verifies both in one review package
 
 #### Scenario: Roadmap alignment is strategic or uncertain
 - **WHEN** a proposed roadmap edit may change the objective, outcome, sequence, dependencies, boundaries, status, or later items
@@ -170,14 +173,14 @@ remediation, which then returns automatically to the originating Change Review.
 
 Before execution, Change Update SHALL use `plan-review.md` to preserve material
 human and agent review input, Stage 2 dispositions, authority, owner decisions,
-revisions, correction identity, validation, and status. Once execution begins,
+revisions, factual return, validation, and status. Once execution begins,
 it SHALL record material feedback and findings in `findings.md` and proof in
 `evidence.md`. The governing workflow SHALL write records; advisory inputs SHALL
 remain read-only.
 
 #### Scenario: Human feedback changes a pre-execution plan
 - **WHEN** Change Update applies a qualified correction derived from human input before execution
-- **THEN** it records source, disposition, authority, affected artifacts, correction identity, and result in `plan-review.md`
+- **THEN** it records source, disposition, authority, affected artifacts, factual return, and result in `plan-review.md`
 
 #### Scenario: Agent finding changes a pre-execution plan
 - **WHEN** Plan Review routes a bounded correction derived from an agent finding under existing authority
@@ -198,4 +201,5 @@ isolated Stage 1 for an effectively new plan and applies proportional rigor.
 
 **Migration:** Human or agent input is dispositioned by the active Plan Review
 or Change Review wrapper. Change Update applies only an authorized plan
-correction and returns an exact correction identity.
+correction and returns the exact facts Preflight needs to classify review
+scope.

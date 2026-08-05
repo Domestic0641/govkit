@@ -9,12 +9,11 @@ current unpublished working commit, completed tasks or implemented finding
 labels, exact changed delivery surfaces, directly
 affected requirements and decisions, invalidated and preserved validation,
 evidence, acceptance, failure, recovery, security, permission, external-effect,
-and risk claims, limitations, and one justified identity: `bounded run
-continuation`, `effectively new target — isolated Stage 1 required`, or
-`unbounded — requalification required`.
+and risk claims, affected evidence and assumptions, limitations, and unresolved
+uncertainty.
 
-Change Execute SHALL validate its work but SHALL NOT certify the review scope,
-perform or certify Change Review, or represent delivery as reviewed.
+Change Execute SHALL check its work but SHALL NOT select the review scope,
+perform Change Review, decide stability, or represent delivery as reviewed.
 When delivery resumes after a finalized delivery stop or linked roadmap or
 plan correction, Change Execute SHALL open a successor `execute:` governed workflow run from
 the latest dependency commit and SHALL record the predecessor, successor,
@@ -96,9 +95,9 @@ Change Review Stage 2 directly.
 
 After Execute checkpoints complete delivery, Change Review SHALL inherit the
 reliable target, protected plan meaning, evidence dependencies, authority
-evidence, checkpoint, and exact impact identity automatically and SHALL run
+evidence, checkpoint, and exact factual return automatically and SHALL run
 its own eligibility, authority, mode, and review gates. Execute SHALL end
-its mutation phase before that handoff and SHALL NOT perform or certify review
+its mutation phase before that handoff and SHALL NOT perform review
 or treat its footer as review authority.
 
 #### Scenario: Related input arrives during unfinished execution
@@ -139,8 +138,9 @@ Execute, plan-changing correction through Change Update and automatic Plan
 Review before Change Execute, and strategic or independent outcomes to their
 owners. Change Execute SHALL preserve stable `Feedback Item` and `Review
 Finding` labels and SHALL return every delivery mutation automatically to
-Change Review in bounded mode without a reviewer or as an effectively new
-target requiring isolated Stage 1, as its correction identity requires.
+Change Review with exact changed paths, effects, affected claims and evidence,
+limitations, and uncertainty. Change Review Preflight alone SHALL classify the
+delivery as bounded, effectively new, or unbounded and select Stage 1.
 
 The agent SHALL NOT require another workflow-choice question when exact
 Direction or existing qualified authority covers the route. It SHALL request
@@ -152,7 +152,7 @@ any consequential decision or expanded authority that cannot be inferred.
 
 #### Scenario: Direct remediation follows first review
 - **WHEN** remediation implements the consolidated finding dispositions after the first Change Review pass
-- **THEN** execution amends the safe unpublished working commit and records the base, exact remediation, invalidated claims, and bounded-run or effectively-new identity
+- **THEN** execution amends the safe unpublished working commit and records the base, exact remediation, invalidated claims, affected evidence, and limitations for Change Review Preflight
 
 #### Scenario: Feedback makes the plan inaccurate
 - **WHEN** required delivery correction materially changes approved planning while preserving the broader result

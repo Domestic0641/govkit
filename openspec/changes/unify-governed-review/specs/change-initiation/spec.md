@@ -80,10 +80,10 @@ Change Initiate SHALL explicitly select and follow the applicable installed
 upstream planning workflow: `openspec-explore` for required pre-authoring
 exploration; `openspec-propose` by default for a new one-pass complete plan;
 `openspec-continue-change` for an existing incomplete artifact set;
-`openspec-new-change` only when the owner explicitly requests scaffold-first or
-schema-selection work, followed by `openspec-continue-change` until complete;
-or `openspec-ff-change` only when explicitly requested as an installed
-compatibility path. Those upstream
+or item-by-item `openspec-new-change` followed by
+`openspec-continue-change` only when the owner explicitly requests that route
+or confirms it after the agent explains why material uncertainty makes
+intermediate artifact review useful. Those upstream
 workflows SHALL own their artifact mechanics. Initiation SHALL own target qualification, initial planning
 authority, standards, validation, freeze, working commit, and handoff, but SHALL
 NOT own or perform independent review. Once the first complete plan exists,
@@ -93,7 +93,11 @@ use Change Update, including feedback received in the same session.
 
 #### Scenario: Initial artifacts do not exist
 - **WHEN** the authorized change lacks its first complete Apply-ready plan
-- **THEN** Initiation defaults to `openspec-propose` unless the request requires the explicit scaffold-first or compatibility route and remains responsible through first-plan completion and checkpoint
+- **THEN** Initiation uses `openspec-propose` unless the owner has explicitly requested or confirmed item-by-item New plus Continue and remains responsible through first-plan completion and checkpoint
+
+#### Scenario: Ambiguity may benefit from intermediate owner review
+- **WHEN** material uncertainty makes review of one artifact useful before later artifacts are created
+- **THEN** Initiation explains why, asks the owner to confirm item-by-item planning, and uses Propose if that exceptional route is not confirmed
 
 #### Scenario: Human feedback arrives after completion
 - **WHEN** a complete Apply-ready plan exists and the owner supplies feedback or correction direction before execution

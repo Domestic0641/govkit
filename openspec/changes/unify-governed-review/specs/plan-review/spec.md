@@ -38,13 +38,19 @@ without dispatching a reviewer.
 Plan Review SHALL record execution permission and same-session continuation
 policy separately and SHALL NOT infer either from plan stability.
 
+Plan Review Stage 1 SHALL inspect whether the complete plan faithfully serves
+the governing roadmap item, including its outcome, boundaries, sequence,
+dependencies, and planned proof. Stage 2 SHALL classify the roadmap impact of
+every accepted response that could change plan or roadmap meaning and include
+that classification in its governing recommendation.
+
 #### Scenario: First complete plan arrives
 - **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
 - **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
 
 #### Scenario: Bounded Update returns
-- **WHEN** Change Update returns a verified bounded-run-continuation identity and scope packet
-- **THEN** Plan Review assesses only changed and directly affected context with proportional rigor
+- **WHEN** Change Update returns a complete factual scope packet and Preflight classifies it as bounded against the plan baseline
+- **THEN** Plan Review assesses changed and directly affected context with proportional rigor
 
 #### Scenario: Update makes the plan effectively new
 - **WHEN** Change Update returns replacement-level, extensively interacting, or cumulatively unbounded changes relative to the plan baseline
@@ -117,7 +123,7 @@ mutate planning artifacts.
 
 #### Scenario: AI finding identifies a plan inaccuracy
 - **WHEN** Stage 2 verifies a bounded inaccuracy already covered by qualified planning authority
-- **THEN** Plan Review routes Change Update automatically and reviews its returned correction identity
+- **THEN** Plan Review routes Change Update automatically and sends its factual return through Preflight before reviewing the correction
 
 #### Scenario: Human feedback suggests a different architecture
 - **WHEN** the suggested correction changes protected meaning or leaves a consequential choice
@@ -252,7 +258,7 @@ the next Preflight.
 - **THEN** it records the disposition and routes only a qualified Change Update
 
 #### Scenario: Update return is effectively new
-- **WHEN** the correction identity cannot be bounded reliably against the current plan baseline
+- **WHEN** Preflight cannot bound the returned facts reliably against the current plan baseline
 - **THEN** the next Preflight selects isolated Stage 1 from the contained frozen packet
 
 ### Requirement: Governing workflows share the method without invoking the direct entry point

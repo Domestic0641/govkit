@@ -1557,3 +1557,76 @@ result is identical; no distinct request or question is omitted.
 - **Resolution:** Applied in the first bounded review correction cycle. No
   authority, route, evidence dependency, acceptance condition, or protected
   meaning changed.
+
+## Owner-approved Feedback Items 63-67
+
+### Feedback Item 63: Propose is the default; item-by-item planning is exceptional
+
+- **Disposition:** `accept`. Use `openspec-propose` for a new change. Resume an
+  existing incomplete artifact set with Continue. Use item-by-item New plus
+  Continue only when the owner explicitly requests it or confirms it after the
+  agent explains why material uncertainty makes intermediate review useful.
+  Remove Fast-forward from current normative workflow surfaces; preserve
+  historical records as history.
+
+### Feedback Item 64: Name roadmap impact by whether the roadmap must change
+
+- **Disposition:** `accept`. Replace `support-only`, `item-local alignment`,
+  and `strategic` with `no roadmap change`, `current-item roadmap update`, and
+  `strategic roadmap change`. Explain the decision before naming consumers.
+  A stale noncanonical support document is no roadmap change.
+
+### Feedback Item 65: Separate plan alignment from roadmap-impact routing
+
+- **Disposition:** `accept`. Plan Review Stage 1 inspects plan-to-roadmap
+  alignment and Stage 2 classifies roadmap impact. Change Review preserves the
+  Plan Review result unless delivery or new evidence invalidates it; its Stage
+  2 classifies the roadmap impact of each material response.
+
+### Feedback Item 66: Preflight alone classifies review scope
+
+- **Disposition:** `accept`, superseding Feedback Item 55 and Task 11.4.
+  Update and Execute return factual scope and evidence packets. Preflight alone
+  classifies `bounded`, `effectively new`, or `unbounded` and selects
+  presiding-context Stage 1, isolated Stage 1, or requalification. Change
+  Boundaries retains only proposed-correction scope ownership.
+
+### Feedback Item 67: State correction routing as observable actions
+
+- **Disposition:** `accept`. The correcting workflow checks its own work and
+  returns facts; it does not decide review passed. Preflight scopes Stage 1 and
+  Stage 2 decides stability. A cross-owner correction begins from a finished
+  checkpoint and does not rewrite the finalized predecessor; Operations keeps
+  the detailed Git procedure.
+- **Confirmed strategic route:** Roadmap Develop -> Change Update -> Plan
+  Review -> Change Execute -> Change Review. A material roadmap-and-plan
+  correction necessarily changes the execution surface. If execution authority
+  is unavailable, stop before Change Execute; never bypass it by returning
+  directly to Change Review.
+
+### Stage 2 result
+
+- **Result:** `Approved correction`. The owner confirmed all three scope
+  questions, the explicit-roadmap-path boundary, exclusive Preflight ownership,
+  and the Plan Review-before-execution route, then approved the complete
+  correction sequence.
+- **Roadmap impact:** `no roadmap change`. Roadmap item 7's meaning and paths
+  remain outside this correction.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute -> bounded
+  Change Review. Human Acceptance 1-2 remain pending.
+
+## Task 12 bounded Plan Review findings
+
+### PR-BR-05: The strategic route retained an invalid no-execution branch
+
+- **Evidence:** The corrected plan allowed a strategic roadmap-and-plan
+  correction to return from Plan Review directly to the originating Change
+  Review when delivery supposedly remained valid.
+- **Disposition:** `accept`. The owner clarified that a material strategic
+  correction to the roadmap and plan necessarily changes the execution
+  surface. Require Roadmap Develop -> Change Update -> Plan Review -> Change
+  Execute -> Change Review. Missing execution authority stops the route before
+  Change Execute; it does not authorize a bypass.
+- **Resolution:** Corrected across the proposal, design, task ledger, governed
+  review, Change Review, and Roadmap Develop requirements before Plan Review
+  declared the Task 12 plan stable.

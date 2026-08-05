@@ -20,8 +20,9 @@ eligibility SHALL require unusable prior baseline coverage;
 surface volume or cleanup alone SHALL NOT qualify. Change Review SHALL record a
 target, checkpoint, covered consequential claims, changed and preserved
 coverage, mode, rigor, profile when isolated, packet, and limitations.
-Acceptance SHALL remain blocked while any blocking finding, required correction, pending decision, unreliable
-correction identity, or stale affected review claim remains.
+Acceptance SHALL remain blocked while any blocking finding, required
+correction, pending decision, unbounded or unreliable factual return, or stale
+affected review claim remains.
 
 Eligible human Feedback, Direction, comments, or a review request concerning a
 completed delivery SHALL be an explicit Change Review entry and SHALL enter
@@ -140,61 +141,60 @@ limitation and SHALL NOT claim store-handling proof.
 
 #### Scenario: Existing authority covers a delivery defect
 - **WHEN** Stage 2 verifies a bounded implementation-only correction within the stable plan and qualified execution authority
-- **THEN** it routes Change Execute automatically and reviews the returned correction identity
+- **THEN** it routes Change Execute automatically and sends the returned factual packet through Preflight before reviewing the correction
 
 #### Scenario: Authority is missing
 - **WHEN** a warranted correction expands scope, effects, risk, or protected meaning beyond qualified authority
 - **THEN** Stage 2 stops with impact, recommendation, and the exact authority or decision required
 
-### Requirement: Change Review assesses bidirectional roadmap alignment
+### Requirement: Change Review preserves prior roadmap alignment and assesses new impact
 
-For this requirement, a roadmap-driven change SHALL be one whose approved plan names
-a governing roadmap item or durable roadmap trace. For every such change,
-Change Review SHALL include that item and trace in its qualified review scope.
-Stage 1 SHALL gather the approved roadmap meaning, approved complete plan, actual
-delivery, and relevant new evidence. Stage 2 SHALL assess alignment in both
-directions: whether the change and delivery still serve the roadmap outcome,
-constraints, sequence, dependencies, and proof; and whether delivery evidence
-or changed project reality means the roadmap is now stale or misleading.
+For a roadmap-linked change, Change Review Stage 1 SHALL verify delivery
+against the stable Plan-Reviewed plan. It SHALL preserve Plan Review's
+plan-to-roadmap alignment result unless changed delivery, new evidence, or
+changed project reality invalidates a claim or assumption that result relied
+on. Only then SHALL Stage 1 reopen the affected roadmap alignment evidence.
 
-When alignment requires correction, Change Review SHALL identify the protected
-meaning and affected surfaces on the roadmap, plan, and delivery separately;
-classify the roadmap effect as `support-only`, `item-local alignment`, or
-`strategic`; form one coordinated recommended end state; determine authority
-for each mutation; and record dependency order and review-return obligations.
-Change Review SHALL NOT mutate roadmap or planning artifacts.
+For every material Stage 2 response that could change plan or roadmap meaning,
+Change Review SHALL classify roadmap impact as `no roadmap change`,
+`current-item roadmap update`, or `strategic roadmap change`; identify
+protected meaning and affected roadmap, plan, and delivery surfaces; form one
+coordinated recommended end state; determine authority; and record dependency
+order and review-return obligations. Change Review SHALL NOT mutate roadmap or
+planning artifacts.
 
-Support-only drift SHALL normally require no roadmap update. Change Update MAY
-bundle the exact current-item roadmap projection with the plan correction only
-when objective, functional outcome, sequence, dependencies, boundaries, status,
-and later items remain unchanged; Plan Review SHALL verify that bundled
-alignment. Any uncertainty or strategic change SHALL route through Roadmap
-Develop. When strategic and plan correction are both materially required,
-Roadmap Develop SHALL normally establish the stable strategic target before
-Change Update reconciles the plan. Change Execute SHALL resume only after all
-governed surfaces are aligned and applicable authority covers delivery. If
-evidence does not determine one end state or safe order, Change Review SHALL
-stop for owner judgment and exact authority.
+No roadmap change SHALL require no canonical roadmap edit, including when only
+a noncanonical support document is stale. Change Update MAY bundle an
+explicitly authorized existing roadmap path and exact current-item update with
+the plan correction only when objective, functional outcome, sequence,
+dependencies, boundaries, status, and later items remain unchanged; Plan
+Review SHALL verify the roadmap and plan together. A strategic roadmap change
+SHALL route through Roadmap Develop, Change Update, Plan Review, Change
+Execute, and Change Review in that order. A material roadmap-and-plan
+correction necessarily changes the execution surface and SHALL NOT bypass
+Change Execute. If applicable execution authority is unavailable, the route
+SHALL stop before Change Execute. If evidence does not determine one end state
+or safe order, Change Review SHALL stop for owner judgment and exact authority.
 
 #### Scenario: Roadmap, plan, and delivery remain aligned
 - **WHEN** the delivered change still satisfies the governing roadmap outcome and no new evidence invalidates roadmap meaning
-- **THEN** Change Review records alignment and requires no roadmap or plan correction
+- **THEN** Change Review preserves Plan Review's alignment result, records `no roadmap change`, and requires no roadmap or plan correction
 
 #### Scenario: Change has drifted from the roadmap
 - **WHEN** the plan needs an exact current-item projection but objective, outcome, sequence, dependencies, boundaries, status, and later items remain unchanged
-- **THEN** Stage 2 may route one qualified Change Update package whose roadmap alignment is verified by Plan Review
+- **THEN** Stage 2 may route one qualified `current-item roadmap update` package whose exact roadmap path and plan are verified by Plan Review
 
 #### Scenario: Delivery evidence makes the roadmap stale
 - **WHEN** the change is correctly delivered but evidence shows only a noncanonical support snapshot is stale
-- **THEN** Stage 2 records `support-only` and requires no roadmap synchronization
+- **THEN** Stage 2 records `no roadmap change` and requires no roadmap synchronization
 
 #### Scenario: Delivery evidence invalidates strategic roadmap meaning
 - **WHEN** evidence shows the governing roadmap objective, functional outcome, sequence, dependency, boundary, status, or later item is no longer sound
-- **THEN** Stage 2 records `strategic`, routes the proposed correction to Roadmap Develop, and does not rewrite the roadmap
+- **THEN** Stage 2 records `strategic roadmap change`, routes the proposed correction to Roadmap Develop, and does not rewrite the roadmap
 
 #### Scenario: Roadmap and change both need material correction
 - **WHEN** maintaining alignment requires strategic protected-meaning changes in both the roadmap and complete plan
-- **THEN** Change Review records one coordinated impact assessment and recommended end state, routes Roadmap Develop before the dependent Change Update, and blocks resumed execution until both corrected surfaces pass their reviews
+- **THEN** Change Review records one coordinated impact assessment and recommended end state, routes Roadmap Develop before Change Update, Plan Review, and Change Execute, and returns to Change Review only after the corrected execution is complete
 
 #### Scenario: Two aligned end states remain credible
 - **WHEN** evidence cannot resolve which material roadmap-and-plan alignment should govern
@@ -243,7 +243,7 @@ delivery or a later correction and hands it off automatically. It SHALL
 qualify one exact change from durable artifacts and SHALL inspect the approved
 plan, roadmap trace, tasks, implementation, evidence and limitations, prior
 review and findings, Git scope, standards, changed and affected surfaces,
-correction identity, and review-owned paths.
+returned mutation facts, and review-owned paths.
 
 First delivery and a later delivery made effectively new relative to its
 review baseline SHALL use isolated read-only Stage 1. A reliable bounded continuation SHALL use bounded Stage 1
@@ -256,8 +256,8 @@ authority.
 - **THEN** isolated Stage 1 reconstructs the result independently and declares read-only authority while Stage 2 retains record and checkpoint ownership
 
 #### Scenario: Remediation enters bounded review
-- **WHEN** Change Execute returns a verified bounded correction identity
-- **THEN** the presiding review owner remains in the governed workflow run and inspects every changed surface plus dependent context and evidence without dispatching a reviewer
+- **WHEN** Change Execute returns complete mutation facts and Preflight classifies them as bounded
+- **THEN** the presiding review owner inspects every changed surface plus dependent context and evidence without dispatching a reviewer
 
 #### Scenario: Implementation is incomplete
 - **WHEN** qualification finds incomplete required execution or correction work
@@ -277,7 +277,7 @@ assessed separately. Eligible human input SHALL enter Stage 2 directly; Verify
 output and review-workflow discoveries SHALL enter as Stage 1 findings.
 
 For each warranted correction, Change Review SHALL classify protected-plan
-effect, consequence, authority, and review-return mode:
+effect, consequence, authority, and lifecycle route:
 
 - implementation-only correction within stable plan and existing authority
   SHALL route to Change Execute and return automatically to Change Review;
@@ -285,13 +285,17 @@ effect, consequence, authority, and review-return mode:
   proportional Plan Review, and then Change Execute only after a stable plan
   and applicable execution authority, after which the corrected delivery SHALL
   return to this originating Change Review;
-- exact item-local roadmap alignment MAY travel with Change Update only under
-  the protected alignment boundary and SHALL be verified by Plan Review;
-- strategic roadmap change SHALL route to Roadmap Develop; and
+- an exact current-item roadmap update MAY travel with Change Update only when
+  its existing roadmap path is explicitly authorized, the strategic boundary
+  is preserved, and Plan Review verifies the roadmap and plan together;
+- strategic roadmap change SHALL route Roadmap Develop -> Change Update -> Plan
+  Review -> Change Execute -> Change Review, stopping before Change Execute if
+  execution authority is unavailable and never bypassing it; and
 - an independent outcome SHALL route to a separate change.
 
-Change Review findings SHALL NOT directly launch another review context. Mutation
-workflows SHALL NOT certify their corrections.
+Change Review findings SHALL NOT directly launch another review context. A
+mutation workflow SHALL check its own work and return facts; Preflight selects
+the review scope and Stage 2 decides stability.
 
 #### Scenario: Owner requests assessment
 - **WHEN** completed delivery receives owner Feedback without correction Direction
@@ -322,8 +326,8 @@ workflows SHALL NOT certify their corrections.
 - **THEN** Change Review resolves the item without requesting another owner choice
 
 #### Scenario: Remediation completes
-- **WHEN** Change Execute returns its amended working commit, scope packet, and correction identity
-- **THEN** Change Review verifies bounded continuation or classifies the delivery as effectively new relative to its review baseline
+- **WHEN** Change Execute returns its amended working commit and factual scope packet
+- **THEN** Change Review Preflight classifies the delivery as bounded, effectively new, or unbounded relative to its review baseline and selects the next review scope
 
 #### Scenario: Follow-up correction follows bounded review
 - **WHEN** bounded Change Review finds a defect newly introduced or exposed by the consolidated batch
