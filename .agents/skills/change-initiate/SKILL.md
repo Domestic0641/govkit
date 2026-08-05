@@ -12,20 +12,25 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
 
 ## Load these rules
 
-- Root `AGENTS.md` and Governance when required: planning authority, lifecycle
-  route, canonical declaration, stops, and footer.
-- `.openspec-kit/standards/change-boundaries.md`,
-  `.openspec-kit/standards/roadmaps.md`, and
-  `.openspec-kit/standards/architecture-and-design.md`: coherent outcome, roadmap trace, dependencies,
-  and design boundary.
-- `.openspec-kit/standards/documentation.md`,
-  `.openspec-kit/standards/documentation-map.md`, and
-  `.openspec-kit/standards/testing-and-evidence.md`: documentation plan and stable evidence/acceptance
-  obligations.
-- `.openspec-kit/standards/review-and-response.md`: first-plan scope packet and automatic
-  Plan Review handoff.
-- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, records, working commit, and
-  handoff.
+- Root `AGENTS.md` and Governance's
+  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
+  planning authority, lifecycle route, declaration, stops, and footer.
+- The [sufficient-change boundary](../../../.openspec-kit/standards/change-boundaries.md#a-sufficient-change),
+  [roadmap-to-change route](../../../.openspec-kit/standards/roadmaps.md#move-from-an-item-to-a-change),
+  and [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design):
+  coherent outcome, roadmap trace, dependencies, and design boundary.
+- The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
+  the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
+  and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
+  documentation plan and stable evidence/acceptance obligations.
+- The planning standard's [upstream Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore)
+  and installed `openspec-explore`: necessary pre-authoring exploration.
+- The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
+  and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
+  first-plan scope packet and Plan Review handoff.
+- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally)
+  and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
+  records, working commit, and handoff.
 - Installed `openspec-propose`, `openspec-new-change`,
   `openspec-continue-change`, and `openspec-ff-change`: select the compatible
   upstream creation path from the request, schema, and current artifacts;

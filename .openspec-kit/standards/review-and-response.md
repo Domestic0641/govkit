@@ -35,6 +35,15 @@ Automatic entry follows the mutation:
 - complete-plan correction from Change Update -> Plan Review; and
 - completed delivery or remediation from Change Execute -> Change Review.
 
+This automatic entry is immediate lifecycle continuation, not a handoff that
+returns control. The mutation owner ends its mutation phase after freezing the
+working commit and scope packet; the presiding agent then enters the owning
+review's Preflight before any user-facing response. That packet is sufficient
+review-entry authority and requires no additional owner invocation. The source
+mutation workflow does not choose isolated or bounded Stage 1, dispatch a
+reviewer, perform review, or certify the result; Preflight and the owning review
+retain those decisions.
+
 Eligible human input enters the owning Stage 2 directly: roadmap input enters
 Roadmap Develop Review, complete-plan input enters Plan Review, and completed-
 delivery input enters Change Review. Incomplete first-plan input stays with

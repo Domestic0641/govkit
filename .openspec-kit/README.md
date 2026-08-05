@@ -54,6 +54,13 @@ Every roadmap, complete-plan, and completed-delivery mutation enters its owning
 review before stability. An owner may also request review without granting
 mutation authority.
 
+Automatic entry is continuous: the mutation workflow checkpoints and freezes
+its scope packet, ends only its mutation phase, and the presiding agent enters
+the owning review's Preflight before responding. No second owner prompt is
+required. Preflight—not the mutation workflow—chooses isolated or bounded
+Stage 1 and dispatches an isolated reviewer only when that selection requires
+one.
+
 The presiding review owner uses one common procedure:
 
 1. **Preflight — scope the review** verifies the target-specific review

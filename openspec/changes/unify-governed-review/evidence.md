@@ -1357,3 +1357,175 @@
   cannot guarantee behavior by an external runtime that does not execute those
   contracts. No external harness, installation, push, or publication was
   tested in this review.
+
+## Linked successor delivery correction
+
+- **Run and authority:** Owner-approved correction of Feedback Item 51 and
+  Review Findings 11, 12, and 14, based on the finalized reviewed roadmap
+  checkpoint `0b228bf`. Finalized delivery `0f81b10` and manual review
+  `a5be1e0` are immutable predecessors. OpenSpec 1.6.0 reports schema
+  `spec-driven`, complete planning artifacts, and `71/71` tasks complete.
+- **Changed delivery surfaces:** Governance, shared review procedure, owner
+  README, Roadmap Develop, Change Initiate, Plan Review, Change Update, Change
+  Execute, Change Review, and Manage Documentation. This evidence record and
+  `findings.md` are the only execution-owned record paths. No plan, accepted
+  specification, roadmap, support snapshot, generated upstream skill, pending
+  change, archive, external repository, push, publication, deployment, or
+  managed root block changed.
+
+### Automated Evidence 1: Governed mutations enter the correct review mode and rigor
+
+- **Status:** `passed` for the affected automatic-entry, mode-ownership, and
+  exact-load claims. Earlier unaffected profile, rigor, declaration, packet,
+  and mode-selection proof remains reliable because none of its implementation
+  or assumptions changed.
+- **Command:** From repository root, run this exact deterministic assertion:
+
+  ```bash
+  python3 - <<'PY'
+  from pathlib import Path
+  import re
+  def norm(value):
+      return re.sub(r'\s+', ' ', value)
+  def require(path, *phrases):
+      text = norm(Path(path).read_text(encoding='utf-8'))
+      for phrase in phrases:
+          assert norm(phrase) in text, (path, phrase)
+      return len(phrases)
+  total = 0
+  total += require('.openspec-kit/GOVERNANCE.md',
+      'automatic mutation-to-review handoff is not a control-return point',
+      "immediately enters the owning review's Preflight",
+      'No additional owner invocation or prompt is required')
+  total += require('.openspec-kit/standards/review-and-response.md',
+      'automatic entry is immediate lifecycle continuation',
+      'before any user-facing response', 'sufficient review-entry authority')
+  total += require('.agents/skills/change-execute/SKILL.md',
+      'do not return control or emit a terminal response',
+      'immediately enters Change Review Preflight without another owner prompt',
+      'is not a control-return point')
+  total += require('.agents/skills/change-review/SKILL.md',
+      'sufficient review-entry authority', 'without a new owner invocation')
+  skills = ['roadmap-develop', 'change-initiate', 'plan-review', 'change-update',
+            'change-execute', 'change-review', 'manage-documentation']
+  for skill in skills:
+      path = Path(f'.agents/skills/{skill}/SKILL.md')
+      block = path.read_text(encoding='utf-8').split(
+          '## Load these rules', 1)[1].split('\n## ', 1)[0]
+      assert not re.findall(
+          r'(?<!\()(?<!/)\.openspec-kit/standards/[\w-]+\.md', block), path
+      links = re.findall(r'\[[^]]+\]\(([^)]+\.md#[^)]+)\)', block)
+      assert links, path
+      total += len(links)
+  print(f'contract assertions passed: {total}')
+  PY
+  ```
+
+- **Observed result:** `contract assertions passed: 113` for the exact command
+  above. The broader execution run added five receiver/composition assertions
+  and reported 118 total. Local Markdown target-and-anchor validation checked
+  166 links across the ten changed normative and owner-facing files and passed.
+- **Limitation:** These assertions prove that the distributed prompt contracts
+  contain the required route and resolvable exact section links. They do not
+  create a hidden controller or compel a runtime that ignores the contracts.
+
+### Automated Evidence 2: Two-stage review preserves ownership and authority
+
+- **Status:** `passed` for the affected receiver and authority routes. The
+  correction does not change Stage 1's read-only boundary, Stage 2 disposition
+  ownership, response classes, mutation ownership, or correction identities.
+- **Command or observation:** A normalized-text assertion over
+  `.agents/skills/plan-review/SKILL.md` required both `qualified plan-changing
+  input from active Change Execute for Stage 2 assessment` and `does not reject
+  the active lifecycle owner's required plan-input route`. The same run
+  required Change Initiate's anchored planning/exploration link and installed
+  `openspec-explore`, plus Roadmap Develop's anchored conditional
+  `research-and-decisions` link. These five checks were included in the
+  118-assertion observed run above.
+- **Result:** Active execution now sends plan-changing input to Plan Review
+  Stage 2 -> authorized Change Update -> Plan Review before Execute resumes.
+  A direct request to review unfinished implementation still returns to
+  Execute or Change Review. The receiver exception therefore does not create
+  a competing implementation-review route.
+- **Limitation:** The deterministic check exercises normative routing text and
+  exact upstream composition, not a live plan correction or external harness.
+
+### Documentation fresh-reader check
+
+- **Packet and reader task:** The corrected automatic-handoff passages in the
+  owner README, Governance continue/stop rule, shared automatic-entry rule,
+  Execute procedure/stop, Change Review eligibility, and Plan Review
+  eligibility. The reader reconstructed control return, Preflight ownership,
+  Stage 1 selection, prompt authority, Execute's boundary, and active-execution
+  plan input. Cases covered bounded remediation and an incompatible direct
+  request to Plan Review unfinished implementation.
+- **Profile and harness:** Semantic profile `fresh-reader`, Codex harness;
+  requested `gpt-5.6-terra` with medium reasoning because the packet concerns
+  consequential routing and authority. Actual model and reasoning were not
+  exposed, so no actual-selector claim is made. One context-isolated read-only
+  reader received no conversation or planning rationale and edited nothing.
+- **Result:** `passed` with no material editorial finding. It reconstructed
+  Execute working commit/packet -> immediate Change Review Preflight -> bounded
+  or isolated Stage 1 selected by Preflight -> Stage 2, with no new owner
+  prompt and no Execute-owned reviewer, review, or certification. It also
+  reconstructed the active-execution Plan Review exception without a receiver
+  loop.
+- **Disposition and limitation:** Preserve the repeated high-value no-return
+  wording across Governance, the shared standard, and Execute because it
+  protects the observed failure boundary. The reader assessed only the
+  restricted passages and directly needed rules; repository-wide links,
+  consistency, implementation, and runtime enforcement remained with Execute.
+
+### Automated Evidence 3: The real change uses the new Plan and Change Review gates
+
+- **Status before handoff:** The linked successor execution correction is
+  complete and classified `bounded run continuation`; its working commit and
+  frozen packet will immediately enter bounded Change Review in this governed
+  run. The final observed transition and review result are appended by Change
+  Review rather than preclaimed here. The installed-project demonstration
+  remains delegated to `add-toolkit-installation`.
+- **Human Acceptance:** Human Acceptance 1-2 remain blocked until bounded
+  Change Review verifies this correction and its affected Automated Evidence.
+  Execute infers no acceptance.
+
+### Automatic bounded Change Review result
+
+- **Observed transition:** After Change Execute created working commit
+  `bf9b51eacc599cac4e3c5ffe3cddaa487aaf2aac`, the presiding agent did not
+  return control or request another prompt. It immediately entered Change
+  Review Preflight, establishing direct evidence for the corrected no-return
+  contract in this repository.
+- **Preflight:** Immutable run base `0b228bf`; prior first-delivery checkpoint
+  `0f81b10`; isolated review baseline `a5be1e0`; current scope-clean,
+  unpublished working commit `bf9b51e`; 12 exact changed paths; implemented
+  labels Feedback Item 51 and Review Findings 11, 12, and 14; roadmap Finding
+  13 resolved at `0b228bf`. The correction preserves a reliable bounded
+  baseline, so Stage 1 ran in the presiding context and dispatched no reviewer.
+- **Stage 1 verification:** Upstream status and supported Apply context report
+  schema `spec-driven`, complete planning artifacts, and `71/71` tasks. Exact
+  diff inspection covers every changed surface. The 118 contract assertions,
+  166 changed-file link/anchor checks, strict UTF-8 check for all 12 Markdown
+  paths, strict target validation, all-item strict validation `13/13`, and
+  `git diff --check 0b228bf..bf9b51e` pass.
+- **Stage 2 disposition:** No new or newly exposed defect. The correction
+  preserves the approved review architecture and makes its intended automatic
+  boundary executable: the mutation phase ends, the presiding agent enters the
+  review, and Preflight selects bounded or isolated Stage 1. Active-execution
+  plan input has one receiver-safe Stage 2 route. Exact load maps now contain
+  the missing upstreams and resolvable heading anchors.
+- **Automated Evidence 1:** `passed` for the corrected affected claims.
+  Unchanged profile, rigor, mode, declaration, and packet proof is preserved.
+- **Automated Evidence 2:** `passed` for the corrected affected claims.
+  Unchanged source, disposition, mutation-owner, correction-return, and
+  acceptance boundaries are preserved.
+- **Automated Evidence 3:** `passed` for the corrected repository prerequisite:
+  this run observed automatic Execute -> Change Review Preflight -> bounded
+  Stage 1 -> Stage 2 without another owner invocation. The first real
+  installed-project demonstration remains `delegated` to
+  `add-toolkit-installation`; no installation or external runtime is claimed.
+- **Review result and acceptance readiness:** `Stable / acceptance ready`.
+  Human Acceptance 1 and 2 are now open for owner judgment; neither is inferred
+  from the correction approval or this review.
+- **Limitations:** Prompt contracts and this observed agent run do not enforce
+  behavior in a host that ignores repository instructions. No external
+  installation, push, publication, deployment, or non-Codex harness ran.

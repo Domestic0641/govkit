@@ -310,6 +310,14 @@ owners.
 Continue while safe approved work remains. A task, routine checkpoint, or
 uncertainty resolvable by authorized inspection is not a stop.
 
+An automatic mutation-to-review handoff is not a control-return point. After
+the mutation owner creates its working commit and frozen scope packet, its
+mutation phase ends and the presiding agent immediately enters the owning
+review's Preflight in the same turn. No additional owner invocation or prompt
+is required. The mutation workflow does not select Stage 1 mode, launch a
+reviewer, perform review, or certify the result; the owning review does that
+only after its own gate passes.
+
 Return control only when:
 
 - **Complete:** The whole authorized action is finished and no in-scope work

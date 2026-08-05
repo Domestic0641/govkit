@@ -10,6 +10,10 @@ description: Verify one completed OpenSpec delivery through isolated or bounded 
 - Use after Change Execute completes first delivery or a later correction, or
   for an exact owner request to review eligible completed delivery. Return
   incomplete execution to Change Execute and planning/strategy to their owners.
+- For automatic entry, the frozen Execute result and scope packet are
+  sufficient review-entry authority. Enter Preflight immediately without a
+  new owner invocation; Change Review still performs its own eligibility,
+  authority, overlap, baseline, and mode gates.
 - Run `openspec status --change <name> --json` then the installed Verify
   workflow's supported `openspec instructions apply --change <name> --json`
   context path. Use store discovery and `--store` only when applicable and
@@ -19,21 +23,29 @@ description: Verify one completed OpenSpec delivery through isolated or bounded 
 
 ## Load these rules
 
-- Root `AGENTS.md` and Governance when required: delivery-review entry,
-  authority, canonical declaration, correction route, stops, and footer.
-- `.openspec-kit/standards/review-and-response.md`: Preflight, both stages, response classes,
-  scoped proof, acceptance readiness, and convergence.
-- `.openspec-kit/standards/isolated-agent-profiles.md`: isolated Stage 1 selection,
-  validation, fallback, and truthful settings.
-- `.openspec-kit/standards/change-boundaries.md` and
-  `.openspec-kit/standards/roadmaps.md`: delivery/plan correction
-  boundary, return identity, and bidirectional roadmap alignment classes.
-- `.openspec-kit/standards/architecture-and-design.md`,
-  `.openspec-kit/standards/documentation.md`, and
-  `.openspec-kit/standards/testing-and-evidence.md`: implementation coherence, delivered guidance,
-  proof, and acceptance.
-- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, records, working commit,
-  cross-owner successor, and finalization.
+- Root `AGENTS.md` and Governance's
+  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
+  review entry, authority, declaration, correction route, stops, and footer.
+- The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),
+  [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
+  [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
+  and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):
+  response classes, proof, readiness, and convergence.
+- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
+  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+  isolated Stage 1 validation and fallback.
+- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
+  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-a-mutation-return-and-same-session-continuation),
+  plus the roadmap standard's [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
+  delivery/plan boundary and bidirectional alignment.
+- The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
+  [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
+  and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
+  implementation coherence, delivered guidance, proof, and acceptance.
+- The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
+  [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
+  working commit, cross-owner successor, and finalization.
 - Installed `openspec-verify-change`: Stage 1 delivery verification. Discover
   its context by running status and supported Apply instructions first.
 - The complete plan, stable Plan Review, roadmap trace, tasks, delivery,

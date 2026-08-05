@@ -16,18 +16,24 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 
 ## Load these rules
 
-- Root `AGENTS.md` and Governance when required: correction authority,
-  lifecycle route, canonical declaration, stops, and footer.
-- `.openspec-kit/standards/change-boundaries.md`: protected plan boundary, return identity,
-  and same-session continuation.
-- `.openspec-kit/standards/review-and-response.md`: exact Stage 2 correction packet and
-  automatic Plan Review return.
-- `.openspec-kit/standards/roadmaps.md`: support-only, item-local, and strategic effects.
-- `.openspec-kit/standards/architecture-and-design.md`,
-  `.openspec-kit/standards/documentation.md`, and
-  `.openspec-kit/standards/testing-and-evidence.md`: coherent plan, documentation, proof, and risk.
-- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, records, working commit,
-  cross-owner successor, and handoff.
+- Root `AGENTS.md` and Governance's
+  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
+  correction authority, lifecycle route, declaration, stops, and footer.
+- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
+  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-a-mutation-return-and-same-session-continuation):
+  protected plan meaning and continuation.
+- The review standard's [Stage 2 route](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections)
+  and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
+  exact correction packet and Plan Review return.
+- The roadmap standard's [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
+  support-only, item-local, and strategic effects.
+- The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
+  [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
+  and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
+  coherent plan, documentation, proof, and risk.
+- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally)
+  and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
+  records, working commit, cross-owner successor, and handoff.
 - Installed `openspec-update-change`: schema artifact discovery and update
   mechanics; it creates no Governance Kit phase.
 - The complete plan, roadmap trace, records, history, overlap, and qualified

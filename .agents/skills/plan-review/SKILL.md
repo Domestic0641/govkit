@@ -8,8 +8,11 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 ## Eligibility and inputs
 
 - Use for one complete Apply-ready plan from Change Initiate, Change Update, or
-  an exact owner review request. Return incomplete planning to Initiate and
-  executing/delivered work to Execute or Change Review.
+  an exact owner review request. Also accept qualified plan-changing input from
+  active Change Execute for Stage 2 assessment before any Change Update.
+  Return incomplete planning to Initiate and direct attempts to review
+  executing/delivered implementation to Execute or Change Review; this does
+  not reject the active lifecycle owner's required plan-input route.
 - Run `openspec status --change <name> --json` and current validation. Read all
   schema-reported plan artifacts, roadmap trace, records, dependencies,
   overlap, history, and the mutation scope packet.
@@ -18,22 +21,29 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 
 ## Load these rules
 
-- Root `AGENTS.md` and Governance when required: review entry, authority,
-  canonical declaration, correction route, stops, and footer.
-- `.openspec-kit/standards/review-and-response.md`: Preflight, Stage 1, Stage 2, response
-  classes, acceptance preview, and convergence.
-- `.openspec-kit/standards/planning-and-exploration.md` and installed `openspec-explore`:
-  required read-only Explore for Deep and Adversarial Stage 1.
-- `.openspec-kit/standards/isolated-agent-profiles.md`: isolated reviewer selection,
-  validation, fallback, and truthful settings.
-- `.openspec-kit/standards/change-boundaries.md`,
-  `.openspec-kit/standards/roadmaps.md`,
-  `.openspec-kit/standards/architecture-and-design.md`,
-  `.openspec-kit/standards/documentation.md`, and
-  `.openspec-kit/standards/testing-and-evidence.md`: plan meaning, roadmap alignment, design,
-  documentation, and proof quality.
-- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, records, working commit,
-  handoffs, and finalization.
+- Root `AGENTS.md` and Governance's
+  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
+  review entry, authority, declaration, correction route, stops, and footer.
+- The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),
+  [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
+  [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
+  and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):
+  response classes, preview, and convergence.
+- The planning standard's [read-only Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)
+  and installed `openspec-explore`: Deep and Adversarial Stage 1.
+- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
+  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+  isolated reviewer validation and fallback.
+- The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
+  [roadmap alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change),
+  [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
+  [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
+  and [evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
+  plan, roadmap, design, documentation, and proof quality.
+- The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
+  [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
+  working commit, handoffs, and finalization.
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
 

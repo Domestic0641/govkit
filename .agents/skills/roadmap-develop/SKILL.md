@@ -15,23 +15,35 @@ description: Research, author, maintain, and internally review one strategic roa
 
 ## Load these rules
 
-- Root `AGENTS.md` and Governance when its kernel requires requalification:
-  authority, lifecycle route, declaration, stops, and footer.
-- `.openspec-kit/standards/roadmaps.md`: functional roadmap items, canonical roadmap state,
-  support snapshots, and alignment classes.
-- `.openspec-kit/standards/review-and-response.md`: Review Preflight, both stages, response,
-  correction, and convergence.
-- `.openspec-kit/standards/planning-and-exploration.md` and installed
-  `openspec-explore`: ordinary authoring exploration and required read-only
+- Root `AGENTS.md` and Governance's
+  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
+  authority, lifecycle route, declaration, stops, and footer when the kernel
+  requires requalification.
+- The roadmap standard's [bounded item model](../../../.openspec-kit/standards/roadmaps.md#define-bounded-items),
+  [canonical ownership](../../../.openspec-kit/standards/roadmaps.md#own-and-preserve-roadmap-files),
+  and [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
+  functional items, support snapshots, and roadmap effects.
+- The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),
+  [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
+  and [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route):
+  scope, challenge, response, correction, and convergence.
+- The planning standard's [upstream Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore)
+  and [read-only review composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review),
+  plus installed `openspec-explore`: ordinary authoring exploration and
   Deep/Adversarial review exploration.
-- `.openspec-kit/standards/change-boundaries.md`,
-  `.openspec-kit/standards/architecture-and-design.md`,
-  `.openspec-kit/standards/testing-and-evidence.md`, and
-  `.openspec-kit/standards/documentation.md`: item sufficiency,
-  architecture, proof, and durable guidance.
-- `.openspec-kit/standards/isolated-agent-profiles.md`: isolated Stage 1 profile selection.
-- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, records, working commit,
-  handoff, and finalization.
+- The [change sufficiency boundary](../../../.openspec-kit/standards/change-boundaries.md#a-sufficient-change),
+  [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
+  [observable evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion),
+  and [documentation accuracy rules](../../../.openspec-kit/standards/documentation.md#keep-documentation-complete-accurate-and-current):
+  item sufficiency, architecture, proof, and durable guidance.
+- The [research and decision record](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  when research is required.
+- The profile standard's [selection and record rules](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+  isolated Stage 1 profile selection.
+- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
+  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
+  records, working commit, finalization, and return.
 - The objective's roadmap, linked support, project evidence, overlap, and
   history: exact target, dependencies, risks, and current truth.
 

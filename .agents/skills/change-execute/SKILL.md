@@ -15,25 +15,33 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 
 ## Load these rules
 
-- Root `AGENTS.md` and Governance when required: execution authority,
-  lifecycle route, canonical declaration, stops, and footer.
-- `.openspec-kit/standards/change-boundaries.md`: stable plan boundary, correction identity,
-  and same-session continuation.
-- `.openspec-kit/standards/architecture-and-design.md` and
-  `.openspec-kit/standards/coding.md`: structure,
-  upstream composition, implementation quality, and smallest credible design.
-- `.openspec-kit/standards/testing-and-evidence.md`: risk-based checks and stable evidence
-  labels.
-- `.openspec-kit/standards/documentation.md` and
-  `.openspec-kit/standards/documentation-map.md`: planned writing,
-  placement, and execution-owned fresh-reader check.
-- `.openspec-kit/standards/isolated-agent-profiles.md`: `fresh-reader` selector and truthful
-  configuration record only; fresh reading is not lifecycle Stage 1.
-- `.openspec-kit/standards/review-and-response.md`: delivery scope packet and automatic
-  Change Review handoff.
-- `.openspec-kit/standards/roadmaps.md`: roadmap relationship and alignment effects.
-- `.openspec-kit/standards/operations-and-handoffs.md`: overlap, records, working commit,
-  exact handoff, and finalization.
+- Root `AGENTS.md` and Governance's
+  [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it):
+  execution authority, lifecycle route, declaration, stops, and footer.
+- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
+  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-a-mutation-return-and-same-session-continuation):
+  stable plan boundary and continuation.
+- The architecture standard's [upstream composition](../../../.openspec-kit/standards/architecture-and-design.md#compose-upstream-behavior)
+  and the [coding rules](../../../.openspec-kit/standards/coding.md#coding):
+  structure, implementation quality, and smallest credible design.
+- The testing standard's [risk selection](../../../.openspec-kit/standards/testing-and-evidence.md#choose-evidence-by-risk)
+  and [evidence record](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
+  checks and stable labels.
+- The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)
+  and [fresh-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader),
+  plus the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
+  writing, placement, and execution-owned reader evidence.
+- The profile standard's [truthful configuration record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+  `fresh-reader` selection only, outside lifecycle Stage 1.
+- The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
+  and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
+  delivery scope and immediate Change Review continuation.
+- The roadmap standard's [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
+  roadmap relationship and effects.
+- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
+  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
+  records, working commit, finalization, and exact return.
 - Installed `openspec-apply-change`: status, context discovery, task execution,
   and ledger mechanics.
 - The stable plan, roadmap, records, delivery history, overlap, evidence
@@ -73,8 +81,11 @@ with these exact values:
    independent review and Human Acceptance pending.
 5. Mark tasks complete only after implementation and required proof exist.
 6. Create one `execute:` working commit through Operations and hand its exact
-   delivery scope packet automatically to Change Review Preflight. Execute
-   does not select isolated/bounded Stage 1 and never reviews or certifies.
+   delivery scope packet automatically to Change Review Preflight. End the
+   Execute mutation phase, but do not return control or emit a terminal
+   response at this boundary: the presiding agent immediately enters Change
+   Review Preflight without another owner prompt. Execute does not select
+   isolated/bounded Stage 1, launch a reviewer, review, or certify.
 
 ## Correction boundary
 
@@ -106,6 +117,8 @@ with these exact values:
 ## Stop and return
 
 After every execution-owned task is complete, hand the frozen result to Change
-Review Preflight. Stop earlier only for one exact decision or concrete safety,
-access, external-state, or inseparable-overlap blocker. End with the Governance
-footer.
+Review Preflight and continue there before responding. This boundary ends the
+Execute mutation phase but is not a control-return point. Stop earlier only for
+one exact decision or concrete safety, access, external-state, or inseparable-
+overlap blocker. Emit the Governance footer only when the automatically entered
+Change Review later returns control or an earlier canonical stop applies.

@@ -1148,3 +1148,56 @@ result is identical; no distinct request or question is omitted.
   Roadmap Develop item-local alignment correction for Review Finding 13. The
   corrected delivery then returns to bounded Change Review; no new isolated
   Stage 1 is needed unless the corrected target becomes effectively new.
+
+## Linked successor correction return
+
+- **Authority and run boundary:** On 2026-08-05 the owner approved the exact
+  sequence requested above. Roadmap Develop resolved Review Finding 13 in the
+  finalized reviewed roadmap commit `0b228bf`. Change Execute then opened a
+  linked successor run from that commit; delivery `0f81b10` and manual review
+  `a5be1e0` remain finalized predecessors and were not amended.
+- **Feedback Item 51:** `resolved`. Governance and the shared review standard
+  now say that automatic mutation-to-review handoff is immediate lifecycle
+  continuation rather than control return. Change Execute explicitly ends
+  only its mutation phase, forbids a terminal response at the boundary, and
+  requires the presiding agent to enter Change Review Preflight without a new
+  owner prompt. Change Review accepts the frozen packet as sufficient entry
+  authority. Preflight alone selects Stage 1 mode; Execute does not dispatch,
+  perform, or certify review.
+- **Review Finding 11:** `resolved`. Plan Review eligibility now accepts
+  qualified plan-changing input from active Change Execute for Stage 2
+  assessment while still returning direct attempts to review unfinished
+  implementation to Execute or Change Review.
+- **Review Finding 12:** `resolved`. Change Initiate restores the planning and
+  exploration standard plus installed `openspec-explore`; Roadmap Develop
+  restores the conditional research-and-decisions standard. All seven affected
+  `Load these rules` blocks now link exact applicable standard headings and
+  retain their exact installed upstream workflow names.
+- **Review Finding 14:** `resolved for delivery proof`. Automated Evidence 1-2
+  are rerun below with exact executable commands, inputs, observed counts, and
+  limitations instead of relying on the earlier summary-only claims.
+- **Correction identity:** `bounded run continuation`. The changes clarify and
+  close already-required routing and composition behavior without changing the
+  approved outcome, architecture, permissions, external effects, roadmap
+  meaning, plan, evidence labels, or acceptance obligations. The return is
+  eligible for bounded Change Review over every changed surface and dependent
+  proof.
+
+### Bounded Change Review result
+
+- **Preflight and Stage 1:** Automatic entry from working commit `bf9b51e`
+  used the prior isolated delivery review as the reliable target baseline and
+  selected bounded Stage 1. The presiding context inspected all 12 changed
+  surfaces, their direct effects, the exact commands and outputs, the roadmap
+  correction, and affected Automated Evidence 1-3 without dispatching another
+  reviewer.
+- **Stage 2:** No new or exposed material item requires disposition. Feedback
+  Item 51 and Review Findings 11-14 are resolved; protected plan and roadmap
+  meaning, permissions, failure/recovery, risk, external effects, and
+  acceptance obligations remain unchanged. The correction is a verified
+  `bounded run continuation`.
+- **Result:** `Stable / acceptance ready`. Automated Evidence 1-2 pass for the
+  corrected affected claims. Automated Evidence 3 passes for this repository's
+  observed automatic Execute-to-Change-Review continuation and remains
+  `delegated` only for the downstream installed-project demonstration. Human
+  Acceptance 1-2 remain pending owner judgment and are not inferred.
