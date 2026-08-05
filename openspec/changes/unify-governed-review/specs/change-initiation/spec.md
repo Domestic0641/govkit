@@ -8,12 +8,13 @@ that current complete unchanged checkpoint or explicitly requests plan-only
 approval. Execution invocation SHALL constitute plan-and-execute approval only
 after the Plan Review and Change Execute gates pass.
 
-After Change Initiate creates one unpublished provisional plan-episode tip and
+After Change Initiate creates one unpublished governed-workflow-run working commit and
 automatically hands off the first complete plan, initiation SHALL be terminal
-for that change. Plan Review SHALL fold its record and any authorized bounded
-same-owner correction into that tip and finalize one durable commit. If Plan
-Review routes Change Update, it SHALL first finalize the Initiation-owned
-predecessor; Change Update SHALL open a linked `update:` successor, and the
+for that change. Shared-context Plan Review Stage 2 MAY fold its review record
+into that commit and finalize one durable commit, but SHALL NOT fold any plan
+mutation into the Initiation-owned run. If Plan Review routes Change Update, it
+SHALL first finalize the Initiation-owned
+predecessor run; Change Update SHALL open a linked `update:` successor run, and the
 presiding main-agent context MAY bounded-review that successor without
 resuming the fresh reviewer. Later planning
 revision SHALL use `change-update` and return automatically to Plan Review.
@@ -24,7 +25,7 @@ revision SHALL use `change-update` and return automatically to Plan Review.
 
 #### Scenario: First plan awaits review
 - **WHEN** an Apply-ready first plan passes Initiation's completeness and validation gate
-- **THEN** Initiation creates the provisional episode tip, hands it automatically to fresh Plan Review, and does not invite execution or implement
+- **THEN** Initiation creates the working commit, hands it automatically to Plan Review pre-flight, and does not invite execution or implement
 
 #### Scenario: Owner requests plan-only approval
 - **WHEN** the owner approves the current stable plan after Plan Review without execution
@@ -45,8 +46,8 @@ revision SHALL use `change-update` and return automatically to Plan Review.
 ### Requirement: Proportional independent change-plan review
 
 Change Initiate SHALL identify the first complete Apply-ready plan, freeze its
-episode base, provisional tree, roadmap trace, and packet dependencies, and automatically hand it
-to Plan Review. Plan Review SHALL always use fresh context-independent mode for
+run base, working tree, roadmap trace, and scope-packet dependencies, and automatically hand it
+to Plan Review. Plan Review SHALL always select isolated read-only Stage 1 for
 that first plan and SHALL select proportional rigor from scope, risk,
 complexity, uncertainty, reversibility, invalidated claims, and credible
 alternative value.
@@ -72,7 +73,7 @@ handoff.
 Change Initiate SHALL explicitly select and follow the applicable installed
 upstream planning workflow. Those upstream workflows SHALL own their artifact
 mechanics. Initiation SHALL own target qualification, initial planning
-authority, standards, validation, freeze, provisional episode tip, and handoff, but SHALL
+authority, standards, validation, freeze, working commit, and handoff, but SHALL
 NOT own or perform independent review. Once the first complete plan exists,
 Initiation SHALL automatically hand its frozen provisional tree to fresh Plan Review
 and become terminal for that change. Any later planning-artifact edit SHALL
@@ -88,7 +89,7 @@ use Change Update, including feedback received in the same session.
 
 #### Scenario: First plan becomes complete
 - **WHEN** the first complete Apply-ready plan passes Initiation's validation gate
-- **THEN** Initiation freezes it in the provisional episode tip, hands it automatically to fresh Plan Review, and performs no review or later edit
+- **THEN** Initiation freezes it in the working commit, hands it automatically to Plan Review pre-flight, and performs no review or later edit
 
 ### Requirement: Initiation preserves the governed frame and protected plan meaning
 

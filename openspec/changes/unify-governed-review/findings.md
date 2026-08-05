@@ -205,3 +205,258 @@
 - **Correction identity and status:** Cross-lifecycle linked successor required;
   open and acceptance-blocking. The roadmap item itself remains aligned, so no
   owner design choice or new delivery generation is presently indicated.
+
+## Owner feedback responsibility correction at roadmap checkpoint `8dfde9c`
+
+The owner supplied and approved the following post-execution feedback as
+qualified Direction for the Roadmap Develop -> Change Update -> Plan Review ->
+Change Execute -> Change Review sequence. Every item affects the same protected
+review architecture, is accepted, and is routed through the current material
+plan correction. The shared evidence boundary is the corrected roadmap at
+`8dfde9c`, the prior delivery and review records above, and the current complete
+plan. No item authorizes acceptance, completion, archive, push, or publication.
+
+### Feedback Item 6: Split fresh review responsibility
+
+- **Input:** Isolated fresh review should own read-only Stage 1 only; the
+  presiding shared context should own Stage 2, dispositions, records, routing,
+  and checkpoints.
+- **Disposition:** `accept`; material plan correction. The owner explicitly
+  waived the installed opposite requirement for this bootstrap sequence.
+
+### Feedback Item 7: Let review pre-flight choose Stage 1
+
+- **Input:** Fresh versus bounded is a review-workflow pre-flight decision made
+  inside the source mutation workflow's shared context window.
+- **Disposition:** `accept`; add a fail-closed pre-flight and scope-packet gate.
+
+### Feedback Item 8: Preserve human input without manufacturing findings
+
+- **Input:** Human feedback enters Stage 1 as supplied input; isolated review
+  need not rediscover or regenerate it.
+- **Disposition:** `accept`; preserve source labels and authority separately.
+
+### Feedback Item 9: Use Authoring and Review as Roadmap Develop modes
+
+- **Input:** Pre-flight, Stage 1, and Stage 2 are procedure steps within Review,
+  not peer modes beside Authoring.
+- **Disposition:** `accept`; align Roadmap Develop and its diagrams.
+
+### Feedback Item 10: Do not refer operationally to a nonexistent skill
+
+- **Input:** Negative references to a `roadmap-review` skill are confusing
+  because no such skill exists.
+- **Disposition:** `accept`; remove operational references while preserving the
+  internal Roadmap Develop ownership rule.
+
+### Feedback Item 11: Roadmap authoring often needs Explore
+
+- **Input:** Brand-new and high-level roadmap planning commonly needs Explore;
+  narrow review-driven edits may not.
+- **Disposition:** `accept`; require proportional Explore for new or materially
+  ambiguous roadmap authoring.
+
+### Feedback Item 12: Higher-intensity review requires Explore
+
+- **Input:** Roadmap and Plan Review Stage 1 should call read-only Explore for
+  the top two rigor tiers.
+- **Disposition:** `accept`; Deep and Adversarial tiers require the composition.
+
+### Feedback Item 13: Make ownership and load maps explicit
+
+- **Input:** Shared rules need clear canonical ownership and consumers should
+  load only the directly applicable upstream rule set.
+- **Disposition:** `accept`; align standards links and local skill summaries.
+
+### Feedback Item 14: Initiation should select the upstream creation path
+
+- **Input:** Change Initiate should retain upstream workflow selection and hand
+  a complete plan to review without duplicating review responsibility.
+- **Disposition:** `accept`; preserve upstream composition and clarify handoff.
+
+### Feedback Item 15: Lead the review standard with the usable model
+
+- **Input:** The review standard's introduction should explain the actor and
+  sequence before policy detail.
+- **Disposition:** `accept`; rewrite for pre-flight -> Stage 1 -> Stage 2 use.
+
+### Feedback Item 16: Explain when record writes trigger review
+
+- **Input:** The evidence-change exception for record writes needs a practical
+  explanation.
+- **Disposition:** `accept`; state that only changed support for a reviewed
+  claim reopens the affected review boundary.
+
+### Feedback Item 17: Put lifecycle isolation in a neutral standard
+
+- **Input:** The lifecycle Stage 1 agent contract does not belong inside the
+  review standard; documentation fresh-reader behavior remains distinct.
+- **Disposition:** `accept`; create a neutral isolated-agent profile standard
+  and retain the editorial rubric with documentation.
+
+### Feedback Item 18: Replace ambiguous generation jargon
+
+- **Input:** `generation` can mean producing content. Use and define a less
+  ambiguous term such as cohort.
+- **Disposition:** `accept` with terminology refinement; use **review version**
+  because it names the state whose protected meaning relies on one independent
+  judgment. The definition, not a closed example list, controls identity.
+
+### Feedback Item 19: Make correction routing concrete
+
+- **Input:** Explain whether correction is a second pass, for example Execute
+  -> Review -> Execute correction.
+- **Disposition:** `accept`; same-owner correction returns to the same review's
+  shared Stage 2 for bounded recheck; cross-owner correction finalizes the
+  source run and opens a linked successor run before returning.
+
+### Feedback Item 20: Treat scope boundaries as primary review inputs
+
+- **Input:** Re-review only implemented findings or completed tasks and their
+  direct effects; do not spend tokens on already-passed material unless it is
+  relevant.
+- **Disposition:** `accept`; require the scope packet and lifecycle-specific
+  Update, Execute, and Roadmap return boundaries.
+
+### Feedback Item 21: Keep Change Update mutation-only
+
+- **Input:** Change Update should not duplicate Stage 2 assessment or certify
+  its own correction.
+- **Disposition:** `accept`; Stage 2 owns classification and disposition;
+  Update applies only a qualified correction packet.
+
+### Feedback Item 22: Make plan and delivery returns symmetric
+
+- **Input:** Plan and delivery corrections should return exact changed scope,
+  preserved claims, invalidated claims, and limits through the same model.
+- **Disposition:** `accept`; use one review-scope packet contract with local
+  lifecycle fields.
+
+### Feedback Item 23: Centralize checkpoint mechanics
+
+- **Input:** Repeated Git mechanics obscure skill responsibilities.
+- **Disposition:** `accept`; operations owns reusable mechanics; skills retain
+  exact paths, prefixes, handoffs, and stop conditions.
+
+### Feedback Item 24: Replace episode with user-behavior-grounded terminology
+
+- **Input:** Review and authorized corrections invoked as one phase should be
+  committed as a group; `episode` needs definition or replacement.
+- **Disposition:** `accept`; use **governed workflow run**, beginning at owner
+  invocation or automatic handoff and ending stable, stopped, or handed to a
+  different mutation owner. Use `working commit` for its amendable commit.
+
+### Feedback Item 25: Clarify OpenSpec root and store behavior
+
+- **Input:** Local-root and optional store selection should be direct and not
+  imply capabilities the installed CLI lacks.
+- **Disposition:** `accept`; preserve fail-closed store selection and concise
+  local-root terminology.
+
+### Feedback Item 26: Separate incomplete delivery from correction authority
+
+- **Input:** Clarify whether Change Review can send incomplete work directly to
+  Execute.
+- **Disposition:** `accept`; normally recommend owner-invoked Change Execute;
+  auto-route only when already-qualified authority covers the exact correction.
+
+### Feedback Item 27: Reduce procedural repetition
+
+- **Input:** Keep skills concise and avoid repeating the shared standard at
+  every consumer.
+- **Disposition:** `accept`; centralize common review and checkpoint mechanics
+  while retaining executable local entry, scope, handoff, and stop rules.
+
+### Consolidated correction boundary and status
+
+- **Affected surfaces:** proposal, design, tasks, all nine delta capabilities,
+  `findings.md`, `evidence.md`, and the implementation/documentation/profile
+  surfaces named by Task 9. Stable Automated Evidence 1-3 and Human Acceptance
+  1-2 labels are preserved but their prior results remain invalidated where
+  responsibility, scope, terminology, and routing changed.
+- **Preserved meaning:** one review owner per lifecycle target; independent
+  challenge for first or materially invalidated results; source and authority
+  separation; mutation owners edit governed meaning; proportional review;
+  acceptance stays with Plan/Change Review; no hidden controller.
+- **Status:** Plan correction in progress. It requires fresh Plan Review because
+  review ownership, profile permissions, and checkpoint authority materially
+  invalidate the prior plan judgment.
+
+## Fresh Plan Review Stage 1 findings for review version `15a5e38`
+
+The isolated read-only Deep Stage 1 used the `stage-1-reviewer` semantics under
+the owner waiver, applied read-only Explore, wrote nothing, and returned Review
+Findings 5-10. Shared-context Stage 2 accepts every item below. The presiding
+context owns these dispositions and the consolidated correction routes.
+
+### Review Finding 5: The scope packet has an incorrect path count
+
+- **Evidence and assessment:** `8dfde9c..15a5e38` contains 14 changed paths,
+  not 13, and the durable packet omitted exact commit/tree identity. High
+  confidence; this makes a fail-closed bounded decision unreliable.
+- **Disposition and route:** `accept`; bounded Update record correction. Record
+  commit `15a5e3852283f206969ee4b97a679212db9157cd`, tree
+  `30102aeb4609b21302af4f210d64358b90e2af62`, and the authoritative manifest.
+
+### Review Finding 6: One active roadmap decision block is stale
+
+- **Evidence and assessment:** The roadmap's active decisions at lines 587-605
+  still assign both stages to a fresh isolated lifecycle-review context and
+  restrict isolation to initial review, contradicting corrected item 7.
+- **Disposition and route:** `accept`; bounded strategic correction. Finalize
+  this Update run, then Roadmap Develop corrects only the active decision block
+  and terminology in a linked run. A successor Update refreshes the roadmap
+  checkpoint dependency before bounded Plan Review. No strategic choice,
+  outcome, sequence, dependency, or status changes.
+
+### Review Finding 7: The design preserves contradictory normative procedures
+
+- **Evidence and assessment:** The correction preface does not neutralize
+  detailed old decisions, configuration, migration, and rollback instructions.
+  High confidence; implementers could select incompatible responsibilities.
+- **Disposition and route:** `accept`; material Update correction. Replace the
+  design with one concise normative architecture and retain history only in
+  durable findings/evidence records.
+
+### Review Finding 8: Delta ownership and checkpoint rules still conflict
+
+- **Evidence and assessment:** Change Initiate appears to permit Change Update
+  mutation inside an Initiation-owned commit; governed-review duplicates the
+  reusable Git algorithm; and Execute still sometimes says direct fresh review.
+- **Disposition and route:** `accept`; material Update correction. Keep record-
+  only review writes with the source run, require every plan mutation to use a
+  finalized-source/linked-Update run, make Operations the sole mechanical Git
+  owner, and send every delivery to Change Review pre-flight.
+
+### Review Finding 9: Task 9.9 creates a lifecycle completion cycle
+
+- **Evidence and assessment:** An Execute task cannot require the later Change
+  Review result while Execute requires its own task ledger complete first.
+- **Disposition and route:** `accept`; bounded Update correction. Keep only
+  implementation and evidence preparation in `tasks.md`; record Plan Review
+  and Change Review outcomes in lifecycle records.
+
+### Review Finding 10: Automated Evidence 3 has a downstream dependency cycle
+
+- **Evidence and assessment:** `add-toolkit-installation` cannot demonstrate a
+  required passing result before this prerequisite change is accepted and
+  completed. Historical Automated Evidence 1-3 results were also invalidated.
+- **Disposition and route:** `accept`; material Update correction. Make current-
+  change bootstrap behavior the Automated Evidence 3 pass boundary, record the
+  downstream installation demonstration as an explicit delegated obligation,
+  and require Task 9 to rerun all invalidated evidence labels.
+
+### Stage 2 consolidated result
+
+- **Correction class:** Review Findings 5, 7-10 are material/bounded plan
+  corrections within the exact approved architecture. Review Finding 6 is a
+  bounded strategic-expression correction under the already-approved roadmap
+  meaning and therefore requires a linked Roadmap Develop run.
+- **Authority:** The owner-approved dispositions, responsibility waiver, and
+  authorized correction sequence cover the exact end state. No consequential
+  choice, expanded effect, new path category, or independent outcome remains.
+- **Convergence:** One consolidated plan batch is authorized now. The roadmap
+  correction must cross mutation owners after this Update run finalizes. The
+  later successor Update is limited to the corrected roadmap checkpoint and
+  any directly dependent plan wording; it returns to bounded shared-context
+  Plan Review without another isolated Stage 1 if its packet remains reliable.

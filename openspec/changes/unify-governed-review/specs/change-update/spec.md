@@ -9,15 +9,16 @@ creation with Change Initiate and the selected upstream creation workflow,
 retain the active parent phase when embedded, edit no implementation, authorize
 no delivery, and review or certify no correction.
 
-Every complete-plan mutation SHALL return the episode base, current unpublished
-provisional tree, changed planning surfaces, directly affected context,
+Every complete-plan mutation SHALL return the governed-workflow-run base,
+current unpublished working commit, the implemented finding labels, changed
+planning surfaces, directly affected context,
 invalidated and preserved claims, limitations, unresolved uncertainty, and
-one justified identity: `bounded episode continuation`, `new-session fresh
-renewal required`, or `unbounded - requalification required`. It SHALL amend
-the scope-clean provisional plan-episode tip when safe and hand
+one justified identity: `bounded run continuation`, `new review version
+requires isolated Stage 1`, or `unbounded - requalification required`. It SHALL amend
+the scope-clean working commit when safe and hand
 the result automatically to Plan Review. When invoked from another lifecycle
-review, Change Update SHALL begin only after that predecessor episode is
-finalized, SHALL own one linked `update:` successor episode commit, and SHALL
+review, Change Update SHALL begin only after that predecessor governed workflow
+run is finalized, SHALL own one linked `update:` successor run commit, and SHALL
 return its final commit and successor link without amending the predecessor.
 
 #### Scenario: Complete pre-execution plan needs correction
@@ -32,9 +33,9 @@ return its final commit and successor link without amending the predecessor.
 - **WHEN** execution is active and an authorized response requires a planning-artifact edit
 - **THEN** execution retains parent identity, embeds Change Update, and resumes only after Plan Review returns a stable corrected plan and applicable authority
 
-#### Scenario: Update creates a new target generation during review
-- **WHEN** a correction during active fresh Plan Review changes a generation criterion enough to invalidate prior judgment
-- **THEN** Change Update records new-session fresh renewal and Plan Review stops with a frozen successor packet
+#### Scenario: Update creates a new review version
+- **WHEN** a correction changes protected meaning enough to invalidate a relied-upon independent judgment
+- **THEN** Change Update records the invalidated claims and Plan Review pre-flight selects isolated Stage 1 for the new review version
 
 #### Scenario: Delivery needs only implementation alignment
 - **WHEN** correction aligns delivery to unchanged protected plan meaning
@@ -44,16 +45,15 @@ return its final commit and successor link without amending the predecessor.
 - **WHEN** qualification recommends no plan change or an implementation-only correction
 - **THEN** Change Update returns that recommendation without inventing a correction checkpoint or triggering Plan Review
 
-### Requirement: Seamless correction proposal and approval
+### Requirement: Shared Stage 2 owns correction proposal and approval
 
-The governance workflow SHALL permit execution or review to invoke Update's
-read-only qualification and proposal generation without a separate owner
-command when an exceptional execution discovery or review finding may require
-planning changes. This proposal step SHALL consolidate the material input,
-affected artifacts, delivery consequence, validation, risk, authority, and
-recommended disposition without mutating planning or implementation.
+The presiding review workflow's shared-context Stage 2 SHALL consolidate the
+material input, affected artifacts, delivery consequence, validation, risk,
+authority, and governing disposition before it routes Change Update. Change
+Update SHALL receive only a qualified correction packet and SHALL NOT repeat
+Stage 2 assessment, disposition, or proposal ownership.
 
-Every proposal SHALL declare exactly one disposition: `Plan only`,
+Every qualified correction packet SHALL declare exactly one disposition: `Plan only`,
 `Implementation only`, `Plan and execute`, or `Plan and remediate`. Every
 authorized plan mutation SHALL be reconciled, validated, checkpointed, and
 handed automatically to Plan Review before Update stops or execution resumes.
@@ -92,24 +92,24 @@ consequences SHALL require another owner decision.
 - **WHEN** material ambiguity, architecture choice, destructive or external effect, or unbounded consequence prevents an exact execution proposal
 - **THEN** Update recommends plan-only or requests the material decision rather than implying implementation authority
 
-### Requirement: Update interprets input and intended result
+### Requirement: Update applies qualified planning corrections
 
-Change Update SHALL apply the shared Question, Feedback, Direction, protected-
-plan, and impact-reconciliation rules. A Question SHALL remain read-only.
-Feedback SHALL receive assessment and a governing recommendation before
-mutation. Clear Direction SHALL authorize only its smallest qualified result.
-Ambiguous material input SHALL be clarified.
+Change Update SHALL verify the target, qualified authority, exact correction
+packet, protected-plan boundary, and return route before mutation. Question or
+Feedback that has not been assessed and dispositioned by the presiding shared-
+context Stage 2 SHALL return there without mutation. Ambiguous material input
+SHALL be clarified by its lifecycle owner.
 
-The governing agent SHALL classify a requested correction as no change, a
-within-plan correction, a material plan change, a strategic change, or an
-independent outcome and separately identify any change to intended result or
-protected approved-plan meaning. For an authorized material plan change that
+The correction packet SHALL already classify no change, bounded correction,
+material plan change, strategic change, or independent outcome and separately
+identify any change to intended result or protected approved-plan meaning. For
+an authorized material plan change that
 remains one coherent change, Update SHALL reconcile every affected planning,
 proof, acceptance, dependency, risk, record, and roadmap-trace surface while
 preserving stable labels and unaffected decisions.
 
-After any plan mutation, Update SHALL return the episode base, provisional
-tree, affected-surface set, invalidated and preserved claims, and exact
+After any plan mutation, Update SHALL return the run base, working commit,
+implemented findings, affected-surface set, invalidated and preserved claims, and exact
 correction identity automatically to Plan Review. A no-change or
 implementation-only assessment SHALL return its recommendation without a
 checkpoint or review trigger. Plan Review, rather than Update or a separately
@@ -118,8 +118,8 @@ stable. Later execution remains separately qualified and may resume only when
 the stable plan and applicable authority cover it.
 
 #### Scenario: Feedback identifies an apparent defect
-- **WHEN** the owner or a review workflow supplies an observation without directing correction
-- **THEN** Update assesses the affected surfaces read-only and recommends no change or one exact correction before editing planning artifacts
+- **WHEN** the owner or a review workflow supplies an observation without a qualified correction packet
+- **THEN** Update returns it to shared-context Stage 2 for assessment and recommendation before editing planning artifacts
 
 #### Scenario: Direction corrects expression within existing plan meaning
 - **WHEN** authorized Direction improves clarity or accuracy without changing protected plan meaning

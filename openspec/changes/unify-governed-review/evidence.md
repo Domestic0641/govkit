@@ -635,3 +635,89 @@
   cross-lifecycle Roadmap Develop correction. The later roadmap action opens a
   linked successor from this final execution commit; this bounded return does
   not authorize that action.
+
+## Owner-approved responsibility Change Update
+
+- **Governing input and authority:** The owner approved every disposition for
+  Feedback Items 6-27 and explicitly waived the installed requirement that an
+  isolated fresh reviewer own Stage 2, review-record writes, and checkpoint
+  writes. The owner authorized the Roadmap Develop -> Change Update -> Plan
+  Review -> Change Execute -> Change Review sequence using isolated read-only
+  Stage 1 and shared-main-context Stage 2.
+- **Predecessor and base:** The strategic predecessor is final roadmap commit
+  `8dfde9ca1338c5c41b4e37fc4f9242f68a76ffe8`. This standalone Update run starts
+  from that clean unpublished base and does not reopen the finalized roadmap
+  governed workflow run.
+- **Affected plan surfaces:** `proposal.md`, `design.md`, `tasks.md`, all nine
+  existing delta specifications, `findings.md`, and this evidence record. No
+  implementation, roadmap, acceptance, completion, archive, push, or
+  publication surface is part of Update.
+- **Correction result:** The plan now makes shared-context pre-flight select
+  isolated read-only or bounded Stage 1; assigns dispositions, records, routes,
+  checkpoints, and bounded rechecks to shared-context Stage 2; defines review
+  version and governed workflow run; centralizes reusable checkpoint mechanics
+  in operations; makes Change Update mutation-only; establishes scope packets;
+  and records all owner feedback as Feedback Items 6-27.
+- **Invalidated claims:** Prior plan judgment, profile permission proof,
+  isolated-review ownership, target-identity terminology, checkpoint ownership,
+  Explore-tier behavior, correction topology, scope-efficient re-review, and
+  Automated Evidence 1-3 terminal results require reconsideration. Human
+  Acceptance 1-2 remain pending and were not inferred.
+- **Preserved claims:** The roadmap outcome and sequence; the change's coherent
+  result; one review owner per lifecycle target; source/authority separation;
+  mutation-owner write boundaries; proportional review; convergence budget;
+  stable evidence and acceptance labels; no hidden controller; and no new
+  external, destructive, security, privacy, migration, or deployment effect.
+- **Focused validation:** `openspec validate unify-governed-review --strict`
+  passed after reconciliation. `git diff --check` passed; CRLF notices are
+  checkout-conversion warnings, not whitespace defects. Flowchart rendering,
+  fresh Plan Review, the final Update working/final commit identity, and full
+  delivery proof remain pending at this point in the run.
+- **Return identity:** `new review version requires isolated Stage 1`. The
+  protected authority model and review/checkpoint responsibilities changed, so
+  bounded Plan Review would not be honest. The frozen scope packet is the
+  `8dfde9c` base, Update working commit
+  `15a5e3852283f206969ee4b97a679212db9157cd`, tree
+  `30102aeb4609b21302af4f210d64358b90e2af62`, Feedback Items 6-27, the 14
+  changed plan/record paths (proposal, design, tasks, findings, evidence, and
+  nine delta specifications), the invalidated and preserved claims above, and
+  the stable corrected roadmap dependencies.
+
+## Fresh Plan Review of Update working commit `15a5e38`
+
+- **Pre-flight:** Shared-context pre-flight verified direct parent `8dfde9c`,
+  clean unpublished `HEAD`, complete OpenSpec artifacts, and the material
+  authority/profile/checkpoint change. It selected a new plan review version
+  and Deep challenge rather than bounded review.
+- **Stage 1 configuration:** Semantic profile `stage-1-reviewer` under the
+  owner's bootstrap waiver; Codex; requested and actual model `gpt-5.6-sol`;
+  requested and actual reasoning `high`; isolated fresh context; frozen bounded
+  packet; exact permission `read-only`; read-only Explore stance; no fallback.
+  The agent wrote no file, record, disposition, route, stage, or checkpoint and
+  was not resumed for bounded review.
+- **Stage 1 result:** Review Findings 5-10 identified the incorrect packet
+  manifest, a stale active roadmap decision block, contradictory normative
+  design content, three ownership/checkpoint inconsistencies in delta specs, a
+  Task 9 review-completion cycle, and a downstream evidence dependency cycle.
+  The full labeled packet and limitations are preserved in `findings.md`.
+- **Shared-context Stage 2:** Verified and accepted all six findings. One
+  consolidated Update batch rewrote the design, corrected Initiate/Execute and
+  shared checkpoint deltas, repaired Task 9 closure, split current bootstrap
+  evidence from delegated installation proof, and corrected the frozen scope
+  packet. No newly introduced or exposed plan defect was found in the bounded
+  recheck. Review Finding 6 remains a cross-owner roadmap correction.
+- **Validation:** `openspec validate unify-governed-review --strict` passed;
+  `git diff --check` passed; Mermaid CLI rendered all three rewritten design
+  diagrams. Strict all-item, link/UTF-8, final manifest, and final commit checks
+  will be repeated after the linked roadmap and successor Update runs.
+- **Acceptance preview:** Automated Evidence 1-3 retain their stable labels and
+  must be rerun for the corrected responsibility split. Automated Evidence 3
+  treats the later installation demonstration as an explicit delegated result.
+  Human Acceptance 1 asks the owner to predict Plan Review mode/rigor, profile,
+  Explore, correction authority, and evidence/acceptance obligations. Human
+  Acceptance 2 asks the owner to trace delivery findings and correction routes.
+  Both remain necessary, pending, and not inferred.
+- **Current Plan Review result:** `Corrections required` only because Review
+  Finding 6 belongs to Roadmap Develop. Finalize this Update run, correct the
+  exact stale roadmap block in a linked run, then open a bounded successor
+  Update to refresh the dependency and return to shared-context Plan Review.

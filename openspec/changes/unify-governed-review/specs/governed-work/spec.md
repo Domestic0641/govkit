@@ -2,8 +2,8 @@
 
 ### Requirement: Human and agent review input share disposition but not authority
 
-Review input SHALL enter the same two-stage handling method at an active Plan
-Review or Change Review gate, including human Feedback, qualified human
+Review input SHALL enter the same two-stage handling method at an active
+Roadmap, Plan, or Change Review gate, including human Feedback, qualified human
 Direction, upstream verification output, and review-workflow findings. The
 method SHALL preserve source,
 stable label, evidence, confidence or limitation, and suggested remedy.
@@ -18,8 +18,8 @@ authority for a bounded correction. No source or recommendation SHALL be
 converted into a broader authority class for convenience.
 
 A human request to perform review SHALL authorize review-owned inspection,
-findings, recommendations, dispositions, records, and exact episode
-checkpointing only. It
+findings, recommendations, dispositions, records, and exact governed-workflow-
+run checkpointing only. It
 SHALL NOT imply permission for roadmap, planning, implementation, acceptance,
 or completion mutation unless the same Direction separately grants that exact
 qualified authority.
@@ -46,15 +46,15 @@ qualified authority.
 
 Cross-cutting operational rules SHALL have one canonical owner and SHALL be
 linked rather than copied. The shared review-and-response standard SHALL own
-automatic governed-mutation and human-triggered review, fresh and bounded
-modes, objective target-generation identity, one-fresh-per-generation-per-
-top-level-session limits, mutation-owner episode commits, linked cross-
-lifecycle successors, stop/re-entry and convergence, proportional Plan Review rigor, both
+automatic governed-mutation and human-triggered review, shared-context pre-
+flight, isolated or bounded Stage 1, shared-context Stage 2, review-version
+identity, stop/re-entry and convergence, proportional Roadmap and Plan Review rigor, both
 finding stages, complete impact assessment, governing recommendations, source
 and authority preservation, acceptance responsibility, correction returns,
-owner-response re-entry, and the common isolated-agent profile interface. The
-declarative profile configuration SHALL own harness-specific model and
-reasoning mappings. Documentation SHALL retain ownership of the fresh-reader
+owner-response re-entry. The operations standard SHALL own governed-workflow-
+run checkpoint mechanics and linked cross-owner successors. A neutral isolated-
+agent profile standard and declarative configuration SHALL own shared profile
+semantics and harness-specific model and reasoning mappings. Documentation SHALL retain ownership of the fresh-reader
 rubric, packet, triggers, and comment handling.
 
 Governance SHALL own lifecycle qualification, input meaning, authority, scope,

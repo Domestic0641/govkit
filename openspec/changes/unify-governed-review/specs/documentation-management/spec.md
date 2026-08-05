@@ -16,7 +16,7 @@ SHALL map a harness to requested model and reasoning settings. The initial
 Codex mapping SHALL request `gpt-5.6-terra` with low reasoning for an ordinary
 bounded passage; SHALL escalate to medium reasoning for routing-, permission-,
 safety-, or relationship-heavy passages; and MAY escalate to the
-`independent-review` capability floor when the passage cannot otherwise be
+`stage-1-reviewer` capability floor when the passage cannot otherwise be
 assessed reliably. Selection SHALL remain the fastest, lowest-cost available
 configuration suitable for the actual reader task.
 
@@ -49,7 +49,7 @@ change SHALL deliver and claim support only for Codex.
 - **THEN** the governing workflow applies the documentation-owned comment boundary and routes or rejects the recommendation without treating the profile as mutation authority
 
 #### Scenario: Future harness mapping is added
-- **WHEN** a maintainer later defines valid `fresh-reader` and `independent-review` mappings for Pi Agent or another harness
+- **WHEN** a maintainer later defines valid `fresh-reader` and `stage-1-reviewer` mappings for Pi Agent or another harness
 - **THEN** documentation workflows can select the new mapping without changing their editorial packet, rubric, triggers, or disposition contract
 
 #### Scenario: No future harness mapping exists
