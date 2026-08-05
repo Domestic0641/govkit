@@ -1035,3 +1035,116 @@ result is identical; no distinct request or question is omitted.
 - **Terminal finding result:** No actionable defect remains in the correction
   packet or its direct dependents. The corrected complete plan preserves all
   approved feedback and protected roadmap relationships and is Apply-ready.
+
+## Change Review of corrected delivery `0f81b10`
+
+### Feedback Item 51: Make Execute-to-Change-Review continuation unambiguous
+
+- **Source and classification:** Owner Feedback supplied directly to Change
+  Review on 2026-08-05. The owner authorized review and asked it to determine
+  how future Change Execute runs can reliably continue into Change Review
+  Preflight and isolated Stage 1 without another owner invocation.
+- **Evidence:** The delivered Change Execute procedure says to hand a completed
+  result automatically to Change Review Preflight, but its terminal stop says
+  only to hand off the result and end with the Governance footer. It does not
+  say that this handoff is not a control-return point, does not prohibit a
+  response before review entry, and does not require the presiding agent to
+  enter Change Review before responding. The current run reproduced that gap:
+  execution committed `0f81b10` and returned control instead of continuing.
+- **Disposition:** `accept`; acceptance-blocking local delivery correction.
+  Governance and the shared review standard should define automatic handoff as
+  immediate lifecycle continuation by the presiding agent, not as a terminal
+  response. Change Execute should end its mutation phase without returning
+  control and require the presiding agent to enter Change Review Preflight.
+  Change Review should state that the automatic result packet is sufficient
+  entry authority and needs no new prompt. Preflight alone still chooses
+  isolated or bounded Stage 1; Execute must not select, launch, perform, or
+  certify review.
+- **Proof and limitation:** Add a deterministic regression check for the
+  no-return and immediate-entry rules and exercise the actual lifecycle route.
+  These prompt contracts can make the required agent behavior explicit, but
+  cannot guarantee enforcement by an external runtime. The installed-project
+  demonstration remains delegated to `add-toolkit-installation`.
+- **Affected surfaces and route:** Governance, the shared review standard,
+  Change Execute, Change Review, owner-facing guidance, deterministic route
+  evidence, and Automated Evidence 1-3. Review authority does not permit these
+  implementation mutations; route a linked successor Change Execute episode
+  after exact owner approval, then return for bounded Change Review.
+
+### Review Finding 11: Active-execution Plan Review has a receiver-side routing loop
+
+- **Source:** Isolated Stage 1 finding S1-01, verified by presiding Stage 2.
+- **Evidence:** Governance, the shared review standard, and Change Execute send
+  plan-changing input during unfinished execution to Plan Review Stage 2.
+  Plan Review eligibility accepts plans from Initiate, Update, or an owner
+  request, but otherwise routes executing work back to Change Execute or
+  Change Review and states no explicit exception for this required Stage 2
+  assessment. The sender and receiver contracts can therefore loop.
+- **Disposition:** `accept`; critical, acceptance-blocking local correction.
+  Plan Review eligibility must explicitly accept qualified active-execution
+  plan input for Stage 2 assessment while continuing to reject attempts to
+  review unfinished implementation as a plan. Exercise Execute -> Plan Review
+  Stage 2 -> authorized Change Update -> Plan Review -> Execute.
+- **Affected surfaces and route:** Plan Review, its delta scenario, focused
+  route evidence, and Automated Evidence 1-2. Include in the linked successor
+  Change Execute correction after exact owner approval.
+
+### Review Finding 12: Required upstream composition and section anchors are incomplete
+
+- **Source:** Isolated Stage 1 finding S1-02, verified by presiding Stage 2.
+- **Evidence:** Change Initiate omits the planning/exploration standard and the
+  Explore upstream workflow required for necessary pre-authoring exploration.
+  Roadmap Develop omits the conditional research/decision standard. The seven
+  lifecycle `Load these rules` blocks name documents or topics without the
+  exact heading anchors required by the approved design and Task 10.3.
+- **Disposition:** `accept`; the Change Initiate omission is critical and the
+  remaining precision gaps are high-confidence warnings. Restore the missing
+  conditional upstreams, add exact heading anchors to all seven load maps, and
+  provide reproducible checks for file, heading, and accepted workflow names.
+- **Affected surfaces and route:** the seven governed lifecycle skills,
+  planning/exploration and research/decision composition, delta evidence, and
+  Automated Evidence 1. Include in the linked successor Change Execute
+  correction after exact owner approval.
+
+### Review Finding 13: The canonical roadmap next-action pointer is stale
+
+- **Source:** Isolated Stage 1 finding S1-03, verified by presiding Stage 2.
+- **Evidence:** V1 roadmap item 7 is correctly `Active`, but the canonical
+  next-action pointer still directs Change Update, Plan Review, and execution,
+  all of which have completed. The current next action is Change Review and
+  correction of its blocking findings.
+- **Disposition:** `accept`; high-confidence, item-local roadmap alignment
+  correction. Preserve the objective, outcome, sequence, dependencies,
+  boundaries, status, and later items while updating only the current pointer.
+- **Affected surfaces and route:** the V1 roadmap next-action pointer and its
+  focused validation. Change Review cannot mutate roadmap state; route through
+  Roadmap Develop after exact owner approval.
+
+### Review Finding 14: Automated Evidence 1-2 are not reproducible or currently truthful
+
+- **Source:** Isolated Stage 1 finding S1-04, verified by presiding Stage 2.
+- **Evidence:** The Task 10 evidence summarizes structural assertions,
+  decision cases, and results without recording executable commands, scripts,
+  inputs, or outputs. Findings 5-6 also provide counterexamples to the claimed
+  passing route and upstream-composition results.
+- **Disposition:** `accept`; critical and acceptance-blocking. Mark Automated
+  Evidence 1-2 nonpassing for this review, correct the exposed contracts, and
+  replace summary-only claims with reproducible commands and observations.
+- **Affected surfaces and route:** execution evidence, deterministic proof,
+  Automated Evidence 1-3, and Human Acceptance gating. Include in the linked
+  successor Change Execute correction after exact owner approval.
+
+### Stage 2 consolidated result
+
+- **Result:** `Corrections required`. Feedback Item 51 and Review Findings 11-14
+  are verified and compatible. Human Acceptance 1-2 do not open, and Change
+  Complete remains blocked.
+- **Authority:** The current owner Direction authorizes Change Review records
+  and checkpoint only. It does not authorize the implementation or roadmap
+  mutations above. Delivery commit `0f81b10` is finalized because Execute
+  returned control; it must not be amended.
+- **Required owner decision:** Authorize one linked successor Change Execute
+  episode for Feedback Item 51 and Review Findings 11, 12, and 14, plus one
+  Roadmap Develop item-local alignment correction for Review Finding 13. The
+  corrected delivery then returns to bounded Change Review; no new isolated
+  Stage 1 is needed unless the corrected target becomes effectively new.

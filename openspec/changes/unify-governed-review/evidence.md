@@ -1278,3 +1278,82 @@
   Review Stage 1. The exact working commit is created by this Execute run and
   reported in its handoff; Change Review, acceptance, completion, archive,
   push, publication, and deployment remain pending or unauthorized.
+
+## Change Review evidence for delivery `0f81b10`
+
+- **Entry and checkpoint:** Owner-authorized Change Review of finalized
+  delivery `0f81b10a27cdfee8d91ea8ce939f7fa754ea1e11`, based on immutable
+  execution baseline `27ea1fae07b06e79f05941e09ed4b64350901a51`.
+  The worktree and index were clean at entry; `main` was one unpublished commit
+  ahead of `origin/main`. All 71 tasks were marked complete.
+- **Preflight:** The corrected cross-cutting delivery is an effectively new
+  target, so Preflight selected whole-target isolated Stage 1. The frozen
+  packet contained the immutable base and target, all 18 delivered paths,
+  plan and roadmap dependencies, Task 10 evidence, and the upstream Verify
+  scorecard. Owner Feedback Item 51 was withheld from Stage 1 and entered
+  presiding Stage 2 directly under its original source.
+- **Authority:** Review-only inspection, findings, evidence, and one manual
+  `review:` checkpoint. No implementation, roadmap, acceptance, completion,
+  archive, push, publication, or deployment authority is inferred.
+
+### Isolated Stage 1 configuration and result
+
+- **Profile and harness:** Semantic profile `stage-1-reviewer`, Codex harness.
+  The presiding dispatcher requested `gpt-5.6-sol` with high reasoning. The
+  isolated reviewer reported the requested model as `gpt-5.6-sol`, but the
+  actual model was not exposed; it self-reported medium requested reasoning,
+  also without an exposed actual value. This configuration-report mismatch is
+  retained as a limitation rather than normalized into a passing claim.
+- **Isolation:** One context-isolated, read-only reviewer received no owner
+  feedback, conversation history, private reasoning, mutation authority, or
+  follow-up. It inspected the whole target and returned one advisory packet.
+- **Result:** Four actionable findings: the active-execution Plan Review
+  receiver loop; missing upstream composition and exact section anchors; a
+  stale roadmap next-action pointer; and non-reproducible, contradicted
+  Automated Evidence 1-2. No other material defect was reported.
+
+### Upstream Verify and presiding checks
+
+- **Completeness:** OpenSpec reports `71/71` tasks complete. The nine delta
+  specifications contain 49 requirements and 211 scenarios. Task and artifact
+  presence pass, but Tasks 10.2-10.3 are not substantively complete because
+  required composition and reproducible proof are missing.
+- **Correctness and coherence:** Do not pass. Findings 11-12 expose routing and
+  upstream-load defects; Finding 13 exposes roadmap/delivery state divergence;
+  Finding 14 invalidates the current passing evidence claims.
+- **Validation:** The exact package invocation
+  `npx --yes @fission-ai/openspec@1.6.0 validate unify-governed-review --strict`
+  passed; the corresponding `validate --all --strict` passed all 13 targets;
+  and
+  `git diff --check 27ea1fa..0f81b10` passed. These validators do not establish
+  semantic route correctness or evidence reproducibility.
+- **Automatic-handoff reproduction:** A focused text assertion returned false
+  for both an explicit no-control-return rule in the Change Execute terminal
+  instructions and an explicit immediate successor-entry rule. The observed
+  run likewise returned after Execute rather than entering Change Review.
+
+### Evidence and acceptance status
+
+- **Automated Evidence 1:** `failed / correction required`. The Plan Review
+  loop, missing upstream composition, and absent exact anchors contradict its
+  route and load-map claims; the supplied summary is not independently
+  reproducible.
+- **Automated Evidence 2:** `failed / correction required`. The required
+  active-execution Stage 2 path is not receiver-safe, and the supplied summary
+  is not independently reproducible.
+- **Automated Evidence 3:** `pending / correction required`. The corrected plan
+  received isolated Plan Review and this delivery received isolated Change
+  Review, but the automatic Execute-to-Review continuation failed in the real
+  run. The installed-project demonstration remains delegated to
+  `add-toolkit-installation`.
+- **Human Acceptance 1 and Human Acceptance 2:** `blocked`. Stage 2 has
+  acceptance-blocking findings, so neither acceptance observation opens and no
+  owner acceptance is inferred.
+- **Review result:** `Corrections required`. The exact linked successor scope
+  and roadmap alignment action are recorded in `findings.md`; Change Complete
+  is not eligible.
+- **Limitation:** Repository-local prompt contracts can explicitly prohibit
+  premature control return and require immediate lifecycle continuation, but
+  cannot guarantee behavior by an external runtime that does not execute those
+  contracts. No external harness, installation, push, or publication was
+  tested in this review.
