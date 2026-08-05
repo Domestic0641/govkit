@@ -971,13 +971,14 @@ labelled detailed zoom expands that one box and does not define a second
 
 ## Standards model
 
-The accepted baseline currently has eleven shared standards:
+The accepted baseline currently has twelve shared standards:
 
 - `architecture-and-design.md`
 - `change-boundaries.md`
 - `coding.md`
 - `documentation.md`
 - `documentation-map.md`
+- `isolated-agent-profiles.md`
 - `operations-and-handoffs.md`
 - `planning-and-exploration.md`
 - `review-and-response.md`

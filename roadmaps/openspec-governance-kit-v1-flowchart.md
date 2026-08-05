@@ -285,7 +285,7 @@ explicit override.
 flowchart LR
     B[Accepted V1 foundation]
     GI[6. Streamline governance intake<br/>Done]
-    UR[7. Unify governed review<br/>Active - strategic correction reviewed;<br/>plan correction next]
+    UR[7. Unify governed review<br/>Active - Change Review;<br/>acceptance pending]
     TI[8. Toolkit installation<br/>Proposed - pending plan needs requalification]
     TU[9. Toolkit upgrade<br/>Proposed]
     IC[10. Improvement capture<br/>Proposed]

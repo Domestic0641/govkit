@@ -373,3 +373,35 @@ human-oriented source for critical context, decisions, and recommendations.
   corrected architecture. Result `Ready`; amend this review record into the
   safe unpublished working commit, finalize the run, and hand its checkpoint to
   the linked successor Change Update.
+
+## Bounded delivery-alignment correction after Change Review
+
+- **Entry and authority:** Fresh Change Review of delivery `8622b26`, finalized
+  with its same-owner correction at `b47a725`, accepted UR-S1-02 and UR-S1-03.
+  The owner's authorized sequence and the settled item 7 architecture cover
+  this exact bounded support correction. It changes no outcome, status,
+  dependency, sequence, acceptance, completion, or strategic choice.
+- **Authoring scope:** The support brief's standards count and inventory, the
+  roadmap's `Next governed action`, and the maintained flowchart's item 7 state
+  label. This dedicated record is the only Review-owned path. No OpenSpec plan,
+  delivery, accepted specification, pending change, or external surface is in
+  scope.
+- **Run checkpoint:** Immutable base and linked predecessor
+  `b47a72587bad473b69f1d91e3f7dd6feafd1374c`; initial working commit
+  `21cb027a76319768e8c4ed90557b81515ac148ff`; initial tree
+  `cedc996e1f175d075ad95334cea8d91d50ecb75c`.
+- **Bounded Stage 1:** Shared-context review verified only UR-S1-02/03, the
+  delivered neutral profile standard, the twelve-file standards directory,
+  the actual lifecycle at `b47a725`, and the directly affected roadmap support
+  passages. The inventory now includes `isolated-agent-profiles.md`; the
+  pointer returns to active Change Review; and the sequence diagram reports
+  acceptance pending without inferring it.
+- **Shared-context Stage 2:** `accept resolution` for UR-S1-02 and UR-S1-03.
+  The corrected support surfaces match the delivered review architecture and
+  current lifecycle. No new or exposed defect, owner decision, plan change, or
+  new review version was found.
+- **Validation and return:** Exact four-path inspection, twelve-standard
+  inventory check, roadmap/support links, strict UTF-8, the maintained Mermaid
+  sequence render, and `git diff --check` pass. Result `Ready`; finalize one
+  `roadmap:` commit and return its exact packet to bounded shared-context Change
+  Review. Human Acceptance 1-2 remain pending and are not inferred here.

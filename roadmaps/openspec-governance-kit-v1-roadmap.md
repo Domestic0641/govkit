@@ -758,7 +758,8 @@
 
 ## Next governed action
 
-Use `change-update unify-governed-review` to reconcile its complete plan with
-the reviewed strategic correction. The corrected plan must then cross fresh
-Plan Review before execution resumes. This roadmap pointer reports the next
-eligible action and does not itself approve it.
+Return this bounded roadmap-alignment packet to the active Change Review for
+`unify-governed-review`. Change Review must verify the returned support
+surfaces and, only if stable, present Human Acceptance 1 and 2. This roadmap
+pointer reports the next eligible action and does not itself approve
+acceptance or completion.
