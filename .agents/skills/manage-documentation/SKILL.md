@@ -31,6 +31,7 @@ description: Improve the completeness, accuracy, organization, and effectiveness
   [documentation standard](../../../.openspec-kit/standards/documentation.md),
   [documentation map](../../../.openspec-kit/standards/documentation-map.md),
   [review and response standard](../../../.openspec-kit/standards/review-and-response.md),
+  [isolated-agent profile standard](../../../.openspec-kit/standards/isolated-agent-profiles.md),
   [operations standard](../../../.openspec-kit/standards/operations-and-handoffs.md),
   and the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one

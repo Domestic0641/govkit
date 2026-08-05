@@ -1,160 +1,110 @@
 # Operations and handoffs
 
-Use this standard for durable change-local support records, Git checkpoints,
-and governed-action handoffs. The governance contract owns approval and scope
-rules, modes, continuation, stops, safety, the canonical state block, and the
-final control-return semantics.
+Use this standard for support records, Git checkpoints, and governed-action
+handoffs. Governance owns approval, scope, lifecycle, continuation, stops,
+safety, declarations, and control return. The review standard owns review
+pre-flight, stages, dispositions, and correction routing.
 
-## Durable roadmap review records
+## Keep durable records in their owning location
 
-When Roadmap Develop review needs a durable episode, findings, dispositions,
-validation, or limitation record, use one dedicated project-owned file linked
-from the roadmap and its support brief. Keep that operational audit trail out
-of the canonical roadmap and human-oriented strategic brief. The record is
-evidence and does not become a second source of strategy, lifecycle state, or
-authority.
+Roadmap Develop Review uses one dedicated project-owned record linked from the
+roadmap and support brief. It is operational evidence, not a second source of
+strategy, state, or authority.
 
-## Durable change-local records
+Schema artifacts remain authoritative. A change may use plainly named support
+records such as `research.md` or `findings.md` when material content would
+obscure them. These records are not mandatory placeholders, transcripts,
+hidden state, or a parallel task system.
 
-Schema artifacts remain authoritative. When substantial research, findings,
-or approvals would obscure them, an action may create plainly named, linked
-records such as `research.md` or `findings.md` under the change root.
+Before execution, `plan-review.md` records material plan input, Stage 1 packet,
+Stage 2 dispositions, owner decisions, corrections, validation, and result.
+After execution begins, `findings.md` holds material input and dispositions;
+`evidence.md` holds actual proof, review returns, acceptance, completion,
+archive, and roadmap-transition results.
 
-These are proportionate support records, not mandatory placeholders, schema
-artifacts, transcript archives, hidden state, or a parallel task system. Later
-actions inspect relevant visible records as well as CLI-reported artifacts.
+Give each material item a readable section, not a Markdown table. Keep
+`tasks.md` to implementation, documentation, cleanup, validation, and evidence
+preparation. Review, acceptance, completion, archive, and roadmap transitions
+belong to their lifecycle workflows and records.
 
-Before execution, use `plan-review.md` for material human feedback about a
-complete plan and for independent-review packets, results, governing
-dispositions, owner decisions, revisions, and validation. Once execution
-begins, use `findings.md` for material owner input or an agent-produced finding
-that needs assessment, disposition, correction routing, or resolution history.
-Use the shared
-[review and response rules](review-and-response.md) for review entry, both
-finding stages, dispositions, correction returns, acceptance, and convergence.
-Both files are optional when no material item needs a durable record.
+## Resolve overlap proportionally
 
-Give each material item its own readable section, not a Markdown table. Keep
-the stable labels, source, assessment, disposition, route, status, and
-resolution fields required by the shared standard. Keep `findings.md` focused
-on judgment and routing: do not transcribe the conversation, copy the task
-ledger, or duplicate execution evidence.
+Before planning, Apply, isolated Stage 1, and completion or archive, resolve:
 
-Once execution begins, maintain one change-local `evidence.md`. Planning
-artifacts state what must be proved; `evidence.md` records what actually
-happened. Keep stable full `Automated Evidence <number>` and `Human
-Acceptance <number>` labels and record the claim, command or observation,
-result, actor or source, relevant path or commit, and limitation. Append
-independent-review, human-acceptance, completion, archive, and roadmap-transition
-results as those actions occur.
-Keep the file concise, link findings and tasks instead of copying them, and
-preserve it with the change after archive.
+- exact files or repository state the action may change; and
+- minimum files or state its validation, review, acceptance, or completion
+  evidence depends on.
 
-Keep `tasks.md` limited to implementation, required documentation, cleanup,
-validation, evidence collection, and concise evidence status or links.
-Independent review, finding decisions, human acceptance, completion, archive,
-and roadmap transitions belong to their workflows and `evidence.md`, not to
-unfinished delivery checkboxes.
+Important overlap exists when concurrent work changes either set. If it cannot
+affect the named claim, record that boundary and continue. If it makes evidence
+unreliable, repeat only the affected check. If work cannot be separated safely,
+sequence it or return one owner decision. Do not create a repository-wide lock,
+inventory, hidden state file, controller, or default managed worktree.
 
-## Overlap checks
+## Checkpoint one governed workflow run
 
-Before planning, Apply, independent review, and completion or archive, resolve:
+A **governed workflow run** begins with an owner invocation or automatic
+handoff, includes one mutation owner's work, required review, and authorized
+same-owner corrections, and ends stable, stopped, or handed to another
+mutation owner. Its initial mutation, review record, consolidated correction
+batch, shared-context bounded recheck, and at most one newly introduced-defect
+follow-up finalize as one durable commit.
 
-- the files or repository state the action may change; and
-- the minimum files or state its named validation, review, acceptance, or
-  completion evidence depends on.
+Use ordinary, inspectable Git commands:
 
-Important overlap exists when concurrent work changes either set. A dependency
-change does not automatically stop the action. If it cannot affect the named
-claim, record that boundary and continue. If it makes evidence unreliable,
-repeat only the affected check. If work or ownership cannot be separated
-safely, put the actions in sequence or return for an owner decision. Do not
-create a repository-wide inventory, global lock, or default managed worktree.
-
-## Episode-atomic explicit-path checkpoint
-
-Use ordinary, inspectable Git commands. A Roadmap Develop, Change Initiate,
-Change Update, or Change Execute mutation opens one review episode owned by
-that lifecycle mutation owner. The initial mutation, review record,
-consolidated correction batch, bounded recheck, and at most one follow-up for
-a defect newly introduced or exposed by that batch finalize as one durable
-commit. Intermediate handoffs and record writes do not create extra commits.
-
-1. Resolve the Git root and inspect the starting branch, commit, staged,
-   unstaged, deleted, and untracked state.
-2. Name the exact action-owned paths and evidence dependencies, identify
-   overlapping pre-existing or concurrent work, and apply the overlap rules
-   above.
-3. For a review episode, record its id, mutation owner, target, generation,
-   top-level session id or stable declared label, immutable base, expected
-   provisional and final tree, lifecycle prefix and message, and predecessor
-   and successor links. Roadmap, plan, and delivery are separate targets.
-4. Review every action-owned changed file and the relevant diff. Run focused
-   validation and `git diff --check`.
-5. Stage only exact episode-owned paths, inspect staged names and the staged
-   diff, and confirm unrelated work is excluded.
-6. Create the unpublished provisional tip with the mutation owner's prefix:
-   `roadmap:`, `initiate:`, `update:`, or `execute:`. A manual record-only
-   review may instead create one `review:` episode commit. `complete:` remains
-   the prefix for completion.
-7. Give the isolated fresh review owner the immutable base, exact provisional
-   tree and frozen packet. The fresh invocation completes both stages and its
-   review records, returns one consolidated packet, and terminates. Do not
-   resume or follow up with it. The presiding main-agent context applies any
-   authorized same-owner correction and performs every bounded recheck.
-8. Immediately before amending the provisional tip, verify all of the
-   following and fail closed if any fact is missing or false:
-   - the expected commit is unpublished `HEAD`, with the expected tree and
+1. Resolve the Git root and inspect branch, commit, staged, unstaged, deleted,
+   and untracked state.
+2. Name exact run-owned paths and evidence dependencies. Resolve overlap.
+3. Record run id, mutation owner, target, review version, session label,
+   immutable base, expected working/final tree, prefix/message, and predecessor
+   and successor links.
+4. Review every owned file and relevant diff. Run focused validation and
+   `git diff --check`.
+5. Stage only exact owned paths; inspect staged names and diff.
+6. Create one unpublished **working commit** with `roadmap:`, `initiate:`,
+   `update:`, or `execute:`. A manual record-only review may use `review:`;
+   completion uses `complete:`.
+7. Give isolated Stage 1 the immutable base, exact working commit/tree, frozen
+   scope packet, rigor, and output contract. It writes nothing and terminates
+   after one advisory packet. Shared-context Stage 2 writes records, routes
+   corrections, and performs bounded rechecks.
+8. Immediately before amendment, verify all of the following; missing evidence
+   fails closed:
+   - expected working commit is unpublished `HEAD` with expected tree/parent;
+   - no known publishing ref contains it and no dependent commit names it as
      parent;
-   - no known local or remote publishing ref contains the tip and no reachable
-     dependent commit names it as a parent;
-   - staged, unstaged, untracked, and deleted paths are all episode-owned;
-   - the recorded base is an ancestor and every evidence dependency remains
-     reliable; and
+   - staged, unstaged, untracked, and deleted paths are run-owned;
+   - immutable base remains an ancestor and evidence dependencies are reliable;
    - focused validation and `git diff --check` pass.
-9. Amend only that safe provisional tip, preserving its mutation-owner prefix
-   and message. During the episode report the immutable base and current tree;
-   report the final commit SHA only after the last amendment.
-10. Finalize the current episode before a cross-lifecycle mutation handoff, a
-    qualified stop, renewed-fresh return, unsafe-amend boundary, or owner
-    response wait. The next mutation owner or later qualified response opens a
-    linked successor episode from the finalized commit and never reopens the
-    predecessor.
-11. Report the final commit, evidence, predecessor and successor links,
-    limitations, and remaining dirty paths.
+9. Amend only that safe working commit and preserve its mutation-owner prefix
+   and message. Report immutable base and current tree during the run; report
+   final commit only after the last amendment.
+10. Finalize before a cross-owner handoff (for example, Execute -> Update or
+    Initiate -> Update), qualified stop, unsafe-amend boundary, or owner-
+    response wait. The next mutation owner opens a linked
+    successor run from the finalized commit and never reopens the predecessor.
+    **Published or depended-on working commit -> finalize; linked successor; no
+    amendment.**
+11. Report final commit, evidence, predecessor/successor links, limitations,
+    and remaining dirty paths.
 
 A governed skill invocation includes local checkpoint permission for its exact
-action-owned paths. It never implies push, publication, deployment, destructive
-recovery, history rewriting outside the safe unpublished episode tip, or
-permission to include unrelated dirt. A pending result returned at a qualified
-stop finalizes its safe episode so a fresh session can reconstruct it. A
-read-only or no-op action creates no commit; a manual review that writes a
-record may create the one permitted record-only episode commit.
+owned paths. It never implies push, publication, deployment, destructive
+recovery, history rewriting outside the safe working commit, or permission to
+include unrelated dirt. Do not commit failed validation, unsafe partial state,
+or inseparable overlap unless the owning lifecycle explicitly requires an
+evidence-only recovery record.
 
-Do not automatically commit a failed validation, unsafe partial state, or
-inseparable overlap. A lifecycle workflow may commit an evidence-only recovery
-record after partial failure only when its own contract requires that durable
-record and the affected paths remain safe and exact.
-
-This procedure requires no controller, lifecycle mutex, hidden phase state,
-phase-session file, generated inventory, or default kit-managed worktree.
-
-## Handoff
+## Hand off exact state
 
 Report:
 
-- the phase, lifecycle position or current gate, selected target, and roadmap
-  relationship when present;
-- completed results and project-owned files changed;
-- artifacts and visible support records, including `evidence.md` once
-  execution has begun;
-- validation, real-use evidence, review and acceptance status, and
-  limitations;
-- checkpoint state and remaining unrelated dirt; and
-- exactly one recommended next governed action and the exact owner permission
-  required before that action can begin.
+- phase, lifecycle gate, target, and roadmap relationship;
+- completed result and project-owned files changed;
+- artifacts and visible support records;
+- validation, real-use evidence, review/acceptance status, and limitations;
+- checkpoint and unrelated dirt; and
+- exactly one recommended next governed action plus required owner permission.
 
-End with the brief final footer and control-return line defined by
-[governance](../GOVERNANCE.md#handoff-and-final-footer). Governance owns the
-footer schema. The handoff reports the current frame; it does not activate a
-gate, qualify the recommended action, or authorize it.
+End with the Governance footer. A handoff reports the current frame; it does
+not activate a gate or authorize the next action.

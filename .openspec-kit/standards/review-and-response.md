@@ -1,373 +1,210 @@
 # Review and response
 
-Use this standard after Governance has qualified an eligible roadmap, complete
-plan, or completed delivery for review. It owns review entry, mode, Plan Review
-rigor, finding intake and disposition, correction returns, acceptance
-responsibilities, isolated-agent profiles, and convergence.
+Use this standard after Governance qualifies an eligible roadmap, complete
+plan, or completed delivery for review. Governance remains the only owner of
+lifecycle state, input classification, authority, scope, routing, declarations,
+transitions, and stops.
 
-[Governance](../GOVERNANCE.md) remains the only owner of lifecycle state,
-input classification, authority, scope, routing, declarations, transitions,
-and stops. Roadmap Develop review mode, Plan Review, and Change Review own
-dispositions, review records, and safe episode checkpointing while remaining
-read-only for reviewed meaning and delivery. Change Update and Change Execute own
-approved mutations.
+Roadmap Develop Review, Plan Review, and Change Review use one procedure:
 
-In this standard, the **review owner** is Roadmap Develop in review mode, Plan
-Review, or Change Review. For a fresh result, that workflow runs in one
-context-isolated lifecycle-review context and owns both review stages, records,
-and safe episode checkpointing. It is not an authoring or execution context and
-does not launch a nested independent reviewer. Verify, an Explore probe, and a
-fresh reader are advisory inputs. None of those advisers records,
-dispositions, routes, or mutates the result.
+1. shared-context pre-flight verifies the review packet and chooses Stage 1;
+2. Stage 1 receives supplied input and challenges the result; and
+3. shared-context Stage 2 assesses and dispositions every item, owns records
+   and checkpoints, and returns a stable result or exact correction route.
+
+Roadmap Develop Authoring, Change Initiate, Change Update, and Change Execute
+own authorized mutations. Review workflows remain read-only for the roadmap,
+plan, and delivery meaning they review.
 
 ## Enter the owning review process
 
-Every completed mutation of a governed result enters review before that result
-is stable:
+Every completed governed mutation enters review before its result is stable:
 
-- Roadmap Develop reviews its roadmap or governed support-surface mutation.
-- Change Initiate hands the first complete plan to Plan Review.
-- Change Update hands every checkpointed complete-plan mutation to Plan Review.
-- Change Execute hands first delivery and every later delivery mutation to
-  Change Review.
+- Roadmap Develop mutation -> Roadmap Develop Review;
+- first complete plan from Change Initiate -> Plan Review;
+- every complete-plan mutation from Change Update -> Plan Review; and
+- every completed delivery mutation from Change Execute -> Change Review.
 
-A review-only record or checkpoint write does not trigger review unless it
-changes evidence supporting a reviewed claim. Repository state never activates
-a workflow.
+An owner may request review of an eligible current result without a preceding
+mutation. That request authorizes inspection, findings, recommendations,
+dispositions, records, and checkpointing only. It does not authorize a roadmap,
+plan, implementation, acceptance, or completion mutation.
 
-An owner may request review of an eligible current roadmap, complete
-pre-execution plan, or completed delivery without a preceding mutation. The
-request authorizes review inspection, findings, recommendations, dispositions,
-records, and safe episode checkpointing only. It does not authorize roadmap,
-planning, implementation, acceptance, or completion mutation. A correction
-needs separately qualified Direction or authority already held by the
-presiding workflow.
+A record write triggers review only when it changes evidence supporting a
+reviewed claim. For example, correcting a command result that a pass relies on
+reopens that affected proof; recording an unchanged disposition does not.
+Repository state alone never activates a workflow.
 
-## Select fresh or bounded mode and target generation
+## Run shared-context pre-flight
 
-Review operates in one of two modes:
+The review workflow stays in the shared context window of its source mutation
+workflow. Before Stage 1, verify:
 
-- **Fresh independent review:** the review-owning workflow runs in one
-  context-isolated, review-only context that receives a frozen bounded packet
-  and no authoring or execution conversation. It owns Stage 1, Stage 2, its
-  review records, and safe episode checkpointing without launching a nested
-  reviewer.
-- **Bounded main-context review:** the presiding main-agent context reviews
-  only the returned mutation and its directly affected context. It dispatches
-  no reviewer and does not call this mode independent.
+- lifecycle eligibility, target, roadmap relationship, authority, and record
+  path;
+- immutable base, current working commit/tree, and prior/current checkpoints;
+- implemented finding labels or completed task labels;
+- exact changed paths and directly affected context;
+- invalidated and preserved protected-meaning, proof, risk, and acceptance
+  claims; and
+- limitations, uncertainty, overlap, and evidence dependencies.
 
-Fresh mode selects the `independent-review` profile. The similarly named
-`fresh-reader` profile is only for documentation-comprehension assessment and
-never satisfies independent review of a roadmap, plan, or delivery.
+Missing, stale, conflicting, or unreconstructable facts fail closed. Requalify
+an unbounded result. Do not choose bounded review merely because the mutation
+workflow describes itself as small.
 
-A new roadmap, first complete plan, and first completed delivery always use
-fresh mode. A later result is a new target generation only when its core
-outcome, principal requirements, architecture or authority model, major risk,
-or proof strategy changes enough to invalidate the prior judgment. File count,
-wording, terminology, formatting, record placement, and permission cleanup do
-not establish a new generation. A later correction may use bounded mode only
-when the mutation return reliably identifies the changed surfaces, directly
-affected context, invalidated claims, preserved claims, and limitations.
+### Decide whether Stage 1 is isolated or bounded
 
-Record the fresh-review budget key as `(top-level session, lifecycle owner,
-target, generation)`. Roadmap, plan, and delivery are distinct targets. One
-target generation may launch at most one fresh lifecycle-review invocation in
-one top-level session. If correction during active fresh review creates a
-successor generation, finalize the predecessor episode and return a frozen
-successor packet for a new top-level session even though that generation has
-not consumed its own allowance.
+A **review version** is a roadmap, plan, or delivery state whose consequential
+protected meaning may rely on one independent judgment. Any change that
+invalidates a relied-upon claim creates a new review version. Core outcome,
+requirements, architecture, authority, major risk, and proof strategy are
+examples, not a closed list; interfaces, behavior, state, data flow,
+dependencies, security, permissions, migration, operations, failure/recovery,
+compatibility, documentation, evidence, and acceptance may also control it.
 
-The fresh invocation is terminal after it completes Stage 1, Stage 2, its
-review records, and one consolidated packet. Never resume, follow up with, or
-replace it for bounded work. The presiding main-agent context applies every
-authorized correction and performs every bounded recheck. A finding never
-launches another reviewer directly.
+Use isolated read-only Stage 1 for a new roadmap, first complete plan, first
+completed delivery, or new review version. Use bounded shared-context Stage 1
+only when the packet reliably limits review to implemented findings or
+completed tasks and their direct effects. Wording, formatting, file count, and
+record placement alone do not create a review version unless they invalidate
+judgment.
 
-Use one mutation-owner review episode for a stable result and its reliable
-same-owner bounded corrections. Complete Stage 1 before forming one
-consolidated correction batch. After the main-context bounded recheck, permit
-at most one further batch for a defect newly introduced or newly exposed by
-the first batch. Another blocking cycle stops for owner judgment,
-requalification, or the exact missing authority.
+Roadmap, plan, and delivery are distinct targets. Record the budget key as
+`(top-level session, lifecycle owner, target, review version)`. A finding never
+launches another reviewer.
 
-## Calibrate Plan Review rigor
+## Calibrate Roadmap and Plan Review rigor
 
-Every Plan Review, in either mode, records the effect of scope, risk,
-complexity, uncertainty, reversibility, invalidated claims, and credible
-alternative value. File count, document length, task count, and isolation do
-not determine rigor.
+Record the effect of scope, risk, complexity, uncertainty, reversibility,
+invalidated claims, and credible alternative value. Select:
 
-Select one tier:
+1. **Verification** for narrow, reversible, directly supported results.
+2. **Focused challenge** for bounded risks, assumptions, or alternatives.
+3. **Deep challenge** for consequential interactions, uncertainty, or several
+   credible approaches.
+4. **Adversarial premise review** for high-risk, difficult-to-reverse,
+   complex, or alternative-rich framing.
 
-1. **Verification:** confirm direct correctness, coherence, and proof for a
-   narrow, reversible, directly supported result.
-2. **Focused challenge:** challenge one or more bounded risks, assumptions, or
-   alternatives.
-3. **Deep challenge:** investigate consequential interactions, uncertainty,
-   or several credible approaches.
-4. **Adversarial premise review:** actively challenge the problem framing,
-   premises, architecture, and alternatives when failure is high-risk,
-   difficult to reverse, complex, or alternative-rich.
+Deep and Adversarial Stage 1 require read-only OpenSpec Explore as described by
+the planning-and-exploration standard. Rigor is independent of isolation and
+the host's actual model selector.
 
-Deep challenge and Adversarial premise review require the stronger reasoning
-escalation defined by the selected isolated-agent profile. Review rigor remains
-unchanged when the host substitutes another model or reasoning setting.
+## Complete Stage 1
 
-## Receive every review item in Stage 1
-
-Stage 1 preserves human Feedback, qualified human Direction, upstream
-verification output, review-workflow findings, and read-only Explore results
-without collapsing their source or authority.
-
-New Direction first returns to Governance qualification. Stage 1 records it
-as qualified Direction only after Governance establishes its exact authority;
-otherwise it remains supplied input without mutation power.
-
+Stage 1 preserves human Feedback, qualified Direction, upstream verification,
+Explore output, and reviewer findings without collapsing source or authority.
 Give every material item a stable full label: `Feedback Item <number>` for
-owner or other supplied input and `Review Finding <number>` for an additional
-agent-discovered defect. Never renumber a label. Record:
+supplied input and `Review Finding <number>` for an additional reviewer defect.
+Record source, target/checkpoint, claim, affected surface, evidence,
+confidence/limitation, suggested remedy, and whether human input is Feedback or
+already-qualified Direction.
 
-- source, reviewed target, and checkpoint;
-- claim or concern and affected surface;
-- evidence and confidence or limitation;
-- suggested remedy when supplied; and
-- whether the input is Feedback or already-qualified Direction.
+When pre-flight selects isolation, use the `stage-1-reviewer` profile through
+the neutral [isolated-agent profile standard](isolated-agent-profiles.md). The
+agent receives only the frozen packet, returns one labeled advisory packet,
+writes nothing, and terminates. Never resume or follow up with it. Bounded Stage
+1 runs in the shared context and dispatches no reviewer.
 
-Findings and Feedback are advisory. Direction supplies only the exact
-authority Governance qualified. Agreement among sources increases evidence;
-it never creates mutation authority.
+## Complete shared-context Stage 2
 
-## Assess and disposition every item in Stage 2
+For every item:
 
-Before deciding a response:
+1. state the concern, request, or alternative;
+2. verify the material claim;
+3. identify every approved decision it may affect;
+4. recover evidence, rationale, assumptions, constraints, and rejected paths;
+5. inspect current implementation and primary evidence when relevant;
+6. trace changed and directly affected requirement, behavior, architecture,
+   implementation, documentation, dependency, operation, security, migration,
+   failure, recovery, rollback, validation, evidence, acceptance, roadmap,
+   overlap, and risk surfaces;
+7. classify the response;
+8. record `accept`, `reject`, `defer`, or `pending owner decision` and one
+   governing recommendation; and
+9. determine authority, exact affected surfaces, and lifecycle route.
 
-1. State the concern, requested change, or alternative.
-2. Verify the material claim.
-3. Identify every approved decision it may affect.
-4. Recover relevant evidence, rationale, assumptions, constraints, and
-   rejected paths.
-5. Inspect current implementation and primary evidence where they can change
-   the answer.
-6. Trace the changed and directly affected requirement, behavior,
-   architecture, implementation, documentation, dependency, operation,
-   security, migration, failure, recovery, rollback, validation, evidence,
-   acceptance, roadmap, active-work, overlap, and risk surfaces.
-7. Classify the response.
-8. Form one governing recommendation and record `accept`, `reject`, `defer`,
-   or `pending owner decision`.
-9. Determine available authority, any owner decision, the exact affected-
-   surface set, and the lifecycle route.
+Response classes are no change, bounded correction, material plan change,
+strategic change, and independent outcome. Protected meaning includes every
+settled consequential outcome, requirement, behavior, architecture, ownership,
+interface, state, data flow, dependency, sequence, security, permission,
+privacy, migration, operation, failure/recovery, rollback, compatibility,
+deployment, documentation, validation, evidence, acceptance, constraint,
+non-goal, assumption, rationale, and rejected alternative.
 
-Use these response classes:
+If Stage 1 produces no item requiring disposition or correction, record any
+supplied nonblocking items, perform scoped validation and the applicable
+evidence or acceptance check, and return the stable result.
 
-- **No change:** no correction is warranted.
-- **Bounded correction:** expression or delivery is aligned with unchanged
-  protected meaning and no material consequence is added.
-- **Material plan change:** a settled consequential plan element changes and
-  needs coherent Change Update followed by Plan Review.
-- **Strategic change:** a roadmap objective, item, sequence, dependency,
-  boundary, or planned proof changes and routes to Roadmap Develop.
-- **Independent outcome:** the result has its own present value, risk, proof,
-  or safe-delivery boundary and routes to a separate change.
+## Decide authority and route corrections
 
-Protected meaning includes settled outcome, audience, requirements, behavior,
-architecture, ownership, interfaces, state, data flow, tools, packages,
-protocols, services, mechanisms, dependencies, sequence, security,
-permissions, privacy, migration, operations, failure, recovery, rollback,
-compatibility, deployment, documentation, validation, evidence, acceptance,
-constraints, non-goals, assumptions, rationale, and rejected alternatives.
+A finding and recommendation are advisory. Stage 2 may automatically route a
+bounded correction only when it is exact, preserves protected meaning, fits
+already-qualified scope/paths/permissions/effects/risk/acceptance, leaves no
+consequential choice, and returns for review. Otherwise stop for the exact
+authority, decision, strategic route, separate outcome, or requalification.
 
-The affected-surface set bounds a later authorized mutation and names the
-proof and review that must be reconsidered. Assessment and recommendation do
-not grant authority.
+- Roadmap correction -> Roadmap Develop.
+- Complete-plan correction -> Change Update -> Plan Review.
+- Implementation-only correction -> Change Execute -> Change Review.
+- Plan-changing delivery correction -> Change Update -> Plan Review -> Change
+  Execute -> Change Review, after the corrected plan is stable and authority
+  remains applicable.
 
-## Decide when owner judgment or authority is required
+Change Review normally recommends that the owner invoke Change Execute for
+incomplete delivery. It auto-routes only when already-qualified execution
+authority covers the exact correction.
 
-Owner judgment is required only when evidence, requirements, standards, and
-existing decisions do not determine one response; more than one credible
-response remains; and the choice can materially affect a consequential
-boundary. Present the exact decision, credible options, consequences,
-evidence, uncertainty, recommendation, and blocked effect.
+Every mutation return contains the run base, current working commit/tree,
+prior checkpoints and predecessor/successor links, implemented labels, exact
+changed and directly affected surfaces, invalidated/preserved claims,
+limitations, and `bounded run continuation`, `new review version requires
+isolated Stage 1`, or `unbounded - requalification required`.
 
-A review owner may route a bounded correction automatically only when all of
-these are true:
+The mutation owner validates but never certifies the return. Shared Stage 2
+performs the bounded recheck. Permit one further correction batch only for a
+defect newly introduced or exposed by the consolidated batch; another blocking
+cycle stops.
 
-- the correction is warranted and exact;
-- protected meaning remains unchanged;
-- paths, scope, permissions, external or destructive effects, risk, and
-  acceptance consequences fit existing qualified presiding-workflow
-  authority;
-- no consequential human choice remains; and
-- the mutation workflow will return its checkpoint and impact for review.
+## Keep commits with governed workflow runs
 
-Otherwise stop for the exact authority, decision, strategic route, separate
-outcome, or requalification. A manual review request without separate mutation
-authority always stops before a recommended mutation.
+A **governed workflow run** begins with an owner invocation or automatic
+handoff, includes one mutation owner's work, required review, and authorized
+same-owner corrections, and ends stable, stopped, or handed to another
+mutation owner. It finalizes one durable commit.
 
-## Route corrections and verify their return
+The [operations standard](operations-and-handoffs.md#checkpoint-one-governed-workflow-run)
+exclusively owns reusable staging, working-commit, amendment-safety,
+publication/dependency, validation, and finalization mechanics. Skills supply
+only local paths, evidence dependencies, prefix, message, handoff, and stops.
 
-- Roadmap correction belongs to Roadmap Develop.
-- Complete-plan correction belongs to Change Update and returns automatically
-  to Plan Review.
-- Implementation-only correction belongs to Change Execute and returns
-  automatically to Change Review.
-- A delivery correction that changes the plan goes through Change Update,
-  automatic Plan Review, and then Change Execute only after the corrected plan
-  is stable and execution authority remains applicable.
+Before a cross-owner correction, finalize the source run and open a linked
+successor run. Never reopen a finalized predecessor. A manual record-only
+review may create one `review:` run commit.
 
-For a roadmap-driven delivery, Change Review assesses alignment in both
-directions among the roadmap, approved plan, and actual result. When roadmap
-and plan both need material correction, record one recommended end state,
-separate affected surfaces and authorities, and the dependency order. Roadmap
-Develop normally establishes the strategic target before Change Update
-reconciles the plan. Execution remains blocked until both reviewed surfaces
-are aligned. Stop for owner judgment when evidence cannot determine one end
-state or safe order.
-
-Every Change Update or Change Execute mutation return contains:
-
-- the immutable episode base and current unpublished provisional tree;
-- prior review and mutation checkpoints and predecessor/successor links;
-- exact changed surfaces and directly affected context;
-- invalidated and preserved validation, evidence, acceptance, failure,
-  recovery, security, permission, external-effect, and risk claims;
-- limitations and unresolved uncertainty; and
-- one justified identity: `bounded episode continuation`, `new-session fresh
-  renewal required`, or `unbounded - requalification required`.
-
-The review owner verifies this identity against Git and durable records.
-Mutation workflows validate their work but never certify their review scope or
-result. The presiding main-agent context performs bounded review after every
-returned mutation until stable or until the one permitted newly introduced-
-defect batch is spent, one exact owner decision or authority gap remains, or
-requalification or new-session renewal is required.
-
-## Finalize one commit per review episode
-
-One lifecycle mutation owner owns each roadmap, plan, or delivery review
-episode. Its initial mutation, review record, consolidated correction batch,
-main-context bounded recheck, and permitted newly introduced-defect follow-up
-finalize as one durable commit. A manual record-only review may create one
-episode commit.
-
-Record the episode id, lifecycle owner, target, generation, top-level session
-id or stable declared label, immutable base, provisional and final tree,
-lifecycle prefix and commit message, and predecessor and successor links.
-During the episode return the immutable base and current tree; report the
-final commit only after the last amendment.
-
-The mutation owner may amend the provisional tip only when all of these facts
-are verified immediately before amendment:
-
-- it is unpublished `HEAD` with the expected tree and parent;
-- no known publishing ref contains it and no reachable dependent commit names
-  it as a parent;
-- staged, unstaged, untracked, and deleted paths are all episode-owned;
-- the base remains an ancestor and evidence dependencies remain reliable; and
-- focused validation and `git diff --check` pass.
-
-Missing evidence fails closed. Preserve the mutation owner's `roadmap:`,
-`initiate:`, `update:`, or `execute:` prefix and message. Do not absorb
-unrelated paths or rewrite a published, dependent, non-`HEAD`, or unreliable
-tip.
-
-Finalize the current episode before a cross-lifecycle mutation handoff,
-qualified stop, renewed-fresh return, or unsafe-amend boundary. The next
-mutation owner or a later qualified owner response opens a linked successor
-episode from the finalized commit and never reopens the predecessor. A
-presiding main-agent context may bounded-review a reliable linked successor
-for the same target generation without dispatching a reviewer.
-
-## Keep acceptance with its lifecycle owner
+## Keep acceptance with its owner
 
 Plan Review assesses every planned Automated Evidence and Human Acceptance
-label for a clear claim, proportional and feasible method, expected result,
-timing, stable identity, and coverage of material risk. Before stable-plan
-return it previews what execution must prove and what the owner will later
-observe or decide, explains why each human gate remains, and invites feedback
-or questions. It never records that preview as acceptance.
+label for a clear claim, proportional feasible method, expected result, timing,
+stable identity, and material-risk coverage. It previews later obligations and
+invites questions without recording acceptance.
 
-Change Review independently verifies every delivered Automated Evidence
-result in Stage 1 and dispositions proof gaps in Stage 2. Only after Stage 2 is
-stable does it determine acceptance readiness and present every remaining
-Human Acceptance label with its evidence, requested observation or decision,
-expected result, and safe alternatives. It accepts a combined response or
-guides the owner item by item, preserves unaffected results, repeats only
-invalidated observations, and never infers acceptance.
+Change Review verifies every delivered Automated Evidence result in Stage 1
+and dispositions proof gaps in Stage 2. Only after Stage 2 is stable does it
+present remaining Human Acceptance labels with evidence, requested observation
+or decision, expected result, and safe alternatives. It preserves unaffected
+results, repeats only invalidated observations, and never infers acceptance.
 
-## Select an isolated-agent profile
+## Preserve records without recursive review
 
-The declarative configuration at
-[`../config/isolated-agent-profiles.json`](../config/isolated-agent-profiles.json)
-maps two semantic profiles to harness selectors:
+Roadmap Develop Review records material runs in the dedicated linked roadmap
+review record. Before execution, use `plan-review.md`. After execution begins,
+use `findings.md` for material items/dispositions and `evidence.md` for proof,
+review returns, acceptance, and limitations. Do not create empty findings
+records or copy complete proof into them.
 
-- `independent-review` challenges a frozen governed result with advanced
-  critical reasoning.
-- `fresh-reader` tests comprehension of a restricted documentation packet
-  using the least expensive suitable capability.
-
-Each profile declares its role, purpose, minimum capability, fresh-context
-isolation, bounded packet, role-scoped permission, record fields, escalation,
-and fallback. `independent-review` permits only review-owned record and
-checkpoint writes and forbids mutation of reviewed meaning or delivery;
-`fresh-reader` remains read-only. Every enabled harness must map both required
-profiles. Unknown
-required profiles, missing common fields, incomplete enabled-harness mappings,
-unsupported reasoning values, or empty fallback values fail closed. A future
-harness mapping is valid only when it satisfies the same contract; its
-presence does not claim that adapter is installed or enabled.
-
-The initial Codex mapping requests `gpt-5.6-sol` with medium reasoning for
-`independent-review` and high reasoning for Deep challenge, Adversarial
-premise review, or equivalent high-risk work. It requests `gpt-5.6-terra`
-with low reasoning for `fresh-reader`, medium reasoning for consequential
-routing, permission, safety, or relationship passages, and the independent-
-review capability floor only when required by complexity.
-
-Record profile, harness, requested and actual model and reasoning when known,
-escalation or override, fallback, findings, and limitations. If selectors are
-unavailable, use the best suitable isolated fallback; use the role-owned
-manual fresh-task or labeled simulated-reader path when isolation is
-unavailable. Never claim a requested configuration ran when the host does not
-expose or honor it. Profile selection grants no mutation authority.
-
-## Compose read-only Explore only for adversarial Plan Review
-
-Adversarial Plan Review may follow the installed `openspec-explore` skill as a
-read-only probe of premises, counterexamples, alternatives, trade-offs, and
-reversibility. Supply the frozen review packet without the authoring
-conversation or private reasoning. Explore creates no artifact, performs no
-implementation, auto-captures no future idea, and returns only advisory input
-to Stage 1. This narrow composition does not expand ordinary Explore.
-
-## Preserve records and prevent recursive review
-
-Roadmap Develop review mode records episodes in the dedicated project-owned
-roadmap review record linked from the roadmap and its human-oriented support
-brief; it does not put the operational history into those strategic surfaces.
-Before execution, `plan-review.md` records episodes, mode, rigor, packet,
-configuration, Stage 1 inputs, Stage 2 assessment and dispositions, authority,
-correction identity, acceptance preview, validation, and status. After
-execution, `findings.md` holds material items and dispositions while
-`evidence.md` holds actual proof, review returns, acceptance, and limitations.
-Do not create an empty findings record.
-
-For each material item, preserve its source and checkpoint, input or finding,
-evidence and assessment, governing disposition and recommendation, separately
-recorded owner decision when needed, exact affected-surface set, correction
-route, status, resolution evidence, validation, and limitations. Keep records
-concise and link delivery proof rather than copying it.
-
-Only the governing review owner writes review records and performs safe
-episode checkpointing. A separately consulted adviser, Verify, Explore probe,
-or fresh reader never writes repository records or launches a reviewer. The
-review owner never launches a nested independent reviewer. A fresh invocation
-ends after its one consolidated packet; the presiding main agent performs all
-bounded rechecks. A new-generation return closes the predecessor and waits as
-a frozen packet for a new top-level session rather than opening or resuming a
-reviewer in the current session.
-
-After a stop, exact owner approval or a decision re-enters Governance
-qualification. Changed Direction, decline, or deferral re-enters Stage 2
-assessment. Unresolved input remains stopped. No response jumps directly to
-mutation.
+For every material item preserve source/checkpoint, evidence, assessment,
+disposition/recommendation, owner decision when needed, affected surfaces,
+route, status, resolution evidence, validation, and limitation. Isolated Stage
+1, Verify, Explore, and fresh readers never write repository records or launch
+reviewers. Shared Stage 2 owns review records and checkpoint writes.

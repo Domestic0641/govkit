@@ -1,155 +1,74 @@
 ---
 name: change-execute
-description: Implement or resume one approved OpenSpec change through complete delivery, evidence, checkpoint, and automatic Change Review handoff.
+description: Implement or resume one stable Plan-Reviewed OpenSpec change through complete delivery, evidence, checkpoint, and Change Review pre-flight.
 ---
 
 # Execute a change
 
-## Eligibility
+## Eligibility and inputs
 
-- Use this skill to implement or resume exactly one complete, stable,
-  Plan-Reviewed OpenSpec plan.
-- An exact owner invocation naming the complete unchanged pending plan supplies
-  plan-and-execute approval only after this gate passes. Unchanged approved
-  partial execution remains eligible for its remaining scope.
-- Send changed planning to Change Update, incomplete planning to Change
-  Initiate, strategy to Roadmap Develop, and completed delivery to Change
-  Review.
-- End execution after creating the provisional episode tip and automatic fresh
-  Change Review handoff; never review or certify delivery itself.
+- Use for one complete stable Plan-Reviewed plan under exact execution
+  authority. Route changed planning to Update, incomplete planning to Initiate,
+  strategy to Roadmap Develop, and completed delivery to Change Review.
+- Read root instructions, Governance when required, change-boundary,
+  architecture, operations, coding, testing/evidence, documentation/map,
+  review/response, project standards, complete plan, roadmap, records,
+  delivery history, overlap, and evidence dependencies.
+- Run `openspec status --change <name> --json` and `openspec instructions apply
+  --change <name> --json`; compose installed `openspec-apply-change`.
 
-## Required inputs
+## Authority gate and declaration
 
-- Read root `AGENTS.md`; inherit a reliable frame or read full Governance when
-  required.
-- Read change-boundary, architecture, operations, coding, testing/evidence,
-  documentation, documentation-map,
-  [review-and-response](../../../.openspec-kit/standards/review-and-response.md),
-  and applicable project standards.
-- Run `openspec status --change <name> --json` and
-  `openspec instructions apply --change <name> --json`; use any reported store
-  id on follow-up commands.
-- Read every schema-reported context file, stable Plan Review checkpoint,
-  roadmap trace or standalone status, dependencies, Apply progress, tasks,
-  findings, evidence, delivery, and action-owned history.
-- Resolve implementation, documentation, cleanup, validation, evidence,
-  task-ledger, checkpoint paths, and minimum evidence dependencies.
-- Compose installed `openspec-apply-change` for schema context, progress,
-  instructions, and the implementation loop.
-
-## Authority gate
-
-- **Entry:** One stable complete plan may enter or resume execution.
-- **Pass:** The plan is unchanged, dependency-ready, approved by exact owner
-  invocation or durable earlier authority, current progress is trustworthy,
-  paths are separable, and overlap and safety checks pass.
-- **Return:** Route changed planning, missing dependencies, ambiguous
-  ownership, unsafe overlap, or missing authority to its owner.
-- **Mutations while unresolved:** None.
-- **Stop:** Do not declare execution or write evidence before the gate passes.
-
-When it passes, emit the Governance declaration with `Phase: execution`, exact
-authority, mode, change and roadmap item, approved paths, and checkpoint.
-Record authority and scope in `evidence.md`.
+Pass only when plan/checkpoint are unchanged and stable, dependencies are
+ready, exact execution authority exists, progress is trustworthy, and paths
+and overlap are safe. Declare `Phase: execution`, lifecycle position, exact
+authority, mode, change/roadmap item, approved paths, and checkpoint.
 
 ## Procedure
 
-1. For partial work, compare Apply progress, tasks, evidence, findings,
-   delivery, and action-owned history only far enough to establish remaining
-   scope. Never trust a checkbox without proof.
-2. Follow upstream Apply's context, dynamic instruction, and task loop. Keep
-   changes minimal and complete every approved implementation,
-   documentation, cleanup, validation, evidence, and ledger action while no
-   canonical stop applies.
-3. Complete documentation in the same loop using its planned audience,
-   owning document, action, references, and proof.
-4. For every substantively new or rewritten documentation surface, run the
-   documentation standard's fresh-reader check. Select the semantic
-   `fresh-reader` profile through the shared configuration; retain the
-   documentation-owned packet, rubric, timing, advisory boundary, and comment
-   disposition. Record requested and actual settings, fallback, and
-   limitations.
-5. Record actual behavior, commands, observations, results, paths or commits,
-   and limitations under every stable evidence and acceptance label.
-6. Mark each task complete immediately after implementation and required proof
-   exist. Keep review, acceptance, completion, archive, and roadmap results
-   outside `tasks.md`.
-7. After complete delivery, create one unpublished `execute:` provisional
-   episode tip and freeze its immutable base, current tree, packet, target
-   generation, evidence dependencies, and predecessor links. Hand that packet
-   to one terminal fresh Change Review invocation.
+1. For partial work, compare Apply progress, evidence, findings, delivery, and
+   history only far enough to establish remaining tasks.
+2. Follow upstream Apply through every approved implementation,
+   documentation, cleanup, validation, evidence, and ledger task.
+3. Run the documentation fresh-reader check for substantive writing, selecting
+   `fresh-reader` through the neutral profile standard. Preserve the
+   documentation-owned packet/rubric and record requested/actual settings,
+   findings, dispositions, fallback, and limitations.
+4. Record actual behavior and proof under stable evidence labels. Leave
+   independent review and Human Acceptance pending.
+5. Mark tasks complete only after implementation and required proof exist.
+6. Create one `execute:` working commit through Operations and hand its exact
+   delivery scope packet automatically to Change Review pre-flight. Execute
+   does not select isolated/bounded Stage 1 and never reviews or certifies.
 
-## Permitted writes
+## Correction boundary
 
-- Write only approved implementation, documentation, cleanup,
-  validation-support, task-ledger, `evidence.md`, conditional `findings.md`,
-  and checkpoint paths.
-- Use `findings.md` only for material owner input or an actionable execution
-  finding needing durable assessment and routing.
-- Do not create `acceptance.md`; edit accepted specs or roadmap state; change
-  generated upstream skills; review or accept; synchronize, archive, push,
-  publish, or deploy.
-
-## Review and correction gate
-
-- Apply the shared impact assessment to related input or exceptional delivery
-  discoveries. Questions remain read-only and Feedback assessment-only.
 - Apply a bounded implementation correction only when it preserves the stable
   plan and exact execution authority covers it. Use Change Update for every
-  planning edit and resume only after automatic Plan Review returns a stable
-  corrected plan with applicable authority.
-- Preserve stable Feedback Item and Review Finding labels. Continue other safe
-  in-scope work while one affected surface waits, unless the blocker is
-  inseparable.
-- Execution validates its mutations but never certifies review or launches an
-  independent advisory reviewer. Its automatic handoff starts Change Review
-  itself as the isolated lifecycle-review owner; that workflow launches no
-  nested reviewer.
+  plan edit and resume only after stable Plan Review.
+- Preserve stable Feedback/Review Finding labels. Continue separable safe work
+  while one surface waits.
+- Return completed task/finding labels, exact paths/direct effects,
+  invalidated/preserved proof/risk claims, limitations, and `bounded run
+  continuation`, `new review version requires isolated Stage 1`, or `unbounded
+  - requalification required`.
 
-## Validation and impact return
+## Writes, validation, and checkpoint
 
-- Run the narrowest risk-justified checks first and broader checks when shared
-  behavior warrants them. Re-read every action-owned path against the plan and
-  applicable standards. Run strict OpenSpec validation and `git diff --check`.
-- Record every Automated Evidence observation honestly. Leave independent
-  review and Human Acceptance pending for their workflows.
-- Return the immutable episode base, current unpublished provisional tree,
-  prior execution and review checkpoints, predecessor/successor links, exact
-  changed delivery surfaces, directly affected context, invalidated and
-  preserved proof and risk claims, limitations, and one justified identity:
-  `bounded episode continuation`, `new-session fresh renewal required`, or
-  `unbounded - requalification required`.
+- Write only approved implementation, documentation, cleanup,
+  validation-support, tasks, evidence, conditional findings, and checkpoint
+  paths. Do not edit accepted specs, roadmap, generated upstream skills,
+  acceptance, completion, archive, push, publication, or deployment.
+- Run narrow then broader risk-justified checks, strict OpenSpec validation,
+  exact-scope inspection, and `git diff --check`.
+- Follow Operations for the governed workflow run. Supply exact paths,
+  dependencies, `execute:` message, handoff, and stops. Shared Change Review
+  Stage 2 may amend review records into the safe working commit and route
+  already-authorized remediation back to Execute for bounded recheck.
 
-## Checkpoint
+## Stop and return
 
-- Apply the operations standard's episode-atomic explicit-path checkpoint.
-- Stage and inspect only exact execution-owned paths, confirm unrelated dirt
-  is excluded, and create one unpublished `execute:` provisional tip with a
-  target-bearing summary.
-- Record episode id, delivery generation, session label, immutable base,
-  provisional/final tree, message, and predecessor/successor links. Change
-  Review may add only review records and safe checkpointing. The presiding
-  main-agent context routes and applies any authorized consolidated
-  remediation through Change Execute and performs every bounded recheck
-  without resuming the isolated review owner.
-- Before amendment verify expected `HEAD`, tree and parent, no publication ref
-  or dependent commit, exact path scope, reliable base and dependencies,
-  focused validation, and `git diff --check`. Preserve the `execute:` message;
-  fail closed otherwise.
-- Finalize one durable execution episode commit and report it with evidence,
-  impact packet, links, limitations, and remaining dirt. Finalize before any
-  cross-lifecycle correction or qualified stop; resumed delivery opens a
-  linked successor and never amends the predecessor.
-
-## Stop and next action
-
-- After all execution-owned work is in the provisional tip, end execution and
-  hand the frozen result and exact impact packet automatically to Change
-  Review. First delivery and a new delivery generation use one terminal fresh
-  invocation; a reliable bounded continuation returns to the presiding main-
-  agent context without dispatching a reviewer.
-- Stop earlier only for one named owner decision or a concrete safety, access,
-  external-state, or inseparable-overlap blocker.
-- Do not perform or certify review, acceptance, completion, archive, roadmap
-  transition, successor work, push, or publication. End with the
-  [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).
+After every execution-owned task is complete, hand the frozen result to Change
+Review pre-flight. Stop earlier only for one exact decision or concrete safety,
+access, external-state, or inseparable-overlap blocker. End with the Governance
+footer.

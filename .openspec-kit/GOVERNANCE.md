@@ -105,7 +105,7 @@ durable records to verify or reconstruct its facts.
 ### 3. Preserve, reconstruct, or requalify the frame
 
 Preserve the frame only when its target, lifecycle position,
-[protected plan meaning](standards/review-and-response.md#assess-and-disposition-every-item-in-stage-2),
+[protected plan meaning](standards/review-and-response.md#complete-shared-context-stage-2),
 authority, scope, risk, consequences, and checkpoint remain reliable.
 
 Fully reconstruct or requalify it when:
@@ -212,7 +212,7 @@ A protected approved plan includes its settled outcome, requirements, design,
 mechanisms, dependencies, risks, proof, and other consequential decisions. A
 within-plan correction preserves that meaning without an important new effect.
 The
-[review and response standard](standards/review-and-response.md#assess-and-disposition-every-item-in-stage-2)
+[review and response standard](standards/review-and-response.md#complete-shared-context-stage-2)
 defines the complete boundary and impact-reconciliation method.
 
 Apply these authority rules:
@@ -370,6 +370,7 @@ Read a standard when the action needs its rules:
 - [Documentation](standards/documentation.md)
 - [Documentation map](standards/documentation-map.md)
 - [Review and response](standards/review-and-response.md)
+- [Isolated-agent profiles](standards/isolated-agent-profiles.md)
 - [Operations and handoffs](standards/operations-and-handoffs.md)
 - [Planning and exploration](standards/planning-and-exploration.md)
 - [Research and decisions](standards/research-and-decisions.md)

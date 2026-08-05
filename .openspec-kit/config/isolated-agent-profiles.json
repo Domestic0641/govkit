@@ -1,44 +1,48 @@
 {
   "version": 1,
   "required_profiles": [
-    "independent-review",
+    "stage-1-reviewer",
     "fresh-reader"
   ],
   "profiles": {
-    "independent-review": {
-      "role": "lifecycle-review-owner",
-      "purpose": "review and disposition a frozen governed result",
+    "stage-1-reviewer": {
+      "role": "lifecycle-stage-1-reviewer",
+      "purpose": "challenge a frozen governed result and return advisory findings",
       "minimum_capability": "advanced-critical-reasoning",
       "isolation": "fresh-context",
-      "context": "bounded-packet",
-      "permissions": "review-record-and-checkpoint-only",
-      "record": [
+      "context": "bounded-review-scope-packet",
+      "permissions": "read-only",
+      "record_fields": [
         "profile",
         "harness",
-        "requested-model",
-        "requested-reasoning",
-        "actual-model-when-known",
-        "actual-reasoning-when-known",
-        "override-or-fallback",
+        "requested_model",
+        "actual_model",
+        "requested_reasoning",
+        "actual_reasoning",
+        "escalation_or_override",
+        "fallback",
+        "findings",
         "limitations"
       ],
-      "fallback": "best-suitable-isolated-or-manual-fresh-task"
+      "fallback": "best-suitable-isolated-or-manual-read-only-stage-1"
     },
     "fresh-reader": {
       "role": "documentation-fresh-reader",
-      "purpose": "test comprehension of a supplied documentation surface",
+      "purpose": "test comprehension of a restricted documentation surface",
       "minimum_capability": "passage-suitable-semantic-reading",
       "isolation": "fresh-context",
       "context": "restricted-reader-packet",
       "permissions": "read-only",
-      "record": [
+      "record_fields": [
         "profile",
         "harness",
-        "requested-model",
-        "requested-reasoning",
-        "actual-model-when-known",
-        "actual-reasoning-when-known",
-        "override-or-fallback",
+        "requested_model",
+        "actual_model",
+        "requested_reasoning",
+        "actual_reasoning",
+        "escalation_or_override",
+        "fallback",
+        "findings",
         "limitations"
       ],
       "fallback": "best-suitable-isolated-or-labeled-simulated-reader"
@@ -48,12 +52,12 @@
     "codex": {
       "enabled": true,
       "profiles": {
-        "independent-review": {
+        "stage-1-reviewer": {
           "model": "gpt-5.6-sol",
           "reasoning": "medium",
           "escalations": [
             {
-              "when": "deep-or-adversarial-or-equivalent-high-risk-review",
+              "when": "deep-adversarial-or-equivalent-high-risk-review",
               "reasoning": "high"
             }
           ]
@@ -68,7 +72,7 @@
             },
             {
               "when": "complexity-exceeds-reader-model",
-              "model_floor": "independent-review"
+              "model_floor": "stage-1-reviewer"
             }
           ]
         }

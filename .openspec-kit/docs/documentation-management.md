@@ -94,7 +94,7 @@ fallback, rejected comments with reasons, and limitations. If isolation is
 unavailable, it uses the documentation standard's labeled simulated-reader
 self-check and never claims fresh or independent observation.
 
-The [review and response standard](../standards/review-and-response.md#select-an-isolated-agent-profile)
+The [isolated-agent profile standard](../standards/isolated-agent-profiles.md)
 defines profile selection and harness mapping. The documentation standard
 continues to own the reader packet, editorial rubric, trigger, advisory
 boundary, and comment disposition.

@@ -756,3 +756,193 @@
   grants no execution authority by itself, but the owner's explicit authorized
   sequence supplies the separate Change Execute direction for Task 9 after
   this successor Update run finalizes.
+
+## Task 9 Change Execute delivery
+
+- **Authority and base:** The owner's approved sequence authorizes Task 9
+  execution from stable Plan Review commit
+  `4b91329b7eaab415f6b03aac32877516269f3202`. It also waives, for this change,
+  the installed rule that isolated fresh review owns Stage 2, record writes,
+  or checkpoints. The exact replacement is isolated read-only Stage 1 and
+  shared-main-context Stage 2.
+- **Implemented scope:** The delivery changes the shared review, operations,
+  planning/exploration, documentation, and neutral isolated-agent-profile
+  standards; the profile configuration; owner orientation; Governance links;
+  the documentation-management guide and source index; and Roadmap Develop,
+  Change Initiate, Plan Review, Change Update, Change Execute, Change Review,
+  and Manage Documentation skills. This task ledger and evidence record are
+  the only delivery-record paths. Accepted specifications, roadmap artifacts,
+  generated `.codex/skills/`, pending changes, archives, the managed root
+  block, external repositories, publication, and acceptance are excluded.
+- **Result:** Shared-context pre-flight now selects isolated read-only or
+  bounded Stage 1 from a fail-closed scope packet. Shared-context Stage 2 owns
+  assessment, dispositions, records, routes, checkpoints, and bounded recheck.
+  No disposition-worthy item takes the explicit stable-result path. The
+  contracts define `review version` and `governed workflow run`, centralize
+  checkpoint mechanics, make Change Update mutation-only, scope review to
+  implemented findings or completed tasks and direct effects, and route every
+  cross-owner correction through a finalized source run and linked successor.
+- **Profiles and Explore:** The neutral profile standard and JSON configuration
+  define read-only `stage-1-reviewer` and documentation `fresh-reader` roles.
+  Roadmap Develop has Authoring and Review modes; pre-flight and both stages
+  are Review procedure steps. New or materially ambiguous roadmap authoring
+  normally uses Explore. Deep and Adversarial Roadmap and Plan Stage 1 require
+  read-only Explore.
+
+### Documentation fresh-reader observation
+
+- **Configuration:** Semantic profile `fresh-reader`; Codex; requested and
+  actual model `gpt-5.6-terra`; requested and actual reasoning `medium` because
+  the packet was relationship- and permission-heavy; isolated context;
+  read-only permission; no override or fallback.
+- **Packet and result:** The reader received only owner orientation, review,
+  operations, planning/exploration, profile rules, configuration, and the six
+  principal lifecycle skills. It correctly reconstructed Execute -> Change
+  Review pre-flight -> isolated Stage 1 -> shared Stage 2 -> acceptance;
+  correctly rejected isolated-reviewer writes/amendment and amendment of a
+  published or depended-on commit; and found the flow usable without outside
+  context.
+- **Dispositions:** Reject the suggestion to clarify that every wording commit
+  creates a review version because the contract already makes claim
+  invalidation, not wording or commit count, decisive. Reject an actor/write
+  table because the prose was successfully reconstructed and a table would
+  duplicate the canonical responsibility rules. Accept a concrete cross-owner
+  example and a compact unsafe-amend fallback; both were added to owner and
+  operations guidance. No repeat observation was required because those edits
+  only clarify an already-correct route.
+- **Limitation:** This is a comprehension test of the supplied documentation,
+  not proof of an external runtime's permission enforcement.
+
+### Automated Evidence 1 corrected-architecture result
+
+- **Result:** Passed for the current deliverable. Nineteen structural
+  assertions cover shared pre-flight, isolated-versus-bounded Stage 1,
+  shared-context Stage 2, the no-item stable path, scope-packet fields, review
+  version, governed workflow run, working commit, checkpoint ownership,
+  Explore-tier rules, and the neutral profile contract. Nine mode cases, four
+  correction-route cases, and four authority cases cover automatic and human
+  review entry, fresh and bounded selection, review-only authority, and
+  same-owner versus cross-owner returns.
+- **Profile cases:** The canonical configuration passed. Five invalid fixtures
+  were rejected: unknown required profile, missing enabled mapping,
+  unsupported reasoning, empty fallback, and non-read-only lifecycle
+  permission. A disabled future-harness-shaped mapping remained schema-valid
+  without being treated as installed or supported.
+- **Limitation:** These are deterministic normative Markdown/JSON decision
+  exercises, not a hidden workflow controller or runtime worker-broker test.
+
+### Automated Evidence 2 corrected-architecture result
+
+- **Result:** Passed for the current deliverable. Source preservation and
+  shared Stage 2 disposition were exercised with owner feedback, isolated Plan
+  findings, bounded roadmap and plan returns, and the documentation reader.
+  Correction cases distinguish same-owner bounded correction, normal
+  owner-invoked correction, already-qualified exact auto-route, and finalized
+  cross-owner successor runs. The incomplete-delivery path normally recommends
+  owner invocation of Change Execute and auto-routes only when exact execution
+  authority is already qualified. Scope cases restrict Update review to
+  implemented findings, Execute review to completed tasks, and roadmap review
+  to implemented review findings plus direct effects.
+- **No-item path:** When Stage 1 supplies no item requiring disposition or
+  correction, Stage 2 records any supplied nonblocking items, validates scoped
+  evidence and acceptance readiness, and returns stable without a correction
+  pass.
+- **Alignment and limitations:** Roadmap item 7, the corrected plan, and this
+  delivery agree in both directions. No security, privacy, data, migration,
+  deployment, destructive, or external effect was introduced. The exercises
+  prove documented routing and responsibility, not execution in another
+  repository.
+
+### Automated Evidence 3 bootstrap and delegated result
+
+- **Current bootstrap result:** Passed for the prerequisite portion. This plan
+  actually used isolated read-only Plan Review Stage 1 with shared-context
+  Stage 2, then bounded shared-context review after the linked roadmap return.
+  This execution supplies the exact packet to Change Review pre-flight; that
+  workflow's result is recorded in lifecycle review records, not preclaimed in
+  this delivery ledger.
+- **Delegated installation result:** The first downstream installed-project
+  demonstration remains delegated to the accepted
+  `add-toolkit-installation` change after this prerequisite is accepted. This
+  delivery does not claim that installation, external harness, or genuine
+  downstream automatic transition has run. The successor must consume the
+  accepted review architecture and record its own installation result.
+- **Acceptance:** Human Acceptance 1 and Human Acceptance 2 remain pending and
+  are not inferred. Change Review must independently verify all three
+  Automated Evidence labels before presenting those owner observations.
+
+### Validation and Change Review scope packet
+
+- `openspec validate unify-governed-review --strict`: passed.
+- `openspec validate --all --strict`: 13 passed, 0 failed.
+- Strict UTF-8 decoding passed for every changed Markdown and JSON path.
+- Repository-local Markdown target and anchor validation passed 82 links.
+- JSON profile validation and the canonical plus negative/future mapping cases
+  passed. Structural assertions passed 19; decision cases passed 9 mode, 4
+  correction, and 4 authority cases.
+- The distributed standards and skills contain no operational use of
+  `independent-review`, `review-record-and-checkpoint-only`, old generation or
+  episode terminology, nested fresh-review ownership, or a nonexistent
+  `roadmap-review` skill. The distribution manifest includes both
+  `.openspec-kit/` and `.agents/skills/`, so the new neutral standard is in the
+  payload boundary.
+- All three current `design.md` Mermaid diagrams rendered successfully. Final
+  strict validation, UTF-8, links, exact names, scope, and `git diff --check`
+  are repeated after this record update and before the execution checkpoint.
+- **Frozen Change Review packet:** Base and prior trusted checkpoint
+  `4b91329b7eaab415f6b03aac32877516269f3202`; initial execution working commit
+  `ba7f55680ff0f6100a8671bed33e8917a15061a3` and tree
+  `b0aa1a6e8670dd584bb335bb9d535f8d975c699b`; completed tasks 9.1-9.9; the 17
+  implementation/documentation paths described above plus this task ledger
+  and evidence record; direct effects are review responsibility, terminology,
+  profile selection, scope, Explore use, checkpoint mechanics, lifecycle
+  routes, and owner comprehension. Invalidated claims are the superseded
+  isolated-Stage-2 architecture and its profile/checkpoint proof. Preserved
+  claims are the accepted roadmap outcome and sequence, one review owner per
+  target, source and authority separation, proportional rigor, convergence,
+  stable evidence/acceptance labels, and absence of new external effects.
+  Limitations are the normative-test boundary and explicitly delegated
+  downstream installation proof.
+
+## Fresh Change Review of delivery `8622b26`
+
+- **Pre-flight and authority:** Completed-delivery review of roadmap item 7;
+  direct base `4b91329b7eaab415f6b03aac32877516269f3202`; exact 19-path packet;
+  clean worktree; 60/60 tasks complete. Review-only authority permits writes
+  only to `findings.md` and this record. The owner's override assigns isolated
+  read-only Stage 1 and shared-main-context Stage 2.
+- **Stage 1 configuration:** `stage-1-reviewer`; Codex; requested
+  `gpt-5.6-sol` with high reasoning for the authority-model risk. The runtime
+  selector was not exposed to the isolated reader, so actual model/reasoning
+  is recorded as unknown rather than inferred. No fallback. The agent wrote
+  nothing and was not resumed or followed up.
+- **Upstream Verify scorecard:** Completeness passed: 60/60 tasks, 48
+  requirements, 197 scenarios, and 19 exact delivery paths. Strict target and
+  repository-wide validation passed; `git diff --check` passed; 19/19 UTF-8
+  paths passed; the isolated checker resolved 90 local links and 16 anchors;
+  all ten roadmap/design Mermaid diagrams rendered; and seven positive,
+  negative, and future profile cases behaved as required. Correctness and
+  coherence returned UR-S1-01 through UR-S1-03, preserved in `findings.md`.
+- **Shared-context Stage 2:** Accepted all three findings. UR-S1-01 was an
+  implementation-only defect within exact execution authority. The corrected
+  Plan Review skill now routes every Update return through pre-flight and
+  finalizes only for an actual cross-owner boundary. A bounded shared-context
+  recheck found no newly introduced or exposed defect. UR-S1-02 and UR-S1-03
+  are bounded roadmap support/routing corrections; they require one linked
+  Roadmap Develop run after this source run finalizes.
+- **Automated Evidence 1:** Partial pending the roadmap return. Profile, mode,
+  rigor, Explore, review-version selection, scope, and validation checks pass;
+  UR-S1-01 is corrected. The stale support inventory still blocks the complete
+  discoverability/alignment result.
+- **Automated Evidence 2:** Partial pending the roadmap return. Source,
+  authority, disposition, and correction topology pass after UR-S1-01, but the
+  roadmap pointer and brief must align with the delivered state.
+- **Automated Evidence 3:** Bootstrap portions pass: supported status/apply
+  entry, local-root result with no required store, direct stable base,
+  isolated read-only Stage 1, shared Stage 2, and exact same-owner bounded
+  correction. The installation demonstration remains truthfully delegated to
+  `add-toolkit-installation` and was not run.
+- **Acceptance readiness:** Not ready. Human Acceptance 1-2 remain pending and
+  are not inferred. Finalize this execution/review run, perform the exact
+  bounded roadmap correction, and return it to shared-context Change Review
+  before opening acceptance.

@@ -463,3 +463,60 @@ context owns these dispositions and the consolidated correction routes.
   later successor Update is limited to the corrected roadmap checkpoint and
   any directly dependent plan wording; it returns to bounded shared-context
   Plan Review without another isolated Stage 1 if its packet remains reliable.
+
+## Fresh Change Review Stage 1 findings for delivery `8622b26`
+
+The isolated read-only Stage 1 used `stage-1-reviewer`, composed upstream
+Verify, wrote nothing, and terminated after returning UR-S1-01 through
+UR-S1-03. Shared-context Stage 2 owns the following dispositions.
+
+### UR-S1-01: Plan Review return handling bypasses pre-flight
+
+- **Source and assessment:** Isolated Stage 1 and shared-context verification.
+  The delivered Plan Review skill unconditionally finalized before Change
+  Update and bounded-reviewed every Update return. That could bypass isolated
+  Stage 1 for a new review version or requalification for an unbounded return.
+  `Critical`; high confidence; affects correction routing, run topology,
+  Automated Evidence 1-3, and Human Acceptance 1.
+- **Disposition and route:** `accept`; exact implementation-only correction
+  under the already-qualified Task 9 execution authority. Plan Review now
+  finalizes only when Operations identifies a cross-owner boundary and sends
+  every Update return through pre-flight, which selects bounded, isolated, or
+  requalification from its packet.
+- **Bounded return:** Shared-context Stage 1 checked the one skill edit and
+  direct review/operations consumers. Target and all-item strict validation
+  passed; no new or exposed defect was found.
+
+### UR-S1-02: The support brief omits the neutral profile standard
+
+- **Source and assessment:** Isolated Stage 1 bidirectional alignment. The
+  brief says eleven shared standards and omits
+  `isolated-agent-profiles.md`; the delivered baseline contains twelve.
+  `Warning`, acceptance-blocking alignment defect; high confidence. Strategy,
+  status, dependencies, and outcome are unaffected.
+- **Disposition and route:** `accept`; bounded Roadmap Develop support-surface
+  correction after this execution/review source run finalizes. Update only the
+  standards count/inventory and its roadmap review record as needed.
+
+### UR-S1-03: The roadmap next-action pointer is stale
+
+- **Source and assessment:** Isolated Stage 1 bidirectional alignment. The
+  roadmap and maintained sequence diagram still say plan correction is next,
+  although roadmap correction, Change Update, Plan Review, and delivery are
+  complete and Change Review is active. `Warning`, acceptance-blocking routing
+  defect; high confidence.
+- **Disposition and route:** `accept`; bounded Roadmap Develop correction after
+  this source run finalizes. Update only the next-action pointer, flowchart
+  state label, and roadmap review record. Do not infer item completion,
+  acceptance, or a changed strategic outcome.
+
+### Change Review Stage 2 result before roadmap return
+
+- **Authority:** The owner-approved sequence covers the exact same-owner
+  implementation correction and the bounded strategic support correction.
+  Review itself writes only this findings record and `evidence.md`.
+- **Convergence and stop:** UR-S1-01 is resolved in the source run. UR-S1-02
+  and UR-S1-03 cross to Roadmap Develop, so finalize this run, open one linked
+  roadmap successor, and return its exact packet for bounded shared-context
+  Change Review. Human Acceptance remains closed until that alignment return
+  is stable.

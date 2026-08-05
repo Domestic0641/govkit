@@ -315,7 +315,7 @@ the criterion it applied, and the resulting route or stop.
 
 When an owning skill requires a reader observation, select the semantic
 `fresh-reader` profile through the shared
-[isolated-agent profile interface](review-and-response.md#select-an-isolated-agent-profile).
+[isolated-agent profile interface](isolated-agent-profiles.md).
 Use one read-only subagent with no inherited conversation. For an ordinary
 bounded passage the Codex mapping requests `gpt-5.6-terra` with low reasoning;
 escalate for consequential routing, permission, safety, or document-

@@ -1,225 +1,138 @@
 # OpenSpec Governance Kit
 
-The kit helps an owner and an agent keep one visible governance context while
-they plan, deliver, review, and complete bounded project work. The owner sees
-the current gate and supplies only decisions or authority that require human
+The kit helps an owner and agent keep one visible governance context while they
+plan, deliver, review, and complete bounded project work. The owner sees the
+current gate and supplies only decisions or authority that require human
 judgment.
 
 The distributable payload has two roots:
 
-- `.openspec-kit/` contains Governance, shared standards, owner guidance,
+- `.openspec-kit/` contains Governance, standards, owner guidance,
   configuration, and blank templates.
-- `.agents/skills/` contains the eight kit-delivered workflows named below.
+- `.agents/skills/` contains the eight kit-delivered workflows.
 
 Everything else belongs to the project. The kit does not own project source,
 documentation, roadmaps, OpenSpec records, or root instructions outside the
-marked managed block in `AGENTS.md`.
+managed `AGENTS.md` block.
 
 ## Keep one governed frame visible
 
-The managed `AGENTS.md` kernel carries a complete reliable frame across
-related Questions, Feedback, already-authorized active-phase work, exact owner
-decisions, and the recorded next lifecycle action. It loads full
-[Governance](GOVERNANCE.md) when the frame, protected meaning, authority,
-scope, risk, consequences, evidence, checkpoint, or route needs
-requalification.
+The managed kernel carries a reliable frame across related Questions,
+Feedback, authorized active-phase work, exact owner decisions, and the recorded
+next lifecycle action. It loads full [Governance](GOVERNANCE.md) when target,
+protected meaning, authority, scope, risk, evidence, checkpoint, or route needs
+requalification. Repository state is evidence; it never activates a phase.
 
-The frame names the target, lifecycle position, phase, mode, authority,
-approved scope and evidence dependencies, trusted checkpoint, authorized
-sequence, and outstanding decisions. Repository state is evidence; it never
-activates a phase or grants authority. The full declaration appears before
-mutation. A shorter footer reports the frame at handoff without granting new
-permission.
+## Use the primary actions
 
-## Use the five primary actions
+1. [Roadmap Develop](../.agents/skills/roadmap-develop/SKILL.md) develops and
+   internally reviews strategy for an objective needing several changes.
+2. [Change Initiate](../.agents/skills/change-initiate/SKILL.md) creates the
+   first complete plan and hands it to Plan Review pre-flight.
+3. [Change Execute](../.agents/skills/change-execute/SKILL.md) implements one
+   stable approved plan and hands delivery to Change Review pre-flight.
+4. [Change Review](../.agents/skills/change-review/SKILL.md) verifies delivery,
+   dispositions findings, and guides remaining Human Acceptance.
+5. [Change Complete](../.agents/skills/change-complete/SKILL.md) synchronizes
+   accepted specs, archives, and applies authorized roadmap effects only after
+   stable review and explicit acceptance.
 
-1. Use [Roadmap Develop](../.agents/skills/roadmap-develop/SKILL.md) when one
-   objective needs several sequenced changes.
-2. Use [Change Initiate](../.agents/skills/change-initiate/SKILL.md) to create
-   the first complete Apply-ready plan and hand it automatically to fresh Plan
-   Review.
-3. Use [Change Execute](../.agents/skills/change-execute/SKILL.md) to approve
-   and implement the current stable unchanged plan, checkpoint delivery, and
-   hand it automatically to Change Review.
-4. Use [Change Review](../.agents/skills/change-review/SKILL.md) to verify
-   delivery, disposition findings, establish acceptance readiness, and guide
-   remaining Human Acceptance.
-5. Use [Change Complete](../.agents/skills/change-complete/SKILL.md) only after
-   passing review and explicit acceptance to synchronize accepted specs,
-   archive, and apply authorized roadmap effects.
+Supporting actions:
 
-Each action qualifies its target and prerequisites. A mutation-to-review
-handoff is automatic, but review never authorizes a later mutation, acceptance,
-or lifecycle action by itself.
+- [Plan Review](../.agents/skills/plan-review/SKILL.md) owns every complete-plan
+  review gate and never edits the plan or authorizes execution.
+- [Change Update](../.agents/skills/change-update/SKILL.md) applies one
+  qualified complete-plan correction and returns it to Plan Review; it does not
+  duplicate Stage 2 assessment or certify itself.
+- [Manage Documentation](../.agents/skills/manage-documentation/SKILL.md)
+  assesses documentation and applies only exact approved documentation-only
+  updates that preserve behavior and governed decisions.
 
-## Use supporting actions when needed
+## Understand the review procedure
 
-[Plan Review](../.agents/skills/plan-review/SKILL.md) owns every complete-plan
-review gate. It receives Change Initiate and Change Update mutations
-automatically, and an owner may request review of an eligible complete plan.
-It edits no plan and grants no execution authority.
+Every roadmap, complete-plan, and completed-delivery mutation enters its owning
+review before stability. An owner may also request review without granting
+mutation authority.
 
-[Change Update](../.agents/skills/change-update/SKILL.md) assesses or
-coherently corrects an existing complete plan. It may be standalone or
-embedded in planning, execution, or review. Every checkpointed plan mutation
-returns automatically to Plan Review with its changed and affected surfaces,
-invalidated claims, limitations, and correction identity.
+The review stays in the source mutation workflow's shared context:
 
-[Manage Documentation](../.agents/skills/manage-documentation/SKILL.md)
-starts with read-only assessment. A later exact approval may authorize a
-bounded prompt-driven documentation-only update that preserves behavior and
-governed decisions. Substantive kit or active-change documentation stays with
-its lifecycle owner. See the
-[documentation-management guide](docs/documentation-management.md).
+1. **Pre-flight** verifies the scope packet and chooses isolated or bounded
+   Stage 1.
+2. **Stage 1** receives supplied input and challenges the result. For a first
+   result or new **review version**, it uses one isolated read-only agent;
+   reliable bounded corrections use the shared context.
+3. **Shared-context Stage 2** verifies and dispositions every item, owns review
+   records and checkpoints, routes corrections, and performs bounded rechecks.
 
-The kit has six phase-entering roadmap and lifecycle skills plus Plan Review
-and Manage Documentation: eight delivered skills. Standalone Change Update
-uses `Phase: update`; an embedded Update retains its parent phase.
+A review version is a result whose consequential protected meaning may rely on
+one independent judgment. Any change that invalidates a relied-upon claim
+creates a new version; named dimensions are examples, not a closed list.
 
-## Understand review entry and authority
+The scope packet names immutable base/current working commit, prior/current
+checkpoints, implemented findings or completed tasks, exact changed paths,
+direct effects, invalidated/preserved claims, limits, and uncertainty. Bounded
+review reopens only those labels and direct effects unless prior proof is
+invalidated.
 
-Every Roadmap Develop, Change Initiate, Change Update, and Change Execute
-mutation enters its owning review before the result is stable. Roadmap Develop
-reviews strategy internally, Plan Review owns complete plans, and Change
-Review owns completed delivery.
+If Stage 1 returns no item requiring disposition or correction, Stage 2 records
+supplied nonblocking items, performs scoped validation and the applicable
+evidence or acceptance step, and returns stable.
 
-An owner may also request review of an eligible current roadmap, complete
-pre-execution plan, or completed delivery without a preceding mutation. That
-request authorizes inspection, findings, recommendations, dispositions,
-records, and safe episode checkpointing only. It does not authorize roadmap,
-planning, implementation, acceptance, or completion mutation.
+## Distinguish isolation from rigor
 
-A bounded correction may proceed automatically only when the presiding
-workflow already has qualified authority for its exact paths and effects,
-protected meaning remains unchanged, and no consequential human choice
-remains. Otherwise review returns the exact approval, decision, or lifecycle
-route needed. Findings are advice, not authority.
+Roadmap and Plan Review select Verification, Focused, Deep, or Adversarial
+rigor from consequence, uncertainty, reversibility, invalidated claims, and
+credible alternatives. Deep and Adversarial Stage 1 require read-only OpenSpec
+Explore. Isolation answers whose context Stage 1 uses; rigor answers how deeply
+it challenges.
 
-## Distinguish review mode from rigor
+The neutral [isolated-agent profile standard](standards/isolated-agent-profiles.md)
+defines `stage-1-reviewer` and `fresh-reader`. Both are read-only. The Codex
+mapping requests `gpt-5.6-sol` medium/high for lifecycle Stage 1 and
+`gpt-5.6-terra` low/medium for documentation reading, records requested versus
+actual selectors, and discloses fallback.
 
-Fresh mode runs the owning Roadmap Develop review mode, Plan Review, or Change
-Review workflow in one context-isolated review-only context. That workflow
-owns both stages, its review records, and safe episode checkpointing and does
-not launch a nested reviewer. Safe episode checkpointing means record writes
-and amendments only to the verified unpublished, dependency-free provisional
-tip. Fresh review is required for a new roadmap, first complete
-plan, first delivery, and an objectively new target generation whose core
-outcome, principal requirements, architecture or authority model, major risk,
-or proof strategy invalidates prior judgment. File count, wording, formatting,
-record placement, and permission cleanup do not create a new generation.
+## Group one authorized workflow as one commit
 
-The fresh invocation returns one consolidated packet and terminates. It is
-never resumed or followed up for correction review. Bounded mode reviews a
-later mutation in the presiding main-agent context only when its changed
-surfaces, directly affected context, and invalidated claims are reliable; it
-dispatches no reviewer and is not independent. The fresh budget key contains
-the top-level session, lifecycle owner, target, and generation, with roadmap,
-plan, and delivery treated as separate targets. A successor generation created
-during fresh review waits as a frozen packet for a new top-level session.
+A **governed workflow run** begins with an owner invocation or automatic
+handoff, includes one mutation owner's work, required review, and authorized
+same-owner corrections, and ends stable, stopped, or handed to another owner.
+Its writes finalize as one commit. The amendable unpublished commit is the
+**working commit**.
 
-Every Plan Review also selects proportional rigor:
+The [operations checkpoint](standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run)
+owns exact staging and amend-safety mechanics. A cross-owner correction—such
+as Execute handing a plan correction to Update—finalizes the source run and
+opens a linked successor run. Never reopen a finalized predecessor.
 
-- Verification for narrow, reversible, directly provable work;
-- Focused challenge for bounded risks or alternatives;
-- Deep challenge for consequential interactions or uncertainty; and
-- Adversarial premise review for high-risk, hard-to-reverse, complex, or
-  alternative-rich plans.
+## Keep authority and acceptance explicit
 
-Only Adversarial premise review may compose OpenSpec Explore, and then only as
-a read-only probe with no authoring conversation, artifacts, auto-capture, or
-implementation. A reviewer finding never launches another reviewer. Only the
-governing workflow may return a new-generation packet after an authorized
-mutation invalidates the prior judgment.
+Findings and recommendations are advice. Stage 2 routes a bounded correction
+automatically only when exact already-qualified authority covers it and no
+consequential choice remains. Otherwise it returns the exact decision or
+authority required.
 
-## Keep one durable commit per review episode
-
-One lifecycle mutation owner owns each roadmap, plan, or delivery review
-episode. The initial mutation, review record, one consolidated correction
-batch, the main-agent bounded recheck, and at most one follow-up for a newly
-introduced or exposed defect finalize as one durable commit. Intermediate
-handoffs and record writes create no extra commits.
-
-The workflow may amend its provisional tip only while that tip is unpublished
-`HEAD`, has no dependent commit or unrelated path, and its recorded base and
-evidence dependencies remain reliable. It verifies the expected tree and
-parent, publication and dependency state, exact path scope, focused checks,
-and `git diff --check` immediately before amendment. Missing evidence stops
-the amendment. If any predicate fails, finalize or stop; never rewrite the
-tip. The [operations checkpoint](standards/operations-and-handoffs.md#episode-atomic-explicit-path-checkpoint)
-defines the complete procedure.
-
-A cross-lifecycle correction or qualified stop finalizes the current episode.
-Roadmap, plan, later owner-response, and resumed-delivery work open linked
-successor episodes and never reopen a finalized predecessor. Stage 1 completes
-before the consolidated correction batch; one newly introduced-defect
-follow-up is the limit before an owner or requalification stop.
-
-## Follow both review stages
-
-Plan Review and Change Review use the same two-stage method:
-
-1. Stage 1 preserves human and agent input with its source, stable label,
-   evidence, confidence or limitation, remedy, and affected surface.
-2. Stage 2 verifies the item, recovers protected decisions and evidence,
-   traces every affected surface, classifies the correction, records a
-   governing recommendation and disposition, determines authority, and
-   selects the route.
-
-Plan Review checks the planned Automated Evidence and Human Acceptance gates,
-then previews what execution and the owner will later prove. The preview is
-not acceptance. Change Review independently verifies every Automated Evidence
-result, dispositions proof gaps, and only then presents remaining Human
-Acceptance without inferring an answer.
-
-For roadmap-driven delivery, Change Review checks alignment both ways: the
-plan and delivery must still serve the roadmap, and new delivery evidence must
-not leave roadmap meaning stale. Strategic correction goes to Roadmap Develop;
-dependent plan correction goes through Change Update and Plan Review;
-delivery resumes only after both governed surfaces are stable and aligned.
-
-## Select semantic isolated-agent profiles
-
-The shared [review and response standard](standards/review-and-response.md)
-defines `independent-review` and `fresh-reader` profiles. Workflows select the
-semantic role; `.openspec-kit/config/isolated-agent-profiles.json` maps it to
-harness-specific model and reasoning requests.
-
-The Codex mapping requests `gpt-5.6-sol` with medium reasoning for independent
-review and high reasoning for deep, adversarial, or equivalent high-risk work.
-It requests `gpt-5.6-terra` with low reasoning for an ordinary fresh-reader
-task and escalates for consequential routing, permission, safety, or document
-relationships. Records distinguish requested from actual configuration and
-disclose fallback. The schema permits compatible future harness mappings but
-this kit currently claims only the Codex mapping.
-
-## Know what remains with the owner
-
-The owner retains consequential choices, expanded or new mutation authority,
-human acceptance, exact prerequisite waivers, and destructive, external,
-publication, or deployment permission. The governing workflow chooses the
-smallest eligible internal route and does not ask for redundant approval when
-existing qualified authority already covers an exact bounded correction.
+Plan Review previews planned Automated Evidence and Human Acceptance without
+accepting. Change Review verifies delivered Automated Evidence, dispositions
+proof gaps, and presents remaining Human Acceptance only when stable. It never
+infers acceptance.
 
 ## Follow the canonical contracts
 
-- [Governance](GOVERNANCE.md) owns the frame, input meaning, authority, scope,
-  lifecycle routing, declarations, transitions, stops, and footer.
-- [Review and response](standards/review-and-response.md) owns review entry,
-  modes, Plan Review rigor, both stages, protected meaning, correction returns,
-  acceptance responsibilities, convergence, and profiles.
-- [Operations and handoffs](standards/operations-and-handoffs.md) owns records,
-  overlap checks, explicit-path checkpoints, and handoffs.
-- [Planning and exploration](standards/planning-and-exploration.md) owns
-  ordinary Explore composition and its narrow adversarial-review use.
-- [Documentation](standards/documentation.md) and the
-  [documentation map](standards/documentation-map.md) own documentation
-  quality, placement, relationships, and fresh-reader checks.
-- The selected skill owns exact eligibility, local procedure, permitted
-  writes, validation, checkpoint, and stop.
+- [Governance](GOVERNANCE.md): frame, input meaning, authority, scope,
+  lifecycle routing, declarations, transitions, stops, footer.
+- [Review and response](standards/review-and-response.md): pre-flight, stages,
+  rigor, protected meaning, dispositions, corrections, acceptance, convergence.
+- [Isolated-agent profiles](standards/isolated-agent-profiles.md): semantic
+  profiles, mappings, validation, fallback.
+- [Operations and handoffs](standards/operations-and-handoffs.md): records,
+  overlap, working commits, handoffs.
+- [Planning and exploration](standards/planning-and-exploration.md): ordinary
+  and review-specific Explore composition.
+- [Documentation](standards/documentation.md) and
+  [documentation map](standards/documentation-map.md): quality, placement,
+  relationships, fresh-reader checks.
 
-Delivery tasks cover implementation, required documentation, cleanup,
-validation, and execution evidence. Review, Human Acceptance, completion,
-archive, and roadmap transition remain lifecycle results in `evidence.md`, not
-unfinished delivery tasks. Use `plan-review.md` before execution;
-`findings.md` and `evidence.md` preserve material items and actual proof after
-execution begins.
+Delivery tasks contain implementation, documentation, cleanup, validation, and
+evidence preparation. Review, Human Acceptance, completion, archive, and
+roadmap transition belong to lifecycle records, not unfinished tasks.
