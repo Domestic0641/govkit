@@ -637,7 +637,8 @@
 
 ## Next governed action
 
-Update the complete `unify-governed-review` plan against this corrected
-strategy, then run Plan Review. Return control with a stable reviewed plan so
-the owner can begin execution in a fresh session. This pointer does not grant
-execution, acceptance, or completion authority.
+Apply the owner-authorized linked successor Change Execute correction for
+Feedback Item 51 and Review Findings 11, 12, and 14, then continue
+automatically into bounded Change Review. Review Finding 13 is this item-local
+pointer correction. This pointer does not grant acceptance, completion, push,
+publication, or deployment authority.

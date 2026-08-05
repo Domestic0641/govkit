@@ -451,3 +451,32 @@ human-oriented source for critical context, decisions, and recommendations.
   record into the safe working commit, finalize the Roadmap Develop run, and
   hand the exact strategic baseline to Change Update. No execution,
   acceptance, completion, or external-effect authority is granted.
+
+## Item-local next-action alignment after delivery review
+
+- **Entry and authority:** Change Review checkpoint `a5be1e0` accepted Review
+  Finding 13, and the owner approved its exact item-local Roadmap Develop
+  correction on 2026-08-05. The correction changes only the current action
+  pointer; item 7's objective, outcome, status, sequence, dependencies,
+  boundaries, proof, and later items remain protected and unchanged.
+- **Authoring and checkpoint:** Immutable base and linked predecessor
+  `a5be1e0f25870d604b6a238dfc9b0506279e358b`; initial working commit
+  `ebfa094ab72c8db1f8f879517834f8cd4c488347`. Authoring changed only the
+  canonical roadmap's `Next governed action`; this file is the only
+  Review-owned path.
+- **Preflight and bounded Stage 1:** The reliable prior roadmap baseline and
+  one directly supported pointer correction selected bounded Stage 1 with
+  Verification rigor. Shared-context inspection confirmed the old pointer
+  named already-completed Change Update, Plan Review, and execution work. The
+  replacement names the owner-authorized linked successor Change Execute
+  correction and its automatic bounded Change Review return without granting
+  acceptance, completion, push, publication, or deployment authority.
+- **Stage 2 disposition:** `accept resolution` for Review Finding 13. No new or
+  exposed defect, strategic change, plan effect, status change, owner choice,
+  or support-surface correction was found. The support brief and flowchart are
+  noncanonical and remain accurate enough for their stated purpose.
+- **Validation and result:** Exact two-path inspection, strict UTF-8 decoding,
+  strict OpenSpec validation of all 13 targets, and `git diff --check` pass.
+  Result `Ready`; amend this review record into the safe unpublished working
+  commit, finalize the Roadmap Develop run, and open the approved linked
+  successor Change Execute run. No Human Acceptance is inferred.
