@@ -1061,3 +1061,73 @@
 - **Current result and route:** `Corrections required`. The owner-approved local
   package returns through Change Update and bounded shared-context Plan Review.
   Execution remains unauthorized in this session.
+
+## Bounded Change Update evidence for Plan Review corrections
+
+- **Base:** `fae842aa919ca8967d5c3418050ffb27c62bafd6`; clean before
+  mutation. The correction touches only the eight planning surfaces named in
+  the return plus post-execution `findings.md` and `evidence.md` records.
+- **PR-S1-01:** Passed. A focused comparison of every delta requirement under
+  `MODIFIED Requirements` against its accepted capability reports that all
+  titles now match canonical requirements. The three unmatched replacement
+  titles are absent.
+- **PR-S1-02:** Passed. Acceptance-preview Feedback enters Stage 2 directly;
+  any necessary Stage 1 pass independently receives only affected plan and
+  evidence surfaces.
+- **PR-S1-03:** Passed. Roadmap Review Stage 2 writes records and routes a
+  qualified bounded correction to Roadmap Develop Authoring mode. Authoring
+  applies it and returns exact impact for bounded Review recheck.
+- **PR-S2-01:** Passed. `roadmaps.md` and `change-boundaries.md` are explicit
+  implementation surfaces with owners and proof; both planned paths exist.
+- **PR-S2-02:** Passed. The latest post-execution Change Update return was
+  removed from `plan-review.md` and its source, authority, affected surfaces,
+  preservation claims, validation, and return identity are retained here and
+  in `findings.md`.
+- **PR-S2-03:** Passed. Automated Evidence 3 now names the revised plan and
+  effectively-new corrected delivery while preserving the downstream
+  installation obligation and fresh-session stop.
+- **Feedback Item 50:** Passed at plan level. The governed-work delta requires
+  one bold-labeled Markdown bullet per canonical field, in order, with exact
+  lifecycle values. Proposal, design, implementation scope, tasks, and
+  Automated Evidence cover Roadmap Develop, every change phase including
+  Change Complete, and prompt-driven Manage Documentation.
+- **Validation:** Strict OpenSpec validation passes and status reports a
+  complete Apply-ready plan. Strict UTF-8 decoding passes for every changed
+  file. All modified-requirement titles match accepted titles. Superseded
+  contradictory phrases are absent, every newly planned path exists, and
+  `git diff --check` passes. Mermaid bodies did not change, so their prior
+  successful renders remain applicable.
+- **Return:** `bounded run continuation` to shared-context Plan Review. No
+  implementation, roadmap, accepted-spec, acceptance, completion, archive,
+  push, publication, or external effect occurred.
+
+## Terminal bounded Plan Review result
+
+- **Follow-up packet:** The only follow-up changes clarify proposal record
+  terminology and reorder/reword Tasks 10.10-10.11. PR-BR-01 through PR-BR-03
+  are resolved without changing requirements, evidence labels, roadmap
+  meaning, implementation scope, or authority.
+- **Whole correction recheck:** PR-S1-01 through PR-S1-03, PR-S2-01 through
+  PR-S2-03, and Feedback Item 50 remain resolved. Feedback Items 6-50 each have
+  one durable heading; no supplied feedback item is missing or duplicated.
+- **Automated Evidence 1:** `actionable`. The plan now includes exact checks for
+  automatic/manual entry, baseline and rigor, profiles, run checkpoints,
+  point-form declarations, canonical standard loads, and continuation.
+- **Automated Evidence 2:** `actionable`. Human input enters Stage 2 directly;
+  Stage 1 remains independent; Roadmap Review is record-only; Authoring and the
+  owning mutation workflows apply corrections; authority and response classes
+  remain explicit.
+- **Automated Evidence 3:** `pending delivery`. It correctly requires this
+  revised plan and the effectively-new corrected delivery to receive isolated
+  review, preserves the fresh-session boundary, and delegates only the later
+  installed-project demonstration.
+- **Human Acceptance 1-2:** coherent and still unobserved. No acceptance is
+  inferred before corrected delivery reaches Change Review.
+- **Validation:** Strict OpenSpec validation, complete Apply-ready status,
+  strict UTF-8 decode, exact canonical modified-requirement title comparison,
+  superseded-phrase scan, planned-path existence, feedback-heading coverage,
+  and `git diff --check` pass. Mermaid bodies are unchanged and retain their
+  prior successful renders.
+- **Plan Review result:** `Stable / ready for fresh-session execution`.
+  Execution, acceptance, completion, archive, push, publication, and external
+  effects remain unauthorized in this session.

@@ -962,3 +962,76 @@ result is identical; no distinct request or question is omitted.
   owner's existing Direction, followed by bounded shared-context Plan Review.
   No second isolated reviewer will be dispatched. Any newly exposed material
   choice, unbounded effect, or protected-meaning change stops for the owner.
+
+## Bounded Change Update return for Plan Review corrections
+
+- **Source and authority:** Owner-approved Feedback Item 50 and Plan Review
+  dispositions PR-S1-01 through PR-S1-03 and PR-S2-01 through PR-S2-03. The
+  package preserves protected plan and roadmap meaning and fits the declared
+  planning paths at base `fae842a`.
+- **Applied corrections:** Restored the three exact canonical modified-
+  requirement titles; routed acceptance-preview feedback directly to Stage 2;
+  made Roadmap Review record-only and routed bounded mutation through Authoring
+  mode; added the roadmap and change-boundary standards and Change Complete to
+  the implementation scope; moved the latest post-execution record out of
+  `plan-review.md`; corrected Automated Evidence 3 to the effectively-new
+  corrected delivery; and specified the canonical point-form declaration
+  presentation for every phase and prompt-driven documentation consumer.
+- **Affected planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, the
+  governed-work, change-update, plan-review, and roadmap-development deltas,
+  and the exact misplaced section in `plan-review.md`. This post-execution
+  return is preserved in `findings.md` and `evidence.md`.
+- **Preserved meaning:** Mandatory review before stability, first and
+  effectively-new isolated Stage 1, bounded later review, direct human Stage 2
+  entry, record-only review owners, one governed-run checkpoint, stable
+  Automated Evidence 1-3 and Human Acceptance 1-2 labels, roadmap objective,
+  outcome, sequence, dependencies, boundaries, status, later items, and the
+  fresh-session execution stop remain unchanged.
+- **Return identity:** `bounded run continuation`. Every changed surface and
+  directly affected consumer is contained in the packet below. Plan Review may
+  perform its recheck in the presiding context without dispatching another
+  isolated reviewer.
+
+## Bounded Plan Review recheck of the correction return
+
+### PR-BR-01: The declaration task attaches the control-return rule ambiguously
+
+- **Evidence:** Task 10.11 says declarations retain scope, footers add the next
+  action, and `both` retain the separate control-return rule. Only final
+  footers use the control-return line.
+- **Disposition:** `accept` as a newly introduced wording defect. State that
+  the control-return line belongs to footers.
+
+### PR-BR-02: Proposal overclassifies historical Plan Review records
+
+- **Evidence:** Proposal impact calls all of `plan-review.md` historical
+  pre-execution material even though the file spans legacy review history under
+  earlier contracts. The correction only established the current
+  post-execution placement rule.
+- **Disposition:** `accept` as a newly introduced precision defect. Call the
+  file historical without asserting one lifecycle position for every entry.
+
+### PR-BR-03: Fresh-session execution precedes the declaration task numerically
+
+- **Evidence:** Task 10.10 starts corrected implementation in a fresh session,
+  while the newly added declaration implementation is Task 10.11.
+- **Disposition:** `accept` as a newly introduced sequencing defect. Make the
+  declaration work Task 10.10 and the fresh-session execution boundary Task
+  10.11.
+
+- **Route:** One final same-run Change Update batch may correct only these three
+  newly introduced defects. The next bounded recheck must stop if any further
+  actionable defect remains.
+
+### Follow-up return and terminal bounded result
+
+- **PR-BR-01:** `resolved`; Task 10.10 now assigns the control-return line only
+  to footers and preserves the exact declaration/footer field difference.
+- **PR-BR-02:** `resolved`; proposal impact describes `plan-review.md` only as
+  historical and states that current post-execution records are
+  `findings.md` and `evidence.md`.
+- **PR-BR-03:** `resolved`; declaration implementation is Task 10.10 and the
+  fresh-session execution boundary is the terminal Task 10.11.
+- **Terminal finding result:** No actionable defect remains in the correction
+  packet or its direct dependents. The corrected complete plan preserves all
+  approved feedback and protected roadmap relationships and is Apply-ready.

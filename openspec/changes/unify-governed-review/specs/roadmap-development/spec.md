@@ -104,9 +104,11 @@ inspect and challenge the scoped strategy and return only material findings and
 limitations. Supplied human input SHALL enter Stage 2 directly. Stage 2 SHALL
 apply the complete shared impact-assessment method, record the governing response and disposition,
 produce the exact affected-surface set, and determine authority and lifecycle
-route. It MAY automatically apply a bounded correction when already-qualified
-Roadmap Develop authority covers unchanged protected meaning, exact paths, and
-effects. A manually triggered review without separate mutation authority and
+route. It MAY automatically route a bounded correction to Roadmap Develop
+Authoring mode when already-qualified Roadmap Develop authority covers
+unchanged protected meaning, exact paths, and effects. Authoring mode SHALL
+apply the correction and return the exact impact to Review mode for bounded
+recheck. A manually triggered review without separate mutation authority and
 every material or unbounded correction SHALL stop for owner approval,
 judgment, or requalification.
 
@@ -130,7 +132,7 @@ SHALL finalize as one durable governed-workflow-run commit.
 
 #### Scenario: Bounded defect fits existing authority
 - **WHEN** Stage 2 verifies an error or optimization that preserves protected strategy and fits qualified Roadmap Develop authority
-- **THEN** Roadmap Develop applies the exact correction and reviews its returned impact without requesting redundant authority
+- **THEN** Stage 2 routes the exact correction to Roadmap Develop Authoring mode, which applies it and returns its impact to Review mode without requesting redundant authority
 
 #### Scenario: Manual review finds a bounded defect without mutation authority
 - **WHEN** owner-requested roadmap review recommends a correction but the request did not authorize roadmap mutation
@@ -148,7 +150,7 @@ SHALL finalize as one durable governed-workflow-run commit.
 - **WHEN** review identifies a new protected strategic change or a new project-owned path
 - **THEN** Roadmap Develop obtains exact owner approval before that mutation
 
-### Requirement: Honest roadmap continuation when isolated review mode is unavailable
+### Requirement: Honest roadmap continuation without an isolated reviewer
 
 Roadmap Develop SHALL preserve the checkpointed result as review-pending when
 mandatory isolated review cannot run automatically and return an exact

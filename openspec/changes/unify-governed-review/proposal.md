@@ -28,6 +28,10 @@ impact, and makes the roadmap/change boundary executable.
   and route**. Preflight records a target-specific **review baseline**, changed
   and preserved coverage, bounded or isolated Stage 1 selection, rigor,
   isolated profile when applicable, exact packet, and limitations.
+- Require every pre-mutation phase declaration to use Governance's canonical
+  point-form presentation: one Markdown bullet per field, bold labels,
+  canonical order, and one lifecycle-specific value per line. Preserve
+  `Approved scope` in declarations and the footer-specific field difference.
 - Require isolated read-only Stage 1 for the first review of a target and when
   replacement-level reframing, extensive interacting modifications, or
   cumulative unbounded effects make a later target effectively new. A reliable
@@ -85,9 +89,11 @@ impact, and makes the roadmap/change boundary executable.
   independent operational entry. Governance and the owning skill qualify
   entry, target, authority, records, and lifecycle-specific behavior. Centralize
   reusable governed-workflow-run checkpoint mechanics in
-  `.openspec-kit/standards/operations-and-handoffs.md`; then
+  `.openspec-kit/standards/operations-and-handoffs.md`, roadmap alignment
+  classes in `.openspec-kit/standards/roadmaps.md`, and correction-boundary and
+  continuation rules in `.openspec-kit/standards/change-boundaries.md`; then
   align Governance, operations, planning and exploration, documentation, all
-  seven affected operational skills, and owner guidance.
+  affected operational skills, and owner guidance.
 - Preserve one review owner per lifecycle side: Roadmap Develop has explicit
   authoring and review modes, Plan Review owns complete plans, Change Review
   owns completed delivery, and no hidden controller is added. Operational
@@ -150,7 +156,8 @@ impact, and makes the roadmap/change boundary executable.
   Review before applying plan-changing remediation.
 - `governed-work`: Assigns the shared review architecture one canonical owner
   while preserving Governance authority, wrapper disposition, workflow
-  mutation, and owner-decision boundaries.
+  mutation, and owner-decision boundaries; makes every pre-mutation declaration
+  use the same canonical point-form presentation as the governance footer.
 - `documentation-management`: Keeps the fresh-reader rubric and packet under
   documentation ownership while selecting the shared `fresh-reader` profile,
   recording effective configuration and fallback, and permitting future
@@ -165,20 +172,22 @@ impact, and makes the roadmap/change boundary executable.
   through Plan Review before returning control for a fresh execution session.
 - **Primary implementation surfaces:** `.openspec-kit/GOVERNANCE.md`;
   `.openspec-kit/standards/review-and-response.md`,
-  `planning-and-exploration.md`, `isolated-agent-profiles.md`, and
-  `operations-and-handoffs.md`; `.openspec-kit/standards/documentation.md`;
+  `planning-and-exploration.md`, `isolated-agent-profiles.md`,
+  `operations-and-handoffs.md`, `roadmaps.md`, and
+  `change-boundaries.md`; `.openspec-kit/standards/documentation.md`;
   `.openspec-kit/config/isolated-agent-profiles.json`;
   `.openspec-kit/docs/documentation-management.md`;
   `.agents/skills/roadmap-develop/SKILL.md`;
   the `change-initiate`, `plan-review`, `change-update`, `change-execute`, and
-  `change-review` skills; `.agents/skills/manage-documentation/SKILL.md`;
+  `change-review` skills; `.agents/skills/change-complete/SKILL.md`;
+  `.agents/skills/manage-documentation/SKILL.md`;
   `.openspec-kit/README.md`; and only the factual standards-inventory passage
   and the project documentation index when the new neutral standard must be
   discoverable. The corrected roadmap surfaces are stable dependencies and
   remain outside delivery mutation scope.
 - **Planning and proof surfaces:** this change's proposal, nine delta
-  specifications, design, tasks, `plan-review.md`, later `findings.md`, and
-  `evidence.md`.
+  specifications, design, tasks, historical `plan-review.md`, and current
+  post-execution `findings.md` and `evidence.md`.
 - **Dependencies:** `streamline-governance-intake` is accepted, archived, and
   Done at `5c4ab5d80c5cf8d6c85d76d99c9fb812d23b233b`. The pending
   `add-toolkit-installation` plan must be reconciled after this change and is
@@ -213,6 +222,9 @@ impact, and makes the roadmap/change boundary executable.
   unavailable-selector fallback, and recorded requested-versus-actual
   configuration; and validation of an illustrative future-harness mapping
   without enabling that harness.
+  Verify every governed phase and the prompt-driven documentation path emit
+  the canonical point-form declaration with one bold-labeled bullet per field,
+  exact order, and the correct declaration-versus-footer field set.
 - **Expected result:** Every governed mutation enters review automatically;
   every eligible human review request runs even without a mutation; first and
   effectively new targets use isolated read-only Stage 1; reliable later Stage
@@ -223,8 +235,10 @@ impact, and makes the roadmap/change boundary executable.
   is separate from harness-specific model and reasoning mapping; both isolated-
   agent roles use the same validated interface; fallback is disclosed; a future
   harness can add mappings without workflow rewrites; and manual review
-  creates no mutation authority; each governed workflow run finalizes one durable commit;
-  and cross-owner work uses linked successor runs without rewriting a
+  creates no mutation authority; each governed workflow run finalizes one
+  durable commit; every declaration and footer uses the shared point-form
+  presentation without replacing exact lifecycle values with a prose field
+  summary; and cross-owner work uses linked successor runs without rewriting a
   predecessor.
 
 #### Automated Evidence 2: Two-stage review preserves ownership and authority
@@ -270,9 +284,9 @@ impact, and makes the roadmap/change boundary executable.
   execute one consolidated batch and have the presiding main agent review the
   returned impact in bounded mode without dispatching a reviewer. If the
   target is effectively new, the next Preflight selects isolated Stage 1.
-- **Expected result:** The revised plan and first delivery each receive a
-  context-independent review without mislabeling this delivery's transport as
-  automatic; the installation demonstration has an explicit `delegated`
+- **Expected result:** The revised plan and effectively-new corrected delivery
+  each receive a context-independent review without mislabeling this delivery's
+  transport as automatic; the installation demonstration has an explicit `delegated`
   terminal result naming its downstream owner and is not treated as observed
   here; each bootstrap governed workflow run produces one commit rather than a
   commit per mutation or record handoff; bounded corrections use existing

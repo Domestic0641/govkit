@@ -163,6 +163,10 @@ no authoring conversation or private reasoning, and has no disposition power.
   preserves objective, functional outcome, sequence, dependencies, boundaries,
   status, and later items; Plan Review verifies the bundle.
 - Any uncertain or strategic roadmap correction belongs to Roadmap Develop.
+- In Roadmap Develop Review mode, Stage 2 remains record-only. When existing
+  qualified authority covers a bounded correction, Stage 2 routes it to
+  Authoring mode; Authoring mutates and returns the exact impact to Review for
+  bounded recheck inside the same governed run.
 - Complete-plan correction belongs to Change Update and returns to Plan Review.
 - Implementation-only correction belongs to Change Execute and returns to
   Change Review.
@@ -284,6 +288,24 @@ Each block links the exact relevant headings rather than loading an entire
 standard by an informal nickname. Root instructions and Governance remain
 explicit prerequisites where their existing kernel requires them.
 
+### 12. Phase declarations reuse the canonical footer presentation
+
+Governance retains one state schema and presentation contract. Before any
+mutation, every lifecycle skill renders the declaration as one Markdown
+bulleted list in this order: `Phase`, `Lifecycle position / gate`, `Approval
+evidence`, `Mode`, `Change / roadmap`, `Approved scope`, and `Checkpoint /
+commit`. Every bullet uses the bold canonical label followed by a colon and one
+exact lifecycle-specific value on the same line. Skills link that schema and
+state only how they determine the values; they do not replace it with prose or
+a comma-separated field reminder.
+
+Final footers keep the same bullet-and-label presentation and shared-field
+order, omit `Approved scope`, add `Next recommended action`, and end with the
+separate `Control returned because` line. `Phase: None` prompt-driven
+documentation declarations use the same pre-mutation format. This is a
+presentation correction only; it does not change authority, field meaning, or
+the declaration/footer difference.
+
 ## Flowcharts
 
 ### Review procedure
@@ -351,6 +373,18 @@ flowchart LR
 - **Proof:** focused responsibility, explicit-load, routing, terminology, link,
   and reader checks.
 
+### Governance, roadmap, and correction-boundary contracts
+
+- **Audience and need:** lifecycle workflow authors need one declaration
+  schema, one roadmap-alignment classifier, and one correction/continuation
+  boundary rather than prose variants in individual skills.
+- **Documents:** `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/standards/roadmaps.md`, and
+  `.openspec-kit/standards/change-boundaries.md`.
+- **Proof:** canonical point-form declaration scans, roadmap Authoring/Review
+  authority routes, alignment-class cases, continuation identity cases, and
+  exact inbound links from affected skills and the shared review standard.
+
 ### Neutral isolated-agent profile contract
 
 - **Audience and need:** maintainers and workflow authors need one semantic,
@@ -375,7 +409,8 @@ flowchart LR
 ### Lifecycle skills
 
 - **Documents:** Roadmap Develop, Change Initiate, Plan Review, Change Update,
-  Change Execute, Change Review, and Manage Documentation skills.
+  Change Execute, Change Review, Change Complete, and Manage Documentation
+  skills.
 - **Proof:** executable entry, local scope, record path, handoff, correction,
   stop, acceptance, and no-nonexistent-skill-reference checks.
 
@@ -386,6 +421,8 @@ flowchart LR
 - `.openspec-kit/standards/isolated-agent-profiles.md`;
 - `.openspec-kit/standards/planning-and-exploration.md`;
 - `.openspec-kit/standards/operations-and-handoffs.md`;
+- `.openspec-kit/standards/roadmaps.md`;
+- `.openspec-kit/standards/change-boundaries.md`;
 - `.openspec-kit/standards/documentation.md`;
 - `.openspec-kit/config/isolated-agent-profiles.json`;
 - `.openspec-kit/docs/documentation-management.md`;
@@ -396,6 +433,7 @@ flowchart LR
 - `.agents/skills/change-update/SKILL.md`;
 - `.agents/skills/change-execute/SKILL.md`;
 - `.agents/skills/change-review/SKILL.md`;
+- `.agents/skills/change-complete/SKILL.md`;
 - `.agents/skills/manage-documentation/SKILL.md`; and
 - this change's `tasks.md`, `findings.md`, and `evidence.md`.
 

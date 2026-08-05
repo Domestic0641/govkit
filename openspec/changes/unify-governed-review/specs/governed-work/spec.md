@@ -40,6 +40,33 @@ qualified authority.
 - **WHEN** the owner requests review but does not direct implementation of its recommendations
 - **THEN** the owning wrapper may generate findings and recommendations but every correction waits for qualified owner approval
 
+### Requirement: State declarations use the canonical point-form presentation
+
+Every pre-mutation state declaration SHALL render the complete canonical
+declaration as one Markdown bulleted list in canonical field order. Every field
+SHALL occupy its own bullet, use its canonical label in bold followed by a
+colon, and place its lifecycle-specific value on that same line. A skill SHALL
+link this shared schema and supply exact values rather than restating the
+fields as prose or a comma-separated instruction.
+
+The declaration SHALL contain `Phase`, `Lifecycle position / gate`, `Approval
+evidence`, `Mode`, `Change / roadmap`, `Approved scope`, and `Checkpoint /
+commit`, in that order. The final footer SHALL use the same point-form
+presentation and order for its shared fields, omit `Approved scope`, add `Next
+recommended action`, and retain the separate `Control returned because` line.
+
+#### Scenario: A governed phase begins mutation
+- **WHEN** a lifecycle skill has qualified exact mutation authority and is ready to change state
+- **THEN** it emits every declaration field as one bold-labeled Markdown bullet in canonical order before the mutation
+
+#### Scenario: A prompt-driven documentation write begins
+- **WHEN** a bounded documentation-only write uses `Phase: None`
+- **THEN** its declaration uses the same point-form schema with exact prompt-driven values
+
+#### Scenario: Control returns from a governed action
+- **WHEN** a final response reports the current frame
+- **THEN** its footer preserves the same bullet-and-label presentation while applying the footer-specific field set
+
 ## MODIFIED Requirements
 
 ### Requirement: Shared rules have one operational owner

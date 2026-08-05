@@ -47,7 +47,7 @@ return its final commit and successor link without amending the predecessor.
 - **WHEN** qualification recommends no plan change or an implementation-only correction
 - **THEN** the owning Stage 2 does not start Change Update or trigger Plan Review
 
-### Requirement: Stage 2 owns correction proposal and approval
+### Requirement: Seamless correction proposal and approval
 
 The presiding review workflow's Stage 2 SHALL consolidate the
 material input, affected artifacts, delivery consequence, validation, risk,
@@ -94,7 +94,7 @@ consequences SHALL require another owner decision.
 - **WHEN** material ambiguity, architecture choice, destructive or external effect, or unbounded consequence prevents an exact execution proposal
 - **THEN** Update recommends plan-only or requests the material decision rather than implying implementation authority
 
-### Requirement: Update applies qualified planning corrections
+### Requirement: Update interprets input and intended result
 
 Change Update SHALL verify the target, qualified authority, exact correction
 packet, protected-plan boundary, and return route before mutation. Question or

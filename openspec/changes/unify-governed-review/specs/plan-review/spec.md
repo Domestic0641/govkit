@@ -141,8 +141,10 @@ Before returning a stable plan, Plan Review SHALL give the owner a concise
 acceptance preview that distinguishes what execution must prove automatically
 from what the owner will later observe or decide, explains why each human gate
 remains necessary, and invites feedback or a request for more detail. Feedback
-on the preview SHALL enter Stage 1 and Stage 2. Plan Review SHALL NOT perform,
-infer, waive, or record Human Acceptance before delivery.
+on the preview SHALL enter Stage 2 directly. When the input requires another
+review pass, Stage 1 SHALL independently inspect only the affected plan and
+evidence and SHALL NOT receive the supplied human input. Plan Review SHALL NOT
+perform, infer, waive, or record Human Acceptance before delivery.
 
 #### Scenario: Evidence and acceptance plan is ready
 - **WHEN** every planned evidence and acceptance label is coherent, proportional, feasible, and sufficient
