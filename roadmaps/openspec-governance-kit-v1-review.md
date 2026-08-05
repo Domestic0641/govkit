@@ -347,3 +347,29 @@ human-oriented source for critical context, decisions, and recommendations.
   corrected strategic target only. The dependent complete plan, implementation,
   delivery evidence, and acceptance remain for the authorized successor
   workflows and are not certified here.
+
+## Bounded active-decision correction after Plan Review Finding 6
+
+- **Entry and authority:** Shared-context Plan Review at Update commit
+  `8f7d03f` verified that the canonical roadmap's active decision list retained
+  the superseded whole-workflow isolation rule. The correction is the exact
+  already-approved item 7 architecture and changes no objective, outcome,
+  sequence, dependency, status, or owner choice.
+- **Run identity:** Roadmap Develop bounded governed workflow run based on
+  `8f7d03f`; working commit `4d17808` with message `roadmap: align active review
+  decisions`; predecessor roadmap run `8dfde9c`; successor Change Update remains
+  pending. Exact mutation paths are this roadmap and this review record.
+- **Bounded Stage 1:** The shared context reviewed only the active decisions at
+  roadmap lines 584-609, the review-record orientation line, corrected item 7,
+  and Review Finding 6. It confirmed the old text contradicted the settled
+  Stage 1/Stage 2 split and that the replacement matches item 7.
+- **Shared-context Stage 2:** `accept` Review Finding 6; bounded strategic-
+  expression correction. The roadmap now states shared-context pre-flight,
+  isolated read-only or bounded Stage 1, shared-context Stage 2 ownership, full
+  review-version renewal, and documentation fresh-reader isolation. No further
+  item requires disposition or correction.
+- **Validation and result:** Exact diff inspection and `git diff --check`
+  passed. Brief and flowchart were unchanged because they already contain the
+  corrected architecture. Result `Ready`; amend this review record into the
+  safe unpublished working commit, finalize the run, and hand its checkpoint to
+  the linked successor Change Update.

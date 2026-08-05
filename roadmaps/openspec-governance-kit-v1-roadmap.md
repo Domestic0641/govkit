@@ -28,7 +28,7 @@
   becoming a second source of policy.
 - The project-owned
   [`roadmap review record`](openspec-governance-kit-v1-review.md) preserves
-  Roadmap Develop episodes, findings, dispositions, validation, and limitations
+  Roadmap Develop governed workflow runs, findings, dispositions, validation, and limitations
   without mixing operational review history into the strategic support brief.
 - `establish-governance-core`, `add-change-planning-actions`,
   `add-change-delivery-actions`, `repair-roadmap-transition-recovery`, and
@@ -584,12 +584,13 @@
   security, migration, failure, recovery, evidence, acceptance, constraints,
   and rationale-protected rejected paths. Preserve explicitly open,
   materially equivalent implementation discretion.
-- Use two review modes. Initial Plan Review and Change Review each run as one
-  fresh isolated lifecycle-review context. A mutation after review receives
-  bounded, non-independent review of every invalidated surface and directly
-  imported context. The mutation workflow supplies a correction checkpoint and
-  impact set but never certifies its own correction. Repeated mutations receive
-  repeated bounded review; findings never trigger recursive fresh contexts.
+- Keep each review workflow in its source mutation workflow's shared context.
+  Shared-context pre-flight selects isolated read-only or bounded Stage 1 from
+  a fail-closed scope packet. A first result or later review version that
+  invalidates relied-upon independent judgment uses isolated Stage 1; a
+  reliable bounded correction uses shared-context Stage 1. Shared-context
+  Stage 2 owns dispositions, records, routing, checkpoints, and bounded
+  rechecks. Mutation workflows report impact but never certify review scope.
 - Keep supplied Feedback, finding advice, governing disposition, owner
   authority, mutation, and review separate. The review-owning workflow for the
   current stable target records the source
@@ -600,7 +601,9 @@
   Complete—and present Plan Review and Change Update as supporting and
   corrective actions. Small questions, feedback, corrections, and mutations
   remain inline in the main governance context.
-- Use isolated workers only for initial independent review at launch. Reject a
+- Use isolated agents only for read-only Stage 1 when a first result or new
+  review version requires independent judgment, and for documentation fresh-
+  reader checks. Reject a
   generic worker contract, nested workers, worker-per-command orchestration,
   isolated small actions, and automatic remediation. Reconsider isolated
   planning or execution only after measured installed-session evidence.
