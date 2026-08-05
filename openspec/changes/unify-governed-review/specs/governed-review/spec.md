@@ -42,6 +42,11 @@ run the request through its applicable mode, rigor, two stages, records, and
 convergence rules and MAY generate review-owned findings, recommendations,
 dispositions, and checkpoints.
 
+After Preflight preserves the human source and authority class, the supplied
+Feedback or Direction SHALL enter Stage 2 directly. Stage 1 SHALL inspect and
+challenge the scoped target independently and MAY produce additional findings;
+it SHALL NOT own or disposition the supplied human input.
+
 The review request by itself SHALL authorize no roadmap, planning,
 implementation, acceptance, or completion mutation. Unless the same Direction
 separately authorizes an exact correction or the presiding workflow already
@@ -65,63 +70,67 @@ current owner rather than create competing review state.
 - **WHEN** the target is not an eligible roadmap, complete pre-execution plan, or completed delivery
 - **THEN** Governance returns it to the current lifecycle owner without suppressing the request or creating a competing review workflow
 
-### Requirement: Shared-context pre-flight selects isolated or bounded Stage 1
+### Requirement: Preflight establishes the review baseline, mode, rigor, and packet
 
-A review workflow SHALL remain in the source mutation workflow's shared context
-window. Before Stage 1 it SHALL reconstruct a review-scope packet and decide
-whether Stage 1 is isolated or bounded. A new roadmap, first complete plan,
-first completed delivery, or later review version that invalidates a relied-upon
-independent judgment SHALL use one context-isolated read-only Stage 1. A later
-mutation MAY use bounded shared-context Stage 1 only when its scope packet
-reliably identifies the changed surfaces, directly affected context,
-implemented findings or tasks, invalidated and preserved claims, and limits.
-Missing, stale, conflicting, or untrusted packet facts SHALL fail closed to
-requalification or isolated Stage 1 rather than silently select bounded review.
+Before Stage 1, the owning review workflow SHALL run **Preflight — scope the
+review**. Preflight SHALL record the exact target and checkpoint; its target-
+specific **review baseline** and consequential claims covered by prior isolated
+review; changed and preserved coverage; bounded or isolated Stage 1 selection;
+rigor; semantic profile when isolated; exact packet; limitations; and any
+unresolved uncertainty.
 
-A **review version** is a roadmap, plan, or delivery state whose consequential
-meaning may rely on one independent judgment. Any change to protected meaning
-that invalidates a relied-upon claim creates a new review version; enumerated
-examples are guidance, not an exhaustive boundary. File count, wording,
-formatting, and record placement alone SHALL NOT create a new review version.
-The workflow SHALL record a fresh-budget key containing top-level session,
-lifecycle owner, target, and review version; roadmap, plan, and delivery SHALL
-be distinct targets. A finding SHALL NOT directly start another review context.
+The first review of a roadmap, complete plan, or completed delivery SHALL use
+one isolated read-only Stage 1. A later target SHALL use isolated Stage 1 only
+when replacement-level reframing, extensive interacting modifications, or
+cumulative changes whose effects cannot be bounded reliably make it
+effectively new. Otherwise it SHALL use bounded Stage 1 over every changed
+surface and directly dependent context. Roadmap, plan, and delivery SHALL be
+distinct targets. Missing, stale, conflicting, or untrusted baseline or packet
+facts SHALL fail closed to requalification or isolated Stage 1.
 
-The isolated Stage 1 invocation SHALL be terminal after returning its labeled
-advisory packet. It SHALL be read-only, SHALL NOT write review records or
-checkpoints, and SHALL NOT be resumed or followed up. Shared-main-context Stage
-2 SHALL assess and disposition every supplied item or finding, own review
-records and checkpoint writes, route corrections, and perform bounded rechecks.
+The packet for an isolated Stage 1 SHALL contain current normative artifacts,
+the diff from the prior baseline when one exists, an invalidated/preserved
+claim map, material risks, and an evidence index. It SHALL exclude
+conversations, superseded support records, full history, unrelated deltas, and
+repeated validation output unless a reviewed claim depends on them. The
+workflow SHALL validate the one-shot packet before dispatch.
+
+One governed run SHALL dispatch at most one isolated Stage 1 for the same
+target and review baseline. A finding SHALL NOT start another reviewer. Any
+internal isolated-review key needed to enforce that invariant SHALL exist only
+in the operational record contract and SHALL NOT be exposed as a user-facing
+budget concept.
 
 #### Scenario: First result reaches review
 - **WHEN** a new roadmap, first complete plan, or first completed delivery enters review
-- **THEN** shared-context pre-flight starts one isolated read-only Stage 1 and retains Stage 2 and record ownership in the presiding main context
+- **THEN** Preflight records its baseline, mode, rigor, profile, packet, and limitations and starts one isolated read-only Stage 1
 
 #### Scenario: Reliable bounded correction returns
-- **WHEN** a mutation returns exact changed and directly affected surfaces that preserve protected meaning and remain reliably bounded
-- **THEN** shared-context pre-flight selects bounded Stage 1 and dispatches no reviewer
+- **WHEN** a mutation identifies every changed surface and proves the dependent context and evidence remain reliably bounded
+- **THEN** Preflight selects bounded Stage 1 and dispatches no reviewer
 
-#### Scenario: Correction creates a new review version
-- **WHEN** an authorized mutation changes protected meaning enough to invalidate a relied-upon independent judgment
-- **THEN** the next review pre-flight classifies that state as a new review version and selects isolated Stage 1
+#### Scenario: Later target is effectively new
+- **WHEN** replacement-level reframing, interacting changes, or cumulative impact cannot be bounded against the prior baseline
+- **THEN** Preflight records why prior coverage is not reusable and selects isolated Stage 1
 
 #### Scenario: Reviewer finding warrants broad correction
-- **WHEN** a review-workflow finding leads to a correction that may substantively recreate the result
+- **WHEN** a Stage 1 finding leads to a correction that may make the target effectively new
 - **THEN** the finding returns to Stage 2 and cannot itself launch a review context
 
 ### Requirement: Isolated review roles use one harness-extensible profile interface
 
 Every applicable workflow SHALL select a stable semantic profile from one
-declarative configuration surface when it enters fresh lifecycle review or
-launches a documentation fresh reader rather than embed a harness-specific
+declarative configuration surface when it runs isolated lifecycle Stage 1 or
+when a separate documentation workflow launches a fresh reader, rather than embed a harness-specific
 model or reasoning selector. The common profile contract SHALL define role,
 purpose, minimum
 capability, isolation and context-inheritance rule, role-scoped write and mutation
 boundary, packet boundary, escalation conditions, fallback, and the requested-
 versus-actual configuration record.
 
-The initial configuration SHALL define `stage-1-reviewer` and
-`fresh-reader`. Harness mappings SHALL be additive so a future Pi Agent or
+The initial configuration SHALL define `stage-1-reviewer` and the neutral
+`fresh-reader` mapping. The latter SHALL NOT make documentation fresh reading a
+lifecycle review stage. Harness mappings SHALL be additive so a future Pi Agent or
 other harness mapping can resolve the same semantic profiles without changing
 review mode, rigor, workflow authority, packets, or disposition behavior. This
 change SHALL provide and claim support only for a Codex mapping.
@@ -144,9 +153,9 @@ SHALL NOT grant mutation authority.
 - **WHEN** configuration and review consumers are checked
 - **THEN** they use the exact `read-only` identifier and preserve its advisory boundary
 
-#### Scenario: Fresh reader launches in Codex
+#### Scenario: Separate fresh-reader work launches in Codex
 - **WHEN** documentation work requires a context-isolated fresh-reader observation
-- **THEN** the owning workflow selects `fresh-reader` through the same configuration interface while retaining the documentation-owned reader task and packet
+- **THEN** the owning documentation or execution workflow selects `fresh-reader` through the same configuration interface while retaining the documentation-owned task, packet, timing, and disposition outside lifecycle review
 
 #### Scenario: Requested selector is unavailable
 - **WHEN** the host cannot provide the mapped model or reasoning setting
@@ -179,9 +188,9 @@ the plan.
 - **WHEN** a later plan correction is narrow, reversible, directly provable, and has no credible alternative with material value
 - **THEN** bounded Plan Review may select Verification and records why that rigor is sufficient
 
-#### Scenario: Fresh plan has several credible approaches
+#### Scenario: First plan has several credible approaches
 - **WHEN** a first plan has material alternative approaches or premise uncertainty
-- **THEN** fresh Plan Review selects deep or adversarial rigor independently of the mandatory fresh mode
+- **THEN** Plan Review selects deep or adversarial rigor independently of the mandatory isolated mode
 
 #### Scenario: Higher-intensity review explores alternatives
 - **WHEN** Roadmap or Plan Review selects Deep challenge or Adversarial premise review
@@ -190,26 +199,41 @@ the plan.
 ### Requirement: Roadmap, Plan, and Change Review use symmetric two-stage finding handling
 
 Roadmap Develop review mode, Plan Review, and Change Review SHALL each use two
-explicit stages after shared-context pre-flight. Stage 1
-SHALL receive human review input and review-workflow findings, preserve a stable
-label, source, claim, evidence, confidence or limitation, suggested remedy,
-and affected surface, and SHALL NOT collapse Feedback into Direction. Plan
-Review SHALL obtain agent findings through its proportional review process.
-Change Review SHALL compose upstream `openspec-verify-change`. When pre-flight
-selects fresh review, only Stage 1 SHALL run in the isolated read-only context.
+explicit stages after Preflight. **Stage 1 — inspect and challenge** SHALL
+inspect the scoped target and primary evidence; challenge assumptions,
+alternatives, risks, and affected claims; and return only material findings and
+limitations with a stable label, source, claim, evidence, confidence or
+limitation, smallest remedy, and affected surface. Plan Review SHALL obtain
+agent findings through its proportional review process. Change Review SHALL
+explicitly compose upstream `openspec-verify-change`. Only an isolated Stage 1
+SHALL run outside the presiding context.
 
-Stage 2 SHALL perform the shared impact assessment before disposition. For
-every item it SHALL state the concern or alternative; verify the claim;
-identify affected approved decisions; recover relevant evidence, rationale,
-assumptions, constraints, and rejected paths; inspect current delivery evidence
-when relevant; trace the changed and directly affected requirements, behavior,
-architecture, implementation, documentation, dependencies, operations,
-security, migration, failure, recovery, rollback, validation, evidence,
-acceptance, roadmap, overlap, and risk surfaces; classify no change, bounded
-correction, material plan change, strategic change, or independent outcome;
+Preflight SHALL preserve eligible human Feedback and qualified Direction and
+send it directly to **Stage 2 — assess, decide, and route**. Stage 2 SHALL
+preserve source and SHALL NOT collapse Feedback into Direction. For every human
+or Stage 1 item it SHALL state the concern or alternative; verify the claim;
+identify what the response would change and every requirement, behavior,
+dependency, proof, or risk affected directly; recover relevant approved
+decisions, evidence, rationale, assumptions, constraints, and rejected paths;
+inspect current delivery evidence when relevant; classify `no change`, `local
+correction`, `plan correction`, `strategic correction`, or `separate outcome`;
 record `accept`, `reject`, `defer`, or `pending owner decision`; form one
-governing recommendation; determine available authority and any owner
-decision; and produce the exact affected-surface set and lifecycle route.
+governing response; determine available authority and any owner decision; and
+produce the exact affected-surface set and lifecycle route.
+
+`no change` SHALL record the reason and perform no mutation. `local
+correction` SHALL route the exact same-owner mutation. `plan correction` SHALL
+route Change Update and Plan Review. `strategic correction` SHALL route
+Roadmap Develop. `separate outcome` SHALL route a distinct change or roadmap
+item rather than expanding the reviewed target.
+
+Stage 1 SHALL inspect existing evidence and identify gaps. Stage 2 SHALL decide
+each gap's consequence, owner, invalidation, and route. Whole-plan review SHALL
+assess every planned Automated Evidence and Human Acceptance label; bounded
+review SHALL assess only affected labels. Plan Review SHALL explain later proof
+and owner obligations without marking either passed. Change Review SHALL verify
+actual results and present remaining Human Acceptance only after stable Stage
+2.
 
 Impact assessment and recommendation SHALL inform authority qualification but
 SHALL NOT themselves grant authority. Stage 2 SHALL route a stable result,
@@ -217,7 +241,7 @@ bounded correction, exact owner decision, missing authority, or lifecycle
 requalification only after this method is complete.
 
 #### Scenario: Human and agent findings concern the same defect
-- **WHEN** Stage 1 receives human Feedback and an agent finding about the same surface
+- **WHEN** Stage 2 receives human Feedback and a Stage 1 finding about the same surface
 - **THEN** the wrapper preserves both sources and may record one evidence-backed disposition without treating either source as mutation authority
 
 #### Scenario: Verify Change reports an implementation defect
@@ -225,7 +249,7 @@ requalification only after this method is complete.
 - **THEN** it preserves that agent source and Stage 2 dispositions it with any human or review-workflow input
 
 #### Scenario: Qualified human Direction is supplied
-- **WHEN** Stage 1 receives Direction that exactly authorizes one correction
+- **WHEN** Stage 2 receives Direction that exactly authorizes one correction
 - **THEN** Stage 2 still verifies scope, protected meaning, consequences, and safety before routing mutation
 
 #### Scenario: Finding is rejected after impact assessment
@@ -236,9 +260,9 @@ requalification only after this method is complete.
 - **WHEN** impact assessment shows that the proposed correction changes a settled consequential plan element
 - **THEN** Stage 2 records the complete affected-surface set and routes Change Update only after the exact authority is qualified
 
-#### Scenario: Stage 1 produces no actionable finding
-- **WHEN** Stage 1 returns no item requiring disposition or correction
-- **THEN** shared-context Stage 2 records any supplied nonblocking items, completes scoped validation and applicable evidence or acceptance checks, and returns the stable result
+#### Scenario: Review has no material item
+- **WHEN** Stage 1 returns no material finding and no supplied human item requires disposition or correction
+- **THEN** the review owner skips the Stage 2 item loop, records any supplied nonblocking input, completes scoped validation and applicable evidence or acceptance-readiness checks, and returns the stable result
 
 ### Requirement: Bounded corrections may use existing presiding-workflow authority
 
@@ -252,7 +276,7 @@ review.
 
 If those conditions do not hold, the wrapper SHALL stop for the exact missing
 authority, human decision, strategic route, or independent outcome. Isolated
-Stage 1 SHALL remain read-only. Shared-context Stage 2 MAY write only review
+Stage 1 SHALL remain read-only. Stage 2 MAY write only review
 records and checkpoint them through the operations standard while remaining
 read-only for reviewed meaning and delivery. Mutation workflows SHALL NOT
 certify their own corrections.
@@ -275,13 +299,16 @@ The owning mutation workflow SHALL return the governed-workflow-run base and
 current unpublished working commit after a reviewed plan or delivery is mutated, including the
 changed surfaces, directly affected context, invalidated and preserved review
 claims, limitations, unresolved uncertainty, and one justified identity:
-`bounded run continuation`, `new review version requires isolated Stage 1`, or
-`unbounded - requalification required`.
+`bounded run continuation`, `effectively new target — isolated Stage 1
+required`, or `unbounded — requalification required`.
 
 The review owner SHALL verify that identity against Git and durable records.
+It SHALL review every changed surface and repeat earlier proof only when the
+change alters evidence or assumptions that proof relied on. Merely recording
+an already-decided disposition SHALL NOT reopen the reviewed claim.
 It SHALL complete Stage 1 before mutation, disposition all findings into one
-  consolidated correction batch, and the presiding main-agent context SHALL
-  perform the bounded recheck without a reviewer. It MAY permit one further batch only for a defect newly introduced or
+consolidated correction batch, and the presiding review owner SHALL perform the
+bounded recheck without a reviewer. It MAY permit one further batch only for a defect newly introduced or
 newly exposed by the first batch. Another blocking cycle SHALL stop for one
 exact owner decision, authority gap, requalification, or new-session review.
 
@@ -317,16 +344,16 @@ A cross-owner mutation handoff or qualified stop SHALL finalize the current
 run. The next mutation owner or a later qualified response SHALL open a linked
 successor run from the finalized commit and SHALL NOT reopen or amend the
 predecessor. The presiding main-agent context MAY bounded-review a linked
-successor for the same reliable review version without dispatching an isolated
+successor covered by the same reliable review baseline without dispatching an isolated
 reviewer.
 
 #### Scenario: Isolated Stage 1 returns findings
 - **WHEN** isolated Stage 1 returns one labeled advisory packet
-- **THEN** that invocation ends and shared-context Stage 2 dispositions and routes the result
+- **THEN** that invocation ends and Stage 2 dispositions and routes the result
 
 #### Scenario: Review record changes during an active run
 - **WHEN** the unpublished working commit is scope-clean and remains dependency-free `HEAD`
-- **THEN** shared-context Stage 2 follows Operations to amend the review record into that commit rather than creating a record-only commit
+- **THEN** Stage 2 follows Operations to amend the review record into that commit rather than creating a record-only commit
 
 #### Scenario: Working commit cannot be amended safely
 - **WHEN** the working commit is published, is not `HEAD`, has a dependent commit, contains unrelated paths, or has an unreliable base
@@ -349,8 +376,9 @@ returns a stable plan, it SHALL summarize those later obligations for the
 owner and invite feedback or a request for more detail. It SHALL NOT record a
 pre-delivery response as acceptance or satisfy an acceptance gate.
 
-Change Review Stage 1 SHALL independently verify the actual results for every
-Automated Evidence label and SHALL send any proof gap through Stage 2. After
+For a whole delivery, Change Review Stage 1 SHALL independently verify the
+actual results for every Automated Evidence label; for a bounded delivery it
+SHALL verify only affected labels. It SHALL send any proof gap through Stage 2. After
 Stage 2 is stable, Change Review SHALL determine acceptance readiness, present
 every remaining Human Acceptance label with relevant evidence, expected
 result, and safe alternatives, and accept a combined owner response or guide
@@ -362,7 +390,7 @@ the owner item by item. It SHALL NOT infer acceptance.
 
 #### Scenario: Owner questions a planned acceptance gate
 - **WHEN** the owner provides feedback on the Plan Review acceptance preview
-- **THEN** the input re-enters Stage 1 and Stage 2 and any material plan correction returns through Change Update and Plan Review
+- **THEN** the input enters Stage 2 directly and any material plan correction returns through Change Update and Plan Review
 
 #### Scenario: Delivery review reaches acceptance readiness
 - **WHEN** Change Review Stage 1 has verified Automated Evidence and Stage 2 has no blocking item
@@ -374,7 +402,7 @@ the owner item by item. It SHALL NOT infer acceptance.
 
 ### Requirement: Stops re-enter authority qualification before mutation
 
-A later owner response SHALL re-enter shared assessment or Governance authority
+A later owner response SHALL re-enter Stage 2 assessment or Governance authority
 qualification after a review workflow stops for authority, correction, or owner judgment
 qualification before mutation. Exact approval or decision SHALL re-enter
 authority qualification; changed Direction, decline, or deferral SHALL

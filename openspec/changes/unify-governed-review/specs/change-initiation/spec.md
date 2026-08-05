@@ -10,14 +10,20 @@ after the Plan Review and Change Execute gates pass.
 
 After Change Initiate creates one unpublished governed-workflow-run working commit and
 automatically hands off the first complete plan, initiation SHALL be terminal
-for that change. Shared-context Plan Review Stage 2 MAY fold its review record
+for that change. Plan Review Stage 2 MAY fold its review record
 into that commit and finalize one durable commit, but SHALL NOT fold any plan
 mutation into the Initiation-owned run. If Plan Review routes Change Update, it
 SHALL first finalize the Initiation-owned
 predecessor run; Change Update SHALL open a linked `update:` successor run, and the
-presiding main-agent context MAY bounded-review that successor without
-resuming the fresh reviewer. Later planning
+presiding review owner MAY bounded-review that successor without
+resuming the isolated reviewer. Later planning
 revision SHALL use `change-update` and return automatically to Plan Review.
+
+Any authorization covering a sequence through execution SHALL record action
+permission separately from whether work may continue immediately in the same
+session. A stable plan SHALL stop before execution when continuation is not
+explicitly authorized, even if execution permission will otherwise remain
+available for a later invocation.
 
 #### Scenario: Owner invokes execution
 - **WHEN** the owner invokes execution for a stable Plan-Reviewed, complete, unchanged, dependency-ready plan
@@ -25,7 +31,7 @@ revision SHALL use `change-update` and return automatically to Plan Review.
 
 #### Scenario: First plan awaits review
 - **WHEN** an Apply-ready first plan passes Initiation's completeness and validation gate
-- **THEN** Initiation creates the working commit, hands it automatically to Plan Review pre-flight, and does not invite execution or implement
+- **THEN** Initiation creates the working commit, hands it automatically to Plan Review Preflight, and does not invite execution or implement
 
 #### Scenario: Owner requests plan-only approval
 - **WHEN** the owner approves the current stable plan after Plan Review without execution
@@ -58,11 +64,11 @@ handoff.
 
 #### Scenario: Consequential first plan is complete
 - **WHEN** a complete plan contains consequential architecture, permission, data, public, external, migration, operational, dependency, risk, proof, or acceptance decisions
-- **THEN** Initiation freezes it and Plan Review selects appropriately deep fresh review
+- **THEN** Initiation freezes it and Plan Review selects appropriately deep isolated first-plan review
 
 #### Scenario: Simple first plan is complete
 - **WHEN** a plan is simple, reversible, established-pattern, and directly provable
-- **THEN** it still receives fresh Plan Review while proportional rigor may remain at Verification
+- **THEN** it still receives isolated first-plan Stage 1 while proportional rigor may remain at Verification
 
 #### Scenario: Size alone does not determine rigor
 - **WHEN** a first plan is long or has many tasks but little consequential uncertainty
@@ -71,11 +77,15 @@ handoff.
 ### Requirement: Initiation creates the first complete plan and delegates later edits
 
 Change Initiate SHALL explicitly select and follow the applicable installed
-upstream planning workflow. Those upstream workflows SHALL own their artifact
-mechanics. Initiation SHALL own target qualification, initial planning
+upstream planning workflow: `openspec-explore` for required pre-authoring
+exploration, `openspec-propose` for one-step complete proposal creation,
+`openspec-new-change` to start stepwise artifact creation,
+`openspec-continue-change` to create the next artifact, or
+`openspec-ff-change` to complete remaining artifacts quickly. Those upstream
+workflows SHALL own their artifact mechanics. Initiation SHALL own target qualification, initial planning
 authority, standards, validation, freeze, working commit, and handoff, but SHALL
 NOT own or perform independent review. Once the first complete plan exists,
-Initiation SHALL automatically hand its frozen provisional tree to fresh Plan Review
+Initiation SHALL automatically hand its frozen provisional tree to Plan Review
 and become terminal for that change. Any later planning-artifact edit SHALL
 use Change Update, including feedback received in the same session.
 
@@ -85,11 +95,11 @@ use Change Update, including feedback received in the same session.
 
 #### Scenario: Human feedback arrives after completion
 - **WHEN** a complete Apply-ready plan exists and the owner supplies feedback or correction direction before execution
-- **THEN** any planning-artifact edit uses Change Update and returns automatically to Plan Review
+- **THEN** the input enters Plan Review Stage 2 directly and any authorized planning-artifact edit uses Change Update before returning automatically to Plan Review
 
 #### Scenario: First plan becomes complete
 - **WHEN** the first complete Apply-ready plan passes Initiation's validation gate
-- **THEN** Initiation freezes it in the working commit, hands it automatically to Plan Review pre-flight, and performs no review or later edit
+- **THEN** Initiation freezes it in the working commit, hands it automatically to Plan Review Preflight, and performs no review or later edit
 
 ### Requirement: Initiation preserves the governed frame and protected plan meaning
 
@@ -124,17 +134,17 @@ execution authority.
 
 #### Scenario: First complete plan reaches its gate
 - **WHEN** every Apply-required artifact is complete, coherent, and strictly valid
-- **THEN** Initiation checkpoints and freezes the plan and automatically hands it to fresh Plan Review, which owns review and stability
+- **THEN** Initiation checkpoints and freezes the plan and automatically hands it to Plan Review, which owns isolated first-plan Stage 1, Stage 2, and stability
 
 #### Scenario: Execution is requested after stable review
-- **WHEN** fresh Plan Review has returned a stable unchanged plan and the owner invokes Change Execute
+- **WHEN** Plan Review has returned a stable unchanged plan and the owner invokes Change Execute
 - **THEN** Execute inherits the reliable frame and runs its own eligibility, authority, overlap, and safety gate
 
 ## REMOVED Requirements
 
 ### Requirement: Initiation uses one advisory review round
 
-**Reason:** Plan Review now owns automatic fresh review, proportional rigor,
+**Reason:** Plan Review now owns automatic first-plan isolated review, proportional rigor,
 both finding stages, correction routing, and every later review of a complete
 plan.
 

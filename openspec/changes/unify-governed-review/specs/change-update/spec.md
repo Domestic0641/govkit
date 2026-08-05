@@ -4,7 +4,9 @@
 
 The Governance Kit SHALL use `change-update` for every authorized edit to an
 existing complete OpenSpec plan, regardless of whether execution has begun or
-feedback arrives in the same session. It SHALL leave incomplete artifact
+feedback arrives in the same session. Change Update SHALL invoke
+`openspec-update-change` and follow its artifact discovery and revision
+instructions. It SHALL leave incomplete artifact
 creation with Change Initiate and the selected upstream creation workflow,
 retain the active parent phase when embedded, edit no implementation, authorize
 no delivery, and review or certify no correction.
@@ -13,8 +15,8 @@ Every complete-plan mutation SHALL return the governed-workflow-run base,
 current unpublished working commit, the implemented finding labels, changed
 planning surfaces, directly affected context,
 invalidated and preserved claims, limitations, unresolved uncertainty, and
-one justified identity: `bounded run continuation`, `new review version
-requires isolated Stage 1`, or `unbounded - requalification required`. It SHALL amend
+one justified identity: `bounded run continuation`, `effectively new target —
+isolated Stage 1 required`, or `unbounded — requalification required`. It SHALL amend
 the scope-clean working commit when safe and hand
 the result automatically to Plan Review. When invoked from another lifecycle
 review, Change Update SHALL begin only after that predecessor governed workflow
@@ -33,9 +35,9 @@ return its final commit and successor link without amending the predecessor.
 - **WHEN** execution is active and an authorized response requires a planning-artifact edit
 - **THEN** execution retains parent identity, embeds Change Update, and resumes only after Plan Review returns a stable corrected plan and applicable authority
 
-#### Scenario: Update creates a new review version
-- **WHEN** a correction changes protected meaning enough to invalidate a relied-upon independent judgment
-- **THEN** Change Update records the invalidated claims and Plan Review pre-flight selects isolated Stage 1 for the new review version
+#### Scenario: Update makes the plan effectively new
+- **WHEN** a correction is replacement-level, extensively interacting, or cumulatively unbounded relative to the prior plan baseline
+- **THEN** Change Update records invalidated coverage and Plan Review Preflight selects isolated Stage 1
 
 #### Scenario: Delivery needs only implementation alignment
 - **WHEN** correction aligns delivery to unchanged protected plan meaning
@@ -43,11 +45,11 @@ return its final commit and successor link without amending the predecessor.
 
 #### Scenario: Assessment requires no plan mutation
 - **WHEN** qualification recommends no plan change or an implementation-only correction
-- **THEN** Change Update returns that recommendation without inventing a correction checkpoint or triggering Plan Review
+- **THEN** the owning Stage 2 does not start Change Update or trigger Plan Review
 
-### Requirement: Shared Stage 2 owns correction proposal and approval
+### Requirement: Stage 2 owns correction proposal and approval
 
-The presiding review workflow's shared-context Stage 2 SHALL consolidate the
+The presiding review workflow's Stage 2 SHALL consolidate the
 material input, affected artifacts, delivery consequence, validation, risk,
 authority, and governing disposition before it routes Change Update. Change
 Update SHALL receive only a qualified correction packet and SHALL NOT repeat
@@ -96,22 +98,30 @@ consequences SHALL require another owner decision.
 
 Change Update SHALL verify the target, qualified authority, exact correction
 packet, protected-plan boundary, and return route before mutation. Question or
-Feedback that has not been assessed and dispositioned by the presiding shared-
-context Stage 2 SHALL return there without mutation. Ambiguous material input
+Feedback that has not been assessed and dispositioned by the presiding Stage 2
+SHALL return there without mutation. Ambiguous material input
 SHALL be clarified by its lifecycle owner.
 
-The correction packet SHALL already classify no change, bounded correction,
-material plan change, strategic change, or independent outcome and separately
+The correction packet SHALL already classify `no change`, `local correction`,
+`plan correction`, `strategic correction`, or `separate outcome` and separately
 identify any change to intended result or protected approved-plan meaning. For
 an authorized material plan change that
 remains one coherent change, Update SHALL reconcile every affected planning,
 proof, acceptance, dependency, risk, record, and roadmap-trace surface while
 preserving stable labels and unaffected decisions.
 
+A qualified `item-local alignment` packet MAY include the existing canonical
+roadmap path and exact current item projection in the same Update run only when
+objective, functional outcome, sequence, dependencies, boundaries, status, and
+later items remain unchanged. Change Update SHALL edit no noncanonical support
+snapshot merely for synchronization. Plan Review SHALL inspect and verify the
+bundled roadmap alignment. Any uncertainty or strategic effect SHALL stop and
+route to Roadmap Develop before the plan depends on it.
+
 After any plan mutation, Update SHALL return the run base, working commit,
 implemented findings, affected-surface set, invalidated and preserved claims, and exact
 correction identity automatically to Plan Review. A no-change or
-implementation-only assessment SHALL return its recommendation without a
+implementation-only assessment SHALL NOT start Change Update or create a
 checkpoint or review trigger. Plan Review, rather than Update or a separately
 invoked arbitrary next action, SHALL determine whether the corrected plan is
 stable. Later execution remains separately qualified and may resume only when
@@ -119,7 +129,7 @@ the stable plan and applicable authority cover it.
 
 #### Scenario: Feedback identifies an apparent defect
 - **WHEN** the owner or a review workflow supplies an observation without a qualified correction packet
-- **THEN** Update returns it to shared-context Stage 2 for assessment and recommendation before editing planning artifacts
+- **THEN** Update returns it to Stage 2 for assessment and recommendation before editing planning artifacts
 
 #### Scenario: Direction corrects expression within existing plan meaning
 - **WHEN** authorized Direction improves clarity or accuracy without changing protected plan meaning
@@ -136,6 +146,14 @@ the stable plan and applicable authority cover it.
 #### Scenario: Reliable frame is inherited
 - **WHEN** Update receives a complete reliable frame from its lifecycle parent or an exact direct route
 - **THEN** it preserves those facts, performs its own gate, and returns every mutation automatically to Plan Review with the exact next-action boundary
+
+#### Scenario: Item-local roadmap alignment is bundled
+- **WHEN** the qualified correction packet proves an exact current-item projection preserves every protected roadmap relationship
+- **THEN** Change Update may edit that roadmap path with the plan and Plan Review verifies both in one review package
+
+#### Scenario: Roadmap alignment is strategic or uncertain
+- **WHEN** a proposed roadmap edit may change the objective, outcome, sequence, dependencies, boundaries, status, or later items
+- **THEN** Change Update stops without editing the roadmap and routes the strategic correction to Roadmap Develop
 
 ### Requirement: Update uses lifecycle-specific records
 
@@ -164,9 +182,8 @@ remain read-only.
 
 **Reason:** Change Update is a mutation workflow and may not launch or certify
 review. Every complete-plan mutation now returns automatically to Plan Review,
-whose presiding main agent selects bounded review without dispatching a
-reviewer or stops with a new-session renewal
-packet and applies proportional rigor.
+whose Preflight selects bounded review without dispatching a reviewer or
+isolated Stage 1 for an effectively new plan and applies proportional rigor.
 
 **Migration:** Human or agent input is dispositioned by the active Plan Review
 or Change Review wrapper. Change Update applies only an authorized plan

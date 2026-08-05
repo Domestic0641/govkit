@@ -1,16 +1,17 @@
 ## Why
 
-Governed roadmap, planning, and delivery mutations currently use different
-review triggers, isolation rules, finding owners, and correction loops. Some
-first results may skip independent review, later corrections are assumed to be
-bounded even when they substantively recreate a result, and human and AI
-review inputs do not have one explicit intake and disposition architecture.
+The first delivery established one review architecture and showed that
+independent challenge finds material defects, but its review-version jargon,
+broad packets, repeated proof, duplicated roadmap support ownership, and
+cross-owner alignment runs create too much ceremony. Human input entry,
+Stage 1 procedure, Stage 2 authority, evidence scope, and same-session
+continuation are also harder to predict than they need to be.
 
-Roadmap item 7 establishes one mutation-to-review contract after
-`streamline-governance-intake`: every governed result is reviewed, the first
-result is independently challenged, later review is scoped to its actual
-impact, and bounded corrections can proceed under existing qualified authority
-without giving findings or reviewers mutation power.
+Roadmap item 7 keeps the successful invariant—every governed result is
+reviewed and every first result is independently challenged—while making later
+review target-specific and proportional. The correction keeps decisions and
+mutation authority with the presiding owner, bounds repeated work to actual
+impact, and makes the roadmap/change boundary executable.
 
 ## What Changes
 
@@ -22,20 +23,24 @@ without giving findings or reviewers mutation power.
   authorizes review-owned findings, recommendations, and records only; without
   separately qualified roadmap, planning, or execution authority, no
   correction may be implemented until the owner approves it.
-- Keep each review workflow in the source mutation workflow's shared context
-  window. Its pre-flight uses a complete review-scope packet to choose fresh or
-  bounded Stage 1 and fails closed when the packet cannot support that choice.
-  A genuinely new roadmap, first complete plan, first completed delivery, or a
-  later **review version** whose protected meaning invalidates relied-upon
-  independent judgment uses one context-isolated, read-only Stage 1. A reliable
-  bounded correction uses shared-context Stage 1. Roadmap, plan, and delivery
-  are distinct review targets.
-- Make shared-main-context Stage 2 own every disposition, review record,
-  correction route, bounded recheck, and checkpoint write. The isolated Stage
-  1 returns only labeled advisory findings and is never resumed or followed up.
-  If Stage 1 returns no item requiring disposition or correction, Stage 2
-  records any supplied nonblocking items, performs scoped validation and the
-  applicable evidence or acceptance check, and returns the stable result.
+- Introduce the shared procedure before its details: **Preflight — scope the
+  review**, **Stage 1 — inspect and challenge**, and **Stage 2 — assess, decide,
+  and route**. Preflight records a target-specific **review baseline**, changed
+  and preserved coverage, bounded or isolated Stage 1 selection, rigor,
+  isolated profile when applicable, exact packet, and limitations.
+- Require isolated read-only Stage 1 for the first review of a target and when
+  replacement-level reframing, extensive interacting modifications, or
+  cumulative unbounded effects make a later target effectively new. A reliable
+  later result uses bounded Stage 1 over every changed surface and only the
+  dependent context and evidence. The presiding review owner always retains
+  Stage 2, records, authority decisions, correction routing, and control.
+- Send human Feedback and qualified Direction about an eligible roadmap,
+  complete plan, or completed delivery directly to the owning Stage 2. Stage 1
+  discovers additional material defects and alternatives from the scoped
+  target and primary evidence. If neither supplied input nor Stage 1 produces
+  an item needing disposition or correction, skip the item loop, perform only
+  scoped validation and applicable evidence or acceptance-readiness checks,
+  and return the stable result.
 - Make one **governed workflow run** the durable checkpoint unit. A run begins
   with an owner invocation or automatic handoff and includes the mutation,
   required review, and same-owner authorized corrections. Those writes share
@@ -50,16 +55,13 @@ without giving findings or reviewers mutation power.
   artifacts, implementing, auto-capturing, or receiving the authoring
   conversation.
 - Give Roadmap Develop review mode, Plan Review, and Change Review symmetric
-  two-stage procedures. Roadmap Develop's modes are Authoring and Review;
-  Review contains pre-flight, Stage 1, and Stage 2. Stage 1 receives
-  human review input and workflow findings; Change Review also composes
-  upstream Verify Change. Stage 2 performs
-  the shared impact assessment for every item: verify the claim, recover
-  protected decisions and evidence, trace the complete affected-surface set,
-  classify the correction, form a governing recommendation and disposition,
-  and determine the exact authority need and lifecycle route while preserving
-  source and authority.
-- Permit shared-context Stage 2 to route a bounded correction automatically through Change
+  procedure names and one Stage 2 method. For each human or agent item, Stage 2
+  verifies the claim, identifies what the response would change and every
+  directly affected requirement, behavior, dependency, proof, or risk, records
+  `no change`, `local correction`, `plan correction`, `strategic correction`,
+  or `separate outcome`, forms the governing response, determines authority,
+  and routes the result while preserving source and authority.
+- Permit Stage 2 to route a bounded correction automatically through Change
   Update or Change Execute when the presiding workflow's already-qualified
   authority covers the exact correction and protected meaning is unchanged.
   Review workflows write only their records and never mutate reviewed meaning
@@ -68,18 +70,22 @@ without giving findings or reviewers mutation power.
   judgment or new authority.
 - Require mutation workflows to return the run base, current working commit,
   scope packet, changed surfaces, directly affected context, invalidated claims,
-  limitations, and a bounded-continuation, new-session-renewal, or
-  requalification identity. They never certify their own correction.
-- Add one declarative isolated-agent profile surface shared by read-only
-  lifecycle Stage 1 reviewers and documentation fresh readers. Workflows select semantic
-  profiles rather than embedding model names; harness mappings select model
+  limitations, and a `bounded run continuation`, `effectively new target —
+  isolated Stage 1 required`, or `unbounded — requalification required`
+  identity. They never certify their own correction.
+- Add one neutral declarative isolated-agent profile surface. Lifecycle review
+  selects the read-only `stage-1-reviewer` profile only for an isolated Stage
+  1. Documentation and execution retain the separate fresh-reader rubric,
+  packet, timing, and disposition and use the neutral `fresh-reader` profile;
+  a fresh reader is not a lifecycle review stage. Harness mappings select model
   and reasoning, declare fallback and escalation, and record requested and
-  actual configuration when known. Deliver a Codex mapping now and leave Pi
-  Agent and other harness mappings as compatible future extensions.
-- Consolidate the shared review, source-preserving disposition, correction,
-  and convergence rules in one review-and-response standard; centralize the
-  reusable governed-workflow-run checkpoint mechanics in the operations
-  standard; then
+  actual configuration when known.
+- Consolidate the common review procedure in
+  `.openspec-kit/standards/review-and-response.md` as a shared library with no
+  independent operational entry. Governance and the owning skill qualify
+  entry, target, authority, records, and lifecycle-specific behavior. Centralize
+  reusable governed-workflow-run checkpoint mechanics in
+  `.openspec-kit/standards/operations-and-handoffs.md`; then
   align Governance, operations, planning and exploration, documentation, all
   seven affected operational skills, and owner guidance.
 - Preserve one review owner per lifecycle side: Roadmap Develop has explicit
@@ -93,58 +99,52 @@ without giving findings or reviewers mutation power.
   request for detail without recording acceptance. Change Review independently
   verifies delivered Automated Evidence, determines acceptance readiness, and
   presents and resolves the remaining Human Acceptance gates with the owner.
-- For every roadmap-driven delivery, require Change Review to assess
-  bidirectional alignment among the roadmap, approved change plan, and actual
-  result. If evidence shows one or both approved meanings must change, produce
-  one coordinated impact assessment and recommendation, then route strategic
-  correction through Roadmap Develop and plan correction through Change
-  Update and Plan Review in dependency order under separately qualified
-  authority.
+- For every roadmap-driven delivery, classify roadmap effects as
+  `support-only`, `item-local alignment`, or `strategic`. Support-only drift
+  normally needs no roadmap edit. Change Update may carry the exact current-
+  item projection when objective, outcome, sequence, dependencies, boundaries,
+  status, and later items remain unchanged, and Plan Review verifies that
+  bundle. Strategic change remains Roadmap Develop work.
 
 ## Capabilities
 
 ### New Capabilities
 
 - `governed-review`: Defines automatic mutation and eligible human review
-  triggers, review pre-flight, isolated or bounded read-only Stage 1,
-  shared-context Stage 2, two-stage
-  finding handling, complete impact assessment and recommendations,
-  proportional rigor, source and authority preservation, acceptance
-  responsibilities, correction returns, and convergence controls.
+  triggers; Preflight, Stage 1, and Stage 2; target-specific review baselines;
+  bounded and isolated inspection; the no-item fast path; response classes;
+  proportional rigor; source and authority preservation; scoped evidence and
+  acceptance responsibilities; correction returns; and convergence controls.
 
 ### Modified Capabilities
 
-- `roadmap-development`: Defines Authoring and Review modes; makes every
-  roadmap mutation enter the Review procedure,
-  permits eligible owner-triggered review without mutation authority, requires
-  fresh isolated review mode for a new roadmap or substantively recreated
-  strategy, permits bounded review of reliable corrections, uses Explore for
-  new or materially ambiguous authoring and for Deep or Adversarial Stage 1,
-  and
-  separates roadmap authoring writes from review-record writes, and finalizes
-  both through one governed-workflow-run commit.
-  Operational findings and dispositions live in a dedicated project-owned
-  roadmap review record linked from the roadmap and support brief, leaving the
-  brief human-oriented strategy and decision context.
+- `roadmap-development`: Defines functional-result authoring plus Authoring and
+  Review modes; makes every Roadmap Develop-owned roadmap mutation enter
+  Review while exact item-local alignment is verified by Plan Review; routes eligible
+  owner input directly to Stage 2; requires isolated Stage 1 for a new or
+  effectively new roadmap; permits reliable bounded review; explicitly
+  composes `openspec-explore` where required; and keeps operational findings in
+  a dedicated record. The roadmap is the only canonical roadmap-layer
+  artifact; briefs and manual flowcharts are noncanonical context snapshots.
 - `plan-review`: Makes Plan Review the automatic complete-plan review gate,
-  applies proportional rigor to every review, requires read-only Explore in
-  its Deep and Adversarial tiers, uses read-only isolated Stage 1 only when
-  pre-flight selects fresh review, owns shared-context Stage 2, and
-  previews planned evidence and acceptance obligations without resolving them
-  before delivery.
+  applies proportional rigor, sends eligible owner input to Stage 2, uses
+  isolated read-only Stage 1 only for a first or effectively new plan, owns
+  Stage 2, and previews planned evidence and acceptance obligations without
+  resolving them before delivery.
 - `change-review`: Makes Change Review the automatic completed-delivery review
-  gate and eligible manual delivery-review entry, composes Verify Change in
-  Stage 1, selects isolated or bounded Stage 1 during shared-context pre-flight, verifies
-  bidirectional roadmap/change/delivery alignment and Automated Evidence,
-  coordinates any required roadmap and plan correction routes, and guides the
+  gate and eligible manual delivery-review entry, sends owner input to Stage
+  2, explicitly composes `openspec-verify-change` in Stage 1, verifies scoped
+  roadmap/change/delivery alignment and Automated Evidence, coordinates
+  support-only, item-local, and strategic correction routes, and guides the
   owner through Human Acceptance only after Stage 2 is stable.
 - `change-initiation`: Freezes the first complete plan and hands it
-  automatically to Plan Review pre-flight without reviewing or
+  automatically to Plan Review Preflight without reviewing or
   reopening authorship.
-- `change-update`: Remains a mutation-only planning workflow and returns every
-  complete-plan mutation automatically to Plan Review with an exact scope
-  packet and review-version identity, without duplicating Stage 2, launching,
-  or certifying review.
+- `change-update`: Remains a mutation-only planning workflow, explicitly
+  invokes `openspec-update-change`, may bundle exact current-item roadmap
+  alignment under the narrow strategic boundary, and returns every complete-
+  plan mutation automatically to Plan Review with an exact scope packet and
+  review-baseline identity without duplicating or certifying review.
 - `change-execution`: Returns every completed delivery or remediation
   automatically to Change Review with exact impact and waits for stable Plan
   Review before applying plan-changing remediation.
@@ -158,17 +158,11 @@ without giving findings or reviewers mutation power.
 
 ## Impact
 
-- **Roadmap trace:** V1 roadmap item 7, the canonical support brief, its
-  dedicated roadmap review record, maintained flowchart, shared review
-  contract, Roadmap Develop contract, and profile permissions were reconciled
-  and reviewed through governed-workflow-run roadmap checkpoint
-  `02784c50f811aaa4d0c65b1ee107fcd426162336`, which follows strategic target
-  checkpoint `8dfde9c` and resolves the last stale active decision block. Item
-  7 is `Active` and points
-  to this Change Update without changing its approved outcome, dependencies,
-  or sequence. The bounded per-action wording correction at `b1f61d2` aligns
-  the brief with the already-approved automatic Change Review handoff and is
-  included in this Plan Review governed workflow run's consolidated correction boundary.
+- **Roadmap trace:** V1 roadmap item 7 is `Active`. Reviewed roadmap checkpoint
+  `614144e` makes the roadmap the only canonical roadmap-layer artifact,
+  retains the functional outcome and strategic boundary, marks the brief and
+  flowchart as noncanonical snapshots, and routes this complete-plan correction
+  through Plan Review before returning control for a fresh execution session.
 - **Primary implementation surfaces:** `.openspec-kit/GOVERNANCE.md`;
   `.openspec-kit/standards/review-and-response.md`,
   `planning-and-exploration.md`, `isolated-agent-profiles.md`, and
@@ -188,9 +182,9 @@ without giving findings or reviewers mutation power.
 - **Dependencies:** `streamline-governance-intake` is accepted, archived, and
   Done at `5c4ab5d80c5cf8d6c85d76d99c9fb812d23b233b`. The pending
   `add-toolkit-installation` plan must be reconciled after this change and is
-  expected to require fresh Plan Review if that work creates a new review
-  version that invalidates its prior judgment.
-  it. `strengthen-project-exploration` must be requalified against the new
+  expected to require isolated Plan Review if that work is effectively new
+  relative to its prior baseline. `strengthen-project-exploration` must be
+  requalified against the new
   review ownership and narrow adversarial-Explore composition before
   execution.
 - **Non-goals:** no generic worker framework, Pi Agent or non-Codex harness
@@ -207,9 +201,12 @@ without giving findings or reviewers mutation power.
 #### Automated Evidence 1: Governed mutations enter the correct review mode and rigor
 
 - **Check:** Exercise new-roadmap, first-plan, first-delivery, bounded plan and
-  delivery correction, successor plan and delivery review versions, cross-
-  owner correction, stop/re-entry, unsafe-amend, repeated correction,
-  unbounded-impact, and manual human-trigger scenarios. Exercise
+  delivery correction, effectively new plan and delivery targets, cross-owner
+  correction, stop/re-entry, unsafe-amend, repeated correction,
+  unbounded-impact, direct human Stage 2 entry, and manual review scenarios.
+  Verify Preflight records the target-specific baseline, changed and preserved
+  coverage, mode, rigor, profile when isolated, contained packet, and limits.
+  Exercise
   every Roadmap and Plan Review rigor tier, including required Deep and
   Adversarial read-only Explore; the `stage-1-reviewer` and `fresh-reader`
   profiles; Codex default, escalation,
@@ -217,10 +214,11 @@ without giving findings or reviewers mutation power.
   configuration; and validation of an illustrative future-harness mapping
   without enabling that harness.
 - **Expected result:** Every governed mutation enters review automatically;
-  every eligible human review request runs even without a mutation; each new
-  review version uses isolated read-only Stage 1 when pre-flight requires it;
-  later Stage 1 stays bounded only with a reliable scope packet; shared-context
-  Stage 2 owns dispositions, records, routes, and checkpoints; Roadmap and Plan
+  every eligible human review request runs even without a mutation; first and
+  effectively new targets use isolated read-only Stage 1; reliable later Stage
+  1 stays bounded to changed surfaces and dependent evidence; Stage 2 owns
+  supplied human input, dispositions, records, routes, and checkpoints; no
+  unexplained budget key appears in user-facing procedure; Roadmap and Plan
   Review rigor is proportional in both modes; semantic profile selection
   is separate from harness-specific model and reasoning mapping; both isolated-
   agent roles use the same validated interface; fallback is disclosed; a future
@@ -231,30 +229,35 @@ without giving findings or reviewers mutation power.
 
 #### Automated Evidence 2: Two-stage review preserves ownership and authority
 
-- **Check:** Exercise human Feedback, qualified human Direction, agent
-  findings, upstream Verify Change output, no-correction disposition, bounded
+- **Check:** Exercise human Feedback and qualified human Direction entering
+  eligible Stage 2 directly; Stage 1 inspection findings; upstream Verify
+  Change output; the no-item fast path; no-change, local-correction, plan-
+  correction, strategic-correction, and separate-outcome responses; bounded
   correction under existing authority, missing authority, material choice,
   owner response after a stop, correction return routes, complete impact
   assessment, governing recommendation, and affected-surface identification.
   For a roadmap-driven change, exercise aligned delivery, change drift,
   roadmap drift, and one finding that requires coordinated material
   corrections to both roadmap and change plan.
-- **Expected result:** Stage 1 preserves every source; Stage 2 dispositions
-  every item through the migrated impact-assessment method and records a
+- **Expected result:** Preflight preserves supplied input, Stage 1 returns only
+  material findings and limitations, and Stage 2 dispositions every remaining
+  item through the shared method and records a
   recommendation, correction class, authority result, and route; only
   qualified Direction or inherited workflow authority permits mutation;
   review workflows mutate only review records; Update and Execute return exact
   correction identities; Change Review assesses roadmap/change/delivery
-  alignment and routes strategic and plan corrections in dependency order
-  without mutating either; all Stage 1 findings precede one consolidated
+  alignment, ignores support-only synchronization, permits only protected
+  item-local alignment in a Change Update package verified by Plan Review, and
+  routes strategic correction to Roadmap Develop; all Stage 1 findings precede one consolidated
   correction batch; at most one follow-up batch repairs newly introduced or
   newly exposed defects before a mandatory stop; and no workflow self-certifies.
 
 #### Automated Evidence 3: The real change uses the new Plan and Change Review gates
 
 - **Check:** Run Plan Review over this materially revised plan using isolated
-  read-only Stage 1 and shared-context Stage 2. For this bootstrap delivery,
-  complete execution under the corrected Execute contract, then run Change
+  read-only Stage 1 and Stage 2, then stop so execution begins in a fresh owner
+  session. In that later session, complete execution under the corrected
+  Execute contract, then run Change
   Review with the same responsibility split and compose Verify by running
   status first and then its supported Apply
   context entry. Use store discovery and `--store` only when a store applies
@@ -265,8 +268,8 @@ without giving findings or reviewers mutation power.
   obligation because this accepted change is its prerequisite. If Stage 2
   routes an authorized correction,
   execute one consolidated batch and have the presiding main agent review the
-  returned impact in bounded mode without dispatching a reviewer. If a new
-  review version is warranted, the next pre-flight selects isolated Stage 1.
+  returned impact in bounded mode without dispatching a reviewer. If the
+  target is effectively new, the next Preflight selects isolated Stage 1.
 - **Expected result:** The revised plan and first delivery each receive a
   context-independent review without mislabeling this delivery's transport as
   automatic; the installation demonstration has an explicit `delegated`
@@ -282,7 +285,7 @@ without giving findings or reviewers mutation power.
 
 - **Observation or decision:** From owner guidance and the Plan Review
   procedure, predict the mode and rigor for a first plan, small correction,
-  new plan review version, and alternative-rich high-risk plan; identify
+  effectively new plan, and alternative-rich high-risk plan; identify
   when Explore may run, how the semantic reviewer profile maps to Codex model
   and reasoning and reports fallback, who can authorize a correction, and what
   Automated Evidence and Human Acceptance obligations will follow delivery.
@@ -298,9 +301,10 @@ without giving findings or reviewers mutation power.
 #### Human Acceptance 2: An owner can predict two-stage delivery disposition
 
 - **Observation or decision:** From owner guidance and Change Review, trace
-  human and agent findings through Stage 1, Stage 2, implementation-only
+  human input entering Stage 2 and agent findings originating in Stage 1
+  through implementation-only
   correction, plan-changing correction, roadmap drift, coordinated roadmap-
-  plus-plan correction, a new review version, and verification of
+  plus-plan correction, an effectively new delivery, and verification of
   Automated Evidence and guided Human Acceptance.
 - **Expected result:** The owner identifies the preserved input source,
   disposition owner, mutation authority, review mode, verified Automated

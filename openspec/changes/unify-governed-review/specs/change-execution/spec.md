@@ -10,8 +10,8 @@ labels, exact changed delivery surfaces, directly
 affected requirements and decisions, invalidated and preserved validation,
 evidence, acceptance, failure, recovery, security, permission, external-effect,
 and risk claims, limitations, and one justified identity: `bounded run
-continuation`, `new review version requires isolated Stage 1`, or `unbounded -
-requalification required`.
+continuation`, `effectively new target — isolated Stage 1 required`, or
+`unbounded — requalification required`.
 
 Change Execute SHALL validate its work but SHALL NOT certify the review scope,
 perform or certify Change Review, or represent delivery as reviewed.
@@ -23,15 +23,15 @@ SHALL NOT amend the finalized predecessor.
 
 #### Scenario: First delivery completes
 - **WHEN** Change Execute checkpoints the first completed delivery
-- **THEN** it automatically hands the frozen result to fresh Change Review
+- **THEN** it automatically hands the frozen result to Change Review for isolated first-delivery Stage 1
 
 #### Scenario: Bounded remediation completes
 - **WHEN** Change Execute completes a correction whose effects remain reliably bounded
 - **THEN** it returns a bounded continuation identity and impact set for Change Review verification
 
-#### Scenario: Remediation creates a new delivery review version
-- **WHEN** an authorized correction changes protected meaning enough that prior independent judgment is invalid
-- **THEN** it returns a new-review-version identity rather than launching a reviewer
+#### Scenario: Remediation makes delivery effectively new
+- **WHEN** an authorized correction is replacement-level, extensively interacting, or cumulatively unbounded relative to the delivery baseline
+- **THEN** it returns an effectively-new identity rather than launching a reviewer
 
 #### Scenario: Consequences cannot be bounded
 - **WHEN** execution cannot determine a reliable affected-surface set
@@ -43,12 +43,18 @@ SHALL NOT amend the finalized predecessor.
 
 Execution SHALL complete all approved implementation, documentation, cleanup,
 validation, evidence, and task work while no canonical stop applies. It SHALL
+explicitly compose `openspec-apply-change` for installed task discovery and
+implementation mechanics. It SHALL
 continue as far as safely possible, use risk-justified checks, update task
 status only as work is proved, and create one explicit-path provisional
 working commit at its safe terminal handoff.
 
+Execution authority and same-session continuation SHALL be recorded and
+checked separately. A stable Plan Review result SHALL NOT itself authorize
+execution or override an instruction to return control before delivery.
+
 After that checkpoint, Execute SHALL end execution work and automatically hand
-the frozen result and exact scope packet to Change Review pre-flight. Execute
+the frozen result and exact scope packet to Change Review Preflight. Execute
 SHALL NOT perform, launch, or certify Change Review itself, treat
 review as execution work, or infer push, publication, deployment, destructive
 recovery, or unrelated-path authority. A genuine blocker SHALL leave affected
@@ -65,7 +71,11 @@ progress SHALL NOT create a partial-review route.
 
 #### Scenario: Execution completes
 - **WHEN** all approved implementation and proof obligations are complete
-- **THEN** execution checkpoints only its owned paths and automatically hands the frozen result to Change Review pre-flight without selecting review itself
+- **THEN** execution checkpoints only its owned paths and automatically hands the frozen result to Change Review Preflight without selecting review itself
+
+#### Scenario: Plan is stable but continuation is deferred
+- **WHEN** Plan Review returns a stable plan with execution permission retained for a later invocation but same-session continuation is not authorized
+- **THEN** control returns without starting Change Execute
 
 ### Requirement: Execution preserves the governed frame and material plan boundary
 
@@ -76,6 +86,13 @@ without rereading full Governance. A clear within-plan correction MAY be
 applied only when current scope and authority cover it; every required
 planning edit SHALL use Change Update and automatic Plan Review before
 execution resumes.
+
+Execute SHALL preserve unfinished-delivery Feedback without treating it as
+mutation authority. If assessment shows the complete plan must change, Execute
+SHALL route the supplied input to Plan Review Stage 2, which determines any
+qualified Change Update. Delivery feedback that does not require a plan change
+SHALL remain preserved until a completed reviewable result exists, then enter
+Change Review Stage 2 directly.
 
 After Execute checkpoints complete delivery, Change Review SHALL inherit the
 reliable target, protected plan meaning, evidence dependencies, authority
@@ -96,13 +113,23 @@ or treat its footer as review authority.
 - **WHEN** Direction changes protected plan meaning
 - **THEN** Execute stops the affected mutation and uses Change Update and automatic Plan Review before any authorized delivery resumes
 
+#### Scenario: Feedback may require a plan correction during execution
+- **WHEN** unfinished execution receives Feedback that could make the complete plan inaccurate
+- **THEN** Execute preserves the input and routes it to Plan Review Stage 2 before any Change Update
+
+#### Scenario: Delivery feedback awaits a reviewable result
+- **WHEN** unfinished execution receives delivery Feedback that requires no immediate plan correction
+- **THEN** Execute preserves it until completed delivery exists and then hands it to Change Review Stage 2
+
 #### Scenario: Exact review handoff inherits the execution frame
 - **WHEN** Execute has checkpointed complete delivery
 - **THEN** Change Review receives the reliable frame and frozen impact packet automatically and enters review only after its own exact gate passes
 
 ### Requirement: Owner-selected immediate feedback implementation
 
-After completed execution, material owner Feedback and review-workflow findings SHALL enter Change Review Stage 1 and remain advisory. Qualified owner
+After completed execution, material owner Feedback and qualified Direction
+SHALL enter Change Review Stage 2 directly, while Verify and review-workflow
+findings SHALL originate in Stage 1 and remain advisory. Qualified owner
 Direction or the presiding execution workflow's existing authority MAY permit
 correction only after Change Review Stage 2 verifies the exact scope,
 protected-plan effect, consequence, and authority.
@@ -112,8 +139,8 @@ Execute, plan-changing correction through Change Update and automatic Plan
 Review before Change Execute, and strategic or independent outcomes to their
 owners. Change Execute SHALL preserve stable `Feedback Item` and `Review
 Finding` labels and SHALL return every delivery mutation automatically to
-Change Review in bounded main-context mode without a reviewer or with a new-session renewal stop
-as its correction identity requires.
+Change Review in bounded mode without a reviewer or as an effectively new
+target requiring isolated Stage 1, as its correction identity requires.
 
 The agent SHALL NOT require another workflow-choice question when exact
 Direction or existing qualified authority covers the route. It SHALL request
@@ -125,7 +152,7 @@ any consequential decision or expanded authority that cannot be inferred.
 
 #### Scenario: Direct remediation follows first review
 - **WHEN** remediation implements the consolidated finding dispositions after the first Change Review pass
-- **THEN** execution amends the safe unpublished working commit and records the base, exact remediation, invalidated claims, and bounded-run or new-review-version identity
+- **THEN** execution amends the safe unpublished working commit and records the base, exact remediation, invalidated claims, and bounded-run or effectively-new identity
 
 #### Scenario: Feedback makes the plan inaccurate
 - **WHEN** required delivery correction materially changes approved planning while preserving the broader result

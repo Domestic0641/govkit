@@ -3,22 +3,24 @@
 ### Requirement: Change Review owns every completed-delivery mutation gate
 
 Change Review SHALL automatically receive first completed delivery and every
-later completed-delivery mutation from Change Execute. Shared-context pre-flight
-SHALL select isolated or bounded Stage 1 from the verified scope packet;
-shared-context Stage 2 SHALL complete dispositions and keep planning,
+later completed-delivery mutation from Change Execute. Preflight SHALL
+establish the delivery-specific review baseline and select isolated or bounded
+Stage 1 from the verified contained packet. Stage 2 SHALL complete dispositions and keep planning,
 implementation, and delivered documentation read-only.
 
-A first completed delivery or a new delivery review version SHALL receive one
-context-isolated read-only Stage 1 selected through the shared
+A first completed delivery or a later result made effectively new by
+replacement-level reframing, extensive interacting modifications, or
+cumulative unbounded effects SHALL receive one context-isolated read-only Stage
+1 selected through the shared
 `stage-1-reviewer` profile. Change
 Review SHALL record the profile, harness, requested and actual model and
 reasoning when known, fallback, and limitations. A reliable bounded correction
-MAY use bounded Stage 1 in the presiding main-agent context. New-review-version
-eligibility SHALL require a protected-meaning change that invalidates a relied-
-upon independent judgment;
+MAY use bounded Stage 1. Effectively-new
+eligibility SHALL require unusable prior baseline coverage;
 surface volume or cleanup alone SHALL NOT qualify. Change Review SHALL record a
-budget key distinct from roadmap and plan targets. Acceptance SHALL remain blocked while
-any blocking finding, required correction, pending decision, unreliable
+target, checkpoint, covered consequential claims, changed and preserved
+coverage, mode, rigor, profile when isolated, packet, and limitations.
+Acceptance SHALL remain blocked while any blocking finding, required correction, pending decision, unreliable
 correction identity, or stale affected review claim remains.
 The isolated Stage 1 invocation SHALL be terminal after returning one labeled
 advisory packet and SHALL write no review record or checkpoint.
@@ -27,15 +29,15 @@ perform every bounded Change Review recheck without dispatching a reviewer.
 
 #### Scenario: First completed delivery arrives
 - **WHEN** Change Execute checkpoints first completed delivery
-- **THEN** Change Review pre-flight begins one isolated read-only Stage 1 automatically and retains Stage 2 in shared context
+- **THEN** Change Review Preflight begins one isolated read-only Stage 1 automatically and retains Stage 2 with the presiding review owner
 
 #### Scenario: Bounded corrected delivery returns
 - **WHEN** Change Execute returns a verified bounded-continuation impact set
 - **THEN** Change Review assesses changed and directly affected context without calling that review independent
 
-#### Scenario: Delivery requires a new review version
-- **WHEN** Change Execute changes protected delivery meaning enough to invalidate prior independent judgment
-- **THEN** the next Change Review pre-flight selects isolated Stage 1 from the frozen scope packet
+#### Scenario: Delivery is effectively new
+- **WHEN** Change Execute returns replacement-level, extensively interacting, or cumulatively unbounded changes relative to the delivery baseline
+- **THEN** the next Change Review Preflight records invalidated coverage and selects isolated Stage 1 from the contained packet
 
 #### Scenario: Reviewed delivery is stable
 - **WHEN** both stages leave no blocking item, stale affected claim, or required decision
@@ -46,7 +48,9 @@ perform every bounded Change Review recheck without dispatching a reviewer.
 An owner SHALL be able to manually trigger Change Review for one lifecycle-eligible
 completed delivery whether or not a new mutation caused the entry and whether
 or not the result has a prior review checkpoint. Change Review SHALL run the
-applicable fresh or bounded mode, receive human and agent findings, and produce
+applicable isolated or bounded mode. Preflight SHALL preserve the supplied
+human input and send it directly to Stage 2; Stage 1 SHALL independently inspect
+the scoped delivery and may produce additional findings. Change Review SHALL produce
 review-owned findings, impact assessments, recommendations, dispositions,
 evidence, and governed-workflow-run checkpointing.
 
@@ -58,7 +62,7 @@ Execute.
 
 #### Scenario: Owner requests review of completed delivery
 - **WHEN** completed delivery is lifecycle-eligible and the owner requests review without a new execution mutation
-- **THEN** Change Review runs and records findings and recommendations under the same contract as automatic entry
+- **THEN** Change Review sends the supplied input to Stage 2, runs scoped Stage 1 inspection, and records findings and recommendations under the same contract as automatic entry
 
 #### Scenario: Manual delivery review recommends remediation
 - **WHEN** the review request granted no mutation authority and Stage 2 finds a warranted correction
@@ -73,11 +77,12 @@ Execute.
 In Stage 1, Change Review SHALL use upstream `openspec-verify-change` by first
 running `openspec status --change <name> --json` and then the installed
 workflow's supported `openspec instructions apply --change <name> --json`
-context entry as the baseline completeness, correctness, and coherence
-assessment; form its review-workflow findings in fresh mode; receive human
-review input; and
-preserve every source and stable label. In shared-context Stage 2, it SHALL apply the complete
-shared impact-assessment method, record the governing recommendation and
+context entry as the completeness, correctness, and coherence assessment. It
+SHALL inspect the scoped target and primary evidence, challenge assumptions,
+alternatives, risks, affected claims, and Automated Evidence as applicable,
+and return only material review-workflow findings and limitations with stable
+labels. Supplied human input SHALL enter Stage 2 directly. Stage 2 SHALL apply the complete
+shared impact-assessment method, record the governing response and
 disposition, produce the exact affected-surface set, and determine authority
 and lifecycle route.
 
@@ -87,19 +92,21 @@ judgment, strategic routing, or a separate outcome. Neither verification nor
 review findings SHALL grant mutation authority.
 
 Stage 1 SHALL complete before Stage 2 forms one consolidated correction batch.
-The presiding main-agent context SHALL inspect the returned delivery and MAY
+The presiding review owner SHALL inspect the returned delivery and MAY
 route one further batch only for a defect newly introduced or newly exposed by
 the first batch. Another blocking cycle SHALL stop. The initial execution,
 review records, permitted correction batches, and bounded rechecks SHALL share
 one unpublished working commit and finalize one durable delivery governed-workflow-run
 commit.
 
-Before routing a roadmap or plan mutation owner, Change Review SHALL finalize
-the current delivery run. Roadmap Develop and Change Update SHALL own
-separate linked successor run commits, and resumed Change Execute SHALL
-open a successor delivery run after those dependencies stabilize. The
-presiding main-agent context MAY bounded-review that successor when delivery-
-review-version meaning remains reliable without resuming isolated Stage 1. A later owner response after a finalized
+When another mutation skill owns a correction, Change Review SHALL finish and
+checkpoint the current delivery run before the linked successor starts.
+Same-owner delivery correction SHALL stay in the current run. Roadmap Develop
+and Change Update SHALL own separate linked successor commits when their
+boundaries apply, and resumed Change Execute SHALL open a successor delivery
+run after those dependencies stabilize. The presiding review owner MAY
+bounded-review that successor when the delivery review baseline remains
+reliable without resuming isolated Stage 1. A later owner response after a finalized
 stop SHALL likewise open a successor rather than amend the predecessor.
 
 When a user names a store or the environment reliably detects one, Change
@@ -148,34 +155,41 @@ or changed project reality means the roadmap is now stale or misleading.
 
 When alignment requires correction, Change Review SHALL identify the protected
 meaning and affected surfaces on the roadmap, plan, and delivery separately;
-classify each required correction; form one coordinated recommended end state;
-determine authority for each mutation; and record the dependency order and
-review-return obligations. Change Review SHALL NOT mutate roadmap or planning
-artifacts.
+classify the roadmap effect as `support-only`, `item-local alignment`, or
+`strategic`; form one coordinated recommended end state; determine authority
+for each mutation; and record dependency order and review-return obligations.
+Change Review SHALL NOT mutate roadmap or planning artifacts.
 
-A strategic correction SHALL route through Roadmap Develop. A plan correction
-SHALL route through Change Update and automatic Plan Review. When both are
-materially required, Roadmap Develop SHALL normally establish the stable
-strategic target before Change Update reconciles the plan, and Change Execute
-SHALL resume only after both governed surfaces are aligned and applicable
-authority covers the remaining delivery. If evidence does not determine a
-single end state or safe order, Change Review SHALL stop for owner judgment
-and exact authority.
+Support-only drift SHALL normally require no roadmap update. Change Update MAY
+bundle the exact current-item roadmap projection with the plan correction only
+when objective, functional outcome, sequence, dependencies, boundaries, status,
+and later items remain unchanged; Plan Review SHALL verify that bundled
+alignment. Any uncertainty or strategic change SHALL route through Roadmap
+Develop. When strategic and plan correction are both materially required,
+Roadmap Develop SHALL normally establish the stable strategic target before
+Change Update reconciles the plan. Change Execute SHALL resume only after all
+governed surfaces are aligned and applicable authority covers delivery. If
+evidence does not determine one end state or safe order, Change Review SHALL
+stop for owner judgment and exact authority.
 
 #### Scenario: Roadmap, plan, and delivery remain aligned
 - **WHEN** the delivered change still satisfies the governing roadmap outcome and no new evidence invalidates roadmap meaning
 - **THEN** Change Review records alignment and requires no roadmap or plan correction
 
 #### Scenario: Change has drifted from the roadmap
-- **WHEN** the approved plan or delivered result no longer serves the governing roadmap outcome or constraints
-- **THEN** Stage 2 recommends and routes the warranted plan or delivery correction under separately qualified authority
+- **WHEN** the plan needs an exact current-item projection but objective, outcome, sequence, dependencies, boundaries, status, and later items remain unchanged
+- **THEN** Stage 2 may route one qualified Change Update package whose roadmap alignment is verified by Plan Review
 
 #### Scenario: Delivery evidence makes the roadmap stale
-- **WHEN** the change is correctly delivered but evidence shows the governing roadmap outcome, sequence, dependency, or proof is no longer sound
-- **THEN** Stage 2 records the strategic impact and routes the proposed correction to Roadmap Develop without rewriting the roadmap
+- **WHEN** the change is correctly delivered but evidence shows only a noncanonical support snapshot is stale
+- **THEN** Stage 2 records `support-only` and requires no roadmap synchronization
+
+#### Scenario: Delivery evidence invalidates strategic roadmap meaning
+- **WHEN** evidence shows the governing roadmap objective, functional outcome, sequence, dependency, boundary, status, or later item is no longer sound
+- **THEN** Stage 2 records `strategic`, routes the proposed correction to Roadmap Develop, and does not rewrite the roadmap
 
 #### Scenario: Roadmap and change both need material correction
-- **WHEN** maintaining alignment requires changes to protected meaning in both the roadmap and complete plan
+- **WHEN** maintaining alignment requires strategic protected-meaning changes in both the roadmap and complete plan
 - **THEN** Change Review records one coordinated impact assessment and recommended end state, routes Roadmap Develop before the dependent Change Update, and blocks resumed execution until both corrected surfaces pass their reviews
 
 #### Scenario: Two aligned end states remain credible
@@ -184,8 +198,10 @@ and exact authority.
 
 ### Requirement: Change Review resolves delivered evidence and Human Acceptance
 
-In Stage 1, Change Review SHALL independently verify the actual result and
-limitation for every stable Automated Evidence label. Execution-produced
+For a whole-delivery review, Stage 1 SHALL independently verify the actual
+result and limitation for every stable Automated Evidence label. For bounded
+review it SHALL inspect only affected labels and repeat prior proof only when a
+changed surface alters evidence or assumptions that proof relied on. Execution-produced
 evidence SHALL be input, not self-certification, and every proof gap SHALL
 enter Stage 2 for impact assessment and disposition.
 
@@ -225,19 +241,19 @@ plan, roadmap trace, tasks, implementation, evidence and limitations, prior
 review and findings, Git scope, standards, changed and affected surfaces,
 correction identity, and review-owned paths.
 
-First delivery and an objectively new review version SHALL use isolated read-
-only Stage 1. A reliable bounded continuation SHALL use shared-context Stage 1
+First delivery and a later delivery made effectively new relative to its
+review baseline SHALL use isolated read-only Stage 1. A reliable bounded continuation SHALL use bounded Stage 1
 over changed and directly affected surfaces. Repository state alone SHALL
 NOT activate either mode, and review SHALL NOT inherit implementation mutation
 authority.
 
 #### Scenario: First delivery enters review
 - **WHEN** Change Execute completes and checkpoints first delivery
-- **THEN** isolated Stage 1 reconstructs the result independently and declares read-only authority while shared-context Stage 2 retains record and checkpoint ownership
+- **THEN** isolated Stage 1 reconstructs the result independently and declares read-only authority while Stage 2 retains record and checkpoint ownership
 
 #### Scenario: Remediation enters bounded review
 - **WHEN** Change Execute returns a verified bounded correction identity
-- **THEN** the presiding main agent remains in the governed workflow run and inspects only changed and directly affected surfaces without dispatching a reviewer
+- **THEN** the presiding review owner remains in the governed workflow run and inspects every changed surface plus dependent context and evidence without dispatching a reviewer
 
 #### Scenario: Implementation is incomplete
 - **WHEN** qualification finds incomplete required execution or correction work
@@ -245,7 +261,7 @@ authority.
 
 #### Scenario: Correction identity is unreliable
 - **WHEN** the checkpoint or affected-surface set cannot support bounded review
-- **THEN** Change Review refuses a bounded pass and routes requalification or isolated Stage 1 as the qualified pre-flight result requires
+- **THEN** Change Review refuses a bounded pass and routes requalification or isolated Stage 1 as the qualified Preflight result requires
 
 ### Requirement: Findings and owner-controlled correction routing
 
@@ -253,7 +269,8 @@ Change Review SHALL preserve material human input, Verify output, and review-
 workflow findings with distinct sources, record governing dispositions in
 `findings.md`, and record proof in `evidence.md`. Feedback and findings SHALL
 remain advisory; qualified Direction and presiding-workflow authority SHALL be
-assessed separately.
+assessed separately. Eligible human input SHALL enter Stage 2 directly; Verify
+output and review-workflow discoveries SHALL enter as Stage 1 findings.
 
 For each warranted correction, Change Review SHALL classify protected-plan
 effect, consequence, authority, and review-return mode:
@@ -263,7 +280,9 @@ effect, consequence, authority, and review-return mode:
 - planning-artifact correction SHALL route through Change Update, automatic
   proportional Plan Review, and then Change Execute only after a stable plan
   and applicable execution authority;
-- strategic change SHALL route to Roadmap Develop; and
+- exact item-local roadmap alignment MAY travel with Change Update only under
+  the protected alignment boundary and SHALL be verified by Plan Review;
+- strategic roadmap change SHALL route to Roadmap Develop; and
 - an independent outcome SHALL route to a separate change.
 
 Change Review findings SHALL NOT directly launch another review context. Mutation
@@ -299,7 +318,7 @@ workflows SHALL NOT certify their corrections.
 
 #### Scenario: Remediation completes
 - **WHEN** Change Execute returns its amended working commit, scope packet, and correction identity
-- **THEN** Change Review verifies bounded continuation or classifies a new review version as required
+- **THEN** Change Review verifies bounded continuation or classifies the delivery as effectively new relative to its review baseline
 
 #### Scenario: Follow-up correction follows bounded review
 - **WHEN** bounded Change Review finds a defect newly introduced or exposed by the consolidated batch
@@ -307,4 +326,4 @@ workflows SHALL NOT certify their corrections.
 
 #### Scenario: Owner responds after a stop
 - **WHEN** the owner supplies a decision, approval, changed direction, decline, or deferral
-- **THEN** the response re-enters shared assessment or Governance qualification before mutation
+- **THEN** the response re-enters Stage 2 assessment or Governance qualification before mutation

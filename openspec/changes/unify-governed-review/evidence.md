@@ -1019,3 +1019,45 @@
   approved strategic correction through Roadmap Develop, then reconcile the
   complete plan through Change Update and Plan Review. Pause before execution
   for a fresh owner-triggered session.
+
+## Isolated Plan Review of corrected plan checkpoint `86bfd78`
+
+- **Frozen baseline:** roadmap checkpoint `614144e`; complete plan checkpoint
+  `86bfd786686e5c9e73b9a7b7350c9ee9144cb00a`; clean worktree; approved Feedback
+  Items 28-49; current roadmap item 7; all planning artifacts, nine delta
+  specifications, accepted requirement baselines, and exact evidence labels.
+- **Mode and rigor:** effectively-new plan, isolated read-only Stage 1, Deep
+  rigor. Read-only Explore completed before packet freeze. One terminal
+  `stage-1-reviewer` packet used requested `gpt-5.6-sol`/high and received no
+  authoring conversation, private reasoning, mutation authority, or follow-up.
+- **Stage 1 result:** `Corrections required`; PR-S1-01 through PR-S1-03 identify
+  three material sync, input-routing, and roadmap-mutation-authority defects.
+  The reviewer otherwise confirmed mandatory review, first/effectively-new
+  isolation, bounded later review, Stage 2 ownership, checkpoint boundaries,
+  stable evidence labels, protected roadmap relationships, non-goals, and the
+  fresh-session execution stop.
+- **Stage 2 additions:** PR-S2-01 through PR-S2-03 identify the two omitted
+  standards owners, misplaced post-execution record, and incorrect delivery-
+  generation wording. Owner Direction is preserved as Feedback Item 50 and
+  adds the canonical point-form declaration presentation.
+- **Validation:** Strict change validation and scoped `git diff --check` passed
+  at the frozen checkpoint. Supplied UTF-8, exact-upstream-name, and three
+  Mermaid render results remain contained evidence. Strict validation does not
+  detect unmatched modified-requirement titles, so exact canonical-title proof
+  is required after correction.
+- **Automated Evidence 1 preview:** actionable after corrections. Recheck the
+  roadmap authoring/review route, point-form declarations, exact load maps, and
+  the two newly added standard paths in addition to the retained mode, rigor,
+  profile, packet, checkpoint, and continuation assertions.
+- **Automated Evidence 2 preview:** blocked until direct human Stage 2 entry and
+  Roadmap Review's record-only authority are internally consistent. Recheck
+  those exact routes and preserve the remaining authority and disposition
+  claims.
+- **Automated Evidence 3 preview:** remains pending. Correct its subject to the
+  revised plan and effectively-new corrected delivery; preserve the fresh-
+  session boundary and delegated installation demonstration.
+- **Human Acceptance 1-2:** well-formed but unobserved. Plan Review previews
+  their later obligations and records no acceptance.
+- **Current result and route:** `Corrections required`. The owner-approved local
+  package returns through Change Update and bounded shared-context Plan Review.
+  Execution remains unauthorized in this session.

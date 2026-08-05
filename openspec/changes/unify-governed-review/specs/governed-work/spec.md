@@ -2,15 +2,15 @@
 
 ### Requirement: Human and agent review input share disposition but not authority
 
-Review input SHALL enter the same two-stage handling method at an active
-Roadmap, Plan, or Change Review gate, including human Feedback, qualified human
-Direction, upstream verification output, and review-workflow findings. The
-method SHALL preserve source,
-stable label, evidence, confidence or limitation, and suggested remedy.
+Review input SHALL use the same source-preserving handling method at an active
+Roadmap, Plan, or Change Review gate. Eligible human Feedback and qualified
+human Direction SHALL enter Stage 2 directly. Upstream verification output and
+review-workflow findings SHALL originate in Stage 1. The method SHALL preserve
+source, stable label, evidence, confidence or limitation, and suggested remedy.
 
 Stage 2 SHALL use one evidence, protected-meaning, consequence, and disposition
 method while keeping authority distinct. That method SHALL include the full
-impact assessment, correction classification, governing recommendation,
+impact assessment, response classification, governing response,
 affected-surface set, disposition, authority determination, and lifecycle
 route. Feedback and agent findings SHALL be advisory; qualified Direction MAY
 supply exact authority; and the presiding workflow MAY already possess
@@ -46,16 +46,30 @@ qualified authority.
 
 Cross-cutting operational rules SHALL have one canonical owner and SHALL be
 linked rather than copied. The shared review-and-response standard SHALL own
-automatic governed-mutation and human-triggered review, shared-context pre-
-flight, isolated or bounded Stage 1, shared-context Stage 2, review-version
-identity, stop/re-entry and convergence, proportional Roadmap and Plan Review rigor, both
-finding stages, complete impact assessment, governing recommendations, source
-and authority preservation, acceptance responsibility, correction returns,
-owner-response re-entry. The operations standard SHALL own governed-workflow-
+only the common procedure library: automatic governed-mutation and eligible
+human-triggered review, Preflight, target-specific review baselines, isolated
+or bounded Stage 1, Stage 2, contained packets, no-item fast path, stop/re-entry
+and convergence, proportional Roadmap and Plan Review rigor, response classes,
+complete impact assessment, governing responses, source and authority
+preservation, scoped acceptance responsibility, correction returns, and owner-
+response re-entry. It SHALL have no independent operational entry. Governance
+and the owning skill SHALL qualify entry, target, authority, records, and
+lifecycle-specific behavior. The operations standard SHALL own governed-workflow-
 run checkpoint mechanics and linked cross-owner successors. A neutral isolated-
 agent profile standard and declarative configuration SHALL own shared profile
 semantics and harness-specific model and reasoning mappings. Documentation SHALL retain ownership of the fresh-reader
-rubric, packet, triggers, and comment handling.
+rubric, packet, triggers, timing, and comment handling outside lifecycle review.
+
+Every affected skill SHALL contain a compact `Load these rules` block naming
+each applicable standard path and section plus why it is loaded. The block SHALL
+name every applicable upstream workflow exactly while leaving detailed shared
+procedure in the standards. In particular, Roadmap Develop SHALL name
+`openspec-explore`; Change Initiate SHALL name `openspec-explore`,
+`openspec-propose`, `openspec-new-change`, `openspec-continue-change`, and
+`openspec-ff-change`; Change Update SHALL say to invoke
+`openspec-update-change` and follow its artifact discovery and revision
+instructions; Change Execute SHALL name `openspec-apply-change`; and Change
+Review SHALL name `openspec-verify-change`.
 
 Governance SHALL own lifecycle qualification, input meaning, authority, scope,
 routing, transitions, declarations, and stops. Roadmap Develop, Plan Review,
@@ -67,6 +81,10 @@ acceptance, and overrides.
 #### Scenario: Review behavior is needed by several skills
 - **WHEN** Roadmap Develop, Plan Review, and Change Review require the same mode, stage, authority, or convergence rule
 - **THEN** the shared standard owns the rule and each skill links it with only local entry, write, record, and stop behavior
+
+#### Scenario: A skill relies on a shared or upstream rule
+- **WHEN** an affected skill needs a standard section or installed OpenSpec action
+- **THEN** its `Load these rules` block names the exact path or workflow and purpose without copying the shared procedure
 
 #### Scenario: Two isolated roles need model and reasoning selection
 - **WHEN** a lifecycle review owner and a fresh reader run in the same harness
@@ -82,9 +100,9 @@ acceptance, and overrides.
 
 ### Requirement: Owner controls post-execution feedback handling
 
-After completed delivery, Change Review SHALL receive human and agent review
-input in Stage 1 and SHALL disposition it in Stage 2 before mutation or
-acceptance. The owner SHALL retain every consequential decision and authority
+After completed delivery, Change Review SHALL receive human input directly in
+Stage 2 and Stage 1 agent findings separately, then SHALL disposition them
+before mutation or acceptance. The owner SHALL retain every consequential decision and authority
 expansion but SHALL NOT be asked for redundant approval when an exact bounded
 correction is already covered by qualified presiding-workflow authority.
 

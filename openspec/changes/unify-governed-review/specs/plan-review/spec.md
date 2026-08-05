@@ -4,21 +4,20 @@
 
 Plan Review SHALL automatically receive the first complete plan from Change
 Initiate and every later complete-plan mutation from Change Update. It SHALL
-run shared-context pre-flight from the result and its verified review-scope
-packet, select isolated or bounded Stage 1, apply proportional rigor, complete both review
+run Preflight from the result and its verified review-scope
+packet, establish the plan-specific review baseline, select isolated or bounded Stage 1, apply proportional rigor, complete both review
 stages, and return only a stable plan, exact correction route, owner decision,
 or requalification.
 
-The first complete plan and every new plan review version SHALL use one fresh
-context-isolated read-only Stage 1 selected through the shared
-`stage-1-reviewer` profile. A new review version exists whenever changed
-protected meaning invalidates a relied-upon independent judgment. Shared-main-
-context Stage 2 SHALL own dispositions and `plan-review.md`. A reliable bounded
-correction MAY use bounded Stage 1 in the presiding main-agent context.
+The first complete plan and every later plan made effectively new by
+replacement-level reframing, extensive interacting modifications, or
+cumulative unbounded effects SHALL use one context-isolated read-only Stage 1
+selected through the shared `stage-1-reviewer` profile. Stage 2 SHALL own
+dispositions and `plan-review.md`. A reliable later correction MAY use bounded
+Stage 1.
 Plan Review SHALL keep planning and implementation read-only and SHALL allow
-at most one fresh context for its lifecycle target and review version in a top-level
-session. Its recorded budget key SHALL be distinct from roadmap and delivery
-review targets. The isolated Stage 1 invocation SHALL be terminal after it
+at most one isolated Stage 1 for the same target and review baseline in one
+governed run. The isolated Stage 1 invocation SHALL be terminal after it
 returns one labeled advisory packet. It
 SHALL NOT be resumed or followed up. The presiding main-agent context SHALL
 perform every bounded Plan Review recheck without dispatching a reviewer.
@@ -29,18 +28,20 @@ when stable or stopped. Before Plan Review routes Change Update, it SHALL
 finalize the predecessor; Change Update SHALL own a linked successor commit,
 and the presiding main-agent context MAY bounded-review the reliable successor
 without dispatching a reviewer.
+Plan Review SHALL record execution permission and same-session continuation
+policy separately and SHALL NOT infer either from plan stability.
 
 #### Scenario: First complete plan arrives
 - **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
-- **THEN** Plan Review pre-flight selects isolated read-only Stage 1 and records proportional rigor
+- **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
 
 #### Scenario: Bounded Update returns
 - **WHEN** Change Update returns a verified bounded-run-continuation identity and scope packet
 - **THEN** Plan Review assesses only changed and directly affected context with proportional rigor
 
-#### Scenario: Update creates a new review version
-- **WHEN** Change Update changes protected meaning enough to invalidate prior independent judgment
-- **THEN** Plan Review pre-flight selects isolated Stage 1 for the new review version
+#### Scenario: Update makes the plan effectively new
+- **WHEN** Change Update returns replacement-level, extensively interacting, or cumulatively unbounded changes relative to the plan baseline
+- **THEN** Plan Review Preflight records invalidated coverage and selects isolated Stage 1
 
 #### Scenario: Plan becomes stable
 - **WHEN** both stages leave no blocking finding, required correction, stale claim, or owner decision
@@ -48,7 +49,7 @@ without dispatching a reviewer.
 
 ### Requirement: Every Plan Review records proportional rigor
 
-Plan Review SHALL calibrate every fresh and bounded review from scope, risk,
+Plan Review SHALL calibrate every isolated and bounded review from scope, risk,
 complexity, uncertainty, reversibility, invalidated claims, and credible
 alternative value. It SHALL record Verification, Focused challenge, Deep
 challenge, or Adversarial premise review and the reasons the selected depth is
@@ -61,13 +62,14 @@ packet without the authoring conversation, create no artifact, perform no
 implementation or auto-capture, and return only advisory evidence and options
 to Stage 1.
 
-The selected rigor SHALL drive the profile's proportional reasoning
-escalation but SHALL remain distinct from model availability and context
-independence. Under the initial Codex mapping, Verification and Focused
-challenge SHALL request `gpt-5.6-sol` with medium reasoning, while Deep
-challenge and Adversarial premise review SHALL request high reasoning. A
-different effective selector or fallback SHALL be recorded without weakening
-the declared review tier.
+When Stage 1 is isolated, the selected rigor SHALL drive the profile's
+proportional reasoning escalation but SHALL remain distinct from model
+availability and context independence. Under the initial Codex mapping,
+Verification and Focused challenge SHALL request `gpt-5.6-sol` with medium
+reasoning, while Deep challenge and Adversarial premise review SHALL request
+high reasoning. Bounded Stage 1 SHALL NOT dispatch a profile. A different
+effective selector or fallback SHALL be recorded without weakening the
+declared review tier.
 
 #### Scenario: Small bounded correction is directly provable
 - **WHEN** the changed and affected surfaces are narrow, reversible, and have direct proof
@@ -89,14 +91,16 @@ the declared review tier.
 - **WHEN** Codex cannot provide the mapped model or reasoning setting
 - **THEN** Plan Review preserves its declared rigor, uses the best suitable isolated fallback, and records the substitution and confidence limitation
 
-### Requirement: Plan Review owns shared-context correction disposition
+### Requirement: Plan Review owns correction disposition
 
-In Stage 1, Plan Review SHALL receive human review input and form workflow
-findings, preserve their distinct sources and stable labels, and record the
-claim, evidence, confidence or limitation, remedy, and affected surface. In
-Stage 2 in the shared main context SHALL apply the complete shared impact-assessment method, record
-the governing recommendation and disposition, produce the exact affected-
-surface set, and determine authority and lifecycle route.
+Stage 1 SHALL inspect the scoped plan and primary evidence; challenge
+assumptions, alternatives, risks, and affected claims; and return only material
+workflow findings and limitations with stable labels. Human Feedback or
+qualified Direction about an eligible complete plan SHALL enter Stage 2
+directly with its source and authority class preserved. Stage 2 SHALL apply the
+complete shared impact-assessment method, record the governing response and
+disposition, produce the exact affected-surface set, and determine authority
+and lifecycle route.
 
 Plan Review MAY route a bounded Change Update automatically when existing
 qualified planning authority covers the exact correction and no consequential
@@ -120,13 +124,18 @@ mutate planning artifacts.
 - **WHEN** an owner-requested Plan Review identifies a warranted correction and the request did not separately authorize mutation
 - **THEN** Plan Review records the impact assessment and recommendation and stops for exact owner approval before Change Update
 
+#### Scenario: Owner comments on a complete plan
+- **WHEN** eligible human Feedback or qualified Direction concerns a complete pre-execution plan
+- **THEN** Plan Review preserves it for Stage 2 directly while Stage 1 independently inspects the scoped plan
+
 ### Requirement: Plan Review previews planned evidence and acceptance gates
 
-Plan Review SHALL assess every planned Automated Evidence and Human Acceptance
-label for a clear claim, proportional and feasible method, expected result,
-timing, stable identity, relationship to material risk, and coverage without
-duplication. It SHALL treat those entries as planned proof, not observed
-results.
+For a whole-plan review, Plan Review SHALL assess every planned Automated
+Evidence and Human Acceptance label for a clear claim, proportional and
+feasible method, expected result, timing, stable identity, relationship to
+material risk, and coverage without duplication. For bounded review it SHALL
+assess only affected labels. It SHALL treat those entries as planned proof,
+not observed results.
 
 Before returning a stable plan, Plan Review SHALL give the owner a concise
 acceptance preview that distinguishes what execution must prove automatically
@@ -159,9 +168,14 @@ infer, waive, or record Human Acceptance before delivery.
 plan before execution. An eligible direct owner request SHALL always run and
 SHALL use the same mode, proportional-rigor, two-stage, authority, correction,
 and convergence contract as an automatic entry. It SHALL NOT create competing
-phase state or bypass required pre-flight. The request authorizes review-owned
+phase state or bypass required Preflight. The request authorizes review-owned
 findings, recommendations, records, and governed-workflow-run checkpointing only; it SHALL NOT by
 itself authorize Change Update or execution.
+
+Eligible human Feedback or qualified Direction concerning the complete plan
+SHALL enter Stage 2 directly after Preflight preserves its source and authority
+class. Stage 1 SHALL inspect and challenge the plan independently and MAY add
+material findings.
 
 Incomplete, executing, and executed targets SHALL return to their owning
 lifecycle workflow.
@@ -180,18 +194,18 @@ lifecycle workflow.
 
 #### Scenario: Execution has begun
 - **WHEN** the named change is executing or executed
-- **THEN** Plan Review returns the request to Change Execute or Change Review as applicable
+- **THEN** Plan Review returns a direct request to Change Execute or Change Review as applicable, while accepting plan-changing input from the active lifecycle owner into Stage 2
 
 ### Requirement: Plan review uses the pre-execution feedback record
 
-Shared-context Stage 2 SHALL write `plan-review.md` with each governed workflow
-run, Stage 1 selection, rigor assessment, run base and working commit, scope-packet manifest, review
+Stage 2 SHALL write `plan-review.md` with each governed workflow
+run, review baseline, Stage 1 selection, rigor assessment, run base and working commit, scope-packet manifest, review
 profile, harness, requested and actual configuration when known, overrides,
-fallback and limitations, Stage 1 human and agent inputs, Stage 2
+fallback and limitations, supplied human inputs, Stage 1 agent findings, Stage 2
 dispositions, authority results, correction identities, evidence, verdict,
 and status. It SHALL preserve prior feedback, decisions, and revision history.
-Explore and isolated Stage 1 SHALL NOT write repository files. Shared-context
-Stage 2 SHALL write only its review record, MAY amend that record into the
+Explore and isolated Stage 1 SHALL NOT write repository files. Stage 2 SHALL
+write only its review record, MAY amend that record into the
 scope-clean unpublished working commit through the operations standard, and
 SHALL NOT mutate planning or delivery.
 
@@ -205,19 +219,19 @@ SHALL NOT mutate planning or delivery.
 
 ### Requirement: Direct review returns findings without recursive review
 
-Plan Review SHALL disposition all review findings in shared-context Stage 2. It SHALL route
+Plan Review SHALL disposition all human and Stage 1 items in Stage 2. It SHALL route
 only an authorized warranted correction to Change Update after completing
 Stage 1 and consolidating all dispositions into one batch. It SHALL review the
-returned plan in bounded main-context mode and MAY route one further batch only
+returned plan through bounded Stage 1 and Stage 2 and MAY route one further batch only
 for a defect newly introduced or exposed by the first batch. A finding SHALL
 NOT directly launch another review context, and Change Update SHALL NOT certify
 the correction. Another blocking cycle SHALL stop with an exact packet for
-owner judgment or requalification. A new review version is classified by the
-next pre-flight.
+owner judgment or requalification. An effectively new plan is classified by
+the next Preflight.
 
 #### Scenario: Review is ready
-- **WHEN** Stage 2 has no actionable finding or unresolved material input
-- **THEN** Stage 2 records any supplied nonblocking items, completes scoped validation and the acceptance preview, and returns the stable plan without invoking Update
+- **WHEN** Stage 1 returns no material finding and no supplied human item requires disposition or correction
+- **THEN** Plan Review skips the Stage 2 item loop, records supplied nonblocking input, completes scoped validation and the applicable acceptance preview, and returns the stable plan without invoking Update
 
 #### Scenario: Optional advice remains informational
 - **WHEN** review returns optional advice whose non-pursuit does not block the plan
@@ -227,9 +241,9 @@ next pre-flight.
 - **WHEN** Plan Review verifies a warranted correction
 - **THEN** it records the disposition and routes only a qualified Change Update
 
-#### Scenario: Update return requires a new review version
-- **WHEN** the correction identity cannot honestly continue the current review version
-- **THEN** the next shared-context pre-flight selects isolated Stage 1 from the frozen scope packet
+#### Scenario: Update return is effectively new
+- **WHEN** the correction identity cannot be bounded reliably against the current plan baseline
+- **THEN** the next Preflight selects isolated Stage 1 from the contained frozen packet
 
 ### Requirement: Governing workflows share the method without invoking the direct entry point
 
@@ -240,7 +254,7 @@ NOT invoke the owner-facing Plan Review entry point.
 
 #### Scenario: Initiation completes its first plan
 - **WHEN** Change Initiate checkpoints a complete Apply-ready plan
-- **THEN** it automatically hands off to fresh Plan Review with no internal review or correction
+- **THEN** it automatically hands off to Plan Review for isolated first-plan Stage 1 with no internal review or correction
 
 #### Scenario: Roadmap mutation completes
 - **WHEN** Roadmap Develop checkpoints an authorized roadmap mutation

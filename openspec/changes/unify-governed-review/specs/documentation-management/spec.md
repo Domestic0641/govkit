@@ -11,6 +11,11 @@ fallback. The owning execution or standalone documentation workflow SHALL
 retain timing, comment disposition, correction handling, and evidence
 placement.
 
+A fresh-reader observation SHALL remain a documentation copy-and-comprehension
+check outside Roadmap, Plan, and Change Review. It SHALL NOT be described as
+lifecycle Stage 1 or share lifecycle review findings, records, routing, or
+acceptance ownership merely because it uses the neutral profile interface.
+
 The profile configuration, not the documentation standard or consuming skill,
 SHALL map a harness to requested model and reasoning settings. The initial
 Codex mapping SHALL request `gpt-5.6-terra` with low reasoning for an ordinary
@@ -47,6 +52,10 @@ change SHALL deliver and claim support only for Codex.
 #### Scenario: Reader recommends a governed change
 - **WHEN** the configured fresh reader recommends changing behavior, authority, permission, architecture, or another protected meaning
 - **THEN** the governing workflow applies the documentation-owned comment boundary and routes or rejects the recommendation without treating the profile as mutation authority
+
+#### Scenario: Fresh reader runs during delivery
+- **WHEN** Change Execute uses a fresh reader for a documentation copy-and-comprehension check
+- **THEN** the task remains execution/documentation evidence and is not recorded as Change Review Stage 1
 
 #### Scenario: Future harness mapping is added
 - **WHEN** a maintainer later defines valid `fresh-reader` and `stage-1-reviewer` mappings for Pi Agent or another harness

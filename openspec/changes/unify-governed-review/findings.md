@@ -852,3 +852,113 @@ result is identical; no distinct request or question is omitted.
   Develop, Change Initiate, Change Update, and the planning/exploration
   standard. Preserve its declared requalification-after-predecessors gate and
   do not execute or mutate that pending change in this sequence.
+
+## Plan Review of corrected plan checkpoint `86bfd78`
+
+- **Preflight:** The corrected plan is complete and Apply-ready against roadmap
+  checkpoint `614144e`. Because the correction materially revises the review
+  architecture, Plan Review selected isolated read-only Stage 1, Deep rigor,
+  and a contained packet. Read-only Explore challenged alternatives before the
+  packet was frozen. The requested reviewer profile was
+  `stage-1-reviewer` using `gpt-5.6-sol` with high reasoning.
+- **Authority:** Plan Review owns inspection, dispositions, review records, and
+  correction routing only. The owner approved the recommended dispositions for
+  all supplied feedback and separately directed Feedback Item 50. That exact
+  Direction covers the bounded plan corrections below but grants no execution,
+  acceptance, completion, archive, push, or publication authority.
+
+### PR-S1-01: Three modified requirements do not match canonical titles
+
+- **Source and evidence:** Isolated Stage 1 found that the delta titles `Stage
+  2 owns correction proposal and approval`, `Update applies qualified planning
+  corrections`, and `Honest roadmap continuation when isolated review mode is
+  unavailable` do not match their canonical requirement titles and have no
+  explicit rename entries. Strict validation does not detect this sync
+  boundary.
+- **Disposition:** `accept` as a high-severity plan defect. Restore the exact
+  canonical titles under `MODIFIED Requirements`; no semantic rename is needed.
+- **Affected surfaces:** the change-update and roadmap-development deltas plus
+  focused exact-title and strict validation.
+
+### PR-S1-02: Acceptance-preview feedback is routed through Stage 1
+
+- **Source and evidence:** Isolated Stage 1 found one plan-review scenario that
+  sends owner feedback through another review pass, conflicting with the shared
+  rule that supplied human input enters Stage 2 directly while Stage 1
+  independently inspects only its scoped target and evidence.
+- **Disposition:** `accept` as a local correction. Route preview feedback
+  directly to Stage 2; if another pass is needed, Stage 1 receives only the
+  affected plan and evidence.
+- **Affected surfaces:** the plan-review delta and its direct route checks.
+
+### PR-S1-03: Roadmap Review appears able to mutate its own target
+
+- **Source and evidence:** Isolated Stage 1 found that the roadmap-development
+  delta both makes Review mode record-only and lets Stage 2 automatically apply
+  a bounded roadmap correction.
+- **Disposition:** `accept` as a high-severity authority contradiction. Stage 2
+  routes a qualified bounded correction to Roadmap Develop Authoring mode;
+  Authoring applies it and returns an exact impact packet for bounded Review
+  recheck.
+- **Affected surfaces:** the roadmap-development delta, Decision 7, correction
+  flow, tasks, and direct authority checks.
+
+### PR-S2-01: The implementation write set omits two rule owners
+
+- **Source and evidence:** Shared-context Stage 2 found that the plan assigns
+  roadmap-alignment classes and correction boundaries but omits
+  `.openspec-kit/standards/roadmaps.md` and
+  `.openspec-kit/standards/change-boundaries.md` from the implementation write
+  set.
+- **Disposition:** `accept` as a local plan-completeness defect. Add both exact
+  standards to proposal impact, design write set, tasks, and scoped proof.
+
+### PR-S2-02: A post-execution review return is in the pre-execution record
+
+- **Source and evidence:** Shared-context Stage 2 found the latest Change Update
+  return appended to `plan-review.md`. The active Plan Review contract reserves
+  that file for pre-execution review; after execution begins, review records
+  belong in `findings.md` and `evidence.md`.
+- **Disposition:** `accept` as a record-placement correction. Remove only the
+  misplaced latest section from `plan-review.md`; preserve its material source,
+  authority, scope, and result in the current post-execution records.
+
+### PR-S2-03: Automated Evidence 3 names the wrong delivery generation
+
+- **Source and evidence:** Shared-context Stage 2 found that Automated Evidence
+  3 expects the revised plan and `first delivery` to receive independent
+  review, although this upcoming execution is a corrected later delivery.
+- **Disposition:** `accept` as a wording correction. Require isolated review of
+  the revised plan and the effectively-new corrected delivery without changing
+  the stable label or delegated downstream installation obligation.
+
+### Feedback Item 50: Format phase declarations like governance footers
+
+- **Input:** The owner directed every phase declaration to use the same
+  scannable presentation as governed workflow footers: each declared element
+  on its own formatted bullet line, illustrated with bold field labels in the
+  canonical field order.
+- **Assessment:** Governance already owns the canonical declaration and renders
+  it as a point-form Markdown list, but phase skills currently summarize the
+  fields in prose. The accepted governed-work requirement requires one concise
+  line per value without explicitly preserving the bullet-and-label format
+  across consumers.
+- **Disposition:** `accept` as a bounded shared-contract correction. Specify
+  one Markdown bullet per field, bold canonical labels, canonical order, and
+  lifecycle-specific values. Declarations retain `Approved scope`; final
+  footers omit it and add `Next recommended action` and the control-return line.
+- **Affected surfaces:** proposal, design, tasks, governed-work delta,
+  Governance, all governed phase skills and prompt-driven documentation
+  declaration guidance, plus exact formatting checks.
+
+### Stage 2 consolidated result
+
+- **Result:** `Corrections required`. All seven items are verified, mutually
+  compatible, and local to the approved review simplification. They clarify
+  intended authority, routing, record placement, spec-sync integrity, proof
+  wording, and presentation without changing the roadmap objective, functional
+  outcome, sequence, dependencies, boundaries, status, or later items.
+- **Correction class and route:** one bounded Change Update package under the
+  owner's existing Direction, followed by bounded shared-context Plan Review.
+  No second isolated reviewer will be dispatched. Any newly exposed material
+  choice, unbounded effect, or protected-meaning change stops for the owner.
