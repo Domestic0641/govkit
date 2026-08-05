@@ -989,3 +989,33 @@
   shared Stage 2 run may checkpoint only `findings.md` and `evidence.md`; it
   grants no acceptance, completion, archive, roadmap-status, push, or
   publication authority.
+
+## Post-review owner-feedback coverage audit
+
+- **Sources checked:** Both owner attachments, all six owner messages in
+  session `019fcf88-04cf-72b1-ac35-c94fb02ba797`, Feedback Items 6-27, the
+  current roadmap/plan/delivery records, the delivered standards and skills,
+  accepted specifications, relevant historical skill versions, and the
+  pending `strengthen-project-exploration` overlap.
+- **Coverage result:** Eight refinements from the first catalogue were missing,
+  incomplete, or superseded, and the later operational-feedback attachment had
+  not been recorded. Feedback Items 28-49 now preserve every distinct missing
+  concern, assessment, disposition, and correction consequence. No supplied
+  item remains uncatalogued.
+- **Owner decision:** “I approve disposition as you recommend” approves the
+  complete Feedback Items 28-49 correction package and the recommended
+  Roadmap Develop -> Change Update -> Plan Review route. It does not record
+  Human Acceptance or authorize same-session execution.
+- **Invalidated result:** The earlier `Stable / Human Acceptance pending`
+  readiness result is superseded. Automated Evidence 1-3 remain historical
+  proof for the delivered baseline but must be reassessed only where the
+  approved correction changes their claims. Human Acceptance 1-2 are closed
+  until corrected delivery later reaches stable Change Review.
+- **Review-run boundary:** Base `26c8c14b9589a2a1748817bbf35cf9ca25aafc2b`;
+  review-owned paths are only `findings.md` and `evidence.md`. This run records
+  feedback and authority only. It makes no roadmap, plan, implementation,
+  acceptance, completion, archive, push, or publication mutation.
+- **Next route:** Finalize this record-only review run, apply and review the
+  approved strategic correction through Roadmap Develop, then reconcile the
+  complete plan through Change Update and Plan Review. Pause before execution
+  for a fresh owner-triggered session.

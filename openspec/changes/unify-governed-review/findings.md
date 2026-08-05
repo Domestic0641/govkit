@@ -539,3 +539,316 @@ UR-S1-03. Shared-context Stage 2 owns the following dispositions.
   with the downstream installation portion of Automated Evidence 3 explicitly
   delegated. Human Acceptance 1-2 remain pending explicit owner response and
   are not inferred.
+
+## Complete owner-feedback coverage audit after review commit `26c8c14`
+
+The owner asked for a line-by-line audit of all feedback supplied through the
+original attachment, the follow-up messages in session
+`019fcf88-04cf-72b1-ac35-c94fb02ba797`, the later operational-feedback
+attachment, and the current approval. The current instruction, “I approve
+disposition as you recommend,” approves the governing recommendations below.
+It does not record Human Acceptance, authorize completion, push, publication,
+or authorize execution in the current session.
+
+Feedback Items 6-27 preserve the first attachment's principal concerns. The
+audit found these under-recorded refinements:
+
+- Feedback Item 8 incorrectly says human feedback enters Stage 1. Pre-flight
+  preserves supplied input; eligible human Feedback or qualified Direction
+  enters Stage 2 directly. Stage 1 generates additional reviewer findings.
+- Feedback Items 13-14 do not explicitly require every skill to link the exact
+  standard section it consumes or restore every named upstream OpenSpec
+  workflow.
+- Feedback Item 15 does not explicitly require the review stages to be named
+  and defined before later references.
+- Feedback Item 16 does not fully explain that every changed surface is
+  reviewed and prior proof is repeated only when the mutation changes evidence
+  or assumptions on which that proof relied.
+- Feedback Item 18 adopts `review version` but does not make its identity a
+  pre-flight result, explain independent-judgment reuse, or resolve the
+  confusing fresh-review budget key.
+- Feedback Item 20 does not explicitly limit bounded evidence and acceptance
+  assessment to labels affected by the correction.
+- The session follow-up asking whether a no-finding Stage 1 reaches a stable
+  result is implemented but not preserved as an owner feedback item.
+- The distinction between permission to execute and the owner's preference to
+  begin execution in a fresh session is not preserved.
+
+The items below record every missing or materially refined concern. Repeated
+wording from the later attachment is consolidated only when the requested
+result is identical; no distinct request or question is omitted.
+
+### Feedback Item 28: Preserve the operational overhead evidence
+
+- **Input:** Review session
+  `019fcf88-04cf-72b1-ac35-c94fb02ba797` showed high change overhead and slow
+  progress; identify misalignment and eliminate ceremony without losing
+  effective challenge.
+- **Assessment:** The approved sequence took about 90.9 minutes, created seven
+  durable commits, dispatched four isolated readers, and used 263 execution
+  calls and 28 agent waits. The roadmap, plan, and delivery Stage 1 passes
+  returned material findings, so isolation itself has value. The avoidable
+  cost came from duplicated canonical-like support surfaces, broad historical
+  packets, repeated proof, and cross-owner handoffs for non-strategic
+  alignment.
+- **Disposition:** `accept`; retain independent challenge while reducing the
+  reviewed surface, support synchronization, duplicate validation, and
+  correction-run count.
+
+### Feedback Item 29: Make only the roadmap canonical in the roadmap layer
+
+- **Input:** The live roadmap should be the only canonical roadmap surface.
+  Support briefs preserve context, rationale, and decisions without requiring
+  maintenance whenever the roadmap or change evolves.
+- **Disposition:** `accept`; the roadmap owns current objective, functional
+  items, sequence, dependencies, boundaries, strategic decisions, status, and
+  next action. A support brief is an `as-of` context record. Apply the same
+  noncanonical rule to a manually maintained flowchart unless it becomes a
+  generated projection. Plan and delivery artifacts remain canonical for their
+  own lifecycle layers.
+
+### Feedback Item 30: Keep roadmap items at functional-result granularity
+
+- **Input:** A roadmap defines one functional objective and the functional
+  component results required in sequence. It should not contain change-level
+  implementation detail beyond important strategic decisions such as key
+  architecture.
+- **Disposition:** `accept`; Roadmap Develop must state what users or agents can
+  do after each item, why the functional unit is sequenced there, its strategic
+  boundaries and dependencies, and its real-use proof. Move review packet,
+  checkpoint, detailed permission, correction-loop, and implementation
+  procedure into the change plan.
+
+### Feedback Item 31: Classify and package item-local roadmap alignment
+
+- **Input:** Avoid separate Roadmap Develop and Change Update runs when a
+  correction affects only one roadmap item, does not change the objective or
+  relationships, and creates no risk for later items.
+- **Disposition:** `accept` with a narrow ownership rule. Pre-flight classifies
+  `support-only`, `item-local alignment`, or `strategic`. Support-only records
+  normally need no update. Change Update may include the exact current-item
+  roadmap projection in one correction package when objective, functional
+  outcome, sequence, dependencies, status eligibility, boundaries, and later
+  items remain unchanged. Plan Review verifies the bundled alignment. Any
+  uncertainty or strategic effect routes to Roadmap Develop. Invoking Roadmap
+  Develop inside Change Update is rejected because it preserves the same owner
+  boundary and overhead.
+
+### Feedback Item 32: Define human input entry for an active change
+
+- **Input:** The review standard and Plan/Change Review skills do not clearly
+  explain how human Feedback or material Direction concerning an active change
+  enters governed review.
+- **Disposition:** `accept`; Governance classifies the input and the lifecycle
+  owner selects the route. Incomplete first-plan input stays with Change
+  Initiate. Input about a complete plan enters Plan Review Stage 2. During
+  incomplete execution, Change Execute preserves the input; plan-changing
+  input routes through Plan Review and Change Update, while delivery feedback
+  enters Change Review when a completed reviewable result exists. Completed-
+  delivery input enters Change Review Stage 2. Roadmap input enters Roadmap
+  Develop Review Stage 2. Feedback grants no mutation authority; qualified
+  Direction retains only its exact authority.
+
+### Feedback Item 33: Introduce and name the review procedure before use
+
+- **Input:** Stage 1 and Stage 2 appear without explanation and their purpose is
+  difficult to infer.
+- **Disposition:** `accept`; introduce `Pre-flight — scope the review`, `Stage 1
+  — inspect and challenge`, and `Stage 2 — assess, decide, and route` before
+  procedural detail. Pre-flight gathers supplied input and selects scope,
+  isolation, rigor, and packet. Stage 1 discovers additional defects and
+  alternatives. Stage 2 verifies every human or agent item, reconciles approved
+  meaning, records the governing response, determines authority, and routes
+  correction.
+
+### Feedback Item 34: Use a target-specific review baseline and a higher fresh bar
+
+- **Input:** `Review version`, `independent judgment`, and frequent fresh review
+  are confusing. Fresh isolated review should be for a new or extensively
+  modified roadmap, plan, or delivery that is effectively new, not every
+  consequential local mutation.
+- **Disposition:** `accept`; replace the controlling concept with a **review
+  baseline**: the exact target, checkpoint, and consequential claims covered by
+  prior isolated review. Pre-flight either proves unaffected coverage reusable
+  or declares the target effectively new. Fresh Stage 1 is limited to first
+  review, replacement-level reframing, extensive interacting modifications, or
+  cumulative changes whose impact cannot be bounded reliably. Roadmap freshness
+  is controlled by objective, functional items, sequence, dependencies,
+  boundaries, strategic architecture, and primary proof—not change-level
+  implementation details.
+
+### Feedback Item 35: Make baseline, mode, and rigor pre-flight results
+
+- **Input:** The review identity and Roadmap/Plan rigor calibration should be
+  established during pre-flight because later review steps depend on them.
+- **Disposition:** `accept`; pre-flight records the target-specific baseline,
+  changed/preserved coverage, bounded or isolated Stage 1 selection, rigor,
+  profile when isolated, exact packet, and limitations before Stage 1.
+
+### Feedback Item 36: Contain fresh review packets for speed and focus
+
+- **Input:** Fresh Plan Review was slow; find a faster, more focused method that
+  preserves effectiveness.
+- **Disposition:** `accept`; provide current normative artifacts, the diff from
+  the prior baseline, an invalidated/preserved claim map, material risks, and
+  an evidence index. Exclude conversations, superseded support records, full
+  history, unrelated deltas, and repeated validation output unless a reviewed
+  claim depends on them. Stage 1 challenges material claims rather than replaying
+  every deterministic check. Validate the one-shot packet before dispatch; an
+  isolated Stage 1 receives no follow-up or resume.
+
+### Feedback Item 37: Separate action authority from session continuation
+
+- **Input:** Execution continued directly under the bootstrap waiver although
+  the owner would have preferred to begin it in a fresh session.
+- **Assessment:** Direct continuation matched the explicit authorized sequence;
+  it was not a routing failure. The authorization failed to express a distinct
+  continuation preference.
+- **Disposition:** `accept`; an authorized sequence records permission and
+  immediate-continuation policy separately. For this correction, stop after
+  stable Plan Review so the owner may begin execution in a fresh session.
+
+### Feedback Item 38: Treat the presiding context as the default
+
+- **Input:** Calling every non-isolated part of review `shared-context` makes
+  the normal workflow sound exceptional.
+- **Disposition:** `accept`; use `pre-flight`, `bounded Stage 1`, and `Stage 2`
+  without context qualifiers. State context isolation only for an isolated
+  Stage 1 exception.
+
+### Feedback Item 39: Explain mutation and evidence-dependent re-review scope
+
+- **Input:** Review should always inspect the mutated surface and repeat prior
+  proof only when the mutation affects evidence used to establish a reviewed
+  claim.
+- **Disposition:** `accept`; use the plain rule: “Review every changed surface.
+  Repeat earlier proof only when the change alters evidence or assumptions that
+  proof relied on. Merely recording an already-decided disposition does not
+  reopen the reviewed claim.”
+
+### Feedback Item 40: Remove the unexplained fresh-review budget key
+
+- **Input:** The budget key remains opaque and does not help a user understand
+  review behavior.
+- **Disposition:** `accept`; remove it from user-facing procedure. Preserve only
+  the invariant that one governed run dispatches at most one isolated Stage 1
+  for the same target and review baseline, and that findings never dispatch
+  another reviewer. If implementation needs an identifier, define an internal
+  `isolated-review key` only in the operational record contract.
+
+### Feedback Item 41: Give Stage 1 an actual procedure and a no-item fast path
+
+- **Input:** Stage 1 should describe inspection, discovery, and analysis rather
+  than only record formatting. If it produces no findings, review should reach
+  a stable result without an item-disposition ceremony.
+- **Disposition:** `accept`; Stage 1 inspects the scoped target and primary
+  evidence, challenges assumptions, alternatives, risks, and affected claims,
+  then returns only material labeled findings and limitations. When there is no
+  item requiring disposition or correction, skip the Stage 2 item loop, run
+  only scoped validation and applicable evidence/acceptance readiness checks,
+  and return stable.
+
+### Feedback Item 42: Replace `trace changed` and define response classes
+
+- **Input:** `Trace changed` and the response classes are unexplained jargon.
+- **Disposition:** `accept`; say “identify what the response would change and
+  every requirement, behavior, dependency, proof, or risk affected directly.”
+  Define `no change`, `local correction`, `plan correction`, `strategic
+  correction`, and `separate outcome`, with their mutation and routing
+  consequences.
+
+### Feedback Item 43: Make authority and correction routing part of Stage 2
+
+- **Input:** Stage 2 should be introduced as the place that assesses approved
+  meaning, forms the governed recommendation, determines authority, and routes
+  correction.
+- **Disposition:** `accept`; keep the common authority and correction decision
+  as the final part of Stage 2, with one shared routing pattern in the review
+  standard and only lifecycle-specific exceptions in the owning skills.
+
+### Feedback Item 44: Scope evidence and acceptance work to the review target
+
+- **Input:** Clarify when evidence claims are considered, what “preview later
+  obligations” means, and how bounded review limits evidence and acceptance
+  work.
+- **Disposition:** `accept`; Stage 1 inspects existing evidence and identifies
+  gaps; Stage 2 determines consequence, owner, invalidation, and route. Whole-
+  plan review assesses every planned evidence and acceptance label; bounded
+  review assesses only affected labels. Plan Review explains what execution
+  must later prove and what the owner must later observe or decide without
+  marking either passed. Change Review verifies actual results and presents
+  remaining human gates only after a stable Stage 2.
+
+### Feedback Item 45: Frame Roadmap Develop around functional results
+
+- **Input:** Roadmap Develop should describe what the owner will be able to do
+  after the objective and which functional units must be built in sequence.
+- **Disposition:** `accept`; make that functional result the authoring quality
+  gate and keep technical change design in the corresponding OpenSpec change.
+
+### Feedback Item 46: State that the review standard is a shared library
+
+- **Input:** `review-and-response.md` has no independent operational entry; the
+  relevant skills load and execute its shared rules.
+- **Disposition:** `accept`; say this in the introduction. Governance and the
+  owning skill qualify entry, authority, target, records, and lifecycle-specific
+  behavior; the standard supplies only the common review procedure.
+
+### Feedback Item 47: Restore explicit standard and upstream workflow references
+
+- **Input:** Shorter skills are preferable, but every implied standard rule and
+  upstream OpenSpec action must be linked and named explicitly. Compare earlier
+  versions for substantive loss.
+- **Assessment:** The delivered Change Initiate skill dropped explicit routing
+  among `openspec-explore`, `openspec-propose`, `openspec-new-change`,
+  `openspec-continue-change`, and `openspec-ff-change`, contrary to the accepted
+  change-initiation specification. Roadmap Develop no longer explicitly names
+  `openspec-explore`. Change Review dropped the explicit
+  `openspec-verify-change` name. The shortened skills also replace exact
+  standard links and sections with generic names.
+- **Disposition:** `accept`; add a compact exact “Load these rules” block to
+  every skill, restore every applicable upstream workflow name, state why each
+  standard section is loaded, and keep detailed shared procedure out of the
+  skill. Plan Review and Change Review must state their human-input entry
+  explicitly.
+
+### Feedback Item 48: Replace opaque handoff and upstream-action language
+
+- **Input:** “Finalize the source run and open a linked successor only when
+  Operations identifies a cross-owner boundary” and “follow upstream Update”
+  are difficult to execute.
+- **Disposition:** `accept`; say that a correction owned by another mutation
+  skill finishes and checkpoints the current run before the successor starts,
+  while same-owner correction stays in the current run. Say “invoke
+  `openspec-update-change` and follow its artifact discovery and revision
+  instructions.” Apply the same explicit naming principle to all upstream
+  actions.
+
+### Feedback Item 49: Keep the fresh reader outside lifecycle review
+
+- **Input:** The documentation fresh reader is an execution/documentation
+  copy-and-comprehension check, not a review Stage 1 role.
+- **Disposition:** `accept`; keep its rubric and timing in documentation and
+  execution workflows, keep only its neutral profile mapping in the isolated-
+  agent profile standard, and do not present it as part of Plan, Roadmap, or
+  Change Review.
+
+### Coverage, authority, and route
+
+- **Coverage result:** Every distinct item in both attachments and every owner
+  follow-up in the referenced session maps to Feedback Items 6-49. The eight
+  under-recorded refinements are superseded by Items 32-40, 44, 47, and 49 as
+  applicable. No feedback remains uncatalogued.
+- **Approved result:** The owner approved every governing recommendation above.
+  Human Acceptance 1-2 remain unobserved and are not inferred.
+- **Correction class:** Items 29-31, 34, and 45 materially correct roadmap
+  strategy and roadmap/change ownership. The remaining items are a coherent
+  material plan and delivery correction to the active review architecture.
+- **Authorized route:** Finalize this review-record run; Roadmap Develop applies
+  and reviews the strategic correction; Change Update reconciles the complete
+  plan and returns it through Plan Review. Stop after stable Plan Review before
+  execution so the owner can begin delivery in a fresh session.
+- **Overlap:** `strengthen-project-exploration` plans later edits to Roadmap
+  Develop, Change Initiate, Change Update, and the planning/exploration
+  standard. Preserve its declared requalification-after-predecessors gate and
+  do not execute or mutate that pending change in this sequence.
