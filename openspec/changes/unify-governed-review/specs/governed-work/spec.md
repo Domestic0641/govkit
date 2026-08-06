@@ -101,6 +101,16 @@ owner request or confirmation; Change Update SHALL say to invoke
 instructions; Change Execute SHALL name `openspec-apply-change`; and Change
 Review SHALL name `openspec-verify-change`.
 
+The Operations standard SHALL own one canonical archive-applicability
+protocol for any governed workflow that plans or reviews changed delta
+specifications. The protocol SHALL record the OpenSpec version, compare changed
+`MODIFIED` requirements with current accepted requirements, preserve still-
+valid scenarios, require explicit supported replacement operations for
+intentional scenario-set replacement, and fail closed when validator and
+archive guards disagree. Change Update, Plan Review, and Change Review SHALL
+link and invoke that protocol at their local gates without copying its shared
+procedure.
+
 Governance SHALL own lifecycle qualification, input meaning, authority, scope,
 routing, transitions, declarations, and stops. Roadmap Develop, Plan Review,
 and Change Review SHALL own review and Stage 2 dispositions for their eligible
@@ -115,6 +125,10 @@ acceptance, and overrides.
 #### Scenario: A skill relies on a shared or upstream rule
 - **WHEN** an affected skill needs a standard section or installed OpenSpec action
 - **THEN** `Consult when applicable` names the exact path or workflow, trigger, and purpose without copying the shared procedure or requiring unrelated rules up front
+
+#### Scenario: Several lifecycle gates need archive-applicability proof
+- **WHEN** changed delta specifications pass through Update, Plan Review, or Change Review
+- **THEN** Operations owns the complete protocol and each skill links it while stating only its local trigger, consequence, and route
 
 #### Scenario: Two isolated roles need model and reasoning selection
 - **WHEN** a lifecycle review owner and a fresh reader run in the same harness

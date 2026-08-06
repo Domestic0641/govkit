@@ -1696,8 +1696,9 @@ result is identical; no distinct request or question is omitted.
   have been stopped upstream.
 - **Disposition:** `accept` as a bounded plan defect with no roadmap change.
   Replace the affected requirement blocks through explicit supported
-  `RENAMED`, `REMOVED`, and `ADDED` operations; add version-recorded independent
-  archive-applicability checks to Change Update, Plan Review, and Change Review.
+  `RENAMED`, `REMOVED`, and `ADDED` operations; put the version-recorded
+  archive-applicability protocol in Operations; and have Change Update, Plan
+  Review, and Change Review link and invoke it at their local gates.
 - **Authority and route:** Owner-approved Change Update -> bounded Plan Review
   -> Change Execute -> bounded Change Review. Human Acceptance 1-2 reopen until
   the corrected delivery is stable; Change Complete is not eligible meanwhile.
@@ -1714,3 +1715,18 @@ result is identical; no distinct request or question is omitted.
   implementation, proof obligation, or acceptance gate changes.
 - **Resolution:** Corrected in the safe Update working commit during bounded
   Plan Review. No further plan correction is required.
+
+### Owner correction: Operations owns the shared archive protocol
+
+- **Source:** Owner direction during approved Task 13 execution on 2026-08-06:
+  “this protocol should be in operations standard not fully written out in
+  multiple skills.”
+- **Assessment:** `accept` as a bounded protected-plan ownership correction
+  with no roadmap change. The prior plan duplicated normative mechanics across
+  three lifecycle capabilities despite the governed-work rule that detailed
+  shared procedure stays in standards.
+- **Disposition and route:** Stop the duplicated implementation, restore the
+  clean `ae8a6c7` baseline, revise proposal, design, tasks, governed-work and
+  the three consumer deltas through Change Update, then return automatically
+  to bounded Plan Review. Operations becomes canonical; consumers retain only
+  local trigger, consequence, route, and link.

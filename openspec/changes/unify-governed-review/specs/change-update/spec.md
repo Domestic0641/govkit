@@ -30,13 +30,10 @@ review, Change Update SHALL begin only after that predecessor governed workflow
 run is finalized, SHALL own one linked `update:` successor run commit, and SHALL
 return its final commit and successor link without amending the predecessor.
 
-When a correction changes a delta specification, Change Update SHALL compare
-each `MODIFIED` requirement with the current accepted requirement before
-checkpointing. It SHALL preserve every still-valid scenario and SHALL use
-explicit supported replacement operations when the correction intentionally
-supersedes scenarios. Passing strict validation alone SHALL NOT establish
-archive applicability when the installed OpenSpec version does not check this
-condition.
+When a correction changes a delta specification, Change Update SHALL invoke
+Operations' canonical archive-applicability protocol before checkpointing and
+return any resulting plan defect to Plan Review. It SHALL link that shared
+procedure rather than copy it into the skill.
 
 #### Scenario: Complete pre-execution plan needs correction
 - **WHEN** an authorized response requires an existing complete plan to change before execution
@@ -64,7 +61,7 @@ condition.
 
 #### Scenario: Update verifies archive-applicable delta coverage
 - **WHEN** Change Update changes a `MODIFIED` requirement in a delta specification
-- **THEN** it compares that block with the current accepted requirement, preserves every still-valid scenario, and uses explicit supported replacement operations for intentionally superseded scenarios before returning to Plan Review
+- **THEN** it applies Operations' canonical archive-applicability protocol before checkpointing and returns the result to Plan Review
 
 ## ADDED Requirements
 

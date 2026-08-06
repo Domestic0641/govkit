@@ -87,12 +87,12 @@ impact, and makes the roadmap/change boundary executable.
   `unbounded` and selects bounded Stage 1, isolated Stage 1, or Governance
   requalification. The correcting workflow checks its own work but never
   decides that review passed.
-- Require Change Update, Plan Review, and Change Review to verify delta-spec
-  archive applicability directly against current accepted specifications.
-  They record the OpenSpec version used and do not treat strict validation as
-  sufficient when that version omits the archive guard. A requirement whose
-  prior scenarios are intentionally superseded uses explicit supported
-  replacement operations instead of an incomplete `MODIFIED` block.
+- Put the shared delta-spec archive-applicability protocol in Operations.
+  Change Update, Plan Review, and Change Review link that canonical procedure
+  and state only their local trigger, gate consequence, and route. The shared
+  procedure records the OpenSpec version, compares changed deltas directly
+  with accepted specifications, and requires explicit supported replacement
+  operations when prior scenarios are intentionally superseded.
 - Keep the within-change versus roadmap versus separate-outcome boundary in
   Change Boundaries, the review-scope classification and dependent-proof
   decision in Review and Response, and detailed Git checkpoint mechanics in

@@ -374,13 +374,14 @@ delta to prevent scenario loss. OpenSpec 1.8.0 reports the omission during
 strict validation, but this change is governed by the locally established
 1.6.0 behavior and must not depend on a later validator to discover it.
 
-Change Update therefore compares changed delta requirements directly with the
-accepted specifications before checkpointing. Plan Review repeats that check
-independently, and Change Review repeats it before acceptance readiness. Each
-records the OpenSpec version used. A still-valid scenario remains in the
-`MODIFIED` block. When a correction intentionally replaces the prior scenario
-set, the delta uses explicit `RENAMED`, `REMOVED`, and `ADDED` operations so
-archive can prove the replacement without interpreting an omission as intent.
+Operations therefore owns one archive-applicability protocol. It records the
+OpenSpec version, compares changed delta requirements directly with accepted
+specifications, preserves still-valid scenarios in a `MODIFIED` block, and
+requires explicit supported replacement operations when a correction
+intentionally replaces the prior scenario set. Change Update invokes it before
+checkpointing; Plan Review repeats it independently before plan stability; and
+Change Review repeats it before acceptance readiness. Those skills link the
+canonical rule and keep only their local trigger, consequence, and route.
 Strict validation remains required but is not the sole archive-applicability
 proof.
 
@@ -556,10 +557,9 @@ writes.
   fallback, and limitation without claiming unavailable selectors ran.
 - **Historical records confuse current behavior:** active standards, plans, and
   skills use corrected terms; old evidence remains explicitly historical.
-- **Validator and archive disagree:** record the OpenSpec version and compare
-  changed delta requirements with accepted specs during Update, Plan Review,
-  and Change Review; use explicit replacement operations for intentional
-  scenario-set replacement.
+- **Validator and archive disagree:** Operations owns one version-recorded
+  delta-to-accepted-spec protocol; Update, Plan Review, and Change Review link
+  and invoke it at their local gates without copying it.
 
 ## Migration and rollback
 

@@ -1865,10 +1865,11 @@
   later CLI.
 - **Planning correction:** Seven delta specifications now express intentional
   whole-requirement replacements with explicit `RENAMED`, `REMOVED`, and
-  `ADDED` operations. Change Update, Plan Review, and Change Review requirements
-  now require direct delta-to-accepted-spec archive-applicability checks and
-  record the OpenSpec version used. Proposal, design, tasks, findings, and this
-  evidence record carry the same correction and downstream route.
+  `ADDED` operations. The corrected plan assigns the complete version-recorded
+  archive-applicability protocol to Operations; Change Update, Plan Review,
+  and Change Review link and invoke it at their local gates without copying the
+  procedure. Proposal, design, tasks, findings, and this evidence record carry
+  the same correction and downstream route.
 - **Pre-check result:** The corrected plan passes strict target validation with
   OpenSpec 1.6.0 and 1.8.0. A temporary-copy OpenSpec 1.6.0 archive succeeds
   with 45 added, 1 modified, 24 removed, and 21 renamed requirements; no active
@@ -1901,3 +1902,45 @@
   evidence. Roadmap impact is `no roadmap change`. Automated Evidence affected
   by Task 13 and Human Acceptance 1-2 remain pending until corrected delivery
   passes bounded Change Review.
+
+## Owner-directed protocol ownership correction
+
+- **Immutable base:** clean `ae8a6c7`, after the first bounded Plan Review.
+- **Direction:** During approved Task 13 execution, the owner required the
+  archive-applicability protocol to live in Operations instead of being fully
+  written in multiple skills.
+- **Immediate control:** The three duplicated skill edits were withdrawn
+  before checkpoint or record mutation, and the stale fresh-reader run was
+  interrupted. No implementation path remained dirty.
+- **Qualified effect:** The correction keeps the same defect, proof,
+  acceptance reopening, and roadmap outcome. It changes only canonical
+  procedure ownership and the exact Task 13 implementation paths.
+- **Planned result:** Operations owns the complete protocol. Change Update,
+  Plan Review, and Change Review link and invoke it with only local trigger,
+  consequence, and route text. The corrected plan returns automatically to
+  bounded Plan Review before approved execution resumes.
+
+## Automatic bounded Plan Review of protocol ownership
+
+- **Preflight:** Immutable base `ae8a6c7`; Update working commit `8323c22`;
+  nine changed existing planning and lifecycle-record paths. The correction is
+  bounded to canonical ownership of an already accepted proof obligation and
+  changes no implementation, accepted specification, roadmap meaning,
+  archive, external effect, permission, or destructive effect. Focused bounded
+  Stage 1 is proportionate.
+- **Stage 1:** Proposal, design, Task 13, governed-work, and the three consumer
+  deltas consistently assign the complete archive-applicability procedure to
+  Operations. The consumer requirements retain only their local invocation,
+  gate consequence, and route. This matches the pre-existing governed-work
+  rule that detailed shared procedure stays in standards. The proof plan still
+  reproduces the OpenSpec 1.6.0 validator/archive disagreement and verifies the
+  corrected deltas under 1.6.0 and 1.8.0.
+- **Validation:** OpenSpec 1.6.0 strict target validation and repository-wide
+  validation pass (`13/13`); OpenSpec 1.8.0 strict target validation passes;
+  `git diff --check` passes. No roadmap or implementation path changed.
+- **Stage 2 result:** `Stable / Apply-ready`, with roadmap impact `no roadmap
+  change`. The owner's correction is fully represented and no unresolved
+  choice, duplication, or authority gap remains. The prior Task 13 execution
+  approval plus the owner's exact implementation-direction correction covers
+  resumption against this stable plan. Human Acceptance 1-2 remain reopened
+  until corrected delivery passes bounded Change Review.

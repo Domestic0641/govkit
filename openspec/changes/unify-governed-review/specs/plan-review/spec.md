@@ -45,11 +45,9 @@ every accepted response that could change plan or roadmap meaning and include
 that classification in its governing recommendation.
 
 When the reviewed plan contains changed delta specifications, Stage 1 SHALL
-independently compare every `MODIFIED` requirement with the current accepted
-requirement and verify archive-applicable scenario coverage or explicit
-supported replacement operations. It SHALL record the OpenSpec version used
-for validation and SHALL NOT treat a passing validator as sufficient when that
-version omits the archive-applicability check.
+independently invoke Operations' canonical archive-applicability protocol and
+block plan stability on any defect. Plan Review SHALL link that shared
+procedure rather than copy it into the skill.
 
 #### Scenario: First complete plan arrives
 - **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
@@ -69,7 +67,7 @@ version omits the archive-applicability check.
 
 #### Scenario: Delta validation and archive applicability disagree
 - **WHEN** strict validation passes but a changed `MODIFIED` requirement would omit a current accepted scenario during archive
-- **THEN** Plan Review records a blocking plan defect and routes the exact delta correction before declaring the plan stable
+- **THEN** the Operations protocol exposes the mismatch and Plan Review records a blocking plan defect and routes the exact delta correction before declaring the plan stable
 
 ### Requirement: Every Plan Review records proportional rigor
 
