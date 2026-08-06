@@ -19,6 +19,15 @@ These are the two review entry points:
   enters the owning review's Stage 2 under its original source and qualified
   authority. Human input is not converted into a Stage 1 finding.
 
+Preflight records one of those provenance values from the qualified route.
+Only a frozen mutation handoff is `automatic`; repository state, target
+freshness, an earlier mutation, or remembered session history cannot establish
+it. If provenance is missing or conflicts with the route, stop for Governance
+requalification and dispatch no reviewer. A human instruction in the current
+invocation to use isolated, fresh, or sub-agent review grants one isolated
+read-only Stage 1 only. It grants no roadmap, plan, delivery, acceptance, or
+completion mutation authority.
+
 The common procedure is:
 
 1. **Preflight — scope the review:** verify the target-specific baseline,
@@ -99,7 +108,9 @@ Preflight verifies:
   proof, and acceptance;
 - invalidated and preserved claims and the earlier evidence or assumptions on
   which they rely; and
-- limitations, uncertainty, overlap, and evidence dependencies.
+- limitations, uncertainty, overlap, and evidence dependencies; and
+- review-entry provenance (`automatic` or `human`) and, for human entry, any
+  explicit isolated/fresh/sub-agent review-only authority in that invocation.
 
 Missing, stale, conflicting, or unreconstructable facts fail closed. An
 unbounded return requires Governance requalification.
@@ -110,8 +121,12 @@ The completed mutation supplies facts, not a review-mode label: its run base
 and current tree, prior checkpoints, implemented labels, exact changed paths
 and direct effects, invalidated and preserved claims, evidence dependencies,
 limitations, and uncertainty. Preflight verifies those facts and alone
-classifies the review scope:
+classifies the review scope. Record factor-by-factor evidence for scope, risk,
+complexity, uncertainty, reversibility, invalidated claims, credible
+alternatives, and direct provability; file count, capability count, document
+length, and target identity are not substitutes. Record one coverage result:
 
+- **New:** the target has no prior review baseline.
 - **Bounded:** every changed surface and direct effect is known, protected
   meaning remains stable, and earlier review and proof can be rechecked only
   where their evidence or assumptions changed.
@@ -121,16 +136,27 @@ classifies the review scope:
 - **Unbounded:** scope, authority, effects, or evidence dependencies cannot be
   established reliably; stop for Governance requalification.
 
-Use isolated read-only Stage 1 for the first review of a roadmap, first
-complete plan, or first completed delivery. Use it again only when replacement-
-level reframing, extensive interacting modifications, or cumulative effects
-that cannot be bounded reliably make the target effectively new.
+The recorded provenance, coverage, and rigor control Stage 1 mode:
 
-Use bounded Stage 1 for a reliable later result. It covers every changed
-surface, each direct effect, and only the earlier context and evidence whose
-claim or assumption may have changed. File count, wording, formatting,
-terminology, record placement, or one consequential local correction alone
-does not make a target effectively new.
+- Human entry uses context-integrated Stage 1 in the presiding context,
+  regardless of `new` or `effectively new` coverage, unless that same
+  invocation explicitly requests isolated, fresh, or sub-agent review. The
+  exception dispatches exactly one isolated read-only Stage 1.
+- Automatic Roadmap and Plan Review stays context-integrated for Verification.
+  For Focused, Deep, or Adversarial rigor it uses isolated Stage 1 only when
+  coverage is `new` or `effectively new`.
+- Automatic Change Review uses isolated Stage 1 for `new` or `effectively new`
+  delivery and context-integrated Stage 1 for a reliable `bounded` correction
+  or revision.
+- `unbounded` coverage stops for Governance requalification without dispatch.
+
+Context-integrated Stage 1 is still complete and proportionate. For a human
+first or effectively-new target it expands to every necessary surface and may
+use any applicable rigor; `bounded` describes context ownership, not reduced
+scope. A reliable later result covers every changed surface, each direct
+effect, and only earlier context and evidence whose claim or assumption may
+have changed. Wording, formatting, terminology, record placement, or one
+consequential local correction alone does not make a target effectively new.
 
 Roadmap, plan, and delivery are distinct review targets. One governed workflow
 run dispatches at most one isolated Stage 1 for the same target and baseline.
@@ -152,7 +178,8 @@ claims, and credible alternatives affect rigor. Select:
 
 Deep and Adversarial Stage 1 require read-only OpenSpec Explore through the
 [planning and exploration standard](planning-and-exploration.md). Rigor is
-independent of isolation and the host's actual model selector.
+recorded independently of coverage and the host's actual model selector, then
+consumed with provenance and target type by the mode rules above.
 
 ### Freeze a contained packet
 
@@ -248,9 +275,11 @@ requalification.
 - Roadmap correction -> Roadmap Develop Authoring -> Roadmap Develop Review.
 - Complete-plan correction -> Change Update -> Plan Review.
 - Implementation-only correction -> Change Execute -> Change Review.
-- Current-item roadmap update -> Change Update carries the exact authorized
-  roadmap path with the plan correction -> Plan Review verifies both. If
-  execution has begun, continue through Change Execute -> Change Review.
+- Roadmap-layer effect -> recommend Roadmap Develop and ask the owner to
+  `update now` or `defer/skip`. `Now` routes Roadmap Develop before Change
+  Update and Plan Review. `Defer/skip` records the exact divergence, removes
+  any current roadmap-fit claim, and permits only standalone change-layer work
+  with no roadmap lifecycle effect.
 - Plan-changing delivery correction -> Change Update -> Plan Review -> Change
   Execute -> Change Review after the corrected plan is stable and execution
   authority remains applicable.

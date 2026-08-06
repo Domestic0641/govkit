@@ -374,10 +374,10 @@
 - **Correction:** Add one Documentation Plan entry to `design.md` and extend
   task 6.2 to record the fresh-reader evidence. Existing task 3.4 and the
   planned reader-facing paths remain unchanged.
-- **Checkpoint boundary:** Execution dirt is already present, so amendment of
-  `bac2ae1` cannot satisfy the clean working-tree safety check. Preserve that
-  predecessor and create one linked consolidated `update:` successor containing
-  only these planning paths.
+- **Checkpoint boundary:** The unpublished plan working commit remained safe to
+  consolidate. The correction and bounded review result are folded into the
+  single plan checkpoint `4727f77`, preserving the one-plan-correction-commit
+  rule.
 
 ## Review run 7: bounded Verification recheck
 
@@ -394,7 +394,7 @@
 ## Update run 8: correct delivery-review plan defects
 
 - **Source:** Accepted Change Review Findings 1–4 from delivery checkpoint
-  `76ca9bd`.
+  `e3758c6`.
 - **Corrections:** Explicitly modify the accepted human-triggered governed-
   review requirement, Plan Review governing-workflow handoff, Roadmap Develop
   unavailable-isolation continuation, and owner-requested Change Review entry.

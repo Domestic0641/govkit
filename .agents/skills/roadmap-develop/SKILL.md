@@ -100,15 +100,21 @@ with exact values:
 
 ## Review procedure
 
-1. Run Preflight in the presiding context: verify the target-specific baseline
-   and scope packet and select isolated or bounded Stage 1. Use isolation for
-   the first roadmap or an effectively new target; use bounded Stage 1 only
-   for a reliable bounded return.
-2. Calibrate Verification, Focused, Deep, or Adversarial rigor. Deep and
-   Adversarial require read-only Explore.
-3. For isolation select `stage-1-reviewer`; under Codex request
+1. Run Preflight in the presiding context and record whether entry is
+   `automatic` from the frozen Authoring handoff or `human` from qualified
+   Feedback, Direction, comments, or direct invocation. Missing or conflicting
+   provenance stops without reviewer dispatch.
+2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
+   coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
+   stays context-integrated unless that invocation explicitly requests
+   isolated/fresh/sub-agent review. Automatic Verification stays
+   context-integrated; automatic `new`/`effectively new` higher-rigor review
+   may isolate. Deep and Adversarial require read-only Explore.
+3. For authorized isolation select `stage-1-reviewer`; under Codex request
    `gpt-5.6-sol`/medium or high for Deep/Adversarial. The agent writes nothing,
    returns one advisory packet, and terminates. Never resume or follow up.
+   Record the entry source and exact review-only authority. The explicit human
+   exception grants no roadmap mutation authority.
 4. Stage 2 receives eligible supplied human input directly, dispositions every
    item, writes the dedicated review record, routes an exact authorized local
    correction to Authoring, and performs bounded rechecks of Authoring's

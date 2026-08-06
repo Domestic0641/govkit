@@ -75,9 +75,12 @@ The presiding review owner uses one common procedure:
    baseline, changed and preserved coverage, rigor, packet, and limitations,
    then chooses isolated or bounded Stage 1.
 2. **Stage 1 — inspect and challenge** inspects the scoped target and primary
-   evidence. A first result uses one isolated read-only agent; reliable later
-   corrections use bounded Stage 1. Supplied human input goes directly to
-   Stage 2 rather than being turned into a reviewer finding.
+   evidence. Human entry stays in the presiding context unless that invocation
+   explicitly requests isolated/fresh/sub-agent review. Automatic Roadmap and
+   Plan Verification also stays context-integrated; higher-rigor automatic
+   `new`/`effectively new` planning and automatic `new`/`effectively new`
+   delivery may use isolated read-only Stage 1. Supplied human input goes
+   directly to Stage 2 rather than being turned into a reviewer finding.
 3. **Stage 2 — assess, decide, and route** verifies every item, states what a
    response would change, assigns `no change`, `local correction`, `plan
    correction`, `strategic correction`, or `separate outcome`, owns review
@@ -95,9 +98,10 @@ review checks every changed surface and repeats earlier proof only when its
 evidence or assumptions changed.
 
 The mutation workflow supplies those facts but does not label its own review
-mode. Preflight alone classifies the result as bounded, effectively new, or
-unbounded and selects bounded Stage 1, isolated Stage 1, or Governance
-requalification.
+mode. Preflight records `automatic` or `human` provenance, factor evidence,
+`new`, `bounded`, `effectively new`, or `unbounded` coverage, and applicable
+rigor. Those results control context-integrated Stage 1, isolated Stage 1, or
+Governance requalification.
 
 If Stage 1 returns no item requiring disposition or correction, Stage 2 records
 supplied nonblocking items, performs scoped validation and the applicable
@@ -152,13 +156,16 @@ infers acceptance.
 
 For roadmap-driven work, the roadmap is the sole canonical roadmap-layer
 state. Briefs and manually maintained flowcharts are noncanonical snapshots.
-Stage 2 classifies roadmap impact as `no roadmap change`, `current-item roadmap
-update`, or `strategic roadmap change`. A current-item update may travel
-through Change Update only with an authorized existing roadmap path and proof
-that every protected roadmap relationship stays unchanged. A strategic
+After initiation, detailed change-layer meaning stays canonical in OpenSpec;
+the roadmap retains objective, item identity/link, sequence, dependencies,
+status, inter-item boundaries, and later-item relationships. Stage 2 classifies
+roadmap impact as `no roadmap change` or a `roadmap-layer effect`. The latter
+offers `update now` through Roadmap Develop or `defer/skip` with recorded
+standalone divergence and no roadmap lifecycle effect. An update-now
 roadmap-and-plan correction routes Roadmap Develop -> Change Update -> Plan
 Review -> Change Execute -> Change Review; missing execution authority stops
-the route before Change Execute.
+the route before Change Execute. Change Update never mirrors plan detail into
+the roadmap.
 
 ## Follow the canonical contracts
 

@@ -41,7 +41,7 @@ not load it merely because it is listed.
   and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
   exact correction packet and Plan Review return.
 - The roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
-  no roadmap change, current-item roadmap update, and strategic roadmap change.
+  no roadmap change, roadmap-layer effects, and standalone deferral.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
@@ -70,8 +70,7 @@ with these exact values:
 - **Approval evidence:** `<exact Stage 2 or Governance correction authority>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
-- **Approved scope:** `<exact existing planning, record, and any authorized
-  current-item roadmap paths/effects>`
+- **Approved scope:** `<exact existing planning and record paths/effects>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
 ## Procedure
@@ -81,20 +80,24 @@ with these exact values:
 2. Invoke `openspec-update-change`, follow its artifact discovery and revision
    instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,
-   and roadmap-trace surface. Edit only existing planning artifacts and an
-   exact authorized current-item roadmap path when the qualified packet
-   includes one.
-   For roadmap-driven work, carry a current-item roadmap update only when
-   the roadmap standard's exact protected relationships remain unchanged;
-   require an exact authorized existing roadmap path and route strategic
-   effects to Roadmap Develop.
+   and roadmap-trace surface. Edit only existing planning artifacts. Keep
+   corrected detailed meaning canonical in the initiated change and do not
+   bundle a roadmap edit to mirror it. If any roadmap-layer fact—objective,
+   item identity/link, sequence, dependency, lifecycle status, inter-item
+   boundary, or later-item relationship—changes or is uncertain, recommend
+   Roadmap Develop and ask `update now` or
+   `defer/skip`. `Now` routes the roadmap-layer effect before fit is claimed.
+   `Defer/skip` records exact standalone divergence, claims no current roadmap
+   fit, and applies no roadmap lifecycle effect.
 3. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
 4. When the correction changes a delta specification, apply Operations'
    archive-applicability protocol before checkpointing and include its result
    in the Plan Review packet.
-5. Validate every mutation and create the `update:` working commit through
-   Operations.
+5. Validate every mutation. For successive corrections to the same unpublished
+   plan, amend its existing governed working commit through stability. If it is
+   published, depended on, or otherwise unsafe to amend, preserve it and put
+   all remaining corrections in one explicitly linked consolidated successor.
 6. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
@@ -112,16 +115,14 @@ with these exact values:
 ## Writes, validation, and checkpoint
 
 - Edit only existing plan artifacts and lifecycle-appropriate
-  `plan-review.md`, `findings.md`, and `evidence.md` within the qualified set,
-  plus an exact authorized current-item roadmap path when the roadmap-impact
-  taxonomy permits it. Do not implement, mutate any other roadmap strategy,
+  `plan-review.md`, `findings.md`, and `evidence.md` within the qualified set.
+  Do not implement, mutate roadmap strategy,
   review, accept, complete, archive, push, or publish.
 - Re-read affected plan coherence and run strict OpenSpec validation, focused
   checks, and `git diff --check`.
-- Follow Operations for one governed workflow run. Supply exact paths,
-  dependencies, `update:` message, handoff, and stops. When another lifecycle
-  workflow supplied the correction, start from its finished checkpoint and do
-  not rewrite its commit; follow Operations for the Git details.
+- Follow Operations for one governed plan-correction run. Supply exact paths,
+  dependencies, `update:` message, handoff, amendment-safety evidence, and
+  stops. Do not create one commit per correction.
 
 ## Stop and return
 

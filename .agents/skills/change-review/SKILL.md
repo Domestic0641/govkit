@@ -82,14 +82,20 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context and verify the target-specific
-   baseline and full scope packet. Select isolated read-only Stage 1 for first
-   delivery or an effectively new target; use bounded Stage 1 only for a
-   reliable bounded return.
+1. Run Preflight in the presiding context, verify the target-specific baseline
+   and full scope packet, and record `automatic` or `human` provenance plus
+   factor evidence and `new`, `bounded`, `effectively new`, or `unbounded`
+   coverage. Human entry stays context-integrated unless that invocation
+   explicitly requests isolated/fresh/sub-agent review. Automatic `new` or
+   `effectively new` delivery uses isolated read-only Stage 1; automatic
+   `bounded` correction or revision stays context-integrated. Unreliable
+   provenance or `unbounded` coverage stops without dispatch.
 2. For isolation select `stage-1-reviewer`; under Codex request
    `gpt-5.6-sol`/medium, escalating to high for equivalent high risk. The agent
    receives only the frozen packet, writes nothing, returns labeled advice, and
-   terminates. Never resume or follow up.
+   terminates. Never resume or follow up. Record the entry source and exact
+   review-only authority; explicit human isolation grants no delivery,
+   acceptance, or completion mutation.
 3. Compose upstream Verify in Stage 1. Preserve Verify output, roadmap
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
@@ -109,8 +115,10 @@ with these exact values:
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new
   delivery and to changed surfaces plus dependent proof for bounded returns.
 - For every material accepted response that could change plan or roadmap
-  meaning, classify `no roadmap change`, `current-item roadmap update`, or
-  `strategic roadmap change` and include it in one coordinated recommendation.
+  meaning, classify `no roadmap change` or a `roadmap-layer effect`. For the
+  latter recommend Roadmap Develop and ask `update now` or `defer/skip`; a
+  deferral records standalone divergence and applies no roadmap lifecycle
+  effect.
 - Route implementation-only correction to Change Execute only under exact
   already-qualified authority. Otherwise recommend that the owner invoke
   Execute. Route plan correction through Update -> Plan Review -> Execute ->

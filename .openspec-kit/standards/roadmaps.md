@@ -83,6 +83,14 @@ abandoned objective was realized.
 
 ## Move from an item to a change
 
+Before initiation, the roadmap item is canonical for the candidate outcome and
+its position in the objective. After Change Initiate establishes the OpenSpec
+change, that change is canonical for detailed outcome, requirements, design,
+tasks, documentation, evidence, and acceptance. The roadmap remains canonical
+only for objective, item identity and link, sequence, dependencies, lifecycle
+status, inter-item boundaries, and later-item relationships. Do not mirror
+change-layer detail back into the roadmap.
+
 The [change-initiate
 skill](../../.agents/skills/change-initiate/SKILL.md) owns eligibility and
 procedure for turning one item into an apply-ready change. The [change-update
@@ -148,23 +156,20 @@ Choose one classification:
   a stale noncanonical brief, flowchart, or other support document. Correct a
   misleading support document through its owner, but do not edit the roadmap
   merely to synchronize it.
-- **Current-item roadmap update:** the current item's exact roadmap text must
-  change, but its objective, functional outcome, sequence, dependencies,
-  boundaries, status, and later items remain unchanged. The correction must
-  name the existing roadmap path and have exact authority for that path before
-  Change Update may bundle it with the complete plan. Plan Review verifies the
-  roadmap and plan together.
-- **Strategic roadmap change:** the objective, functional outcome, sequence,
-  dependency, boundary, status, important architecture, primary proof, or
-  another item's meaning changes or remains uncertain. Roadmap Develop owns
-  the roadmap correction.
+- **Roadmap-layer effect:** the objective, item identity/link, sequence,
+  dependency, lifecycle status, inter-item boundary, or later-item relationship
+  changes or remains uncertain. Recommend Roadmap Develop and ask whether to
+  `update now` or `defer/skip`. `Now` routes the exact effect to Roadmap
+  Develop. `Defer/skip` records the divergence, makes the change standalone,
+  claims no current roadmap fit, and applies no roadmap pointer, status,
+  dependency, completion, or later-item effect.
 
 Roadmap Develop Review is record-only. When Stage 2 finds an authorized local
 roadmap correction, it routes the exact result to Roadmap Develop Authoring;
 Authoring applies it and returns the changed paths, direct effects, and
 invalidated or preserved claims for bounded Review recheck.
 
-When a review identifies a strategic roadmap change for an active change,
+When the owner chooses `update now` for a roadmap-layer effect on an active change,
 Stage 2 records one recommended end state and routes Roadmap Develop -> Change
 Update -> Plan Review -> Change Execute -> Change Review. A material
 roadmap-and-plan correction necessarily changes the execution surface. If

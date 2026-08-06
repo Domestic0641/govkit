@@ -75,16 +75,21 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context and verify the target-specific review
-   baseline and complete scope packet required by the review standard.
-2. Select isolated read-only Stage 1 for the first plan or an effectively new
-   target; select bounded Stage 1 only for a reliable bounded return.
-3. Calibrate Verification, Focused, Deep, or Adversarial rigor. Deep and
-   Adversarial require read-only `openspec-explore`.
+1. Run Preflight in the presiding context, verify the target-specific review
+   baseline and packet, and record `automatic` or `human` entry provenance.
+   Missing or conflicting provenance stops without reviewer dispatch.
+2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
+   coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
+   stays context-integrated unless that invocation explicitly requests
+   isolated/fresh/sub-agent review. Automatic Verification stays
+   context-integrated; automatic `new`/`effectively new` Focused, Deep, or
+   Adversarial review uses isolated read-only Stage 1. Deep and Adversarial
+   require read-only `openspec-explore`.
 4. For isolation select `stage-1-reviewer`; under Codex request
    `gpt-5.6-sol`/medium or high for Deep/Adversarial. Give it only the frozen
    packet. It writes nothing, returns labeled advice, and terminates. Never
-   resume or follow up.
+   resume or follow up. Record the entry source and review-only authority; an
+   explicit human isolation instruction grants no plan or execution mutation.
 5. Preserve reviewer and Explore findings with stable labels, sources,
    evidence, limitations, remedies, and affected surfaces. Send eligible
    supplied human input directly to Stage 2 under its original source and
@@ -102,21 +107,22 @@ with these exact values:
   inspects only the affected plan and primary evidence.
   Record recommendation, disposition, correction class, affected surfaces,
   authority, and route separately from reviewer advice.
-- For every material accepted response that could change plan or roadmap
-  meaning, classify `no roadmap change`, `current-item roadmap update`, or
-  `strategic roadmap change` and include the result in the governing
-  recommendation.
+- Verify roadmap-layer fit without requiring detailed plan wording to be
+  mirrored into the roadmap. For any changed or uncertain roadmap-layer fact,
+  recommend Roadmap Develop and ask `update now` or `defer/skip`. A deferral
+  permits standalone stability only when exact divergence is recorded, no
+  current roadmap fit is claimed, and no roadmap lifecycle effect is applied.
 - If no item requires disposition or correction, record supplied nonblocking
   items, run scoped validation and the acceptance preview, and return stable.
-- Route an exact authorized plan correction to Change Update. Finalize the
-  current Plan Review checkpoint before sending the plan mutation. Change
-  Update starts from that finished checkpoint and does not rewrite Plan
-  Review's commit; follow Operations for the Git details.
-  Review-record writes and same-owner bounded rechecks stay in the current run
-  while amendment remains safe. Every Update return re-enters Plan Review
-  Preflight. Preflight classifies the factual return as bounded, effectively
-  new, or unbounded and selects bounded Stage 1, isolated Stage 1, or Governance
-  requalification accordingly.
+- Route an exact authorized plan correction to Change Update. The initial plan,
+  Plan Review record, successive Update corrections, and bounded rechecks stay
+  in one governed run and amend one unpublished working commit while safe. If
+  publication, dependency, or verified safety prevents amendment, preserve the
+  predecessor and consolidate all remaining corrections in one explicitly
+  linked successor. Every Update return re-enters Plan Review
+  Preflight. Preflight records `new`, `bounded`, `effectively new`, or
+  `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
+  1, or Governance requalification under the target-specific mode rules.
 - Allow one newly introduced/exposed-defect batch, then stop.
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.

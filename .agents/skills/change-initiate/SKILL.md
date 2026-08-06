@@ -79,17 +79,25 @@ with these exact values:
    the selected path.
 2. Produce one coherent Apply-ready plan with proposal, requirements, design,
    tasks, documentation plan, evidence/acceptance labels, dependencies, risks,
-   and roadmap trace.
+   and roadmap trace. Before initiation the roadmap item is canonical for the
+   candidate; after the change is established, its artifacts are canonical for
+   detailed change-layer meaning. Do not synchronize that detail back into the
+   roadmap. If any roadmap-layer fact—objective, item identity/link, sequence,
+   dependency, lifecycle status, inter-item boundary, or later-item
+   relationship—changes or is uncertain, recommend Roadmap Develop and ask
+   `update now` or `defer/skip`. `Now` routes before
+   fit is claimed. `Defer/skip` records exact standalone divergence, claims no
+   current roadmap fit, and applies no roadmap lifecycle effect.
 3. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
 4. Hand the frozen first-plan scope packet automatically to Plan Review
-   Preflight. Because the packet identifies a first complete plan, Preflight
-   must select isolated Stage 1; Initiate still does not make that selection,
-   choose or launch a reviewer, disposition findings, edit after handoff,
-   invite execution, or decide that the plan is stable.
+   Preflight. Initiate does not classify coverage or rigor, choose Stage 1
+   mode, launch a reviewer, disposition findings, edit after handoff, invite
+   execution, or decide that the plan is stable.
 5. Shared Plan Review Stage 2 may add its record to the safe Initiation working
-   commit. Any plan mutation requires finalizing Initiation and opening a
-   linked Change Update run.
+   commit. Successive Change Update corrections for the same unpublished plan
+   amend that working commit while safe; otherwise they use one linked
+   consolidated successor under Operations.
 
 ## Writes, validation, and checkpoint
 

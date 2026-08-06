@@ -116,12 +116,16 @@ Use ordinary, inspectable Git commands:
 9. Amend only that safe working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
-10. Finalize before a cross-owner handoff (for example, Execute -> Update or
-    Initiate -> Update), qualified stop, unsafe-amend boundary, or owner-
-    response wait. The next lifecycle workflow starts a new run from the
-    finalized commit and never rewrites that predecessor.
-    **Published or depended-on working commit -> finalize; linked successor; no
-    amendment.**
+10. A first-plan mutation, its Plan Review record, and successive Change Update
+    corrections for that same unpublished plan are one governed correction
+    run. While amendment remains safe, every Update return and bounded recheck
+    amends the same working commit; do not finalize merely to cross between
+    Plan Review and Change Update. Finalize when the plan becomes stable or the
+    run stops. For other cross-owner handoffs, finalize before the next
+    workflow begins.
+    **Published, depended-on, or otherwise unsafe-to-amend working commit ->
+    preserve it; create one explicitly linked consolidated successor for all
+    remaining plan corrections; never create one commit per correction.**
 11. Report final commit, evidence, predecessor/successor links, limitations,
     and remaining dirty paths.
 
