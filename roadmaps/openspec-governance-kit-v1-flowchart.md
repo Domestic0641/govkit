@@ -20,7 +20,7 @@ flowchart TD
 
     RM[Roadmap Develop<br/>roadmap mutation]
     RMR[Roadmap Develop review mode<br/>shared pre-flight and Stage 2]
-    IN[Change Initiate<br/>first complete plan<br/>optional bounded current-item alignment]
+    IN[Change Initiate<br/>first complete plan<br/>canonical change-layer meaning]
     UP[Change Update<br/>later complete-plan mutation]
     PR[Automatic Plan Review<br/>shared pre-flight and Stage 2]
     EX[Change Execute<br/>completed-delivery mutation]

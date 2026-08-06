@@ -562,3 +562,41 @@ behavior.
   plain-text node labels were not rendered; their delimiters and graph
   structure are unchanged. Result `Ready`; create one `roadmap:` checkpoint
   and return the exact scope packet to Change Update.
+
+### Superseded before plan correction
+
+Before Change Update began, the owner replaced the bounded-alignment rule with
+a simpler canonical-ownership boundary. The prior `bdad91a` strategy remains
+historical evidence and is not the current recommendation.
+
+## Make the initiated change canonical for change-layer meaning
+
+- **Entry and authority:** The owner directed that once a change is initiated,
+  the OpenSpec change—not its roadmap entry—be canonical for change-layer
+  meaning so the two surfaces no longer require constant synchronization. This
+  replaces the immediately preceding bounded Initiate-alignment correction.
+- **Authoring scope:** Before initiation, the roadmap item remains canonical for
+  the candidate outcome and objective position. After initiation, proposal,
+  delta requirements, design, tasks, evidence, and acceptance own detailed
+  change-layer meaning. The roadmap retains objective, item identity/link,
+  sequence, dependencies, lifecycle status, inter-item boundaries, and later-
+  item relationships. Plan Review checks fit without requiring mirrored text.
+- **Routing boundary:** Refinement within the item boundary changes only the
+  OpenSpec change. A changed or uncertain roadmap objective, identity, link,
+  sequence, dependency, status, inter-item boundary, or later-item relationship
+  still routes to Roadmap Develop. Completion continues to own authorized
+  lifecycle status and next-item transitions.
+- **Preflight and bounded Stage 1:** The replacement removes a synchronization
+  route rather than expanding mutation authority. Focused shared-context
+  inspection found that it preserves roadmap canonical ownership at the
+  strategic layer, OpenSpec ownership at the change layer, Plan Review
+  alignment, and retained strategic stops.
+- **Stage 2 disposition:** `accept resolution`. The prior alignment privilege
+  is superseded; no new direct roadmap mutation is granted to Change Initiate
+  or Change Update merely to mirror plan detail.
+- **Validation and result:** OpenSpec 1.6.0 strict validation passes all 11
+  accepted specifications. Roadmap/support terminology and links, strict
+  UTF-8, unchanged Mermaid structure around the edited plain-text node, and
+  `git diff --check` pass. No Mermaid renderer is installed; the node delimiter
+  and graph edges are unchanged. Result `Ready`; return the corrected strategic
+  scope to Change Update.

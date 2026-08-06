@@ -573,7 +573,7 @@ The target planning sequence is:
 Governance establishes or preserves the frame
         ↓
 Change Initiate creates the first complete plan
-and may carry one exact bounded current-item roadmap alignment
+and establishes canonical change-layer meaning
         ↓
 automatic Plan Review transition
         ↓
@@ -658,10 +658,11 @@ and uses the shared disposition method
 separately qualified Change Complete
 ```
 
-Change Initiate owns the first complete plan and may bundle one exact
-authorized current-item roadmap alignment under the same protected-relationship
-test as Change Update. Change Update is the only Governance Kit writer of an
-existing complete plan. Change Execute owns
+Change Initiate owns the first complete plan and makes the initiated OpenSpec
+change canonical for change-layer meaning. The roadmap retains roadmap-layer
+objective, identity/link, sequence, dependencies, status, inter-item boundaries,
+and later-item relationships without mirroring plan detail. Change Update is
+the only Governance Kit writer of an existing complete plan. Change Execute owns
 implementation and execution evidence. Plan Review and Change Review remain
 read-only for planning and implementation. Change Complete remains separate.
 
@@ -846,8 +847,8 @@ The target ownership is:
   facts, assumptions, alternatives, and consequential decisions.
 - **Operations and handoffs:** records, overlap, governed workflow runs,
   working commits, checkpoints, and handoffs.
-- **Change Initiate:** first complete plan and an exact authorized bounded
-  current-item roadmap alignment verified with that plan.
+- **Change Initiate:** first complete plan and the transition from a candidate
+  roadmap item to canonical OpenSpec change-layer meaning.
 - **Plan Review:** automatic complete-plan review gate, shared-context
   pre-flight and Stage 2, proportional Stage 1 scope and intensity, and stable-
   plan return.

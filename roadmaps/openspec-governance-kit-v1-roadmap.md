@@ -339,14 +339,15 @@
   routing, and control. Reliable later review is bounded to changed surfaces
   and dependent evidence.
 - **Roadmap/change boundary:** Support-only drift needs no roadmap alignment.
-  Exact current-item alignment can travel with Change Initiate while creating
-  the first plan or with Change Update while correcting a complete plan when
-  it preserves the objective, outcome, sequence, dependencies, boundaries,
-  status, important architecture, primary proof, and later items. Both require
-  exact authority for one existing roadmap path, and Plan Review verifies the
-  roadmap item and plan together. Strategic or uncertain change remains
-  Roadmap Develop work; implementation and review procedure belong in the
-  OpenSpec plan and shared standards.
+  Before initiation, the roadmap item is canonical for the candidate outcome
+  and its place in the objective. Once Change Initiate establishes the change,
+  its OpenSpec artifacts become canonical for change-layer outcome,
+  requirements, design, tasks, evidence, and acceptance; the roadmap item does
+  not mirror those details. The roadmap remains canonical only for objective,
+  item identity and link, sequence, dependencies, lifecycle status,
+  inter-item boundaries, and later-item relationships. Plan Review verifies
+  that the change fits those roadmap-layer constraints. Only a change to or
+  uncertainty about roadmap-layer truth returns to Roadmap Develop.
 - **Boundaries:** Do not add a hidden controller or database, nested or
   recursive reviewers, reviewer self-mutation, isolated planning or execution,
   automatic acceptance or completion, or duplicate upstream capabilities.
@@ -632,12 +633,14 @@
 - Reconsider roadmap-transition recovery if it needs strategic inference,
   hidden state, or broad repair beyond one mechanically provable item and
   next-action pointer.
-- Keep support-only correction outside roadmap alignment. Let Change Initiate
-  or Change Update carry an exact current-item alignment when it preserves
-  objective, outcome, sequence, dependencies, boundaries, status, important
-  architecture, primary proof, and later items. Require exact authority for
-  one existing roadmap path and joint Plan Review of the item and plan. Route
-  any strategic or uncertain change back to Roadmap Develop.
+- Keep support-only and change-layer refinement outside roadmap alignment.
+  Before initiation, use the roadmap item as the candidate source. After
+  initiation, make the OpenSpec change canonical for change-layer meaning and
+  stop mirroring its detailed outcome, requirements, design, tasks, evidence,
+  or acceptance into the roadmap item. Keep the roadmap canonical for
+  objective, item identity/link, sequence, dependencies, lifecycle status,
+  inter-item boundaries, and later-item relationships. Route only a change to
+  or uncertainty about those roadmap-layer facts back to Roadmap Develop.
 - Reconsider the schema-aware documentation-plan location if a
   non-`spec-driven` schema cannot keep the complete plan discoverable,
   reviewable, and task-traceable without adding a ceremonial artifact.
