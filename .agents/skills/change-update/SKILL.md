@@ -14,8 +14,9 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
   Change Execute, or Change Review when completed delivery exposes a plan
   defect. Governance may also supply an exact qualified correction packet
   directly.
-- Change Update is mutation-only: it does not own Stage 2 assessment,
-  disposition, review, delivery, or certification.
+- Change Update applies the qualified mutation and checks its work. It does not
+  own Stage 2 assessment, disposition, review, delivery, or the decision that
+  the corrected plan is stable.
 - Run `openspec status --change <name> --json` and compose installed
   `openspec-update-change` for artifact discovery and mechanics.
 
@@ -34,14 +35,13 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 A listed reference is required when its stated trigger applies; otherwise do
 not load it merely because it is listed.
 
-- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
-  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-correction-impact-after-mutation):
-  protected plan meaning and mutation impact.
+- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change):
+  whether the proposed correction remains within the current change.
 - The review standard's [Stage 2 route](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections)
   and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
   exact correction packet and Plan Review return.
-- The roadmap standard's [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
-  support-only, item-local, and strategic effects.
+- The roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
+  no roadmap change, current-item roadmap update, and strategic roadmap change.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
@@ -68,7 +68,8 @@ with these exact values:
 - **Approval evidence:** `<exact Stage 2 or Governance correction authority>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
-- **Approved scope:** `<exact existing planning and record paths/effects>`
+- **Approved scope:** `<exact existing planning, record, and any authorized
+  current-item roadmap paths/effects>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
 ## Procedure
@@ -78,10 +79,13 @@ with these exact values:
 2. Invoke `openspec-update-change`, follow its artifact discovery and revision
    instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,
-   and roadmap-trace surface. Edit only existing planning artifacts.
-   For roadmap-driven work, carry an item-local roadmap projection only when
+   and roadmap-trace surface. Edit only existing planning artifacts and an
+   exact authorized current-item roadmap path when the qualified packet
+   includes one.
+   For roadmap-driven work, carry a current-item roadmap update only when
    the roadmap standard's exact protected relationships remain unchanged;
-   route support-only or strategic effects to their roadmap owner.
+   require an exact authorized existing roadmap path and route strategic
+   effects to Roadmap Develop.
 3. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
 4. Validate every mutation and create the `update:` working commit through
@@ -93,9 +97,9 @@ with these exact values:
    - exact changed paths and directly affected context;
    - invalidated/preserved proof, acceptance, dependency, failure/recovery,
      security, permission, external-effect, and risk claims;
-   - limitations/uncertainty; and
-   - `bounded run continuation`, `effectively new target — isolated Stage 1
-     required`, or `unbounded — requalification required`.
+   - limitations and uncertainty.
+   Plan Review Preflight verifies these facts, classifies the review scope, and
+   selects Stage 1; Change Update does not make those review decisions.
    Preserve the ultimate source-review route. When Change Review supplied the
    correction, stable Plan Review gates Change Execute remediation, whose
    completed delivery returns automatically to that originating Change Review.
@@ -103,15 +107,16 @@ with these exact values:
 ## Writes, validation, and checkpoint
 
 - Edit only existing plan artifacts and lifecycle-appropriate
-  `plan-review.md`, `findings.md`, and `evidence.md` within the qualified set.
-  Do not implement, mutate roadmap strategy, review, accept, complete, archive,
-  push, or publish.
+  `plan-review.md`, `findings.md`, and `evidence.md` within the qualified set,
+  plus an exact authorized current-item roadmap path when the roadmap-impact
+  taxonomy permits it. Do not implement, mutate any other roadmap strategy,
+  review, accept, complete, archive, push, or publish.
 - Re-read affected plan coherence and run strict OpenSpec validation, focused
   checks, and `git diff --check`.
 - Follow Operations for one governed workflow run. Supply exact paths,
-  dependencies, `update:` message, handoff, and stops. Finalize the predecessor
-  before a cross-owner entry; open a linked successor and never amend the
-  predecessor.
+  dependencies, `update:` message, handoff, and stops. When another lifecycle
+  workflow supplied the correction, start from its finished checkpoint and do
+  not rewrite its commit; follow Operations for the Git details.
 
 ## Stop and return
 

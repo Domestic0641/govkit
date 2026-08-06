@@ -28,9 +28,8 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 A listed reference is required when its stated trigger applies; otherwise do
 not load it merely because it is listed.
 
-- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
-  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-correction-impact-after-mutation):
-  stable plan boundary and mutation impact.
+- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change):
+  whether a proposed correction remains within the stable plan boundary.
 - The architecture standard's [upstream composition](../../../.openspec-kit/standards/architecture-and-design.md#compose-upstream-behavior)
   and the [coding rules](../../../.openspec-kit/standards/coding.md#coding):
   structure, implementation quality, and smallest credible design.
@@ -46,7 +45,7 @@ not load it merely because it is listed.
 - The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
   delivery scope and immediate Change Review continuation.
-- The roadmap standard's [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
+- The roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
   roadmap relationship and effects.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
@@ -92,8 +91,9 @@ with these exact values:
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
-   Review Preflight without another owner prompt. Execute does not select
-   isolated/bounded Stage 1, launch a reviewer, review, or certify.
+   Review Preflight without another owner prompt. Execute does not classify the
+   review scope, select Stage 1, launch a reviewer, perform review, or decide
+   that delivery is stable.
 
 ## Correction boundary
 
@@ -102,10 +102,10 @@ with these exact values:
   plan edit and resume only after stable Plan Review.
 - Preserve stable Feedback/Review Finding labels. Continue separable safe work
   while one surface waits.
-- Return completed task/finding labels, exact paths/direct effects,
-  invalidated/preserved proof/risk claims, limitations, and `bounded run
-  continuation`, `effectively new target — isolated Stage 1 required`, or
-  `unbounded — requalification required`.
+- Return completed task/finding labels, exact paths and direct effects,
+  invalidated and preserved proof/risk claims, evidence dependencies,
+  limitations, and uncertainty. Change Review Preflight verifies these facts,
+  classifies the review scope, and selects Stage 1.
 
 ## Writes, validation, and checkpoint
 

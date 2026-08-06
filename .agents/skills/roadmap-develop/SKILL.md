@@ -29,7 +29,7 @@ not load it merely because it is listed.
 
 - The roadmap standard's [bounded item model](../../../.openspec-kit/standards/roadmaps.md#define-bounded-items),
   [canonical ownership](../../../.openspec-kit/standards/roadmaps.md#own-and-preserve-roadmap-files),
-  and [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
+  and [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
   functional items, support snapshots, and roadmap effects.
 - The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),
   [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
@@ -123,8 +123,9 @@ with exact values:
 - Verify objective, audience, item sufficiency, dependency order, boundaries,
   real-use proof, strategy/support ownership, links, diagrams, and limitations.
 - Follow Operations for the governed-workflow-run commit. Supply exact paths,
-  evidence dependencies, `roadmap:` message, handoff, and stops. Finalize
-  before a cross-owner correction and open linked successors.
+  evidence dependencies, `roadmap:` message, handoff, and stops. Before another
+  lifecycle workflow begins a correction, finish the current checkpoint; the
+  next workflow starts from it without rewriting it.
 
 ## Stop and return
 

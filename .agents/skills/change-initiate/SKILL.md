@@ -43,11 +43,8 @@ not load it merely because it is listed.
   records, working commit, and handoff.
 - Installed `openspec-propose`: default for a new one-pass complete plan.
 - Installed `openspec-continue-change`: an existing incomplete artifact set.
-- Installed `openspec-new-change`: only an explicitly requested scaffold-first
-  or schema-selection path, followed by `openspec-continue-change` until the
-  first plan is complete.
-- Installed `openspec-ff-change`: only an explicitly requested compatibility
-  path while that upstream workflow remains installed.
+- Installed `openspec-new-change`: the exceptional item-by-item path, followed
+  by `openspec-continue-change` until the first plan is complete.
 
 ## Authority gate and declaration
 
@@ -71,13 +68,15 @@ with these exact values:
    required existing schema artifact:
    - when an incomplete artifact set already exists, use
      `openspec-continue-change`;
-   - for a new target with an explicit scaffold-first or schema-selection
-     request, use `openspec-new-change`, then `openspec-continue-change`;
-   - for a new target with an explicit compatibility fast-forward request,
-     use `openspec-ff-change` while it remains installed; and
-   - otherwise use `openspec-propose` for the new target.
+   - for a new target, use `openspec-propose` by default;
+   - use item-by-item `openspec-new-change` followed by
+     `openspec-continue-change` only when the owner explicitly requests it, or
+     when material uncertainty makes intermediate artifact review useful and
+     the agent explains that reason and obtains the owner's confirmation; and
+   - if that confirmation is not obtained, use `openspec-propose`.
    Use `openspec-explore` before the selected authoring path when the outcome
-   needs exploration; Explore does not replace that path.
+   needs exploration; Explore does not imply item-by-item authoring or replace
+   the selected path.
 2. Produce one coherent Apply-ready plan with proposal, requirements, design,
    tasks, documentation plan, evidence/acceptance labels, dependencies, risks,
    and roadmap trace.
@@ -87,7 +86,7 @@ with these exact values:
    Preflight. Because the packet identifies a first complete plan, Preflight
    must select isolated Stage 1; Initiate still does not make that selection,
    choose or launch a reviewer, disposition findings, edit after handoff,
-   invite execution, or certify review.
+   invite execution, or decide that the plan is stable.
 5. Shared Plan Review Stage 2 may add its record to the safe Initiation working
    commit. Any plan mutation requires finalizing Initiation and opening a
    linked Change Update run.

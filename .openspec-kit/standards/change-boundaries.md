@@ -89,29 +89,13 @@ expands beyond the approved files or directly related rules, importantly
 changes behavior or risk, or adds a destructive, external, or permission
 effect.
 
-Use roadmap development when the objective, roadmap item, sequence,
-dependencies, boundaries, or planned proof must change. Use a separate change
-when the correction has become an independent outcome or no longer fits one
-coherent execution.
-
-## Classify correction impact after mutation
-
-After Change Update or Change Execute mutates an approved target, return one
-identity:
-
-- `bounded run continuation` when every changed surface and direct effect is
-  known, protected meaning stays stable, and earlier review and proof can be
-  rechecked only where their evidence or assumptions changed;
-- `effectively new target — isolated Stage 1 required` when replacement-level
-  reframing, extensive interacting modifications, or cumulative effects make
-  the target equivalent to a first review; or
-- `unbounded — requalification required` when scope, authority, effects, or
-  evidence dependencies cannot be bounded reliably.
-
-This classification describes the mutation's shape; it does not authorize
-continuation or decide review scope. The owning review verifies the identity
-and owns continuation and evidence-dependent recheck. The operations standard
-owns working-commit and linked-successor mechanics.
+Use roadmap development when the roadmap's protected objective, outcome,
+sequence, dependencies, boundaries, status, planned proof, or other strategic
+meaning must change. Use the [roadmap-impact
+taxonomy](roadmaps.md#decide-whether-a-review-response-changes-the-roadmap)
+for an exact current-item text update that preserves those relationships. Use
+a separate change when the correction has become an independent outcome or no
+longer fits one coherent execution.
 
 ## Change versus roadmap
 

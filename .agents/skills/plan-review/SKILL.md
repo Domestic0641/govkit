@@ -44,7 +44,7 @@ not load it merely because it is listed.
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   load and validate the profile configuration when Preflight selects isolation.
 - The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
-  [roadmap alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change),
+  [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap),
   [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
   and [evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
@@ -88,6 +88,8 @@ with these exact values:
    evidence, limitations, remedies, and affected surfaces. Send eligible
    supplied human input directly to Stage 2 under its original source and
    qualified authority.
+6. For a roadmap-linked plan, inspect plan-to-roadmap alignment against the
+   authoritative roadmap and record any mismatch as a Stage 1 finding.
 
 ## Stage 2
 
@@ -96,16 +98,21 @@ with these exact values:
   inspects only the affected plan and primary evidence.
   Record recommendation, disposition, correction class, affected surfaces,
   authority, and route separately from reviewer advice.
+- For every material accepted response that could change plan or roadmap
+  meaning, classify `no roadmap change`, `current-item roadmap update`, or
+  `strategic roadmap change` and include the result in the governing
+  recommendation.
 - If no item requires disposition or correction, record supplied nonblocking
   items, run scoped validation and the acceptance preview, and return stable.
 - Route an exact authorized plan correction to Change Update. Finalize the
-  current Plan Review run before sending the plan mutation; Change Update
-  starts a linked successor and never amends the finalized predecessor.
+  current Plan Review checkpoint before sending the plan mutation. Change
+  Update starts from that finished checkpoint and does not rewrite Plan
+  Review's commit; follow Operations for the Git details.
   Review-record writes and same-owner bounded rechecks stay in the current run
   while amendment remains safe. Every Update return re-enters Plan Review
-  Preflight:
-  use bounded Stage 1 only for a reliable bounded continuation, isolated Stage
-  1 for an effectively new target, and requalification for an unbounded return.
+  Preflight. Preflight classifies the factual return as bounded, effectively
+  new, or unbounded and selects bounded Stage 1, isolated Stage 1, or Governance
+  requalification accordingly.
 - Allow one newly introduced/exposed-defect batch, then stop.
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.
@@ -121,9 +128,9 @@ with these exact values:
   proof plan, acceptance preview, and limitations. Run strict validation,
   focused link/structure checks, and `git diff --check`.
 - Follow Operations' governed-workflow-run checkpoint. Supply only exact record
-  paths, evidence dependencies, the mutation owner's prefix/message, handoff,
-  and stop conditions. Shared Stage 2 may amend records into the safe working
-  commit; isolated Stage 1 cannot.
+  paths, evidence dependencies, the source workflow's commit prefix/message,
+  handoff, and stop conditions. Shared Stage 2 may add records to the current
+  safe commit; isolated Stage 1 cannot.
 
 ## Stop and return
 

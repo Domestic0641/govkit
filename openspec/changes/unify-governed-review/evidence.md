@@ -1706,3 +1706,63 @@
   Plan Review -> Change Execute -> Change Review. When execution authority is
   unavailable, the route stops before Change Execute rather than returning
   directly to Change Review.
+
+## Task 12 execution evidence
+
+- **Implemented result:** Change Initiate now defaults new work to Propose and
+  makes item-by-item New plus Continue exceptional and confirmed. Review
+  Preflight alone classifies bounded, effectively new, or unbounded scope from
+  a factual mutation packet. Stage 1 and Stage 2 have distinct roadmap
+  alignment and impact duties. Roadmaps defines the three concrete impact
+  classes, Change Boundaries owns only the proposed correction's shape, and
+  Operations owns detailed Git mechanics. Material strategic roadmap-and-plan
+  correction always routes Roadmap Develop -> Change Update -> Plan Review ->
+  Change Execute -> Change Review and stops before Change Execute if authority
+  is missing.
+- **Fresh-reader check:** One context-isolated, read-only documentation reader
+  inspected the eleven changed kit guidance and lifecycle-skill files with the
+  `fresh-reader` profile. Requested harness settings were `gpt-5.6-terra` with
+  medium reasoning because routing and document relationships were
+  consequential; the runtime did not expose its effective selector. FR-12-01
+  identified and resolved one ambiguity between the general correction
+  boundary and the current-item roadmap update. The reader made no edits and
+  found the remaining workflow and both representative routes comprehensible.
+- **Delivery scope:** Eleven normative kit files plus this change's task,
+  finding, and evidence records. Roadmap strategy, accepted specifications,
+  generated `.codex/skills/`, pending changes, archives, external repositories,
+  push, publication, and deployment remain unchanged.
+- **Acceptance:** Human Acceptance 1-2 remain pending until automatic bounded
+  Change Review verifies this delivery; execution infers neither result.
+
+## Automatic bounded Change Review of Task 12
+
+- **Preflight:** The stable plan checkpoint `36adb88`, completed-delivery
+  checkpoint `f98e539`, prior reviewed baseline, fourteen exact changed paths,
+  Task 12 labels, and evidence dependencies were reliable. Protected roadmap
+  item 7 and approved plan meaning remained unchanged, so Preflight classified
+  the result as bounded and selected presiding-context Stage 1 without another
+  isolated reviewer.
+- **Stage 1:** Inspected every changed surface and its workflow-selection,
+  human-entry, protected-meaning, review-scope, roadmap-impact, stage ownership,
+  correction-route, history, evidence, instruction-compliance, and owner-intent
+  claims. Review Finding 17 exposed one contradictory Change Update write
+  boundary. The first correction cycle aligned that boundary with the already
+  approved current-item roadmap route. No second fresh-reader run was required:
+  the correction implements the reader's exact recommendation and does not
+  materially recreate the supplied passage.
+- **Validation and evidence:** OpenSpec reports schema `spec-driven`, complete
+  planning artifacts, and `90/90` tasks. Strict target validation and all-item
+  validation `13/13` pass. The affected Markdown check passes 127 local targets
+  and anchors across the fourteen delivery paths; repository Markdown passes
+  strict UTF-8 decoding; exact-scope, stale route/term, strategic-route, and
+  `git diff --check` checks pass. Automated Evidence 1-3 pass for Task 12's
+  affected workflow, responsibility, route, documentation, and repository
+  claims; unaffected earlier proof and its external-installation limitation
+  remain reliable.
+- **Stage 2 result:** `Plan correction required`. Feedback Items 63-67,
+  PR-BR-05, FR-12-01, and Review Finding 17 are implemented, but acceptance-
+  readiness inspection exposed Review Finding 18: Human Acceptance 1 still
+  names the superseded “linked-successor” jargon. Route the exact wording
+  correction through Change Update -> bounded Plan Review -> Change Execute ->
+  bounded Change Review. Human Acceptance 1-2 remain closed and are not
+  inferred.

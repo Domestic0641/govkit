@@ -44,18 +44,18 @@ inventory, hidden state file, controller, or default managed worktree.
 ## Checkpoint one governed workflow run
 
 A **governed workflow run** begins with an owner invocation or automatic
-handoff, includes one mutation owner's work, required review, and authorized
-same-owner corrections, and ends stable, stopped, or handed to another
-mutation owner. Its initial mutation, review record, consolidated correction
-batch, bounded recheck in the presiding context, and at most one newly
-introduced-defect follow-up finalize as one durable commit.
+handoff, includes one lifecycle workflow's mutation, required review, and
+authorized corrections owned by that same workflow, and ends stable, stopped,
+or handed to another lifecycle workflow. Its initial mutation, review record,
+consolidated correction batch, bounded recheck in the presiding context, and at
+most one newly introduced-defect follow-up finalize as one durable commit.
 
 Use ordinary, inspectable Git commands:
 
 1. Resolve the Git root and inspect branch, commit, staged, unstaged, deleted,
    and untracked state.
 2. Name exact run-owned paths and evidence dependencies. Resolve overlap.
-3. Record run id, mutation owner, target, review baseline, session label,
+3. Record run id, lifecycle workflow, target, review baseline, session label,
    immutable base, expected working/final tree, prefix/message, and predecessor
    and successor links.
 4. Review every owned file and relevant diff. Run focused validation and
@@ -64,10 +64,13 @@ Use ordinary, inspectable Git commands:
 6. Create one unpublished **working commit** with `roadmap:`, `initiate:`,
    `update:`, or `execute:`. A manual record-only review may use `review:`;
    completion uses `complete:`.
-7. Give isolated Stage 1 the immutable base, exact working commit/tree,
-   target-specific baseline, frozen contained scope packet, rigor, and output
-   contract. It writes nothing and terminates after one advisory packet. Stage
-   2 writes records, routes corrections, and performs bounded rechecks.
+7. Give Review Preflight the factual mutation packet: immutable base, exact
+   working commit/tree, target-specific baseline, changed paths and effects,
+   affected claims and evidence, limitations, and uncertainty. Preflight alone
+   classifies the review scope and selects Stage 1. If it selects isolation,
+   give the reviewer the frozen contained packet, rigor, and output contract;
+   the reviewer writes nothing and terminates after one advisory packet. Stage
+   2 writes records, routes corrections, and decides stability.
 8. Immediately before amendment, verify all of the following; missing evidence
    fails closed:
    - expected working commit is unpublished `HEAD` with expected tree/parent;
@@ -76,13 +79,13 @@ Use ordinary, inspectable Git commands:
    - staged, unstaged, untracked, and deleted paths are run-owned;
    - immutable base remains an ancestor and evidence dependencies are reliable;
    - focused validation and `git diff --check` pass.
-9. Amend only that safe working commit and preserve its mutation-owner prefix
+9. Amend only that safe working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
 10. Finalize before a cross-owner handoff (for example, Execute -> Update or
     Initiate -> Update), qualified stop, unsafe-amend boundary, or owner-
-    response wait. The next mutation owner opens a linked
-    successor run from the finalized commit and never reopens the predecessor.
+    response wait. The next lifecycle workflow starts a new run from the
+    finalized commit and never rewrites that predecessor.
     **Published or depended-on working commit -> finalize; linked successor; no
     amendment.**
 11. Report final commit, evidence, predecessor/successor links, limitations,

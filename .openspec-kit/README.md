@@ -37,13 +37,19 @@ requalification. Repository state is evidence; it never activates a phase.
    accepted specs, archives, and applies authorized roadmap effects only after
    stable review and explicit acceptance.
 
+For a new change, Change Initiate uses upstream Propose by default. It uses
+Continue for an existing incomplete artifact set. Item-by-item New plus
+Continue is exceptional: use it only when the owner requests it or confirms it
+after the agent explains why material uncertainty makes intermediate review
+useful.
+
 Supporting actions:
 
 - [Plan Review](../.agents/skills/plan-review/SKILL.md) owns every complete-plan
   review gate and never edits the plan or authorizes execution.
 - [Change Update](../.agents/skills/change-update/SKILL.md) applies one
   qualified complete-plan correction and returns it to Plan Review; it does not
-  duplicate Stage 2 assessment or certify itself.
+  duplicate Stage 2 assessment or decide that its own correction is stable.
 - [Manage Documentation](../.agents/skills/manage-documentation/SKILL.md)
   assesses documentation and applies only exact approved documentation-only
   updates that preserve behavior and governed decisions.
@@ -88,6 +94,11 @@ direct effects, invalidated/preserved claims, limits, and uncertainty. Bounded
 review checks every changed surface and repeats earlier proof only when its
 evidence or assumptions changed.
 
+The mutation workflow supplies those facts but does not label its own review
+mode. Preflight alone classifies the result as bounded, effectively new, or
+unbounded and selects bounded Stage 1, isolated Stage 1, or Governance
+requalification.
+
 If Stage 1 returns no item requiring disposition or correction, Stage 2 records
 supplied nonblocking items, performs scoped validation and the applicable
 evidence or acceptance step, and returns stable.
@@ -112,16 +123,16 @@ actual selectors, and discloses fallback.
 
 ## Group one authorized workflow as one commit
 
-A **governed workflow run** begins with an owner invocation or automatic
-handoff, includes one mutation owner's work, required review, and authorized
-same-owner corrections, and ends stable, stopped, or handed to another owner.
-Its writes finalize as one commit. The amendable unpublished commit is the
-**working commit**.
+Each lifecycle workflow and the review or same-workflow corrections it owns
+produce one durable commit. While that commit is unpublished and safe to
+amend, its review records and authorized same-workflow corrections can be
+added to it.
 
 The [operations checkpoint](standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run)
-owns exact staging and amend-safety mechanics. A cross-owner correction—such
-as Execute handing a plan correction to Update—finalizes the source run and
-opens a linked successor run. Never reopen a finalized predecessor.
+owns exact staging and amend-safety mechanics. When correction moves to another
+lifecycle workflow—such as Execute handing a plan correction to Update—finish
+the current checkpoint first. The next workflow starts from it and does not
+rewrite it.
 
 ## Keep authority and acceptance explicit
 
@@ -141,11 +152,13 @@ infers acceptance.
 
 For roadmap-driven work, the roadmap is the sole canonical roadmap-layer
 state. Briefs and manually maintained flowcharts are noncanonical snapshots.
-Roadmap effects are `support-only`, `item-local alignment`, or `strategic`:
-support drift normally does not edit the roadmap; an exact current-item
-projection may travel through Change Update and Plan Review only when every
-protected roadmap relationship stays unchanged; strategic effects return to
-Roadmap Develop.
+Stage 2 classifies roadmap impact as `no roadmap change`, `current-item roadmap
+update`, or `strategic roadmap change`. A current-item update may travel
+through Change Update only with an authorized existing roadmap path and proof
+that every protected roadmap relationship stays unchanged. A strategic
+roadmap-and-plan correction routes Roadmap Develop -> Change Update -> Plan
+Review -> Change Execute -> Change Review; missing execution authority stops
+the route before Change Execute.
 
 ## Follow the canonical contracts
 
@@ -153,10 +166,10 @@ Roadmap Develop.
   lifecycle routing, declarations, transitions, stops, footer.
 - [Review and response](standards/review-and-response.md): Preflight, stages,
   rigor, protected meaning, dispositions, corrections, acceptance, convergence.
-- [Change boundaries](standards/change-boundaries.md): coherent change scope,
-  correction identity, and same-session continuation.
+- [Change boundaries](standards/change-boundaries.md): coherent change scope
+  and whether a proposed correction remains in the current change.
 - [Roadmaps](standards/roadmaps.md): functional items, canonical roadmap state,
-  support snapshots, and alignment classes.
+  support snapshots, and the roadmap-impact taxonomy.
 - [Isolated-agent profiles](standards/isolated-agent-profiles.md): semantic
   profiles, mappings, validation, fallback.
 - [Operations and handoffs](standards/operations-and-handoffs.md): records,

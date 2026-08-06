@@ -1630,3 +1630,45 @@ result is identical; no distinct request or question is omitted.
 - **Resolution:** Corrected across the proposal, design, task ledger, governed
   review, Change Review, and Roadmap Develop requirements before Plan Review
   declared the Task 12 plan stable.
+
+## Task 12 documentation fresh-reader findings
+
+### FR-12-01: Change Boundaries over-routed current-item text updates
+
+- **Evidence:** The correction boundary said to use Roadmap Develop whenever a
+  roadmap item must change. Read alone, that contradicted the roadmap-impact
+  taxonomy's authorized `current-item roadmap update` through Change Update.
+- **Disposition:** `accept` as a clarity correction that preserves approved
+  intent. Limit Roadmap Develop to changes in protected strategic meaning and
+  link exact current-item text updates to the roadmap-impact taxonomy.
+- **Resolution:** The corrected boundary now distinguishes strategic meaning
+  from an exact current-item text update. The isolated reader correctly routed
+  the compatible and incompatible examples after this distinction was applied.
+
+## Task 12 bounded Change Review findings
+
+### Review Finding 17: Change Update's write boundary contradicted its roadmap route
+
+- **Evidence:** The delivered Change Update procedure allowed an exact
+  authorized `current-item roadmap update`, but its general write rule still
+  limited edits to plan artifacts and prohibited roadmap-strategy mutation.
+- **Disposition:** `accept` as an exact same-workflow correction. Permit only
+  the qualified current item's named roadmap path when the roadmap-impact
+  taxonomy allows it; continue to prohibit every other roadmap-strategy edit.
+- **Resolution:** The procedure and write boundary now state the same narrow
+  permission. The correction changes no route, authority, protected meaning,
+  or roadmap content.
+
+### Review Finding 18: Human Acceptance 1 retained superseded history jargon
+
+- **Evidence:** The canonical Human Acceptance 1 expected result still asked
+  the owner to identify “linked-successor boundaries.” Task 12 replaced that
+  workflow jargon in owner and agent guidance with the observable rule that a
+  new lifecycle workflow starts from a finished checkpoint and does not rewrite
+  it.
+- **Disposition:** `accept` as an exact plan correction within the approved
+  Task 12 intent. Preserve the acceptance claim and timing; replace only the
+  stale phrase with the observable finished-checkpoint history boundary.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute -> bounded
+  Change Review. Human Acceptance remains closed until corrected delivery is
+  stable.

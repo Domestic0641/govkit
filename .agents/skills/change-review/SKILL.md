@@ -45,9 +45,8 @@ not load it merely because it is listed.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   isolated Stage 1 validation and fallback.
-- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change)
-  and [return identities](../../../.openspec-kit/standards/change-boundaries.md#classify-correction-impact-after-mutation),
-  plus the roadmap standard's [alignment classes](../../../.openspec-kit/standards/roadmaps.md#classify-roadmap-effects-from-a-change):
+- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
+  plus the roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
   delivery/plan boundary and bidirectional alignment.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
@@ -93,6 +92,9 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
+4. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
+   alignment result unless changed delivery or new evidence invalidates a
+   supporting claim or assumption. Reopen only the affected alignment evidence.
 
 ## Stage 2 and corrections
 
@@ -101,16 +103,19 @@ with these exact values:
   run scoped validation/evidence checks, and continue to acceptance readiness.
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new
   delivery and to changed surfaces plus dependent proof for bounded returns.
-- Verify roadmap/plan/delivery alignment in both directions. Coordinate one
-  end state and route Roadmap Develop before dependent Change Update when both
-  need correction.
+- For every material accepted response that could change plan or roadmap
+  meaning, classify `no roadmap change`, `current-item roadmap update`, or
+  `strategic roadmap change` and include it in one coordinated recommendation.
 - Route implementation-only correction to Change Execute only under exact
   already-qualified authority. Otherwise recommend that the owner invoke
   Execute. Route plan correction through Update -> Plan Review -> Execute ->
-  the originating Change Review;
-  strategic correction through Roadmap Develop.
-- Finalize the source run before any cross-owner route. Linked mutation-owner
-  runs return exact scope packets for bounded recheck in the presiding context.
+  the originating Change Review. Route a strategic roadmap-and-plan correction
+  through Roadmap Develop -> Change Update -> Plan Review -> Change Execute ->
+  the originating Change Review. If execution authority is unavailable, stop
+  before Change Execute; never bypass it by returning directly to review.
+- Finish the source workflow checkpoint before another lifecycle workflow
+  mutates. Each correcting workflow returns a factual scope packet; Preflight
+  classifies it and Stage 2 decides stability.
   Allow one newly introduced/exposed-defect batch, then stop.
 
 ## Evidence and acceptance

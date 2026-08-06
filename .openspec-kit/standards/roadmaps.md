@@ -132,37 +132,41 @@ planned proof, or acceptance must change. These rules explain the permitted
 roadmap state; they do not by themselves authorize planning, completion, or
 the next lifecycle action.
 
-## Classify roadmap effects from a change
+## Decide whether a review response changes the roadmap
 
-This taxonomy is canonical here because it describes roadmap meaning. Roadmap
-Develop uses it while authoring or reviewing strategy; Plan Review applies it
-to plan alignment; Change Update may carry only an allowed item-local
-projection; Change Execute reports the delivery's roadmap effect; and Change
-Review applies it in Stage 2 to choose the correction route. Consumers link
-this section rather than copying the classes.
+Stage 2 uses this taxonomy when an accepted response could change plan or
+roadmap meaning. Its purpose is to decide whether the canonical roadmap must
+change and, if so, which governed workflow owns that change. Plan Review first
+uses Stage 1 to inspect plan-to-roadmap alignment, then applies this taxonomy
+in Stage 2. Change Review preserves that reviewed alignment unless delivery or
+new evidence invalidates it, then applies the taxonomy to every material Stage
+2 response. Consumers link this section rather than copying the classes.
 
-For every roadmap-driven plan or delivery, classify its roadmap effect:
+Choose one classification:
 
-- **Support-only:** a noncanonical brief, flowchart, or other support surface
-  is stale while the roadmap remains accurate. Correct the support surface
-  through Roadmap Develop only when leaving it unchanged would mislead; do not
-  edit the roadmap merely for synchronization.
-- **Item-local alignment:** the current item's exact projection needs an
-  update, while objective, functional outcome, sequence, dependencies,
-  boundaries, status, and later items remain unchanged. Change Update may
-  carry this projection with the complete plan, and Plan Review verifies the
-  bundle in both directions.
-- **Strategic:** the objective, functional outcome, sequence, dependency,
-  boundary, status, important architecture, primary proof, or another item's
-  meaning changes or remains uncertain. Roadmap Develop owns the correction.
+- **No roadmap change:** the canonical roadmap remains accurate. This includes
+  a stale noncanonical brief, flowchart, or other support document. Correct a
+  misleading support document through its owner, but do not edit the roadmap
+  merely to synchronize it.
+- **Current-item roadmap update:** the current item's exact roadmap text must
+  change, but its objective, functional outcome, sequence, dependencies,
+  boundaries, status, and later items remain unchanged. The correction must
+  name the existing roadmap path and have exact authority for that path before
+  Change Update may bundle it with the complete plan. Plan Review verifies the
+  roadmap and plan together.
+- **Strategic roadmap change:** the objective, functional outcome, sequence,
+  dependency, boundary, status, important architecture, primary proof, or
+  another item's meaning changes or remains uncertain. Roadmap Develop owns
+  the roadmap correction.
 
 Roadmap Develop Review is record-only. When Stage 2 finds an authorized local
 roadmap correction, it routes the exact result to Roadmap Develop Authoring;
 Authoring applies it and returns the changed paths, direct effects, and
 invalidated or preserved claims for bounded Review recheck.
 
-Change Review compares roadmap, stable plan, delivery, and evidence in both
-directions. Support-only drift normally needs no roadmap edit. When both
-strategy and plan require material correction, Stage 2 records one recommended
-end state and routes Roadmap Develop before the dependent Change Update unless
-the owner must choose between credible end states.
+When a review identifies a strategic roadmap change for an active change,
+Stage 2 records one recommended end state and routes Roadmap Develop -> Change
+Update -> Plan Review -> Change Execute -> Change Review. A material
+roadmap-and-plan correction necessarily changes the execution surface. If
+execution authority is unavailable, stop before Change Execute; never return
+directly to Change Review without correcting delivery.

@@ -40,12 +40,12 @@ delivery meaning it assesses.
   being assessed.
 - **Review baseline:** the prior independently reviewed checkpoint and the
   consequential claims that review covered.
-- **Protected meaning:** the settled consequential intent and constraints that
-  current approval preserves. Recover it from the authoritative roadmap,
-  stable complete plan, accepted specifications, and recorded owner decisions
-  or accepted review dispositions. A finding or recommendation remains
-  advisory until accepted or incorporated. Delivery evidence may expose a
-  defect but does not silently redefine intent.
+- **Protected meaning:** the canonical intent that current approval preserves.
+  It is enshrined in the authoritative roadmap, stable complete-plan
+  artifacts, accepted specifications, and accepted findings, governance
+  recommendations, or owner decisions. An unaccepted finding or recommendation
+  remains advisory. Delivery evidence may expose a defect but does not silently
+  redefine intent.
 
 ## Enter the owning review
 
@@ -68,8 +68,8 @@ working commit and scope packet; the presiding agent then enters the owning
 review's Preflight before any user-facing response. That packet is sufficient
 review-entry authority and requires no additional owner invocation. The source
 mutation workflow does not choose isolated or bounded Stage 1, dispatch a
-reviewer, perform review, or certify the result; Preflight and the owning review
-retain those decisions.
+reviewer, perform review, or decide that the result is stable; Preflight and
+the owning review retain those decisions.
 
 Incomplete first-plan input stays with
 Change Initiate. Input during unfinished execution stays with Change Execute
@@ -104,7 +104,22 @@ Preflight verifies:
 Missing, stale, conflicting, or unreconstructable facts fail closed. An
 unbounded return requires Governance requalification.
 
-### Choose isolated or bounded Stage 1
+### Classify the review scope and choose Stage 1
+
+The completed mutation supplies facts, not a review-mode label: its run base
+and current tree, prior checkpoints, implemented labels, exact changed paths
+and direct effects, invalidated and preserved claims, evidence dependencies,
+limitations, and uncertainty. Preflight verifies those facts and alone
+classifies the review scope:
+
+- **Bounded:** every changed surface and direct effect is known, protected
+  meaning remains stable, and earlier review and proof can be rechecked only
+  where their evidence or assumptions changed.
+- **Effectively new:** replacement-level reframing, extensive interacting
+  modifications, or cumulative effects make the target equivalent to a first
+  review.
+- **Unbounded:** scope, authority, effects, or evidence dependencies cannot be
+  established reliably; stop for Governance requalification.
 
 Use isolated read-only Stage 1 for the first review of a roadmap, first
 complete plan, or first completed delivery. Use it again only when replacement-
@@ -233,28 +248,34 @@ requalification.
 - Roadmap correction -> Roadmap Develop Authoring -> Roadmap Develop Review.
 - Complete-plan correction -> Change Update -> Plan Review.
 - Implementation-only correction -> Change Execute -> Change Review.
+- Current-item roadmap update -> Change Update carries the exact authorized
+  roadmap path with the plan correction -> Plan Review verifies both. If
+  execution has begun, continue through Change Execute -> Change Review.
 - Plan-changing delivery correction -> Change Update -> Plan Review -> Change
   Execute -> Change Review after the corrected plan is stable and execution
   authority remains applicable.
+- Strategic roadmap-and-plan correction -> Roadmap Develop -> Change Update ->
+  Plan Review -> Change Execute -> Change Review. A material strategic
+  correction necessarily changes the execution surface. If execution authority
+  is unavailable, stop before Change Execute; never bypass it by returning
+  directly to Change Review.
 
 Change Review normally recommends owner-invoked Change Execute for incomplete
 delivery. It auto-routes only when already-qualified execution authority covers
-the exact correction. For roadmap-driven delivery, use the alignment classes
+the exact correction. For roadmap-driven delivery, use the roadmap-impact taxonomy
 and correction order in the [roadmap standard](roadmaps.md).
 
-Every mutation return contains the run base and current working commit/tree,
-prior checkpoints and predecessor/successor links, implemented labels, exact
-changed paths and direct effects, invalidated and preserved claims,
-limitations, and `bounded run continuation`, `effectively new target —
-isolated Stage 1 required`, or `unbounded — requalification required`.
+The correcting workflow checks its work and returns the factual packet listed
+under Preflight. It does not decide that review passed. Preflight classifies
+the review scope and selects Stage 1. Stage 2 decides whether the result is
+stable and applies the convergence limit below. Repeat only proof whose
+evidence or assumptions changed.
 
-Change Boundaries classifies the mutation impact. The owning review verifies
-and accepts or rejects that identity, decides whether continuation is safe,
-and repeats only proof whose evidence or assumptions changed. Operations owns
-the working-commit and linked-successor mechanics.
-
-The mutation owner validates but never certifies the return. Stage 2 performs
-the bounded recheck and applies the convergence limit below.
+When correction moves to another lifecycle workflow, finish the current
+workflow checkpoint before the next workflow begins; do not rewrite the
+finished predecessor. Follow the [operations checkpoint
+procedure](operations-and-handoffs.md#checkpoint-one-governed-workflow-run)
+for the exact Git mechanics.
 
 ## Scope proof and acceptance to the target
 
@@ -279,19 +300,17 @@ rubric, packet, timing, and comment disposition remain with the
 [documentation standard](documentation.md); it is never Roadmap, Plan, or
 Change Review Stage 1.
 
-## Keep one commit per governed workflow run
+## Preserve workflow history
 
-A **governed workflow run** begins with an owner invocation or automatic
-handoff, includes one mutation owner's work, required review, and authorized
-same-owner corrections, and ends stable, stopped, or handed to another
-mutation owner. It finalizes one durable commit.
+Each lifecycle workflow and the review or same-workflow corrections it owns
+produce one durable commit. When a correction must move to another lifecycle
+workflow, finish the current workflow checkpoint first. The next workflow
+starts from that checkpoint and does not rewrite it. A manual record-only
+review may create one `review:` commit.
 
 The [operations standard](operations-and-handoffs.md#checkpoint-one-governed-workflow-run)
-exclusively owns staging, working-commit, amendment-safety,
-publication/dependency, validation, and finalization mechanics. Before a
-cross-owner correction, finalize the source run and open a linked successor.
-Never reopen a finalized predecessor. A manual record-only review may create
-one `review:` run commit.
+owns the exact staging, amendment-safety, validation, publication, dependency,
+and commit procedure.
 
 ## Record review items and decisions
 
