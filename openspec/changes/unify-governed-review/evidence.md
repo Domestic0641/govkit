@@ -1831,3 +1831,23 @@
   are resolved, the two permitted correction cycles have converged, and no
   further review item remains. Human Acceptance 1-2 are open for explicit owner
   judgment; neither is inferred.
+
+## Human Acceptance resolution
+
+- **Reviewed delivery:** Stable Change Review result at `4bc65d4` with Human
+  Acceptance 1 and Human Acceptance 2 open under their unchanged canonical
+  labels in `proposal.md`.
+- **Owner response:** On 2026-08-06 the owner explicitly stated, “both HA 1 and
+  2 confirmed.” The response applies to both presented labels and supplies the
+  required human judgment; no acceptance is inferred from earlier correction
+  approval.
+- **Human Acceptance 1:** `passed`. The owner confirms the proportional Plan
+  Review, authority, evidence/acceptance, and finished-checkpoint history
+  understanding described by the label.
+- **Human Acceptance 2:** `passed`. The owner confirms the two-stage delivery
+  disposition, correction-routing, roadmap-alignment, evidence, and human-
+  decision understanding described by the label.
+- **Result:** All Automated Evidence and Human Acceptance labels are resolved.
+  The reviewed delivery is accepted and eligible for separately qualified
+  Change Complete. This record grants no completion, archive, roadmap mutation,
+  push, publication, or deployment authority.
