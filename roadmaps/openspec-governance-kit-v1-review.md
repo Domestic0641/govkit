@@ -635,3 +635,34 @@ historical evidence and is not the current recommendation.
   allowlisted Git and collision facts. Result `Ready`; amend this record into
   the safe unpublished Authoring commit, finalize Roadmap Develop, and hand the
   stable roadmap baseline to the authorized installation Change Update.
+
+## Require a complete future-upgrade repository assessment
+
+- **Entry and authority:** Automatic Review from Roadmap Develop Authoring at
+  working commit `c77e00f9f5e49c564ce30e24e50ba335b38fbe97`, based on the
+  owner's explicit approval that the future upgrade perform a full repository
+  sweep to identify every potentially affected or candidate surface.
+- **Authoring scope:** Only canonical roadmap item 9 changed. Its outcome and
+  `finance-tracker` acceptance now require complete path/type/status inventory,
+  an explicitly approved content-search and candidate-inspection scope, agent
+  judgment, a proposed disposition for every candidate, and exact owner
+  approval before writes. The support brief and flowchart do not mirror this
+  item-local acceptance detail and remain unchanged.
+- **Preflight and bounded Stage 1:** The exact owner-selected requirement and
+  one roadmap path are known. Focused, context-integrated review verifies the
+  privacy boundary, ownership decisions, and the installation/upgrade split;
+  no isolated reviewer is dispatched. Inventory grants no content-read or
+  write authority, unresolved ownership remains explicit, and material drift
+  requires renewed assessment and approval.
+- **Stage 2 disposition:** `accept resolution`. This strengthens item 9's
+  legacy-assessment result without changing its identity, Proposed status,
+  sequence, dependencies, bounded real adopter, or prohibition on generic
+  migration and automatic overwrite. Item 8 remains a clean-install change
+  and may only describe the handoff to this future upgrade outcome.
+- **Validation and result:** Exact roadmap/review inspection, roadmap item
+  boundary review, strict UTF-8 decoding, and `git diff --check` pass. Result
+  `Ready`; amend this review record into the safe unpublished Authoring
+  checkpoint, finalize Roadmap Develop, and return the stable item-9
+  requirement to the installation Change Update. No content inspection,
+  implementation, target access, installation, upgrade, acceptance, push, or
+  publication is authorized or inferred.

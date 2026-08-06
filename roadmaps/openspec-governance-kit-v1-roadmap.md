@@ -405,7 +405,10 @@
 - **Outcome:** An installed, legacy, or damaged target can be assessed by an
   exact incoming source commit and an approved installed kit can be upgraded
   without losing project-owned governance, roadmaps, OpenSpec artifacts, code,
-  documentation, or CI.
+  documentation, or CI. Assessment sweeps the complete repository for every
+  plausible affected or candidate surface, then uses agent inspection and
+  judgment to propose an explicit disposition for owner approval rather than
+  relying only on known paths, fixed fingerprints, or a legacy-version table.
 - **Primary real use scenario:** During implementation, upgrade the same
   owner-selected `finance` project installed by the preceding change from
   one recorded source commit to another using the incoming engine, verify the
@@ -417,9 +420,14 @@
   Roadmap Kit 0.2.0 state. The assessment must classify its `.roadmap-kit`
   runtime and metadata, old skills and standards, roadmap scripts and
   templates, root and local instructions, active roadmap and OpenSpec change,
-  and project-owned code and documentation before proposing a write set. The
-  approved upgrade must preserve the active objective and change, local
-  guidance, code, data, documentation, and Git state; resolve rather than
+  and project-owned code and documentation before proposing a write set. It
+  must first inventory paths, types, and repository status across the whole
+  repository; disclose and obtain owner approval for the content-search and
+  candidate-inspection scope; then use agent judgment to identify plausible
+  relationships and propose a preserve, replace, remove, merge, or unresolved
+  disposition for every candidate. The approved upgrade must preserve the
+  active objective and change, local guidance, code, data, documentation, and
+  Git state; resolve rather than
   overwrite ambiguous ownership; remove or replace legacy kit-owned files only
   when the approved plan establishes their ownership and successor; and run
   one governed action afterward. This named path is acceptance evidence for
@@ -435,8 +443,12 @@
   one bounded legacy migration earned by an inspected real former adopter. Do
   not generalize it to other legacy states, add a compatibility matrix,
   automatically select a source during apply, automate releases, or overwrite
-  ambiguous project files. Any material difference between its qualified and
-  implementation-time state requires renewed assessment and plan approval.
+  ambiguous project files. A complete repository inventory grants neither
+  permission to read file contents nor permission to write: repository-wide
+  text search and candidate-content inspection require explicit read approval,
+  and every proposed write remains subject to exact owner approval. Any
+  material difference between the qualified and implementation-time state
+  requires renewed assessment and plan approval.
 
 ### 10. Add improvement capture
 
