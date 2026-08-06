@@ -1024,3 +1024,183 @@
   target lifecycle, recovery, or Human Acceptance was exercised. Historical
   canaries were not reread. Current 1.8.0 repository-wide validation retains
   the unrelated failure named above.
+
+## Owner input 2: OSGK identity, upstream tool selection, refresh, and upgrade inspection
+
+### Input and authority
+
+- **Source:** Owner Direction supplied after the stable Plan Review result.
+- **Requested result:** Prefix every Governance Kit skill with `osgk-`; use
+  the actual pinned OpenSpec installer and its visual coding-agent selector;
+  provide a quick way to copy upstream OpenSpec and OSGK skills to newly used
+  agent locations in an already installed repository; and require the future
+  upgrade to sweep the full repository, use agent inspection and judgment to
+  decide candidate file treatment, and obtain owner approval before writing.
+- **Authority:** Exact planning correction only. No source implementation,
+  runtime preparation, target read or write, finance operation, roadmap edit,
+  upgrade implementation, push, or publication was authorized.
+
+### Stage 2 assessment and disposition
+
+- **Material claim:** Confirmed. The stable plan used unprefixed custom skill
+  names, hard-coded `init --tools codex`, and refused current installations
+  without a narrow agent-integration refresh. OpenSpec 1.8.0 supplies an
+  interactive selector plus `--tools all` and comma-separated supported tool
+  IDs with tool-specific and shared repository locations. Historical adopter
+  evidence also proves that fixed fingerprints cannot safely decide ownership
+  in modified wrappers and mixed OpenSpec/legacy state.
+- **Protected meaning:** Item 8 still produces one safe source-prompt
+  installation into clean `finance`, preserves project work, composes pinned
+  upstream OpenSpec, proves an installed lifecycle, and implements no general
+  upgrade. Item 9 still owns version upgrade, legacy migration, repair, and the
+  `finance-tracker` acceptance path.
+- **Impact:** The public skill interface changes to nine `osgk-*` identities;
+  installation delegates visual selection to pinned OpenSpec in an owned
+  projection and deterministically replays normalized tool IDs; installed
+  state and both plan payloads bind selected tools and deduplicated roots; a
+  valid current installation gains an additive-only agent configuration route;
+  and every unsafe current or legacy state receives a full-repository,
+  judgment-led, owner-approved upgrade handoff. The correction changes
+  distribution paths, requirements, helper behavior, documentation, evidence,
+  real-use steps, and future upgrade inputs, but adds no migration write or
+  destructive effect to this change.
+- **Classification:** `plan correction` within the current change. The same
+  implementation and finance proof can deliver it. No roadmap outcome,
+  sequence, dependency, boundary, status, or acceptance target changes.
+- **Disposition:** `accept`.
+- **Route:** Change Update over the exact existing plan and review surfaces,
+  then automatic return to Plan Review before any execution eligibility can be
+  restored.
+
+## Change Update run 2: OSGK and selected-agent composition
+
+- **Run:** `add-toolkit-installation-update-2`.
+- **Immutable base:** `9793438cd50729e3a08b84b8e074439a9c92febb`.
+- **Predecessor:** Stable Plan-Reviewed plan checkpoint
+  `1779c77b51ac66e623a16e7737b498ea537af648`; the immutable base is its
+  depended-on successor, so this correction requires a new linked `update:`
+  checkpoint rather than amendment.
+- **Implemented owner decisions:** Renamed the planned source and installed
+  skill interface to `osgk-*`; delegated interactive tool choice to the pinned
+  OpenSpec installer in an owned projection; bound deterministic noninteractive
+  replay, tool-specific destinations, and shared-root deduplication; added an
+  additive current-install tool configuration route with no implicit removal;
+  and required the future upgrade handoff to sweep the complete repository,
+  inspect plausible candidates, propose per-path dispositions through agent
+  judgment, preserve uncertainty, and stop for owner approval.
+- **Exact changed paths:** `proposal.md`, `design.md`, `research.md`,
+  `specs/distribution-boundary/spec.md`,
+  `specs/toolkit-installation/spec.md`, `tasks.md`, and this
+  `plan-review.md` under `openspec/changes/add-toolkit-installation/`.
+- **Preserved boundaries:** No implementation, roadmap, accepted specification,
+  finance repository, runtime, external network, migration, integration
+  removal, recovery, push, or publication effect. Product and sensitive data
+  contents remain unread during clean-install preservation proof; the future
+  full-repository upgrade inventory opens candidate content only on a plausible
+  governance relationship or separate authority.
+- **Invalidated proof:** Prior Codex-only output assumptions, unprefixed skill
+  inventory/path checks, installed-state schema checks, plan-identity fixtures,
+  upstream-composition evidence, finance discovery proof, documentation fresh-
+  reader evidence, and archive applicability require re-review or replacement.
+- **Preserved proof:** Trusted source/target identity, clean finance baseline,
+  runtime containment, canonical serialization mechanism, callback-free Git
+  proof, linked checkpoints, independent finance authority, and no-general-
+  upgrade boundaries remain applicable where their inputs are unchanged.
+- **Change Update validation:** Repository OpenSpec 1.6.0 reports the target
+  strict-valid and all 13 repository items valid. Cached OpenSpec 1.8.0 reports
+  the target strict-valid and 12/13 repository items valid, retaining only the
+  unchanged unrelated `strengthen-project-exploration` failure. Direct archive
+  comparison confirms the complete accepted `Include-only distributable
+  payload` and `Repository-scoped skill location` requirements and every
+  accepted scenario remain represented in their `MODIFIED` blocks; the OSGK
+  namespace and selected-agent scenarios explicitly replace or extend the
+  affected behavior. `toolkit-installation` remains entirely `ADDED`.
+  `git diff --check` passes.
+- **Limitations:** No pinned OpenSpec selector, multi-agent output, additive
+  refresh, runtime, network, finance target, or future upgrade sweep was
+  executed during this planning correction. Those remain planned evidence and
+  cannot be treated as observed capability.
+- **Return route:** Automatic Plan Review Preflight over the corrected frozen
+  packet; Change Execute remains unauthorized.
+
+## Automatic Plan Review of Change Update run 2
+
+### Preflight
+
+- **Entry:** Automatic from the complete Change Update checkpoint
+  `35043e3b8d5bd736b2caf23ae6cc73f9c62324c1`; review-only authority covers
+  this record and grants no plan, roadmap, implementation, target, network,
+  push, or publication mutation.
+- **Coverage and rigor:** `effectively new`; `Adversarial`. The correction
+  changes public skill identities, delegates coding-agent selection to an
+  upstream interactive installer, adds a refresh route, and changes the later
+  upgrade inspection premise across security, privacy, ownership, recovery,
+  and multi-agent discovery surfaces.
+- **Stage 1 mode:** Isolated, read-only `stage-1-reviewer`; Codex harness;
+  actual requested profile `gpt-5.6-sol` with high reasoning. The reviewer
+  returned one advisory packet and terminated without writes or follow-up.
+- **Explore and primary-evidence probe:** Read-only inspection of the pinned
+  OpenSpec 1.8.0 package challenged selector-result recovery, project versus
+  global tool roots, shared destinations, generated bare CLI invocations,
+  and `init` cleanup behavior. It confirmed that interactive selection is
+  available but does not itself establish the proposed machine-readable
+  selection, target containment, or universal private-runtime routing.
+
+### Stage 1 findings and Stage 2 dispositions
+
+- **ATI-S1-17 — selector result contract:** `accept`; blocking plan
+  correction. The plan requires normalized selected tool IDs but does not
+  define how they are recovered from the actual pinned installer. Define one
+  version-bound staged-state contract, including profile, delivery mode,
+  shared-root markers, deduplication, and refusal of unsupported or ambiguous
+  destinations, and prove deterministic replay.
+- **ATI-S1-18 — agent discovery and private CLI routing:** `accept`; blocking
+  architecture plan correction. A root `AGENTS.md` command mapping is not a
+  portable execution guarantee for every OpenSpec-supported agent, and
+  generated upstream workflows contain bare `openspec` commands. Define and
+  prove a tool-portable composition that makes every installed workflow use
+  the repository-private runtime; do not claim support for a selected tool
+  whose repository-local discovery and routing contract is unproved.
+- **ATI-S1-19 — upstream writes before approval:** `accept`; blocking safety
+  plan correction. Replaying `openspec init` directly in the real target gives
+  the upstream process write authority before the approved bytes have been
+  enforced. Rebuild in an owned projection immediately before apply, compare
+  it with the approved plan, and copy only the approved regular bytes through
+  the contained helper.
+- **ATI-S1-20 — refresh source identity:** `accept`; blocking trust plan
+  correction. A valid installed-state record does not prove that existing
+  installed helpers or payload bytes are an authoritative refresh source.
+  Bind refresh to an exact trusted source checkout and route source mismatch,
+  payload drift, or unavailable provenance to upgrade assessment.
+- **ATI-S1-21 — refresh target state:** `accept`; blocking preservation plan
+  correction. Additive-only does not make destination collisions or unrelated
+  dirty work safe. Require a clean target and collision-free new destinations
+  for the narrow refresh; otherwise write nothing and route to upgrade.
+- **ATI-S1-22 — sweep privacy boundary:** `accept`; blocking plan correction.
+  A full text sweep already reads repository contents, so it cannot occur
+  behind a later candidate-content authorization. Define a complete
+  metadata/path/type/status inventory first, disclose the proposed content
+  search and inspection scope, and obtain explicit read authorization before
+  repository-wide text search or candidate content inspection.
+- **ATI-S1-23 — roadmap ownership:** `accept`; blocking roadmap correction.
+  Making a complete repository sweep, agent judgment, and owner-approved
+  per-path treatment mandatory for the future upgrade changes item 9's
+  roadmap-layer outcome and acceptance contract. Route that exact strategic
+  requirement through Roadmap Develop, then reconcile this plan's upgrade
+  handoff through Change Update.
+
+### Stage 2 result and route
+
+- **Result:** `Correction required — not Plan-Reviewed or Apply-ready`.
+- **Owner decision:** The owner explicitly approved the full-repository future
+  upgrade sweep after the advisory finding. That Direction authorizes the
+  narrow item-9 roadmap correction; it does not authorize content reads,
+  implementation, installation, upgrade writes, target access, or execution.
+- **Route:** First finish Roadmap Develop for item 9. Then apply one
+  consolidated Change Update for ATI-S1-17 through ATI-S1-22 and alignment
+  with the corrected item 9, followed by automatic bounded Plan Review. This
+  is the one newly exposed-defect batch allowed by the convergence rule.
+- **Checkpoint boundary:** Finish this review-record checkpoint before
+  Roadmap Develop. Preserve `35043e3` as the reviewed plan packet and amend
+  only its review record if Operations' unpublished-current-commit safety
+  checks pass.

@@ -8,7 +8,7 @@ keeping product work and later upgrades outside installation ownership.
 
 ## What Changes
 
-- Add a source-driven `toolkit-sync` supporting skill and deterministic helper
+- Add a source-driven `osgk-toolkit-sync` supporting skill and deterministic helper
   that assess an existing Git project without writing, classify only
   allowlisted governance surfaces, present an exact installation plan, stop
   for target-write approval, and apply only an unchanged `clean-install` plan.
@@ -29,9 +29,16 @@ keeping product work and later upgrades outside installation ownership.
   child environment rejects inherited credentials and proxies; network claims
   are limited to configured and observed boundaries the platform can prove.
 - Compose upstream OpenSpec rather than copying source-generated integration.
-  After separate approval, use the private runtime's `init --tools codex` path
-  to create project-owned `openspec/` state and the version-matched upstream
-  `openspec-*` skills beside the nine custom skills without overwriting them.
+  Use the pinned OpenSpec installer's interactive tool selector in an owned
+  temporary projection, bind the selected tool IDs and exact generated output
+  into the approval plan, and after separate approval replay that selection
+  noninteractively in the target. Install the version-matched upstream
+  `openspec-*` skills and the nine `osgk-*` skills in every selected supported
+  repository skill location without overwriting project-owned content.
+- Let a valid current installation reopen the same OpenSpec selector to add
+  coding-agent integrations quickly. The additive refresh previews and
+  approves only new tool locations, deduplicates shared roots, preserves prior
+  integrations, and refuses legacy, damaged, partial, or ambiguous state.
 - Record concise public provenance only after validation: canonical source and
   target repository identities, exact commits, public plan identity, runtime
   version, payload roots, managed-block identity, upstream integration result,
@@ -53,7 +60,10 @@ keeping product work and later upgrades outside installation ownership.
   installed lifecycle.
 - Leave legacy migration, general upgrade writes, release automation,
   arbitrary merges, product-package changes, push, and publication to later
-  work or separate authority.
+  work or separate authority. Preserve an explicit handoff to an assessment-
+  led upgrade that sweeps the full repository for candidate affected surfaces,
+  uses agent judgment to propose per-path treatment, and requires owner
+  approval before any migration write.
 
 ## Capabilities
 
@@ -66,15 +76,17 @@ keeping product work and later upgrades outside installation ownership.
 
 ### Modified Capabilities
 
-- `distribution-boundary`: Add `toolkit-sync` as the ninth Governance Kit
-  skill while preserving all eight accepted skills and permitting pinned
-  upstream `openspec-*` skills to coexist under an initialized consumer's
-  shared repository skill root without entering the source payload or becoming
-  kit-owned custom workflows.
+- `distribution-boundary`: Rename the eight accepted Governance Kit skills
+  with the `osgk-` prefix, add `osgk-toolkit-sync` as the ninth, and permit the
+  nine source-canonical skills plus pinned upstream `openspec-*` skills to be
+  composed into each owner-selected supported repository skill root without
+  making upstream integration part of the source payload.
 
 ## Impact
 
-- **Kit-source implementation:** `.agents/skills/toolkit-sync/`; the minimum
+- **Kit-source implementation:** all nine canonical
+  `.agents/skills/osgk-*/` directories, including
+  `.agents/skills/osgk-toolkit-sync/`; the minimum
   existing lifecycle skills that must select the private launcher;
   `.openspec-kit/bin/`, `.openspec-kit/runtime/`, classifier configuration,
   installation documentation, managed-block template, kit README, synchronized
@@ -90,12 +102,15 @@ keeping product work and later upgrades outside installation ownership.
   for ignored source-private runtime paths, owned temporary paths, configured
   registry origins, validation, and cleanup identity. It writes no target and
   grants no installation authority.
-- **Target writes after that approval:** enumerated files below
-  `.agents/skills/` and `.openspec-kit/`, the exact managed root `AGENTS.md`
-  block, project-owned upstream OpenSpec initialization outputs, ignored
-  project-private runtime state, and one callback-free explicit-path target
-  checkpoint. A later genuine finance outcome has its own lifecycle Direction
-  and is not part of installation approval.
+- **Target writes after that approval:** enumerated `osgk-*` and upstream
+  `openspec-*` files in every selected supported repository skill root, files
+  below `.openspec-kit/`, the exact managed root `AGENTS.md` block,
+  project-owned upstream OpenSpec initialization outputs, ignored project-
+  private runtime state, and one callback-free explicit-path target checkpoint.
+  A later additive tool refresh may add separately approved integration roots
+  to a valid current installation but cannot remove prior integrations or
+  perform a kit upgrade. A later genuine finance outcome has its own lifecycle
+  Direction and is not part of installation approval.
 - **Dependencies:** exact `@fission-ai/openspec` 1.8.0, Node.js 20.19.0 or
   newer, npm, Git, the canonical npm registry artifacts locked by integrity,
   and the accepted Governance Kit review architecture completed at `e5166f2`.
@@ -120,12 +135,18 @@ keeping product work and later upgrades outside installation ownership.
   assess and install into the clean `finance` repository; preserve its tracked
   tree outside approved operations; install the kit, private runtime, managed
   block, and version-matched upstream skills; initialize project-owned OpenSpec
-  state only under its separately presented effect; then use a fresh Codex run
-  to complete one separately owner-selected and authorized genuine governed
-  lifecycle through automatic Plan Review and Change Review.
+  state only under its separately presented effect; then use a fresh run of one
+  selected supported coding agent to complete one separately owner-selected
+  and authorized genuine governed lifecycle through automatic Plan Review and
+  Change Review.
 - **Future boundary:** Item 9 upgrades this same installed target and separately
-  proves one bounded legacy path in `finance-tracker`. Installation may detect
-  and refuse legacy/current states but implements no general upgrade.
+  proves one bounded legacy path in `finance-tracker`. Installation may add
+  tool integrations to a valid current installation, but it refuses legacy,
+  damaged, partial, and ambiguous state and implements no general upgrade. Its
+  handoff requires the future upgrade to inventory the full repository, inspect
+  every plausible affected or candidate surface, use agent judgment to propose
+  preserve/replace/merge/migrate/leave decisions, and obtain exact owner
+  approval before writing.
 
 ## Evidence and Acceptance Plan
 
@@ -160,25 +181,28 @@ keeping product work and later upgrades outside installation ownership.
   source-preparation effect; install the locked runtime with an allowlisted
   child environment and isolated npm/home/config/cache/temp paths; disable
   lifecycle scripts, audit, funding, telemetry, and update checks; invoke the
-  private launcher and staged upstream `init --tools codex`; enumerate output
-  and compare custom-skill hashes.
+  private launcher and staged interactive upstream installer; capture selected
+  tool IDs, replay them noninteractively, enumerate every selected integration
+  root, and compare `osgk-*` hashes.
 - **Expected result:** OpenSpec reports 1.8.0; configured and lock-declared
   origins match the approved effect; actual egress observations and limitations
   are reported without overclaim; no user-global or product-package state
-  changes; all upstream skills exist beside unchanged custom skills.
+  changes; all upstream and `osgk-*` skills exist in the selected supported
+  locations; shared roots are deduplicated; and an additive selector rerun adds
+  a new agent without changing earlier integrations or kit version.
 
 #### Automated Evidence 4: The real finance installation proves the installed lifecycle
 
 - **Check:** From the finalized source checkpoint, assess the exact clean
   finance target, obtain the later exact write approval, install and checkpoint
-  it, then stop for a separate owner-selected finance outcome and run that
-  independently authorized change from a fresh Codex session through automatic
-  Plan Review, Execute, and Change Review without accepting or completing it
-  implicitly.
+  it, exercise one additive selected-agent refresh, then stop for a separate
+  owner-selected finance outcome and run that independently authorized change
+  from a fresh selected-agent session through automatic Plan Review, Execute,
+  and Change Review without accepting or completing it implicitly.
 - **Expected result:** The target remains linked to its qualified baseline;
-  only approved paths are checkpointed; Codex discovers both custom and
-  upstream skills; the governed frame, retained gates, and review handoffs are
-  observable in the installed project.
+  only approved paths are checkpointed; the selected fresh coding-agent run
+  discovers both `osgk-*` and upstream skills; the governed frame, retained
+  gates, and review handoffs are observable in the installed project.
 
 #### Automated Evidence 5: Source contracts remain coherent and archive-applicable
 
@@ -196,13 +220,15 @@ keeping product work and later upgrades outside installation ownership.
 
 - **Observation or decision:** Before each effect, inspect the sanitized source
   and target identities, preliminary source preparation, exact plan payloads
-  and identities, complete tracked and ignored writes, upstream initialization,
-  configured/observable network boundary, callback-free Git configuration,
-  validation, checkpoint, recovery choices, and separate finance lifecycle
-  authority.
+  and identities, complete tracked and ignored writes, upstream visual tool
+  selection and deterministic replay, selected OSGK/upstream destinations,
+  additive refresh, configured/observable network boundary, callback-free Git
+  configuration, validation, checkpoint, recovery choices, and separate
+  finance lifecycle authority.
 - **Expected result:** The owner can distinguish assessment from installation,
   public provenance from sensitive local execution data, kit-owned from
-  project-owned paths, and installation from upgrade or destructive recovery.
+  project-owned paths, additive tool configuration from kit upgrade, and
+  installation from destructive recovery.
 - **Timing:** Exact preparation Direction before source-private npm/network
   effects; exact target Direction before target mutation; separate installed
   lifecycle Directions before finance planning and implementation. Later
@@ -212,8 +238,9 @@ keeping product work and later upgrades outside installation ownership.
 #### Human Acceptance 2: The installed orientation is understandable
 
 - **Observation or decision:** After stable Change Review, inspect the
-  source-clone prompt, installation guide, marked root block, custom and
-  upstream skills, private launcher, project-owned OpenSpec state, provenance,
+  source-clone prompt, installation guide, OpenSpec selector and later tool-
+  configuration route, marked root block, `osgk-*` and upstream skills,
+  private launcher, project-owned OpenSpec state, provenance, upgrade handoff,
   and recovery entry point.
 - **Expected result:** A project owner can identify what was installed, what
   stayed project-owned, how OpenSpec is invoked, and where later upgrade or

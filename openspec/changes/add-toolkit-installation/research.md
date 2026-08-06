@@ -9,11 +9,15 @@ Read-only checks on 2026-08-06 established:
 - the package tarball is served from
   `https://registry.npmjs.org/@fission-ai/openspec/-/openspec-1.8.0.tgz`
   with the reviewed npm integrity value recorded by the implementation lock;
-- `openspec init --tools codex --no-animation` is the noninteractive Codex
-  initialization path;
-- Codex and the vendor-neutral agents target share `.agents/skills`, while
-  OpenSpec 1.8.0 owns an `.openspec-target` marker and generates the twelve
-  allowlisted `openspec-*` skill names defined by its package;
+- `openspec init` provides the upstream interactive supported-tool selector,
+  while `--tools all` or comma-separated tool IDs provide the noninteractive
+  replay path;
+- OpenSpec defines the selected agents' repository skill and command locations;
+  some agents share `.agents/skills` while others use tool-specific roots, so
+  OSGK can delegate selection and discover destinations from staged upstream
+  output instead of maintaining a second user-facing selector;
+- OpenSpec 1.8.0 owns an `.openspec-target` marker and generates the allowlisted
+  `openspec-*` skill names defined by its package for selected tools;
 - initialization and update contain legacy cleanup and migration behavior, so
   the implementation must stage and enumerate output before target apply
   rather than assume the command only adds files; and
@@ -29,6 +33,8 @@ Read-only checks on 2026-08-06 established:
 Primary sources:
 
 - [OpenSpec installation guide](https://github.com/Fission-AI/OpenSpec/blob/main/docs/installation.md)
+- [OpenSpec CLI reference](https://github.com/Fission-AI/OpenSpec/blob/main/docs/cli.md)
+- [OpenSpec supported tools and locations](https://github.com/Fission-AI/OpenSpec/blob/main/docs/supported-tools.md)
 - [OpenSpec 1.8.0 release](https://github.com/Fission-AI/OpenSpec/releases/tag/v1.8.0)
 - [OpenSpec package](https://www.npmjs.com/package/@fission-ai/openspec/v/1.8.0)
 - [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills)
@@ -180,9 +186,30 @@ rather than left to platform behavior.
 
 Installed provenance names only canonical repository identities and commits,
 `publicPlanId`, reviewed runtime and registry origins, payload roots, skill
-sets, managed-block identity, upstream initialization result, validation, and
-timestamp. This is sufficient for later upgrade assessment without turning
-provenance into an ownership database.
+sets, normalized selected OpenSpec tool IDs, deduplicated repository skill
+roots, managed-block identity, upstream initialization result, validation, and
+timestamp. This is sufficient for later upgrade assessment and additive tool
+configuration without turning provenance into an ownership database.
+
+## Future upgrade inspection boundary
+
+The historical repositories show why filename fingerprints cannot authorize a
+migration. Wrapper skills, agent instructions, OpenSpec state, scripts,
+documentation, CI, package commands, and legacy runtime material can reference
+or modify one another outside any fixed path allowlist. The future upgrade must
+therefore inventory the full repository, search regular text for relevant
+relationships, inspect every plausible affected or candidate surface, and
+follow references that expand that set. Binary, generated, dependency, cache,
+data, tracked, untracked, and relevant ignored surfaces remain visible in the
+inventory rather than disappearing from the assessment.
+
+Agent judgment then proposes a per-path preserve, proven-kit replacement,
+merge, migration/rename, leave, or owner-decision disposition. A path name,
+old marker, or textual match is evidence, not ownership. Ordinary product or
+sensitive data contents are opened only when a plausible governance
+relationship or separate owner authority makes that inspection necessary.
+The complete affected set, proposed writes, preservation claims, uncertainty,
+and unresolved decisions require owner approval before upgrade mutation.
 
 ## Remaining implementation-time checks
 
@@ -190,8 +217,12 @@ provenance into an ownership database.
   evidence before creating the lock. A changed current release requires Change
   Update, not an implementation-time silent version swap.
 - Run staged upstream initialization and record every generated path before
-  target approval. Reject unexpected cleanup, custom-skill drift, or global
-  effect.
+  target approval. Capture the interactive tool IDs, replay them
+  noninteractively, project `osgk-*` skills to the staged destinations,
+  deduplicate shared roots, and reject unexpected cleanup, selection drift,
+  custom-skill drift, or global effect.
+- From the valid installed finance state, exercise one additive selector rerun
+  that adds an agent while preserving prior integrations and pinned versions.
 - From a fresh-clone simulation, prove the preliminary preparation stop occurs
   before npm/network/write, then prove the exact approved ignored and temporary
   effects. Record configured and observed network boundaries separately.
