@@ -12,15 +12,24 @@ Read-only checks on 2026-08-06 established:
 - `openspec init` provides the upstream interactive supported-tool selector,
   while `--tools all` or comma-separated tool IDs provide the noninteractive
   replay path;
-- OpenSpec defines the selected agents' repository skill and command locations;
-  some agents share `.agents/skills` while others use tool-specific roots, so
-  OSGK can delegate selection and discover destinations from staged upstream
-  output instead of maintaining a second user-facing selector;
+- the exported pinned `InitCommand` returns selected IDs internally but the CLI
+  exposes no stable machine-readable result, so a version-bound adapter must
+  wrap the real selection method, capture its exact return in memory, and fail
+  closed if the 1.8.0 export or method contract changes;
+- OpenSpec defines repository skill and command locations, shared roots, and
+  one global-only target. Some tools also require user configuration for
+  discovery. OSGK can reuse the full visual selector, but its contained install
+  must reject a selected tool unless repository-local discovery and private-
+  runtime routing are proved without an unapproved global effect;
 - OpenSpec 1.8.0 owns an `.openspec-target` marker and generates the allowlisted
   `openspec-*` skill names defined by its package for selected tools;
 - initialization and update contain legacy cleanup and migration behavior, so
-  the implementation must stage and enumerate output before target apply
-  rather than assume the command only adds files; and
+  the implementation must run them only in an owned projection and copy exact
+  approved bytes itself rather than give either command target-write access;
+- generated workflows contain bare `openspec` invocations, while root
+  `AGENTS.md` is not a portable interceptor for every tool. OSGK must therefore
+  compose recognized generated command tokens to the private launcher, bind
+  before/after hashes, and reject any remaining or ambiguous invocation; and
 - telemetry and update checks are enabled behavior unless the launcher sets
   the documented environment controls. Package inspection also shows OpenSpec
   may use user-home configuration, so the launcher must redirect its child
@@ -197,17 +206,19 @@ The historical repositories show why filename fingerprints cannot authorize a
 migration. Wrapper skills, agent instructions, OpenSpec state, scripts,
 documentation, CI, package commands, and legacy runtime material can reference
 or modify one another outside any fixed path allowlist. The future upgrade must
-therefore inventory the full repository, search regular text for relevant
-relationships, inspect every plausible affected or candidate surface, and
-follow references that expand that set. Binary, generated, dependency, cache,
-data, tracked, untracked, and relevant ignored surfaces remain visible in the
-inventory rather than disappearing from the assessment.
+therefore inventory path/type/size/status metadata for the full repository
+without opening contents, present the proposed search and inspection boundary,
+and obtain explicit read approval. Only then may it search regular text for
+relevant relationships, inspect every plausible affected or candidate surface,
+and follow references that expand that set. Binary, generated, dependency,
+cache, data, tracked, untracked, and relevant ignored surfaces remain visible
+in the inventory rather than disappearing from the assessment.
 
 Agent judgment then proposes a per-path preserve, proven-kit replacement,
 merge, migration/rename, leave, or owner-decision disposition. A path name,
 old marker, or textual match is evidence, not ownership. Ordinary product or
-sensitive data contents are opened only when a plausible governance
-relationship or separate owner authority makes that inspection necessary.
+sensitive data contents are opened only when the approved read scope makes
+that inspection necessary.
 The complete affected set, proposed writes, preservation claims, uncertainty,
 and unresolved decisions require owner approval before upgrade mutation.
 
@@ -217,12 +228,16 @@ and unresolved decisions require owner approval before upgrade mutation.
   evidence before creating the lock. A changed current release requires Change
   Update, not an implementation-time silent version swap.
 - Run staged upstream initialization and record every generated path before
-  target approval. Capture the interactive tool IDs, replay them
-  noninteractively, project `osgk-*` skills to the staged destinations,
-  deduplicate shared roots, and reject unexpected cleanup, selection drift,
-  custom-skill drift, or global effect.
+  target approval. Capture exact interactive IDs through the version-bound
+  adapter, bind `core`/`both`, reject global-only or unproved discovery targets,
+  replay noninteractively only in a projection, compose every recognized bare
+  CLI token to the private launcher, project `osgk-*` skills, deduplicate shared
+  roots, and reject unexpected cleanup, selection, composition, custom-skill,
+  or target drift.
 - From the valid installed finance state, exercise one additive selector rerun
-  that adds an agent while preserving prior integrations and pinned versions.
+  from the exact trusted installed source and a clean target, adds a collision-
+  free repository-local agent destination, and preserves prior integrations
+  and pinned versions.
 - From a fresh-clone simulation, prove the preliminary preparation stop occurs
   before npm/network/write, then prove the exact approved ignored and temporary
   effects. Record configured and observed network boundaries separately.

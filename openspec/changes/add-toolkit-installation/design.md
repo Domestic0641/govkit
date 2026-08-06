@@ -39,11 +39,13 @@ the coding agents through that upstream interface. Assessment then shows one
 combined plan for the OSGK payload, private runtime, project-owned OpenSpec
 initialization, every selected tool location, validation, and checkpoint.
 
-After approval, apply replays the recorded tool IDs noninteractively and
-installs exactly the previewed output. A later request to configure another
-coding agent reopens the same selector for a valid current installation and
-adds only the approved new integrations. Legacy, damaged, partial, or
-ambiguous installations stop for the future upgrade workflow instead.
+After approval, apply replays the recorded tool IDs in a new disposable
+projection, verifies the exact composed output, and lets the narrow helper copy
+only those approved bytes into the project. A later request to configure
+another coding agent reopens the same selector only with the exact trusted
+source and a clean valid current installation, then adds only approved new
+collision-free repository integrations. Legacy, damaged, partial, dirty,
+drifted, or ambiguous installations stop for the future upgrade workflow.
 
 ## Goals / Non-Goals
 
@@ -54,8 +56,8 @@ ambiguous installations stop for the future upgrade workflow instead.
   checkpoint, and recovery choice explicit before approval.
 - Install the nine `osgk-*` skills, kit payload, private OpenSpec runtime,
   project-owned upstream OpenSpec integration for every owner-selected
-  supported coding agent, and managed block without changing product work or
-  user-global state.
+  qualified repository-local coding agent, and managed block without changing
+  product work or user-global state.
 - Reuse OpenSpec's interactive selector and provide an additive current-install
   refresh when the owner begins using another supported coding agent.
 - Use deterministic source trust, classification, plan serialization,
@@ -244,20 +246,39 @@ Instead, after the separate source-runtime preparation gate, assessment creates
 an owned isolated staging projection of the exact post-kit/pre-init target and
 invokes the pinned private runtime's interactive `init` path with the contained
 environment. The owner uses OpenSpec's visual terminal selector. The helper
-captures the returned supported tool IDs, rejects an unsupported or empty
-selection, and records the exact project-owned `openspec/` files, upstream
-`openspec-*` skill and command files, tool-specific roots, shared-root
-deduplication, and `.openspec-target` marker the installer creates. It projects
-the nine source-canonical `osgk-*` skills into each selected supported
-repository skill root and compares their hashes before and after staging.
+uses a version-bound adapter around the pinned exported `InitCommand`: it calls
+the real interactive selection method, records that method's exact returned
+IDs in memory, and lets the same command finish in the projection. The adapter
+also binds the pinned tool metadata table, explicit `core` profile, explicit
+`both` delivery mode, shared-root reconciliation, `.openspec-target` markers,
+and every generated path. It rejects an empty selection, an ID not returned by
+the selector, a global-only destination, a destination requiring unapproved
+user configuration, or any tool whose repository-local discovery contract has
+not been proved from current primary evidence. This version-specific internal
+adapter is tested against OpenSpec 1.8.0 and fails closed after any pin or
+export-shape change.
+
+The helper then deterministically composes the generated UTF-8 skill and
+command files so every executable bare `openspec` invocation uses
+`node .openspec-kit/bin/openspec.mjs`. The transformation operates only on the
+pinned generation manifest and exact recognized command-token forms, records
+before/after hashes, and rejects unrecognized, ambiguous, or remaining bare
+invocations. These files are recorded as OSGK-composed upstream-derived
+integration rather than pristine upstream-owned bytes. The helper projects the
+nine source-canonical `osgk-*` skills into each qualified repository skill root
+and compares their hashes before and after staging.
 
 The approval plan presents kit installation and project-owned OpenSpec
 initialization as separate named effects and binds the selected tool IDs and
 every destination. One owner Direction may opt into both only by naming both
-plan sections and identities. Apply repeats the upstream command
-noninteractively with the recorded comma-separated tool IDs in the unchanged
-target, copies the `osgk-*` skills to the recorded skill roots, verifies output
-against staging, and refuses any custom-skill change or unlisted output.
+plan sections and identities. Immediately before writing, apply rebuilds the
+approved pre-initialization governance projection, invokes the adapter there
+noninteractively with the recorded comma-separated IDs, applies the same
+private-command composition, and compares every byte and operation with the
+approved plan. Only the contained helper then copies approved regular bytes to
+the unchanged real target. The upstream process never receives the target path
+or target-write authority. Any output, custom-skill, or target drift refuses
+before the first target write.
 Without the initialization opt-in, the kit may be installed but cannot satisfy
 this change's real lifecycle proof.
 
@@ -267,29 +288,35 @@ or reimplementing OpenSpec.
 ### Add coding-agent integrations without upgrading the kit
 
 `osgk-toolkit-sync` exposes one additive tool-configuration route for a valid
-`current-installation`. It validates the successful install state, current
-managed block, pinned runtime, existing selected tool set, and every existing
-OSGK and upstream integration before opening the same pinned interactive
-OpenSpec selector in an owned temporary projection. The new selection is the
-union of prior and newly selected tool IDs; omission never means removal.
+`current-installation`. It requires a clean target worktree and index and an
+exact clean trusted source checkout at the source repository identity and
+commit recorded by installed state. It derives OSGK bytes only from that
+checkout, then validates the successful install state, current managed block,
+pinned runtime, existing selected tool set, and every existing OSGK and
+upstream-derived integration before opening the same pinned interactive
+OpenSpec selector through the version-bound adapter in an owned temporary
+projection. The new selection is the union of prior and newly selected tool
+IDs; omission never means removal.
 
-Assessment enumerates only newly required or upstream-refreshed integration
-files, deduplicates destinations shared by multiple agents, recomputes both
-plan identities, and stops for exact approval. Apply replays the complete
-selected set noninteractively, adds the previewed upstream and `osgk-*` files,
-validates all prior integrations remain unchanged, and writes the expanded
-selected-tool set to public installed state last. It cannot change the kit or
-OpenSpec version, remove an integration, repair drift, migrate legacy state, or
-write product files. Any invalid current identity routes to upgrade.
+Assessment permits only previously absent, collision-free repository-local
+destinations, deduplicates roots shared by multiple agents, recomputes both
+plan identities, and stops for exact approval. Apply rebuilds and verifies the
+projection, adds only the previewed composed upstream and `osgk-*` files,
+validates all prior integrations remain byte-identical, and writes the expanded
+selected-tool set to public installed state last. It cannot refresh an existing
+integration, change the kit or OpenSpec version, remove an integration, repair
+drift, migrate legacy state, or write product files. Missing/untrusted source,
+target dirt, a destination collision, or any invalid current identity writes
+nothing and routes to upgrade.
 
-Generated upstream skills contain the upstream CLI spelling `openspec`. The
-managed root block therefore defines one repository command mapping: within
-this project, every upstream bare `openspec` invocation is executed as
-`node .openspec-kit/bin/openspec.mjs` with the remaining arguments unchanged.
-Custom skills use the private command explicitly. This keeps generated files
-upstream-owned while ensuring both custom and upstream workflows select the
-contained runtime. Source checks inspect every generated command occurrence,
-and the fresh target run proves the mapping in practice.
+The root managed block documents the private command and ownership boundary,
+but it is not treated as a universal command interceptor. Custom skills invoke
+the private launcher explicitly, and every copied upstream-derived workflow is
+composed and verified as described above. This makes runtime routing portable
+across qualified selected agents instead of assuming that each agent reads or
+enforces root `AGENTS.md`. Source checks inspect every generated command
+occurrence, and fresh runs in distinct supported integration modes prove both
+discovery and private invocation in practice.
 
 ### Write minimal public installed state last
 
@@ -300,11 +327,12 @@ plan identity, and diff validation pass, write
 - schema and successful result;
 - canonical source and target repository identities and commits;
 - `publicPlanId`;
-- OpenSpec package/version, approved configured registry origins, and the
-  recorded egress-observation limitation;
-- payload roots, nine `osgk-*` skill names, upstream skill names, managed block
-  identity, selected OpenSpec tool IDs, and deduplicated repository skill
-  roots;
+- OpenSpec package/version, selector-adapter identity, explicit profile and
+  delivery mode, approved configured registry origins, and the recorded egress-
+  observation limitation;
+- payload roots, nine `osgk-*` skill names, upstream-derived skill names,
+  managed block identity, selected OpenSpec tool IDs and qualification results,
+  and deduplicated repository skill roots;
 - project-owned initialization result;
 - validation summary and timestamp.
 
@@ -353,8 +381,9 @@ and failure records.
 
 ### Prove a genuine installed lifecycle without implicit acceptance
 
-After installation and separately approved upstream initialization, start a
-fresh run of one owner-selected supported coding agent in `finance`, then stop
+After installation and separately approved upstream initialization, prove
+discovery and direct private invocation in distinct selected qualified
+integration modes, then start one selected coding agent in `finance` and stop
 until the owner selects and authorizes one legitimate target outcome. That
 Direction enters installed Change
 Initiate; its stable plan and a later exact Direction independently gate
@@ -373,22 +402,25 @@ architecture. A read-only skill invocation alone is insufficient.
 The clean installer does not decide a legacy migration. When it detects
 current drift, legacy, damaged, partial, or ambiguous governance, its handoff
 states that the future upgrade must sweep the full repository before proposing
-writes. That sweep inventories tracked, untracked, and relevant ignored paths;
-searches regular text for OpenSpec, OSGK, Roadmap Kit, agent, wrapper, command,
-instruction, CI, script, package, documentation, and managed-marker
-relationships; and identifies binary, generated, dependency, cache, and data
-surfaces without treating them as kit-owned by location alone.
+writes. The first stage inventories tracked, untracked, and relevant ignored
+path names, types, sizes, and Git status across the complete repository and
+identifies binary, generated, dependency, cache, and data surfaces without
+opening their contents or treating them as kit-owned by location alone. It
+then presents the proposed repository-wide text-search patterns, exclusions,
+candidate-content inspection scope, and privacy limitations for explicit owner
+read approval.
 
-The future upgrade agent inspects the contents of every plausible affected or
-candidate surface, expands the candidate set when references lead elsewhere,
-and proposes a per-path disposition: preserve, replace as proven kit-owned,
+Only after that approval may the future upgrade search regular text for
+OpenSpec, OSGK, Roadmap Kit, agent, wrapper, command, instruction, CI, script,
+package, documentation, and managed-marker relationships; inspect plausible
+candidate contents; and follow references that expand the set. Agent judgment
+then proposes a per-path disposition: preserve, replace as proven kit-owned,
 merge, migrate or rename, leave untouched, or request a specific decision.
-Ordinary product or sensitive data content is not opened merely because the
-repository-wide inventory saw the path; content inspection requires a
-plausible governance relationship or separate owner authority. Uncertainty
-remains visible. The owner approves the complete proposed write and
-preservation set before any upgrade mutation. This change records that handoff
-but implements no upgrade write.
+Ordinary product or sensitive data content remains unopened unless it is
+within the approved inspection scope. Uncertainty stays visible. The owner
+approves the complete proposed write and preservation set before any upgrade
+mutation. This change records that roadmap-aligned handoff but implements no
+upgrade read or write.
 
 ## Documentation Plan
 
@@ -423,14 +455,16 @@ but implements no upgrade write.
 - **References to update:** Synchronized root managed block and every custom
   skill that invokes or delegates OpenSpec.
 - **Proof:** Root/template parity, bare-CLI search, exact version/environment
-  observation, multi-tool upstream/OSGK skill hash checks, additive tool refresh,
-  and a fresh installed run.
+  observation, generated-token composition fixtures, multi-tool upstream/OSGK
+  hash checks, distinct agent-mode private invocation, trusted-source additive
+  tool refresh, and a fresh installed run.
 
 ### Coding-agent selection and later refresh
 
-- **Scope element:** Upstream visual selector, selected tool IDs, per-tool and
-  shared skill roots, deterministic replay, additive refresh, and refusal of
-  invalid current state.
+- **Scope element:** Upstream visual selector, version-bound exact-ID capture,
+  qualified repository-local tool roots, explicit generation mode, projection-
+  only deterministic replay, private-command composition, trusted-source clean-
+  target additive refresh, and refusal of invalid or global-effect state.
 - **Audience and lasting need:** Project owners need to choose agents through a
   familiar interface and add another agent later without upgrading or
   reinstalling the kit.
@@ -438,9 +472,10 @@ but implements no upgrade write.
 - **Action:** `ADD`.
 - **References to update:** Kit README, managed block, installed-state schema,
   approval output, and evidence mapping.
-- **Proof:** Interactive staging observation, noninteractive replay parity,
-  multi-agent path fixtures, shared-root deduplication, and a real additive
-  refresh after the finance installation.
+- **Proof:** Interactive adapter observation, projection replay byte parity,
+  adapter-drift/global-target refusal, multi-agent discovery fixtures, shared-
+  root deduplication, private CLI invocation in distinct integration modes, and
+  a real trusted-source additive refresh after the finance installation.
 
 ### Classifier, plan identity, provenance, and recovery reference
 
@@ -544,20 +579,22 @@ checks; any bound plan drift invalidates target approval.
 - **Git checkpoint invokes project or user callbacks** -> bind attributes and
   local config, disable hooks/signing/maintenance/monitors, reject transforming
   filters, and verify exact index blobs, parent, tree, and path set.
-- **Upstream init overwrites custom skills** -> stage first, enumerate output,
-  bind it in the plan, and compare all custom hashes before and after actual
-  init.
+- **Upstream init overwrites custom skills or target files** -> run it only in
+  owned projections, enumerate and compose output, bind exact bytes, compare
+  all hashes, and let only the helper copy approved regular files.
 - **Interactive and replayed tool selections diverge** -> bind normalized tool
-  IDs and staged outputs in both plan identities, replay the exact set
-  noninteractively, deduplicate shared roots, and refuse any output drift.
+  IDs captured from the pinned interactive method and staged outputs in both
+  plan identities, replay the exact set in a new projection, deduplicate shared
+  roots, and refuse adapter or output drift.
 - **Agent refresh becomes an implicit upgrade or removal** -> require a valid
-  current install and same pinned versions, union prior and selected tool IDs,
-  add only approved paths, and route repair, removal, or version change to
-  upgrade.
+  current install, exact trusted source, clean target, same pinned versions,
+  and collision-free new repository roots; union prior and selected tool IDs,
+  add only approved paths, and route dirt, drift, repair, removal, or version
+  change to upgrade.
 - **A legacy upgrade misses a modified wrapper or unexpected integration** ->
-  require the future upgrade to sweep the full repository, inspect every
-  plausible candidate, expand references transitively, expose uncertainty,
-  and obtain owner approval for every proposed disposition.
+  require a complete metadata inventory, explicit read approval before text
+  search and candidate inspection, transitive agent judgment, visible
+  uncertainty, and owner approval for every proposed disposition.
 - **Source review invalidates an installed target** -> immutable source-ready
   checkpoint, linked evidence successor, and exact owner-approved revert/
   cleanup/reinstall route; never amend the depended-on source commit.
@@ -577,8 +614,9 @@ checks; any bound plan drift invalidates target approval.
 2. Add the shared repository parser, runtime-preparation gate, runtime lock,
    private launcher, allowlisted environment, classifier contract, unhashed
    plan payloads/digest envelope, and focused tests.
-3. Add assessment/apply mechanics, upstream interactive selection and
-   deterministic replay, multi-tool OSGK composition, additive tool refresh,
+3. Add assessment/apply mechanics, the version-bound upstream selector adapter,
+   projection-only deterministic replay, private-command composition, qualified
+   multi-tool OSGK projection, trusted-source additive tool refresh,
    provenance, validation, failure reporting, and exact recovery planning.
 4. Rename the existing skills with `osgk-`, add `osgk-toolkit-sync`, update
    CLI-consuming custom skills, the managed block, kit README, installation
@@ -588,10 +626,12 @@ checks; any bound plan drift invalidates target approval.
 6. From a fresh clone, stop for source-runtime preparation if needed; then
    reassess finance, present both named target effects, callback-free Git
    procedure and exact plan identities, and stop for Direction.
-7. After approval, install, initialize upstream OpenSpec for the selected
-   agents, validate, and create the callback-free explicit target checkpoint.
-8. Exercise one additive coding-agent refresh through the pinned selector and
-   exact approval without changing kit versions or prior integrations.
+7. After approval, rebuild and verify the composed upstream projection, copy
+   only approved bytes for the selected agents through the helper, validate,
+   and create the callback-free explicit target checkpoint.
+8. From the trusted source and clean target, exercise one collision-free
+   additive coding-agent refresh through the pinned selector and exact approval
+   without changing kit versions or prior integrations.
 9. Stop for one separate owner-selected finance outcome, run its independently
    authorized fresh-session lifecycle, create the linked source evidence
    checkpoint, and return automatically to Change Review.

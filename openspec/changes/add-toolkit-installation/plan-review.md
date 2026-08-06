@@ -1204,3 +1204,166 @@
   Roadmap Develop. Preserve `35043e3` as the reviewed plan packet and amend
   only its review record if Operations' unpublished-current-commit safety
   checks pass.
+
+## Change Update run 3: contained selector composition and safe refresh
+
+- **Run:** `add-toolkit-installation-update-3`.
+- **Immutable base:** `1e61b1412fbb951f99a47eef9d97401e5b241155`, the
+  stable Roadmap Develop checkpoint that makes complete repository candidate
+  discovery, agent judgment, and owner-approved treatment binding for future
+  upgrade item 9.
+- **Authority:** Accepted Plan Review findings ATI-S1-17 through ATI-S1-22 and
+  the owner-approved item-9 roadmap correction. Exact plan correction only;
+  no implementation, package acquisition, target access, content search,
+  installation, upgrade, checkpoint, push, or publication.
+- **Exact changed paths:** `proposal.md`, `design.md`, `research.md`,
+  `tasks.md`, `specs/distribution-boundary/spec.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md` under
+  `openspec/changes/add-toolkit-installation/`.
+- **ATI-S1-17 correction:** The plan now defines a version-bound adapter around
+  the pinned exported OpenSpec 1.8.0 `InitCommand`. It calls the real visual
+  selector, captures that method's exact returned IDs in memory, binds the
+  reviewed export/method and tool-metadata contract plus explicit `core` and
+  `both`, and fails closed on adapter drift. It rejects empty, global-only,
+  setup-effect, or otherwise unqualified repository discovery selections.
+- **ATI-S1-18 correction:** Root `AGENTS.md` is documentation, not a universal
+  interceptor. Exact recognized executable bare CLI tokens in pinned generated
+  skills and commands are deterministically composed to the private launcher,
+  with before/after hashes and ambiguous/remaining-token refusal. The copied
+  files are OSGK-composed upstream-derived integration. Evidence now covers
+  discovery and direct private invocation in distinct qualified integration
+  modes.
+- **ATI-S1-19 correction:** Interactive and noninteractive OpenSpec `init` run
+  only in owned projections. Immediately before apply, a new projection is
+  rebuilt, composed, and byte-compared with the approved operations. Upstream
+  never receives the real target path or target-write authority; only the
+  contained helper copies approved regular bytes, and divergence stops before
+  the first target write.
+- **ATI-S1-20 and ATI-S1-21 correction:** The quick add-agent route requires an
+  exact clean trusted source checkout at the installed source identity/commit
+  and a clean target worktree/index. It permits only previously absent,
+  collision-free qualified repository destinations, preserves every prior
+  integration byte-for-byte, and routes source mismatch, dirt, drift,
+  collision, existing-root refresh, repair, removal, or version change to
+  upgrade without writing.
+- **ATI-S1-22 and roadmap alignment:** The item-9 handoff now separates a
+  complete content-free path/type/size/status inventory from repository-wide
+  text search and candidate-content inspection. The later upgrade must present
+  that read scope for explicit owner approval, then use agent judgment to
+  disposition every plausible candidate, preserve uncertainty, and obtain
+  exact write approval. This plan performs no upgrade read or write.
+- **Preserved owner experience:** One source-prompt workflow still prepares the
+  private runtime, opens the actual upstream visual selector, installs the kit,
+  project-owned OpenSpec state, upstream-derived integrations, and OSGK skills
+  as one seamless flow. Kit installation and OpenSpec initialization remain
+  separately visible approval effects so consent is precise, but they do not
+  require separate installers or sessions. The later add-agent action reuses
+  the same selector when its narrow safety gates pass.
+- **Invalidated proof:** Prior selector reconstruction, root-instruction
+  interception, direct-target replay, unconstrained refresh, and one-stage
+  content-sweep claims are replaced. Selector, composition, plan-identity,
+  containment, multi-mode discovery, refresh, installed-state, documentation,
+  and upgrade-handoff evidence require bounded re-review.
+- **Preserved boundaries and proof:** The `osgk-*` public namespace, clean
+  finance baseline, source/runtime trust, no user-global effects, deterministic
+  plan serialization, callback-free preservation, linked checkpoints,
+  independent finance lifecycle authority, no-general-upgrade boundary, and
+  acceptance ownership remain unchanged where their inputs are unchanged.
+- **Validation before checkpoint:** Repository OpenSpec 1.6.0 reports the
+  target and all 13 items strict-valid. Cached OpenSpec 1.8.0 reports the target
+  strict-valid and 12/13 repository items valid, retaining only the unchanged
+  unrelated `strengthen-project-exploration` failure. Direct comparison proves
+  both complete `MODIFIED` distribution requirements retain every accepted
+  scenario. Exact seven-path review, strict UTF-8 decoding, and
+  `git diff --check` pass.
+- **Return route:** Create one linked `update:` checkpoint, then enter automatic
+  bounded Plan Review. Change Execute remains unauthorized.
+
+## Automatic bounded Plan Review of Change Update run 3
+
+### Preflight
+
+- **Entry and frozen packet:** Automatic handoff from complete correction
+  checkpoint `ca83ab158ecc0ca5efafdf80af2b4b3008d8432f`; the seven
+  corrected artifacts are the only plan packet under review.
+- **Coverage and rigor:** `bounded`; `Focused challenge`, context-integrated.
+  The review rechecks ATI-S1-17 through ATI-S1-22, item-9 alignment, and the
+  selector, routing, write-containment, refresh, privacy, evidence, and
+  distribution surfaces they directly affect. The prior isolated Adversarial
+  reviewer terminated and is not resumed or followed up.
+- **Review authority:** Read-only for plan meaning. Only this review record and
+  a safe amendment of the current unpublished `update:` checkpoint are
+  writable. No source implementation, runtime preparation, target access,
+  content read, installation, upgrade, acceptance, push, or publication is
+  authorized.
+- **Primary-evidence recheck:** The pinned package exports `InitCommand`; its
+  prototype contains `execute`, `getSelectedTools`, and `validateTools`; the
+  real `init` command exposes the visual selector, comma-separated `--tools`,
+  and `--profile core`; package inspection confirms project/shared/global
+  roots and generated bare CLI invocations. Delivery remains explicitly bound
+  through contained configuration because it is not an `init` CLI option.
+
+### Bounded finding verification
+
+- **ATI-S1-17:** Resolved. Exact interactive IDs come from the real selection
+  method in the same pinned command invocation, not from path inference or
+  terminal-output parsing. Adapter shape, tool table, `core`, `both`, shared-
+  root reconciliation, and output are bound and drift-sensitive.
+- **ATI-S1-18:** Resolved. Qualified support now requires proved repository-
+  local discovery and direct private-runtime routing. Generated executable CLI
+  tokens are composed and hash-bound; root instructions no longer carry the
+  unsupported universal-interceptor claim. Global-only and setup-effect tools
+  fail closed. Distinct selected integration modes must prove real discovery
+  and invocation.
+- **ATI-S1-19:** Resolved. Both selector and replay execute only in disposable
+  projections. The helper alone receives target-write authority after a fresh
+  byte/operation comparison, and any divergence stops before target mutation.
+- **ATI-S1-20:** Resolved. The quick add-agent route derives custom bytes from
+  the exact clean trusted source identity and commit recorded by successful
+  installed state. Missing, mismatched, or dirty source routes to upgrade.
+- **ATI-S1-21:** Resolved. Refresh requires a clean target worktree/index and
+  accepts only previously absent collision-free qualified roots. Existing
+  integrations remain byte-identical; dirt, collision, drift, repair, removal,
+  and version change write nothing and route to upgrade.
+- **ATI-S1-22:** Resolved. Full-repository discovery begins with content-free
+  path/type/size/status inventory. Repository-wide text search and candidate-
+  content inspection require an explicit owner-approved read scope. Exact
+  write approval remains later and separate.
+- **New findings:** None. The corrections introduce no new permission,
+  preservation, recovery, privacy, source-trust, runtime, distribution,
+  lifecycle, or evidence blocker. The full upstream selector remains visible,
+  but selections needing global state or unproved setup are honestly refused
+  under this change's existing no-user-global boundary rather than silently
+  treated as supported.
+
+### Alignment, validation, and stable result
+
+- **Roadmap alignment:** Pass. Item 8 remains clean installation plus one
+  narrow same-version add-agent route and implements no migration. Stable item
+  9 now owns complete repository candidate discovery, approved content
+  inspection, agent judgment, and owner-approved upgrade treatment.
+- **Archive applicability:** Pass. Direct comparison confirms both accepted
+  scenarios in the complete modified `Include-only distributable payload`
+  requirement and the accepted scenario in the complete modified
+  `Repository-scoped skill location` requirement remain represented. The
+  source payload remains exactly two roots and upstream-derived integration
+  remains target-local rather than a tenth custom workflow.
+- **Validation:** Repository OpenSpec 1.6.0 reports the target and all 13 items
+  strict-valid. Cached OpenSpec 1.8.0 reports the target strict-valid and 12/13
+  repository items valid, with only the unchanged unrelated
+  `strengthen-project-exploration` failure. Exact seven-path inspection, strict
+  UTF-8 decoding, and `git diff --check` pass.
+- **Limitations:** No adapter, terminal selection, generated-file composition,
+  agent discovery, private invocation, projection isolation, target copy,
+  trusted-source refresh, finance operation, or upgrade sweep was executed.
+  Those remain implementation evidence. Support is intentionally limited to
+  selected tools whose repository-local discovery and private routing can be
+  proved without an unapproved global or user-configuration effect.
+- **Governing result:** `Stable — Plan-Reviewed and Apply-ready`.
+- **Execution gate:** Stability grants no execution authority. Change Execute
+  requires a separately qualified owner Direction for the exact source
+  implementation scope and its dependency/network effects; all target and
+  installed-lifecycle stops in the plan remain retained.
+- **Checkpoint:** Amend this review record into the safe current unpublished
+  `update:` checkpoint after Operations checks, finalize the Plan Review run,
+  and return control without starting implementation.

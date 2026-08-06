@@ -9,10 +9,11 @@ Governance Kit workflows.
 
 Separately approved OpenSpec initialization in an installed consumer MAY
 generate pinned upstream `openspec-*` skills and compose the nine `osgk-*`
-skills into each owner-selected supported repository skill root. Those target-
-local upstream files and approved OSGK projections SHALL NOT add another source
-bootstrap root; upstream files remain project integration and SHALL NOT be
-counted as custom Governance Kit workflows.
+skills into each owner-selected qualified repository skill root. Those target-
+local upstream-derived files and approved OSGK projections SHALL NOT add
+another source bootstrap root. Deterministic private-launcher composition makes
+the copied generated files OSGK-composed integration; it does not make them
+custom Governance Kit workflows or source bootstrap payload.
 
 #### Scenario: Human audits the bootstrap payload
 - **WHEN** a human reads `.openspec-kit/distribution.txt`
@@ -41,11 +42,14 @@ read-only-first installation and tool-configuration assessment in
 Installation and later approved additive tool configuration MAY copy those
 same nine source-canonical OSGK skills into each coding-agent repository skill
 root selected through the pinned OpenSpec installer. The installer SHALL
+accept only repository-local roots whose agent discovery and private-runtime
+routing contract is proved without an unapproved global effect. It SHALL
 deduplicate shared physical roots and verify every projected copy against the
 source-canonical hash. Pinned upstream OpenSpec `openspec-*` skills MAY coexist
 in those roots when produced by the reviewed project-private OpenSpec runtime.
-They SHALL remain upstream-owned integration rather than being counted or
-maintained as Governance Kit custom skills.
+Their OSGK-composed copies SHALL preserve pinned upstream workflow meaning
+while routing executable CLI tokens to the private runtime; they SHALL NOT be
+counted or maintained as Governance Kit custom skills.
 
 #### Scenario: Codex discovers the custom skills
 - **WHEN** Codex starts in a repository after toolkit installation

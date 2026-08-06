@@ -111,7 +111,7 @@ type, and classification effect without reporting product contents.
 
 #### Scenario: Non-clean installation receives an upgrade handoff
 - **WHEN** assessment returns recognized legacy, damaged, partial, ambiguous, or invalid current state
-- **THEN** it makes no target change and reports that future upgrade assessment must sweep the full repository, inspect all plausible affected or candidate surfaces, use agent judgment for per-path dispositions, expose uncertainty, and obtain exact owner approval before writing
+- **THEN** it makes no target change and reports that future upgrade assessment must inventory path/type/status metadata across the full repository, obtain explicit read approval before repository-wide text search or candidate-content inspection, use agent judgment to disposition every plausible candidate, expose uncertainty, and obtain exact owner approval before writing
 
 ### Requirement: Canonical plans bind execution without committing sensitive identity
 Assessment SHALL emit an execution payload using schema
@@ -119,8 +119,10 @@ Assessment SHALL emit an execution payload using schema
 source commit and tree, target repository identity, normalized local target
 root, branch, commit, tree and clean status, classifier version and ordered
 matches, prerequisites, every tracked and ignored operation, runtime package
-and registry origins, normalized selected OpenSpec tool IDs, deduplicated skill
-roots, upstream initialization command and outputs, OSGK projections,
+and registry origins, the pinned selector-adapter contract, explicit profile
+and delivery mode, normalized selected OpenSpec tool IDs, qualified repository-
+local discovery contracts, deduplicated skill roots, upstream initialization
+command and outputs, private-command compositions, OSGK projections,
 validation, checkpoint paths, and recovery choices.
 
 Canonical encoding SHALL use RFC 8785 JSON Canonicalization Scheme UTF-8 bytes.
@@ -205,18 +207,36 @@ tests or records, or product-package content.
 
 Upstream initialization SHALL be generated first through the pinned private
 OpenSpec runtime's interactive `init` selector in an isolated staging
-projection. Assessment SHALL capture the normalized supported tool IDs,
-enumerate every tool-specific or shared output root, project the nine source-
-canonical `osgk-*` skills into each supported repository skill root, and bind
-the exact deduplicated output. After approval, apply SHALL replay
-`init --tools <comma-separated IDs> --no-animation` in the unchanged target
-and copy only the bound OSGK projections. The installer SHALL compare hashes
-of all nine `osgk-*` skills before and after and reject any overwrite, removal,
-unsupported selection, selection drift, or unexpected output.
+projection. A version-bound adapter SHALL invoke the actual exported 1.8.0
+`InitCommand`, capture the interactive selection method's exact returned IDs
+in memory, and bind its reviewed export/method shape, pinned tool metadata,
+explicit `core` profile, explicit `both` delivery mode, shared-root
+reconciliation, markers, and generated paths. Any adapter-contract change
+SHALL fail closed.
+
+Assessment SHALL reject an empty or unreturned ID, global-only destination,
+unapproved user-configuration effect, or tool without a proved repository-
+local discovery and private-runtime routing contract. It SHALL compose every
+recognized executable bare `openspec` token in generated UTF-8 skills and
+commands to `node .openspec-kit/bin/openspec.mjs`, bind exact before/after
+hashes, reject ambiguous or remaining bare invocations, project the nine
+source-canonical `osgk-*` skills into each qualified repository skill root,
+and bind the exact deduplicated output.
+
+Immediately before approval-bound target writes, apply SHALL rebuild the owned
+pre-initialization governance projection, replay
+`init --tools <comma-separated IDs> --profile core --no-animation` there under
+the contained `delivery=both` configuration, apply the identical command
+composition, and compare every byte and operation with the approved plan. The
+upstream process SHALL never receive the real target path or target-write
+authority. Only the contained helper SHALL copy approved regular bytes. It
+SHALL compare all nine `osgk-*` hashes and reject any overwrite, removal,
+unsupported selection, selection drift, target drift, or unexpected output
+before the first target write.
 
 #### Scenario: Source payload and upstream output are safe
 - **WHEN** the exact source tree contains the declared regular-file payload and staged upstream initialization produces only enumerated compatible output
-- **THEN** the plan lists every approved destination and distinguishes kit-owned custom files from upstream-owned and project-owned initialization files
+- **THEN** the plan lists every approved destination and distinguishes kit-owned custom files, OSGK-composed upstream-derived integration, and project-owned initialization files
 
 #### Scenario: A path or upstream output is unsafe
 - **WHEN** a source path escapes, collides, is untracked or linked, or upstream initialization would change a custom skill or unlisted path
@@ -224,25 +244,35 @@ unsupported selection, selection drift, or unexpected output.
 
 #### Scenario: Interactive selection is replayed exactly
 - **WHEN** the owner selects supported coding agents through the pinned OpenSpec installer and approves the resulting plan
-- **THEN** apply passes the same normalized tool IDs noninteractively, produces the staged upstream output, writes one verified `osgk-*` copy per deduplicated selected skill root, and refuses any divergence
+- **THEN** the adapter records the exact returned IDs and apply reproduces the approved composed bytes in a new owned projection, writes one verified `osgk-*` copy per deduplicated qualified skill root through the helper, and refuses any divergence before target mutation
+
+#### Scenario: Selected tool would escape project containment
+- **WHEN** the visual selector returns a global-only tool, a tool requiring unapproved user configuration, or a tool whose repository discovery or private routing is unproved
+- **THEN** assessment explains the unsupported contained-install selection and requests a new selection without producing an approval-eligible plan
 
 ### Requirement: A valid installation can add coding-agent integrations
 `osgk-toolkit-sync` SHALL let an owner reopen the pinned OpenSpec interactive
 tool selector for a valid `current-installation`. Assessment SHALL validate the
 successful installed state, managed block, source and OpenSpec versions,
 recorded tool IDs, and all existing OSGK and upstream integrations before
-creating an owned temporary projection.
+creating an owned temporary projection. It SHALL also require a clean target
+worktree and index and an exact clean trusted source checkout at the canonical
+source identity and commit recorded by installed state. OSGK bytes SHALL be
+derived only from that checkout.
 
 The proposed selection SHALL be the union of recorded and newly selected tool
-IDs. Omission SHALL NOT remove a prior integration. Assessment SHALL enumerate
-and deduplicate every new or upstream-refreshed destination, preserve every
-existing integration, bind the expanded selected set and exact operations in
-both plan identities, and require exact owner approval. Apply SHALL replay the
-expanded selection noninteractively and write only the approved integration
-and installed-state paths.
+IDs. Omission SHALL NOT remove a prior integration. Assessment SHALL permit
+only previously absent, collision-free, qualified repository-local
+destinations; deduplicate shared roots; preserve every existing integration;
+bind the expanded selected set and exact operations in both plan identities;
+and require exact owner approval. Apply SHALL rebuild and verify the projection
+and write only the approved new integration and installed-state paths.
 
-This route SHALL NOT change the kit or OpenSpec version, remove an integration,
-repair drift, migrate legacy state, modify product files, or bypass upgrade.
+This route SHALL NOT refresh an existing integration, change the kit or
+OpenSpec version, remove an integration, repair drift, migrate legacy state,
+modify product files, or bypass upgrade. Missing or mismatched trusted source,
+target dirt, destination collision, or any other invalid state SHALL write
+nothing and route to upgrade assessment.
 
 #### Scenario: Owner adds another coding agent
 - **WHEN** a valid current installation selects one or more additional supported coding agents and the owner approves the unchanged additive plan
@@ -253,7 +283,7 @@ repair drift, migrate legacy state, modify product files, or bypass upgrade.
 - **THEN** the additive plan retains that prior tool ID and performs no removal
 
 #### Scenario: Current installation is invalid
-- **WHEN** installed state, a managed file, pinned version, or recorded integration has drifted or cannot be proved current
+- **WHEN** trusted source, target cleanliness, installed state, a managed file, pinned version, destination, or recorded integration has drifted or cannot be proved current
 - **THEN** tool configuration refuses without writing and routes to the judgment-led upgrade assessment
 
 ### Requirement: Runtime and OpenSpec effects remain project-private
@@ -288,11 +318,15 @@ XDG, TMPDIR, TMP, and TEMP paths; and reject any required proxy or credential
 instead of using it silently. Source preparation and target runtime installation
 SHALL be separate approved effects even when they name the same lock origins.
 
-The managed root instruction block SHALL map every bare `openspec` command in
-upstream-generated skills to `node .openspec-kit/bin/openspec.mjs` with the
-remaining arguments unchanged. Custom `osgk-*` skills SHALL invoke that private
-launcher explicitly. Generated upstream skill content SHALL remain upstream-
-owned and unpatched.
+The managed root instruction block SHALL document the private launcher and
+ownership boundary but SHALL NOT be treated as a command interceptor. Custom
+`osgk-*` skills SHALL invoke that launcher explicitly. Every copied upstream-
+derived skill or command SHALL contain only the reviewed deterministic
+composition of pinned generated bytes whose executable bare `openspec` tokens
+were replaced by `node .openspec-kit/bin/openspec.mjs` with the remaining
+arguments unchanged. The installer SHALL reject ambiguous or remaining bare
+invocations and record those files as OSGK-composed upstream-derived
+integration rather than pristine upstream-owned content.
 
 #### Scenario: Private runtime is installed and invoked
 - **WHEN** the supported prerequisites and approved registry artifacts are available
@@ -308,7 +342,7 @@ owned and unpatched.
 
 #### Scenario: Upstream skill invokes OpenSpec
 - **WHEN** an installed upstream `openspec-*` skill directs a bare `openspec` command
-- **THEN** the root instruction mapping causes the pinned project-private launcher to execute that command without modifying the generated skill
+- **THEN** the copied composed workflow invokes the pinned project-private launcher directly without depending on agent interpretation of root instructions
 
 ### Requirement: Preservation proof is exact, bounded, and privacy-safe
 The real installation target SHALL be clean before assessment and before
@@ -355,11 +389,12 @@ clean-install route.
 After every approved operation and validation passes, the helper SHALL write
 `.openspec-kit/install-state.json` last. It SHALL contain only a schema and
 success result; canonical source and target repository identities and commits;
-`publicPlanId`; OpenSpec package and version; payload roots; custom and upstream
-skill sets; normalized selected OpenSpec tool IDs; deduplicated repository
-skill roots; managed-block identity; project-owned OpenSpec initialization
-result; approved configured registry origins and egress-observation
-limitation; validation summary; and timestamp.
+`publicPlanId`; OpenSpec package and version; selector-adapter identity; profile
+and delivery mode; payload roots; custom and upstream-derived skill sets;
+normalized selected OpenSpec tool IDs and qualification results; deduplicated
+repository skill roots; managed-block identity; project-owned OpenSpec
+initialization result; approved configured registry origins and egress-
+observation limitation; validation summary; and timestamp.
 
 Installed state SHALL contain no local absolute path, raw remote, credential,
 private execution field, product-content hash, per-file ownership inventory,
@@ -405,9 +440,10 @@ repository at qualified clean `main` commit
 `45a7cca9c465b22f9cb423b652f9b215d9759edf`. It SHALL preserve its project
 tree outside approved operations, install the nine `osgk-*` skills and private
 runtime, create the approved managed block and project-owned OpenSpec
-integration for the owner-selected supported coding agents, and use a fresh run
-of one selected agent to perform one small genuine governed change through
-automatic Plan Review, Execute, and Change Review.
+integration for the owner-selected qualified coding agents, prove discovery
+and private invocation across distinct selected integration modes, and use one
+selected agent to perform one small genuine governed change through automatic
+Plan Review, Execute, and Change Review.
 
 After installation, the supporting workflow SHALL stop until the owner selects
 and authorizes one legitimate finance outcome as a separate target lifecycle.
@@ -427,7 +463,7 @@ prove deterministic failure behavior but SHALL NOT replace the real target.
 
 #### Scenario: Finance installation and lifecycle succeed
 - **WHEN** the owner approves the unchanged target plan and every installation and lifecycle validation passes
-- **THEN** exact target paths are checkpointed, both `osgk-*` and upstream skills are discovered by the selected fresh agent, and the run records the complete automatic review route without changing finance work outside the governed example
+- **THEN** exact target paths are checkpointed, both `osgk-*` and upstream-derived skills are discovered and invoke the private runtime across the selected integration modes, and the governed example records the complete automatic review route without changing finance work outside its authorized scope
 
 #### Scenario: Acceptance limitations are reported
 - **WHEN** evidence summarizes preservation and usability
