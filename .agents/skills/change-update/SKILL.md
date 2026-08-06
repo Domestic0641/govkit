@@ -40,8 +40,6 @@ not load it merely because it is listed.
 - The review standard's [Stage 2 route](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections)
   and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
   exact correction packet and Plan Review return.
-- The roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
-  no roadmap change, roadmap-layer effects, and standalone deferral.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
@@ -82,13 +80,12 @@ with these exact values:
    design, task, documentation, evidence, acceptance, dependency, risk, record,
    and roadmap-trace surface. Edit only existing planning artifacts. Keep
    corrected detailed meaning canonical in the initiated change and do not
-   bundle a roadmap edit to mirror it. If any roadmap-layer fact—objective,
-   item identity/link, sequence, dependency, lifecycle status, inter-item
-   boundary, or later-item relationship—changes or is uncertain, recommend
-   Roadmap Develop and ask `update now` or
-   `defer/skip`. `Now` routes the roadmap-layer effect before fit is claimed.
-   `Defer/skip` records exact standalone divergence, claims no current roadmap
-   fit, and applies no roadmap lifecycle effect.
+   bundle a roadmap edit to mirror it. Apply only the exact correction packet
+   already dispositioned by Plan Review Stage 2. Preserve the roadmap trace and
+   return the complete corrected plan without independently discovering,
+   classifying, recommending, or dispositioning roadmap impact. Plan Review
+   Stage 1 performs that comparison on return; Stage 2 owns any Roadmap Develop
+   recommendation and owner choice.
 3. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
 4. When the correction changes a delta specification, apply Operations'

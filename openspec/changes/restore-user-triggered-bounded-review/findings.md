@@ -3,7 +3,7 @@
 ## Review run 1
 
 - **Entry and scope:** Automatic first-delivery handoff from Execute commit
-  `e3758c6`, against stable plan `4727f77`. Preflight recorded `automatic`
+  `9ffce51`, against stable plan `a6e7953`. Preflight recorded `automatic`
   provenance, `new` coverage, and full-target scope. Stage 1 used the read-only
   `stage-1-reviewer` profile.
 - **Profile record:** Requested Codex `gpt-5.6-sol`, medium reasoning,
@@ -69,7 +69,7 @@ Acceptance, completion, archive, push, and publication remain unauthorized.
 
 ## Remediation return 1
 
-- **Finding 1:** Resolved in plan checkpoint `8228472` by explicit
+- **Finding 1:** Resolved in plan checkpoint `a6e7953` by explicit
   `MODIFIED` replacements for the contradictory accepted governed-review,
   plan-review, roadmap-development, and change-review requirements. The
   relationship-aware check now requires those replacements.
@@ -81,7 +81,7 @@ Acceptance, completion, archive, push, and publication remain unauthorized.
   complete roadmap-layer triggers, and negative human-default and omitted-
   dependency canaries. Evidence claims are limited to those observable
   contracts.
-- **Finding 4:** Resolved in plan checkpoint `8228472`: design decision 1 now
+- **Finding 4:** Resolved in plan checkpoint `a6e7953`: design decision 1 now
   limits the higher-rigor-only isolation rule to Roadmap and Plan Review and
   points to Change Review's delivery-specific rule.
 - **Validation:** Strict OpenSpec validation passes the change and all 14
@@ -94,7 +94,7 @@ Acceptance, completion, archive, push, and publication remain unauthorized.
 ## Review run 2 — stable bounded recheck
 
 - **Entry and classification:** Automatic remediation return from the final
-  Execute working tree against delivery baseline `e3758c6`. Preflight recorded `bounded` coverage:
+  Execute working tree against delivery baseline `9ffce51`. Preflight recorded `bounded` coverage:
   the exact six changed paths, invalidated claims, dependencies, and
   limitations were reliable. Stage 1 remained context-integrated.
 - **Stage 1:** Direct accepted/delta comparison confirms every contradictory
@@ -107,3 +107,44 @@ Acceptance, completion, archive, push, and publication remain unauthorized.
 - **Result:** `Stable reviewed delivery`. Automated Evidence 1–5 is verified
   within its recorded limitations. Human Acceptance 1–2 remains pending and is
   not inferred.
+
+## Feedback Item 1 — roadmap-impact ownership
+
+- **Source:** Owner feedback after Review run 2, followed by explicit Direction
+  confirming that Change Update need not discover roadmap consequences because
+  Plan Review Stage 1 can own detection.
+- **Assessment:** The delivered Initiate and Update procedures duplicated
+  roadmap-impact discovery and owner-choice behavior already owned by Plan
+  Review Stage 1 and Stage 2. This created competing responsibility and made a
+  mutation workflow assess consequences instead of applying an already-
+  dispositioned packet.
+- **Disposition:** `accept`; response class `plan correction` followed by exact
+  implementation correction; no roadmap effect. Plan Review Stage 1 becomes
+  the sole complete-plan roadmap-impact detector. Stage 2 alone classifies,
+  recommends Roadmap Develop, obtains update-now or defer/skip Direction, and
+  routes it. Initiate supplies the first plan and trace; Update applies the
+  Stage-2-qualified correction and returns the complete plan.
+- **Resolution:** Plan checkpoint `b572522` records stable Plan Review run 9.
+  Delivery remediation removes discovery/disposition from Initiate and Update,
+  strengthens Plan Review and the shared standard, updates orientation, and
+  adds a negative canary that fails if recommendation behavior returns to
+  Change Update.
+- **Reader result:** The restricted remediation fresh-reader found no material
+  ambiguity or contradiction. It identified the artifact suppliers, sole
+  detector, sole disposition owner, and now/defer route correctly. A minor
+  ambiguity from Update's taxonomy consult was removed.
+
+## Review run 3 — stable ownership-boundary recheck
+
+- **Entry and scope:** Automatic bounded return from the final Execute working
+  tree against reviewed plan `b572522`. Changed surfaces and invalidated claims
+  were exact, so Stage 1 remained context-integrated.
+- **Stage 1:** Initiate supplies the first complete plan and trace without
+  roadmap-impact assessment. Update applies only the Stage-2-qualified packet,
+  preserves the trace, and returns without assessment. Plan Review Stage 1
+  alone checks all roadmap-layer facts; Stage 2 alone dispositions, recommends,
+  asks for Direction, and routes. The focused check and injected-Update-
+  recommendation canary pass.
+- **Stage 2:** Feedback Item 1 is `resolved`. No competing discovery or
+  disposition owner, further correction, or roadmap effect remains.
+- **Result:** `Stable reviewed delivery`; Human Acceptance 1–2 remains pending.

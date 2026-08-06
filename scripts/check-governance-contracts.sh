@@ -34,13 +34,20 @@ check_human_default() {
     ! has_text "$file" 'Human entry uses isolated read-only Stage 1 by default'
 }
 
-check_roadmap_trigger() {
+check_plan_review_detection() {
   local file=$1
-  for text in 'objective' 'item identity/link' 'sequence' 'dependency' \
+  for text in 'objective' 'item' 'identity/link' 'sequence' 'dependency' \
     'lifecycle status' 'inter-item' 'boundary' 'later-item' 'relationship' \
     '`update now`' '`defer/skip`'; do
     has_text "$file" "$text" || return 1
   done
+}
+
+check_mutation_roadmap_boundary() {
+  local file=$1
+  has_text "$file" 'without independently' &&
+    ! has_text "$file" 'recommend Roadmap Develop and ask' &&
+    ! has_text "$file" 'detects the roadmap-layer effect'
 }
 
 review=.openspec-kit/standards/review-and-response.md
@@ -91,15 +98,21 @@ require_text "$roadmaps" '`update now` or `defer/skip`'
 require_text .agents/skills/change-initiate/SKILL.md 'Do not synchronize that detail back into the'
 require_text .agents/skills/change-update/SKILL.md 'do not'
 require_text .agents/skills/change-update/SKILL.md 'bundle a roadmap edit to mirror it.'
-check_roadmap_trigger .agents/skills/change-initiate/SKILL.md || {
-  echo 'Change Initiate omits a canonical roadmap-layer trigger' >&2
+check_mutation_roadmap_boundary .agents/skills/change-initiate/SKILL.md || {
+  echo 'Change Initiate improperly owns roadmap-impact assessment' >&2
   exit 1
 }
-check_roadmap_trigger .agents/skills/change-update/SKILL.md || {
-  echo 'Change Update omits a canonical roadmap-layer trigger' >&2
+check_mutation_roadmap_boundary .agents/skills/change-update/SKILL.md || {
+  echo 'Change Update improperly owns roadmap-impact assessment' >&2
   exit 1
 }
-require_text .agents/skills/plan-review/SKILL.md 'without requiring detailed plan wording to be'
+check_plan_review_detection .agents/skills/plan-review/SKILL.md || {
+  echo 'Plan Review omits a canonical roadmap-layer detection factor' >&2
+  exit 1
+}
+require_text .agents/skills/plan-review/SKILL.md 'act as the sole roadmap-impact'
+require_text .agents/skills/plan-review/SKILL.md 'Stage 2 alone dispositions roadmap impact detected by Stage 1.'
+require_text .agents/skills/plan-review/SKILL.md 'requiring detailed plan wording to be mirrored into the roadmap'
 require_text "$operations" 'amends the same working commit'
 require_text "$operations" 'never create one commit per correction.'
 
@@ -113,8 +126,9 @@ require_text "$delta_root/governed-review/spec.md" '#### Scenario: Human explici
 require_text "$delta_root/plan-review/spec.md" '### Requirement: Governing workflows share the method without invoking the direct entry point'
 require_text "$delta_root/roadmap-development/spec.md" '### Requirement: Honest roadmap continuation without an isolated reviewer'
 require_text "$delta_root/change-review/spec.md" '### Requirement: Eligible owner-requested delivery review always runs'
-require_text "$delta_root/change-initiation/spec.md" 'changed or uncertain roadmap-layer fact SHALL produce an'
-require_text "$delta_root/change-update/spec.md" 'changed or uncertain roadmap-layer fact SHALL produce an'
+require_text "$delta_root/change-initiation/spec.md" 'SHALL NOT independently assess or disposition roadmap'
+require_text "$delta_root/change-update/spec.md" 'SHALL NOT independently'
+require_text "$delta_root/plan-review/spec.md" 'SHALL be the sole workflow that detects whether a roadmap-'
 
 managed=$(mktemp)
 canary_review=$(mktemp)
@@ -140,9 +154,10 @@ if check_human_default "$canary_review"; then
   exit 1
 fi
 
-sed 's/dependency, lifecycle status/lifecycle status/' .agents/skills/change-initiate/SKILL.md >"$canary_route"
-if check_roadmap_trigger "$canary_route"; then
-  echo 'roadmap-layer omission canary did not fail' >&2
+cp .agents/skills/change-update/SKILL.md "$canary_route"
+printf '\nrecommend Roadmap Develop and ask the owner directly\n' >>"$canary_route"
+if check_mutation_roadmap_boundary "$canary_route"; then
+  echo 'mutation-workflow ownership canary did not fail' >&2
   exit 1
 fi
 

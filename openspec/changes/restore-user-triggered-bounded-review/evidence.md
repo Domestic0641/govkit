@@ -4,7 +4,7 @@
 
 - **Change:** `restore-user-triggered-bounded-review`
 - **Mode:** Standalone, change-driven; no roadmap path changed.
-- **Plan baseline:** Consolidated reviewed-plan checkpoint `4727f77`, including
+- **Plan baseline:** Consolidated reviewed-plan checkpoint `a6e7953`, including
   the bounded documentation-evidence correction.
 - **OpenSpec version:** `@fission-ai/openspec` 1.6.0, invoked with `npx` because
   no global `openspec` executable was available.
@@ -95,7 +95,7 @@
   a commit-per-correction sequence is forbidden.
 - **Real workflow observation:** The fresh-reader documentation-plan correction
   and its bounded Plan Review result consolidated into the one safe unpublished
-  plan checkpoint `4727f77`.
+  plan checkpoint `a6e7953`.
 
 ## Delta archive applicability
 
@@ -131,7 +131,7 @@ found.
 - **Disposition:** `accept`; bounded plan correction. `design.md` now contains
   the Documentation Plan and task 6.2 owns this durable record. Update and
   bounded Plan Review are recorded in `plan-review.md` and checkpointed at
-  `4727f77`.
+  `a6e7953`.
 - **Reader result:** No material inconsistency in the delivered semantic rules.
   The reader accurately recovered all five rubric results.
 - **Fallback and limitations:** No fallback reader was used. The reader did not
@@ -194,7 +194,7 @@ publication, or deployment authority.
 
 ## Delivery remediation 1
 
-- **Plan checkpoint:** `8228472` explicitly replaces every contradictory
+- **Plan checkpoint:** `a6e7953` explicitly replaces every contradictory
   accepted requirement identified by Review Finding 1 and corrects Findings 2
   and 4 at the plan layer.
 - **Focused scenario evidence:** `scripts/check-governance-contracts.sh` now
@@ -245,3 +245,38 @@ publication, or deployment authority.
   distribution checks pass.
 - **Disposition:** Stable reviewed delivery with no unresolved automated proof
   gap. Human Acceptance 1 and 2 remain explicitly pending.
+
+## Owner-directed ownership correction
+
+- **Claim:** Change Initiate and Change Update neither discover nor disposition
+  roadmap consequences. Plan Review Stage 1 alone compares every complete
+  roadmap-linked plan and trace with all canonical roadmap-layer facts. Stage 2
+  alone classifies the finding, recommends Roadmap Develop, obtains update-now
+  or defer/skip Direction, and routes the result.
+- **Implementation:** The shared review standard, Plan Review skill, Initiate
+  skill, Update skill, and installed-user README state that split. Update's
+  roadmap-taxonomy consult was removed because its correction packet is already
+  dispositioned.
+- **Focused proof:** `scripts/check-governance-contracts.sh` requires the sole-
+  detector and sole-disposition-owner text, requires all roadmap-layer factors
+  in Plan Review, rejects recommendation/discovery behavior in Initiate and
+  Update, and includes a canary that injects a Change Update recommendation and
+  proves the check fails.
+- **Fresh-reader:** Requested `fresh-reader`, Codex `gpt-5.6-terra`/low,
+  read-only. Actual selector metadata was unavailable; no fallback was used.
+  The reader found no material issue and accurately recovered the full
+  ownership and routing sequence. The packet excluded unrelated Governance and
+  Change Review content and no workflow simulation was run.
+
+## Change Review return 3
+
+- **Preflight:** Automatic `bounded` correction against reviewed plan
+  `b572522`; context-integrated Stage 1 and no reviewer dispatch.
+- **Observed result:** The implementation and deltas have one discovery owner
+  (Plan Review Stage 1) and one disposition owner (Stage 2). Mutation workflows
+  only supply or apply qualified artifacts and traces.
+- **Validation:** Ownership contracts and negative canary pass; OpenSpec 1.6.0
+  strict validation passes all 14 targets; Apply reports 22/22; fresh-reader,
+  local links, UTF-8, whitespace, managed-block, and distribution checks pass.
+- **Disposition:** Stable reviewed delivery. Automated Evidence remains
+  complete within recorded limitations; Human Acceptance remains pending.

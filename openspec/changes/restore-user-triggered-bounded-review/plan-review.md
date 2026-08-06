@@ -376,7 +376,7 @@
   planned reader-facing paths remain unchanged.
 - **Checkpoint boundary:** The unpublished plan working commit remained safe to
   consolidate. The correction and bounded review result are folded into the
-  single plan checkpoint `4727f77`, preserving the one-plan-correction-commit
+  single plan checkpoint `a6e7953`, preserving the one-plan-correction-commit
   rule.
 
 ## Review run 7: bounded Verification recheck
@@ -394,7 +394,7 @@
 ## Update run 8: correct delivery-review plan defects
 
 - **Source:** Accepted Change Review Findings 1–4 from delivery checkpoint
-  `e3758c6`.
+  `9ffce51`.
 - **Corrections:** Explicitly modify the accepted human-triggered governed-
   review requirement, Plan Review governing-workflow handoff, Roadmap Develop
   unavailable-isolation continuation, and owner-requested Change Review entry.

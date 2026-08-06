@@ -217,6 +217,13 @@ evidence. It checks:
 Stage 1 returns only material findings and limitations. It does not
 disposition, authorize, route, mutate, write records, stage, or checkpoint.
 
+For a roadmap-linked complete plan, Plan Review Stage 1 is the sole detector of
+roadmap impact. It compares the complete plan and trace with every canonical
+roadmap-layer fact. Change Initiate and Change Update supply those artifacts
+without independently discovering, classifying, recommending, or dispositioning
+roadmap consequences. Stage 2 alone owns the resulting recommendation, owner
+choice, authority decision, and route.
+
 Preserve each material item under its original source. Use `Feedback Item
 <number>` for supplied human input and `Review Finding <number>` for an
 additional Stage 1 defect. Record source, target/checkpoint, claim, affected

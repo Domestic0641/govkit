@@ -82,12 +82,10 @@ with these exact values:
    and roadmap trace. Before initiation the roadmap item is canonical for the
    candidate; after the change is established, its artifacts are canonical for
    detailed change-layer meaning. Do not synchronize that detail back into the
-   roadmap. If any roadmap-layer fact—objective, item identity/link, sequence,
-   dependency, lifecycle status, inter-item boundary, or later-item
-   relationship—changes or is uncertain, recommend Roadmap Develop and ask
-   `update now` or `defer/skip`. `Now` routes before
-   fit is claimed. `Defer/skip` records exact standalone divergence, claims no
-   current roadmap fit, and applies no roadmap lifecycle effect.
+   roadmap. Preserve the complete roadmap trace without independently
+   discovering, classifying, recommending, or dispositioning roadmap impact;
+   Plan Review Stage 1 performs that comparison after handoff and Stage 2 owns
+   any Roadmap Develop recommendation and owner choice.
 3. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
 4. Hand the frozen first-plan scope packet automatically to Plan Review
