@@ -308,7 +308,8 @@
 
 ### 7. Unify governed review and lifecycle routing
 
-- **Status:** Active.
+- **Status:** Done. The accepted change is archived at
+  [`2026-08-06-unify-governed-review`](../openspec/changes/archive/2026-08-06-unify-governed-review/).
 - **OpenSpec change:** `unify-governed-review`
 - **Functional outcome:** Every completed governed roadmap, plan, or delivery
   mutation enters one proportional review model before its result becomes
@@ -637,8 +638,10 @@
 
 ## Next governed action
 
-Apply the owner-authorized linked successor Change Execute correction for
-Feedback Item 51 and Review Findings 11, 12, and 14, then continue
-automatically into bounded Change Review. Review Finding 13 is this item-local
-pointer correction. This pointer does not grant acceptance, completion, push,
+Before `add-toolkit-installation` can advance, the owner must identify its real
+target project and separately authorize assessment and installation writes.
+Then Change Update must reconcile its preserved pending plan with the accepted
+architecture and unresolved plan-review findings, followed by Plan Review.
+Item 8 remains Proposed until those prerequisites are satisfied. This pointer
+does not grant planning, assessment, installation, execution, push,
 publication, or deployment authority.

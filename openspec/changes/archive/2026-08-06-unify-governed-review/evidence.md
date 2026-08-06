@@ -2025,3 +2025,43 @@
 - **Result:** Every Automated Evidence and Human Acceptance label has a current
   terminal result. The reviewed corrected delivery is accepted and eligible
   for the already requested Change Complete workflow.
+
+## Completion and archive
+
+- **Accepted checkpoint:** `8aad78948d4b20ead810fe9a661851490a74c17a`;
+  clean worktree; OpenSpec CLI `1.6.0`; all 95 tasks complete.
+- **Completion guards:** Fresh status, supported Apply instructions, strict
+  target validation, direct comparison of all nine deltas with their accepted
+  specifications, and a temporary-copy archive passed. The temporary result
+  contained 45 additions, 1 modification, 24 removals, and 21 renames; no
+  temporary replacement requirement remained. Every current Automated
+  Evidence and Human Acceptance label had a truthful terminal result.
+- **Links and overlap:** The active change contained no Markdown or image links
+  requiring archive-relative rewriting. The target archive path was absent,
+  the worktree was clean, and no concurrent overlap affected the accepted
+  specs, archive, evidence, or roadmap claims.
+- **Synchronization and archive:** OpenSpec synchronized nine capability
+  deltas, created the new `governed-review` accepted capability, and archived
+  the change at
+  `openspec/changes/archive/2026-08-06-unify-governed-review/`. The actual
+  operation reported 45 additions, 1 modification, 24 removals, and 21
+  renames.
+- **Roadmap effect:** Roadmap item 7 is Done and links this archive. Item 8
+  remains Proposed because its owner-selected real target, separate assessment
+  and installation authority, required plan update, and Plan Review remain
+  outstanding. The next-action pointer now names those prerequisites without
+  starting successor work.
+- **Limitations:** Completion does not install, upgrade, push, publish, deploy,
+  or authorize the successor. OpenSpec's future behavior remains outside this
+  proof; the accepted Operations protocol therefore retains the direct
+  archive-applicability comparison.
+- **Final validation:** OpenSpec 1.6.0 repository-wide strict validation passes
+  all 13 current items: two active changes and eleven accepted capabilities.
+  Archive-generated extra EOF blank lines in eight synchronized specs were
+  removed as formatting-only completion cleanup, after which
+  `git diff --check`, strict UTF-8 decoding, archive-path checks, and the
+  roadmap archive link pass. OpenSpec 1.8.0 validates all accepted
+  capabilities but reports pre-existing incomplete `MODIFIED` requirements in
+  the separate active `strengthen-project-exploration` change; that unrelated
+  pending-plan limitation does not affect this archive or the installed 1.6.0
+  completion result.

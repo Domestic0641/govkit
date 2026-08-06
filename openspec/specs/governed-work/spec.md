@@ -301,6 +301,7 @@ or authorize mutation.
   or strategy
 - **THEN** the agent encourages `roadmap-develop` and does not perform the work
   prompt-driven unless the owner records the explicit bypass
+
 ### Requirement: Canonical concise governance surfaces
 The kit SHALL assign each instruction contract one canonical owner:
 
@@ -476,6 +477,7 @@ the repository for stale terminology before completion.
 - **THEN** it retains its existing target, phase, mutation boundary, upstream
   composition, review ownership, proof obligations, and lifecycle stop unless
   another requirement in the approved change explicitly modifies them
+
 ### Requirement: Governed actions run to a canonical stop
 The governance contract SHALL require an approved governed-skill phase to
 continue through its complete approved scope. Every handoff SHALL state
@@ -825,27 +827,79 @@ decision.
   global concurrency lock
 
 ### Requirement: Shared rules have one operational owner
-Each shared governance rule SHALL have one operational source. Exact
-owner-override eligibility, wording, limits, risk disclosure, and non-waivable
-controls SHALL be defined only in governance. Shared roadmap start,
-missed-status, early-planning, and next-item rules SHALL be defined only in the
-roadmap standard.
 
-Root instructions, other standards, and lifecycle skills SHALL link to the
-shared source and state only their local trigger, record, or workflow effect.
-Specifications MAY define observable behavior but SHALL NOT become a second
-operational procedure.
+Cross-cutting operational rules SHALL have one canonical owner and SHALL be
+linked rather than copied. The shared review-and-response standard SHALL own
+only the common procedure library: automatic governed-mutation and eligible
+human-triggered review, Preflight, target-specific review baselines, isolated
+or bounded Stage 1, Stage 2, contained packets, no-item fast path, stop/re-entry
+and convergence, proportional Roadmap and Plan Review rigor, response classes,
+complete impact assessment, governing responses, source and authority
+preservation, scoped acceptance responsibility, correction returns, and owner-
+response re-entry. It SHALL have no independent operational entry. Governance
+and the owning skill SHALL qualify entry, target, authority, records, and
+lifecycle-specific behavior. The operations standard SHALL own governed-workflow-
+run checkpoint mechanics and linked cross-owner successors. A neutral isolated-
+agent profile standard and declarative configuration SHALL own shared profile
+semantics and harness-specific model and reasoning mappings. Documentation SHALL retain ownership of the fresh-reader
+rubric, packet, triggers, timing, and comment handling outside lifecycle review.
 
-#### Scenario: A lifecycle skill applies an owner override
-- **WHEN** a lifecycle skill needs to decide whether an owner override is valid
-- **THEN** it applies the governance rule and records only its phase-specific
-  result instead of restating the waiver policy
+Every delivered skill SHALL keep an early `Required context` section naming
+root instructions, conditional Governance loading, target-specific artifacts,
+and the current packet that must always be established. It SHALL follow with
+`Consult when applicable`, retaining exact anchored standard sections and
+installed upstream workflows with the trigger for each. These references SHALL
+remain visible near the procedure rather than moving to a detached appendix,
+and detailed shared procedure SHALL stay in the standards. In particular,
+Roadmap Develop SHALL name
+`openspec-explore`; Change Initiate SHALL name `openspec-explore`,
+`openspec-propose`, `openspec-new-change`, and `openspec-continue-change` while
+stating that Propose is the default and item-by-item planning requires explicit
+owner request or confirmation; Change Update SHALL say to invoke
+`openspec-update-change` and follow its artifact discovery and revision
+instructions; Change Execute SHALL name `openspec-apply-change`; and Change
+Review SHALL name `openspec-verify-change`.
 
-#### Scenario: Initiation and completion apply roadmap start or next-item rules
-- **WHEN** initiation or completion must decide whether an item may start or
-  what should happen to the declared next item
-- **THEN** it applies the roadmap standard and states only the planning or
-  completion action that follows
+The Operations standard SHALL own one canonical archive-applicability
+protocol for any governed workflow that plans or reviews changed delta
+specifications. The protocol SHALL record the OpenSpec version, compare changed
+`MODIFIED` requirements with current accepted requirements, preserve still-
+valid scenarios, require explicit supported replacement operations for
+intentional scenario-set replacement, and fail closed when validator and
+archive guards disagree. Change Update, Plan Review, and Change Review SHALL
+link and invoke that protocol at their local gates without copying its shared
+procedure.
+
+Governance SHALL own lifecycle qualification, input meaning, authority, scope,
+routing, transitions, declarations, and stops. Roadmap Develop, Plan Review,
+and Change Review SHALL own review and Stage 2 dispositions for their eligible
+stable targets. Change Update and Change Execute SHALL own authorized mutation
+and impact return. Owners SHALL retain material choices, expanded authority,
+acceptance, and overrides.
+
+#### Scenario: Review behavior is needed by several skills
+- **WHEN** Roadmap Develop, Plan Review, and Change Review require the same mode, stage, authority, or convergence rule
+- **THEN** the shared standard owns the rule and each skill links it with only local entry, write, record, and stop behavior
+
+#### Scenario: A skill relies on a shared or upstream rule
+- **WHEN** an affected skill needs a standard section or installed OpenSpec action
+- **THEN** `Consult when applicable` names the exact path or workflow, trigger, and purpose without copying the shared procedure or requiring unrelated rules up front
+
+#### Scenario: Several lifecycle gates need archive-applicability proof
+- **WHEN** changed delta specifications pass through Update, Plan Review, or Change Review
+- **THEN** Operations owns the complete protocol and each skill links it while stating only its local trigger, consequence, and route
+
+#### Scenario: Two isolated roles need model and reasoning selection
+- **WHEN** a lifecycle review owner and a fresh reader run in the same harness
+- **THEN** each workflow selects its semantic profile through the shared interface while role-owned standards retain task and packet meaning
+
+#### Scenario: Raw owner input arrives
+- **WHEN** a message must be classified and routed before a review target is eligible
+- **THEN** Governance remains the router and the review standard does not create a competing controller
+
+#### Scenario: Bounded correction is warranted
+- **WHEN** Stage 2 proves an exact correction fits existing authority
+- **THEN** the review owner routes the mutation workflow, receives its factual result, and retains the decisions about review scope and stability
 
 ### Requirement: Owner-facing governance uses plain language
 Owner-facing governance instructions SHALL use familiar words, direct
@@ -925,77 +979,33 @@ owner waiver and known limitation.
   missing or incomplete entry
 
 ### Requirement: Owner controls post-execution feedback handling
-The governance contract SHALL distinguish feedback from direction for owner
-input about complete plans and executed work. Feedback SHALL request
-assessment and a governing recommendation without mutation authority. Clear
-direction SHALL authorize the smallest bounded correction it identifies,
-subject to ordinary scope, consequence, safety, and lifecycle rules. Material
-input that could reasonably be either SHALL be clarified before mutation.
 
-The governing agent SHALL classify the requested correction as within the
-existing intended result or as a substantive change to that result. For
-planning, a correction within existing intent improves expression without
-changing what is planned; for execution, it aligns delivery to the approved
-plan. A substantive change of intent changes what the plan is intended to
-achieve and SHALL revise the plan before delivery aligns to the new result.
-Intent classification SHALL NOT replace separate consequence and authority
-assessment.
+After completed delivery, Change Review SHALL receive human input directly in
+Stage 2 and Stage 1 agent findings separately, then SHALL disposition them
+before mutation or acceptance. The owner SHALL retain every consequential decision and authority
+expansion but SHALL NOT be asked for redundant approval when an exact bounded
+correction is already covered by qualified presiding-workflow authority.
 
-The governing agent SHALL request human judgment only when evidence,
-applicable requirements and standards, and existing owner decisions do not
-determine one authorized response; more than one credible response remains;
-and the choice affects a consequential boundary. The request SHALL state the
-exact decision, credible options, material consequences, evidence and
-uncertainty, the recommended option and reason, and what remains blocked.
+Feedback SHALL remain assessment-only. Qualified Direction SHALL be applied
+only after Governance rechecks exact target, scope, effects, and safety. A
+materially changed result SHALL require impact assessment and applicable owner
+authority before mutation.
 
-Before execution, the governing workflow SHALL record material feedback,
-independent review, dispositions, decisions, and revisions in
-`plan-review.md`. Once execution begins, it SHALL record material feedback and
-findings in `findings.md` and proof in `evidence.md`.
+#### Scenario: Feedback requests assessment only
+- **WHEN** the owner comments on completed delivery without directing a correction
+- **THEN** Change Review assesses and recommends without mutation
 
-Ordinary completed execution with no new owner feedback SHALL continue to
-fresh independent review under the existing lifecycle contract.
+#### Scenario: Bounded defect is already within authority
+- **WHEN** review verifies an implementation error whose correction is required by the stable plan and covered by execution authority
+- **THEN** Stage 2 routes Change Execute automatically and reviews its return
 
-#### Scenario: Owner requests assessment
-- **WHEN** the owner presents an observation, concern, or suggestion without directing a correction
-- **THEN** the governing agent investigates as needed and recommends no change or the smallest correction without treating the feedback as mutation authority
+#### Scenario: Feedback changes intended result
+- **WHEN** owner input would change protected plan meaning or introduce a consequential unresolved effect
+- **THEN** Change Review records impact and requests exact authority or judgment before mutation
 
-#### Scenario: Owner directs correction within existing intent
-- **WHEN** the owner clearly directs a correction that preserves the intended result and no unresolved consequential choice remains
-- **THEN** the governing workflow takes the smallest authorized lifecycle route without asking whether the owner wanted assessment instead
-
-#### Scenario: Owner changes intended result
-- **WHEN** direction changes the result or product the plan is intended to achieve
-- **THEN** the governing workflow routes planning through Change Update before execution aligns delivery to the revised intent
-
-#### Scenario: Material input is ambiguous
-- **WHEN** the input could reasonably be feedback or direction and the alternatives would produce materially different action
-- **THEN** the governing agent explains the ambiguity and obtains clarification before mutation
-
-#### Scenario: Within-intent approach has a new consequence
-- **WHEN** an approach correction preserves the intended result but introduces a consequential effect outside existing authority
-- **THEN** the agent requests the required human judgment rather than treating intent preservation as sufficient authority
-
-#### Scenario: Evidence resolves possible human judgment
-- **WHEN** focused investigation determines one response from evidence, requirements, standards, and existing owner decisions
-- **THEN** the agent resolves and records the item without asking the owner to decide it again
-
-#### Scenario: Human judgment remains necessary
-- **WHEN** more than one credible response remains and the choice materially affects a consequential boundary
-- **THEN** the agent presents the exact decision, options, consequences, evidence, recommendation, and blocked effect
-
-#### Scenario: Feedback arrives before execution
-- **WHEN** material human feedback or independent review concerns a complete pre-execution plan
-- **THEN** the governing workflow records it and its disposition in `plan-review.md`
-
-#### Scenario: Feedback arrives after execution begins
-- **WHEN** material human feedback or review findings concern executing or executed work
-- **THEN** the governing workflow records the items in `findings.md` and the resulting proof in `evidence.md`
-
-#### Scenario: Completed execution receives no feedback
-- **WHEN** execution completes and no material owner feedback changes the
-  delivered result
-- **THEN** the normal next action remains fresh `change-review`
+#### Scenario: Owner responds after a stop
+- **WHEN** the owner supplies approval, decision, changed Direction, decline, or deferral
+- **THEN** the response re-enters Governance qualification or shared assessment rather than jumping directly to mutation
 
 ### Requirement: Full labels and list-first durable records
 Current canonical governance guidance SHALL use full stable numbered labels
@@ -1287,3 +1297,70 @@ choice, risk, effect, or scope.
   affected requirements, decisions, implementation, documentation,
   dependencies, validation, evidence, acceptance, and risk surfaces for the
   mutation workflow and later review owner
+
+### Requirement: Human and agent review input share disposition but not authority
+
+Review input SHALL use the same source-preserving handling method at an active
+Roadmap, Plan, or Change Review gate. Eligible human Feedback and qualified
+human Direction SHALL enter Stage 2 directly. Upstream verification output and
+review-workflow findings SHALL originate in Stage 1. The method SHALL preserve
+source, stable label, evidence, confidence or limitation, and suggested remedy.
+
+Stage 2 SHALL use one evidence, protected-meaning, consequence, and disposition
+method while keeping authority distinct. That method SHALL include the full
+impact assessment, response classification, governing response,
+affected-surface set, disposition, authority determination, and lifecycle
+route. Feedback and agent findings SHALL be advisory; qualified Direction MAY
+supply exact authority; and the presiding workflow MAY already possess
+authority for a bounded correction. No source or recommendation SHALL be
+converted into a broader authority class for convenience.
+
+A human request to perform review SHALL authorize review-owned inspection,
+findings, recommendations, dispositions, records, and exact governed-workflow-
+run checkpointing only. It
+SHALL NOT imply permission for roadmap, planning, implementation, acceptance,
+or completion mutation unless the same Direction separately grants that exact
+qualified authority.
+
+#### Scenario: Human and review workflow suggest the same optimization
+- **WHEN** both sources propose a bounded improvement
+- **THEN** the review workflow preserves both sources, records one disposition, and relies only on separately qualified authority for mutation
+
+#### Scenario: Human Direction authorizes an exact correction
+- **WHEN** the owner clearly directs one correction within the current lifecycle target
+- **THEN** Governance qualifies its scope and effects before Stage 2 routes mutation
+
+#### Scenario: AI finding proposes a material replan
+- **WHEN** an agent finding recommends a substantively different plan
+- **THEN** the review workflow records impact and recommendation and stops for human authority or judgment
+
+#### Scenario: Human triggers review without correction authority
+- **WHEN** the owner requests review but does not direct implementation of its recommendations
+- **THEN** the owning wrapper may generate findings and recommendations but every correction waits for qualified owner approval
+
+### Requirement: State declarations use the canonical point-form presentation
+
+Every pre-mutation state declaration SHALL render the complete canonical
+declaration as one Markdown bulleted list in canonical field order. Every field
+SHALL occupy its own bullet, use its canonical label in bold followed by a
+colon, and place its lifecycle-specific value on that same line. A skill SHALL
+link this shared schema and supply exact values rather than restating the
+fields as prose or a comma-separated instruction.
+
+The declaration SHALL contain `Phase`, `Lifecycle position / gate`, `Approval
+evidence`, `Mode`, `Change / roadmap`, `Approved scope`, and `Checkpoint /
+commit`, in that order. The final footer SHALL use the same point-form
+presentation and order for its shared fields, omit `Approved scope`, add `Next
+recommended action`, and retain the separate `Control returned because` line.
+
+#### Scenario: A governed phase begins mutation
+- **WHEN** a lifecycle skill has qualified exact mutation authority and is ready to change state
+- **THEN** it emits every declaration field as one bold-labeled Markdown bullet in canonical order before the mutation
+
+#### Scenario: A prompt-driven documentation write begins
+- **WHEN** a bounded documentation-only write uses `Phase: None`
+- **THEN** its declaration uses the same point-form schema with exact prompt-driven values
+
+#### Scenario: Control returns from a governed action
+- **WHEN** a final response reports the current frame
+- **THEN** its footer preserves the same bullet-and-label presentation while applying the footer-specific field set

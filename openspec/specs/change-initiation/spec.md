@@ -176,42 +176,53 @@ are recorded. It SHALL NOT begin implementation.
 - **THEN** Initiation follows that workflow and adds only Governance Kit qualification, authority, standards, review, validation, checkpoint, and handoff behavior
 
 ### Requirement: Execution-approved initiation boundary
-The pending plan SHALL NOT authorize implementation until the owner invokes
-`change-execute` for its current complete unchanged checkpoint or explicitly
-requests plan-only approval. Execution invocation SHALL constitute
-plan-and-execute approval and SHALL permit recording that approval and
-continuing into Apply without another routine approval.
 
-After plan-only approval or execution entry, initiation SHALL be terminal for
-that change. Later material planning revision SHALL use `change-update`.
+The pending plan SHALL NOT authorize implementation until automatic Plan
+Review has returned a stable result and the owner invokes `change-execute` for
+that current complete unchanged checkpoint or explicitly requests plan-only
+approval. Execution invocation SHALL constitute plan-and-execute approval only
+after the Plan Review and Change Execute gates pass.
+
+After Change Initiate creates one unpublished governed-workflow-run working commit and
+automatically hands off the first complete plan, initiation SHALL be terminal
+for that change. Plan Review Stage 2 MAY fold its review record
+into that commit and finalize one durable commit, but SHALL NOT fold any plan
+mutation into the Initiation-owned run. If Plan Review routes Change Update, it
+SHALL first finalize the Initiation-owned
+predecessor run; Change Update SHALL open a linked `update:` successor run, and the
+presiding review owner MAY bounded-review that successor without
+resuming the isolated reviewer. Later planning
+revision SHALL use `change-update` and return automatically to Plan Review.
+
+Any authorization covering a sequence through execution SHALL record action
+permission separately from whether work may continue immediately in the same
+session. A stable plan SHALL stop before execution when continuation is not
+explicitly authorized, even if execution permission will otherwise remain
+available for a later invocation.
 
 #### Scenario: Owner invokes execution
-- **WHEN** the owner invokes execution for a complete unchanged dependency-ready pending plan
-- **THEN** execution records approval and proceeds into Apply without a separate approval response
+- **WHEN** the owner invokes execution for a stable Plan-Reviewed, complete, unchanged, dependency-ready plan
+- **THEN** execution records approval and proceeds into Apply without a separate routine approval response
 
-#### Scenario: Plan awaits feedback or execution
-- **WHEN** an Apply-ready pending plan passes its quality gate
-- **THEN** initiation checkpoints it, invites feedback or execution, and does not implement
+#### Scenario: First plan awaits review
+- **WHEN** an Apply-ready first plan passes Initiation's completeness and validation gate
+- **THEN** Initiation creates the working commit, hands it automatically to Plan Review Preflight, and does not invite execution or implement
 
 #### Scenario: Owner requests plan-only approval
-- **WHEN** the owner approves the current plan without execution
-- **THEN** initiation records and checkpoints that decision and stops before Apply
+- **WHEN** the owner approves the current stable plan after Plan Review without execution
+- **THEN** the applicable planning record checkpoints that decision and stops before Apply
 
 #### Scenario: Unfinished initial planning continues
 - **WHEN** artifacts remain incomplete or owner input arrives before the first complete plan exists
-- **THEN** initiation continues the same planning action without invoking Update
+- **THEN** Initiation continues the same planning action without invoking Update or Plan Review
 
 #### Scenario: Completed initiation receives later feedback
 - **WHEN** the first complete plan exists and a planning artifact needs revision
-- **THEN** initiation refuses re-entry and directs the correction to `change-update`
+- **THEN** Initiation refuses re-entry and the applicable review or Update route owns the correction
 
-#### Scenario: Completed initiation receives implementation request
-- **WHEN** initiation is terminal and the owner asks to implement the approved plan
-- **THEN** initiation redirects to `change-execute`
-
-#### Scenario: Question concerns completed initiation
-- **WHEN** the owner asks a read-only question without invoking another workflow
-- **THEN** the response remains prompt-driven and uses the durable plan only as evidence
+#### Scenario: Implementation is requested before review stabilizes
+- **WHEN** the owner asks to implement a plan that has not reached a stable Plan Review result
+- **THEN** the request returns to Plan Review instead of bypassing the gate
 
 ### Requirement: Delivery-only tasks and evidence dependencies
 Initiation SHALL map only implementation, required documentation, cleanup,
@@ -331,153 +342,97 @@ an exhaustive inventory.
 
 ### Requirement: Proportional independent change-plan review
 
-Change Initiate SHALL autonomously classify independent review after the first
-complete Apply-ready plan exists and before the approval boundary. It SHALL
-classify review as `required`, `recommended`, or `not needed` from
-consequences, uncertainty, reversibility, and decision cost rather than count
-or document length. It SHALL record the classification and reasons.
+Change Initiate SHALL identify the first complete Apply-ready plan, freeze its
+run base, working tree, roadmap trace, and scope-packet dependencies, and automatically hand it
+to Plan Review. Plan Review SHALL always select isolated read-only Stage 1 for
+that first plan and SHALL select proportional rigor from scope, risk,
+complexity, uncertainty, reversibility, invalidated claims, and credible
+alternative value.
 
-Review SHALL be required when unresolved defects could materially affect
-outcome, architecture, permissions, data, public contracts, external systems,
-migration, operations, strategic sequence, dependencies, risk, proof,
-acceptance, or another difficult-to-recover boundary. Review SHALL be
-recommended when material benefit is credible but residual risk is bounded.
-Review MAY be not needed only for simple, reversible, established-pattern work
-with direct proof and no consequential boundary or unresolved alternative.
+Initiation SHALL NOT classify review as `required`, `recommended`, or `not
+needed`, select a reviewer, disposition findings, or correct the plan after
+handoff.
 
-#### Scenario: Consequential plan requires review
-- **WHEN** the complete plan contains a consequential architecture, permission, data, public, external, migration, operational, dependency, risk, proof, or acceptance decision
-- **THEN** Change Initiate records `required` with the concrete triggers and runs independent review before Apply readiness
+#### Scenario: Consequential first plan is complete
+- **WHEN** a complete plan contains consequential architecture, permission, data, public, external, migration, operational, dependency, risk, proof, or acceptance decisions
+- **THEN** Initiation freezes it and Plan Review selects appropriately deep isolated first-plan review
 
-#### Scenario: Borderline plan recommends review
-- **WHEN** independent challenge has credible material benefit but the residual risk of proceeding without it is bounded
-- **THEN** Change Initiate records `recommended` with reasons and follows the shared recommendation path
+#### Scenario: Simple first plan is complete
+- **WHEN** a plan is simple, reversible, established-pattern, and directly provable
+- **THEN** it still receives isolated first-plan Stage 1 while proportional rigor may remain at Verification
 
-#### Scenario: Simple plan skips review
-- **WHEN** the plan is simple, reversible, follows an established pattern, has direct proof, and has no consequential boundary or unresolved alternative
-- **THEN** Change Initiate records `not needed` with a concise reason and proceeds through its ordinary quality gate
-
-#### Scenario: Size alone does not trigger review
-- **WHEN** a plan is long or has many files or tasks but no consequential trigger
-- **THEN** Change Initiate does not classify review solely from those counts
-
-### Requirement: Initiation uses one advisory review round
-
-When review runs, Change Initiate SHALL select an isolated reviewer before
-building the shared packet containing the complete plan, challenge
-instructions, relevant evidence, and output contract. The reviewer SHALL
-remain read-only and advisory. Initiation SHALL disposition the findings,
-resolve evidence, obtain any required owner judgment, and reconcile the plan,
-but SHALL NOT launch a second independent reviewer because corrections changed
-a reviewed surface.
-
-#### Scenario: Reviewer challenges the first complete plan
-- **WHEN** required or accepted recommended review runs
-- **THEN** one isolated reviewer returns prioritized findings, evidence or confidence, suggested remedies, and a verdict without editing artifacts
-
-#### Scenario: Initiation reconciles reviewer findings
-- **WHEN** the review returns actionable findings
-- **THEN** Initiation records governing dispositions and applies only authorized corrections without another independent-review round
-
-#### Scenario: Reviewer flags possible human judgment
-- **WHEN** the reviewer labels a possible consequential choice
-- **THEN** Initiation applies the governing-agent test and asks the owner only if evidence and existing authority do not determine one response
-
-#### Scenario: Manual review is required
-- **WHEN** required review cannot run automatically
-- **THEN** Initiation checkpoints the current plan, records pending review, and supplies the same packet for manual independent review in a fresh task
-
-#### Scenario: Self-review is available
-- **WHEN** no isolated reviewer is available but the planning agent can inspect its own work
-- **THEN** any self-review is labeled advisory and does not satisfy independent review
+#### Scenario: Size alone does not determine rigor
+- **WHEN** a first plan is long or has many tasks but little consequential uncertainty
+- **THEN** Plan Review does not select review rigor solely from those counts
 
 ### Requirement: Initiation creates the first complete plan and delegates later edits
 
 Change Initiate SHALL explicitly select and follow the applicable installed
-upstream workflow: `openspec-explore`, `openspec-propose`,
-`openspec-new-change`, `openspec-continue-change`, or `openspec-ff-change`.
-Those upstream workflows SHALL own their planning-artifact mechanics.
-Initiation SHALL own target qualification, initial planning authority,
-standards, autonomous review, validation, checkpoint, and handoff. Once the
-first complete plan exists, any later planning-artifact edit SHALL use
-Governance Kit Change Update and upstream `openspec-update-change`, including
-feedback received in the same session.
+upstream planning workflow: `openspec-explore` for required pre-authoring
+exploration; `openspec-propose` by default for a new one-pass complete plan;
+`openspec-continue-change` for an existing incomplete artifact set;
+or item-by-item `openspec-new-change` followed by
+`openspec-continue-change` only when the owner explicitly requests that route
+or confirms it after the agent explains why material uncertainty makes
+intermediate artifact review useful. Those upstream
+workflows SHALL own their artifact mechanics. Initiation SHALL own target qualification, initial planning
+authority, standards, validation, freeze, working commit, and handoff, but SHALL
+NOT own or perform independent review. Once the first complete plan exists,
+Initiation SHALL automatically hand its frozen provisional tree to Plan Review
+and become terminal for that change. Any later planning-artifact edit SHALL
+use Change Update, including feedback received in the same session.
 
 #### Scenario: Initial artifacts do not exist
 - **WHEN** the authorized change lacks its first complete Apply-ready plan
-- **THEN** Initiation selects the suitable upstream creation workflow and remains responsible through first-plan completion
+- **THEN** Initiation uses `openspec-propose` unless the owner has explicitly requested or confirmed item-by-item New plus Continue and remains responsible through first-plan completion and checkpoint
+
+#### Scenario: Ambiguity may benefit from intermediate owner review
+- **WHEN** material uncertainty makes review of one artifact useful before later artifacts are created
+- **THEN** Initiation explains why, asks the owner to confirm item-by-item planning, and uses Propose if that exceptional route is not confirmed
 
 #### Scenario: Human feedback arrives after completion
 - **WHEN** a complete Apply-ready plan exists and the owner supplies feedback or correction direction before execution
-- **THEN** Initiation routes any planning-artifact edit through Change Update rather than reopening direct artifact authorship
+- **THEN** the input enters Plan Review Stage 2 directly and any authorized planning-artifact edit uses Change Update before returning automatically to Plan Review
 
-#### Scenario: Direct Plan Review is requested
-- **WHEN** the owner invokes Plan Review for the eligible completed plan
-- **THEN** the direct skill runs independently of Initiation's earlier autonomous classification and any resulting planning edit uses Change Update
+#### Scenario: First plan becomes complete
+- **WHEN** the first complete Apply-ready plan passes Initiation's validation gate
+- **THEN** Initiation freezes it in the working commit and hands it automatically to Plan Review Preflight; Preflight owns mode selection and must select isolated Stage 1 for that first-plan identity
 
 ### Requirement: Initiation preserves the governed frame and protected plan meaning
+
 Change Initiation SHALL remain the planning owner while the first complete
 Apply-ready plan is incomplete. It SHALL preserve related Questions and
-Feedback in the planning frame, use its selected upstream artifact-creation
-workflow for authorized planning input, and SHALL NOT redirect incomplete-plan
+Feedback in that frame, use its selected upstream artifact-creation workflow
+for authorized planning input, and SHALL NOT redirect incomplete-plan
 Feedback to Plan Review or Change Update.
 
-While that planning frame remains reliable, Initiation SHALL handle related
-read-only input and continue already-authorized planning without rereading full
-Governance. After Initiation checkpoints a complete eligible plan, a separately
-invoked Change Execute SHALL inherit the reliable target, roadmap relationship,
-approved plan meaning, authority evidence, dependencies, and checkpoint,
-perform its own exact gate, and update the lifecycle position only if that gate
-passes. Initiation SHALL NOT invoke execution or treat its footer as execution
-authority.
-
-When planning input may change a settled consequential element already recorded
-in an artifact, Initiation SHALL apply the shared protected-plan and impact-
-reconciliation method across every affected requirement, design decision,
-task, documentation action, evidence claim, acceptance claim, dependency,
-risk, and roadmap trace before mutation. It SHALL apply only authorized
-planning corrections and SHALL preserve the current independent-review
-classification, method, owner, and one-round boundary after the first complete
-plan passes its Apply-readiness gate.
+While that frame remains reliable, Initiation SHALL handle related read-only
+input and continue already-authorized planning without rereading full
+Governance. It SHALL reconcile consequential planning input across every
+affected requirement, decision, task, documentation action, evidence and
+acceptance claim, dependency, risk, and roadmap trace before mutation. After
+Initiation checkpoints the complete plan, Plan Review SHALL inherit the
+reliable target, roadmap relationship, protected plan meaning, authority
+evidence, dependencies, and checkpoint and run its own exact gate. Initiation
+SHALL NOT review the plan, invoke execution, or treat its footer as review or
+execution authority.
 
 #### Scenario: Question arrives while the plan is incomplete
-- **WHEN** the owner asks a related Question before every Apply-required
-  artifact is complete
-- **THEN** Initiation answers read-only, preserves the planning frame, and
-  continues the selected artifact workflow when approved work remains
+- **WHEN** the owner asks a related Question before every Apply-required artifact is complete
+- **THEN** Initiation answers read-only, preserves the planning frame, and continues authorized planning when work remains
 
 #### Scenario: Feedback arrives while the plan is incomplete
 - **WHEN** the owner supplies Feedback about an incomplete first plan
-- **THEN** Initiation assesses it as planning input and recommends or applies
-  only an authorized correction without invoking Plan Review or Change Update
-
-#### Scenario: Authorized planning continues in the established frame
-- **WHEN** Initiation has a reliable planning frame and related input changes
-  no protected meaning, authority, scope, risk, consequence, or checkpoint
-- **THEN** it handles the input and continues approved planning without
-  rereading full Governance
+- **THEN** Initiation assesses it as planning input and applies only an authorized correction without invoking Plan Review or Change Update
 
 #### Scenario: Planning direction changes a settled mechanism
-- **WHEN** Direction during Initiation replaces a settled mechanism already
-  recorded in the incomplete plan
-- **THEN** Initiation reconciles all affected planning surfaces and obtains any
-  missing decision before changing the artifacts
+- **WHEN** Direction during Initiation replaces a settled mechanism already recorded in the incomplete plan
+- **THEN** Initiation reconciles all affected planning surfaces and obtains any missing decision before changing the artifacts
 
-#### Scenario: First complete plan reaches review classification
-- **WHEN** every Apply-required artifact is complete, coherent, and strictly
-  valid after intake reconciliation
-- **THEN** Initiation applies the unchanged independent-review method and
-  retains planning ownership through its existing review and checkpoint gate
+#### Scenario: First complete plan reaches its gate
+- **WHEN** every Apply-required artifact is complete, coherent, and strictly valid
+- **THEN** Initiation checkpoints and freezes the plan and automatically hands it to Plan Review, which owns isolated first-plan Stage 1, Stage 2, and stability
 
-#### Scenario: Exact execution request inherits the planning frame
-- **WHEN** Initiation has checkpointed a complete eligible plan and the owner
-  separately invokes Change Execute as the recorded exact next action
-- **THEN** Execute inherits the reliable frame without rereading full
-  Governance, runs its exact eligibility and authority gate, and enters
-  execution only if that gate passes
-
-#### Scenario: Input changes roadmap strategy
-- **WHEN** reconciliation would change the roadmap objective, item outcome,
-  sequence, dependency, boundary, or planned proof
-- **THEN** Initiation stops the planning mutation and routes the strategy to
-  `roadmap-develop`
+#### Scenario: Execution is requested after stable review
+- **WHEN** Plan Review has returned a stable unchanged plan and the owner invokes Change Execute
+- **THEN** Execute inherits the reliable frame and runs its own eligibility, authority, overlap, and safety gate
