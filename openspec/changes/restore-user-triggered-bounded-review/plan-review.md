@@ -436,3 +436,40 @@
   accurately require relationship-aware remediation and validation.
 - **Result:** `Stable`; return to Change Execute under the existing exact
   remediation authority.
+
+## Update run 9: centralize roadmap-impact discovery in Plan Review
+
+- **Owner Direction:** Confirm the prior Stage 2 ownership assessment and
+  clarify that Change Update does not need to discover roadmap consequences;
+  discovery can live entirely in Plan Review Stage 1.
+- **Correction:** Initiate now supplies the first complete plan and roadmap
+  trace without assessing roadmap consequences. Update applies only the exact
+  correction packet already dispositioned by Plan Review Stage 2, preserves
+  the trace, and returns the complete plan without independent discovery.
+  Plan Review Stage 1 is the sole detector of complete-plan roadmap impact;
+  Stage 2 alone classifies it, recommends Roadmap Develop, and owns the
+  update-now or defer/skip decision route.
+- **Affected planning surfaces:** Proposal, design, Change Initiation, Change
+  Update, Plan Review, and Roadmap Development deltas; tasks; this record.
+  Review-entry behavior, canonical layers, mechanical roadmap transitions,
+  correction convergence, acceptance, and completion boundaries are preserved.
+- **Archive applicability:** The modified requirements retain their existing
+  scenario sets while moving only discovery and disposition ownership. No
+  accepted eligibility, trace, update mechanics, review gate, or roadmap
+  mutation scenario is removed.
+
+## Review run 9: bounded focused recheck
+
+- **Entry and classification:** Automatic Change Update return with
+  `automatic` provenance, `bounded` coverage, and Focused rigor. The ownership
+  correction spans known planning surfaces, is reversible, has no external or
+  implementation effect yet, and is directly provable through owner-specific
+  negative and positive contract assertions.
+- **Stage 1:** The plan now has one detection owner and one disposition owner.
+  Initiate and Update cannot make roadmap recommendations or ask the owner for
+  alignment choices. Every complete plan still reaches Plan Review, where
+  Stage 1 compares all roadmap-layer facts and Stage 2 owns the response.
+- **Stage 2:** No further correction or decision remains. The reopened tasks
+  accurately scope execution and evidence.
+- **Result:** `Stable`; return to Change Execute for exact remediation under the
+  existing authority.

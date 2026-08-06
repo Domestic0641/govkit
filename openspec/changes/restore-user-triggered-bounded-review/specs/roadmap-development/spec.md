@@ -16,10 +16,11 @@ primary real-use proof without pre-writing change-layer plans. The roadmap
 SHALL remain the sole canonical roadmap-layer artifact; briefs and manual
 flowcharts MAY remain noncanonical snapshots.
 
-Stage 2 SHALL distinguish no roadmap-layer effect from changed or uncertain
-objective, item identity/link, sequence, dependency, lifecycle status, inter-
-item boundary, or later-item relationship. Initiate and Update SHALL recommend
-Roadmap Develop and ask the owner `update now` or `defer/skip`. Roadmap Develop
+Plan Review Stage 1 SHALL detect whether a complete plan changes or leaves
+uncertainty about objective, item identity/link, sequence, dependency,
+lifecycle status, inter-item boundary, or later-item relationship. Stage 2
+SHALL distinguish no roadmap-layer effect from a detected effect, recommend
+Roadmap Develop, and ask the owner `update now` or `defer/skip`. Roadmap Develop
 SHALL run only when the owner chooses now. A recorded defer/skip choice SHALL
 leave the OpenSpec change standalone, with no current roadmap-fit claim or
 roadmap lifecycle effect.
@@ -60,7 +61,7 @@ an exact correction.
 - **THEN** no roadmap update or Roadmap Develop invocation is required
 
 #### Scenario: Owner chooses roadmap update now
-- **WHEN** Initiate or Update identifies objective or future-sequence impact and the owner chooses update now
+- **WHEN** Plan Review Stage 2 dispositions a detected roadmap-layer effect and the owner chooses update now
 - **THEN** Roadmap Develop owns the qualified roadmap correction before roadmap fit is claimed
 
 #### Scenario: Owner defers roadmap update
@@ -142,8 +143,8 @@ status, inter-item boundaries, and later-item relationships and SHALL NOT be
 kept textually synchronized with change-layer detail.
 
 Roadmap Develop SHALL own an accepted request to change roadmap-layer truth.
-Initiate or Update SHALL recommend it when objective or future sequence is
-affected, while the owner may choose update now or defer/skip. Roadmap Develop
+Plan Review Stage 1 SHALL detect the effect and Stage 2 SHALL recommend Roadmap
+Develop, while the owner may choose update now or defer/skip. Roadmap Develop
 SHALL NOT be invoked merely because an initiated plan becomes more precise
 within the established item boundary or after the owner records deferral.
 

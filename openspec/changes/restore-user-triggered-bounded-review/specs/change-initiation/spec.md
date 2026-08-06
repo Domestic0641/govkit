@@ -42,14 +42,11 @@ detail.
 
 The roadmap SHALL remain canonical for objective, item identity and link,
 sequence, dependencies, lifecycle status, inter-item boundaries, and later-
-item relationships. Initiation SHALL verify that the plan fits those facts. Any
-changed or uncertain roadmap-layer fact SHALL produce an
-exact Roadmap Develop recommendation and ask the owner whether to update now or
-defer/skip roadmap alignment. If the owner chooses now, Initiation SHALL route
-to Roadmap Develop before relying on the changed roadmap fact. If the owner
-chooses later/skip, Initiation SHALL record the exact divergence, remove any
-current roadmap-fit claim, continue as standalone change-layer planning, and
-apply no roadmap status, pointer, dependency, completion, or later-item effect.
+item relationships. Initiation SHALL preserve those facts and the source trace
+in the complete plan but SHALL NOT independently assess or disposition roadmap
+impact. It SHALL hand the plan to Plan Review, whose Stage 1 detects any changed
+or uncertain roadmap-layer fact and whose Stage 2 owns the Roadmap Develop
+recommendation and update-now or defer/skip choice.
 Separately authorized mechanical item-status or next-action transitions SHALL
 remain roadmap-layer effects and SHALL NOT make the roadmap canonical for plan
 detail.
@@ -64,11 +61,11 @@ detail.
 
 #### Scenario: Planning changes roadmap-layer truth
 - **WHEN** planning changes or leaves uncertainty about the roadmap objective, identity/link, sequence, dependency, status, inter-item boundary, or later-item relationship
-- **THEN** Initiation recommends Roadmap Develop, explains the exact effect, and asks whether to update now or defer/skip it
+- **THEN** Initiation freezes the complete plan and trace, and Plan Review Stage 1 detects the effect for Stage 2 disposition
 
 #### Scenario: Owner defers roadmap alignment
-- **WHEN** the owner chooses later or skip after Initiation identifies a roadmap-layer effect
-- **THEN** Initiation records the divergence, continues the change as standalone, claims no current roadmap fit, and applies no roadmap lifecycle effect
+- **WHEN** Plan Review Stage 2 presents a roadmap-layer effect and the owner chooses later or skip
+- **THEN** Plan Review records the divergence and may stabilize the change only as standalone with no roadmap lifecycle effect
 
 #### Scenario: Mechanical activation remains authorized
 - **WHEN** the roadmap standard and exact authority permit a mechanical item-status or next-action transition during initiation

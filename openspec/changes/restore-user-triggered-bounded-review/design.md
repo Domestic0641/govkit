@@ -125,10 +125,12 @@ link, sequence, dependencies, lifecycle status, inter-item boundaries, and
 later-item relationships.
 
 Change Initiate and Change Update therefore do not edit the roadmap merely to
-mirror refined plan detail. Their roadmap trace records fit and links to the
-canonical item. Plan Review compares the plan with roadmap-layer constraints
-without requiring textual synchronization. A changed or uncertain roadmap-
-layer fact produces a Roadmap Develop recommendation and an owner choice:
+mirror refined plan detail and do not independently discover or disposition
+roadmap consequences. Initiate supplies the complete plan and roadmap trace;
+Update applies only the exact correction packet already dispositioned by Plan
+Review Stage 2. After either mutation, Plan Review Stage 1 compares the complete
+plan with roadmap-layer constraints and is the sole detector of roadmap-layer
+impact. Stage 2 owns the Roadmap Develop recommendation and owner choice:
 update now, or defer/skip roadmap alignment. “Now” routes through Roadmap
 Develop. “Later/skip” records the exact divergence, removes any current roadmap-
 fit claim, and continues as standalone change-layer work without roadmap

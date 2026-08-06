@@ -67,12 +67,16 @@ plan stability.
 - **WHEN** a correction loop starts from a published or depended-on plan checkpoint
 - **THEN** the checkpoint remains unchanged and all remaining corrections converge in one explicitly linked successor commit
 
-Plan Review Stage 1 SHALL inspect whether a roadmap-linked complete plan fits
-the roadmap layer, while treating the initiated OpenSpec change as canonical
-for change-layer detail. Stage 2 SHALL classify every detected objective or
-future-sequence effect and present the owner with Roadmap Develop `now` or
-`defer/skip`. A recorded deferral MAY yield standalone stability only when the
-plan claims no current roadmap fit and applies no roadmap lifecycle effect.
+Plan Review Stage 1 SHALL be the sole workflow that detects whether a roadmap-
+linked complete plan changes or leaves uncertainty about roadmap-layer truth,
+while treating the initiated OpenSpec change as canonical for change-layer
+detail. Initiate SHALL supply the first plan and trace without disposition;
+Update SHALL apply only a Stage-2-qualified correction packet and return the
+complete plan without independent roadmap-impact discovery. Stage 2 SHALL
+classify every detected roadmap-layer effect and present the owner with Roadmap
+Develop `now` or `defer/skip`. A recorded deferral MAY yield standalone
+stability only when the plan claims no current roadmap fit and applies no
+roadmap lifecycle effect.
 
 When the reviewed plan contains changed delta specifications, Stage 1 SHALL
 independently invoke Operations' canonical archive-applicability protocol and
@@ -147,8 +151,8 @@ dependencies, lifecycle status, inter-item boundaries, and later-item
 relationships without requiring the roadmap item to mirror plan wording.
 
 A plan refinement that preserves every roadmap-layer fact SHALL require no
-roadmap mutation. A changed or uncertain roadmap objective or future sequence
-SHALL be classified as a strategic roadmap effect and presented with an exact
+roadmap mutation. Stage 1 SHALL report a changed or uncertain roadmap-layer
+fact for Stage 2 classification as a strategic roadmap effect and an exact
 Roadmap Develop recommendation plus update-now or defer/skip choice. An owner-
 chosen deferral SHALL permit standalone plan stability only when the plan and
 review record state the exact divergence, claim no current roadmap fit, and

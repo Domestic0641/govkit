@@ -19,15 +19,13 @@ labels and unaffected decisions.
 For a roadmap-linked initiated change, the OpenSpec artifacts SHALL remain
 canonical for detailed change-layer outcome, requirements, design, tasks,
 documentation plan, evidence, and acceptance. Change Update SHALL NOT edit the
-roadmap merely to mirror corrected plan detail. It SHALL verify continued fit
-against roadmap-layer objective, item identity/link, sequence, dependencies,
-lifecycle status, inter-item boundaries, and later-item relationships. Any
-changed or uncertain roadmap-layer fact SHALL produce an
-exact Roadmap Develop recommendation and owner choice. “Now” SHALL route before
-the plan relies on the changed fact. “Later/skip” SHALL record the divergence,
-remove any current roadmap-fit claim, continue as standalone change-layer work,
-and apply no roadmap status, pointer, dependency, completion, or later-item
-effect.
+roadmap merely to mirror corrected plan detail and SHALL NOT independently
+discover, classify, recommend, or disposition roadmap consequences. It SHALL
+apply only the exact correction packet already dispositioned by Plan Review
+Stage 2, preserve the roadmap trace, and return the complete corrected plan to
+Plan Review. Plan Review Stage 1 SHALL detect any changed or uncertain roadmap-
+layer fact; Stage 2 SHALL own the Roadmap Develop recommendation and update-now
+or defer/skip choice.
 
 After any plan mutation, Update SHALL return the run base, working commit,
 implemented findings, affected-surface set, invalidated and preserved claims,
@@ -81,8 +79,8 @@ remediation, which then returns automatically to the originating Change Review.
 
 #### Scenario: Roadmap-layer alignment changes or is uncertain
 - **WHEN** a proposed correction may change the roadmap objective, item identity/link, sequence, dependency, lifecycle status, inter-item boundary, or later-item relationship
-- **THEN** Change Update recommends Roadmap Develop, explains the exact effect, and asks whether to update now or defer/skip it
+- **THEN** Change Update applies only its qualified correction packet and Plan Review Stage 1 detects the roadmap-layer effect on return
 
 #### Scenario: Owner skips roadmap update during correction
-- **WHEN** the owner chooses later or skip after Change Update identifies a roadmap-layer effect
-- **THEN** Update records standalone divergence, corrects only the OpenSpec plan, claims no current roadmap fit, and applies no roadmap lifecycle effect
+- **WHEN** Plan Review Stage 2 presents a roadmap-layer effect after an Update return and the owner chooses later or skip
+- **THEN** Plan Review records standalone divergence and may stabilize the corrected plan only without a roadmap-fit claim or roadmap lifecycle effect
