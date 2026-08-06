@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Archived change-specific verification resource; run from anywhere in this repository.
 set -euo pipefail
 
 root_dir=$(git rev-parse --show-toplevel)

@@ -11,7 +11,7 @@
 - **Implementation paths:** `.openspec-kit/README.md`; shared review, roadmap,
   and operations standards; Roadmap Develop, Plan Review, Change Review,
   Change Initiate, and Change Update skills; and
-  `scripts/check-governance-contracts.sh`.
+  `resources/check-governance-contracts.sh`.
 - **Unchanged by design:** Governance and the managed `AGENTS.md` block already
   route qualified human input and explicit Direction without granting mutation
   authority. Accepted specifications and roadmaps remain read-only during
@@ -19,7 +19,7 @@
 
 ## AE-1 — Entry provenance controls isolation
 
-- **Method:** `scripts/check-governance-contracts.sh` asserts the canonical
+- **Method:** `resources/check-governance-contracts.sh` asserts the canonical
   `automatic`/`human` provenance rule and every consuming owner branch.
 - **Observed result:** Ordinary human Feedback, Direction, comments, and direct
   invocation stay context-integrated for Roadmap, Plan, and Change Review,
@@ -53,7 +53,7 @@
     restore-user-triggered-bounded-review --strict` passed.
   - `npx --yes @fission-ai/openspec@1.6.0 validate --all --strict` passed all 14
     current change/specification targets.
-  - `scripts/check-governance-contracts.sh` passed managed-block identity,
+  - `resources/check-governance-contracts.sh` passed managed-block identity,
     exact two-root distribution, stale-contract rejection, and focused semantic
     assertions.
   - Local Markdown-link resolution passed for every changed Markdown file.
@@ -197,7 +197,7 @@ publication, or deployment authority.
 - **Plan checkpoint:** `a6e7953` explicitly replaces every contradictory
   accepted requirement identified by Review Finding 1 and corrects Findings 2
   and 4 at the plan layer.
-- **Focused scenario evidence:** `scripts/check-governance-contracts.sh` now
+- **Focused scenario evidence:** `resources/check-governance-contracts.sh` now
   asserts the human-default/explicit-exception relationship, owner-specific
   Feedback/Direction/comment/direct-entry and automatic coverage branches,
   every canonical roadmap-layer trigger, explicit replacement delta headings,
@@ -208,7 +208,7 @@ publication, or deployment authority.
   sets appear under explicit `MODIFIED` headings; unchanged eligibility,
   records, Stage 2, correction, override, and stop behavior remains present.
   The earlier unsafe claim is superseded by this corrected comparison.
-- **Validation:** `bash -n scripts/check-governance-contracts.sh`, the focused
+- **Validation:** `bash -n resources/check-governance-contracts.sh`, the focused
   script itself, strict validation for the change, strict validation for all 14
   current targets, strict UTF-8 decoding, and `git diff --check` pass.
 
@@ -257,7 +257,7 @@ publication, or deployment authority.
   skill, Update skill, and installed-user README state that split. Update's
   roadmap-taxonomy consult was removed because its correction packet is already
   dispositioned.
-- **Focused proof:** `scripts/check-governance-contracts.sh` requires the sole-
+- **Focused proof:** `resources/check-governance-contracts.sh` requires the sole-
   detector and sole-disposition-owner text, requires all roadmap-layer factors
   in Plan Review, rejects recommendation/discovery behavior in Initiate and
   Update, and includes a canary that injects a Change Update recommendation and
