@@ -1,4 +1,4 @@
-## MODIFIED Requirements
+## ADDED Requirements
 
 ### Requirement: Proportional independent roadmap review
 
@@ -188,3 +188,20 @@ boundary remains reliable.
 #### Scenario: Owner waives mandatory isolated review
 - **WHEN** the owner explicitly waives isolated review for one exact roadmap target and checkpoint
 - **THEN** Roadmap Develop records the override, consequences, and limitations before representing the result as stable
+
+## RENAMED Requirements
+
+- FROM: `### Requirement: Proportional independent roadmap review`
+- TO: `### Requirement: Superseded proportional independent roadmap review`
+- FROM: `### Requirement: Roadmap review remains advisory and nonrecursive`
+- TO: `### Requirement: Superseded roadmap review remains advisory and nonrecursive`
+- FROM: `### Requirement: Honest roadmap continuation without an isolated reviewer`
+- TO: `### Requirement: Superseded honest roadmap continuation without an isolated reviewer`
+
+## REMOVED Requirements
+
+### Requirement: Superseded proportional independent roadmap review
+
+### Requirement: Superseded roadmap review remains advisory and nonrecursive
+
+### Requirement: Superseded honest roadmap continuation without an isolated reviewer

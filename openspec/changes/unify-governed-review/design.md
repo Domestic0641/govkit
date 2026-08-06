@@ -365,6 +365,25 @@ documentation declarations use the same pre-mutation format. This is a
 presentation correction only; it does not change authority, field meaning, or
 the declaration/footer difference.
 
+### 13. Archive applicability is verified independently of strict validation
+
+The accepted plan was repeatedly validated with OpenSpec 1.6.0. That version's
+strict validator does not report a `MODIFIED` requirement that omits scenarios
+from the current accepted requirement, while its archive path refuses the same
+delta to prevent scenario loss. OpenSpec 1.8.0 reports the omission during
+strict validation, but this change is governed by the locally established
+1.6.0 behavior and must not depend on a later validator to discover it.
+
+Change Update therefore compares changed delta requirements directly with the
+accepted specifications before checkpointing. Plan Review repeats that check
+independently, and Change Review repeats it before acceptance readiness. Each
+records the OpenSpec version used. A still-valid scenario remains in the
+`MODIFIED` block. When a correction intentionally replaces the prior scenario
+set, the delta uses explicit `RENAMED`, `REMOVED`, and `ADDED` operations so
+archive can prove the replacement without interpreting an omission as intent.
+Strict validation remains required but is not the sole archive-applicability
+proof.
+
 ## Flowcharts
 
 ### Review procedure
@@ -537,6 +556,10 @@ writes.
   fallback, and limitation without claiming unavailable selectors ran.
 - **Historical records confuse current behavior:** active standards, plans, and
   skills use corrected terms; old evidence remains explicitly historical.
+- **Validator and archive disagree:** record the OpenSpec version and compare
+  changed delta requirements with accepted specs during Update, Plan Review,
+  and Change Review; use explicit replacement operations for intentional
+  scenario-set replacement.
 
 ## Migration and rollback
 

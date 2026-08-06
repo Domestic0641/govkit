@@ -36,8 +36,6 @@ SHALL NOT amend the finalized predecessor.
 - **WHEN** execution cannot determine a reliable affected-surface set
 - **THEN** it returns an unbounded identity and Change Review cannot claim a bounded pass
 
-## MODIFIED Requirements
-
 ### Requirement: Uninterrupted approved execution
 
 Execution SHALL complete all approved implementation, documentation, cleanup,
@@ -161,3 +159,20 @@ any consequential decision or expanded authority that cannot be inferred.
 #### Scenario: Feedback introduces an undecided consequence
 - **WHEN** correction leaves an important scope, architecture, permission, risk, destructive effect, or external effect unresolved
 - **THEN** Change Execute leaves it unapplied while Change Review and Governance obtain the exact missing decision
+
+## RENAMED Requirements
+
+- FROM: `### Requirement: Uninterrupted approved execution`
+- TO: `### Requirement: Superseded uninterrupted approved execution`
+- FROM: `### Requirement: Execution preserves the governed frame and material plan boundary`
+- TO: `### Requirement: Superseded execution preserves the governed frame and material plan boundary`
+- FROM: `### Requirement: Owner-selected immediate feedback implementation`
+- TO: `### Requirement: Superseded owner-selected immediate feedback implementation`
+
+## REMOVED Requirements
+
+### Requirement: Superseded uninterrupted approved execution
+
+### Requirement: Superseded execution preserves the governed frame and material plan boundary
+
+### Requirement: Superseded owner-selected immediate feedback implementation

@@ -67,8 +67,6 @@ recommended action`, and retain the separate `Control returned because` line.
 - **WHEN** a final response reports the current frame
 - **THEN** its footer preserves the same bullet-and-label presentation while applying the footer-specific field set
 
-## MODIFIED Requirements
-
 ### Requirement: Shared rules have one operational owner
 
 Cross-cutting operational rules SHALL have one canonical owner and SHALL be
@@ -158,3 +156,16 @@ authority before mutation.
 #### Scenario: Owner responds after a stop
 - **WHEN** the owner supplies approval, decision, changed Direction, decline, or deferral
 - **THEN** the response re-enters Governance qualification or shared assessment rather than jumping directly to mutation
+
+## RENAMED Requirements
+
+- FROM: `### Requirement: Shared rules have one operational owner`
+- TO: `### Requirement: Superseded shared rules have one operational owner`
+- FROM: `### Requirement: Owner controls post-execution feedback handling`
+- TO: `### Requirement: Superseded owner controls post-execution feedback handling`
+
+## REMOVED Requirements
+
+### Requirement: Superseded shared rules have one operational owner
+
+### Requirement: Superseded owner controls post-execution feedback handling

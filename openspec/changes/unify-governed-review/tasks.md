@@ -135,3 +135,16 @@ responsibility, classification ownership, or routing language.
 - [x] 12.7 Replace mutation-return, certification, bounded-recheck, working-commit, and linked-successor ownership jargon with the observable checks, handoffs, decisions, and history boundary while retaining exact links to the detailed Git procedure.
 - [x] 12.8 Reconcile Review and Response, Roadmaps, Change Boundaries, Operations, affected lifecycle skills, README guidance, proposal/design/deltas, links, findings, and evidence; leave roadmap strategy, accepted specs, generated OpenSpec skills, pending changes, archives, external repositories, push, and publication unchanged.
 - [x] 12.9 Run the documentation fresh-reader check and strict OpenSpec, affected Markdown link/anchor, UTF-8, exact-scope, route/term, and `git diff --check` validation; return the factual delivery packet automatically to bounded Change Review and preserve Human Acceptance 1-2 as pending until it is stable.
+
+## 13. Prevent validator/archive disagreement from reaching completion
+
+Task 13 corrects the archive-applicability defect exposed after Human
+Acceptance. It preserves the approved review architecture and roadmap outcome;
+Human Acceptance 1-2 reopen until the corrected delivery passes bounded Change
+Review.
+
+- [ ] 13.1 Update Change Update so every changed `MODIFIED` delta requirement is compared with the current accepted requirement before checkpointing; preserve still-valid scenarios and require explicit supported replacement operations for intentionally superseded scenario sets.
+- [ ] 13.2 Update Plan Review Stage 1 to repeat the delta-to-accepted-spec comparison independently, record the OpenSpec version used, and block plan stability when strict validation passes but archive applicability would fail.
+- [ ] 13.3 Update Change Review Stage 1 to repeat the archive-applicability check before acceptance readiness and route any plan defect through Change Update instead of allowing it to reach Change Complete.
+- [ ] 13.4 Exercise OpenSpec 1.6.0's passing strict validator and failing archive guard against the pre-correction deltas, then prove the corrected explicit replacements pass target and repository-wide strict validation under 1.6.0, strict validation under 1.8.0, and an isolated temporary-copy archive without mutating accepted specs or the active change.
+- [ ] 13.5 Re-run affected Automated Evidence, documentation, link, UTF-8, exact-scope, and `git diff --check` checks; record version, commands, results, limitations, and the bounded Change Review return before reopening Human Acceptance.

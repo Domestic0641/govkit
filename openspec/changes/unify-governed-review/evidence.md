@@ -1851,3 +1851,53 @@
   The reviewed delivery is accepted and eligible for separately qualified
   Change Complete. This record grants no completion, archive, roadmap mutation,
   push, publication, or deployment authority.
+
+## Completion guard failure and Change Update correction
+
+- **Trusted accepted checkpoint:** `3a4b80b6857b0a963c48543c431889f41bb9c301`;
+  the worktree was clean before the correction.
+- **Observed version behavior:** OpenSpec 1.6.0 target validation passed and
+  repository-wide strict validation passed `13/13`, while a temporary-copy
+  `openspec archive unify-governed-review --yes --json` stopped before writes
+  because 21 `MODIFIED` requirements omitted current accepted scenarios.
+  OpenSpec 1.8.0 strict validation reported the same defect. This proves a
+  validator/archive disagreement in 1.6.0 rather than a defect created by the
+  later CLI.
+- **Planning correction:** Seven delta specifications now express intentional
+  whole-requirement replacements with explicit `RENAMED`, `REMOVED`, and
+  `ADDED` operations. Change Update, Plan Review, and Change Review requirements
+  now require direct delta-to-accepted-spec archive-applicability checks and
+  record the OpenSpec version used. Proposal, design, tasks, findings, and this
+  evidence record carry the same correction and downstream route.
+- **Pre-check result:** The corrected plan passes strict target validation with
+  OpenSpec 1.6.0 and 1.8.0. A temporary-copy OpenSpec 1.6.0 archive succeeds
+  with 45 added, 1 modified, 24 removed, and 21 renamed requirements; no active
+  accepted spec or archive path was mutated by that check. `git diff --check`
+  passes.
+- **Acceptance effect:** Automated Evidence affected by Update/Plan
+  Review/Change Review validation and Human Acceptance 1-2 are reopened until
+  Task 13 delivery and bounded Change Review are stable.
+
+## Automatic bounded Plan Review of archive-applicability correction
+
+- **Preflight:** Immutable base `3a4b80b`; Update working commit `05ad91b`;
+  twelve changed planning and lifecycle-record paths; no implementation,
+  accepted-spec, roadmap, archive, external, permission, or destructive effect.
+  The correction is bounded against the accepted plan baseline and received
+  Focused Stage 1 in the presiding context.
+- **Stage 1:** The seven corrected deltas use explicit replacement operations
+  for 21 requirements and retain one complete `MODIFIED` requirement. OpenSpec
+  1.6.0 target and repository-wide strict validation pass, OpenSpec 1.8.0
+  target validation passes, and a temporary-copy 1.6.0 archive succeeds with
+  45 added, 1 modified, 24 removed, and 21 renamed requirements. No temporary
+  `Superseded` requirement remains in the resulting accepted specs, which pass
+  repository-wide strict validation `13/13`.
+- **Finding PR-BR-06:** The initial pre-check record stated `33 added` because
+  it was captured before repeated `ADDED` section headings were consolidated.
+  The canonical corrected plan reports `45`; this record-only accuracy defect
+  is corrected here and changes no plan meaning or delivery obligation.
+- **Stage 2 result:** `Stable / Apply-ready`. Completion Finding 1 is fully
+  represented across proposal, design, tasks, seven deltas, findings, and
+  evidence. Roadmap impact is `no roadmap change`. Automated Evidence affected
+  by Task 13 and Human Acceptance 1-2 remain pending until corrected delivery
+  passes bounded Change Review.

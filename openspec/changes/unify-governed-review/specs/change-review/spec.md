@@ -123,6 +123,13 @@ Review SHALL fail closed rather than silently use the nearest local root. When
 no store applies, it SHALL record the local-root result and exact capability
 limitation and SHALL NOT claim store-handling proof.
 
+Before acceptance readiness, Change Review Stage 1 SHALL independently verify
+that every changed delta specification is archive-applicable against the
+current accepted specifications. It SHALL compare `MODIFIED` scenario coverage
+or verify explicit supported replacement operations, record the OpenSpec
+version used, and SHALL NOT infer archive applicability from strict validation
+when that version does not enforce the same guard as archive.
+
 #### Scenario: Local-root verification has no applicable store
 - **WHEN** Change Review verifies that the change resolves from the nearest local OpenSpec root and no store is named or detected
 - **THEN** it runs status and Apply instructions locally and records store handling as not applicable for that result
@@ -146,6 +153,10 @@ limitation and SHALL NOT claim store-handling proof.
 #### Scenario: Authority is missing
 - **WHEN** a warranted correction expands scope, effects, risk, or protected meaning beyond qualified authority
 - **THEN** Stage 2 stops with impact, recommendation, and the exact authority or decision required
+
+#### Scenario: Validation misses an archive-blocking delta
+- **WHEN** strict validation passes but archive applicability detects that a changed delta would drop accepted scenario coverage
+- **THEN** Change Review records the plan defect, closes acceptance readiness, and routes Change Update before completion
 
 ### Requirement: Change Review preserves prior roadmap alignment and assesses new impact
 
@@ -233,8 +244,6 @@ These are the delivery-time obligations previewed by Plan Review.
 #### Scenario: Prior acceptance remains valid after remediation
 - **WHEN** remediation does not change a claim, behavior, evidence, risk, or owner-visible consequence
 - **THEN** Change Review preserves that result and repeats only invalidated Human Acceptance
-
-## MODIFIED Requirements
 
 ### Requirement: Independent review qualification
 
@@ -336,3 +345,16 @@ the review scope and Stage 2 decides stability.
 #### Scenario: Owner responds after a stop
 - **WHEN** the owner supplies a decision, approval, changed direction, decline, or deferral
 - **THEN** the response re-enters Stage 2 assessment or Governance qualification before mutation
+
+## RENAMED Requirements
+
+- FROM: `### Requirement: Independent review qualification`
+- TO: `### Requirement: Superseded independent review qualification`
+- FROM: `### Requirement: Findings and owner-controlled correction routing`
+- TO: `### Requirement: Superseded findings and owner-controlled correction routing`
+
+## REMOVED Requirements
+
+### Requirement: Superseded independent review qualification
+
+### Requirement: Superseded findings and owner-controlled correction routing

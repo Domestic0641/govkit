@@ -44,6 +44,13 @@ dependencies, and planned proof. Stage 2 SHALL classify the roadmap impact of
 every accepted response that could change plan or roadmap meaning and include
 that classification in its governing recommendation.
 
+When the reviewed plan contains changed delta specifications, Stage 1 SHALL
+independently compare every `MODIFIED` requirement with the current accepted
+requirement and verify archive-applicable scenario coverage or explicit
+supported replacement operations. It SHALL record the OpenSpec version used
+for validation and SHALL NOT treat a passing validator as sufficient when that
+version omits the archive-applicability check.
+
 #### Scenario: First complete plan arrives
 - **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
 - **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
@@ -59,6 +66,10 @@ that classification in its governing recommendation.
 #### Scenario: Plan becomes stable
 - **WHEN** both stages leave no blocking finding, required correction, stale claim, or owner decision
 - **THEN** Plan Review records the stable plan checkpoint and returns control without editing the plan or authorizing execution
+
+#### Scenario: Delta validation and archive applicability disagree
+- **WHEN** strict validation passes but a changed `MODIFIED` requirement would omit a current accepted scenario during archive
+- **THEN** Plan Review records a blocking plan defect and routes the exact delta correction before declaring the plan stable
 
 ### Requirement: Every Plan Review records proportional rigor
 
@@ -175,8 +186,6 @@ perform, infer, waive, or record Human Acceptance before delivery.
 - **WHEN** the owner confirms that the planned acceptance approach is understandable and appropriate
 - **THEN** Plan Review may record that feedback but records no acceptance result
 
-## MODIFIED Requirements
-
 ### Requirement: Direct owner-requested plan review always runs for an eligible target
 
 `plan-review` SHALL review one named, complete, Apply-ready OpenSpec change
@@ -276,7 +285,26 @@ NOT invoke the owner-facing Plan Review entry point.
 - **WHEN** Roadmap Develop checkpoints an authorized roadmap mutation
 - **THEN** it uses its internal Review procedure without invoking Plan Review
 
+## RENAMED Requirements
+
+- FROM: `### Requirement: Direct owner-requested plan review always runs for an eligible target`
+- TO: `### Requirement: Superseded direct owner-requested plan review always runs for an eligible target`
+- FROM: `### Requirement: Plan review uses the pre-execution feedback record`
+- TO: `### Requirement: Superseded plan review uses the pre-execution feedback record`
+- FROM: `### Requirement: Direct review returns findings without recursive review`
+- TO: `### Requirement: Superseded direct review returns findings without recursive review`
+- FROM: `### Requirement: Governing workflows share the method without invoking the direct entry point`
+- TO: `### Requirement: Superseded governing workflows share the method without invoking the direct entry point`
+
 ## REMOVED Requirements
+
+### Requirement: Superseded direct owner-requested plan review always runs for an eligible target
+
+### Requirement: Superseded plan review uses the pre-execution feedback record
+
+### Requirement: Superseded direct review returns findings without recursive review
+
+### Requirement: Superseded governing workflows share the method without invoking the direct entry point
 
 ### Requirement: Direct review uses the shared advisory method
 

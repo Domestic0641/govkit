@@ -1,4 +1,4 @@
-## MODIFIED Requirements
+## ADDED Requirements
 
 ### Requirement: Execution-approved initiation boundary
 
@@ -146,7 +146,26 @@ execution authority.
 - **WHEN** Plan Review has returned a stable unchanged plan and the owner invokes Change Execute
 - **THEN** Execute inherits the reliable frame and runs its own eligibility, authority, overlap, and safety gate
 
+## RENAMED Requirements
+
+- FROM: `### Requirement: Execution-approved initiation boundary`
+- TO: `### Requirement: Superseded execution-approved initiation boundary`
+- FROM: `### Requirement: Proportional independent change-plan review`
+- TO: `### Requirement: Superseded proportional independent change-plan review`
+- FROM: `### Requirement: Initiation creates the first complete plan and delegates later edits`
+- TO: `### Requirement: Superseded initiation creates the first complete plan and delegates later edits`
+- FROM: `### Requirement: Initiation preserves the governed frame and protected plan meaning`
+- TO: `### Requirement: Superseded initiation preserves the governed frame and protected plan meaning`
+
 ## REMOVED Requirements
+
+### Requirement: Superseded execution-approved initiation boundary
+
+### Requirement: Superseded proportional independent change-plan review
+
+### Requirement: Superseded initiation creates the first complete plan and delegates later edits
+
+### Requirement: Superseded initiation preserves the governed frame and protected plan meaning
 
 ### Requirement: Initiation uses one advisory review round
 

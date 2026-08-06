@@ -87,6 +87,12 @@ impact, and makes the roadmap/change boundary executable.
   `unbounded` and selects bounded Stage 1, isolated Stage 1, or Governance
   requalification. The correcting workflow checks its own work but never
   decides that review passed.
+- Require Change Update, Plan Review, and Change Review to verify delta-spec
+  archive applicability directly against current accepted specifications.
+  They record the OpenSpec version used and do not treat strict validation as
+  sufficient when that version omits the archive guard. A requirement whose
+  prior scenarios are intentionally superseded uses explicit supported
+  replacement operations instead of an incomplete `MODIFIED` block.
 - Keep the within-change versus roadmap versus separate-outcome boundary in
   Change Boundaries, the review-scope classification and dependent-proof
   decision in Review and Response, and detailed Git checkpoint mechanics in
@@ -156,15 +162,16 @@ impact, and makes the roadmap/change boundary executable.
   applies proportional rigor, sends eligible owner input to Stage 2, uses
   isolated read-only Stage 1 only for a first or effectively new plan, checks
   plan-to-roadmap alignment in Stage 1, owns Stage 2 roadmap-impact
-  classification, and previews planned evidence and acceptance obligations
+  classification, independently verifies changed delta requirements are
+  archive-applicable, and previews planned evidence and acceptance obligations
   without resolving them before delivery.
 - `change-review`: Makes Change Review the automatic completed-delivery review
   gate and eligible manual delivery-review entry, sends owner input to Stage
   2, explicitly composes `openspec-verify-change` in Stage 1, preserves the
   Plan Review roadmap-alignment result unless delivery or new evidence
   invalidates it, classifies roadmap impact in Stage 2, verifies Automated
-  Evidence, and guides the owner through Human Acceptance only after Stage 2
-  is stable.
+  Evidence, verifies archive applicability before acceptance readiness, and
+  guides the owner through Human Acceptance only after Stage 2 is stable.
 - `change-initiation`: Freezes the first complete plan and hands it
   automatically to Plan Review Preflight without reviewing or
   reopening authorship. It defaults new one-pass planning to
@@ -176,7 +183,10 @@ impact, and makes the roadmap/change boundary executable.
   invokes `openspec-update-change`, may bundle an explicitly authorized exact
   current-item roadmap update under the narrow strategic boundary, and returns
   every complete-plan mutation automatically to Plan Review with an exact
-  factual scope packet without selecting or certifying review mode. A
+  factual scope packet without selecting or certifying review mode. For
+  changed deltas it compares `MODIFIED` scenario coverage with accepted specs
+  and uses explicit replacement operations where prior scenarios are
+  intentionally superseded. A
   post-execution source route continues from stable Plan Review through Change
   Execute and back to the originating Change Review.
 - `change-execution`: Returns every completed delivery or remediation

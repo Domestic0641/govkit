@@ -30,6 +30,14 @@ review, Change Update SHALL begin only after that predecessor governed workflow
 run is finalized, SHALL own one linked `update:` successor run commit, and SHALL
 return its final commit and successor link without amending the predecessor.
 
+When a correction changes a delta specification, Change Update SHALL compare
+each `MODIFIED` requirement with the current accepted requirement before
+checkpointing. It SHALL preserve every still-valid scenario and SHALL use
+explicit supported replacement operations when the correction intentionally
+supersedes scenarios. Passing strict validation alone SHALL NOT establish
+archive applicability when the installed OpenSpec version does not check this
+condition.
+
 #### Scenario: Complete pre-execution plan needs correction
 - **WHEN** an authorized response requires an existing complete plan to change before execution
 - **THEN** Change Update owns the revision and automatically returns its factual scope packet to Plan Review Preflight
@@ -53,6 +61,12 @@ return its final commit and successor link without amending the predecessor.
 #### Scenario: Assessment requires no plan mutation
 - **WHEN** qualification recommends no plan change or an implementation-only correction
 - **THEN** the owning Stage 2 does not start Change Update or trigger Plan Review
+
+#### Scenario: Update verifies archive-applicable delta coverage
+- **WHEN** Change Update changes a `MODIFIED` requirement in a delta specification
+- **THEN** it compares that block with the current accepted requirement, preserves every still-valid scenario, and uses explicit supported replacement operations for intentionally superseded scenarios before returning to Plan Review
+
+## ADDED Requirements
 
 ### Requirement: Seamless correction proposal and approval
 
@@ -190,7 +204,22 @@ remain read-only.
 - **WHEN** Change Update is embedded during or after execution
 - **THEN** it preserves correction and routing in `findings.md` and revision proof in `evidence.md`
 
+## RENAMED Requirements
+
+- FROM: `### Requirement: Seamless correction proposal and approval`
+- TO: `### Requirement: Superseded seamless correction proposal and approval`
+- FROM: `### Requirement: Update interprets input and intended result`
+- TO: `### Requirement: Superseded update interprets input and intended result`
+- FROM: `### Requirement: Update uses lifecycle-specific records`
+- TO: `### Requirement: Superseded update uses lifecycle-specific records`
+
 ## REMOVED Requirements
+
+### Requirement: Superseded seamless correction proposal and approval
+
+### Requirement: Superseded update interprets input and intended result
+
+### Requirement: Superseded update uses lifecycle-specific records
 
 ### Requirement: Update permits one nonrecursive independent-review round
 

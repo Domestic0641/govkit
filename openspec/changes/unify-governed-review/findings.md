@@ -1675,3 +1675,42 @@ result is identical; no distinct request or question is omitted.
 - **Resolution:** Change Update replaced only the stale acceptance wording with
   the finished-checkpoint rule. The acceptance claim, observation, expected
   owner understanding, and timing remain otherwise unchanged.
+
+## Completion guard correction after accepted delivery
+
+### Completion Finding 1: Validation did not prove archive applicability
+
+- **Source:** Change Complete guard at accepted checkpoint `3a4b80b`.
+- **Evidence:** OpenSpec 1.6.0 reports the target valid and repository-wide
+  strict validation passes `13/13`, but its archive path refuses 21
+  `MODIFIED` requirements across seven delta specifications because their
+  scenario sets omit scenarios in the current accepted requirements. OpenSpec
+  1.8.0 detects the same omissions during strict validation. The delivery and
+  review evidence consistently records 1.6.0, so installing `@latest` exposed
+  the defect earlier but did not create it.
+- **Cause:** Change Update and Plan Review relied on strict validation plus
+  semantic review without an explicit delta-to-accepted-spec scenario coverage
+  check. Change Review repeated the same validator and therefore declared
+  acceptance readiness without proving the archive operation would accept the
+  deltas. Change Complete required the direct comparison, but the defect should
+  have been stopped upstream.
+- **Disposition:** `accept` as a bounded plan defect with no roadmap change.
+  Replace the affected requirement blocks through explicit supported
+  `RENAMED`, `REMOVED`, and `ADDED` operations; add version-recorded independent
+  archive-applicability checks to Change Update, Plan Review, and Change Review.
+- **Authority and route:** Owner-approved Change Update -> bounded Plan Review
+  -> Change Execute -> bounded Change Review. Human Acceptance 1-2 reopen until
+  the corrected delivery is stable; Change Complete is not eligible meanwhile.
+
+### PR-BR-06: Intermediate archive totals were recorded as final
+
+- **Source:** Bounded Plan Review Stage 1 of Update commit `05ad91b`.
+- **Evidence:** The first temporary archive ran before repeated `ADDED` section
+  headings were consolidated and reported 33 additions. The canonical delta
+  structure reports 45 additions; both runs reported 1 modification, 24
+  removals, and 21 renames.
+- **Disposition:** `accept` as a review-record-only accuracy correction. Update
+  the evidence total to 45. No requirement, task, roadmap relationship,
+  implementation, proof obligation, or acceptance gate changes.
+- **Resolution:** Corrected in the safe Update working commit during bounded
+  Plan Review. No further plan correction is required.
