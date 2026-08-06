@@ -480,3 +480,35 @@ human-oriented source for critical context, decisions, and recommendations.
   Result `Ready`; amend this review record into the safe unpublished working
   commit, finalize the Roadmap Develop run, and open the approved linked
   successor Change Execute run. No Human Acceptance is inferred.
+
+## Restore user-triggered bounded review provenance
+
+- **Entry and authority:** The owner directed this correction on 2026-08-06
+  and identified it as the original review-mode intent. It changes one
+  protected strategic decision from target identity alone to target identity
+  plus same-session mutation provenance.
+- **Authoring scope:** The canonical V1 roadmap and the two existing support
+  snapshots now state one rule consistently: Roadmap Develop Review, Plan
+  Review, or Change Review triggered by the user is never isolated when no
+  governed mutation work occurred earlier in the same session. The rule
+  overrides otherwise-applicable first-result and effectively-new criteria.
+  Automatic review after same-session governed mutation retains proportional
+  isolated-or-bounded selection.
+- **Run checkpoint:** Immutable base
+  `fc16907859c67a5114ac250d7d5f0aec04c4bfaf`. Exact Authoring paths are the
+  roadmap, brief, and flowchart; this file is the only Review-owned path.
+- **Preflight and bounded Stage 1:** The correction is narrow, its four paths
+  and direct effects are known, and protected review ownership, authority,
+  rigor, Stage 2, and mutation-return behavior remain stable. Preflight selects
+  bounded Stage 1 in the presiding context with Focused challenge rigor; no
+  isolated reviewer is dispatched.
+- **Stage 2 disposition:** `accept resolution`. The restored provenance rule
+  removes unwanted isolation from cold user entry while preserving isolation
+  for qualifying automatic review following same-session governed mutation.
+  No implementation, accepted-specification, plan, delivery, acceptance, or
+  completion mutation is authorized by this roadmap correction.
+- **Validation and result:** OpenSpec 1.6.0 strict validation passes for all 13
+  changes and specifications. Exact four-path inspection, terminology checks,
+  strict UTF-8 decoding, and `git diff --check` pass. Result `Ready`; finalize
+  one `roadmap:` checkpoint and return the stable strategic correction for a
+  separately governed implementation plan.

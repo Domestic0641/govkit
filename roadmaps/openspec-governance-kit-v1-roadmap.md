@@ -326,9 +326,13 @@
   who reviews, who dispositions, and who may mutate. Review is also the first
   worker use where context isolation has inherent value.
 - **Key strategic decisions:** Preflight establishes the review baseline,
-  affected scope, rigor, and whether a later result remains bounded or is
-  effectively new. Stage 1 inspects and challenges; every first or effectively
-  new result uses one isolated read-only reviewer. Stage 2 stays with the
+  affected scope, rigor, provenance, and whether a later result remains bounded
+  or is effectively new. Stage 1 inspects and challenges. Automatic review
+  after governed mutation work in the same session uses one isolated read-only
+  reviewer for every first or effectively new result. A user-triggered review
+  with no governed mutation work earlier in that session always uses bounded
+  Stage 1 in the presiding context, even when the target would otherwise meet
+  first-result or effectively-new isolation criteria. Stage 2 stays with the
   presiding owner to assess and decide all items, authority, corrections,
   routing, and control. Reliable later review is bounded to changed surfaces
   and dependent evidence.
@@ -470,9 +474,12 @@
   and rationale-protected rejected paths. Preserve explicitly open,
   materially equivalent implementation discretion.
 - Keep Preflight and Stage 2 with the presiding lifecycle owner. Preflight sets
-  the review baseline, scope, rigor, and Stage 1 form. Stage 1 supplies
-  inspection and challenge; it uses one isolated read-only reviewer only for a
-  first or effectively new result. Stage 2 owns dispositions, authority,
+  the review baseline, scope, rigor, provenance, and Stage 1 form. Stage 1
+  supplies inspection and challenge. Isolation is available only when review
+  follows governed mutation work in the same session and the result is first
+  or effectively new. User-triggered review without earlier governed mutation
+  work in that session is always bounded and stays in the presiding context.
+  Stage 2 owns dispositions, authority,
   records, routing, and bounded rechecks.
 - Keep supplied Feedback, finding advice, governing disposition, owner
   authority, mutation, and review separate. The review-owning workflow for the
@@ -485,7 +492,10 @@
   corrective actions. Small questions, feedback, corrections, and mutations
   remain inline in the main governance context.
 - Use isolated agents only for read-only Stage 1 when a first or effectively
-  new result needs independent judgment. Keep optional fresh-reader checks
+  new result follows governed mutation work in the same session. Never isolate
+  a user-triggered review when that session has no earlier governed mutation
+  work, even if the target otherwise qualifies as first or effectively new.
+  Keep optional fresh-reader checks
   outside lifecycle review. Reject generic worker contracts, nested workers,
   worker-per-command orchestration, isolated small actions, and automatic
   remediation. Reconsider isolated planning or execution only after measured

@@ -285,7 +285,10 @@ The streamlined core must:
 12. Keep mutation workflows responsible for applying authorized corrections
     and reporting their exact impact, not for certifying themselves.
 13. Require isolated, read-only Stage 1 for each new roadmap, first complete
-    plan, first completed delivery, and later new review version.
+    plan, first completed delivery, and later new review version only when
+    review follows governed mutation work in the same session. Require bounded
+    Stage 1 for a user-triggered review when that session has no earlier
+    governed mutation work, regardless of first-result or new-version status.
 14. Apply proportional intensity to Roadmap and Plan Review and require
     read-only Explore in their Deep and Adversarial Stage 1 reviews.
 15. Remove duplicated rules and wrapper prose as part of the two changes.
@@ -748,7 +751,8 @@ finding merely because correction review ran.
 
 ### Isolated Stage 1 contract
 
-Fresh isolated Stage 1 is used for:
+Fresh isolated Stage 1 is eligible only when review follows governed mutation
+work in the same session, and is then used for:
 
 - every new-roadmap review version;
 - every first-complete-plan review version;
@@ -756,6 +760,12 @@ Fresh isolated Stage 1 is used for:
 - a later roadmap, plan, or delivery state only after shared-context review
   pre-flight determines that the authorized mutation created a new review
   version or cannot remain bounded.
+
+A user-triggered Roadmap Develop Review, Plan Review, or Change Review with no
+governed mutation work earlier in the same session always uses bounded Stage 1
+in the presiding context. This provenance rule overrides first-result and
+effectively-new isolation criteria; the lack of a prior review baseline does
+not manufacture same-session mutation provenance.
 
 Do not isolate routine questions, feedback assessment, reliably bounded
 corrections, documentation edits, planning generation, Change Update,
@@ -1165,10 +1175,12 @@ sequences do carry completed governed mutations automatically into review:
 - `improvement-capture` routes real-work learning to the correct owner and
   governed surface.
 
-Context isolation is required only for Stage 1 of every new roadmap, first
-complete plan, first completed delivery, and new review version. Reliably
-bounded Stage 1 stays in the shared review context. Neither requirement creates
-a ceremonial owner pause inside one already-authorized sequence.
+When review follows governed mutation work in the same session, context
+isolation is required only for Stage 1 of every new roadmap, first complete
+plan, first completed delivery, and new review version. User-triggered review
+with no earlier governed mutation work in that session, and every reliably
+bounded later review, stays in the shared review context. Neither requirement
+creates a ceremonial owner pause inside one already-authorized sequence.
 
 ## Installation, runtime, and upgrade architecture
 
