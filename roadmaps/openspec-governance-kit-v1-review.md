@@ -524,3 +524,41 @@ Stage 1. This record and the three strategy surfaces were corrected before the
 incomplete successor plan advanced. Bounded Stage 1 and Stage 2 found no effect
 on mutation authority, rigor, correction routing, or automatic handoff
 behavior.
+
+## Permit bounded current-item alignment during Change Initiate
+
+- **Entry and authority:** During automatic Plan Review Preflight for
+  `restore-user-triggered-bounded-review`, the owner directed that the same
+  change also let Change Initiate mutate one bounded roadmap item just as
+  Change Update can. Plan Review recorded the item as an accepted strategic
+  correction and finalized its stale first-plan packet without dispatching a
+  reviewer.
+- **Authoring scope:** The canonical roadmap now permits Change Initiate or
+  Change Update to bundle one exact authorized existing current-item roadmap
+  path with its plan mutation only when objective, functional outcome,
+  sequence, dependencies, boundaries, status, important architecture, primary
+  proof, and later-item meaning remain unchanged. Plan Review verifies the
+  item and plan together. Strategic, uncertain, multi-item, sequencing,
+  dependency, boundary, status, architecture, proof, or later-item effects
+  remain Roadmap Develop work.
+- **Directly affected support:** The noncanonical brief’s initiation route and
+  responsibility map, and the flowchart’s mutation-owner labels, were aligned
+  because their prior wording would otherwise directly contradict the new
+  canonical ownership rule.
+- **Preflight and bounded Stage 1:** The exact four paths and ownership effect
+  are known; the change copies Change Update’s accepted safety boundary rather
+  than expanding the class of permissible roadmap effects. Focused bounded
+  inspection in the presiding context found no change to roadmap canonical
+  ownership, strategic routing, review authority, execution, acceptance, or
+  completion.
+- **Stage 2 disposition:** `accept resolution`. Change Initiate receives a
+  narrow mutation privilege only under exact planning and roadmap-path
+  authority and returns both surfaces automatically to Plan Review. No roadmap
+  review self-mutation or general planning ownership of strategy is created.
+- **Validation and result:** OpenSpec 1.6.0 strict validation passes all 11
+  accepted specifications. Exact roadmap/support links and terminology,
+  strict UTF-8, balanced Mermaid fences and edited node syntax, and
+  `git diff --check` pass. No Mermaid renderer is installed, so the two edited
+  plain-text node labels were not rendered; their delimiters and graph
+  structure are unchanged. Result `Ready`; create one `roadmap:` checkpoint
+  and return the exact scope packet to Change Update.

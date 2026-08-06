@@ -20,7 +20,7 @@ flowchart TD
 
     RM[Roadmap Develop<br/>roadmap mutation]
     RMR[Roadmap Develop review mode<br/>shared pre-flight and Stage 2]
-    IN[Change Initiate<br/>first complete plan]
+    IN[Change Initiate<br/>first complete plan<br/>optional bounded current-item alignment]
     UP[Change Update<br/>later complete-plan mutation]
     PR[Automatic Plan Review<br/>shared pre-flight and Stage 2]
     EX[Change Execute<br/>completed-delivery mutation]
@@ -262,7 +262,7 @@ flowchart LR
     GOV[Governance<br/>frame - authority - routing - transitions - stops]
     REV[Review workflow in shared context<br/>pre-flight - Stage 2 - records - routing]
     ADV[Verify or Explore<br/>read-only advisory input]
-    MUT[Roadmap Develop, Update, or Execute<br/>authorized mutation plus impact set]
+    MUT[Roadmap Develop, Initiate, Update, or Execute<br/>authorized mutation plus impact set]
     OWN[Owner<br/>material approval - choice - acceptance - override]
 
     GOV --> REV

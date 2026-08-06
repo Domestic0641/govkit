@@ -339,10 +339,14 @@
   routing, and control. Reliable later review is bounded to changed surfaces
   and dependent evidence.
 - **Roadmap/change boundary:** Support-only drift needs no roadmap alignment.
-  Exact current-item alignment can travel with Change Update when it preserves
-  the objective, outcome, sequence, dependencies, boundaries, status, and
-  later items. Strategic change remains Roadmap Develop work; implementation
-  and review procedure belong in the OpenSpec plan and shared standards.
+  Exact current-item alignment can travel with Change Initiate while creating
+  the first plan or with Change Update while correcting a complete plan when
+  it preserves the objective, outcome, sequence, dependencies, boundaries,
+  status, important architecture, primary proof, and later items. Both require
+  exact authority for one existing roadmap path, and Plan Review verifies the
+  roadmap item and plan together. Strategic or uncertain change remains
+  Roadmap Develop work; implementation and review procedure belong in the
+  OpenSpec plan and shared standards.
 - **Boundaries:** Do not add a hidden controller or database, nested or
   recursive reviewers, reviewer self-mutation, isolated planning or execution,
   automatic acceptance or completion, or duplicate upstream capabilities.
@@ -628,10 +632,12 @@
 - Reconsider roadmap-transition recovery if it needs strategic inference,
   hidden state, or broad repair beyond one mechanically provable item and
   next-action pointer.
-- Keep support-only correction outside roadmap alignment. Let Change Update
-  carry an exact current-item alignment when it preserves objective, outcome,
-  sequence, dependencies, boundaries, status, and later items. Route any
-  strategic change back to Roadmap Develop.
+- Keep support-only correction outside roadmap alignment. Let Change Initiate
+  or Change Update carry an exact current-item alignment when it preserves
+  objective, outcome, sequence, dependencies, boundaries, status, important
+  architecture, primary proof, and later items. Require exact authority for
+  one existing roadmap path and joint Plan Review of the item and plan. Route
+  any strategic or uncertain change back to Roadmap Develop.
 - Reconsider the schema-aware documentation-plan location if a
   non-`spec-driven` schema cannot keep the complete plan discoverable,
   reviewable, and task-traceable without adding a ceremonial artifact.
