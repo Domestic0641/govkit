@@ -155,77 +155,80 @@ objective was realized.
 
 ### Requirement: Proportional independent roadmap review
 
-Roadmap Develop SHALL have Authoring and Review modes and SHALL enter its
-Review procedure automatically after every Roadmap Develop-owned authorized
-strategic mutation to a project-owned canonical roadmap before representing the
-strategic result as stable. A new roadmap SHALL use Preflight followed by one
-isolated read-only Stage 1. A later mutation MAY use bounded Stage 1 only when
-its review baseline proves every changed surface and dependent strategy remain
-reliable and bounded. Replacement-level reframing, extensively interacting
-strategic changes, or cumulative unbounded effects SHALL make the roadmap
-effectively new and require isolated Stage 1.
+Roadmap Develop SHALL have Authoring and Review modes and SHALL enter Review
+automatically after every authorized Roadmap Develop mutation before
+representing strategy as stable. Automatic `new`/`effectively new` roadmap review
+SHALL remain bounded when proportional rigor is Verification and MAY use one
+isolated read-only Stage 1 only when rigor is Focused, Deep, or Adversarial. A
+reliable later mutation SHALL use bounded Stage 1. Human entry SHALL follow the
+explicit human-entry rule and exception.
 
-Roadmap Authoring SHALL define the functional outcome owners or agents can
-achieve and the functional component results needed in sequence. Each item
-SHALL state its functional result, reason for sequence, dependencies, strategic
-boundaries, important architecture decisions, and primary real-use proof. It
-SHALL leave change-level implementation, packet, checkpoint, permission,
-correction-loop, and evidence procedure to the corresponding OpenSpec plan and
-shared standards.
+Roadmap Authoring SHALL define the functional objective, audience, sequenced
+item results, dependencies, strategic boundaries, important architecture, and
+primary real-use proof without pre-writing change-layer plans. The roadmap
+SHALL remain the sole canonical roadmap-layer artifact; briefs and manual
+flowcharts MAY remain noncanonical snapshots.
 
-The roadmap SHALL be the only canonical roadmap-layer artifact. Briefs and
-manual flowcharts MAY be retained as noncanonical as-of context snapshots
-without a synchronization obligation and SHALL NOT own active state.
-
-Stage 2 SHALL use the roadmap-impact taxonomy to decide whether an accepted
-response that could change plan or roadmap meaning requires `no roadmap
-change`, a `current-item roadmap update`, or a `strategic roadmap change`.
-No roadmap change SHALL mean the canonical roadmap remains accurate, including
-when only a noncanonical support document is stale. Change Update MAY include
-an explicitly authorized existing roadmap path and exact current-item update
-only when objective, functional outcome, sequence, dependencies, boundaries,
-status, and later items remain unchanged; Plan Review SHALL verify the roadmap
-and plan together. Any uncertainty or strategic roadmap change SHALL first
-use Roadmap Develop; when Plan or Change Review identified it for an active
-change, the stable roadmap SHALL then route through Change Update and Plan
-Review, then through Change Execute and Change Review. A material
-roadmap-and-plan correction SHALL NOT bypass Change Execute; missing execution
-authority SHALL stop the route before Change Execute.
+Plan Review Stage 1 SHALL identify current complete-plan misalignment or
+uncertainty against objective, item identity/link, sequence, dependency,
+lifecycle status, inter-item boundary, or later-item relationship. For every
+issue, Stage 2 SHALL assess the proposed response's roadmap impact, distinguish
+no roadmap-layer effect from a strategic effect, recommend Roadmap Develop when
+warranted, and ask the owner `update now` or `defer/skip`. Roadmap Develop
+SHALL run only when the owner chooses now. A recorded defer/skip choice SHALL
+leave the OpenSpec change standalone, with no current roadmap-fit claim or
+roadmap lifecycle effect.
 
 New or materially ambiguous roadmap authoring SHALL normally compose
-`openspec-explore`. Roadmap review depth SHALL remain proportional to consequences, uncertainty,
-reversibility, decision cost, invalidated claims, and credible alternative
-value rather than roadmap size. The mandatory isolated mode SHALL NOT be waived
-by a `recommended` or `not needed` classification; only an exact recorded owner
-override may waive it.
-Deep and Adversarial Review Stage 1 SHALL compose `openspec-explore` read-only.
+`openspec-explore`. Review rigor SHALL remain proportional to scope, risk,
+complexity, uncertainty, reversibility, invalidated claims, and credible
+alternatives rather than document size. Deep and Adversarial Review Stage 1
+SHALL compose read-only `openspec-explore`.
 
-An owner MAY manually trigger review of an eligible stable or current roadmap
-even when no roadmap mutation caused the entry. Roadmap Develop SHALL perform
-that review and MAY generate review-owned
-findings, recommendations, dispositions, and records. The supplied human input
-SHALL enter Stage 2 directly, but the request SHALL
-NOT by itself authorize any roadmap or support-surface mutation.
+An owner MAY manually trigger review of an eligible stable or current roadmap.
+The request SHALL enter as human review, preserve input for Stage 2, and grant
+no roadmap mutation authority unless the same Direction separately qualifies
+an exact correction.
 
-#### Scenario: Owner approves a new roadmap
-- **WHEN** Roadmap Develop writes and checkpoints an owner-approved new roadmap
-- **THEN** it automatically obtains one isolated context-independent Stage 1 before representing the roadmap as stable
+#### Scenario: Simple new roadmap enters automatic review
+- **WHEN** Roadmap Develop checkpoints a new roadmap and proportional factors select Verification
+- **THEN** Review uses bounded Stage 1 in the presiding context
+
+#### Scenario: Higher-rigor new roadmap enters automatic review
+- **WHEN** Roadmap Develop checkpoints a roadmap whose coverage is `new` or `effectively new` and proportional factors select Focused, Deep, or Adversarial rigor
+- **THEN** Review uses one isolated read-only Stage 1 before stability
 
 #### Scenario: Clear bounded roadmap correction completes
 - **WHEN** an authorized roadmap correction is reversible, directly supported, and has a reliable changed and affected surface set
 - **THEN** Roadmap Develop Preflight selects bounded Stage 1 with proportional depth and no reviewer dispatch
 
-#### Scenario: Strategic mutation makes the roadmap effectively new
-- **WHEN** an authorized correction replaces or extensively interacts with the functional or strategic claims covered by the prior review baseline
-- **THEN** Roadmap Develop Preflight records the invalidated coverage and selects isolated Stage 1
-
 #### Scenario: Roadmap size alone does not determine review
 - **WHEN** a roadmap has many items but low uncertainty and no consequential alternative
-- **THEN** Roadmap Develop does not select review depth solely from item count or document length
+- **THEN** Roadmap Develop does not select review depth or isolation solely from item count or document length
 
 #### Scenario: Owner manually requests roadmap review
 - **WHEN** an eligible roadmap exists and the owner asks to review it without authorizing a correction
-- **THEN** Roadmap Develop preserves the request for Stage 2, independently inspects the roadmap in Stage 1 as applicable, and records findings and recommendations without mutating strategy
+- **THEN** Roadmap Develop preserves the request for Stage 2 and uses bounded Stage 1 unless the invocation explicitly requests isolated, fresh, or sub-agent review
+
+#### Scenario: Initiated plan gains change-layer detail
+- **WHEN** a plan becomes more precise without changing roadmap-layer truth
+- **THEN** no roadmap update or Roadmap Develop invocation is required
+
+#### Scenario: Owner chooses roadmap update now
+- **WHEN** Plan Review Stage 2 determines that the response to a Stage 1 alignment issue has roadmap-layer impact and the owner chooses update now
+- **THEN** Roadmap Develop owns the qualified roadmap correction before roadmap fit is claimed
+
+#### Scenario: Owner defers roadmap update
+- **WHEN** the owner chooses later or skip after an objective or future-sequence impact is identified
+- **THEN** Roadmap Develop is not invoked and the change continues standalone without roadmap lifecycle effects
+
+#### Scenario: Owner approves a new roadmap
+- **WHEN** Roadmap Develop writes and checkpoints an owner-approved new roadmap
+- **THEN** it automatically obtains one isolated context-independent Stage 1 before representing the roadmap as stable
+
+#### Scenario: Strategic mutation makes the roadmap effectively new
+- **WHEN** an authorized correction replaces or extensively interacts with the functional or strategic claims covered by the prior review baseline
+- **THEN** Roadmap Develop Preflight records the invalidated coverage and selects isolated Stage 1
 
 #### Scenario: Current-item roadmap update preserves strategy
 - **WHEN** a complete-plan correction needs only the exact current roadmap item projection and preserves every protected roadmap relationship
@@ -312,27 +315,37 @@ SHALL finalize as one durable governed-workflow-run commit.
 
 ### Requirement: Honest roadmap continuation without an isolated reviewer
 
-Roadmap Develop SHALL preserve the checkpointed result as review-pending when
-mandatory isolated review cannot run automatically and return an exact
-packet for Roadmap Develop review mode in an independent task. It SHALL NOT represent
-bounded review as independent or the roadmap as stable.
+Roadmap Develop SHALL preserve a checkpointed result as review-pending only
+when Preflight selected isolated Stage 1 and that reviewer cannot run. It SHALL
+return an exact packet for read-only review and SHALL NOT represent
+context-integrated Stage 1 as independent or the roadmap as stable.
 
-When the owner supplies manual Stage 1 output, Roadmap Develop SHALL verify
-packet identity, process it through Stage 2, and resume without launching
-another review context. An owner MAY waive mandatory isolated review only by
-an exact override naming the target and result and accepting the recorded
-consequences and limitations.
+When the owner supplies compatible manual Stage 1 output, Roadmap Develop SHALL
+verify packet identity, process it through Stage 2, and launch no second review
+context. An owner MAY waive selected isolated review only through an exact
+override naming the target, result, consequences, and limitations.
+Context-integrated human entry, automatic Verification, and reliable bounded
+returns SHALL dispatch no isolated reviewer and require no isolation waiver.
 
-Bounded review SHALL NOT use an isolated worker when its
-boundary remains reliable.
+#### Scenario: Selected isolated review waits for manual review
+- **WHEN** Preflight selected isolated Stage 1 for an automatic higher-rigor `new` or `effectively new` roadmap and the reviewer is unavailable
+- **THEN** Roadmap Develop returns a self-contained packet and leaves the checkpoint review-pending
+
+#### Scenario: Manual review output returns
+- **WHEN** the owner returns compatible output from an independent task
+- **THEN** Roadmap Develop verifies packet identity and dispositions findings in Stage 2 without another isolated Stage 1
+
+#### Scenario: Context-integrated review needs no isolated worker
+- **WHEN** entry is human without an explicit isolation request, automatic Verification, or a reliable bounded return
+- **THEN** the presiding agent completes proportional Stage 1 without dispatch or an isolation waiver
+
+#### Scenario: Owner waives selected isolated review
+- **WHEN** the owner explicitly waives selected isolation for one exact automatic roadmap target and checkpoint
+- **THEN** Roadmap Develop records the override, consequences, and limitations before representing the result as stable
 
 #### Scenario: Mandatory isolated review waits for manual review
 - **WHEN** isolated Stage 1 is unavailable for a first or effectively new roadmap
 - **THEN** Roadmap Develop returns a self-contained packet and leaves the checkpointed roadmap review-pending
-
-#### Scenario: Manual review output returns
-- **WHEN** the owner returns output from an independent task
-- **THEN** Roadmap Develop verifies packet identity and dispositions findings in Stage 2 without another isolated Stage 1
 
 #### Scenario: Bounded review needs no isolated worker
 - **WHEN** a later roadmap correction has a reliable bounded identity
@@ -341,3 +354,60 @@ boundary remains reliable.
 #### Scenario: Owner waives mandatory isolated review
 - **WHEN** the owner explicitly waives isolated review for one exact roadmap target and checkpoint
 - **THEN** Roadmap Develop records the override, consequences, and limitations before representing the result as stable
+
+### Requirement: Human Roadmap Develop Review entry is always bounded
+
+Roadmap Develop SHALL treat eligible Feedback, Direction, comments, and direct
+review invocation as human Review entry. Human entry SHALL always run Stage 1
+in the presiding context and SHALL NOT dispatch `stage-1-reviewer`, regardless
+of whether the target is a first roadmap, lacks a prior review baseline, or
+would otherwise be effectively new, unless that same invocation explicitly
+requests isolated, fresh, or sub-agent review. Review SHALL still calibrate proportional
+rigor, inspect the complete necessary strategic scope, preserve supplied human
+input for Stage 2, and record that the result is bounded rather than
+independent.
+
+Only automatic Review entry from frozen Roadmap Develop Authoring mutation MAY
+select isolated Stage 1 under the shared Preflight criteria, and automatic
+Verification-tier review SHALL remain bounded.
+
+#### Scenario: Owner directly requests first-roadmap review
+- **WHEN** the owner invokes Roadmap Develop Review for an eligible first roadmap
+- **THEN** Review selects bounded Stage 1 in the presiding context and dispatches no isolated reviewer
+
+#### Scenario: Human input concerns effectively new strategy
+- **WHEN** eligible human entry concerns a roadmap whose coverage would be effectively new under automatic entry
+- **THEN** Review expands bounded inspection and rigor as required without enabling isolation
+
+#### Scenario: Authoring hands off a new roadmap automatically
+- **WHEN** Roadmap Develop Authoring freezes a new roadmap and enters Review automatically
+- **THEN** Review keeps Verification bounded and may select isolated Stage 1 only for Focused, Deep, or Adversarial rigor under the shared criteria
+
+#### Scenario: Owner explicitly requests fresh roadmap review
+- **WHEN** the human invocation instructs Roadmap Develop Review to use isolated, fresh, or sub-agent review
+- **THEN** Review dispatches isolated read-only Stage 1 and gains no roadmap mutation authority
+
+### Requirement: Roadmap and initiated change have distinct canonical layers
+
+Before initiation, the roadmap item SHALL be canonical for a candidate change
+and its position in the objective. After initiation, the OpenSpec change SHALL
+be canonical for detailed change-layer outcome, requirements, design, tasks,
+documentation plan, evidence, and acceptance. The roadmap SHALL remain
+canonical for objective, item identity/link, sequence, dependencies, lifecycle
+status, inter-item boundaries, and later-item relationships and SHALL NOT be
+kept textually synchronized with change-layer detail.
+
+Roadmap Develop SHALL own an accepted request to change roadmap-layer truth.
+Plan Review Stage 1 SHALL identify the current issue and Stage 2 SHALL assess
+the response's roadmap impact and recommend Roadmap Develop when warranted,
+while the owner may choose update now or defer/skip. Roadmap Develop
+SHALL NOT be invoked merely because an initiated plan becomes more precise
+within the established item boundary or after the owner records deferral.
+
+#### Scenario: Initiated change gains detail
+- **WHEN** an initiated OpenSpec change refines change-layer meaning while preserving every roadmap-layer fact
+- **THEN** the change remains canonical and no roadmap synchronization is required
+
+#### Scenario: Roadmap-layer relationship changes
+- **WHEN** an initiated change affects objective, identity/link, sequence, dependency, status, inter-item boundary, or later-item meaning
+- **THEN** the lifecycle owner recommends Roadmap Develop and invokes it only if the owner chooses to update now

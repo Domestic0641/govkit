@@ -44,67 +44,103 @@ under its original source and qualified authority.
 
 ### Requirement: Eligible human-triggered review always runs without implied mutation authority
 
-An owner SHALL be able to manually trigger review of a lifecycle-eligible roadmap,
-complete plan, or completed delivery whether or not a mutation caused the
-entry. The owning Roadmap Develop, Plan Review, or Change Review wrapper SHALL
-run the request through its applicable mode, rigor, two stages, records, and
-convergence rules and MAY generate review-owned findings, recommendations,
+An owner SHALL be able to trigger review of a lifecycle-eligible roadmap,
+complete plan, or completed delivery whether or not a mutation caused entry.
+The owning wrapper SHALL run the applicable rigor, two stages, records, and
+convergence rules and MAY produce review-owned findings, recommendations,
 dispositions, and checkpoints.
 
-After Preflight preserves the human source and authority class, the supplied
-Feedback or Direction SHALL enter Stage 2 directly. Stage 1 SHALL inspect and
-challenge the scoped target independently and MAY produce additional findings;
-it SHALL NOT own or disposition the supplied human input.
+Preflight SHALL record `human` provenance. Supplied Feedback or Direction SHALL
+enter Stage 2 directly under its original source. Stage 1 SHALL inspect the
+complete necessary target in the presiding context without calling the result
+independent, unless that same invocation explicitly requests isolated, fresh,
+or sub-agent review. That exception SHALL authorize exactly one isolated
+read-only Stage 1 and no roadmap, plan, implementation, acceptance, or
+completion mutation. Stage 1 SHALL NOT own or disposition supplied human input.
 
-The review request by itself SHALL authorize no roadmap, planning,
-implementation, acceptance, or completion mutation. Unless the same Direction
-separately authorizes an exact correction or the presiding workflow already
-has qualified authority, Stage 2 SHALL stop for human approval before routing
-any recommended correction. Lifecycle-ineligible targets SHALL return to their
+Absent separate exact mutation authority, Stage 2 SHALL stop for owner approval
+before routing a correction. Lifecycle-ineligible targets SHALL return to their
 current owner rather than create competing review state.
 
 #### Scenario: Owner requests review without a preceding mutation
 - **WHEN** the owner requests review of an eligible stable roadmap, complete plan, or completed delivery
-- **THEN** the owning wrapper performs review and records findings and recommendations even though no automatic mutation handoff occurred
+- **THEN** the owning wrapper performs context-integrated review and records findings and recommendations even though no automatic mutation handoff occurred
 
 #### Scenario: Manual review recommends a correction
-- **WHEN** a manually triggered review identifies a warranted correction and the request supplied no mutation authority
+- **WHEN** human-triggered review identifies a warranted correction and the request supplied no mutation authority
 - **THEN** Stage 2 records impact and recommendation and stops for exact owner approval before mutation
 
 #### Scenario: Review request also authorizes an exact bounded correction
 - **WHEN** the owner's Direction separately and clearly authorizes the exact correction and qualification finds no new material effect or choice
-- **THEN** Stage 2 may route the mutation under that authority and requires review of the returned result
+- **THEN** Stage 2 may route that correction under the qualified lifecycle workflow without treating review authority as mutation authority
 
 #### Scenario: Human requests review at the wrong lifecycle position
-- **WHEN** the target is not an eligible roadmap, complete pre-execution plan, or completed delivery
-- **THEN** Governance returns it to the current lifecycle owner without suppressing the request or creating a competing review workflow
+- **WHEN** the target is incomplete planning, unfinished execution, or another lifecycle-ineligible state
+- **THEN** Governance returns the request to the current lifecycle owner instead of manufacturing a review target
+
+#### Scenario: Human explicitly requests isolated review
+- **WHEN** the same eligible human invocation requests isolated, fresh, or sub-agent review
+- **THEN** one isolated read-only Stage 1 may run without gaining mutation authority
 
 ### Requirement: Preflight establishes the review baseline, mode, rigor, and packet
 
 Before Stage 1, the owning review workflow SHALL run **Preflight — scope the
-review**. Preflight SHALL record the exact target and checkpoint; its target-
-specific **review baseline** and consequential claims covered by prior isolated
-review; changed and preserved coverage; bounded or isolated Stage 1 selection;
-rigor; semantic profile when isolated; exact packet; limitations; and any
-unresolved uncertainty.
+review**. Preflight SHALL record the exact target and checkpoint; entry
+provenance as `automatic` or `human`; its target-specific **review baseline**
+and consequential claims covered by prior isolated review; changed and
+preserved coverage; bounded or isolated Stage 1 selection; rigor; semantic
+profile when isolated; exact packet; limitations; and any unresolved
+uncertainty.
 
-The mutation workflow SHALL return facts rather than select review mode: its
-run base and working commit, exact changed paths and direct effects, affected
-claims, evidence and assumptions, limitations, and unresolved uncertainty.
-Preflight alone SHALL compare those facts with the review baseline and classify
-the result as `bounded`, `effectively new`, or `unbounded`. `bounded` SHALL use
-Stage 1 in the presiding context over changed and dependent scope;
-`effectively new` SHALL use isolated Stage 1; and `unbounded` SHALL stop for
-Governance requalification.
+Automatic entry SHALL require the exact frozen handoff from a completed
+Roadmap Develop Authoring, Change Initiate, Change Update, or Change Execute
+mutation. Human entry SHALL include eligible Feedback, Direction, comments, or
+direct review invocation. Repository state, target freshness, prior commits,
+review-record writes, or mutation earlier in the conversation SHALL NOT convert
+human entry into automatic entry. Missing or conflicting provenance SHALL stop
+for Governance requalification without dispatching an isolated reviewer.
 
-The first review of a roadmap, complete plan, or completed delivery SHALL use
-one isolated read-only Stage 1. A later target SHALL use isolated Stage 1 only
-when replacement-level reframing, extensive interacting modifications, or
-cumulative changes whose effects cannot be bounded reliably make it
-effectively new. Otherwise it SHALL use bounded Stage 1 over every changed
-surface and directly dependent context. Roadmap, plan, and delivery SHALL be
-distinct targets. Missing, stale, conflicting, or untrusted baseline or packet
-facts SHALL fail closed to requalification or isolated Stage 1.
+For automatic entry, the mutation workflow SHALL return facts rather than
+select review mode: its run base and working commit, exact changed paths and
+direct effects, affected claims, evidence and assumptions, limitations, and
+unresolved uncertainty. Preflight alone SHALL compare those facts with the
+review baseline and record one proportional classification. That classification
+SHALL state the evidence for scope, risk, complexity, uncertainty,
+reversibility, invalidated claims, credible alternatives, and direct
+provability; classify coverage as `new`, `bounded`, `effectively new`, or `unbounded`;
+and select Verification, Focused, Deep, or Adversarial rigor. File count,
+capability count, document length, or first-result identity SHALL NOT substitute
+for this factor assessment. Stage 1 mode selection SHALL consume the recorded
+classification rather than independently reclassifying the target.
+
+Every human entry SHALL use bounded Stage 1 in the presiding context and SHALL
+NOT dispatch an isolated reviewer, even when the target is a first roadmap,
+first complete plan, first completed delivery, or would otherwise be
+effectively new, unless that same invocation explicitly requests an isolated,
+fresh, or sub-agent review. Such an explicit mode request SHALL direct isolated
+read-only Stage 1 and SHALL authorize no mutation. Preflight SHALL record the
+request as isolation authority and still establish the complete inspection
+scope, limitations, and proportional rigor required for the target. Bounded
+human entry SHALL NOT be represented as independent or reduced automatically
+to a narrow review.
+
+For automatic Roadmap or Plan Review, a `new` or `effectively new` roadmap or
+complete plan SHALL use context-integrated Stage 1 when the recorded
+classification selects Verification because the result is simple, low risk,
+low complexity, reversible, low uncertainty, and directly provable. It SHALL
+use one isolated read-only Stage 1 only when `new`/`effectively new` coverage
+combines with recorded Focused, Deep, or Adversarial rigor. A later automatic
+Roadmap or Plan Review SHALL use context-integrated Stage 1 unless the recorded
+classification establishes effectively-new coverage and rigor above
+Verification.
+
+Automatic Change Review SHALL use one isolated read-only Stage 1 when the
+recorded coverage is `new` or `effectively new` and SHALL use
+context-integrated Stage 1 for a reliably `bounded` execution correction or
+revision. `Unbounded` coverage SHALL stop for requalification. Roadmap, plan,
+and delivery SHALL be distinct targets. Missing, stale,
+conflicting, or untrusted baseline or packet facts SHALL fail closed to
+requalification or, only for qualified automatic entry, isolated Stage 1.
 
 The packet for an isolated Stage 1 SHALL contain current normative artifacts,
 the diff from the prior baseline when one exists, an invalidated/preserved
@@ -127,6 +163,50 @@ specifications, and recorded owner decisions or accepted dispositions. An
 unaccepted finding or recommendation SHALL remain advisory, and delivery
 evidence SHALL NOT silently redefine intent.
 
+#### Scenario: Simple first planning result reaches review automatically
+- **WHEN** a new roadmap or first complete plan enters automatically, Preflight records `new` coverage, and the proportional classification selects Verification
+- **THEN** Preflight records automatic provenance, baseline, bounded mode, rigor, packet, and limitations and dispatches no reviewer
+
+#### Scenario: Higher-rigor first planning result reaches review automatically
+- **WHEN** a roadmap or complete plan enters automatically with `new` or `effectively new` coverage and the proportional classification selects Focused challenge, Deep challenge, or Adversarial premise review
+- **THEN** Preflight records automatic provenance, mode, rigor, profile, packet, and limitations and starts one isolated read-only Stage 1
+
+#### Scenario: Delivery reaches review automatically
+- **WHEN** delivery enters Change Review automatically from Change Execute and Preflight records `new` or `effectively new` coverage
+- **THEN** Preflight starts one isolated read-only Stage 1
+
+#### Scenario: Bounded delivery correction reaches review automatically
+- **WHEN** a correction or revision enters Change Review automatically and Preflight records `bounded` coverage
+- **THEN** Preflight keeps Stage 1 context-integrated and dispatches no reviewer
+
+#### Scenario: Human entry targets a first result
+- **WHEN** eligible Feedback, Direction, comment, or direct invocation enters review for a first roadmap, first complete plan, or first completed delivery
+- **THEN** Preflight records human provenance and selects bounded Stage 1 in the presiding context without dispatching a reviewer
+
+#### Scenario: Human entry targets an effectively new result
+- **WHEN** human entry concerns a target whose scope would be effectively new under automatic entry
+- **THEN** Preflight keeps Stage 1 bounded, expands the inspection scope and rigor as required, and does not call the result independent
+
+#### Scenario: Human invocation explicitly requests isolated review
+- **WHEN** eligible human entry explicitly instructs the workflow to perform an isolated, fresh, or sub-agent review
+- **THEN** Preflight records that instruction, dispatches one isolated read-only Stage 1, and preserves review-only authority
+
+#### Scenario: Reliable bounded planning correction returns automatically
+- **WHEN** an automatic roadmap or plan mutation return identifies every changed surface and Preflight verifies the dependent context and evidence remain reliably bounded
+- **THEN** Preflight selects bounded Stage 1 and dispatches no reviewer
+
+#### Scenario: Later automatic planning target is effectively new
+- **WHEN** automatic Roadmap or Plan Review follows replacement-level reframing, interacting changes, or cumulative impact that cannot reuse prior coverage and proportional rigor exceeds Verification
+- **THEN** Preflight records why prior coverage is not reusable and selects isolated Stage 1
+
+#### Scenario: Entry provenance is unreliable
+- **WHEN** the visible qualified route does not establish whether review entry is automatic or human
+- **THEN** Preflight stops for Governance requalification and dispatches no isolated reviewer
+
+#### Scenario: Reviewer finding warrants broad correction
+- **WHEN** a Stage 1 finding leads to a correction that may make the target effectively new
+- **THEN** the finding returns to Stage 2 and cannot itself launch a review context
+
 #### Scenario: First result reaches review
 - **WHEN** a new roadmap, first complete plan, or first completed delivery enters review
 - **THEN** Preflight records its baseline, mode, rigor, profile, packet, and limitations and starts one isolated read-only Stage 1
@@ -138,10 +218,6 @@ evidence SHALL NOT silently redefine intent.
 #### Scenario: Later target is effectively new
 - **WHEN** replacement-level reframing, interacting changes, or cumulative impact cannot be bounded against the prior baseline
 - **THEN** Preflight records why prior coverage is not reusable and selects isolated Stage 1
-
-#### Scenario: Reviewer finding warrants broad correction
-- **WHEN** a Stage 1 finding leads to a correction that may make the target effectively new
-- **THEN** the finding returns to Stage 2 and cannot itself launch a review context
 
 ### Requirement: Isolated review roles use one harness-extensible profile interface
 

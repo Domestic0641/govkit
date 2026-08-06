@@ -124,7 +124,7 @@ reject_text .agents/skills/change-initiate/SKILL.md 'Preflight must select isola
 reject_text .agents/skills/plan-review/SKILL.md 'Finalize the current Plan Review checkpoint before sending the plan mutation.'
 reject_text .agents/skills/change-update/SKILL.md 'current-item roadmap update'
 
-delta_root=openspec/changes/restore-user-triggered-bounded-review/specs
+delta_root=openspec/specs
 require_text "$delta_root/governed-review/spec.md" '### Requirement: Eligible human-triggered review always runs without implied mutation authority'
 require_text "$delta_root/governed-review/spec.md" '#### Scenario: Human explicitly requests isolated review'
 require_text "$delta_root/plan-review/spec.md" '### Requirement: Governing workflows share the method without invoking the direct entry point'

@@ -342,3 +342,26 @@ publication, or deployment authority.
 Both Human Acceptance labels have valid terminal results. The owner also
 explicitly directed Change Complete. No acceptance limitation or outstanding
 decision remains.
+
+## Change Complete
+
+- **Approval:** The owner explicitly accepted Human Acceptance 1 and 2 and
+  directed completion.
+- **Accepted-spec synchronization:** OpenSpec's guarded archive sync first
+  stopped without mutation because the `change-review` delta omitted two
+  unaffected accepted scenarios. The agent-driven intelligent merge then
+  synchronized `change-initiation`, `change-review`, `change-update`,
+  `governed-review`, `plan-review`, and `roadmap-development`, preserving
+  unaffected accepted requirements and scenarios. No requirement migration,
+  removal, rename, or capability deletion applied.
+- **Archive:** The standalone change moved to
+  `openspec/changes/archive/2026-08-06-restore-user-triggered-bounded-review/`
+  with all artifacts and 22/22 tasks complete.
+- **Roadmap effect:** Not applicable. This change is explicitly standalone and
+  has no governing roadmap item, roadmap synchronization, lifecycle effect, or
+  successor action.
+- **Link result:** The active change contained no supported Markdown link or
+  image destinations, so no archive rewrite was required.
+- **Validation support:** The focused governance contract check now reads the
+  synchronized accepted specifications instead of the retired active-delta
+  path.
