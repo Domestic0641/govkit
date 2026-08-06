@@ -473,3 +473,37 @@
   accurately scope execution and evidence.
 - **Result:** `Stable`; return to Change Execute for exact remediation under the
   existing authority.
+
+## Update run 10: distinguish alignment inspection from response impact
+
+- **Owner Direction:** Clarify that Plan Review Stage 1 identifies current
+  plan-to-roadmap misalignment or issues, while Stage 2 includes roadmap impact
+  in its complete assessment of the proposed response and recommends the
+  disposition for Stage 1 issues.
+- **Correction:** Replace the overbroad “Stage 1 sole roadmap-impact detector”
+  wording. Stage 1 owns inspection of current plan/roadmap alignment and reports
+  mismatch, uncertainty, or defects. Stage 2 evaluates what each proposed
+  response would change, including roadmap consequences, then classifies,
+  recommends, obtains Direction, and routes. Initiate and Update remain outside
+  both assessments.
+- **Affected planning surfaces:** Proposal, design, Plan Review, Change Update,
+  and Roadmap Development deltas; tasks; this record. Canonical layers,
+  automatic review selection, correction convergence, and acceptance are
+  preserved.
+- **Archive applicability:** The corrected modified requirements retain all
+  current scenarios and distinguish inspection from response-impact assessment
+  without removing any accepted review or roadmap-routing behavior.
+
+## Review run 10: bounded focused recheck
+
+- **Entry:** Automatic bounded Change Update return. The semantic correction is
+  exact, reversible, limited to known ownership language, and directly testable;
+  Focused Stage 1 remains context-integrated.
+- **Stage 1:** The plan now treats a mismatch as evidence about current state,
+  not itself as the roadmap impact of a possible remedy. Stage 2's complete
+  impact assessment covers roadmap impact for every proposed response and owns
+  the recommendation and disposition.
+- **Stage 2:** No ambiguity or additional correction remains. Reopened tasks
+  accurately require the two-part behavior and negative mutation-owner checks.
+- **Result:** `Stable`; return to Change Execute under the existing correction
+  authority.

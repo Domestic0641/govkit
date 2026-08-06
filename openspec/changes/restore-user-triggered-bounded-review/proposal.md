@@ -36,9 +36,10 @@ change-layer meaning.
   relationships canonical in the roadmap after initiation.
 - Stop Change Initiate and Change Update from synchronizing plan detail into a
   roadmap item or discovering and dispositioning roadmap consequences. Plan
-  Review Stage 1 detects any roadmap-layer impact from each complete plan;
-  Stage 2 recommends Roadmap Develop and asks the owner whether to update now
-  or defer/skip. Preserve mechanical status transitions where authorized and
+  Review Stage 1 identifies current plan-to-roadmap misalignment or uncertainty;
+  Stage 2 assesses the proposed response's complete impact, including roadmap
+  impact, recommends Roadmap Develop when warranted, and asks the owner whether
+  to update now or defer/skip. Preserve mechanical status transitions where authorized and
   record deferred divergence without claiming roadmap fit.
 - Treat successive Plan Review and Change Update corrections for the same plan
   as one governed run and one unpublished working commit. Amend and consolidate

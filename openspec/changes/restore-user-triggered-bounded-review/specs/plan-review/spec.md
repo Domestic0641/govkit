@@ -67,14 +67,15 @@ plan stability.
 - **WHEN** a correction loop starts from a published or depended-on plan checkpoint
 - **THEN** the checkpoint remains unchanged and all remaining corrections converge in one explicitly linked successor commit
 
-Plan Review Stage 1 SHALL be the sole workflow that detects whether a roadmap-
-linked complete plan changes or leaves uncertainty about roadmap-layer truth,
-while treating the initiated OpenSpec change as canonical for change-layer
-detail. Initiate SHALL supply the first plan and trace without disposition;
-Update SHALL apply only a Stage-2-qualified correction packet and return the
-complete plan without independent roadmap-impact discovery. Stage 2 SHALL
-classify every detected roadmap-layer effect and present the owner with Roadmap
-Develop `now` or `defer/skip`. A recorded deferral MAY yield standalone
+Plan Review Stage 1 SHALL compare every roadmap-linked complete plan with the
+roadmap layer and identify current misalignment, uncertainty, or defects while
+treating the initiated OpenSpec change as canonical for change-layer detail.
+Initiate SHALL supply the first plan and trace without disposition; Update SHALL
+apply only a Stage-2-qualified correction packet and return the complete plan
+without independent roadmap assessment. For every Stage 1 issue, Stage 2 SHALL
+assess the proposed response's complete impact, including roadmap impact,
+classify the response, and present the owner with Roadmap Develop `now` or
+`defer/skip` when warranted. A recorded deferral MAY yield standalone
 stability only when the plan claims no current roadmap fit and applies no
 roadmap lifecycle effect.
 
@@ -151,9 +152,10 @@ dependencies, lifecycle status, inter-item boundaries, and later-item
 relationships without requiring the roadmap item to mirror plan wording.
 
 A plan refinement that preserves every roadmap-layer fact SHALL require no
-roadmap mutation. Stage 1 SHALL report a changed or uncertain roadmap-layer
-fact for Stage 2 classification as a strategic roadmap effect and an exact
-Roadmap Develop recommendation plus update-now or defer/skip choice. An owner-
+roadmap mutation. Stage 1 SHALL report current mismatch or uncertainty. Stage 2
+SHALL determine whether the proposed response has a strategic roadmap effect
+and, when it does, produce an exact Roadmap Develop recommendation plus
+update-now or defer/skip choice. An owner-
 chosen deferral SHALL permit standalone plan stability only when the plan and
 review record state the exact divergence, claim no current roadmap fit, and
 exclude roadmap lifecycle effects.

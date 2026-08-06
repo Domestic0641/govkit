@@ -23,9 +23,10 @@ roadmap merely to mirror corrected plan detail and SHALL NOT independently
 discover, classify, recommend, or disposition roadmap consequences. It SHALL
 apply only the exact correction packet already dispositioned by Plan Review
 Stage 2, preserve the roadmap trace, and return the complete corrected plan to
-Plan Review. Plan Review Stage 1 SHALL detect any changed or uncertain roadmap-
-layer fact; Stage 2 SHALL own the Roadmap Develop recommendation and update-now
-or defer/skip choice.
+Plan Review. Plan Review Stage 1 SHALL identify current plan-to-roadmap
+misalignment or uncertainty; Stage 2 SHALL assess the response's complete
+impact, including roadmap impact, and own any Roadmap Develop recommendation
+and update-now or defer/skip choice.
 
 After any plan mutation, Update SHALL return the run base, working commit,
 implemented findings, affected-surface set, invalidated and preserved claims,
@@ -79,7 +80,7 @@ remediation, which then returns automatically to the originating Change Review.
 
 #### Scenario: Roadmap-layer alignment changes or is uncertain
 - **WHEN** a proposed correction may change the roadmap objective, item identity/link, sequence, dependency, lifecycle status, inter-item boundary, or later-item relationship
-- **THEN** Change Update applies only its qualified correction packet and Plan Review Stage 1 detects the roadmap-layer effect on return
+- **THEN** Change Update applies only its qualified correction packet and Plan Review Stage 1 identifies the resulting alignment issue for Stage 2 impact assessment
 
 #### Scenario: Owner skips roadmap update during correction
 - **WHEN** Plan Review Stage 2 presents a roadmap-layer effect after an Update return and the owner chooses later or skip
