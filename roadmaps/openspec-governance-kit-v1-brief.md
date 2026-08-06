@@ -284,11 +284,11 @@ The streamlined core must:
     findings about its stable target, plus correction-review results.
 12. Keep mutation workflows responsible for applying authorized corrections
     and reporting their exact impact, not for certifying themselves.
-13. Require isolated, read-only Stage 1 for each new roadmap, first complete
-    plan, first completed delivery, and later new review version only when
-    review follows governed mutation work in the same session. Require bounded
-    Stage 1 for a user-triggered review when that session has no earlier
-    governed mutation work, regardless of first-result or new-version status.
+13. Permit isolated, read-only Stage 1 only for automatic review entry after a
+    governed mutation, when the target is a new roadmap, first complete plan,
+    first completed delivery, or later new review version. Require bounded
+    Stage 1 for every human review entry, regardless of target identity,
+    baseline, or earlier session work.
 14. Apply proportional intensity to Roadmap and Plan Review and require
     read-only Explore in their Deep and Adversarial Stage 1 reviews.
 15. Remove duplicated rules and wrapper prose as part of the two changes.
@@ -751,8 +751,8 @@ finding merely because correction review ran.
 
 ### Isolated Stage 1 contract
 
-Fresh isolated Stage 1 is eligible only when review follows governed mutation
-work in the same session, and is then used for:
+Fresh isolated Stage 1 is eligible only through automatic review entry after a
+governed mutation, and is then used for:
 
 - every new-roadmap review version;
 - every first-complete-plan review version;
@@ -761,11 +761,11 @@ work in the same session, and is then used for:
   pre-flight determines that the authorized mutation created a new review
   version or cannot remain bounded.
 
-A user-triggered Roadmap Develop Review, Plan Review, or Change Review with no
-governed mutation work earlier in the same session always uses bounded Stage 1
-in the presiding context. This provenance rule overrides first-result and
-effectively-new isolation criteria; the lack of a prior review baseline does
-not manufacture same-session mutation provenance.
+Human entry into Roadmap Develop Review, Plan Review, or Change Review by
+Feedback, Direction, comment, or direct invocation always uses bounded Stage 1
+in the presiding context. Human entry never permits an isolated reviewer. This
+entry-provenance rule overrides first-result and effectively-new isolation
+criteria, regardless of earlier work in the session.
 
 Do not isolate routine questions, feedback assessment, reliably bounded
 corrections, documentation edits, planning generation, Change Update,
@@ -1175,11 +1175,10 @@ sequences do carry completed governed mutations automatically into review:
 - `improvement-capture` routes real-work learning to the correct owner and
   governed surface.
 
-When review follows governed mutation work in the same session, context
-isolation is required only for Stage 1 of every new roadmap, first complete
-plan, first completed delivery, and new review version. User-triggered review
-with no earlier governed mutation work in that session, and every reliably
-bounded later review, stays in the shared review context. Neither requirement
+For automatic review entry after governed mutation, context isolation is
+required only for Stage 1 of every new roadmap, first complete plan, first
+completed delivery, and new review version. Every human entry and every
+reliably bounded later automatic review stays in the shared review context. Neither requirement
 creates a ceremonial owner pause inside one already-authorized sequence.
 
 ## Installation, runtime, and upgrade architecture

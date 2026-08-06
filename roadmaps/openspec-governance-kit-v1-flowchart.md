@@ -43,11 +43,11 @@ flowchart TD
 ```
 
 Every completed mutation to a governed roadmap, complete plan, or delivery
-result enters review automatically. When that governed mutation occurred in
-the same session, a new roadmap, first complete plan, and first completed
-delivery receive a fresh context-independent Stage 1. A user-triggered review
-with no earlier governed mutation work in that session always receives bounded
-Stage 1 in the presiding context, even for an otherwise fresh target.
+result enters review automatically. Through that automatic entry, a new
+roadmap, first complete plan, and first completed delivery receive a fresh
+context-independent Stage 1. Human entry by Feedback, Direction, comment, or
+direct invocation always receives bounded Stage 1 in the presiding context and
+never permits an isolated reviewer, even for an otherwise fresh target.
 Review pre-flight and Stage 2 remain in the shared source-workflow context.
 Later Stage 1 is bounded to changed and directly affected context when that
 boundary is reliable; a new review version receives fresh Stage 1.
@@ -310,10 +310,10 @@ the new review and Explore ownership rules before execution is considered.
   only a qualified result.
 - Every governed roadmap, complete-plan, or completed-delivery mutation is
   reviewed automatically.
-- After same-session governed mutation work, a new roadmap, first complete
-  plan, and first completed delivery receive isolated, read-only Stage 1.
-- A user-triggered review with no earlier governed mutation work in the same
-  session always receives bounded Stage 1; Stage 2 stays in the shared context.
+- Through automatic review entry, a new roadmap, first complete plan, and first
+  completed delivery receive isolated, read-only Stage 1.
+- Human entry always receives bounded Stage 1 and never dispatches an isolated
+  reviewer; Stage 2 stays in the shared context.
 - One review version receives at most one isolated Stage 1 per governed
   workflow run; findings never resume or recursively dispatch that reviewer.
 - Every Roadmap and Plan Review uses proportional intensity; Deep and

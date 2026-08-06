@@ -486,14 +486,14 @@ human-oriented source for critical context, decisions, and recommendations.
 - **Entry and authority:** The owner directed this correction on 2026-08-06
   and identified it as the original review-mode intent. It changes one
   protected strategic decision from target identity alone to target identity
-  plus same-session mutation provenance.
+  plus automatic-or-human entry provenance.
 - **Authoring scope:** The canonical V1 roadmap and the two existing support
   snapshots now state one rule consistently: Roadmap Develop Review, Plan
-  Review, or Change Review triggered by the user is never isolated when no
-  governed mutation work occurred earlier in the same session. The rule
-  overrides otherwise-applicable first-result and effectively-new criteria.
-  Automatic review after same-session governed mutation retains proportional
-  isolated-or-bounded selection.
+  Review, or Change Review entered through Feedback, Direction, comment, or
+  direct invocation is never isolated. The rule overrides otherwise-applicable
+  first-result and effectively-new criteria regardless of earlier session
+  work. Automatic mutation-to-review entry retains proportional isolated-or-
+  bounded selection.
 - **Run checkpoint:** Immutable base
   `fc16907859c67a5114ac250d7d5f0aec04c4bfaf`. Exact Authoring paths are the
   roadmap, brief, and flowchart; this file is the only Review-owned path.
@@ -503,8 +503,8 @@ human-oriented source for critical context, decisions, and recommendations.
   bounded Stage 1 in the presiding context with Focused challenge rigor; no
   isolated reviewer is dispatched.
 - **Stage 2 disposition:** `accept resolution`. The restored provenance rule
-  removes unwanted isolation from cold user entry while preserving isolation
-  for qualifying automatic review following same-session governed mutation.
+  removes isolation from every human entry while preserving isolation for
+  qualifying automatic mutation-to-review entry.
   No implementation, accepted-specification, plan, delivery, acceptance, or
   completion mutation is authorized by this roadmap correction.
 - **Validation and result:** OpenSpec 1.6.0 strict validation passes for all 13
@@ -512,3 +512,12 @@ human-oriented source for critical context, decisions, and recommendations.
   strict UTF-8 decoding, and `git diff --check` pass. Result `Ready`; finalize
   one `roadmap:` checkpoint and return the stable strategic correction for a
   separately governed implementation plan.
+
+### Owner clarification before implementation planning
+
+The owner clarified in the linked Change Initiate session that the controlling
+distinction is the entry point itself, not the absence of earlier mutation in
+the session. This record and the three strategy surfaces were corrected before
+the incomplete successor plan advanced: automatic entry may permit isolation;
+human entry never does. Bounded Stage 1 and Stage 2 found no effect on review
+authority, rigor, correction routing, or automatic handoff behavior.
