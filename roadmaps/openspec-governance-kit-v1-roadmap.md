@@ -331,7 +331,10 @@
   mutation-to-review entry may use one isolated read-only reviewer for a first
   or effectively new result. Human entry by Feedback, Direction, comment, or
   direct invocation always uses bounded Stage 1 in the presiding context and
-  never dispatches an isolated reviewer. Stage 2 stays with the
+  never dispatches an isolated reviewer unless that same human invocation
+  explicitly requests an isolated, fresh, or sub-agent review. That explicit
+  mode request directs isolated read-only Stage 1 but grants no mutation
+  authority. Stage 2 stays with the
   presiding owner to assess and decide all items, authority, corrections,
   routing, and control. Reliable later review is bounded to changed surfaces
   and dependent evidence.
@@ -477,7 +480,8 @@
   supplies inspection and challenge. Isolation is available only to automatic
   mutation-to-review entry when the result is first or effectively new. Human
   review entry always stays bounded in the presiding context, regardless of
-  target identity, baseline, or earlier work in the session.
+  target identity, baseline, or earlier work in the session, unless the same
+  invocation explicitly requests isolated, fresh, or sub-agent review.
   Stage 2 owns dispositions, authority,
   records, routing, and bounded rechecks.
 - Keep supplied Feedback, finding advice, governing disposition, owner
@@ -493,7 +497,8 @@
 - Use isolated agents only for read-only Stage 1 entered automatically after a
   governed mutation when the result is first or effectively new. Never isolate
   human review entry by Feedback, Direction, comment, or direct invocation,
-  even if the target otherwise qualifies as first or effectively new.
+  even if the target otherwise qualifies as first or effectively new, unless
+  that invocation explicitly directs an isolated, fresh, or sub-agent review.
   Keep optional fresh-reader checks
   outside lifecycle review. Reject generic worker contracts, nested workers,
   worker-per-command orchestration, isolated small actions, and automatic

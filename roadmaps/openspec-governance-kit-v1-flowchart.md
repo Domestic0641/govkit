@@ -47,7 +47,8 @@ result enters review automatically. Through that automatic entry, a new
 roadmap, first complete plan, and first completed delivery receive a fresh
 context-independent Stage 1. Human entry by Feedback, Direction, comment, or
 direct invocation always receives bounded Stage 1 in the presiding context and
-never permits an isolated reviewer, even for an otherwise fresh target.
+never permits an isolated reviewer, even for an otherwise fresh target, unless
+that invocation explicitly requests isolated, fresh, or sub-agent review.
 Review pre-flight and Stage 2 remain in the shared source-workflow context.
 Later Stage 1 is bounded to changed and directly affected context when that
 boundary is reliable; a new review version receives fresh Stage 1.
@@ -313,7 +314,8 @@ the new review and Explore ownership rules before execution is considered.
 - Through automatic review entry, a new roadmap, first complete plan, and first
   completed delivery receive isolated, read-only Stage 1.
 - Human entry always receives bounded Stage 1 and never dispatches an isolated
-  reviewer; Stage 2 stays in the shared context.
+  reviewer unless that invocation explicitly requests isolated, fresh, or
+  sub-agent review; Stage 2 stays in the shared context.
 - One review version receives at most one isolated Stage 1 per governed
   workflow run; findings never resume or recursively dispatch that reviewer.
 - Every Roadmap and Plan Review uses proportional intensity; Deep and

@@ -288,7 +288,8 @@ The streamlined core must:
     governed mutation, when the target is a new roadmap, first complete plan,
     first completed delivery, or later new review version. Require bounded
     Stage 1 for every human review entry, regardless of target identity,
-    baseline, or earlier session work.
+    baseline, or earlier session work, except when that same invocation
+    explicitly requests isolated, fresh, or sub-agent review.
 14. Apply proportional intensity to Roadmap and Plan Review and require
     read-only Explore in their Deep and Adversarial Stage 1 reviews.
 15. Remove duplicated rules and wrapper prose as part of the two changes.
@@ -763,9 +764,11 @@ governed mutation, and is then used for:
 
 Human entry into Roadmap Develop Review, Plan Review, or Change Review by
 Feedback, Direction, comment, or direct invocation always uses bounded Stage 1
-in the presiding context. Human entry never permits an isolated reviewer. This
-entry-provenance rule overrides first-result and effectively-new isolation
-criteria, regardless of earlier work in the session.
+in the presiding context. Human entry permits isolated Stage 1 only when the
+same invocation explicitly requests an isolated, fresh, or sub-agent review;
+that mode request grants review authority only. This entry-provenance rule
+overrides first-result and effectively-new isolation criteria, regardless of
+earlier work in the session.
 
 Do not isolate routine questions, feedback assessment, reliably bounded
 corrections, documentation edits, planning generation, Change Update,
@@ -1178,7 +1181,9 @@ sequences do carry completed governed mutations automatically into review:
 For automatic review entry after governed mutation, context isolation is
 required only for Stage 1 of every new roadmap, first complete plan, first
 completed delivery, and new review version. Every human entry and every
-reliably bounded later automatic review stays in the shared review context. Neither requirement
+reliably bounded later automatic review stays in the shared review context,
+unless the human invocation explicitly requests isolated, fresh, or sub-agent
+review. Neither requirement
 creates a ceremonial owner pause inside one already-authorized sequence.
 
 ## Installation, runtime, and upgrade architecture
