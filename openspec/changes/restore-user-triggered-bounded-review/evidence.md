@@ -280,3 +280,65 @@ publication, or deployment authority.
   local links, UTF-8, whitespace, managed-block, and distribution checks pass.
 - **Disposition:** Stable reviewed delivery. Automated Evidence remains
   complete within recorded limitations; Human Acceptance remains pending.
+
+## Canonical shared-procedure correction
+
+- **Canonical owner:** `.openspec-kit/standards/review-and-response.md` contains
+  the complete executable procedure: Stage 1 alignment factors and issue
+  output; Stage 2 full response-impact assessment including roadmap impact;
+  classification, recommendation, owner choice, authority, and routing.
+- **Consumers:** Initiate and Update only state their artifact/trace roles and
+  assessment prohibition. Plan Review links the shared procedure and states
+  concise Stage 1 and Stage 2 consequences. README remains orientation only.
+- **Focused proof:** The contract script requires every detailed roadmap-layer
+  factor and impact-assessment phrase in the shared standard, requires high-
+  level shared-standard references in skills, rejects mutation-workflow
+  assessment/recommendation behavior, and retains the injected recommendation
+  canary.
+- **Fresh-reader:** Requested `fresh-reader`, Codex `gpt-5.6-terra`/low,
+  read-only; actual selector metadata was unavailable. The reader found the
+  standard complete, the skills actionable, and no duplicated or contradictory
+  detailed algorithm. No fallback was used.
+
+## Change Review return 4
+
+- **Preflight:** Automatic bounded correction against plan `62689ca`;
+  context-integrated Stage 1 with no reviewer dispatch.
+- **Completeness and coherence:** The shared standard owns the full executable
+  procedure; skills contain only role-level consequences and links; orientation
+  is concise; all 22 tasks are complete.
+- **Correctness:** Stage 1 identifies current alignment issues. Stage 2 assesses
+  each proposed response's complete impact, including roadmap impact, and owns
+  disposition, recommendation, owner choice, authority, and route. Initiate and
+  Update perform neither assessment.
+- **Validation:** Focused contracts/canaries pass; OpenSpec 1.6.0 strict
+  validation passes all 14 targets; fresh-reader, UTF-8, whitespace,
+  managed-block, distribution, and exact-scope checks pass.
+- **Disposition:** Stable reviewed delivery; Human Acceptance remains pending.
+
+## Human Acceptance results
+
+### Human Acceptance 1 — accepted
+
+- **Owner decision:** Accepted in the guided post-review walkthrough.
+- **Accepted result:** Ordinary human review remains context-integrated unless
+  that invocation explicitly requests isolated/fresh/sub-agent review;
+  automatic planning Verification remains context-integrated; qualifying
+  higher-rigor automatic planning and `new`/`effectively new` automatic
+  delivery may isolate; bounded delivery corrections remain context-integrated;
+  isolation grants review-only authority.
+
+### Human Acceptance 2 — accepted
+
+- **Owner decision:** Accepted in the guided post-review walkthrough.
+- **Accepted result:** OpenSpec owns detailed change-layer meaning after
+  initiation; the roadmap retains roadmap-layer truth; Initiate and Update do
+  not assess roadmap consequences; Plan Review Stage 1 identifies current
+  alignment issues; Stage 2 assesses each proposed response's complete impact,
+  including roadmap impact, and owns recommendation, owner choice, authority,
+  and routing. The full procedure is canonical in the shared review standard
+  and skills reference it at a high level.
+
+Both Human Acceptance labels have valid terminal results. The owner also
+explicitly directed Change Complete. No acceptance limitation or outstanding
+decision remains.

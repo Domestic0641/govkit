@@ -82,10 +82,8 @@ with these exact values:
    corrected detailed meaning canonical in the initiated change and do not
    bundle a roadmap edit to mirror it. Apply only the exact correction packet
    already dispositioned by Plan Review Stage 2. Preserve the roadmap trace and
-   return the complete corrected plan without independently discovering,
-   classifying, recommending, or dispositioning roadmap impact. Plan Review
-   Stage 1 performs that comparison on return; Stage 2 owns any Roadmap Develop
-   recommendation and owner choice.
+   return the complete corrected plan to Plan Review under the shared review
+   standard. Update does not assess or disposition roadmap consequences.
 3. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
 4. When the correction changes a delta specification, apply Operations'

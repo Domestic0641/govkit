@@ -37,7 +37,7 @@ check_human_default() {
 check_plan_review_detection() {
   local file=$1
   for text in 'objective' 'item' 'identity/link' 'sequence' 'dependency' \
-    'lifecycle status' 'inter-item' 'boundary' 'later-item' 'relationship' \
+    'lifecycle status' 'inter-item' 'boundaries' 'later-item' 'relationship' \
     '`update now`' '`defer/skip`'; do
     has_text "$file" "$text" || return 1
   done
@@ -45,7 +45,7 @@ check_plan_review_detection() {
 
 check_mutation_roadmap_boundary() {
   local file=$1
-  has_text "$file" 'without independently' &&
+  has_text "$file" 'does not assess or disposition roadmap' &&
     ! has_text "$file" 'recommend Roadmap Develop and ask' &&
     ! has_text "$file" 'detects the roadmap-layer effect'
 }
@@ -106,13 +106,17 @@ check_mutation_roadmap_boundary .agents/skills/change-update/SKILL.md || {
   echo 'Change Update improperly owns roadmap-impact assessment' >&2
   exit 1
 }
-check_plan_review_detection .agents/skills/plan-review/SKILL.md || {
-  echo 'Plan Review omits a canonical roadmap-layer detection factor' >&2
+check_plan_review_detection "$review" || {
+  echo 'shared review standard omits a canonical roadmap-layer factor' >&2
   exit 1
 }
-require_text .agents/skills/plan-review/SKILL.md 'act as the sole roadmap-impact'
-require_text .agents/skills/plan-review/SKILL.md 'Stage 2 alone dispositions roadmap impact detected by Stage 1.'
-require_text .agents/skills/plan-review/SKILL.md 'requiring detailed plan wording to be mirrored into the roadmap'
+require_text .agents/skills/plan-review/SKILL.md "apply the shared review standard's"
+require_text .agents/skills/plan-review/SKILL.md 'roadmap alignment and response-impact procedure'
+require_text .agents/skills/change-initiate/SKILL.md 'shared review standard'
+require_text .agents/skills/change-update/SKILL.md 'shared review'
+require_text "$review" 'identifies current'
+require_text "$review" 'impact assessment, including roadmap impact'
+require_text .agents/skills/plan-review/SKILL.md 'Do not require detailed plan wording'
 require_text "$operations" 'amends the same working commit'
 require_text "$operations" 'never create one commit per correction.'
 
@@ -128,7 +132,8 @@ require_text "$delta_root/roadmap-development/spec.md" '### Requirement: Honest 
 require_text "$delta_root/change-review/spec.md" '### Requirement: Eligible owner-requested delivery review always runs'
 require_text "$delta_root/change-initiation/spec.md" 'SHALL NOT independently assess or disposition roadmap'
 require_text "$delta_root/change-update/spec.md" 'SHALL NOT independently'
-require_text "$delta_root/plan-review/spec.md" 'SHALL be the sole workflow that detects whether a roadmap-'
+require_text "$delta_root/plan-review/spec.md" 'identify current misalignment, uncertainty, or defects'
+require_text "$delta_root/plan-review/spec.md" "assess the proposed response's complete impact, including roadmap impact"
 
 managed=$(mktemp)
 canary_review=$(mktemp)

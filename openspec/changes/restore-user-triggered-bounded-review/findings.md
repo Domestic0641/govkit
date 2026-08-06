@@ -148,3 +148,35 @@ Acceptance, completion, archive, push, and publication remain unauthorized.
 - **Stage 2:** Feedback Item 1 is `resolved`. No competing discovery or
   disposition owner, further correction, or roadmap effect remains.
 - **Result:** `Stable reviewed delivery`; Human Acceptance 1–2 remains pending.
+
+## Feedback Item 2 — canonical procedure placement and impact distinction
+
+- **Source:** Owner Direction clarified that Stage 1 identifies current
+  plan/roadmap issues, Stage 2 includes roadmap impact in its response-impact
+  assessment and recommends disposition, and the full guidelines belong in the
+  shared review standard with only high-level skill references.
+- **Disposition:** `accept`; response class `plan correction` followed by exact
+  implementation correction; no roadmap effect.
+- **Resolution:** Reviewed plan `62689ca` makes `review-and-response.md` the sole
+  procedural owner. Delivery remediation places the complete canonical factor
+  list and Stage 1/Stage 2 algorithm there. Initiate and Update state only that
+  they supply/apply artifacts without assessment. Plan Review links the shared
+  procedure and states only its role-specific consequence.
+- **Reader result:** The canonical-ownership fresh-reader found no material
+  issue, no duplicated algorithm, and no contradiction. It accurately
+  distinguished current-state alignment findings from proposed-response
+  roadmap impact and disposition. Its minor note that Plan Review repeats the
+  high-level phrase “Stage 1 records current alignment issues” is nonblocking.
+
+## Review run 4 — stable canonical-owner recheck
+
+- **Entry and scope:** Automatic bounded return from Execute against reviewed
+  plan `62689ca`. Stage 1 remained context-integrated because the exact changed
+  and dependent surfaces were reliable.
+- **Stage 1:** The shared standard is self-contained and distinguishes current-
+  state alignment inspection from proposed-response impact assessment. Skills
+  link it at a high level without copying its factor list or route algorithm.
+  Focused canonical-owner assertions and the mutation-owner canary pass.
+- **Stage 2:** Feedback Item 2 is `resolved`; no further correction, roadmap
+  effect, or owner decision remains for delivery stability.
+- **Result:** `Stable reviewed delivery`; Human Acceptance 1–2 remains pending.

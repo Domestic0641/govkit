@@ -158,12 +158,13 @@ For roadmap-driven work, the roadmap is the sole canonical roadmap-layer
 state. Briefs and manually maintained flowcharts are noncanonical snapshots.
 After initiation, detailed change-layer meaning stays canonical in OpenSpec;
 the roadmap retains objective, item identity/link, sequence, dependencies,
-status, inter-item boundaries, and later-item relationships. Stage 2 classifies
-roadmap impact as `no roadmap change` or a `roadmap-layer effect`, after Plan
-Review Stage 1 detects it from the complete plan. Initiate supplies the first
+status, inter-item boundaries, and later-item relationships. Plan Review Stage
+1 identifies current alignment issues from the complete plan. For each issue,
+Stage 2 assesses the proposed response's roadmap impact as `no roadmap change`
+or a `roadmap-layer effect`. Initiate supplies the first
 plan and trace; Update applies an already-dispositioned correction and returns
 the complete plan. Neither mutation workflow independently assesses roadmap
-impact. For a detected effect, Stage 2
+consequences. When a response has roadmap impact, Stage 2
 offers `update now` through Roadmap Develop or `defer/skip` with recorded
 standalone divergence and no roadmap lifecycle effect. An update-now
 roadmap-and-plan correction routes Roadmap Develop -> Change Update -> Plan

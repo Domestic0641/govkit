@@ -97,12 +97,9 @@ with these exact values:
 6. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.
-7. For every roadmap-linked complete plan, act as the sole roadmap-impact
-   detector: compare the plan and trace with roadmap objective, item
-   identity/link, sequence, dependency, lifecycle status, inter-item boundary,
-   and later-item relationship, and record any change or uncertainty as a Stage
-   1 finding. Initiate and Update supply facts and do not perform this
-   assessment or disposition.
+7. For every roadmap-linked complete plan, apply the shared review standard's
+   roadmap alignment and response-impact procedure. Stage 1 records current
+   alignment issues; Initiate and Update only supply the plan and trace.
 
 ## Stage 2
 
@@ -111,12 +108,9 @@ with these exact values:
   inspects only the affected plan and primary evidence.
   Record recommendation, disposition, correction class, affected surfaces,
   authority, and route separately from reviewer advice.
-- Stage 2 alone dispositions roadmap impact detected by Stage 1. Without
-  requiring detailed plan wording to be mirrored into the roadmap, recommend
-  Roadmap Develop for any changed or uncertain roadmap-layer fact and ask
-  `update now` or `defer/skip`. A deferral
-  permits standalone stability only when exact divergence is recorded, no
-  current roadmap fit is claimed, and no roadmap lifecycle effect is applied.
+- Apply the shared standard's complete Stage 2 impact, roadmap disposition,
+  owner-choice, and routing procedure. Do not require detailed plan wording to
+  be mirrored into the roadmap.
 - If no item requires disposition or correction, record supplied nonblocking
   items, run scoped validation and the acceptance preview, and return stable.
 - Route an exact authorized plan correction to Change Update. The initial plan,
