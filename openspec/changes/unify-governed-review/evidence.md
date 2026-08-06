@@ -1796,3 +1796,38 @@
   The corrected plan is stable and Apply-ready. Because execution already
   began, it continues through Change Execute and then the originating Change
   Review; Human Acceptance remains closed until that review is stable.
+
+## Review Finding 18 Change Execute reconciliation
+
+- **Reviewed-plan checkpoint:** `e4dc29d`. The corrected Human Acceptance 1
+  wording was compared with `.openspec-kit/README.md`, Review and Response,
+  Operations, Plan Review, Change Update, Change Review, and Roadmap Develop.
+- **Delivery result:** The delivered surfaces already implement the corrected
+  finished-checkpoint history rule, so no implementation or guidance path
+  requires another mutation. Execution records this verified reconciliation
+  rather than creating a no-op source edit. The earlier isolated fresh reader
+  supplied the exact accepted recommendation; no materially recreated passage
+  requires another reader observation.
+- **Return facts:** Only this evidence record changes. No delivery behavior,
+  roadmap meaning, plan meaning, authority, proof dependency, or acceptance
+  timing changes. The exact result returns automatically to the originating
+  Change Review Preflight for bounded classification and final verification.
+
+## Automatic bounded Change Review of Review Finding 18
+
+- **Preflight and Stage 1:** The stable corrected-plan checkpoint `e4dc29d`,
+  Execute working checkpoint `0be41c4`, one changed evidence path, delivered
+  guidance, and Human Acceptance 1 wording are exact. Preflight classified the
+  return as bounded. Stage 1 verified that the acceptance label now asks the
+  owner to explain the same durable-commit and finished-checkpoint boundary
+  stated in the delivered guidance. No roadmap-alignment, delivery, authority,
+  evidence, or acceptance-timing claim changed.
+- **Validation:** Strict target and all-item OpenSpec validation, `90/90` task
+  status, focused acceptance/history wording comparison, exact scope, and
+  `git diff --check` pass. Earlier Task 12 fresh-reader, link/anchor, UTF-8,
+  route/term, and Automated Evidence results remain reliable because the
+  correction changed only the canonical acceptance wording and its records.
+- **Stage 2 result:** `Stable / acceptance ready`. Review Findings 17 and 18
+  are resolved, the two permitted correction cycles have converged, and no
+  further review item remains. Human Acceptance 1-2 are open for explicit owner
+  judgment; neither is inferred.
