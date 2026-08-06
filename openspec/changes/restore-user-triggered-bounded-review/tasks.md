@@ -5,7 +5,7 @@
 
 ## 2. Implement the canonical entry-provenance rule
 
-- [x] 2.1 Update `.openspec-kit/standards/review-and-response.md` so Preflight records `automatic` or `human` entry, strengthens its existing proportional classification with factor-by-factor evidence and explicit `new`, `bounded`, `effectively new`, or `unbounded` coverage, makes that result control Stage 1 mode, keeps automatic Roadmap and Plan Verification context-integrated, isolates automatic Change Review only for new/effectively-new delivery, defaults human entry to context-integrated Stage 1, honors an explicit isolated/fresh/sub-agent instruction in that same invocation, and fails closed without reviewer dispatch when provenance is unreliable.
+- [ ] 2.1 Update `.openspec-kit/standards/review-and-response.md` so it canonically owns entry provenance, proportional classification and Stage 1 mode, plus the complete roadmap alignment-inspection and response-impact procedure: Stage 1 compares current complete-plan alignment and reports issues; Stage 2 assesses each proposed response's full impact including roadmap impact, recommends disposition, obtains any owner choice, and routes it.
 - [x] 2.2 Define the explicit exception as isolated read-only review authority only; preserve full scope and proportional rigor for bounded human review and preserve Stage 2, record, correction, convergence, acceptance, and completion boundaries.
 - [x] 2.3 Reconcile `.openspec-kit/GOVERNANCE.md` and the managed agent kernel/template only where necessary so qualified human input and explicit review-mode Direction reach Preflight without becoming mutation authority or duplicated routing logic.
 
@@ -20,9 +20,9 @@
 ## 4. Establish canonical ownership after initiation
 
 - [x] 4.1 Update `.openspec-kit/standards/roadmaps.md` so the roadmap item is canonical before initiation, the initiated OpenSpec change owns detailed change-layer meaning afterward, and the roadmap retains objective, item identity/link, sequence, dependencies, lifecycle status, inter-item boundaries, and later-item relationships.
-- [x] 4.2 Update `.agents/skills/change-initiate/SKILL.md` to establish the canonical-ownership transition, stop plan-detail synchronization, supply the complete plan and roadmap trace without discovering or dispositioning roadmap consequences, and preserve separately authorized mechanical transitions.
-- [ ] 4.3 Update `.agents/skills/change-update/SKILL.md` to remove independent roadmap assessment, recommendation, and owner-choice behavior; apply only the exact Plan Review Stage 2 correction packet, preserve the roadmap trace, and return the complete plan for Plan Review Stage 1 alignment inspection.
-- [ ] 4.4 Update `.agents/skills/plan-review/SKILL.md`, `.openspec-kit/standards/review-and-response.md`, `.openspec-kit/standards/roadmaps.md`, Governance, and orientation only where needed so Plan Review Stage 1 identifies current complete-plan roadmap misalignment or uncertainty, Stage 2 assesses every proposed response's complete impact including roadmap impact and owns disposition/recommendation, explicit standalone divergence remains possible, and no divergent change applies roadmap effects.
+- [ ] 4.2 Update `.agents/skills/change-initiate/SKILL.md` to establish the canonical-ownership transition, stop plan-detail synchronization, supply the complete plan and roadmap trace without assessing or dispositioning roadmap consequences, preserve separately authorized mechanical transitions, and reference the shared procedure only at a high level.
+- [ ] 4.3 Update `.agents/skills/change-update/SKILL.md` to remove independent roadmap assessment, recommendation, and owner-choice behavior; apply only the exact Plan Review Stage 2 correction packet, preserve the roadmap trace, return the complete plan, and reference the shared procedure only at a high level.
+- [ ] 4.4 Keep the complete alignment-inspection and response-impact algorithm canonical in `.openspec-kit/standards/review-and-response.md`; make `.agents/skills/plan-review/SKILL.md` and orientation concise consumers, retain explicit standalone divergence, and ensure no divergent change applies roadmap effects.
 
 ## 5. Add focused regression evidence
 

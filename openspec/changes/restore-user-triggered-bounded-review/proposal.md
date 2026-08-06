@@ -34,6 +34,9 @@ change-layer meaning.
 - Keep only roadmap-layer objective, item identity/link, sequence,
   dependencies, lifecycle status, inter-item boundaries, and later-item
   relationships canonical in the roadmap after initiation.
+- Make the shared review-and-response standard canonical for complete-plan
+  alignment inspection and response-impact assessment. Keep lifecycle skills
+  to concise role consequences and links instead of copying the procedure.
 - Stop Change Initiate and Change Update from synchronizing plan detail into a
   roadmap item or discovering and dispositioning roadmap consequences. Plan
   Review Stage 1 identifies current plan-to-roadmap misalignment or uncertainty;

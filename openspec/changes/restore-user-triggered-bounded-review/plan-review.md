@@ -507,3 +507,33 @@
   accurately require the two-part behavior and negative mutation-owner checks.
 - **Result:** `Stable`; return to Change Execute under the existing correction
   authority.
+
+## Update run 11: centralize the procedure in the shared standard
+
+- **Owner Direction:** Put the alignment-inspection and response-impact
+  guidelines in `review-and-response.md` and reference them only at a high level
+  from lifecycle skills.
+- **Correction:** The shared review standard becomes the sole procedural owner
+  of Stage 1's current-alignment comparison and Stage 2's complete response-
+  impact assessment, including roadmap classification, recommendation, owner
+  choice, and route. Initiate, Update, and Plan Review skills retain only their
+  role-specific consequence and a link to the shared procedure. Orientation
+  remains concise.
+- **Affected planning surfaces:** Proposal, design, tasks, and this record. The
+  corrected delta requirements continue to specify observable capability
+  behavior; they are not executable workflow copies.
+- **Preserved meaning:** The Stage 1/Stage 2 distinction, mutation-workflow
+  exclusions, canonical roadmap/change layers, now/defer outcomes, and all
+  validation and acceptance obligations remain unchanged.
+
+## Review run 11: bounded Verification recheck
+
+- **Entry:** Automatic bounded Update return. This is a placement and canonical-
+  owner correction with known paths, low uncertainty, reversible text, and
+  direct duplication checks; Verification remains context-integrated.
+- **Stage 1:** One complete executable procedure is planned in the shared
+  standard. Each skill names only what its role supplies or consumes and links
+  the standard. No lifecycle owner loses a necessary entry, authority, or stop.
+- **Stage 2:** No further correction remains. Tasks 2.1 and 4.2–4.4 accurately
+  scope the implementation and canonical-owner evidence.
+- **Result:** `Stable`; return to Change Execute under existing authority.

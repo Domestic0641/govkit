@@ -140,6 +140,13 @@ status, pointer, completion, or dependency effects. Authorized mechanical
 status or pointer transitions remain governed roadmap-layer effects only when
 roadmap fit is current and exact authority covers them.
 
+The shared `review-and-response.md` standard owns the complete alignment and
+impact procedure: the canonical facts Stage 1 compares, the issues it reports,
+Stage 2's complete response-impact assessment, roadmap classification,
+recommendation, owner choice, and route. Lifecycle skills state only their
+role-specific consequence and link that procedure. They do not reproduce its
+factor list or decision algorithm.
+
 The rejected alternative—allowing Initiate and Update to bundle exact bounded
 roadmap-item text edits—still maintains two detailed sources and invites
 repeated alignment work.
