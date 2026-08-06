@@ -51,8 +51,9 @@ not load it merely because it is listed.
   plan, roadmap, design, documentation, and proof quality.
 - The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
   [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
-  working commit, handoffs, and finalization.
+  changed delta review, working commit, handoffs, and finalization.
 
 ## Authority gate and declaration
 
@@ -88,7 +89,10 @@ with these exact values:
    evidence, limitations, remedies, and affected surfaces. Send eligible
    supplied human input directly to Stage 2 under its original source and
    qualified authority.
-6. For a roadmap-linked plan, inspect plan-to-roadmap alignment against the
+6. When the plan contains changed delta specifications, independently apply
+   Operations' archive-applicability protocol and block stability on any
+   defect.
+7. For a roadmap-linked plan, inspect plan-to-roadmap alignment against the
    authoritative roadmap and record any mismatch as a Stage 1 finding.
 
 ## Stage 2

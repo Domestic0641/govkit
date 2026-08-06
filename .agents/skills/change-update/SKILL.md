@@ -46,9 +46,11 @@ not load it merely because it is listed.
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   coherent plan, documentation, proof, and risk.
-- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally)
+- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
-  records, working commit, cross-owner successor, and handoff.
+  changed delta plans, records, working commit, cross-owner successor, and
+  handoff.
 - Installed `openspec-update-change`: schema artifact discovery and update
   mechanics; it creates no Governance Kit phase.
 
@@ -88,9 +90,12 @@ with these exact values:
    effects to Roadmap Develop.
 3. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
-4. Validate every mutation and create the `update:` working commit through
+4. When the correction changes a delta specification, apply Operations'
+   archive-applicability protocol before checkpointing and include its result
+   in the Plan Review packet.
+5. Validate every mutation and create the `update:` working commit through
    Operations.
-5. Return every plan mutation first to Plan Review with:
+6. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
    - implemented finding labels;

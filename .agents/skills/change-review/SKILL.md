@@ -54,8 +54,10 @@ not load it merely because it is listed.
   implementation coherence, delivered guidance, proof, and acceptance.
 - The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
   [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
-  working commit, cross-owner successor, and finalization.
+  changed delta review, working commit, cross-owner successor, and
+  finalization.
 - Installed `openspec-verify-change`: Stage 1 delivery verification. Discover
   its context by running status and supported Apply instructions first.
 
@@ -92,7 +94,10 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
-4. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
+4. When the change contains changed delta specifications, independently apply
+   Operations' archive-applicability protocol before acceptance readiness and
+   route any plan defect through Change Update.
+5. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
    alignment result unless changed delivery or new evidence invalidates a
    supporting claim or assumption. Reopen only the affected alignment evidence.
 

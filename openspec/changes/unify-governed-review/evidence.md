@@ -1944,3 +1944,84 @@
   approval plus the owner's exact implementation-direction correction covers
   resumption against this stable plan. Human Acceptance 1-2 remain reopened
   until corrected delivery passes bounded Change Review.
+
+## Task 13 delivery evidence
+
+- **Delivered ownership:** `.openspec-kit/standards/operations-and-handoffs.md`
+  now owns the complete archive-applicability protocol and defines its artifact
+  and requirement terms. Change Update, Plan Review, and Change Review each
+  link the exact section and state only the local invocation, gate consequence,
+  and route. Generated `.codex/skills/` remain unchanged.
+- **OpenSpec context:** The active binary was OpenSpec `1.6.0`. Fresh `status`
+  and `instructions apply` calls succeeded for `unify-governed-review`.
+- **Regression proof:** In a temporary tree exported from accepted checkpoint
+  `3a4b80b`, OpenSpec 1.6.0 strict target validation exited `0`, while archive
+  exited `1` with `archive_spec_update_failed` because the modified
+  `Uninterrupted approved execution` requirement omitted the accepted
+  `Blocker is resolved` scenario. The guard reported that no files changed.
+- **Corrected archive proof:** A separate temporary copy of the current change
+  passed OpenSpec 1.6.0 strict target validation, archived successfully with
+  `45 added`, `1 modified`, `24 removed`, and `21 renamed`, retained no
+  temporary `Superseded` requirement names, and passed repository-wide strict
+  validation after archive. The live change and accepted specifications were
+  not mutated by this proof.
+- **Cross-version and focused checks:** OpenSpec 1.8.0 strict target validation
+  passed. OpenSpec 1.6.0 live target and repository-wide strict validation
+  passed (`13/13`). All three skill links resolve to the single Operations
+  heading; the skills contain none of the shared comparison or replacement
+  algorithm. UTF-8 checks, exact generated-skill exclusion, and
+  `git diff --check` passed.
+- **Fresh-reader check:** Semantic profile `fresh-reader`; Codex harness;
+  requested and actual model `gpt-5.6-terra`; requested and actual reasoning
+  `low`; no escalation or fallback. The isolated read-only reader reported no
+  blocking finding and correctly reconstructed the standard's procedure and
+  each consumer's local gate. It recommended defining archive applicability
+  and distinguishing delta artifacts from requirement blocks; both
+  nonblocking recommendations were incorporated. Its review was restricted to
+  the new standard section and directly linked skill passages.
+- **Result and limitation:** Task 13 delivery is complete and ready for the
+  automatic bounded Change Review required before Human Acceptance 1-2 may be
+  presented again. The temporary archive proves current CLI behavior but does
+  not predict future OpenSpec implementations; the direct comparison remains
+  required for that reason.
+
+## Automatic bounded Change Review of Task 13
+
+- **Preflight:** Stable plan `3a59267`; completed delivery checkpoint
+  `e65b5d0`; seven exact changed paths; clean worktree; no concurrent overlap.
+  The return is bounded and received Focused Stage 1 in the presiding context.
+- **Stage 1:** Upstream Verify context was discovered through fresh OpenSpec
+  1.6.0 status and supported Apply instructions. The delivered Operations
+  section satisfies Task 13.1, the three thin consumers satisfy Task 13.2, and
+  focused structure checks satisfy Task 13.3. The historical and corrected
+  temporary-tree runs satisfy Task 13.4. Strict, cross-version, UTF-8, link,
+  exact-scope, generated-skill exclusion, fresh-reader, and diff checks satisfy
+  Task 13.5.
+- **Stage 2:** No finding requires correction. The implementation matches the
+  stable plan, accepted review architecture, and roadmap outcome. Result:
+  `stable delivery / acceptance-ready`; roadmap impact `no roadmap change`.
+  Automated Evidence invalidated by Completion Finding 1 is restored.
+- **Acceptance consequence:** Human Acceptance 1-2 was reopened by the plan
+  correction and is not inferred from the earlier acceptance or from execution
+  approval. Change Complete remains ineligible until the owner explicitly
+  confirms the corrected delivery against both labels.
+
+## Corrected-delivery Human Acceptance
+
+- **Source:** The evidence record already preserves the owner's explicit
+  statement that “both HA 1 and 2 confirmed.” After Task 13 reached stable
+  bounded Change Review, the owner clarified on 2026-08-06, “i alrady confirmed
+  human acceptance.” This directly confirms that the existing acceptance
+  applies to the corrected delivery; it is not inferred from execution
+  approval.
+- **Human Acceptance 1:** `passed`. The owner retains the recorded
+  understanding of proportional Plan Review, authority, evidence and
+  acceptance obligations, and the finished-checkpoint history boundary after
+  the Operations ownership correction.
+- **Human Acceptance 2:** `passed`. The owner retains the recorded
+  understanding of two-stage delivery disposition, correction routing,
+  roadmap alignment, verified evidence, and human-decision boundaries after
+  the Operations ownership correction.
+- **Result:** Every Automated Evidence and Human Acceptance label has a current
+  terminal result. The reviewed corrected delivery is accepted and eligible
+  for the already requested Change Complete workflow.

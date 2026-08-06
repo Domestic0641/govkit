@@ -1730,3 +1730,23 @@ result is identical; no distinct request or question is omitted.
   the three consumer deltas through Change Update, then return automatically
   to bounded Plan Review. Operations becomes canonical; consumers retain only
   local trigger, consequence, route, and link.
+- **Delivery resolution:** Implemented as one Operations section and three
+  thin consumers. The documentation fresh reader reported no blocking finding
+  and confirmed that the complete procedure is canonical while each skill
+  retains only its local trigger, consequence, and route. Its nonblocking
+  terminology recommendation was incorporated into the standard.
+
+### CR-BR-Task13: Canonical Operations protocol is stable
+
+- **Source:** Automatic bounded Change Review of delivery checkpoint
+  `e65b5d0` against stable plan `3a59267`.
+- **Evidence:** The complete algorithm appears once in Operations. Change
+  Update, Plan Review, and Change Review each resolve the exact anchor and
+  retain only local invocation, gate consequence, and route text. OpenSpec
+  1.6.0 reproduces the historical validator/archive mismatch and accepts the
+  corrected archive; 1.6.0 and 1.8.0 strict checks pass. The independent fresh
+  reader found no blocker.
+- **Disposition:** `no change`. Delivery and plan are aligned; roadmap impact
+  is `no roadmap change`. Automated Evidence affected by Task 13 is restored.
+  Human Acceptance 1-2 remains reopened and requires an explicit owner result
+  for this corrected delivery before Change Complete may resume.

@@ -41,6 +41,40 @@ unreliable, repeat only the affected check. If work cannot be separated safely,
 sequence it or return one owner decision. Do not create a repository-wide lock,
 inventory, hidden state file, controller, or default managed worktree.
 
+## Verify delta archive applicability
+
+Archive applicability means confirming that a delta preserves or explicitly
+replaces every applicable requirement and scenario in the current accepted
+specification. A delta specification is the changed artifact; a delta
+requirement is each operation block examined within it.
+
+Use this protocol whenever a governed workflow plans or reviews changed delta
+specifications before a plan checkpoint, plan stability, acceptance readiness,
+or completion:
+
+1. Record the exact OpenSpec CLI version used for status, instructions, and
+   validation.
+2. Identify every changed delta requirement and its current accepted-spec
+   counterpart. For each `MODIFIED` requirement, compare the complete accepted
+   scenario set with the delta rather than relying on matching titles or a
+   passing validator.
+3. Preserve every accepted scenario that remains valid. When the intended
+   result replaces a requirement or its scenario set, express that intent with
+   explicit operations supported by the installed OpenSpec version, such as
+   `RENAMED`, `REMOVED`, and `ADDED`, instead of using omission inside an
+   incomplete `MODIFIED` block.
+4. Run strict validation after the direct comparison. If validator behavior
+   and archive applicability disagree, fail closed, record the version and
+   mismatch, and route the plan defect through the owning review and Change
+   Update before the current gate can pass. A temporary-copy archive may add
+   evidence but never replaces the direct comparison or mutates the active
+   change or accepted specifications.
+
+Change Update invokes this protocol before checkpointing a changed delta.
+Plan Review repeats it independently before declaring the plan stable. Change
+Review repeats it before acceptance readiness. Change Complete retains its
+completion guard; an upstream pass does not waive that final check.
+
 ## Checkpoint one governed workflow run
 
 A **governed workflow run** begins with an owner invocation or automatic
