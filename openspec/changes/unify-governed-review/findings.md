@@ -1672,3 +1672,6 @@ result is identical; no distinct request or question is omitted.
 - **Route:** Change Update -> bounded Plan Review -> Change Execute -> bounded
   Change Review. Human Acceptance remains closed until corrected delivery is
   stable.
+- **Resolution:** Change Update replaced only the stale acceptance wording with
+  the finished-checkpoint rule. The acceptance claim, observation, expected
+  owner understanding, and timing remain otherwise unchanged.

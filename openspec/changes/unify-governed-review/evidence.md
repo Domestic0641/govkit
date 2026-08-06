@@ -1766,3 +1766,33 @@
   correction through Change Update -> bounded Plan Review -> Change Execute ->
   bounded Change Review. Human Acceptance 1-2 remain closed and are not
   inferred.
+
+## Review Finding 18 Change Update return
+
+- **Source and scope:** Finalized Change Review checkpoint `56dd62d`; exact
+  correction to Human Acceptance 1 in `proposal.md` plus its finding and
+  evidence records. No roadmap, delivery guidance, task, accepted
+  specification, generated skill, pending change, archive, external
+  repository, push, or publication changed.
+- **Result:** The plan now expresses the same history boundary in observable
+  language: each lifecycle workflow produces one durable commit, and a
+  different workflow starts from the finished checkpoint without rewriting it.
+  The acceptance claim and timing are preserved.
+- **Return facts:** Changed paths and direct effect are exact; protected meaning,
+  roadmap item 7, evidence dependencies, and all other acceptance claims remain
+  unchanged. No limitation or uncertainty remains. Plan Review Preflight owns
+  bounded/effectively-new/unbounded classification and Stage 1 selection.
+
+## Automatic bounded Plan Review of Review Finding 18
+
+- **Preflight and Stage 1:** The three changed plan/record paths, prior stable
+  plan, roadmap item 7, preserved acceptance claim, and evidence dependencies
+  are exact. Preflight classified the correction as bounded. Focused Stage 1
+  confirmed that the new wording matches delivered owner guidance, preserves
+  plan-to-roadmap alignment, and changes no implementation requirement,
+  authority, proof obligation, or Human Acceptance timing.
+- **Stage 2:** `no roadmap change`; Review Finding 18 is resolved in the plan.
+  Strict target and all-item OpenSpec validation and `git diff --check` pass.
+  The corrected plan is stable and Apply-ready. Because execution already
+  began, it continues through Change Execute and then the originating Change
+  Review; Human Acceptance remains closed until that review is stable.

@@ -337,8 +337,9 @@ impact, and makes the roadmap/change boundary executable.
   boundary between automatic bounded correction and a required owner decision,
   distinguishes review rigor from host model selection, and can question or
   refine the acceptance plan without that preview being recorded as
-  acceptance, and can identify the one-commit governed workflow run and linked-successor
-  boundaries.
+  acceptance, and can explain that each lifecycle workflow produces one durable
+  commit and that a different workflow starts from the finished checkpoint
+  without rewriting it.
 - **Timing:** After corrected delivery reaches stable Change Review acceptance readiness
 
 #### Human Acceptance 2: An owner can predict two-stage delivery disposition
