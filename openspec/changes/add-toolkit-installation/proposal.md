@@ -1,221 +1,230 @@
 ## Why
 
-The Governance Kit now has an accepted lifecycle and documentation contract,
-but a real project cannot install it safely from source. This change supplies
-the bounded, plan-first installation route needed to create the first genuine
-consumer state without taking ownership of that project's code, documentation,
-Git state, or OpenSpec work.
+The Governance Kit now has an accepted lifecycle, review architecture, and
+documentation contract, but a real project with no kit still cannot install
+and exercise that lifecycle safely from source. This change supplies the
+bounded clean-install route and first installed-project lifecycle proof while
+keeping product work and later upgrades outside installation ownership.
 
 ## What Changes
 
-- Add a source-driven `toolkit-sync` supporting skill and one deterministic
-  helper that assesses an existing Git project without writing, classifies its
-  governance state, presents the exact installation plan, stops for explicit
-  target-write approval, and applies only an unchanged approved
-  `clean-install` plan.
-- Bind assessment and installation to one clean incoming source checkout and
-  exact commit. Install only the two roots declared by
-  `.openspec-kit/distribution.txt`, plus the exact marked governance block in
-  the target's root `AGENTS.md`.
-- Add a project-private, exact-versioned OpenSpec 1.6.0 runtime under
-  `.openspec-kit/runtime/`. Install its locked dependencies locally without
-  package lifecycle scripts, invoke its package entry point directly, and do
-  not alter the consumer application's package files or global OpenSpec
-  configuration.
-- Record the installed source commit, source repository, runtime version,
-  approved-plan identity, target baseline, and validation result in concise
-  target-local installation state written only after successful validation.
-- Preserve project-owned instructions, skills, OpenSpec and roadmap state,
-  documentation, application files, CI, and unrelated Git changes. Recognize
-  current, legacy, damaged, partial, and ambiguous governance fingerprints
-  before apply; refuse installation and route those targets to upgrade or an
-  owner decision instead of creating a second governance system.
-- Ground the classifier in the owner-authorized read-only sample recorded in
-  `research.md`, including old Roadmap Kit states with and without
-  `.roadmap-kit/`, the distinct maintenance state, generic project governance
-  that must not be treated as legacy by name alone, and transient paths that
-  must not become evidence.
-- Add focused deterministic regression checks, installed-user documentation,
-  source-maintainer index updates, and real installation evidence from the
-  owner-selected `property-tax` repository.
-- Leave upgrade writes, legacy reconciliation, release automation, arbitrary
-  file merging, project OpenSpec initialization, and product-package
-  modification to later work or outside this objective.
+- Add a source-driven `toolkit-sync` supporting skill and deterministic helper
+  that assess an existing Git project without writing, classify only
+  allowlisted governance surfaces, present an exact installation plan, stop
+  for target-write approval, and apply only an unchanged `clean-install` plan.
+- From a fresh source clone, stop first for an exact contained runtime-
+  preparation effect before any npm/network or ignored source write. Use the
+  validated prepared runtime for write-free target assessment; preparation
+  approval grants no target authority.
+- Bind assessment and apply to the canonical Governance Kit repository, an
+  exact clean source commit, a clean target commit, the two-root distribution
+  declaration, a versioned classifier, shared sanitized source/target identity,
+  separate unhashed execution/public payloads, and two canonical plan
+  identities. Credential-bearing remotes and sensitive local paths are never
+  committed.
+- Install the nine current Governance Kit skills, the kit payload, and an
+  exact OpenSpec 1.8.0 project-private runtime. The launcher disables telemetry
+  and update checks and redirects OpenSpec and npm state into ignored
+  project-private paths so installation does not write user-global state. Its
+  child environment rejects inherited credentials and proxies; network claims
+  are limited to configured and observed boundaries the platform can prove.
+- Compose upstream OpenSpec rather than copying source-generated integration.
+  After separate approval, use the private runtime's `init --tools codex` path
+  to create project-owned `openspec/` state and the version-matched upstream
+  `openspec-*` skills beside the nine custom skills without overwriting them.
+- Record concise public provenance only after validation: canonical source and
+  target repository identities, exact commits, public plan identity, runtime
+  version, payload roots, managed-block identity, upstream integration result,
+  and validation summary.
+- Preserve project-owned work through a clean-target gate, Git tree/status
+  identity, exact operation allowlists, scoped diffs, callback-free staging and
+  checkpointing, and index/tree verification.
+  Recognize current, legacy, damaged, partial, and ambiguous governance before
+  apply and refuse every non-clean class.
+- Finalize the source implementation checkpoint before the target depends on
+  it. Link the target installation checkpoint and the later source evidence
+  checkpoint, with explicit recovery if a pre-acceptance correction invalidates
+  the installed target.
+- Add focused deterministic checks, installed-user documentation, source
+  orientation, and real evidence using the owner-selected private
+  `Domestic0641/finance` repository at clean `main` commit
+  `45a7cca9c465b22f9cb423b652f9b215d9759edf`. After installation, stop for a
+  separately selected and authorized finance outcome before exercising its
+  installed lifecycle.
+- Leave legacy migration, general upgrade writes, release automation,
+  arbitrary merges, product-package changes, push, and publication to later
+  work or separate authority.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `toolkit-installation`: Define exact-source assessment, approval-bound
-  installation, project preservation, private runtime isolation, installed
-  provenance, validation, recovery, and the supporting-skill stop boundaries.
+- `toolkit-installation`: Define exact-source and target assessment,
+  deterministic classification, approval-bound installation, private runtime
+  and upstream-skill composition, project preservation, public provenance,
+  linked checkpoints, recovery, and installed lifecycle proof.
 
 ### Modified Capabilities
 
-- `distribution-boundary`: Add `toolkit-sync` to the canonical distributable
-  repository skill set while keeping maintenance records and generated source
-  integration outside the two-root payload.
+- `distribution-boundary`: Add `toolkit-sync` as the ninth Governance Kit
+  skill while preserving all eight accepted skills and permitting pinned
+  upstream `openspec-*` skills to coexist under an initialized consumer's
+  shared repository skill root without entering the source payload or becoming
+  kit-owned custom workflows.
 
 ## Impact
 
-- **Likely kit-source implementation paths:**
-  `.agents/skills/toolkit-sync/`, the OpenSpec-using change skills,
-  `.openspec-kit/bin/`, `.openspec-kit/runtime/`,
-  `.openspec-kit/docs/toolkit-installation.md`,
-  `.openspec-kit/templates/agents-block.md`, `.openspec-kit/README.md`, the
-  synchronized root `AGENTS.md` managed block, focused maintenance checks, and
-  the source documentation index.
-- **Accepted capability paths:** `openspec/specs/toolkit-installation/spec.md`
-  and `openspec/specs/distribution-boundary/spec.md` after completion.
-- **External target:** `C:\Dev\property-tax` at
-  `314e75ea60c04807d0400db47b9b21ff6f2c60ec` on `master`, with the unrelated
-  deleted `~$2_Clinton_Photos.docx` path preserved. Execution may assess this
-  repository read-only, but installation writes require a separate exact
-  approval of the helper's complete unchanged target plan.
-- **Read-only legacy canaries:** the owner-authorized repositories summarized
-  in `research.md`, especially `finance-tracker`, the DataSync Roadmap Kit
-  adopters, and the maintenance repository. Execution may inspect only their
-  governance metadata to prove deterministic refusal and false-positive
-  guards; it may not write, migrate, stage, or checkpoint them.
-- **Potential approved target writes:** the tracked payload under
-  `.agents/skills/` and `.openspec-kit/`, the marked block in root
-  `AGENTS.md`, and an explicit-path installation checkpoint. The approved plan
-  may not write product packages, application code, data, generated evidence,
-  project documentation, CI, `openspec/`, or `roadmaps/`.
-- **Runtime dependency:** exact `@fission-ai/openspec` 1.6.0 with Node.js
-  20.19.0 or newer. The installed dependency directory is ignored and is not
-  committed.
-- **Safe sequence:** finish and validate the source implementation; produce
-  and approve the real target assessment; install and validate without
-  disturbing the recorded dirty path; then checkpoint only exact installation
-  paths. Any source, target, plan, or relevant dependency change invalidates
-  the target plan and requires reassessment.
+- **Kit-source implementation:** `.agents/skills/toolkit-sync/`; the minimum
+  existing lifecycle skills that must select the private launcher;
+  `.openspec-kit/bin/`, `.openspec-kit/runtime/`, classifier configuration,
+  installation documentation, managed-block template, kit README, synchronized
+  root managed block, focused maintenance checks, and `docs/README.md`.
+- **Accepted capabilities after completion:**
+  `openspec/specs/toolkit-installation/spec.md` and
+  `openspec/specs/distribution-boundary/spec.md`.
+- **External target:** the private `Domestic0641/finance` repository at the
+  qualified clean commit above. Read-only qualification is complete. Any
+  installation, upstream initialization, ignored runtime write, staging, or
+  target checkpoint requires a later exact plan approval during Execute.
+- **Source preparation:** a fresh clone may require one earlier exact Direction
+  for ignored source-private runtime paths, owned temporary paths, configured
+  registry origins, validation, and cleanup identity. It writes no target and
+  grants no installation authority.
+- **Target writes after that approval:** enumerated files below
+  `.agents/skills/` and `.openspec-kit/`, the exact managed root `AGENTS.md`
+  block, project-owned upstream OpenSpec initialization outputs, ignored
+  project-private runtime state, and one callback-free explicit-path target
+  checkpoint. A later genuine finance outcome has its own lifecycle Direction
+  and is not part of installation approval.
+- **Dependencies:** exact `@fission-ai/openspec` 1.8.0, Node.js 20.19.0 or
+  newer, npm, Git, the canonical npm registry artifacts locked by integrity,
+  and the accepted Governance Kit review architecture completed at `e5166f2`.
+- **Safety boundary:** no product code, finance data, documentation, CI,
+  product packages, unrelated Git state, global OpenSpec/npm configuration,
+  telemetry, update check, release, push, publication, or destructive cleanup
+  is authorized by this plan. No claim that configured npm origins prove every
+  process-level connection is authorized when the platform cannot observe or
+  enforce that boundary.
 
 ## Roadmap Trace
 
-- **Roadmap:** [OpenSpec Governance Kit v1 roadmap, item 6](../../../roadmaps/openspec-governance-kit-v1-roadmap.md#6-add-toolkit-installation).
-- **Supporting background:** [OpenSpec Governance Kit v1 brief](../../../roadmaps/openspec-governance-kit-v1-brief.md#installation-runtime-and-upgrade-architecture).
-- **Objective contribution:** Make the complete governed kit installable in a
-  production repository while keeping consumer work project-owned.
-- **Dependency closure:** `add-documentation-management` is accepted and
-  archived; this plan uses its documentation ownership and effectiveness
-  rules together with the accepted lifecycle, evidence, and checkpoint
-  foundations.
-- **Primary real-use scenario:** From a clean incoming source checkout, assess
-  and then install into the existing `property-tax` repository. Preserve all
-  Python code, data, generated evidence, documentation, and its unrelated
-  deleted temporary Word file; prove CI, agent instructions, and OpenSpec state
-  were absent rather than claiming they were preserved; install only the
-  approved payload, private runtime, marked `AGENTS.md` block, and provenance;
-  then start a fresh Codex session and successfully invoke one installed
-  governed read-only action.
-- **Past context:** Earlier Roadmap Kit work proved exact-commit identity,
-  plan-before-write, and Git-based recovery, but its release controller,
-  ownership database, generated inventory, compatibility machinery, and
-  fixture ecosystem were rejected as disproportionate for this kit.
-- **Future boundary:** Toolkit upgrade will reuse the narrow assessment and
-  classification contract plus recorded installation provenance. This change
-  detects and refuses non-clean states but implements no upgrade write,
-  legacy replacement, ownership reconciliation, or compatibility promise.
-- **Non-goals:** Generic package management, release or tag automation,
-  source-repository self-copy, custom OpenSpec schemas, automatic OpenSpec
-  initialization, controller or lock services, arbitrary merges, product
-  dependency changes, and synthetic-repository acceptance.
+- **Roadmap:** [OpenSpec Governance Kit V1 item 8](../../../roadmaps/openspec-governance-kit-v1-roadmap.md#6-add-toolkit-installation).
+- **Outcome contribution:** Make the governed kit installable in a genuine
+  clean consumer and prove the installed normal lifecycle without taking
+  ownership of product work.
+- **Dependencies:** The accepted intake, review, documentation, lifecycle,
+  evidence, and checkpoint foundations are complete. Roadmap Develop
+  checkpoint `a336084` records the qualified target and defers target writes
+  until Execute presents the exact unchanged plan.
+- **Primary real-use scenario:** From a finalized clean source checkpoint,
+  assess and install into the clean `finance` repository; preserve its tracked
+  tree outside approved operations; install the kit, private runtime, managed
+  block, and version-matched upstream skills; initialize project-owned OpenSpec
+  state only under its separately presented effect; then use a fresh Codex run
+  to complete one separately owner-selected and authorized genuine governed
+  lifecycle through automatic Plan Review and Change Review.
+- **Future boundary:** Item 9 upgrades this same installed target and separately
+  proves one bounded legacy path in `finance-tracker`. Installation may detect
+  and refuse legacy/current states but implements no general upgrade.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence
 
-#### Automated Evidence 1: Classification is read-only, fail-closed, and bound to the approved state
+#### Automated Evidence 1: Classification and plan identities are deterministic
 
-- **Check:** Run the focused Node regression checks against temporary Git
-  worktrees covering clean source identity, current installation, direct and
-  correlated legacy signatures, damaged or partial state, generic governance
-  that is not sufficient by itself, transient-path exclusions, unchanged
-  target plan identity, allowed pre-existing dirt, target drift, and source
-  drift.
-- **Expected result:** Assessment changes no target path, reports stable
-  fingerprint evidence, and classifies deterministically; apply accepts only
-  `clean-install`, refuses every other or changed class, and writes only the
-  exact operations whose source, target, classification, and plan identities
-  still match.
+- **Check:** Run the helper tests against the shared versioned classifier
+  contract and canonical serialization fixtures, covering direct and
+  correlated signatures, conflicts, malformed state, exclusions, source and
+  target drift, shared source/target credential redaction, unhashed payload and
+  digest-envelope construction, Unicode/case/path ambiguity, and
+  execution/public plan identities.
+- **Expected result:** Production and tests consume one definition; unknown or
+  conflicting evidence fails closed; assessment writes nothing; apply accepts
+  only the exact recomputed `clean-install` plan.
 
-#### Automated Evidence 2: Observed legacy canaries are refused without false confidence
+#### Automated Evidence 2: Installation preserves the qualified target
 
-- **Check:** Re-run governance-only assessment against the authorized
-  representative repositories in `research.md`, then exercise exact payload
-  copying, managed-block creation, project-skill preservation, runtime
-  staging, state-last behavior, scoped staging, and injected failure with the
-  smallest representative temporary inputs.
-- **Expected result:** Known adopter and maintenance states are refused,
-  legacy states without `.roadmap-kit/` are still recognized, generic project
-  governance is not classified from a shared name alone, and no canary
-  changes. For the clean path, project-owned and dirty paths remain unchanged
-  and unstaged; failure records no false success.
+- **Check:** Compare the target commit, tree, clean status, exact planned paths,
+  applicable Git attributes/configuration, callback-free staging/commit
+  configuration, index blobs, scoped diff, staging set, checkpoint tree, and
+  post-install status; inject failures before and after tracked writes and
+  inspect exact recovery output.
+- **Expected result:** Only approved installation and separately approved
+  upstream-initialization paths change; product files are neither read for
+  proof nor modified or staged; partial failure never records success.
 
-#### Automated Evidence 3: The private runtime and installed payload are self-contained
+#### Automated Evidence 3: Runtime and upstream composition are contained
 
-- **Check:** Install locked runtime dependencies with lifecycle scripts
-  disabled, invoke the package entry point for `--version`, enumerate the
-  tracked source payload and target installation, validate Markdown links and
-  managed-block identity, and inspect target package files and global OpenSpec
-  state before and after.
-- **Expected result:** The private CLI reports OpenSpec 1.6.0; the target
-  contains the complete approved payload and no maintenance content; product
-  packages and global configuration are unchanged.
+- **Check:** From a fresh-clone simulation, stop on and apply only an exact
+  source-preparation effect; install the locked runtime with an allowlisted
+  child environment and isolated npm/home/config/cache/temp paths; disable
+  lifecycle scripts, audit, funding, telemetry, and update checks; invoke the
+  private launcher and staged upstream `init --tools codex`; enumerate output
+  and compare custom-skill hashes.
+- **Expected result:** OpenSpec reports 1.8.0; configured and lock-declared
+  origins match the approved effect; actual egress observations and limitations
+  are reported without overclaim; no user-global or product-package state
+  changes; all upstream skills exist beside unchanged custom skills.
 
-#### Automated Evidence 4: The real `property-tax` installation preserves its qualified state
+#### Automated Evidence 4: The real finance installation proves the installed lifecycle
 
-- **Check:** Record the target commit, branch, status, absent governance
-  surfaces, complete approved write plan, resulting explicit-path diff and
-  checkpoint, installed-state record, private-runtime result, and a fresh
-  installed-skill invocation.
-- **Expected result:** The target remains based on commit
-  `314e75ea60c04807d0400db47b9b21ff6f2c60ec`; the unrelated deleted Word file
-  remains unrelated and unstaged; only approved installation paths change; a
-  fresh Codex session discovers the installed skills and follows the managed
-  governance block.
+- **Check:** From the finalized source checkpoint, assess the exact clean
+  finance target, obtain the later exact write approval, install and checkpoint
+  it, then stop for a separate owner-selected finance outcome and run that
+  independently authorized change from a fresh Codex session through automatic
+  Plan Review, Execute, and Change Review without accepting or completing it
+  implicitly.
+- **Expected result:** The target remains linked to its qualified baseline;
+  only approved paths are checkpointed; Codex discovers both custom and
+  upstream skills; the governed frame, retained gates, and review handoffs are
+  observable in the installed project.
 
-#### Automated Evidence 5: Source contracts and documentation remain coherent
+#### Automated Evidence 5: Source contracts remain coherent and archive-applicable
 
-- **Check:** Run strict OpenSpec validation, the distribution-boundary check,
-  focused documentation-link and fresh-reader checks, the helper regression
-  checks, and `git diff --check` over the exact source implementation paths.
-- **Expected result:** Requirements, design, tasks, skill, helper,
-  installation guide, source index, payload, and roadmap trace agree without
-  stale links, duplicated responsibility, or unplanned files.
+- **Check:** Run strict OpenSpec validation under the repository CLI and
+  current 1.8.0 CLI, direct delta-to-accepted-spec comparison, distribution and
+  skill inventory checks, link and managed-block parity checks, focused tests,
+  strict UTF-8 checks, and `git diff --check`.
+- **Expected result:** Requirements, design, tasks, docs, skills, helper,
+  runtime, payload, evidence labels, and roadmap trace agree; every modified
+  accepted scenario remains archive-applicable.
 
 ### Human Acceptance
 
-#### Human Acceptance 1: The installation plan makes preservation and authority clear
+#### Human Acceptance 1: The owner can understand and approve every external effect
 
-- **Observation or decision:** Review the real `property-tax` assessment,
-  classification and fingerprint evidence, proposed operations, conflicts,
-  preserved paths, runtime effects, validation, recovery, and exact approval
-  request; compare it with one blocked legacy-canary explanation.
-- **Expected result:** The owner can identify every proposed target write,
-  distinguish project-owned from kit-owned content, understand why a legacy
-  target cannot use install, see that the unrelated deletion is preserved, and
-  decide whether to authorize installation without hidden effects.
-- **Timing:** After independent review
+- **Observation or decision:** Before each effect, inspect the sanitized source
+  and target identities, preliminary source preparation, exact plan payloads
+  and identities, complete tracked and ignored writes, upstream initialization,
+  configured/observable network boundary, callback-free Git configuration,
+  validation, checkpoint, recovery choices, and separate finance lifecycle
+  authority.
+- **Expected result:** The owner can distinguish assessment from installation,
+  public provenance from sensitive local execution data, kit-owned from
+  project-owned paths, and installation from upgrade or destructive recovery.
+- **Timing:** Exact preparation Direction before source-private npm/network
+  effects; exact target Direction before target mutation; separate installed
+  lifecycle Directions before finance planning and implementation. Later
+  Change Review asks whether the already-used plan was understandable without
+  treating that observation as write authority.
 
-#### Human Acceptance 2: One source-clone prompt produces an understandable installed kit
+#### Human Acceptance 2: The installed orientation is understandable
 
-- **Observation or decision:** Review the documented prompt and its recorded
-  `property-tax` use, then inspect the installed guide, marked root block,
-  skill locations, and provenance record and judge the workflow's clarity.
-- **Expected result:** A project owner can understand where the kit came from,
-  what it owns, what it preserved, how to invoke it, and where recovery or a
-  future upgrade would begin.
-- **Timing:** After independent review
+- **Observation or decision:** After stable Change Review, inspect the
+  source-clone prompt, installation guide, marked root block, custom and
+  upstream skills, private launcher, project-owned OpenSpec state, provenance,
+  and recovery entry point.
+- **Expected result:** A project owner can identify what was installed, what
+  stayed project-owned, how OpenSpec is invoked, and where later upgrade or
+  recovery begins.
+- **Timing:** After independent Change Review.
 
-#### Human Acceptance 3: The installed governance is usable in real work
+#### Human Acceptance 3: Installed governance is usable for real work
 
-- **Observation or decision:** In a fresh Codex session rooted at
-  `property-tax`, invoke one installed governed read-only action and inspect its
-  state declaration or handoff.
-- **Expected result:** Codex automatically discovers the repository skills and
-  root `AGENTS.md` guidance, the action respects its read-only boundary, and
-  the owner is satisfied that the installation is usable without changing
-  product work.
-- **Timing:** After independent review
+- **Observation or decision:** Inspect the recorded fresh-session governed
+  lifecycle in `finance` and its automatic review transitions.
+- **Expected result:** The owner is satisfied that the installed kit and
+  upstream skills are discoverable, usable, and authority-bounded without
+  changing finance work outside the approved lifecycle example.
+- **Timing:** After independent Change Review.

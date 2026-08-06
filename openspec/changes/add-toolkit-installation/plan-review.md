@@ -428,3 +428,599 @@
   rollback, generated-skill refresh, automatic installed lifecycle, or Human
   Acceptance was exercised. Strict OpenSpec validation does not detect the
   semantic archive regression or other plan defects recorded here.
+
+## Change Update run 1: Current architecture and finance target
+
+### Authority and correction packet
+
+- **Run:** `add-toolkit-installation-update-1`; Change Update returning
+  automatically to Plan Review Preflight.
+- **Immutable base:** Roadmap Develop checkpoint `a336084`, whose parent line
+  contains the stable completed review-architecture baseline at `e5166f2`.
+- **Predecessor review:** owner-requested Plan Review checkpoint `db34dfb` and
+  its accepted Review Findings 1-9.
+- **Owner decisions:** approve all nine review findings; use the private
+  `Domestic0641/finance` repository as the real clean-install target; authorize
+  only read-only qualification and the existing-plan correction. No current
+  Direction authorizes installation, upstream initialization, staging,
+  checkpointing in finance, recovery, push, or publication.
+- **Roadmap predecessor:** Roadmap Develop independently resolved Review
+  Finding 9 at `a336084` by qualifying `finance`, preserving item 9's
+  same-target upgrade relationship, correcting the approval order, and
+  leaving item 8 Proposed pending stable Plan Review.
+- **Mode and lifecycle position:** roadmap-driven; complete plan under
+  qualified correction; implementation remains unavailable pending this
+  automatic Plan Review.
+
+### Implemented findings and exact scope
+
+- **Review Finding 1 — current architecture:** Replaced the preserved
+  pre-architecture plan with one that uses the accepted intake, Plan Review,
+  Execute, Change Review, evidence, checkpoint, and documentation contracts.
+- **Review Finding 2 — skill inventory:** Preserved all eight accepted custom
+  skills, added `toolkit-sync` as the ninth, retained `plan-review`, and
+  distinguished upstream `openspec-*` integration from custom distribution.
+- **Review Finding 3 — upstream composition:** Required pinned upstream
+  initialization, staged output enumeration, custom-skill hash protection,
+  explicit project-owned initialization approval, and an installed automatic
+  lifecycle rather than a read-only discovery demonstration.
+- **Review Finding 4 — runtime:** Requalified OpenSpec 1.8.0 and Node.js
+  20.19.0+, exact lock integrity and registry origins, project-private home,
+  configuration and cache state, disabled telemetry and update checks, and a
+  managed mapping from upstream bare `openspec` commands to the private
+  launcher.
+- **Review Finding 5 — identity and provenance:** Added the trusted sanitized
+  source identity, RFC 8785 execution/public plan serialization, sensitive
+  field redaction, and minimal public installed state.
+- **Review Finding 6 — checkpoints and recovery:** Finalized the source-ready
+  checkpoint before target dependency, linked the target checkpoint and
+  source evidence successor, and required separately approved exact recovery
+  if a source correction invalidates installed evidence.
+- **Review Finding 7 — privacy-safe preservation:** Made a clean target
+  mandatory and limited proof to Git identities, exact operations, scoped
+  diffs, staging, and allowlisted governance surfaces without finance-content
+  scanning.
+- **Review Finding 8 — classifier:** Defined one shared data-driven
+  `governance-fingerprint/v1` contract, exact precedence, stable reasons,
+  exclusions, table-driven parity, and fail-closed unknown/conflict behavior.
+- **Review Finding 9 — roadmap order:** Preserved the independently completed
+  Roadmap Develop result at `a336084`; Change Update made no roadmap mutation.
+- **Changed paths:** `proposal.md`, `design.md`, `tasks.md`, `research.md`,
+  `specs/distribution-boundary/spec.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md` record only.
+  `.openspec.yaml`, implementation, accepted specifications, roadmap files,
+  and the target repository remain unchanged by this Update.
+
+### Requalified facts and affected claims
+
+- **Source and dependency facts:** The canonical source identity is
+  `Domestic0641/openspec-governance-kit`. Current primary/package evidence and
+  local inspection identify OpenSpec 1.8.0, Node.js 20.19.0+, the reviewed npm
+  artifact and integrity, twelve generated upstream skills, project-owned
+  `init --tools codex --no-animation`, and available telemetry/update controls.
+  The repository-native 1.6.0 CLI remains a source-worktree validator only.
+- **Target facts:** Read-only requalification on 2026-08-06 reconfirmed
+  `Domestic0641/finance` clean `main` commit
+  `45a7cca9c465b22f9cb423b652f9b215d9759edf`, tree
+  `4935d537ab6f7ebe271f92347aef2111c4ae8580`, synchronized `origin/main`, 70
+  tracked files, and no enumerated kit, agent, OpenSpec, CI, root package, or
+  root README collision. Only Git metadata, path names, and allowlisted
+  governance paths were read; the local clone path is execution-private.
+- **Invalidated old claims:** The old 1.6.0 delivery version, eight-skill
+  post-install inventory, copied or absent upstream integration assumptions,
+  dirty-target support, generic canonical SHA-256, raw target-root provenance,
+  source amendment sequence, broad byte-preservation claim, unavailable
+  `property-tax` proof, and read-only installed action are superseded and may
+  not be used as evidence.
+- **Preserved claims:** The two-root human-auditable payload, prompt-driven
+  supporting workflow, exact plan-before-write boundary, private runtime,
+  clean-install-only outcome, deterministic refusal of non-clean governance,
+  minimal installed provenance, scoped local checkpoints, no push or
+  publication, and Human Acceptance labels 1-3 remain necessary with their
+  corrected timing and meaning.
+- **Permissions and external effects:** Assessment remains read-only. Execute
+  must later present exact source and target identities, both plan IDs,
+  tracked and ignored writes, separately named upstream initialization,
+  registry/network effects, validation, checkpoint, and recovery before any
+  target Direction. Product work, user-global state, destructive cleanup,
+  acceptance, completion, push, and publication remain excluded.
+- **Failure, recovery, security, and risk:** The revised plan fails closed on
+  unsafe source identity, classifier uncertainty, path/link/case collision,
+  runtime or registry drift, custom-skill overwrite, target/source drift,
+  public-state leakage, unexpected diff, or checkpoint dependency break. It
+  reports exact partial effects and requires separate destructive authority
+  for any target revert or ignored-runtime cleanup.
+
+### Validation and return packet
+
+- **Archive applicability:** OpenSpec 1.6.0 and 1.8.0 were used for status and
+  strict target validation. The changed `distribution-boundary` delta has one
+  `MODIFIED` counterpart, `Repository-scoped skill location`; direct comparison
+  confirms its accepted `Codex discovers the custom skills` scenario remains
+  present while the complete accepted eight-skill meaning is preserved and
+  extended to nine. `toolkit-installation` is `ADDED` and has no accepted-spec
+  counterpart. The corrected deltas are directly archive-applicable.
+- **Validation result:** Both CLI versions report the plan complete and strict
+  target-valid; repository-native 1.6.0 all-item strict validation passes all
+  13 reported items; and `git diff --check` passes. Current 1.8.0 all-item
+  validation passes 12 of 13 and fails only on the unrelated pre-existing
+  `strengthen-project-exploration` archive-applicability defects, so no 1.8.0
+  repository-wide pass is claimed. Normative artifacts contain no stale
+  `property-tax`, dirty-target, copied source integration, or eight-skill
+  result. The remaining 1.6.0 mentions describe the invalidated historical
+  plan and repository-native validator, not the delivery version.
+- **Evidence dependencies:** Stable review-architecture commit `e5166f2`,
+  roadmap checkpoint `a336084`, the current accepted specifications and
+  distribution boundary, canonical source state, OpenSpec 1.8.0 package
+  behavior, the read-only finance baseline, and the seven changed paths above.
+- **Automatic return:** Plan Review Preflight receives the immutable base,
+  this Update working checkpoint and tree, predecessor links, full rewritten
+  artifacts, Review Findings 1-9 mapping, archive-applicability result,
+  affected claims, limitations, and uncertainty. It alone classifies review
+  scope and Stage 1 rigor. The ultimate route remains source Change Execute,
+  followed automatically by source Change Review.
+- **Limitations:** No implementation file or accepted specification changed;
+  no `openspec init`, `openspec update`, runtime install, network mutation,
+  target assessment helper, target write, checkpoint, recovery, fresh target
+  session, automatic installed lifecycle, or Human Acceptance was exercised.
+  Historical canaries were not reread. Exact generated upstream output and
+  network/global-state containment remain implementation evidence, not plan-
+  update proof.
+
+## Automatic Plan Review after Change Update run 1
+
+### Preflight and isolated Stage 1 configuration
+
+- **Entry provenance:** `automatic`, from the frozen Change Update checkpoint
+  `c0b4d5ba93033baff8c038ef6aec5caeb49e4c66`, tree
+  `bdf53da2d9dea94ed0c71d1bcff85af9928a5d88`, on immutable base `a336084`.
+- **Review baseline:** the owner-requested Plan Review at `db34dfb`, the
+  accepted Findings 1-9, stable architecture dependency `e5166f2`, roadmap
+  checkpoint `a336084`, and the seven-path Change Update packet above.
+- **Coverage:** `effectively new`. The Update replaced every normative plan
+  artifact and introduced interacting source trust, serialization,
+  classification, runtime, upstream-generation, external-target, checkpoint,
+  recovery, evidence, and acceptance contracts. Earlier evidence cannot be
+  bounded to a local wording or one reversible decision.
+- **Rigor:** `Adversarial premise review`. Scope is one roadmap item, but the
+  write-authorizing plan handles private repository identity, credentials,
+  network and filesystem effects, Git callbacks, cross-repository commits,
+  and destructive recovery. Those effects are difficult to reverse and admit
+  credible simpler or differently sequenced alternatives.
+- **Explore:** The required read-only Explore probe challenged bootstrap
+  ordering, permission separation, digest construction, classifier
+  complexity, upstream staging fidelity, Git callbacks, recovery, and a
+  separate linked-delivery alternative. It made no write, disposition, route,
+  or artifact capture.
+- **Profile:** `stage-1-reviewer`; Codex harness; requested and actual
+  `gpt-5.6-sol`; requested and actual reasoning `high`; Adversarial escalation;
+  fresh bounded context; permission `read-only`; configured fallback
+  `best-suitable-isolated-or-manual-read-only-stage-1`, not used. The reviewer
+  returned one advisory packet and terminated without follow-up.
+- **Packet and overlap:** The frozen packet contained the seven changed
+  artifacts, roadmap items 8-9 and their current review context, directly
+  affected accepted specifications and standards, distribution and managed
+  instruction boundaries, current skill/integration facts, sanitized finance
+  qualification, and validation results. The worktree was clean, no concurrent
+  overlap was observed, and no finance product content was included.
+
+### Review Finding 10: Reconcile upstream skills with the include-only payload
+
+- **Stage 1 source:** `ATI-S1-01`; high, blocking.
+- **Evidence and assessment:** The accepted `Include-only distributable
+  payload` requirement says source `.agents/skills/` contains only
+  distributable custom workflows, while the corrected delta modifies only
+  `Repository-scoped skill location` and permits target-local upstream
+  `openspec-*` skills under the same path. The source payload and installed
+  integration are intended to be distinct, but archive would retain wording
+  that does not state that distinction and can contradict the new behavior.
+- **Governing disposition:** `accept`; blocking `plan correction`; `no roadmap
+  change`.
+- **Authority and route:** This is an exposed incomplete implementation of
+  owner-approved Review Finding 2. The exact existing authority is to preserve
+  the complete accepted distribution contract while adding upstream
+  coexistence. Change Update shall add the complete `MODIFIED` include-only
+  requirement, preserve both accepted scenarios, and distinguish source
+  bootstrap payload from separately generated target integration. Return to
+  bounded Plan Review; no owner choice remains.
+- **Affected surfaces:** distribution delta, proposal/design boundary wording,
+  archive comparison, validation, and later accepted specification.
+
+### Review Finding 11: Own the fresh-clone runtime bootstrap effect
+
+- **Stage 1 source:** `ATI-S1-02`; high, blocking.
+- **Evidence and assessment:** Exact upstream output cannot be staged from a
+  fresh source clone until the pinned runtime is acquired. The current plan
+  requests target npm/network Direction only after assessment, while describing
+  assessment as write-free. That either makes the route inoperable or hides
+  source-private filesystem, temporary, and network effects before approval.
+- **Governing disposition:** `accept`; blocking permission and implementability
+  `plan correction`; `no roadmap change`.
+- **Authority and route:** This completes owner-approved Review Findings 3 and
+  4, which require complete upstream composition and explicit containment of
+  every runtime external effect. Change Update shall add a preliminary exact
+  source-runtime preparation gate, distinct from read-only target assessment
+  and target apply, with sanitized registry origins, contained ignored/temp
+  paths, drift checks, cleanup identity, and failure reporting. The one source
+  prompt may carry both retained stops; it grants neither automatically.
+- **Affected surfaces:** proposal, source/runtime/upstream requirements,
+  design sequence, Toolkit Sync tasks and docs, Automated Evidence 3, Human
+  Acceptance 1, permissions, recovery, and risk.
+
+### Review Finding 12: Retain independent authority for the finance lifecycle
+
+- **Stage 1 source:** `ATI-S1-03`; critical, blocking.
+- **Evidence and assessment:** The plan requires one genuine finance change
+  through Plan Review, Execute, and Change Review but defines Direction only
+  for installation and initialization. No target outcome, owned paths,
+  implementation effects, or lifecycle authority exists, so the installation
+  change cannot silently supply it.
+- **Governing disposition:** `accept`; blocking permission `plan correction`;
+  `no roadmap change`.
+- **Authority and route:** This completes owner-approved Review Finding 3 and
+  preserves item 8's installed automatic lifecycle. Change Update shall retain
+  a separate owner-selection and Direction gate for one legitimate finance
+  outcome, then require the installed Change Initiate and Execute routes to
+  qualify their own scope. Absence of such Direction is a limitation and stop,
+  not fabricated evidence. No finance outcome is selected by this correction.
+- **Affected surfaces:** real-use scenario, toolkit requirement, design,
+  tasks, documentation, Automated Evidence 4, Human Acceptance 1 and 3,
+  target evidence, and permissions.
+
+### Review Finding 13: Define unhashed plan payloads and public projection
+
+- **Stage 1 source:** `ATI-S1-04`; high, blocking.
+- **Evidence and assessment:** The schema is described as both containing plan
+  identities and supplying the bytes from which those identities are hashed.
+  It does not explicitly exclude both digest fields, derive the public payload
+  directly from an unhashed execution payload, or resolve Unicode and
+  filesystem case equivalence. Implementations can become self-referential or
+  make the public digest indirectly depend on a private local root.
+- **Governing disposition:** `accept`; blocking write-authorization `plan
+  correction`; `no roadmap change`.
+- **Authority and route:** This is an exact exposed defect within owner-approved
+  Review Finding 5. Change Update shall define separate execution/public
+  payloads and a digest envelope, compute each digest without identity fields,
+  mark all visibility, and normalize or reject Unicode/case/path ambiguity.
+- **Affected surfaces:** toolkit requirement, design, serializer task, helper,
+  fixtures, approval output, installed state, evidence, and upgrade handoff.
+
+### Review Finding 14: Contain Git hooks, filters, signing, and configuration
+
+- **Stage 1 source:** `ATI-S1-05`; high, blocking.
+- **Evidence and assessment:** Exact staging and finance checkpointing can
+  execute clean filters, hooks, signing, credential helpers, or other local/
+  global Git behavior that was not qualified or included in the plan. Those
+  callbacks can read product content, mutate unrelated paths, contact external
+  services, or defeat the scoped preservation proof.
+- **Governing disposition:** `accept`; blocking preservation and external-
+  effect `plan correction`; `no roadmap change`.
+- **Authority and route:** This completes owner-approved Review Findings 6 and
+  7. Change Update shall bind a callback-free Git environment or prove exact
+  absence; include relevant attributes/config inspection, no-filter staging,
+  disabled hooks/signing/pagers/helpers, callback-free commit, verification,
+  and failure reporting in the approved target plan. It shall not weaken Git
+  object preservation or inspect finance content.
+- **Affected surfaces:** target plan schema, Toolkit Sync workflow, checkpoint
+  tasks, recovery, Automated Evidence 2 and 4, security, privacy, and risk.
+
+### Review Finding 15: Apply canonical identity privacy to the target
+
+- **Stage 1 source:** `ATI-S1-06`; high, blocking.
+- **Evidence and assessment:** The design broadly assigns target sanitization
+  to the helper, but the normative parser and tests govern only the source.
+  Public state and source evidence later commit a canonical private target
+  identity without defining supported forms, sensitive transport rejection,
+  multiple-remote behavior, or owner confirmation of durable disclosure.
+- **Governing disposition:** `accept`; blocking privacy/provenance `plan
+  correction`; `no roadmap change`.
+- **Authority and route:** This completes owner-approved Review Finding 5.
+  Change Update shall use one shared parser with role-specific trust policy,
+  reject/redact sensitive target transport before display or hashing, resolve
+  ambiguity fail-closed, and require owner confirmation of the sanitized
+  target identity permitted in installed and source evidence.
+- **Affected surfaces:** source/target identity requirements, design, task 2.1,
+  public plan, approval, installed state, evidence, privacy tests, and risk.
+
+### Review Finding 16: Make network containment enforceable or narrow the claim
+
+- **Stage 1 source:** `ATI-S1-07`; high, blocking.
+- **Evidence and assessment:** Lockfile origins, redirected home/cache paths,
+  and npm flags do not prevent inherited npm/token/proxy/certificate settings,
+  redirects, or an unexpected attempted destination. Detecting a contacted
+  origin afterward cannot prove that no contact occurred.
+- **Governing disposition:** `accept`; blocking security/evidence `plan
+  correction`; `no roadmap change`.
+- **Authority and route:** This completes owner-approved Review Finding 4.
+  Change Update shall define an allowlisted child environment, empty explicit
+  user/global npm configuration, private prefix/cache/temp paths, credential
+  and proxy rejection, redirect-origin validation, and a helper-controlled
+  verified prefetch followed by offline installation. If a cross-platform
+  no-contact proof is unavailable, the normative claim and evidence must state
+  the exact observable boundary rather than overclaiming.
+- **Affected surfaces:** runtime requirement, design, helper/launcher tasks,
+  preparation and target approval, docs, Automated Evidence 3, failure and
+  recovery, security, and limitations.
+
+### Stage 2 result and correction route
+
+- **Disposition completeness:** Review Findings 10-16 are each verified and
+  `accept`. They are one consolidated newly exposed/introduced defect batch
+  within the already approved Findings 2-7, the same seven plan/record paths,
+  and item 8's unchanged outcome. No finding requires a roadmap edit,
+  implementation, target read/write, or owner choice during correction.
+- **Governing result:** `Corrections required — plan not stable`.
+- **Archive applicability:** Fails until Review Finding 10 is corrected. The
+  current delta preserves the modified requirement's accepted scenario but
+  conflicts with another retained accepted requirement. Strict validation
+  does not waive direct semantic comparison.
+- **Exact correction scope:** `proposal.md`, `design.md`, `tasks.md`,
+  `research.md` where source/target evidence constraints change,
+  `specs/distribution-boundary/spec.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md`. Preserve the
+  roadmap, `.openspec.yaml`, implementation, accepted specifications, and
+  finance repository.
+- **Correction authority:** The owner's approval of Review Findings 1-9 already
+  authorizes these exact completion effects: preserve distribution, provide
+  complete upstream composition, contain runtime/external effects, secure
+  source and durable identity, define linked checkpoint/recovery, and prove
+  preservation without product scanning. Stage 2 supplies the exact remedies
+  above; Change Update may apply them as the one permitted newly exposed-defect
+  follow-up and must return automatically to bounded Plan Review.
+- **Evidence and acceptance preview:** Automated Evidence 1 needs the corrected
+  digest envelope, shared identity parser, and filesystem ambiguity contract;
+  Automated Evidence 2 needs callback-free Git and separation from the later
+  governed finance change; Automated Evidence 3 needs the preliminary bootstrap
+  gate and enforceable acquisition boundary; Automated Evidence 4 needs
+  independent target outcome/authority; Automated Evidence 5 remains blocked
+  on archive applicability. Human Acceptance 1 must show both approval gates,
+  target disclosure, callback-free checkpointing, and independent lifecycle
+  authority. Human Acceptance 2 remains feasible after corrected docs. Human
+  Acceptance 3 remains pending the independently authorized finance lifecycle.
+  No acceptance is inferred.
+- **Limitations:** Stage 1 did not read finance contents or execute npm,
+  OpenSpec 1.8 initialization, network access, target staging/commit, recovery,
+  or Human Acceptance. It reran repository OpenSpec 1.6.0 status and strict
+  target validation but relied on the supplied current 1.8.0 results. Stage 2
+  performed no planning or implementation mutation in this record step.
+
+## Change Update run 2: Newly exposed defect follow-up
+
+### Authority, base, and exact mutation
+
+- **Entry:** Review Findings 10-16 above, each `accept` and one consolidated
+  `plan correction` under the owner's already approved Findings 2-7. This is
+  the one permitted newly exposed/introduced-defect follow-up; it returns
+  automatically to bounded Plan Review.
+- **Immutable run base:** `a336084`. **Working predecessor:** unpublished clean
+  Update checkpoint `c0b4d5ba93033baff8c038ef6aec5caeb49e4c66`, tree
+  `bdf53da2d9dea94ed0c71d1bcff85af9928a5d88`, not contained by a known remote
+  ref and with no dependent successor commit. The same `update:` checkpoint is
+  amendment-eligible under Operations.
+- **Exact paths:** `proposal.md`, `design.md`, `tasks.md`, `research.md`,
+  `specs/distribution-boundary/spec.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md`. No roadmap,
+  `.openspec.yaml`, implementation, accepted specification, or finance path
+  changed.
+- **Protected meaning:** Item 8 remains one clean installation outcome with
+  upstream composition and installed lifecycle proof. Item 9 retains the same
+  installed finance dependency. No new target outcome, migration, upgrade,
+  product ownership, push, publication, or deployment is introduced.
+
+### Implemented findings
+
+- **Review Finding 10 / `ATI-S1-01`:** Added a complete `MODIFIED`
+  `Include-only distributable payload` block that preserves both accepted
+  scenarios, keeps the source two-root payload custom-only, and identifies
+  separately generated consumer upstream skills as target-local integration
+  outside distribution.
+- **Review Finding 11 / `ATI-S1-02`:** Added a distinct fresh-clone
+  source-runtime preparation inspection and exact Direction stop before npm,
+  network, ignored dependency, or temporary writes. Preparation rechecks its
+  contained effect, writes no target, and grants no assessment/apply authority;
+  target assessment remains repository-write-free.
+- **Review Finding 12 / `ATI-S1-03`:** Added a retained post-installation stop
+  for an owner-selected finance outcome. Installed Change Initiate and a later
+  stable-plan Execute Direction own target planning and implementation. Missing
+  authority leaves Automated Evidence 4 and source delivery incomplete.
+- **Review Finding 13 / `ATI-S1-04`:** Split execution and public unhashed
+  payload schemas from their envelope, excluded both identities from their own
+  inputs, made public projection allowlist-derived, and defined NFC/path/file-
+  URL/case/filesystem ambiguity rejection.
+- **Review Finding 14 / `ATI-S1-05`:** Bound repository and `.git/info`
+  attributes plus include-free local configuration; disabled system/global
+  config and attributes, hooks, signing, editors, pagers, maintenance, and
+  monitors; rejected transforming filters/attributes; and required exact
+  index, parent, tree, path, and post-commit verification without product
+  scanning or sensitive-value reporting.
+- **Review Finding 15 / `ATI-S1-06`:** Made one parser serve source trust and
+  target disclosure, precisely defined supported GitHub HTTPS/SSH forms and
+  sensitive/ambiguous rejection, and required owner confirmation of the
+  sanitized target identity permitted in durable evidence.
+- **Review Finding 16 / `ATI-S1-07`:** Required an allowlisted child
+  environment, empty explicit npm configs, private prefix/home/config/cache/
+  temp paths, inherited credential/proxy rejection, and declared-URL checks.
+  The normative/evidence claim now distinguishes configured and lock-declared
+  origins, observed destinations, and any unavailable process-level egress
+  enforcement instead of claiming configuration proves every connection.
+
+### Affected claims, validation, and return packet
+
+- **Invalidated and replaced claims:** The earlier direct archive-applicability
+  pass, source-only identity parser, self-ambiguous plan schema, fresh-clone
+  write-free claim without preparation, unqualified finance example,
+  ordinary Git checkpoint, and absolute no-unlisted-contact assertion are no
+  longer evidence.
+- **Preserved claims:** Exact clean source/target binding, shared classifier,
+  clean-only apply, two-root payload, nine custom skills, project-owned
+  upstream initialization, private OpenSpec 1.8.0, state-last public
+  provenance, Git-object preservation, linked immutable checkpoints, no
+  implicit acceptance/completion, and all three Human Acceptance labels remain
+  necessary with the corrected permission and limitation detail.
+- **Archive applicability:** Direct comparison now covers two `MODIFIED`
+  distribution requirements. `Include-only distributable payload` preserves
+  `Human audits the bootstrap payload` and `Undelivered capability is absent`
+  and adds one explicit consumer-integration scenario. `Repository-scoped skill
+  location` preserves `Codex discovers the custom skills`. The new toolkit
+  capability remains wholly `ADDED`. No accepted requirement or scenario is
+  silently omitted or contradicted.
+- **Validation:** Repository OpenSpec 1.6.0 and current 1.8.0 report the plan
+  complete and strict target-valid. Repository-native all-item strict
+  validation passes 13/13; current 1.8.0 passes 12/13 and fails only on the
+  unchanged unrelated `strengthen-project-exploration` archive-applicability
+  defects. `git diff --check` and strict text encoding checks pass. The plan now
+  contains 32 implementation/evidence tasks.
+- **Evidence and acceptance effects:** Automated Evidence 1 adds shared target
+  parser and digest-envelope/collision fixtures; Evidence 2 adds callback-free
+  Git and separates installation from later finance work; Evidence 3 adds
+  fresh-clone preparation, child-environment and accurate egress limits;
+  Evidence 4 requires independent target lifecycle authority; Evidence 5
+  repeats both modified requirements. Human Acceptance 1 presents both
+  preparation/target stops, disclosure, Git callbacks, network limitation, and
+  independent finance authority. Human Acceptance 2-3 remain pending their
+  original post-review observations.
+- **Limitations:** No npm/OpenSpec initialization/network effect, source
+  preparation, target helper, Git callback, target write/checkpoint, finance
+  lifecycle, recovery, or Human Acceptance was exercised. The follow-up
+  corrects and validates the plan only; implementation must prove the promised
+  mechanisms and exact platform limitations.
+- **Automatic return packet:** Plan Review receives the predecessor checkpoint,
+  this exact seven-path correction, Findings 10-16 mapping, direct archive
+  comparison, claim map, validation, limitations, and unchanged roadmap trace.
+
+## Bounded automatic Plan Review after Change Update run 2
+
+### Preflight and Stage 1
+
+- **Entry provenance:** `automatic`, from frozen amended Update checkpoint
+  `5bb4a5b830ee8b748a70968aae055ddd0470f012`, tree
+  `ed098f4238c4507632cc3e867d1325d2efee9a9e`, on immutable base `a336084`.
+- **Coverage:** `bounded`. Each mutation maps exactly to Review Findings 10-16
+  and the already dispositioned Findings 2-7. The outcome, roadmap trace,
+  target, version, distribution roots, skill ownership, lifecycle route, and
+  non-goals remain unchanged. No cumulative or replacement-level reframing was
+  introduced by this follow-up.
+- **Factor evidence:** Risk remains high because later implementation touches
+  network, Git, and a private target, but the correction narrows those effects
+  and adds stops. Complexity is localized to explicit schemas, helper
+  boundaries, and workflow gates. Uncertainty is named as implementation
+  evidence rather than converted to a passing claim. Plan-only changes remain
+  reversible before Execute. Invalidated claims are enumerated in the Update
+  packet. Credible strategic alternatives would split or resequence the
+  roadmap outcome and were not needed to resolve the exact defects. Every
+  current claim is directly checkable in the seven artifacts and accepted
+  counterpart.
+- **Rigor and mode:** `Focused challenge`, context-integrated. Automatic
+  bounded Plan Review dispatches no isolated reviewer; the single isolated
+  Adversarial Stage 1 for this target/baseline already terminated and was not
+  resumed or followed up.
+- **Review authority:** read-only for planning meaning. Only this review record
+  and safe checkpoint amendment are writable; implementation, roadmap,
+  accepted specs, target state, acceptance, completion, push, and publication
+  remain unavailable.
+
+### Bounded finding verification
+
+- **Review Finding 10:** Resolved. The delta now modifies the complete
+  include-only requirement, preserves both accepted scenarios, and explicitly
+  separates the source custom payload from target-local generated integration.
+  It no longer conflicts with the modified skill-location requirement.
+- **Review Finding 11:** Resolved. Fresh-clone runtime preparation is a distinct
+  exact effect before npm/network/ignored/temp writes; assessment itself uses a
+  validated runtime, owns its temporary projection, writes neither repository,
+  and inherits no target authority.
+- **Review Finding 12:** Resolved. Installation stops for a separately selected
+  finance outcome, installed Initiate and Execute own their normal gates, and
+  missing authority explicitly blocks Automated Evidence 4 and source
+  completion.
+- **Review Finding 13:** Resolved. Execution and public payloads are unhashed
+  inputs with distinct schemas; the public payload is allowlisted; the envelope
+  is populated after both digests; identities cannot feed themselves or leak
+  local-root dependence into `publicPlanId`; Unicode, normalization, case, and
+  filesystem ambiguity fail closed.
+- **Review Finding 14:** Resolved. The plan disables system/global Git state,
+  local includes, hooks, signing, editors, pagers, monitors and maintenance;
+  binds repository/`.git/info` attributes; rejects transforms; verifies index
+  bytes and checkpoint identity; and redacts sensitive configuration values.
+- **Review Finding 15:** Resolved. One precise parser covers source and target
+  roles, supported GitHub HTTPS/SSH forms, credential/alias/ambiguity
+  rejection, owner-confirmed durable target disclosure, and local/raw transport
+  exclusion.
+- **Review Finding 16:** Resolved. Child environments are allowlisted and
+  credential/proxy-free, npm configuration and paths are private, declared URLs
+  are checked, preparation and target effects are separate, and the plan no
+  longer equates configured origins with unobservable process-level egress.
+- **New findings:** None. The bounded corrections introduce no new protected-
+  meaning, permission, security, recovery, archive, evidence, or roadmap
+  defect. The convergence limit is satisfied; no further correction cycle is
+  used.
+
+### Archive applicability, roadmap alignment, and preview
+
+- **Archive applicability:** Pass. OpenSpec versions used are repository 1.6.0
+  and current 1.8.0. Direct comparison confirms both accepted scenarios of
+  `Include-only distributable payload` and the accepted scenario of
+  `Repository-scoped skill location` survive their complete `MODIFIED` blocks.
+  The added consumer-integration scenario is compatible with the source-only
+  payload. `toolkit-installation` remains entirely `ADDED`. Both strict target
+  validators pass.
+- **Roadmap alignment:** Pass with `no roadmap change`. The plan implements item
+  8's clean finance installation, current payload/private runtime, preservation,
+  and installed automatic flow; respects dependencies and Proposed status;
+  retains exact target-write approval; and leaves item 9 the same-target upgrade
+  successor. Source preparation and target lifecycle stops make existing
+  authority boundaries explicit rather than changing the outcome.
+- **Automated Evidence 1:** Clear and feasible: one shared classifier and
+  repository parser, exact unhashed payload/envelope fixtures, ambiguity and
+  redaction tests, and recomputation/drift checks. Stable identities are the
+  finalized source, qualified target, schema versions, and both digests.
+- **Automated Evidence 2:** Clear and proportional: Git commit/tree/object,
+  exact operation/index/diff/path evidence, callback/filter containment, and
+  failure injection prove only installation preservation and distinguish the
+  later authorized finance change.
+- **Automated Evidence 3:** Clear with an honest limitation: fresh-clone
+  preparation, allowlisted environments, configured/lock origins, observed
+  egress where available, user-global comparisons, staged upstream output, and
+  custom hashes cover runtime and composition without claiming unavailable
+  process-level enforcement.
+- **Automated Evidence 4:** Clear but retained-gate dependent: the exact
+  installed finance checkpoint and a separately owner-selected outcome must
+  traverse installed Initiate, Plan Review, Execute, and Change Review. Without
+  that Direction the evidence and source delivery stop incomplete.
+- **Automated Evidence 5:** Clear and feasible: both CLI validations, the direct
+  three-scenario distribution comparison, inventory/marker/link/docs checks,
+  focused tests, UTF-8, and diff checks cover plan/source coherence.
+- **Human Acceptance 1:** Pending after delivery. It presents preliminary
+  preparation, sanitized identity disclosure, both target effects/digests,
+  configured and observable network boundary, callback-free checkpoint,
+  recovery, and independent finance authority at their actual decision times.
+- **Human Acceptance 2:** Pending stable Change Review. Its orientation packet
+  remains clear and now includes bootstrap and upstream ownership.
+- **Human Acceptance 3:** Pending stable Change Review and the separately
+  authorized finance lifecycle. It remains a human usability judgment, not a
+  substitute for Automated Evidence 4.
+- **Acceptance result:** No Human Acceptance is inferred or recorded.
+
+### Stage 2 stable result
+
+- **Governing result:** `Stable — Plan-Reviewed and Apply-ready`.
+- **Validation:** Both OpenSpec 1.6.0 and 1.8.0 report the change complete and
+  strict target-valid. Repository-native all-item validation passes 13/13.
+  Current 1.8.0 all-item validation passes 12/13 and fails only on the unchanged
+  unrelated `strengthen-project-exploration` delta, so no current repository-
+  wide pass is claimed. Direct archive comparison, strict encoding, relative
+  link inspection, exact-path review, and `git diff --check` pass.
+- **Checkpoint:** This record may amend the same unpublished `update:` working
+  checkpoint after Operations' safety checks. Its predecessor is `a336084`; it
+  preserves the completed roadmap correction and source-review successor route.
+- **Execution gate:** Stability grants no execution authority. Change Execute
+  requires a separately qualified owner Direction for the exact source
+  implementation scope and its source-side dependency/network effects. During
+  Execute, source preparation, finance target writes, upstream initialization,
+  target checkpoint, target lifecycle, recovery, push, and publication retain
+  the distinct stops defined by the plan.
+- **Limitations:** No implementation, runtime acquisition, actual egress,
+  OpenSpec init, target helper, Git callback/filter, finance write/checkpoint,
+  target lifecycle, recovery, or Human Acceptance was exercised. Historical
+  canaries were not reread. Current 1.8.0 repository-wide validation retains
+  the unrelated failure named above.

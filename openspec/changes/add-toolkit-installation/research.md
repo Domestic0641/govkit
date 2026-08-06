@@ -1,82 +1,207 @@
-## Legacy-governance fingerprint inspection
+## Current installation evidence
 
-### Scope and method
+### OpenSpec runtime
 
-On 2026-07-29 the owner authorized read-only inspection of existing
-repositories under `C:\Users\jonat\AppData\Roaming\DataSync` and `C:\Dev`.
-Inspection was limited to Git identity and status plus governance-bearing
-entry points and metadata: root agent instructions, `.roadmap-kit/`,
-`.openspec-kit/`, `.agents/`, `.codex/skills/`, `roadmaps/`, `openspec/`, and
-related validation or workflow names. Product files and repository data were
+Read-only checks on 2026-08-06 established:
+
+- npm `latest` and the current official release are OpenSpec 1.8.0;
+- the package requires Node.js 20.19.0 or newer;
+- the package tarball is served from
+  `https://registry.npmjs.org/@fission-ai/openspec/-/openspec-1.8.0.tgz`
+  with the reviewed npm integrity value recorded by the implementation lock;
+- `openspec init --tools codex --no-animation` is the noninteractive Codex
+  initialization path;
+- Codex and the vendor-neutral agents target share `.agents/skills`, while
+  OpenSpec 1.8.0 owns an `.openspec-target` marker and generates the twelve
+  allowlisted `openspec-*` skill names defined by its package;
+- initialization and update contain legacy cleanup and migration behavior, so
+  the implementation must stage and enumerate output before target apply
+  rather than assume the command only adds files; and
+- telemetry and update checks are enabled behavior unless the launcher sets
+  the documented environment controls. Package inspection also shows OpenSpec
+  may use user-home configuration, so the launcher must redirect its child
+  home and configuration paths; and
+- a fresh source clone has only tracked runtime metadata. Exact staged output
+  therefore depends on a separately approved ignored runtime preparation and
+  owned temporary projection before target assessment can remain repository-
+  write-free.
+
+Primary sources:
+
+- [OpenSpec installation guide](https://github.com/Fission-AI/OpenSpec/blob/main/docs/installation.md)
+- [OpenSpec 1.8.0 release](https://github.com/Fission-AI/OpenSpec/releases/tag/v1.8.0)
+- [OpenSpec package](https://www.npmjs.com/package/@fission-ai/openspec/v/1.8.0)
+- [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills)
+- [Codex `AGENTS.md` loading](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
+The locally available repository CLI remains OpenSpec 1.6.0 and is the
+governing source-worktree validator until implementation changes it. This plan
+therefore requires both repository-native validation and a read-only 1.8.0
+validation pass, with telemetry and update checks disabled.
+
+Lock URLs, explicit npm configuration, and a scrubbed child environment can
+bound configured origins and credential use. They do not, by themselves,
+prove every process-level destination after DNS, proxying, or redirects. The
+implementation must use available egress observation/enforcement where
+present and otherwise narrow evidence to configured, lock-declared, and
+actually observed facts.
+
+### Canonical repository identity
+
+The source repository's sanitized canonical identity is
+`Domestic0641/openspec-governance-kit`; its configured fetch and push remote is
+the corresponding credential-free GitHub HTTPS URL. Assessment must accept
+only supported transport forms that reduce to that identity. Raw remotes are
+neither plan provenance nor safe durable output.
+
+The same parser must sanitize the private target. Source trust and target
+disclosure use different policy: the source is fixed to the canonical kit,
+while the target owner confirms that sanitized `Domestic0641/finance` may
+enter durable provenance. Literal GitHub `git@` SSH user syntax is supported;
+password/userinfo, token, query, fragment, alias, port, local-path, and
+multiple-identity ambiguity are rejected before output.
+
+## Qualified real target
+
+The owner selected the private GitHub repository `Domestic0641/finance`. Its
+local clone path is execution-private and is not durable plan provenance.
+
+Read-only qualification on 2026-08-06 observed:
+
+- branch `main` at commit
+  `45a7cca9c465b22f9cb423b652f9b215d9759edf`;
+- local `main` synchronized with `origin/main` and a clean Git status;
+- 70 tracked files under three top-level project paths;
+- real finance project material and Python tooling rather than a purpose-built
+  installation fixture; and
+- no `.openspec-kit/`, `.agents/`, `.codex/`, `.roadmap-kit/`, `openspec/`,
+  `AGENTS.md`, `CLAUDE.md`, `.github/`, root `package.json`, or root
+  `README.md` collision.
+
+Qualification read Git identity/status, tracked path names, and those exact
+allowlisted collision paths. It did not read finance records or other product
+contents. The commit and clean status must be rechecked before target planning
+and again immediately before apply.
+
+Qualification did not prove that target or user Git hooks, signing, filters,
+attributes, filesystem monitors, or maintenance callbacks are inert. Target
+assessment must inspect only applicable Git metadata/attribute controls,
+select a callback-free procedure, and reject a transforming rule before
+staging. No product-content read is required for that check.
+
+This target proves installation into a genuine clean project and preservation
+of tracked present paths outside the exact operation set. It cannot prove
+preservation of pre-existing CI, root instructions, OpenSpec state, product
+package metadata, or pre-existing custom skills because those surfaces are
+absent.
+
+## Historical classifier evidence
+
+The owner-authorized 2026-07-29 inspection remains evidence for deterministic
+recognizers and false-positive guards. It was limited to Git identity/status
+and governance-bearing entry points. Product files and repository data were
 not read.
 
-The sample is evidence for deterministic recognizers and false-positive
-guards, not a promise to migrate every observed historical state.
+### Recognized former adopter
 
-### Observed target classes
+`finance-tracker` exposed Roadmap Kit 0.2.0 manifest and lock data,
+managed-file hashes, legacy lifecycle and upgrade skills, standards, roadmap
+scripts/templates, root and local instructions, and OpenSpec state. It is a
+direct `recognized-legacy` canary and the later upgrade item's separate legacy
+acceptance target.
 
-| Repository | Observed governance evidence | Planning implication |
-| --- | --- | --- |
-| `C:\Dev\property-tax` | No root agent instructions, kit root, skill root, roadmaps, OpenSpec state, package file, or CI surface at qualification | Primary `clean-install` acceptance target; its unrelated dirty path remains part of the bound target state |
-| `C:\Dev\finance-tracker` | Roadmap Kit 0.2.0 manifest and lock, managed-file hashes, legacy lifecycle and upgrade skills, standards, roadmap scripts/templates, root and local instructions, and OpenSpec state | Strong `recognized-legacy` target; installation must refuse it, while roadmap item 7 owns the approved migration |
-| `C:\Users\jonat\AppData\Roaming\DataSync\dagster-etl` | Roadmap Kit runtime and metadata plus legacy skills, standards, roadmaps, scripts, schemas, CI, and active OpenSpec work | Strong `recognized-legacy` target; also shows that transient `.roadmap-kit/.tmp` fixture repositories must not become primary scan evidence |
-| `C:\Users\jonat\AppData\Roaming\DataSync\openspec-roadmap-kit` | Legacy root instructions, lifecycle skills, standards, roadmaps/scripts/templates, and OpenSpec schemas, but no `.roadmap-kit/` root | Proves that legacy recognition cannot depend on the old runtime directory alone |
-| `C:\Dev\meeting-recording-coverter` | Legacy Roadmap Kit root instructions, lifecycle skills, standards, roadmaps, and OpenSpec state without a `.roadmap-kit/` root | A second correlated legacy signature without old runtime metadata |
-| `C:\Dev\openspec-roadmap-kit` | Roadmap Kit 0.2.0 manifest, lock and inventory plus legacy lifecycle, upgrade, standards, and roadmap surfaces | Strong source-era legacy signature |
-| `C:\Dev\openspec-roadmap-kit-maintenance` | Distinct `.roadmap-kit/maintenance.json`, maintenance-specific lifecycle skills, maintenance instructions, and accepted kit-maintenance capabilities | Proves that a `.roadmap-kit/` path is not one undifferentiated legacy class; maintenance/source states must be refused without pretending they are adopters |
-| `C:\Dev\meta-agent` | Project-specific agent instructions, a differently described `roadmap-develop` skill, roadmaps, and OpenSpec state | Proves that generic `AGENTS.md`, `roadmaps/`, `openspec/`, or a same-named skill is not sufficient by itself to identify Roadmap Kit ownership |
+### Runtime-bearing legacy adopters
 
-### Fingerprint model derived from the sample
+The inspected `dagster-etl` state combined Roadmap Kit runtime and metadata
+with legacy skills, standards, roadmaps, scripts, schemas, CI, and active
+OpenSpec work. Its transient `.roadmap-kit/.tmp` fixture content proves that
+caches and nested/generated fixtures cannot be classifier evidence.
 
-Direct, high-specificity evidence can classify a target by itself:
+### Legacy without the old runtime root
 
-- a valid current `.openspec-kit/install-state.json`;
-- exact current Governance Kit managed-block markers or delivered-skill
+The former `openspec-roadmap-kit` source state and
+`meeting-recording-coverter` contained exact old instruction language,
+lifecycle skills, standards, roadmaps/scripts/templates, and OpenSpec state
+without a `.roadmap-kit/` root. They prove legacy recognition cannot depend on
+one directory name and must use defined correlated predicates.
+
+### Distinct maintenance state
+
+`openspec-roadmap-kit-maintenance` contained its maintenance marker,
+maintenance-specific skills and instructions, and accepted maintenance
+capabilities. It proves a `.roadmap-kit/` path is not one undifferentiated
+former-adopter class; the installer must refuse it without claiming it is an
+upgrade-ready consumer.
+
+### Generic governance false-positive
+
+`meta-agent` contained project-specific instructions, a differently defined
+`roadmap-develop` skill, roadmaps, and OpenSpec state. It proves generic
+instructions, a shared skill name, `roadmaps/`, or `openspec/` cannot establish
+kit ownership by name alone.
+
+## Classifier contract derived from the evidence
+
+Direct high-specificity predicates may establish identity alone:
+
+- a complete valid current install-state schema with matching current managed
   identity;
-- a Roadmap Kit manifest whose kit name identifies `openspec-roadmap-kit`;
-- a Roadmap Kit lock or inventory whose managed paths identify the old
-  lifecycle payload; or
-- the distinct Roadmap Kit maintenance marker.
+- exact current managed block and delivered-skill identity relationships;
+- an old manifest naming `openspec-roadmap-kit`;
+- an old lock or inventory whose managed paths identify the legacy lifecycle;
+  or
+- the distinct old maintenance marker.
 
-Weak, generic surfaces require a correlated semantic signature. Examples are
-root instructions, `.agents/standards/`, `.codex/skills/`, `roadmaps/`,
-roadmap scripts/templates, and `openspec/`. A legacy correlation may use exact
-old lifecycle skill descriptions, old upgrade or documentation skill names,
-known Roadmap Kit instruction language, and multiple old managed path
-relationships. A generic directory or shared skill name alone must not make a
-target legacy.
+Generic surfaces require one defined correlation rule spanning at least two
+distinct predicate categories. The data contract supplies exact normalized
+values or hashes, path allowlists, and reason codes. Implementation logic may
+not invent a “sufficient” threshold outside that file.
 
-The assessor must enumerate only allowlisted governance surfaces and stable
-metadata fields. It must exclude `.git/`, dependency directories, ignored
-caches, `.roadmap-kit/.tmp/`, nested test fixtures, generated evidence, and
-product data. Every reported match needs a stable fingerprint identifier,
-source path, evidence type, and the classification effect it caused.
+The classifier excludes `.git/`, dependencies, caches,
+`.roadmap-kit/.tmp/`, nested fixtures, generated evidence, ignored transient
+content, and product data. Every unknown or conflicting combination fails to
+`ambiguous`; partial recognized identity fails to `damaged-or-partial`.
 
-### Required installation classifications
+Only a clean target with no blocking match or collision can be
+`clean-install`. The selected finance commit is the real clean observation;
+historical repositories remain read-only canaries and cannot substitute for
+the installed lifecycle proof.
 
-- `clean-install`: no current or recognized legacy kit is present, no damaged
-  kit evidence exists, and the assessor can prove that all observed
-  governance-bearing surfaces are compatible and non-colliding.
-- `current-installation`: valid current provenance or an exact current
-  installed signature is present.
-- `recognized-legacy`: a direct old-kit signature or a sufficient correlated
-  legacy signature is present.
-- `damaged-or-partial`: current or recognized legacy evidence is incomplete,
-  internally inconsistent, or has broken ownership markers.
-- `ambiguous`: governance-bearing evidence exists but the assessor cannot
-  prove its ownership or compatibility.
+## Plan identity and provenance constraints
 
-Only `clean-install` is eligible for installation apply. Every other class is
-read-only in this change and routes to the later upgrade workflow or an owner
-decision. Apply must recompute the classification with the rest of the plan;
-any classification or fingerprint drift invalidates approval.
+The prior plan used “canonical SHA-256” without defining its bytes and proposed
+committing raw repository and target identity. The corrected contract uses RFC
+8785 canonical JSON for two unhashed payloads and adds their identities only in
+a later envelope. The execution identity binds the normalized local target root
+but is never committed. The independently allowlisted public payload excludes
+local roots, raw remotes, credentials, temporary paths, command output, digest
+fields, and other private execution data. NFC/path/case ambiguity is rejected
+rather than left to platform behavior.
 
-### Migration handoff
+Installed provenance names only canonical repository identities and commits,
+`publicPlanId`, reviewed runtime and registry origins, payload roots, skill
+sets, managed-block identity, upstream initialization result, validation, and
+timestamp. This is sufficient for later upgrade assessment without turning
+provenance into an ownership database.
 
-This installation change builds the shared observation and classification
-contract, not a reconciliation engine. The later upgrade change will consume
-the same evidence to map each relevant surface as current-kit-owned,
-recognized-legacy-owned, project-owned, duplicate, conflicting, obsolete, or
-unknown. It can then propose a target-specific migration plan. Unknown or
-conflicting ownership remains an explicit owner decision; it is never resolved
-by installing a second governance system beside it.
+## Remaining implementation-time checks
+
+- Reconfirm OpenSpec 1.8.0 and its package integrity are still current primary
+  evidence before creating the lock. A changed current release requires Change
+  Update, not an implementation-time silent version swap.
+- Run staged upstream initialization and record every generated path before
+  target approval. Reject unexpected cleanup, custom-skill drift, or global
+  effect.
+- From a fresh-clone simulation, prove the preliminary preparation stop occurs
+  before npm/network/write, then prove the exact approved ignored and temporary
+  effects. Record configured and observed network boundaries separately.
+- Recheck the exact finance commit, tree, clean status, allowlisted collision
+  paths, sanitized durable identity, and Git controls applicable to planned
+  paths. Any drift, credential-bearing identity, callback, or transforming
+  attribute creates a stop or new plan identity.
+- Do not begin the genuine finance lifecycle until the owner independently
+  selects an outcome and the installed Initiate and Execute gates qualify its
+  planning and implementation authority.
+- Keep all historical canary reads within their previously authorized
+  governance-only scope; unavailable canaries become recorded limitations, not
+  passing evidence.
