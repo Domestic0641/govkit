@@ -600,3 +600,38 @@ historical evidence and is not the current recommendation.
   `git diff --check` pass. No Mermaid renderer is installed; the node delimiter
   and graph edges are unchanged. Result `Ready`; return the corrected strategic
   scope to Change Update.
+
+## Qualify finance as the installation and normal-upgrade target
+
+- **Entry and authority:** Automatic Review from Roadmap Develop Authoring at
+  working commit `298a7e3`, based on the owner's approval of installation Plan
+  Review Finding 9, selection of `Domestic0641/finance`, authorization of its
+  read-only qualification, and direction to continue.
+- **Authoring scope:** The canonical roadmap replaces the stale `property-tax`
+  target with `finance` for item 8 and the item-9 same-target successor
+  relationship, records the completed read-only qualification, and defers
+  installation-write approval until Execute presents the exact unchanged
+  target plan. The linked support brief receives only the directly affected
+  target facts. Objective, item identity, sequence, dependencies, status,
+  boundaries, and later-item relationships remain unchanged.
+- **Preflight and bounded Stage 1:** Immutable base `e5166f2`; exact Authoring
+  paths are the roadmap and support brief. The directly supported target
+  substitution and gate ordering select bounded Stage 1 with Verification
+  rigor in the presiding context. No isolated reviewer is dispatched. The
+  target was rechecked at clean `main` commit
+  `45a7cca9c465b22f9cb423b652f9b215d9759edf`, synchronized with
+  `origin/main`, with no current or legacy kit, OpenSpec, agent-instruction,
+  CI, or product-package collision surface.
+- **Stage 2 disposition:** `accept resolution`. The updated roadmap preserves
+  installation as a clean-target outcome, keeps normal upgrade dependent on
+  the same installed project, leaves item 8 Proposed until its corrected plan
+  is stable, and grants no target-write authority. No additional roadmap,
+  support, plan, execution, acceptance, completion, push, publication, or
+  deployment effect is required.
+- **Validation and result:** OpenSpec 1.6.0 strict validation passes all 13
+  current changes and accepted specifications. Exact target identity/status,
+  stale-target search, two-path diff, strict UTF-8, and `git diff --check`
+  pass. Product contents were not read; the qualification proves only the
+  allowlisted Git and collision facts. Result `Ready`; amend this record into
+  the safe unpublished Authoring commit, finalize Roadmap Develop, and hand the
+  stable roadmap baseline to the authorized installation Change Update.

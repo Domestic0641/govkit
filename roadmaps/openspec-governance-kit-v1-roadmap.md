@@ -357,8 +357,8 @@
 ### 8. Add toolkit installation
 
 - **Status:** Proposed. Its complete pending OpenSpec plan is preserved but is
-  not eligible for execution until the two new pre-installation items are Done
-  and the plan is updated and reviewed.
+  not eligible for execution until its qualified target is incorporated and
+  the plan is updated and reviewed.
 - **OpenSpec change:** `add-toolkit-installation`
 - **Outcome:** A project with no working kit can use one source-clone prompt to
   resolve an exact source commit, assess and classify its repository, approve
@@ -366,17 +366,16 @@
   current payload and private OpenSpec runtime, and preserve project-owned
   work.
 - **Primary real use scenario:** During implementation, install from an
-  incoming source checkout into the owner-selected `property-tax` repository,
-  an existing non-Node Git project with real Python code, data, generated
-  evidence, and documentation but no working kit, CI, agent instructions, or
-  OpenSpec state. Preserve every project-owned surface and the unrelated dirty
-  path observed during qualification, install only the approved payload,
-  private runtime, and marked `AGENTS.md` block, and successfully invoke one
-  governed action. Record that this target cannot prove preservation of
-  pre-existing CI, agent instructions, or OpenSpec state; assessment and
-  focused structural checks must prove those surfaces were absent rather than
-  silently treating them as preserved. A repository created or padded only to
-  exercise the installer is not acceptance evidence.
+  incoming source checkout into the owner-selected `finance` repository at its
+  qualified clean `main` commit, an existing non-Node Git project with real
+  finance work and Python tooling but no working kit, CI, agent instructions,
+  or OpenSpec state. Preserve every project-owned surface, install only the
+  approved payload, private runtime, and marked `AGENTS.md` block, and
+  successfully invoke one governed action. Record that this target cannot
+  prove preservation of pre-existing CI, agent instructions, or OpenSpec
+  state; assessment and focused structural checks must prove those surfaces
+  were absent rather than silently treating them as preserved. A repository
+  created or padded only to exercise the installer is not acceptance evidence.
 - **Dependencies:** Accepted `streamline-governance-intake` and
   `unify-governed-review`, plus the previously accepted documentation,
   simplification, lifecycle, and evidence foundations. After those dependencies
@@ -386,10 +385,10 @@
   The corrected plan then crosses the new Plan Review gate before execution.
 - **Why now:** Installation distributes the streamlined normal lifecycle and
   documentation model only after both have been proved in this source
-  repository. It supplies the first genuine same-conversation Plan Review,
-  bounded plan correction review when needed, execution, Change Review, and
-  bounded delivery correction review flow. It also creates the real provenance
-  and installed state needed to prove upgrade separately.
+  repository. It supplies the first genuine installed-project automatic flow
+  through Plan Review, bounded plan correction review when needed, execution,
+  Change Review, and bounded delivery correction review. It also creates the
+  real provenance and installed state needed to prove upgrade separately.
 - **Boundaries:** No upgrade route, legacy migration, generic package manager,
   arbitrary file merging, release or tag automation, compatibility matrix,
   source-repository self-copy, custom OpenSpec schema, or modification of
@@ -408,7 +407,7 @@
   without losing project-owned governance, roadmaps, OpenSpec artifacts, code,
   documentation, or CI.
 - **Primary real use scenario:** During implementation, upgrade the same
-  owner-selected `property-tax` project installed by the preceding change from
+  owner-selected `finance` project installed by the preceding change from
   one recorded source commit to another using the incoming engine, verify the
   assessment and apply use the same commit, preserve project-owned files and
   decisions, refresh the private runtime only when its pin changes, and run one
@@ -426,7 +425,7 @@
   one governed action afterward. This named path is acceptance evidence for
   one observed legacy state, not a generic migration or compatibility promise.
 - **Dependencies:** `add-toolkit-installation` and the owner-selected real
-  `property-tax` project with recorded installation provenance; the additional
+  `finance` project with recorded installation provenance; the additional
   legacy acceptance also depends on a fresh read-only assessment and explicit
   apply approval for the then-current `finance-tracker` state.
 - **Why now:** Upgrade has independent value, safety risks, rollback concerns,
@@ -652,8 +651,10 @@
   substantially duplicate shared rules, the standalone skill cannot
   demonstrate independent value, or wrapper-local procedures become too large
   to remain clear.
-- Do not mark toolkit installation Ready until the owner identifies the real
-  target project and separately authorizes assessment and installation writes.
+- Do not mark toolkit installation Ready until its qualified real target is
+  incorporated into a corrected plan that passes Plan Review. Read-only target
+  qualification does not authorize installation writes; Execute must present
+  the exact unchanged target plan and obtain that separate Direction.
 - After every completed item, inspect its review findings, acceptance evidence,
   and learning before confirming the next item. V1 requires at least one
   evidence-backed material roadmap revision; do not manufacture a ceremonial
@@ -661,10 +662,12 @@
 
 ## Next governed action
 
-Before `add-toolkit-installation` can advance, the owner must identify its real
-target project and separately authorize assessment and installation writes.
-Then Change Update must reconcile its preserved pending plan with the accepted
-architecture and unresolved plan-review findings, followed by Plan Review.
-Item 8 remains Proposed until those prerequisites are satisfied. This pointer
-does not grant planning, assessment, installation, execution, push,
-publication, or deployment authority.
+The owner selected and authorized read-only qualification of the real
+`Domestic0641/finance` target, which qualified clean at commit
+`45a7cca9c465b22f9cb423b652f9b215d9759edf`. Change Update must now reconcile
+the preserved pending plan with that target, the accepted architecture, and
+the unresolved plan-review findings, followed by Plan Review. Item 8 remains
+Proposed until the corrected plan is stable. Installation writes require a
+separate exact Direction during Execute after it presents the unchanged target
+plan; this pointer grants no installation, execution, push, publication, or
+deployment authority.

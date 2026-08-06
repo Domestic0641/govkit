@@ -1231,7 +1231,7 @@ assessed and changed without losing project-owned work.
 
 They share one narrow sync engine but remain separate roadmap changes because
 they have different starting states, present value, failure risks, rollback,
-and proof. The owner-selected `property-tax` repository proves the normal
+and proof. The owner-selected `finance` repository proves the normal
 installation-to-upgrade path. The inspected `finance-tracker` Roadmap Kit 0.2.0
 repository adds one bounded legacy-upgrade acceptance path; it does not create
 a general compatibility promise.
@@ -1505,15 +1505,14 @@ Evidence records:
   execution-to-review transition and complete source flow through Plan Review,
   any bounded plan correction review, Execute, initial Change Review, and any
   bounded delivery correction review. Its installed acceptance then exercises
-  one same-conversation governed flow in `property-tax` when that repository
+  one same-conversation governed flow in `finance` when that repository
   offers a legitimate real task.
-- Installation and normal upgrade are proved on the owner-selected
-  `property-tax` repository, an existing non-Node project with real code, data,
-  generated evidence, and documentation. It has no working kit, CI, agent
-  instructions, or OpenSpec state at qualification time, so the installation
-  evidence records those limitations and does not claim to prove preservation
-  of absent surfaces.
-- The same `property-tax` repository carries recorded installation provenance
+- Installation and normal upgrade are proved on the owner-selected `finance`
+  repository, an existing non-Node project with real finance work and Python
+  tooling. It has no working kit, CI, agent instructions, or OpenSpec state at
+  qualification time, so the installation evidence records those limitations
+  and does not claim to prove preservation of absent surfaces.
+- The same `finance` repository carries recorded installation provenance
   into normal upgrade.
 - Upgrade additionally proves one bounded legacy path on the real
   `finance-tracker` former-adopter repository. Its inspected Roadmap Kit 0.2.0
@@ -1680,7 +1679,7 @@ does not begin merely because this roadmap revision is accepted.
 Installation creates the provenance and real target state needed to prove
 upgrade. Separating them keeps the safety decisions, rollback, and acceptance
 honest while allowing one narrow sync helper. The normal upgrade proof remains
-the installed `property-tax` consumer. The additional `finance-tracker`
+the installed `finance` consumer. The additional `finance-tracker`
 scenario covers the materially different risk of replacing one inspected
 legacy installation without converting that evidence into a compatibility
 matrix or generic migration system.
@@ -1885,11 +1884,11 @@ V1 is complete only when real evidence demonstrates:
   project-owned future-ideas catalog and support brief.
 - Accepted delivery evidence showing completion changed its item from Active
   to Done but left the declared successor Proposed and the next action stale.
-- Owner-selected consumer repositories inspected read-only on 2026-07-29:
-  - `Domestic0641/property-tax` at
-    `314e75ea60c04807d0400db47b9b21ff6f2c60ec`, selected for installation and
-    normal upgrade with one unrelated deleted temporary Word file preserved as
-    pre-existing work;
+- Owner-selected consumer repositories inspected read-only:
+  - `Domestic0641/finance` at
+    `45a7cca9c465b22f9cb423b652f9b215d9759edf` on clean `main`, selected on
+    2026-08-06 for installation and normal upgrade with no working kit,
+    OpenSpec state, agent instructions, CI, or product package collision;
   - `Domestic0641/finance-tracker` at
     `602163d0b5d0681805ca6cec79b2c079b64c4773`, selected for the additional
     bounded legacy-upgrade acceptance from its Roadmap Kit 0.2.0 state, with
