@@ -4,7 +4,8 @@
 Toolkit workflows that wrap or extend OpenSpec SHALL inspect the current
 applicable upstream skills, supported CLI and instruction outputs, artifacts,
 and primary documentation during planning. They SHALL run those mechanics
-through the exact project-private runtime and maintain an explicit
+through the minimum-version- and feature-contract-preflighted global runtime
+and maintain an explicit
 responsibility map that distinguishes:
 
 - behavior delegated to upstream unchanged;
@@ -28,7 +29,7 @@ Custom duplication SHALL require an evidenced upstream gap, the rejected
 composition alternatives, the smallest necessary duplicated surface, its
 maintenance and divergence risk, focused validation, a reconsideration
 trigger, and explicit owner approval in the plan. Review SHALL compare the
-result against the responsibility map and exact runtime version, identify
+result against the responsibility map and resolved runtime contract, identify
 unapproved overlap, and require removal or an approved correction. An upstream
 version change that can close a recorded gap SHALL trigger reassessment.
 
@@ -36,7 +37,7 @@ This behavioral rule SHALL complement, not duplicate, the documentation
 standard's canonical instruction-ownership rule.
 
 #### Scenario: Upstream already owns the function
-- **WHEN** a planned wrapper function is provided by supported behavior in the exact private OpenSpec runtime
+- **WHEN** a planned wrapper function is provided by supported behavior in the qualified resolved OpenSpec runtime
 - **THEN** the wrapper delegates that function and implements only its approved governance-specific delta
 
 #### Scenario: Operation guidance is supplied

@@ -1,83 +1,172 @@
 ## ADDED Requirements
 
-### Requirement: Exact project-private OpenSpec runtime
-The Governance Kit source repository SHALL invoke OpenSpec through one tracked
-project-private runtime contract pinned to `@fission-ai/openspec` 1.8.0 and its
-reviewed package integrity. The launcher SHALL require a supported Node.js
-version, resolve the locked package entry directly, preserve exit status and
-signals, disable telemetry and update checks, and isolate OpenSpec home,
-configuration, data, cache, and temporary state below kit-owned paths.
+### Requirement: Minimum compatible global OpenSpec runtime prerequisite
+The Governance Kit SHALL resolve `openspec` from the invoking environment's
+`PATH` and require the resolved CLI to report a semantic version at or above
+the kit installation's machine-readable minimum, initially 1.8.0, before any
+governed OpenSpec mutation. The preflight SHALL report the canonical resolved
+path when present, detected version when available, and installation-declared
+minimum. It SHALL fail closed when the command is absent, shadowed by an
+unverifiable executable, or reports an older version.
 
-The runtime SHALL NOT add a dependency or script to a product package, install
-OpenSpec globally, read or modify the user's normal OpenSpec profile or default
-store, self-update, or silently fall back to another OpenSpec executable.
+Numeric admission SHALL NOT establish compatibility by itself. The kit SHALL
+check required commands and critical structured contracts, preserve the
+resolved executable identity through the governed run, and stop when a minimum
+or newer runtime lacks a required surface. Comprehensive behavioral canaries
+SHALL qualify the initial source adoption, installation, a changed resolved
+runtime version, or drift in a required output without rerunning
+state-changing canaries before every ordinary mutation.
 
-#### Scenario: Private runtime is invoked
-- **WHEN** a governed source workflow runs an OpenSpec command
-- **THEN** the command reports version 1.8.0 and all OpenSpec-owned mutable state remains within the declared project-private boundary
+The source adoption SHALL preserve upstream's bare `openspec` command contract
+and SHALL NOT add a private launcher, bundled runtime, product package
+dependency, command remapping, self-update, or machine-wide default-store
+configuration. A future isolated runtime requires a separate governed outcome.
 
-#### Scenario: Runtime prerequisite is unavailable
-- **WHEN** the locked package, integrity, supported Node.js version, or contained configuration is missing or inconsistent
-- **THEN** the launcher fails before invoking another OpenSpec installation or changing project state
+#### Scenario: Minimum global prerequisite is available
+- **WHEN** a governed workflow resolves `openspec`, it reports the installation's minimum version, and required contracts pass
+- **THEN** the workflow records the resolved path and version and may continue through its existing authority and safety gates
 
-#### Scenario: User configuration is protected
-- **WHEN** the private launcher runs status, instructions, validation, update, or archive
-- **THEN** the user's normal OpenSpec configuration, default store, update setting, and telemetry state remain unchanged
+#### Scenario: Compatible newer prerequisite is available
+- **WHEN** the resolved OpenSpec version is newer than the installation minimum and every required contract passes
+- **THEN** the workflow records the compatible runtime and does not reject it merely because its version differs from the minimum
 
-### Requirement: Supported version-matched agent integration
+#### Scenario: Global prerequisite is missing or too old
+- **WHEN** `openspec` is absent, unverifiable, shadowed, or older than the installation minimum
+- **THEN** the workflow reports the available path and version facts plus the minimum requirement and stops before governed OpenSpec mutation
+
+#### Scenario: Numerically sufficient runtime is incompatible
+- **WHEN** the resolved version meets the minimum but a required command or structured contract is absent or incompatible
+- **THEN** the workflow reports the failed contract and stops before governed OpenSpec mutation without falsely reporting a version mismatch
+
+#### Scenario: Source adoption does not install globally
+- **WHEN** this change executes its runtime preflight or generation work
+- **THEN** it does not install, upgrade, downgrade, self-update, or configure a machine-wide OpenSpec runtime
+
+### Requirement: Supported prescribed-tool agent integration
 The source repository SHALL generate its upstream OpenSpec integration through
-supported OpenSpec 1.8 CLI and configuration surfaces. It SHALL use the shared
-`.agents/skills/openspec-*` Codex location, skills-only delivery, and one
-tracked custom workflow selection containing every upstream action composed by
-the Governance Kit. It SHALL remove the superseded generated
-`.codex/skills/openspec-*` tree after output parity and discovery are proved.
+supported OpenSpec CLI and configuration surfaces. A small human-editable
+compatibility contract SHALL declare the installation minimum, the proved
+supported tool IDs and repository-local discovery facts, and the selected tool
+subset. The initial supported set SHALL be Codex and Pi after each is qualified
+against 1.8.0, and the source selection SHALL be Codex. The selected list SHALL
+drive both supported OpenSpec setup and the later installer's OSGK projection,
+with shared roots deduplicated and unknown, empty, global-only, or unqualified
+selections refused.
+
+The source SHALL use skills-only delivery and one tracked custom workflow
+selection containing every upstream action composed by the Governance Kit. It
+SHALL run supported `init` or `update` directly in the repository with the
+selected tool list, verify actual generated roots against the compatibility
+contract, and remove the superseded `.codex/skills/openspec-*` tree only after
+output parity and discovery are proved.
+
+Because OpenSpec 1.8 stores profile, workflow selection, and delivery in its
+global configuration, generation SHALL point `XDG_CONFIG_HOME` to a minimal
+kit-owned configuration root only while running supported `init` or `update`.
+That tracked configuration SHALL select the exact custom workflow set and
+skills-only delivery. Ordinary status, instructions, validation, apply,
+verify, and archive execution SHALL use the globally resolved CLI without that
+generation override. Generation SHALL NOT read, modify, or depend on the
+user's normal OpenSpec profile.
 
 Because the generated skills declare and invoke bare `openspec`, the source
-repository SHALL deterministically compose the exact generated 1.8 bytes so
-every recognized executable CLI token invokes
-`node .openspec-kit/bin/openspec.mjs` and the generated skill permission
-declaration permits that command. The composition SHALL bind exact pristine
-and composed hashes, preserve all other upstream workflow meaning, and fail on
-an ambiguous executable token, any remaining executable bare invocation, or a
-generated template shape not qualified by this version.
+repository SHALL preserve that supported command and permission contract and
+rely on the compatibility preflight before governed mutation. It SHALL verify
+the generated workflows still use the qualified supported shape rather than
+rewriting or forking them.
 
 The integration SHALL NOT use a private or unexported initializer API,
 monkeypatch upstream methods, hand-edit or copy stale generated text between
-versions, apply an unbounded prose rewrite, or select the insufficient built-in
-`core` profile.
+versions, rewrite generated command tokens or permissions, or select the
+insufficient built-in `core` profile. An isolated repository MAY be used to
+observe generation and preservation safely, but it SHALL remain a disposable
+canary and SHALL NOT supply files copied into the actual repository or target.
 
-#### Scenario: Required workflow set is generated
-- **WHEN** the tracked OpenSpec 1.8 profile is applied to the source repository
-- **THEN** every upstream workflow required by OSGK is discoverable under `.agents/skills/openspec-*`, excluded workflows are absent, and every executable command uses the private 1.8 launcher under its declared skill permission
+#### Scenario: Required workflow set is generated directly
+- **WHEN** the tracked profile and selected tool list are applied directly to the source repository through supported setup
+- **THEN** every upstream workflow required by OSGK is discoverable from the verified roots, excluded workflows are absent, and every executable command uses the supported bare command and permission contract after compatibility preflight
+
+#### Scenario: Supported tool selection changes
+- **WHEN** the owner changes the selected subset to another proved supported tool such as Pi
+- **THEN** the same normalized selection governs OpenSpec setup and later OSGK projection without a private selector or guessed destination
+
+#### Scenario: Selected tools share a root
+- **WHEN** two selected supported tools resolve to the same qualified repository-local skill root
+- **THEN** integration treats that root once and does not create competing duplicate projections
+
+#### Scenario: Generation canary succeeds
+- **WHEN** supported setup is exercised first in an owned isolated repository
+- **THEN** evidence records its generated paths and preservation behavior but the real repository is configured by a separate direct supported setup rather than copied canary files
+
+#### Scenario: Generation settings are isolated
+- **WHEN** the source or later installer runs supported OpenSpec init or update for the selected integration
+- **THEN** only that process reads the kit-owned generation configuration and the user's normal global profile remains unchanged
 
 #### Scenario: Generated command shape drifts
-- **WHEN** pristine output contains an unknown or ambiguous executable OpenSpec token, permission declaration, or unqualified template hash
-- **THEN** composition stops without installing or partially rewriting the generated workflow set
+- **WHEN** generated output no longer uses the qualified supported OpenSpec command or permission shape
+- **THEN** adoption stops for plan correction without rewriting or partially installing the generated workflow set
 
 #### Scenario: Legacy generated integration is retired
-- **WHEN** the 1.8 generated integration passes discovery and content checks
+- **WHEN** the compatible generated integration passes discovery and content checks
 - **THEN** the former `.codex/skills/openspec-*` generated tree is removed without deleting custom or unrelated agent skills
 
 #### Scenario: Supported surface cannot produce the integration
-- **WHEN** the pinned CLI, tracked profile, or repository-local target cannot generate the required workflow set without private API access or user-global mutation
+- **WHEN** the compatible CLI, tracked generation configuration, selected tool, or repository-local target cannot generate the required workflow set without private API access or unsupported global mutation
 - **THEN** implementation stops for plan correction rather than adding a version-bound monkeypatch
 
-### Requirement: Project-specific OpenSpec instruction inputs
-The project SHALL keep concise durable project facts in
-`openspec/config.yaml` context, artifact-specific content rules under `rules`,
-and additive Apply or Archive advice under the matching `operations` guidance.
-Governed workflows SHALL retrieve the current inputs through supported
-artifact, Apply, and Archive instructions and apply them according to their
-declared precedence.
+### Requirement: Project-neutral Governance Kit instruction inputs
+Before creating or changing reusable injected guidance, implementation SHALL
+stop so the owner can select high thinking effort and explicitly invoke the
+guidance-mapping outcome. No mapping inventory, analysis, draft, or delegated
+mapping work SHALL begin before that re-entry, and a lower-effort draft SHALL
+NOT be reused afterward.
+
+The mapping SHALL inventory every semantic rule group in live reusable
+Governance, managed agent instructions, standards, custom skills, kit
+documentation, templates, OpenSpec configuration, and behavioral tests. For
+each group it SHALL identify the protected behavior, upstream duplication,
+enforceability, project neutrality, invocation timing, testability, retained
+owner, proposed injection/reference/retention/consolidation/deletion, expected
+benefit, evidence, risk, and rollback. It SHALL present the complete
+recommendation to the owner before adding a configuration template, changing
+injected guidance, or removing existing text.
+
+After mapping approval, the distributable Governance Kit SHALL provide a
+canonical configuration template containing only approved concise
+project-neutral context, applicable artifact-specific quality rules under
+`rules`, and applicable additive Apply or Archive advice under matching
+`operations` guidance. Repository-specific identity, architecture, commands,
+paths, and conventions SHALL remain project-owned and SHALL NOT be presented as
+reusable kit defaults.
 
 Context and operation guidance SHALL NOT grant authority, change a resolved
 path or CLI state, satisfy an artifact or task, replace built-in instructions,
 or override Governance, the owner, or an approved plan. The project SHALL NOT
 copy complete Governance procedures into OpenSpec configuration.
 
+Implementation SHALL calibrate an evaluation harness with known compliant,
+incomplete, authority-violating, forbidden-action, and unnecessarily repetitive
+fixtures before evaluating a real candidate. For each owner-approved candidate,
+the harness SHALL create frozen baseline, injection-only, and final-candidate
+projections; hold runtime, repository, harness, model, reasoning setting,
+permissions, prompt, evidence, and rubric constant; capture actual instruction
+output; and run matched normal, omission-prone, conflicting-authority, and
+irrelevant-command fresh-agent scenarios for every prescribed supported
+harness.
+
+Evaluation SHALL preserve raw outputs and measure critical compliance,
+required content, first-pass success, correction cycles, tool calls,
+instruction volume, duplicated sources, and maintenance surfaces. A fresh
+condition-neutral evaluator SHALL score behavioral outputs where practical.
+The candidate SHALL be classified `proved`, `inconclusive`, or `failed`.
+`proved` requires no critical regression, equal-or-better required behavior,
+and a measurable compliance, efficiency, or maintainability improvement.
+Visibility alone SHALL NOT prove improvement. Existing text SHALL remain for an
+inconclusive or failed candidate.
+
 #### Scenario: Planning instructions carry project rules
 - **WHEN** an artifact instruction is requested
-- **THEN** it includes applicable project context and artifact rules without copying those inputs into the artifact as boilerplate
+- **THEN** it includes applicable project-neutral kit context and artifact rules without copying those inputs into the artifact as boilerplate or source-repository identity
 
 #### Scenario: Apply and archive receive operation inputs
 - **WHEN** a governed workflow requests supported Apply or Archive instructions
@@ -87,6 +176,56 @@ copy complete Governance procedures into OpenSpec configuration.
 - **WHEN** context or operation guidance conflicts with Governance, explicit owner direction, an approved plan, or CLI-controlled state
 - **THEN** the governed workflow preserves the controlling input, reports the conflict, and does not treat guidance as permission or evidence
 
+#### Scenario: Adopting repository has local facts
+- **WHEN** a repository needs local identity, architecture, commands, paths, or conventions in OpenSpec instructions
+- **THEN** those facts remain an explicitly project-owned configuration layer and are not inferred from or overwritten by the reusable kit guidance
+
+#### Scenario: Guidance mapping has not been entered at high effort
+- **WHEN** execution reaches the point before guidance inventory or analysis
+- **THEN** it returns control without beginning or delegating mapping so the owner can explicitly select high thinking effort and re-enter the outcome
+
+#### Scenario: Complete guidance recommendation is ready
+- **WHEN** the high-effort mapping classifies every live reusable semantic rule group
+- **THEN** the owner receives the complete destination, retention, removal, benefit, proof, and rollback recommendation before any injection or existing guidance changes
+
+#### Scenario: Evaluation harness is uncalibrated
+- **WHEN** the harness cannot distinguish a known compliant fixture from an incomplete, authority-violating, forbidden, or unnecessarily repetitive fixture
+- **THEN** instruction evaluation stops and no candidate may be reported as improved
+
+#### Scenario: Owner previews one instruction migration
+- **WHEN** implementation is ready to add one context, rule, or operation-guidance item
+- **THEN** the owner receives its exact injected text, proposed removals, retained responsibilities, visibility command, behavior rubric, and rollback before either layer changes
+
+#### Scenario: Agent-visible instructions are observed
+- **WHEN** an approved instruction item is applied in an owned test projection
+- **THEN** evidence preserves the exact compatible OpenSpec JSON fields and combined instructions that the agent receives for every affected command, including Verify's consumption of Apply inputs
+
+#### Scenario: Streamlined behavior is not proved better
+- **WHEN** the final candidate has a critical regression, loses required behavior, or provides no measurable compliance, efficiency, or maintainability improvement
+- **THEN** the item is failed or inconclusive, existing guidance is retained, and implementation stops before the next migration item
+
+#### Scenario: One instruction item is confirmed
+- **WHEN** three-condition evidence classifies an item as proved and the owner confirms it
+- **THEN** only that item's approved duplicate text is retired, the final candidate is rerun, and implementation stops again before preparing the next item
+
+### Requirement: Owner-reviewed discrete adoption outcomes
+Runtime compatibility, source generation and tool compatibility, custom-skill
+namespace and distribution, evaluation-harness calibration, full guidance
+mapping, each approved instruction migration, diagnostics, feature policy,
+transactional archive, and documentation SHALL be delivered as discrete
+outcomes. After each outcome, implementation SHALL present prior and new
+behavior, exact changed paths, actual commands and observations, measured
+improvement, regressions or limitations, and rollback, then stop for owner
+review. Completion of one outcome SHALL NOT authorize the next.
+
+#### Scenario: One adoption outcome is implemented
+- **WHEN** implementation and focused proof for one discrete outcome finish
+- **THEN** the agent explains the result and returns control before mutating the next outcome
+
+#### Scenario: Current outcome does not improve the result
+- **WHEN** evidence does not establish the outcome's required behavior or planned improvement
+- **THEN** implementation retains or restores prior functionality and stops for correction or owner direction
+
 ### Requirement: Qualified use of OpenSpec 1.8 lifecycle features
 The Governance Kit SHALL use schema-reported concrete paths, action context,
 `isPlanningComplete`, nested capability paths, and CLI-reported nested task
@@ -94,6 +233,18 @@ progress as the canonical OpenSpec mechanics for the selected root. It SHALL
 allow `skip_specs: true` only for a reviewed change that preserves every
 accepted behavior contract and `retire_capabilities: true` only for an
 explicitly planned and authorized capability retirement.
+
+After compatibility resolution and before governed OpenSpec mutation, the kit
+SHALL consume `doctor --json` and stop on an explicit unhealthy or error
+result. It SHALL preserve unfamiliar warnings for disposition rather than
+implement a competing health classifier. It SHALL use `context --json` only
+when root, store, or member selection is absent, ambiguous, or inconsistent
+with status. During version requalification it SHALL use `schemas --json` and
+`templates --json` to verify schema identity and template provenance. For
+archive applicability it SHALL use `show --json --deltas-only` as the canonical
+structured requirement/scenario inventory while retaining governance judgment
+for notes, migration meaning, authority, and other facts not established by
+that output.
 
 The kit SHALL treat strict scenario-loss failures and archive note-loss
 warnings as blocking until corrected or exactly dispositioned. It SHALL NOT
@@ -112,6 +263,14 @@ spec skipping, retirement, or archive success from filenames or local parsers.
 - **WHEN** initiation and Plan Review establish that a change alters no accepted behavior contract
 - **THEN** valid `skip_specs: true` metadata satisfies the specs artifact without creating delta files
 
+#### Scenario: Plan correction changes spec impact
+- **WHEN** Change Update establishes that a previously spec-optional plan now changes an accepted behavior contract
+- **THEN** it removes `skip_specs`, restores specification planning, and returns the corrected complete plan to Plan Review before execution resumes
+
+#### Scenario: Delivery contradicts spec skipping
+- **WHEN** Change Execute or Change Review finds actual behavior impact in a change marked `skip_specs: true`
+- **THEN** governed delivery stops and routes the contradiction through plan correction rather than completing or archiving it as spec-optional
+
 #### Scenario: Capability retirement is deliberate
 - **WHEN** an approved change removes a capability's last requirement and declares `retire_capabilities: true`
 - **THEN** completion permits the upstream retirement only after verifying scope, migration or deletion intent, recovery, evidence, and owner authority
@@ -119,3 +278,19 @@ spec skipping, retirement, or archive success from filenames or local parsers.
 #### Scenario: Archive would lose information
 - **WHEN** strict validation reports scenario loss or archive reports a requirement-note loss warning
 - **THEN** the workflow stops for correction or exact disposition before accepting archive success
+
+#### Scenario: Doctor reports an unhealthy root
+- **WHEN** compatibility-preflighted OpenSpec Doctor returns an explicit unhealthy or error result before governed mutation
+- **THEN** the workflow reports the structured condition and stops without replacing it with a local health interpretation
+
+#### Scenario: Root selection is ambiguous
+- **WHEN** status does not establish one reliable root, store, or member relationship
+- **THEN** the workflow uses OpenSpec Context to clarify and report that relationship and stops for a decision if ambiguity remains
+
+#### Scenario: Version surfaces are requalified
+- **WHEN** implementation requalifies the resolved OpenSpec version or generated integration
+- **THEN** it records the schema inventory and resolved package or project template paths from Schemas and Templates
+
+#### Scenario: Structured deltas do not establish governance meaning
+- **WHEN** Show supplies the changed requirements and scenarios but does not establish notes, migration intent, applicability, or authority
+- **THEN** the workflow uses the structured inventory without treating it as proof of those remaining governance facts

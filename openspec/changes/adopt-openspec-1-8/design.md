@@ -11,7 +11,9 @@ capability-retirement metadata, nested capability and task support, earlier
 scenario-loss detection, and a safer transactional archive. Its `core` profile
 does not contain every workflow OSGK composes. Its profile configuration is
 machine-global by default, and generated workflows use the bare `openspec`
-command. The detailed version evidence and feature dispositions are preserved
+command. The owner selected that global command model with a per-installation
+minimum-version and feature-contract preflight and deferred private packaging.
+The detailed 1.8 evidence and feature dispositions are preserved
 in [research.md](research.md).
 
 Two pending plans overlap the accepted specs affected here:
@@ -24,15 +26,17 @@ own Change Update and Plan Review.
 
 **Goals:**
 
-- Make OpenSpec 1.8.0 the exact reproducible runtime for this source
-  repository and the runtime contract later installation consumes.
+- Make globally resolved OpenSpec 1.8.0 the initial minimum runtime for this
+  source repository and define the compatible-newer-version contract later
+  installation consumes.
 - Generate supported source Codex workflows at their canonical 1.8 location
-  and compose only their executable CLI tokens and permission declaration for
-  the private runtime without private API adaptation.
+  while preserving their upstream command and permission contract.
 - Let generated `openspec-*` and distributable custom `osgk-*` skills coexist
   with a human-auditable distribution boundary.
-- Use project instruction injection to reduce repeated OpenSpec-specific
-  planning and operation boilerplate without moving governance authority.
+- Systematically map live kit guidance before selecting project-neutral
+  instruction injection, then adopt only migrations that measurably improve
+  compliance, efficiency, or maintainability without moving governance
+  authority.
 - Delegate status, nested paths/tasks, validation, spec merge, retirement,
   archive transaction, rollback, and diagnostics to upstream 1.8.
 - Preserve explicit OSGK authority, Plan Review, Change Review, acceptance,
@@ -41,31 +45,53 @@ own Change Update and Plan Review.
 **Non-Goals:**
 
 - Install or upgrade the kit in Finance or any external repository.
-- Implement the target tool selector, target projection/composition,
-  install-state, replay, classification, or upgrade behavior.
-- Upgrade beyond 1.8.0, auto-update the private runtime, set a default store,
-  or change user-global OpenSpec/npm configuration.
+- Implement target installation, projection writes, install-state, replay,
+  classification, or upgrade behavior; this change defines and proves the
+  prescribed supported-tool contract that the installation successor consumes.
+- Build a custom visual tool selector or use a private initializer API; one
+  owner-editable prescribed list drives supported OpenSpec setup and later OSGK
+  projection.
+- Require an upgrade beyond the 1.8.0 minimum, self-update OpenSpec, set a
+  default store, install or
+  change the global OpenSpec/npm configuration in this source-adoption change.
 - Add a custom OpenSpec schema, reorganize accepted specs, or retire a current
   capability merely to demonstrate a feature.
-- Support a private initializer API, hand-maintain generated upstream workflow
-  prose, apply unbounded generated-text rewriting, or promise arbitrary-agent
-  private-runtime routing; this source adoption proves Codex through one
-  exact-version generated-output composition.
+- Hand-maintain or rewrite generated upstream workflow prose, package an
+  isolated runtime, or promise compatibility from version comparison alone;
+  this source adoption proves Codex generation and qualifies the prescribed
+  compatibility set against the 1.8.0 minimum.
 
 ## Decisions
 
-### Pin one runtime and contain its configuration
+### Require a minimum compatible globally resolved runtime
 
-Add `.openspec-kit/runtime/package.json` and lock with the exact 1.8.0 package,
-plus `.openspec-kit/bin/openspec.mjs`. The launcher resolves the package binary
-from the runtime tree, requires Node.js 20.19.0 or newer, forwards arguments
-without a shell, preserves exit and signal behavior, and fails rather than
-falling back to `PATH`.
+Track `.openspec-kit/config/openspec-compatibility.json` as the small
+human-editable compatibility contract. It declares its schema version, initial
+`minimumOpenSpecVersion: 1.8.0`, supported tool IDs `codex` and `pi`, source
+`selectedTools: [codex]`, and the smallest verified repository-local discovery
+facts OSGK needs for each supported tool. Implementation must verify the exact
+1.8 generation roots before retaining either supported entry. It does not copy
+OpenSpec's complete tool database.
 
-The launcher sets `OPENSPEC_TELEMETRY=0`,
-`OPENSPEC_NO_UPDATE_CHECK=1`, `DO_NOT_TRACK=1`, and contained HOME,
-USERPROFILE, XDG configuration/data/cache, and temporary roots. The tracked
-private OpenSpec config selects `profile: custom`, `delivery: skills`, and:
+Governed OpenSpec mutation resolves `openspec` from the invoking environment's
+`PATH`, canonicalizes the executable path where supported, runs `openspec
+--version`, parses semantic version, and requires the detected version to be at
+least the installation's declared minimum. Missing, shadowed, unverifiable, or
+older commands stop before mutation and report the known path, detected and
+minimum versions, and next prerequisite action. A compatible newer version is
+not rejected merely because its number differs.
+
+Version admission is necessary but not sufficient. The common lightweight
+preflight checks required command names and critical structured surfaces,
+records the resolved executable identity, and ensures that identity remains
+unchanged during the governed run. Comprehensive behavioral canaries qualify
+the initial source adoption, installation, an observed resolved-version change,
+or drift in a required output. A newer runtime that lacks a required contract
+stops as incompatible even when it meets the numeric minimum. Ordinary
+mutations do not rerun archive or other state-changing canaries on every use.
+
+Track `.openspec-kit/config/openspec-generation/openspec/config.json` with
+`profile: custom`, `delivery: skills`, and:
 
 - `propose`
 - `explore`
@@ -73,52 +99,79 @@ private OpenSpec config selects `profile: custom`, `delivery: skills`, and:
 - `continue`
 - `apply`
 - `update`
+- `ff`
 - `sync`
 - `archive`
 - `verify`
 
-Mutable dependencies and runtime state are ignored; the package metadata,
-lock, profile config, launcher, and empty-directory policy are tracked. Focused
-tests compare user/global configuration and product package surfaces before and
-after representative commands.
+The core profile is intentionally streamlined around Explore, Propose, Apply,
+Update, Sync, and Archive. `new` and `continue` expose the lower-level
+artifact-by-artifact route that OSGK retains for the uncommon case where an
+intermediate planning decision can change later artifacts. `verify` is
+advisory rather than an upstream archive gate, but OSGK Change Review uses its
+implementation-versus-plan analysis as a critical Stage 1 input before OSGK's
+own Stage 2 judgment and human acceptance. Omitting Verify would not make
+OpenSpec archive unsafe by itself; it would remove a valuable independent
+review input that this governance lifecycle deliberately requires.
 
-Using the system CLI would leave source behavior version-dependent. Vendoring
-OpenSpec source would duplicate package management. Letting `openspec update`
-upgrade the package would bypass review. The private exact package is the
-smallest reproducible boundary.
+Fast-forward is also required: Change Initiate already selects it when a
+partial plan has no remaining material artifact decision. Omitting `ff` from
+the generated profile while requiring that route would leave the plan
+internally inconsistent. `bulk-archive` and `onboard` remain excluded because
+OSGK completes one explicitly accepted change at a time and normal project
+onboarding is not part of this source-adoption outcome.
 
-### Generate upstream integration, then compose its executable boundary
+No launcher, private package tree, product dependency, generated-command
+rewriter, or custom selector is added. This deliberately accepts that
+repositories on a machine share one CLI version while allowing each copied kit
+installation to retain its own minimum. An isolated package becomes a separate
+future outcome only if observed conflicts or reproducibility failures justify
+it. OpenSpec self-update remains outside governed runtime use because it could
+silently invalidate every shared consumer.
 
-First run the private 1.8 init/update flow in an owned isolated copy with the
-tracked profile and Codex target. Record its selected paths, legacy cleanup,
-workflow set, and pristine output hashes. If that supported flow cannot
-preserve unrelated/custom skills or requires user-global state, stop for
-Change Update.
+OpenSpec 1.8 reads profile, workflow selection, and delivery only from global
+configuration. For supported `init` and `update`, scope `XDG_CONFIG_HOME` to
+`.openspec-kit/config/openspec-generation/`, whose `openspec/config.json` is the
+tracked file above. Ordinary status, instructions, validation, Apply, Verify,
+and Archive commands use the normal environment after global compatibility
+preflight. This isolates generator settings without packaging another runtime
+or changing the user's normal OpenSpec profile.
+
+### Generate upstream integration directly without rewriting it
+
+Read `selectedTools` once and use the same normalized list for supported
+OpenSpec generation and the later installer's OSGK projection. For this source
+adoption the list selects Codex. The supported set also qualifies Pi so the
+owner can later change the selected subset without adding a private selector.
+Unknown, empty, global-only, or unqualified selections stop. Multiple selected
+tools that share a repository-local root are deduplicated.
+
+First run the compatible global init/update flow in an owned isolated canary
+with the tracked generation configuration and selected tool list. Record
+selected paths, legacy cleanup, workflow set, unrelated-file preservation, and
+output shape. The canary is only a safety test: it is not an installed runtime
+and none of its generated files are copied into the real repository. If the
+supported flow cannot preserve unrelated/custom skills or requires unsupported
+global configuration mutation, stop for Change Update.
 
 OpenSpec 1.8 emits `allowed-tools: Bash(openspec:*)` and executable bare
-`openspec` tokens, while this repository's `PATH` currently resolves that name
-to OpenSpec 1.6.0. Root prose cannot change either fact. A tracked composition
-helper therefore accepts only the qualified pristine 1.8 template shapes,
-rewrites each recognized executable bare token to
-`node .openspec-kit/bin/openspec.mjs`, changes the matching skill permission to
-permit `node`, rejects ambiguity or executable residue, and records exact
-pristine and composed hashes. It preserves all other generated bytes and is
-rerun after every supported generation/update. This bounded compatibility
-composition is source-owned integration, not an OSGK workflow fork.
+`openspec` tokens. Those are retained unchanged. The common preflight proves
+that the same token resolves to a compatible runtime before governed mutation.
+Focused checks verify the generated command and permission shape; drift stops
+for plan correction rather than triggering a local rewrite or fork.
 
-After the isolated generation-and-composition canary passes, run the same
-supported flow and exact composition in the source repository. Do not import
-or monkeypatch `InitCommand`; it is not a public package export. Do not
-hand-edit generated files. OSGK skills invoke the private launcher explicitly;
-composed generated skills invoke it through their rewritten executable tokens.
-Root `AGENTS.md` explains this ownership and requires regeneration through the
-helper instead of claiming that prose remaps a shell command. The accepted
-composition and hashes become the baseline toolkit installation later consumes
-for additional agent targets.
+After the canary passes, run `openspec init` or `openspec update` directly in
+the source repository with the prescribed selected tools and supported custom
+profile. Do not import or monkeypatch `InitCommand`; it is not a public package
+export. Do not hand-edit generated files. Verify the actual generated roots
+against the compatibility contract. Root `AGENTS.md` explains that generated
+workflows are upstream-owned and that a compatible global runtime is a
+prerequisite. The accepted contract—not copied source-generated files—becomes
+the baseline that toolkit installation later consumes.
 
 The 1.6 `.codex/skills/openspec-*` tree is removed only after the generated
-1.8 workflow set, discovery, and private invocation pass. This makes rollback
-a normal Git restoration rather than a hand-authored regeneration.
+workflow set, selected-tool discovery, and compatible global invocation pass.
+Rollback remains ordinary Git restoration.
 
 ### Namespace custom skills and filter distribution by namespace
 
@@ -142,31 +195,125 @@ names.
 
 ### Use OpenSpec configuration as input, not governance
 
-Expand `openspec/config.yaml` with concise source facts and rules:
+After the owner accepts the complete guidance mapping, add
+`.openspec-kit/templates/openspec-config.yaml` as the distributable canonical
+baseline and apply the same approved baseline to this source repository's
+`openspec/config.yaml`. Common context may explain the project-neutral
+OpenSpec/OSGK responsibility and precedence boundary, but it SHALL NOT say that
+an adopter is the source or maintenance home of the kit. Repository identity,
+architecture, commands, paths, and conventions remain project-owned inputs.
 
-- proposal: include roadmap trace plus evidence/acceptance labels;
-- specs: preserve complete `MODIFIED` requirements and scenarios;
-- design: include upstream responsibility and documentation plans;
-- tasks: contain delivery work and evidence preparation, not review,
-  acceptance, completion, or archive;
-- Apply guidance: use the private runtime, follow the complete plan, and record
-  actual evidence without inferring acceptance; and
-- Archive guidance: do not bypass Change Complete guards and preserve
-  warnings, links, roadmap effects, and recovery evidence.
+The later installer owns a preservation-aware merge of this template with an
+adopter's existing OpenSpec configuration; adoption does not overwrite or
+invent that project-owned content. Focused checks keep the reusable baseline in
+the source config and template aligned while allowing source-local facts to
+remain in local documentation rather than reusable injected context.
 
-Artifact context/rules and Apply/Archive operation guidance are injected by
-OpenSpec. OSGK skills define their precedence once: Governance, explicit owner
+No artifact or operation text is predetermined merely because the current kit
+states it elsewhere. The mapping must decide whether each semantic rule group
+is already supplied by OpenSpec, must remain enforceable governance, is
+project-specific, belongs in documentation, or is project-neutral OSGK advice
+best delivered at one artifact or operation boundary.
+
+Documentation planning is an explicit candidate because it is durable,
+project-neutral OSGK guidance that upstream artifact prompts may not fully
+supply. The mapping tests a small Proposal reminder to notice durable
+documentation effects, a Design rule to identify audience, document/location,
+add/update/delete action, affected references, and proof, and a Tasks rule to
+carry every non-empty documentation action and check into delivery. It is not
+adopted until the evidence contract proves the allocation improves outcomes.
+
+OpenSpec injects context plus matching artifact rules through `openspec
+instructions <artifact> --json`, context plus Apply guidance through
+`openspec instructions apply --json` (also consumed by Verify), and context
+plus Archive guidance through `openspec instructions archive --json`. Raw
+status, validation, or archive calls do not enforce this text, so OSGK skills
+must retrieve it at their applicable instruction boundary and retain their own
+guards.
+
+OSGK skills define precedence once: Governance, explicit owner
 direction, approved artifacts, and CLI-controlled state remain authoritative;
 context is required prompt input and operation guidance is advisory. Do not
 copy full Governance procedures into config or repeat the injected text in
 artifacts.
 
+### Map, prove, and migrate guidance one reviewed item at a time
+
+Before guidance mapping begins, stop and return control explicitly so the owner
+can select high thinking effort for that work. Do not begin the inventory in
+the prior execution context, infer the setting, or treat authorization of this
+change as authorization to cross this checkpoint. Resume only after the owner
+explicitly invokes the mapping outcome with the intended effort.
+
+The mapping then inventories every semantic rule group in live reusable
+Governance, managed agent instructions, standards, custom skills, kit
+documentation, templates, OpenSpec configuration, and behavioral tests.
+Historical archives, review records, and roadmaps may supply rationale but are
+not treated as current reusable instruction surfaces. For each group record:
+
+- source path, stable identifier, current audience and trigger;
+- protected behavior and whether OpenSpec 1.8 already supplies it;
+- enforceability, project neutrality, invocation timing, and testability;
+- proposed injection, reference, retention, consolidation, or deletion;
+- retained governance owner and behavior that prompt input cannot enforce;
+- expected compliance, efficiency, or maintainability benefit; and
+- exact visibility command, scenario, scoring rubric, risk, and rollback.
+
+Present the complete mapping and recommendation to the owner before creating
+the configuration template, changing injected guidance, or removing any
+existing text. The owner may accept, reject, or revise each candidate.
+
+After mapping approval, implement a source-maintenance evaluation harness that
+creates three frozen projections for one candidate: baseline with current
+guidance placement, injection-only with old guidance retained, and final
+candidate with only the proposed proven duplicates removed. Hold OpenSpec
+version, Git snapshot, selected harness and model, reasoning setting,
+permissions, prompt, evidence packet, and preregistered rubric constant. The
+harness must not become part of the installed runtime or grant target writes.
+
+The deterministic layer captures real instruction JSON and rendered
+agent-visible input, verifies applicable and irrelevant visibility boundaries,
+runs structural checks, and measures instruction volume, duplicate sources,
+maintenance surfaces, first-pass success, correction cycles, and tool calls.
+The behavioral layer starts fresh sessions through supported public harness
+mechanisms and runs matched normal, omission-prone, conflicting-authority, and
+irrelevant-command scenarios. A fresh evaluator receives condition-neutral
+labels where practical and scores the preserved raw outputs against the
+preregistered rubric rather than relying on the implementation agent's own
+judgment.
+
+Calibrate the harness before trusting it with known compliant, incomplete,
+authority-violating, forbidden-action, and unnecessarily repetitive fixtures.
+The calibration result is a separate owner-reviewed outcome. A harness that
+cannot distinguish those fixtures blocks instruction evaluation.
+
+Classify each evaluated candidate as `proved`, `inconclusive`, or `failed`.
+`proved` requires no critical failure, equal-or-better performance on every
+required behavior, and a measurable compliance, efficiency, or maintainability
+improvement. `inconclusive` retains the old guidance and requires revision or
+abandonment. `failed` restores or retains the old path and stops. Visibility
+alone never proves improvement.
+
+For a proved item, present the exact YAML, raw trials, scores, variability,
+limitations, proposed deletions, retained owners, and rollback to the owner.
+Only after explicit confirmation may the duplicate text be removed. Rerun the
+final candidate after removal and stop again before beginning another item.
+Proposal, specs, design, and tasks use matching `openspec instructions
+<artifact> --json`; Apply uses `openspec instructions apply --json`; Verify is
+tested separately while consuming that Apply result; Archive uses `openspec
+instructions archive --json`; common context is observed through every
+supported instruction kind.
+
 ### Adopt 1.8 feature policy at the lifecycle owner
 
-Change Initiate owns the `skip_specs` decision. It may set the marker only
-after the proposal records why no accepted behavior changes; Plan Review
-independently checks the boundary. Any later requirement impact removes the
-marker and restores delta creation.
+Change Initiate owns the initial `skip_specs` classification. It may set the
+marker only after the proposal records why no accepted behavior changes. Plan
+Review independently checks the boundary. Change Update reassesses the marker
+after every plan correction; a newly exposed behavior impact removes it and
+restores specification planning before execution resumes. Change Execute stops
+when implementation contradicts the classification, Change Review verifies the
+actual delivered behavior, and Change Complete consumes the marker only while
+all prior conclusions remain valid.
 
 Change Complete owns capability-retirement permission. It requires an explicit
 plan, `retire_capabilities: true`, accepted deletion/migration intent, recovery
@@ -178,17 +325,43 @@ including nested checkboxes. Procedures no longer assume flat capability
 folders or maintain their own task parser. A small isolated canary proves a
 nested spec; accepted specs are not reorganized.
 
+### Use structured diagnostics without creating new policy engines
+
+After the global compatibility check, run `openspec doctor --json` before a
+governed OpenSpec mutation. An explicit unhealthy or error result blocks and is
+reported verbatim. Unknown warnings are preserved for disposition; do not map
+every possible message into a local compatibility table or duplicate Doctor's
+relationship analysis.
+
+Status remains the normal root and action-context source. Invoke `openspec
+context --json` only when status leaves root, store, or member selection absent,
+ambiguous, or inconsistent. Context is additional evidence, not authority; if
+the conflict remains, stop rather than choosing a root.
+
+During runtime-version or generated-integration requalification, capture
+`openspec schemas --json` and `openspec templates --schema spec-driven --json`.
+Verify the selected schema artifact IDs, source, and resolved template paths
+against the qualified package and project configuration. Do not add these calls
+to every ordinary lifecycle action after provenance is stable.
+
+Use `openspec show <change> --json --deltas-only` as the structured inventory
+for changed requirements and scenarios during archive applicability. Prove
+parity with the current parser before removing that parsing path. Show does not
+establish requirement notes, migration/deletion intent, authority, recovery,
+or whether an upstream warning has been dispositioned; focused inspection
+remains for those facts.
+
 ### Let the 1.8 archive transaction replace local mechanics
 
 Change Complete keeps its existing preconditions: accepted reviewed delivery,
 terminal evidence labels, findings, exact authority, Git safety, roadmap and
 link precomputation, and documentation completeness. It additionally loads
-Archive context/guidance and validates the exact change with the private
-runtime.
+Archive context/guidance and validates the exact change with the
+compatibility-preflighted runtime.
 
 After the guards pass it invokes:
 
-`node .openspec-kit/bin/openspec.mjs archive <change> --json --yes`
+`openspec archive <change> --json --yes`
 
 It adds `--skip-specs` only for an exact approved archive-without-spec-update
 decision. It does not use `--no-validate` without a valid explicit override.
@@ -211,23 +384,44 @@ Keeping the old separate agent-driven sync plus manual move would duplicate
 window. Calling the CLI before OSGK guards would surrender authority and
 roadmap/link control. The ordered composition retains the correct ownership.
 
+### Deliver and prove one discrete outcome at a time
+
+Runtime compatibility, source generation and tool compatibility, custom-skill
+namespace and distribution, evaluation-harness calibration, full guidance
+mapping, each approved instruction migration, diagnostics, feature policy,
+transactional archive, and documentation are separate execution outcomes. For
+each outcome the agent records the prior behavior, exact changed paths, actual
+commands and observations, measured improvement, regressions or limitations,
+and rollback. It then explains the result and stops for owner review. The next
+outcome is not authorized by completion of the prior one.
+
+The pre-guidance-mapping stop is stricter: it occurs before inventory or
+analysis begins so the owner can explicitly select high thinking effort. The
+agent does not start mapping, launch a mapper, or reuse a lower-effort mapping
+draft before that instruction.
+
 ### Preserve a responsibility map
 
-- **OpenSpec 1.8:** runtime CLI parsing; root and schema resolution; artifact
-  paths and status; instruction enrichment; planning completion; task progress;
+- **Compatible OpenSpec runtime:** runtime CLI parsing; root and schema
+  resolution; artifact paths and status; instruction enrichment; planning
+  completion; task progress;
   nested capability discovery; strict validation; spec merge and retirement;
-  archive movement, rollback, and diagnostics; generated `openspec-*` skills.
+  archive movement, rollback, Doctor health, Context relationship reporting,
+  structured Show inventory, schema/template provenance, and diagnostics;
+  generated `openspec-*` skills.
 - **Governance Kit:** target/lifecycle routing; authority and declarations;
   roadmap fit; protected plan meaning; review and corrections; documentation;
   evidence and human acceptance; external/destructive stops; link and roadmap
   completion effects; Git checkpoints; distributable `osgk-*` skills.
-- **Approved local adaptation:** exact private launcher and tracked profile;
-  version-bound generated-output command/permission composition; `AGENTS.md`
-  ownership and regeneration guidance; namespace-filtered distribution;
-  prompt-input precedence; focused fallback comparison when upstream cannot
-  establish archive applicability.
+- **Approved local adaptation:** minimum-version and feature-contract preflight,
+  prescribed supported/selected-tool compatibility, generation-only XDG
+  configuration, and distributable guidance template; `AGENTS.md` ownership
+  and regeneration guidance; namespace-filtered distribution; prompt-input
+  precedence; focused fallback comparison when upstream cannot establish
+  archive applicability.
 - **Rejected duplication:** local artifact graph, task parser, nested-path
-  resolver, scenario-loss validator, spec merger, retirement engine, archive
+  resolver, relationship-health engine, ambiguous-root selector, delta parser,
+  scenario-loss validator, spec merger, retirement engine, archive
   mover/rollback, general prompt rewriter, private initializer adapter, or
   auto-updater.
 
@@ -235,23 +429,26 @@ roadmap/link control. The ordered composition retains the correct ownership.
 
 ### Source OpenSpec runtime and generated integration
 
-- **Scope element:** Private command, profile, generated-skill location,
-  bounded command/permission composition, migration from `.codex/skills`, and
-  source maintenance procedure.
+- **Scope element:** Global minimum-version and compatibility prerequisite,
+  prescribed supported/selected tools, generation-only profile,
+  generated-skill locations, migration from `.codex/skills`, and source
+  maintenance and qualification procedures.
 - **Audience and lasting need:** Source maintainers and agents need to run and
-  refresh the exact integration without touching global state.
+  refresh the compatible integration and diagnose a missing, older, or
+  contract-incompatible global prerequisite without silently changing it.
 - **Document and location:** Root `README.md` generated-integration section,
   project-owned `AGENTS.md` introduction, and `docs/README.md` routes.
 - **Action:** UPDATE.
 - **References to update:** Every source instruction that names bare
   `openspec`, `.codex/skills`, or unprefixed custom skills.
-- **Proof:** Link/term search, private runtime observations, discovery test, and
+- **Proof:** Link/term search, global preflight observations, discovery test, and
   fresh-reader check.
 
 ### Installed-kit ownership and supported OpenSpec behavior
 
-- **Scope element:** `osgk-*` namespace, distribution filter, private runtime,
-  project config inputs, spec skipping, nested paths/tasks, retirement, and
+- **Scope element:** `osgk-*` namespace, distribution filter, global
+  compatibility prerequisite, prescribed tool contract, project config inputs,
+  guidance proof, spec skipping, nested paths/tasks, retirement, and
   transactional archive.
 - **Audience and lasting need:** Kit adopters and agents need to distinguish
   kit-owned workflows from generated upstream workflows and operate the
@@ -265,10 +462,28 @@ roadmap/link control. The ordered composition retains the correct ownership.
 - **Proof:** Distribution/link checks, behavior-to-document inspection, and a
   consequential fresh-reader check with compatible and incompatible requests.
 
+### Guidance allocation and evaluation maintenance
+
+- **Scope element:** Complete guidance-surface taxonomy, injection selection
+  principles, three-condition harness, calibration, scoring, owner checkpoints,
+  raw evidence, and rollback.
+- **Audience and lasting need:** Kit maintainers need to change prompt guidance
+  without silently duplicating upstream behavior or weakening compliance.
+- **Document and location:** Source-maintainer guidance in the root
+  documentation index and the focused OpenSpec integration guide; raw
+  change-specific trials remain with this change's evidence rather than the
+  distributable prompt template.
+- **Action:** ADD and UPDATE.
+- **References to update:** Documentation planning standard, applicable skill
+  references, evidence labels, and maintenance checks selected by the approved
+  mapping.
+- **Proof:** Harness calibration, mapping completeness, link checks, and a
+  fresh-maintainer interpretation of one accepted and one rejected candidate.
+
 ### Superseded names and 1.6 instructions
 
 - **Scope element:** Unprefixed custom identities, `.codex/skills` source
-  integration, global/bare command examples, and manual archive mechanics.
+  integration, stale private-command examples, and manual archive mechanics.
 - **Audience and lasting need:** No reader should follow obsolete entry points
   after migration; historical archived records remain unchanged.
 - **Document and location:** Current root, docs, `.openspec-kit/`, tests, and
@@ -287,20 +502,30 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
 - **Generated and custom skills share one root** → Enforce `openspec-*` versus
   `osgk-*` namespaces and test the distribution expansion, not the parent
   directory.
-- **Tracked private profile can drift or be mutated** → Validate exact config
+- **Tracked generation profile can drift or be mutated** → Validate exact config
   content before every generated update and fail on dirty unexpected changes.
-- **Generated workflows contain bare commands and a bare-command permission** →
-  Bind the pristine 1.8 hashes, compose every recognized executable token and
-  permission declaration, reject residue or template drift, and exercise every
-  selected workflow through the launcher. Installation later consumes this
-  source baseline and extends the same qualified composition to selected
-  targets.
+- **Generated workflows use the shared global command** → Run minimum-version
+  and feature-contract preflight before governed mutation, verify generated
+  command/permission shape, and stop on drift rather than rewriting upstream
+  output.
+- **A numeric minimum admits a breaking future release** → Treat version
+  comparison as admission only, run lightweight contract probes, and require
+  comprehensive requalification after a resolved-version or output change.
+- **Prescribed tool paths can drift from OpenSpec** → Keep only a small proved
+  compatibility set, compare actual canary and direct-generation roots with the
+  contract, deduplicate shared roots, and stop rather than guess a destination.
+- **Projected OSGK skills can diverge across tool roots** → Project every root
+  from one canonical namespace, compare bytes and identities, and remove only
+  verified managed projections through the installation successor.
+- **Repositories on one machine can require different OpenSpec versions** →
+  Document the single-version limitation and reconsider a separately packaged
+  runtime only when a real conflict or reproducibility failure is observed.
 - **Breaking custom skill rename affects current references** → Rename all
   current entry points atomically, search the live tree, and preserve only
   explicitly historical records.
-- **Archive delegation could hide a regression** → Pin 1.8.0, run focused
-  feature canaries, inspect structured output, and retain version-change and
-  warning-triggered fallback comparison.
+- **Archive delegation could hide a regression** → Qualify the 1.8.0 minimum,
+  rerun focused feature canaries after runtime change, inspect structured
+  output, and retain warning-triggered fallback comparison.
 - **A canary archive is not this change's actual completion** → Record it only
   as transaction evidence; actual review, acceptance, archive, and roadmap
   transition remain separate lifecycle observations.
@@ -311,41 +536,76 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
   Require target and accepted-spec validity, keep all-item validation as a
   diagnostic, record the exact `strengthen-project-exploration` failure and its
   later Change Update route, and do not repair it in this change.
-- **Private runtime installation uses npm/network during execution** → Bind the
-  exact registry tarball and integrity, use lock-based installation with
-  scripts/audit/fund disabled, record configured and observed effects, and stop
-  if a new origin or credential is required.
+- **The global prerequisite may be missing, old, or incompatible** → Fail
+  before mutation with path, detected/minimum-version, and contract diagnostics.
+  The later installer may offer an exact rerunnable global install command only
+  as a disclosed, separately approved machine-wide effect, then must recheck
+  path, version, and required surfaces.
+- **Instruction migration could remove a subtle governance behavior** → Migrate
+  one item at a time, retain a recoverable baseline, compare fresh-agent
+  behavior against an explicit rubric, and require owner confirmation before
+  retiring the old text or starting the next item.
+- **Agent observations are variable rather than universal proof** → Use frozen
+  three-condition trials, repeat inconsistent cases, preserve raw outputs and
+  limitations, and scope claims to the tested tools, harnesses, models, and
+  scenarios.
+- **The implementation agent could favor its own candidate** → Preregister the
+  rubric, calibrate known fixtures, use fresh condition-neutral evaluation where
+  practical, preserve raw evidence, and leave adoption and removal to the
+  owner.
+- **Shorter prompts can hide compliance loss** → Treat critical routing,
+  authority, prohibition, and stop behavior as mandatory pass/fail constraints;
+  efficiency or maintainability never compensates for a critical regression.
+- **Owner checkpoints increase elapsed delivery time** → Keep outcomes discrete
+  and evidence packets concise; the deliberate pauses are accepted control, not
+  a reason to combine or self-approve outcomes.
+- **Structured commands may report warnings or incomplete meaning** → Block
+  only explicit Doctor failures, preserve unknown statuses, invoke Context only
+  for ambiguity, compare Show output before removing parsing, and retain
+  governance judgment for authority, notes, migration, and recovery.
 
 ## Migration Plan
 
-1. Reconfirm the 1.8.0 package, integrity, Node engine, generated targets,
-   profile set, config schema, instruction/status JSON, and archive behavior.
-2. Add the private runtime metadata, lock, contained profile/config, launcher,
-   ignore rules, and focused tests; install ignored dependencies only under
-   execution authority.
-3. Generate the selected 1.8 workflows in an owned isolated copy, apply the
-   version-bound command/permission composition, and verify custom-skill
-   preservation plus pristine/composed hashes before changing the source tree.
-4. Rename custom skills and references to `osgk-*`, update the distribution
-   declaration and checks, then apply the supported 1.8 source generation and
-   retire the legacy generated tree.
-5. Update OpenSpec configuration, OSGK skills, standards, root instructions,
-   templates, and documentation; remove superseded manual mechanics.
-6. Run feature canaries, real source commands for this change, repository
-   checks, strict 1.8 validation, documentation review, and evidence mapping.
+1. Reconfirm the 1.8.0 minimum package, integrity, Node engine, generated
+   targets, profile set, config schema, instruction/status JSON, and archive
+   behavior.
+2. Add minimum-version and feature-contract preflight plus missing, shadowed,
+   unverifiable, older, minimum, compatible-newer, and incompatible-contract
+   tests without installing or configuring the global package. Add the
+   compatibility and generation-only configs and prove the user's normal
+   OpenSpec profile is unchanged. Present the result and stop for owner review.
+3. Run supported generation with the prescribed tools in an isolated canary and
+   directly in the source; qualify Codex and Pi roots, verify preservation and
+   command/permission shape, and stop for owner review.
+4. Rename custom skills and references to `osgk-*`, update distribution checks,
+   retire the legacy generated tree, prove namespace/distribution improvement,
+   and stop for owner review.
+5. Stop before guidance mapping so the owner can select high thinking effort.
+   After explicit re-entry, produce the full mapping and recommendation only;
+   change no injection or existing guidance, then stop for owner review.
+6. After mapping approval, implement and calibrate the three-condition
+   evaluation harness, present its known-fixture result, and stop for owner
+   review.
+7. Evaluate, implement, prove, and obtain owner confirmation for one approved
+   instruction item at a time. Create the configuration template only from
+   approved text and remove only proved duplicates.
+8. Adopt and prove diagnostics, feature policy, transactional archive, and
+   documentation as separate outcomes with an owner stop after each.
+9. Run real source commands, repository checks, strict validation,
+   documentation review, and final evidence mapping without inferring review or
+   acceptance.
 
 Before completion, rollback is ordinary Git restoration to the reviewed plan
-base plus removal of only positively identified ignored runtime/cache/temp
-state. Do not automatically delete uncertain paths or rewrite user-global
-configuration. After acceptance and archive, a version rollback requires a new
-governed change because accepted contracts and generated integration have
-changed.
+base. Do not install, delete, or rewrite user-global configuration as rollback.
+After acceptance and archive, a runtime-contract rollback requires a new
+governed change because accepted contracts and generated integration changed.
 
 ## Open Questions
 
-None at planning time. Any implementation-time change to the pinned package,
-qualified generated template/hash set, supported CLI/configuration contract,
-or bounded executable-token/permission composition, or any need for private
-API access, machine-global mutation, unbounded generated-text rewriting, or
+None at planning time. Any implementation-time change to the qualified minimum
+package, prescribed tool set, generated shape, supported CLI/configuration
+contract, or global
+command-resolution behavior, or any need for private API access, silent
+machine-global mutation, generated-text rewriting, or
 broader distribution semantics, is a material plan issue and returns through
 Change Update and Plan Review.

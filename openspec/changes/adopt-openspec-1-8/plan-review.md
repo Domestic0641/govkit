@@ -218,3 +218,360 @@ manual read-only fallback and was not independent, and broad 1.8 all-item
 validation will continue to report the untouched future-plan defect until that
 plan's later Change Update. Neither limitation authorizes execution or weakens
 the exact target and accepted-spec gates.
+
+## Change Update packet: global OpenSpec prerequisite
+
+- **Authority:** Owner Direction selected a global OpenSpec installation for
+  now, required installation to check and help obtain the correct version,
+  deferred isolated packaging, and required reusable instruction context to be
+  general for any Governance Kit repository. Roadmap Develop stabilized that
+  decision at `34ab8d4`.
+- **Prior checkpoint and invalidated meaning:** Reviewed plan `a143779` remains
+  historical evidence. Its private runtime package, lock, launcher, contained
+  environment, generated command/permission rewrite, pristine/composed hashes,
+  and no-global-dependency claims are invalidated.
+- **Implemented correction:** The plan now requires exact globally resolved
+  OpenSpec 1.8.0 with fail-closed path/version preflight before governed
+  mutation; keeps upstream generated command/permission contracts unchanged;
+  retains the custom workflow profile including incremental New/Continue and
+  critical advisory Verify; specifies project-neutral reusable context plus
+  exact artifact, Apply, Verify, and Archive guidance; and defers global
+  package help/installation to item 9 as an explicitly approved machine-wide
+  effect.
+- **Preserved meaning:** Exact version 1.8.0, source-first adoption, generated
+  `.agents/skills/openspec-*`, distributable `osgk-*`, 1.8 feature policies,
+  transactional archive delegation, stable Automated Evidence 1-6 and Human
+  Acceptance 1-2 labels, successor separation, and no Finance access remain.
+- **Changed existing paths:** `proposal.md`, `research.md`, `design.md`,
+  `tasks.md`, `specs/openspec-runtime-integration/spec.md`,
+  `specs/governed-work/spec.md`, `specs/change-initiation/spec.md`,
+  `specs/change-completion/spec.md`, and this `plan-review.md`.
+- **Archive applicability:** All changed delta requirements retain complete
+  requirement blocks and scenarios; the new runtime-integration capability is
+  not compared as an accepted `MODIFIED` capability. Strict validation and a
+  direct scenario-name comparison remain required before the corrected plan is
+  declared stable.
+- **Return route:** Automatic Plan Review. This packet does not review,
+  disposition, authorize execution, install a global package, or mutate either
+  successor plan.
+
+## Automatic Plan Review: global prerequisite correction
+
+- **Entry and baseline:** `automatic` from Change Update commit `d3b214a`,
+  immutable prior plan `a143779`, and reviewed roadmap `34ab8d4`.
+- **Coverage and rigor:** `effectively new`, Adversarial premise review. The
+  owner-directed correction removes the former runtime architecture across all
+  plan surfaces. Required read-only OpenSpec Explore was composed in the
+  presiding context. The configured environment did not provide an isolated
+  reviewer, so Stage 1 used the truthful `manual-read-only-stage-1` fallback
+  and is not independent.
+- **Archive applicability:** OpenSpec 1.6 and exact downloaded 1.8.0 strict
+  validation pass. Direct inspection confirms each `MODIFIED` requirement is
+  complete and preserves its accepted scenario set while adding the planned
+  behavior; the new runtime-integration capability has no accepted predecessor.
+- **Roadmap alignment:** The global exact-version prerequisite, deferred
+  package installation, project-neutral guidance, source-only proof, and
+  successor installation boundary match reviewed item 8 without changing
+  roadmap-layer meaning.
+
+### Review Finding 3: Isolate generation settings, not the runtime
+
+- **Source:** Manual read-only Stage 1 with direct OpenSpec 1.8.0 package and
+  CLI inspection.
+- **Evidence:** `openspec config --help` states that only global scope is
+  supported. The 1.8 update implementation reads `profile`, `workflows`, and
+  `delivery` from the XDG global config. `init --profile custom` overrides only
+  the profile; the custom workflow list and delivery still require config.
+  Therefore the plan's “tracked repository custom profile” cannot select its
+  nine workflows and skills-only delivery by itself.
+- **Risk:** Implementation would either silently depend on or mutate the
+  user's machine-wide OpenSpec profile, generate the wrong workflow set, or
+  rediscover the removed private-runtime design.
+- **Required correction:** Track one minimal kit-owned generation config with
+  `profile: custom`, the nine selected workflows, and `delivery: skills`; point
+  `XDG_CONFIG_HOME` to its owned root only for supported `init/update`
+  generation and tests; keep ordinary workflow execution on the globally
+  resolved exact 1.8.0 CLI; prove normal user config is unchanged. Also name
+  the distributable configuration template that carries project-neutral
+  instruction guidance so item 9 can merge it without treating this source
+  repository's root config as payload.
+- **Stage 2 disposition:** `accept`; bounded architecture clarification within
+  the owner's global-runtime decision and item-8 integration scope. Route to
+  Change Update, then return to bounded Plan Review. No owner choice or roadmap
+  correction is required.
+
+### Bounded correction return and final disposition
+
+- **Correction result:** Proposal, research, design, runtime-integration delta,
+  and tasks now track
+  `.openspec-kit/config/openspec-generation/openspec/config.json`, scope its
+  `XDG_CONFIG_HOME` only to supported generation, and prove ordinary global CLI
+  execution plus user configuration remain unchanged. They also add
+  `.openspec-kit/templates/openspec-config.yaml` as the distributable canonical
+  project-neutral guidance baseline and leave preservation-aware target merging
+  to the installation successor.
+- **Bounded Stage 1:** Reinspection confirms the correction closes Finding 3
+  without restoring a private runtime, changing the global version choice,
+  mutating the roadmap, or expanding external effects. The generation config
+  is data for an upstream supported interface, not another OpenSpec build,
+  launcher, workflow fork, or package manager.
+- **Stage 2 disposition:** `accept resolution`; Finding 3 is closed. No newly
+  introduced or exposed defect remains. The plan now honestly separates three
+  concerns: global executable/version selection, generation-only workflow
+  settings, and project-level instruction guidance.
+- **Evidence preview:** Automated Evidence 1 proves exact path/version refusal
+  and no installation/configuration mutation; 2 proves generation isolation,
+  workflow inventory, discovery, and distribution; 3 proves exact reusable
+  instruction content, invocation, precedence, and source-identity exclusion;
+  4 proves each adopted 1.8 lifecycle feature and refusal path; 5 proves
+  upstream/OSGK responsibility boundaries and guarded archive composition; 6
+  proves repository and documentation coherence. Human Acceptance 1 still
+  requires a fresh maintainer usability observation, and Human Acceptance 2
+  remains the explicit ownership decision after Change Review. None is inferred
+  complete by planning.
+- **Validation and limitations:** Strict validation passes with local OpenSpec
+  1.6.0 and the previously downloaded exact 1.8.0 package; direct delta
+  applicability inspection, UTF-8 decoding, and `git diff --check` pass. Stage
+  1 was not independent because no isolated reviewer was available. Broad 1.8
+  all-item validation may still report the recorded untouched
+  `strengthen-project-exploration` defect; this plan neither hides nor repairs
+  it.
+- **Stable result:** The corrected plan is coherent, roadmap-aligned,
+  archive-applicable, and Apply-ready. No execution, global package mutation,
+  target access, acceptance, archive, push, or publication is authorized by
+  this review.
+
+## Change Update packet: staged instruction migration
+
+- **Authority:** Owner Direction approved the proposed OpenSpec instruction
+  injection and governance streamlining with two qualifications: implement
+  each injection/removal item separately for owner inspection, and prove both
+  the exact agent-visible OpenSpec output and equally effective agent behavior
+  case by case.
+- **Prior checkpoint:** Stable reviewed plan `318abc6`. Its one-batch guidance
+  implementation and aggregate-only Automated Evidence 3 are invalidated. All
+  runtime, namespace, feature-policy, archive, successor, and external-effect
+  decisions remain reliable.
+- **Implemented correction:** The plan now defines seven sequential items:
+  common context, proposal rules, specs rules, design rules, tasks rules, Apply
+  guidance, and Archive guidance. Every item requires an exact before packet,
+  owner Direction, real 1.8 instruction-output capture, paired fresh-agent
+  baseline/candidate testing, regression rollback, and owner confirmation
+  before duplicate governance text is retired or the next item begins.
+- **Coherence correction:** Exact 1.8 workflow inventory exposed that Change
+  Initiate requires Fast-forward while the custom profile omitted `ff`; the
+  selected profile now includes it. Research records additional underused CLI
+  surfaces and distinguishes adopt-now, trial-later, conditional, and rejected
+  uses without expanding this implementation.
+- **Changed existing paths:** `proposal.md`, `research.md`, `design.md`,
+  `tasks.md`, `specs/openspec-runtime-integration/spec.md`, and this review
+  record. No new artifact, implementation, roadmap, accepted spec, package,
+  target, or global configuration changed.
+- **Evidence and limitations:** Automated Evidence 3 retains its stable label
+  but now owns seven item records, exact JSON/combined instruction views,
+  paired behavior rubrics, transcripts, owner confirmations, and rollback
+  results. Agent comparisons are controlled observations, not deterministic
+  proof; the plan holds model/profile, snapshot, request, and rubric constant
+  and fails on any lost required behavior.
+- **Archive applicability and return:** The changed new-capability requirement
+  has no accepted predecessor. Other delta specs are unchanged. Return the
+  complete plan automatically to Plan Review; this packet does not authorize
+  execution or disposition the result.
+
+## Automatic Plan Review: staged instruction migration
+
+- **Entry and baseline:** `automatic` from Change Update checkpoint `9aeb99c`,
+  stable predecessor `318abc6`, and reviewed roadmap `34ab8d4`.
+- **Coverage and rigor:** `bounded`, Deep review. The correction changes
+  execution cadence and evidence depth for one already-approved integration
+  result but does not change its runtime, audience, authority split, external
+  effects, or successor. Required read-only OpenSpec Explore was composed in
+  the presiding context. No isolated reviewer was available; Stage 1 used the
+  truthful manual read-only fallback and is not independent.
+- **Owner Direction disposition:** `accept as incorporated`. The seven-item
+  sequence gives the owner the exact instruction addition, removal candidates,
+  retained responsibilities, command output, behavior comparison, and rollback
+  before each irreversible simplification. It deliberately overrides the
+  normal preference against ceremonial stops because these pauses are the
+  requested evidence and control surface, not status-only interruptions.
+- **Behavior-proof challenge:** The candidate does not pass on general quality
+  or average similarity. It must retain every item-specific required route,
+  content element, forbidden action, precedence rule, and stop behavior. Model
+  and profile, repository snapshot, request, evidence packet, and rubric remain
+  fixed; compatible and conflicting cases are preserved. Any loss keeps or
+  restores the prior governance text and blocks the next item. This is
+  proportionate evidence for prompt-driven behavior while honestly recording
+  that agent observations are not mathematical proof.
+- **Instruction-visibility challenge:** Each artifact command captures the
+  exact JSON fields and combined instruction seen by the agent. Common context
+  is checked across all supported instruction kinds; Apply and Archive are
+  checked separately; Verify is observed as a distinct agent workflow that
+  consumes Apply context rather than receiving a nonexistent Verify guidance
+  channel. Raw status/validate/archive behavior remains outside the injection
+  claim.
+- **Fast-forward correction:** `ff` is one of exact 1.8's twelve available
+  workflows and is absent from core. Including it is required to satisfy the
+  existing Adaptive upstream planning workflow requirement; it closes a
+  profile contradiction without adopting Bulk Archive or Onboard.
+- **Other-feature disposition:** The research recommendations are properly
+  bounded. Doctor and structured delta display merit later trials; Context is
+  conditional; Schemas/Templates belong in version requalification; Stores,
+  defaultStore, custom schemas, Bulk Archive, Onboard, Worksets, interactive
+  View, and self-update are not silently added to this implementation.
+- **Archive applicability:** The only changed delta is an `ADDED` requirement
+  in the new runtime-integration capability, so no accepted scenario can be
+  lost. Exact 1.8 `show --json --deltas-only` resolves the structured delta and
+  strict validation passes under both the local 1.6 CLI and downloaded exact
+  1.8 package.
+- **Evidence and acceptance preview:** Automated Evidence 1-2 and 4-6 remain
+  feasible and unchanged. Automated Evidence 3 now has seven concrete records,
+  commands, comparison dimensions, refusal rules, and owner gates. Human
+  Acceptance 1-2 remain later observations and are not inferred by item-level
+  confirmations.
+- **Result:** `Stable`. No finding requires another correction or roadmap
+  decision. The plan is coherent, roadmap-aligned, archive-applicable, and
+  Apply-ready, but this review authorizes no execution, instruction mutation,
+  global package effect, target access, acceptance, archive, or publication.
+
+## Change Update packet: four structured CLI integrations
+
+- **Authority:** Owner Direction “ok update” accepted the immediately preceding
+  recommendation to add bounded Doctor, Show, Schemas/Templates, and
+  conditional Context integration to `adopt-openspec-1-8`.
+- **Prior checkpoint:** Stable reviewed plan `45148fd`. Its research-only
+  disposition for the four commands is invalidated. Runtime selection,
+  generation isolation, workflow profile, seven instruction-migration gates,
+  evidence labels, successor boundary, and external effects are preserved.
+- **Implemented correction:** The plan now runs exact-version Doctor before
+  governed OpenSpec mutation and blocks only explicit unhealthy/errors;
+  invokes Context only for absent, ambiguous, or inconsistent root/store/member
+  evidence; records Schemas and resolved Templates during version
+  requalification; and uses structured Show deltas as the requirement/scenario
+  inventory after parity proof while retaining judgment for notes, migration,
+  authority, recovery, and warnings.
+- **Changed existing paths:** `proposal.md`, `research.md`, `design.md`,
+  `tasks.md`, `specs/openspec-runtime-integration/spec.md`, and this review
+  record. No implementation, roadmap, accepted spec, package, global config,
+  target, or new artifact changed.
+- **Invalidated and preserved proof:** Automated Evidence 5 and repository
+  checks expand to explicit success/refusal cases for all four integrations;
+  Automated Evidence 1-4 and 6 plus Human Acceptance 1-2 remain stable. The
+  structured commands supply evidence and mechanics only; none grants
+  governance authority or becomes a new policy/state engine.
+- **Archive applicability:** Only an `ADDED` requirement in the new
+  runtime-integration capability changed. Existing `MODIFIED` requirements and
+  their accepted scenario sets are untouched.
+- **Return route:** Automatic Plan Review. No execution or lifecycle acceptance
+  is authorized by this packet.
+
+## Automatic Plan Review: four structured CLI integrations
+
+- **Entry and baseline:** `automatic` from Change Update checkpoint `94b867b`,
+  stable predecessor `45148fd`, and reviewed roadmap `34ab8d4`.
+- **Coverage and rigor:** `bounded`, Focused challenge in the presiding context.
+  Exact commands, call sites, success/refusal boundaries, unchanged governance
+  owners, and affected evidence are known. The correction adds no package,
+  schema, store, external effect, or new lifecycle route.
+- **Doctor challenge:** Version resolution remains first. Doctor is read-only
+  and runs before mutation; only explicit unhealthy/error results block.
+  Unknown warnings are preserved rather than classified by new local policy.
+  This delegates relationship health without creating a compatibility table.
+- **Context challenge:** Status remains canonical for normal root/action
+  context. Context is invoked only for missing, ambiguous, or contradictory
+  root/store/member evidence and cannot choose a root or grant authority. An
+  unresolved result stops for a decision, preventing silent fallback.
+- **Schemas/Templates challenge:** Both commands are confined to version and
+  generated-integration requalification. Capturing artifact IDs, sources, and
+  resolved paths proves provenance without adding redundant calls to every
+  lifecycle action.
+- **Show challenge:** Exact 1.8 observation confirms structured delta output
+  contains operations, requirements, and scenarios. The plan requires parity
+  before removing Markdown parsing and explicitly retains focused judgment for
+  notes, migration/deletion intent, applicability, authority, recovery, and
+  warnings. Show therefore becomes an inventory owner, not a completion gate.
+- **Roadmap and responsibility result:** All four integrations advance item 8's
+  supported 1.8 contracts, simplification, and hardening without changing its
+  outcome, source-only boundary, global-runtime decision, instruction-migration
+  sequence, or installation successor.
+- **Archive applicability:** The correction changes only an `ADDED` requirement
+  in the new runtime-integration capability. Exact 1.8 structured Show and
+  strict validation confirm no accepted `MODIFIED` scenario is affected.
+- **Evidence and acceptance preview:** Automated Evidence 5 and repository
+  checks now cover healthy/error/warning Doctor, resolved/unresolved Context,
+  schema/template provenance, and complete/incomplete Show meaning. Other
+  Automated Evidence and Human Acceptance labels remain feasible and are not
+  inferred complete.
+- **Result:** `Stable`. The plan is coherent, roadmap-aligned,
+  archive-applicable, and Apply-ready. No implementation, package mutation,
+  target access, acceptance, archive, push, or publication is authorized by
+  this review.
+
+## Automatic Plan Review: minimum-version and measured-migration correction
+
+- **Entry and checkpoint:** Automatic Change Update return at
+  `54dc873cc8b700201fc89c6c76da4705d2188ac7`, with immutable base and
+  roadmap checkpoint `34ab8d4b37a00398730a4b14e67c04b1166ff6e1`.
+- **Coverage and rigor:** `new`, Deep. The correction changes runtime
+  compatibility, generated-tool setup, instruction-migration discovery and
+  proof, structured CLI adoption, and execution cadence. Read-only Explore
+  challenged hidden implementation-time decisions. Isolated Stage 1 used the
+  configured Codex reviewer with high reasoning and wrote nothing.
+- **Validation:** Target strict validation, planning-complete status,
+  `git diff --check`, and direct accepted-scenario applicability comparison
+  pass. The local resolved OpenSpec remains 1.6.0, so no 1.8 execution claim
+  was inferred during review.
+
+### Stage 1 disposition
+
+1. **Minimum-version roadmap conflict — accept; roadmap correction.** The
+   change now permits compatible OpenSpec versions at or above 1.8.0, while
+   roadmap items 8 and 9 still own an exact-1.8.0 contract. This changes
+   protected roadmap-layer outcome, successor, and installation meaning and
+   must return to Roadmap Develop before plan stability can be assessed.
+2. **Runtime prerequisite — accept in part; plan correction after roadmap.**
+   A compatible global runtime is a legitimate disclosed prerequisite rather
+   than an implementation owned by this change. The corrected plan must state
+   the exact pre-execution check, evidence, owner-approved help route, and
+   fail-closed result when the prerequisite is absent; execution cannot claim
+   readiness while only 1.6.0 resolves.
+3. **Unknown guidance-migration write set — accept; plan correction.** The
+   high-effort mapping is a decision-producing planning outcome. Its exact
+   candidates, source and destination surfaces, retained owners, removals,
+   fixtures, and proof thresholds must return through Change Update and Plan
+   Review before any candidate implementation. Item-level owner approval
+   remains additionally required.
+4. **Pre-mapping contradiction and effort observability — accept; plan
+   correction.** Baseline work must not inventory semantic guidance before the
+   hard stop. The plan must define the metadata-only pre-gate boundary and
+   record the requested and actually observable reasoning configuration,
+   failing closed when the requested high-effort mode cannot be established.
+5. **Behavior-proof reproducibility — accept; plan correction.** Before
+   trials, the plan must pre-register repetitions, sampling, aggregation,
+   thresholds, tie and resampling rules, evaluator separation, and the weaker
+   claims allowed for fallback execution. Selective reruns cannot establish
+   improvement.
+6. **Newer-runtime qualification boundary — accept; plan correction.** The
+   plan must enumerate the consumed command/JSON contracts and define a
+   durable qualification record, invalidation rules, prerelease and major
+   handling, canary scope, and fail-closed behavior for an unqualified
+   runtime.
+7. **Pi qualification — accept in part; plan correction.** Pi remains an
+   owner-requested portability target, so successor value alone is not a
+   reason to remove it. The plan must establish the actual Pi harness and
+   fresh-session prerequisites and must not call Pi supported if only a packet
+   simulation or generated-file inspection was possible.
+8. **Split the change — reject.** The owner explicitly requested staged,
+   separately reviewable outcomes within this adoption change. Those stops are
+   substantive evidence and decision gates. The accepted post-mapping plan
+   return prevents the unresolved candidates from turning that cadence into
+   unreviewed scope.
+
+### Stage 2 result
+
+Plan stability is withheld. The first blocking route is Roadmap Develop to
+reconcile items 8 and 9 with the already approved minimum-version plus
+feature-contract policy. After that correction is reviewed, one consolidated
+Change Update must address accepted findings 2-7 and return automatically to
+Plan Review. No guidance mapping may begin before the corrected hard high-
+effort stop, and no candidate migration may begin until its mapping result has
+become an exact reviewed plan input.

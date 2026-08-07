@@ -25,17 +25,23 @@ Primary sources:
 - Codex uses the shared `.agents/skills/` target and recognizes legacy
   `.codex/skills/` during migration.
 - The built-in `core` profile contains `propose`, `explore`, `apply`, `update`,
-  `sync`, and `archive`. It omits `new`, `continue`, and `verify`, which the
-  Governance Kit composes. A tracked project-private custom profile is
-  therefore required.
-- OpenSpec global profile and delivery configuration is stored below the XDG
-  configuration root. A private launcher can isolate it without mutating the
-  user's normal profile.
+  `sync`, and `archive`. It omits `new`, `continue`, `ff`, and `verify`, which
+  the Governance Kit composes. The prior plan accidentally omitted `ff` from
+  its custom selection while requiring Fast-forward in Change Initiate; the
+  corrected tracked generation configuration includes it. Verify remains
+  critical advisory evidence for Change Review even though it is omitted from
+  core.
+- OpenSpec profile, custom workflow selection, and delivery configuration are
+  global-only in 1.8 and stored below the XDG configuration root. `init
+  --profile custom` does not supply the custom workflow list or delivery mode.
+  The selected design points `XDG_CONFIG_HOME` to one tracked kit-owned config
+  only for supported `init/update` generation, leaves the user's normal profile
+  unchanged, and uses the CLI resolved from `PATH` for ordinary execution.
 - Every generated 1.8 skill declares `allowed-tools: Bash(openspec:*)` and its
   workflow examples invoke bare `openspec`. In this source environment that
   token currently resolves to the machine-installed 1.6.0 binary. Repository
-  prose cannot change shell resolution or the declared skill permission, so a
-  deterministic version-bound composition is required for private routing.
+  prose cannot change shell resolution, so governed mutation requires a
+  fail-closed exact-version preflight until the global prerequisite is 1.8.0.
 
 ## 1.7 and 1.8 feature assessment
 
@@ -59,11 +65,13 @@ string, per-artifact `rules`, and advisory `operations.apply.guidance` and
 `openspec instructions apply|archive --json` returns context and applicable
 operation guidance. The inputs influence agents but do not enforce policy.
 
-**Leverage:** Put concise project facts and artifact-quality rules in config;
-put Apply/Archive reminders there only when they are additive. Keep authority,
-gates, safety, and lifecycle routing in Governance and the OSGK skills. Treat
-injected context as required prompt input and guidance as advisory, never as
-permission, state, completion evidence, or an override.
+**Leverage:** Put project-neutral Governance Kit ownership context and
+artifact-quality rules in the reusable config; keep repository identity,
+architecture, commands, paths, and conventions project-owned. Put
+Apply/Archive reminders there only when additive. Keep authority, gates,
+safety, and lifecycle routing in Governance and OSGK skills. Treat injected
+context as required prompt input and guidance as advisory, never as permission,
+state, completion evidence, or an override.
 
 ### Nested specification paths
 
@@ -113,7 +121,7 @@ upstream parser intentionally counts every matching line, including examples.
 and a rerunnable command carrying required flags such as `--yes` and
 `--skip-specs`.
 
-**Leverage:** Change Complete shall invoke the exact private CLI with an
+**Leverage:** Change Complete shall invoke the exact-version-preflighted CLI with an
 explicit change name, `--json`, and `--yes` only after OSGK acceptance and
 authority guards pass, record structured failure details, and never parse
 human prompts or retry with broader flags.
@@ -123,11 +131,58 @@ human prompts or retry with broader flags.
 **Accurate, but not suitable here.** Version 1.7 added npm update offers and a
 machine-wide `defaultStore` fallback.
 
-**Disposition:** Do not use either. The kit needs an exact reviewed private
-runtime and repo-local planning root. Self-update would bypass review and
-reproducibility; a machine default could silently resolve the wrong planning
-state. Disable update checks in the launcher and leave machine configuration
-unchanged.
+**Disposition:** Do not use either. The kit requires exact version 1.8.0 from
+`PATH` and a repo-local planning root. Self-update would bypass review and
+could silently change every repository sharing the global CLI; a machine
+default could resolve the wrong planning state. Leave machine configuration
+unchanged and fail on version drift.
+
+## Additional underused 1.8 surfaces
+
+Exact 1.8 package and CLI inspection found these additional opportunities:
+
+- **Fast-forward (`ff`): adopt now.** It is already required by the accepted
+  adaptive planning contract when a partial plan's remainder is clear. Include
+  its generated workflow in the custom profile and exercise it. This is a plan
+  correction, not optional expansion.
+- **`doctor --json`: adopt now with a narrow blocking rule.** It reports root
+  relationship health and store/reference problems without a custom checker.
+  Run it after exact-version resolution and block only on explicit unhealthy or
+  error results; preserve unfamiliar warnings for disposition instead of
+  inventing a local health engine.
+- **`context --json`: adopt conditionally, not routinely.** It clearly reports
+  root role, members, and store selection. For the current single-root project,
+  `status` already supplies root and action context; always calling both would
+  duplicate evidence. Use `context` when root/store/member selection is
+  ambiguous or later store support is deliberately added.
+- **`show --json --deltas-only`: adopt now as structured inventory.** It
+  supplies a structured delta and scenario inventory that can reduce Markdown
+  parsing in archive-applicability checks. It cannot replace judgment about
+  notes, migration meaning, or owner authority, so retain focused comparison
+  for those questions and prove output parity before removing parsing.
+- **`schemas --json` and `templates --json`: adopt in version requalification.**
+  They can prove the selected schema and template origins during upgrade or
+  generated-integration maintenance. They add little value to every normal
+  lifecycle invocation once status/instructions have resolved concrete paths.
+- **Stores and `defaultStore`: deliberately defer.** Explicit stores can serve
+  standalone shared specification repositories, but this kit currently
+  governs repository-local state. A default store risks silently selecting the
+  wrong authority root.
+- **Custom schemas: deliberately defer.** They could encode another artifact
+  graph, but the Governance Kit's distinctive value is authority and review,
+  not a different Markdown build graph. A custom schema now would add migration
+  and compatibility cost without an observed artifact-model gap.
+- **Bulk archive: deliberately exclude.** OSGK requires one reviewed and
+  explicitly accepted change per completion action. Bulk archive would combine
+  authority, warning, rollback, roadmap, and checkpoint decisions that are
+  intentionally separate.
+- **Onboard: optional generated aid, not governance.** It can teach upstream
+  OpenSpec through a narrated example, but it does not install or explain the
+  Governance Kit's authority model. Reconsider it only as a documentation or
+  onboarding outcome with a real adopter scenario.
+- **Worksets and interactive `view`: user conveniences only.** They may help a
+  maintainer navigate multiple roots, but they are personal local views and
+  should not become governance state, evidence, or required automation.
 
 ## Compatibility and duplication findings
 
@@ -141,11 +196,14 @@ unchanged.
   monkeypatch it or capture private method returns. Source integration uses
   supported `init`, `update`, config, status, instructions, validate, and
   archive CLI surfaces only.
-- Supported generation alone cannot select the private executable. After exact
-  1.8 output is generated, a bounded composition must rewrite recognized
-  executable bare CLI tokens plus the corresponding permission declaration,
-  bind pristine/composed hashes, and fail on ambiguity, residue, or upstream
-  template drift. This is narrower than maintaining a fork of workflow text.
+- Supported generation intentionally uses the global bare executable. A common
+  exact-version preflight closes the version-selection gap without rewriting
+  generated command tokens or permissions. Generated-shape checks still fail
+  if upstream changes that supported contract.
+- Source `openspec/config.yaml` is not part of the distributable payload. A
+  canonical template below `.openspec-kit/templates/` is therefore required to
+  carry reusable project-neutral context and rules to the later installer;
+  item 9 owns preservation-aware composition with target-owned configuration.
 - Upstream now owns nested task progress, nested capability discovery,
   scenario-loss validation, archive mutation/rollback, retirement, and
   noninteractive rerun diagnostics. OSGK should retain policy and guards, not
@@ -165,6 +223,6 @@ unchanged.
 Reinspect the exact package and generated output before implementation if the
 pin, integrity, Node engine, tool target, profile, delivery behavior, config
 schema, status/instruction JSON, archive behavior, generated workflow set, or
-recognized executable-token/permission shape changes. Any required reliance
-on an unexported API, machine-global state, or unbounded text rewrite is a plan
-defect and returns through Change Update.
+supported executable-token/permission shape changes. Any required reliance on
+an unexported API, silent machine-global mutation, or generated-command rewrite
+is a plan defect and returns through Change Update.

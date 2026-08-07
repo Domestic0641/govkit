@@ -31,11 +31,22 @@ contain `osgk-roadmap-develop`, `osgk-change-initiate`,
 custom skill trees. Human orientation SHALL distinguish the six phase-entering
 governed roadmap and lifecycle skills from supporting `osgk-plan-review` and
 the read-only-first `osgk-manage-documentation` skill, and SHALL distinguish
-all custom skills from generated `openspec-*` workflows.
+all custom skills from generated `openspec-*` workflows. Later installer-owned
+copies in selected tool-specific repository roots SHALL be verified managed
+projections of this one canonical namespace, not additional source trees, and
+shared qualified roots SHALL be deduplicated.
 
 #### Scenario: Codex discovers custom and upstream skills
 - **WHEN** Codex starts in the source repository after OpenSpec 1.8 adoption
 - **THEN** all eight custom `osgk-*` skills and the selected generated `openspec-*` workflows are discoverable from `.agents/skills/` without identity collisions
+
+#### Scenario: Supported tool root is qualified
+- **WHEN** a prescribed supported tool is included in the compatibility contract
+- **THEN** actual OpenSpec generation and OSGK discovery are proved in its repository-local roots before a later installer may project the custom skills there
+
+#### Scenario: Multiple tools share a projection root
+- **WHEN** selected supported tools resolve to the same repository-local custom-skill root
+- **THEN** the later installer treats it as one managed projection without creating duplicate canonical skill trees
 
 #### Scenario: Codex discovers the custom skills
 - **WHEN** Codex starts in the repository after direct Plan Review and documentation management exist

@@ -1,8 +1,8 @@
 ## MODIFIED Requirements
 
 ### Requirement: Adaptive upstream planning workflow
-Initiation SHALL use the exact private OpenSpec runtime's status and artifact
-instructions and separate exploration from artifact-generation cadence. It
+Initiation SHALL use the compatibility-preflighted OpenSpec runtime's status
+and artifact instructions and separate exploration from artifact-generation cadence. It
 SHALL use Propose for a clear new change, Explore when consequential ambiguity
 can change the plan, New plus Continue only when an artifact-level decision can
 change downstream artifacts, and Fast-forward when a partial plan has a clear
@@ -13,7 +13,9 @@ SHALL treat `isPlanningComplete` as the canonical planning-completion field.
 For a change that preserves every accepted behavior contract, initiation MAY
 set `skip_specs: true` only after recording the no-spec rationale and SHALL
 create no delta files. If requirements change or remain uncertain, it SHALL
-omit or remove that marker and create the required deltas.
+omit or remove that marker and create the required deltas. Once the first plan
+is complete, later reassessment of that classification belongs to Change Update
+and Plan Review rather than silent initiation edits.
 
 Every route SHALL read completed dependencies, apply current project context
 and artifact rules without copying them as boilerplate, create or explicitly
@@ -42,8 +44,12 @@ gate without ceremonial intermediate stops.
 - **THEN** initiation records the rationale, sets valid `skip_specs: true`, and treats the schema-reported skipped specs artifact as satisfied without creating delta files
 
 #### Scenario: Spec impact is discovered after skipping
-- **WHEN** later planning establishes that an accepted requirement or scenario changes
+- **WHEN** planning before first-plan completion establishes that an accepted requirement or scenario changes
 - **THEN** initiation removes `skip_specs`, creates coherent delta specifications, and revalidates the complete plan
+
+#### Scenario: Spec impact changes after first-plan completion
+- **WHEN** feedback or later evidence changes the spec-impact classification of a complete plan
+- **THEN** initiation does not mutate the completed plan and the correction routes through Change Update and Plan Review
 
 #### Scenario: Planning graph reports completion
 - **WHEN** every Apply-required artifact is `done` or validly `skipped` and `isPlanningComplete` is true
