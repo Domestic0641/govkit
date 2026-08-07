@@ -198,6 +198,118 @@ machine state needs restoration.
   of the directory names, live references, two-entry declaration, and focused
   test.
 
+## High-effort guidance mapping outcome
+
+### Entry configuration and scope
+
+- Run ID `execute-adopt-openspec-1-8-guidance-mapping-2026-08-07`;
+  lifecycle workflow `Change Execute`; target tasks 5.1-5.5; review baseline
+  stable plan at `5f95958509fa7916aa4d9a366f56c57e559575b3`; immutable
+  outcome base `2fc70e0a7914724f4ee2a00f7d7587dfb882d352`; expected final
+  tree changes only `guidance-mapping.md`, `evidence.md`, and `tasks.md` with
+  commit message `execute: map reusable guidance`; predecessor is the
+  namespace outcome and the successor is owner disposition followed by Change
+  Update for selected candidates.
+- The owner re-entered the guidance-mapping outcome after the mandatory stop
+  and high-effort selection request. The Codex session record reported harness
+  `codex`, actual model `gpt-5.6-sol`, and actual reasoning `high` for thread
+  `019fdd78-d96a-74b2-8b97-070118edcd4a`.
+- Mapping began from clean checkpoint
+  `2fc70e0a7914724f4ee2a00f7d7587dfb882d352`. The exact OpenSpec preflight
+  passed with `@fission-ai/openspec@1.8.0`, and Apply reported 22/61 complete
+  tasks before this outcome.
+- Approved mapping writes were limited to `guidance-mapping.md`, this evidence
+  record, and task checkboxes 5.1-5.4. No configuration template, injected
+  guidance, existing-guidance removal, successor-plan edit, evaluation
+  harness, external target, global configuration, push, publication, or
+  deployment was authorized or performed.
+
+### Inventory and recommendation
+
+- `guidance-mapping.md` inventories 75 semantic groups across 35 live reusable
+  files. It binds the source baseline with SHA-256 hashes and records each
+  group's source/stable identifier, audience/trigger, protected behavior,
+  upstream duplication, enforceability, project neutrality, invocation
+  timing, testability, retained owner, action recommendation, expected
+  benefit, exact visibility command, scenarios/rubric, risk, and rollback.
+- Generated OpenSpec 1.8 skills and real instruction packets were comparison
+  evidence, not mapped reusable sources. Actual artifact instructions contain
+  built-in templates and instructions but no current project `context` or
+  `rules`; Apply and Archive contain no current operation guidance.
+- Generated workflow behavior differs by action: Explore directly reads common
+  context and uses artifact rules only when capturing artifacts; Propose calls
+  artifact instructions for every artifact and consumes returned context and
+  rules; Update may perform ordinary edits without instruction lookup and its
+  substantial-rewrite path explicitly names rules/template rather than common
+  context. Common-context coverage is therefore established for Explore and
+  Propose but conditionally unproved for Update.
+- The mapping recommends six separately dispositioned candidates: common
+  responsibility/precedence context; Proposal governance-quality rules;
+  Design documentation planning; conditional Design upstream composition;
+  Tasks documentation/evidence closure; and Apply documentation/evidence
+  closure. It recommends no new Specs rules and no Archive guidance. All
+  enforceable governance, lifecycle, review, acceptance, evidence, roadmap,
+  profile, operations, and test owners remain in place.
+- Owner disposition is pending. No candidate is approved, exact implementation
+  text has not been planned, and task 5.5 remains open until each candidate is
+  accepted, rejected, or revised. Task 5.6 and all evaluation-harness work
+  remain blocked behind that decision, Change Update, and stable Plan Review.
+
+### Documentation fresh-reader check
+
+- Passage: complete `guidance-mapping.md` draft. Intended reader: the
+  Governance Kit owner deciding which candidates to accept, reject, or revise.
+  Reader task: understand the non-authorization boundary, trace sources and
+  retained owners, compare C01-C06 and R01-R02, identify the exact next action,
+  and distinguish Explore, Propose, and Update instruction behavior.
+- Semantic profile: `fresh-reader`; harness: Codex; requested and actual model
+  `gpt-5.6-terra`; requested and actual reasoning `low`; permissions
+  read-only; no escalation, override, or fallback. The reader had no inherited
+  conversation and changed no files.
+- Result: owner-decision-ready after one material naming repair. The reader
+  confirmed the scope/stop boundary, recommendation ownership, candidate
+  comparison, Change Update -> Plan Review next route, and the
+  Explore/Propose/Update distinction.
+- Accepted findings: configuration groups reused C01-C05 and weakened stable
+  traceability, so they were renamed F01-F05; the Update conclusion was made
+  explicit; C06 now states the future Verify observation as a proof
+  requirement rather than an established configuration fact.
+- Rejected/deferred suggestion: no additional candidate-to-source index was
+  added because each candidate already names its source groups and retained
+  owners and the short owner-decision section provides the scanning path.
+- Limitation: the reader assessed only the restricted record and boundary. It
+  did not run commands or independently verify source facts, upstream behavior,
+  or implementation feasibility. The governing execution performed those
+  focused checks separately.
+
+### Improvement, limitations, and rollback
+
+The prior state contained predetermined channel ideas but no complete live
+rule-group allocation or owner-decision packet. The new record makes 75 groups,
+six candidates, two channel rejections, retained owners, proof, risk, and
+rollback explicit without changing runtime behavior. Its principal limitation
+is that recommendations are unproved until the owner selects them and the
+reviewed harness evaluates them; Update common-context consumption is
+specifically unproved. Rollback before disposition is ordinary Git restoration
+of `guidance-mapping.md`, this section, and task checkboxes. No injected or
+existing guidance needs restoration because none changed.
+
+### Validation
+
+- `node --test tests/openspec-preflight.test.mjs
+  tests/distribution-boundary.test.mjs`: 9/9 pass, preserving exact runtime and
+  namespace/distribution behavior while this record changes no runtime surface.
+- `node .openspec-kit/bin/openspec-preflight.mjs --change
+  adopt-openspec-1-8 --json`: `ready`, exact
+  `@fission-ai/openspec@1.8.0`, canonical repository identity.
+- `openspec validate adopt-openspec-1-8 --strict`: valid.
+- `openspec instructions apply --change adopt-openspec-1-8 --json`: ready,
+  26/61 tasks complete after tasks 5.1-5.4.
+- Strict UTF-8 read, the 75-group required-field structure, and the complete
+  35-file source-manifest hash comparison pass. `git diff --check` passes and
+  exact-scope inspection reports only `guidance-mapping.md`, `evidence.md`, and
+  `tasks.md` changed.
+
 ## Remaining evidence
 
 - Automated Evidence 3–6: pending later outcomes.
