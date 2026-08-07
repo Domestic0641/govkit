@@ -387,7 +387,12 @@ produced and proved.
 - Automated Evidence 3–6: pending later outcomes.
 - Human Acceptance 1–2: pending stable Change Review.
 
-## Session-output audit
+## Superseded three-session output audit
+
+The owner broadened the audit after this result and invalidated its adequacy and
+candidate-status claims. The frozen packet, observations, and fresh-reader
+result below remain truthful historical evidence for the selected three
+sessions only; they are not the current audit or a candidate disposition basis.
 
 ### Frozen selection packet and preregistered rubric
 
@@ -561,3 +566,121 @@ produced and proved.
   canonical governance sources, or behavioral effectiveness and cannot approve
   a candidate or authorize implementation. Task 6.6 remains incomplete until
   the owner records final disposition.
+
+## Review Item 1: broaden the Codex session audit
+
+- **Source and Direction:** After receiving the three-session audit, the owner
+  directed: “please go back and use more codex sessions i have dozens.” This is
+  plan-changing Direction preserved by active Change Execute and assessed in
+  Plan Review Stage 2.
+- **Verified claim:** Metadata-only inventory before the original
+  `2026-08-07T21:24:52Z` freeze finds 34 Codex sessions rooted exactly at this
+  repository: 30 before source-generation checkpoint `220c7dc` and four at or
+  after it. One repository-rooted Pi session also falls before the freeze. The
+  earliest exact-root Codex session is `2026-08-05T15:59:42.922Z`. The reviewed
+  lower bound excluded 30 of the 34 available Codex sessions before relevance
+  filtering.
+- **Affected protected meaning:** The roadmap outcome, guidance-mapping purpose,
+  privacy exclusions, output-only rule, 30-session maximum, two-pass rubric,
+  diagnostic-only evidence role, canonical owners, and owner disposition gate
+  remain stable. The exact audit time window, deterministic sampling strata,
+  completed task claims, prior audit coverage, and candidate-status evidence
+  must change.
+- **Stage 2 disposition:** `accept`; `plan correction`; `no roadmap change`.
+  Expand the lower bound to the earliest locally available session rooted
+  exactly at this repository while retaining the original freeze as the upper
+  bound. Preserve `220c7dc` as a pre/post-generation analysis stratum so older
+  workflow evidence is not mistaken for current OpenSpec 1.8 behavior. If more
+  than 30 sessions qualify, reserve the newest eligible session from each
+  available output-family and generation-era stratum, then fill remaining
+  slots by descending timestamp and stable session ID without duplicates.
+- **Exact correction and route:** Reconcile Proposal evidence wording, Design,
+  Tasks, the runtime-integration delta requirement, the provisional mapping
+  record, this evidence record, and the review record. Reopen tasks 6.1–6.6;
+  supersede, but do not erase, the three-session audit and its C01-only
+  recommendation. Return the complete corrected plan through Change Update and
+  bounded Plan Review before inspecting any additional session output.
+- **Invalidated claims:** The three selected sessions constitute an adequate
+  bounded recent-session sample; C01 alone is supported by the completed audit;
+  tasks 6.1–6.5 are complete; and task 6.6 awaits only final candidate
+  disposition.
+- **Preserved evidence and limits:** The exact-version runtime and generation
+  outcomes, complete semantic inventory, provisional candidate definitions,
+  original three-session observations, and fresh-reader findings remain
+  truthful for their stated scopes. No additional session output was read for
+  this assessment; only session metadata and existing durable records were
+  used.
+
+## Change Update return: expanded session audit
+
+- **Correction authority and immutable base:** accepted Review Item 1 under
+  owner Direction, with immutable predecessor
+  `8a8dff9f0ca2cb4d7c10560cd7cd0727d1236d6b`.
+- **Implemented correction:** Proposal evidence, Design, the
+  `openspec-runtime-integration` delta, and Tasks now use the complete locally
+  available exact-root window through the original freeze, retain `220c7dc` as
+  a pre/post-generation evidence stratum, deterministically reserve output-
+  family coverage in each available era before recency fill, and prevent older
+  outputs from establishing current OpenSpec 1.8 workflow claims. Tasks 6.1–6.5
+  are reopened and task 6.6 remains pending.
+- **Record correction:** `guidance-mapping.md` and this evidence record preserve
+  the first audit as superseded history, remove its candidate statuses as a
+  current disposition basis, and state that the expanded audit is pending.
+- **Changed paths:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/openspec-runtime-integration/spec.md`, `guidance-mapping.md`, and
+  `evidence.md`.
+- **Invalidated proof and acceptance:** The first audit's adequacy, C01-only
+  recommendation, completed task 6.1–6.5 claims, and final-disposition readiness
+  are invalidated. Automated Evidence 3 and Human Acceptance 1–2 remain pending.
+- **Preserved claims:** Exact OpenSpec 1.8 runtime and generated integration,
+  the 75-group guidance inventory, provisional candidates, privacy and output-
+  only exclusions, 30-session cap, two-pass rubric, diagnostic-only historical
+  evidence role, canonical owners, roadmap alignment, no external/global
+  effects, and all other execution outcomes remain unchanged.
+- **Archive applicability:** `openspec-runtime-integration` is a new capability
+  with no accepted counterpart. Direct comparison with the prior reviewed delta
+  preserves all 40 scenario titles and changes only the session-audit window
+  and provenance contract inside the existing requirement.
+- **Validation and limitations:** Planning remains complete; exact OpenSpec
+  1.8 strict target validation, Apply progress inspection, scenario-title
+  preservation, and `git diff --check` pass. Progress returns to 27/67 because
+  tasks 6.1–6.5 were truthfully reopened. No additional session output has been
+  inspected, and actual eligibility/family counts remain execution evidence.
+- **Return route:** automatic bounded Plan Review of this six-path correction;
+  execution may resume only after the corrected plan is stable.
+
+## Bounded Plan Review: expanded session audit
+
+- **Entry and scope:** automatic review of working commit `5679132` against
+  immutable base `8a8dff9`; `bounded` coverage and Focused rigor. The correction
+  changes the audit window, sampling provenance, task completion, and candidate-
+  status evidence without changing the roadmap outcome, permissions, privacy
+  boundary, external effects, or later evaluation gate. Automatic bounded Plan
+  Review uses context-integrated Stage 1.
+- **Plan Review Finding 1 — selection-before-content ambiguity:** Stage 1 found
+  that family-and-era reservation named `eligible` sessions without stating how
+  eligibility and family could be established before substantive output
+  inspection. Reading output to decide sample membership would contradict the
+  frozen-packet sequence and could bias selection.
+- **Stage 2 disposition:** `accept`; bounded plan clarification; `no roadmap
+  change`. Provisional eligibility and family now use session metadata,
+  tool/action names, and existing durable records only. An ambiguous exact-root
+  session remains included rather than being opened merely to decide
+  membership. This preserves deterministic broad coverage and the content-
+  inspection boundary.
+- **Affected paths:** `design.md`, `tasks.md`,
+  `specs/openspec-runtime-integration/spec.md`, and this evidence record. No
+  other requirement, task group, candidate, runtime claim, or execution outcome
+  changes.
+- **Bounded recheck and result:** Finding 1 is `resolved`. Planning remains
+  complete and Apply-ready; exact OpenSpec 1.8 preflight and strict target
+  validation pass; all 40 prior delta scenario titles remain present; reopened
+  Apply progress is 27/67; and `git diff --check` passes. Automated Evidence 3
+  now has a reproducible broader method and retains honest pre/post-generation
+  limitations. Human Acceptance 1–2 remain pending. No newly introduced defect
+  or owner choice remains in the corrected plan. Result: `Stable`.
+- **Execution return:** Resume Change Execute at task 6.1 under the owner's
+  broadened-audit Direction. The corrected plan authorizes the expanded read-
+  only audit only; it does not disposition a candidate or authorize
+  configuration, injection, removal, harness work, external effects, push,
+  publication, or deployment.

@@ -1503,7 +1503,14 @@ After final owner disposition, Change Update makes only the accepted/revised
 candidates canonical, followed by stable Plan Review. Evaluation-harness work
 remains blocked until that corrected plan is stable.
 
-## Audited recommendation awaiting owner disposition
+## Superseded three-session recommendation
+
+This section records the first audit result at checkpoint `8a8dff9`. Owner
+Direction subsequently established that its `220c7dc` lower bound excluded 30
+of 34 locally available exact-root Codex sessions before the original freeze.
+Its candidate statuses and C01-only recommendation are superseded and provide
+no current disposition basis. The observations remain historical evidence for
+their exact three-session scope.
 
 The bounded audit selected all three eligible sessions. It found one repeated
 material gap: two different Codex sessions used Markdown tables for long-form
@@ -1550,3 +1557,15 @@ test, not adopting guidance. Change Update must make every selected wording,
 path, removal, retained owner, fixture, metric, threshold, and order exact;
 stable Plan Review must approve that correction before any harness or candidate
 implementation begins.
+
+## Expanded audit pending
+
+The corrected audit will cover the complete locally available exact-root window
+through the original freeze, select at most 30 eligible sessions across output
+families and pre/post-generation strata, and distinguish durable writing or
+artifact gaps from current OpenSpec 1.8 workflow claims. Until that audit and
+its fresh-reader check finish, C01, C02, C03, C05, and C06 return to
+`insufficient evidence`; C04, R01, R02, and R03 retain their prior provisional
+rejection or unsupported status without final owner disposition. No candidate,
+configuration, source removal, evaluation harness, or external effect is
+authorized.

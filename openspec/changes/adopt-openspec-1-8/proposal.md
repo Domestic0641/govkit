@@ -207,10 +207,13 @@ mechanics that upstream now provides safely.
 
 - **Check:** First inventory every live reusable guidance surface and present a
   statement-level destination/removal recommendation for provisional owner
-  feedback. Before final disposition, audit the bounded recent repository-
-  specific session-output set against the preregistered writing, artifact,
-  lifecycle, and focus-balance rubric and revise the recommendation from
-  observable repeated gaps. For each finally selected item then made exact by
+  feedback. Before final disposition, audit up to 30 repository-specific
+  session outputs from the complete locally available exact-root window frozen
+  for this outcome. Preserve the OpenSpec 1.8 source-generation checkpoint as
+  a pre/post-generation analysis stratum, apply the preregistered writing,
+  artifact, lifecycle, and focus-balance rubric, and revise the recommendation
+  from observable repeated gaps without treating earlier workflow behavior as
+  current runtime evidence. For each finally selected item then made exact by
   Change Update and stable Plan Review, use an
   automated harness to create frozen
   baseline, injection-only, and final-candidate projections; capture the exact

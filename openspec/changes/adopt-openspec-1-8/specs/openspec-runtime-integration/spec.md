@@ -150,14 +150,22 @@ recommendation to the owner before adding a configuration template, changing
 injected guidance, or removing existing text.
 
 The mapping recommendation SHALL remain provisional until implementation
-completes a bounded read-only audit of recent locally available Codex and Pi
-session outputs associated exactly with this repository after the source
-OpenSpec 1.8 generation checkpoint. Before reading those outputs, the audit
-SHALL freeze its root, time window, eligible workflow and output families,
-maximum sample, exclusions, writing and artifact-completeness rubric,
-technical-design and implementation-task balance checks, evidence fields, and
-gap-to-channel routing rules. It SHALL exclude other repositories, unrelated
-conversation, hidden reasoning, credentials, and non-output content.
+completes a bounded read-only audit of up to 30 locally available Codex and Pi
+session outputs associated exactly with this repository. The frozen time
+window SHALL begin with the earliest locally available exact-root session and
+end at the recorded audit freeze. The source OpenSpec 1.8 generation checkpoint
+SHALL remain a pre/post-generation analysis stratum so earlier outputs can
+expose durable writing and artifact gaps without being treated as current 1.8
+workflow evidence. Before reading those outputs, the audit SHALL freeze its
+root, time window, eligible workflow and output families, deterministic
+family-and-era sampling, maximum sample, exclusions, writing and artifact-
+completeness rubric, technical-design and implementation-task balance checks,
+evidence fields, and gap-to-channel routing rules. It SHALL exclude other
+repositories, unrelated conversation, hidden reasoning, credentials, and non-
+output content. Provisional eligibility and output family SHALL use metadata,
+tool/action names, and existing durable records only; an ambiguous exact-root
+session SHALL remain included rather than being opened merely to decide sample
+membership.
 
 The audit SHALL code observable gaps before consulting provisional injection
 wording, preserve only the minimum non-sensitive evidence needed to reproduce
@@ -241,7 +249,7 @@ inconclusive or failed candidate.
 
 #### Scenario: Session audit scope is frozen
 - **WHEN** implementation is ready to inspect recent session outputs for guidance gaps
-- **THEN** it first freezes the repository-specific selection boundary, output-only exclusions, rubric, balance checks, sample limit, evidence fields, and channel-routing rules without reading another repository or treating historical outputs as proof of improvement
+- **THEN** it first freezes the complete locally available exact-root window, pre/post-generation strata, metadata-only provisional eligibility and family classification with ambiguous sessions included, deterministic family-and-era selection, output-only exclusions, rubric, balance checks, sample limit, evidence fields, and channel-routing rules without reading another repository or treating historical outputs as current-runtime proof or proof of improvement
 
 #### Scenario: Final mapping decision awaits session evidence
 - **WHEN** the owner has supplied initial feedback on the provisional recommendation but the bounded session audit is incomplete

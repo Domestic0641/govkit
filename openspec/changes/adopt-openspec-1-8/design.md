@@ -286,18 +286,28 @@ existing text. Initial owner feedback narrows and revises the recommendation,
 but final disposition is contingent on a bounded audit of recent observable
 outputs from locally available repository-specific Codex and Pi sessions.
 
-Before reading session content, freeze the exact repository root, time window,
+Before reading session content, freeze the exact repository root, complete
+locally available exact-root time window through the original audit freeze,
 eligible workflow/output families, maximum sample, exclusions, writing and
-artifact rubrics, focus-regression checks, and durable evidence fields. Inspect
-only outputs associated with this repository after source-generation checkpoint
-`220c7dc`; exclude every other repository, unrelated conversation, hidden
-reasoning, credentials, and non-output content. When more than 30 sessions
-qualify, select the most recent session from each available artifact-authoring,
-execution/documentation, and verification/review family, then fill the
-remaining slots by descending timestamp and stable session-identifier
-tie-breaker without duplicates. Classify gaps before consulting the provisional
-injection wording. Count a gap as repeated only across different session
-identifiers, then route repeated gaps to common context, one
+artifact rubrics, focus-regression checks, and durable evidence fields. The
+lower bound is the earliest locally available exact-root session timestamp;
+the upper bound remains `2026-08-07T21:24:52Z`. Preserve source-generation
+checkpoint `220c7dc` as a pre/post-generation analysis stratum rather than the
+lower bound. Exclude every other repository, unrelated conversation, hidden
+reasoning, credentials, and non-output content. Before substantive output
+inspection, classify provisional eligibility and output family only from
+session metadata, tool/action names, and existing durable records; include an
+ambiguous exact-root session rather than reading its output to decide whether
+it enters the sample. When more than 30 sessions qualify, reserve the most
+recent eligible session from each available
+artifact-authoring, execution/documentation, and verification/review family
+within each available generation-era stratum, then fill remaining slots by
+descending timestamp and stable session-identifier tie-breaker without
+duplicates. Record each session's era. Earlier sessions may reveal durable
+writing or artifact gaps, but only post-generation evidence may establish a
+current OpenSpec 1.8 workflow or channel claim. Classify gaps before consulting
+the provisional injection wording. Count a gap as repeated only across
+different session identifiers, then route repeated gaps to common context, one
 matching artifact rule, Apply guidance, a canonical wrapper or standard,
 project-owned instructions, or no injection. Historical sessions select what
 deserves controlled evaluation; they do not prove that an injection improves
