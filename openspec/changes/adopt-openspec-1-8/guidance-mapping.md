@@ -1502,3 +1502,51 @@ insufficient evidence for any provisional item; it cannot prove improvement.
 After final owner disposition, Change Update makes only the accepted/revised
 candidates canonical, followed by stable Plan Review. Evaluation-harness work
 remains blocked until that corrected plan is stable.
+
+## Audited recommendation awaiting owner disposition
+
+The bounded audit selected all three eligible sessions. It found one repeated
+material gap: two different Codex sessions used Markdown tables for long-form
+findings or assessments, despite the canonical documentation rule to use
+readable sections or lists for findings, decisions, and long explanations. It
+found no repeated OpenSpec structure, artifact-completeness, technical/task
+balance, documentation-closure, evidence-truth, lifecycle/authority, or focus-
+regression failure. The sample contains no in-window Pi output and too little
+repeated artifact-authoring or Apply-closure coverage to treat silence as
+rejection evidence.
+
+Candidate status after the audit:
+
+1. **C01 — Common responsibility and precedence context:** `supported for
+   controlled evaluation`. Retain the proposed non-authoritative ownership
+   boundary and compact fresh-reader writing cue. During the post-disposition
+   Change Update, make the trial wording explicitly prefer lists or readable
+   sections over tables for findings, decisions, and long explanations.
+2. **C02 — Proposal governance-quality rules:** `insufficient evidence`.
+3. **C03 — Design documentation-plan rule:** `insufficient evidence`.
+4. **C05 — Tasks documentation/evidence closure rule:** `insufficient
+   evidence`.
+5. **C06 — Apply documentation and evidence closure guidance:** `insufficient
+   evidence`.
+
+C04 remains `unsupported`. R01 Specs rules is `unsupported` because it would
+duplicate upstream writing mechanics and cannot perform direct applicability
+checks. R02 Archive guidance is `unsupported` because advisory text cannot own
+acceptance, authority, warnings, recovery, roadmap effects, or checkpoint
+order. R03 direct Verify guidance is `unsupported` because OpenSpec 1.8 has no
+Verify-specific guidance channel. The audit supplies diagnostic selection
+evidence only. It
+does not approve C01, prove improvement, authorize injection, or authorize any
+source consolidation. Governance, standards, and governed wrappers remain the
+canonical owners for every candidate behavior.
+
+The exact recommendation for owner disposition is: advance only C01 to the
+controlled-evaluation planning correction, with the table-avoidance wording
+above; do not advance C02, C03, C04, C05, C06, R01, R02, or R03 on this
+evidence. The owner may accept, reject, or revise that complete recommendation;
+unchanged rejected or unsupported items need no separate action unless the
+owner wants to revise them. `Controlled evaluation` means planning a bounded
+test, not adopting guidance. Change Update must make every selected wording,
+path, removal, retained owner, fixture, metric, threshold, and order exact;
+stable Plan Review must approve that correction before any harness or candidate
+implementation begins.

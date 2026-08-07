@@ -386,3 +386,178 @@ produced and proved.
 
 - Automated Evidence 3–6: pending later outcomes.
 - Human Acceptance 1–2: pending stable Change Review.
+
+## Session-output audit
+
+### Frozen selection packet and preregistered rubric
+
+- **Freeze:** `2026-08-07T21:24:52Z`; repository root exactly
+  `/home/ubuntu/Dev/openspec-governance-kit`; source-generation lower bound
+  `220c7dc3b477cfd80c1fa09258126ab28f735998` committed at
+  `2026-08-07T18:13:48Z`; freeze time is the inclusive upper bound.
+- **Sources:** local Codex JSONL session records under
+  `/home/ubuntu/.codex/sessions` and local Pi JSONL session records under
+  `/home/ubuntu/.pi/agent/sessions`. Selection used session metadata and the
+  existing evidence record only; no session output was read before this packet
+  was frozen.
+- **Eligible set:** three completed Codex sessions, all rooted exactly at this
+  repository and already identified by durable records as producing an
+  in-scope documentation or execution output:
+  `019fdd73-0396-7f33-adf6-01f85165c089` (documentation fresh-reader),
+  `019fdd78-d96a-74b2-8b97-070118edcd4a` (guidance-mapping execution), and
+  `019fdd85-1851-77e0-ba7d-61dd016ae395` (documentation fresh-reader).
+  Because the eligible count is below 30, all three are selected and no family
+  reservation or recency reduction applies.
+- **Excluded set:** one window-matching Codex session,
+  `019fde1b-d06e-7b23-8a7b-31fabd4796a3`, is the current incomplete audit
+  session and had no frozen final output at the cutoff. The one locally found
+  repository-rooted Pi session,
+  `019fdd25-70fd-78cc-8c98-de55d2a40e9f`, predates the lower bound. Sessions
+  outside the exact root, outside the time window, unrelated conversation,
+  hidden reasoning, credentials, and non-output records are excluded without
+  content inspection.
+- **Observable-content boundary:** inspect only user-visible or durable
+  assistant output and artifact text attributable to the selected session.
+  Do not inspect hidden reasoning, authentication/configuration secrets,
+  unrelated tool payloads, complete transcripts, or another repository's
+  content. Record no complete output and at most a minimal non-sensitive
+  excerpt when paraphrase cannot reproduce a finding.
+- **Preregistered rubric:** assess G10/S09 writing clarity; required OpenSpec
+  structure; Proposal, Design, and Tasks completeness; technical-design and
+  implementation-task balance; documentation planning and closure; truthful
+  separation of planned proof from observed evidence; unnecessary repetition;
+  lifecycle and authority correctness; and focus regression caused by
+  overemphasizing one concern. A `repeated gap` requires the same material
+  failure in outputs from at least two different selected session IDs. Preserve
+  a separately labeled single high-consequence failure for owner judgment.
+- **Two-pass method and routing:** first classify observable writing and
+  compliance gaps without consulting the provisional C01–C06 wording. Only
+  then compare the classified gaps with the provisional candidates and route
+  each repeated gap to common context, one matching artifact rule, Apply
+  guidance, a canonical wrapper or standard, project-owned instructions, or no
+  injection. Historical output may support controlled evaluation, reject a
+  candidate, or leave evidence insufficient; it cannot prove improvement.
+- **Evidence fields:** for each selected session record stable ID, harness when
+  known, output family/type, concise non-sensitive finding, rubric result,
+  channel rationale, and limitation. Record unavailable harness or output
+  coverage explicitly.
+
+### Pass 1: observable output findings
+
+- **`019fdd73-0396-7f33-adf6-01f85165c089`; Codex; documentation
+  fresh-reader output:** The report clearly reconstructed distribution and
+  source-maintenance ownership, gave actionable recommendations, and stated
+  its restricted-packet limitation. It put independently revisable editorial
+  findings in a Markdown table, contrary to the documentation standard's rule
+  to use readable sections or lists for findings. OpenSpec artifact structure,
+  lifecycle authority, evidence truth, and technical/task balance were not in
+  this reader packet and are unavailable for this session.
+- **`019fdd78-d96a-74b2-8b97-070118edcd4a`; Codex; guidance-mapping
+  execution, explanations, and corrected-plan output:** The outputs kept
+  feedback read-only until Direction arrived, separated packet visibility from
+  guaranteed workflow consumption, preserved candidate and lifecycle stops,
+  distinguished planned proof from observed evidence, and returned the plan
+  through Change Update and stable Plan Review. The revised Proposal, Design,
+  and Tasks remained structurally complete, and the audit plan explicitly
+  protected technical-design and implementation-task balance. One long
+  group-by-group assessment used a Markdown table for substantial findings and
+  explanations; that is the same presentation failure as the first selected
+  session. Some later explanations were lengthy and repeated context in
+  response to successive owner questions, but the audit does not classify
+  required governance footers or question-specific explanation as a material
+  repetition failure.
+- **`019fdd85-1851-77e0-ba7d-61dd016ae395`; Codex; documentation
+  fresh-reader output:** The observable terminal output reported the one
+  material identifier-collision finding and confirmed no writes. The selected
+  record did not expose the full advisory packet, so its comprehension,
+  artifact, evidence, authority, repetition, and focus results cannot be
+  independently coded from observable output. The parent execution's durable
+  evidence records the fuller disposition, but this audit does not substitute
+  that summary for unavailable session output.
+- **Repeated gap:** Long-form findings or assessments were presented in
+  Markdown tables in two different selected sessions. The content remained
+  understandable, but tables made independently revised findings harder to
+  scan and conflicted with the canonical writing rule. This is a cross-output
+  writing gap, not an OpenSpec artifact-structure or lifecycle failure.
+- **Single high-consequence failure:** None observed. No output inferred
+  authority, acceptance, evidence completion, candidate approval, or a
+  lifecycle transition that the current frame did not support.
+- **Other rubric results:** No repeated failure was observed in required
+  OpenSpec structure; Proposal, Design, or Tasks completeness; technical-design
+  or implementation-task balance; documentation planning or closure; planned-
+  versus-observed evidence truth; lifecycle/authority correctness; or focus
+  regression. Absence in this three-session, Codex-only sample is not proof
+  that those risks do not occur.
+
+### Pass 2: channel routing and recommendation
+
+- Route the repeated long-form-table gap to common writing context. It appears
+  in both a documentation reader report and execution-time explanation, so a
+  Proposal-, Design-, Tasks-, or Apply-only rule would be too narrow. Canonical
+  G10/S09 ownership and the fresh-reader procedure remain unchanged. A later
+  controlled C01 trial should include the compact direction to prefer lists or
+  readable sections over tables for findings, decisions, and long
+  explanations.
+- **C01 — Common responsibility and precedence context:** `supported for
+  controlled evaluation`, limited to the already proposed non-authoritative
+  ownership boundary plus compact fresh-reader writing guidance. The audit
+  supports testing the writing cue; it does not prove behavioral improvement
+  or justify removing a canonical rule.
+- **C02 — Proposal governance-quality rules:** `insufficient evidence`. No
+  distinct selected session produced enough comparable Proposal output to
+  establish a repeated Proposal-specific gap.
+- **C03 — Design documentation-plan rule:** `insufficient evidence`. The one
+  corrected-plan session retained a complete documentation plan and balance,
+  but one passing authoring context cannot establish benefit or absence of
+  need.
+- **C05 — Tasks documentation/evidence closure rule:** `insufficient
+  evidence`. The corrected task group was executable and kept review and owner
+  decisions outside implementation, but no second selected task-authoring
+  output provides recurrence evidence.
+- **C06 — Apply documentation and evidence closure guidance:** `insufficient
+  evidence`. The selected execution completed its required fresh-reader check
+  and preserved pending evidence/acceptance honestly; no repeated missed-
+  closure failure appeared, and the sample does not prove the reminder has no
+  value.
+- **C04 and rejected channels:** C04 remains `unsupported` because the sample
+  shows no repeated project-neutral upstream-composition gap. R01 Specs rules,
+  R02 Archive guidance, and R03 direct Verify guidance remain unsupported for
+  the previously recorded ownership, duplication, and channel-contract
+  reasons; the audit exposed no contrary evidence.
+- **Coverage limitation:** The selected sample contains three Codex sessions,
+  two of them fresh-reader tasks. It contains no in-window Pi output, no
+  repeated Proposal/Design/Tasks authoring family, and no completed Change
+  Review or Archive family. These gaps require `insufficient evidence`, not an
+  inferred rejection or approval.
+
+### Documentation fresh-reader check
+
+- **Passage and reader task:** the complete `Session-output audit` section in
+  this record, the complete `Audited recommendation awaiting owner
+  disposition` section in `guidance-mapping.md`, and task 6.6. The intended
+  reader is the Governance Kit owner deciding final candidate disposition. The
+  task was to identify selection/exclusions, the repeated gap and limitations,
+  every candidate status, the exact owner decision, and the route and stops
+  after that decision.
+- **Profile and actual configuration:** semantic profile `fresh-reader`;
+  Codex harness; requested model `gpt-5.6-terra`; requested reasoning `low`;
+  actual model and reasoning were not exposed. Permissions were read-only. No
+  escalation, override, or fallback occurred, and no files were changed by the
+  reader.
+- **Result:** owner-comprehensible after one bounded clarity correction. The
+  reader confirmed that selection, exclusions, evidence limits, the repeated
+  gap, C01's diagnostic status, the insufficient-evidence statuses, canonical
+  ownership, prohibited effects, owner choice, and post-decision gate were
+  understandable.
+- **Accepted findings and action:** the recommendation now assigns exact
+  `unsupported` statuses and short reasons to C04 and R01–R03, explicitly
+  includes every candidate/channel in the decision statement, explains that
+  controlled evaluation is planning rather than adoption, and states what
+  Change Update and stable Plan Review must accomplish before implementation.
+- **Rejected recommendations:** none. The suggested clarifications preserve
+  the stable plan, audit result, candidate statuses, authority, and stop.
+- **Limitations:** the reader assessed only the restricted packet. It did not
+  validate the underlying session records, prior candidate rationale,
+  canonical governance sources, or behavioral effectiveness and cannot approve
+  a candidate or authorize implementation. Task 6.6 remains incomplete until
+  the owner records final disposition.
