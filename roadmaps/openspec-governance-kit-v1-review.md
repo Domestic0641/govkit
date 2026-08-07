@@ -827,3 +827,51 @@ historical evidence and is not the current recommendation.
   checkpoint and finalize Roadmap Develop. The authorized next action is
   Change Update for `adopt-openspec-1-8`, followed automatically by Plan
   Review. No global package mutation or change execution is authorized.
+
+## Permit compatible OpenSpec runtimes above each kit minimum
+
+- **Run:** `roadmap-develop-compatible-openspec-runtime-2026-08-07`.
+- **Entry and authority:** Automatic Roadmap Review from owner-directed
+  Authoring at `a75188b9471268f2bf91e9519356acd75834bdae`. The owner required
+  backward compatibility across kit releases: each installation declares a
+  minimum OpenSpec version, while a newer globally resolved version may be
+  used only when it satisfies the kit's required contracts.
+- **Changed path and effect:** Authoring changed only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`. Items 8-10 now share one
+  minimum-version plus compatibility-contract policy. Item 8 owns the 1.8.0
+  minimum, consumed command/output contracts, and version qualification;
+  installation checks and helps obtain a qualifying runtime; upgrade rechecks
+  the installed kit release's own prerequisite. No plan, package, generated
+  integration, target, global configuration, or implementation changed.
+
+### Preflight, challenge, and disposition
+
+- **Coverage and rigor:** `bounded`, Focused and context-integrated. The exact
+  owner decision, canonical path, three affected item boundaries, and blocked
+  plan-review finding are known. No isolated Stage 1 is needed for this narrow
+  strategy correction.
+- **Compatibility challenge:** A semantic version alone is insufficient, so a
+  newer runtime is accepted only after its consumed commands, structured
+  outputs, and version-specific canaries pass. Below-minimum and unqualified
+  newer versions fail closed. This permits an older kit release to keep using
+  a compatible newer runtime without forcing it to adopt a later kit release's
+  higher minimum.
+- **Successor challenge:** Installation does not select a new policy. It reads
+  the accepted kit release's minimum and contract, reports failures, and may
+  offer a rerunnable qualifying install command. Any machine-wide install,
+  upgrade, or downgrade remains disclosed, owner-approved, and followed by a
+  fresh qualification. Upgrade consumes the same recorded prerequisite.
+- **Boundary challenge:** The correction retains the global-PATH architecture,
+  source-first adoption, item split, no private launcher/runtime, no silent
+  self-update, no machine-wide default store, and no present external effect.
+  The exact qualification record and probes remain change-layer planning
+  detail rather than roadmap duplication.
+- **Disposition:** `accept resolution`. This directly resolves Plan Review
+  Finding 1 without changing item identity, order, dependency, audience, or
+  source-versus-target boundary.
+- **Validation and result:** Exact item 8-10 inspection, stale exact-version
+  claim search, strict UTF-8 decoding, and `git diff --check` pass. Result
+  `Ready`. Amend this review record into `a75188b` and return to Change Update
+  for accepted Plan Review Findings 2-7. No execution, mapping, package
+  mutation, target access, acceptance, archive, push, or publication is
+  authorized.
