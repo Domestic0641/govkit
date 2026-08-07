@@ -87,10 +87,12 @@
   governed execution. Documentation, tests, and cleanup required for an
   outcome belong in that outcome's change.
 - The locally available upstream OpenSpec CLI and this repository's generated
-  integration remain at version 1.6.0. The owner selected OpenSpec 1.8.0 as the
-  next project-private baseline after a focused 1.6-to-1.8 assessment exposed
-  source integration, workflow-profile, and lifecycle-contract work that has
-  independent value before external installation.
+  integration remain at version 1.6.0. The owner selected the exact globally
+  installed OpenSpec 1.8.0 CLI as the next baseline after a focused
+  1.6-to-1.8 assessment exposed source integration, workflow-profile, and
+  lifecycle-contract work that has independent value before external
+  installation. A project-private packaged runtime is deferred unless real
+  global-version conflicts later justify that added machinery.
 - No external research was needed to choose this sequence because the
   repository's controlling specification, approved decisions, current
   implementation, review evidence, and installed OpenSpec behavior resolve the
@@ -362,14 +364,15 @@
   execution remains gated by automatic Plan Review.
 - **OpenSpec change:** `adopt-openspec-1-8`
 - **Outcome:** This source repository and the distributable Governance Kit use
-  one exact project-private OpenSpec 1.8.0 baseline, correct generated-agent
-  integration, and supported lifecycle contracts, with project-specific
-  workflow guidance and explicit policy for newly available 1.8 behavior.
+  one exact globally installed OpenSpec 1.8.0 baseline, correct generated-agent
+  integration, and supported lifecycle contracts, with project-neutral
+  Governance Kit workflow guidance and explicit policy for newly available
+  1.8 behavior.
 - **Primary real use scenario:** During implementation, migrate this source
   repository from its 1.6-generated integration to the qualified 1.8 layout
-  and private launcher, then use that baseline to run the repository's real
+  and globally resolved CLI, then use that baseline to run the repository's real
   status, instructions, validation, apply, verify, and archive mechanics
-  without an external target or global OpenSpec dependency. Prove the custom
+  without an external target. Prove the custom
   Governance Kit workflow inventory remains available and that configuration
   guidance, spec-optional changes, nested specs and tasks, archive safeguards,
   and capability retirement behave only under their declared governance
@@ -382,18 +385,26 @@
   runtime, generated layout, workflow selection, and lifecycle behavior here
   first gives installation a tested input instead of making an external target
   diagnose source-adoption and installation defects together.
-- **Important architecture:** This item owns the exact private runtime pin and
-  launcher, source-repository generated integration, required upstream workflow
-  selection, project-specific OpenSpec guidance, and Governance Kit use of
-  supported 1.8 status, instruction, validation, and archive contracts.
+- **Important architecture:** This item owns the exact required global CLI
+  version, fail-closed command resolution and version preflight,
+  source-repository generated integration, required upstream workflow
+  selection, project-neutral Governance Kit guidance, and Governance Kit use
+  of supported 1.8 status, instruction, validation, and archive contracts.
+  The reusable injected context describes any repository governed by the kit;
+  source-maintenance facts remain in this repository's project-owned
+  instructions and are not distributed as the default. The guidance augments
+  upstream artifact and operation instructions but never grants authority,
+  records state, or substitutes for Governance Kit gates.
   Installation and upgrade consume this accepted baseline rather than
   selecting or redefining it.
 - **Boundaries:** No toolkit installation or upgrade, external target access or
-  writes, global OpenSpec mutation, machine-wide default store, runtime
+  writes, global package installation, machine-wide default store, runtime
   self-update, broad specification reorganization, or capability retirement
-  without an explicit planned requirement and proof. This is not a bare npm
-  version bump and cannot use `skip_specs`; it changes supported governance and
-  runtime contracts.
+  without an explicit planned requirement and proof. Do not add a private
+  launcher, bundled runtime, product-package dependency, or command remapping;
+  isolation is a separate future outcome only if evidence warrants it. This is
+  not a bare npm version bump and cannot use `skip_specs`; it changes supported
+  governance and runtime contracts.
 
 ### 9. Add toolkit installation
 
@@ -405,14 +416,16 @@
 - **Outcome:** A project with no working kit can use one source-clone prompt to
   resolve an exact source commit, assess and classify its repository, approve
   a complete plan only when the target is demonstrably clean, install the
-  accepted payload and already-qualified private OpenSpec runtime, and preserve
-  project-owned work.
+  accepted payload, verify that the exact globally installed OpenSpec 1.8.0 CLI
+  is available, help the owner install that exact prerequisite when it is
+  absent or different, and preserve project-owned work.
 - **Primary real use scenario:** During implementation, install from an
   incoming source checkout into the owner-selected `finance` repository at its
   qualified clean `main` commit, an existing non-Node Git project with real
   finance work and Python tooling but no working kit, CI, agent instructions,
   or OpenSpec state. Preserve every project-owned surface, install only the
-  approved payload, private runtime, and marked `AGENTS.md` block, and
+  approved payload and marked `AGENTS.md` block, verify the resolved OpenSpec
+  executable and exact version before governed use, and
   successfully invoke one governed action. Record that this target cannot
   prove preservation of pre-existing CI, agent instructions, or OpenSpec
   state; assessment and focused structural checks must prove those surfaces
@@ -423,9 +436,10 @@
   previously accepted documentation, simplification, lifecycle, and evidence
   foundations. After adoption is Done, Change Update must remove source
   adoption work from the complete installation plan, consume the accepted
-  runtime and workflow contracts, preserve the qualified `finance` target and
-  installation safety decisions, and return the result to Plan Review before
-  execution.
+  runtime and workflow contracts, replace private-runtime packaging with the
+  accepted global-version preflight and help path, preserve the qualified
+  `finance` target and installation safety decisions, and return the result to
+  Plan Review before execution.
 - **Why now:** Installation distributes the streamlined normal lifecycle,
   documentation model, and OpenSpec 1.8 baseline only after all three have
   been proved in this source repository. It supplies the first genuine
@@ -441,6 +455,12 @@
   partial, or ambiguous governance and route those states to the upgrade item
   or an owner decision; it must not install a second governance system. Do not
   broaden distribution to project OpenSpec maintenance state.
+  A missing or mismatched CLI must stop governed mutation and report the
+  resolved path, detected version when available, exact required version, and
+  a rerunnable installation command. Installing, upgrading, or downgrading the
+  global package is a disclosed machine-wide effect and requires explicit
+  owner approval; it is never silent, is followed by a fresh path/version
+  check, and does not use OpenSpec's self-update flow.
 
 ### 10. Add toolkit upgrade
 
@@ -457,7 +477,7 @@
   owner-selected `finance` project installed by the preceding change from
   one recorded source commit to another using the incoming engine, verify the
   assessment and apply use the same commit, preserve project-owned files and
-  decisions, refresh the private runtime only when its pin changes, and run one
+  decisions, recheck the exact global OpenSpec prerequisite, and run one
   governed action afterward.
 - **Additional legacy acceptance:** Use the real former-adopter
   `finance-tracker` repository to prove one bounded upgrade from its inspected

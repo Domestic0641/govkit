@@ -755,3 +755,75 @@ historical evidence and is not the current recommendation.
   action is owner-invoked Change Initiate for `adopt-openspec-1-8`; no planning,
   installation-plan correction, execution, target access, push, publication,
   or deployment is authorized by this review.
+
+## Select a global OpenSpec 1.8 prerequisite
+
+- **Run:** `roadmap-develop-global-openspec-prerequisite-2026-08-07`.
+- **Entry and authority:** Owner Direction corrected the active item-8 runtime
+  architecture and the dependent item-9 installation boundary. The owner chose
+  the global installation for now, required installation to check and help
+  obtain the correct version, deferred a packaged isolated runtime, and
+  clarified that reusable injected context must apply to every Governance Kit
+  repository rather than describe this source repository.
+- **Authoring result:** At working commit `4389d4b`, canonical roadmap item 8
+  now selects the exact globally installed OpenSpec 1.8.0 CLI, fail-closed path
+  and version preflight, unmodified upstream command resolution, and
+  project-neutral injected guidance. Item 9 consumes that contract and owns a
+  disclosed, explicitly approved help-to-install path. Item 10 rechecks the
+  same prerequisite. Private packaging is deferred until evidence of real
+  global-version conflict justifies a separate outcome.
+- **Changed path and direct effects:** Authoring changed only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`. The historical brief and
+  flowchart remain noncanonical snapshots and accurately defer to the roadmap.
+  No OpenSpec plan, generated integration, package installation, global
+  configuration, target repository, or implementation changed in Authoring.
+- **Review baseline:** Reviewed roadmap meaning at `cce8b43`, with the active
+  Apply-ready plan checkpoint at `a143779`. The private launcher, private
+  runtime payload, global-mutation prohibition, and source-specific default
+  context are invalidated. The item split, exact 1.8.0 selection, custom
+  workflow need, source-first qualification, target reservation, external
+  write gate, and installation-after-acceptance sequence remain reliable.
+
+### Preflight and Stage 1
+
+- **Provenance and authority:** `automatic` from the owner-directed Authoring
+  handoff. Review is read-only for roadmap meaning and writes only this record.
+- **Coverage and rigor:** `bounded`, Focused challenge. The owner fixed the
+  runtime model and context audience; direct effects are confined to items
+  8-10 and the already-known plan correction. The decision is reversible and
+  creates no present machine-wide effect, but the later installer effect and
+  shared-version risk require explicit boundaries.
+- **Simplicity challenge:** Resolving `openspec` from `PATH` and requiring exact
+  version 1.8.0 removes the proposed launcher, runtime package, lockfile,
+  private dependency installation, environment containment, and generated
+  command remapping. It accepts the simpler tradeoff that repositories on one
+  machine share a CLI version. A future isolated-runtime outcome is justified
+  only by observed conflicting-version or reproducibility needs.
+- **Safety challenge:** A missing, shadowed, older, or newer CLI fails before
+  governed mutation. The later installer must show the resolved path, detected
+  and required versions, and a rerunnable exact-version command. A global
+  install, upgrade, or downgrade is never silent, requires explicit approval,
+  and is followed by a fresh check. OpenSpec self-update and machine-wide
+  default-store configuration remain outside the contract.
+- **Context challenge:** The reusable context identifies the Governance Kit's
+  relationship to upstream OpenSpec for any adopting project. Repository-local
+  facts remain project-owned. Injected context and operation guidance are
+  advisory prompt input; they cannot authorize work, prove state, or replace
+  governance gates. This avoids distributing a false claim that every adopter
+  is the kit's source and maintenance repository.
+- **Stage 1 result:** No material finding. Adoption retains standalone value,
+  installation retains its distinct external-effect proof, and the exact
+  boundary needed for Change Update is complete without prematurely designing
+  a generic package manager or installing anything.
+
+### Stage 2 disposition and result
+
+- **Disposition:** `accept resolution`. The correction expresses the owner's
+  decision, reduces custom machinery, retains fail-closed behavior, and keeps
+  source-specific orientation in its proper local layer.
+- **Validation:** Exact item-8/9/10 and stale-private-current-claim inspection,
+  strict UTF-8 decoding, link-target inspection, and `git diff --check` pass.
+- **Result:** `Ready`. Amend this review record into the unpublished `roadmap:`
+  checkpoint and finalize Roadmap Develop. The authorized next action is
+  Change Update for `adopt-openspec-1-8`, followed automatically by Plan
+  Review. No global package mutation or change execution is authorized.
