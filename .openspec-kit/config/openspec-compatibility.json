@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "openspec-1.8-v1",
+  "minimumOpenSpecVersion": "1.8.0",
+  "candidateTools": ["codex", "pi"],
+  "supportedTools": [],
+  "selectedTools": [],
+  "intendedSourceCandidate": "codex",
+  "generatedShapeRevision": "unqualified",
+  "commands": [
+    "init", "update", "archive", "doctor", "context", "validate",
+    "show", "status", "instructions", "templates", "schemas"
+  ],
+  "structuredContracts": {
+    "status": ["changeName", "schemaName", "isPlanningComplete", "artifactPaths", "actionContext", "artifacts", "root"],
+    "instructionsApply": ["changeName", "schemaName", "contextFiles", "progress", "tasks", "state", "instruction", "root"],
+    "instructionsArchive": ["changeName", "root"],
+    "showDeltas": ["id", "deltaCount", "deltas"],
+    "doctor": ["root.path", "root.healthy", "status"],
+    "context": ["root.path", "root.role", "status"],
+    "schemas": [],
+    "templates": ["proposal.path", "specs.path", "design.path", "tasks.path"]
+  },
+  "toolDiscovery": {
+    "codex": { "repositoryLocalSkillRoots": [".agents/skills"] },
+    "pi": { "repositoryLocalSkillRoots": [] }
+  }
+}
