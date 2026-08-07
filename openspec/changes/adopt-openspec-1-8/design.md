@@ -294,11 +294,16 @@ lower bound is the earliest locally available exact-root session timestamp;
 the upper bound remains `2026-08-07T21:24:52Z`. Preserve source-generation
 checkpoint `220c7dc` as a pre/post-generation analysis stratum rather than the
 lower bound. Exclude every other repository, unrelated conversation, hidden
-reasoning, credentials, and non-output content. Before substantive output
-inspection, classify provisional eligibility and output family only from
-session metadata, tool/action names, and existing durable records; include an
-ambiguous exact-root session rather than reading its output to decide whether
-it enters the sample. When more than 30 sessions qualify, reserve the most
+reasoning, credentials, non-output content, and every deliberate Codex or Pi
+canary, qualification, harness, fixture, calibration, or evaluation session.
+This test-session exclusion does not remove ordinary governed authoring,
+execution, lifecycle review, or documentation fresh-reader outputs. Before
+substantive output inspection, classify provisional eligibility, test-session
+status, and output family only from session metadata, tool/action names, and
+existing durable records; include an ambiguous exact-root session rather than
+reading its output to decide whether it enters the sample, unless a durable
+record already identifies it as a controlled test. When more than 30 sessions
+qualify, reserve the most
 recent eligible session from each available
 artifact-authoring, execution/documentation, and verification/review family
 within each available generation-era stratum, then fill remaining slots by

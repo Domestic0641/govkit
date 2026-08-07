@@ -212,8 +212,11 @@ mechanics that upstream now provides safely.
   for this outcome. Preserve the OpenSpec 1.8 source-generation checkpoint as
   a pre/post-generation analysis stratum, apply the preregistered writing,
   artifact, lifecycle, and focus-balance rubric, and revise the recommendation
-  from observable repeated gaps without treating earlier workflow behavior as
-  current runtime evidence. For each finally selected item then made exact by
+  from observable repeated gaps. Exclude deliberate Codex/Pi canary,
+  qualification, harness, fixture, calibration, and evaluation sessions so
+  controlled tests do not stand in for ordinary work, and do not treat earlier
+  workflow behavior as current runtime evidence. For each finally selected
+  item then made exact by
   Change Update and stable Plan Review, use an
   automated harness to create frozen
   baseline, injection-only, and final-candidate projections; capture the exact

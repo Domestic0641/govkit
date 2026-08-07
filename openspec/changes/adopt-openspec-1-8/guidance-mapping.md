@@ -1562,8 +1562,9 @@ implementation begins.
 
 The corrected audit will cover the complete locally available exact-root window
 through the original freeze, select at most 30 eligible sessions across output
-families and pre/post-generation strata, and distinguish durable writing or
-artifact gaps from current OpenSpec 1.8 workflow claims. Until that audit and
+families and pre/post-generation strata, exclude deliberate Codex/Pi controlled
+test sessions, and distinguish durable writing or artifact gaps from current
+OpenSpec 1.8 workflow claims. Until that audit and
 its fresh-reader check finish, C01, C02, C03, C05, and C06 return to
 `insufficient evidence`; C04, R01, R02, and R03 retain their prior provisional
 rejection or unsupported status without final owner disposition. No candidate,

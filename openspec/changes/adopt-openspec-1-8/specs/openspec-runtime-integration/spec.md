@@ -162,10 +162,15 @@ family-and-era sampling, maximum sample, exclusions, writing and artifact-
 completeness rubric, technical-design and implementation-task balance checks,
 evidence fields, and gap-to-channel routing rules. It SHALL exclude other
 repositories, unrelated conversation, hidden reasoning, credentials, and non-
-output content. Provisional eligibility and output family SHALL use metadata,
-tool/action names, and existing durable records only; an ambiguous exact-root
-session SHALL remain included rather than being opened merely to decide sample
-membership.
+output content. It SHALL also exclude deliberate Codex and Pi canary,
+qualification, harness, fixture, calibration, and evaluation sessions so
+controlled test outputs do not stand in for ordinary work. Ordinary governed
+authoring, execution, lifecycle review, and documentation fresh-reader outputs
+remain eligible. Provisional eligibility, test-session status, and output
+family SHALL use metadata, tool/action names, and existing durable records
+only; an ambiguous exact-root session SHALL remain included rather than being
+opened merely to decide sample membership unless durable evidence already
+identifies it as a controlled test.
 
 The audit SHALL code observable gaps before consulting provisional injection
 wording, preserve only the minimum non-sensitive evidence needed to reproduce
@@ -249,7 +254,7 @@ inconclusive or failed candidate.
 
 #### Scenario: Session audit scope is frozen
 - **WHEN** implementation is ready to inspect recent session outputs for guidance gaps
-- **THEN** it first freezes the complete locally available exact-root window, pre/post-generation strata, metadata-only provisional eligibility and family classification with ambiguous sessions included, deterministic family-and-era selection, output-only exclusions, rubric, balance checks, sample limit, evidence fields, and channel-routing rules without reading another repository or treating historical outputs as current-runtime proof or proof of improvement
+- **THEN** it first freezes the complete locally available exact-root window, pre/post-generation strata, metadata-only provisional eligibility, controlled-test status, and family classification with ambiguous non-test sessions included, deterministic family-and-era selection, output-only exclusions, rubric, balance checks, sample limit, evidence fields, and channel-routing rules without reading another repository, including deliberate Codex/Pi test output, or treating historical outputs as current-runtime proof or proof of improvement
 
 #### Scenario: Final mapping decision awaits session evidence
 - **WHEN** the owner has supplied initial feedback on the provisional recommendation but the bounded session audit is incomplete

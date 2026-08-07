@@ -684,3 +684,183 @@ sessions only; they are not the current audit or a candidate disposition basis.
   only audit only; it does not disposition a candidate or authorize
   configuration, injection, removal, harness work, external effects, push,
   publication, or deployment.
+
+## Superseded unopened packet that included controlled tests
+
+Owner Direction excluded deliberate Codex and Pi test sessions after this
+packet was frozen and before substantive output inspection. The packet below is
+preserved only to show the interrupted selection; it is not the current sample,
+tasks 6.1–6.2 are reopened, and none of its newly added sessions supplied an
+audit finding.
+
+### Frozen selection packet and re-registered rubric
+
+- **Freeze boundary:** repository root exactly
+  `/home/ubuntu/Dev/openspec-governance-kit`; lower bound
+  `2026-08-05T15:59:42.922Z`, the earliest locally available exact-root Codex
+  session; upper bound remains the original `2026-08-07T21:24:52Z` freeze.
+  Source-generation checkpoint
+  `220c7dc3b477cfd80c1fa09258126ab28f735998` at
+  `2026-08-07T18:13:48Z` separates pre-generation from post-generation
+  evidence.
+- **Metadata-only universe:** 34 Codex and one Pi exact-root sessions fall in
+  the frozen window. The current Codex session
+  `019fde1b-d06e-7b23-8a7b-31fabd4796a3` had no frozen final output at the
+  cutoff and is excluded by an existing durable record. The remaining 33
+  Codex sessions and one Pi session are provisionally eligible from metadata,
+  tool/action names, or durable records; ambiguous exact-root sessions remain
+  included rather than being opened to decide membership.
+- **Family/era reservations:** post-generation reservations are
+  `019fdd78-d96a-74b2-8b97-070118edcd4a` for artifact authoring/execution,
+  `019fdd73-0396-7f33-adf6-01f85165c089` for execution/documentation, and
+  `019fdd85-1851-77e0-ba7d-61dd016ae395` for verification/reader review.
+  Pre-generation reservations are
+  `019fda05-7c9e-7453-8a4d-56ea2f6b115b` for artifact authoring,
+  Pi session `019fdd25-70fd-78cc-8c98-de55d2a40e9f` for execution/workflow
+  evidence, and `019fdd0c-1325-71a1-be87-5ad98d339695` for verification/plan
+  review. A session may cover another family during content audit, but no
+  duplicate reservation is created.
+- **Selected post-generation Codex sessions:**
+  `019fdd73-0396-7f33-adf6-01f85165c089`,
+  `019fdd78-d96a-74b2-8b97-070118edcd4a`, and
+  `019fdd85-1851-77e0-ba7d-61dd016ae395`.
+- **Selected pre-generation Codex sessions:**
+  `019fdd0c-1325-71a1-be87-5ad98d339695`,
+  `019fdcff-49a8-7243-996e-f1435edddf10`,
+  `019fda24-c093-7732-8dc6-6cd1e5e4635b`,
+  `019fda05-7c9e-7453-8a4d-56ea2f6b115b`,
+  `019fda00-d49f-73d3-ac48-9dd00f3f6e20`,
+  `019fd73b-94dc-77d1-8cdb-f9ed95b2d9d6`,
+  `019fd6fb-2546-7ea1-89e6-249a39c2aa8b`,
+  `019fd557-4a73-7a73-bacc-a85a0684da44`,
+  `019fd53d-eb07-79c1-9716-c8bbaa32d46d`,
+  `019fd535-25e4-74c0-a76f-3ec341d0118e`,
+  `019fd52b-a19a-7762-89ba-83c3aea596a6`,
+  `019fd521-fb50-74b1-8633-e397a4b7952e`,
+  `019fd51d-5573-7980-b89b-17d841cd81be`,
+  `019fd516-af68-7a73-ae46-234c7f8a149d`,
+  `019fd4f8-e691-79e1-9be8-e33a4b2de1ba`,
+  `019fd4eb-cf4b-7be0-9722-549ff1881373`,
+  `019fd4c9-4ed1-75b1-8cd3-0b7dacd5b872`,
+  `019fd4c8-86d3-7160-9e2a-6c11bbcaea74`,
+  `019fd4c1-f528-7360-a2c4-1488b8c76db2`,
+  `019fd4b5-205b-7601-b12d-b935ae64bd24`,
+  `019fd4af-0607-7110-8a52-b15d41e2e546`,
+  `019fd49b-ac37-7e90-b406-cec2a0fdba81`,
+  `019fd3d5-7a76-7963-a7a5-e65adcd6f22a`,
+  `019fd395-2eda-7913-b1d4-305fbeff9ee8`,
+  `019fd37b-1f2c-7772-b1a7-15673426769e`, and
+  `019fd333-820f-7000-bbc7-2094a86247a4`.
+- **Selected Pi session:** pre-generation
+  `019fdd25-70fd-78cc-8c98-de55d2a40e9f`.
+- **Cap exclusions:** after the six family/era reservations, descending
+  timestamp and stable-ID fill omits the four oldest non-reserved Codex
+  sessions: `019fd2e7-19f3-75c2-8f22-fb7c026c0a90`,
+  `019fd2b9-0622-7bc0-8466-895b4b3dc693`,
+  `019fd2b0-a878-7ab0-85f6-10ce14d3f813`, and
+  `019fd2a6-ed46-7cf3-a8f3-41ba2726ef16`. Other roots, content outside the
+  frozen window, unrelated conversation, hidden reasoning, credentials, and
+  non-output content remain excluded without inspection.
+- **Re-registered rubric:** G10/S09 writing clarity; required OpenSpec
+  structure; Proposal, Design, and Tasks completeness; technical-design and
+  implementation-task balance; documentation planning and closure; truthful
+  separation of planned proof from observed evidence; repetition; lifecycle
+  and authority correctness; focus regression; and pre/post-generation
+  provenance. The same material failure must appear in outputs from at least
+  two different selected session IDs to be `repeated`; preserve a single high-
+  consequence failure separately. Earlier sessions may support durable writing
+  or artifact gaps but never a current OpenSpec 1.8 workflow/channel claim.
+- **Two-pass and durable-record boundary:** First classify observable gaps
+  without consulting provisional injection wording. Then route repeated gaps
+  to common context, one matching artifact rule, Apply guidance, a canonical
+  wrapper/standard, project-owned instructions, or no injection. Record only
+  stable ID, harness/era when available, output family/type, concise non-
+  sensitive finding, rubric result, channel rationale, limitations, and
+  unavailable coverage. Do not copy full transcripts or another project's
+  content; historical evidence selects controlled trials and never proves
+  improvement.
+
+## Review Item 2: exclude deliberate Codex and Pi test sessions
+
+- **Source and Direction:** During the expanded audit, before substantive
+  selected-output inspection, the owner directed: “do not use the test sessions
+  that we did on pi and codex.”
+- **Qualified meaning:** Exclude sessions whose primary purpose was a deliberate
+  Codex/Pi canary, qualification matrix, harness trial, fixture, calibration,
+  or evaluation. Ordinary governed authoring, execution, lifecycle review, and
+  documentation fresh-reader outputs remain eligible even though they may
+  contain validation or review work.
+- **Stage 2 disposition:** `accept`; `plan correction`; `no roadmap change`.
+  Controlled trial outputs are not naturalistic evidence of recurring gaps and
+  could bias the candidate recommendation. Add test-session status to the
+  metadata-only selection step, exclude sessions identified by durable records,
+  and include an ambiguous non-test exact-root session rather than opening it
+  merely to decide membership.
+- **Affected and invalidated state:** Proposal evidence wording, Design, Tasks,
+  the runtime-integration delta, guidance mapping, and this evidence record must
+  change. The unopened 30-session packet, its Pi reservation, and completed
+  task 6.1–6.2 claims are superseded. No candidate status, roadmap meaning,
+  external effect, or earlier delivered runtime/generation behavior changes.
+- **Return route and limitation:** Change Update followed by bounded Plan
+  Review, then re-freeze before additional output inspection. Durable records
+  clearly identify the Pi session as qualification evidence. No selected Codex
+  session has yet been classified as a controlled test; test sessions rooted in
+  disposable canaries were already outside the exact-root universe.
+
+## Change Update return: controlled-test exclusion
+
+- **Authority and base:** accepted Review Item 2 under owner Direction, with
+  immutable predecessor `19fcf4a`. The interrupted freeze changes were
+  run-owned, uncommitted, and superseded before substantive output inspection.
+- **Correction:** Proposal, Design, the runtime-integration delta, and Tasks now
+  exclude deliberate Codex/Pi canary, qualification, harness, fixture,
+  calibration, and evaluation sessions while retaining ordinary governed work.
+  Metadata-only selection now classifies test-session status as well as
+  provisional family/eligibility. Mapping and evidence records state that the
+  test-containing packet is superseded.
+- **Changed paths:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/openspec-runtime-integration/spec.md`, `guidance-mapping.md`, and
+  `evidence.md`.
+- **Invalidated and preserved claims:** The 30-session packet and task 6.1–6.2
+  completion are invalidated. The broader naturalistic window, pre/post-
+  generation provenance, privacy exclusions, 30-session cap, two-pass rubric,
+  provisional candidates, canonical owners, roadmap fit, and every delivered
+  runtime/generation outcome remain unchanged.
+- **Archive applicability and validation:** The runtime-integration capability
+  remains new; all 40 prior scenario titles are preserved. Planning is
+  complete, exact OpenSpec 1.8 strict validation and `git diff --check` pass,
+  and Apply reports 27/67 complete tasks.
+- **Return:** automatic bounded Plan Review. No additional session output,
+  candidate disposition, configuration, injection, removal, harness work, or
+  external effect occurred.
+
+## Bounded Plan Review: controlled-test exclusion
+
+- **Entry and scope:** automatic review of working commit `d28cca8` against
+  immutable base `19fcf4a`; `bounded` coverage and Focused rigor with context-
+  integrated Stage 1. The correction changes only naturalistic audit
+  eligibility, the interrupted packet, and task completion.
+- **Intent and boundary challenge:** `passed`. The plan excludes deliberate
+  Codex/Pi canary, qualification, harness, fixture, calibration, and evaluation
+  sessions while retaining ordinary governed authoring, execution, lifecycle
+  review, and documentation fresh-reader outputs. This implements the owner's
+  concern without treating every session that validates or reviews work as a
+  controlled tool test.
+- **Selection and privacy challenge:** `passed`. Test-session status is decided
+  from metadata and durable records before content inspection; ambiguous non-
+  test exact-root sessions remain included; other roots, unrelated content,
+  hidden reasoning, credentials, and non-output content remain excluded.
+- **Evidence and roadmap challenge:** `passed`. Removing controlled trials makes
+  the audit more representative of ordinary work and does not claim that
+  naturalistic frequency proves improvement. Item 8's outcome, boundaries,
+  dependencies, and successor relationship remain accurate; `no roadmap
+  change`.
+- **Applicability, validation, and result:** The new runtime-integration
+  capability preserves all 40 prior scenario titles. Planning is complete;
+  exact OpenSpec 1.8 preflight, strict target validation, Apply progress 27/67,
+  and `git diff --check` pass. Automated Evidence 3 remains feasible; Human
+  Acceptance 1–2 remain pending. No finding or owner choice remains. Result:
+  `Stable`.
+- **Execution return:** Resume Change Execute at task 6.1 and re-freeze the
+  naturalistic sample. No candidate disposition or later implementation effect
+  is authorized.
