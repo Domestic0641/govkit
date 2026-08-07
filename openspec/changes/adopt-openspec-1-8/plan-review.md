@@ -797,3 +797,75 @@ become an exact reviewed plan input.
   `Stable`. Resume Change Execute at task 1.1 from this corrected checkpoint;
   no implementation, task completion, package mutation, or later outcome is
   inferred by review.
+
+## Focused Plan Review: guidance recommendation and session-audit gate
+
+- **Entry and target:** Automatic Plan Review return from Change Update working
+  commit `04c1fc0`, with immutable correction base `145d4cc`. The reviewed
+  target is the six-file correction to `adopt-openspec-1-8`; no session audit,
+  configuration change, guidance injection, source consolidation, harness,
+  external effect, or roadmap edit is included.
+- **Preflight and mode:** Complete planning status and strict validation pass;
+  the worktree is clean. Coverage is `bounded`: the changed recommendation,
+  one changed delta requirement, audit sequence, evidence plan, and task
+  renumbering are explicit, reversible, and compared directly with the prior
+  checkpoint. Rigor is Focused because the correction changes evidence
+  selection, privacy boundaries, and candidate salience without changing the
+  roadmap outcome. Automatic bounded Focused Plan Review uses context-
+  integrated Stage 1, so no isolated profile was selected or claimed.
+- **Owner Direction:** `accepted as correction authority`. The owner directed
+  the recommendation to reflect the decisions reached so far, made final
+  disposition contingent on a session audit, and directed that audit to become
+  the next task group. This authorizes the corrected plan only; it is not final
+  candidate disposition or audit-execution authority.
+- **Review Finding 4 — Design-rule visibility:** `resolved`. C03 originally
+  described a configured Design rule as conditionally visible. The corrected
+  plan states that the rule is visible in every Design instruction but applies
+  only when enduring documentation is affected.
+- **Review Finding 5 — deterministic session selection:** `resolved`. The
+  over-30 path now sorts by descending timestamp with stable session ID as the
+  tie-breaker, reserves the most recent session from each available output
+  family, fills remaining slots in the same order without duplicates, and
+  defines recurrence only across different session identifiers.
+- **Review Finding 6 — ambiguous audit verb:** `resolved`. Task 6.3 and Design
+  now say to classify writing and compliance gaps before consulting provisional
+  injection wording; they no longer use the ambiguous phrase “code writing.”
+- **Recommendation and focus challenge:** `passed`. The provisional set is
+  C01, C02, C03, C05, and C06; C04 is provisionally rejected, Specs and Archive
+  remain rejected, and direct Verify guidance is recorded as unsupported.
+  Artifact rules explicitly supplement built-in Proposal, Design, and Tasks
+  content. The audit includes technical-design and implementation-task balance
+  plus focus-regression checks, so documentation/evidence salience cannot count
+  as improvement when it displaces the artifact's primary purpose.
+- **Privacy, evidence, and proof challenge:** `passed`. Only locally available
+  sessions rooted exactly at this repository and inside the checkpoint-bounded
+  time window are eligible. Other repositories, unrelated conversation,
+  hidden reasoning, credentials, and non-output content are excluded. Durable
+  records use minimum non-sensitive evidence, and historical observations may
+  select candidates but never prove injection benefit.
+- **Workflow-consumption challenge:** `passed`. The mapping now distinguishes
+  explicit, conditional, and packet-only inputs across the selected workflows.
+  Verify receives the Apply packet but explicitly consumes `contextFiles`; no
+  Verify-specific guidance or Apply-guidance behavioral coverage is claimed.
+- **Roadmap impact:** `no roadmap change`. The corrected plan still delivers
+  roadmap item 8's project-neutral guidance outcome and keeps installation,
+  external targets, global mutation, and successor work outside this change.
+  The audit strengthens the existing proof sequence without changing item
+  identity, outcome, dependencies, boundaries, or later-item relationships.
+- **Archive applicability:** `passed`. `openspec-runtime-integration` is a new
+  capability with no accepted-spec counterpart. Direct comparison with the
+  prior reviewed delta preserves all twelve existing scenarios under
+  `Project-neutral Governance Kit instruction inputs` and adds exactly
+  `Session audit scope is frozen` and `Final mapping decision awaits session
+  evidence`; no requirement identity or prior scenario is removed.
+- **Evidence and acceptance preview:** Automated Evidence 1 and 2 remain
+  supported by their recorded execution evidence. Automated Evidence 3 now
+  includes the bounded diagnostic audit and remains pending controlled harness
+  proof; Automated Evidence 4-6 remain pending. Human Acceptance 1-2 remain
+  pending after Change Review. No audit result, candidate approval, improved
+  behavior, review acceptance, or completion is inferred.
+- **Validation and result:** `openspec status --json` reports complete planning;
+  `openspec validate adopt-openspec-1-8 --strict`, scenario-preservation
+  comparison, roadmap comparison, and `git diff --check` pass. Result `Stable`.
+  Group 6 is the next planned execution outcome, but this review does not begin
+  it or grant session-inspection authority.

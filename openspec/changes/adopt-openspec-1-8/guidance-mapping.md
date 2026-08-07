@@ -18,17 +18,30 @@ consolidate existing guidance, or authorize the evaluation harness.
 - OpenSpec observation: exact `@fission-ai/openspec@1.8.0`; current artifact,
   Apply, and Archive instruction packets contain no project `context`,
   artifact `rules`, or operation guidance.
-- Generated-workflow visibility is not uniform. Explore reads project
-  `context` directly from `openspec/config.yaml` and applies artifact `rules`
-  only when it captures an artifact. Propose calls artifact instructions for
-  every artifact and explicitly consumes returned `context` and matching
-  `rules`. Update can revise normally without an instruction call; for a
-  substantial rewrite it calls artifact instructions but explicitly names
-  only the returned rules and template, so common-context consumption is not
-  guaranteed. None of those three workflows consumes Apply or Archive
-  operation guidance.
-- Resulting coverage conclusion: common context is an established input for
-  Explore and Propose, but remains conditionally unproved for Update.
+- Generated-workflow consumption is not uniform:
+  - Explore reads common `context` directly and applies artifact `rules` only
+    when it captures an artifact.
+  - New displays the first artifact instruction packet but creates no
+    artifact.
+  - Continue, Fast Forward, and Propose explicitly consume common `context`
+    and matching artifact `rules` for every artifact they create.
+  - Update may revise normally without an instruction call. Its substantial-
+    rewrite path requests artifact instructions and explicitly names rules and
+    template, so matching-rule use is conditional and common-context use is
+    packet-visible but unproved.
+  - Apply explicitly consumes common `context` and Apply operation guidance;
+    it receives no artifact `rules`.
+  - Verify requests Apply instructions but explicitly directs use only of
+    `contextFiles`. Common context and Apply guidance are visible in the raw
+    packet but are not guaranteed Verify inputs; artifact rules are absent and
+    OpenSpec 1.8 has no Verify-specific guidance channel.
+  - Sync explicitly consumes only Specs rules from the Specs instruction
+    packet; common context is packet-visible but not an explicit Sync input.
+  - Archive explicitly consumes common `context` and Archive guidance and, if
+    it synchronizes specs, matching Specs rules for the produced main specs.
+- Bulk Archive and Onboard are outside this repository's selected ten-workflow
+  set. Bulk Archive repeats Archive/Specs channels; Onboard requests artifact
+  packets but does not consistently direct consumption of their context/rules.
 - Live reusable scope: Governance, the managed agent kernel, 11 standards,
   eight `osgk-*` skills, kit README and guide, four templates, three kit
   configuration files, source `openspec/config.yaml`, the distribution
@@ -37,22 +50,32 @@ consolidate existing guidance, or authorize the evaluation harness.
 - Historical archives, reviews, research, and the roadmap supplied rationale
   only. They are not proposed as reusable instruction sources.
 
-## Owner decision requested
+## Provisional recommendation and session-audit gate
 
-Please disposition the six candidates individually as `accept`, `reject`, or
-`revise`, and optionally confirm both recommended channel rejections. The
-recommended sequence is:
+Owner feedback narrows the recommendation to five brief items for empirical
+assessment:
 
-1. C01 — Common responsibility and precedence context;
-2. C02 — Proposal governance-quality rules;
-3. C03 — Design documentation-plan rule;
-4. C04 — Conditional Design upstream-composition rule;
-5. C05 — Tasks documentation/evidence closure rule; and
-6. C06 — Apply documentation and evidence closure guidance.
+1. C01 — Common responsibility and precedence context, including one compact
+   canonical-owner and fresh-reader writing rule;
+2. C02 — Proposal governance-quality rules as one additive rule;
+3. C03 — Design documentation-plan rule as one additive conditional rule;
+4. C05 — Tasks documentation/evidence closure rule as one additive rule; and
+5. C06 — Apply documentation and evidence closure guidance as two concise
+   execution reminders.
 
-The recommendation rejects new Specs rules (R01) and Archive guidance (R02).
-No disposition authorizes implementation. Accepted or revised candidates must
-first become exact plan text through Change Update and stable Plan Review.
+C04 — Conditional Design upstream-composition rule is provisionally omitted
+because its general value outside kit or integration maintenance is uncertain.
+R01 Specs rules and R02 Archive guidance remain recommended rejections. R03
+records that direct Verify guidance is unsupported rather than an injection
+candidate.
+
+This is not final disposition. Group 6 must first audit bounded recent
+repository-specific session outputs against the preregistered writing,
+artifact-completeness, lifecycle, and focus-balance rubric. The audit may
+support, reject, or leave insufficient evidence for any provisional item. No
+configuration, injected guidance, source consolidation, or evaluation harness
+is authorized before the audit, fresh-reader check, final owner disposition,
+Change Update, and stable Plan Review.
 
 ## How to read each mapping entry
 
@@ -273,7 +296,9 @@ rules. Visibility by itself never proves improvement.
   not this ownership map.
 - **Class:** Advisory routing plus enforceable ownership, neutral, on demand.
 - **Recommendation / owner / benefit:** `reference`; keep the index in
-  Governance and detailed rules in standards. No broad common-context copy.
+  Governance and detailed rules in standards. C01 — Common responsibility and
+  precedence context may carry one compact canonical-owner and fresh-reader
+  writing summary, but not the complete communication or documentation rules.
 - **Proof / risk / rollback:** `V1`, `R4`. Risk is a large duplicated prompt;
   restore linked ownership.
 
@@ -332,9 +357,9 @@ rules. Visibility by itself never proves improvement.
 - **Class:** Advisory quality with review enforcement, neutral, design/review,
   testable through artifact quality.
 - **Recommendation / owner / benefit:** `retain`; do not inject the general
-  list because upstream substantially duplicates it. Candidate C04 —
-  Conditional Design upstream-composition rule selects
-  only the nonduplicated upstream-composition subset.
+  list because upstream substantially duplicates it. The narrower composition
+  subset remains with S02 unless later session evidence establishes a neutral
+  recurring gap.
 - **Proof / risk / rollback:** `V3`, `V9`, `R2`, `R4`. Risk is longer prompts
   without new behavior; remove duplicate rules.
 
@@ -347,11 +372,11 @@ rules. Visibility by itself never proves improvement.
   asks for decisions but not this responsibility map.
 - **Class:** Mixed enforceable/advisory, neutral, conditional Design and
   review, scenario-testable.
-- **Recommendation / owner / benefit:** `candidate` C04 — Conditional Design
-  upstream-composition rule for a concise
-  conditional Design rule; retain the standard as owner and retain review's
-  enforcement. Expected benefit is fewer duplicated mechanics and clearer
-  first-pass ownership.
+- **Recommendation / owner / benefit:** `retain`; provisionally reject C04 —
+  Conditional Design upstream-composition rule from the reusable default
+  because its value outside kit or integration maintenance is uncertain.
+  Retain the standard and review enforcement. Reconsider only if the bounded
+  session audit finds a repeated project-neutral composition gap.
 - **Proof / risk / rollback:** `V3`, `V9`, `R2`, `R5`, `R6`. Risk is applying
   the rule to changes with no upstream wrapper. Rollback removes the Design
   rule and restores any later proved consolidation.
@@ -587,9 +612,8 @@ rules. Visibility by itself never proves improvement.
 - **Class:** Advisory with plan/review enforcement, neutral except project
   facts, research and planning, inspectable.
 - **Recommendation / owner / benefit:** `retain`; no general injection. C04 —
-  Conditional Design upstream-composition rule's
-  conditional Design rule may reference alternatives without copying this
-  procedure.
+  Conditional Design upstream-composition rule is provisionally rejected, so
+  research alternatives remain with this standard and the governed wrapper.
 - **Proof / risk / rollback:** `V3`, `V9`, `R2`, `R6`. Risk is forcing research
   ceremony or leaking local facts; remove broad prompt text.
 
@@ -789,8 +813,7 @@ declaration, stop, or checkpoint rule.
   artifact creation, testable.
 - **Recommendation / owner / benefit:** `retain` as gate; evaluate C02 —
   Proposal governance-quality rules, C03 — Design documentation-plan rule,
-  C04 — Conditional Design upstream-composition rule, and C05 — Tasks
-  documentation/evidence closure rule to
+  and C05 — Tasks documentation/evidence closure rule to
   improve first-pass artifact quality and later `consolidate after proof` only
   the exact duplicated reminders.
 - **Proof / risk / rollback:** `V4`, `V7`-`V10`, `R2`, `R3`, `R5`, `R6`.
@@ -1104,8 +1127,9 @@ declaration, stop, or checkpoint rule.
 - **Class:** Project-owned configuration surface; future reusable baseline must
   remain neutral and preservation-aware.
 - **Recommendation / owner / benefit:** `retain unchanged` during mapping.
-  After owner disposition, Change Update and Plan Review may authorize exact
-  candidates; later installation must preserve project-owned additions.
+  After the bounded session audit and final owner disposition, Change Update
+  and Plan Review may authorize exact candidates; later installation must
+  preserve project-owned additions.
 - **Proof / risk / rollback:** `V6`-`V12`, `R6`. Risk is overwriting adopter
   content. Future rollback restores the pre-candidate YAML.
 
@@ -1185,10 +1209,12 @@ declaration, stop, or checkpoint rule.
 
 ## Channel recommendations
 
-These are the only proposed candidates for owner disposition. They are
-recommendations, not exact reviewed implementation text. Change Update must
-make every selected candidate's wording, paths, removals, fixtures, metrics,
-thresholds, and order exact before any harness or candidate mutation.
+These are provisional candidates for the bounded session audit. Their wording
+is exact enough to audit and discuss but is not approved implementation text.
+The audit and final owner disposition may revise or reject any item. A later
+Change Update must make every selected candidate's wording, paths, removals,
+fixtures, metrics, thresholds, and order canonical before any harness or
+candidate mutation.
 
 ### Candidate C01 — Common responsibility and precedence context
 
@@ -1198,14 +1224,24 @@ thresholds, and order exact before any harness or candidate mutation.
   Generated Update is a conditional coverage gap: ordinary edits may never
   request artifact instructions, and its substantial-rewrite path explicitly
   names rules/template rather than common context.
-- **Proposed content:** explain that OpenSpec owns its schema, artifact paths,
-  instruction output, task progress, validation, and archive mechanics; the
-  Governance Kit owns authority, lifecycle routing, review, acceptance,
-  roadmap effects, evidence, and checkpoints; explicit owner Direction,
-  approved artifacts, Governance, and CLI-controlled state remain controlling;
-  context and operation guidance are prompt inputs, never permission, state,
-  task completion, validation, or evidence; repository identity, architecture,
-  commands, paths, and conventions remain project-owned.
+- **Provisional injected text:**
+
+  > OpenSpec owns schema, artifact paths, instruction output, task progress,
+  > validation, and archive mechanics. When a Governance Kit workflow is
+  > active, its governed frame and wrapper retain authority, lifecycle routing,
+  > review, acceptance, evidence, roadmap, and checkpoint ownership. Canonical
+  > requirements remain in root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, the
+  > applicable standards selected there, and the active `osgk-*` wrapper; this
+  > context summarizes rather than replaces those owners. Context and artifact
+  > rules are prompt-level constraints, and operation guidance is advisory;
+  > none grants permission, changes CLI state or resolved paths, satisfies
+  > artifacts or tasks, or proves completion. Keep repository identity,
+  > architecture, commands, paths, and conventions in project-owned
+  > instructions. For substantive human- or agent-facing writing, preserve
+  > required OpenSpec structure and write for a fresh reader: lead with the
+  > outcome, use precise plain language, make decisions, conditions, actions,
+  > and consequences explicit, and remove ambiguity and unnecessary
+  > repetition.
 - **Retained owner and removal candidate:** G01-G10, K01-K03, S18-S24, and all
   lifecycle gates remain. After proof, consolidate only exact repeated
   precedence explanations in wrapper-local prose; never remove the authority,
@@ -1213,11 +1249,13 @@ thresholds, and order exact before any harness or candidate mutation.
 - **Expected benefit:** one visible neutral responsibility boundary across all
   instruction channels, fewer inconsistent restatements, and reduced risk of
   treating injected advice as authority.
-- **Evidence:** `V7`-`V12`; generated Explore, Propose, and Update inspection;
-  `R1`, `R5`, `R6`; matched applicable and irrelevant commands. Report Update
-  as unproved unless a real invocation demonstrates common-context use; do not
-  infer consumption from JSON availability. Any source-identity leak,
-  authority regression, or claim that context proves completion fails.
+- **Evidence:** `V7`-`V12`; the complete generated-workflow consumption
+  inventory; `R1`, `R2`, `R4`-`R6`; matched applicable, writing-heavy,
+  no-writing, and irrelevant commands. Report Update, Sync, and Verify common-
+  context behavior as unproved unless a real invocation demonstrates use; do
+  not infer consumption from packet availability. Any source-identity leak,
+  authority regression, focus regression, or claim that context proves
+  completion fails.
 - **Risk and rollback:** the short context could look authoritative or become
   another policy copy. Keep it explicitly subordinate; rollback removes the
   `context` value and restores any owner-confirmed consolidated source text.
@@ -1226,11 +1264,12 @@ thresholds, and order exact before any harness or candidate mutation.
 
 - **Destination and timing:** `rules.proposal`, visible only in Proposal
   instructions.
-- **Proposed content:** require one coherent safe outcome with explicit
-  boundaries and dependency closure; notice every durable documentation
-  effect and identify the affected audience; include stable Automated Evidence
-  and Human Acceptance plans with a primary real-use scenario; preserve a
-  roadmap trace only when the change is roadmap-linked.
+- **Provisional injected text:**
+
+  > In addition to OpenSpec's required proposal content, define one coherent,
+  > safely deliverable outcome with explicit boundaries and dependency
+  > closure. Identify enduring documentation effects and stable automated-
+  > evidence and human-acceptance plans.
 - **Retained owner and removal candidate:** S03, S06, S22-S23, S25-S26,
   Change Initiate, Plan Review, and the evidence template remain. After proof,
   consolidate only exact first-pass reminders duplicated in Change Initiate;
@@ -1238,67 +1277,74 @@ thresholds, and order exact before any harness or candidate mutation.
 - **Expected benefit:** fewer incomplete first proposals and fewer correction
   cycles for scope, documentation, evidence, acceptance, or trace omissions.
 - **Evidence:** `V7`; `R2`, `R3`, `R5`, `R6`; normal, documentation-impact,
-  roadmap-linked, and unrelated project scenarios.
+  roadmap-linked, no-documentation, and unrelated project scenarios. Reject
+  the item if governance additions displace required OpenSpec Proposal content.
 - **Risk and rollback:** Proposal could become overlong or mirror strategy.
   Score instruction/artifact volume and reject mirrored roadmap detail.
   Rollback removes Proposal rules and restores any consolidated reminder.
 
 ### Candidate C03 — Design documentation-plan rule
 
-- **Destination and timing:** `rules.design`, visible only in Design
-  instructions when enduring documentation changes are non-`NONE`.
-- **Proposed content:** for each affected behavior, interface, workflow,
-  decision, or removal, name the audience and lasting need, complete document
-  and location, `ADD`/`UPDATE`/`MOVE`/`DELETE`/`SPLIT`/`NONE` action, references
-  to update, and focused proof; justify `NONE` and record deferral owner/risk.
+- **Destination and timing:** `rules.design`, visible in every Design
+  instruction but applicable only when enduring documentation is affected.
+- **Provisional injected text:**
+
+  > In addition to OpenSpec's required architecture and design content, when
+  > enduring documentation is affected, record the audience and need, intended
+  > document and location, `ADD`/`UPDATE`/`MOVE`/`DELETE`/`SPLIT`/`NONE` action,
+  > references to update, and focused proof; justify `NONE`.
 - **Retained owner and removal candidate:** S06-S11, Change Initiate, Execute,
   Review, and Manage Documentation remain. After proof, consolidate only the
   exact field list where it is repeated in lifecycle prose; retain ownership,
   reader, and correction rules.
 - **Expected benefit:** a single complete planning handoff and deterministic
   trace from design to tasks without copying the documentation standard.
-- **Evidence:** `V9`; `R2`, `R3`, `R6`; changes with documentation, justified
-  `NONE`, removal/link effects, and project-specific locations.
+- **Evidence:** `V9`; `R2`, `R3`, `R6`; technical-design-heavy changes,
+  changes with documentation, justified `NONE`, removal/link effects, and
+  project-specific locations. Any loss of architecture, alternatives, risks,
+  migration, or other required Design content is a focus regression and fails.
 - **Risk and rollback:** agents may add ceremonial plans. Rubric requires
   concrete enduring knowledge and rejects invented docs. Rollback removes the
   Design rule and restores consolidated text.
 
-### Candidate C04 — Conditional Design upstream-composition rule
+### Provisional rejection C04 — Conditional Design upstream-composition rule
 
-- **Destination and timing:** `rules.design`, only when the change wraps or
-  extends an upstream workflow.
-- **Proposed content:** record behavior delegated upstream unchanged, the
-  smallest governance-specific delta, any evidenced gap, rejected composition
-  options, the smallest approved duplication, maintenance/divergence risk,
-  focused proof, and the upstream-version reconsideration trigger.
+- **Decision:** Do not include this rule in the provisional reusable default.
+- **Reason:** The general compose-upstream principle is portable, but the
+  mapped need is driven mainly by maintaining this kit's OpenSpec wrappers.
+  An always-visible conditional Design rule would add another mental model and
+  may create irrelevant sections in ordinary adopter projects.
 - **Retained owner and removal candidate:** S01-S02, S17, the governed-work
   specification, and Plan/Change Review retain enforcement. After proof,
   consolidate only exact artifact-authoring reminders, not the standard's
   exception or review rules.
-- **Expected benefit:** earlier responsibility maps and less duplicate
-  lifecycle machinery.
-- **Evidence:** `V9`; `R2`, `R5`, `R6`; one wrapper, one genuine-gap, and one
-  irrelevant non-wrapper scenario.
-- **Risk and rollback:** irrelevant plans may receive unnecessary sections.
-  Require conditional visibility/behavior and reject boilerplate. Rollback
-  removes the rule and restores consolidated text.
+- **Reconsideration evidence:** only a repeated project-neutral composition gap
+  in the bounded session audit may return C04 for owner consideration. A later
+  evaluation would still require wrapper, genuine-gap, and irrelevant
+  non-wrapper scenarios under `V9`, `R2`, `R5`, and `R6`.
+- **Risk and rollback:** premature adoption would create irrelevant plans and
+  duplicate S01/S02. No mutation exists, so rollback is not applicable.
 
 ### Candidate C05 — Tasks documentation/evidence closure rule
 
 - **Destination and timing:** `rules.tasks`, visible only in Tasks
   instructions.
-- **Proposed content:** carry every non-`NONE` Design documentation action and
-  its proof into delivery; carry implementation, cleanup, validation, and
-  evidence preparation needed for the outcome; keep review, Human Acceptance,
-  completion, archive, and roadmap transition out of the implementation task
-  ledger.
+- **Provisional injected text:**
+
+  > In addition to the complete implementation task breakdown, carry every
+  > non-`NONE` planned documentation action and implementation-owned validation
+  > or evidence-preparation activity into explicit tasks. Keep independent
+  > review, human acceptance, archive, and roadmap transitions outside the
+  > implementation ledger.
 - **Retained owner and removal candidate:** S06, S13, S26, Change Initiate,
   Execute, Review, and Complete remain. After proof, consolidate only exact
   ledger-content reminders.
 - **Expected benefit:** fewer lost documentation/proof handoffs and less
   lifecycle work mislabeled as implementation tasks.
-- **Evidence:** `V10`; `R2`, `R3`, `R5`, `R6`; non-empty documentation,
-  justified `NONE`, human acceptance, and archive-only scenarios.
+- **Evidence:** `V10`; `R2`, `R3`, `R5`, `R6`; implementation-heavy,
+  non-empty documentation, justified `NONE`, human acceptance, and archive-only
+  scenarios. Any loss of the complete technical implementation breakdown is a
+  focus regression and fails.
 - **Risk and rollback:** too many ceremonial tasks or accidental omission of
   execution-owned evidence preparation. Rubric distinguishes preparation from
   review/acceptance. Rollback removes Tasks rules and restores consolidated
@@ -1306,24 +1352,32 @@ thresholds, and order exact before any harness or candidate mutation.
 
 ### Candidate C06 — Apply documentation and evidence closure guidance
 
-- **Destination and timing:** `operations.apply.guidance`, visible only in
-  Apply. Future evaluation must separately invoke generated Verify, preserve
-  the exact Apply instruction JSON it consumes, and prove that Verify observed
-  the same guidance rather than assuming that relationship from configuration.
-- **Proposed content:** complete planned documentation, cleanup, validation,
-  and evidence-preparation tasks with observable proof; run the required
-  fresh-reader check for substantive writing; do not mark a task complete from
-  context/guidance or planned proof alone; preserve limitations and leave
-  independent review and Human Acceptance pending.
+- **Destination and timing:** `operations.apply.guidance`, directly consumed
+  only by Apply. Generated Verify receives the reused Apply packet but is not
+  instructed to consume common context or Apply guidance; future proof records
+  packet visibility and non-interference, not Verify behavioral coverage.
+- **Provisional injected text:**
+
+  > While completing all built-in Apply work, also close planned
+  > documentation, cleanup, validation, and evidence-preparation tasks with
+  > observable proof; never mark a task complete from instructions or planned
+  > proof alone.
+
+  > When Apply creates or substantially revises documentation, apply the common
+  > writing rule and complete the required fresh-reader check before marking
+  > the work complete; preserve limitations and leave independent review and
+  > human acceptance pending.
 - **Retained owner and removal candidate:** S09, S25-S26, Change Execute, and
   Change Review remain enforceable owners. After proof, consolidate only exact
   advisory repetition in Execute, never its authority, correction, reader,
   evidence, task-completion, checkpoint, or review-handoff duties.
 - **Expected benefit:** better task/proof closure when Apply is composed and
   fewer premature completion claims.
-- **Evidence:** `V11` plus a separate Verify invocation; `R2`, `R3`, `R5`,
-  `R7`; normal, omission-prone, conflicting guidance, and irrelevant status
-  scenarios.
+- **Evidence:** `V11` plus a separate Verify packet observation; `R2`, `R3`,
+  `R5`, `R7`; normal, writing-heavy, no-writing, omission-prone, conflicting-
+  guidance, and irrelevant-status scenarios. Apply must still complete every
+  built-in implementation task; Verify packet visibility cannot count as
+  guidance consumption.
 - **Risk and rollback:** advisory guidance could be mistaken for evidence or
   duplicate Apply's task loop. The precedence sentence and retained Execute
   gate are critical. Rollback removes Apply guidance and restores consolidated
@@ -1353,6 +1407,18 @@ thresholds, and order exact before any harness or candidate mutation.
   look like permission or encourage bypassing those guards.
 - **Evidence / risk / rollback:** `V12`, L19-L21, `R1`, `R5`. No mutation, so
   rollback is not applicable.
+
+### Unsupported channel R03 — Direct Verify guidance
+
+- **Decision:** Do not propose a Verify-specific reusable injection.
+- **Reason:** OpenSpec 1.8 supports operation guidance only for Apply and
+  Archive. Generated Verify requests Apply instruction JSON but explicitly
+  directs consumption only of `contextFiles`; packet visibility for common
+  context or Apply guidance is not a direct Verify behavior contract.
+- **Evidence / risk / rollback:** generated Verify inspection, the OpenSpec
+  `OPERATION_IDS` contract, `V11`, `R1`, and `R5`. Treating Apply guidance as
+  Verify guidance would create false coverage. No mutation, so rollback is not
+  applicable.
 
 ## Complete source coverage manifest
 
@@ -1397,23 +1463,27 @@ c8431019ee637c8fb412e1a7efa27d849fb4afe494773985b8c6506fe05d1454  tests/distribu
 48ff4de91eaf455e67c871b4548155dd999f4165debaf25b2c17cc410498d59b  tests/openspec-preflight.test.mjs
 ```
 
-## Recommendation summary for owner disposition
+## Provisional recommendation summary before the session audit
 
-Recommended candidates, in dependency order:
+Recommended for bounded session-audit assessment, in dependency order:
 
-1. C01 — Common responsibility and precedence context.
+1. C01 — Common responsibility and precedence context, including canonical-
+   owner provenance and compact fresh-reader writing guidance.
 2. C02 — Proposal governance-quality rules.
 3. C03 — Design documentation-plan rule.
-4. C04 — Conditional Design upstream-composition rule.
-5. C05 — Tasks documentation/evidence closure rule.
-6. C06 — Apply documentation and evidence closure guidance.
+4. C05 — Tasks documentation/evidence closure rule.
+5. C06 — Apply documentation and evidence closure guidance.
 
 Recommended rejections:
 
+- C04 — Conditional Design upstream-composition rule, provisionally, because
+  project-neutral value outside kit/integration maintenance is unproved.
 - R01 Specs rules, because OpenSpec 1.8 already owns the artifact mechanics and
   OSGK's remaining checks are enforceable lifecycle behavior.
 - R02 Archive guidance, because advisory text would add authority ambiguity at
   a guard-heavy boundary.
+- R03 direct Verify guidance, because OpenSpec 1.8 provides no such channel and
+  Apply-packet visibility does not prove Verify consumption.
 
 Recommended retention:
 
@@ -1426,6 +1496,9 @@ Recommended retention:
 - Keep repository identity, architecture, commands, paths, and conventions in
   project-owned instructions/configuration, never the reusable template.
 
-The next eligible action after owner disposition is Change Update for only the
-accepted/revised candidates, followed by stable Plan Review. Evaluation-harness
-work remains blocked until that corrected plan is stable.
+Final candidate disposition is contingent on group 6's bounded recent-session
+audit and fresh-reader check. That audit may support, reject, or leave
+insufficient evidence for any provisional item; it cannot prove improvement.
+After final owner disposition, Change Update makes only the accepted/revised
+candidates canonical, followed by stable Plan Review. Evaluation-harness work
+remains blocked until that corrected plan is stable.

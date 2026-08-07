@@ -96,9 +96,10 @@ Apply and Verify are generated agent workflows, not top-level OpenSpec CLI
 commands. Runtime preflight must not infer support from `openspec apply --help`
 or `openspec verify --help`: OpenSpec 1.8 treats those unknown tokens as
 general-help requests and exits successfully. Apply is contracted through
-`openspec instructions apply --json`; Verify consumes that Apply packet and
-performs advisory agent inspection. Their generated files, discovery, and
-behavior are qualified during the prescribed-tool outcome.
+`openspec instructions apply --json`; Verify requests that packet, explicitly
+uses its `contextFiles`, and performs advisory agent inspection. Other packet
+fields are visible but are not guaranteed Verify inputs. Their generated files,
+discovery, and behavior are qualified during the prescribed-tool outcome.
 
 Track `.openspec-kit/config/openspec-generation/openspec/config.json` with
 `profile: custom`, `delivery: skills`, and:
@@ -206,7 +207,8 @@ names.
 
 ### Use OpenSpec configuration as input, not governance
 
-After the owner accepts the complete guidance mapping, add
+After the bounded session audit is complete and the owner accepts the final
+guidance recommendation, add
 `.openspec-kit/templates/openspec-config.yaml` as the distributable canonical
 baseline and apply the same approved baseline to this source repository's
 `openspec/config.yaml`. Common context may explain the project-neutral
@@ -226,18 +228,26 @@ is already supplied by OpenSpec, must remain enforceable governance, is
 project-specific, belongs in documentation, or is project-neutral OSGK advice
 best delivered at one artifact or operation boundary.
 
-Documentation planning is an explicit candidate because it is durable,
-project-neutral OSGK guidance that upstream artifact prompts may not fully
-supply. The mapping tests a small Proposal reminder to notice durable
-documentation effects, a Design rule to identify audience, document/location,
-add/update/delete action, affected references, and proof, and a Tasks rule to
-carry every non-empty documentation action and check into delivery. It is not
-adopted until the evidence contract proves the allocation improves outcomes.
+The provisional recommendation favors a small common responsibility,
+precedence, canonical-owner, and fresh-reader writing context; one additive
+Proposal rule for a coherent bounded outcome, documentation effects, evidence,
+and acceptance planning; one conditional Design documentation-plan rule; one
+additive Tasks documentation/evidence-closure rule; and concise Apply writing
+and evidence-closure advice. It provisionally omits the conditional
+upstream-composition rule because its value outside kit or integration
+maintenance is uncertain, and it continues to reject Specs rules and Archive
+guidance. Every artifact rule explicitly supplements rather than replaces the
+built-in artifact instruction so documentation or evidence salience cannot
+legitimately displace technical Design content or the complete implementation
+task breakdown.
 
 OpenSpec injects context plus matching artifact rules through `openspec
 instructions <artifact> --json`, context plus Apply guidance through
-`openspec instructions apply --json` (also consumed by Verify), and context
-plus Archive guidance through `openspec instructions archive --json`. Raw
+`openspec instructions apply --json`, and context plus Archive guidance
+through `openspec instructions archive --json`. Generated Verify requests the
+Apply packet but explicitly directs consumption only of `contextFiles`; common
+context and Apply guidance are packet-visible there, not guaranteed Verify
+behavior, and OpenSpec 1.8 provides no Verify-specific guidance channel. Raw
 status, validation, or archive calls do not enforce this text, so OSGK skills
 must retrieve it at their applicable instruction boundary and retain their own
 guards.
@@ -272,10 +282,31 @@ not treated as current reusable instruction surfaces. For each group record:
 
 Present the complete mapping and recommendation to the owner before creating
 the configuration template, changing injected guidance, or removing any
-existing text. The owner may accept, reject, or revise each candidate.
+existing text. Initial owner feedback narrows and revises the recommendation,
+but final disposition is contingent on a bounded audit of recent observable
+outputs from locally available repository-specific Codex and Pi sessions.
 
-That disposition ends the mapping outcome; it does not authorize candidate
-implementation. Change Update must make the selected candidate list, exact
+Before reading session content, freeze the exact repository root, time window,
+eligible workflow/output families, maximum sample, exclusions, writing and
+artifact rubrics, focus-regression checks, and durable evidence fields. Inspect
+only outputs associated with this repository after source-generation checkpoint
+`220c7dc`; exclude every other repository, unrelated conversation, hidden
+reasoning, credentials, and non-output content. When more than 30 sessions
+qualify, select the most recent session from each available artifact-authoring,
+execution/documentation, and verification/review family, then fill the
+remaining slots by descending timestamp and stable session-identifier
+tie-breaker without duplicates. Classify gaps before consulting the provisional
+injection wording. Count a gap as repeated only across different session
+identifiers, then route repeated gaps to common context, one
+matching artifact rule, Apply guidance, a canonical wrapper or standard,
+project-owned instructions, or no injection. Historical sessions select what
+deserves controlled evaluation; they do not prove that an injection improves
+behavior.
+
+The owner may accept, reject, or revise each candidate only after the audit and
+fresh-reader check are presented. That final disposition ends the mapping
+outcome; it does not authorize candidate implementation. Change Update must
+make the selected candidate list, exact
 source/destination paths, proposed text/removals, retained owners, fixtures,
 metrics, and thresholds canonical in the complete plan. Stable Plan Review is
 required before harness construction or candidate mutation.
@@ -327,9 +358,9 @@ Only after explicit confirmation may the duplicate text be removed. Rerun the
 final candidate after removal and stop again before beginning another item.
 Proposal, specs, design, and tasks use matching `openspec instructions
 <artifact> --json`; Apply uses `openspec instructions apply --json`; Verify is
-tested separately while consuming that Apply result; Archive uses `openspec
-instructions archive --json`; common context is observed through every
-supported instruction kind.
+tested separately while receiving that Apply result and explicitly using its
+`contextFiles`; Archive uses `openspec instructions archive --json`. Evidence
+records common-context packet visibility separately from workflow consumption.
 
 ### Adopt 1.8 feature policy at the lifecycle owner
 
@@ -612,17 +643,21 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
    After explicit re-entry, produce the full mapping and recommendation only;
    record the requested and harness-reported actual configuration, change no
    injection or existing guidance, then stop for owner review.
-6. Route the approved mapping through Change Update and stable Plan Review so
-   every selected candidate and proof rule becomes exact plan input.
-7. After that reviewed correction, implement and calibrate the three-condition
+6. Freeze and run the bounded repository-session output audit, revise the
+   provisional recommendation from observable gaps, run its fresh-reader check,
+   and stop for final owner disposition without changing configuration or
+   existing guidance.
+7. Route the finally approved mapping through Change Update and stable Plan
+   Review so every selected candidate and proof rule becomes exact plan input.
+8. After that reviewed correction, implement and calibrate the three-condition
    evaluation harness, present its known-fixture result, and stop for owner
    review.
-8. Evaluate, implement, prove, and obtain owner confirmation for one approved
+9. Evaluate, implement, prove, and obtain owner confirmation for one approved
    instruction item at a time. Create the configuration template only from
    approved text and remove only proved duplicates.
-9. Adopt and prove diagnostics, feature policy, transactional archive, and
+10. Adopt and prove diagnostics, feature policy, transactional archive, and
    documentation as separate outcomes with an owner stop after each.
-10. Run real source commands, repository checks, strict validation,
+11. Run real source commands, repository checks, strict validation,
    documentation review, and final evidence mapping without inferring review or
    acceptance.
 

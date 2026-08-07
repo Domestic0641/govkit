@@ -310,6 +310,78 @@ existing guidance needs restoration because none changed.
   exact-scope inspection reports only `guidance-mapping.md`, `evidence.md`, and
   `tasks.md` changed.
 
+## Guidance recommendation correction and session-audit gate
+
+This section supersedes the earlier outcome section only for current candidate
+recommendations, disposition status, task sequence, and next action. The
+earlier section remains the historical record of what the initial mapping run
+produced and proved.
+
+### Owner direction and corrected recommendation
+
+- After the mapping checkpoint, the owner challenged broad injection as a
+  potentially overwhelming second policy surface and favored brief, high-value
+  cues that retain Governance, standards, and governed wrappers as canonical
+  owners. The owner then directed the recommendation to reflect the decisions
+  reached so far while making final disposition contingent on a recent-session
+  audit.
+- The provisional set is C01 — Common responsibility and precedence context,
+  now including compact canonical-owner provenance and fresh-reader writing
+  guidance; C02 — Proposal governance-quality rules as one additive rule; C03
+  — Design documentation-plan rule as one additive conditional rule; C05 —
+  Tasks documentation/evidence closure rule as one additive rule; and C06 —
+  Apply documentation and evidence closure guidance as two concise execution
+  reminders.
+- C04 — Conditional Design upstream-composition rule is provisionally rejected
+  because its project-neutral value outside kit or integration maintenance is
+  uncertain. R01 Specs rules and R02 Archive guidance remain rejected. R03
+  records that direct Verify guidance is unsupported: Verify receives an Apply
+  packet and explicitly consumes `contextFiles`, while common context and Apply
+  guidance are only packet-visible.
+- The recommendation retains every canonical owner and removes nothing before
+  controlled proof and separate owner confirmation. Artifact rules state that
+  they supplement built-in OpenSpec content so documentation or evidence
+  salience cannot displace technical Design content or the complete
+  implementation task breakdown.
+
+### Frozen audit plan awaiting execution
+
+- The next execution outcome is a read-only audit of locally available Codex
+  and Pi sessions whose recorded root is exactly this repository, whose
+  timestamp falls from the committed-at time of source-generation checkpoint
+  `220c7dc` through the audit-packet freeze, and
+  that invoked an `openspec-*` or `osgk-*` workflow or created or materially
+  revised an OpenSpec artifact, substantive documentation, evidence, or review
+  output. Use all eligible sessions up to 30. If more exist, sort by timestamp
+  descending with stable session identifier as tie-breaker, select the most
+  recent session from each available artifact-authoring,
+  execution/documentation, and verification/review family, then fill the
+  remaining slots in that order without duplicates until 30 are selected.
+- Before reading output content, execution must freeze the eligible/excluded
+  inventory and preregister G10/S09 writing clarity, required OpenSpec
+  structure, artifact completeness, technical-design and implementation-task
+  balance, documentation closure, evidence truth, repetition,
+  lifecycle/authority, and focus-regression checks. Other repositories,
+  unrelated conversation, hidden reasoning, credentials, and non-output
+  content are excluded.
+- The audit first codes observable gaps without consulting provisional
+  injection wording, then routes repeated gaps to common context, one matching
+  artifact rule, Apply guidance, a canonical wrapper/standard, project-owned
+  instructions, or no injection. The same material failure in outputs from two
+  different eligible session identifiers is a repeated gap; one high-
+  consequence failure remains separately visible for owner judgment.
+- Durable evidence is limited to eligible/excluded counts, stable session
+  identifiers and harness when available, output type, a concise finding or
+  minimal non-sensitive excerpt, rubric result, channel rationale,
+  limitations, and unavailable coverage. Complete transcripts and other-
+  project content are not copied into this change.
+- Historical output can support, reject, or leave insufficient evidence for a
+  candidate, but cannot prove improvement. Final disposition remains with the
+  owner after the audit and a fresh-reader check. No session content has been
+  inspected under this plan, and no configuration, guidance, source removal,
+  evaluation harness, external target, push, publication, or deployment has
+  changed.
+
 ## Remaining evidence
 
 - Automated Evidence 3–6: pending later outcomes.

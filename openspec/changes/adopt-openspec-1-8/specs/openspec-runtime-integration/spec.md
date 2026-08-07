@@ -149,13 +149,31 @@ benefit, evidence, risk, and rollback. It SHALL present the complete
 recommendation to the owner before adding a configuration template, changing
 injected guidance, or removing existing text.
 
-The approved mapping SHALL return through Change Update and stable Plan
-Review. The complete plan SHALL name every selected candidate, exact injected
+The mapping recommendation SHALL remain provisional until implementation
+completes a bounded read-only audit of recent locally available Codex and Pi
+session outputs associated exactly with this repository after the source
+OpenSpec 1.8 generation checkpoint. Before reading those outputs, the audit
+SHALL freeze its root, time window, eligible workflow and output families,
+maximum sample, exclusions, writing and artifact-completeness rubric,
+technical-design and implementation-task balance checks, evidence fields, and
+gap-to-channel routing rules. It SHALL exclude other repositories, unrelated
+conversation, hidden reasoning, credentials, and non-output content.
+
+The audit SHALL code observable gaps before consulting provisional injection
+wording, preserve only the minimum non-sensitive evidence needed to reproduce
+its findings, and distinguish repeated gaps, single high-consequence failures,
+and unavailable coverage. It SHALL treat historical session evidence as
+diagnostic input for candidate selection, never controlled proof that an
+injection improves behavior. Final candidate disposition SHALL remain an owner
+decision after the audit and its fresh-reader check are presented.
+
+The finally dispositioned mapping SHALL return through Change Update and stable
+Plan Review. The complete plan SHALL name every selected candidate, exact injected
 text, source/destination path, removal, retained owner, fixture, metric,
 threshold, and order before harness construction or candidate mutation begins.
 
-After mapping approval, the distributable Governance Kit SHALL provide a
-canonical configuration template containing only approved concise
+After final post-audit mapping approval, the distributable Governance Kit SHALL
+provide a canonical configuration template containing only approved concise
 project-neutral context, applicable artifact-specific quality rules under
 `rules`, and applicable additive Apply or Archive advice under matching
 `operations` guidance. Repository-specific identity, architecture, commands,
@@ -219,10 +237,18 @@ inconclusive or failed candidate.
 
 #### Scenario: Complete guidance recommendation is ready
 - **WHEN** the high-effort mapping classifies every live reusable semantic rule group
-- **THEN** the owner receives the complete destination, retention, removal, benefit, proof, and rollback recommendation before any injection or existing guidance changes
+- **THEN** the owner receives the complete provisional destination, retention, removal, benefit, proof, and rollback recommendation before any injection or existing guidance changes
+
+#### Scenario: Session audit scope is frozen
+- **WHEN** implementation is ready to inspect recent session outputs for guidance gaps
+- **THEN** it first freezes the repository-specific selection boundary, output-only exclusions, rubric, balance checks, sample limit, evidence fields, and channel-routing rules without reading another repository or treating historical outputs as proof of improvement
+
+#### Scenario: Final mapping decision awaits session evidence
+- **WHEN** the owner has supplied initial feedback on the provisional recommendation but the bounded session audit is incomplete
+- **THEN** no candidate receives final disposition and no configuration, guidance, removal, or evaluation-harness work begins
 
 #### Scenario: Mapping candidates are approved
-- **WHEN** the owner dispositions the high-effort mapping recommendation
+- **WHEN** the owner dispositions the audited high-effort mapping recommendation
 - **THEN** candidate implementation remains blocked until exact scope and proof rules pass Change Update and stable Plan Review
 
 #### Scenario: Evaluation harness is uncalibrated
@@ -235,7 +261,7 @@ inconclusive or failed candidate.
 
 #### Scenario: Agent-visible instructions are observed
 - **WHEN** an approved instruction item is applied in an owned test projection
-- **THEN** evidence preserves the exact compatible OpenSpec JSON fields and combined instructions that the agent receives for every affected command, including Verify's consumption of Apply inputs
+- **THEN** evidence preserves the exact compatible OpenSpec JSON fields and combined instructions that the agent receives for every affected command, including Verify's receipt of the Apply packet while distinguishing packet visibility from its explicit `contextFiles` consumption
 
 #### Scenario: Streamlined behavior is not proved better
 - **WHEN** the final candidate has a critical regression, loses required behavior, or provides no measurable compliance, efficiency, or maintainability improvement

@@ -41,8 +41,13 @@ mechanics that upstream now provides safely.
   documentation-planning guidance and every proposed move, reference,
   retention, simplification, or deletion, for owner review before
   implementation.
-- Treat the completed mapping as a decision-producing planning result. After
-  owner disposition, incorporate the exact selected candidates, affected
+- Audit recent repository-specific OpenSpec session outputs against a
+  preregistered writing, artifact-completeness, lifecycle, and focus-balance
+  rubric before final candidate disposition. Treat the mapping recommendation
+  as provisional until that bounded read-only audit is complete; exclude other
+  repositories and private or non-output session content.
+- Treat the audited mapping as a decision-producing planning result. After
+  final owner disposition, incorporate the exact selected candidates, affected
   paths, retained owners, removals, fixtures, and proof thresholds through
   Change Update and stable Plan Review before building the evaluation harness
   or migrating any guidance.
@@ -201,8 +206,12 @@ mechanics that upstream now provides safely.
 ### Automated Evidence 3: Every instruction migration produces a measured improvement
 
 - **Check:** First inventory every live reusable guidance surface and present a
-  statement-level destination/removal recommendation for owner approval. For
-  each item then made exact by Change Update and stable Plan Review, use an
+  statement-level destination/removal recommendation for provisional owner
+  feedback. Before final disposition, audit the bounded recent repository-
+  specific session-output set against the preregistered writing, artifact,
+  lifecycle, and focus-balance rubric and revise the recommendation from
+  observable repeated gaps. For each finally selected item then made exact by
+  Change Update and stable Plan Review, use an
   automated harness to create frozen
   baseline, injection-only, and final-candidate projections; capture the exact
   instruction JSON and combined agent-visible text; run matched fresh-agent
@@ -211,7 +220,8 @@ mechanics that upstream now provides safely.
   condition; and score critical compliance, artifact
   quality, first-pass success, correction cycles, tool calls, instruction
   volume, duplicated sources, and maintenance surfaces. Test Verify separately
-  against the Apply instruction result it consumes.
+  against the Apply instruction result it requests, distinguishing raw-packet
+  visibility from explicit `contextFiles` consumption.
 - **Expected result:** Every injection appears only in its supported output and
   every proposed governance deletion has a retained owner. The final candidate
   has no critical failure, is equal or better on every required behavior, and
@@ -219,8 +229,10 @@ mechanics that upstream now provides safely.
   reproducible inputs, scores, variability, limitations, and rollback remain
   reviewable. The preregistered aggregation, 10% materiality, tie,
   complete-matrix infrastructure-rerun, and fallback-claim rules govern every
-  classification. Owner confirmation is required before old text is retired or the
-  next item begins; an unproved item is revised, retained, or rejected.
+  classification. The session audit is reproducibly bounded, excludes other
+  repositories and non-output content, and is treated only as candidate-
+  selection evidence. Owner confirmation is required before old text is retired
+  or the next item begins; an unproved item is revised, retained, or rejected.
 
 ### Automated Evidence 4: OpenSpec 1.8 lifecycle features fail and succeed at the right boundaries
 
