@@ -19,10 +19,14 @@ state-changing canaries before every ordinary mutation.
 
 The kit SHALL maintain a durable project qualification record keyed by exact
 runtime version, canonical executable/package identity, platform/architecture,
-compatibility-contract revision, generated-shape revision, and selected tools.
+repository/installation identity, compatibility-contract revision,
+generated-shape revision, and selected tools.
 Any key or required-output drift SHALL invalidate it. Prerelease and new-major
 runtimes SHALL require explicit owner-reviewed requalification; a missing,
 stale, mismatched, or failed record SHALL stop governed mutation.
+Only an empty schema/template MAY be distributed. Successful qualification
+evidence SHALL remain target-local and outside the kit payload; copied source
+or other-installation evidence SHALL NOT qualify a target.
 
 The source adoption SHALL preserve upstream's bare `openspec` command contract
 and SHALL NOT add a private launcher, bundled runtime, product package
@@ -60,10 +64,12 @@ configuration. A future isolated runtime requires a separate governed outcome.
 ### Requirement: Supported prescribed-tool agent integration
 The source repository SHALL generate its upstream OpenSpec integration through
 supported OpenSpec CLI and configuration surfaces. A small human-editable
-compatibility contract SHALL declare the installation minimum, the proved
-supported tool IDs and repository-local discovery facts, and the selected tool
-subset. The initial supported set SHALL be Codex and Pi after each is qualified
-against 1.8.0, and the source selection SHALL be Codex. The selected list SHALL
+compatibility contract SHALL declare the installation minimum, prescribed
+candidate tool IDs, the separately proved supported IDs and repository-local
+discovery facts, and the selected tool subset. Codex and Pi SHALL begin as
+candidates; each SHALL enter the supported set only after its real
+qualification against 1.8.0, and Codex SHALL enter the source selection only
+after it passes. The selected list SHALL
 drive both supported OpenSpec setup and the later installer's OSGK projection,
 with shared roots deduplicated and unknown, empty, global-only, or unqualified
 selections refused.
@@ -73,6 +79,12 @@ inspection or packet simulation alone. Each supported tool SHALL pass actual
 repository-local discovery and public fresh-session workflow trials. If the Pi
 harness or another prescribed harness cannot run those trials, implementation
 SHALL stop for plan correction rather than weaken the support claim.
+
+Initial qualification SHALL run candidate generation, discovery, and
+fresh-session trials in owned canaries before writing the successful keyed
+record. Direct source `init` or `update` SHALL occur only after Codex is proved,
+selected, and covered by that record; the direct result SHALL then recheck the
+key and invalidate it on drift.
 
 The source SHALL use skills-only delivery and one tracked custom workflow
 selection containing every upstream action composed by the Governance Kit. It
@@ -110,6 +122,14 @@ canary and SHALL NOT supply files copied into the actual repository or target.
 #### Scenario: Supported tool selection changes
 - **WHEN** the owner changes the selected subset to another proved supported tool such as Pi
 - **THEN** the same normalized selection governs OpenSpec setup and later OSGK projection without a private selector or guessed destination
+
+#### Scenario: Candidate tool has not passed real trials
+- **WHEN** Codex, Pi, or another prescribed candidate has only generated-file, root, or packet evidence
+- **THEN** it remains absent from the supported and selected sets until actual discovery and public fresh-session workflow trials pass
+
+#### Scenario: Qualification evidence is transplanted
+- **WHEN** a successful record belongs to another repository or kit installation
+- **THEN** it is rejected and the current installation must create its own qualification evidence
 
 #### Scenario: Selected tools share a root
 - **WHEN** two selected supported tools resolve to the same qualified repository-local skill root

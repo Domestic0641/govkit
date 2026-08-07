@@ -25,7 +25,8 @@ mechanics that upstream now provides safely.
   1.8-generated `.agents/skills/openspec-*` workflows selected through one
   tracked kit-owned generation configuration that isolates only profile,
   workflow selection, and delivery from the user's global config. Define one
-  prescribed, owner-editable list of proved-compatible OpenSpec tool IDs. Run
+  prescribed, owner-editable candidate list and a separately proved-supported
+  subset of OpenSpec tool IDs. Run
   supported OpenSpec setup directly in the repository with that list, and use
   the same selection as the later installer's source of truth for projecting
   OSGK skills to each verified repository-local integration root. Keep the
@@ -179,8 +180,9 @@ mechanics that upstream now provides safely.
   missing, shadowed, unverifiable, older, minimum, and compatible newer cases;
   probe every required command and structured contract before representative
   mutation; bind comprehensive canary results to the exact runtime version,
-  executable/package identity, compatibility-contract revision, platform, and
-  selected tools in a durable project qualification record; and verify no
+  executable/package identity, compatibility-contract revision, platform,
+  repository/installation identity, and selected tools in a durable nonpayload
+  project qualification record; distribute only its empty schema/template; and verify no
   project mutation occurs on failure.
 - **Expected result:** The declared minimum and compatible newer versions
   proceed only when required feature contracts pass. Missing, older,

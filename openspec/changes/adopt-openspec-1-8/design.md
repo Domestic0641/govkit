@@ -67,19 +67,22 @@ own Change Update and Plan Review.
 
 Track `.openspec-kit/config/openspec-compatibility.json` as the small
 human-editable compatibility contract. It declares its schema version, initial
-`minimumOpenSpecVersion: 1.8.0`, supported tool IDs `codex` and `pi`, source
-`selectedTools: [codex]`, and the smallest verified repository-local discovery
-facts OSGK needs for each supported tool. Implementation must verify the exact
-1.8 generation roots before retaining either supported entry. It does not copy
-OpenSpec's complete tool database.
+`minimumOpenSpecVersion: 1.8.0`, prescribed candidate tool IDs `codex` and
+`pi`, an initially empty proved `supportedTools` set, intended source candidate
+`codex`, and the smallest verified repository-local discovery facts OSGK needs.
+Only after real qualification may a candidate enter `supportedTools` and the
+source `selectedTools`. It does not copy OpenSpec's complete tool database.
 
-Track a separate project-local qualification record under
-`.openspec-kit/state/openspec-runtime-qualification.json`. Its cache key binds
+Distribute only an empty qualification-record schema/template. Write successful
+project evidence under the nonpayload
+`.openspec-kit-state/openspec-runtime-qualification.json`. Its cache key binds
 the exact semantic version, canonical executable and package identity,
 platform/architecture, compatibility-contract revision, generated-shape
-revision, and selected tool set to completed canary evidence and result.
+revision, repository/installation identity, and selected tool set to completed
+canary evidence and result.
 Changing any key invalidates the record. The record preserves evidence; it
-does not select a runtime or replace the compatibility contract.
+does not select a runtime or replace the compatibility contract, and neither
+source-machine nor target-machine successful evidence is distributed.
 
 Governed OpenSpec mutation resolves `openspec` from the invoking environment's
 `PATH`, canonicalizes the executable path where supported, runs `openspec

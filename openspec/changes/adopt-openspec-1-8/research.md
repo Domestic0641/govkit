@@ -132,11 +132,12 @@ human prompts or retry with broader flags.
 **Accurate, but not suitable here.** Version 1.7 added npm update offers and a
 machine-wide `defaultStore` fallback.
 
-**Disposition:** Do not use either. The kit requires exact version 1.8.0 from
-`PATH` and a repo-local planning root. Self-update would bypass review and
+**Disposition:** Do not use either. The kit requires a globally resolved
+runtime at or above its 1.8.0 minimum, plus a successful exact-runtime
+qualification, and a repo-local planning root. Self-update would bypass review and
 could silently change every repository sharing the global CLI; a machine
 default could resolve the wrong planning state. Leave machine configuration
-unchanged and fail on version drift.
+unchanged and fail on below-minimum or unqualified runtime drift.
 
 ## Additional underused 1.8 surfaces
 

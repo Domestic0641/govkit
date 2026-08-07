@@ -637,3 +637,56 @@ become an exact reviewed plan input.
   Update. The return review will be focused and context-integrated; no further
   isolated review is warranted unless the correction exposes a genuinely new
   material architecture defect.
+
+## Change Update return: sequence qualification after real tool proof
+
+- **Predecessor and authority:** `ff708c8`; accepted qualification-sequencing,
+  Pi-labeling, transplant-protection, and research-consistency findings.
+- **Correction:** Compatibility configuration now distinguishes prescribed
+  candidates from proved supported and selected tools. Group 2 creates only
+  contracts, bootstrap mechanics, and an empty distributable record
+  schema/template. Group 3 runs candidate generation, discovery, and actual
+  fresh-session trials; only passing candidates enter `supportedTools`, Codex
+  is selected only after passing, and the successful record is written before
+  direct source setup and rechecked afterward.
+- **State boundary:** Successful qualification evidence moves to nonpayload
+  `.openspec-kit-state/`, is keyed by repository/installation identity in
+  addition to runtime and contract facts, and cannot be transplanted. No
+  source-machine success record is distributed.
+- **Documentation:** Research now states the minimum plus qualified-newer
+  policy and no longer treats all version drift as failure.
+- **Changed paths and validation:** `proposal.md`, `research.md`, `design.md`,
+  `tasks.md`, `specs/openspec-runtime-integration/spec.md`, and this record.
+  Strict target validation, planning completeness, stale-claim inspection, and
+  `git diff --check` pass. Return to one focused context-integrated Plan Review;
+  no execution is authorized.
+
+## Focused Plan Review return: qualification sequencing
+
+- **Entry and scope:** Automatic bounded return at `49e2080`, checked in the
+  presiding context as promised. Coverage is limited to the two unresolved
+  findings and the one accepted documentation inconsistency.
+- **Finding 6:** `resolved`. Group 2 creates no successful qualification. It
+  creates the contract, bootstrap mechanism, and empty schema/template only.
+  Successful evidence is written in group 3 after candidate generation,
+  discovery, and real fresh-session trials, before direct source setup, and is
+  rechecked afterward. The record includes repository/installation identity,
+  lives outside the distributable payload, and rejects transplantation.
+- **Finding 7:** `resolved`. Codex and Pi begin as candidates. Neither enters
+  `supportedTools`; Codex does not enter `selectedTools`; until actual real
+  trials pass. Unavailable or failing Pi returns through Change Update rather
+  than being labeled supported from structural evidence.
+- **Documentation inconsistency:** `resolved`. Current research consistently
+  states minimum 1.8.0 plus exact-runtime qualification for compatible newer
+  versions.
+- **Validation and applicability:** Strict target validation, planning-complete
+  status, stale-claim search, direct changed-requirement scenario preservation,
+  `git diff --check`, and clean-worktree verification pass under the locally
+  resolved 1.6.0 CLI. No 1.8 execution result is inferred.
+- **Result:** `Stable`. The complete plan is coherent, roadmap-aligned,
+  archive-applicable, and Apply-ready subject to its explicit global-runtime
+  prerequisite and discrete owner stops. Execution must stop before semantic
+  guidance mapping so the owner can select high effort, and mapping results
+  must return through Change Update and stable Plan Review before any candidate
+  migration. No package installation, implementation, mapping, target access,
+  acceptance, archive, push, or publication is authorized by this review.
