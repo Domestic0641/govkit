@@ -1,5 +1,5 @@
 ---
-name: roadmap-develop
+name: osgk-roadmap-develop
 description: Research, author, maintain, and internally review one strategic roadmap objective without initiating implementation.
 ---
 

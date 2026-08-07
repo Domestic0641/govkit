@@ -11,7 +11,7 @@ worktree.
 | Need | Start here |
 | --- | --- |
 | Understand the repository and distributable payload | [Root README](../README.md) |
-| Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.codex/skills/`](../README.md#generated-openspec-integration) |
+| Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.agents/skills/openspec-*/`](../README.md#generated-openspec-integration) |
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Understand active strategy | [OpenSpec Governance Kit v1 roadmap](../roadmaps/openspec-governance-kit-v1-roadmap.md) |
@@ -28,7 +28,7 @@ worktree.
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
 | Configure isolated Stage 1 reviewers and documentation fresh readers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
-| Find the reusable workflow procedures | [Kit-delivered skills](../.agents/skills/) |
+| Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
 
 These kit-owned surfaces may change only through governed work that explicitly
 develops the kit in this source repository.
@@ -38,8 +38,8 @@ develops the kit in this source repository.
 | Record | Location and governing route |
 | --- | --- |
 | Accepted requirements | [`openspec/specs/`](../openspec/specs/), revised through an OpenSpec change |
-| Active and archived changes, plans, and evidence | [`openspec/changes/`](../openspec/changes/), managed through the applicable `change-*` skill |
-| Active and archived multi-change strategy | [`roadmaps/`](../roadmaps/), managed through `roadmap-develop` and authorized completion effects |
+| Active and archived changes, plans, and evidence | [`openspec/changes/`](../openspec/changes/), managed through the applicable `osgk-change-*` skill |
+| Active and archived multi-change strategy | [`roadmaps/`](../roadmaps/), managed through `osgk-roadmap-develop` and authorized completion effects |
 
 This is a curated index, not a generated list of every Markdown file. Update it
 in the same task that adds, moves, renames, or removes an important durable

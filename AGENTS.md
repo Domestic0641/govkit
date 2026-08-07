@@ -16,11 +16,12 @@ Orient before acting:
 - `roadmaps/` contains active strategy and any supporting decision context.
 - `openspec/` contains active and archived changes, canonical specifications,
   planning artifacts, and durable evidence.
-- `.openspec-kit/` and `.agents/skills/` contain the distributable kit. Read
-  `.openspec-kit/distribution.txt` for the exact payload boundary.
-- `.codex/skills/` contains OpenSpec-generated Codex integration for this
+- `.openspec-kit/` and `.agents/skills/osgk-*/` contain the distributable kit.
+  Read `.openspec-kit/distribution.txt` for the exact payload boundary.
+- `.agents/skills/openspec-*/` contains OpenSpec-generated integration for this
   source worktree, not custom or distributable Governance Kit workflows. Read
-  `README.md#generated-openspec-integration` for the canonical explanation.
+  the source `README.md#generated-openspec-integration` section for the
+  canonical explanation.
 - Root documentation describes this source repository and its maintenance work;
   the kit's installed-user orientation begins at `.openspec-kit/README.md`.
 - For the project documentation index and links to the local placement map,
@@ -64,10 +65,11 @@ these triggers or when unsure this kernel permits an action.
     consequential decision whose complete rule and qualified result are not
     already established.
 - Repository state is evidence and never activates a phase. Use
-  `roadmap-develop` for strategy, `change-initiate` for a durable bounded
-  outcome, `change-update` for a complete-plan correction,
-  `change-execute` for approved delivery, `change-review` for completed
-  delivery, and `change-complete` only after review and explicit acceptance.
+  `osgk-roadmap-develop` for strategy, `osgk-change-initiate` for a durable
+  bounded outcome, `osgk-change-update` for a complete-plan correction,
+  `osgk-change-execute` for approved delivery, `osgk-change-review` for
+  completed delivery, and `osgk-change-complete` only after review and explicit
+  acceptance.
 - Before mutation, emit the complete state declaration established for the
   frame, including lifecycle position and exact approved scope. If that
   declaration or its authority is not reliable, read Governance first. Change

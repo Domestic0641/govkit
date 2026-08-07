@@ -282,14 +282,14 @@ parent phase.
 
 Follow the selected skill and only its qualified scope:
 
-- [Roadmap Develop](../.agents/skills/roadmap-develop/SKILL.md)
-- [Change Initiate](../.agents/skills/change-initiate/SKILL.md)
-- [Plan Review](../.agents/skills/plan-review/SKILL.md)
-- [Change Update](../.agents/skills/change-update/SKILL.md)
-- [Change Execute](../.agents/skills/change-execute/SKILL.md)
-- [Change Review](../.agents/skills/change-review/SKILL.md)
-- [Change Complete](../.agents/skills/change-complete/SKILL.md)
-- [Manage Documentation](../.agents/skills/manage-documentation/SKILL.md)
+- [Roadmap Develop](../.agents/skills/osgk-roadmap-develop/SKILL.md)
+- [Change Initiate](../.agents/skills/osgk-change-initiate/SKILL.md)
+- [Plan Review](../.agents/skills/osgk-plan-review/SKILL.md)
+- [Change Update](../.agents/skills/osgk-change-update/SKILL.md)
+- [Change Execute](../.agents/skills/osgk-change-execute/SKILL.md)
+- [Change Review](../.agents/skills/osgk-change-review/SKILL.md)
+- [Change Complete](../.agents/skills/osgk-change-complete/SKILL.md)
+- [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md)
 
 Every selected skill reads root `AGENTS.md`. It reads this complete contract
 when the managed kernel requires it; otherwise it inherits the reliable frame

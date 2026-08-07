@@ -10,14 +10,14 @@ Classify the target before applying the rest of this standard:
 
 - **Project documentation** helps people or agents use, understand, operate,
   support, or safely change one project. Governed changes normally update it as
-  part of delivery. `manage-documentation` may improve it separately when the
+  part of delivery. `osgk-manage-documentation` may improve it separately when the
   result preserves established behavior and governed decisions.
 - **Kit documentation** is project documentation produced by the Governance
   Kit source repository for people and agents who use the kit. Change it only
   through governed kit-source work.
 - **OpenSpec and roadmap records** capture accepted requirements, change plans,
   evidence, acceptance, and multi-change strategy. Always create and revise
-  these records through the applicable change skill or `roadmap-develop`.
+  these records through the applicable change skill or `osgk-roadmap-develop`.
 
 A project using the kit owns its README, `docs/`, project instructions,
 code-facing reference, and any project-owned skills. It does not own installed

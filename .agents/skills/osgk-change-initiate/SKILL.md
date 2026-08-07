@@ -1,5 +1,5 @@
 ---
-name: change-initiate
+name: osgk-change-initiate
 description: Turn one authorized outcome into a complete checkpointed OpenSpec plan and hand it automatically to Plan Review Preflight.
 ---
 

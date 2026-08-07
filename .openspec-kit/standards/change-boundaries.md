@@ -67,7 +67,7 @@ A correction stays in the current change when it still produces the same
 outcome, fits the same roadmap item when one exists, and can be delivered and
 proved in the same execution.
 
-Use `change-update` when owner feedback, observed behavior, or new information
+Use `osgk-change-update` when owner feedback, observed behavior, or new information
 makes the approved plan materially inaccurate. Update the affected
 requirements, decisions, tasks, evidence, acceptance, or approach so the plan
 describes the corrected result. Ordinary implementation detail already

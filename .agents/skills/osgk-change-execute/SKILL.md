@@ -1,5 +1,5 @@
 ---
-name: change-execute
+name: osgk-change-execute
 description: Implement or resume one stable Plan-Reviewed OpenSpec change through complete delivery, evidence, checkpoint, and Change Review Preflight.
 ---
 

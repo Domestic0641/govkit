@@ -9,7 +9,8 @@ The distributable payload has two roots:
 
 - `.openspec-kit/` contains Governance, standards, owner guidance,
   configuration, and blank templates.
-- `.agents/skills/` contains the eight kit-delivered workflows.
+- `.agents/skills/osgk-*/` contains the eight kit-delivered workflows. Generated
+  `openspec-*` and other project-owned skills are outside the kit payload.
 
 Everything else belongs to the project. The kit does not own project source,
 documentation, roadmaps, OpenSpec records, or root instructions outside the
@@ -25,15 +26,15 @@ requalification. Repository state is evidence; it never activates a phase.
 
 ## Use the primary actions
 
-1. [Roadmap Develop](../.agents/skills/roadmap-develop/SKILL.md) develops and
+1. [Roadmap Develop](../.agents/skills/osgk-roadmap-develop/SKILL.md) develops and
    internally reviews strategy for an objective needing several changes.
-2. [Change Initiate](../.agents/skills/change-initiate/SKILL.md) creates the
+2. [Change Initiate](../.agents/skills/osgk-change-initiate/SKILL.md) creates the
    first complete plan and hands it to Plan Review Preflight.
-3. [Change Execute](../.agents/skills/change-execute/SKILL.md) implements one
+3. [Change Execute](../.agents/skills/osgk-change-execute/SKILL.md) implements one
    stable approved plan and hands delivery to Change Review Preflight.
-4. [Change Review](../.agents/skills/change-review/SKILL.md) verifies delivery,
+4. [Change Review](../.agents/skills/osgk-change-review/SKILL.md) verifies delivery,
    dispositions findings, and guides remaining Human Acceptance.
-5. [Change Complete](../.agents/skills/change-complete/SKILL.md) synchronizes
+5. [Change Complete](../.agents/skills/osgk-change-complete/SKILL.md) synchronizes
    accepted specs, archives, and applies authorized roadmap effects only after
    stable review and explicit acceptance.
 
@@ -45,12 +46,12 @@ useful.
 
 Supporting actions:
 
-- [Plan Review](../.agents/skills/plan-review/SKILL.md) owns every complete-plan
+- [Plan Review](../.agents/skills/osgk-plan-review/SKILL.md) owns every complete-plan
   review gate and never edits the plan or authorizes execution.
-- [Change Update](../.agents/skills/change-update/SKILL.md) applies one
+- [Change Update](../.agents/skills/osgk-change-update/SKILL.md) applies one
   qualified complete-plan correction and returns it to Plan Review; it does not
   duplicate Stage 2 assessment or decide that its own correction is stable.
-- [Manage Documentation](../.agents/skills/manage-documentation/SKILL.md)
+- [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md)
   assesses documentation and applies only exact approved documentation-only
   updates that preserve behavior and governed decisions.
 

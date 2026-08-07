@@ -1,5 +1,5 @@
 ---
-name: change-review
+name: osgk-change-review
 description: Verify one completed OpenSpec delivery through isolated or bounded Stage 1 and presiding Stage 2, then resolve acceptance readiness.
 ---
 

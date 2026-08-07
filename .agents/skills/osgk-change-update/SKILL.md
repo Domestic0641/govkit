@@ -1,5 +1,5 @@
 ---
-name: change-update
+name: osgk-change-update
 description: Apply one qualified correction to an existing complete OpenSpec plan and return an exact scope packet to Plan Review.
 ---
 

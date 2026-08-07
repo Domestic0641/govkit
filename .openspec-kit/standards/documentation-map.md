@@ -49,13 +49,13 @@ Examples:
 | Content | Location | Governing owner |
 | --- | --- | --- |
 | Accepted behavior | `openspec/specs/` | An approved OpenSpec change |
-| Active change work and evidence | `openspec/changes/<change>/` | The applicable `change-*` skill |
-| Archived change work | `openspec/changes/archive/` | `change-complete` |
-| Active multi-change strategy | `roadmaps/` | `roadmap-develop` and authorized completion effects |
-| Archived strategy | `roadmaps/archive/` | `roadmap-develop` or authorized completion |
+| Active change work and evidence | `openspec/changes/<change>/` | The applicable `osgk-change-*` skill |
+| Archived change work | `openspec/changes/archive/` | `osgk-change-complete` |
+| Active multi-change strategy | `roadmaps/` | `osgk-roadmap-develop` and authorized completion effects |
+| Archived strategy | `roadmaps/archive/` | `osgk-roadmap-develop` or authorized completion |
 
 Create and revise these records only through the applicable change skill or
-`roadmap-develop`.
+`osgk-roadmap-develop`.
 Documentation placement never authorizes creating, revising, accepting,
 synchronizing, or archiving them.
 
@@ -89,7 +89,7 @@ installed it:
 | Content | Installed location |
 | --- | --- |
 | Governance, shared standards, guides, and templates | `.openspec-kit/` |
-| Kit-delivered workflow skills named in the installed kit README | Their named directories under `.agents/skills/` |
+| Kit-delivered workflow skills named in the installed kit README | Their `.agents/skills/osgk-*/` directories |
 
 A project using the kit leaves those kit-owned files unchanged. Project-owned
 skills may share `.agents/skills/`. The documentation standard owns the

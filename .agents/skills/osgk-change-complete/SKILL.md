@@ -1,5 +1,5 @@
 ---
-name: change-complete
+name: osgk-change-complete
 description: Guard, synchronize, archive, and apply only the authorized roadmap effects for one reviewed and explicitly accepted OpenSpec change.
 ---
 

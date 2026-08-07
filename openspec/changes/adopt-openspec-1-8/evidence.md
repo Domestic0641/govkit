@@ -166,6 +166,38 @@ upstream constraint. Rollback is ordinary Git restoration of the compatibility
 file, generated `.agents` additions, and deleted `.codex` files; no global
 machine state needs restoration.
 
+### Noncolliding ownership and distribution
+
+- All eight kit-owned skill directories and frontmatter identities now use the
+  `osgk-*` namespace. Live Governance, managed root instructions, standards,
+  templates, kit guides, source orientation, links, examples, and cross-skill
+  references use the same identities. Historical archives and the two pending
+  successor plans were not rewritten merely for naming parity.
+- `.openspec-kit/distribution.txt` now contains exactly `.openspec-kit/` and
+  `.agents/skills/osgk-*/`. The shared `.agents/skills/` root also contains the
+  ten source-generated `openspec-*` workflows, but those workflows and any
+  other project-owned namespaces are outside the payload.
+- `node --test tests/distribution-boundary.test.mjs` proves the two-entry
+  declaration, the exact eight-skill custom set, matching frontmatter names,
+  absence of unprefixed aliases, and presence-but-exclusion of generated
+  OpenSpec workflows. Its first run caught eight empty legacy directories left
+  by the file moves; those empty aliases were removed and the rerun passed.
+- The documentation fresh-reader check used semantic profile `fresh-reader`,
+  Codex harness, requested and actual `gpt-5.6-terra` with low reasoning, and a
+  read-only restricted packet. The reader correctly distinguished
+  distributable `osgk-*`, generated `openspec-*`, and other project-owned
+  skills. Its medium finding that two broad-directory links did not match
+  their labels was accepted and corrected to the kit workflow index. Lower
+  comments about installer authorization remain with the later installation
+  outcome; the reader did not inspect destinations, skills, or repository
+  state.
+- This removes the identity collision risk without adding a second custom
+  source tree, generated manifest, ownership database, or hash ledger. A later
+  installer may project the canonical namespace only into selected qualified
+  roots and must deduplicate shared roots. Rollback is ordinary Git restoration
+  of the directory names, live references, two-entry declaration, and focused
+  test.
+
 ## Remaining evidence
 
 - Automated Evidence 3–6: pending later outcomes.

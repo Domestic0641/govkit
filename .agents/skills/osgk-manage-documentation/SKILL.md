@@ -1,5 +1,5 @@
 ---
-name: manage-documentation
+name: osgk-manage-documentation
 description: Improve the completeness, accuracy, organization, and effectiveness of project documentation.
 ---
 
@@ -64,7 +64,7 @@ not load it merely because it is listed.
 For a whole-repository assessment of this kit source repository, include root
 `README.md`, the project-owned portion of root `AGENTS.md`, `docs/`,
 `.openspec-kit/`, and the eight kit-delivered skill directories. Exclude
-generated `.codex/skills/`, OpenSpec records, and roadmaps unless explicitly
+generated `.agents/skills/openspec-*/`, OpenSpec records, and roadmaps unless explicitly
 named. This source-repository exception does not authorize standalone edits to
 kit behavior.
 

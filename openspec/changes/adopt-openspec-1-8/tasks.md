@@ -27,10 +27,10 @@
 
 ## 4. Deliver noncolliding skill ownership and distribution
 
-- [ ] 4.1 Rename all eight custom skill directories and frontmatter identities to `osgk-*` atomically and update current root instructions, Governance, standards, templates, documentation, tests, links, examples, and executable cross-skill references without rewriting historical archived evidence merely for naming parity.
-- [ ] 4.2 Change `.openspec-kit/distribution.txt` and its checks to include `.openspec-kit/` plus only `.agents/skills/osgk-*/`; fail on an unprefixed alias, unexpected or missing custom skill, generated `openspec-*` inclusion, or maintenance-content leakage.
-- [ ] 4.3 Verify `.agents/skills/` contains the intended canonical custom `osgk-*`, source-generated `openspec-*`, and unrelated project-owned namespaces while distribution expands only the approved custom namespace; verify later selected-tool roots are managed projections rather than canonical source trees and shared roots are deduplicated.
-- [ ] 4.4 Record Automated Evidence 2, explain the collision/distribution improvement, exact changed paths, limitations, and rollback, then stop for owner review before any guidance mapping activity.
+- [x] 4.1 Rename all eight custom skill directories and frontmatter identities to `osgk-*` atomically and update current root instructions, Governance, standards, templates, documentation, tests, links, examples, and executable cross-skill references without rewriting historical archived evidence merely for naming parity.
+- [x] 4.2 Change `.openspec-kit/distribution.txt` and its checks to include `.openspec-kit/` plus only `.agents/skills/osgk-*/`; fail on an unprefixed alias, unexpected or missing custom skill, generated `openspec-*` inclusion, or maintenance-content leakage.
+- [x] 4.3 Verify `.agents/skills/` contains the intended canonical custom `osgk-*`, source-generated `openspec-*`, and unrelated project-owned namespaces while distribution expands only the approved custom namespace; verify later selected-tool roots are managed projections rather than canonical source trees and shared roots are deduplicated.
+- [x] 4.4 Record Automated Evidence 2, explain the collision/distribution improvement, exact changed paths, limitations, and rollback, then stop for owner review before any guidance mapping activity.
 
 ## 5. Stop, then perform the high-effort guidance mapping outcome
 

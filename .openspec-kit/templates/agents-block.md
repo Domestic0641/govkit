@@ -35,10 +35,11 @@ these triggers or when unsure this kernel permits an action.
     consequential decision whose complete rule and qualified result are not
     already established.
 - Repository state is evidence and never activates a phase. Use
-  `roadmap-develop` for strategy, `change-initiate` for a durable bounded
-  outcome, `change-update` for a complete-plan correction,
-  `change-execute` for approved delivery, `change-review` for completed
-  delivery, and `change-complete` only after review and explicit acceptance.
+  `osgk-roadmap-develop` for strategy, `osgk-change-initiate` for a durable
+  bounded outcome, `osgk-change-update` for a complete-plan correction,
+  `osgk-change-execute` for approved delivery, `osgk-change-review` for
+  completed delivery, and `osgk-change-complete` only after review and explicit
+  acceptance.
 - Before mutation, emit the complete state declaration established for the
   frame, including lifecycle position and exact approved scope. If that
   declaration or its authority is not reliable, read Governance first. Change

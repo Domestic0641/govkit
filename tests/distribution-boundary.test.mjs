@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import test from 'node:test';
+
+const expectedSkills = [
+  'osgk-change-complete',
+  'osgk-change-execute',
+  'osgk-change-initiate',
+  'osgk-change-review',
+  'osgk-change-update',
+  'osgk-manage-documentation',
+  'osgk-plan-review',
+  'osgk-roadmap-develop',
+];
+
+test('distribution declares only the kit root and custom skill namespace', async () => {
+  const entries = (await readFile('.openspec-kit/distribution.txt', 'utf8'))
+    .split(/\r?\n/)
+    .filter(Boolean);
+
+  assert.deepEqual(entries, ['.openspec-kit/', '.agents/skills/osgk-*/']);
+});
+
+test('custom namespace contains every kit skill once and no aliases', async () => {
+  const names = await readdir('.agents/skills');
+  const custom = names.filter((name) => name.startsWith('osgk-')).sort();
+  const generated = names.filter((name) => name.startsWith('openspec-'));
+
+  assert.deepEqual(custom, expectedSkills);
+  assert.ok(generated.length > 0, 'source should contain generated OpenSpec skills');
+  assert.ok(generated.every((name) => !custom.includes(name)));
+
+  for (const name of expectedSkills) {
+    const unprefixed = name.slice('osgk-'.length);
+    assert.ok(!names.includes(unprefixed), `unprefixed alias remains: ${unprefixed}`);
+
+    const skill = await readFile(`.agents/skills/${name}/SKILL.md`, 'utf8');
+    assert.match(skill, new RegExp(`^name: ${name}$`, 'm'));
+  }
+});

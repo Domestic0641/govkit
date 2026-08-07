@@ -12,8 +12,8 @@ and effectiveness of project documentation. It works in two ways:
   contributor guidance, or assess the whole repository without editing. A
   substantial assessment uses a fresh reader before producing recommendations.
 
-Ask the agent to use `manage-documentation` and name the document, topic, area,
-or whole repository you want assessed. Every request starts read-only and
+Ask the agent to use `osgk-manage-documentation` and name the document, topic,
+area, or whole repository you want assessed. Every request starts read-only and
 returns findings, recommendations, and an implementation pathway. If you ask
 for implementation, the agent still waits for approval of the exact
 prompt-driven edit set before changing files.
@@ -23,9 +23,9 @@ exclusions before inspecting content. In this Governance Kit source
 repository, that target automatically includes the root README, the
 content above the `<!-- BEGIN OPENSPEC GOVERNANCE KIT -->` marker in root
 `AGENTS.md`, `docs/`, `.openspec-kit/`, and the skill directories under
-`.agents/skills/` named in `.openspec-kit/README.md`. It excludes generated
-`.codex/skills/`, OpenSpec specifications, change records, evidence, and
-roadmaps unless you explicitly ask to assess them. The agent may consult the
+`.agents/skills/osgk-*/` named in `.openspec-kit/README.md`. It excludes
+generated `.agents/skills/openspec-*/`, OpenSpec specifications, change
+records, evidence, and roadmaps unless you explicitly ask to assess them. The agent may consult the
 minimum current record needed to check a documentation fact without treating
 that record as part of the documentation sweep. The included kit-source
 surfaces are assessment targets only in this standalone action; correcting
@@ -42,22 +42,22 @@ map](../standards/documentation-map.md) without extra configuration.
 Documentation uses the same change workflow and delivery task list as
 implementation:
 
-1. [change-initiate](../../.agents/skills/change-initiate/SKILL.md) decides
+1. [osgk-change-initiate](../../.agents/skills/osgk-change-initiate/SKILL.md) decides
    what future people or agents need to know, where that knowledge should be
    documented, and how the result will be checked. Each documentation action
    becomes a delivery task.
-2. [change-execute](../../.agents/skills/change-execute/SKILL.md) completes
+2. [osgk-change-execute](../../.agents/skills/osgk-change-execute/SKILL.md) completes
    those tasks alongside implementation and obtains a fresh-reader check for
    every substantively new or rewritten documentation surface before
    validation.
-3. [change-review](../../.agents/skills/change-review/SKILL.md) checks the
+3. [osgk-change-review](../../.agents/skills/osgk-change-review/SKILL.md) checks the
    delivered documents, links, writing, and execution evidence independently
    without delegating another reader.
-4. [change-complete](../../.agents/skills/change-complete/SKILL.md) requires
+4. [osgk-change-complete](../../.agents/skills/osgk-change-complete/SKILL.md) requires
    that review and any planned owner acceptance before completion.
 
 If delivery reveals that the plan itself is wrong,
-[change-update](../../.agents/skills/change-update/SKILL.md) corrects the plan
+[osgk-change-update](../../.agents/skills/osgk-change-update/SKILL.md) corrects the plan
 before the changed result is implemented.
 
 The [documentation standard](../standards/documentation.md) defines the
@@ -68,7 +68,7 @@ check.
 
 ## What the standalone action can accomplish
 
-Use [manage-documentation](../../.agents/skills/manage-documentation/SKILL.md)
+Use [osgk-manage-documentation](../../.agents/skills/osgk-manage-documentation/SKILL.md)
 when you want to:
 
 - fill missing documentation or correct inaccurate, outdated, or misleading

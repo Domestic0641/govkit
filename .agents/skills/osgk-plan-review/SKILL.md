@@ -1,5 +1,5 @@
 ---
-name: plan-review
+name: osgk-plan-review
 description: Review one complete Apply-ready OpenSpec plan through proportional isolated or bounded Stage 1 and presiding Stage 2.
 ---
 

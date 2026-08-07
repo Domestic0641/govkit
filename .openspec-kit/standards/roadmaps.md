@@ -39,7 +39,7 @@ work.
 
 ## Preserve important reasoning
 
-Before writing project-owned artifacts, `roadmap-develop` decides whether the
+Before writing project-owned artifacts, `osgk-roadmap-develop` decides whether the
 roadmap can preserve its important background concisely. When research,
 recommendations, trade-offs, rejected paths, or architecture decisions would
 overload the roadmap or be lost, propose an exact support-brief path for owner
@@ -61,7 +61,7 @@ active sequence.
 ## Own and preserve roadmap files
 
 The kit ships blank templates, not a live project roadmap.
-`roadmap-develop` creates `roadmaps/<objective>-roadmap.md` only after examining
+`osgk-roadmap-develop` creates `roadmaps/<objective>-roadmap.md` only after examining
 relevant project evidence and receiving owner approval. Revise that file while
 the objective remains active; Git preserves its history.
 
@@ -76,7 +76,7 @@ wrong or misleading; do not rewrite them merely to mirror every roadmap edit.
 When the final accepted roadmap item realizes the objective, the completion
 workflow may mechanically preserve the roadmap and linked support documents
 together under `roadmaps/archive/` after final acceptance and link checks.
-When the owner abandons or supersedes an objective, `roadmap-develop` owns the
+When the owner abandons or supersedes an objective, `osgk-roadmap-develop` owns the
 strategic decision, replacement or terminal disposition, exact archive set,
 and affected project-owned links. Do not require a final change to pretend an
 abandoned objective was realized.
@@ -92,12 +92,12 @@ status, inter-item boundaries, and later-item relationships. Do not mirror
 change-layer detail back into the roadmap.
 
 The [change-initiate
-skill](../../.agents/skills/change-initiate/SKILL.md) owns eligibility and
+skill](../../.agents/skills/osgk-change-initiate/SKILL.md) owns eligibility and
 procedure for turning one item into an apply-ready change. The [change-update
-skill](../../.agents/skills/change-update/SKILL.md) owns approved material
+skill](../../.agents/skills/osgk-change-update/SKILL.md) owns approved material
 corrections that retain the roadmap item and coherent change.
 The [change-complete
-skill](../../.agents/skills/change-complete/SKILL.md) owns the guarded
+skill](../../.agents/skills/osgk-change-complete/SKILL.md) owns the guarded
 mechanical transition after accepted delivery, including final-item objective
 archive when its proof is genuine.
 
@@ -107,7 +107,7 @@ standard](operations-and-handoffs.md) owns checkpoint and handoff procedure.
 
 ## When a roadmap item may start and what happens to the next item
 
-Before `change-initiate` starts planning:
+Before `osgk-change-initiate` starts planning:
 
 - **The item is Ready or Active:** use the normal target and approval checks.
 - **The item is Proposed only because a status update was missed:** change it
@@ -124,7 +124,7 @@ Before `change-initiate` starts planning:
   Proposed and leave the normal next-action pointer and dependency gate in
   place.
 
-When `change-complete` finishes an item:
+When `osgk-change-complete` finishes an item:
 
 - **The roadmap declares one Proposed next item:** mark it Ready only when
   every dependency is Done and no owner decision, required plan revision, or
@@ -134,7 +134,7 @@ When `change-complete` finishes an item:
   approved checkpoint:** verify that checkpoint and confirm the pointer
   matches the item's current state. Leave both unchanged.
 
-Use `roadmap-develop` when facts are missing or conflict, more than one next
+Use `osgk-roadmap-develop` when facts are missing or conflict, more than one next
 item is credible, or the objective, outcome, sequence, dependency, boundary,
 planned proof, or acceptance must change. These rules explain the permitted
 roadmap state; they do not by themselves authorize planning, completion, or
