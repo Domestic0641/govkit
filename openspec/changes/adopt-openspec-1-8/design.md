@@ -12,7 +12,7 @@ scenario-loss detection, and a safer transactional archive. Its `core` profile
 does not contain every workflow OSGK composes. Its profile configuration is
 machine-global by default, and generated workflows use the bare `openspec`
 command. The owner selected that global command model with a per-installation
-minimum-version and feature-contract preflight and deferred private packaging.
+exact-version and feature-contract preflight and deferred private packaging.
 The detailed 1.8 evidence and feature dispositions are preserved
 in [research.md](research.md).
 
@@ -26,9 +26,8 @@ own Change Update and Plan Review.
 
 **Goals:**
 
-- Make globally resolved OpenSpec 1.8.0 the initial minimum runtime for this
-  source repository and define the compatible-newer-version contract later
-  installation consumes.
+- Make globally resolved OpenSpec 1.8.0 the exact runtime required by this
+  source repository and the later installation contract.
 - Generate supported source Codex workflows at their canonical 1.8 location
   while preserving their upstream command and permission contract.
 - Let generated `openspec-*` and distributable custom `osgk-*` skills coexist
@@ -51,46 +50,33 @@ own Change Update and Plan Review.
 - Build a custom visual tool selector or use a private initializer API; one
   owner-editable prescribed list drives supported OpenSpec setup and later OSGK
   projection.
-- Require an upgrade beyond the 1.8.0 minimum, self-update OpenSpec, set a
+- Require an upgrade beyond exact 1.8.0, self-update OpenSpec, set a
   default store, install or
   change the global OpenSpec/npm configuration in this source-adoption change.
 - Add a custom OpenSpec schema, reorganize accepted specs, or retire a current
   capability merely to demonstrate a feature.
 - Hand-maintain or rewrite generated upstream workflow prose, package an
-  isolated runtime, or promise compatibility from version comparison alone;
-  this source adoption proves Codex generation and qualifies the prescribed
-  compatibility set against the 1.8.0 minimum.
+  isolated runtime, or promise compatibility with another version; this source
+  adoption proves Codex and Pi generation against exact 1.8.0.
 
 ## Decisions
 
-### Require a minimum compatible globally resolved runtime
+### Require an exact globally resolved runtime
 
 Track `.openspec-kit/config/openspec-compatibility.json` as the small
-human-editable compatibility contract. It declares its schema version, initial
-`minimumOpenSpecVersion: 1.8.0`, prescribed candidate tool IDs `codex` and
+human-editable compatibility contract. It declares its schema version,
+`requiredOpenSpecVersion: 1.8.0`, prescribed candidate tool IDs `codex` and
 `pi`, an initially empty proved `supportedTools` set, intended source candidate
 `codex`, and the smallest verified repository-local discovery facts OSGK needs.
-Only after real qualification may a candidate enter `supportedTools` and the
+Only after real trials may a candidate enter `supportedTools` and the
 source `selectedTools`. It does not copy OpenSpec's complete tool database.
-
-Distribute only an empty qualification-record schema/template. Write successful
-project evidence under the nonpayload
-`.openspec-kit-state/openspec-runtime-qualification.json`. Its cache key binds
-the exact semantic version, canonical executable and package identity,
-platform/architecture, compatibility-contract revision, generated-shape
-revision, repository/installation identity, and selected tool set to completed
-canary evidence and result.
-Changing any key invalidates the record. The record preserves evidence; it
-does not select a runtime or replace the compatibility contract, and neither
-source-machine nor target-machine successful evidence is distributed.
 
 Governed OpenSpec mutation resolves `openspec` from the invoking environment's
 `PATH`, canonicalizes the executable path where supported, runs `openspec
---version`, parses semantic version, and requires the detected version to be at
-least the installation's declared minimum. Missing, shadowed, unverifiable, or
-older commands stop before mutation and report the known path, detected and
-minimum versions, and next prerequisite action. A compatible newer version is
-not rejected merely because its number differs.
+--version`, parses semantic version, and requires the detected version to equal
+the installation's declared requirement. Missing, shadowed, unverifiable, or
+version-mismatched commands stop before mutation and report the known path,
+detected and required versions, and next prerequisite action.
 
 Version admission is necessary but not sufficient. The common lightweight
 preflight checks `--version`; command availability for `status`, `instructions`,
@@ -101,19 +87,10 @@ change identity, schema, planning completion, action context, artifact IDs,
 artifact status and paths, instruction text/context/rules/dependencies,
 structured delta operations/requirements/scenarios, health, schema/template
 provenance, and archive results/diagnostics. It records the resolved executable identity, and ensures that identity remains
-unchanged during the governed run. Comprehensive behavioral canaries qualify
-the initial source adoption, installation, an observed resolved-version change,
-or drift in a required output. A newer runtime that lacks a required contract
-stops as incompatible even when it meets the numeric minimum. Ordinary
-mutations do not rerun archive or other state-changing canaries on every use.
-Stable versions at or above the minimum may qualify. Prereleases and a new
-major version always require explicit owner-reviewed requalification and never
-inherit a prior record. Missing, stale, mismatched, or failed qualification
-records stop before mutation and report the invalidation reason.
-The sole bootstrap exception lets exact 1.8.0 pass nonmutating command/contract
-probes to enter this change's bounded initial qualification canaries; it does
-not authorize ordinary governed OpenSpec mutation or admit another unqualified
-version.
+unchanged during the governed run. Behavioral canaries prove source adoption
+and installation. Ordinary mutations do not rerun archive or other
+state-changing canaries on every use, and no durable future-version
+qualification cache is maintained.
 
 Apply and Verify are generated agent workflows, not top-level OpenSpec CLI
 commands. Runtime preflight must not infer support from `openspec apply --help`
@@ -157,18 +134,19 @@ onboarding is not part of this source-adoption outcome.
 No launcher, private package tree, product dependency, generated-command
 rewriter, or custom selector is added. This deliberately accepts that
 repositories on a machine share one CLI version while allowing each copied kit
-installation to retain its own minimum. An isolated package becomes a separate
+installation to retain its own exact requirement. An isolated package becomes a separate
 future outcome only if observed conflicts or reproducibility failures justify
 it. OpenSpec self-update remains outside governed runtime use because it could
 silently invalidate every shared consumer.
 
-OpenSpec 1.8 reads profile, workflow selection, and delivery only from global
-configuration. For supported `init` and `update`, scope `XDG_CONFIG_HOME` to
-`.openspec-kit/config/openspec-generation/`, whose `openspec/config.json` is the
-tracked file above. Ordinary status, instructions, validation, Apply, Verify,
-and Archive commands use the normal environment after global compatibility
-preflight. This isolates generator settings without packaging another runtime
-or changing the user's normal OpenSpec profile.
+OpenSpec 1.8 reads profile, workflow selection, and delivery from global
+configuration and may clean legacy agent files. For supported `init` and
+`update`, scope `XDG_CONFIG_HOME` to the tracked generation root and scope each
+applicable agent home/configuration variable, including `CODEX_HOME`, to an
+owned isolated root. Ordinary status, instructions, validation, Apply, Verify,
+and Archive commands use the normal environment after exact-version preflight.
+This prevents generator settings and cleanup from reading or mutating the
+user's normal OpenSpec or agent files without packaging another runtime.
 
 ### Generate upstream integration directly without rewriting it
 
@@ -179,7 +157,7 @@ owner can later change the selected subset without adding a private selector.
 Unknown, empty, global-only, or unqualified selections stop. Multiple selected
 tools that share a repository-local root are deduplicated.
 
-First run the compatible global init/update flow in an owned isolated canary
+First run the exact global init/update flow in an owned isolated canary
 with the tracked generation configuration and selected tool list. Record
 selected paths, legacy cleanup, workflow set, unrelated-file preservation, and
 output shape. The canary is only a safety test: it is not an installed runtime
@@ -189,7 +167,7 @@ global configuration mutation, stop for Change Update.
 
 OpenSpec 1.8 emits `allowed-tools: Bash(openspec:*)` and executable bare
 `openspec` tokens. Those are retained unchanged. The common preflight proves
-that the same token resolves to a compatible runtime before governed mutation.
+that the same token resolves to exact 1.8.0 before governed mutation.
 Focused checks verify the generated command and permission shape; drift stops
 for plan correction rather than triggering a local rewrite or fork.
 
@@ -198,12 +176,12 @@ the source repository with the prescribed selected tools and supported custom
 profile. Do not import or monkeypatch `InitCommand`; it is not a public package
 export. Do not hand-edit generated files. Verify the actual generated roots
 against the compatibility contract. Root `AGENTS.md` explains that generated
-workflows are upstream-owned and that a compatible global runtime is a
+workflows are upstream-owned and that exact global OpenSpec 1.8.0 is a
 prerequisite. The accepted contract—not copied source-generated files—becomes
 the baseline that toolkit installation later consumes.
 
 The 1.6 `.codex/skills/openspec-*` tree is removed only after the generated
-workflow set, selected-tool discovery, and compatible global invocation pass.
+workflow set, selected-tool discovery, and exact global invocation pass.
 Rollback remains ordinary Git restoration.
 
 ### Namespace custom skills and filter distribution by namespace
@@ -451,7 +429,7 @@ draft before that instruction.
 
 ### Preserve a responsibility map
 
-- **Compatible OpenSpec runtime:** runtime CLI parsing; root and schema
+- **Exact OpenSpec runtime:** runtime CLI parsing; root and schema
   resolution; artifact paths and status; instruction enrichment; planning
   completion; task progress;
   nested capability discovery; strict validation; spec merge and retirement;
@@ -462,9 +440,9 @@ draft before that instruction.
   roadmap fit; protected plan meaning; review and corrections; documentation;
   evidence and human acceptance; external/destructive stops; link and roadmap
   completion effects; Git checkpoints; distributable `osgk-*` skills.
-- **Approved local adaptation:** minimum-version and feature-contract preflight,
-  prescribed supported/selected-tool compatibility, generation-only XDG
-  configuration, and distributable guidance template; `AGENTS.md` ownership
+- **Approved local adaptation:** exact-version and feature-contract preflight,
+  prescribed supported/selected-tool compatibility, generation-only OpenSpec
+  and agent-home isolation, and distributable guidance template; `AGENTS.md` ownership
   and regeneration guidance; namespace-filtered distribution; prompt-input
   precedence; focused fallback comparison when upstream cannot establish
   archive applicability.
@@ -478,12 +456,12 @@ draft before that instruction.
 
 ### Source OpenSpec runtime and generated integration
 
-- **Scope element:** Global minimum-version and compatibility prerequisite,
+- **Scope element:** Global exact-version and command-contract prerequisite,
   prescribed supported/selected tools, generation-only profile,
   generated-skill locations, migration from `.codex/skills`, and source
   maintenance and qualification procedures.
 - **Audience and lasting need:** Source maintainers and agents need to run and
-  refresh the compatible integration and diagnose a missing, older, or
+  refresh the supported integration and diagnose a missing, mismatched, or
   contract-incompatible global prerequisite without silently changing it.
 - **Document and location:** Root `README.md` generated-integration section,
   project-owned `AGENTS.md` introduction, and `docs/README.md` routes.
@@ -496,7 +474,7 @@ draft before that instruction.
 ### Installed-kit ownership and supported OpenSpec behavior
 
 - **Scope element:** `osgk-*` namespace, distribution filter, global
-  compatibility prerequisite, prescribed tool contract, project config inputs,
+  exact-version prerequisite, prescribed tool contract, project config inputs,
   guidance proof, spec skipping, nested paths/tasks, retirement, and
   transactional archive.
 - **Audience and lasting need:** Kit adopters and agents need to distinguish
@@ -553,13 +531,13 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
   directory.
 - **Tracked generation profile can drift or be mutated** → Validate exact config
   content before every generated update and fail on dirty unexpected changes.
-- **Generated workflows use the shared global command** → Run minimum-version
+- **Generated workflows use the shared global command** → Run exact-version
   and feature-contract preflight before governed mutation, verify generated
   command/permission shape, and stop on drift rather than rewriting upstream
   output.
-- **A numeric minimum admits a breaking future release** → Treat version
-  comparison as admission only, run lightweight contract probes, and require
-  comprehensive requalification after a resolved-version or output change.
+- **Another version is present on shared PATH** → Fail before mutation with the
+  detected and exact required versions; revisit an isolated runtime only after
+  evidence of a real multi-version conflict.
 - **Prescribed tool paths can drift from OpenSpec** → Keep only a small proved
   compatibility set, compare actual canary and direct-generation roots with the
   contract, deduplicate shared roots, and stop rather than guess a destination.
@@ -572,7 +550,7 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
 - **Breaking custom skill rename affects current references** → Rename all
   current entry points atomically, search the live tree, and preserve only
   explicitly historical records.
-- **Archive delegation could hide a regression** → Qualify the 1.8.0 minimum,
+- **Archive delegation could hide a regression** → Qualify exact 1.8.0,
   rerun focused feature canaries after runtime change, inspect structured
   output, and retain warning-triggered fallback comparison.
 - **A canary archive is not this change's actual completion** → Record it only
@@ -586,7 +564,7 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
   diagnostic, record the exact `strengthen-project-exploration` failure and its
   later Change Update route, and do not repair it in this change.
 - **The global prerequisite may be missing, old, or incompatible** → Fail
-  before mutation with path, detected/minimum-version, and contract diagnostics.
+  before mutation with path, detected/required-version, and contract diagnostics.
   The later installer may offer an exact rerunnable global install command only
   as a disclosed, separately approved machine-wide effect, then must recheck
   path, version, and required surfaces.
@@ -616,14 +594,14 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
 
 ## Migration Plan
 
-1. Reconfirm the 1.8.0 minimum package, integrity, Node engine, generated
+1. Reconfirm the exact 1.8.0 package, integrity, Node engine, generated
    targets, profile set, config schema, instruction/status JSON, and archive
    behavior.
-2. Add minimum-version and feature-contract preflight plus missing, shadowed,
-   unverifiable, older, minimum, compatible-newer, and incompatible-contract
+2. Add exact-version and feature-contract preflight plus missing, shadowed,
+   unverifiable, older, exact, newer, and incompatible-contract
    tests without installing or configuring the global package. Add the
    compatibility and generation-only configs and prove the user's normal
-   OpenSpec profile is unchanged. Present the result and stop for owner review.
+   OpenSpec and agent files are unchanged. Present the result and stop for owner review.
 3. Run supported generation with the prescribed tools in an isolated canary and
    directly in the source; qualify Codex and Pi roots, verify preservation and
    command/permission shape, and stop for owner review.
@@ -655,7 +633,7 @@ governed change because accepted contracts and generated integration changed.
 
 ## Open Questions
 
-None at planning time. Any implementation-time change to the qualified minimum
+None at planning time. Any implementation-time change to the exact required
 package, prescribed tool set, generated shape, supported CLI/configuration
 contract, or global
 command-resolution behavior, or any need for private API access, silent

@@ -4,7 +4,7 @@
 Toolkit workflows that wrap or extend OpenSpec SHALL inspect the current
 applicable upstream skills, supported CLI and instruction outputs, artifacts,
 and primary documentation during planning. They SHALL run those mechanics
-through the minimum-version- and feature-contract-preflighted global runtime
+through the exact-version- and feature-contract-preflighted global runtime
 and maintain an explicit
 responsibility map that distinguishes:
 

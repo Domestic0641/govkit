@@ -725,6 +725,73 @@ become an exact reviewed plan input.
   selected generated profile or weakening Verify's critical Change Review
   role. Generated discovery and behavior remain correctly deferred to the
   tool-qualification outcome.
+
+## Change Update return: exact runtime and dual generation isolation
+
+- **Source and authority:** Owner direction to continue with the recommended
+  simpler exact-global-runtime architecture after installing Pi; roadmap
+  correction checkpoint `dacff84`.
+- **Predecessor:** Runtime implementation checkpoint `1a3c246`. That commit is
+  preserved because the later roadmap checkpoint depends on it; the corrected
+  implementation must be a linked successor after this plan is stable.
+- **Protected-meaning correction:** This kit release requires exact global
+  OpenSpec 1.8.0. Compatible-newer admission, durable runtime qualification,
+  cache keys, and bootstrap mode are removed. Path resolution, exact version,
+  command/structured-output contracts, and executable identity remain
+  fail-closed checks.
+- **Generation safety correction:** Supported `init` and `update` must isolate
+  both OpenSpec configuration and applicable agent home/configuration roots,
+  including `CODEX_HOME`, and hash-check normal global files before and after.
+  This incorporates the observed and recovered global Codex prompt cleanup.
+- **Tool support:** Codex and newly installed Pi remain prescribed candidates.
+  Each must pass actual repository-local discovery and public fresh-session
+  workflow trials before entering `supportedTools`; Codex alone remains the
+  intended source selection after it passes.
+- **Changed artifacts:** `proposal.md`, `design.md`, `tasks.md`, `research.md`,
+  `specs/openspec-runtime-integration/spec.md`,
+  `specs/governed-work/spec.md`, and this review record.
+- **Invalidated proof:** The current runtime script/config/tests/template and
+  Automated Evidence 1 implement the superseded minimum-plus-qualified-newer
+  design. Tasks 2.1-2.6 are reopened. Package inspection, OpenSpec 1.8 command
+  findings, generation configuration content, restored-prompt evidence, and
+  the owner-reviewed outcome sequence remain usable.
+- **Archive applicability:** The runtime delta still modifies the same accepted
+  capabilities and requirements. Exact-version and dual-isolation changes are
+  expressible by normal delta merge; no requirement identity is removed or
+  duplicated. Strict target validation and focused accepted-spec comparison
+  are required before the plan may return stable.
+- **Return route:** Automatic focused Plan Review. Execution may resume only
+  after that review records the corrected plan stable.
+
+## Focused Plan Review: exact runtime correction
+
+- **Entry and rigor:** Automatic, bounded, Focused, context-integrated review
+  of Change Update checkpoint `ab7733e`; no isolated reviewer or duplicate
+  review session.
+- **Stage 1 finding — ambiguous compatible-runtime shorthand:** `resolved`.
+  Several downstream current requirements and documentation tasks still used
+  “compatible runtime” where the corrected architecture means exact 1.8.0.
+  They now say exact-version/contract preflight. References to tool, output, or
+  behavioral compatibility remain because they describe a different property.
+- **Runtime challenge:** Exact pinning removes the future-version cache and
+  bootstrap mechanism without weakening ordinary admission: path, exact
+  semantic version, required command/JSON meanings, and executable identity
+  still fail closed. A newer CLI fails as clearly as an older one.
+- **Generation challenge:** Repository isolation plus isolated
+  `XDG_CONFIG_HOME` alone is now explicitly insufficient. Isolated agent homes
+  and before/after global-file hashes cover the observed cleanup hazard.
+- **Tool challenge:** Pi installation does not itself establish support. The
+  task sequence still requires generated discovery and real fresh-session
+  trials for both Pi and Codex before configuration labels either supported.
+- **Task/evidence challenge:** Tasks 2.1-2.6 truthfully reopened because the
+  preserved implementation checkpoint embodies the superseded design. The
+  next execution successor must remove, not merely bypass, its template and
+  cache logic and update Automated Evidence 1.
+- **Validation and applicability:** Strict target validation, task/instruction
+  inspection, exact-version terminology review, UTF-8 decoding, and
+  `git diff --check` pass. Delta requirement identities remain mergeable and
+  scenarios remain attached. Result `Stable`; active execution may resume from
+  the corrected checkpoint under the already approved outcome sequence.
 - **Validation and result:** Strict target validation and `git diff --check`
   pass; the worktree was clean before this review-record amendment. Result
   `Stable`. Resume Change Execute at task 1.1 from this corrected checkpoint;

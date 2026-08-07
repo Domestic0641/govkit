@@ -1,70 +1,47 @@
 ## ADDED Requirements
 
-### Requirement: Minimum compatible global OpenSpec runtime prerequisite
+### Requirement: Exact global OpenSpec runtime prerequisite
 The Governance Kit SHALL resolve `openspec` from the invoking environment's
-`PATH` and require the resolved CLI to report a semantic version at or above
-the kit installation's machine-readable minimum, initially 1.8.0, before any
+`PATH` and require the resolved CLI to report the exact machine-readable
+version selected by that kit installation, 1.8.0 for this release, before any
 governed OpenSpec mutation. The preflight SHALL report the canonical resolved
-path when present, detected version when available, and installation-declared
-minimum. It SHALL fail closed when the command is absent, shadowed by an
-unverifiable executable, or reports an older version.
+path when present and detected and required versions when available. It SHALL
+fail closed when the command is absent, shadowed by an unverifiable executable,
+or reports any different version.
 
 Numeric admission SHALL NOT establish compatibility by itself. The kit SHALL
 check required commands and critical structured contracts, preserve the
-resolved executable identity through the governed run, and stop when a minimum
-or newer runtime lacks a required surface. Comprehensive behavioral canaries
-SHALL qualify the initial source adoption, installation, a changed resolved
-runtime version, or drift in a required output without rerunning
-state-changing canaries before every ordinary mutation.
-
-The kit SHALL maintain a durable project qualification record keyed by exact
-runtime version, canonical executable/package identity, platform/architecture,
-repository/installation identity, compatibility-contract revision,
-generated-shape revision, and selected tools.
-Any key or required-output drift SHALL invalidate it. Prerelease and new-major
-runtimes SHALL require explicit owner-reviewed requalification; a missing,
-stale, mismatched, or failed record SHALL stop governed mutation.
-Only an empty schema/template MAY be distributed. Successful qualification
-evidence SHALL remain target-local and outside the kit payload; copied source
-or other-installation evidence SHALL NOT qualify a target.
+resolved executable identity through the governed run, and stop when the exact
+runtime lacks a required surface. Behavioral canaries SHALL prove the initial
+source adoption and installation without adding durable future-version
+qualification state or rerunning state-changing canaries before every ordinary
+mutation.
 
 The source adoption SHALL preserve upstream's bare `openspec` command contract
 and SHALL NOT add a private launcher, bundled runtime, product package
 dependency, command remapping, self-update, or machine-wide default-store
 configuration. A future isolated runtime requires a separate governed outcome.
 
-#### Scenario: Minimum global prerequisite is available
-- **WHEN** a governed workflow resolves `openspec`, it reports the installation's minimum version, and required contracts pass
+#### Scenario: Exact global prerequisite is available
+- **WHEN** a governed workflow resolves `openspec`, it reports the installation's exact required version, and required contracts pass
 - **THEN** the workflow records the resolved path and version and may continue through its existing authority and safety gates
 
-#### Scenario: Compatible newer prerequisite is available
-- **WHEN** the resolved OpenSpec version is newer than the installation minimum and every required contract passes
-- **THEN** the workflow records the compatible runtime and does not reject it merely because its version differs from the minimum
+#### Scenario: Global prerequisite is missing or version-mismatched
+- **WHEN** `openspec` is absent, unverifiable, shadowed, older, or newer than the installation's exact requirement
+- **THEN** the workflow reports the available path and version facts plus the exact requirement and stops before governed OpenSpec mutation
 
-#### Scenario: Global prerequisite is missing or too old
-- **WHEN** `openspec` is absent, unverifiable, shadowed, or older than the installation minimum
-- **THEN** the workflow reports the available path and version facts plus the minimum requirement and stops before governed OpenSpec mutation
-
-#### Scenario: Numerically sufficient runtime is incompatible
-- **WHEN** the resolved version meets the minimum but a required command or structured contract is absent or incompatible
+#### Scenario: Exact runtime contract is incompatible
+- **WHEN** the resolved version is exact but a required command or structured contract is absent or incompatible
 - **THEN** the workflow reports the failed contract and stops before governed OpenSpec mutation without falsely reporting a version mismatch
 
 #### Scenario: Source adoption does not install globally
 - **WHEN** this change executes its runtime preflight or generation work
 - **THEN** it does not install, upgrade, downgrade, self-update, or configure a machine-wide OpenSpec runtime
 
-#### Scenario: Runtime qualification is stale
-- **WHEN** the resolved runtime or any qualification key differs from the durable successful record
-- **THEN** governed mutation stops with the invalidation reason until complete canaries requalify that exact runtime context
-
-#### Scenario: Initial 1.8.0 qualification bootstraps
-- **WHEN** exact 1.8.0 has no prior record but passes the nonmutating bootstrap probes during this source-adoption change
-- **THEN** it may enter only the bounded qualification canaries and remains unavailable for ordinary governed OpenSpec mutation until the successful record is written
-
 ### Requirement: Supported prescribed-tool agent integration
 The source repository SHALL generate its upstream OpenSpec integration through
 supported OpenSpec CLI and configuration surfaces. A small human-editable
-compatibility contract SHALL declare the installation minimum, prescribed
+compatibility contract SHALL declare the installation's exact required version, prescribed
 candidate tool IDs, the separately proved supported IDs and repository-local
 discovery facts, and the selected tool subset. Codex and Pi SHALL begin as
 candidates; each SHALL enter the supported set only after its real
@@ -81,10 +58,9 @@ harness or another prescribed harness cannot run those trials, implementation
 SHALL stop for plan correction rather than weaken the support claim.
 
 Initial qualification SHALL run candidate generation, discovery, and
-fresh-session trials in owned canaries before writing the successful keyed
-record. Direct source `init` or `update` SHALL occur only after Codex is proved,
-selected, and covered by that record; the direct result SHALL then recheck the
-key and invalidate it on drift.
+fresh-session trials in owned canaries. Direct source `init` or `update` SHALL
+occur only after Codex is proved and selected; the direct result SHALL recheck
+the exact runtime, generated shape, and selected tools and stop on drift.
 
 The source SHALL use skills-only delivery and one tracked custom workflow
 selection containing every upstream action composed by the Governance Kit. It
@@ -93,14 +69,15 @@ selected tool list, verify actual generated roots against the compatibility
 contract, and remove the superseded `.codex/skills/openspec-*` tree only after
 output parity and discovery are proved.
 
-Because OpenSpec 1.8 stores profile, workflow selection, and delivery in its
-global configuration, generation SHALL point `XDG_CONFIG_HOME` to a minimal
-kit-owned configuration root only while running supported `init` or `update`.
-That tracked configuration SHALL select the exact custom workflow set and
-skills-only delivery. Ordinary status, instructions, validation, apply,
-verify, and archive execution SHALL use the globally resolved CLI without that
-generation override. Generation SHALL NOT read, modify, or depend on the
-user's normal OpenSpec profile.
+Because OpenSpec 1.8 stores profile, workflow selection, and delivery in global
+configuration and may clean legacy agent files, generation SHALL point
+`XDG_CONFIG_HOME` and every applicable agent home/configuration variable,
+including `CODEX_HOME`, to isolated owned roots while running supported `init`
+or `update`. The tracked OpenSpec configuration SHALL select the exact custom
+workflow set and skills-only delivery. Ordinary status, instructions,
+validation, apply, verify, and archive execution SHALL use the globally
+resolved CLI without those generation overrides. Generation SHALL NOT read,
+modify, or depend on the user's normal OpenSpec profile or agent files.
 
 Because the generated skills declare and invoke bare `openspec`, the source
 repository SHALL preserve that supported command and permission contract and
@@ -127,10 +104,6 @@ canary and SHALL NOT supply files copied into the actual repository or target.
 - **WHEN** Codex, Pi, or another prescribed candidate has only generated-file, root, or packet evidence
 - **THEN** it remains absent from the supported and selected sets until actual discovery and public fresh-session workflow trials pass
 
-#### Scenario: Qualification evidence is transplanted
-- **WHEN** a successful record belongs to another repository or kit installation
-- **THEN** it is rejected and the current installation must create its own qualification evidence
-
 #### Scenario: Selected tools share a root
 - **WHEN** two selected supported tools resolve to the same qualified repository-local skill root
 - **THEN** integration treats that root once and does not create competing duplicate projections
@@ -141,18 +114,18 @@ canary and SHALL NOT supply files copied into the actual repository or target.
 
 #### Scenario: Generation settings are isolated
 - **WHEN** the source or later installer runs supported OpenSpec init or update for the selected integration
-- **THEN** only that process reads the kit-owned generation configuration and the user's normal global profile remains unchanged
+- **THEN** only that process reads the kit-owned generation and isolated agent configuration and the user's normal global OpenSpec and agent files remain unchanged
 
 #### Scenario: Generated command shape drifts
 - **WHEN** generated output no longer uses the qualified supported OpenSpec command or permission shape
 - **THEN** adoption stops for plan correction without rewriting or partially installing the generated workflow set
 
 #### Scenario: Legacy generated integration is retired
-- **WHEN** the compatible generated integration passes discovery and content checks
+- **WHEN** the supported generated integration passes discovery and content checks
 - **THEN** the former `.codex/skills/openspec-*` generated tree is removed without deleting custom or unrelated agent skills
 
 #### Scenario: Supported surface cannot produce the integration
-- **WHEN** the compatible CLI, tracked generation configuration, selected tool, or repository-local target cannot generate the required workflow set without private API access or unsupported global mutation
+- **WHEN** the exact CLI, tracked generation configuration, selected tool, or repository-local target cannot generate the required workflow set without private API access or unsupported global mutation
 - **THEN** implementation stops for plan correction rather than adding a version-bound monkeypatch
 
 ### Requirement: Project-neutral Governance Kit instruction inputs

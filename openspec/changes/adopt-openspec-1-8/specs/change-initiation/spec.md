@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Adaptive upstream planning workflow
-Initiation SHALL use the compatibility-preflighted OpenSpec runtime's status
+Initiation SHALL use the exact-version- and contract-preflighted OpenSpec runtime's status
 and artifact instructions and separate exploration from artifact-generation cadence. It
 SHALL use Propose for a clear new change, Explore when consequential ambiguity
 can change the plan, New plus Continue only when an artifact-level decision can

@@ -41,8 +41,10 @@ Primary sources:
   workflow examples invoke bare `openspec`. In this source environment that
   token currently resolves to the machine-installed 1.6.0 binary. Repository
   prose cannot change shell resolution, so governed mutation requires a
-  fail-closed minimum-version, feature-contract, and durable-qualification
-  preflight. The current 1.6.0 resolution cannot execute this plan.
+  fail-closed exact-version and feature-contract preflight. The superseded
+  durable-qualification design added no useful protection while exact 1.8.0 is
+  required, so it is removed. The former 1.6.0 resolution could not execute
+  this plan.
 - OpenSpec 1.8 has no top-level `apply` or `verify` command. Both
   `openspec apply --help` and `openspec verify --help` fall back to general help
   and exit zero, so they cannot prove command presence. Generated Apply requests
@@ -138,12 +140,11 @@ human prompts or retry with broader flags.
 **Accurate, but not suitable here.** Version 1.7 added npm update offers and a
 machine-wide `defaultStore` fallback.
 
-**Disposition:** Do not use either. The kit requires a globally resolved
-runtime at or above its 1.8.0 minimum, plus a successful exact-runtime
-qualification, and a repo-local planning root. Self-update would bypass review and
+**Disposition:** Do not use either. This kit release requires globally resolved
+exact OpenSpec 1.8.0 and a repo-local planning root. Self-update would bypass review and
 could silently change every repository sharing the global CLI; a machine
 default could resolve the wrong planning state. Leave machine configuration
-unchanged and fail on below-minimum or unqualified runtime drift.
+unchanged and fail on any version or required-contract drift.
 
 ## Additional underused 1.8 surfaces
 
@@ -234,3 +235,15 @@ schema, status/instruction JSON, archive behavior, generated workflow set, or
 supported executable-token/permission shape changes. Any required reliance on
 an unexported API, silent machine-global mutation, or generated-command rewrite
 is a plan defect and returns through Change Update.
+
+## Generation isolation observation
+
+An isolated-repository OpenSpec 1.8.0 `init` canary with only
+`XDG_CONFIG_HOME` isolated still removed six legacy files from the user's
+global Codex prompt directory. The files were immediately regenerated from the
+cached exact OpenSpec 1.6.0 package and restored; the normal OpenSpec
+configuration and source worktree remained unchanged. Upstream implementation
+inspection confirmed cleanup respects `CODEX_HOME`. Therefore every supported
+generation or update trial must isolate both the OpenSpec configuration root
+and applicable agent homes, then compare the user's global files before and
+after. Repository isolation alone is not sufficient.

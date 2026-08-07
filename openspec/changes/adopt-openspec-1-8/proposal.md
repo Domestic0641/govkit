@@ -8,23 +8,18 @@ mechanics that upstream now provides safely.
 
 ## What Changes
 
-- Require the globally resolved OpenSpec CLI to meet the kit installation's
-  declared minimum version, initially 1.8.0, and pass the feature-contract
-  probes required by that installation. Report its resolved path, detected and
-  minimum versions, and missing required surfaces before governed mutation.
-  Permit compatible newer releases so an older kit installation can continue
-  after a machine-wide OpenSpec upgrade. Global installation remains a
+- Require the globally resolved OpenSpec CLI to report the exact version
+  selected by the kit installation, 1.8.0 for this release, and pass its
+  required command and structured-output probes. Report the resolved path,
+  detected and required versions, and missing surfaces before governed
+  mutation. Any version mismatch fails closed. Global installation remains a
   separately approved installer effect; this source-adoption change does not
   perform it.
-  Treat that compatible global runtime as an explicit execution prerequisite:
-  if it is missing, below-minimum, or unqualified, stop before ordinary
-  mutation with the exact evidence and installer-owned help route. Exact 1.8.0
-  may enter only this change's bounded initial-qualification canaries after its
-  nonmutating bootstrap probes pass.
 - Replace the 1.6-generated `.codex/skills/openspec-*` tree with supported
   1.8-generated `.agents/skills/openspec-*` workflows selected through one
-  tracked kit-owned generation configuration that isolates only profile,
-  workflow selection, and delivery from the user's global config. Define one
+  tracked kit-owned generation configuration. During generation, isolate both
+  OpenSpec configuration and applicable agent home/configuration roots from
+  the user's global files. Define one
   prescribed, owner-editable candidate list and a separately proved-supported
   subset of OpenSpec tool IDs. Run
   supported OpenSpec setup directly in the repository with that list, and use
@@ -101,9 +96,9 @@ mechanics that upstream now provides safely.
 
 ### New Capabilities
 
-- `openspec-runtime-integration`: Defines the minimum compatible global
+- `openspec-runtime-integration`: Defines the exact required global
   OpenSpec runtime, prescribed supported-tool integration, project instruction
-  injection, supported feature policy, and version-qualified lifecycle
+  injection, supported feature policy, and version-checked lifecycle
   contract.
 
 ### Modified Capabilities
@@ -121,13 +116,13 @@ mechanics that upstream now provides safely.
 
 ## Impact
 
-- **Dependencies:** Requires `openspec` on `PATH` to resolve to a compatible
-  version at or above this kit installation's declared 1.8.0 minimum; the
-  minimum package requires Node.js 20.19.0 or newer. Adds no product
+- **Dependencies:** Requires `openspec` on `PATH` to resolve to exact version
+  1.8.0 for this kit release; that package requires Node.js 20.19.0 or newer.
+  Adds no product
   dependency, private runtime package, launcher, command remapping, or custom
   visual selector. Adds only small tracked runtime/tool compatibility and
-  generation configuration consumed through a generation-scoped
-  `XDG_CONFIG_HOME`.
+  generation configuration consumed through generation-scoped OpenSpec and
+  agent home/configuration roots.
 - **Agent integration:** Moves the source's generated OpenSpec Codex skills
   from `.codex/skills/` to `.agents/skills/`, preserves their upstream bare CLI
   and permission contract, defines one owner-editable prescribed tool list for
@@ -139,7 +134,7 @@ mechanics that upstream now provides safely.
 - **Successor changes:** `add-toolkit-installation` remains unchanged and
   non-Apply-ready during this change; after adoption is accepted it must remove
   duplicated runtime/source-adoption work, replace its private runtime and
-  visual-selector adapter with the accepted minimum-version and prescribed-tool
+  visual-selector adapter with the accepted exact-version and prescribed-tool
   contracts, and consume this baseline.
 - **External effects:** Planning and source implementation only. No Finance
   access or write, global OpenSpec/npm install or configuration in this change, machine-wide
@@ -157,7 +152,7 @@ mechanics that upstream now provides safely.
   dependent successor.
 - **Primary real-use scenario:** Run this change's real status, artifact and
   Apply instructions, strict validation, Apply progress, and Verify context
-  through a minimum-version- and feature-preflighted global CLI; use the
+  through an exact-version- and feature-preflighted global CLI; use the
   prescribed source tool selection to generate the selected `openspec-*`
   workflows directly in the source and discover them with `osgk-*`; then
   exercise the guarded archive transaction against an isolated
@@ -167,26 +162,22 @@ mechanics that upstream now provides safely.
   completed, `add-toolkit-installation` uses Change Update to remove its
   duplicated source integration and namespace work, replace private-runtime
   packaging and the internal visual-selector adapter with the accepted global
-  compatibility check, prescribed tool list, direct supported setup, projection
+  exact-version check, prescribed tool list, direct supported setup, projection
   contract, and approved help path. This change performs no target
   installation, Finance proof, install-state creation, or upgrade behavior.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: The global runtime prerequisite is compatible and fail-closed
+### Automated Evidence 1: The global runtime prerequisite is exact and fail-closed
 
 - **Check:** Resolve `openspec` exactly as governed workflows do, report its
-  canonical path, detected version, and installation-declared minimum; exercise
-  missing, shadowed, unverifiable, older, minimum, and compatible newer cases;
-  probe every required command and structured contract before representative
-  mutation; bind comprehensive canary results to the exact runtime version,
-  executable/package identity, compatibility-contract revision, platform,
-  repository/installation identity, and selected tools in a durable nonpayload
-  project qualification record; distribute only its empty schema/template; and verify no
+  canonical path, detected version, and installation-declared exact version;
+  exercise missing, shadowed, unverifiable, older, exact, and newer cases; probe
+  every required command and structured contract before representative
+  mutation; preserve executable identity through the run; and verify no
   project mutation occurs on failure.
-- **Expected result:** The declared minimum and compatible newer versions
-  proceed only when required feature contracts pass. Missing, older,
-  unverifiable, or contract-incompatible commands stop with all known facts and
+- **Expected result:** Only exact 1.8.0 with required feature contracts passes.
+  Missing, mismatched, unverifiable, or contract-incompatible commands stop with all known facts and
   an actionable installation or upgrade message. This change adds no package
   or global configuration.
 
@@ -195,14 +186,15 @@ mechanics that upstream now provides safely.
 - **Check:** Validate the prescribed source tool list and its compatibility
   entries; pass the same IDs to supported OpenSpec setup in an isolated canary
   and directly in the source repository using the tracked generation-only
-  profile; verify the user's normal global profile is unchanged; verify
+  profile and isolated agent homes; verify the user's normal global OpenSpec
+  and agent files are unchanged; verify
   generated output retains the supported bare command and permission contract;
   verify all required `openspec-*` and eight `osgk-*` skills are discoverable
   from the verified integration roots; and enumerate the namespace-filtered
   distribution payload.
 - **Expected result:** Required workflows are present once, excluded workflows
   and unprefixed custom aliases are absent, `.codex/skills/openspec-*` is
-  retired, every generated workflow resolves the same compatible preflighted
+  retired, every generated workflow resolves the same exact-version-preflighted
   global CLI in a real invocation, shared integration roots are deduplicated,
   and generated upstream skills are excluded from distribution.
 
@@ -266,7 +258,7 @@ mechanics that upstream now provides safely.
   archive-applicability checks where required, link checks, strict UTF-8, the
   documentation fresh-reader check, and `git diff --check`.
 - **Expected result:** All governed and generated entry points route to the
-  same compatible resolved global runtime; this change and accepted specs are
+  same exact resolved global runtime; this change and accepted specs are
   coherent; the diagnostic honestly isolates the known untouched
   `strengthen-project-exploration`
   scenario-loss failure for its later Change Update; source and kit
@@ -281,7 +273,7 @@ mechanics that upstream now provides safely.
   preflight, and explain
   which workflows are source integration versus distributable kit payload.
 - **Expected result:** The maintainer finds the intended workflows without name
-  collision, sees a qualified OpenSpec version at or above 1.8.0, and can
+  collision, sees exact qualified OpenSpec 1.8.0, and can
   identify the distribution and global prerequisite boundaries from normal
   entry points.
 - **Timing:** After independent Change Review and before Change Complete.

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
-### Requirement: Version-qualified completion inputs
-Completion SHALL use the compatibility-preflighted OpenSpec runtime to load
+### Requirement: Exact-version completion inputs
+Completion SHALL use the exact-version- and contract-preflighted OpenSpec runtime to load
 schema-reported artifact paths, action context, Apply context files, Archive
 context and operation guidance, strict validation, and CLI-reported task progress. It SHALL
 treat every nested incomplete task as incomplete work and SHALL treat a validly
@@ -22,7 +22,7 @@ checkpoint guards.
 ## MODIFIED Requirements
 
 ### Requirement: Ordered specification and change archive
-After guards pass, completion SHALL invoke the compatible global OpenSpec
+After guards pass, completion SHALL invoke the exact required global OpenSpec
 transactional archive command with an explicit change name, `--json`, and
 `--yes`. A valid `skip_specs: true` change SHALL archive without delta files;
 an explicit archive-without-spec-update decision SHALL additionally use
@@ -49,7 +49,7 @@ applying the precomputed roadmap and link effects and creating the
 completion-owned explicit-path checkpoint.
 
 #### Scenario: Ordinary transactional archive succeeds
-- **WHEN** all completion guards pass and the compatibility-preflighted archive command reports success
+- **WHEN** all completion guards pass and the exact-version-preflighted archive command reports success
 - **THEN** accepted specs reflect every approved delta, the active change exists only in the verified archive, and completion proceeds to its precomputed link, roadmap, evidence, and checkpoint effects
 
 #### Scenario: Planning capabilities are migrated
