@@ -357,7 +357,9 @@
 
 ### 8. Adopt OpenSpec 1.8
 
-- **Status:** Ready.
+- **Status:** Active. Its Apply-ready plan is at
+  [`openspec/changes/adopt-openspec-1-8`](../openspec/changes/adopt-openspec-1-8/);
+  execution remains gated by automatic Plan Review.
 - **OpenSpec change:** `adopt-openspec-1-8`
 - **Outcome:** This source repository and the distributable Governance Kit use
   one exact project-private OpenSpec 1.8.0 baseline, correct generated-agent
@@ -730,10 +732,11 @@
 
 ## Next governed action
 
-Initiate the Ready `adopt-openspec-1-8` item as one source-repository change.
-After it is reviewed, accepted, and completed, Change Update must narrow the
-preserved `add-toolkit-installation` plan to consume that accepted baseline and
-return it to Plan Review. The qualified `Domestic0641/finance` target remains
-reserved for installation evidence at commit
+After automatic Plan Review returns stable, invoke
+`change-execute adopt-openspec-1-8`. After it is reviewed, accepted, and
+completed, Change Update must narrow the preserved `add-toolkit-installation`
+plan to consume that accepted baseline and return it to Plan Review. The
+qualified `Domestic0641/finance` target remains reserved for installation
+evidence at commit
 `45a7cca9c465b22f9cb423b652f9b215d9759edf`; no target access or write is
 authorized by this pointer.
