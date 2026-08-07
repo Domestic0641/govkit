@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "contractRevision": "openspec-1.8-v1",
-  "minimumOpenSpecVersion": "1.8.0",
+  "requiredOpenSpecVersion": "1.8.0",
   "candidateTools": ["codex", "pi"],
   "supportedTools": [],
   "selectedTools": [],
   "intendedSourceCandidate": "codex",
-  "generatedShapeRevision": "unqualified",
+  "generatedShapeRevision": "pending-tool-trials",
   "commands": [
     "init", "update", "archive", "doctor", "context", "validate",
     "show", "status", "instructions", "templates", "schemas"

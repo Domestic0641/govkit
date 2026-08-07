@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -8,18 +8,26 @@ import test from 'node:test';
 const script = resolve('.openspec-kit/bin/openspec-preflight.mjs');
 const realConfig = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
 
-test('exact minimum passes only bounded bootstrap after contracts pass', async () => {
+test('exact required version passes after contracts pass', async () => {
   const fixture = await createFixture('1.8.0');
-  const result = invoke(fixture, ['--bootstrap']);
+  const result = invoke(fixture);
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).status, 'bootstrap');
+  assert.equal(JSON.parse(result.stdout).status, 'ready');
 });
 
-test('older runtime fails before qualification', async () => {
+test('older runtime fails exact-version admission', async () => {
   const fixture = await createFixture('1.7.9');
-  const result = invoke(fixture, ['--bootstrap']);
+  const result = invoke(fixture);
   assert.notEqual(result.status, 0);
-  assert.equal(JSON.parse(result.stderr).code, 'below_minimum');
+  assert.equal(JSON.parse(result.stderr).code, 'version_mismatch');
+  assert.equal(JSON.parse(result.stderr).requiredVersion, '1.8.0');
+});
+
+test('newer runtime also fails exact-version admission', async () => {
+  const fixture = await createFixture('1.9.0');
+  const result = invoke(fixture);
+  assert.notEqual(result.status, 0);
+  assert.equal(JSON.parse(result.stderr).code, 'version_mismatch');
 });
 
 test('missing executable fails with path facts', async () => {
@@ -33,38 +41,23 @@ test('missing executable fails with path facts', async () => {
 
 test('unverifiable version fails before command probes', async () => {
   const fixture = await createFixture('not-semver');
-  const result = invoke(fixture, ['--bootstrap']);
+  const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assert.equal(JSON.parse(result.stderr).code, 'invalid_version');
 });
 
-test('numerically sufficient runtime with a missing command fails contract checks', async () => {
-  const fixture = await createFixture('1.9.0', { missingCommand: 'doctor' });
-  const result = invoke(fixture, []);
+test('exact runtime with a missing command fails command checks', async () => {
+  const fixture = await createFixture('1.8.0', { missingCommand: 'doctor' });
+  const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assert.equal(JSON.parse(result.stderr).code, 'missing_command');
 });
 
-test('compatible newer runtime requires a matching qualification record', async () => {
-  const fixture = await createFixture('1.9.0');
-  const result = invoke(fixture, []);
+test('exact runtime with incompatible structured output fails contract checks', async () => {
+  const fixture = await createFixture('1.8.0', { malformedContract: 'doctor' });
+  const result = invoke(fixture);
   assert.notEqual(result.status, 0);
-  assert.equal(JSON.parse(result.stderr).code, 'qualification_missing');
-});
-
-test('compatible newer runtime passes with an exact local qualification record', async () => {
-  const fixture = await createFixture('1.9.0');
-  const executablePath = await realpath(join(fixture, 'bin', 'openspec'));
-  await mkdir(join(fixture, '.openspec-kit-state'), { recursive: true });
-  await writeFile(join(fixture, '.openspec-kit-state', 'openspec-runtime-qualification.json'), JSON.stringify({
-    status: 'qualified', runtimeVersion: '1.9.0', executablePath,
-    packageIdentity: 'unknown', platform: process.platform, architecture: process.arch,
-    repositoryIdentity: fixture, contractRevision: realConfig.contractRevision,
-    generatedShapeRevision: realConfig.generatedShapeRevision, selectedTools: []
-  }));
-  const result = invoke(fixture, []);
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).qualified, true);
+  assert.equal(JSON.parse(result.stderr).code, 'contract_mismatch');
 });
 
 async function createFixture(version, options = {}) {
@@ -81,7 +74,7 @@ if (args[1] === '--help') { if (command === ${JSON.stringify(options.missingComm
 const values = {
  status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:{}},
  instructions:{changeName:'x',schemaName:'spec-driven',contextFiles:{},progress:{},tasks:[],state:'ready',instruction:'x',root:{}},
- show:{id:'x',deltaCount:0,deltas:[]}, doctor:{root:{path:'x',healthy:true},status:[]},
+ show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : "{root:{path:'x',healthy:true},status:[]}"},
  context:{root:{path:'x',role:'openspec_root'},status:[]}, schemas:[],
  templates:{proposal:{path:'x'},specs:{path:'x'},design:{path:'x'},tasks:{path:'x'}}
 }; console.log(JSON.stringify(values[command] ?? values.instructions));
@@ -90,6 +83,6 @@ const values = {
   return root;
 }
 
-function invoke(root, extra) {
-  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', join(root, 'bin', 'openspec'), ...extra], { encoding: 'utf8' });
+function invoke(root) {
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', join(root, 'bin', 'openspec')], { encoding: 'utf8' });
 }

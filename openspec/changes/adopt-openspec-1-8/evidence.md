@@ -38,26 +38,29 @@ Acceptance remain pending.
   accepted capabilities require later Change Update/rebase, including the
   already reported omitted scenarios. Neither pending plan was changed.
 
-## Automated Evidence 1 — runtime compatibility outcome
+## Automated Evidence 1 — exact runtime outcome
 
 ### Previous behavior
 
-The repository had no shared executable/version/contract preflight. Bare
-generated commands could resolve the installed 1.6 runtime, and semantic
-version alone could not prove required structured behavior.
+The repository originally had no shared executable/version/contract preflight.
+The first implementation at `1a3c246` fixed that gap but added minimum-version,
+compatible-newer, durable qualification-cache, and bootstrap machinery. The
+owner selected the simpler exact-version architecture; corrected plan
+checkpoint `17878d4` supersedes that machinery while retaining the useful
+command and structured-output checks.
 
 ### Delivered behavior
 
-- `.openspec-kit/config/openspec-compatibility.json` declares the 1.8.0
-  minimum, contract revision, candidate/empty supported/selected tool sets,
+- `.openspec-kit/config/openspec-compatibility.json` declares exact required
+  version 1.8.0, contract revision, candidate/empty supported/selected tool sets,
   real CLI commands, and consumed JSON meanings.
 - `.openspec-kit/bin/openspec-preflight.mjs` resolves and canonicalizes the
-  executable, checks semantic version and real command usage, exercises eight
-  structured contracts, detects executable drift, and either verifies an
-  exact local qualification record or permits only exact-1.8.0 bootstrap.
-- `.openspec-kit/templates/openspec-runtime-qualification.json` is an empty
-  distributable schema. Successful evidence belongs under nonpayload
-  `.openspec-kit-state/` and is not created by this outcome.
+  executable, requires exact semantic version 1.8.0, checks real command usage,
+  exercises eight structured contracts, and detects executable drift. It has
+  no qualification record, cache key, future-version admission, or bootstrap
+  mode.
+- The superseded qualification template was removed. No
+  `.openspec-kit-state/` runtime record is created or distributed.
 - The generation-only OpenSpec config selects custom, skills-only delivery and
   the ten required workflows. Telemetry is disabled in that isolated config so
   reading it does not add a machine identifier.
@@ -65,28 +68,39 @@ version alone could not prove required structured behavior.
 ### Commands and observations
 
 - `node --test tests/openspec-preflight.test.mjs`: 7/7 pass, covering exact
-  minimum bootstrap, absent executable, invalid/older versions, a shadowed or
-  contract-incomplete newer executable, missing newer qualification, and an
-  exactly matching qualified newer runtime.
+  success, absent executable, invalid/older/newer versions, missing command,
+  and incompatible structured output.
 - `node .openspec-kit/bin/openspec-preflight.mjs --change
-  adopt-openspec-1-8 --bootstrap`: passes with `qualified: false` and the exact
-  canonical package/executable/repository facts.
+  adopt-openspec-1-8 --json`: passes with `status: ready`, version and required
+  version both `1.8.0`, plus canonical package/executable/repository facts.
 - `XDG_CONFIG_HOME=.openspec-kit/config/openspec-generation openspec config
   list --json`: returns the tracked custom skills-only profile. Its SHA-256 is
   unchanged before/after (`6f58ef21d73f7102d857f84fcdae3e4118bbf99ded826e0f1a6c89ceffd68265`).
 - Normal global config SHA-256 remains
   `d12ba586ac006fa75a15341ade3d787dd541aa7640d4933ad8025f847930c214`.
+- A prior generation canary proved that isolated repository plus isolated
+  `XDG_CONFIG_HOME` was insufficient: OpenSpec 1.8 removed six global Codex
+  legacy prompts. Execution stopped; the prompts were regenerated from the
+  cached exact OpenSpec 1.6.0 package and restored. Their current hashes are
+  `62a357...` (apply), `575810...` (archive), `5157eb...` (explore),
+  `887ef2...` (propose), `2f052d...` (sync), and `6393a0...` (verify).
+  There were no pre-removal hashes, so byte identity with the former files
+  cannot be independently proven. The corrected plan requires isolated agent
+  homes such as `CODEX_HOME` plus before/after global hashes for all future
+  generation work.
 
 ### Improvement, limitations, and rollback
 
-The outcome adds deterministic fail-closed evidence for seven important
-runtime cases and removes the prior wrong-runtime ambiguity without a launcher,
-dependency, command rewrite, package install, or global configuration change.
-It does not yet qualify generated shapes, Codex, or Pi, so ordinary governed
-mutation remains unqualified; that is intentionally owned by outcome 3.
-Rollback is removal of the five new runtime/configuration/test surfaces and
-restoration of this task/evidence update from Git. No machine-global rollback
-is needed.
+The corrected outcome keeps deterministic fail-closed evidence for seven
+important runtime cases while deleting one template and all qualification
+state, cache, bootstrap, platform/architecture-key, repository-key, and
+future-version branches. This is smaller and easier to audit without adding a
+launcher, dependency, command rewrite, package install, or global
+configuration change. It does not yet prove generated shapes, Codex, or Pi;
+that remains outcome 3. Rollback is ordinary Git restoration of the runtime
+script, configuration, tests, template, tasks, and evidence. No additional
+machine-global rollback is needed; the earlier recovered prompts remain a
+documented limitation and safety input.
 
 ## Remaining evidence
 

@@ -8,7 +8,6 @@ import process from 'node:process';
 const args = parseArgs(process.argv.slice(2));
 const projectRoot = resolve(args.root ?? process.cwd());
 const configPath = resolve(projectRoot, args.config ?? '.openspec-kit/config/openspec-compatibility.json');
-const qualificationPath = resolve(projectRoot, args.qualification ?? '.openspec-kit-state/openspec-runtime-qualification.json');
 
 try {
   const config = JSON.parse(await readFile(configPath, 'utf8'));
@@ -16,8 +15,8 @@ try {
   const before = await realpath(executable);
   const version = run(before, ['--version']).stdout.trim();
   assertSemver(version, 'detected OpenSpec version');
-  if (compareVersions(version, config.minimumOpenSpecVersion) < 0) {
-    fail('below_minimum', { executable: before, detectedVersion: version, minimumVersion: config.minimumOpenSpecVersion });
+  if (version !== config.requiredOpenSpecVersion) {
+    fail('version_mismatch', { executable: before, detectedVersion: version, requiredVersion: config.requiredOpenSpecVersion });
   }
 
   for (const command of config.commands) {
@@ -48,31 +47,7 @@ try {
   if (after !== before) fail('executable_changed', { before, after });
   const identity = await packageIdentity(before);
   const repositoryIdentity = run('git', ['rev-parse', '--show-toplevel']).stdout.trim();
-
-  if (args.bootstrap) {
-    if (version !== config.minimumOpenSpecVersion) {
-      fail('bootstrap_requires_exact_minimum', { detectedVersion: version, minimumVersion: config.minimumOpenSpecVersion });
-    }
-    succeed({ status: 'bootstrap', qualified: false, executable: before, version, packageIdentity: identity, repositoryIdentity });
-  }
-
-  let qualification;
-  try { qualification = JSON.parse(await readFile(qualificationPath, 'utf8')); }
-  catch { fail('qualification_missing', { qualificationPath, executable: before, detectedVersion: version }); }
-  const expected = {
-    status: 'qualified', runtimeVersion: version, executablePath: before,
-    packageIdentity: identity,
-    platform: process.platform, architecture: process.arch,
-    repositoryIdentity, contractRevision: config.contractRevision,
-    generatedShapeRevision: config.generatedShapeRevision,
-    selectedTools: config.selectedTools
-  };
-  for (const [key, value] of Object.entries(expected)) {
-    if (JSON.stringify(qualification[key]) !== JSON.stringify(value)) {
-      fail('qualification_mismatch', { key, expected: value, actual: qualification[key], qualificationPath });
-    }
-  }
-  succeed({ status: 'qualified', qualified: true, executable: before, version, packageIdentity: identity, repositoryIdentity });
+  succeed({ status: 'ready', executable: before, version, requiredVersion: config.requiredOpenSpecVersion, packageIdentity: identity, repositoryIdentity });
 } catch (error) {
   if (error?.osgkReported) process.exitCode = 1;
   else fail('preflight_error', { message: error instanceof Error ? error.message : String(error) });
@@ -82,7 +57,7 @@ function parseArgs(values) {
   const parsed = {};
   for (let index = 0; index < values.length; index += 1) {
     const token = values[index];
-    if (token === '--bootstrap' || token === '--json') parsed[token.slice(2)] = true;
+    if (token === '--json') parsed[token.slice(2)] = true;
     else if (token.startsWith('--')) parsed[token.slice(2)] = values[++index];
     else fail('unknown_argument', { token });
   }
@@ -117,15 +92,6 @@ function requirePath(value, path, contract) {
 
 function assertSemver(value, label) {
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(value)) fail('invalid_version', { label, value });
-}
-
-function compareVersions(left, right) {
-  assertSemver(left, 'left version'); assertSemver(right, 'right version');
-  const a = left.split('-')[0].split('.').map(Number); const b = right.split('-')[0].split('.').map(Number);
-  for (let index = 0; index < 3; index += 1) if (a[index] !== b[index]) return a[index] - b[index];
-  if (left.includes('-') && !right.includes('-')) return -1;
-  if (!left.includes('-') && right.includes('-')) return 1;
-  return 0;
 }
 
 async function packageIdentity(executable) {
