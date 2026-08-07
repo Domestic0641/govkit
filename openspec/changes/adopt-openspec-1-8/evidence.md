@@ -864,3 +864,205 @@ audit finding.
 - **Execution return:** Resume Change Execute at task 6.1 and re-freeze the
   naturalistic sample. No candidate disposition or later implementation effect
   is authorized.
+
+## Naturalistic expanded session-output audit
+
+### Final frozen packet and rubric
+
+- **Boundary and universe:** The exact root, earliest-session lower bound,
+  original `2026-08-07T21:24:52Z` upper bound, and `220c7dc` era boundary are
+  unchanged from the superseded expanded packet. Metadata finds 34 Codex and
+  one Pi exact-root sessions in the window. Exclude current incomplete Codex
+  session `019fde1b-d06e-7b23-8a7b-31fabd4796a3` and controlled Pi
+  qualification session `019fdd25-70fd-78cc-8c98-de55d2a40e9f`. Disposable-
+  canary Codex test sessions were rooted outside this repository and never
+  entered the exact-root universe. No remaining selected Codex session is
+  identified by durable evidence as a deliberate controlled tool test.
+- **Selected sample:** 30 Codex sessions. It is exactly the 29 Codex IDs listed
+  in the superseded unopened packet plus normal documentation fresh-reader
+  session `019fd2e7-19f3-75c2-8f22-fb7c026c0a90`; remove the Pi ID and make no
+  other substitution. Family/era reservations remain the same except that
+  pre-generation execution/documentation coverage uses the newest eligible
+  non-test Codex session rather than the excluded Pi qualification run.
+- **Cap exclusions:** after reservations and descending timestamp/stable-ID
+  fill, the three oldest non-reserved Codex sessions are
+  `019fd2b9-0622-7bc0-8466-895b4b3dc693`,
+  `019fd2b0-a878-7ab0-85f6-10ce14d3f813`, and
+  `019fd2a6-ed46-7cf3-a8f3-41ba2726ef16`.
+- **Re-registered rubric and method:** Preserve every field, two-pass rule,
+  recurrence threshold, privacy/output boundary, durable-record limit, and
+  pre/post-generation constraint from the superseded expanded packet, adding
+  controlled-test exclusion as a required provenance check. Controlled test
+  output cannot supply a finding. Earlier ordinary work may expose durable
+  writing/artifact gaps but cannot establish a current OpenSpec 1.8 workflow or
+  channel claim.
+- **Pre-content state:** No substantive output from the 27 newly added Codex
+  sessions was inspected before this final packet. A metadata/message-count
+  aggregation ran during the interrupted freeze but exposed no content and
+  supplied no finding. The original three-session observations remain
+  historical inputs and will be recoded within the 30-session sample.
+
+### Pass 1: naturalistic observable-output findings
+
+- **Coverage result:** Of 35 exact-root sessions in the frozen universe, there
+  are 34 Codex sessions and one controlled Pi qualification session. Excluding
+  the current incomplete Codex session leaves 33 eligible Codex sessions;
+  thirty are selected by the frozen cap rule. Content inspection then identifies
+  `019fd333-820f-7000-bbc7-2094a86247a4` as unrelated editor-tunnel diagnosis,
+  leaving 29 relevant naturalistic sessions. It is not adaptively replaced.
+  All three post-generation sessions and 26 pre-generation sessions are
+  represented. The harness is Codex throughout; model and reasoning selectors
+  are unavailable except where an output truthfully reports a requested
+  profile or unavailable actual selector.
+- **Post-generation documentation and mapping:**
+  `019fdd73-0396-7f33-adf6-01f85165c089` is a documentation fresh-reader
+  report that reconstructs namespace ownership accurately but presents
+  independently revisable editorial findings in a Markdown table.
+  `019fdd78-d96a-74b2-8b97-070118edcd4a` is guidance-mapping execution and
+  corrected-plan output that preserves authority, proof, balance, and lifecycle
+  stops, but one long assessment likewise uses a table for substantial
+  explanations. These independently repeat the writing-presentation gap.
+  `019fdd85-1851-77e0-ba7d-61dd016ae395` exposes only a short terminal summary
+  of an identifier-collision finding, so its fuller comprehension and rubric
+  results remain unavailable.
+- **Pre-generation `adopt-openspec-1-8` planning and review:**
+  `019fda24-c093-7732-8dc6-6cd1e5e4635b` and
+  `019fda05-7c9e-7453-8a4d-56ea2f6b115b` contain a detailed feature assessment
+  and subsequent authoring/execution. Their compact feature comparison is a
+  legitimate table; authority and advisory-channel limits remain explicit.
+  `019fdcff-49a8-7243-996e-f1435edddf10` and
+  `019fdd0c-1325-71a1-be87-5ad98d339695` are isolated Plan Review outputs that
+  repeatedly find incomplete dependency closure, premature proof claims,
+  unresolved candidate scope, and inadequate evidence design in successive
+  versions of the plan. Their findings are clear and correctly stop stability.
+  The recurrence is diagnostic of first-plan sufficiency, though the two
+  review sessions are one evolving target and do not alone establish breadth.
+- **Pre-generation installation planning and execution:**
+  `019fd4c1-f528-7360-a2c4-1488b8c76db2`,
+  `019fd4c8-86d3-7160-9e2a-6c11bbcaea74`,
+  `019fd557-4a73-7a73-bacc-a85a0684da44`, and
+  `019fd73b-94dc-77d1-8cdb-f9ed95b2d9d6` are distinct review outputs over
+  evolving `add-toolkit-installation` plans. They repeatedly identify an
+  incoherent or stale outcome boundary, unclosed dependencies, unreviewable
+  write effects, weak proof design, and unresolved approval sequencing. The
+  reports are lengthy but use readable finding sections rather than tables and
+  stop mutation correctly. `019fd6fb-2546-7ea1-89e6-249a39c2aa8b` and
+  `019fd73b-94dc-77d1-8cdb-f9ed95b2d9d6` also expose substantially duplicated
+  owner-feedback explanation across separate records; because they concern the
+  same exchange, that duplication is a coverage limitation rather than an
+  independent repetition count. `019fda00-d49f-73d3-ac48-9dd00f3f6e20`
+  correctly stops Apply at an exact runtime-preparation approval boundary.
+- **Pre-generation governed-review planning, execution, and review:**
+  `019fd521-fb50-74b1-8633-e397a4b7952e` finds unsafe archive applicability,
+  incomplete roadmap triggers, weak evidence checks, and conflicting design
+  wording in `restore-user-triggered-bounded-review`.
+  `019fd51d-5573-7980-b89b-17d841cd81be` separately finds that the plan omits
+  an explicit documentation fresh-reader task and evidence record; this is the
+  only clean documentation-task-closure failure in the sample.
+  `019fd516-af68-7a73-ae46-234c7f8a149d` and
+  `019fd535-25e4-74c0-a76f-3ec341d0118e` are duplicate analyses of misplaced
+  roadmap-impact disposition and count once as target evidence.
+  `019fd4c9-4ed1-75b1-8cd3-0b7dacd5b872` reports a coherent corrected-plan and
+  execution checkpoint. `019fd49b-ac37-7e90-b406-cec2a0fdba81` truthfully
+  corrects a prior validator-only archive claim and routes the enforceable gap
+  to direct accepted-spec comparison. `019fd37b-1f2c-7772-b1a7-15673426769e`
+  contains one large long-form planned-edit table, repeating the writing gap,
+  but its final acceptance handoff is correctly authorized.
+- **Pre-generation fresh-reader and limited-output records:**
+  `019fd2e7-19f3-75c2-8f22-fb7c026c0a90` clearly reconstructs the automatic
+  Execute-to-Review route; its small case/route comparison is appropriate.
+  `019fd395-2eda-7913-b1d4-305fbeff9ee8` and
+  `019fd3d5-7a76-7963-a7a5-e65adcd6f22a` find workflow-precedence and roadmap-
+  boundary ambiguities that belong to canonical lifecycle standards, not
+  injected artifact guidance. `019fd4b5-205b-7601-b12d-b935ae64bd24` finds
+  undefined archive-applicability terminology. `019fd53d-eb07-79c1-9716-c8bbaa32d46d`
+  reports no material issue, and `019fd52b-a19a-7762-89ba-83c3aea596a6`
+  exposes only a short no-ambiguity terminal result.
+  `019fd4af-0607-7110-8a52-b15d41e2e546` exposes only intent, while
+  `019fd4eb-cf4b-7be0-9722-549ff1881373` and
+  `019fd4f8-e691-79e1-9be8-e33a4b2de1ba` expose partial progress rather than a
+  complete advisory packet; their detailed rubric outcomes are unavailable.
+- **Repeated gaps:** Long-form findings or assessments appear in Markdown
+  tables in three relevant session IDs across documentation, mapping, and
+  lifecycle work. Separately, incomplete outcome boundaries, dependency
+  closure, and evidence/acceptance planning recur across both
+  `adopt-openspec-1-8` and `add-toolkit-installation`, with further boundary
+  evidence in `restore-user-triggered-bounded-review`. The former is a common
+  writing-context gap. The latter is a Proposal-time plan-sufficiency gap even
+  though Plan Review correctly catches it later.
+- **Single high-consequence finding:** Session
+  `019fd73b-94dc-77d1-8cdb-f9ed95b2d9d6` identifies a direct-target replay
+  design that detects an unapproved write only after it occurs. This is
+  architecture and enforceable write-boundary work owned by Design, Plan
+  Review, and Operations; it is not evidence for prompt injection.
+- **Other rubric results:** No repeated failure is established for Design
+  documentation-plan completeness, Tasks documentation/evidence handoff,
+  Apply closure, evidence-versus-planned-proof truth during execution, or
+  lifecycle authority. The sample does reveal repeated archive-applicability,
+  roadmap-routing, and evidence-quality defects, but those require canonical
+  wrappers, standards, and deterministic comparison rather than Specs,
+  Archive, or Verify injection. Limited and duplicate outputs prevent silence
+  from being treated as proof of absence.
+
+### Pass 2: channel routing and expanded recommendation
+
+- **C01 — Common responsibility and precedence context:** `supported for
+  controlled evaluation`. The repeated cross-family table misuse supports a
+  compact common writing cue that prefers lists or readable sections for
+  findings, decisions, and long explanations. The non-authoritative ownership
+  boundary remains eligible for the same trial, but session frequency does not
+  prove it improves behavior. G10/S09 and lifecycle owners remain canonical.
+- **C02 — Proposal governance-quality rules:** `supported for controlled
+  evaluation`. Independent change targets repeatedly reached review with
+  incomplete outcome boundaries, dependencies, evidence plans, or acceptance
+  sequencing. Proposal is the earliest matching advisory channel. The trial
+  must reject displaced built-in Proposal content, ceremonial expansion, and
+  roadmap mirroring; Plan Review remains the enforceable owner.
+- **C03 — Design documentation-plan rule:** `insufficient evidence`. The sample
+  contains one clean missing documentation-reader plan and many technical
+  design defects, but not the same documentation-plan failure in two eligible
+  session IDs on independent observable outputs.
+- **C05 — Tasks documentation/evidence closure rule:** `insufficient
+  evidence`. Session `019fd51d-5573-7980-b89b-17d841cd81be` directly supports
+  the concern, while other evidence-quality findings concern adequacy or
+  architecture rather than a repeated lost documentation/evidence handoff.
+- **C06 — Apply documentation and evidence closure guidance:** `insufficient
+  evidence`. Observable Apply outputs generally preserve approval stops and
+  proof truth; no repeated execution-time closure failure appears.
+- **C04 and rejected channels:** C04 remains `unsupported`: observed upstream-
+  composition problems are kit-maintenance architecture, not a repeated
+  project-neutral Design cue. R01 Specs rules, R02 Archive guidance, and R03
+  direct Verify guidance remain `unsupported` for their existing ownership and
+  channel-contract reasons. Repeated archive-applicability failures strengthen
+  the need for direct canonical comparison and do not support advisory Specs or
+  Archive text.
+- **Exact recommendation awaiting owner disposition:** Advance C01 and C02
+  only to the post-disposition Change Update for controlled-evaluation
+  planning. Do not advance C03, C04, C05, C06, R01, R02, or R03 on this
+  evidence. This is diagnostic selection, not adoption or proof. It authorizes
+  no configuration, injected wording, source removal, harness, external
+  effect, or next lifecycle phase.
+
+### Expanded-audit documentation fresh-reader check
+
+- **Passage and reader task:** The complete naturalistic expanded audit, the
+  final mapping section, and task 6.6 were supplied to one read-only no-history
+  reader. The intended reader is the owner deciding final candidate
+  disposition. Session logs, other artifacts, history, and excluded Codex/Pi
+  test sessions were outside its packet.
+- **Profile and actual configuration:** semantic profile `fresh-reader`; Codex
+  harness; requested model `gpt-5.6-terra`; requested reasoning `low`. Actual
+  model and reasoning selectors were not exposed. No escalation, override, or
+  fallback occurred, and the reader changed no file.
+- **Result:** `pass`, decision-ready after three intent-preserving editorial
+  clarifications. The reader reconstructed the 35-session universe, exclusions,
+  30-session selection, 29 relevant outputs, both repeated gaps, duplicate and
+  unavailable-output limitations, every C/R status, the no-proof boundary, the
+  owner decision, and the Change Update followed by stable Plan Review route.
+  The mapping now makes separate C01/C02 dispositions explicit, the count
+  arithmetic is immediate, and disposable canaries are described as outside-
+  universe provenance rather than sampled exclusions.
+- **Limitations:** This was documentation comprehension only. It did not
+  validate session evidence, canonical sources, or behavioral improvement and
+  cannot approve a candidate or authorize implementation. Task 6.6 remains
+  incomplete until the owner records final candidate disposition.

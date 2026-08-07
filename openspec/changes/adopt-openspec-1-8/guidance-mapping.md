@@ -1558,15 +1558,52 @@ path, removal, retained owner, fixture, metric, threshold, and order exact;
 stable Plan Review must approve that correction before any harness or candidate
 implementation begins.
 
-## Expanded audit pending
+## Naturalistic audited recommendation awaiting owner disposition
 
-The corrected audit will cover the complete locally available exact-root window
-through the original freeze, select at most 30 eligible sessions across output
-families and pre/post-generation strata, exclude deliberate Codex/Pi controlled
-test sessions, and distinguish durable writing or artifact gaps from current
-OpenSpec 1.8 workflow claims. Until that audit and
-its fresh-reader check finish, C01, C02, C03, C05, and C06 return to
-`insufficient evidence`; C04, R01, R02, and R03 retain their prior provisional
-rejection or unsupported status without final owner disposition. No candidate,
-configuration, source removal, evaluation harness, or external effect is
-authorized.
+The expanded audit freezes 30 ordinary Codex sessions across the complete
+locally available exact-root window through the original audit cutoff. It
+excludes the controlled Pi qualification session; disposable-canary Codex test
+sessions were rooted elsewhere and never entered the exact-root universe. One
+selected output is unrelated after content inspection, so 29 naturalistic
+repository-work sessions contribute coverage; it is not adaptively replaced.
+Full selection, per-session findings, unavailable output, duplicate-target
+limitations, and pre/post-generation provenance are recorded in `evidence.md`.
+
+The authoritative candidate statuses are:
+
+1. **C01 — Common responsibility and precedence context:** `supported for
+   controlled evaluation`. Cross-family outputs repeatedly use Markdown tables
+   for long findings or explanations. Trial wording should explicitly prefer
+   lists or readable sections for findings, decisions, and long explanations.
+   The non-authoritative owner boundary remains part of the same candidate;
+   Governance, G10/S09, and lifecycle wrappers remain canonical.
+2. **C02 — Proposal governance-quality rules:** `supported for controlled
+   evaluation`. Multiple independent change targets reached review with
+   incomplete outcome boundaries, dependency closure, evidence plans, or
+   acceptance sequencing. Proposal is the earliest matching advisory channel;
+   Plan Review remains the enforceable owner.
+3. **C03 — Design documentation-plan rule:** `insufficient evidence`.
+4. **C05 — Tasks documentation/evidence closure rule:** `insufficient
+   evidence`.
+5. **C06 — Apply documentation and evidence closure guidance:** `insufficient
+   evidence`.
+
+C04 remains `unsupported` because observed composition defects are kit-
+maintenance architecture rather than a repeated project-neutral Design cue.
+R01 Specs rules remains `unsupported`; repeated archive-applicability defects
+require direct accepted-spec comparison, not more artifact prose. R02 Archive
+guidance remains `unsupported` because advisory guidance cannot own completion
+authority, warnings, recovery, roadmap effects, or checkpoint order. R03
+direct Verify guidance remains `unsupported` because OpenSpec 1.8 exposes no
+Verify-specific guidance channel.
+
+The exact recommendation is to advance only C01 and C02 to controlled-
+evaluation planning. Owner Direction is required to accept, reject, or revise
+advancement for C01 and C02 separately and record each final disposition. Do
+not advance C03, C04, C05, C06, R01, R02, or R03 on this evidence.
+`Supported for controlled evaluation` is diagnostic selection, not adoption or
+proof. After the decision, Change Update must make only the accepted
+candidates' exact wording, paths, retained owners, fixtures, metrics,
+thresholds, and order canonical, followed by stable Plan Review. No
+configuration, injected guidance, source removal, harness, external effect, or
+group 7 work is authorized now.
