@@ -3,10 +3,10 @@
   "contractRevision": "openspec-1.8-v1",
   "requiredOpenSpecVersion": "1.8.0",
   "candidateTools": ["codex", "pi"],
-  "supportedTools": [],
-  "selectedTools": [],
+  "supportedTools": ["codex", "pi"],
+  "selectedTools": ["codex"],
   "intendedSourceCandidate": "codex",
-  "generatedShapeRevision": "pending-tool-trials",
+  "generatedShapeRevision": "openspec-1.8.0-skills-v1",
   "commands": [
     "init", "update", "archive", "doctor", "context", "validate",
     "show", "status", "instructions", "templates", "schemas"
@@ -23,6 +23,6 @@
   },
   "toolDiscovery": {
     "codex": { "repositoryLocalSkillRoots": [".agents/skills"] },
-    "pi": { "repositoryLocalSkillRoots": [] }
+    "pi": { "repositoryLocalSkillRoots": [".pi/skills"] }
   }
 }
