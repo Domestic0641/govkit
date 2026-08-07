@@ -95,7 +95,8 @@ not rejected merely because its number differs.
 Version admission is necessary but not sufficient. The common lightweight
 preflight checks `--version`; command availability for `status`, `instructions`,
 `validate`, `show`, `doctor`, `context`, `schemas`, `templates`, `init`,
-`update`, `apply`, `verify`, and `archive`; and the JSON meaning consumed for
+`update`, and `archive`; the `instructions apply` and `instructions archive`
+subcontracts; and the JSON meaning consumed for
 change identity, schema, planning completion, action context, artifact IDs,
 artifact status and paths, instruction text/context/rules/dependencies,
 structured delta operations/requirements/scenarios, health, schema/template
@@ -113,6 +114,14 @@ The sole bootstrap exception lets exact 1.8.0 pass nonmutating command/contract
 probes to enter this change's bounded initial qualification canaries; it does
 not authorize ordinary governed OpenSpec mutation or admit another unqualified
 version.
+
+Apply and Verify are generated agent workflows, not top-level OpenSpec CLI
+commands. Runtime preflight must not infer support from `openspec apply --help`
+or `openspec verify --help`: OpenSpec 1.8 treats those unknown tokens as
+general-help requests and exits successfully. Apply is contracted through
+`openspec instructions apply --json`; Verify consumes that Apply packet and
+performs advisory agent inspection. Their generated files, discovery, and
+behavior are qualified during the prescribed-tool outcome.
 
 Track `.openspec-kit/config/openspec-generation/openspec/config.json` with
 `profile: custom`, `delivery: skills`, and:

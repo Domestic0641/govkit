@@ -43,6 +43,12 @@ Primary sources:
   prose cannot change shell resolution, so governed mutation requires a
   fail-closed minimum-version, feature-contract, and durable-qualification
   preflight. The current 1.6.0 resolution cannot execute this plan.
+- OpenSpec 1.8 has no top-level `apply` or `verify` command. Both
+  `openspec apply --help` and `openspec verify --help` fall back to general help
+  and exit zero, so they cannot prove command presence. Generated Apply requests
+  `instructions apply`; generated Verify consumes that packet and performs
+  advisory agent inspection. Their presence and behavior belong to generated-
+  tool qualification.
 
 ## 1.7 and 1.8 feature assessment
 

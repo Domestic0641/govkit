@@ -690,3 +690,43 @@ become an exact reviewed plan input.
   must return through Change Update and stable Plan Review before any candidate
   migration. No package installation, implementation, mapping, target access,
   acceptance, archive, push, or publication is authorized by this review.
+
+## Change Update packet: distinguish CLI commands from generated workflows
+
+- **Trigger and evidence:** During Execute task 1.1 at clean checkpoint
+  `ae055e7`, exact OpenSpec 1.8 help and generated-skill inspection showed that
+  Apply and Verify are generated agent workflows, not top-level CLI commands.
+  Unknown `openspec apply --help` and `openspec verify --help` both print the
+  general help and exit zero, so the reviewed probe would falsely pass.
+- **Correction:** Runtime preflight now requires only real CLI commands plus
+  the `instructions apply` and `instructions archive` subcontracts. Generated
+  Apply obtains the Apply JSON packet; generated Verify consumes that packet
+  for advisory inspection. File presence, discovery, and behavior remain in
+  the prescribed-tool qualification outcome.
+- **Changed paths and preserved meaning:** Only `design.md`, `research.md`, and
+  this review record change. Verify remains critical to OSGK Change Review;
+  the runtime minimum, compatibility policy, tool candidates, owner stops,
+  evidence labels, and all implementation scope remain unchanged.
+- **Return:** Focused automatic Plan Review against this single false-positive
+  defect. Execution remains paused at 0/61 tasks and no implementation or
+  configuration mutation has occurred.
+
+## Focused Plan Review return: workflow probe correction
+
+- **Entry and coverage:** Automatic bounded return at `a93078c`; focused,
+  context-integrated verification of the one corrected compatibility claim.
+- **Primary evidence:** Exact 1.8 help lists the required real commands;
+  `instructions apply` and `instructions archive` return structured JSON; the
+  packaged Apply template invokes `instructions apply`; and the packaged
+  Verify template consumes the same Apply packet for advisory completeness,
+  correctness, and coherence inspection.
+- **Disposition:** `resolved`. Removing fictitious top-level probes eliminates
+  a demonstrated false positive without removing Apply or Verify from the
+  selected generated profile or weakening Verify's critical Change Review
+  role. Generated discovery and behavior remain correctly deferred to the
+  tool-qualification outcome.
+- **Validation and result:** Strict target validation and `git diff --check`
+  pass; the worktree was clean before this review-record amendment. Result
+  `Stable`. Resume Change Execute at task 1.1 from this corrected checkpoint;
+  no implementation, task completion, package mutation, or later outcome is
+  inferred by review.
