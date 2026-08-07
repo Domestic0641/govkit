@@ -41,11 +41,12 @@
   structurally valid review baseline without proving that the resulting
   workflow is yet understandable or efficient in real owner use.
 - `add-toolkit-installation` and `strengthen-project-exploration` each have a
-  complete pending plan. Both predate the streamlined architecture approved by
-  this roadmap revision and remain unexecuted. Installation also has unresolved
-  plan-review findings concerning credential-bearing source remotes,
-  provenance identity, approval-digest serialization, ignored runtime recovery,
-  and preservation proof.
+  complete pending plan and remain unexecuted. Installation was reconciled
+  with the streamlined architecture and reviewed, but subsequent assessment
+  found that it also embeds source-repository adoption of OpenSpec 1.8.0. That
+  independently valuable, source-only outcome now precedes installation, so
+  the preserved installation plan is no longer Apply-ready and must be
+  narrowed through Change Update after adoption is accepted.
 - On 2026-07-27 the owner removed `change-fast` from this objective because a
   second composite delivery route is not required to install and improve the
   working kit in production repositories. The unimplemented
@@ -57,7 +58,8 @@
 - Before distribution, the remaining sequence first streamlines governance
   intake and material-change handling, then unifies Plan Review and Change
   Review around one review architecture. Installation follows only after both
-  results are accepted and its complete plan is updated and reviewed.
+  results are accepted, then adopts and qualifies OpenSpec 1.8 in this source
+  repository before its complete installation plan is narrowed and reviewed.
   Installation creates the first real consumer state, upgrade proves that
   improvements can reach it safely, and improvement capture uses evidence from
   those real operations.
@@ -84,10 +86,11 @@
   honest primary real use scenario, safe delivery, and feasibility in one
   governed execution. Documentation, tests, and cleanup required for an
   outcome belong in that outcome's change.
-- The locally available upstream OpenSpec CLI is version 1.6.0. The exact
-  project-private runtime version remains an implementation-time decision based
-  on then-current primary evidence; this roadmap does not preselect or upgrade
-  it.
+- The locally available upstream OpenSpec CLI and this repository's generated
+  integration remain at version 1.6.0. The owner selected OpenSpec 1.8.0 as the
+  next project-private baseline after a focused 1.6-to-1.8 assessment exposed
+  source integration, workflow-profile, and lifecycle-contract work that has
+  independent value before external installation.
 - No external research was needed to choose this sequence because the
   repository's controlling specification, approved decisions, current
   implementation, review evidence, and installed OpenSpec behavior resolve the
@@ -352,19 +355,56 @@
   recursive reviewers, reviewer self-mutation, isolated planning or execution,
   automatic acceptance or completion, or duplicate upstream capabilities.
 
-<a id="6-add-toolkit-installation"></a>
+### 8. Adopt OpenSpec 1.8
 
-### 8. Add toolkit installation
+- **Status:** Ready.
+- **OpenSpec change:** `adopt-openspec-1-8`
+- **Outcome:** This source repository and the distributable Governance Kit use
+  one exact project-private OpenSpec 1.8.0 baseline, correct generated-agent
+  integration, and supported lifecycle contracts, with project-specific
+  workflow guidance and explicit policy for newly available 1.8 behavior.
+- **Primary real use scenario:** During implementation, migrate this source
+  repository from its 1.6-generated integration to the qualified 1.8 layout
+  and private launcher, then use that baseline to run the repository's real
+  status, instructions, validation, apply, verify, and archive mechanics
+  without an external target or global OpenSpec dependency. Prove the custom
+  Governance Kit workflow inventory remains available and that configuration
+  guidance, spec-optional changes, nested specs and tasks, archive safeguards,
+  and capability retirement behave only under their declared governance
+  policy.
+- **Dependencies:** Accepted `streamline-governance-intake` and
+  `unify-governed-review`, plus the accepted lifecycle, documentation,
+  distribution, and evidence foundations.
+- **Why now:** The installation plan selected OpenSpec 1.8.0 while this source
+  repository still operates through 1.6-generated integration. Qualifying the
+  runtime, generated layout, workflow selection, and lifecycle behavior here
+  first gives installation a tested input instead of making an external target
+  diagnose source-adoption and installation defects together.
+- **Important architecture:** This item owns the exact private runtime pin and
+  launcher, source-repository generated integration, required upstream workflow
+  selection, project-specific OpenSpec guidance, and Governance Kit use of
+  supported 1.8 status, instruction, validation, and archive contracts.
+  Installation and upgrade consume this accepted baseline rather than
+  selecting or redefining it.
+- **Boundaries:** No toolkit installation or upgrade, external target access or
+  writes, global OpenSpec mutation, machine-wide default store, runtime
+  self-update, broad specification reorganization, or capability retirement
+  without an explicit planned requirement and proof. This is not a bare npm
+  version bump and cannot use `skip_specs`; it changes supported governance and
+  runtime contracts.
+
+### 9. Add toolkit installation
 
 - **Status:** Proposed. Its complete pending OpenSpec plan is preserved but is
-  not eligible for execution until its qualified target is incorporated and
-  the plan is updated and reviewed.
+  no longer Apply-ready after the approved boundary split. It is not eligible
+  for Change Update until OpenSpec 1.8 adoption is accepted, then must be
+  narrowed to installation-only work and pass Plan Review again.
 - **OpenSpec change:** `add-toolkit-installation`
 - **Outcome:** A project with no working kit can use one source-clone prompt to
   resolve an exact source commit, assess and classify its repository, approve
   a complete plan only when the target is demonstrably clean, install the
-  current payload and private OpenSpec runtime, and preserve project-owned
-  work.
+  accepted payload and already-qualified private OpenSpec runtime, and preserve
+  project-owned work.
 - **Primary real use scenario:** During implementation, install from an
   incoming source checkout into the owner-selected `finance` repository at its
   qualified clean `main` commit, an existing non-Node Git project with real
@@ -376,29 +416,31 @@
   state; assessment and focused structural checks must prove those surfaces
   were absent rather than silently treating them as preserved. A repository
   created or padded only to exercise the installer is not acceptance evidence.
-- **Dependencies:** Accepted `streamline-governance-intake` and
-  `unify-governed-review`, plus the previously accepted documentation,
-  simplification, lifecycle, and evidence foundations. After those dependencies
-  are Done, Change Update must reconcile the complete installation plan with
-  the accepted architecture, actual skill inventory and orientation,
-  unresolved installation-plan review findings, and revised real-use proof.
-  The corrected plan then crosses the new Plan Review gate before execution.
-- **Why now:** Installation distributes the streamlined normal lifecycle and
-  documentation model only after both have been proved in this source
-  repository. It supplies the first genuine installed-project automatic flow
+- **Dependencies:** Accepted `adopt-openspec-1-8`,
+  `streamline-governance-intake`, and `unify-governed-review`, plus the
+  previously accepted documentation, simplification, lifecycle, and evidence
+  foundations. After adoption is Done, Change Update must remove source
+  adoption work from the complete installation plan, consume the accepted
+  runtime and workflow contracts, preserve the qualified `finance` target and
+  installation safety decisions, and return the result to Plan Review before
+  execution.
+- **Why now:** Installation distributes the streamlined normal lifecycle,
+  documentation model, and OpenSpec 1.8 baseline only after all three have
+  been proved in this source repository. It supplies the first genuine
+  installed-project automatic flow
   through Plan Review, bounded plan correction review when needed, execution,
   Change Review, and bounded delivery correction review. It also creates the
   real provenance and installed state needed to prove upgrade separately.
-- **Boundaries:** No upgrade route, legacy migration, generic package manager,
-  arbitrary file merging, release or tag automation, compatibility matrix,
-  source-repository self-copy, custom OpenSpec schema, or modification of
-  product package files. Installation must fail closed for current, recognized
-  legacy, damaged, partial, or ambiguous governance and route those states to
-  the upgrade item or an owner decision; it must not install a second
-  governance system. Do not broaden distribution to project OpenSpec
-  maintenance state.
+- **Boundaries:** No OpenSpec version selection or source-repository adoption,
+  upgrade route, legacy migration, generic package manager, arbitrary file
+  merging, release or tag automation, compatibility matrix, source-repository
+  self-copy, custom OpenSpec schema, or modification of product package files.
+  Installation must fail closed for current, recognized legacy, damaged,
+  partial, or ambiguous governance and route those states to the upgrade item
+  or an owner decision; it must not install a second governance system. Do not
+  broaden distribution to project OpenSpec maintenance state.
 
-### 9. Add toolkit upgrade
+### 10. Add toolkit upgrade
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-toolkit-upgrade`
@@ -432,7 +474,8 @@
   when the approved plan establishes their ownership and successor; and run
   one governed action afterward. This named path is acceptance evidence for
   one observed legacy state, not a generic migration or compatibility promise.
-- **Dependencies:** `add-toolkit-installation` and the owner-selected real
+- **Dependencies:** `add-toolkit-installation`, accepted OpenSpec 1.8 adoption,
+  and the owner-selected real
   `finance` project with recorded installation provenance; the additional
   legacy acceptance also depends on a fresh read-only assessment and explicit
   apply approval for the then-current `finance-tracker` state.
@@ -450,7 +493,7 @@
   material difference between the qualified and implementation-time state
   requires renewed assessment and plan approval.
 
-### 10. Add improvement capture
+### 11. Add improvement capture
 
 - **Status:** Proposed.
 - **OpenSpec change:** `add-improvement-capture`
@@ -581,6 +624,13 @@
   value, and need different safety and rollback evidence. Retain one
   `toolkit-sync.mjs`; the split is about governed outcomes, not duplicate
   engines.
+- Split OpenSpec 1.8 adoption from toolkit installation. Source adoption has
+  present value in this self-hosting repository and owns runtime compatibility,
+  generated integration, workflow selection, and lifecycle-contract proof.
+  Installation has separate external-write, provenance, preservation, replay,
+  and real-target risks and consumes the accepted baseline. Reject both a bare
+  package-version change with no operational adoption and a combined change
+  that makes `finance` diagnose source migration and installation together.
 - Keep lifecycle and documentation work before installation. Their actual
   implementation in this source repository is the proof that the kit can
   govern itself. Installation then distributes one coherent tested normal
@@ -641,6 +691,10 @@
 - Reassess runtime design and sequencing when implementation-time primary
   evidence shows a material OpenSpec, Codex, Node, platform, or security
   constraint not captured here.
+- Reconsider the OpenSpec-adoption/install boundary if source adoption cannot
+  provide an independently usable baseline, installation requires a different
+  runtime contract, or sequencing would force the same migration or proof to
+  be performed twice.
 - Reconsider roadmap-transition recovery if it needs strategic inference,
   hidden state, or broad repair beyond one mechanically provable item and
   next-action pointer.
@@ -663,10 +717,12 @@
   substantially duplicate shared rules, the standalone skill cannot
   demonstrate independent value, or wrapper-local procedures become too large
   to remain clear.
-- Do not mark toolkit installation Ready until its qualified real target is
-  incorporated into a corrected plan that passes Plan Review. Read-only target
-  qualification does not authorize installation writes; Execute must present
-  the exact unchanged target plan and obtain that separate Direction.
+- Do not begin toolkit-installation Change Update until OpenSpec 1.8 adoption
+  is accepted. Do not mark installation Ready until its qualified real target
+  remains incorporated into the narrowed plan and that plan passes Plan Review.
+  Read-only target qualification does not authorize installation writes;
+  Execute must present the exact unchanged target plan and obtain that separate
+  Direction.
 - After every completed item, inspect its review findings, acceptance evidence,
   and learning before confirming the next item. V1 requires at least one
   evidence-backed material roadmap revision; do not manufacture a ceremonial
@@ -674,12 +730,10 @@
 
 ## Next governed action
 
-The owner selected and authorized read-only qualification of the real
-`Domestic0641/finance` target, which qualified clean at commit
-`45a7cca9c465b22f9cb423b652f9b215d9759edf`. Change Update must now reconcile
-the preserved pending plan with that target, the accepted architecture, and
-the unresolved plan-review findings, followed by Plan Review. Item 8 remains
-Proposed until the corrected plan is stable. Installation writes require a
-separate exact Direction during Execute after it presents the unchanged target
-plan; this pointer grants no installation, execution, push, publication, or
-deployment authority.
+Initiate the Ready `adopt-openspec-1-8` item as one source-repository change.
+After it is reviewed, accepted, and completed, Change Update must narrow the
+preserved `add-toolkit-installation` plan to consume that accepted baseline and
+return it to Plan Review. The qualified `Domestic0641/finance` target remains
+reserved for installation evidence at commit
+`45a7cca9c465b22f9cb423b652f9b215d9759edf`; no target access or write is
+authorized by this pointer.

@@ -666,3 +666,92 @@ historical evidence and is not the current recommendation.
   requirement to the installation Change Update. No content inspection,
   implementation, target access, installation, upgrade, acceptance, push, or
   publication is authorized or inferred.
+
+## Separate OpenSpec 1.8 adoption from toolkit installation
+
+- **Run:** `roadmap-develop-openspec-1-8-split-2026-08-07`.
+- **Entry and authority:** Automatic Roadmap Review from owner-authorized
+  Authoring at working commit `903d63c`, immutable base `32cbc29`. The owner
+  accepted the recommendation to make source-repository OpenSpec 1.8 adoption
+  one complete change and leave external toolkit installation as its dependent
+  successor.
+- **Authoring result:** The roadmap adds Ready item 8
+  `adopt-openspec-1-8`, moves `add-toolkit-installation` to Proposed item 9,
+  moves toolkit upgrade and improvement capture to items 10 and 11, and makes
+  adoption acceptance a retained predecessor gate. Installation's preserved
+  complete plan is explicitly no longer Apply-ready and must be narrowed
+  through Change Update after adoption is accepted.
+- **Changed path and direct effects:** Only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md` changed during Authoring.
+  The mutation changes item identity, sequence, dependencies, installation
+  readiness, inter-item boundaries, downstream numbering, the runtime
+  baseline decision, and the next governed action. It does not mutate an
+  OpenSpec change, generated integration, runtime, target repository, support
+  snapshot, accepted specification, or implementation.
+- **Review baseline:** The latest independently reviewed roadmap meaning at
+  `1e61b14`, carried unchanged through immutable run base `32cbc29`. That
+  baseline kept installation as item 8 and embedded private-runtime selection
+  and qualification within it.
+- **Invalidated and preserved claims:** The prior installation Apply-ready
+  claim, item-8 identity, downstream item numbers, runtime-selection boundary,
+  and direct Change Update next action are invalidated. The V1 objective,
+  accepted items 1-7, qualified `finance` target and commit, installation versus
+  upgrade separation, external-write approval gate, improvement-capture order,
+  and historical support-snapshot status remain reliable.
+
+### Preflight and Stage 1
+
+- **Provenance and authority:** `automatic` from the frozen Authoring handoff.
+  Review is read-only for roadmap meaning and may write only this dedicated
+  review record.
+- **Coverage:** `bounded`. The exact canonical path, approved strategic result,
+  changed roadmap fields, affected successors, preserved target, and evidence
+  dependencies are known. No concurrent or unrelated work overlaps the one
+  Authoring path or this review record.
+- **Rigor:** `Focused challenge`. The new sequencing decision affects several
+  successor gates and a complete reviewed plan, but is reversible, source-only
+  at its first step, directly supported by the 1.6-to-1.8 assessment, and does
+  not authorize external effects. Automatic bounded review remains
+  context-integrated and dispatches no isolated reviewer.
+- **Boundary challenge:** OpenSpec adoption has standalone present value because
+  this source repository currently uses 1.6-generated integration and can
+  independently prove its 1.8 runtime, generated layout, required workflow
+  inventory, project guidance, and lifecycle contracts. Installation retains
+  the distinct consumer-facing value and the provenance, preservation,
+  external-write, replay, rollback, and `finance` acceptance risks. The
+  accepted intermediate state is usable: the source repository operates on
+  1.8 while no target installation has occurred.
+- **Dependency and duplication challenge:** Adoption owns version selection,
+  the private launcher, source integration, workflow selection, and source
+  lifecycle qualification. Installation consumes those accepted contracts and
+  owns copying and composing them into a qualified target. The roadmap rejects
+  a bare dependency bump and forbids installation from redefining adoption,
+  preventing an unused runtime-only change and double migration or proof.
+- **Scope and proof challenge:** The adoption item retains specification deltas
+  because supported governance and runtime contracts change. Its real-use proof
+  covers the source repository only; target mutation and `finance` proof remain
+  installation work. Optional 1.8 behaviors require explicit governance policy
+  and proof, while global update, machine-wide store, self-update, broad spec
+  reorganization, and unplanned capability retirement remain out of scope.
+- **Stage 1 result:** No material finding. Each item has one owner-visible
+  outcome, dependency closure, independent proof, a safe delivery boundary,
+  and a distinct rollback and risk surface. The noncanonical support brief and
+  flowchart are historical snapshots that already defer to the roadmap, so
+  leaving them unchanged is accurate and avoids false synchronization.
+
+### Stage 2 disposition and result
+
+- **Disposition:** `accept resolution`. The roadmap expresses the exact split
+  the owner authorized without starting either change or altering the
+  qualified installation target. No correction or additional owner decision is
+  required.
+- **Validation:** `openspec validate --all --strict` under the locally available
+  OpenSpec 1.6.0 passes all 13 current changes and specifications. Exact roadmap
+  item, dependency, next-action, historical-support, and stale-current-claim
+  inspection passes. Both changed files decode as strict UTF-8, and
+  `git diff --check` passes.
+- **Result:** `Ready`. Amend this review record into the safe unpublished
+  `roadmap:` working commit and finalize Roadmap Develop. The next eligible
+  action is owner-invoked Change Initiate for `adopt-openspec-1-8`; no planning,
+  installation-plan correction, execution, target access, push, publication,
+  or deployment is authorized by this review.
