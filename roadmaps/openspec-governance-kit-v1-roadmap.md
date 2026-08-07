@@ -364,8 +364,8 @@
   execution remains gated by a stable automatic Plan Review.
 - **OpenSpec change:** `adopt-openspec-1-8`
 - **Outcome:** This source repository and the distributable Governance Kit use
-  a globally installed OpenSpec runtime that meets the kit release's minimum
-  version of 1.8.0 and its explicit compatibility contract, correct
+  the exact globally installed OpenSpec 1.8.0 runtime required by this kit
+  release, correct
   generated-agent integration, and supported lifecycle contracts, with
   project-neutral Governance Kit workflow guidance and explicit policy for
   newly available 1.8 behavior.
@@ -387,9 +387,9 @@
   runtime, generated layout, workflow selection, and lifecycle behavior here
   first gives installation a tested input instead of making an external target
   diagnose source-adoption and installation defects together.
-- **Important architecture:** This item owns the minimum required global CLI
-  version, the exact upstream command and structured-output contracts consumed
-  by the kit, fail-closed command resolution and compatibility preflight,
+- **Important architecture:** This item owns the exact required global CLI
+  version 1.8.0, the upstream command and structured-output contracts consumed
+  by the kit, fail-closed command resolution and runtime preflight,
   source-repository generated integration, required upstream workflow
   selection, project-neutral Governance Kit guidance, and Governance Kit use
   of supported 1.8 status, instruction, validation, and archive contracts.
@@ -398,12 +398,13 @@
   instructions and are not distributed as the default. The guidance augments
   upstream artifact and operation instructions but never grants authority,
   records state, or substitutes for Governance Kit gates.
-  A newer stable OpenSpec version is usable only after those required contracts
-  and the version-specific qualification canaries pass; an older version or an
-  unqualified newer version fails closed. Each later kit release may raise its
-  own minimum without making an older kit release require that newer minimum.
-  Installation and upgrade consume this accepted policy rather than selecting
-  or redefining it.
+  Any other OpenSpec version fails closed for this release. A later kit release
+  may select another exact version without changing the prerequisite recorded
+  by an older installed kit release. Installation and upgrade consume the
+  selected kit release's exact prerequisite rather than selecting or
+  redefining it. OpenSpec generation and update run with isolated OpenSpec and
+  agent home/configuration roots so upstream legacy cleanup cannot mutate the
+  user's machine-wide agent files.
 - **Boundaries:** No toolkit installation or upgrade, external target access or
   writes, global package installation, machine-wide default store, runtime
   self-update, broad specification reorganization, or capability retirement
@@ -423,9 +424,9 @@
 - **Outcome:** A project with no working kit can use one source-clone prompt to
   resolve an exact source commit, assess and classify its repository, approve
   a complete plan only when the target is demonstrably clean, install the
-  accepted payload, verify that the globally installed OpenSpec CLI meets the
-  installed kit release's minimum version and compatibility contract, help the
-  owner install a qualifying prerequisite when it does not, and preserve
+  accepted payload, verify that the globally installed OpenSpec CLI is the
+  exact version required by the installed kit release, help the owner install
+  that prerequisite when it is not, and preserve
   project-owned work.
 - **Primary real use scenario:** During implementation, install from an
   incoming source checkout into the owner-selected `finance` repository at its
@@ -433,7 +434,7 @@
   finance work and Python tooling but no working kit, CI, agent instructions,
   or OpenSpec state. Preserve every project-owned surface, install only the
   approved payload and marked `AGENTS.md` block, verify the resolved OpenSpec
-  executable, minimum version, and required contracts before governed use, and
+  executable, exact version, and required contracts before governed use, and
   successfully invoke one governed action. Record that this target cannot
   prove preservation of pre-existing CI, agent instructions, or OpenSpec
   state; assessment and focused structural checks must prove those surfaces
@@ -449,7 +450,7 @@
   `finance` target and installation safety decisions, and return the result to
   Plan Review before execution.
 - **Why now:** Installation distributes the streamlined normal lifecycle,
-  documentation model, and qualified OpenSpec 1.8-or-newer baseline only after
+  documentation model, and qualified exact OpenSpec 1.8.0 baseline only after
   all three have been proved in this source repository. It supplies the first
   genuine
   installed-project automatic flow
@@ -464,10 +465,10 @@
   partial, or ambiguous governance and route those states to the upgrade item
   or an owner decision; it must not install a second governance system. Do not
   broaden distribution to project OpenSpec maintenance state.
-  A missing, below-minimum, or contract-incompatible CLI must stop governed
+  A missing, version-mismatched, or contract-incompatible CLI must stop governed
   mutation and report the resolved path, detected version when available,
-  required minimum, failed compatibility evidence, and a rerunnable command
-  for a qualifying version. Installing, upgrading, or downgrading the global
+  exact required version, failed contract evidence, and a rerunnable command
+  for that version. Installing, upgrading, or downgrading the global
   package is a disclosed machine-wide effect and requires explicit owner
   approval; it is never silent, is followed by a fresh path/version/contract
   check, and does not use OpenSpec's self-update flow.
@@ -487,8 +488,8 @@
   owner-selected `finance` project installed by the preceding change from
   one recorded source commit to another using the incoming engine, verify the
   assessment and apply use the same commit, preserve project-owned files and
-  decisions, recheck the installed kit release's global OpenSpec minimum and
-  compatibility prerequisite, and run one
+  decisions, recheck the installed kit release's exact global OpenSpec
+  prerequisite, and run one
   governed action afterward.
 - **Additional legacy acceptance:** Use the real former-adopter
   `finance-tracker` repository to prove one bounded upgrade from its inspected

@@ -875,3 +875,35 @@ historical evidence and is not the current recommendation.
   for accepted Plan Review Findings 2-7. No execution, mapping, package
   mutation, target access, acceptance, archive, push, or publication is
   authorized.
+
+## Select one exact OpenSpec runtime per kit release
+
+- **Run:** `roadmap-develop-exact-openspec-runtime-2026-08-07`.
+- **Entry and authority:** Automatic focused Roadmap Review from the owner's
+  direction to continue with the recommended simpler architecture after Pi
+  installation. Authoring changed only roadmap items 8-10.
+- **Correction:** Item 8 now requires exact global OpenSpec 1.8.0 for this kit
+  release. Item 9 verifies and, with explicit machine-wide approval, helps
+  obtain that exact prerequisite. Item 10 rechecks the exact prerequisite
+  declared by the selected kit release. Compatible-newer qualification and
+  its durable cache are no longer roadmap requirements.
+- **Safety correction:** OpenSpec generation and update must isolate both the
+  OpenSpec configuration root and applicable agent home/configuration roots.
+  This responds to observed OpenSpec 1.8.0 legacy cleanup of global Codex
+  prompts during an otherwise repository-isolated canary.
+- **Stage 1 challenge:** Exact pinning deliberately gives up automatic use of
+  newer compatible OpenSpec releases. For a single-user kit this is the
+  smaller and more auditable contract: no private runtime, no compatibility
+  cache, no future-version admission logic, and no generated-command rewrite.
+  Older installed kit releases retain their own recorded exact prerequisite;
+  they need not adopt a later kit release merely because the machine also
+  needs another OpenSpec version, but simultaneous conflicting requirements
+  remain a documented limitation of the global-PATH architecture.
+- **Stage 2 disposition:** `accept resolution`. The change reduces machinery
+  while preserving fail-closed path, version, command, structured-output, and
+  executable-identity checks. Pi remains a prescribed candidate and must pass
+  isolated real-harness trials before it is called supported.
+- **Validation and result:** Items 8-10 remain sufficient, ordered, and
+  installation-owned effects remain separate. Focused stale-wording search,
+  UTF-8/link checks, and `git diff --check` pass. Result `Ready`; return to
+  Change Update for `adopt-openspec-1-8` before execution resumes.
