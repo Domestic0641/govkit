@@ -41,7 +41,8 @@ Primary sources:
   workflow examples invoke bare `openspec`. In this source environment that
   token currently resolves to the machine-installed 1.6.0 binary. Repository
   prose cannot change shell resolution, so governed mutation requires a
-  fail-closed exact-version preflight until the global prerequisite is 1.8.0.
+  fail-closed minimum-version, feature-contract, and durable-qualification
+  preflight. The current 1.6.0 resolution cannot execute this plan.
 
 ## 1.7 and 1.8 feature assessment
 
@@ -221,7 +222,7 @@ Exact 1.8 package and CLI inspection found these additional opportunities:
 ## Requalification triggers
 
 Reinspect the exact package and generated output before implementation if the
-pin, integrity, Node engine, tool target, profile, delivery behavior, config
+version/build identity, integrity, Node engine, tool target, profile, delivery behavior, config
 schema, status/instruction JSON, archive behavior, generated workflow set, or
 supported executable-token/permission shape changes. Any required reliance on
 an unexported API, silent machine-global mutation, or generated-command rewrite

@@ -16,6 +16,11 @@ mechanics that upstream now provides safely.
   after a machine-wide OpenSpec upgrade. Global installation remains a
   separately approved installer effect; this source-adoption change does not
   perform it.
+  Treat that compatible global runtime as an explicit execution prerequisite:
+  if it is missing, below-minimum, or unqualified, stop before ordinary
+  mutation with the exact evidence and installer-owned help route. Exact 1.8.0
+  may enter only this change's bounded initial-qualification canaries after its
+  nonmutating bootstrap probes pass.
 - Replace the 1.6-generated `.codex/skills/openspec-*` tree with supported
   1.8-generated `.agents/skills/openspec-*` workflows selected through one
   tracked kit-owned generation configuration that isolates only profile,
@@ -40,6 +45,11 @@ mechanics that upstream now provides safely.
   documentation-planning guidance and every proposed move, reference,
   retention, simplification, or deletion, for owner review before
   implementation.
+- Treat the completed mapping as a decision-producing planning result. After
+  owner disposition, incorporate the exact selected candidates, affected
+  paths, retained owners, removals, fixtures, and proof thresholds through
+  Change Update and stable Plan Review before building the evaluation harness
+  or migrating any guidance.
 - Add one distributable configuration template and apply only the approved,
   concise, project-neutral Governance Kit context, per-artifact rules, and
   Apply/Archive operation guidance to `openspec/config.yaml`; repository-local
@@ -53,6 +63,13 @@ mechanics that upstream now provides safely.
   has no critical regression, is equal or better on required behavior, and
   measurably improves at least one dimension. Stop for owner confirmation
   before retiring duplicate text or beginning the next item.
+  Pre-register three matched trials per scenario, condition, and actually
+  supported harness; require zero critical failures and no required-behavior
+  regression. Require either a deterministic reduction in duplicated
+  maintenance surfaces or a median efficiency improvement of at least 10%
+  with no other efficiency metric worsening by more than 10%. Permit only a
+  complete-matrix rerun for a recorded infrastructure failure, never selective
+  resampling.
 - Adopt `isPlanningComplete`, schema-reported paths and action context,
   nested-spec preservation, nested-task progress, `skip_specs`, and deliberate
   capability retirement through explicit Governance Kit policies. Make Change
@@ -161,7 +178,10 @@ mechanics that upstream now provides safely.
   canonical path, detected version, and installation-declared minimum; exercise
   missing, shadowed, unverifiable, older, minimum, and compatible newer cases;
   probe every required command and structured contract before representative
-  mutation; and verify no project mutation occurs on failure.
+  mutation; bind comprehensive canary results to the exact runtime version,
+  executable/package identity, compatibility-contract revision, platform, and
+  selected tools in a durable project qualification record; and verify no
+  project mutation occurs on failure.
 - **Expected result:** The declared minimum and compatible newer versions
   proceed only when required feature contracts pass. Missing, older,
   unverifiable, or contract-incompatible commands stop with all known facts and
@@ -188,11 +208,13 @@ mechanics that upstream now provides safely.
 
 - **Check:** First inventory every live reusable guidance surface and present a
   statement-level destination/removal recommendation for owner approval. For
-  each approved instruction item, use an automated harness to create frozen
+  each item then made exact by Change Update and stable Plan Review, use an
+  automated harness to create frozen
   baseline, injection-only, and final-candidate projections; capture the exact
   instruction JSON and combined agent-visible text; run matched fresh-agent
   normal, omission-prone, conflict, and irrelevant-command scenarios for each
-  prescribed supported harness; and score critical compliance, artifact
+  actually available and qualified prescribed harness, using three trials per
+  condition; and score critical compliance, artifact
   quality, first-pass success, correction cycles, tool calls, instruction
   volume, duplicated sources, and maintenance surfaces. Test Verify separately
   against the Apply instruction result it consumes.
@@ -201,7 +223,9 @@ mechanics that upstream now provides safely.
   has no critical failure, is equal or better on every required behavior, and
   measurably improves efficiency, maintainability, or compliance. Raw outputs,
   reproducible inputs, scores, variability, limitations, and rollback remain
-  reviewable. Owner confirmation is required before old text is retired or the
+  reviewable. The preregistered aggregation, 10% materiality, tie,
+  complete-matrix infrastructure-rerun, and fallback-claim rules govern every
+  classification. Owner confirmation is required before old text is retired or the
   next item begins; an unproved item is revised, retained, or rejected.
 
 ### Automated Evidence 4: OpenSpec 1.8 lifecycle features fail and succeed at the right boundaries

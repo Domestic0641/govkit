@@ -73,6 +73,14 @@ facts OSGK needs for each supported tool. Implementation must verify the exact
 1.8 generation roots before retaining either supported entry. It does not copy
 OpenSpec's complete tool database.
 
+Track a separate project-local qualification record under
+`.openspec-kit/state/openspec-runtime-qualification.json`. Its cache key binds
+the exact semantic version, canonical executable and package identity,
+platform/architecture, compatibility-contract revision, generated-shape
+revision, and selected tool set to completed canary evidence and result.
+Changing any key invalidates the record. The record preserves evidence; it
+does not select a runtime or replace the compatibility contract.
+
 Governed OpenSpec mutation resolves `openspec` from the invoking environment's
 `PATH`, canonicalizes the executable path where supported, runs `openspec
 --version`, parses semantic version, and requires the detected version to be at
@@ -82,13 +90,26 @@ minimum versions, and next prerequisite action. A compatible newer version is
 not rejected merely because its number differs.
 
 Version admission is necessary but not sufficient. The common lightweight
-preflight checks required command names and critical structured surfaces,
-records the resolved executable identity, and ensures that identity remains
+preflight checks `--version`; command availability for `status`, `instructions`,
+`validate`, `show`, `doctor`, `context`, `schemas`, `templates`, `init`,
+`update`, `apply`, `verify`, and `archive`; and the JSON meaning consumed for
+change identity, schema, planning completion, action context, artifact IDs,
+artifact status and paths, instruction text/context/rules/dependencies,
+structured delta operations/requirements/scenarios, health, schema/template
+provenance, and archive results/diagnostics. It records the resolved executable identity, and ensures that identity remains
 unchanged during the governed run. Comprehensive behavioral canaries qualify
 the initial source adoption, installation, an observed resolved-version change,
 or drift in a required output. A newer runtime that lacks a required contract
 stops as incompatible even when it meets the numeric minimum. Ordinary
 mutations do not rerun archive or other state-changing canaries on every use.
+Stable versions at or above the minimum may qualify. Prereleases and a new
+major version always require explicit owner-reviewed requalification and never
+inherit a prior record. Missing, stale, mismatched, or failed qualification
+records stop before mutation and report the invalidation reason.
+The sole bootstrap exception lets exact 1.8.0 pass nonmutating command/contract
+probes to enter this change's bounded initial qualification canaries; it does
+not authorize ordinary governed OpenSpec mutation or admit another unqualified
+version.
 
 Track `.openspec-kit/config/openspec-generation/openspec/config.json` with
 `profile: custom`, `delivery: skills`, and:
@@ -263,7 +284,13 @@ Present the complete mapping and recommendation to the owner before creating
 the configuration template, changing injected guidance, or removing any
 existing text. The owner may accept, reject, or revise each candidate.
 
-After mapping approval, implement a source-maintenance evaluation harness that
+That disposition ends the mapping outcome; it does not authorize candidate
+implementation. Change Update must make the selected candidate list, exact
+source/destination paths, proposed text/removals, retained owners, fixtures,
+metrics, and thresholds canonical in the complete plan. Stable Plan Review is
+required before harness construction or candidate mutation.
+
+After that reviewed correction, implement a source-maintenance evaluation harness that
 creates three frozen projections for one candidate: baseline with current
 guidance placement, injection-only with old guidance retained, and final
 candidate with only the proposed proven duplicates removed. Hold OpenSpec
@@ -281,6 +308,16 @@ irrelevant-command scenarios. A fresh evaluator receives condition-neutral
 labels where practical and scores the preserved raw outputs against the
 preregistered rubric rather than relying on the implementation agent's own
 judgment.
+
+Before trials, preregister three independent runs for every scenario,
+condition, and actually available qualified harness. Critical rules must pass
+every run and every required-behavior score must be at least the baseline. A
+candidate improves only when it removes a deterministic duplicate maintenance
+surface or improves the median of a named efficiency metric by at least 10%
+while no other named efficiency metric worsens by more than 10%. Equal results
+are ties. A recorded infrastructure failure may trigger one complete-matrix
+rerun; selective resampling is forbidden. Packet simulation may prove only
+visibility and deterministic structure, not behavioral support.
 
 Calibrate the harness before trusting it with known compliant, incomplete,
 authority-violating, forbidden-action, and unnecessarily repetitive fixtures.
@@ -546,7 +583,8 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
   behavior against an explicit rubric, and require owner confirmation before
   retiring the old text or starting the next item.
 - **Agent observations are variable rather than universal proof** → Use frozen
-  three-condition trials, repeat inconsistent cases, preserve raw outputs and
+  three-condition trials under preregistered repetition and aggregation rules,
+  rerun only the complete matrix after a recorded infrastructure failure, preserve raw outputs and
   limitations, and scope claims to the tested tools, harnesses, models, and
   scenarios.
 - **The implementation agent could favor its own candidate** → Preregister the
@@ -582,16 +620,19 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
    and stop for owner review.
 5. Stop before guidance mapping so the owner can select high thinking effort.
    After explicit re-entry, produce the full mapping and recommendation only;
-   change no injection or existing guidance, then stop for owner review.
-6. After mapping approval, implement and calibrate the three-condition
+   record the requested and harness-reported actual configuration, change no
+   injection or existing guidance, then stop for owner review.
+6. Route the approved mapping through Change Update and stable Plan Review so
+   every selected candidate and proof rule becomes exact plan input.
+7. After that reviewed correction, implement and calibrate the three-condition
    evaluation harness, present its known-fixture result, and stop for owner
    review.
-7. Evaluate, implement, prove, and obtain owner confirmation for one approved
+8. Evaluate, implement, prove, and obtain owner confirmation for one approved
    instruction item at a time. Create the configuration template only from
    approved text and remove only proved duplicates.
-8. Adopt and prove diagnostics, feature policy, transactional archive, and
+9. Adopt and prove diagnostics, feature policy, transactional archive, and
    documentation as separate outcomes with an owner stop after each.
-9. Run real source commands, repository checks, strict validation,
+10. Run real source commands, repository checks, strict validation,
    documentation review, and final evidence mapping without inferring review or
    acceptance.
 

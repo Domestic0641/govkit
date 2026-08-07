@@ -575,3 +575,65 @@ Change Update must address accepted findings 2-7 and return automatically to
 Plan Review. No guidance mapping may begin before the corrected hard high-
 effort stop, and no candidate migration may begin until its mapping result has
 become an exact reviewed plan input.
+
+## Change Update packet: qualify runtime and review mapped candidates
+
+- **Authority and predecessor:** Stable roadmap correction `0ef5cc2` resolves
+  Finding 1. Accepted Plan Review Findings 2-7 authorize this consolidated
+  correction; predecessor plan checkpoint is `ae78e78`.
+- **Runtime prerequisite and qualification:** Exact 1.8.0 may enter only a
+  nonmutating bootstrap and bounded initial-canary path. Ordinary governed
+  mutation requires a durable successful record keyed by exact version,
+  executable/package identity, platform, compatibility and generated-shape
+  revisions, and selected tools. Drift invalidates the record; prereleases and
+  new majors require explicit requalification. Consumed commands and JSON
+  meanings are enumerated rather than deferred to implementation.
+- **Guidance planning boundary:** Pre-gate work may inventory placement metadata
+  only. High-effort re-entry records requested and actual reported
+  configuration. The mapping produces recommendations only; owner-dispositioned
+  candidates must become exact proposal/spec/design/task inputs through Change
+  Update and stable Plan Review before harness or migration work.
+- **Proof and tool boundary:** Three trials per scenario/condition/actually
+  supported harness, zero critical failures, no required-behavior regression,
+  explicit 10% efficiency materiality or deterministic duplicate-surface
+  removal, tie and full-matrix rerun rules, and no selective resampling are now
+  fixed. Packet fallback proves visibility/structure only. Pi support requires
+  real discovery and fresh-session behavior and otherwise returns for plan
+  correction.
+- **Changed paths:** `proposal.md`, `research.md`, `design.md`, `tasks.md`,
+  `specs/openspec-runtime-integration/spec.md`, and this review record. No code,
+  guidance, config, generated integration, package, target, or external state
+  changed.
+- **Validation and return:** Strict target validation, planning-complete status,
+  and `git diff --check` pass under the resolved 1.6.0 CLI. The runtime
+  limitation is explicit and no 1.8 result is inferred. Return automatically
+  to effectively-new Deep Plan Review against Findings 2-7; execution remains
+  unauthorized.
+
+## Automatic Plan Review: qualification-sequencing recheck
+
+- **Entry:** Automatic effectively-new Deep return at `2196b75`. Isolated
+  read-only Stage 1 checked only accepted Findings 2-7 and wrote nothing.
+- **Resolved:** Findings 2-5 are closed. The prerequisite/bootstrap route,
+  post-mapping Change Update and stable Plan Review gate, truthful high-effort
+  boundary, and preregistered behavioral proof rules are complete.
+- **Finding 6 — accept correction:** Group 2 currently appears to finalize a
+  successful runtime qualification before group 3 produces generated-shape and
+  tool-canary evidence. The durable record also sits inside the distributable
+  `.openspec-kit/` payload without installation-identity/transplant protection.
+  Group 2 must create only the contract, record schema/template, and bootstrap
+  mechanism. Group 3 must qualify isolated generation and real tools, then
+  create a target-local successful record keyed to installation/evidence scope
+  before direct source setup. Distribution must never copy successful
+  source-machine evidence.
+- **Finding 7 — accept correction:** Codex and Pi must begin as prescribed
+  candidates, not proved supported tools. Each enters `supportedTools` only
+  after its real discovery and public fresh-session matrix passes. Failure or
+  unavailable Pi returns through Change Update.
+- **New documentation inconsistency — accept correction:** Research still has
+  one historical-sounding current claim that exact 1.8.0 and any version drift
+  fail; replace it with the accepted minimum plus qualified-newer policy.
+- **Stage 2 result:** Stability remains withheld for one consolidated Change
+  Update. The return review will be focused and context-integrated; no further
+  isolated review is warranted unless the correction exposes a genuinely new
+  material architecture defect.

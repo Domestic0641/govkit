@@ -17,6 +17,13 @@ SHALL qualify the initial source adoption, installation, a changed resolved
 runtime version, or drift in a required output without rerunning
 state-changing canaries before every ordinary mutation.
 
+The kit SHALL maintain a durable project qualification record keyed by exact
+runtime version, canonical executable/package identity, platform/architecture,
+compatibility-contract revision, generated-shape revision, and selected tools.
+Any key or required-output drift SHALL invalidate it. Prerelease and new-major
+runtimes SHALL require explicit owner-reviewed requalification; a missing,
+stale, mismatched, or failed record SHALL stop governed mutation.
+
 The source adoption SHALL preserve upstream's bare `openspec` command contract
 and SHALL NOT add a private launcher, bundled runtime, product package
 dependency, command remapping, self-update, or machine-wide default-store
@@ -42,6 +49,14 @@ configuration. A future isolated runtime requires a separate governed outcome.
 - **WHEN** this change executes its runtime preflight or generation work
 - **THEN** it does not install, upgrade, downgrade, self-update, or configure a machine-wide OpenSpec runtime
 
+#### Scenario: Runtime qualification is stale
+- **WHEN** the resolved runtime or any qualification key differs from the durable successful record
+- **THEN** governed mutation stops with the invalidation reason until complete canaries requalify that exact runtime context
+
+#### Scenario: Initial 1.8.0 qualification bootstraps
+- **WHEN** exact 1.8.0 has no prior record but passes the nonmutating bootstrap probes during this source-adoption change
+- **THEN** it may enter only the bounded qualification canaries and remains unavailable for ordinary governed OpenSpec mutation until the successful record is written
+
 ### Requirement: Supported prescribed-tool agent integration
 The source repository SHALL generate its upstream OpenSpec integration through
 supported OpenSpec CLI and configuration surfaces. A small human-editable
@@ -52,6 +67,12 @@ against 1.8.0, and the source selection SHALL be Codex. The selected list SHALL
 drive both supported OpenSpec setup and the later installer's OSGK projection,
 with shared roots deduplicated and unknown, empty, global-only, or unqualified
 selections refused.
+
+A tool SHALL NOT be classified behaviorally supported from generated-file
+inspection or packet simulation alone. Each supported tool SHALL pass actual
+repository-local discovery and public fresh-session workflow trials. If the Pi
+harness or another prescribed harness cannot run those trials, implementation
+SHALL stop for plan correction rather than weaken the support claim.
 
 The source SHALL use skills-only delivery and one tracked custom workflow
 selection containing every upstream action composed by the Governance Kit. It
@@ -121,6 +142,10 @@ guidance-mapping outcome. No mapping inventory, analysis, draft, or delegated
 mapping work SHALL begin before that re-entry, and a lower-effort draft SHALL
 NOT be reused afterward.
 
+Re-entry SHALL record both the owner-requested and harness/session-reported
+actual model and reasoning configuration. Mapping SHALL fail closed if the
+requested high-effort configuration cannot be established truthfully.
+
 The mapping SHALL inventory every semantic rule group in live reusable
 Governance, managed agent instructions, standards, custom skills, kit
 documentation, templates, OpenSpec configuration, and behavioral tests. For
@@ -130,6 +155,11 @@ owner, proposed injection/reference/retention/consolidation/deletion, expected
 benefit, evidence, risk, and rollback. It SHALL present the complete
 recommendation to the owner before adding a configuration template, changing
 injected guidance, or removing existing text.
+
+The approved mapping SHALL return through Change Update and stable Plan
+Review. The complete plan SHALL name every selected candidate, exact injected
+text, source/destination path, removal, retained owner, fixture, metric,
+threshold, and order before harness construction or candidate mutation begins.
 
 After mapping approval, the distributable Governance Kit SHALL provide a
 canonical configuration template containing only approved concise
@@ -153,6 +183,16 @@ permissions, prompt, evidence, and rubric constant; capture actual instruction
 output; and run matched normal, omission-prone, conflicting-authority, and
 irrelevant-command fresh-agent scenarios for every prescribed supported
 harness.
+
+Before evaluation, the harness SHALL preregister three trials per scenario,
+condition, and actually supported harness; require zero critical failures and
+no required-behavior regression; treat ties as no improvement; and require
+either deterministic removal of a duplicate maintenance surface or at least
+10% median improvement in one named efficiency metric with no other named
+efficiency metric worsening by more than 10%. Only one complete-matrix rerun
+MAY follow a recorded infrastructure failure; selective resampling SHALL NOT
+be allowed. Packet fallback MAY prove visibility and deterministic structure
+only, not behavioral compatibility or equal-or-better behavior.
 
 Evaluation SHALL preserve raw outputs and measure critical compliance,
 required content, first-pass success, correction cycles, tool calls,
@@ -187,6 +227,10 @@ inconclusive or failed candidate.
 #### Scenario: Complete guidance recommendation is ready
 - **WHEN** the high-effort mapping classifies every live reusable semantic rule group
 - **THEN** the owner receives the complete destination, retention, removal, benefit, proof, and rollback recommendation before any injection or existing guidance changes
+
+#### Scenario: Mapping candidates are approved
+- **WHEN** the owner dispositions the high-effort mapping recommendation
+- **THEN** candidate implementation remains blocked until exact scope and proof rules pass Change Update and stable Plan Review
 
 #### Scenario: Evaluation harness is uncalibrated
 - **WHEN** the harness cannot distinguish a known compliant fixture from an incomplete, authority-violating, forbidden, or unnecessarily repetitive fixture
