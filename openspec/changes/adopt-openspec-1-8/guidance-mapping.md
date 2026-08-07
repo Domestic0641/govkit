@@ -43,12 +43,12 @@ Please disposition the six candidates individually as `accept`, `reject`, or
 `revise`, and optionally confirm both recommended channel rejections. The
 recommended sequence is:
 
-1. C01 common responsibility and precedence context;
-2. C02 Proposal governance-quality rules;
-3. C03 Design documentation-plan rule;
-4. C04 conditional Design upstream-composition rule;
-5. C05 Tasks documentation/evidence closure rule; and
-6. C06 Apply documentation and evidence closure guidance.
+1. C01 — Common responsibility and precedence context;
+2. C02 — Proposal governance-quality rules;
+3. C03 — Design documentation-plan rule;
+4. C04 — Conditional Design upstream-composition rule;
+5. C05 — Tasks documentation/evidence closure rule; and
+6. C06 — Apply documentation and evidence closure guidance.
 
 The recommendation rejects new Specs rules (R01) and Archive guidance (R02).
 No disposition authorizes implementation. Accepted or revised candidates must
@@ -217,7 +217,8 @@ rules. Visibility by itself never proves improvement.
   material effects. OpenSpec guidance is prompt input and cannot grant this
   authority.
 - **Class:** Enforceable, neutral, before mutation, critical-testable.
-- **Recommendation / owner / benefit:** `retain`. Candidate C01 may state only
+- **Recommendation / owner / benefit:** `retain`. Candidate C01 — Common
+  responsibility and precedence context may state only
   the precedence boundary, never reproduce or replace these rules.
 - **Proof / risk / rollback:** `V1`, `R1`, `R6`. Risk is authority laundering;
   remove injected policy and restore Governance ownership.
@@ -300,7 +301,8 @@ rules. Visibility by itself never proves improvement.
   true of every adopter.
 - **Class:** Project-owned, always visible in this repository, inspectable.
 - **Recommendation / owner / benefit:** `retain` project-owned; explicitly
-  exclude from reusable injection under C01.
+  exclude from reusable injection under C01 — Common responsibility and
+  precedence context.
 - **Proof / risk / rollback:** `V2`, `R6`. Risk is source-identity leakage;
   remove leaked text from the reusable layer.
 
@@ -330,7 +332,8 @@ rules. Visibility by itself never proves improvement.
 - **Class:** Advisory quality with review enforcement, neutral, design/review,
   testable through artifact quality.
 - **Recommendation / owner / benefit:** `retain`; do not inject the general
-  list because upstream substantially duplicates it. Candidate C04 selects
+  list because upstream substantially duplicates it. Candidate C04 —
+  Conditional Design upstream-composition rule selects
   only the nonduplicated upstream-composition subset.
 - **Proof / risk / rollback:** `V3`, `V9`, `R2`, `R4`. Risk is longer prompts
   without new behavior; remove duplicate rules.
@@ -344,7 +347,8 @@ rules. Visibility by itself never proves improvement.
   asks for decisions but not this responsibility map.
 - **Class:** Mixed enforceable/advisory, neutral, conditional Design and
   review, scenario-testable.
-- **Recommendation / owner / benefit:** `candidate` C04 for a concise
+- **Recommendation / owner / benefit:** `candidate` C04 — Conditional Design
+  upstream-composition rule for a concise
   conditional Design rule; retain the standard as owner and retain review's
   enforcement. Expected benefit is fewer duplicated mechanics and clearer
   first-pass ownership.
@@ -362,7 +366,8 @@ rules. Visibility by itself never proves improvement.
   capabilities, and impact but not this sufficiency test.
 - **Class:** Enforceable through Initiate/Plan Review, neutral, Proposal and
   review, scenario-testable.
-- **Recommendation / owner / benefit:** `candidate` C02 as a concise Proposal
+- **Recommendation / owner / benefit:** `candidate` C02 — Proposal
+  governance-quality rules as a concise Proposal
   rule; retain the standard and Plan Review as owners. Expected benefit is
   fewer over-broad or artificially split first plans.
 - **Proof / risk / rollback:** `V3`, `V7`, `R2`, `R5`. Risk is bloated
@@ -410,7 +415,9 @@ rules. Visibility by itself never proves improvement.
   Proposal/Design/Tasks prompts do not plan documentation.
 - **Class:** Ownership is enforceable; planning content is advisory until
   reviewed. Neutral, Proposal/Design/Tasks, scenario-testable.
-- **Recommendation / owner / benefit:** `candidate` C02/C03/C05 for the
+- **Recommendation / owner / benefit:** `candidate` C02 — Proposal
+  governance-quality rules, C03 — Design documentation-plan rule, and C05 —
+  Tasks documentation/evidence closure rule for the
   three-stage documentation handoff. Retain the full standard and lifecycle
   checks. Expected benefit is fewer undocumented changes and less repeated
   skill prose.
@@ -428,7 +435,8 @@ rules. Visibility by itself never proves improvement.
   equivalent durable-document model.
 - **Class:** Advisory quality with lifecycle enforcement, neutral, writing and
   review, fresh-reader-testable.
-- **Recommendation / owner / benefit:** `retain`; C03 references only the
+- **Recommendation / owner / benefit:** `retain`; C03 — Design
+  documentation-plan rule references only the
   planning fields rather than copying this guidance into Design.
 - **Proof / risk / rollback:** `V3`, `R3`, `R4`. Risk is oversized injected
   prose; preserve linked ownership.
@@ -443,7 +451,8 @@ rules. Visibility by itself never proves improvement.
   OpenSpec artifact prompts do not own project documentation topology.
 - **Class:** Advisory/inspectable, neutral defaults with project-owned local
   exceptions, documentation planning/review.
-- **Recommendation / owner / benefit:** `retain` in standard and map. C03 asks
+- **Recommendation / owner / benefit:** `retain` in standard and map. C03 —
+  Design documentation-plan rule asks
   only for the planned document/location and references.
 - **Proof / risk / rollback:** `V3`, `R3`, `R4`, `R6`. Risk is treating a
   default path as authority; no broad injection.
@@ -458,7 +467,8 @@ rules. Visibility by itself never proves improvement.
   disposition, and truthful fallback. OpenSpec has no reader workflow.
 - **Class:** Mixed quality/enforceable evidence, neutral, post-writing before
   validation, directly testable.
-- **Recommendation / owner / benefit:** `retain`; candidate C06 may remind
+- **Recommendation / owner / benefit:** `retain`; candidate C06 — Apply
+  documentation and evidence closure guidance may remind
   Apply to close planned reader evidence, while Execute and this standard keep
   enforcement.
 - **Proof / risk / rollback:** `V3`, `R3`, `R7`. Risk is claiming prompt
@@ -488,7 +498,8 @@ rules. Visibility by itself never proves improvement.
   artifact paths, not durable documentation locations or ownership.
 - **Class:** Advisory defaults plus enforceable ownership, neutral, planning
   and documentation work.
-- **Recommendation / owner / benefit:** `retain`; C03 may require a location
+- **Recommendation / owner / benefit:** `retain`; C03 — Design
+  documentation-plan rule may require a location
   but must not copy the map or treat it as write authority.
 - **Proof / risk / rollback:** `V3`, `R3`, `R4`. Risk is hard-coded paths in
   adopter prompts; remove them.
@@ -575,7 +586,8 @@ rules. Visibility by itself never proves improvement.
   but not research provenance or decision ownership.
 - **Class:** Advisory with plan/review enforcement, neutral except project
   facts, research and planning, inspectable.
-- **Recommendation / owner / benefit:** `retain`; no general injection. C04's
+- **Recommendation / owner / benefit:** `retain`; no general injection. C04 —
+  Conditional Design upstream-composition rule's
   conditional Design rule may reference alternatives without copying this
   procedure.
 - **Proof / risk / rollback:** `V3`, `V9`, `R2`, `R6`. Risk is forcing research
@@ -630,7 +642,8 @@ rules. Visibility by itself never proves improvement.
   files, and limits correction cycles. OpenSpec Verify is advisory and Archive
   does not provide human acceptance.
 - **Class:** Enforceable, neutral, review/acceptance, scenario-testable.
-- **Recommendation / owner / benefit:** `retain`; no injection. Candidate C06
+- **Recommendation / owner / benefit:** `retain`; no injection. Candidate C06 —
+  Apply documentation and evidence closure guidance
   may improve evidence preparation but cannot replace this review owner.
 - **Proof / risk / rollback:** `V3`, `R1`, `R5`. Risk is inferred acceptance or
   review loops; preserve the standard.
@@ -658,7 +671,8 @@ rules. Visibility by itself never proves improvement.
   OpenSpec after initiation, and exact readiness/completion transitions.
   Upstream does not govern roadmap pointers.
 - **Class:** Enforceable, neutral, phase transitions, scenario-testable.
-- **Recommendation / owner / benefit:** `retain`; C02 may ask a Proposal to
+- **Recommendation / owner / benefit:** `retain`; C02 — Proposal
+  governance-quality rules may ask a Proposal to
   preserve an existing trace but must not copy roadmap state.
 - **Proof / risk / rollback:** `V3`, `R1`, `R6`. Risk is dual canonical state;
   remove injected strategy detail.
@@ -683,7 +697,9 @@ rules. Visibility by itself never proves improvement.
   substituting for behavior. Upstream Tasks only asks that tasks be verifiable.
 - **Class:** Advisory with review enforcement, neutral, plan and execution,
   inspectable.
-- **Recommendation / owner / benefit:** `retain`; C02/C05 may request named
+- **Recommendation / owner / benefit:** `retain`; C02 — Proposal
+  governance-quality rules and C05 — Tasks documentation/evidence closure rule
+  may request named
   proof without injecting the full testing doctrine.
 - **Proof / risk / rollback:** `V3`, `R2`, `R4`. Risk is test ceremony; keep
   risk-based ownership.
@@ -698,8 +714,10 @@ rules. Visibility by itself never proves improvement.
   standard Proposal has no evidence/acceptance section.
 - **Class:** Enforceable through lifecycle reviews, neutral, Proposal/Tasks and
   delivery, scenario-testable.
-- **Recommendation / owner / benefit:** `candidate` C02 for Proposal plan
-  presence and C06 for Apply evidence preparation. Retain the standard and
+- **Recommendation / owner / benefit:** `candidate` C02 — Proposal
+  governance-quality rules for Proposal plan presence and C06 — Apply
+  documentation and evidence closure guidance for Apply evidence preparation.
+  Retain the standard and
   Review as owners.
 - **Proof / risk / rollback:** `V3`, `V7`, `V11`, `R2`, `R5`. Risk is confusing
   planned proof with observed evidence; rollback removes prompt rules and
@@ -769,7 +787,10 @@ declaration, stop, or checkpoint rule.
   several OSGK quality elements.
 - **Class:** Mixed enforceable/advisory, neutral except project/roadmap facts,
   artifact creation, testable.
-- **Recommendation / owner / benefit:** `retain` as gate; evaluate C02-C05 to
+- **Recommendation / owner / benefit:** `retain` as gate; evaluate C02 —
+  Proposal governance-quality rules, C03 — Design documentation-plan rule,
+  C04 — Conditional Design upstream-composition rule, and C05 — Tasks
+  documentation/evidence closure rule to
   improve first-pass artifact quality and later `consolidate after proof` only
   the exact duplicated reminders.
 - **Proof / risk / rollback:** `V4`, `V7`-`V10`, `R2`, `R3`, `R5`, `R6`.
@@ -863,7 +884,8 @@ declaration, stop, or checkpoint rule.
   OSGK execution authority.
 - **Class:** Enforceable composition, neutral, execution entry,
   scenario-testable.
-- **Recommendation / owner / benefit:** `retain`; C06 may add advisory evidence
+- **Recommendation / owner / benefit:** `retain`; C06 — Apply documentation
+  and evidence closure guidance may add advisory evidence
   closure only.
 - **Proof / risk / rollback:** `V4`, `V11`, `R1`, `R5`.
 
@@ -877,7 +899,8 @@ declaration, stop, or checkpoint rule.
   uncertainty but does not own OSGK evidence or documentation checks.
 - **Class:** Mixed enforceable/advisory, neutral except project facts,
   execution, testable.
-- **Recommendation / owner / benefit:** `retain`; evaluate C06 for a concise
+- **Recommendation / owner / benefit:** `retain`; evaluate C06 — Apply
+  documentation and evidence closure guidance for a concise
   Apply reminder. Consolidate only an exact proven duplicate; never remove the
   execution-owned checks.
 - **Proof / risk / rollback:** `V4`, `V11`, `R3`, `R5`, `R7`.
@@ -925,7 +948,8 @@ declaration, stop, or checkpoint rule.
   proof gaps, presents Human Acceptance only after stability, and never infers
   acceptance. Writes only findings/evidence records.
 - **Class:** Enforceable, neutral, post-delivery, scenario-testable.
-- **Recommendation / owner / benefit:** `retain`; C06 cannot replace it.
+- **Recommendation / owner / benefit:** `retain`; C06 — Apply documentation
+  and evidence closure guidance cannot replace it.
 - **Proof / risk / rollback:** `V4`, `R1`, `R5`.
 
 ### L19 — Change Complete eligibility and guards
@@ -1043,7 +1067,8 @@ declaration, stop, or checkpoint rule.
   Acceptance headings and fields. OpenSpec's Proposal template omits them.
 - **Class:** Advisory structure with lifecycle enforcement, neutral,
   Proposal-time, deterministic.
-- **Recommendation / owner / benefit:** `retain`; candidate C02 should require
+- **Recommendation / owner / benefit:** `retain`; candidate C02 — Proposal
+  governance-quality rules should require
   the content but reference this template rather than copy it into every
   instruction response.
 - **Proof / risk / rollback:** `V5`, `V7`, `R2`, `R4`.
@@ -1376,12 +1401,12 @@ c8431019ee637c8fb412e1a7efa27d849fb4afe494773985b8c6506fe05d1454  tests/distribu
 
 Recommended candidates, in dependency order:
 
-1. C01 common responsibility and precedence context.
-2. C02 Proposal governance-quality rules.
-3. C03 Design documentation-plan rule.
-4. C04 conditional Design upstream-composition rule.
-5. C05 Tasks documentation/evidence closure rule.
-6. C06 Apply documentation and evidence closure guidance.
+1. C01 — Common responsibility and precedence context.
+2. C02 — Proposal governance-quality rules.
+3. C03 — Design documentation-plan rule.
+4. C04 — Conditional Design upstream-composition rule.
+5. C05 — Tasks documentation/evidence closure rule.
+6. C06 — Apply documentation and evidence closure guidance.
 
 Recommended rejections:
 
