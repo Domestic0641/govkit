@@ -86,6 +86,15 @@ with these exact values:
    roadmap. Supply the complete plan and roadmap trace to Plan Review under the
    shared review standard; Initiate does not assess or disposition roadmap
    consequences.
+   Use Status's `artifactPaths`, `actionContext`, and `isPlanningComplete`
+   instead of familiar filenames or a local completion parser. Preserve every
+   full nested capability path reported by the schema. Before the first plan
+   is complete, classify specification impact against accepted requirements
+   and scenarios. Set `skip_specs: true` only when the outcome preserves every
+   accepted behavior contract, record that rationale, and create no delta
+   files. When behavior changes or remains uncertain, omit the marker and
+   create the schema-reported delta artifacts. Supply the classification and
+   evidence to Plan Review; metadata alone is not proof.
 3. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
 4. Hand the frozen first-plan scope packet automatically to Plan Review

@@ -78,10 +78,10 @@
 
 ## 10. Deliver the OpenSpec feature policy
 
-- [ ] 10.1 Update Change Initiate to make the initial reviewed `skip_specs` classification, Plan Review to verify it, Change Update to reassess every complete-plan correction, Change Execute and Change Review to stop on contradictory behavior impact, and Change Complete to consume it only while all prior conclusions remain valid.
-- [ ] 10.2 Update planning, execution, review, and completion to use schema-reported paths/action context, `isPlanningComplete`, full nested capability paths, and CLI-reported nested task progress without flat-path or top-level-only parsers.
-- [ ] 10.3 Add isolated canaries for valid/conflicting `skip_specs`, a correction that changes spec impact, delivery contradiction, nested specs/tasks, scenario loss, deliberate/refused capability retirement, and warning/incomplete cases without reorganizing accepted specs or archiving this active change.
-- [ ] 10.4 Record Automated Evidence 4 and 5, compare current/new behavior, identify every removed duplicate mechanism and retained guard, explain limitations and rollback, then stop for owner review before archive work.
+- [x] 10.1 Update Change Initiate to make the initial reviewed `skip_specs` classification, Plan Review to verify it, Change Update to reassess every complete-plan correction, Change Execute and Change Review to stop on contradictory behavior impact, and Change Complete to consume it only while all prior conclusions remain valid.
+- [x] 10.2 Update planning, execution, review, and completion to use schema-reported paths/action context, `isPlanningComplete`, full nested capability paths, and CLI-reported nested task progress without flat-path or top-level-only parsers.
+- [x] 10.3 Add isolated canaries for valid/conflicting `skip_specs`, a correction that changes spec impact, delivery contradiction, nested specs/tasks, scenario loss, deliberate/refused capability retirement, and warning/incomplete cases without reorganizing accepted specs or archiving this active change.
+- [x] 10.4 Record Automated Evidence 4 and 5, compare current/new behavior, identify every removed duplicate mechanism and retained guard, explain limitations and rollback, then stop for owner review before archive work.
 
 ## 11. Deliver the transactional archive transition
 

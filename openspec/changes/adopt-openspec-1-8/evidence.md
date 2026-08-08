@@ -2305,3 +2305,114 @@ current 11 deltas and 75 scenarios; later archive work must repeat applicable
 comparison when inputs change. Rollback is ordinary Git restoration of the
 preflight, test, operations, wrapper, task, and evidence paths listed in this
 outcome; there is no external or machine-wide state to undo.
+
+## Automated Evidence 4: OpenSpec 1.8 lifecycle features fail and succeed at the right boundaries — feature policy outcome
+
+### Scope and checkpoint
+
+- Run ID: `execute-adopt-openspec-1-8-feature-policy-2026-08-08`.
+  Immutable base: clean structured-diagnostics checkpoint `6f23bad`.
+- Approval: the owner approved the recorded next action, resuming Change
+  Execute for tasks 10.1–10.4 only. Transactional archive, documentation,
+  final validation, accepted specs, roadmap mutation, and external or global
+  effects remained excluded.
+- Changed lifecycle owners: Change Initiate, Plan Review, Change Update, Change
+  Execute, Change Review, and Change Complete. Added one source-maintenance
+  test with isolated temporary OpenSpec roots; no canary archived this active
+  change or reorganized accepted repository specifications.
+
+### Previous and new behavior
+
+Previously the lifecycle wrappers delegated artifact mechanics but did not
+state who owns the initial `skip_specs` classification, who rechecks it after a
+plan correction, or how execution/review must respond when delivery contradicts
+it. Several procedures also named familiar plan/task surfaces without
+explicitly requiring all schema-reported paths and CLI-reported nested task
+progress.
+
+The new chain assigns one responsibility to each lifecycle owner:
+
+- Initiate classifies accepted requirement/scenario impact and may set
+  `skip_specs: true` only with a behavior-preserving rationale and no
+  schema-reported delta artifact.
+- Plan Review independently verifies the classification, rationale, metadata,
+  accepted behavior, delta state, planning completeness, paths, and action
+  context.
+- Change Update reassesses the classification after every complete-plan
+  correction and changes metadata/deltas only under exact correction authority.
+- Change Execute and Change Review stop on actual behavior that contradicts a
+  reviewed skip classification and route through Update plus stable Plan
+  Review; neither silently repairs planning artifacts.
+- Change Complete consumes the classification only while all earlier
+  conclusions and CLI state remain valid. Retirement metadata is accepted only
+  with explicit accepted intent, migration or deletion meaning, recovery
+  evidence, and exact owner authority.
+
+This removes lifecycle-local inference from filenames, flat capability paths,
+and top-level-only task parsing. It retains Governance authority, stable Plan
+Review, Change Update correction, execution/review stops, completion guards,
+strict validation, archive applicability, evidence, acceptance, roadmap, link,
+and checkpoint ownership.
+
+### Isolated canaries and checks
+
+- `node --test tests/openspec-feature-policy.test.mjs`: 2/2 pass. The first
+  check verifies all six lifecycle responsibility links and guards against
+  reintroducing local task/spec parsers.
+- The second check creates only temporary isolated OpenSpec roots and exercises
+  the exact global 1.8.0 CLI. A valid behavior-preserving change reports
+  `isPlanningComplete: true`, reports Specs as `skipped`, returns the supported
+  warning that spec files must not be created, and passes strict validation.
+- A change with both `skip_specs: true` and a delta fails strict validation
+  with the supported marker/spec conflict. This represents correction-time
+  changed impact; the wrapper policy requires Change Update to remove the
+  marker and restore coherent deltas before review stability.
+- A nested delta path is returned intact in Apply `contextFiles`. An unchecked
+  nested checkbox remains in CLI progress as one incomplete task. Execution,
+  review, and completion therefore cannot infer completion from a top-level
+  scan.
+- A `MODIFIED` nested capability delta that omits one accepted scenario fails
+  strict validation. Declared and undeclared `retire_capabilities` fixtures
+  preserve distinct metadata, while the completion policy refuses to consume
+  either without the additional accepted intent, recovery, and authority
+  guards.
+- Delivery contradiction and refusal to repair it in Execute/Review are
+  deterministic lifecycle-policy checks: both owners must route through Change
+  Update and stable Plan Review, and neither may add a delta itself.
+- `node --test tests/*.test.mjs`: 23/23 pass. Live compatibility preflight is
+  ready, strict validation of `adopt-openspec-1-8` passes, and
+  `git diff --check` passes.
+
+### Documentation fresh-reader check
+
+- Passage: the six new feature-policy lifecycle passages. Intended reader: an
+  agent running Governance Kit lifecycle workflows. Reader task: reconstruct
+  classification, verification, reassessment, contradiction, consumption,
+  nested-path/progress, and retirement routes.
+- Semantic profile: `fresh-reader`; harness: Codex; requested and actual model
+  `gpt-5.6-terra`; requested and actual reasoning `medium` because the passage
+  controls consequential routing; permissions read-only; no override or
+  fallback. The reader received no inherited conversation and changed no
+  files.
+- Result: passed. The reader correctly reconstructed all six lifecycle owners,
+  the compatible skip route, contradiction and no-repair stops, Update/Plan
+  Review return, CLI-state ownership, and retirement guard.
+- Accepted clarifications: “no delta” now means no schema-reported delta
+  artifact, and Change Review identifies the stable classification as the
+  latest valid Plan Review result. A proposed duplicate cross-phase invariant
+  was rejected because the six owner-local rules already preserve it and a
+  second summary would add another maintenance surface.
+- Limitation: the reader assessed only the restricted packet and did not
+  independently verify CLI semantics or repository-wide links.
+
+### Limitations and rollback
+
+The canaries prove OpenSpec's supported metadata, status, instruction,
+validation, nested-path, nested-progress, and scenario-loss behavior. They do
+not perform the transactional archive cases reserved for task group 11.
+Retirement admission beyond marker distinction remains a governance-policy
+guard until that archive outcome exercises upstream deletion and refusal.
+Rollback is ordinary Git restoration of the six lifecycle skills, the focused
+test, this evidence section, and task checkboxes. No repository accepted spec,
+active change location, machine-wide configuration, package, or external state
+requires recovery.

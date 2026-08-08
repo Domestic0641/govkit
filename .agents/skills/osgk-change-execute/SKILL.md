@@ -81,14 +81,21 @@ with these exact values:
    runs Change Update and returns to Plan Review before execution resumes.
 2. Follow upstream Apply through every approved implementation,
    documentation, cleanup, validation, evidence, and ledger task.
-3. Run the documentation fresh-reader check for substantive writing, selecting
+3. Use CLI-reported tracked tasks and progress, including every nested
+   checkbox, rather than parsing a familiar top-level task file. Preserve
+   schema-reported artifact and nested capability paths plus action context.
+   Before marking delivery complete, compare actual behavior with the reviewed
+   `skip_specs` classification. If delivery changes an accepted behavior while
+   `skip_specs: true` remains, stop and route the contradiction through Change
+   Update and stable Plan Review; do not create a delta during execution.
+4. Run the documentation fresh-reader check for substantive writing, selecting
    `fresh-reader` through the neutral profile standard. Preserve the
    documentation-owned packet/rubric and record requested/actual settings,
    findings, dispositions, fallback, and limitations.
-4. Record actual behavior and proof under stable evidence labels. Leave
+5. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
-5. Mark tasks complete only after implementation and required proof exist.
-6. Create one `execute:` working commit through Operations and hand its exact
+6. Mark tasks complete only after implementation and required proof exist.
+7. Create one `execute:` working commit through Operations and hand its exact
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change

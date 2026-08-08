@@ -87,14 +87,21 @@ with these exact values:
    standard. Update does not assess or disposition roadmap consequences.
 3. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
-4. When the correction changes a delta specification, apply Operations'
+4. Reassess `skip_specs` after every complete-plan correction. Preserve the
+   marker only when the corrected outcome still changes no accepted behavior
+   contract and no schema-reported delta artifact exists. Add it and remove
+   delta files only under
+   exact correction authority for a newly proved behavior-preserving plan;
+   remove it and restore coherent schema-reported deltas whenever behavior
+   changes or remains uncertain. Record the prior and new classification.
+5. When the correction changes a delta specification, apply Operations'
    archive-applicability protocol before checkpointing and include its result
    in the Plan Review packet.
-5. Validate every mutation. For successive corrections to the same unpublished
+6. Validate every mutation. For successive corrections to the same unpublished
    plan, amend its existing governed working commit through stability. If it is
    published, depended on, or otherwise unsafe to amend, preserve it and put
    all remaining corrections in one explicitly linked consolidated successor.
-6. Return every plan mutation first to Plan Review with:
+7. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
    - implemented finding labels;

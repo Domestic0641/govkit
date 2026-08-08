@@ -98,7 +98,16 @@ with these exact values:
 6. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.
-7. For every roadmap-linked complete plan, apply the shared review standard's
+7. Verify the plan's `skip_specs` classification against accepted behavior.
+   A true marker passes only when no accepted requirement or scenario changes
+   and no schema-reported delta artifact exists. Missing or false metadata passes only when every
+   required behavior change has coherent schema-reported deltas. Treat marker,
+   delta, or rationale conflict as a blocking plan defect; never infer the
+   classification from filenames.
+8. Verify `isPlanningComplete`, every schema-reported artifact path and action
+   context constraint, and the full nested capability paths. Do not replace
+   CLI state with flat-path or top-level-only inspection.
+9. For every roadmap-linked complete plan, apply the shared review standard's
    roadmap alignment and response-impact procedure. Stage 1 records current
    alignment issues; Initiate and Update only supply the plan and trace.
 

@@ -63,6 +63,14 @@ not load it merely because it is listed.
   items are resolved and re-reviewed; owner acceptance is current; dependencies
   are closed; Git state is safe; sync, archive, roadmap, link, and checkpoint
   paths and authority are exact.
+- **Feature-policy pass:** Status reports `isPlanningComplete`; every
+  CLI-reported tracked task, including nested tasks, is complete; all
+  schema-reported paths and action context remain consistent; and the reviewed
+  `skip_specs` conclusion still matches delivery and accepted behavior. A
+  skipped specs artifact is satisfied only through valid metadata and no
+  conflicting delta files. `retire_capabilities: true` is consumed only for an
+  explicitly planned and accepted retirement with migration or deletion
+  intent, recovery evidence, and exact owner authority.
 - **Return:** Route missing work to Change Execute, review or acceptance to
   Change Review, planning defects to Change Update, strategy to Roadmap
   Develop, and missing permission to the owner.
@@ -89,6 +97,9 @@ with these exact values:
 1. Compare every delta with its accepted specification. For capability
    migration, map every removed requirement and scenario to its verified new
    owner before deleting an empty superseded capability.
+   Use the full schema-reported nested capability path. Stop if the reviewed
+   `skip_specs` conclusion, delivered behavior, metadata, or delta inventory
+   now contradicts another; completion does not repair that plan defect.
 2. Apply the roadmap standard to pre-resolve the exact non-final successor
    effect or final-objective archive effect without starting successor work.
 3. Inventory every supported Markdown link and image destination in the active

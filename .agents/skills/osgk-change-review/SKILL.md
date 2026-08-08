@@ -101,10 +101,19 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
-4. When the change contains changed delta specifications, independently apply
+4. Independently compare delivered behavior with the `skip_specs`
+   classification approved by the latest valid Plan Review. If a marked
+   change affects an accepted
+   requirement or scenario, record a blocking contradiction and route plan
+   correction through Change Update before delivery can become acceptance
+   ready. Do not repair metadata or create deltas during review.
+5. Use CLI-reported nested task progress and schema-reported artifact,
+   capability, and action-context paths. Any reported incomplete nested task
+   makes delivery incomplete; do not replace that result with a flat parser.
+6. When the change contains changed delta specifications, independently apply
    Operations' archive-applicability protocol before acceptance readiness and
    route any plan defect through Change Update.
-5. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
+7. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
    alignment result unless changed delivery or new evidence invalidates a
    supporting claim or assumption. Reopen only the affected alignment evidence.
 
