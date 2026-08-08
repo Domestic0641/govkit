@@ -1244,3 +1244,76 @@ audit finding.
   Evidence 4–6 and Human Acceptance 1–2 remain pending. Result: `Stable`.
   Change Execute may perform the bounded no-injection delivery reconciliation
   and return to the originating Change Review.
+
+### Feedback Item 1 execution reconciliation
+
+- **Delivered result:** The durable C01 packet now limits required OpenSpec
+  structure to OpenSpec artifacts and directs other substantive writing to the
+  applicable guidance for its actual purpose and audience. The injection
+  contains no fresh-reader instruction. Its long-form-table and authority
+  boundaries are unchanged.
+- **Fresh-reader check:** One no-history read-only reader inspected only C01's
+  exact YAML, fixtures, and critical-failure text. It correctly reconstructed
+  the artifact-only structure rule, purpose/audience-specific writing rule,
+  absence of a universal fresh-reader instruction, table distinction, and
+  authority boundary; result `pass`, with no editorial correction. Semantic
+  profile `fresh-reader`; Codex harness; requested model `gpt-5.6-terra`;
+  requested reasoning `medium`; actual selectors were not exposed. No
+  escalation, override, or fallback occurred.
+- **Validation and effects:** Exact OpenSpec 1.8.0 strict validation and `git
+  diff --check` pass. The live `openspec/config.yaml` is unchanged, the future
+  distributable template remains absent, and no harness, candidate projection,
+  guidance removal, task-state change, external effect, or controlled-session
+  inspection occurred.
+- **Limitations and return:** The reader assessed only the bounded writing
+  packet and did not validate behavioral improvement. Automated Evidence 3
+  remains pending controlled trials. This remediation returns to the
+  originating Change Review; its separate roadmap-status decision remains
+  pending.
+
+### Originating Change Review return for Feedback Item 1
+
+- **Preflight and Stage 1:** Automatic bounded remediation return at
+  `eb994c4`, stable corrected plan `3d2a9cd`, original delivery `6b3d640`.
+  Context-integrated Stage 1 verifies only C01's corrected text and dependent
+  proof. No lifecycle reviewer is redispatched.
+- **Result:** `pass`. Required OpenSpec structure is scoped only to OpenSpec
+  artifacts. Other substantive writing follows the applicable guidance for its
+  actual purpose and audience. C01 injects no universal fresh-reader purpose,
+  audience, or instruction. Its authority, project-neutrality, and table-use
+  boundaries remain intact, and the restricted documentation reader found no
+  material ambiguity.
+- **Correctness and effects:** The live source configuration remains unchanged,
+  the distributable template remains absent, and no harness, projection,
+  guidance removal, task-state change, external effect, or controlled-session
+  inspection occurred. All 41 predecessor scenario titles remain and only the
+  scoped writing-guidance scenario is added. Exact OpenSpec 1.8.0 strict
+  validation and `git diff --check` pass.
+- **Stage 2 and remaining gate:** Feedback Item 1 and Review Finding 2 are
+  resolved with `no roadmap change`. Automated Evidence 3 and Human Acceptance
+  remain pending later outcomes. Review Finding 1—stale roadmap lifecycle
+  status—remains the sole acceptance-readiness blocker and still awaits the
+  owner's `update now` or `defer/skip` decision.
+
+### Review Finding 1 owner disposition and review result
+
+- **Owner Direction:** On 2026-08-08 the owner selected `defer` for the stale
+  roadmap lifecycle-status correction.
+- **Disposition:** `defer/skip`. Roadmap item 8 remains unchanged and its
+  statement that the plan is under correction awaiting Plan Review is a known
+  temporary divergence from current change-layer state. The current review
+  makes no roadmap-alignment or roadmap-lifecycle-progression claim. Continued
+  work may affect only the approved OpenSpec change layer until a separately
+  authorized Roadmap Develop action reconciles the status.
+- **Stage 2 result:** Review Finding 1 is dispositioned and no material
+  delivery defect remains. The naturalistic audit, controlled-test exclusion,
+  accepted C01/C02 evaluation packet, corrected C01 writing scope, task 6
+  ledger, and no-live-injection/no-removal boundaries are stable and reviewed.
+  Automated Evidence 3 remains pending calibration and controlled evaluation;
+  Automated Evidence 4–6 and Human Acceptance 1–2 remain pending later
+  outcomes. The full change is not acceptance- or completion-ready.
+- **Validation and stop:** Exact OpenSpec 1.8.0 strict validation and `git
+  diff --check` pass. The worktree is otherwise clean. Group 7 harness
+  calibration is a separate execution outcome and requires its own qualified
+  Change Execute authority; no harness or candidate trial begins from this
+  deferral.
