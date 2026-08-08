@@ -11,8 +11,14 @@ or reports any different version.
 
 Numeric admission SHALL NOT establish compatibility by itself. The kit SHALL
 check required commands and critical structured contracts, preserve the
-resolved executable identity through the governed run, and stop when the exact
-runtime lacks a required surface. Behavioral canaries SHALL prove the initial
+resolved executable identity throughout each preflight, require a fresh
+successful preflight at every governed OpenSpec mutation admission point, and
+stop when the exact runtime lacks a required surface. Failure output SHALL
+include every executable-path, detected/required-version, failed-contract, and
+remediation or rerun fact known at the failure point. The retained upstream
+bare-command contract SHALL be documented as an admission guarantee rather
+than a binding of one executable across an entire multi-command agent run.
+Behavioral canaries SHALL prove the initial
 source adoption and installation without adding durable future-version
 qualification state or rerunning state-changing canaries before every ordinary
 mutation.
@@ -32,7 +38,11 @@ configuration. A future isolated runtime requires a separate governed outcome.
 
 #### Scenario: Exact runtime contract is incompatible
 - **WHEN** the resolved version is exact but a required command or structured contract is absent or incompatible
-- **THEN** the workflow reports the failed contract and stops before governed OpenSpec mutation without falsely reporting a version mismatch
+- **THEN** the workflow reports the failed contract plus every already-known executable and detected/required-version fact and stops before governed OpenSpec mutation without falsely reporting a version mismatch
+
+#### Scenario: Mutation admission is rechecked
+- **WHEN** a governed workflow reaches another OpenSpec mutation boundary after an earlier successful preflight
+- **THEN** it runs a fresh preflight, proves identity stability within that admission check, and does not claim that the bare command was bound continuously between checks
 
 #### Scenario: Source adoption does not install globally
 - **WHEN** this change executes its runtime preflight or generation work

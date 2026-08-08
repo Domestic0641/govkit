@@ -2803,3 +2803,62 @@ this evidence to checkpoint `4e24c58`; no global state requires restoration.
   to this originating Change Review for bounded recheck. No roadmap mutation,
   accepted-spec change, successor work, acceptance, archive, external effect,
   push, or publication is authorized.
+
+## Change Update: runtime-admission and raw-evidence proof correction
+
+- **Authority and source:** The owner directed `continue` from the originating
+  Change Review at `f1e0b72`, authorizing the recommended Change Update,
+  automatic Plan Review, and subsequent bounded Execute correction if stable.
+  The qualified packet contains Review Findings 1–3 above.
+- **Plan correction:** The exact-runtime contract now states an admission-point
+  guarantee: identity is stable throughout each preflight and every governed
+  OpenSpec mutation boundary requires a fresh successful preflight. It no
+  longer claims that unmodified upstream bare commands bind one executable
+  across an entire multi-command agent run. Failure diagnostics must include
+  every runtime and remediation/rerun fact already known at the failure point.
+- **Proof correction:** Final validation now runs the complete historical diff
+  check as a diagnostic, requires every diagnostic path to be inside the exact
+  hash/run-bound raw-evidence exclusion, and requires the authored-surface diff
+  check to pass. Exact raw outputs remain unchanged.
+- **Affected and preserved state:** Proposal Automated Evidence 1 and 6,
+  Design runtime/risk/migration language, one new-capability requirement and
+  scenario, tasks 2.2–2.3 and 13.1–13.4, and this record change. Exact 1.8.0,
+  upstream bare commands, generated integration, supported tools,
+  distribution, owner-confirmed no injection, lifecycle policy, Archive,
+  documentation, acceptance, external-effect, and roadmap boundaries remain
+  unchanged. `skip_specs` remains absent because accepted behavior changes and
+  coherent deltas remain present.
+- **Return route:** Strict validation, direct scenario preservation, and diff
+  hygiene gate the Update checkpoint. The complete corrected plan returns
+  automatically to bounded Plan Review. If stable, tasks 2.2–2.3 and 13.1–13.4
+  return to Change Execute and then the originating Change Review; no execution
+  begins from Update itself.
+
+### Bounded Plan Review result
+
+- **Preflight:** Automatic entry from clean Change Update checkpoint
+  `4aaf05a`; prior complete-plan baseline is the corrected no-injection plan
+  and its later unchanged lifecycle contracts. Coverage is `bounded`, rigor is
+  Focused, and Stage 1 is context-integrated. No isolated reviewer or Explore
+  run is required for this known local correction.
+- **Stage 1:** The admission-point guarantee is internally coherent and
+  executable without rewriting upstream generated commands. Proposal, Design,
+  runtime-integration requirement/scenarios, tasks, and evidence distinguish
+  per-mutation admission from unsupported full-run binding. Failure diagnostics
+  retain the exact all-known-facts obligation. The raw-evidence exception is
+  enumerated, provenance-preserving, and paired with a required authored-
+  surface check, so it cannot silently waive ordinary source hygiene.
+- **Feature policy and applicability:** `skip_specs` remains absent and all five
+  delta-spec paths remain required. The corrected runtime-integration
+  capability is new and adds `Mutation admission is rechecked`; it changes no
+  accepted counterpart and removes no scenario. Exact 1.8.0 preflight, planning
+  completeness, strict target validation, and working-tree `git diff --check`
+  pass.
+- **Roadmap and proof:** `no roadmap change`. Item 8's owner-deferred stale
+  lifecycle wording remains a declared limitation, not an alignment claim.
+  Automated Evidence 1 and 6 must be corrected and rerun; unaffected Evidence
+  2–5 remains preserved. Human Acceptance 1–2 remains pending.
+- **Result and route:** `Stable`. The owner’s `continue` supplies bounded
+  execution authority for tasks 2.2–2.3 and 13.1–13.4. Change Execute may now
+  implement the admitted runtime/diagnostic correction, rerun final proof, and
+  return automatically to the originating Change Review.

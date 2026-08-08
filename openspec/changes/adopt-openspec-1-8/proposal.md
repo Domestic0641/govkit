@@ -26,8 +26,8 @@ mechanics that upstream now provides safely.
   the same selection as the later installer's source of truth for projecting
   OSGK skills to each verified repository-local integration root. Keep the
   generated workflows' supported bare `openspec` invocation and permission
-  contract unchanged so the global compatibility preflight is the single
-  executable boundary. Use an isolated repository only as a disposable
+  contract unchanged so a fresh global compatibility preflight is the
+  executable admission boundary before each governed OpenSpec mutation. Use an isolated repository only as a disposable
   generation canary, never as an installed runtime or a source of files copied
   into the target.
 - **BREAKING:** Prefix the eight distributable custom skill identities and
@@ -178,16 +178,22 @@ mechanics that upstream now provides safely.
 
 ### Automated Evidence 1: The global runtime prerequisite is exact and fail-closed
 
-- **Check:** Resolve `openspec` exactly as governed workflows do, report its
+- **Check:** Resolve `openspec` exactly as governed workflows do at each
+  governed mutation admission point, report its
   canonical path, detected version, and installation-declared exact version;
   exercise missing, shadowed, unverifiable, older, exact, and newer cases; probe
   every required command and structured contract before representative
-  mutation; preserve executable identity through the run; and verify no
-  project mutation occurs on failure.
-- **Expected result:** Only exact 1.8.0 with required feature contracts passes.
+  mutation; prove identity remains stable throughout each preflight; verify
+  every lifecycle mutation owner requires a fresh successful preflight; report
+  every known path, version, contract, and remediation fact on failure; and
+  verify no project mutation occurs on failure. Record that a shared bare
+  command is not bound across an entire multi-command agent run.
+- **Expected result:** Only exact 1.8.0 with required feature contracts passes
+  each mutation admission point.
   Missing, mismatched, unverifiable, or contract-incompatible commands stop with all known facts and
-  an actionable installation or upgrade message. This change adds no package
-  or global configuration.
+  an actionable installation or upgrade message. Every failure includes all
+  runtime facts already known at that point. This change adds no package or
+  global configuration and makes no full-run executable-binding claim.
 
 ### Automated Evidence 2: Generated and custom skills coexist without leaking into distribution
 
@@ -288,7 +294,10 @@ mechanics that upstream now provides safely.
   checks, strict OpenSpec 1.8 validation for this change and every accepted
   specification, all-item validation as a diagnostic, direct
   archive-applicability checks where required, link checks, strict UTF-8, the
-  documentation fresh-reader check, and `git diff --check`.
+  documentation fresh-reader check, the complete historical `git diff
+  --check` diagnostic, and an authored-surface `git diff --check` that excludes
+  only the enumerated hash/run-bound raw evaluation evidence. Require every
+  diagnostic from the complete check to be inside that exact exclusion.
 - **Expected result:** All governed and generated entry points route to the
   same exact resolved global runtime; this change and accepted specs are
   coherent; the diagnostic honestly isolates the known untouched

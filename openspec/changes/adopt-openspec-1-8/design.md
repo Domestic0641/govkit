@@ -71,12 +71,14 @@ human-editable compatibility contract. It declares its schema version,
 Only after real trials may a candidate enter `supportedTools` and the
 source `selectedTools`. It does not copy OpenSpec's complete tool database.
 
-Governed OpenSpec mutation resolves `openspec` from the invoking environment's
+Each governed OpenSpec mutation owner runs a fresh admission preflight that
+resolves `openspec` from the invoking environment's
 `PATH`, canonicalizes the executable path where supported, runs `openspec
 --version`, parses semantic version, and requires the detected version to equal
 the installation's declared requirement. Missing, shadowed, unverifiable, or
-version-mismatched commands stop before mutation and report the known path,
-detected and required versions, and next prerequisite action.
+version-mismatched commands stop before mutation and report every then-known
+path, detected and required version, failed-contract, and next prerequisite or
+rerun action.
 
 Version admission is necessary but not sufficient. The common lightweight
 preflight checks `--version`; command availability for `status`, `instructions`,
@@ -86,8 +88,12 @@ subcontracts; and the JSON meaning consumed for
 change identity, schema, planning completion, action context, artifact IDs,
 artifact status and paths, instruction text/context/rules/dependencies,
 structured delta operations/requirements/scenarios, health, schema/template
-provenance, and archive results/diagnostics. It records the resolved executable identity, and ensures that identity remains
-unchanged during the governed run. Behavioral canaries prove source adoption
+provenance, and archive results/diagnostics. It records the resolved executable
+identity and proves that identity remains unchanged throughout that preflight.
+The next governed mutation boundary runs a new preflight. Because generated
+workflows retain upstream's bare command, this is an admission guarantee, not
+a binding of one executable across an entire multi-command agent run; a shared
+`PATH` changing after admission remains a documented limitation. Behavioral canaries prove source adoption
 and installation. Ordinary mutations do not rerun archive or other
 state-changing canaries on every use, and no durable future-version
 qualification cache is maintained.
@@ -722,7 +728,10 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
   diagnostic, record the exact `strengthen-project-exploration` failure and its
   later Change Update route, and do not repair it in this change.
 - **The global prerequisite may be missing, old, or incompatible** → Fail
-  before mutation with path, detected/required-version, and contract diagnostics.
+  before mutation with every then-known path, detected/required-version,
+  contract, and remediation/rerun fact. Run a fresh preflight at each governed
+  mutation boundary and test identity drift within the preflight. The retained
+  bare-command contract cannot bind a shared `PATH` for a whole agent run.
   The later installer may offer an exact rerunnable global install command only
   as a disclosed, separately approved machine-wide effect, then must recheck
   path, version, and required surfaces.
@@ -786,7 +795,10 @@ Every non-`NONE` action and its proof appears in `tasks.md`.
    documentation as separate outcomes with an owner stop after each.
 11. Run real source commands, repository checks, strict validation,
    documentation review, and final evidence mapping without inferring review or
-   acceptance.
+   acceptance. Preserve hash/run-bound raw evaluation bytes; run the complete
+   historical diff check as a diagnostic, require every diagnostic path to be
+   an enumerated raw-evidence exception, and separately require the authored-
+   surface diff check to pass.
 
 Before completion, rollback is ordinary Git restoration to the reviewed plan
 base. Do not install, delete, or rewrite user-global configuration as rollback.
