@@ -124,3 +124,12 @@ returns exact blob-bound checkpoint candidates without changing the index.
 Focused failure tests cover arbitrary canary names, extra generated skills,
 permission drift, absent success state, and no helper staging. Status: resolved,
 pending bounded re-review.
+
+The first bounded re-review of successor `a9c26002df6050abcaa3a13fe12690edbbda5f7d`
+accepted two remaining defects: inventories omitted directory entries and modes,
+and the success-state checkpoint candidate assumed Git's SHA-1 object format.
+The next linked successor inventories the skill root and every nested directory,
+including empty directories and permission modes, and tests both empty-directory
+and directory-mode drift. It delegates state-byte hashing to the target
+repository's `git hash-object --stdin` and verifies that candidate against the
+written file. Status: resolved, pending final bounded re-review.

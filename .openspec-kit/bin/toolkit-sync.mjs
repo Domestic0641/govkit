@@ -126,13 +126,16 @@ function assertSafeGit(root, plannedPaths = []) {
 }
 
 async function fileInventory(root, prefix) {
-  const base = resolve(root, prefix); const output = [];
+  const base = resolve(root, prefix); const baseInfo = await lstat(base);
+  if (!baseInfo.isDirectory() || baseInfo.isSymbolicLink()) throw coded('unsafe-installed-path', { path: prefix });
+  const output = [{ path: prefix, type: 'directory', mode: baseInfo.mode & 0o777 }];
   async function visit(current) {
     for (const name of (await readdir(current)).sort()) {
       const path = join(current, name); const info = await lstat(path);
       if (info.isSymbolicLink() || (!info.isDirectory() && !info.isFile())) throw coded('unsafe-installed-path', { path: posix.join(prefix, relative(base, path).split('\\').join('/')) });
-      if (info.isDirectory()) await visit(path);
-      else output.push({ path: posix.join(prefix, relative(base, path).split('\\').join('/')), mode: info.mode & 0o777, hash: createHash('sha256').update(await readFile(path)).digest('hex') });
+      const inventoryPath = posix.join(prefix, relative(base, path).split('\\').join('/'));
+      if (info.isDirectory()) { output.push({ path: inventoryPath, type: 'directory', mode: info.mode & 0o777 }); await visit(path); }
+      else output.push({ path: inventoryPath, type: 'file', mode: info.mode & 0o777, hash: createHash('sha256').update(await readFile(path)).digest('hex') });
     }
   }
   await visit(base); return output;
@@ -249,7 +252,7 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
   for (const path of preStatePaths) checkpointCandidates.push({ path, blob: git(installationPath, ['hash-object', '--', path]).trim() });
   const state = { schema: 'toolkit-installation-state/v1', result: 'success', assessedAt, source: recomputed.publicPayload.source, target: recomputed.publicPayload.target, worktree: recomputed.publicPayload.worktree, publicPlanId, runtime: recomputed.publicPayload.runtime, payloadRoots: ['.openspec-kit/'], customSkills: await canonicalSkills(sourceRoot), selectedTools: recomputed.publicPayload.selectedTools, repositoryRoots: recomputed.publicPayload.repositoryRoots, generatedIntegration: { status: 'generated' }, managedBlock: { status: 'installed' }, validation: recomputed.publicPayload.validation };
   const stateBytes = `${JSON.stringify(state, null, 2)}\n`;
-  checkpointCandidates.push({ path: '.openspec-kit/install-state.json', blob: createHash('sha1').update(`blob ${Buffer.byteLength(stateBytes)}\0`).update(stateBytes).digest('hex') });
+  checkpointCandidates.push({ path: '.openspec-kit/install-state.json', blob: gitHashObject(installationPath, stateBytes) });
   await writeFile(resolve(installationPath, '.openspec-kit/install-state.json'), `${JSON.stringify(state, null, 2)}\n`, { flag: 'wx' });
   changedPaths.push('.openspec-kit/install-state.json'); completedOperations.push('installed-state');
   const statusPaths = [...preStatePaths, '.openspec-kit/install-state.json'].sort();
@@ -307,6 +310,12 @@ function git(root, args, checked = true) {
   const result = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', env: containedGitEnv() });
   if (checked && result.status !== 0) throw coded('git-failed', { operation: args[0] });
   return checked ? result.stdout : result;
+}
+
+function gitHashObject(root, bytes) {
+  const result = spawnSync('git', ['-C', root, 'hash-object', '--stdin'], { encoding: 'utf8', input: bytes, env: containedGitEnv() });
+  if (result.status !== 0) throw coded('git-failed', { operation: 'hash-object' });
+  return result.stdout.trim();
 }
 
 function coded(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); return error; }
