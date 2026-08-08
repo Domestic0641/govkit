@@ -359,9 +359,8 @@
 
 ### 8. Adopt OpenSpec 1.8
 
-- **Status:** Active. Its complete plan under correction is at
-  [`openspec/changes/adopt-openspec-1-8`](../openspec/changes/adopt-openspec-1-8/);
-  execution remains gated by a stable automatic Plan Review.
+- **Status:** Done. Its accepted delivery is archived at
+  [`openspec/changes/archive/2026-08-08-adopt-openspec-1-8`](../openspec/changes/archive/2026-08-08-adopt-openspec-1-8/).
 - **OpenSpec change:** `adopt-openspec-1-8`
 - **Outcome:** This source repository and the distributable Governance Kit use
   the exact globally installed OpenSpec 1.8.0 runtime required by this kit
@@ -417,9 +416,10 @@
 ### 9. Add toolkit installation
 
 - **Status:** Proposed. Its complete pending OpenSpec plan is preserved but is
-  no longer Apply-ready after the approved boundary split. It is not eligible
-  for Change Update until OpenSpec 1.8 adoption is accepted, then must be
-  narrowed to installation-only work and pass Plan Review again.
+  no longer Apply-ready after the approved boundary split. OpenSpec 1.8
+  adoption is now Done, so the plan is eligible for its required Change Update;
+  it must be narrowed to installation-only work and pass Plan Review again
+  before it can become Ready.
 - **OpenSpec change:** `add-toolkit-installation`
 - **Outcome:** A project with no working kit can use one source-clone prompt to
   resolve an exact source commit, assess and classify its repository, approve
@@ -440,7 +440,7 @@
   state; assessment and focused structural checks must prove those surfaces
   were absent rather than silently treating them as preserved. A repository
   created or padded only to exercise the installer is not acceptance evidence.
-- **Dependencies:** Accepted `adopt-openspec-1-8`,
+- **Dependencies:** Done `adopt-openspec-1-8`,
   `streamline-governance-intake`, and `unify-governed-review`, plus the
   previously accepted documentation, simplification, lifecycle, and evidence
   foundations. After adoption is Done, Change Update must remove source
@@ -764,10 +764,9 @@
 
 ## Next governed action
 
-After automatic Plan Review returns stable, invoke
-`change-execute adopt-openspec-1-8`. After it is reviewed, accepted, and
-completed, Change Update must narrow the preserved `add-toolkit-installation`
-plan to consume that accepted baseline and return it to Plan Review. The
+OpenSpec 1.8 adoption is Done. Change Update must now narrow the preserved
+`add-toolkit-installation` plan to consume that accepted baseline and return it
+to Plan Review; this pointer does not begin that successor work. The
 qualified `Domestic0641/finance` target remains reserved for installation
 evidence at commit
 `45a7cca9c465b22f9cb423b652f9b215d9759edf`; no target access or write is

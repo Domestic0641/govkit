@@ -2997,3 +2997,34 @@ this evidence to checkpoint `4e24c58`; no global state requires restoration.
   synchronize accepted specifications, archive the active change, update the
   owner-deferred roadmap wording, begin successor work, push, publish, or
   deploy. Those effects remain gated by `osgk-change-complete`.
+
+## Change Complete result
+
+- **Authority and checkpoint:** On 2026-08-08 the owner instructed
+  **“complete”** after explicitly accepting both Human Acceptance items. The
+  trusted accepted-delivery checkpoint was clean commit `6cf7f58`.
+- **Admission and transaction:** Exact OpenSpec 1.8.0 preflight and Doctor
+  passed. `openspec archive adopt-openspec-1-8 --json --yes` succeeded once
+  without warnings, synchronized 6 added and 5 modified requirements with no
+  removal or rename, and reported this archive path.
+- **Specification result:** The accepted `change-completion`,
+  `change-initiation`, `distribution-boundary`, `governed-work`, and
+  `openspec-runtime-integration` specifications contain the approved deltas.
+  No capability was retired and archive-without-spec-update was not used.
+- **Links and roadmap:** The archived proposal's depth-sensitive roadmap link
+  and the roadmap's inbound change link were rewritten to their archived
+  destinations. V1 roadmap item 8 is Done. Item 9 remains Proposed but is now
+  eligible for its required Change Update; no successor work began.
+- **Limitations and exclusions:** The first preflight attempt omitted the
+  required `--change` argument, failed closed with `missing_change`, and made no
+  mutation; its exact rerun passed before archive. Completion made no delivered
+  implementation or documentation change, external or Finance access, global
+  package or configuration change, successor-plan edit, push, publication, or
+  deployment.
+- **Final verification:** All five affected accepted specs pass strict
+  validation, the native Node suite passes 34/34, archived and roadmap links
+  resolve, and the staged diff passes `git diff --check`. The all-item strict
+  diagnostic is 12/14: only the untouched pending
+  `add-toolkit-installation` and `strengthen-project-exploration` plans omit
+  scenarios added to their accepted baselines and require their already-routed
+  Change Updates; this completion does not revise either plan.
