@@ -2033,3 +2033,176 @@
   independent stops.
 - **Checkpoint:** Amend this bounded review record into the safe unpublished
   `update:` checkpoint, finalize the plan-correction run, and return control.
+
+
+## Owner-requested isolated Plan Review at `20212ab`
+
+### Preflight and isolated Stage 1
+
+- **Entry:** Human Plan Review request with explicit isolated-review authority.
+  The authority is review-only and grants no plan correction or execution.
+- **Target and baseline:** `add-toolkit-installation`, roadmap item 9, frozen
+  commit `20212ab780b5c16e54ea464e30b7f2cc7c9af88b`, tree
+  `a235fe4410b63f71b3cf8fce121eb3417c8632bf`, with prior review/run base
+  `67acd0bdfca7e5d62cef8c5742dba172c3a8e077`. The worktree was clean.
+- **Eligibility:** OpenSpec 1.8.0 preflight and Doctor pass; Status reports all
+  four schema artifacts done and `isPlanningComplete: true`; strict target
+  validation passes. The plan is complete and reviewable.
+- **Coverage and rigor:** `bounded` against the current stable reviewed plan,
+  but the previously missing independent checkpoint inspection is a material
+  evidence dependency. `Adversarial premise review` is proportional because
+  installation crosses repository, filesystem, global-prerequisite, Git,
+  recovery, privacy, and product-authority boundaries and becomes harder to
+  reverse after Finance consumes the source checkpoint.
+- **Profile:** `stage-1-reviewer`; Prime child-agent/RLM harness; requested
+  Codex mapping `gpt-5.6-sol` with high reasoning under Adversarial escalation.
+  The host exposed actual model `gpt-5.6-sol`; actual reasoning was not exposed.
+  No fallback or override was used. The child received one frozen bounded
+  packet, wrote nothing, returned one advisory packet, and was not resumed or
+  followed up.
+- **Explore:** The installed read-only Explore stance challenged assumptions,
+  alternatives, failure paths, and reversibility only. It created no artifact
+  and supplied no disposition or authority.
+- **Packet limitation:** No implementation, hostile Git fixture, serializer,
+  canary, package action, target setup, Finance access, recovery, lifecycle
+  run, or Human Acceptance was exercised.
+
+### Review Finding 32: Make every assessment Git invocation callback-neutral
+
+- **Source and confidence:** Isolated Stage 1; high severity and confidence.
+- **Claim and evidence:** Assessment obtains source and target identity, status,
+  commit, tree, and classifier evidence before the callback controls described
+  in `design.md` and the preservation requirement take effect "before
+  staging." Target-local filesystem monitoring, replacement objects, inherited
+  Git overrides, or related configuration can therefore execute callbacks or
+  distort the evidence during nominally read-only assessment.
+- **Suggested remedy:** Apply one contained Git execution envelope from the
+  first source or target Git subprocess; clear inherited overrides, neutralize
+  callback-capable configuration, reject unsafe includes and replacements, use
+  bounded plumbing, and prove it with hostile callback and replacement fixtures.
+- **Affected surfaces:** Git assessment, source/target identity, classifier,
+  preservation, privacy, canonical plans, validation, and recovery.
+
+### Review Finding 33: State the external trust anchor for the source commit
+
+- **Source and confidence:** Isolated Stage 1; high severity and confidence.
+- **Claim and evidence:** The plan correctly admits that a sanitized canonical
+  remote identity is policy evidence rather than cryptographic authorship, but
+  still calls the checkout an exact trusted source. Any local repository can
+  claim the canonical remote. Commit/tree binding prevents later drift but
+  does not establish how the owner trusted the original source commit.
+- **Suggested remedy:** Separate privacy-safe repository naming from source
+  authenticity. Require and record one external owner-confirmed immutable
+  source commit acquired through the documented canonical clone path or another
+  qualified trust input. A signed release is an alternative, not required new
+  release scope.
+- **Affected surfaces:** source acquisition, payload integrity, projections,
+  public provenance, linked checkpoints, documentation, and acceptance.
+
+### Review Finding 34: Reconcile installed-state time with exact plan bytes
+
+- **Source and confidence:** Isolated Stage 1; high severity and confidence.
+- **Claim and evidence:** Both plan identities and every target write are exact
+  and reproducible, while public `install-state.json` is written last and
+  contains an unspecified timestamp. The plan does not say whether that value
+  is frozen during assessment, excluded through an approved rule, or generated
+  during apply, leaving either provenance truth or approved-byte identity
+  ambiguous.
+- **Suggested remedy:** Define immutable assessment time separately from an
+  apply-time installation observation and specify exactly how the latter is
+  approval-bound and checkpointed. Add delayed-apply and clock-variation
+  fixtures.
+- **Affected surfaces:** canonical schemas, target operations, public state,
+  approval, drift, evidence, and checkpoint identity.
+
+### Review Finding 35: Define a field-level public runtime projection
+
+- **Source and confidence:** Isolated Stage 1; medium-high severity, high
+  confidence.
+- **Claim and evidence:** Accepted preflight reports a canonical resolved
+  executable path. The plan places resolved runtime identity and a preflight
+  summary in public installed state while forbidding local absolute paths, but
+  it does not define which preflight fields survive. Literal reuse leaks a
+  machine-local path; ad hoc removal weakens the claimed identity.
+- **Suggested remedy:** Define typed execution-only and public runtime records.
+  Keep paths and raw diagnostics private; allowlist only privacy-safe package,
+  version, compatibility, result-code, and non-reversible digest fields in
+  public state. Test usernames, home paths, PATH fragments, and symlinks.
+- **Affected surfaces:** public payload/state, runtime evidence, redaction,
+  privacy, documentation, and fixtures.
+
+### Review Finding 36: Choose one ignored-content policy and prove Finance fits
+
+- **Source and confidence:** Isolated Stage 1; medium severity, high confidence.
+- **Claim and evidence:** Classification excludes ignored transient content,
+  while Design says any ignored dirt blocks clean installation. Ordinary clean
+  status does not establish that ignored entries are absent, and the recorded
+  Finance qualification does not include an ignored-path result.
+- **Suggested remedy:** Either require no ignored entries and requalify Finance
+  through privacy-safe metadata, or define a narrow allowed transient class
+  that cannot overlap planned roots, Git controls, OpenSpec homes, or callbacks.
+  Add stable reason codes and harmless/dangerous ignored-content fixtures.
+- **Affected surfaces:** classifier, read-only scope, Finance qualification,
+  privacy, feasibility, and evidence.
+
+### Review Finding 37: Define canary cleanup ownership against path substitution
+
+- **Source and confidence:** Isolated Stage 1; high severity, medium-high
+  confidence.
+- **Claim and evidence:** The plan requires a creation marker and proved cleanup
+  identity but does not define atomic creation, filesystem identity, no-follow
+  traversal, or substitution detection. A marker alone does not prove exclusive
+  ownership if a root is replaced, redirected, mounted, or populated by
+  another actor before recursive cleanup.
+- **Suggested remedy:** Select a portable minimum protocol: trusted parent,
+  atomic exclusive directory creation, unpredictable name, captured filesystem
+  identity, no-follow traversal, refusal on link/mount/identity substitution,
+  and no recursive deletion after uncertainty. Add adversarial substitution
+  fixtures.
+- **Affected surfaces:** canary permission, filesystem safety, cleanup,
+  failure/recovery, canonical effect, tests, and owner explanation.
+
+### Stage 2 disposition and correction route
+
+- **Findings 32-37:** Each material claim is independently verified and
+  `accept`. They form one consolidated plan-defect batch. The remedies clarify
+  or tighten the existing clean-install result; none changes item 9's outcome,
+  target, dependency sequence, product boundary, or item 10 upgrade ownership.
+  Roadmap result: `no roadmap change`.
+- **Correction class:** `plan correction`. Exact correction scope is
+  `proposal.md`, `design.md`, `research.md`, `tasks.md`,
+  `specs/toolkit-installation/spec.md`, and the owning `plan-review.md` record.
+  `.openspec.yaml`, `specs/distribution-boundary/spec.md`, accepted specs,
+  roadmap, implementation, Finance, acceptance, recovery execution, push, and
+  publication remain outside scope.
+- **Authority and route:** The owner authorized isolated Plan Review and this
+  review-only record, not planning correction. Change Update requires exact
+  owner Direction for the consolidated Findings 32-37 correction and must
+  return automatically to Plan Review. Execution is ineligible until that
+  corrected plan is stable.
+- **Governing result:** `Correction required — not Plan-Reviewed or Apply-ready`.
+
+### Archive applicability, evidence, and acceptance preview
+
+- **Archive applicability:** OpenSpec 1.8.0 Show reports one `MODIFIED`
+  distribution requirement and ten `ADDED` installation requirements. Direct
+  comparison confirms that all five accepted Repository-scoped skill-location
+  scenarios remain in the complete modified block, with one new installation
+  scenario. Strict target validation passes. Findings 32-37 do not alter this
+  distribution result, but Change Update must rerun applicability after any
+  delta edit.
+- **Automated Evidence 1-5:** The labels remain relevant, but Evidence 1 must
+  add timestamp/public-runtime schema fixtures; Evidence 2 callback-neutral Git
+  assessment and ignored-content cases; Evidence 3 canary substitution and
+  cleanup proof; and Evidence 4 the qualified source trust input and Finance
+  ignored-state result. Evidence 5 continues to own archive, structure, links,
+  UTF-8, and stale-architecture checks.
+- **Human Acceptance 1-3:** Clear and still pending. Acceptance 1 must expose
+  source trust, ignored-content policy, canary cleanup, and timestamp effects;
+  Acceptance 2 must explain the redacted runtime identity; Acceptance 3 remains
+  dependent on a separately authorized real Finance lifecycle. No acceptance
+  is inferred.
+- **Validation:** Exact preflight, planning-complete Status, strict target
+  validation, direct scenario comparison, and clean Git entry pass. All-item
+  strict validation remains 13/14 only because the unrelated
+  `strengthen-project-exploration` change omits accepted scenarios.
