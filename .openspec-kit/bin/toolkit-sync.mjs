@@ -132,7 +132,7 @@ async function fileInventory(root, prefix) {
       const path = join(current, name); const info = await lstat(path);
       if (info.isSymbolicLink() || (!info.isDirectory() && !info.isFile())) throw coded('unsafe-installed-path', { path: posix.join(prefix, relative(base, path).split('\\').join('/')) });
       if (info.isDirectory()) await visit(path);
-      else output.push({ path: posix.join(prefix, relative(base, path).split('\\').join('/')), hash: createHash('sha256').update(await readFile(path)).digest('hex') });
+      else output.push({ path: posix.join(prefix, relative(base, path).split('\\').join('/')), mode: info.mode & 0o777, hash: createHash('sha256').update(await readFile(path)).digest('hex') });
     }
   }
   await visit(base); return output;
@@ -169,7 +169,9 @@ export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().t
   const selectedTools = compatibility.selectedTools;
   if (!Array.isArray(selectedTools) || selectedTools.length === 0 || selectedTools.some((id) => !compatibility.supportedTools.includes(id))) throw coded('unsupported-selected-tool');
   const repositoryRoots = assertUniquePaths(selectedTools.flatMap((id) => compatibility.toolDiscovery[id]?.repositoryLocalSkillRoots ?? []));
-  if ((await canonicalSkills(sourceRoot)).length !== 9 || (await canonicalGeneratedSkills(sourceRoot)).length !== 10) throw coded('skill-inventory-mismatch');
+  const customSkillNames = await canonicalSkills(sourceRoot); const generatedSkillNames = await canonicalGeneratedSkills(sourceRoot);
+  if (customSkillNames.length !== 9 || generatedSkillNames.length !== 10) throw coded('skill-inventory-mismatch');
+  if (canonicalize(canarySummary.generatedSkills) !== canonicalize(generatedSkillNames)) throw coded('canary-shape-mismatch');
   assertSafeGit(sourceRoot); assertSafeGit(targetRoot);
   const worktree = await assessWorktree(targetRoot, target.commit, worktreeRoot, worktreeBranch);
   const operations = [{ id: 'worktree-create', root: worktree.root, branch: worktree.branch, baseCommit: target.commit, commonGitDirectory: worktree.commonGitDirectory }, { id: 'payload', roots: ['.openspec-kit/'] }, { id: 'managed-block', path: 'AGENTS.md' }, { id: 'openspec-setup', tools: selectedTools }, { id: 'skill-projection', roots: repositoryRoots }, { id: 'installed-state', path: '.openspec-kit/install-state.json' }];
@@ -219,7 +221,10 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
     if (setup.status !== 0) throw coded('openspec-setup-failed', { operation: 'openspec-init' });
   } finally { await rm(generationHome, { recursive: true, force: true }); }
   completedOperations.push('openspec-setup');
-  const generatedPrefixes = (await canonicalGeneratedSkills(sourceRoot)).map((skill) => `.agents/skills/${skill}`);
+  const expectedGenerated = await canonicalGeneratedSkills(sourceRoot);
+  const actualGenerated = (await readdir(resolve(installationPath, '.agents/skills'), { withFileTypes: true })).filter((entry) => entry.name.startsWith('openspec-')).map((entry) => entry.name).sort();
+  if (actualGenerated.some((name) => !expectedGenerated.includes(name)) || canonicalize(actualGenerated) !== canonicalize(expectedGenerated)) throw coded('generated-shape-mismatch');
+  const generatedPrefixes = expectedGenerated.map((skill) => `.agents/skills/${skill}`);
   await assertInventories(sourceRoot, installationPath, generatedPrefixes, 'generated-shape-mismatch');
   for (const root of recomputed.executionPayload.repositoryRoots) {
     for (const skill of await canonicalSkills(sourceRoot)) {
@@ -240,20 +245,15 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
   const preStatePaths = parseStatusPaths(git(installationPath, ['status', '--porcelain=v1', '--untracked-files=all']));
   if (preStatePaths.some((path) => !allowed.some((item) => item.endsWith('/') ? path.startsWith(item) : path === item))) throw coded('scoped-diff-mismatch', { changedPaths: preStatePaths });
   assertSafeGit(installationPath, [...preStatePaths, '.openspec-kit/install-state.json']);
-  git(installationPath, ['add', '--', ...preStatePaths]);
+  const checkpointCandidates = [];
+  for (const path of preStatePaths) checkpointCandidates.push({ path, blob: git(installationPath, ['hash-object', '--', path]).trim() });
   const state = { schema: 'toolkit-installation-state/v1', result: 'success', assessedAt, source: recomputed.publicPayload.source, target: recomputed.publicPayload.target, worktree: recomputed.publicPayload.worktree, publicPlanId, runtime: recomputed.publicPayload.runtime, payloadRoots: ['.openspec-kit/'], customSkills: await canonicalSkills(sourceRoot), selectedTools: recomputed.publicPayload.selectedTools, repositoryRoots: recomputed.publicPayload.repositoryRoots, generatedIntegration: { status: 'generated' }, managedBlock: { status: 'installed' }, validation: recomputed.publicPayload.validation };
+  const stateBytes = `${JSON.stringify(state, null, 2)}\n`;
+  checkpointCandidates.push({ path: '.openspec-kit/install-state.json', blob: createHash('sha1').update(`blob ${Buffer.byteLength(stateBytes)}\0`).update(stateBytes).digest('hex') });
   await writeFile(resolve(installationPath, '.openspec-kit/install-state.json'), `${JSON.stringify(state, null, 2)}\n`, { flag: 'wx' });
   changedPaths.push('.openspec-kit/install-state.json'); completedOperations.push('installed-state');
-  git(installationPath, ['add', '--', '.openspec-kit/install-state.json']);
   const statusPaths = [...preStatePaths, '.openspec-kit/install-state.json'].sort();
-  const stagedPaths = git(installationPath, ['diff', '--cached', '--name-only', '-z']).split('\0').filter(Boolean);
-  if (canonicalize(stagedPaths.sort()) !== canonicalize(statusPaths.sort())) throw coded('staging-scope-mismatch', { changedPaths: statusPaths });
-  for (const path of stagedPaths) {
-    const workingBlob = git(installationPath, ['hash-object', '--', path]).trim(); const indexBlob = git(installationPath, ['rev-parse', `:${path}`]).trim();
-    if (workingBlob !== indexBlob) throw coded('index-blob-mismatch', { path });
-  }
-  completedOperations.push('scoped-staging');
-  return { ...recomputed, changedPaths: statusPaths, stagedPaths, completedOperations, installedState: state, retainedWorktree: installationPath };
+  return { ...recomputed, changedPaths: statusPaths, checkpointCandidates, completedOperations, installedState: state, retainedWorktree: installationPath };
   } catch (error) {
     error.completedOperations ??= completedOperations; error.changedPaths ??= installationPath ? await safeStatusPaths(installationPath) : [];
     error.missingSuccessfulState = !installationPath || !(await hasSuccessfulState(installationPath)); error.recoveryChoices ??= ['retain-and-inspect', 'approved-exact-revert']; if (installationPath) error.retainedPath ??= installationPath;

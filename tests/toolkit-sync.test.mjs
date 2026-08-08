@@ -31,7 +31,7 @@ async function makeIntegrationFixture(base) {
   commitAll(source, 'source fixture');
   await initRepo(target, 'https://github.com/Domestic0641/finance.git'); await writeFile(join(target, 'README.md'), 'product\n'); commitAll(target, 'target fixture');
   await mkdir(bin, { recursive: true }); const executable = join(bin, 'openspec');
-  await writeFile(executable, `#!/bin/sh\nif [ "$FAKE_OPENSPEC_FAIL" = 1 ]; then exit 23; fi\ntarget="$2"\nmkdir -p "$target/.agents/skills" "$target/openspec"\ncp -R "$FAKE_SKILL_SOURCE"/.agents/skills/openspec-* "$target/.agents/skills/"\nprintf 'schema: spec-driven\\n' > "$target/openspec/config.yaml"\n`); await chmod(executable, 0o755);
+  await writeFile(executable, `#!/bin/sh\nif [ "$FAKE_OPENSPEC_FAIL" = 1 ]; then exit 23; fi\ntarget="$2"\nmkdir -p "$target/.agents/skills" "$target/openspec"\ncp -R "$FAKE_SKILL_SOURCE"/.agents/skills/openspec-* "$target/.agents/skills/"\nif [ "$FAKE_OPENSPEC_EXTRA" = 1 ]; then mkdir -p "$target/.agents/skills/openspec-extra"; printf 'extra\\n' > "$target/.agents/skills/openspec-extra/SKILL.md"; fi\nif [ "$FAKE_OPENSPEC_MODE" = 1 ]; then chmod 600 "$target/.agents/skills/openspec-apply-change/SKILL.md"; fi\nprintf 'schema: spec-driven\\n' > "$target/openspec/config.yaml"\n`); await chmod(executable, 0o755);
   return { source, target, bin, worktree };
 }
 
@@ -112,17 +112,19 @@ test('assessment binds fresh runtime admission and approved canary into both pla
     assert.deepEqual(plan.publicPayload.canary.generatedSkills, generatedSkills);
     assert.equal(plan.publicPayload.canary.cleanup, 'removed');
     await assert.rejects(() => assess({ sourceRoot: fixture.source, targetRoot: fixture.target, canary: null, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-install' }), /canary-not-approved/);
+    await assert.rejects(() => assess({ sourceRoot: fixture.source, targetRoot: fixture.target, canary: { ...canary, generatedSkills: Array.from({ length: 10 }, (_, index) => `arbitrary-${index}`) }, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-install' }), /canary-shape-mismatch/);
   } finally { await rm(base, { recursive: true, force: true }); }
 });
 
-test('approved apply validates generated and projected bytes, preservation, scope, and index', async () => {
+test('approved apply validates generated and projected bytes, preservation, scope, and checkpoint candidates', async () => {
   const base = await mkdtemp(join(tmpdir(), 'osgk-apply-')); const previous = { PATH: process.env.PATH, FAKE_SKILL_SOURCE: process.env.FAKE_SKILL_SOURCE };
   try {
     const fixture = await makeIntegrationFixture(base); process.env.PATH = `${fixture.bin}:${previous.PATH}`; process.env.FAKE_SKILL_SOURCE = fixture.source;
     const input = { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-08T00:00:00.000Z', canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-install' };
     const plan = await assess(input); const result = await applyApproved({ ...input, executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId });
-    assert.deepEqual(result.completedOperations, ['worktree-create', 'payload', 'managed-block', 'openspec-setup', 'skill-projection', 'preservation', 'installed-state', 'scoped-staging']);
-    assert.ok(result.stagedPaths.includes('.openspec-kit/install-state.json')); assert.ok(result.stagedPaths.includes('openspec/config.yaml'));
+    assert.deepEqual(result.completedOperations, ['worktree-create', 'payload', 'managed-block', 'openspec-setup', 'skill-projection', 'preservation', 'installed-state']);
+    assert.ok(result.checkpointCandidates.some(({ path }) => path === '.openspec-kit/install-state.json')); assert.ok(result.checkpointCandidates.some(({ path }) => path === 'openspec/config.yaml'));
+    assert.equal(run(fixture.worktree, 'git', 'diff', '--cached', '--name-only'), '');
     assert.equal(run(fixture.target, 'git', 'status', '--porcelain=v1'), '');
     assert.equal(JSON.parse(await readFile(join(fixture.worktree, '.openspec-kit/install-state.json'))).runtime.preflight.status, 'ready');
     for (const skill of [...generatedSkills, ...customSkills]) assert.equal(await readFile(join(fixture.worktree, '.agents/skills', skill, 'SKILL.md'), 'utf8'), `${skill}\n`);
@@ -140,6 +142,18 @@ test('apply failure reports completed operations, changed paths, missing success
     });
     await assert.rejects(readFile(join(fixture.worktree, '.openspec-kit/install-state.json')), /ENOENT/);
   } finally { process.env.PATH = previous.PATH; for (const key of ['FAKE_SKILL_SOURCE', 'FAKE_OPENSPEC_FAIL']) previous[key] === undefined ? delete process.env[key] : process.env[key] = previous[key]; await rm(base, { recursive: true, force: true }); }
+});
+
+test('apply rejects unexpected generated skills and generated permission drift before success state', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-shape-')); const previous = { PATH: process.env.PATH, FAKE_SKILL_SOURCE: process.env.FAKE_SKILL_SOURCE };
+  try {
+    for (const [flag, code] of [['FAKE_OPENSPEC_EXTRA', /generated-shape-mismatch/], ['FAKE_OPENSPEC_MODE', /generated-shape-mismatch/]]) {
+      const fixture = await makeIntegrationFixture(join(base, flag)); process.env.PATH = `${fixture.bin}:${previous.PATH}`; process.env.FAKE_SKILL_SOURCE = fixture.source; process.env[flag] = '1';
+      const input = { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-08T00:00:00.000Z', canary, worktreeRoot: fixture.worktree, worktreeBranch: `codex/${flag.toLowerCase()}` };
+      const plan = await assess(input); await assert.rejects(() => applyApproved({ ...input, executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }), code);
+      await assert.rejects(readFile(join(fixture.worktree, '.openspec-kit/install-state.json')), /ENOENT/); delete process.env[flag];
+    }
+  } finally { process.env.PATH = previous.PATH; if (previous.FAKE_SKILL_SOURCE === undefined) delete process.env.FAKE_SKILL_SOURCE; else process.env.FAKE_SKILL_SOURCE = previous.FAKE_SKILL_SOURCE; delete process.env.FAKE_OPENSPEC_EXTRA; delete process.env.FAKE_OPENSPEC_MODE; await rm(base, { recursive: true, force: true }); }
 });
 
 test('assessment rejects local Git callbacks and failed runtime admission', async () => {

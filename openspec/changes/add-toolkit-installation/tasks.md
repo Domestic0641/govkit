@@ -57,6 +57,6 @@
 ## 8. Resolve source Change Review findings
 
 - [x] 8.1 Bind fresh runtime preflight and the approved canary summary into assessment and delayed apply, with refusal before mutation on any missing or failed admission.
-- [x] 8.2 Enforce callback-neutral Git handling, generated/projection byte validation, user-configuration and primary-checkout preservation, exact scoped staging and index blobs, success-state-last provenance, and structured retained-state recovery reporting.
+- [x] 8.2 Enforce callback-neutral Git handling, generated/projection byte and mode validation, user-configuration and primary-checkout preservation, exact scoped checkpoint candidates without helper staging, success-state-last provenance, and structured retained-state recovery reporting.
 - [x] 8.3 Add disposable-repository integration and failure tests that exercise `assess` and `applyApproved`, correct overstated evidence, and link the Finance record-only acceptance correction.
 - [x] 8.4 Respect the owner's Finding 4 `defer` decision: make no roadmap mutation, remove current roadmap-fit claims, and return the consolidated correction to bounded source Change Review without inferring acceptance or completion.

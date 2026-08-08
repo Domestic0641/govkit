@@ -110,3 +110,17 @@ Findings 1–3 and 5 are resolved. The owner chose `defer`, so Finding 4 records
 standalone divergence and no roadmap mutation. The linked source correction is
 ready for the originating bounded Change Review. Acceptance, completion,
 archive, push, publication, and worktree cleanup remain unauthorized.
+
+## Correction Review Finding Batch
+
+Isolated Stage 1 review of correction checkpoint `3f38e87e206b6187172ded97d276b63d852a2914`
+found four blocking defects, all accepted at presiding Stage 2: arbitrary
+ten-name canaries were accepted; generated validation omitted modes and extra
+skills; post-state staging checks could leave a success record on failure; and
+helper staging contradicted the stable plan. The linked successor compares the
+canary to the canonical inventory, validates modes and exact generated shape,
+performs every fallible validation before the final success-state write, and
+returns exact blob-bound checkpoint candidates without changing the index.
+Focused failure tests cover arbitrary canary names, extra generated skills,
+permission drift, absent success state, and no helper staging. Status: resolved,
+pending bounded re-review.
