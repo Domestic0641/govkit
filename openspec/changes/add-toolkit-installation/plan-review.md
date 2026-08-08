@@ -1367,3 +1367,276 @@
 - **Checkpoint:** Amend this review record into the safe current unpublished
   `update:` checkpoint after Operations checks, finalize the Plan Review run,
   and return control without starting implementation.
+
+## Owner-requested review after OpenSpec 1.8 completion
+
+### Preflight and Stage 1
+
+- **Entry provenance:** `human`. The owner requested review of the complete
+  `add-toolkit-installation` plan, specifically for adjustments required after
+  completion of archived `adopt-openspec-1-8`. The request authorizes review
+  and this record only; it grants no plan correction, implementation, global
+  package change, Finance access, installation, checkpoint in another
+  repository, push, or publication authority.
+- **Target and lifecycle:** OpenSpec reports the `spec-driven` plan complete
+  with every schema-reported Proposal, Specs, Design, and Tasks artifact done.
+  Tasks remain unimplemented. The roadmap now identifies this as item 9,
+  Proposed, and expressly says the preserved plan is no longer Apply-ready
+  until Change Update consumes the accepted OpenSpec 1.8 baseline.
+- **Review baseline:** Last stable plan checkpoint `32cbc29`, whose Plan Review
+  result was based on a private-runtime, private-launcher, interactive-selector,
+  internal-adapter, generated-command-rewrite, and nine-skill source model.
+  The directly affected dependency is now archived at
+  `openspec/changes/archive/2026-08-08-adopt-openspec-1-8/`; its accepted
+  specifications, runtime preflight, generated integration, distribution
+  boundary, documentation, and roadmap result replace those assumptions.
+- **Coverage:** `effectively new`. The target files are unchanged, but accepted
+  dependency behavior reverses several central architecture decisions and
+  changes the accepted distribution scenarios against which both modified
+  deltas archive. Earlier stable findings remain useful history but cannot
+  establish current Apply readiness.
+- **Rigor and mode:** `Adversarial premise review`; context-integrated because
+  this is human entry and the invocation did not request isolation. The
+  required read-only Explore probe challenged whether the private runtime,
+  internal selector adapter, generated-command composition, additive refresh,
+  and full installed lifecycle remain necessary after the accepted upstream
+  composition. Explore wrote nothing and supplied no authority or disposition.
+- **Structured diagnostics:** The exact global compatibility preflight passes
+  with `@fission-ai/openspec@1.8.0`, healthy Doctor, `spec-driven` schema, and
+  package templates. Status reports `isPlanningComplete: true` and the full
+  nested delta paths. `.openspec.yaml` has no `skip_specs` marker; that is
+  coherent because accepted behavior changes and schema-reported deltas exist.
+  `openspec show --deltas-only` reports both modified distribution requirements
+  and the added toolkit capability.
+- **Overlap and checkpoint limitation:** The OpenSpec 1.8 archive transaction
+  is complete in the working tree and its evidence says archive succeeded, but
+  its accepted-spec, roadmap, source-removal, and archive-addition effects are
+  still uncommitted on `HEAD` `6cf7f58`. Those paths do not overlap this review
+  record, but they are direct evidence dependencies. This review can record
+  findings against the visible completed result; it cannot create a trustworthy
+  review checkpoint until that completion transaction has its own durable
+  checkpoint.
+
+### Review Finding 24: Replace the rejected private runtime architecture
+
+- **Source and confidence:** Current dependency completion and accepted
+  `openspec-runtime-integration`; high, blocking.
+- **Evidence and assessment:** The plan requires a project-private OpenSpec
+  package and lock, private launcher, source-runtime preparation, rewritten
+  generated commands, and private invocation proof. The accepted baseline
+  instead requires the exact globally resolved OpenSpec 1.8.0 CLI, a fresh
+  compatibility preflight before every governed mutation, preserved upstream
+  bare `openspec` commands and permissions, and no private launcher, bundled
+  runtime, product dependency, command remapping, or self-update. Roadmap item
+  9 explicitly requires this plan to replace private-runtime packaging with
+  the accepted global preflight and help path.
+- **Governing disposition:** `accept`; blocking `plan correction`; `no roadmap
+  change` because the canonical roadmap already requires this replacement.
+- **Required correction:** Remove private runtime preparation, package/lock,
+  launcher, contained npm environment, generated-token composition, and their
+  approval, state, recovery, documentation, task, evidence, and acceptance
+  claims. Consume `.openspec-kit/bin/openspec-preflight.mjs` and the accepted
+  compatibility contract. When the global prerequisite is absent or wrong,
+  present an exact rerunnable 1.8.0 installation command as a separately
+  approved machine-wide effect, then rerun preflight; do not silently install
+  or use OpenSpec self-update.
+- **Affected surfaces:** Proposal runtime and effects; Design context, goals,
+  decisions, sequence, migration, risks, and documentation plan; most Tasks 1,
+  3, 4, 5, and 6 runtime/composition work; toolkit-installation delta runtime,
+  apply, state, checkpoint, and Finance requirements; Automated Evidence 3-5;
+  Human Acceptance 1-3; research and this review record.
+
+### Review Finding 25: Use the accepted prescribed-tool integration contract
+
+- **Source and confidence:** Current dependency completion, accepted
+  `openspec-runtime-integration`, distribution specification, and architecture
+  composition rule; high, blocking.
+- **Evidence and assessment:** The plan imports and adapts `InitCommand`, opens
+  a custom interactive selector, binds `core`/`both`, generates in disposable
+  projections, rewrites upstream output, and copies composed upstream files.
+  The accepted baseline rejects private or unexported initializer APIs,
+  monkeypatching, generated-command rewriting, copied canary output, and the
+  insufficient `core` profile. It defines one owner-editable compatibility
+  contract with proved supported tools, selected tools, repository-local roots,
+  a tracked custom skills-only workflow profile, isolated generation settings,
+  and direct supported `init` or `update`. Codex and Pi are supported; Codex is
+  currently selected.
+- **Governing disposition:** `accept`; blocking architecture `plan correction`;
+  `no roadmap change`.
+- **Required correction:** Make installation consume the exact accepted
+  required version, supported/selected tool IDs, generated shape, workflow
+  profile, and deduplicated roots. Use supported OpenSpec setup directly in the
+  target under isolated generation-only OpenSpec and agent homes, preserve
+  generated upstream files unchanged, and project only canonical `osgk-*`
+  skills into qualified selected roots. Remove the internal adapter,
+  target-hidden projection replay, generated-byte command rewriting, and claims
+  that upstream-derived files become OSGK-composed integration. Reassess
+  whether a same-version add-agent refresh is still needed; if retained, it
+  must be expressed through the same supported selected-tool/update contract,
+  not the rejected selector architecture.
+- **Affected surfaces:** Proposal behavior and dependencies; Design selector,
+  composition, refresh, installed-state, and ownership decisions; distribution
+  and toolkit deltas; Tasks 1.2, 2.4, 3.4-3.8, 4.2-4.6, 5.1-5.3, and 6-7;
+  installation documentation; Automated Evidence 1, 3-5; Human Acceptance 1-3.
+
+### Review Finding 26: Rebase the distribution delta onto the accepted namespace
+
+- **Source and confidence:** OpenSpec 1.8 strict validation plus direct
+  archive-applicability comparison; certain, blocking.
+- **Evidence and assessment:** The accepted `Include-only distributable
+  payload` now uses exactly `.openspec-kit/` and
+  `.agents/skills/osgk-*/`, and contains the accepted scenario `Generated
+  upstream integration is excluded`. The delta still describes two directory
+  entries and says source `.agents/skills/` contains only nine custom skills;
+  that is false because generated `openspec-*` workflows coexist there. Its
+  complete `MODIFIED` block omits the accepted generated-integration scenario.
+  The accepted `Repository-scoped skill location` now contains six scenarios;
+  the delta retains only two and omits `Supported tool root is qualified`,
+  `Multiple tools share a projection root`, `Codex discovers the custom
+  skills`, and `Custom skill is distributed`. OpenSpec strict validation
+  reports both omissions and refuses archive applicability.
+- **Governing disposition:** `accept`; blocking `plan correction`; `no roadmap
+  change`.
+- **Required correction:** Rewrite both complete `MODIFIED` requirements from
+  their current accepted counterparts. Preserve every accepted scenario that
+  remains valid, extend the custom inventory from eight to nine by adding
+  `osgk-toolkit-sync`, keep generated `openspec-*` integration outside the
+  payload, and add only explicit new installation scenarios. Do not infer the
+  namespace boundary from filenames or retain obsolete whole-directory
+  wording.
+- **Affected surfaces:** `specs/distribution-boundary/spec.md`, Proposal impact
+  and capabilities, Design distribution and installation decisions, Tasks
+  4.1, 4.5, 5.2-5.3, accepted-spec comparison, and Automated Evidence 5.
+
+### Review Finding 27: Narrow source-adoption and user-global work out of installation
+
+- **Source and confidence:** Roadmap item 9 and archived dependency successor
+  boundary; high, blocking.
+- **Evidence and assessment:** The plan still owns source skill renaming,
+  modification of all existing lifecycle skills, root/source managed-block
+  synchronization for a private launcher, source OpenSpec generation behavior,
+  and source-side runtime preparation. The completed dependency already
+  renamed the eight source skills, narrowed distribution, generated the ten
+  selected upstream workflows, added the global preflight, updated lifecycle
+  integration, and documented the ownership boundary. Item 9 forbids source-
+  repository adoption and OpenSpec version selection and requires an
+  installation-only correction.
+- **Governing disposition:** `accept`; blocking scope `plan correction`; `no
+  roadmap change`.
+- **Required correction:** Delete already-delivered source-adoption tasks and
+  claims. Keep only adding `osgk-toolkit-sync`, installer-specific helper,
+  classifier/provenance/preservation behavior, installation documentation,
+  necessary installer-facing additions to the managed template and kit docs,
+  exact global-prerequisite help, Finance installation proof, and directly
+  related tests/evidence. Treat the existing eight `osgk-*` skills, generated
+  integration, preflight, accepted specs, and integration guide as inputs, not
+  implementation scope.
+- **Affected surfaces:** Every normative artifact, documentation plan,
+  implementation boundary, migration sequence, task inventory, evidence map,
+  and checkpoint packet.
+
+### Review Finding 28: Correct roadmap identity and align proof to the current item
+
+- **Source and confidence:** Canonical roadmap after completion; high,
+  blocking for trace accuracy.
+- **Evidence and assessment:** Proposal still links to a stale
+  `#6-add-toolkit-installation` anchor and calls installation item 8. The
+  canonical roadmap now makes OpenSpec adoption item 8 Done and installation
+  item 9 Proposed. It requires a clean Finance installation, exact global
+  preflight/help behavior, preservation, and successful invocation of one
+  governed action. The roadmap's rationale also preserves the first genuine
+  installed automatic-flow objective, so Change Update must state one coherent
+  minimum proof rather than carrying obsolete private-runtime and selector
+  demonstrations or silently weakening the installed lifecycle claim.
+- **Governing disposition:** `accept`; blocking trace and evidence `plan
+  correction`; `no roadmap change` because the roadmap itself is current.
+- **Required correction:** Update every item number, anchor, dependency, status,
+  boundary, and successor reference. Reconcile the primary real-use scenario,
+  Automated Evidence, and Human Acceptance with the smallest real Finance path
+  that proves installation plus the roadmap-required governed invocation and
+  automatic review route. Remove any additive tool-refresh or full product-
+  change obligation not needed for that exact accepted proof, or justify it as
+  necessary within item 9 rather than inheriting it from the superseded plan.
+- **Affected surfaces:** Proposal Roadmap Trace and evidence plan; Design
+  context, goals, installed lifecycle, migration, and risks; Tasks 1, 6, and 7;
+  toolkit-installation Finance requirement; Automated Evidence 4-5; Human
+  Acceptance 1-3.
+
+### Stage 2 result and correction route
+
+- **Supplied owner focus:** Verified and `accept`. Completion of
+  `adopt-openspec-1-8` materially changes the installation plan; no adjustment
+  can be deferred to Execute because the accepted architecture, scope,
+  dependency, delta counterparts, proof, and roadmap trace are protected plan
+  meaning.
+- **Disposition completeness:** Review Findings 24-28 are each `accept`. They
+  form one consolidated complete-plan correction. The result remains the same
+  roadmap item—safe first installation into the qualified Finance target—so no
+  strategic roadmap correction or separate outcome is required on current
+  evidence.
+- **Governing result:** `Corrections required — plan not stable or Apply-ready`.
+- **Exact Change Update scope:** `proposal.md`, `design.md`, `tasks.md`,
+  `research.md` where dependency evidence and rejected assumptions change,
+  `specs/distribution-boundary/spec.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md` under
+  `openspec/changes/add-toolkit-installation/`. Preserve `.openspec.yaml`, the
+  canonical roadmap, accepted specifications, archived dependency, source
+  implementation, Finance, acceptance, and completion records.
+- **Required correction result:** Consume the accepted exact-global-runtime,
+  preflight, prescribed-tool, direct-generation, namespace-filtered
+  distribution, diagnostics, feature-policy, and documentation contracts;
+  remove duplicated or contradictory private-runtime/source-adoption work;
+  preserve the clean-target classifier, plan identity, provenance,
+  preservation, exact target approval, recovery, and qualified Finance
+  installation outcome where still coherent; then return automatically to Plan
+  Review Preflight.
+- **Authority and next route:** This review request authorizes assessment and
+  the review record, not planning mutation. One exact owner Direction remains:
+  invoke `osgk-change-update` for Findings 24-28 and the exact scope above.
+  The correction is replacement-level and should return as `effectively new`
+  unless its packet proves a narrower reliable result.
+
+### Validation and acceptance preview
+
+- **Validation result:** Compatibility preflight, Status, Doctor, schema and
+  template resolution, and `isPlanningComplete` pass. Strict target validation
+  fails on the two distribution `MODIFIED` blocks described in Review Finding
+  26. Direct archive applicability independently fails for the same omitted
+  accepted scenarios. Planning completeness therefore does not establish plan
+  stability.
+- **Automated Evidence 1-3:** Their classifier, canonical identity,
+  preservation, and failure-path claims remain potentially useful, but every
+  runtime, network, selector, generated-output, private-invocation, and source-
+  adoption method must be replaced or re-scoped before feasibility can pass.
+- **Automated Evidence 4:** Remains necessary only after Change Update defines
+  the minimum roadmap-aligned installed Finance invocation and automatic-flow
+  proof under the accepted global runtime and generated integration.
+- **Automated Evidence 5:** Blocked until strict validation and direct archive
+  applicability pass against the current accepted specifications.
+- **Human Acceptance 1-3:** All remain pending. Their private-runtime,
+  interactive-selector, composed-upstream, and additive-refresh observations
+  are invalidated. Change Update must replace them with owner-visible global
+  prerequisite/help, supported tool selection, exact installation effects,
+  preservation/recovery, installed orientation, and the minimum real governed
+  Finance use. No acceptance is inferred.
+- **Limitations:** No Finance repository was accessed; no package was installed
+  or changed; no OpenSpec setup, installation, target write, checkpoint,
+  recovery, or acceptance was exercised. At initial return, the dependency
+  archive transaction still needed its own durable checkpoint before this
+  review record could be checkpointed reliably.
+
+### Checkpoint retry after dependency completion
+
+- **Owner direction:** `try again`, applied only to the concrete checkpoint
+  blocker reported above.
+- **Dependency resolution:** `complete: archive OpenSpec 1.8 adoption` is now
+  durable at `c5c653b`. Its accepted specifications, archived change, roadmap
+  update, and completion evidence are part of the review record's Git base.
+- **Overlap and safety:** The review record is the only dirty path. The
+  dependency checkpoint is the direct parent for this manual record-only
+  review, and no plan, implementation, accepted specification, roadmap,
+  Finance, push, or publication mutation is included.
+- **Review result:** Findings 24-28, the failed strict validation and archive
+  applicability, the exact Change Update scope, and the correction-required
+  lifecycle gate are unchanged. The former operational checkpoint blocker is
+  resolved; plan stability is not.
