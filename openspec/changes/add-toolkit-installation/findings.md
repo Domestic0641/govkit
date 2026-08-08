@@ -160,3 +160,11 @@ explicit callback-neutral variables it constructs; its regression test injects
 config, common-directory, and namespace overrides and proves they are absent
 while forced hooks remain `/dev/null`. Status: resolved, pending final bounded
 re-review.
+
+Review of `7109469cdeb844aef6fb0992bcd801fa50b4c165` accepted one
+remaining child-process defect: preflight and supported setup constructed their
+environments directly from `process.env`, bypassing Git containment. The linked
+successor constructs both environments through `containedGitEnv` and adds a
+full disposable-repository assess/apply test under hostile inherited config,
+repository, worktree, common-directory, namespace, replacement-base, and object
+directory variables. Status: resolved, pending final bounded re-review.

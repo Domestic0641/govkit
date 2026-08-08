@@ -93,6 +93,17 @@ test('contained Git environment discards inherited config and repository overrid
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
+test('assessment and apply contain hostile inherited Git overrides across child processes', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-hostile-env-')); const keys = ['GIT_CONFIG_PARAMETERS', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_NAMESPACE', 'GIT_REPLACE_REF_BASE', 'GIT_OBJECT_DIRECTORY']; const previous = Object.fromEntries(keys.map((key) => [key, process.env[key]])); const previousPath = process.env.PATH; const previousSource = process.env.FAKE_SKILL_SOURCE;
+  try {
+    const fixture = await makeIntegrationFixture(base); process.env.PATH = `${fixture.bin}:${previousPath}`; process.env.FAKE_SKILL_SOURCE = fixture.source;
+    process.env.GIT_CONFIG_PARAMETERS = "'core.hooksPath'='/tmp/evil'"; for (const key of keys.slice(1)) process.env[key] = join(base, `hostile-${key.toLowerCase()}`);
+    const input = { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-08T00:00:00.000Z', canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-hostile-env' };
+    const plan = await assess(input); const result = await applyApproved({ ...input, executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId });
+    assert.equal(result.installedState.result, 'success'); assert.ok(result.checkpointCandidates.length > 0);
+  } finally { process.env.PATH = previousPath; if (previousSource === undefined) delete process.env.FAKE_SKILL_SOURCE; else process.env.FAKE_SKILL_SOURCE = previousSource; for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; await rm(base, { recursive: true, force: true }); }
+});
+
 test('Finance isolation contract binds one retained Codex worktree and branch', () => {
   assert.equal(FINANCE_WORKTREE, '/home/ubuntu/Dev/finance-codex-toolkit-installation');
   assert.equal(FINANCE_BRANCH, 'codex/toolkit-installation');

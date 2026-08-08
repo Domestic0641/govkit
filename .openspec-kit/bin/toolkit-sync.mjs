@@ -100,7 +100,7 @@ function sanitizedPreflight(value) {
 }
 
 function runPreflight(sourceRoot) {
-  const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', 'add-toolkit-installation'], { encoding: 'utf8', env: { ...process.env, NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' } });
+  const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', 'add-toolkit-installation'], { encoding: 'utf8', env: containedGitEnv({ NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' }) });
   let parsed;
   try { parsed = JSON.parse(result.stdout || result.stderr); } catch { throw coded('runtime-preflight-invalid', { status: result.status }); }
   if (result.status !== 0) throw coded('runtime-preflight-failed', { preflight: parsed });
@@ -224,7 +224,7 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
   const userConfigBefore = await Promise.all(userConfigPaths.map(optionalHash));
   const generationHome = await mkdtemp(resolve(tmpdir(), 'osgk-generation-'));
   try {
-    const env = { ...process.env, XDG_CONFIG_HOME: resolve(generationHome, 'xdg'), CODEX_HOME: resolve(generationHome, 'codex'), OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' };
+    const env = containedGitEnv({ XDG_CONFIG_HOME: resolve(generationHome, 'xdg'), CODEX_HOME: resolve(generationHome, 'codex'), OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' });
     await mkdir(resolve(env.XDG_CONFIG_HOME, 'openspec'), { recursive: true }); await mkdir(env.CODEX_HOME, { recursive: true });
     await cp(resolve(sourceRoot, '.openspec-kit/config/openspec-generation/openspec/config.json'), resolve(env.XDG_CONFIG_HOME, 'openspec/config.json'), { force: false, errorOnExist: true });
     const setup = spawnSync('openspec', ['init', installationPath, '--tools', recomputed.executionPayload.selectedTools.join(','), '--profile', 'custom', '--no-animation', '--no-copilot-cloud'], { encoding: 'utf8', env });
