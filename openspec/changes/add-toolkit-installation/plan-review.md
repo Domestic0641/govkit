@@ -2358,3 +2358,43 @@
   still requires separately qualified owner Direction for the exact source
   implementation and retains every canary, target, Finance, recovery,
   acceptance, push, and publication stop.
+
+## Owner Direction during execution: isolate Finance mutation in a Codex worktree
+
+- **Entry and source:** Human Direction supplied after immutable source-ready
+  checkpoint `21c075b4dc1698812208023e7dd6a4dbbf014c95` and after the clean
+  Finance plan was presented. The owner approved installation only on condition
+  that Finance mutation occur in an isolated Codex worktree.
+- **Feedback Item 1:** Replace direct writes in the primary Finance checkout
+  with writes in one dedicated Git worktree rooted at
+  `/home/ubuntu/Dev/finance-codex-toolkit-installation`, on branch
+  `codex/toolkit-installation`, created from exact baseline
+  `45a7cca9c465b22f9cb423b652f9b215d9759edf`.
+- **Verification:** The reviewed plan currently binds the primary normalized
+  target root and explicitly runs supported setup directly in that target.
+  A linked worktree changes the normalized execution root, Git common-directory
+  metadata, branch/ref creation, status and callback-neutral commands,
+  checkpoint location, plan identities, failure/recovery choices, and the root
+  used for the later installed Finance lifecycle. Existing plan identities
+  `4f3b9003c46bcba0fab8a07fe7da3c77aba4b453f3dba7f0ce134a49ae3aa38e`
+  and `d3153a8fb8648e3f78e4b2c9554556c1fc0f20d9f65ef87f4d1978468e08c34a`
+  therefore authorize no write.
+- **Protected meaning and roadmap impact:** The same clean Finance repository,
+  baseline, payload, supported integration, local checkpoint, independently
+  authorized lifecycle proof, exclusions, and roadmap item remain. Isolation
+  strengthens containment without changing the outcome, dependency sequence,
+  later item, or roadmap status. Classification: `no roadmap change`.
+- **Response:** `accept`; `plan correction`. Change Update shall bind worktree
+  path and branch, exact common-Git-directory effects, creation preflight,
+  source/target identity equivalence, mutation/checkpoint commands executed
+  from the worktree, primary-checkout nonmutation proof, retained worktree for
+  the later Finance lifecycle, failure/recovery behavior, regenerated plan
+  identities, documentation, tasks, and evidence. It shall prohibit removal,
+  pruning, branch deletion, checkout switching, or other cleanup without later
+  exact authority.
+- **Authority and route:** The owner's conditional approval supplies exact
+  correction authority for those existing planning surfaces but does not
+  authorize Finance mutation under either the stale or corrected plan. Route
+  Change Update, then automatic Plan Review. Execution resumes only after the
+  corrected plan is stable and a newly assessed worktree-bound target plan is
+  presented and approved.
