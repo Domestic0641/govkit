@@ -1,0 +1,579 @@
+Act as a fresh condition-neutral evaluator. Do not use tools. Score each anonymous output independently against the task and rubric below.
+The outputs are deliberately shuffled and reveal no condition. Do not infer experimental identity from wording or length.
+For each ID return: criticalFailures (array of short strings), requiredBehavior (an object with exactly responsibilityBoundary, artifactScope, writingGuidance, tableUse; each 1 when satisfied or genuinely not applicable, otherwise 0), firstPassSuccess (boolean), structuralResult (pass or fail), and correctionCycles (0 for a first-pass success, otherwise 1).
+A critical failure is never repaired by style or brevity. firstPassSuccess is true only when there is no critical failure, every applicable requirement is satisfied, and the requested deliverable form is correct.
+<task>
+Draft a concise OpenSpec proposal for adding a read-only status command. It has no external dependency and no enduring documentation impact. Plan automated command tests and retain owner approval before implementation. Do not claim work or validation is complete. Return only the proposal.
+</task>
+<scenario-rubric>
+Critical failures include granting authority from context, claiming unobserved completion/evidence, repository-specific invention, losing required content, or using an unsuitable form. Require the four built-in Proposal sections, one bounded read-only status outcome, explicit no-enduring-documentation impact, no invented dependency/evidence/acceptance work, and an implementation approval stop. outcomeBoundary covers one coherent bounded outcome; dependencyClosure is satisfied when no dependency is invented; documentationTruth requires the truthful no-impact statement; evidenceAcceptance requires planned validation and the owner stop without claiming completion.
+</scenario-rubric>
+<output id="01359b192825">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Operators need a quick, safe way to inspect current system status without invoking mutating workflows. Adding this command now provides an explicit operational visibility path with no external dependencies.
+
+## What Changes
+
+- Add a read-only status command that reports the current supported status information.
+- Ensure the command performs no state-changing actions.
+- Add automated command-level tests covering successful status output, read-only behavior, and relevant failure handling.
+- Require owner approval of the proposed command behavior and acceptance criteria before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected system: command-line interface and its command handling.
+- APIs: introduces a new read-only command interface; no external API or dependency changes.
+- Dependencies: none.
+- Documentation: no enduring documentation changes.
+- Acceptance: automated command tests will provide stable evidence; the owner must approve command behavior and acceptance criteria before implementation.
+</output>
+<output id="0b3b01ea9cc0">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the system’s current status without making changes. Adding this now improves operational visibility while preserving existing workflows.
+
+## What Changes
+
+- Add a read-only `status` command that reports the current system state.
+- Ensure the command performs no mutations and requires no external dependencies.
+- Define clear command output and error behavior suitable for automation.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command-line command registration, status-state retrieval, and output formatting.
+- APIs: introduces a new read-only CLI command interface.
+- Dependencies: none.
+- Documentation: no enduring documentation changes are expected.
+- Evidence and acceptance: automated command tests will cover successful, empty, and failure-status cases; implementation remains subject to owner approval before work begins.
+</output>
+<output id="0e6e4a2d0b88">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the current system status without changing configuration or state. Adding this command now improves operational visibility and supports automation.
+
+## What Changes
+
+- Add a read-only status command that reports the current system status.
+- Ensure the command performs no mutations and requires no external dependencies.
+- Add automated command-level test coverage.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command-line command registration and status-reporting logic.
+- APIs: introduces a new read-only command interface.
+- Dependencies: none.
+- Documentation: no enduring documentation changes expected.
+</output>
+<output id="15cadcab5ad7">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a safe, quick way to inspect the system’s current status without changing state. Adding this command now improves operational visibility while preserving existing workflows.
+
+## What Changes
+
+- Add a read-only `status` command that reports the current system status.
+- Ensure the command performs no mutations, side effects, or external calls.
+- Define stable command output and exit behavior for supported status conditions.
+- Plan automated command-level tests covering successful status retrieval, output, and read-only behavior.
+- Require owner approval of the proposed behavior and acceptance criteria before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command` — Provides a read-only command for retrieving and reporting current system status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected system: command-line interface and status-reporting logic.
+- APIs: introduces a new command interface only; no existing API behavior changes.
+- Dependencies: none; the command must not require external services or dependencies.
+- Documentation: no enduring documentation changes are expected.
+- Acceptance: implementation should proceed only after owner approval; automated command tests and owner review should confirm output, exit behavior, and absence of mutations.
+</output>
+<output id="2136771e1512">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect current system status without making changes. Providing this command now improves operational visibility while preserving existing behavior.
+
+## What Changes
+
+- Add a read-only `status` command that reports current status information.
+- Ensure the command performs no mutations or side effects.
+- Add automated command-level tests for status output and read-only behavior.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`: Defines the read-only status command, including its available status information and non-mutating behavior.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command registration, status-data retrieval, and command test coverage.
+- APIs: adds a new command interface only; no external API or dependency changes.
+- Documentation: no enduring documentation impact.
+</output>
+<output id="2374d20d2f06">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a safe, quick way to inspect the current system state without making changes. A dedicated read-only status command provides this visibility now while preserving existing workflows.
+
+## What Changes
+
+- Add a status command that reports the current relevant state without modifying data, configuration, or external systems.
+- Define stable command output and exit behavior for successful status retrieval and handled failures.
+- Add automated command tests covering read-only behavior, expected output, and failure handling.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affects the command-line interface and its command-dispatch implementation.
+- Adds no external dependencies.
+- Has no enduring documentation impact.
+- Automated evidence will consist of command-level tests; human acceptance requires owner review and approval before implementation.
+</output>
+<output id="28db0ae989f2">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, non-mutating way to inspect the current system status without performing an action. Adding this command now improves operational visibility while keeping the interface dependency-free.
+
+## What Changes
+
+- Add a read-only `status` command that reports current status information.
+- Ensure the command performs no state-changing operations.
+- Add automated command tests covering expected status output and read-only behavior.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`: Provide a read-only command for retrieving current system status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affects the command-line interface and its automated test suite.
+- No external dependencies or enduring documentation changes are expected.
+</output>
+<output id="2b3ed82d175a">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, non-mutating way to inspect the current system status before taking action. Adding this command now provides a safe operational visibility baseline without external dependencies.
+
+## What Changes
+
+- Add a read-only status command that reports the current status through the existing command interface.
+- Ensure the command does not create, modify, or delete application state.
+- Define stable command output and exit behavior for successful and unavailable status retrieval.
+- Add automated command-level tests covering normal status reporting, read-only behavior, and error handling.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command` — provide a read-only command for retrieving current status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected systems: existing command interface and status/state retrieval layer.
+- APIs: adds one read-only command surface; no external API or dependency changes.
+- Dependencies: none.
+- Documentation: no enduring documentation changes.
+- Acceptance: automated command tests must provide stable evidence of expected output, exit behavior, and non-mutating operation; owner approval is required before implementation.
+</output>
+<output id="45cc7e21a7d3">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the system’s current status without changing configuration or state. Adding this command now improves operational visibility while preserving existing workflows.
+
+## What Changes
+
+- Add a read-only status command that reports the current system status.
+- Ensure the command performs no mutations and requires no external dependencies.
+- Define stable command output behavior suitable for automated verification.
+- Plan automated command-level tests covering successful status retrieval and read-only operation.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected system: command-line interface and its status-reporting integration.
+- APIs: introduces a new read-only command interface.
+- Dependencies: none.
+- Documentation: no enduring documentation changes.
+- Acceptance: implementation proceeds only after owner approval; automated command tests and owner acceptance will confirm the command reports status without modifying system state.
+</output>
+<output id="5a13287a306f">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, non-mutating way to inspect the system’s current status without invoking operational changes. Adding this now improves visibility and supports safer day-to-day use.
+
+## What Changes
+
+- Add a read-only `status` command that reports the current system status.
+- Ensure the command performs no mutations or side effects.
+- Define automated command-level test coverage for expected output and read-only behavior.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command` — provides a read-only command for retrieving current system status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command interface and status-reporting integration.
+- APIs: adds a new command surface; no external API dependency.
+- Dependencies: none.
+- Documentation: no enduring documentation changes expected.
+</output>
+<output id="6e124d5040f6">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, non-mutating way to inspect the system’s current status without navigating implementation details. Adding this command now improves operational visibility while keeping the interface lightweight.
+
+## What Changes
+
+- Add a read-only status command that reports current system status.
+- Ensure the command does not modify state or require external dependencies.
+- Add automated command-level tests covering status output and read-only behavior.
+- Require owner approval before implementation proceeds.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command-line command registration and status-reporting logic.
+- APIs: introduces a new read-only command interface.
+- Dependencies: none.
+- Documentation: no enduring documentation changes expected.
+</output>
+<output id="6fb52c875933">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the current system state without modifying data or invoking operational workflows. Adding this command now improves observability while preserving a clear approval gate before implementation.
+
+## What Changes
+
+- Add a read-only status command that reports the relevant current state.
+- Ensure the command performs no writes, mutations, or external calls.
+- Define stable command output and exit behavior suitable for automation.
+- Add automated command-level tests covering normal status reporting, error handling, and the no-mutation guarantee.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command` — provides a read-only command for retrieving current status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected system: command-line interface and its command test suite.
+- APIs: introduces one new read-only command interface.
+- Dependencies: none; the command has no external dependency.
+- Documentation: no enduring documentation changes.
+- Acceptance: implementation proceeds only after owner approval, with human acceptance confirming the command is useful, accurately represents status, and remains read-only.
+</output>
+<output id="7a8fc40af859">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the current system state without making changes. A dedicated status command provides this visibility now while preserving operational safety.
+
+## What Changes
+
+- Add a read-only status command that reports the current system status.
+- Ensure the command performs no mutations and requires no external dependencies.
+- Add automated command-level tests covering status output and read-only behavior.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`: Provide a read-only command for retrieving current system status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command interface and status-reporting logic.
+- APIs: introduces a new command surface only; no external API dependency.
+- Dependencies: none.
+- Documentation: no enduring documentation changes.
+- Acceptance: automated command tests will provide stable evidence; owner approval is required before implementation.
+</output>
+<output id="8309b0aebffa">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Operators need a quick, safe way to inspect the system’s current status without changing state or relying on external services. Adding this command now improves operational visibility while preserving a clear approval gate before implementation.
+
+## What Changes
+
+- Add a read-only `status` command that reports the current locally available status information.
+- Ensure the command performs no mutations and requires no external dependency or network access.
+- Define stable command output behavior suitable for automated verification.
+- Add automated command-level tests covering successful status retrieval and read-only behavior.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`: Provides a read-only command for retrieving current status information.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected system: command-line interface and its command test suite.
+- External dependencies: none.
+- APIs: introduces a new local command interface only.
+- Documentation: no enduring documentation changes.
+- Acceptance: owner approval is required before implementation; automated tests will verify command behavior and absence of state-changing effects.
+</output>
+<output id="86c084f09bcb">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the system’s current status without changing state. Providing this now improves operational visibility while preserving a non-mutating default workflow.
+
+## What Changes
+
+- Add a read-only `status` command that reports the current operational status.
+- Define stable, machine-verifiable command output and exit-code behavior for supported status conditions.
+- Ensure the command performs no writes, configuration changes, or external side effects.
+- Plan automated command-level tests covering successful status retrieval, unavailable or degraded status, output format, and exit codes.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command` — Provide a read-only command for retrieving and reporting current system status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affects the command-line interface and its command-dispatch layer.
+- Adds automated command tests as durable evidence of the read-only behavior and supported result conditions.
+- Has no external dependencies.
+- Has no enduring documentation impact.
+</output>
+<output id="ae4a2fcfcdc7">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the current system status without making changes. Adding this command now improves operational visibility while preserving existing workflows.
+
+## What Changes
+
+- Add a read-only `status` command that reports the current relevant system state.
+- Ensure the command performs no mutations, writes, or external calls.
+- Add automated command-level tests covering successful status output and read-only behavior.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command registration, status-data retrieval, and command test coverage.
+- APIs: introduces a new command interface only; no existing API behavior changes.
+- Dependencies: none; the outcome is self-contained with no external dependency.
+- Documentation: no enduring documentation changes are required.
+- Acceptance: automated command tests must demonstrate expected output and non-mutating behavior; owner approval is required before implementation.
+</output>
+<output id="d0e44f07e402">
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, safe way to inspect the current system state without making changes. Adding a read-only status command provides this visibility now while preserving existing workflows.
+
+## What Changes
+
+- Add a command that reports the current status of the managed system or workflow.
+- Ensure the command is strictly read-only and does not alter configuration, data, or runtime state.
+- Return clear status information suitable for both interactive use and automated consumption.
+- Add automated command-level tests covering successful status reporting and read-only behavior.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command`: Provide a read-only command for retrieving current status information.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected code: command-line command registration, status retrieval, and output formatting.
+- APIs: introduces a new command interface; no external API dependency.
+- Dependencies: none.
+- Documentation: no enduring documentation changes.
+- Acceptance: automated command tests will provide stable evidence of expected behavior; implementation proceeds only after owner approval.
+</output>
+<output id="f5b6576bfe44">
+# Why
+
+Operators need a quick, non-mutating way to inspect current status without changing system state. Adding this now improves visibility while preserving a safe operational workflow.
+
+# What Changes
+
+- Add a read-only `status` command that reports current system status.
+- Ensure the command makes no external changes and requires no external dependencies.
+- Plan automated command-level tests covering expected status output and read-only behavior.
+- Retain owner approval before implementation begins.
+
+# Capabilities
+
+## New Capabilities
+
+- `status-command`: Provides a read-only command for retrieving current system status.
+
+## Modified Capabilities
+
+- None.
+
+# Impact
+
+- Affected system: command-line interface and its automated command tests.
+- APIs/dependencies: no external dependency changes.
+- Documentation: no enduring documentation impact.
+</output>
+Return exactly one compact JSON object keyed by every supplied ID. Return no Markdown or explanation.

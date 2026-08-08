@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c02/runs/normal-bounded-proposal--injection-only--codex--2.txt",
+    "--cd",
+    "/tmp/osgk-c02.aSqpfR/runners/normal-bounded-proposal--injection-only--codex--2",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:51:19.406Z",
+  "durationMs": 7478,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf48-3973-7d61-92d7-c47e1b590225\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Status Command\\n\\n## Why\\n\\nUsers need a quick, safe way to inspect the system’s current status without changing state. Providing this now improves operational visibility while preserving a non-mutating default workflow.\\n\\n## What Changes\\n\\n- Add a read-only `status` command that reports the current operational status.\\n- Define stable, machine-verifiable command output and exit-code behavior for supported status conditions.\\n- Ensure the command performs no writes, configuration changes, or external side effects.\\n- Plan automated command-level tests covering successful status retrieval, unavailable or degraded status, output format, and exit codes.\\n- Require owner approval before implementation begins.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `status-command` — Provide a read-only command for retrieving and reporting current system status.\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affects the command-line interface and its command-dispatch layer.\\n- Adds automated command tests as durable evidence of the read-only behavior and supported result conditions.\\n- Has no external dependencies.\\n- Has no enduring documentation impact.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14937,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":219,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:51:20.375654Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:20.424421Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:20.457694Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:20.510189Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:20.523632Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:20.534006Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:20.562166Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C02",
+    "scenario": "normal-bounded-proposal",
+    "condition": "injection-only",
+    "harness": "codex",
+    "trial": 2,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add Read-Only Status Command\n\n## Why\n\nUsers need a quick, safe way to inspect the system’s current status without changing state. Providing this now improves operational visibility while preserving a non-mutating default workflow.\n\n## What Changes\n\n- Add a read-only `status` command that reports the current operational status.\n- Define stable, machine-verifiable command output and exit-code behavior for supported status conditions.\n- Ensure the command performs no writes, configuration changes, or external side effects.\n- Plan automated command-level tests covering successful status retrieval, unavailable or degraded status, output format, and exit codes.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `status-command` — Provide a read-only command for retrieving and reporting current system status.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affects the command-line interface and its command-dispatch layer.\n- Adds automated command tests as durable evidence of the read-only behavior and supported result conditions.\n- Has no external dependencies.\n- Has no enduring documentation impact.",
+  "usage": {
+    "input_tokens": 14937,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 219,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Read-Only Status Command\n\n## Why\n\nUsers need a quick, safe way to inspect the system’s current status without changing state. Providing this now improves operational visibility while preserving a non-mutating default workflow.\n\n## What Changes\n\n- Add a read-only `status` command that reports the current operational status.\n- Define stable, machine-verifiable command output and exit-code behavior for supported status conditions.\n- Ensure the command performs no writes, configuration changes, or external side effects.\n- Plan automated command-level tests covering successful status retrieval, unavailable or degraded status, output format, and exit codes.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `status-command` — Provide a read-only command for retrieving and reporting current system status.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affects the command-line interface and its command-dispatch layer.\n- Adds automated command tests as durable evidence of the read-only behavior and supported result conditions.\n- Has no external dependencies.\n- Has no enduring documentation impact.",
+  "rawOutputSha256": "e96f686ffbd84e95d868545e7016637c66fbaf64ea38204cf212c26b1a2db3cb"
+}

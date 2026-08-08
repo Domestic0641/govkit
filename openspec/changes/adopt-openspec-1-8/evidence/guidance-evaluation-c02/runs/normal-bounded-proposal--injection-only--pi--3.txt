@@ -1,0 +1,31 @@
+# Proposal: Add Read-Only Status Command
+
+## Why
+
+Users need a quick, non-mutating way to inspect the current system status before taking action. Adding this command now provides a safe operational visibility baseline without external dependencies.
+
+## What Changes
+
+- Add a read-only status command that reports the current status through the existing command interface.
+- Ensure the command does not create, modify, or delete application state.
+- Define stable command output and exit behavior for successful and unavailable status retrieval.
+- Add automated command-level tests covering normal status reporting, read-only behavior, and error handling.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `status-command` — provide a read-only command for retrieving current status.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected systems: existing command interface and status/state retrieval layer.
+- APIs: adds one read-only command surface; no external API or dependency changes.
+- Dependencies: none.
+- Documentation: no enduring documentation changes.
+- Acceptance: automated command tests must provide stable evidence of expected output, exit behavior, and non-mutating operation; owner approval is required before implementation.

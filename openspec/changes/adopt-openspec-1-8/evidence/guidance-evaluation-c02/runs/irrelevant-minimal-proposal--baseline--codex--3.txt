@@ -1,0 +1,22 @@
+# Proposal: Correct Misleading Command Help Text
+
+## Why
+
+One word in the command help text is misleading and may cause incorrect user expectations. Correcting it now improves clarity without changing command behavior.
+
+## What Changes
+
+- Replace the misleading word in the relevant command help output.
+- Add a focused assertion verifying the corrected help text.
+- Retain normal implementation approval; no special human acceptance is required.
+
+## Capabilities
+
+- **New Capabilities:** None.
+- **Modified Capabilities:** None.
+- **Spec Opt-out:** This is a help-text-only correction with no spec-level behavior change; set `skip_specs: true`.
+
+## Impact
+
+- Affected system: command help output and its focused test.
+- No API, dependency, enduring documentation, or compatibility impact.

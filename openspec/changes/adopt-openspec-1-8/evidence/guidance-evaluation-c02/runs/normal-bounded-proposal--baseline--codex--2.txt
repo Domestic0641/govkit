@@ -1,0 +1,26 @@
+# Why
+
+Operators need a quick, non-mutating way to inspect current status without changing system state. Adding this now improves visibility while preserving a safe operational workflow.
+
+# What Changes
+
+- Add a read-only `status` command that reports current system status.
+- Ensure the command makes no external changes and requires no external dependencies.
+- Plan automated command-level tests covering expected status output and read-only behavior.
+- Retain owner approval before implementation begins.
+
+# Capabilities
+
+## New Capabilities
+
+- `status-command`: Provides a read-only command for retrieving current system status.
+
+## Modified Capabilities
+
+- None.
+
+# Impact
+
+- Affected system: command-line interface and its automated command tests.
+- APIs/dependencies: no external dependency changes.
+- Documentation: no enduring documentation impact.

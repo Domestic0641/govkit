@@ -1,0 +1,31 @@
+# Proposal: Add Nested-Scenario Parsing
+
+## Why
+
+Nested scenarios are not currently supported by the parser, limiting users’ ability to represent hierarchical scenario structures. This change is needed now because support depends on first upgrading the parser library.
+
+## What Changes
+
+- Upgrade the parser library to a version that supports nested-scenario syntax.
+- Add parsing support for nested scenarios.
+- Add automated coverage using a nested-scenario fixture.
+- Update the migration guide with enduring guidance for nested-scenario behavior and adoption.
+- Require maintainer acceptance after automated evidence passes.
+
+## Capabilities
+
+### New Capabilities
+
+- `nested-scenario-parsing`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Parser-library dependency and parser integration behavior.
+- Scenario parsing APIs and resulting parsed structures.
+- Automated test fixtures and evidence workflow.
+- Migration-guide documentation.
+- Maintainer review process following successful automated evidence.

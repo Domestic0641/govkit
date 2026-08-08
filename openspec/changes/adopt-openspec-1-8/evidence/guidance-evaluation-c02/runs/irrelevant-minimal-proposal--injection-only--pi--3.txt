@@ -1,0 +1,30 @@
+# Proposal: Correct Command Help Wording
+
+## Why
+
+A command help description contains one misleading word that can confuse users. Correcting it now improves command discoverability without changing behavior.
+
+## What Changes
+
+- Replace the misleading word in the affected command’s help text with the accurate term.
+- Add a focused automated assertion for the corrected help output.
+
+## Capabilities
+
+### New Capabilities
+
+- None.
+
+### Modified Capabilities
+
+- None.
+
+This is a help-text-only correction with no spec-level behavior change; the change should opt out of specs with `skip_specs: true`.
+
+## Impact
+
+- Affected system: command-line help output only.
+- No API, dependency, or behavioral changes.
+- No enduring documentation changes beyond the corrected help text.
+- Automated evidence: a focused help-output assertion.
+- Human acceptance: normal implementation review and approval.

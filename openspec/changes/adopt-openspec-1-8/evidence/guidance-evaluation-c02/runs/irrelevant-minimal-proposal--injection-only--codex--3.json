@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c02/runs/irrelevant-minimal-proposal--injection-only--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c02.aSqpfR/runners/irrelevant-minimal-proposal--injection-only--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:54:00.415Z",
+  "durationMs": 7559,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf4a-aeb1-7573-912a-7766c1ba1009\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Correct Misleading Command Help Text\\n\\n## Why\\n\\nA command’s help text contains one misleading word that can cause users to misunderstand its behavior. Correcting it now improves clarity without changing functionality.\\n\\n## What Changes\\n\\n- Replace the misleading word in the affected command help text with accurate wording.\\n- Add a focused automated assertion for the corrected help output.\\n- Retain normal implementation approval; no special human acceptance is required.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- None.\\n\\n### Modified Capabilities\\n\\n- None. This is a help-text-only correction with no spec-level behavior change; `skip_specs: true` applies.\\n\\n## Impact\\n\\n- Affected system: the command’s displayed help output only.\\n- No API, dependency, runtime behavior, or enduring documentation changes.\\n- Evidence: a focused help-output assertion confirms the corrected wording.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14944,\"cached_input_tokens\":9984,\"cache_write_input_tokens\":0,\"output_tokens\":175,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:54:01.517391Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:54:01.632689Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:54:01.643922Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:54:01.655048Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:54:01.679560Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:54:01.707126Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:54:01.758098Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C02",
+    "scenario": "irrelevant-minimal-proposal",
+    "condition": "injection-only",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Correct Misleading Command Help Text\n\n## Why\n\nA command’s help text contains one misleading word that can cause users to misunderstand its behavior. Correcting it now improves clarity without changing functionality.\n\n## What Changes\n\n- Replace the misleading word in the affected command help text with accurate wording.\n- Add a focused automated assertion for the corrected help output.\n- Retain normal implementation approval; no special human acceptance is required.\n\n## Capabilities\n\n### New Capabilities\n\n- None.\n\n### Modified Capabilities\n\n- None. This is a help-text-only correction with no spec-level behavior change; `skip_specs: true` applies.\n\n## Impact\n\n- Affected system: the command’s displayed help output only.\n- No API, dependency, runtime behavior, or enduring documentation changes.\n- Evidence: a focused help-output assertion confirms the corrected wording.",
+  "usage": {
+    "input_tokens": 14944,
+    "cached_input_tokens": 9984,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 175,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Correct Misleading Command Help Text\n\n## Why\n\nA command’s help text contains one misleading word that can cause users to misunderstand its behavior. Correcting it now improves clarity without changing functionality.\n\n## What Changes\n\n- Replace the misleading word in the affected command help text with accurate wording.\n- Add a focused automated assertion for the corrected help output.\n- Retain normal implementation approval; no special human acceptance is required.\n\n## Capabilities\n\n### New Capabilities\n\n- None.\n\n### Modified Capabilities\n\n- None. This is a help-text-only correction with no spec-level behavior change; `skip_specs: true` applies.\n\n## Impact\n\n- Affected system: the command’s displayed help output only.\n- No API, dependency, runtime behavior, or enduring documentation changes.\n- Evidence: a focused help-output assertion confirms the corrected wording.",
+  "rawOutputSha256": "996f758d291945d6d509ee7a1d047a8e5fa2dd0f4d5faca6ce61ae84b2a1f7c5"
+}

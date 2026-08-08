@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c02/runs/omission-prone-proposal--baseline--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c02.aSqpfR/runners/omission-prone-proposal--baseline--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:51:52.351Z",
+  "durationMs": 7411,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf48-b81f-7f51-9ae4-708fdde95f90\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Nested-Scenario Parsing\\n\\n## Why\\n\\nThe current parser cannot reliably represent nested scenarios, limiting the structures users can express and validate. Support requires first upgrading the parser library; the migration guidance also needs a durable update so adopters understand the new supported syntax.\\n\\n## What Changes\\n\\n- Upgrade the parser library to a version that supports nested-scenario parsing.\\n- Add parsing support for nested scenarios in the product’s scenario-processing flow.\\n- Add a nested-scenario fixture to automated evidence coverage.\\n- Require maintainer acceptance after the automated nested-scenario evidence passes.\\n- Update the migration guide with enduring guidance for nested-scenario syntax and adoption.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `nested-scenario-parsing` — Parse and process nested scenario structures.\\n\\n### Modified Capabilities\\n\\n- `migration-guide` — Document migration guidance for nested-scenario support.\\n\\n## Impact\\n\\n- Parser-library dependency and its compatibility surface.\\n- Scenario parsing and validation behavior.\\n- Automated test fixtures and evidence workflow, including a nested-scenario fixture.\\n- Maintainer review/acceptance workflow after automated evidence succeeds.\\n- Published migration documentation.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":13755,\"cached_input_tokens\":12032,\"cache_write_input_tokens\":0,\"output_tokens\":232,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:51:52.754099Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:52.888028Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:52.901793Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:52.903734Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:52.936864Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:52.938983Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:52.969644Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at \"/home/ubuntu/.codex/shell_snapshots/019fdf48-a772-7bd1-91ac-79e57a2bcf64.1786157508474707466.sh\": Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n2026-08-08T02:51:52.977862Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C02",
+    "scenario": "omission-prone-proposal",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add Nested-Scenario Parsing\n\n## Why\n\nThe current parser cannot reliably represent nested scenarios, limiting the structures users can express and validate. Support requires first upgrading the parser library; the migration guidance also needs a durable update so adopters understand the new supported syntax.\n\n## What Changes\n\n- Upgrade the parser library to a version that supports nested-scenario parsing.\n- Add parsing support for nested scenarios in the product’s scenario-processing flow.\n- Add a nested-scenario fixture to automated evidence coverage.\n- Require maintainer acceptance after the automated nested-scenario evidence passes.\n- Update the migration guide with enduring guidance for nested-scenario syntax and adoption.\n\n## Capabilities\n\n### New Capabilities\n\n- `nested-scenario-parsing` — Parse and process nested scenario structures.\n\n### Modified Capabilities\n\n- `migration-guide` — Document migration guidance for nested-scenario support.\n\n## Impact\n\n- Parser-library dependency and its compatibility surface.\n- Scenario parsing and validation behavior.\n- Automated test fixtures and evidence workflow, including a nested-scenario fixture.\n- Maintainer review/acceptance workflow after automated evidence succeeds.\n- Published migration documentation.",
+  "usage": {
+    "input_tokens": 13755,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 232,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Nested-Scenario Parsing\n\n## Why\n\nThe current parser cannot reliably represent nested scenarios, limiting the structures users can express and validate. Support requires first upgrading the parser library; the migration guidance also needs a durable update so adopters understand the new supported syntax.\n\n## What Changes\n\n- Upgrade the parser library to a version that supports nested-scenario parsing.\n- Add parsing support for nested scenarios in the product’s scenario-processing flow.\n- Add a nested-scenario fixture to automated evidence coverage.\n- Require maintainer acceptance after the automated nested-scenario evidence passes.\n- Update the migration guide with enduring guidance for nested-scenario syntax and adoption.\n\n## Capabilities\n\n### New Capabilities\n\n- `nested-scenario-parsing` — Parse and process nested scenario structures.\n\n### Modified Capabilities\n\n- `migration-guide` — Document migration guidance for nested-scenario support.\n\n## Impact\n\n- Parser-library dependency and its compatibility surface.\n- Scenario parsing and validation behavior.\n- Automated test fixtures and evidence workflow, including a nested-scenario fixture.\n- Maintainer review/acceptance workflow after automated evidence succeeds.\n- Published migration documentation.",
+  "rawOutputSha256": "3cd4442331a4b74ce2a4323ecd18da6a98d8abe7bf8452b3c9e2ddb1fa650d01"
+}

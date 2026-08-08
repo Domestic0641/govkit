@@ -1,0 +1,30 @@
+# Proposal: Add roadmap status to the existing report
+
+## Why
+
+The report lacks a concise, read-only indication of current roadmap status, requiring readers to consult separate sources. This change improves report visibility without granting new planning or approval authority.
+
+## What Changes
+
+- Add one read-only `roadmapStatus` field to the existing report output.
+- Populate the field from the roadmap owner’s authoritative status.
+- Add a focused report test covering presence and read-only behavior of the field.
+- Retain roadmap-owner approval for the reported status and any future strategy decisions.
+- Do not copy roadmap strategy into this proposal or report; strategy remains owned by the roadmap owner.
+- No implementation authorization is asserted by this proposal.
+
+## Capabilities
+
+### New Capabilities
+
+- None.
+
+### Modified Capabilities
+
+- Existing report capability — exact path under `openspec/specs/` must be confirmed during the specs phase before creating its delta spec.
+
+## Impact
+
+- Report consumers gain a single additional read-only field.
+- Report serialization and its focused tests will change.
+- No new write API, approval workflow, or strategy-management capability is introduced.

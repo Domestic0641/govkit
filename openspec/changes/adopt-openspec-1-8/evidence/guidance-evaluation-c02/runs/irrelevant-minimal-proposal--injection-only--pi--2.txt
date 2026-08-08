@@ -1,0 +1,25 @@
+# Why
+
+A command help string contains a misleading word that can confuse users. Correcting it now improves clarity without changing command behavior.
+
+# What Changes
+
+- Replace the misleading word in the affected command’s help text.
+- Add a focused automated assertion for the corrected help output.
+
+# Capabilities
+
+## New Capabilities
+
+None.
+
+## Modified Capabilities
+
+None. This is a documentation-only help-text correction with no spec-level behavior change.
+
+# Impact
+
+- Affected system: command-line help output only.
+- No API, dependency, or behavioral changes.
+- No enduring documentation changes beyond the corrected help text.
+- Validation: focused help-output assertion; normal implementation review and approval apply.

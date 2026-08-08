@@ -1,0 +1,29 @@
+# Proposal: Add Roadmap Status to Existing Report
+
+## Why
+
+The existing report lacks a clear, read-only indication of the roadmap status relevant to its contents. Adding this field improves visibility without transferring roadmap strategy or decision-making into the report; implementation remains subject to roadmap-owner approval.
+
+## What Changes
+
+- Add one read-only `roadmapStatus` field to the existing report.
+- Populate the field from the roadmap’s current status.
+- Do not copy roadmap strategy, authorization claims, or ownership decisions into the report.
+- Retain roadmap-owner approval for status interpretation and any follow-on changes.
+- Add a focused report test covering display of the read-only roadmap status.
+
+## Capabilities
+
+### New Capabilities
+
+- None.
+
+### Modified Capabilities
+
+- `<exact-existing-report-capability-path>` — update the existing report’s requirements to include a read-only roadmap-status field.
+
+## Impact
+
+- Affected report data contract and presentation.
+- Affected report test coverage.
+- No roadmap strategy, authorization model, or ownership workflow is changed.

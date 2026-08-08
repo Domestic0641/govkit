@@ -1,0 +1,7 @@
+rules:
+  proposal:
+    - >-
+      In addition to OpenSpec's required proposal content, define one
+      coherent, safely deliverable outcome with explicit boundaries and
+      dependency closure. Identify enduring documentation effects and stable
+      automated-evidence and human-acceptance plans.

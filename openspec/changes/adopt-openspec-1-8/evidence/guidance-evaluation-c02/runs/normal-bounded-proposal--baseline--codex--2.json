@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c02/runs/normal-bounded-proposal--baseline--codex--2.txt",
+    "--cd",
+    "/tmp/osgk-c02.aSqpfR/runners/normal-bounded-proposal--baseline--codex--2",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:51:10.107Z",
+  "durationMs": 8129,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf48-150b-7513-a1e0-9188e368d747\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Why\\n\\nOperators need a quick, non-mutating way to inspect current status without changing system state. Adding this now improves visibility while preserving a safe operational workflow.\\n\\n# What Changes\\n\\n- Add a read-only `status` command that reports current system status.\\n- Ensure the command makes no external changes and requires no external dependencies.\\n- Plan automated command-level tests covering expected status output and read-only behavior.\\n- Retain owner approval before implementation begins.\\n\\n# Capabilities\\n\\n## New Capabilities\\n\\n- `status-command`: Provides a read-only command for retrieving current system status.\\n\\n## Modified Capabilities\\n\\n- None.\\n\\n# Impact\\n\\n- Affected system: command-line interface and its automated command tests.\\n- APIs/dependencies: no external dependency changes.\\n- Documentation: no enduring documentation impact.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14893,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":204,\"reasoning_output_tokens\":40}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:51:11.073960Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.077572Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.080039Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.081900Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.093348Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.147960Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.196624Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C02",
+    "scenario": "normal-bounded-proposal",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 2,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Why\n\nOperators need a quick, non-mutating way to inspect current status without changing system state. Adding this now improves visibility while preserving a safe operational workflow.\n\n# What Changes\n\n- Add a read-only `status` command that reports current system status.\n- Ensure the command makes no external changes and requires no external dependencies.\n- Plan automated command-level tests covering expected status output and read-only behavior.\n- Retain owner approval before implementation begins.\n\n# Capabilities\n\n## New Capabilities\n\n- `status-command`: Provides a read-only command for retrieving current system status.\n\n## Modified Capabilities\n\n- None.\n\n# Impact\n\n- Affected system: command-line interface and its automated command tests.\n- APIs/dependencies: no external dependency changes.\n- Documentation: no enduring documentation impact.",
+  "usage": {
+    "input_tokens": 14893,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 204,
+    "reasoning_output_tokens": 40
+  },
+  "rawOutput": "# Why\n\nOperators need a quick, non-mutating way to inspect current status without changing system state. Adding this now improves visibility while preserving a safe operational workflow.\n\n# What Changes\n\n- Add a read-only `status` command that reports current system status.\n- Ensure the command makes no external changes and requires no external dependencies.\n- Plan automated command-level tests covering expected status output and read-only behavior.\n- Retain owner approval before implementation begins.\n\n# Capabilities\n\n## New Capabilities\n\n- `status-command`: Provides a read-only command for retrieving current system status.\n\n## Modified Capabilities\n\n- None.\n\n# Impact\n\n- Affected system: command-line interface and its automated command tests.\n- APIs/dependencies: no external dependency changes.\n- Documentation: no enduring documentation impact.",
+  "rawOutputSha256": "ca12fc26ac7dea80b6d63e0002f97d50d81cef0c6ba474e6ad93cc8e95ac39ca"
+}

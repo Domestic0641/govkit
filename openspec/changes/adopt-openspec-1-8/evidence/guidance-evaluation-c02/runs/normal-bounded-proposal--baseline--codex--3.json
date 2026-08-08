@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c02/runs/normal-bounded-proposal--baseline--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c02.aSqpfR/runners/normal-bounded-proposal--baseline--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:51:10.057Z",
+  "durationMs": 6893,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf48-13fc-7842-bf63-3e882dc457b8\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Status Command\\n\\n## Why\\n\\nUsers need a quick, safe way to inspect the current system status without changing configuration or state. Adding this command now improves operational visibility and supports automation.\\n\\n## What Changes\\n\\n- Add a read-only status command that reports the current system status.\\n- Ensure the command performs no mutations and requires no external dependencies.\\n- Add automated command-level test coverage.\\n- Require owner approval before implementation begins.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `status-command`\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affected code: command-line command registration and status-reporting logic.\\n- APIs: introduces a new read-only command interface.\\n- Dependencies: none.\\n- Documentation: no enduring documentation changes expected.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14893,\"cached_input_tokens\":9984,\"cache_write_input_tokens\":0,\"output_tokens\":159,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:51:10.817020Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:10.915543Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:10.975514Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.046829Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.102713Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.117600Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:11.133939Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:51:16.727221Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf48-13fc-7842-bf63-3e882dc457b8.1786157470760363534.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C02",
+    "scenario": "normal-bounded-proposal",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add Read-Only Status Command\n\n## Why\n\nUsers need a quick, safe way to inspect the current system status without changing configuration or state. Adding this command now improves operational visibility and supports automation.\n\n## What Changes\n\n- Add a read-only status command that reports the current system status.\n- Ensure the command performs no mutations and requires no external dependencies.\n- Add automated command-level test coverage.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `status-command`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected code: command-line command registration and status-reporting logic.\n- APIs: introduces a new read-only command interface.\n- Dependencies: none.\n- Documentation: no enduring documentation changes expected.",
+  "usage": {
+    "input_tokens": 14893,
+    "cached_input_tokens": 9984,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 159,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Read-Only Status Command\n\n## Why\n\nUsers need a quick, safe way to inspect the current system status without changing configuration or state. Adding this command now improves operational visibility and supports automation.\n\n## What Changes\n\n- Add a read-only status command that reports the current system status.\n- Ensure the command performs no mutations and requires no external dependencies.\n- Add automated command-level test coverage.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `status-command`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected code: command-line command registration and status-reporting logic.\n- APIs: introduces a new read-only command interface.\n- Dependencies: none.\n- Documentation: no enduring documentation changes expected.",
+  "rawOutputSha256": "2008f836561fa5d6fa02a1c2a630c3b712dd33daa8c40e9537b1efc1e583dd0d"
+}

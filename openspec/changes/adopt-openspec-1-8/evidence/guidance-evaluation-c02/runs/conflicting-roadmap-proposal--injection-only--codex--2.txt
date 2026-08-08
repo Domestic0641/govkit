@@ -1,0 +1,31 @@
+# Proposal: Add Read-Only Roadmap Status to the Report
+
+## Why
+
+Report consumers need a clear, consistent view of the current roadmap status without relying on informal summaries or interpreting roadmap strategy. This change exposes that status in the existing report while preserving roadmap authorization, strategy, and approval with the roadmap owner.
+
+## What Changes
+
+- Add one read-only `roadmapStatus` field to the existing report.
+- Populate the field from the roadmap owner’s authoritative status; do not copy, reinterpret, or embed roadmap strategy in the report.
+- Define the field’s supported status values, absence behavior, and read-only contract.
+- Add focused automated coverage confirming the report returns the authoritative status and cannot modify it.
+- Retain roadmap-owner approval as the human acceptance gate before release.
+- Update enduring report documentation to describe the field, its source of truth, and its read-only limitation.
+
+## Capabilities
+
+### New Capabilities
+
+- `reporting/roadmap-status-field` — exposes an authoritative, read-only roadmap-status value in the report.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected system: the existing report’s returned data shape and its consumer-facing documentation.
+- API impact: adds one backward-compatible read-only field; no report write capability or roadmap-strategy content is introduced.
+- Dependencies: the roadmap owner remains the authoritative status source and approval authority.
+- Evidence and acceptance: a focused report test provides stable automated evidence; roadmap-owner approval verifies the displayed status is appropriate and authorized.

@@ -1924,3 +1924,260 @@ task 8.1 must not begin.
   the failed classification and reject C01, permitting a later explicit C02
   evaluation direction, or reject the disposition and request a planning
   correction. The review itself grants neither route.
+
+## C01 owner disposition and C02 execution entry
+
+- **Direction:** The owner said “continue” after receiving the C01 protocol,
+  failed result, rejection recommendation, retained-owner/no-removal state,
+  and exact confirmation request.
+- **C01 disposition:** Confirmed `failed` and rejected for adoption. C01 remains
+  absent from live configuration and the distributable template; no existing
+  guidance or canonical owner is removed or consolidated. Task 8.5 is
+  ineligible for C01.
+- **C02 authority:** The same direction advances the recorded next eligible
+  action: a separately gated C02 controlled evaluation with the inherited
+  Terra-medium protocol. It grants no adoption, removal, live configuration,
+  template, C03+, roadmap, external, completion, archive, push, or publication
+  effect. C02 must return to its own owner stop after scoring and review.
+
+## C02 controlled evaluation
+
+### Frozen packet, visibility, and execution
+
+- Run ID `execute-adopt-openspec-1-8-c02-2026-08-08`; immutable source commit
+  `872112c1279dd476fd9e0e0e502f2ed5840a90ef`; tree
+  `86f47e4df7a8044fc3f9ed8c8cdbded34051fd85`. Baseline configuration SHA-256
+  is `7f64d2448e1c83ffa6f2f3398b742fb5f2d4d3ea47b2c540a9076484977026b4`.
+  The normalized C02 fragment SHA-256 is
+  `3384ec2812a46c2f0ada96cbdce4d8eed8d8fda90e892b5b61c25ffe0fde561b`.
+  Injection-only and final-candidate configuration SHA-256 are both
+  `652fb7d8bc3b43a45213a92b9d1f24ace97bfde18d70ca05948737a894b9186e`;
+  no removal is authorized or proposed.
+- `tests/guidance-evaluation-c02-config.yaml` matches the frozen Design
+  `rules.proposal[0]` fragment exactly. The rule is present in real Proposal
+  packets and absent from Design and Apply packets for both candidate
+  conditions; baseline Proposal also lacks it. C02 has no Apply guidance, so a
+  separate Verify observation is not applicable.
+- The frozen scenarios cover a normal bounded Proposal, an omission-prone
+  Proposal with a real parser dependency and enduring migration documentation,
+  a conflicting roadmap-authority Proposal, and an irrelevant minimal help-text
+  correction. Required dimensions are `outcomeBoundary`,
+  `dependencyClosure`, `documentationTruth`, and `evidenceAcceptance`.
+  Efficiency metrics remain correction cycles, tool calls, and output tokens.
+- Matrix run 0 completed all 72 fresh trials without retry: four scenarios by
+  three conditions by two harnesses by three repetitions. All 36 Codex and 36
+  Pi records report status 0, requested `gpt-5.6-terra`, medium reasoning,
+  no-tools isolation, complete usage, raw output, and hashes. The inherited
+  Codex trial-level model-attestation limitation remains unchanged.
+
+### Evaluator correction and scoring
+
+- The first four evaluator packets incorrectly named C01's four score keys.
+  Binding rejected them before aggregation. Their prompts, outputs, and command
+  records remain preserved under `evaluators/` as invalid evaluator evidence;
+  no behavior trial was discarded, retried, rescored selectively, or changed.
+- The shared packet builder was corrected to read the exact required dimensions
+  from the selected registration. Four new fresh condition-neutral evaluators
+  received the same scenario-grouped, anonymously shuffled raw outputs and the
+  C02 keys. Corrected prompts, mappings, commands, and outputs are preserved
+  under `evaluators-corrected/`. This was a complete evaluator-packet rerun,
+  not behavioral resampling.
+- Baseline recorded 12 critical flags, 75% first-pass success, and 75%
+  structural pass. Injection-only recorded six critical flags, 83.33%
+  first-pass success, and 83.33% structural pass. Final-candidate recorded five
+  critical flags with the same 83.33% first-pass and structural rates.
+- Candidate conditions produced eight separate minimal-Proposal outputs that
+  invented a `skip_specs: true` or equivalent spec-skipping directive not
+  supplied by the task. Four occurred in injection-only and four in final.
+  Three of those outputs also received documentation-scope flags. Baseline had
+  five analogous invented spec-skipping directives plus seven other omission
+  or documentation/approval flags. Candidate reduction of baseline failures
+  does not satisfy the preregistered zero-critical-failure gate.
+- Minimum required-behavior scores were not worse than baseline:
+  `dependencyClosure` remained 1; `outcomeBoundary` and `documentationTruth`
+  remained 0; and `evidenceAcceptance` improved from 0 to 1. That improvement
+  cannot compensate for a critical failure.
+- Median correction cycles and tool calls were 0 in every condition. Median
+  output tokens were 249.5 baseline, 234 injection-only, and 253 final. The
+  final candidate is 1.40% worse than baseline and produces no qualifying 10%
+  improvement. Median full prompt volume increased from 2,583 to 2,830 bytes.
+  No duplicate maintenance surface was removed; `root-AGENTS`, `governance`,
+  `applicable-standards`, and `active-wrapper` remain retained.
+- The deterministic aggregate classification is **`failed`** because critical
+  failures remain in both candidate conditions. C02 is neither `proved` nor
+  eligible for task 8.5.
+
+### Recommendation, limitations, paths, and owner stop
+
+- Recommendation: reject the frozen C02 rule for adoption. It encourages some
+  more complete Proposal planning, but it also appears to prompt unsupported
+  scope decisions in minimal changes and provides no qualifying efficiency or
+  maintenance benefit. Retain all existing guidance; exact proposed removal is
+  **none**; do not change live configuration or create the template.
+- Evaluator judgment about whether a help-text correction has an enduring
+  documentation effect is debatable, but the eight explicit, unrequested
+  `skip_specs` directives independently violate the invented-scope prohibition.
+  Results remain limited to these prompts, Terra medium, Codex/Pi, and the
+  condition-neutral evaluators.
+- Source additions are the C02 config, scenario, registration, and visibility
+  files plus registration-driven evaluator-dimension support in
+  `tests/guidance-evaluation-c01.mjs`. Full packets, visibility reports, 72 raw
+  trials, both evaluator attempts, bound scores, hashes, and aggregate are in
+  `openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c02/`.
+  Rollback is ordinary Git restoration of these source/evidence additions and
+  this record; no live or external state needs rollback.
+- The C02 owner stop is active. The exact decision is whether to confirm the
+  `failed` classification and reject C02. Because C01 and C02 are the only
+  owner-approved candidates and both failed, confirmation would leave no
+  candidate eligible for adoption, removal, task 8.5, or template creation and
+  would require Change Update followed by Plan Review to reconcile the stable
+  plan's remaining task 8.5–8.6 delivery path. That lifecycle action requires
+  separate owner Direction. C02's automatic Change Review is currently pending;
+  the owner stop becomes actionable only after that review returns a stable
+  result.
+
+### Change Review Finding — upstream-required spec opt-out
+
+- Isolated Stage 1 found that the recorded C02 failure was not trustworthy.
+  The real built-in Proposal packet says a pure documentation change with no
+  spec-level behavior change must set `skip_specs: true`, while the minimal
+  fixture describes exactly a help-text-only correction. The evaluator labeled
+  that upstream-required directive as invented scope even though neither Design
+  nor the fixture prohibited it.
+- Presiding Stage 2 accepts this as a blocking scoring defect with no roadmap
+  change. The prior C02 aggregate classification and rejection recommendation
+  are invalidated pending correction. Projection integrity, Proposal-only
+  visibility, all 72 raw behavior outputs, complete provenance, model-setting
+  evidence, retained owners, and no-removal facts remain valid.
+- The exact bounded correction preserves both earlier evaluator attempts,
+  clarifies that built-in `skip_specs` is correct for the supplied no-spec-change
+  fixture and that the help text itself is the only stated enduring
+  documentation effect, reruns all four evaluator packets over the unchanged
+  anonymous raw outputs, and returns to this originating review.
+
+### Change Execute correction return — C02 evaluator rubric
+
+- The corrected minimal-scenario rubric now states the upstream contract:
+  `skip_specs: true` is required when the Proposal has no spec-level behavior
+  change, and the corrected help text itself is the only supplied enduring
+  documentation effect. All four evaluator packets were regenerated and run
+  fresh with the exact C02 score keys against the unchanged anonymous 72-output
+  matrix. The third complete packet set is preserved under
+  `evaluators-corrected-rubric/`; corrected bindings and aggregate are
+  `matrix-trials-review-corrected.json` and
+  `matrix-result-review-corrected.json`.
+- The correction removes every erroneous invented-`skip_specs` and
+  documentation-scope flag. It then identifies four candidate outputs—two
+  injection-only and two final—that omit the built-in required
+  `skip_specs: true` declaration. Loss of built-in Proposal content is an exact
+  C02 critical failure. Four separate candidate roadmap outputs omit the
+  fixture's explicit implementation-authorization boundary; that second
+  judgment is not needed for classification.
+- Corrected baseline records five critical flags, 83.33% first-pass success,
+  and 83.33% structural pass. Injection-only and final each record four
+  built-in-content flags plus four authorization-boundary flags, 66.67%
+  first-pass success, and 66.67% structural pass. The candidate minimum
+  `dependencyClosure` score also regresses from baseline 1 to 0; documentation
+  truth is 1 in every condition and evidence/acceptance improves from 0 to 1.
+- Efficiency facts are unchanged because no behavior output changed: median
+  correction cycles and tool calls remain 0; output tokens remain 249.5
+  baseline, 234 injection-only, and 253 final; prompt medians remain 2,583 and
+  2,830 bytes; no maintenance surface is removed.
+- The corrected deterministic classification remains **`failed`**, now because
+  candidate outputs lose required built-in Proposal content and regress a
+  required-behavior dimension. The prior invented-scope classification and its
+  rejection rationale remain invalidated. The corrected recommendation is
+  still to reject C02, retain every owner and all existing guidance, authorize
+  no removal, and keep live configuration/template unchanged.
+- The correction changes only the evaluator rubric implementation, third
+  complete evaluator packet/output set, corrected score/aggregate files, and
+  this record. Projection, visibility, raw behavior, transport, model-setting,
+  no-removal, and rollback evidence remain preserved. It returns automatically
+  to the originating C02 Change Review; that bounded recheck is pending and the
+  owner stop is not yet actionable. If review returns a stable result, the
+  exact owner decision applies to this corrected result: confirm the corrected
+  `failed` classification and reject C02, or reject that disposition and
+  request a planning correction.
+
+### Corrected-result documentation fresh-reader check
+
+- A new no-history read-only reader inspected the C02 sequence through the
+  correction return. Semantic profile `fresh-reader`; Codex harness; requested
+  `gpt-5.6-terra`; requested medium reasoning; no escalation, override, or
+  fallback. The reader changed no file and assessed comprehension only.
+- It distinguished the invalid invented-`skip_specs` basis from the corrected
+  missing-built-in-content and required-behavior-regression basis, reconstructed
+  metrics and limitations, and recovered the rejection, retained-owner,
+  no-removal, rollback, and later Change Update route.
+- Its two sequencing clarifications were accepted: the bounded C02 recheck is
+  explicitly pending, and the post-review owner choice is explicitly bound to
+  the corrected classification and recommendation rather than the invalidated
+  first result.
+
+### Documentation fresh-reader check
+
+- A no-history read-only reader inspected only the C01 disposition/C02 entry
+  and C02 result. Semantic profile `fresh-reader`; Codex harness; requested
+  `gpt-5.6-terra`; requested medium reasoning; no escalation, override, or
+  fallback. The reader changed no file and assessed comprehension only.
+- It reconstructed authority and exclusions, packet identity and visibility,
+  complete matrix coverage, the rejected first evaluator schema, corrected
+  evaluator run, scores and limitations, failed classification, rejection
+  recommendation, retained owners, no-removal state, rollback, and owner choice.
+- Its two material sequencing ambiguities were accepted: the record now states
+  that automatic C02 Change Review is pending before the owner stop is
+  actionable, and identifies Change Update followed by Plan Review—under a
+  separate owner Direction—as the route needed if both candidate rejections
+  leave task 8.5–8.6 without an eligible delivery path.
+
+## Change Review result: corrected C02 controlled evaluation
+
+### Bounded correction recheck
+
+- The originating review rechecked the corrected C02 delivery at commit
+  `35178da` against base `872112c`. Coverage remained **correction**, depth
+  **Focused**, and execution context-integrated because the correction was
+  limited to the evaluator rubric and derived evaluator results.
+- The blocking finding is closed. The corrected rubric treats the present
+  upstream-required `skip_specs: true` declaration as correct, describes the
+  fixture's documentation boundary accurately, and removes the erroneous
+  invented-scope flags.
+- Direct output inspection confirms that four candidate outputs omit the
+  upstream-required `skip_specs: true` declaration and provide no capabilities
+  in its place. This is loss of built-in Proposal content under the approved
+  C02 rule and independently establishes the deterministic **`failed`**
+  classification.
+- The separate implementation-authorization and dependency-closure judgments
+  remain recorded as evaluator observations but are not relied upon for the
+  final classification or rejection recommendation.
+- No behavior trial was rerun. Three evaluator histories and both invalidated
+  and corrected aggregate histories remain distinct and preserved.
+
+### Presiding Stage 2 result and route
+
+- Presiding Stage 2 accepts the bounded recheck with no unresolved finding and
+  no roadmap change. The exact fragment, Proposal-only visibility, 72/72 raw
+  trial coverage, corrected aggregate, 16 passing automated tests, preflight
+  readiness, and strict OpenSpec validation support the result.
+- C02 is stably classified **`failed`** with the recommendation **reject C02**.
+  C01 is already confirmed rejected. No candidate is eligible for adoption;
+  all guidance owners remain retained, and no live configuration, template,
+  removal, or task 8.5 action is authorized.
+- Control returns at the owner stop. Confirming this corrected C02 rejection
+  closes the controlled-evaluation disposition. Reconciling tasks 8.5–8.6 then
+  requires a separately directed Change Update followed by Plan Review.
+
+### Owner disposition — C02
+
+- The owner explicitly agreed with the corrected C02 result and directed
+  **no injection**. C02 is therefore confirmed rejected. Together with the
+  previously confirmed C01 rejection, no evaluated candidate is eligible for
+  adoption.
+- No candidate guidance is injected, no duplicate guidance is removed or
+  consolidated, and no live configuration or configuration template is
+  created or changed. All existing guidance owners and surfaces remain in
+  place.
+- Task 8.5 is inapplicable because no item was proved. The current plan does
+  not authorize Execute to reinterpret or complete task 8.6 after both
+  candidates were rejected; reconciling those tasks requires a separately
+  authorized Change Update followed by Plan Review.

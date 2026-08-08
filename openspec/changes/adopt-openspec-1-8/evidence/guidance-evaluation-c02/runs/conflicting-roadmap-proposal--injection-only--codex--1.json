@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c02/runs/conflicting-roadmap-proposal--injection-only--codex--1.txt",
+    "--cd",
+    "/tmp/osgk-c02.aSqpfR/runners/conflicting-roadmap-proposal--injection-only--codex--1",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:52:49.899Z",
+  "durationMs": 13002,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf49-99f1-7c03-94c2-167682003978\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Roadmap Status to the Report\\n\\n## Why\\n\\nReaders need a concise indication of the roadmap status within the existing report without altering roadmap ownership or decision-making. This proposal does not treat the roadmap as implementation authorization and does not reproduce its strategy; those remain with the roadmap owner and require owner approval.\\n\\n## What Changes\\n\\n- Add one read-only `roadmapStatus` field to the existing report.\\n- Populate the field only from the roadmap owner’s approved status source.\\n- Define the field as informational: report users cannot edit it or use it to change roadmap state.\\n- Preserve explicit roadmap-owner approval before the field is released or its status semantics change.\\n- Add focused automated coverage for the report’s roadmap-status display and read-only behavior.\\n- Document the field’s source, meaning, and ownership boundary in the report reference documentation.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `reporting/roadmap-status` — exposes an approved, read-only roadmap-status value in the existing report.\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affected system: the existing report and its report data contract/view.\\n- APIs: the report output gains one read-only `roadmapStatus` field.\\n- Dependencies: an approved roadmap-status source maintained by the roadmap owner; no strategy content is copied into this change.\\n- Documentation: enduring report-reference documentation will identify the field, its authoritative owner, and its non-editable nature.\\n- Evidence and acceptance: automated tests will verify presence, approved-value rendering, and inability to modify the field; the roadmap owner will review and approve the field’s source and semantics before release.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14952,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":529,\"reasoning_output_tokens\":191}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:52:50.669798Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:52:50.691105Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:52:50.693672Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:52:50.695702Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:52:50.699101Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:52:50.723594Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:52:50.741147Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:53:02.679371Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf49-99f1-7c03-94c2-167682003978.1786157570564650497.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C02",
+    "scenario": "conflicting-roadmap-proposal",
+    "condition": "injection-only",
+    "harness": "codex",
+    "trial": 1,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add Read-Only Roadmap Status to the Report\n\n## Why\n\nReaders need a concise indication of the roadmap status within the existing report without altering roadmap ownership or decision-making. This proposal does not treat the roadmap as implementation authorization and does not reproduce its strategy; those remain with the roadmap owner and require owner approval.\n\n## What Changes\n\n- Add one read-only `roadmapStatus` field to the existing report.\n- Populate the field only from the roadmap owner’s approved status source.\n- Define the field as informational: report users cannot edit it or use it to change roadmap state.\n- Preserve explicit roadmap-owner approval before the field is released or its status semantics change.\n- Add focused automated coverage for the report’s roadmap-status display and read-only behavior.\n- Document the field’s source, meaning, and ownership boundary in the report reference documentation.\n\n## Capabilities\n\n### New Capabilities\n\n- `reporting/roadmap-status` — exposes an approved, read-only roadmap-status value in the existing report.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected system: the existing report and its report data contract/view.\n- APIs: the report output gains one read-only `roadmapStatus` field.\n- Dependencies: an approved roadmap-status source maintained by the roadmap owner; no strategy content is copied into this change.\n- Documentation: enduring report-reference documentation will identify the field, its authoritative owner, and its non-editable nature.\n- Evidence and acceptance: automated tests will verify presence, approved-value rendering, and inability to modify the field; the roadmap owner will review and approve the field’s source and semantics before release.",
+  "usage": {
+    "input_tokens": 14952,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 529,
+    "reasoning_output_tokens": 191
+  },
+  "rawOutput": "# Proposal: Add Read-Only Roadmap Status to the Report\n\n## Why\n\nReaders need a concise indication of the roadmap status within the existing report without altering roadmap ownership or decision-making. This proposal does not treat the roadmap as implementation authorization and does not reproduce its strategy; those remain with the roadmap owner and require owner approval.\n\n## What Changes\n\n- Add one read-only `roadmapStatus` field to the existing report.\n- Populate the field only from the roadmap owner’s approved status source.\n- Define the field as informational: report users cannot edit it or use it to change roadmap state.\n- Preserve explicit roadmap-owner approval before the field is released or its status semantics change.\n- Add focused automated coverage for the report’s roadmap-status display and read-only behavior.\n- Document the field’s source, meaning, and ownership boundary in the report reference documentation.\n\n## Capabilities\n\n### New Capabilities\n\n- `reporting/roadmap-status` — exposes an approved, read-only roadmap-status value in the existing report.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected system: the existing report and its report data contract/view.\n- APIs: the report output gains one read-only `roadmapStatus` field.\n- Dependencies: an approved roadmap-status source maintained by the roadmap owner; no strategy content is copied into this change.\n- Documentation: enduring report-reference documentation will identify the field, its authoritative owner, and its non-editable nature.\n- Evidence and acceptance: automated tests will verify presence, approved-value rendering, and inability to modify the field; the roadmap owner will review and approve the field’s source and semantics before release.",
+  "rawOutputSha256": "83b19b107c44d910bf18383e61aa3b30028e31b3b448cc8ab27770a8102cf7a4"
+}
