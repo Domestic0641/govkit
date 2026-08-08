@@ -1640,3 +1640,396 @@
   applicability, the exact Change Update scope, and the correction-required
   lifecycle gate are unchanged. The former operational checkpoint blocker is
   resolved; plan stability is not.
+
+## Change Update run 4: consume the accepted OpenSpec 1.8 baseline
+
+### Authority, base, and exact correction
+
+- **Entry:** Owner Direction `ok continue` applied to accepted Review Findings
+  24-28 and the exact seven-path correction packet above.
+- **Immutable base:** Manual Plan Review checkpoint `67acd0b`, directly based on
+  completed OpenSpec 1.8 archive checkpoint `c5c653b`.
+- **Mode and lifecycle:** Roadmap-driven Change Update; complete plan under
+  qualified correction. No implementation, roadmap, accepted specification,
+  archived dependency, Finance, package, network, acceptance, push, or
+  publication mutation is authorized.
+- **Changed paths:** Existing `proposal.md`, `design.md`, `research.md`,
+  `tasks.md`, `specs/distribution-boundary/spec.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md` only.
+- **Protected outcome:** One exact clean-source and clean-target installation in
+  the qualified Finance repository, with deterministic classification,
+  approval, preservation, public provenance, linked checkpoints, recovery, and
+  the first separately authorized installed automatic lifecycle proof. Upgrade,
+  migration, product ownership, acceptance, push, and publication remain
+  excluded.
+
+### Implemented Findings 24-28
+
+- **Finding 24 — accepted global runtime:** Removed source/runtime preparation,
+  project-private package and lock, private launcher, contained npm child
+  environment, command remapping, and private invocation claims. The plan now
+  consumes the accepted exact 1.8.0 compatibility preflight. Missing or
+  incompatible runtime state produces a rerunnable exact-version global
+  package command and stops for separate machine-wide Direction before package
+  or network mutation; full preflight repeats afterward and self-update remains
+  forbidden.
+- **Finding 25 — prescribed supported tools:** Removed the internal
+  `InitCommand` adapter, custom visual selector, `core`/`both`, target-hidden
+  replay, generated-byte copying, and command rewriting. The plan now consumes
+  the accepted supported/selected-tool and custom skills-only generation
+  contracts, uses an owned canary only for safety evidence, runs supported
+  setup directly after target approval with isolated generation settings,
+  preserves generated workflows unchanged, and projects canonical OSGK skills
+  into qualified deduplicated roots. The additive refresh was removed.
+- **Finding 26 — distribution applicability:** Removed the obsolete modified
+  include-only requirement. The remaining complete `MODIFIED`
+  `Repository-scoped skill location` block is based on the current accepted
+  requirement, preserves all five accepted scenarios, extends the inventory
+  from eight to nine with `osgk-toolkit-sync`, and adds one explicit installed-
+  selected-tool scenario. Generated source integration remains outside the
+  namespace-filtered payload.
+- **Finding 27 — installation-only scope:** Removed already-completed source
+  skill renaming, generated source integration, lifecycle-skill command
+  changes, private-runtime managed-block work, and source adoption proof from
+  implementation scope. Existing eight custom skills, ten generated workflows,
+  preflight, compatibility/generation contracts, distribution namespace,
+  accepted specs, and OpenSpec integration guide are now dependencies.
+- **Finding 28 — current roadmap and proof:** Corrected the trace to roadmap
+  item 9, Done adoption dependency `c5c653b`, Proposed installation gate, and
+  item 10 upgrade boundary. Preserved the roadmap-required real Finance
+  installation and one separately authorized genuine lifecycle through
+  automatic Plan Review, Execute, and Change Review while removing the
+  unrelated additive refresh.
+
+### Coherence, proof, and return packet
+
+- **Specification classification:** Before and after Update, `skip_specs` is
+  absent. The correction still changes accepted distribution behavior and adds
+  installation behavior, so both schema-reported deltas remain required.
+- **Archive applicability:** `openspec show add-toolkit-installation --json
+  --deltas-only` reports one `MODIFIED` distribution requirement and ten
+  `ADDED` installation requirements. Direct comparison confirms every accepted
+  `Repository-scoped skill location` scenario remains present under the
+  complete modified block; the include-only requirement is no longer modified
+  and therefore remains accepted unchanged. No accepted scenario is omitted.
+- **Invalidated proof and assumptions:** Every private runtime, package lock,
+  telemetry/home redirection, internal selector, projection-only replay,
+  generated rewrite, composed-upstream hash, additive refresh, source skill
+  rename, old distribution scenario set, and roadmap item-8 claim is replaced
+  and cannot support execution.
+- **Preserved proof and assumptions:** Sanitized repository identity, qualified
+  clean Finance baseline, historical classifier evidence, shared classifier,
+  RFC 8785 plan envelope, exact target approval, callback-free Git proof,
+  minimal public state, immutable source/target checkpoint link, upgrade privacy
+  handoff, independent Finance authority, and Human Acceptance ownership remain
+  applicable with corrected runtime and integration inputs.
+- **Permissions and external effects:** Read-only source/target assessment still
+  grants no mutation. Global prerequisite installation, target installation,
+  supported OpenSpec setup, target checkpoint, Finance planning/execution, and
+  recovery retain distinct exact gates. No global package command, supported
+  setup, Finance access, or other external effect was performed by Update.
+- **Validation:** Exact runtime preflight passes with OpenSpec 1.8.0, healthy
+  Doctor, `spec-driven` package schema/templates, and the selected repository.
+  Status remains planning-complete with every schema artifact done. Strict
+  target validation passes. All-item strict validation passes 13 of 14 and
+  retains only the unrelated pre-existing `strengthen-project-exploration`
+  archive-applicability failure. Direct delta comparison, stale architecture
+  search, strict UTF-8 reads, and `git diff --check` pass.
+- **Limitations:** No exact global package help command was invoked; no canary
+  or target OpenSpec setup, selected-agent discovery, Finance access/write,
+  Git callback, recovery, lifecycle proof, or Human Acceptance was exercised.
+  Those are planned implementation and review evidence, not Update proof.
+- **Automatic return packet:** Plan Review receives base `67acd0b`, the complete
+  seven-path replacement, Findings 24-28 mapping, exact changed paths, accepted
+  runtime/distribution/roadmap dependencies, archive comparison, invalidated
+  and preserved claims, validation, limitations, and the unchanged ultimate
+  source Change Review route. Change Execute remains unauthorized.
+
+## Automatic Plan Review of Change Update run 4
+
+### Preflight, isolation, and fallback
+
+- **Entry provenance:** `automatic` from complete Update checkpoint `2e16472`,
+  tree `e5782ad`, on manual review base `67acd0b` and accepted dependency base
+  `c5c653b`.
+- **Coverage:** `effectively new`. The correction replaced the runtime,
+  generated-integration, distribution, source-scope, target-operation, proof,
+  and roadmap-trace architecture across every normative artifact.
+- **Rigor:** `Adversarial premise review`. Installation still combines a
+  machine prerequisite, generated setup, private target writes, Git callbacks,
+  cross-repository checkpoints, recovery, and a separately authorized product
+  lifecycle. These effects are difficult to reverse and admit credible
+  alternatives.
+- **Isolated Stage 1:** Selected semantic profile `stage-1-reviewer`; Codex
+  harness; requested and harness-reported actual model `gpt-5.6-sol`; requested
+  and harness-reported actual reasoning `high`; read-only sandbox; fresh
+  bounded packet; no override. The reviewer process terminated after one
+  advisory packet and was not resumed or followed up.
+- **Isolation limitation:** Codex's Linux read-only sandbox failed before local
+  command execution because its `bwrap` network namespace could not be
+  created. The connected remote repository did not contain unpublished
+  checkpoints `67acd0b` or `2e16472`. The isolated reviewer correctly returned
+  no checkpoint-specific finding rather than substituting stale remote content.
+  Its supplied validation summary and Explore premises remain advisory only.
+- **Fallback:** The configured
+  `best-suitable-isolated-or-manual-read-only-stage-1` fallback selected the
+  presiding context's manual read-only Stage 1 after the one isolated dispatch
+  failed. It inspected the frozen local packet and direct checkpoint diff,
+  wrote nothing, and did not launch another reviewer.
+- **Explore:** The required read-only Explore probe challenged runtime-help
+  ownership, temporary canary effects, direct target setup, selected-tool
+  authority, generated-path drift, checkpoint ordering, and reversibility. It
+  created no artifact and supplied no disposition or authority.
+
+### Findings 24-28 verification
+
+- **Finding 24:** Substantially resolved. Private runtime, launcher, package
+  lock, preparation, and generated-command remapping are removed; exact global
+  preflight is now canonical. Review Finding 30 below identifies one remaining
+  ownership ambiguity in the missing-prerequisite help path.
+- **Finding 25:** Substantially resolved. The internal adapter, visual selector,
+  `core`/`both`, copied canary bytes, generated rewrite, and additive refresh
+  are removed. Supported direct setup and canonical OSGK projection now match
+  accepted architecture. Review Findings 29 and 31 identify remaining canary-
+  effect and selected-list ambiguities.
+- **Finding 26:** Resolved. Strict validation and direct comparison pass. The
+  unchanged accepted include-only requirement remains outside the delta; the
+  complete modified location requirement preserves all five accepted scenarios
+  and adds the ninth custom skill plus one installation scenario.
+- **Finding 27:** Resolved. Source adoption work is no longer implementation
+  scope; accepted source integration and contracts are dependencies.
+- **Finding 28:** Resolved. Trace, status, dependency, item number, upgrade
+  boundary, and minimum real Finance automatic-flow proof match item 9.
+
+### Review Finding 29: Qualify the canary's temporary effects before assessment uses it
+
+- **Source and confidence:** Manual fallback Stage 1 and read-only Explore;
+  high, blocking permission and recovery defect.
+- **Evidence and assessment:** Proposal calls target assessment read-only, while
+  Design, the toolkit requirement, and Tasks 3.1 run supported OpenSpec setup in
+  an owned canary before target approval. The plan says the canary uses isolated
+  configuration and copies no files, but it does not define the temporary root,
+  generated/configuration writes, environment, update/telemetry controls,
+  cleanup identity, failure retention, or the Direction that permits those
+  non-repository filesystem effects. Read-only source/target status does not by
+  itself authorize hidden temporary mutation.
+- **Suggested remedy:** Before any canary write, inspect and present one exact
+  contained assessment-support effect: source/runtime identity, owned temporary
+  root and creation marker, isolated OpenSpec/agent homes, selected contract,
+  no-update/telemetry environment, expected generated paths, validation,
+  cleanup identity, and failure output. Require assessment Direction to cover
+  that effect; recheck it, write neither Git repository, remove only paths whose
+  creation identity is proved, and stop on cleanup uncertainty.
+- **Affected surfaces:** Proposal assessment/effects, toolkit source/assessment
+  and generated-integration requirements, Design assessment/setup/recovery,
+  Tasks 3.1 and 3.7, installation docs, Automated Evidence 3, Human Acceptance
+  1, permissions, failure/recovery, and plan payload fields.
+
+### Review Finding 30: Keep global package installation outside Toolkit Sync authority
+
+- **Source and confidence:** Manual fallback Stage 1, roadmap boundary, and
+  accepted runtime contract; high, blocking authority and operational defect.
+- **Evidence and assessment:** The corrected plan says Toolkit Sync may present
+  and, after separate Direction, run a global package command, but it does not
+  plan npm executable/prefix, package-manager configuration, transitive package
+  resolution, registry/network, credentials/proxy, lifecycle-script, existing
+  global package, rollback, or multi-repository effects. Owning those effects
+  would turn installation into the generic/global package manager that item 9
+  excludes and reintroduce complexity the accepted runtime outcome deliberately
+  left external.
+- **Suggested remedy:** Make Toolkit Sync diagnostic help only. It reports the
+  exact official 1.8.0 installation command and known path/version/contract
+  facts, explicitly returns control without executing package/network/global
+  mutation, and invites the owner to establish the machine prerequisite through
+  separately governed environment administration. A later Toolkit Sync retry
+  runs fresh preflight; no package command, approval, output, rollback, or
+  effect enters either target plan identity. Preserve the roadmap's explicit
+  warning that global installation is never silent or authorized by target
+  approval.
+- **Affected surfaces:** Proposal behavior/impact/evidence/acceptance, runtime
+  requirement and scenarios, Design runtime decision/migration/risk, research,
+  Tasks 3.2 and 6.1, Toolkit Sync/docs, installed state, canonical plan fields,
+  and Automated Evidence 3.
+
+### Review Finding 31: Bind installation to the contract-selected tool list
+
+- **Source and confidence:** Manual fallback Stage 1 and accepted compatibility
+  contract; high, blocking determinism defect.
+- **Evidence and assessment:** The source contract currently records
+  `supportedTools: [codex, pi]` and `selectedTools: [codex]`. The corrected plan
+  alternates between that exact selected list and an owner-approved arbitrary
+  supported subset. It defines no authorized mutation of the clean source
+  contract and no separate target selection artifact. Therefore a target plan
+  cannot truthfully choose Pi while claiming the accepted selected list drives
+  both setup and projection.
+- **Suggested remedy:** Bind this installation to the exact clean source
+  `selectedTools` list—currently Codex—and include that list in both plan
+  identities. If the owner wants another supported subset, change and review
+  the source compatibility contract through a separate governed outcome before
+  source-ready finalization; do not improvise selection during assessment.
+- **Affected surfaces:** Proposal selected-tool language, toolkit setup/apply/
+  state requirements, Design integration decision, research, Tasks 1.2, 3.1,
+  3.4-3.5, 6.2-6.3, and 7.1-7.3, documentation, plan payloads, and Automated
+  Evidence 3-4.
+
+### Stage 2 disposition and correction route
+
+- **Findings 29-31:** Each material claim is verified and `accept`. Together
+  they are one consolidated newly exposed-defect batch caused by replacing the
+  private runtime/selector architecture. They preserve item 9's outcome and
+  reduce authority and complexity; `no roadmap change` applies.
+- **Correction class:** `plan correction`. The exact remedies complete the
+  already authorized Findings 24-25 without adding a package mutation, tool
+  choice, target path, product effect, or strategic result. Existing owner
+  Direction covers this one permitted follow-up correction batch; no owner
+  choice remains.
+- **Exact correction scope:** The same seven existing paths from Change Update
+  run 4. Preserve `.openspec.yaml`, roadmap, accepted specs, archived
+  dependency, implementation, Finance, acceptance, push, and publication.
+- **Governing result:** `Correction required — not yet Plan-Reviewed or
+  Apply-ready`.
+- **Return:** Apply one consolidated Change Update follow-up for Findings 29-31,
+  amend the safe unpublished `update:` checkpoint when Operations checks pass,
+  and return automatically to bounded Plan Review. This consumes the one
+  newly-exposed-defect correction cycle; another blocker must stop for owner
+  decision or requalification.
+
+## Change Update run 4 follow-up: contain assessment and prerequisite help
+
+- **Entry and authority:** Accepted Findings 29-31 above, completing the
+  owner-authorized runtime and supported-integration correction. Exact planning
+  correction only; no package, network, canary, target, Finance, roadmap,
+  implementation, acceptance, push, or publication effect.
+- **Checkpoint strategy:** `2e16472` is unpublished, `HEAD`, has expected parent
+  `67acd0b`, is absent from known remote refs, and has no dependent successor.
+  The follow-up amends the same `update:` checkpoint rather than creating a
+  third planning successor.
+- **Finding 29 correction:** Added a preliminary assessment-support effect that
+  names the owned temporary root and creation marker, isolated OpenSpec and
+  agent homes, exact selected contract, no-update/telemetry environment,
+  expected generated paths, validation, cleanup identity, and failure output.
+  Assessment Direction must cover it before canary writes. It writes neither
+  Git repository, copies no canary file, removes only proved owned paths, and
+  stops on cleanup uncertainty. Its validation/cleanup result binds the target
+  execution plan.
+- **Finding 30 correction:** Toolkit Sync now provides diagnostic help only for
+  a missing or incompatible global runtime. It reports the official exact 1.8.0
+  command and known facts, then returns control without invoking npm or changing
+  package, network, cache, prefix, executable, credential/proxy, or user-global
+  state. Environment administration stays separately governed and outside both
+  target plan identities; a later invocation reruns complete preflight.
+- **Finding 31 correction:** Installation now binds both plan identities and
+  supported setup to the exact clean-source `selectedTools` list, currently
+  Codex. Assessment cannot choose from `supportedTools`; changing the subset
+  requires a separately governed source-contract change before source-ready
+  finalization.
+- **Changed paths:** `proposal.md`, `design.md`, `research.md`, `tasks.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md`.
+  `specs/distribution-boundary/spec.md` remains byte-identical because Findings
+  29-31 do not affect its already-corrected behavior.
+- **Claim effects:** Earlier claims that Toolkit Sync might administer a global
+  package or choose an arbitrary supported tool are invalidated. Read-only Git
+  assessment, exact temporary-effect authority, contract-selected setup,
+  target approval, classifier, plans, preservation, public state, checkpoints,
+  Finance lifecycle, roadmap fit, archive applicability, and all Human
+  Acceptance ownership are preserved or narrowed.
+- **Validation and limitations:** Exact preflight, planning-complete Status,
+  strict target validation, direct distribution archive comparison, strict
+  UTF-8 reads, stale-term checks, and `git diff --check` pass. No help command,
+  npm/network action, canary, cleanup, target setup, Finance access, or
+  acceptance was exercised. Plan Review receives this exact bounded follow-up
+  and the isolated-review limitation recorded above.
+- **Automatic return:** Return to Plan Review Preflight for a bounded,
+  context-integrated recheck of Findings 29-31 and directly affected proof.
+  Another correction cycle is unavailable.
+
+## Bounded automatic Plan Review after the run 4 follow-up
+
+### Preflight and Stage 1
+
+- **Entry:** Automatic from amended Update checkpoint `fb1d3e4`, tree
+  `c1a7848`, on immutable review base `67acd0b`.
+- **Coverage and rigor:** `bounded`; `Focused challenge`, context-integrated.
+  The recheck covers only temporary canary authority/cleanup, global prerequisite
+  help ownership, exact selected tools, their directly affected plan payloads,
+  evidence, acceptance, and the unchanged archive/roadmap relationships. The
+  failed isolated reviewer was not resumed and no second reviewer was launched.
+- **Factor evidence:** The corrected effects are exact, narrower, and directly
+  visible in six changed files. Risk remains material but is reduced: Toolkit
+  Sync no longer owns global mutation or tool choice, and temporary writes have
+  an explicit retained gate and recovery identity. The result is reversible
+  before Execute. No strategic alternative, new target path, broader
+  permission, or hidden implementation decision remains.
+
+### Bounded finding verification
+
+- **Finding 29:** Resolved. The plan now requires exact Direction before canary
+  mutation and names the owned root/marker, isolated homes, selected contract,
+  no-update/telemetry environment, expected paths, validation, cleanup identity,
+  and failure output. It writes neither Git repository, copies no canary file,
+  removes only proved owned paths, stops on cleanup uncertainty, and binds the
+  validation/cleanup result into the execution plan.
+- **Finding 30:** Resolved. Toolkit Sync reports diagnostic facts and the
+  official command, then returns without npm, network, package, cache, prefix,
+  executable, credential/proxy, or user-global mutation. Environment
+  administration and rollback are outside the installer and target plans. A
+  later invocation must pass fresh preflight.
+- **Finding 31:** Resolved. Both plans, canary, direct target setup, installed
+  state, documentation, and proof use the exact clean-source `selectedTools`
+  list, currently Codex. `supportedTools` supplies qualification only; it is not
+  an assessment-time chooser. Another subset requires a separately governed
+  source-contract change before source-ready finalization.
+- **New findings:** None. Generic accepted distribution scenarios still speak
+  about selected supported tools because they define the reusable capability;
+  this installation binds that capability to the source contract's exact
+  current selection and introduces no conflict.
+
+### Stability, evidence, and acceptance preview
+
+- **Roadmap alignment:** Pass with `no roadmap change`. Item 9 remains a clean
+  Finance installation using the accepted global prerequisite and integration,
+  with one genuine separately authorized installed automatic flow. Item 10
+  retains non-clean upgrade and migration.
+- **Archive applicability:** Pass. Structured Show reports one complete
+  modified distribution requirement and ten added installation requirements.
+  Direct comparison preserves all five accepted location scenarios; the
+  include-only payload requirement remains unchanged. Strict target validation
+  passes.
+- **Automated Evidence 1:** Clear and feasible for shared identity/classifier,
+  canonical payloads, redaction, ambiguity, and exact drift.
+- **Automated Evidence 2:** Clear and proportional for clean Git identity,
+  callback-free staging, object/diff/path proof, failures, and recovery without
+  product-content scans.
+- **Automated Evidence 3:** Clear with separate claims: diagnostic-only runtime
+  help, exact preflight, approval-bound temporary canary, contract-selected
+  supported setup, isolated generation settings, unchanged upstream commands,
+  global-file preservation, and OSGK projection/deduplication.
+- **Automated Evidence 4:** Clear but retained-gate dependent. Real Finance
+  installation and a separately authorized genuine lifecycle must pass; absent
+  target authority leaves source delivery incomplete.
+- **Automated Evidence 5:** Clear for strict validation, direct delta
+  comparison, namespace inventory, stale-architecture checks, links,
+  documentation, UTF-8, and diff checks.
+- **Human Acceptance 1-3:** Clear and pending. They distinguish read-only Git
+  assessment, approved temporary canary effects, external prerequisite
+  administration, exact target writes, installed orientation, and genuine
+  Finance usability. No acceptance is inferred.
+- **Validation:** Exact OpenSpec 1.8.0 preflight and healthy Doctor pass; Status
+  reports all schema artifacts done and `isPlanningComplete: true`; strict
+  target validation, direct archive comparison, exact selected/help/canary
+  checks, UTF-8 reads, stale-term inspection, and `git diff --check` pass.
+  All-item strict validation remains 13/14 only because of the unrelated
+  `strengthen-project-exploration` delta defects.
+- **Limitations:** The isolated reviewer could not access unpublished local
+  checkpoints and returned no checkpoint-specific findings. The configured
+  manual read-only fallback and bounded recheck covered the packet. No package
+  help action, canary, cleanup, target setup, Finance access/write, lifecycle
+  proof, recovery, or Human Acceptance was exercised.
+- **Governing result:** `Stable — Plan-Reviewed and Apply-ready`.
+- **Execution gate:** Stability grants no execution authority. Change Execute
+  requires separately qualified owner Direction for the exact source
+  implementation scope. Canary, target installation/setup, Finance checkpoint,
+  Finance lifecycle, recovery, acceptance, push, and publication retain their
+  independent stops.
+- **Checkpoint:** Amend this bounded review record into the safe unpublished
+  `update:` checkpoint, finalize the plan-correction run, and return control.
