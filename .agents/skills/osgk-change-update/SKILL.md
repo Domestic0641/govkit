@@ -26,7 +26,8 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
   the complete reliable frame without rereading Governance; otherwise read
   Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
   for correction authority, lifecycle route, declaration, stops, and footer.
-- Run status and read the complete plan, roadmap trace, records, history,
+- Run Operations' structured OpenSpec diagnostics, then status and read the
+  complete plan, roadmap trace, records, history,
   overlap, and qualified correction packet, including its source review and
   ultimate return route.
 

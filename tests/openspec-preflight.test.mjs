@@ -13,6 +13,56 @@ test('exact required version passes after contracts pass', async () => {
   const result = invoke(fixture);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).status, 'ready');
+  assert.equal(JSON.parse(result.stdout).context.invoked, false);
+  assert.deepEqual(JSON.parse(result.stdout).doctor.status, []);
+  assert.equal(JSON.parse(result.stdout).schema.name, 'spec-driven');
+  assert.equal(JSON.parse(result.stdout).templates.tasks.source, 'package');
+});
+
+test('explicit unhealthy Doctor result blocks before mutation contracts', async () => {
+  const fixture = await createFixture('1.8.0', { doctorHealthy: false });
+  const result = invoke(fixture);
+  assert.notEqual(result.status, 0);
+  assert.equal(JSON.parse(result.stderr).code, 'doctor_unhealthy');
+});
+
+test('explicit Doctor error blocks and unknown warnings are preserved', async () => {
+  const errorFixture = await createFixture('1.8.0', { doctorStatus: [{ severity: 'error', code: 'broken' }] });
+  const errorResult = invoke(errorFixture);
+  assert.notEqual(errorResult.status, 0);
+  assert.equal(JSON.parse(errorResult.stderr).code, 'doctor_unhealthy');
+
+  const warning = { severity: 'warning', code: 'future-warning', detail: { unfamiliar: true } };
+  const warningFixture = await createFixture('1.8.0', { doctorStatus: [warning] });
+  const warningResult = invoke(warningFixture);
+  assert.equal(warningResult.status, 0, warningResult.stderr);
+  assert.deepEqual(JSON.parse(warningResult.stdout).doctor.status, [warning]);
+});
+
+test('Context runs only when Status root facts are incomplete', async () => {
+  const fixture = await createFixture('1.8.0', { incompleteStatusRoot: true });
+  const result = invoke(fixture);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).context.invoked, true);
+});
+
+test('unresolved Context ambiguity blocks', async () => {
+  const fixture = await createFixture('1.8.0', { incompleteStatusRoot: true, contextRoot: '/different-root' });
+  const result = invoke(fixture);
+  assert.notEqual(result.status, 0);
+  assert.equal(JSON.parse(result.stderr).code, 'context_unresolved');
+});
+
+test('schema and template provenance mismatch fails requalification', async () => {
+  const schemaFixture = await createFixture('1.8.0', { schemaSource: 'project' });
+  const schemaResult = invoke(schemaFixture);
+  assert.notEqual(schemaResult.status, 0);
+  assert.equal(JSON.parse(schemaResult.stderr).code, 'schema_provenance_mismatch');
+
+  const templateFixture = await createFixture('1.8.0', { templateSource: 'project' });
+  const templateResult = invoke(templateFixture);
+  assert.notEqual(templateResult.status, 0);
+  assert.equal(JSON.parse(templateResult.stderr).code, 'template_provenance_mismatch');
 });
 
 test('older runtime fails exact-version admission', async () => {
@@ -72,11 +122,12 @@ if (args[0] === '--version') { console.log(${JSON.stringify(version)}); process.
 const commands = ${JSON.stringify(realConfig.commands)};
 if (args[1] === '--help') { if (command === ${JSON.stringify(options.missingCommand ?? '')}) { console.log('Usage: openspec'); } else { console.log('Usage: openspec ' + command); } process.exit(0); }
 const values = {
- status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:{}},
+ status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:${options.incompleteStatusRoot ? "{}" : `{path:${JSON.stringify(root)},source:'nearest'}`}},
  instructions:{changeName:'x',schemaName:'spec-driven',contextFiles:{},progress:{},tasks:[],state:'ready',instruction:'x',root:{}},
- show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : "{root:{path:'x',healthy:true},status:[]}"},
- context:{root:{path:'x',role:'openspec_root'},status:[]}, schemas:[],
- templates:{proposal:{path:'x'},specs:{path:'x'},design:{path:'x'},tasks:{path:'x'}}
+ show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${JSON.stringify(root)},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${JSON.stringify(options.doctorStatus ?? [])}}`},
+ context:{root:{path:${JSON.stringify(options.contextRoot ?? root)},role:'openspec_root'},status:[]},
+ schemas:[{name:'spec-driven',artifacts:['proposal','specs','design','tasks'],source:${JSON.stringify(options.schemaSource ?? 'package')}}],
+ templates:{proposal:{path:'proposal.md',source:${JSON.stringify(options.templateSource ?? 'package')}},specs:{path:'spec.md',source:${JSON.stringify(options.templateSource ?? 'package')}},design:{path:'design.md',source:${JSON.stringify(options.templateSource ?? 'package')}},tasks:{path:'tasks.md',source:${JSON.stringify(options.templateSource ?? 'package')}}}
 }; console.log(JSON.stringify(values[command] ?? values.instructions));
 `;
   await writeFile(join(root, 'bin', 'openspec'), program, { mode: 0o755 });

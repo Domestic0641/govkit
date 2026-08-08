@@ -28,26 +28,43 @@ try {
 
   const change = args.change;
   if (!change) fail('missing_change', { message: 'Pass --change <name> to probe structured contracts.' });
-  const probes = {
-    status: ['status', '--change', change, '--json'],
-    instructionsApply: ['instructions', 'apply', '--change', change, '--json'],
-    instructionsArchive: ['instructions', 'archive', '--change', change, '--json'],
-    showDeltas: ['show', change, '--json', '--deltas-only'],
-    doctor: ['doctor', '--json'],
-    context: ['context', '--json'],
-    schemas: ['schemas', '--json'],
-    templates: ['templates', '--schema', 'spec-driven', '--json']
-  };
-  for (const [name, commandArgs] of Object.entries(probes)) {
-    const value = JSON.parse(run(before, commandArgs).stdout);
-    for (const path of config.structuredContracts[name] ?? []) requirePath(value, path, name);
+  const doctor = probe(before, ['doctor', '--json'], 'doctor', config);
+  const doctorErrors = explicitDoctorErrors(doctor);
+  if (doctor.root.healthy === false || doctorErrors.length > 0) fail('doctor_unhealthy', { doctor });
+
+  const status = probe(before, ['status', '--change', change, '--json'], 'status', config);
+  const context = needsContext(status, projectRoot) ? probe(before, ['context', '--json'], 'context', config) : null;
+  if (context && !contextResolvesStatus(context, status, projectRoot)) {
+    fail('context_unresolved', { statusRoot: status.root, context });
+  }
+  probe(before, ['instructions', 'apply', '--change', change, '--json'], 'instructionsApply', config);
+  probe(before, ['instructions', 'archive', '--change', change, '--json'], 'instructionsArchive', config);
+
+  const schemas = probe(before, ['schemas', '--json'], 'schemas', config);
+  const schema = schemas.find(candidate => candidate?.name === status.schemaName);
+  if (!schema || !Array.isArray(schema.artifacts) || schema.source !== 'package') {
+    fail('schema_provenance_mismatch', { schemaName: status.schemaName, schema: schema ?? null });
+  }
+  const templates = probe(before, ['templates', '--schema', status.schemaName, '--json'], 'templates', config);
+  for (const artifact of schema.artifacts) {
+    const template = templates[artifact];
+    if (!template || typeof template.path !== 'string' || template.path.length === 0 || template.source !== schema.source) {
+      fail('template_provenance_mismatch', { schemaName: status.schemaName, artifact, template: template ?? null });
+    }
   }
 
   const after = await realpath(await resolveExecutable(args.executable ?? 'openspec'));
   if (after !== before) fail('executable_changed', { before, after });
   const identity = await packageIdentity(before);
   const repositoryIdentity = run('git', ['rev-parse', '--show-toplevel']).stdout.trim();
-  succeed({ status: 'ready', executable: before, version, requiredVersion: config.requiredOpenSpecVersion, packageIdentity: identity, repositoryIdentity });
+  succeed({
+    status: 'ready', executable: before, version, requiredVersion: config.requiredOpenSpecVersion,
+    packageIdentity: identity, repositoryIdentity,
+    doctor: { healthy: doctor.root.healthy, status: doctor.status },
+    context: context ? { invoked: true, root: context.root, status: context.status } : { invoked: false },
+    schema: { name: schema.name, source: schema.source, artifacts: schema.artifacts },
+    templates: Object.fromEntries(schema.artifacts.map(artifact => [artifact, templates[artifact]]))
+  });
 } catch (error) {
   if (error?.osgkReported) process.exitCode = 1;
   else fail('preflight_error', { message: error instanceof Error ? error.message : String(error) });
@@ -80,6 +97,32 @@ function run(command, commandArgs, checked = true) {
   const result = spawnSync(command, commandArgs, { cwd: projectRoot, encoding: 'utf8', env: process.env });
   if (checked && result.status !== 0) fail('command_failed', { command, args: commandArgs, status: result.status, stderr: result.stderr.trim() });
   return result;
+}
+
+function probe(executable, commandArgs, contract, config) {
+  const value = JSON.parse(run(executable, commandArgs).stdout);
+  for (const path of config.structuredContracts[contract] ?? []) requirePath(value, path, contract);
+  return value;
+}
+
+function explicitDoctorErrors(doctor) {
+  return doctor.status.filter(entry => {
+    if (!entry || typeof entry !== 'object') return false;
+    return ['error', 'unhealthy'].includes(String(entry.severity ?? entry.level ?? entry.status ?? '').toLowerCase());
+  });
+}
+
+function needsContext(status, expectedRoot) {
+  if (!status.root || typeof status.root.path !== 'string' || status.root.path.length === 0) return true;
+  if (typeof status.root.source !== 'string' || status.root.source.length === 0) return true;
+  return resolve(status.root.path) !== expectedRoot;
+}
+
+function contextResolvesStatus(context, status, expectedRoot) {
+  if (!context.root || typeof context.root.path !== 'string' || context.root.path.length === 0) return false;
+  if (typeof context.root.role !== 'string' || context.root.role.length === 0) return false;
+  if (resolve(context.root.path) !== expectedRoot) return false;
+  return !status.root?.path || resolve(status.root.path) === resolve(context.root.path);
 }
 
 function requirePath(value, path, contract) {

@@ -16,7 +16,8 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 - Eligible human Feedback, Direction, comments, or a review request concerning
   the complete plan enters Plan Review Stage 2 directly after Preflight
   preserves its source and qualified authority.
-- Run `openspec status --change <name> --json` and current validation.
+- Run Operations' structured OpenSpec diagnostics, `openspec status --change
+  <name> --json`, and current validation before any review-record mutation.
 
 ## Required context
 

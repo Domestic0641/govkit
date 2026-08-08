@@ -41,6 +41,32 @@ unreliable, repeat only the affected check. If work cannot be separated safely,
 sequence it or return one owner decision. Do not create a repository-wide lock,
 inventory, hidden state file, controller, or default managed worktree.
 
+## Use structured OpenSpec diagnostics
+
+Workflow operators use these commands to establish whether a selected change
+may safely proceed.
+
+Before a governed workflow mutates OpenSpec artifacts or lifecycle records,
+run the kit compatibility preflight for the selected change. The preflight
+resolves the exact runtime, consumes `doctor --json`, and stops on an explicit
+unhealthy or error result. Preserve unfamiliar Doctor warnings exactly in the
+result and apply normal governance disposition when they are consequential;
+do not silently upgrade them or turn them into a local health-classification
+table.
+
+Use Status as the ordinary source for the selected root and action context.
+Run `context --json` only when Status leaves the root, store, or member
+relationship absent, ambiguous, or inconsistent. Continue only when Context
+resolves the same selected relationship; otherwise return the exact ambiguity
+for a decision. Do not run a mutating workflow while the relationship remains
+unresolved, and do not create a competing root selector.
+
+Runtime or generated-integration requalification also records `schemas
+--json` and `templates --schema <schema> --json`. Match the Status-selected
+schema's artifact IDs and source with every resolved template path and source.
+Stable ordinary workflows consume current trusted requalification provenance
+instead of adding redundant schema and template calls.
+
 ## Verify delta archive applicability
 
 Archive applicability means confirming that a delta preserves or explicitly
@@ -53,8 +79,9 @@ specifications before a plan checkpoint, plan stability, acceptance readiness,
 or completion:
 
 1. Record the exact OpenSpec CLI version used for status, instructions, and
-   validation.
-2. Identify every changed delta requirement and its current accepted-spec
+   validation. Run `openspec show <change> --json --deltas-only` and preserve
+   its changed requirement/scenario inventory.
+2. Identify every changed delta requirement from that inventory and its current accepted-spec
    counterpart. For each `MODIFIED` requirement, compare the complete accepted
    scenario set with the delta rather than relying on matching titles or a
    passing validator.
@@ -63,7 +90,10 @@ or completion:
    explicit operations supported by the installed OpenSpec version, such as
    `RENAMED`, `REMOVED`, and `ADDED`, instead of using omission inside an
    incomplete `MODIFIED` block.
-4. Run strict validation after the direct comparison. If validator behavior
+4. Retain focused judgment for notes, warnings, migration or retirement
+   meaning, authority, recovery, and unresolved applicability; Show does not
+   establish those facts.
+5. Run strict validation after the direct comparison. If validator behavior
    and archive applicability disagree, fail closed, record the version and
    mismatch, and route the plan defect through the owning review and Change
    Update before the current gate can pass. A temporary-copy archive may add

@@ -16,7 +16,8 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   the complete reliable frame without rereading Governance; otherwise read
   Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
   for planning authority, lifecycle route, declaration, stops, and footer.
-- Run status and use schema-reported artifact paths. Read the authorized
+- Run Operations' structured OpenSpec diagnostics, then status and use
+  schema-reported artifact paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
 

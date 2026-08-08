@@ -2220,3 +2220,88 @@ task 8.1 must not begin.
 - The plan is stable and Apply-ready. Task 9.1 is the next eligible outcome and
   requires separate owner Direction to enter Change Execute. All guidance is
   retained, and no template or live injection is authorized.
+
+## Automated Evidence 5: OSGK delegates lifecycle mechanics without losing its guards — structured diagnostics outcome
+
+### Scope and checkpoint
+
+- Run ID: `execute-adopt-openspec-1-8-structured-diagnostics-2026-08-08`.
+  Immutable base: clean `25c7f322cdbc86344d28b43b64ca808b0eeae029`.
+- Owner Direction: `$osgk-change-execute adopt-openspec-1-8`. Stable bounded
+  Plan Review identifies task 9.1 as the next eligible execution outcome.
+- The outcome changes the compatibility preflight, focused preflight tests,
+  the shared operations rule, and six change lifecycle wrappers. It changes no
+  feature policy, archive transaction, accepted spec, roadmap, generated
+  upstream skill, external target, global package/configuration, or successor
+  plan.
+
+### Actual behavior and proof
+
+- `node --test tests/openspec-preflight.test.mjs`: 12/12 pass. Healthy Doctor
+  continues; explicit `root.healthy: false` and explicit error status block as
+  `doctor_unhealthy`; an unfamiliar warning is returned unchanged and does not
+  become a locally invented error.
+- The same focused suite proves Status is the normal root source, Context is
+  omitted when Status is complete, Context is called when the Status root is
+  incomplete, and unresolved Context fails as `context_unresolved`. The prior
+  preflight called Context once on every run; the healthy live path now calls
+  it zero times, a 100% reduction in redundant Context calls.
+- The focused suite also fails closed on mismatched schema or template source.
+  Live `node .openspec-kit/bin/openspec-preflight.mjs --change
+  adopt-openspec-1-8 --json` reports exact
+  `@fission-ai/openspec@1.8.0`, healthy Doctor with no status entries, Context
+  `invoked: false`, package `spec-driven` artifacts `proposal`, `specs`,
+  `design`, and `tasks`, and package-resolved paths for all four templates.
+- Live `openspec show adopt-openspec-1-8 --json --deltas-only` reports 11
+  deltas. A direct comparison with the existing Markdown inventory reports 11
+  requirements and 75 scenarios from each representation. Structured Show is
+  therefore adopted as the changed requirement/scenario inventory without
+  removing the focused comparison needed for notes, warnings, migration or
+  retirement meaning, authority, recovery, and unresolved applicability.
+- `node --test tests/*.test.mjs`: 21/21 pass, including distribution/namespace,
+  guidance harness, and all diagnostic cases. `git diff --check` passes.
+
+### Previous and new responsibility boundary
+
+Previously the preflight checked that Doctor, Context, Schemas, Templates, and
+Show returned named fields, but it interpreted none of their supported
+meanings and called Context and Show unconditionally. The new boundary keeps
+exact version/command/JSON contract checks, consumes explicit Doctor health,
+uses Context only to resolve incomplete or inconsistent selection, verifies
+schema/template provenance during requalification, and moves Show inventory
+use to archive-applicability work. Status remains the normal selector and no
+local health engine, root selector, or delta-meaning parser is introduced.
+
+### Documentation fresh-reader check
+
+- Passage: `Use structured OpenSpec diagnostics` plus the revised archive
+  applicability protocol. Intended reader: an agent or maintainer running a
+  governed OpenSpec workflow. Reader task: reconstruct the healthy route and
+  every diagnostic stop.
+- Semantic profile: `fresh-reader`; harness: Codex; requested and actual model
+  `gpt-5.6-terra`; requested and actual reasoning `low`; permissions
+  read-only; no escalation, override, or fallback. The reader received no
+  inherited conversation and changed no files.
+- Result: passed after bounded editorial clarification. The reader correctly
+  reconstructed Doctor blocking, conditional Context, provenance checks,
+  Show inventory use, retained governance judgment, and mismatch routing.
+- Accepted findings: name the workflow operator; make unresolved Context an
+  explicit no-mutation stop; require current trusted provenance; clarify that
+  unfamiliar warnings are preserved unchanged and use normal governance
+  disposition when consequential.
+- Deferred suggestions: broader definitions and an additional archive example
+  belong to the planned documentation outcome rather than this compact shared
+  procedure. Limitation: the reader assessed only the supplied passage and did
+  not independently verify CLI behavior or repository-wide discoverability.
+
+### Limitations and rollback
+
+The deterministic fixtures cover the supported explicit health fields and a
+conservative error-status vocabulary; unfamiliar non-error entries remain
+opaque by design. The live repository did not present an actual ambiguous
+store/member topology, so resolved and unresolved Context behavior is proved
+with faithful command fixtures. Show parity covers this active change's
+current 11 deltas and 75 scenarios; later archive work must repeat applicable
+comparison when inputs change. Rollback is ordinary Git restoration of the
+preflight, test, operations, wrapper, task, and evidence paths listed in this
+outcome; there is no external or machine-wide state to undo.

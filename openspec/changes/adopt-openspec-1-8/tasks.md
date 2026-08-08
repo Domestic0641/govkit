@@ -70,11 +70,11 @@
 
 ## 9. Deliver structured diagnostics
 
-- [ ] 9.1 Add compatibility-preflighted `doctor --json` before governed OpenSpec mutation; prove healthy continuation, explicit unhealthy/error blocking, unknown-warning preservation, and removal or retention of current checks based on demonstrated nonduplication.
-- [ ] 9.2 Keep status as the normal root/action-context source and invoke `context --json` only for absent, ambiguous, or inconsistent root/store/member selection; exercise resolved and unresolved ambiguity without creating a competing selector.
-- [ ] 9.3 Use `schemas --json` and `templates --schema spec-driven --json` during runtime or generated-integration requalification; verify artifact IDs, schema source, and resolved template paths without adding redundant calls to stable ordinary workflows.
-- [ ] 9.4 Use `show <change> --json --deltas-only` as the structured requirement/scenario inventory, prove parity with the current parser before removal, and retain judgment for notes, warnings, migration/retirement meaning, authority, recovery, or unresolved applicability.
-- [ ] 9.5 Record Automated Evidence 5, explain previous/new diagnostic behavior, measured simplification or compliance improvement, exact changed paths, limitations, and rollback, then stop for owner review before feature-policy work.
+- [x] 9.1 Add compatibility-preflighted `doctor --json` before governed OpenSpec mutation; prove healthy continuation, explicit unhealthy/error blocking, unknown-warning preservation, and removal or retention of current checks based on demonstrated nonduplication.
+- [x] 9.2 Keep status as the normal root/action-context source and invoke `context --json` only for absent, ambiguous, or inconsistent root/store/member selection; exercise resolved and unresolved ambiguity without creating a competing selector.
+- [x] 9.3 Use `schemas --json` and `templates --schema spec-driven --json` during runtime or generated-integration requalification; verify artifact IDs, schema source, and resolved template paths without adding redundant calls to stable ordinary workflows.
+- [x] 9.4 Use `show <change> --json --deltas-only` as the structured requirement/scenario inventory, prove parity with the current parser before removal, and retain judgment for notes, warnings, migration/retirement meaning, authority, recovery, or unresolved applicability.
+- [x] 9.5 Record Automated Evidence 5, explain previous/new diagnostic behavior, measured simplification or compliance improvement, exact changed paths, limitations, and rollback, then stop for owner review before feature-policy work.
 
 ## 10. Deliver the OpenSpec feature policy
 

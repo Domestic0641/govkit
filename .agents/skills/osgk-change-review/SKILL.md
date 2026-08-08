@@ -17,7 +17,8 @@ description: Verify one completed OpenSpec delivery through isolated or bounded 
   sufficient review-entry authority. Enter Preflight immediately without a
   new owner invocation; Change Review still performs its own eligibility,
   authority, overlap, baseline, and mode gates.
-- Run `openspec status --change <name> --json` then the installed Verify
+- Run Operations' structured OpenSpec diagnostics, `openspec status --change
+  <name> --json`, then the installed Verify
   workflow's supported `openspec instructions apply --change <name> --json`
   context path. Use store discovery and `--store` only when applicable and
   supported; otherwise fail closed for a required store.

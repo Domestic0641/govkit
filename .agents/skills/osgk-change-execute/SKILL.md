@@ -21,7 +21,8 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
   for execution authority, lifecycle route, declaration, stops, and footer.
 - Run status and supported Apply instructions. Read the stable plan, roadmap,
   records, delivery history, overlap, evidence dependencies, and project
-  standards.
+  standards. Before the first execution mutation, run Operations' structured
+  OpenSpec diagnostics for the selected change.
 
 ## Consult when applicable
 

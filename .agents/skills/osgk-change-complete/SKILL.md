@@ -23,7 +23,8 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
   [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
   contract. If an input below contradicts the inherited frame, stop and read
   Governance before requalification or mutation.
-- Run `openspec status --change <name> --json`,
+- Run Operations' structured OpenSpec diagnostics, `openspec status --change
+  <name> --json`,
   `openspec instructions apply --change <name> --json`, and strict validation;
   read every reported context file.
 - Read the complete delivery, evidence, findings, review, acceptance,
