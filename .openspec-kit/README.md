@@ -9,7 +9,7 @@ The distributable payload has two roots:
 
 - `.openspec-kit/` contains Governance, standards, owner guidance,
   configuration, and blank templates.
-- `.agents/skills/osgk-*/` contains the eight kit-delivered workflows. Generated
+- `.agents/skills/osgk-*/` contains the nine kit-delivered workflows. Generated
   `openspec-*` and other project-owned skills are outside the kit payload.
 
 Everything else belongs to the project. The kit does not own project source,
@@ -61,6 +61,13 @@ Supporting actions:
 - [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md)
   assesses documentation and applies only exact approved documentation-only
   updates that preserve behavior and governed decisions.
+- [Toolkit Sync](../.agents/skills/osgk-toolkit-sync/SKILL.md) assesses one
+  clean target read-only, obtains exact effect-specific approvals, and installs
+  the trusted payload without granting product or global-package authority.
+
+Read [Install the Governance Kit](docs/toolkit-installation.md) for the source
+prompt, classifier, canonical plans, runtime help, canary, target approval,
+generated integration, provenance, checkpoint, and recovery route.
 
 ## Understand the review procedure
 

@@ -71,6 +71,11 @@ these triggers or when unsure this kernel permits an action.
   `osgk-change-execute` for approved delivery, `osgk-change-review` for
   completed delivery, and `osgk-change-complete` only after review and explicit
   acceptance.
+- Before governed OpenSpec mutation, use the installed exact-version preflight.
+  Generated `openspec-*` workflows are project-owned upstream integration;
+  custom `osgk-*` workflows are kit-owned. Use `osgk-toolkit-sync` for a
+  read-only-first clean installation assessment; assessment grants no package,
+  target, product, checkpoint, push, or publication authority.
 - Before mutation, emit the complete state declaration established for the
   frame, including lifecycle position and exact approved scope. If that
   declaration or its authority is not reliable, read Governance first. Change

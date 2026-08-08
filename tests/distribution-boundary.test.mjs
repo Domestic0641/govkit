@@ -11,6 +11,7 @@ const expectedSkills = [
   'osgk-manage-documentation',
   'osgk-plan-review',
   'osgk-roadmap-develop',
+  'osgk-toolkit-sync',
 ];
 
 test('distribution declares only the kit root and custom skill namespace', async () => {
