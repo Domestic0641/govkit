@@ -30,8 +30,9 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 - Read the complete delivery, evidence, findings, review, acceptance,
   dependencies, accepted specifications, deltas, roadmap relationship, Git
   checkpoint, and exact completion paths.
-- Compose installed `openspec-sync-specs` for specification synchronization
-  and `openspec-archive-change` for archive mechanics.
+- Load supported Archive instructions as prompt input, then delegate the
+  specification merge, retirement, validation, move, rollback, and structured
+  diagnostics to the compatibility-preflighted OpenSpec archive transaction.
 
 ## Consult when applicable
 
@@ -51,8 +52,8 @@ not load it merely because it is listed.
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
   exact-path completion checkpoint and return.
-- Installed `openspec-sync-specs` and `openspec-archive-change`: accepted-spec
-  synchronization and archive mechanics.
+- Exact OpenSpec 1.8 `archive <change> --json --yes`: accepted-spec merge,
+  retirement, validation, transactional move, rollback, and diagnostics.
 
 ## Authority gate
 
@@ -100,6 +101,11 @@ with these exact values:
    Use the full schema-reported nested capability path. Stop if the reviewed
    `skip_specs` conclusion, delivered behavior, metadata, or delta inventory
    now contradicts another; completion does not repair that plan defect.
+   Preserve note-bearing content and disposition every possible note-loss or
+   other archive warning. Strict scenario-loss failure blocks. Use focused
+   direct comparison when a warning, changed runtime contract, planned
+   retirement, or unresolved applicability fact prevents reliance on the
+   structured inventory and strict validation.
 2. Apply the roadmap standard to pre-resolve the exact non-final successor
    effect or final-objective archive effect without starting successor work.
 3. Inventory every supported Markdown link and image destination in the active
@@ -109,10 +115,24 @@ with these exact values:
    and link text.
 4. Stop before mutation on unresolved, ambiguous, colliding, unsupported
    affected syntax, unauthorized paths, or inseparable overlap.
-5. Invoke `openspec-sync-specs` and verify every accepted-spec addition, modification,
-   removal, rename, and migration.
-6. Invoke `openspec-archive-change`. After its move succeeds, apply only precomputed
+5. Invoke `openspec archive <change> --json --yes` exactly once after all
+   guards pass. Add `--skip-specs` only for an exact authorized
+   archive-without-spec-update decision. Never add `--no-validate` without an
+   exact owner override naming that prerequisite and risk. Valid
+   `skip_specs: true` metadata needs no invented delta or extra flag;
+   `retire_capabilities: true` is consumed only after the feature-policy guard
+   passes. Do not separately sync, move, prepare, or implement rollback.
+6. On structured success, verify every accepted-spec addition, modification,
+   removal, rename, migration, or retirement and verify the active change now
+   has no working copy and is present only at the reported archive path. A
+   successful result that carries warnings requires this state verification
+   but blocks all link and roadmap effects until every warning is dispositioned.
+   Then apply only precomputed
    archived link rewrites and verify the inventory from archived locations.
+   On a structured warning or blocked/error result, record the exact result and
+   rerun command, preserve the reported active/archive/spec state, and stop.
+   Never parse an interactive prompt, retry with broader flags, or begin link
+   or roadmap mutation after a failed or rolled-back transaction.
 7. Apply only the pre-resolved roadmap effect: mark a non-final item Done and
    promote or preserve its one eligible successor, or preserve a genuinely
    realized final roadmap and support documents under `roadmaps/archive/`.

@@ -85,10 +85,10 @@
 
 ## 11. Deliver the transactional archive transition
 
-- [ ] 11.1 Preserve Change Complete's accepted-delivery, evidence, findings, authority, Git, documentation, roadmap, link, and checkpoint guards, then replace separate sync/manual move mechanics with compatibility-preflighted `openspec archive <change> --json --yes` and only exactly authorized `--skip-specs`, `retire_capabilities`, or valid override behavior.
-- [ ] 11.2 Keep pre-archive note-bearing comparison, scenario/note-loss blocking and disposition, warning handling, focused applicability fallback, structured noninteractive failure reporting, post-result accepted-spec/archive verification, and precomputed downstream effects without duplicating upstream prepare/write/rollback mechanics.
-- [ ] 11.3 Exercise isolated success, scenario loss, note-loss warning, intentional/refused retirement, missing flag/rerun diagnostic, input drift, failure injection, rollback, and partial-state recovery; prove no canary archives this active change.
-- [ ] 11.4 Record Automated Evidence 4 and 5, prove reduced duplicated mechanics without weakened guards, explain exact changed paths, limitations, and rollback, then stop for owner review before documentation work.
+- [x] 11.1 Preserve Change Complete's accepted-delivery, evidence, findings, authority, Git, documentation, roadmap, link, and checkpoint guards, then replace separate sync/manual move mechanics with compatibility-preflighted `openspec archive <change> --json --yes` and only exactly authorized `--skip-specs`, `retire_capabilities`, or valid override behavior.
+- [x] 11.2 Keep pre-archive note-bearing comparison, scenario/note-loss blocking and disposition, warning handling, focused applicability fallback, structured noninteractive failure reporting, post-result accepted-spec/archive verification, and precomputed downstream effects without duplicating upstream prepare/write/rollback mechanics.
+- [x] 11.3 Exercise isolated success, scenario loss, note-loss warning, intentional/refused retirement, missing flag/rerun diagnostic, input drift, failure injection, rollback, and partial-state recovery; prove no canary archives this active change.
+- [x] 11.4 Record Automated Evidence 4 and 5, prove reduced duplicated mechanics without weakened guards, explain exact changed paths, limitations, and rollback, then stop for owner review before documentation work.
 
 ## 12. Deliver durable documentation
 

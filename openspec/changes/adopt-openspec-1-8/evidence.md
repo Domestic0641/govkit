@@ -2416,3 +2416,110 @@ Rollback is ordinary Git restoration of the six lifecycle skills, the focused
 test, this evidence section, and task checkboxes. No repository accepted spec,
 active change location, machine-wide configuration, package, or external state
 requires recovery.
+
+## Automated Evidence 4 and 5: Transactional archive with retained Governance Kit guards
+
+### Scope and checkpoint
+
+- Run ID: `execute-adopt-openspec-1-8-transactional-archive-2026-08-08`.
+  Immutable base: clean feature-policy checkpoint `e45e6aa`.
+- Approval: the owner approved the recorded next action for tasks 11.1–11.4.
+  Documentation, final validation, this active change's real archive,
+  acceptance, roadmap mutation, links, external targets, and global state
+  remained excluded.
+- Changed implementation path: `.agents/skills/osgk-change-complete/SKILL.md`.
+  Added isolated source-maintenance archive transaction canaries; updated only
+  this change's tasks and evidence records.
+
+### Previous and new responsibility boundary
+
+Previously Change Complete composed generated agent-driven sync and archive
+workflows that separately parsed deltas, edited accepted specs, validated,
+created an archive directory, and moved the change. That duplicated mechanics
+now owned transactionally by exact OpenSpec 1.8.
+
+Change Complete now retains qualification and consequence control: reviewed
+and explicitly accepted delivery, terminal evidence, resolved findings,
+dependencies, exact authority, Git and overlap safety, feature policy,
+note/scenario-loss and archive-applicability checks, roadmap/link
+precomputation, warning disposition, post-result verification, recovery
+reporting, and the completion checkpoint. Only after those guards pass does it
+invoke `openspec archive <change> --json --yes` once. It never separately
+syncs, moves, prepares, or implements rollback.
+
+`--skip-specs` is permitted only for an exact authorized
+archive-without-spec-update result. Valid `skip_specs: true` metadata needs no
+invented delta or flag. `--no-validate` requires an exact owner override naming
+the prerequisite and risk. Retirement metadata remains subordinate to accepted
+intent, migration/deletion proof, recovery evidence, and owner authority.
+
+### Isolated transaction evidence
+
+- `node --test tests/openspec-archive-transaction.test.mjs`: 4/4 pass against
+  exact globally resolved OpenSpec 1.8.0 in temporary isolated roots.
+- Ordinary success merged an ADDED requirement, validated the rebuilt accepted
+  spec, moved the complete change to the CLI-reported dated archive path, and
+  left no active working copy.
+- A differing delta Purpose produced a structured success warning while the
+  accepted Purpose remained unchanged. The wrapper now verifies transaction
+  state but blocks link/roadmap effects until such warnings are dispositioned.
+- A `MODIFIED` delta omitting an accepted scenario failed before mutation; the
+  accepted spec stayed byte-identical and the active change remained.
+- Declared retirement removed the final accepted capability spec and archived
+  the change. The same removal without `retire_capabilities: true` failed with
+  the supported diagnostic, preserving both accepted spec and active change.
+- An incomplete-task JSON invocation failed with
+  `archive_tasks_incomplete` and a rerunnable `--yes` fix. The authorized rerun
+  succeeded. A separate `--skip-specs` canary archived while leaving the
+  accepted spec byte-identical.
+- A pre-existing archive destination injected a collision before mutation;
+  the active change remained and no accepted spec was created.
+- A cross-device fallback-copy failure was injected by routing the isolated
+  archive directory to `/dev/shm` and placing an unsupported FIFO in the active
+  change. OpenSpec had already prepared the accepted-spec mutation, then the
+  move failed; snapshot rollback restored the accepted spec byte-for-byte,
+  restored/preserved the active change, and left no partial archive.
+- The qualified runtime source check verifies input fingerprints immediately
+  before application, archived/staged delta fingerprint verification,
+  `captureSpecSnapshots`, `restoreSpecSnapshots`, archive-to-active recovery,
+  and explicit rollback-failure reporting. This makes the input-drift and
+  partial-state contracts observable without racing the real active change.
+- No canary named, copied, moved, or archived `adopt-openspec-1-8`. No accepted
+  repository spec, roadmap, link, package, global configuration, or external
+  path was mutated.
+
+### Documentation fresh-reader check
+
+- Passage: the revised Change Complete transaction procedure and retained
+  guards. Intended reader: an agent running completion. Reader task: reconstruct
+  prerequisites, exact flags, success verification, warnings, rollback/partial
+  stops, and retained Governance Kit ownership.
+- Semantic profile: `fresh-reader`; harness: Codex; requested and actual model
+  `gpt-5.6-terra`; requested and actual reasoning `medium` for consequential
+  authority and destructive-effect routing; permissions read-only; no override
+  or fallback. The reader had no inherited conversation and changed no files.
+- Result: passed. It correctly rejected avoidance-driven `--skip-specs`,
+  validation-bypassing retry, marker-only retirement, prompt parsing, broader
+  retry, local rollback, and downstream effects after failure.
+- Accepted clarifications: success verification now says no active working copy
+  remains; a structured success carrying warnings still receives state
+  verification but blocks link/roadmap effects until disposition. Broader term
+  definitions remain assigned to the planned documentation outcome.
+- Limitation: the reader assessed only the restricted passage and did not
+  independently inspect CLI behavior or linked definitions.
+
+### Improvement, limitations, and rollback
+
+The completion implementation removes the separate sync workflow and manual
+move sequence from its procedure, replacing two mutation owners with one exact
+upstream transaction while retaining all governance guards. The isolated
+suite demonstrates success, refusal, warning, rerun, skip, retirement,
+collision, mutation failure, rollback, and recovered state. Direct input-drift
+behavior is verified from the qualified runtime's fingerprint contract rather
+than a timing-sensitive race; the cross-device failure exercises the same
+post-prepare rollback boundary deterministically.
+
+Rollback is ordinary Git restoration of Change Complete, the focused test,
+task checkboxes, and this evidence section. No real archive, accepted spec,
+roadmap, link, machine-wide configuration, package, or external state requires
+recovery.
