@@ -2597,3 +2597,209 @@ installer, replace upstream documentation, inject either rejected candidate,
 or authorize lifecycle work. Before acceptance, rollback is ordinary Git
 restoration of the guide, entry-point edits, focused test, task ledger, and
 this evidence to checkpoint `4e24c58`; no global state requires restoration.
+
+## Source-ready final validation and Change Review handoff
+
+### Automated Evidence 1–6 final rerun
+
+- Exact compatibility preflight passed with canonical
+  `@fission-ai/openspec@1.8.0`, healthy Doctor, no Context invocation because
+  Status resolved one unambiguous repository root, package `spec-driven`
+  schema, and package Proposal/Specs/Design/Tasks templates.
+- `node --test tests/*.test.mjs` passed 30/30. This reruns exact-runtime and
+  structured-contract failures, Doctor/Context and schema/template provenance,
+  namespace/distribution, guidance harness calibration and projections,
+  lifecycle feature policy, archive transaction/rollback, documentation, and
+  managed-block parity.
+- The tracked generation profile remains `custom`, skills-only, telemetry-off,
+  with the ten qualified workflows. Compatibility still lists Codex and Pi as
+  candidates and supported tools, selects only Codex, and records their
+  repository-local `.agents/skills` and `.pi/skills` roots. The source contains
+  ten generated `openspec-*` and eight distributable `osgk-*` workflows.
+- Strict target validation passed. Strict validation passed for all 11 accepted
+  specifications. The all-item diagnostic remains 13/14: the only failure is
+  untouched `strengthen-project-exploration`, whose `change-update` delta omits
+  `Intended result changes within the same change` and whose `governed-work`
+  delta omits six accepted governed-frame scenarios. Its already-recorded later
+  Change Update route remains unchanged.
+- Structured Show reported 11 changed requirements across five delta-spec
+  files. Direct comparison found six `ADDED`, five `MODIFIED`, and zero
+  `REMOVED` requirements; every accepted scenario for each modified
+  requirement is present in the delta. No validator pass substitutes for this
+  comparison.
+- Repository checks passed: strict UTF-8 for 47 live kit/skill/documentation
+  text files, 24 Markdown files with zero broken local targets, focused stale-
+  term checks from Automated Evidence 6, distribution boundaries, and `git
+  diff --check`.
+
+### Real source workflow exercise and containment
+
+- Real Status reports `spec-driven`, `isPlanningComplete: true`, every
+  Proposal/Specs/Design/Tasks artifact `done`, five concrete nested delta paths,
+  repository-local action context, and the same nearest root. Artifact
+  instructions for Proposal, Specs, Design, and Tasks return their schema-
+  reported paths. Apply instructions return the complete context packet and,
+  after this ledger update, 67/67 tasks. Archive instructions return the same
+  selected change/root; Archive itself was not invoked.
+- The upstream Verify procedure can consume this Status and Apply packet for
+  completeness, correctness, and coherence review. Execution does not claim
+  independent Verify judgment; the automatic Change Review Stage 1 composes
+  that read-only verification from the frozen delivery packet.
+- SHA-256 inventories of monitored normal OpenSpec, Codex prompt, and Pi agent
+  files match before and after validation. No package installation, global
+  configuration mutation, default-store change, runtime self-update, Finance
+  or other external access/write, push, publication, or deployment occurred.
+  Git comparison to documentation checkpoint `a889c9a` shows no change in
+  `add-toolkit-installation`, `strengthen-project-exploration`, accepted specs,
+  or roadmaps.
+
+### Requirement and task evidence map
+
+- `openspec-runtime-integration`: exact runtime and tool contracts map to
+  Automated Evidence 1–2; project-neutral guidance selection and confirmed
+  rejection map to Automated Evidence 3; lifecycle features and structured
+  delegation map to Automated Evidence 4–5; discrete outcomes and durable
+  explanation map to Automated Evidence 6.
+- `distribution-boundary`: payload filtering, canonical `osgk-*`, generated
+  `openspec-*` separation, discovery, and source orientation map to Automated
+  Evidence 2 and 6.
+- `governed-work`: upstream workflow composition, prompt-input authority
+  boundary, structured diagnostics, schema paths, and nested progress map to
+  Automated Evidence 3–5.
+- `change-initiation`: planning completion, concrete paths, adaptive upstream
+  routes, and reviewed `skip_specs` classification map to Automated Evidence 4
+  and 5.
+- `change-completion`: exact completion inputs, nested completeness, guarded
+  transactional Archive, scenario preservation, warning/rollback diagnostics,
+  and retirement policy map to Automated Evidence 4 and 5.
+- Task groups 1–2 produced Automated Evidence 1; groups 3–4 produced Automated
+  Evidence 2; groups 5–8 produced Automated Evidence 3, including both
+  owner-confirmed candidate rejections and no injection; group 9 produced the
+  diagnostic part of Automated Evidence 5; group 10 produced feature-policy
+  Automated Evidence 4 and 5; group 11 produced archive Automated Evidence 4
+  and 5; group 12 produced Automated Evidence 6; group 13 reran and connected
+  all six labels. Every one of the 67 delivery tasks is complete.
+
+### Coherence, limitations, and frozen handoff
+
+- Proposal, delta specs, corrected Design, task ledger, evidence, and delivered
+  repository state agree on exact global 1.8.0, direct upstream generation,
+  namespace-filtered distribution, owner-confirmed no injection, structured
+  diagnostics, feature policy, upstream transactional Archive, documentation,
+  and excluded external/global effects.
+- Roadmap item 8 still contains the owner-deferred stale statement that its
+  plan is under correction awaiting Plan Review. This known temporary
+  roadmap-layer divergence was explicitly dispositioned `defer/skip`; the
+  roadmap was not mutated, and this handoff makes no current roadmap-alignment
+  or lifecycle-progression claim. The item identity, outcome, dependency,
+  boundary, and installation-successor relationship remain consistent.
+- Frozen Execute scope packet: immutable reviewed-plan base
+  `5f95958509fa7916aa4d9a366f56c57e559575b3`; final outcome predecessor
+  `a889c9a`; current delivery changes only this final validation ledger and
+  evidence before the `execute:` checkpoint. The complete delivery since the
+  reviewed base includes runtime compatibility/preflight, generated
+  integration, `osgk-*` namespace/distribution, guidance audit/harness and
+  rejected evaluations, lifecycle skills/standards, focused tests,
+  transactional Archive delegation, and durable documentation. Evidence
+  dependencies are the complete plan, Plan Review and update history, roadmap
+  item 8 with its deferred divergence, commits from the reviewed base through
+  the final Execute checkpoint, generated and custom skills, compatibility and
+  generation configuration, tests, documentation, and Automated Evidence 1–6.
+- Change Review must independently verify completeness, correctness,
+  coherence, `skip_specs` consistency, delta applicability, the six evidence
+  labels, and the deferred roadmap limitation. Human Acceptance 1 and 2 remain
+  pending and must not be inferred from execution approvals or candidate
+  dispositions. Acceptance, completion, archive, roadmap mutation, successor
+  work, external effects, and publication remain outside this handoff.
+
+## Change Review: complete OpenSpec 1.8 adoption delivery
+
+### Preflight and isolated Stage 1
+
+- Automatic review entered from clean Execute checkpoint `e2dc2b4`, with
+  immutable execution base `5f95958509fa7916aa4d9a366f56c57e559575b3` and
+  the complete corrected plan/history. This is the first whole-target review
+  across the interacting runtime, generated integration, distribution,
+  guidance, lifecycle, archive, and documentation outcomes. Coverage is
+  `effectively new`; rigor is Deep because the interactions are consequential,
+  while pre-acceptance reversibility and direct proof limit the risk.
+- Stage 1 used one isolated read-only reviewer with semantic profile
+  `stage-1-reviewer`, Codex harness, requested `gpt-5.6-sol`, and requested high
+  reasoning after the Deep-rigor escalation. Actual model/reasoning selectors
+  were not visible. No override or fallback occurred. The reviewer used
+  read-only OpenSpec Explore composition, changed no file, accessed no external
+  target, and terminated after one advisory packet.
+- Upstream Verify composition confirmed 67/67 CLI-reported tasks, absent
+  `skip_specs` for this behavior-changing delivery, strict target validity,
+  concrete nested spec paths, and complete Apply context. Independent archive
+  applicability confirmed six added and five modified requirements, no removed
+  requirements, and no omitted accepted scenario.
+
+### Review Finding 1 — qualify diff hygiene for immutable raw evidence
+
+- **Source and claim:** Isolated Stage 1 at `e2dc2b4`. Final evidence and task
+  13.2 claim unqualified `git diff --check` success for the complete delivery.
+- **Verified evidence:** `git diff --check 5f95958..e2dc2b4` reports preserved
+  Markdown two-space hard breaks in exact C01 evaluator prompts and raw model
+  outputs. The earlier C01 review records this diagnostic and passes only the
+  authored-source diff after excluding
+  `evidence/guidance-evaluation-c01/**`. Final validation reran only the clean
+  working-tree form, which cannot detect whitespace already committed.
+- **Stage 2 disposition:** `accept`; `plan correction`; `no roadmap change`.
+  Normalizing the hash/run-bound raw evidence would falsify its provenance.
+  Change Update must make the task and proof distinguish the complete raw-
+  evidence diagnostic from a scoped authored-surface pass, then Plan Review
+  must verify that exception is exact and cannot hide ordinary source defects.
+  Task 13.2 and Automated Evidence 6 are not currently satisfied as written.
+
+### Review Finding 2 — make the runtime identity guarantee truthful
+
+- **Source and claim:** Isolated Stage 1 inspection of the preflight and bare-
+  command workflow composition. Task 2.2 and Automated Evidence 1 claim the
+  resolved executable remains unchanged through a governed run.
+- **Verified evidence:** The preflight resolves/canonicalizes the executable,
+  performs probes, and re-resolves it once before that process exits. Later
+  generated and OSGK workflow commands still invoke bare `openspec`; no
+  canonical binding or end-of-governed-run identity token exists. A shared
+  `PATH` target can therefore change after admission without this script
+  detecting it.
+- **Stage 2 disposition:** `accept`; `plan correction`; `no roadmap change`.
+  The recommended correction preserves unmodified upstream bare commands:
+  define identity as an admission-point guarantee, require a fresh exact
+  preflight at every governed mutation boundary, test drift within that
+  boundary, and state the residual shared-`PATH` limitation. If the owner wants
+  full-run binding instead, the plan must select and review a different
+  architecture. Current evidence overstates the delivered guarantee.
+
+### Review Finding 3 — return complete known failure diagnostics
+
+- **Source and claim:** Isolated Stage 1 inspection of failure paths and task
+  2.3. The plan requires every failure to report all known executable path,
+  detected/required version, failed-contract, and actionable prerequisite
+  facts.
+- **Verified evidence:** `missing_command` omits the known required version;
+  `contract_mismatch` omits known executable and detected/required versions;
+  Doctor, Context, schema/template, executable-drift, generic parse, and command
+  failures similarly return only local fragments. Focused tests assert mostly
+  error codes rather than the complete structured diagnostic.
+- **Stage 2 disposition:** `accept`; `local correction` after Findings 1–2
+  complete their plan route; `no roadmap change`. Accumulate available runtime
+  context once, include every known fact plus stable remediation/rerun guidance
+  in each failure, and strengthen the fixtures to assert the complete payload.
+  The existing approved outcome already requires this behavior, but current
+  final-validation authority does not authorize post-review implementation.
+
+### Review result and route
+
+- No other material completeness, delta-applicability, `skip_specs`, namespace,
+  no-injection, archive, documentation, external-effect, or roadmap-boundary
+  defect was found. The reviewer did not replay all raw behavioral trials or
+  rerun mutation-producing test fixtures; its conclusions use the frozen raw
+  evidence, recorded 30/30 rerun, and direct read-only inspection.
+- Delivery is **not acceptance-ready**. Human Acceptance 1–2 remain pending and
+  are not presented while these findings are open. Findings 1–2 require one
+  coherent Change Update followed by stable Plan Review. Finding 3 then routes
+  to Change Execute under separately qualified correction authority and returns
+  to this originating Change Review for bounded recheck. No roadmap mutation,
+  accepted-spec change, successor work, acceptance, archive, external effect,
+  push, or publication is authorized.
