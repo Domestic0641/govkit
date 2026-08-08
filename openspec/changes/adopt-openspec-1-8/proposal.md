@@ -228,8 +228,12 @@ mechanics that upstream now provides safely.
   against the Apply instruction result it requests, distinguishing raw-packet
   visibility from explicit `contextFiles` consumption.
 - **Selected candidates:** Evaluate C01 common responsibility, precedence, and
-  fresh-reader writing context first, followed only after its required owner
-  stop by C02 Proposal governance-quality rules. Test each item independently
+  applicable-writing-guidance context first, followed only after its required
+  owner stop by C02 Proposal governance-quality rules. C01 scopes required
+  OpenSpec structure to OpenSpec artifacts and directs substantive writing to
+  the applicable guidance for its actual purpose and audience; it does not
+  turn a fresh-reader check into a universal writing purpose or instruction.
+  Test each item independently
   in an owned projection of `openspec/config.yaml`; do not change the live
   source configuration or create the distributable template during evaluation.
   No existing guidance is a preauthorized removal for either candidate.

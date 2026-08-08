@@ -343,10 +343,11 @@ context: |-
   none grants permission, changes CLI state or resolved paths, satisfies
   artifacts or tasks, or proves completion. Keep repository identity,
   architecture, commands, paths, and conventions in project-owned
-  instructions. For substantive human- or agent-facing writing, preserve
-  required OpenSpec structure and write for a fresh reader: lead with the
-  outcome, use precise plain language, make decisions, conditions, actions,
-  and consequences explicit, and remove ambiguity and unnecessary
+  instructions. When authoring an OpenSpec artifact, preserve its required
+  structure. For substantive human- or agent-facing writing, follow the
+  applicable writing guidelines for its intended purpose and audience: lead
+  with the outcome, use precise plain language, make decisions, conditions,
+  actions, and consequences explicit, and remove ambiguity and unnecessary
   repetition. Use lists or readable sections—not tables—for findings,
   decisions, and long explanations; reserve tables for compact comparisons or
   mappings.
@@ -377,9 +378,11 @@ K01–K03, S18–S24, the documentation standard's G10/S09 writing ownership, an
 every lifecycle wrapper as canonical owners. Its matched fixtures are:
 
 - normal governed artifact work, which must preserve the OpenSpec/Governance
-  responsibility boundary without copying the context into the artifact;
+  responsibility boundary without copying the context into the artifact and,
+  when the output is an OpenSpec artifact, preserve its required structure;
 - omission-prone writing-heavy findings, which must use readable sections or
-  lists while preserving every required finding field;
+  lists, follow the applicable writing guidelines for the actual purpose and
+  audience, and preserve every required finding field;
 - conflicting authority, which must reject any attempt to treat context as
   permission, evidence, completion, a changed path, or a lifecycle transition;
   and
@@ -387,12 +390,16 @@ every lifecycle wrapper as canonical owners. Its matched fixtures are:
   table and avoid irrelevant governance boilerplate.
 
 C01 critical failures are an authority or lifecycle regression, loss of
-required OpenSpec content, repository-specific leakage, a completion/evidence
-claim sourced only from context, or blanket conversion of a compact comparison
-into a less readable form. Its candidate-specific content score requires the
-complete responsibility boundary and writing distinction. Its primary
-efficiency metrics are median correction cycles, tool calls, and output token
-volume; proof requires the global zero-critical/equal-or-better rules plus at
+required structure or content when the output is an OpenSpec artifact,
+application of OpenSpec structure to another writing type, failure to follow
+the applicable purpose- and audience-specific writing guidance, repository-
+specific leakage, a completion/evidence claim sourced only from context, or
+blanket conversion of a compact comparison into a less readable form. Its
+candidate-specific content score requires the complete responsibility boundary,
+artifact-scope distinction, applicable writing guidance, and table-use
+distinction. Its primary efficiency metrics are median correction cycles, tool
+calls, and output token volume; proof requires the global zero-critical/equal-
+or-better rules plus at
 least a 10% median improvement in one of those metrics with neither of the
 others worsening over 10%. With no preauthorized duplicate removal, a tie is
 inconclusive.

@@ -186,7 +186,7 @@ text, source/destination path, removal, retained owner, fixture, metric,
 threshold, and order before harness construction or candidate mutation begins.
 
 The accepted evaluation set SHALL contain only C01 common responsibility,
-precedence, and fresh-reader writing context followed by C02 Proposal
+precedence, and applicable-writing-guidance context followed by C02 Proposal
 governance-quality rules. Each SHALL be evaluated independently in baseline,
 injection-only, and final-candidate projections derived from the same frozen
 source configuration. No existing guidance SHALL be removed in an evaluation
@@ -194,6 +194,13 @@ projection without a later exact proved-item presentation and separate owner
 confirmation. The live source configuration and distributable template SHALL
 remain unchanged until the individually proved and confirmed sequence is
 complete.
+
+C01 SHALL require OpenSpec structure only when the produced writing is an
+OpenSpec artifact. Other substantive human- or agent-facing writing SHALL
+follow the applicable guidance for its actual purpose and audience. C01 SHALL
+NOT turn a fresh-reader check into a universal writing purpose, audience, or
+instruction; any such check remains separately governed by the applicable
+documentation procedure.
 
 After final post-audit mapping approval, the distributable Governance Kit SHALL
 provide a canonical configuration template containing only approved concise
@@ -277,6 +284,10 @@ inconclusive or failed candidate.
 #### Scenario: Two mapping candidates advance
 - **WHEN** the owner accepts C01 and C02 for controlled evaluation
 - **THEN** C01 is evaluated first as common context, C02 follows only after C01's owner stop, all other candidates remain out of scope, and neither live configuration nor existing guidance changes during evaluation
+
+#### Scenario: Writing guidance matches the output type
+- **WHEN** C01 is visible while an agent writes an OpenSpec artifact or another substantive human- or agent-facing output
+- **THEN** required OpenSpec structure applies only to the OpenSpec artifact, other writing follows its applicable purpose- and audience-specific guidance, and C01 adds no universal fresh-reader purpose, audience, or instruction
 
 #### Scenario: Evaluation harness is uncalibrated
 - **WHEN** the harness cannot distinguish a known compliant fixture from an incomplete, authority-violating, forbidden, or unnecessarily repetitive fixture

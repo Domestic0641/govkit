@@ -1599,7 +1599,11 @@ direct Verify guidance remains `unsupported` because OpenSpec 1.8 exposes no
 Verify-specific guidance channel.
 
 Only C01 and C02 advance to controlled-evaluation planning, in that order. C01
-uses the exact `context` text in Design, including the audited distinction:
+uses the exact corrected `context` text in Design. It scopes required OpenSpec
+structure only to OpenSpec artifacts, directs other substantive writing to the
+applicable guidelines for its actual purpose and audience, and adds no
+universal fresh-reader purpose, audience, or instruction. It also retains the
+audited distinction:
 “Use lists or readable sections—not tables—for findings, decisions, and long
 explanations; reserve tables for compact comparisons or mappings.” C02 uses
 the exact `rules.proposal[0]` text in Design. Candidate projections derive from

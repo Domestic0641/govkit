@@ -1175,3 +1175,72 @@ audit finding.
   remains pending. Human Acceptance 1–2 remain pending. Change Review stops for
   the owner's `update now` or `defer/skip` roadmap decision before acceptance
   readiness can be resolved.
+
+### Feedback Item 1 — scope C01 writing guidance correctly
+
+- **Source and Direction:** The owner corrected C01 sentence 6: required
+  OpenSpec structure applies only to writing inside OpenSpec artifacts; a
+  fresh reader is not the purpose of the writing; the instruction should be to
+  follow the applicable writing guidelines.
+- **Stage 2 assessment:** `accept`; `plan correction`; `no roadmap change`.
+  The prior text incorrectly joined an artifact-only structural obligation to
+  all substantive writing and described “fresh reader” as an authoring purpose
+  rather than a validation perspective. The correction preserves C01's
+  responsibility and table-use intent while making output type, actual purpose,
+  intended audience, canonical writing guidance, and validation roles explicit.
+- **Qualified correction and route:** Revise only C01's exact text, matched
+  fixtures, critical failures, content score, Proposal summary, runtime-
+  integration requirement/scenario, mapping trace, and this record. Preserve
+  C01/C02 selection and order, destinations, owners, metrics, thresholds,
+  removal boundary, configuration/template stops, audit findings, and the
+  pending roadmap-status decision. Return through Change Update and automatic
+  bounded Plan Review, then Change Execute remediation and this originating
+  Change Review.
+
+### Review Finding 2 — do not universalize the fresh-reader check
+
+- **Source and claim:** Context-integrated bounded Plan Review of working
+  correction `5776d29`. The first correction still injected “Use the fresh-
+  reader check” for every substantive human- or agent-facing writing task,
+  while the canonical documentation procedure requires that check only for its
+  applicable documentation scope.
+- **Stage 2 disposition:** `accept`; exact plan correction within the owner's
+  Direction; `no roadmap change`. Remove the fresh-reader instruction from
+  C01. Keep the plan's separately governed fresh-reader evaluation and state
+  only that C01 must not redefine a fresh-reader check as a universal purpose,
+  audience, or instruction.
+- **Affected and preserved state:** Proposal summary, C01 exact text, fixtures,
+  critical failures/content score, runtime-integration requirement/scenario,
+  mapping trace, and this record change. Candidate selection, order,
+  destinations, canonical owners, table rule, metrics, thresholds, no-removal
+  boundary, live-configuration stops, audit evidence, and pending roadmap-
+  status decision remain unchanged.
+
+### Bounded Plan Review return for Feedback Item 1
+
+- **Entry and scope:** Automatic review of the corrected plan at working commit
+  `5776d29` against predecessor `6b3d640`; `bounded` coverage and Focused,
+  context-integrated Stage 1. The review covers only C01's writing-scope
+  semantics and dependent fixtures, failure criteria, requirement, scenario,
+  summaries, and evidence trace.
+- **Finding and correction:** Stage 1 accepted the owner's artifact-scope and
+  actual-purpose/audience distinctions but found the first correction still
+  universalized a fresh-reader instruction. Stage 2 accepted Review Finding 2
+  within the owner's Direction. C01 now injects no fresh-reader instruction;
+  the separately applicable documentation procedure retains that check.
+- **Coherence and authority:** C01 still preserves the OpenSpec/Governance
+  responsibility boundary, project neutrality, applicable writing guidance,
+  and the long-form-table distinction. C02 and every candidate selection,
+  destination, owner, order, metric, threshold, removal, live-configuration,
+  and external-effect boundary are unchanged. `no roadmap change`; the stale
+  roadmap lifecycle-status finding remains pending in the originating Change
+  Review.
+- **Archive applicability:** The runtime-integration capability remains new.
+  All 41 scenario titles at stable predecessor `98623b7` are preserved and only
+  `Writing guidance matches the output type` is added. Exact OpenSpec 1.8.0
+  strict validation and `git diff --check` pass.
+- **Evidence and result:** Automated Evidence 1–2 remain delivered; Automated
+  Evidence 3 remains feasible and pending controlled trials; Automated
+  Evidence 4–6 and Human Acceptance 1–2 remain pending. Result: `Stable`.
+  Change Execute may perform the bounded no-injection delivery reconciliation
+  and return to the originating Change Review.
