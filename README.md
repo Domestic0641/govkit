@@ -8,8 +8,8 @@ The distributable kit lives in two repository namespaces:
 
 - [`.openspec-kit/`](.openspec-kit/) contains the governance contract, shared
   standards, installed-user documentation, and blank templates.
-- [`.agents/skills/osgk-*/`](.openspec-kit/README.md#use-the-primary-actions)
-  contains the eight distributable Governance Kit workflows. Other skill
+- [Kit-delivered `osgk-*` workflows](.openspec-kit/README.md#use-the-primary-actions)
+  are the eight distributable Governance Kit workflows. Other skill
   namespaces in `.agents/skills/` are project-owned and are not distributed by
   the kit.
 
@@ -23,9 +23,12 @@ archived work.
 
 This repository also tracks OpenSpec-generated integration workflows in
 `.agents/skills/openspec-*/`. They support OpenSpec in this source worktree
-and are generated directly by OpenSpec 1.8. They are outside the distributable
-payload. The kit's custom distributable workflows use the distinct
-`.agents/skills/osgk-*/` namespace.
+and are generated directly by the globally resolved, exact required
+`@fission-ai/openspec@1.8.0`. They are outside the distributable payload. The
+kit's custom distributable workflows use the distinct `.agents/skills/osgk-*/`
+namespace. Before maintaining the integration, read the reusable
+[OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md); its
+preflight and source-generation boundaries are mandatory.
 
 For guidance on using the installed kit, start with the
 [kit README](.openspec-kit/README.md). To maintain this repository, read

@@ -21,7 +21,8 @@ Orient before acting:
 - `.agents/skills/openspec-*/` contains OpenSpec-generated integration for this
   source worktree, not custom or distributable Governance Kit workflows. Read
   the source `README.md#generated-openspec-integration` section for the
-  canonical explanation.
+  canonical explanation and `.openspec-kit/docs/openspec-integration.md` before
+  maintaining that integration.
 - Root documentation describes this source repository and its maintenance work;
   the kit's installed-user orientation begins at `.openspec-kit/README.md`.
 - For the project documentation index and links to the local placement map,
@@ -78,6 +79,9 @@ these triggers or when unsure this kernel permits an action.
   decision remains, or a concrete blocker prevents safe progress.
 - Use plain language and follow the
   [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
+- Use the [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md)
+  for the exact runtime prerequisite, generated-workflow ownership, structured
+  diagnostics, feature policy, and transactional archive boundaries.
 - End every final response with the governance footer. For a kernel-only
   related turn, preserve its current fields and update only changed values. If
   no reliable footer exists, read the complete contract. The footer omits

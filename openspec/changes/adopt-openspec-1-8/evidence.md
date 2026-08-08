@@ -2523,3 +2523,77 @@ Rollback is ordinary Git restoration of Change Complete, the focused test,
 task checkboxes, and this evidence section. No real archive, accepted spec,
 roadmap, link, machine-wide configuration, package, or external state requires
 recovery.
+
+## Automated Evidence 6 — durable OpenSpec integration documentation
+
+### Delivered documentation and current-reference audit
+
+- Added `.openspec-kit/docs/openspec-integration.md` as the reusable operational
+  explanation for the exact global `@fission-ai/openspec@1.8.0` prerequisite,
+  contract preflight, supported and selected tools, direct Codex generation,
+  generated-versus-governed ownership, project configuration, guidance
+  evaluation and owner stops, structured diagnostics, feature policy,
+  transactional Archive, troubleshooting, shared-version limitation, and
+  rollback.
+- Updated the source README and agent introduction, installed-kit README,
+  managed agent block and byte-identical template, source documentation index,
+  and local placement map. Project identity remains in project-owned entry
+  points; the reusable guide and managed block remain project-neutral.
+- Audited current root, `docs/`, `.openspec-kit/`, and `osgk-*` Markdown for
+  `.codex/skills`, OpenSpec 1.6 instructions, unprefixed custom workflow paths,
+  private runtime or selector claims, predetermined injection, and manual
+  archive mechanics. No misleading live reference remained. Historical change
+  evidence and archived records were intentionally not rewritten.
+
+### Automated checks
+
+- `node --test tests/openspec-documentation.test.mjs` passed 3/3 focused checks:
+  exact public boundary terms, human and agent discovery links, and byte-equal
+  managed block/template.
+- `node --test tests/*.test.mjs` passed 30/30, including distribution,
+  evaluation harness, archive transaction and rollback, feature policy,
+  diagnostics, and documentation checks.
+- `openspec validate adopt-openspec-1-8 --strict`, `git diff --check`, strict
+  UTF-8 decoding of every changed documentation/test surface, and repository-
+  local target checks for the six source/installed entry points passed.
+- The stale-term search returned no current matches in the audited live
+  surfaces. Links inside the reusable managed-block template are intentionally
+  installation-root-relative and are proved by its byte equality with the live
+  root block rather than resolved relative to the template source directory.
+
+### Consequential fresh-reader result
+
+- Semantic profile `fresh-reader`; Codex harness; requested
+  `gpt-5.6-terra` with medium reasoning; no-history, read-only restricted packet.
+  The actual selector was not visible to the reader, so requested-versus-actual
+  confirmation is limited to the dispatch record.
+- The reader passed compatible exact-1.8.0/Codex operation; wrong or missing
+  runtime; incompatible contract; unsupported, unknown, or global-only tool;
+  supported-but-unselected Pi; payload and ownership separation; structured
+  diagnostics; `skip_specs`, nested progress, and retirement; upstream archive;
+  and rollback scenarios.
+- One medium finding was accepted: the first draft combined the C01 and C02
+  rejection without identifying either candidate. The guide now identifies C01
+  as common `context`, C02 as `rules.proposal`, records that each failed and was
+  rejected, and explains the confirmed no-injection boundary. Two low comments
+  were also corrected by adding the exact selected-Codex generation command and
+  relabeling the source README workflow-index link. A bounded read-only recheck
+  passed with the medium finding resolved and no new contradiction.
+- The restricted reader did not inspect implementation, Git history, active
+  change records, runtime output, or full Governance. Those claims remain
+  supported by the automated suite and earlier evidence, not by this editorial
+  check.
+
+### Improvement, limitations, and rollback
+
+Maintainers now have one discoverable guide that connects runtime admission,
+tool selection, generated and custom ownership, guidance decisions, feature
+policy, and archive behavior. Previously those facts were split across source
+orientation, standards, workflow code, and change evidence, so a fresh reader
+could identify the namespaces but not reconstruct the complete safe operating
+route from one durable explanation. The guide does not bundle OpenSpec, provide
+per-project runtime isolation, implement the future managed-projection
+installer, replace upstream documentation, inject either rejected candidate,
+or authorize lifecycle work. Before acceptance, rollback is ordinary Git
+restoration of the guide, entry-point edits, focused test, task ledger, and
+this evidence to checkpoint `4e24c58`; no global state requires restoration.

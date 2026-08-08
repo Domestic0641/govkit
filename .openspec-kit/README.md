@@ -16,6 +16,13 @@ Everything else belongs to the project. The kit does not own project source,
 documentation, roadmaps, OpenSpec records, or root instructions outside the
 managed `AGENTS.md` block.
 
+OpenSpec is a global prerequisite rather than bundled payload. The current
+contract requires the bare `openspec` command to resolve exact
+`@fission-ai/openspec@1.8.0`. Read [Use OpenSpec with the Governance
+Kit](docs/openspec-integration.md) for preflight, generated-workflow ownership,
+project configuration, diagnostics, feature policy, archive, troubleshooting,
+and rollback.
+
 ## Keep one governed frame visible
 
 The managed kernel carries a reliable frame across related Questions,
@@ -187,6 +194,9 @@ the roadmap.
   profiles, mappings, validation, fallback.
 - [Operations and handoffs](standards/operations-and-handoffs.md): records,
   overlap, working commits, handoffs.
+- [OpenSpec integration](docs/openspec-integration.md): exact runtime and tool
+  contract, generated workflows, guidance evaluation, diagnostics, feature
+  policy, and transactional archive.
 - [Planning and exploration](standards/planning-and-exploration.md): ordinary
   and review-specific Explore composition.
 - [Documentation](standards/documentation.md) and

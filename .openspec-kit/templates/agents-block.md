@@ -48,6 +48,9 @@ these triggers or when unsure this kernel permits an action.
   decision remains, or a concrete blocker prevents safe progress.
 - Use plain language and follow the
   [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
+- Use the [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md)
+  for the exact runtime prerequisite, generated-workflow ownership, structured
+  diagnostics, feature policy, and transactional archive boundaries.
 - End every final response with the governance footer. For a kernel-only
   related turn, preserve its current fields and update only changed values. If
   no reliable footer exists, read the complete contract. The footer omits

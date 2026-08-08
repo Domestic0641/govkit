@@ -12,6 +12,7 @@ worktree.
 | --- | --- |
 | Understand the repository and distributable payload | [Root README](../README.md) |
 | Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.agents/skills/openspec-*/`](../README.md#generated-openspec-integration) |
+| Maintain the exact OpenSpec runtime, generation, and compatibility contract | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Understand active strategy | [OpenSpec Governance Kit v1 roadmap](../roadmaps/openspec-governance-kit-v1-roadmap.md) |
@@ -28,6 +29,7 @@ worktree.
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
 | Configure isolated Stage 1 reviewers and documentation fresh readers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
+| Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
 
 These kit-owned surfaces may change only through governed work that explicitly
