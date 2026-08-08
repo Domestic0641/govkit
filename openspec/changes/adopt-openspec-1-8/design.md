@@ -207,14 +207,16 @@ names.
 
 ### Use OpenSpec configuration as input, not governance
 
-After the bounded session audit is complete and the owner accepts the final
-guidance recommendation, add
+After the bounded session audit is complete, controlled evaluation proves at
+least one candidate, and the owner confirms that item, add
 `.openspec-kit/templates/openspec-config.yaml` as the distributable canonical
 baseline and apply the same approved baseline to this source repository's
-`openspec/config.yaml`. Common context may explain the project-neutral
-OpenSpec/OSGK responsibility and precedence boundary, but it SHALL NOT say that
-an adopter is the source or maintenance home of the kit. Repository identity,
-architecture, commands, paths, and conventions remain project-owned inputs.
+`openspec/config.yaml`. If no candidate is proved and confirmed, create no
+template and leave the source configuration unchanged. Common context may
+explain the project-neutral OpenSpec/OSGK responsibility and precedence
+boundary, but it SHALL NOT say that an adopter is the source or maintenance
+home of the kit. Repository identity, architecture, commands, paths, and
+conventions remain project-owned inputs.
 
 The later installer owns a preservation-aware merge of this template with an
 adopter's existing OpenSpec configuration; adoption does not overwrite or
@@ -469,6 +471,13 @@ required behavior, and a measurable compliance, efficiency, or maintainability
 improvement. `inconclusive` retains the old guidance and requires revision or
 abandonment. `failed` restores or retains the old path and stops. Visibility
 alone never proves improvement.
+
+C01 and C02 both completed controlled evaluation as `failed`, and the owner
+confirmed both rejections with an explicit no-injection direction. Therefore
+no candidate proceeds to duplicate removal, final live migration, or template
+creation. The existing configuration and every retained guidance owner remain
+unchanged; the calibrated harness and evaluation evidence remain durable
+maintenance assets and evidence of the rejected path.
 
 For a proved item, present the exact YAML, raw trials, scores, variability,
 limitations, proposed deletions, retained owners, and rollback to the owner.

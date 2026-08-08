@@ -219,6 +219,107 @@ validation will continue to report the untouched future-plan defect until that
 plan's later Change Update. Neither limitation authorizes execution or weakens
 the exact target and accepted-spec gates.
 
+## Change Update return 2: rejected guidance candidates
+
+- **Correction authority:** Corrected C02 Change Review, the owner's explicit
+  confirmation that C02 is rejected with **no injection**, and the owner's
+  subsequent direction to proceed with the stated Change Update.
+- **Predecessor checkpoint:** `7f51cbf`; clean, unpublished, and absent from
+  remote refs, so amendment is safe.
+- **Implemented label:** Reconcile tasks 8.5–8.6 after C01 and C02 both failed
+  controlled evaluation and were rejected by the owner.
+- **Changed planning paths:** `proposal.md`, `design.md`, `tasks.md`, and
+  `specs/openspec-runtime-integration/spec.md`; lifecycle records are limited
+  to this file and `evidence.md`.
+- **Direct effects:** Template creation and live configuration alignment are
+  now explicitly conditional on at least one proved, owner-confirmed item.
+  With no qualifying item, the plan closes the candidate sequence by retaining
+  all existing guidance and making no injection, removal, consolidation,
+  template, or live-configuration change. Tasks 8.5 and 8.6 record that
+  completed no-op outcome rather than implying an unavailable migration.
+- **Preserved claims:** The OpenSpec 1.8 source-adoption outcome, roadmap trace,
+  exact runtime and supported-tool contracts, generated integration,
+  namespace/distribution result, calibrated harness, raw evaluation evidence,
+  later diagnostics, lifecycle feature policy, transactional archive,
+  documentation, Automated Evidence 1–2 and 4–6, Human Acceptance 1–2,
+  permissions, external-effect boundaries, and retained guidance ownership all
+  remain unchanged.
+- **Invalidated claim:** The earlier plan implied that a distributable config
+  template would be created even if every evaluated instruction candidate was
+  rejected. The completed evidence shows no approved text exists from which
+  such a template could truthfully be built.
+- **Validation and archive applicability:** Target strict validation and
+  `git diff --check` pass. The changed delta belongs to the new
+  `openspec-runtime-integration` capability, so it has no accepted counterpart
+  whose scenarios could be lost; the correction adds the explicit
+  `Every evaluated instruction item is rejected` scenario.
+- **Evidence dependencies and limitations:** C01 and corrected C02 controlled
+  evaluations, their reviews, and both owner dispositions remain the factual
+  basis. No behavioral trial was rerun because the correction changes only
+  the plan's already-observed rejected branch. Automated Evidence 3 now proves
+  evaluation and safe non-adoption, not a successful migration.
+- **Return route:** Automatic bounded Plan Review of this exact correction.
+  Stable review makes task 9.1 the next eligible execution outcome but does
+  not itself authorize that outcome.
+
+### Review Finding 3: Remove the stale accepted-candidate documentation check
+
+- **Source and claim:** Context-integrated Focused Stage 1 found that task 12.4
+  still required a fresh-reader check using “one accepted and one rejected”
+  guidance candidate.
+- **Evidence and assessment:** C01 and C02 are the complete owner-approved
+  evaluation set; both failed and were rejected. No accepted migration exists,
+  and fabricating one for later documentation proof would contradict the
+  owner's no-injection direction and the corrected proposal, design, delta,
+  and tasks 8.5–8.6.
+- **Governing disposition:** `accept`; blocking `plan correction`; no roadmap
+  change. Replace that phrase with the two actual rejected candidates and the
+  confirmed no-injection boundary. No other proof method or documentation
+  scope changes.
+- **Authority and route:** This is an exact local consequence of the already
+  authorized no-injection correction, with no remaining choice. Return it to
+  the same Change Update and then to bounded Plan Review.
+
+### Change Update correction return and bounded recheck
+
+- Task 12.4 now tests the two actual rejected candidates and the confirmed
+  no-injection boundary instead of presuming a successful migration. Review
+  Finding 3 is resolved without changing the documentation scope, proof rigor,
+  roadmap meaning, permissions, external effects, or any implementation path.
+- Coverage remains **bounded** and rigor **Focused**. The automatic Plan Review
+  used context-integrated Stage 1 because this is a known local correction;
+  no isolated reviewer or Explore run was required.
+- Proposal, design, runtime-integration delta, tasks 8.5–8.6 and 12.4, and the
+  owner disposition now agree: evaluation may end with zero adopted items; in
+  that case all guidance is retained and no template or live injection exists.
+- Archive applicability remains safe. The runtime-integration delta is a new
+  capability with no accepted counterpart, and the correction adds rather
+  than removes a scenario. Strict target validation and `git diff --check`
+  pass.
+- Roadmap item 8 remains aligned: OpenSpec 1.8 source adoption continues, the
+  evidence-driven guidance branch safely rejected both candidates, and later
+  diagnostics, lifecycle policy, archive, documentation, and validation work
+  remain sequenced inside the same outcome.
+
+### Evidence and acceptance preview
+
+- Automated Evidence 3 now truthfully demonstrates calibrated evaluation,
+  preserved raw results, owner-confirmed rejection, retained guidance, and
+  absence of unauthorized injection, removal, template, or live-config
+  effects. It no longer presumes a successful migration.
+- Automated Evidence 1–2 and 4–6 retain their prior feasible methods and pass
+  boundaries. Human Acceptance 1–2 remain pending and unchanged; no acceptance
+  is inferred from the candidate dispositions.
+
+## Stable Plan Review decision after no-injection correction
+
+The corrected plan is coherent, roadmap-aligned, archive-applicable, and
+Apply-ready. Review Finding 3 is closed and no further planning correction
+remains. Task 9.1 is the next eligible outcome, but stable Plan Review does not
+authorize it; Change Execute requires separate owner Direction. The
+no-injection decision authorizes no template, live configuration change,
+guidance removal, or consolidation.
+
 ## Change Update packet: global OpenSpec prerequisite
 
 - **Authority:** Owner Direction selected a global OpenSpec installation for

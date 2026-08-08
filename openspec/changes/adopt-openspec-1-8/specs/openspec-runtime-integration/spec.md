@@ -203,12 +203,14 @@ instruction; any such check remains separately governed by the applicable
 documentation procedure.
 
 After final post-audit mapping approval, the distributable Governance Kit SHALL
-provide a canonical configuration template containing only approved concise
-project-neutral context, applicable artifact-specific quality rules under
-`rules`, and applicable additive Apply or Archive advice under matching
-`operations` guidance. Repository-specific identity, architecture, commands,
-paths, and conventions SHALL remain project-owned and SHALL NOT be presented as
-reusable kit defaults.
+provide a canonical configuration template only when controlled evaluation
+proves and the owner confirms at least one concise project-neutral context,
+applicable artifact-specific quality rule under `rules`, or applicable
+additive Apply or Archive item under matching `operations` guidance. When no
+item is proved and confirmed, the template SHALL NOT be created and the live
+source configuration SHALL remain unchanged. Repository-specific identity,
+architecture, commands, paths, and conventions SHALL remain project-owned and
+SHALL NOT be presented as reusable kit defaults.
 
 Context and operation guidance SHALL NOT grant authority, change a resolved
 path or CLI state, satisfy an artifact or task, replace built-in instructions,
@@ -308,6 +310,10 @@ inconclusive or failed candidate.
 #### Scenario: One instruction item is confirmed
 - **WHEN** three-condition evidence classifies an item as proved and the owner confirms it
 - **THEN** only that item's approved duplicate text is retired, the final candidate is rerun, and implementation stops again before preparing the next item
+
+#### Scenario: Every evaluated instruction item is rejected
+- **WHEN** controlled evaluation classifies every approved candidate as failed or inconclusive and the owner confirms that none will be injected
+- **THEN** all existing guidance is retained, no duplicate text is retired, no live guidance is injected, and no distributable configuration template is created
 
 ### Requirement: Owner-reviewed discrete adoption outcomes
 Runtime compatibility, source generation and tool compatibility, custom-skill

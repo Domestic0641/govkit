@@ -51,11 +51,14 @@ mechanics that upstream now provides safely.
   paths, retained owners, removals, fixtures, and proof thresholds through
   Change Update and stable Plan Review before building the evaluation harness
   or migrating any guidance.
-- Add one distributable configuration template and apply only the approved,
-  concise, project-neutral Governance Kit context, per-artifact rules, and
-  Apply/Archive operation guidance to `openspec/config.yaml`; repository-local
-  facts remain project-owned, and Governance remains authoritative for
-  permission and lifecycle routing.
+- If controlled evaluation proves and the owner confirms at least one
+  instruction item, add one distributable configuration template and apply
+  only that approved, concise, project-neutral Governance Kit context,
+  per-artifact rules, and Apply/Archive operation guidance to
+  `openspec/config.yaml`. If no item qualifies, create no template and leave
+  the live configuration unchanged. Repository-local facts remain
+  project-owned, and Governance remains authoritative for permission and
+  lifecycle routing.
 - Evaluate every approved instruction migration through automated baseline,
   injection-only, and final-candidate trials using the same OpenSpec version,
   repository snapshot, task, harness, model, permissions, and scoring rubric.
@@ -248,6 +251,8 @@ mechanics that upstream now provides safely.
   repositories and non-output content, and is treated only as candidate-
   selection evidence. Owner confirmation is required before old text is retired
   or the next item begins; an unproved item is revised, retained, or rejected.
+  If every evaluated item is rejected, all existing guidance is retained and
+  neither the distributable template nor a live injection is created.
 
 ### Automated Evidence 4: OpenSpec 1.8 lifecycle features fail and succeed at the right boundaries
 

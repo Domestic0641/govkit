@@ -2181,3 +2181,42 @@ task 8.1 must not begin.
   not authorize Execute to reinterpret or complete task 8.6 after both
   candidates were rejected; reconciling those tasks requires a separately
   authorized Change Update followed by Plan Review.
+
+## Change Update: no-injection planning reconciliation
+
+- The owner authorized the separately proposed Change Update after confirming
+  that C02, like C01, is rejected and directing **no injection**.
+- The correction makes template creation and live configuration alignment
+  conditional on at least one proved and owner-confirmed instruction item. It
+  records the actual zero-qualifying-item branch: retain all existing guidance,
+  create no template, inject nothing, and perform no removal or consolidation.
+- Tasks 8.5 and 8.6 are complete through that explicit no-op branch. The
+  proposal, design, tasks, and new runtime-integration delta now agree; the
+  source-adoption outcome and all later implementation groups remain intact.
+- No behavior evidence was repeated or invalidated. C01 and corrected C02 raw
+  trials, scores, reviews, and owner dispositions remain the basis for safe
+  non-adoption. Automated Evidence 3 demonstrates evaluation plus safe
+  rejection rather than a successful instruction migration.
+- Strict target validation and `git diff --check` pass. The delta correction
+  affects a new capability with no accepted counterpart and adds an explicit
+  rejected-candidate scenario, so no accepted scenario or meaning is removed.
+- The correction returns automatically to bounded Plan Review. If stable,
+  task 9.1 becomes the next eligible outcome but still requires separate owner
+  Direction to enter Change Execute.
+
+### Bounded Plan Review result
+
+- Automatic Plan Review classified the correction bounded with Focused,
+  context-integrated Stage 1. It found one stale later proof instruction:
+  task 12.4 presumed an accepted migration although the complete candidate set
+  was rejected.
+- The exact correction now makes that documentation check use both rejected
+  candidates and the confirmed no-injection boundary. No documentation scope,
+  roadmap meaning, implementation behavior, permission, or external effect
+  changed.
+- The bounded recheck closes that finding. Strict target validation and
+  `git diff --check` pass; the new-capability delta adds a rejected-candidate
+  scenario and loses no accepted scenario.
+- The plan is stable and Apply-ready. Task 9.1 is the next eligible outcome and
+  requires separate owner Direction to enter Change Execute. All guidance is
+  retained, and no template or live injection is authorized.
