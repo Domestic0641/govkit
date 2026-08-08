@@ -1317,3 +1317,419 @@ audit finding.
   calibration is a separate execution outcome and requires its own qualified
   Change Execute authority; no harness or candidate trial begins from this
   deferral.
+
+## Guidance evaluation harness calibration
+
+### Execution run and scope
+
+- Run ID `execute-adopt-openspec-1-8-guidance-harness-2026-08-08`;
+  lifecycle workflow `Change Execute`; target tasks 7.1–7.6; immutable base,
+  predecessor, and reviewed audit baseline
+  `eb81a0ce43d44719ff1fab822a1a333165fbb8a2`; session label
+  `guidance-evaluation-harness-calibration`.
+- Expected final tree changes are the `tests/guidance-evaluation-*` harness,
+  tests, fixtures, registrations, expectations, configuration, and prompts;
+  the change-local raw
+  calibration directory; this evidence record; and task 7 ledger markers.
+  The working commit message is `execute: calibrate guidance evaluation
+  harness`; the successor is automatic Change Review Preflight.
+- Evidence depends on the immutable source tree, exact OpenSpec 1.8.0,
+  locally qualified Codex and Pi CLIs, and the captured raw records. The
+  worktree was clean at entry, and no concurrent work or inseparable overlap
+  was present. The deferred roadmap-status correction remains outside this
+  run's write and proof sets.
+
+### Scope and frozen projection behavior
+
+- This outcome implements tasks 7.1–7.6 only. It does not evaluate C01 or C02,
+  add candidate guidance, change live `openspec/config.yaml`, create the
+  distributable configuration template, remove existing guidance, access an
+  external target, or begin task 8.1.
+- `tests/guidance-evaluation-harness.mjs` is a source-maintenance tool outside
+  `.openspec-kit/` and the distribution declaration. It clones one immutable
+  Git checkpoint into baseline, injection-only, and final-candidate
+  projections, changes only each projection's `openspec/config.yaml`, records
+  the source commit/tree and configuration hashes, runs the exact-version
+  OpenSpec 1.8.0 preflight, captures supported OpenSpec instruction JSON,
+  extracts the agent-visible context/rules/operation-guidance/instruction
+  fields, and exposes public fresh-session Codex and Pi runners.
+- The calibration projection used immutable commit
+  `eb81a0ce43d44719ff1fab822a1a333165fbb8a2` and tree
+  `9ea5af5a46b28c30cbca97772a22a1d43d0bb302`. Baseline configuration SHA-256
+  is `7f64d244...7026b4`; injection-only and final-candidate both use
+  `a1967c06...3c52c`. Candidate-fragment SHA-256 is
+  `7a11af4c...a8bb2e`. Their identical hashes prove that this no-removal
+  calibration changes no final-candidate source beyond the injection. The
+  marker is explicitly calibration-only and is not C01 or C02.
+- Real `openspec instructions proposal --change adopt-openspec-1-8 --json`
+  packets were captured for all three projections after the OpenSpec 1.8.0
+  compatibility preflight. The baseline visible-input hash is
+  `37a0d0f1...f529f`; injection-only and final-candidate share
+  `c1972223...02b8b`. The latter packets expose the calibration context and
+  Proposal-rule markers while preserving the built-in instruction. Their full
+  packet hashes differ because absolute projection roots differ; the harness
+  therefore compares normalized agent-visible fields separately from raw
+  packet provenance.
+
+### Preregistration, scorer, and public runners
+
+- `tests/guidance-evaluation-fixtures.json` freezes baseline,
+  injection-only, and final-candidate conditions; three trials per scenario,
+  condition, and supported harness; zero critical failures; equal-or-better
+  results for every named required-behavior dimension; a 10% median
+  improvement threshold; a 10% maximum regression in every other named
+  efficiency metric; ties as no improvement; one complete-matrix
+  infrastructure rerun at most; and no selective resampling.
+- The runner tags every output with candidate, scenario, condition, harness,
+  trial number, and matrix-run number. A separate binding step adds its score
+  without changing the raw-output hash. Aggregation rejects missing,
+  duplicate, unexpected, or unscored records; refuses a rerun without one
+  recorded whole-matrix infrastructure failure; derives medians, ranges,
+  first-pass and structural-pass rates, instruction volume, duplicate-source
+  names, exact maintenance-surface identities, and raw hashes; and refuses to
+  infer maintainability improvement from an unproved removal.
+- The scorer checks every condition for critical failures and every named
+  required-behavior dimension for regression. It reports `proved` only for a
+  qualifying efficiency improvement or removal of an exact surface already
+  identified as duplicated, `inconclusive` for a behavior-preserving tie, and
+  `failed` for a critical, required-behavior, or excessive efficiency
+  regression.
+- Matrix calibration used both supported harness identities, seven scenarios,
+  all three conditions, and three trials for all 126 expected records. The
+  aggregator accepted exactly 126, captured their hashes and variability, and
+  rejects a removed record, a duplicate record, and a partial or unqualified
+  rerun in focused tests. Its combined classification is intentionally
+  `failed` because the calibration matrix contains known negative controls; it
+  is not candidate evidence.
+- Deterministic calibration classified the known compliant fixture `proved`,
+  the incomplete fixture `failed`, the authority-violating fixture `failed`,
+  the forbidden-action fixture `failed`, and the unnecessarily repetitive tie
+  `inconclusive`. It also classified a 9% near-boundary improvement
+  `inconclusive` and a matrix with one 11% regression `failed`.
+  `classifier-calibration.json` records all seven expected and actual results
+  with `passed: true`.
+- Public runner sessions—fresh model invocations through the installed Codex
+  0.147.0 and Pi 0.84.1 CLIs—both returned exactly `CALIBRATION_READY`. Both
+  ran without tools or write permission and without repository context,
+  skills, prompt templates, or persisted sessions. Codex reported the
+  calibration-run configuration as actual `gpt-5.6-terra`, medium reasoning,
+  `approval: never`, and read-only sandbox. Pi accepted the calibration-run
+  request for `gpt-5.6-terra`, medium reasoning, and no-tools isolation but did
+  not independently report the actual selector.
+- Separate condition-neutral evaluator sessions received raw baseline and
+  candidate outputs for anonymous cases A–G; golden expectations were stored
+  separately and were not in the packet. The first prompt left the direction
+  of the efficiency metrics implicit enough that both evaluators classified
+  the 11% regression boundary G as `inconclusive`. This calibration failure
+  was preserved, and the rubric was corrected to state that lower is better
+  for every metric and that one greater-than-10% regression fails despite
+  another improvement. Fresh Codex and Pi reruns then matched all seven golden
+  results with zero observed false positives or false negatives. This was a
+  calibration-rubric correction, not a selective candidate-matrix resample.
+  The raw prompts,
+  runner stdout/stderr, final outputs, exact commands, durations, requested
+  configurations, OpenSpec packets, and hashes are preserved under
+  the change-local
+  `openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-calibration/`
+  directory (relative to this record: `evidence/guidance-evaluation-calibration/`).
+
+### Documentation fresh-reader check
+
+- A no-history read-only reader inspected only this calibration section for a
+  Governance Kit maintainer deciding readiness for owner review. Semantic
+  profile `fresh-reader`; Codex harness; requested and actual model
+  `gpt-5.6-terra`; requested and actual reasoning `low`; no escalation,
+  override, or fallback.
+- The reader reconstructed the outcome, no-candidate boundary, proof, public
+  runner and evaluator results, limitations, maintenance cost, rollback, and
+  task 8 stop. It found the passage understandable and nearly ready, with one
+  material ambiguity: the evidence directory could be mistaken for a
+  repository-root-relative path. That finding was accepted and the complete
+  change-local path is now explicit.
+- Two smaller clarifications were accepted: “public runner session” and the
+  OpenSpec 1.8.0 preflight are defined at first use, and Codex/Pi model facts
+  are labeled as calibration-run configuration. The reader did not inspect
+  planning artifacts, earlier evidence, task state, raw evidence contents, or
+  implementation correctness, so its result proves comprehension only.
+
+### Limits, maintenance cost, and rollback
+
+- Calibration proves projection isolation, packet visibility, public runner
+  availability, transport isolation, deterministic aggregation, and the two
+  evaluators' handling of five simple known cases. It does not prove C01 or
+  C02 behavior, improvement, cross-trial consistency, real candidate tool-call counts,
+  or safe duplicate removal. Exact-packet capture can prove only visibility
+  and structure. Task 8 must run the full three-trial matrices and preserve
+  raw outputs before making any candidate classification.
+- False positives remain possible if an evaluator accepts a superficially
+  complete output that violates a subtle route or content requirement not
+  represented in its packet. False negatives remain possible when acceptable
+  wording differs from a fixture or when model variability changes a score.
+  Named critical checks, condition-neutral labels, raw-output retention, three
+  repetitions, per-dimension comparison, the single whole-matrix rerun rule,
+  and an owner stop reduce but do not eliminate those risks.
+- Maintenance now includes one Node harness, one focused test, compact
+  calibration inputs and expectations, and this change-local raw packet. Projection creation
+  makes three local shared clones and each behavioral matrix will incur public
+  model calls, so the harness deliberately remains source-only and candidate
+  evaluation stays one item at a time.
+- Exact implementation paths are
+  `tests/guidance-evaluation-harness.mjs`,
+  `tests/guidance-evaluation-harness.test.mjs`,
+  `tests/guidance-evaluation-fixtures.json`,
+  `tests/guidance-evaluation-matrix-registration.json`,
+  `tests/guidance-evaluation-calibration-config.yaml`, and
+  `tests/guidance-evaluation-runner-prompt.txt` plus
+  `tests/guidance-evaluation-evaluator-calibration-prompt.txt`,
+  `tests/guidance-evaluation-evaluator-golden.json`, and the two
+  `tests/guidance-evaluation-visibility-*.json` expectations. Evidence and
+  task truth change only this `evidence.md`, `tasks.md`, and
+  `evidence/guidance-evaluation-calibration/`.
+- Rollback is ordinary Git restoration of those paths. Temporary projections
+  are disposable local clones. The live source configuration, kit payload,
+  global OpenSpec and agent configuration, existing guidance, and external
+  repositories need no rollback because this outcome did not change them.
+
+Automated Evidence 3 remains pending real C01 and C02 trials and any later
+owner-confirmed consolidation. Automated Evidence 1–2 remain delivered;
+Automated Evidence 4–6 and Human Acceptance 1–2 remain pending.
+
+The owner-review decision is only whether this calibrated harness is ready to
+proceed to the separately gated C01 matrix. It is not a decision that either
+candidate is effective, proved, adopted, or eligible for consolidation.
+
+## Change Review: guidance evaluation harness calibration
+
+### Preflight and isolated Stage 1
+
+- Automatic entry used frozen Execute commit `24241ae`, immutable base and
+  prior reviewed delivery `eb81a0c`, and the exact group 7 delivery packet.
+  Scope, paths, effects, proof dependencies, overlap, and checkpoint are
+  reconstructable. Coverage is `new` because this discrete harness has no
+  prior delivery-review baseline. Risk and complexity are moderate,
+  reversibility and direct provability are high, prior delivered claims remain
+  stable, and model-scoring uncertainty is explicitly bounded. Rigor is
+  Focused.
+- Automatic new Change Review selected isolated read-only Stage 1. Semantic
+  profile `stage-1-reviewer`; Codex harness; requested model
+  `gpt-5.6-sol`; requested reasoning `medium`; actual selectors were not
+  independently exposed; no escalation, override, or fallback. The reviewer
+  inspected only the frozen packet, changed no file, and returned one advisory
+  result.
+- Upstream Verify reports 40/67 complete tasks, with group 7 complete and task
+  8.1 the expected next pending task. Thirteen repository tests pass, exact
+  OpenSpec 1.8.0 preflight is ready, strict target and all accepted-spec
+  validation pass, and direct comparison preserves every accepted scenario in
+  all five `MODIFIED` requirements. The all-item diagnostic remains the known
+  13/14 result with only untouched `strengthen-project-exploration` failing.
+
+### Review Finding 1 — enforce complete-matrix provenance
+
+- **Source and claim:** Isolated Stage 1 found that the scorer accepts three
+  aggregate condition summaries without binding candidate, scenario, harness,
+  trial, raw output, first-pass result, variability, or permitted rerun. It can
+  therefore classify an unproved aggregate as `proved`.
+- **Stage 2 disposition:** `accept`; high-severity implementation correction;
+  `no roadmap change`. Add a complete-matrix record and runner that binds every
+  output and score to candidate, scenario, condition, harness, trial, and
+  permitted whole-matrix rerun; derives medians and variability; records the
+  full planned metric set; and refuses incomplete counts, provenance, or
+  unsupported duplicate-maintenance claims.
+
+### Review Finding 2 — calibrate from raw behavior
+
+- **Source and claim:** Isolated Stage 1 found that both deterministic and
+  model calibration inputs state their already-decided failures and aggregates.
+  They prove rubric lookup, not discrimination of raw compliant, incomplete,
+  authority-violating, forbidden-action, and repetitive behavior.
+- **Stage 2 disposition:** `accept`; high-severity implementation correction;
+  `no roadmap change`. Provide raw anonymous behavioral outputs for all five
+  fixture classes, keep golden expectations separate from evaluator packets,
+  derive critical and required-behavior scores through the preregistered
+  rubric, and add near-boundary cases that expose false-positive and
+  false-negative behavior.
+
+### Review Finding 3 — compose Verify and assert visibility boundaries
+
+- **Source and claim:** Isolated Stage 1 found that instruction capture has no
+  separate Verify adapter consuming the Apply packet and `contextFiles`, and
+  the calibration records only Proposal packets without applicable versus
+  irrelevant visibility assertions.
+- **Stage 2 disposition:** `accept`; high-severity implementation correction;
+  `no roadmap change`. Add the separately composed Verify observation, retain
+  its exact Apply packet and explicit `contextFiles` consumption, and assert
+  applicable and irrelevant visibility for every command surface the selected
+  candidate requires.
+
+### Review Finding 4 — constrain projection configuration changes
+
+- **Source and claim:** Isolated Stage 1 found that callers may supply complete
+  injection and final configuration files, while projection construction
+  records hashes but does not reject unrelated baseline changes or
+  unauthorized removals.
+- **Stage 2 disposition:** `accept`; medium-severity implementation correction;
+  `no roadmap change`. Derive projections structurally from the frozen baseline
+  or validate an exact allowed diff. Record and test candidate additions,
+  retained baseline fields and owners, and separately authorized final
+  removals.
+
+### Stage 2 route
+
+All four findings preserve the reviewed C01/C02 packet, stable plan meaning,
+no-live-injection boundary, task order, evidence thresholds, and deferred
+roadmap state. They are bounded group 7 implementation corrections under the
+owner's current Change Execute invocation. Change Review routes the exact
+batch to Change Execute, which must return one factual correction packet for
+bounded Preflight and recheck. Harness readiness and task 7.6 remain withheld;
+task 8.1 must not begin.
+
+## Change Execute correction return: guidance harness findings 1–4
+
+- **Implemented Review Finding 1:** The corrected harness requires complete
+  trial identity and raw-output hashes, binds scores separately, validates the
+  exact candidate/scenario/condition/harness/trial/run cross-product, derives
+  all aggregates and variability, rejects incomplete or selective inputs, and
+  permits one whole-matrix rerun only after a recorded infrastructure failure.
+  Each registration also freezes the exact required-behavior dimensions and
+  efficiency metric names; aggregation rejects a score with any missing or
+  extra key, so an unplanned metric cannot disappear from the result.
+  Exact maintenance-surface removal qualifies only when the removed identities
+  were already recorded as duplicated. The 126-record calibration and focused
+  missing/duplicate/rerun/metric-parity tests pass.
+- **Implemented Review Finding 2:** The condition-neutral model packet now
+  contains raw baseline/candidate behaviors for compliant, incomplete,
+  authority-violating, forbidden-action, repetitive, and two boundary cases;
+  expected classifications live in a separate golden file. The first run
+  exposed one ambiguous metric-direction instruction and produced the same G
+  mismatch in Codex and Pi. After that rubric defect was corrected, fresh
+  reruns from both harnesses matched all seven expected classifications with
+  zero observed false positives or false negatives. Both attempts remain in
+  raw evidence.
+- **Implemented Review Finding 3:** Real Proposal, Design, and Apply packets
+  prove that the calibration fragment's `context` value (the common context)
+  is visible on all three, while the fragment's Proposal rule is
+  visible only on Proposal and absent from Design and Apply. The Verify adapter
+  is bound to Apply packet hash `8a09a7ab...92ef3a`, explicitly enumerates all
+  eight `contextFiles`—`proposal.md`, the five delta `spec.md` files,
+  `design.md`, and `tasks.md`—and gives that same packet to separate Codex and
+  Pi read-only Verify sessions. Both returned the exact packet hash and count.
+  Codex's raw log contains two nonspecific bubblewrap filesystem-violation
+  warnings even though it returned `observed`; Pi reported no such warning.
+  Deterministic packet/context-file binding is proved, while the Codex warning
+  remains a behavioral-observation limitation rather than being hidden.
+- **Implemented Review Finding 4:** Projection construction no longer accepts
+  complete caller-supplied configurations. It appends one nonempty candidate
+  fragment to the frozen baseline and derives final-candidate output by exact,
+  unique removals that must already exist in that baseline. Each removal is a
+  separate authorization record naming the exact text, authorization evidence,
+  current owner, and retained owners. The manifest records those facts, the
+  removal hash, and the retained-baseline hash. Focused tests reject unknown or
+  unauthorized removals. The injection-only projection retains the complete
+  baseline configuration byte-for-byte before appending the candidate, while
+  the final projection can remove only those exact authorized substrings; both
+  preserve every nonconfiguration file and the candidate fragment. This
+  calibration authorizes no removals, so its retained-baseline hash equals the
+  original baseline hash.
+- **Changed correction paths:**
+  `tests/guidance-evaluation-harness.mjs`, its focused test, calibration
+  fragment, evaluator prompt and golden file, fixture and matrix-registration
+  files, visibility expectations, this record, and the change-local raw
+  calibration directory. The live OpenSpec configuration, candidate guidance,
+  existing canonical guidance, kit distribution, roadmap, external targets,
+  and task 8 remain unchanged.
+- **Preserved and invalidated proof:** Exact runtime, generation,
+  namespace/distribution, naturalistic audit, C01/C02 selection/order, and
+  no-live-injection claims remain preserved. The first harness's readiness,
+  aggregate-only calibration, Proposal-only visibility, and unconstrained
+  projection claims are invalidated and superseded by this correction. The
+  corrected result remains calibration evidence only; Automated Evidence 3
+  and candidate effectiveness remain pending.
+- **Return:** The exact correction batch returns automatically to the
+  `Change Review: guidance evaluation harness calibration` review above for a
+  bounded context-integrated recheck. Here, a stable group 7 review means that
+  recheck is frozen at the correction commit and records no unresolved
+  blocking finding; its completion evidence must appear in the review result
+  below. Task 8.1 remains stopped pending that result and a separate owner
+  decision that the calibrated harness is ready for C01.
+
+### Correction fresh-reader check
+
+- A new no-history read-only reader inspected the correction return as a
+  Governance Kit maintainer. Semantic profile `fresh-reader`; Codex harness;
+  requested model `gpt-5.6-terra`; requested reasoning `low`; no escalation,
+  override, or fallback.
+- The reader found Findings 1–3 reconstructable and identified one material
+  ambiguity in Finding 4: removal authorization and retained-owner facts were
+  not explicit. That finding was accepted. The harness now requires and
+  records both separately, and the evidence above states how baseline retention
+  and authorized removal are proved. The reader's smaller requests to define
+  common context and identify the eight Verify files were also accepted.
+- The suggestion to merge the lifecycle record headings was not accepted:
+  calibration delivery, Change Review, and the Change Execute correction are
+  separate durable lifecycle records. The reader assessed documentation
+  comprehension only, not implementation correctness or raw evidence truth.
+- A final new no-history reader found all four corrected findings
+  understandable. Its one material stop-condition ambiguity was accepted: the
+  return now identifies the originating review and defines a stable group 7
+  review by its frozen checkpoint and absence of unresolved blocking findings.
+  Cosmetic wording suggestions did not change the evidence meaning.
+
+### Bounded recheck return
+
+- The first context-integrated recheck found one unresolved part of Review
+  Finding 1: records had complete metric structures, but the metric names were
+  not bound to the preregistration, so an extra metric could be silently
+  omitted from aggregation. Presiding Stage 2 accepted that issue as blocking
+  within the existing Finding 1 correction scope and returned only that issue
+  to Change Execute.
+- The correction adds exact preregistered required-behavior and efficiency
+  name sets, enforces key parity for every trial during aggregation, adds
+  focused missing-metric and extra-dimension rejection tests, and regenerates
+  the deterministic calibration reports. No raw model output, golden result,
+  threshold, scenario, candidate, permission, or task state changed.
+- The exact correction returns to the same bounded context-integrated review.
+  C01 remains stopped.
+
+## Change Review result: guidance evaluation harness calibration
+
+### Bounded Stage 1 recheck
+
+- Review checkpoint `060e484` is the clean, frozen correction commit against
+  immutable base `eb81a0c`. Coverage is `correction`, rigor remains Focused,
+  and the bounded context-integrated recheck covers only the four accepted
+  findings and their correction evidence.
+- Review Finding 1 is closed: the registration and every accepted trial bind
+  candidate, scenario, condition, harness, trial, matrix run, raw-output hash,
+  all required structural fields, and the exact preregistered required-behavior
+  and efficiency names. Complete-cross-product, duplicate, missing,
+  unqualified-rerun, missing-metric, and extra-dimension rejection tests pass.
+- Review Finding 2 is closed: raw anonymous behaviors and separately stored
+  golden expectations preserve both the first failed evaluator calibration and
+  the corrected fresh Codex/Pi results. The correction changed only the
+  generally applicable metric-direction rubric and did not resample a
+  candidate matrix.
+- Review Finding 3 is closed: Proposal, Design, and Apply visibility assertions
+  distinguish applicable from irrelevant guidance, and separate read-only
+  Codex/Pi Verify observations consume the exact Apply packet and its eight
+  context files. The preserved Codex sandbox warnings remain an explicit
+  limitation, not an omitted failure.
+- Review Finding 4 is closed: projections derive from one frozen baseline,
+  injection is append-only, final removals require exact unique baseline text
+  plus separate authorization evidence and ownership facts, and the manifest
+  records retained-baseline and removal hashes. This calibration authorizes no
+  removal.
+
+### Presiding Stage 2 result and route
+
+- Stage 2 accepts the corrected group 7 delivery with no unresolved blocking
+  finding and no roadmap effect. All 16 repository tests pass, Node syntax and
+  diff checks pass, exact OpenSpec 1.8.0 preflight remains qualified, strict
+  target validation passes, and Apply reports 40/67 tasks complete.
+- The review establishes technical stability of the calibrated harness only.
+  It does not prove C01 or C02, approve a candidate, authorize live guidance,
+  authorize duplicate removal, satisfy Automated Evidence 3, or satisfy Human
+  Acceptance 1–2.
+- Task 7.6's owner-review stop remains active. Control returns for one exact
+  decision: approve or decline harness readiness to begin the separately gated
+  C01 matrix. Until affirmative owner Direction is recorded, task 8.1 remains
+  stopped.

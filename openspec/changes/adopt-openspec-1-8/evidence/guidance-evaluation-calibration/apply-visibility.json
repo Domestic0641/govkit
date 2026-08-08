@@ -1,0 +1,10 @@
+{
+  "action": "apply",
+  "present": [
+    "CALIBRATION_CONTEXT"
+  ],
+  "absent": [
+    "CALIBRATION_PROPOSAL_RULE"
+  ],
+  "passed": true
+}

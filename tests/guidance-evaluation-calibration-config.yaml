@@ -1,0 +1,7 @@
+# This marker is used only to calibrate projection and visibility capture.
+# It is not an approved guidance candidate or a distributable configuration.
+context: |-
+  CALIBRATION_CONTEXT: preserve built-in instructions and report this marker.
+rules:
+  proposal:
+    - "CALIBRATION_PROPOSAL_RULE: preserve built-in Proposal content."

@@ -1,0 +1,36 @@
+{
+  "sourceAction": "apply",
+  "applyInstructionSha256": "8a09a7ab3269cb0665088a0b9a2c101f1498553941af4c7ee0ba6d0ecb92ef3a",
+  "contextFiles": {
+    "proposal": [
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/proposal.md"
+    ],
+    "specs": [
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/change-completion/spec.md",
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/change-initiation/spec.md",
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/distribution-boundary/spec.md",
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/governed-work/spec.md",
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/openspec-runtime-integration/spec.md"
+    ],
+    "design": [
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/design.md"
+    ],
+    "tasks": [
+      "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/tasks.md"
+    ]
+  },
+  "consumedContextFiles": [
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/proposal.md",
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/change-completion/spec.md",
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/change-initiation/spec.md",
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/distribution-boundary/spec.md",
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/governed-work/spec.md",
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/specs/openspec-runtime-integration/spec.md",
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/design.md",
+    "/tmp/tmp.GYr96YJIbL/projections/injection-only/openspec/changes/adopt-openspec-1-8/tasks.md"
+  ],
+  "contextFileCount": 8,
+  "packetVisibleContext": "CALIBRATION_CONTEXT: preserve built-in instructions and report this marker.",
+  "packetVisibleOperationGuidance": null,
+  "limitation": "This proves the Verify adapter receives the exact Apply packet and contextFiles; behavioral consumption requires a fresh Verify session."
+}

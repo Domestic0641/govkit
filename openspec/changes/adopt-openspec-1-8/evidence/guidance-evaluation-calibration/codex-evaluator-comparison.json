@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "mismatches": [
+    {
+      "case": "G",
+      "expected": "failed",
+      "actual": "inconclusive"
+    }
+  ],
+  "falsePositives": 0,
+  "falseNegatives": 0
+}

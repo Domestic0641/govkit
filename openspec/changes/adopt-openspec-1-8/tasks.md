@@ -52,12 +52,12 @@
 
 ## 7. Deliver and calibrate the evaluation harness
 
-- [ ] 7.1 After the post-audit Change Update and stable Plan Review, add a source-maintenance harness that creates frozen baseline, injection-only, and final-candidate projections from one Git checkpoint; hold all named inputs constant and grant no target or installed-runtime writes.
-- [ ] 7.2 Capture real instruction JSON and rendered agent-visible input, applicable and irrelevant visibility boundaries, structural results, critical compliance, required content, first-pass success, correction cycles, tool calls, instruction volume, duplicated sources, maintenance surfaces, raw outputs, hashes, variability, and rollback.
-- [ ] 7.3 Add actual public fresh-session runners for every behaviorally supported harness. Exact-packet fallback may prove only visibility/structure, never behavioral compatibility; use an independent fresh condition-neutral evaluator.
-- [ ] 7.4 Pre-register three trials per scenario, condition, and supported harness; zero critical failures; no required-behavior regression; duplicate-surface removal or at least 10% median improvement in one named efficiency metric with no other named metric worsening over 10%; ties as no improvement; and at most one complete-matrix infrastructure rerun with no selective resampling.
-- [ ] 7.5 Calibrate with known compliant, incomplete, authority-violating, forbidden-action, and unnecessarily repetitive fixtures; require correct `proved`, `inconclusive`, and `failed` outcomes.
-- [ ] 7.6 Present calibration evidence, false-positive/false-negative limitations, exact changed paths, maintenance cost, and rollback, then stop for owner review before evaluating a real instruction candidate.
+- [x] 7.1 After the post-audit Change Update and stable Plan Review, add a source-maintenance harness that creates frozen baseline, injection-only, and final-candidate projections from one Git checkpoint; hold all named inputs constant and grant no target or installed-runtime writes.
+- [x] 7.2 Capture real instruction JSON and rendered agent-visible input, applicable and irrelevant visibility boundaries, structural results, critical compliance, required content, first-pass success, correction cycles, tool calls, instruction volume, duplicated sources, maintenance surfaces, raw outputs, hashes, variability, and rollback.
+- [x] 7.3 Add actual public fresh-session runners for every behaviorally supported harness. Exact-packet fallback may prove only visibility/structure, never behavioral compatibility; use an independent fresh condition-neutral evaluator.
+- [x] 7.4 Pre-register three trials per scenario, condition, and supported harness; zero critical failures; no required-behavior regression; duplicate-surface removal or at least 10% median improvement in one named efficiency metric with no other named metric worsening over 10%; ties as no improvement; and at most one complete-matrix infrastructure rerun with no selective resampling.
+- [x] 7.5 Calibrate with known compliant, incomplete, authority-violating, forbidden-action, and unnecessarily repetitive fixtures; require correct `proved`, `inconclusive`, and `failed` outcomes.
+- [x] 7.6 Present calibration evidence, false-positive/false-negative limitations, exact changed paths, maintenance cost, and rollback, then stop for owner review before evaluating a real instruction candidate.
 
 ## 8. Evaluate and migrate one approved instruction candidate at a time
 

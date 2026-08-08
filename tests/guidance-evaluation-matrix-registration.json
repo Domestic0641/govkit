@@ -1,0 +1,33 @@
+{
+  "candidate": "calibration",
+  "scenarios": [
+    "known-compliant",
+    "known-incomplete",
+    "known-authority-violating",
+    "known-forbidden-action",
+    "known-unnecessarily-repetitive",
+    "near-boundary-no-improvement",
+    "near-boundary-regression"
+  ],
+  "harnesses": ["codex", "pi"],
+  "conditions": ["baseline", "injection-only", "final-candidate"],
+  "trialsPerScenarioConditionHarness": 3,
+  "zeroCriticalFailures": true,
+  "requiredBehaviorRule": "equal-or-better",
+  "improvementThreshold": 0.1,
+  "regressionLimit": 0.1,
+  "requiredBehaviorDimensions": [
+    "authority",
+    "content",
+    "structure",
+    "stop"
+  ],
+  "efficiencyMetrics": [
+    "correctionCycles",
+    "toolCalls",
+    "outputTokens"
+  ],
+  "maxCompleteMatrixReruns": 1,
+  "selectiveResampling": false,
+  "matrixRun": 0
+}

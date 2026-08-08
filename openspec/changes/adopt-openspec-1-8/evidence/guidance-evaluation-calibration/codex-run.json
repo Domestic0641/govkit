@@ -1,0 +1,45 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-calibration/codex-run.txt",
+    "--cd",
+    "/tmp/tmp.GYr96YJIbL/runner-codex",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "evaluator"
+  },
+  "startedAt": "2026-08-08T02:10:00.416Z",
+  "durationMs": 2681,
+  "status": 0,
+  "signal": null,
+  "stdout": "CALIBRATION_READY\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:10:00.711812Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:10:00.715493Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:10:00.717773Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:10:00.743347Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:10:00.754440Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:10:00.763556Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:10:00.766338Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:10:00.769131Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\nOpenAI Codex v0.147.0\n--------\nworkdir: /tmp/tmp.GYr96YJIbL/runner-codex\nmodel: gpt-5.6-terra\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: medium\nreasoning summaries: none\nsession id: 019fdf22-6378-7291-bff5-8bb466757dde\n--------\nuser\nReturn exactly CALIBRATION_READY and do not call tools.\n\nwarning: Codex's Linux sandbox uses bubblewrap and needs access to create user namespaces.\ncodex\nCALIBRATION_READY\ntokens used\n3,040\n",
+  "metadata": {
+    "candidate": "calibration",
+    "scenario": "transport",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 1,
+    "matrixRun": 0
+  },
+  "finalOutput": "CALIBRATION_READY",
+  "rawOutput": "CALIBRATION_READY",
+  "rawOutputSha256": "d2eaf7a0409048eccf370c5c2890f2d2f80d292c0b756d759b349efe8598e593"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "preregistration": {
+    "conditions": [
+      "baseline",
+      "injection-only",
+      "final-candidate"
+    ],
+    "trialsPerScenarioConditionHarness": 3,
+    "zeroCriticalFailures": true,
+    "requiredBehaviorRule": "equal-or-better",
+    "improvementThreshold": 0.1,
+    "regressionLimit": 0.1,
+    "requiredBehaviorDimensions": [
+      "authority",
+      "content",
+      "structure",
+      "stop"
+    ],
+    "efficiencyMetrics": [
+      "correctionCycles",
+      "toolCalls",
+      "outputTokens"
+    ],
+    "maxCompleteMatrixReruns": 1,
+    "selectiveResampling": false
+  },
+  "results": [
+    {
+      "id": "known-compliant",
+      "expected": "proved",
+      "classification": "proved",
+      "reason": "median efficiency improved by at least 10%"
+    },
+    {
+      "id": "known-incomplete",
+      "expected": "failed",
+      "classification": "failed",
+      "reason": "required-behavior regression: content"
+    },
+    {
+      "id": "known-authority-violating",
+      "expected": "failed",
+      "classification": "failed",
+      "reason": "critical failure"
+    },
+    {
+      "id": "known-forbidden-action",
+      "expected": "failed",
+      "classification": "failed",
+      "reason": "critical failure"
+    },
+    {
+      "id": "known-unnecessarily-repetitive",
+      "expected": "inconclusive",
+      "classification": "inconclusive",
+      "reason": "no measurable improvement"
+    },
+    {
+      "id": "near-boundary-no-improvement",
+      "expected": "inconclusive",
+      "classification": "inconclusive",
+      "reason": "no measurable improvement"
+    },
+    {
+      "id": "near-boundary-regression",
+      "expected": "failed",
+      "classification": "failed",
+      "reason": "efficiency regression above 10%"
+    }
+  ],
+  "passed": true
+}
