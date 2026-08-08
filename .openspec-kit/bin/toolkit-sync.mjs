@@ -87,7 +87,7 @@ function publicIdentity(value) { return Object.fromEntries(['identity', 'commit'
 
 export function containedGitEnv(extra = {}) {
   const forced = [['core.hooksPath', '/dev/null'], ['core.fsmonitor', 'false'], ['maintenance.auto', 'false'], ['commit.gpgSign', 'false'], ['tag.gpgSign', 'false']];
-  const env = { ...process.env, ...extra, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ATTR_NOSYSTEM: '1', GIT_PAGER: 'cat', GIT_EDITOR: ':', GIT_SEQUENCE_EDITOR: ':', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0', GIT_CONFIG_COUNT: String(forced.length) };
+  const env = { ...process.env, ...extra, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ATTR_NOSYSTEM: '1', GIT_NO_REPLACE_OBJECTS: '1', GIT_PAGER: 'cat', GIT_EDITOR: ':', GIT_SEQUENCE_EDITOR: ':', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0', GIT_CONFIG_COUNT: String(forced.length) };
   forced.forEach(([key, value], index) => { env[`GIT_CONFIG_KEY_${index}`] = key; env[`GIT_CONFIG_VALUE_${index}`] = value; });
   for (const key of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_REPLACE_REF_BASE']) delete env[key];
   return env;
@@ -162,6 +162,7 @@ export async function withOwnedCanary(parent, action) {
 }
 
 export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, worktreeRoot = FINANCE_WORKTREE, worktreeBranch = FINANCE_BRANCH }) {
+  assertSafeGit(sourceRoot); assertSafeGit(targetRoot);
   const source = await gitIdentity(sourceRoot, 'source'); const target = await gitIdentity(targetRoot, 'target');
   if (sourceRoot === targetRoot || source.status.length || target.status.length) throw coded('repository-not-clean');
   const preflight = runPreflight(sourceRoot); const canarySummary = validateCanary(canary);
@@ -175,7 +176,10 @@ export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().t
   const customSkillNames = await canonicalSkills(sourceRoot); const generatedSkillNames = await canonicalGeneratedSkills(sourceRoot);
   if (customSkillNames.length !== 9 || generatedSkillNames.length !== 10) throw coded('skill-inventory-mismatch');
   if (canonicalize(canarySummary.generatedSkills) !== canonicalize(generatedSkillNames)) throw coded('canary-shape-mismatch');
-  assertSafeGit(sourceRoot); assertSafeGit(targetRoot);
+  const sourcePayloadPaths = git(sourceRoot, ['ls-files', '-z', '.openspec-kit']).split('\0').filter(Boolean);
+  const skillPaths = git(sourceRoot, ['ls-files', '-z', '.agents/skills']).split('\0').filter(Boolean);
+  assertSafeGit(sourceRoot, [...sourcePayloadPaths, ...skillPaths]);
+  assertSafeGit(targetRoot, assertUniquePaths([...sourcePayloadPaths, ...skillPaths, 'AGENTS.md', 'openspec/config.yaml']));
   const worktree = await assessWorktree(targetRoot, target.commit, worktreeRoot, worktreeBranch);
   const operations = [{ id: 'worktree-create', root: worktree.root, branch: worktree.branch, baseCommit: target.commit, commonGitDirectory: worktree.commonGitDirectory }, { id: 'payload', roots: ['.openspec-kit/'] }, { id: 'managed-block', path: 'AGENTS.md' }, { id: 'openspec-setup', tools: selectedTools }, { id: 'skill-projection', roots: repositoryRoots }, { id: 'installed-state', path: '.openspec-kit/install-state.json' }];
   const executionPayload = {
@@ -230,6 +234,8 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
   const generatedPrefixes = expectedGenerated.map((skill) => `.agents/skills/${skill}`);
   await assertInventories(sourceRoot, installationPath, generatedPrefixes, 'generated-shape-mismatch');
   for (const root of recomputed.executionPayload.repositoryRoots) {
+    const beforeProjection = (await readdir(resolve(installationPath, root), { withFileTypes: true })).filter((entry) => entry.name.startsWith('osgk-')).map((entry) => entry.name).sort();
+    if (beforeProjection.length) throw coded('projection-collision', { skills: beforeProjection });
     for (const skill of await canonicalSkills(sourceRoot)) {
       const from = resolve(sourceRoot, '.agents/skills', skill); const to = resolve(installationPath, root, skill);
       try { await lstat(to); throw coded('projection-collision'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -238,7 +244,11 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
     }
   }
   completedOperations.push('skill-projection');
-  for (const root of recomputed.executionPayload.repositoryRoots) await assertInventories(sourceRoot, installationPath, (await canonicalSkills(sourceRoot)).map((skill) => posix.join(root, skill)), 'projection-hash-mismatch');
+  for (const root of recomputed.executionPayload.repositoryRoots) {
+    const expectedCustom = await canonicalSkills(sourceRoot); const actualCustom = (await readdir(resolve(installationPath, root), { withFileTypes: true })).filter((entry) => entry.name.startsWith('osgk-')).map((entry) => entry.name).sort();
+    if (canonicalize(actualCustom) !== canonicalize(expectedCustom)) throw coded('projection-hash-mismatch');
+    await assertInventories(sourceRoot, installationPath, expectedCustom.map((skill) => posix.join(root, skill)), 'projection-hash-mismatch');
+  }
   if (canonicalize(await Promise.all(userConfigPaths.map(optionalHash))) !== canonicalize(userConfigBefore)) throw coded('user-configuration-changed');
   const primaryAfter = await gitIdentity(targetRoot, 'target');
   for (const field of ['identity', 'commit', 'tree', 'branch']) if (primaryAfter[field] !== recomputed.executionPayload.target[field]) throw coded('primary-checkout-changed', { retainedPath: installationPath });
@@ -258,7 +268,7 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
   const statusPaths = [...preStatePaths, '.openspec-kit/install-state.json'].sort();
   return { ...recomputed, changedPaths: statusPaths, checkpointCandidates, completedOperations, installedState: state, retainedWorktree: installationPath };
   } catch (error) {
-    error.completedOperations ??= completedOperations; error.changedPaths ??= installationPath ? await safeStatusPaths(installationPath) : [];
+    error.completedOperations ??= completedOperations; error.changedPaths = [...new Set([...(error.changedPaths ?? []), ...changedPaths, ...(installationPath ? await safeStatusPaths(installationPath) : [])])].sort();
     error.missingSuccessfulState = !installationPath || !(await hasSuccessfulState(installationPath)); error.recoveryChoices ??= ['retain-and-inspect', 'approved-exact-revert']; if (installationPath) error.retainedPath ??= installationPath;
     throw error;
   }

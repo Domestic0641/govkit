@@ -133,3 +133,13 @@ including empty directories and permission modes, and tests both empty-directory
 and directory-mode drift. It delegates state-byte hashing to the target
 repository's `git hash-object --stdin` and verifies that candidate against the
 written file. Status: resolved, pending final bounded re-review.
+
+Final review of `851ab057730e9ac9ea56e7fe6797fc301beafb91`
+accepted three residual defects: replace refs and attributes could affect early
+Git operations before refusal, unexpected `osgk-*` siblings were not rejected,
+and recovery could omit its known write ledger when status failed. The linked
+successor disables replacement objects in every contained Git process, performs
+repository-safety checks before identity reads, checks source and planned target
+attributes before checkout/copy, requires the exact custom-skill sibling set,
+and merges the in-memory write ledger into every failure report. Status:
+resolved, pending bounded re-review.
