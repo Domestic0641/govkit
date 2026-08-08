@@ -168,3 +168,11 @@ successor constructs both environments through `containedGitEnv` and adds a
 full disposable-repository assess/apply test under hostile inherited config,
 repository, worktree, common-directory, namespace, replacement-base, and object
 directory variables. Status: resolved, pending final bounded re-review.
+
+Review of `f55615d53631f07aefd8d9039f13dfd5e0d1b0dd` found the code
+correction sound but the hostile-environment regression non-discriminating
+because its fixture children did not inspect their environments. Both fixture
+preflight and setup executables now fail on any injected hostile Git variable,
+so the full assess/apply case fails against the predecessor boundary and passes
+only when both child processes use the contained environment. Status: resolved,
+pending final bounded re-review.
