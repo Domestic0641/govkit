@@ -28,3 +28,22 @@
   configuration hashes were unchanged, and the root retained device `2049`,
   inode `7090317`, directory type, and mode `0700` before verified cleanup.
   The finding is resolved; no retained path or recovery remains.
+
+## ATI-EXEC-02: Projection inventory selected the filename instead of skill directory
+
+- **Observed:** Approved Finance apply created the isolated worktree, copied the
+  kit, installed the managed block, and generated ten upstream skills. It then
+  stopped before OSGK projection because `canonicalSkills` selected path segment
+  `SKILL.md` rather than the `osgk-*` directory name.
+- **Classification and authority:** Local implementation correction within the
+  stable worktree plan. Correct the segment and add a nine-name regression test.
+  Runtime, classifier, worktree, payload, managed-block, and generation meaning
+  do not change.
+- **Target state:** The worktree and branch are retained at the exact baseline
+  with only untracked approved installation paths. Successful installed state,
+  staging, and checkpoint are absent. The primary checkout remains clean and
+  unchanged. No automatic cleanup or retry is authorized.
+- **Invalidated and preserved proof:** Projection/apply success and the approved
+  plan identities are invalidated by the new source checkpoint. Worktree
+  isolation, exact baseline, source/target identity, canary, runtime, generated
+  shape, cleanup, and primary-checkout preservation evidence remain reliable.

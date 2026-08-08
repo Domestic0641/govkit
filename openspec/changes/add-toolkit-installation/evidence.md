@@ -137,3 +137,15 @@ retained-worktree lifecycle root. Finance remains unchanged.
   passed. The corrected source checkpoint is created immediately after this
   record; its exact commit/tree are reported in the next handoff and linked
   evidence successor.
+
+## Finance apply failure before projection
+
+The first approved worktree apply created branch `codex/toolkit-installation`
+and `/home/ubuntu/Dev/finance-codex-toolkit-installation` from exact baseline
+`45a7cca9`. It copied the kit, wrote `AGENTS.md`, and generated ten upstream
+skills plus `openspec/config.yaml`, then failed before OSGK projection because
+of ATI-EXEC-02. Installed success state, staging, and checkpoint are absent.
+Only approved installation paths are untracked in the retained worktree; the
+primary checkout remains clean on unchanged `main`. Recovery requires separate
+exact authority. The source correction adds a direct nine-skill inventory test
+and creates a new immutable successor; no target retry is inferred.

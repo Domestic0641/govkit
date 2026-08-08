@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { assertUniquePaths, canonicalize, classify, FINANCE_BRANCH, FINANCE_WORKTREE, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
+import { assertUniquePaths, canonicalize, canonicalSkills, classify, FINANCE_BRANCH, FINANCE_WORKTREE, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
 
 const contract = JSON.parse(await readFile('.openspec-kit/config/toolkit-fingerprints.json', 'utf8'));
 
@@ -65,4 +65,11 @@ test('public plan keeps worktree behavior but excludes local Git paths', () => {
   assert.equal(plan.publicPayload.target.primaryRoot, undefined);
   assert.equal(plan.publicPayload.operations[0].root, undefined);
   assert.equal(plan.publicPayload.operations[0].commonGitDirectory, undefined);
+});
+
+test('projection inventory resolves all nine canonical skill directory names', async () => {
+  const skills = await canonicalSkills(process.cwd());
+  assert.equal(skills.length, 9);
+  assert.ok(skills.every((name) => name.startsWith('osgk-')));
+  assert.ok(skills.includes('osgk-toolkit-sync'));
 });

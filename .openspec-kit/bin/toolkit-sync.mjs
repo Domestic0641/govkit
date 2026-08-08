@@ -174,8 +174,8 @@ async function assessWorktree(targetRoot, baseCommit) {
   return { root: pathToFileURL(resolve(FINANCE_WORKTREE)).href, branch: FINANCE_BRANCH, baseCommit, commonGitDirectory: pathToFileURL(await realpath(resolve(targetRoot, common))).href, registration: 'absent', retained: true };
 }
 
-async function canonicalSkills(sourceRoot) {
-  return git(sourceRoot, ['ls-files', '-z', '.agents/skills/osgk-*/SKILL.md']).split('\0').filter(Boolean).map((path) => path.split('/')[3]).sort();
+export async function canonicalSkills(sourceRoot) {
+  return git(sourceRoot, ['ls-files', '-z', '.agents/skills/osgk-*/SKILL.md']).split('\0').filter(Boolean).map((path) => path.split('/')[2]).sort();
 }
 
 async function gitIdentity(root, role) {
