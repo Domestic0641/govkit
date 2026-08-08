@@ -2862,3 +2862,138 @@ this evidence to checkpoint `4e24c58`; no global state requires restoration.
   execution authority for tasks 2.2–2.3 and 13.1–13.4. Change Execute may now
   implement the admitted runtime/diagnostic correction, rerun final proof, and
   return automatically to the originating Change Review.
+
+## Change Execute correction return: Review Findings 1–3
+
+- **Implementation:** The shared preflight now accumulates required version,
+  requested/canonical executable, and detected version as they become known;
+  every structured failure adds its failed contract plus one stable remediation
+  and rerun object. Invalid JSON becomes a contract mismatch rather than an
+  unstructured exception, command failures retain runtime facts, and unexpected
+  errors emit one parseable diagnostic. Identity is re-resolved at preflight
+  completion and a symlink-drift fixture proves the admission check stops when
+  it changes.
+- **Admission boundary:** Operations now requires a fresh preflight before each
+  governed OpenSpec mutation boundary and forbids reusing an earlier success in
+  the same agent run. The integration guide explains that upstream bare commands
+  make this an admission guarantee rather than continuous full-run binding. A
+  focused test verifies Change Initiate, Change Update, Plan Review, Change
+  Execute, Change Review, and Change Complete all route through the shared
+  structured-diagnostics rule.
+- **Focused proof:** `node --test tests/openspec-preflight.test.mjs` passes
+  16/16, including missing, invalid/older/newer, missing-command, malformed and
+  invalid-JSON contract, failed probe, unexpected-error, Doctor/Context,
+  schema/template, identity-drift, complete diagnostic, and lifecycle-admission
+  cases.
+- **Complete proof:** `node --test tests/*.test.mjs` passes 34/34. Exact
+  preflight and target strict validation pass; all 11 accepted specs pass;
+  all-item validation remains 13/14 solely for untouched
+  `strengthen-project-exploration`. Structured Status/Apply remain coherent,
+  strict UTF-8 covers 47 live files, 24 Markdown files have zero broken local
+  targets, and monitored normal OpenSpec/Codex/Pi hashes match before and after.
+- **Corrected diff proof:** The complete historical check from reviewed base
+  `5f95958509fa7916aa4d9a366f56c57e559575b3` reports 45 trailing-whitespace
+  diagnostics across seven files. Every path is inside exactly
+  `openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/`, whose
+  hash/run-bound raw bytes remain preserved. The same historical check excluding
+  only that directory passes for all authored surfaces; current working-tree
+  `git diff --check` also passes.
+- **Effects and limits:** Findings 1–3 are implemented without changing
+  generated upstream skills, raw evidence, live OpenSpec guidance/configuration,
+  accepted specs, roadmap, successor plans, global configuration, package,
+  external targets, or publication state. The shared bare command may still
+  change between admission points; the corrected contract now states that
+  limitation truthfully. Human Acceptance 1–2 remains pending.
+- **Return packet:** Completed labels are Review Findings 1–3 and tasks
+  2.2–2.3/13.1–13.4. Changed delivery paths are
+  `.openspec-kit/bin/openspec-preflight.mjs`,
+  `.openspec-kit/standards/operations-and-handoffs.md`,
+  `.openspec-kit/docs/openspec-integration.md`, and
+  `tests/openspec-preflight.test.mjs`, plus this task/evidence closure. The
+  corrected plan paths are frozen at `faa77a4`. The final Execute checkpoint
+  returns automatically to the originating Change Review for bounded recheck;
+  no acceptance, completion, or archive is inferred.
+
+## Originating Change Review result after Findings 1–3
+
+- **Preflight and Stage 1:** Automatic return from clean Execute correction
+  `a9264f4` to the whole-delivery review opened at `f1e0b72`. Coverage is
+  `bounded` to the corrected preflight, admission rule, integration-guide
+  explanation, focused tests, task/evidence closure, and dependent Automated
+  Evidence 1 and 6 claims. Stage 1 is context-integrated; the earlier isolated
+  reviewer is not resumed or replaced.
+- **Finding 1:** Resolved. The full historical diff check reports exactly 45
+  diagnostics across seven hash/run-bound C01 raw-evidence files, and every
+  diagnostic path is inside the one reviewed exception. The historical
+  authored-surface check excluding only that directory passes. Raw bytes and
+  provenance remain unchanged.
+- **Finding 2:** Resolved. Plan and delivery now make exact runtime identity a
+  per-mutation admission guarantee, require fresh preflight for later governed
+  mutation boundaries, detect identity drift within preflight, and disclaim
+  unsupported continuous binding of upstream bare commands.
+- **Finding 3:** Resolved. Failure payloads accumulate all then-known runtime
+  facts, name failed contracts where applicable, and provide stable remediation
+  and rerun guidance. Malformed JSON, failed probes, unexpected errors, Doctor,
+  Context, schema/template, version, command, and identity-drift paths are
+  focused-test covered.
+- **Independent proof:** Focused preflight tests pass 16/16; the complete suite
+  passes 34/34; exact preflight, Apply 67/67, planning completion, strict target
+  validation, accepted-spec validation, structured context, and working-tree
+  diff hygiene pass. The all-item diagnostic remains the known unrelated
+  13/14 result. No accepted scenario, `skip_specs` conclusion, generated skill,
+  guidance decision, global hash, successor plan, roadmap, external target, or
+  publication state changed.
+- **Stage 2 result:** No new finding. Review Findings 1–3 are closed with `no
+  roadmap change`. Automated Evidence 1–6 is verified with the recorded raw-
+  evidence and shared-`PATH` limitations. The owner-deferred stale roadmap
+  lifecycle wording remains disclosed, so this review makes no current roadmap-
+  alignment claim. Delivery is stable and acceptance-ready.
+
+### Human Acceptance 1 — pending maintainer workflow observation
+
+- **Requested observation:** In a fresh Codex session at this repository,
+  inspect discovered `osgk-*` and `openspec-*` skills, run the exact preflight
+  followed by one Status or Instructions command, and explain which workflows
+  are distributable kit content versus source-generated integration and why
+  OpenSpec itself is a global prerequisite.
+- **Expected result:** The eight `osgk-*` workflows and ten selected
+  `openspec-*` workflows are discoverable without collision; preflight reports
+  exact 1.8.0; `.openspec-kit/` plus `.agents/skills/osgk-*/` are the payload;
+  generated `openspec-*` and the global CLI are not.
+- **Safe alternatives:** Report any discovery, version, or explanation mismatch
+  instead of accepting. A read-only observation may be repeated without
+  changing delivery.
+
+### Human Acceptance 2 — pending ownership decision
+
+- **Requested decision:** Review the Automated Evidence 1–6 summary and decide
+  whether the adoption is usable and sufficiently guarded: OpenSpec owns
+  paths, structured state, validation, feature mechanics, archive transaction,
+  and rollback; OSGK retains authority, review, acceptance, roadmap, links,
+  evidence, and checkpoints; both guidance candidates remain rejected with no
+  injection.
+- **Expected result:** Explicit acceptance of that simplified ownership and its
+  documented limits: exact shared global 1.8.0, fresh admission checks rather
+  than full-run binding, immutable raw-evidence whitespace, no private runtime,
+  no self-update/default store, and no external installation behavior.
+- **Safe alternatives:** Reject or identify one exact remaining concern. Change
+  Complete remains blocked until both Human Acceptance items are explicit and
+  current.
+
+### Owner acceptance result
+
+- On 2026-08-08 the owner explicitly responded **“accept both.”** Human
+  Acceptance 1 and Human Acceptance 2 are accepted without qualification.
+- Human Acceptance 1 records the owner's confirmation of the requested fresh-
+  session workflow observation: the intended `osgk-*` and `openspec-*`
+  discovery, exact OpenSpec 1.8.0 prerequisite, and distributable-versus-
+  generated ownership boundary are usable and understood.
+- Human Acceptance 2 records the owner's acceptance of the simplified lifecycle
+  ownership and documented limits: no guidance injection, exact shared global
+  1.8.0, fresh per-mutation admission rather than continuous executable
+  binding, immutable raw-evidence whitespace, and no private runtime,
+  self-update/default store, external installation, or inferred authority.
+- Change Review is stable and accepted. This decision does not itself
+  synchronize accepted specifications, archive the active change, update the
+  owner-deferred roadmap wording, begin successor work, push, publish, or
+  deploy. Those effects remain gated by `osgk-change-complete`.

@@ -5,15 +5,26 @@ import { delimiter, dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 
-const args = parseArgs(process.argv.slice(2));
+let failureContext = {};
+let args;
+try { args = parseArgs(process.argv.slice(2)); }
+catch (error) { if (error?.osgkReported) process.exit(1); throw error; }
+failureContext.change = args.change;
 const projectRoot = resolve(args.root ?? process.cwd());
 const configPath = resolve(projectRoot, args.config ?? '.openspec-kit/config/openspec-compatibility.json');
 
 try {
   const config = JSON.parse(await readFile(configPath, 'utf8'));
+  failureContext = {
+    ...failureContext,
+    requiredVersion: config.requiredOpenSpecVersion,
+    requestedExecutable: args.executable ?? 'openspec'
+  };
   const executable = await resolveExecutable(args.executable ?? 'openspec');
   const before = await realpath(executable);
+  failureContext.executable = before;
   const version = run(before, ['--version']).stdout.trim();
+  failureContext.detectedVersion = version;
   assertSemver(version, 'detected OpenSpec version');
   if (version !== config.requiredOpenSpecVersion) {
     fail('version_mismatch', { executable: before, detectedVersion: version, requiredVersion: config.requiredOpenSpecVersion });
@@ -22,7 +33,7 @@ try {
   for (const command of config.commands) {
     const result = run(before, [command, '--help'], false);
     if (result.status !== 0 || !result.stdout.includes(`Usage: openspec ${command}`)) {
-      fail('missing_command', { command, executable: before, detectedVersion: version });
+      fail('missing_command', { command, failedContract: `command:${command}` });
     }
   }
 
@@ -30,12 +41,12 @@ try {
   if (!change) fail('missing_change', { message: 'Pass --change <name> to probe structured contracts.' });
   const doctor = probe(before, ['doctor', '--json'], 'doctor', config);
   const doctorErrors = explicitDoctorErrors(doctor);
-  if (doctor.root.healthy === false || doctorErrors.length > 0) fail('doctor_unhealthy', { doctor });
+  if (doctor.root.healthy === false || doctorErrors.length > 0) fail('doctor_unhealthy', { failedContract: 'doctor.health', doctor });
 
   const status = probe(before, ['status', '--change', change, '--json'], 'status', config);
   const context = needsContext(status, projectRoot) ? probe(before, ['context', '--json'], 'context', config) : null;
   if (context && !contextResolvesStatus(context, status, projectRoot)) {
-    fail('context_unresolved', { statusRoot: status.root, context });
+    fail('context_unresolved', { failedContract: 'context.root', statusRoot: status.root, context });
   }
   probe(before, ['instructions', 'apply', '--change', change, '--json'], 'instructionsApply', config);
   probe(before, ['instructions', 'archive', '--change', change, '--json'], 'instructionsArchive', config);
@@ -43,18 +54,18 @@ try {
   const schemas = probe(before, ['schemas', '--json'], 'schemas', config);
   const schema = schemas.find(candidate => candidate?.name === status.schemaName);
   if (!schema || !Array.isArray(schema.artifacts) || schema.source !== 'package') {
-    fail('schema_provenance_mismatch', { schemaName: status.schemaName, schema: schema ?? null });
+    fail('schema_provenance_mismatch', { failedContract: 'schemas.provenance', schemaName: status.schemaName, schema: schema ?? null });
   }
   const templates = probe(before, ['templates', '--schema', status.schemaName, '--json'], 'templates', config);
   for (const artifact of schema.artifacts) {
     const template = templates[artifact];
     if (!template || typeof template.path !== 'string' || template.path.length === 0 || template.source !== schema.source) {
-      fail('template_provenance_mismatch', { schemaName: status.schemaName, artifact, template: template ?? null });
+      fail('template_provenance_mismatch', { failedContract: `templates.${artifact}.provenance`, schemaName: status.schemaName, artifact, template: template ?? null });
     }
   }
 
   const after = await realpath(await resolveExecutable(args.executable ?? 'openspec'));
-  if (after !== before) fail('executable_changed', { before, after });
+  if (after !== before) fail('executable_changed', { failedContract: 'executable.identity', before, after });
   const identity = await packageIdentity(before);
   const repositoryIdentity = run('git', ['rev-parse', '--show-toplevel']).stdout.trim();
   succeed({
@@ -67,7 +78,10 @@ try {
   });
 } catch (error) {
   if (error?.osgkReported) process.exitCode = 1;
-  else fail('preflight_error', { message: error instanceof Error ? error.message : String(error) });
+  else {
+    reportFailure('preflight_error', { message: error instanceof Error ? error.message : String(error) });
+    process.exitCode = 1;
+  }
 }
 
 function parseArgs(values) {
@@ -95,12 +109,15 @@ async function resolveExecutable(name) {
 
 function run(command, commandArgs, checked = true) {
   const result = spawnSync(command, commandArgs, { cwd: projectRoot, encoding: 'utf8', env: process.env });
-  if (checked && result.status !== 0) fail('command_failed', { command, args: commandArgs, status: result.status, stderr: result.stderr.trim() });
+  if (checked && result.status !== 0) fail('command_failed', { failedContract: `command:${commandArgs.join(' ')}`, command, args: commandArgs, status: result.status, stderr: result.stderr.trim() });
   return result;
 }
 
 function probe(executable, commandArgs, contract, config) {
-  const value = JSON.parse(run(executable, commandArgs).stdout);
+  const output = run(executable, commandArgs).stdout;
+  let value;
+  try { value = JSON.parse(output); }
+  catch { fail('contract_mismatch', { failedContract: `${contract}:json`, contract, path: '$', reason: 'invalid_json' }); }
   for (const path of config.structuredContracts[contract] ?? []) requirePath(value, path, contract);
   return value;
 }
@@ -128,7 +145,7 @@ function contextResolvesStatus(context, status, expectedRoot) {
 function requirePath(value, path, contract) {
   let current = value;
   for (const segment of path.split('.')) {
-    if (current === null || typeof current !== 'object' || !(segment in current)) fail('contract_mismatch', { contract, path });
+    if (current === null || typeof current !== 'object' || !(segment in current)) fail('contract_mismatch', { failedContract: `${contract}:${path}`, contract, path });
     current = current[segment];
   }
 }
@@ -154,6 +171,17 @@ function succeed(details) {
 }
 function fail(code, details) {
   const error = new Error(code); error.osgkReported = true;
-  process.stderr.write(`${JSON.stringify({ ok: false, code, ...details }, null, 2)}\n`);
+  reportFailure(code, details);
   throw error;
+}
+function reportFailure(code, details) {
+  const change = failureContext.change ?? '<change-name>';
+  const prerequisite = failureContext.requiredVersion
+    ? `Make exact @fission-ai/openspec@${failureContext.requiredVersion} available through the intended PATH without changing project files.`
+    : 'Correct the reported prerequisite or contract without changing project files.';
+  const remediation = {
+    action: prerequisite,
+    rerun: `node .openspec-kit/bin/openspec-preflight.mjs --change ${change}`
+  };
+  process.stderr.write(`${JSON.stringify({ ok: false, code, ...failureContext, ...details, remediation }, null, 2)}\n`);
 }

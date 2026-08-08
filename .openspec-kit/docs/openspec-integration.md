@@ -9,7 +9,7 @@ OpenSpec is a prerequisite, not part of the kit payload.
 Installations currently require the globally resolved
 `@fission-ai/openspec@1.8.0`. Generated workflows intentionally call the bare
 `openspec` command. Before a governed workflow mutates OpenSpec artifacts or
-lifecycle records, run:
+lifecycle records, run a fresh admission check:
 
 ```sh
 node .openspec-kit/bin/openspec-preflight.mjs --change <change-name>
@@ -23,6 +23,12 @@ when that relationship is missing, ambiguous, or inconsistent. A missing,
 different, or contract-incompatible runtime is a stop: report the detected and
 required versions. Do not install, upgrade, wrap, or rewrite a user's global
 command as an incidental workflow action.
+
+One successful preflight admits only the immediately following governed
+mutation boundary. Run it again before a later governed OpenSpec mutation,
+even in the same agent run. Because generated workflows intentionally retain
+the bare command, the check proves identity within preflight but does not bind
+one executable continuously between checks.
 
 The global prerequisite is shared by every repository on the same `PATH`.
 This kit does not yet provide per-project OpenSpec runtimes. If repositories

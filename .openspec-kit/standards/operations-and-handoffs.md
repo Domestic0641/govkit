@@ -47,7 +47,11 @@ Workflow operators use these commands to establish whether a selected change
 may safely proceed.
 
 Before a governed workflow mutates OpenSpec artifacts or lifecycle records,
-run the kit compatibility preflight for the selected change. The preflight
+run a fresh kit compatibility preflight for the selected change. A successful
+check admits only that mutation boundary; do not reuse it as proof for a later
+governed mutation in the same agent run. Generated workflows retain the bare
+`openspec` command, so this is an admission check rather than a continuous
+full-run executable binding. The preflight
 resolves the exact runtime, consumes `doctor --json`, and stops on an explicit
 unhealthy or error result. Preserve unfamiliar Doctor warnings exactly in the
 result and apply normal governance disposition when they are consequential;
