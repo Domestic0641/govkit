@@ -53,3 +53,10 @@
 - [x] 7.4 After stable target Plan Review and separate exact Execute Direction, exercise the Finance outcome through installed Change Execute and automatic Change Review without inferring acceptance, completion, push, or publication; if authority is absent, report Automated Evidence 4 and source delivery incomplete.
 - [x] 7.5 Re-run checks invalidated by real installation and lifecycle use; record Automated Evidence 4, final Automated Evidence 1-5 mapping, source-ready and Finance checkpoints, `publicPlanId`, selected tools/roots, lifecycle authority/results, absent-surface limitations, and recovery status.
 - [x] 7.6 Create the linked source evidence successor without amending the source-ready commit, confirm implementation/evidence tasks complete, and prepare the automatic source Change Review packet; leave Human Acceptance 1-3, completion, roadmap progression, push, and publication to their owners.
+
+## 8. Resolve source Change Review findings
+
+- [x] 8.1 Bind fresh runtime preflight and the approved canary summary into assessment and delayed apply, with refusal before mutation on any missing or failed admission.
+- [x] 8.2 Enforce callback-neutral Git handling, generated/projection byte validation, user-configuration and primary-checkout preservation, exact scoped staging and index blobs, success-state-last provenance, and structured retained-state recovery reporting.
+- [x] 8.3 Add disposable-repository integration and failure tests that exercise `assess` and `applyApproved`, correct overstated evidence, and link the Finance record-only acceptance correction.
+- [x] 8.4 Respect the owner's Finding 4 `defer` decision: make no roadmap mutation, remove current roadmap-fit claims, and return the consolidated correction to bounded source Change Review without inferring acceptance or completion.

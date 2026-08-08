@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { appendFile, cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { appendFile, cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { isAbsolute, posix, resolve } from 'node:path';
+import { isAbsolute, join, posix, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 
 export const SOURCE_IDENTITY = 'Domestic0641/openspec-governance-kit';
 export const RUNTIME_HELP = 'npm install --global @fission-ai/openspec@1.8.0';
-const PUBLIC_FIELDS = ['schema', 'assessedAt', 'source', 'target', 'worktree', 'classifier', 'operations', 'runtime', 'selectedTools', 'repositoryRoots', 'validation', 'recovery'];
+const PUBLIC_FIELDS = ['schema', 'assessedAt', 'source', 'target', 'worktree', 'classifier', 'operations', 'runtime', 'canary', 'selectedTools', 'repositoryRoots', 'validation', 'recovery'];
 export const FINANCE_WORKTREE = '/home/ubuntu/Dev/finance-codex-toolkit-installation';
 export const FINANCE_BRANCH = 'codex/toolkit-installation';
 
@@ -86,10 +86,66 @@ export function makePlan(executionPayload) {
 function publicIdentity(value) { return Object.fromEntries(['identity', 'commit', 'tree', 'branch'].filter((key) => key in (value ?? {})).map((key) => [key, value[key]])); }
 
 export function containedGitEnv(extra = {}) {
-  const env = { ...process.env, ...extra, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ATTR_NOSYSTEM: '1', GIT_PAGER: 'cat', GIT_EDITOR: ':', GIT_SEQUENCE_EDITOR: ':', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0' };
+  const forced = [['core.hooksPath', '/dev/null'], ['core.fsmonitor', 'false'], ['maintenance.auto', 'false'], ['commit.gpgSign', 'false'], ['tag.gpgSign', 'false']];
+  const env = { ...process.env, ...extra, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ATTR_NOSYSTEM: '1', GIT_PAGER: 'cat', GIT_EDITOR: ':', GIT_SEQUENCE_EDITOR: ':', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0', GIT_CONFIG_COUNT: String(forced.length) };
+  forced.forEach(([key, value], index) => { env[`GIT_CONFIG_KEY_${index}`] = key; env[`GIT_CONFIG_VALUE_${index}`] = value; });
   for (const key of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_REPLACE_REF_BASE']) delete env[key];
   return env;
 }
+
+function sanitizedPreflight(value) {
+  if (value?.ok !== true || value.status !== 'ready') throw coded('runtime-preflight-failed', { preflight: value });
+  return { ok: true, status: 'ready', version: value.version, requiredVersion: value.requiredVersion, packageIdentity: value.packageIdentity, doctor: { healthy: value.doctor?.healthy === true, status: value.doctor?.status ?? [] }, schema: { name: value.schema?.name, source: value.schema?.source, artifacts: value.schema?.artifacts ?? [] }, templates: Object.fromEntries(Object.entries(value.templates ?? {}).map(([id, entry]) => [id, { source: entry.source }])) };
+}
+
+function runPreflight(sourceRoot) {
+  const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', 'add-toolkit-installation'], { encoding: 'utf8', env: { ...process.env, NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' } });
+  let parsed;
+  try { parsed = JSON.parse(result.stdout || result.stderr); } catch { throw coded('runtime-preflight-invalid', { status: result.status }); }
+  if (result.status !== 0) throw coded('runtime-preflight-failed', { preflight: parsed });
+  return sanitizedPreflight(parsed);
+}
+
+function validateCanary(canary) {
+  if (canary?.schema !== 'toolkit-generation-canary/v1' || canary.result !== 'passed' || canary.cleanup !== 'removed' || !Array.isArray(canary.generatedSkills) || canary.generatedSkills.length !== 10 || canary.userConfigurationUnchanged !== true) throw coded('canary-not-approved');
+  return { schema: canary.schema, result: canary.result, generatedSkills: [...canary.generatedSkills].sort(), userConfigurationUnchanged: true, cleanup: 'removed' };
+}
+
+function assertSafeGit(root, plannedPaths = []) {
+  const config = git(root, ['config', '--local', '--no-includes', '--name-only', '--get-regexp', '.*'], false);
+  const names = config.status === 0 ? config.stdout.split(/\r?\n/u).filter(Boolean) : [];
+  const dangerous = names.filter((name) => /^(include\.|core\.(hooksPath|fsmonitor|attributesFile|autocrlf|safecrlf)|filter\.|maintenance\.|commit\.gpgsign|tag\.gpgsign)/iu.test(name));
+  if (dangerous.length) throw coded('git-callback-config', { keys: dangerous.sort() });
+  if (git(root, ['for-each-ref', '--format=%(refname)', 'refs/replace']).trim()) throw coded('git-replacement-active');
+  const common = git(root, ['rev-parse', '--git-common-dir']).trim();
+  if (spawnSync('test', ['-f', resolve(root, common, 'info/grafts')]).status === 0) throw coded('git-grafts-active');
+  if (plannedPaths.length) {
+    const attributes = git(root, ['check-attr', '-a', '--', ...plannedPaths]);
+    if (attributes.split(/\r?\n/u).some((line) => /: (filter|eol|text|working-tree-encoding|ident): (?!unspecified|unset)/u.test(line))) throw coded('git-transform-attribute');
+  }
+}
+
+async function fileInventory(root, prefix) {
+  const base = resolve(root, prefix); const output = [];
+  async function visit(current) {
+    for (const name of (await readdir(current)).sort()) {
+      const path = join(current, name); const info = await lstat(path);
+      if (info.isSymbolicLink() || (!info.isDirectory() && !info.isFile())) throw coded('unsafe-installed-path', { path: posix.join(prefix, relative(base, path).split('\\').join('/')) });
+      if (info.isDirectory()) await visit(path);
+      else output.push({ path: posix.join(prefix, relative(base, path).split('\\').join('/')), hash: createHash('sha256').update(await readFile(path)).digest('hex') });
+    }
+  }
+  await visit(base); return output;
+}
+
+async function assertInventories(sourceRoot, targetRoot, prefixes, code) {
+  for (const prefix of prefixes) {
+    const expected = await fileInventory(sourceRoot, prefix); const actual = await fileInventory(targetRoot, prefix);
+    if (canonicalize(actual) !== canonicalize(expected)) throw coded(code, { prefix });
+  }
+}
+
+async function optionalHash(path) { try { return createHash('sha256').update(await readFile(path)).digest('hex'); } catch (error) { if (error.code === 'ENOENT') return null; throw error; } }
 
 export async function withOwnedCanary(parent, action) {
   const root = await mkdtemp(resolve(parent, 'osgk-canary-'));
@@ -102,9 +158,10 @@ export async function withOwnedCanary(parent, action) {
   }
 }
 
-export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary = null }) {
+export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, worktreeRoot = FINANCE_WORKTREE, worktreeBranch = FINANCE_BRANCH }) {
   const source = await gitIdentity(sourceRoot, 'source'); const target = await gitIdentity(targetRoot, 'target');
   if (sourceRoot === targetRoot || source.status.length || target.status.length) throw coded('repository-not-clean');
+  const preflight = runPreflight(sourceRoot); const canarySummary = validateCanary(canary);
   const compatibility = JSON.parse(await readFile(resolve(sourceRoot, '.openspec-kit/config/openspec-compatibility.json'), 'utf8'));
   const contract = JSON.parse(await readFile(resolve(sourceRoot, '.openspec-kit/config/toolkit-fingerprints.json'), 'utf8'));
   const observations = await observeTarget(targetRoot, contract);
@@ -112,36 +169,47 @@ export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().t
   const selectedTools = compatibility.selectedTools;
   if (!Array.isArray(selectedTools) || selectedTools.length === 0 || selectedTools.some((id) => !compatibility.supportedTools.includes(id))) throw coded('unsupported-selected-tool');
   const repositoryRoots = assertUniquePaths(selectedTools.flatMap((id) => compatibility.toolDiscovery[id]?.repositoryLocalSkillRoots ?? []));
-  const worktree = await assessWorktree(targetRoot, target.commit);
+  if ((await canonicalSkills(sourceRoot)).length !== 9 || (await canonicalGeneratedSkills(sourceRoot)).length !== 10) throw coded('skill-inventory-mismatch');
+  assertSafeGit(sourceRoot); assertSafeGit(targetRoot);
+  const worktree = await assessWorktree(targetRoot, target.commit, worktreeRoot, worktreeBranch);
   const operations = [{ id: 'worktree-create', root: worktree.root, branch: worktree.branch, baseCommit: target.commit, commonGitDirectory: worktree.commonGitDirectory }, { id: 'payload', roots: ['.openspec-kit/'] }, { id: 'managed-block', path: 'AGENTS.md' }, { id: 'openspec-setup', tools: selectedTools }, { id: 'skill-projection', roots: repositoryRoots }, { id: 'installed-state', path: '.openspec-kit/install-state.json' }];
   const executionPayload = {
     schema: 'toolkit-installation-execution-payload/v1', assessedAt, source, target: { ...target, primaryRoot: pathToFileURL(await realpath(targetRoot)).href }, worktree, classifier,
-    operations, runtime: { requiredVersion: compatibility.requiredOpenSpecVersion, compatibilityRevision: compatibility.contractRevision }, canary,
+    operations, runtime: { requiredVersion: compatibility.requiredOpenSpecVersion, compatibilityRevision: compatibility.contractRevision, preflight }, canary: canarySummary,
     selectedTools: [...selectedTools].sort(), repositoryRoots, validation: ['runtime-preflight', 'generated-shape', 'projection-hashes', 'scoped-diff'],
     git: { callbackNeutral: true, configNoSystem: true, attributesNoSystem: true }, recovery: ['retain-and-inspect', 'approved-exact-revert']
   };
   return makePlan(executionPayload);
 }
 
-export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, publicPlanId, assessedAt, canary }) {
-  const recomputed = await assess({ sourceRoot, targetRoot, assessedAt, canary });
+export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, publicPlanId, assessedAt, canary, worktreeRoot = FINANCE_WORKTREE, worktreeBranch = FINANCE_BRANCH }) {
+  const completedOperations = []; const changedPaths = []; let installationPath;
+  try {
+  const recomputed = await assess({ sourceRoot, targetRoot, assessedAt, canary, worktreeRoot, worktreeBranch });
   if (recomputed.executionPlanId !== executionPlanId || recomputed.publicPlanId !== publicPlanId) throw coded('plan-drift');
   if (recomputed.executionPayload.classifier.class !== 'clean-install') throw coded('target-not-installable');
   const installationRoot = new URL(recomputed.executionPayload.worktree.root);
-  const installationPath = installationRoot.pathname;
+  installationPath = installationRoot.pathname;
+  assertSafeGit(targetRoot);
   const worktreeCreate = spawnSync('git', ['-C', targetRoot, 'worktree', 'add', '-b', recomputed.executionPayload.worktree.branch, installationPath, recomputed.executionPayload.worktree.baseCommit], { encoding: 'utf8', env: containedGitEnv() });
   if (worktreeCreate.status !== 0) throw coded('worktree-create-failed', { operation: 'worktree-create', retainedPath: installationPath });
+  completedOperations.push('worktree-create'); assertSafeGit(installationPath);
   const sourceFiles = git(sourceRoot, ['ls-files', '-z', '.openspec-kit']).split('\0').filter(Boolean).filter((path) => path !== '.openspec-kit/install-state.json');
   for (const path of assertUniquePaths(sourceFiles)) {
     const stat = await lstat(resolve(sourceRoot, path));
     if (!stat.isFile() || stat.isSymbolicLink()) throw coded('unsafe-source-payload');
     await mkdir(resolve(installationPath, posix.dirname(path)), { recursive: true });
     await cp(resolve(sourceRoot, path), resolve(installationPath, path), { force: false, errorOnExist: true });
+    changedPaths.push(path);
   }
+  completedOperations.push('payload');
   const managedBlock = await readFile(resolve(sourceRoot, '.openspec-kit/templates/agents-block.md'), 'utf8');
   const agentsPath = resolve(installationPath, 'AGENTS.md');
   try { await lstat(agentsPath); await appendFile(agentsPath, `\n${managedBlock}`); }
   catch (error) { if (error.code !== 'ENOENT') throw error; await writeFile(agentsPath, managedBlock, { flag: 'wx' }); }
+  changedPaths.push('AGENTS.md'); completedOperations.push('managed-block');
+  const userConfigPaths = [resolve(process.env.XDG_CONFIG_HOME ?? resolve(process.env.HOME ?? '', '.config'), 'openspec/config.json'), resolve(process.env.CODEX_HOME ?? resolve(process.env.HOME ?? '', '.codex'), 'config.toml')];
+  const userConfigBefore = await Promise.all(userConfigPaths.map(optionalHash));
   const generationHome = await mkdtemp(resolve(tmpdir(), 'osgk-generation-'));
   try {
     const env = { ...process.env, XDG_CONFIG_HOME: resolve(generationHome, 'xdg'), CODEX_HOME: resolve(generationHome, 'codex'), OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' };
@@ -150,33 +218,67 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
     const setup = spawnSync('openspec', ['init', installationPath, '--tools', recomputed.executionPayload.selectedTools.join(','), '--profile', 'custom', '--no-animation', '--no-copilot-cloud'], { encoding: 'utf8', env });
     if (setup.status !== 0) throw coded('openspec-setup-failed', { operation: 'openspec-init' });
   } finally { await rm(generationHome, { recursive: true, force: true }); }
+  completedOperations.push('openspec-setup');
+  const generatedPrefixes = (await canonicalGeneratedSkills(sourceRoot)).map((skill) => `.agents/skills/${skill}`);
+  await assertInventories(sourceRoot, installationPath, generatedPrefixes, 'generated-shape-mismatch');
   for (const root of recomputed.executionPayload.repositoryRoots) {
     for (const skill of await canonicalSkills(sourceRoot)) {
       const from = resolve(sourceRoot, '.agents/skills', skill); const to = resolve(installationPath, root, skill);
       try { await lstat(to); throw coded('projection-collision'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
       await mkdir(resolve(installationPath, root), { recursive: true }); await cp(from, to, { recursive: true, errorOnExist: true, force: false });
+      changedPaths.push(posix.join(root, skill));
     }
   }
+  completedOperations.push('skill-projection');
+  for (const root of recomputed.executionPayload.repositoryRoots) await assertInventories(sourceRoot, installationPath, (await canonicalSkills(sourceRoot)).map((skill) => posix.join(root, skill)), 'projection-hash-mismatch');
+  if (canonicalize(await Promise.all(userConfigPaths.map(optionalHash))) !== canonicalize(userConfigBefore)) throw coded('user-configuration-changed');
   const primaryAfter = await gitIdentity(targetRoot, 'target');
   for (const field of ['identity', 'commit', 'tree', 'branch']) if (primaryAfter[field] !== recomputed.executionPayload.target[field]) throw coded('primary-checkout-changed', { retainedPath: installationPath });
   if (primaryAfter.status.length) throw coded('primary-checkout-changed', { retainedPath: installationPath });
+  completedOperations.push('preservation');
+  const allowed = ['.openspec-kit/', '.agents/skills/', 'AGENTS.md', 'openspec/config.yaml'];
+  const preStatePaths = parseStatusPaths(git(installationPath, ['status', '--porcelain=v1', '--untracked-files=all']));
+  if (preStatePaths.some((path) => !allowed.some((item) => item.endsWith('/') ? path.startsWith(item) : path === item))) throw coded('scoped-diff-mismatch', { changedPaths: preStatePaths });
+  assertSafeGit(installationPath, [...preStatePaths, '.openspec-kit/install-state.json']);
+  git(installationPath, ['add', '--', ...preStatePaths]);
   const state = { schema: 'toolkit-installation-state/v1', result: 'success', assessedAt, source: recomputed.publicPayload.source, target: recomputed.publicPayload.target, worktree: recomputed.publicPayload.worktree, publicPlanId, runtime: recomputed.publicPayload.runtime, payloadRoots: ['.openspec-kit/'], customSkills: await canonicalSkills(sourceRoot), selectedTools: recomputed.publicPayload.selectedTools, repositoryRoots: recomputed.publicPayload.repositoryRoots, generatedIntegration: { status: 'generated' }, managedBlock: { status: 'installed' }, validation: recomputed.publicPayload.validation };
   await writeFile(resolve(installationPath, '.openspec-kit/install-state.json'), `${JSON.stringify(state, null, 2)}\n`, { flag: 'wx' });
-  return { ...recomputed, changedPaths: sourceFiles, installedState: state, retainedWorktree: installationPath };
+  changedPaths.push('.openspec-kit/install-state.json'); completedOperations.push('installed-state');
+  git(installationPath, ['add', '--', '.openspec-kit/install-state.json']);
+  const statusPaths = [...preStatePaths, '.openspec-kit/install-state.json'].sort();
+  const stagedPaths = git(installationPath, ['diff', '--cached', '--name-only', '-z']).split('\0').filter(Boolean);
+  if (canonicalize(stagedPaths.sort()) !== canonicalize(statusPaths.sort())) throw coded('staging-scope-mismatch', { changedPaths: statusPaths });
+  for (const path of stagedPaths) {
+    const workingBlob = git(installationPath, ['hash-object', '--', path]).trim(); const indexBlob = git(installationPath, ['rev-parse', `:${path}`]).trim();
+    if (workingBlob !== indexBlob) throw coded('index-blob-mismatch', { path });
+  }
+  completedOperations.push('scoped-staging');
+  return { ...recomputed, changedPaths: statusPaths, stagedPaths, completedOperations, installedState: state, retainedWorktree: installationPath };
+  } catch (error) {
+    error.completedOperations ??= completedOperations; error.changedPaths ??= installationPath ? await safeStatusPaths(installationPath) : [];
+    error.missingSuccessfulState = !installationPath || !(await hasSuccessfulState(installationPath)); error.recoveryChoices ??= ['retain-and-inspect', 'approved-exact-revert']; if (installationPath) error.retainedPath ??= installationPath;
+    throw error;
+  }
 }
 
-async function assessWorktree(targetRoot, baseCommit) {
-  try { await lstat(FINANCE_WORKTREE); throw coded('worktree-path-exists'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-  if (git(targetRoot, ['show-ref', '--verify', '--quiet', `refs/heads/${FINANCE_BRANCH}`], false).status === 0) throw coded('worktree-branch-exists');
+async function assessWorktree(targetRoot, baseCommit, worktreeRoot = FINANCE_WORKTREE, worktreeBranch = FINANCE_BRANCH) {
+  try { await lstat(worktreeRoot); throw coded('worktree-path-exists'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (git(targetRoot, ['show-ref', '--verify', '--quiet', `refs/heads/${worktreeBranch}`], false).status === 0) throw coded('worktree-branch-exists');
   const registrations = git(targetRoot, ['worktree', 'list', '--porcelain']).split(/\r?\n/u).filter((line) => line.startsWith('worktree ')).map((line) => resolve(line.slice('worktree '.length)));
-  if (registrations.includes(resolve(FINANCE_WORKTREE))) throw coded('worktree-registration-exists');
+  if (registrations.includes(resolve(worktreeRoot))) throw coded('worktree-registration-exists');
   const common = git(targetRoot, ['rev-parse', '--git-common-dir']).trim();
-  return { root: pathToFileURL(resolve(FINANCE_WORKTREE)).href, branch: FINANCE_BRANCH, baseCommit, commonGitDirectory: pathToFileURL(await realpath(resolve(targetRoot, common))).href, registration: 'absent', retained: true };
+  return { root: pathToFileURL(resolve(worktreeRoot)).href, branch: worktreeBranch, baseCommit, commonGitDirectory: pathToFileURL(await realpath(resolve(targetRoot, common))).href, registration: 'absent', retained: true };
 }
 
 export async function canonicalSkills(sourceRoot) {
   return git(sourceRoot, ['ls-files', '-z', '.agents/skills/osgk-*/SKILL.md']).split('\0').filter(Boolean).map((path) => path.split('/')[2]).sort();
 }
+
+export async function canonicalGeneratedSkills(sourceRoot) { return git(sourceRoot, ['ls-files', '-z', '.agents/skills/openspec-*/SKILL.md']).split('\0').filter(Boolean).map((path) => path.split('/')[2]).sort(); }
+
+function parseStatusPaths(output) { return output.split(/\r?\n/u).filter(Boolean).map((line) => line.slice(3).split(' -> ').at(-1)); }
+async function safeStatusPaths(root) { try { return parseStatusPaths(git(root, ['status', '--porcelain=v1', '--untracked-files=all'])); } catch { return []; } }
+async function hasSuccessfulState(root) { try { return JSON.parse(await readFile(resolve(root, '.openspec-kit/install-state.json'), 'utf8')).result === 'success'; } catch { return false; } }
 
 async function gitIdentity(root, role) {
   const run = (args) => git(root, args).trim();
@@ -211,8 +313,9 @@ function coded(code, details = {}) { const error = new Error(code); error.code =
 
 async function main() {
   const [command, ...rest] = process.argv.slice(2); const args = Object.fromEntries(rest.reduce((pairs, token, index) => token.startsWith('--') ? [...pairs, [token.slice(2), rest[index + 1]]] : pairs, []));
-  if (!['assess', 'apply'].includes(command) || !args.source || !args.target) throw coded('usage', { help: 'toolkit-sync.mjs <assess|apply> --source <root> --target <root> [--assessed-at <UTC>] [--execution-plan <sha256> --public-plan <sha256>]' });
-  const input = { sourceRoot: resolve(args.source), targetRoot: resolve(args.target), assessedAt: args['assessed-at'] };
+  if (!['assess', 'apply'].includes(command) || !args.source || !args.target || !args['canary-summary']) throw coded('usage', { help: 'toolkit-sync.mjs <assess|apply> --source <root> --target <root> --canary-summary <approved-json> [--assessed-at <UTC>] [--execution-plan <sha256> --public-plan <sha256>]' });
+  const canary = JSON.parse(await readFile(resolve(args['canary-summary']), 'utf8'));
+  const input = { sourceRoot: resolve(args.source), targetRoot: resolve(args.target), assessedAt: args['assessed-at'], canary };
   const result = command === 'assess' ? await assess(input) : await applyApproved({ ...input, executionPlanId: args['execution-plan'], publicPlanId: args['public-plan'] });
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }

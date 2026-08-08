@@ -1,11 +1,39 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, symlink } from 'node:fs/promises';
+import { chmod, cp, mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { assertUniquePaths, canonicalize, canonicalSkills, classify, FINANCE_BRANCH, FINANCE_WORKTREE, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
+import { applyApproved, assess, assertUniquePaths, canonicalize, canonicalSkills, classify, FINANCE_BRANCH, FINANCE_WORKTREE, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
 
 const contract = JSON.parse(await readFile('.openspec-kit/config/toolkit-fingerprints.json', 'utf8'));
+const generatedSkills = ['openspec-apply-change', 'openspec-archive-change', 'openspec-continue-change', 'openspec-explore', 'openspec-ff-change', 'openspec-new-change', 'openspec-propose', 'openspec-sync-specs', 'openspec-update-change', 'openspec-verify-change'];
+const customSkills = ['osgk-change-complete', 'osgk-change-execute', 'osgk-change-initiate', 'osgk-change-review', 'osgk-change-update', 'osgk-manage-documentation', 'osgk-plan-review', 'osgk-roadmap-develop', 'osgk-toolkit-sync'];
+const canary = { schema: 'toolkit-generation-canary/v1', result: 'passed', generatedSkills, userConfigurationUnchanged: true, cleanup: 'removed' };
+
+function run(cwd, ...args) { return execFileSync(args.shift(), args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' } }); }
+async function initRepo(root, remote) {
+  await mkdir(root, { recursive: true }); run(root, 'git', 'init', '-q'); run(root, 'git', 'config', 'user.name', 'Toolkit Test'); run(root, 'git', 'config', 'user.email', 'toolkit@example.invalid'); run(root, 'git', 'remote', 'add', 'origin', remote);
+}
+function commitAll(root, message = 'fixture') { run(root, 'git', 'add', '.'); run(root, 'git', 'commit', '-q', '-m', message); }
+async function writePreflight(root, ok = true) {
+  const value = ok ? { ok: true, status: 'ready', version: '1.8.0', requiredVersion: '1.8.0', packageIdentity: '@fission-ai/openspec@1.8.0', doctor: { healthy: true, status: [] }, schema: { name: 'spec-driven', source: 'package', artifacts: ['proposal', 'specs', 'design', 'tasks'] }, templates: { proposal: { source: 'package' }, specs: { source: 'package' }, design: { source: 'package' }, tasks: { source: 'package' } } } : { ok: false, status: 'blocked' };
+  await mkdir(join(root, '.openspec-kit/bin'), { recursive: true }); await writeFile(join(root, '.openspec-kit/bin/openspec-preflight.mjs'), `process.stdout.write(${JSON.stringify(JSON.stringify(value))}); process.exitCode=${ok ? 0 : 1};\n`);
+}
+async function makeIntegrationFixture(base) {
+  const source = join(base, 'source'); const target = join(base, 'target'); const bin = join(base, 'bin'); const worktree = join(base, 'installed');
+  await initRepo(source, 'https://github.com/Domestic0641/openspec-governance-kit.git');
+  await mkdir(join(source, '.openspec-kit/config/openspec-generation/openspec'), { recursive: true }); await mkdir(join(source, '.openspec-kit/templates'), { recursive: true });
+  await cp('.openspec-kit/config/openspec-compatibility.json', join(source, '.openspec-kit/config/openspec-compatibility.json'));
+  await cp('.openspec-kit/config/toolkit-fingerprints.json', join(source, '.openspec-kit/config/toolkit-fingerprints.json'));
+  await writeFile(join(source, '.openspec-kit/config/openspec-generation/openspec/config.json'), '{}\n'); await writeFile(join(source, '.openspec-kit/templates/agents-block.md'), '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\nfixture\n<!-- END OPENSPEC GOVERNANCE KIT -->\n'); await writePreflight(source);
+  for (const skill of [...generatedSkills, ...customSkills]) { await mkdir(join(source, '.agents/skills', skill), { recursive: true }); await writeFile(join(source, '.agents/skills', skill, 'SKILL.md'), `${skill}\n`); }
+  commitAll(source, 'source fixture');
+  await initRepo(target, 'https://github.com/Domestic0641/finance.git'); await writeFile(join(target, 'README.md'), 'product\n'); commitAll(target, 'target fixture');
+  await mkdir(bin, { recursive: true }); const executable = join(bin, 'openspec');
+  await writeFile(executable, `#!/bin/sh\nif [ "$FAKE_OPENSPEC_FAIL" = 1 ]; then exit 23; fi\ntarget="$2"\nmkdir -p "$target/.agents/skills" "$target/openspec"\ncp -R "$FAKE_SKILL_SOURCE"/.agents/skills/openspec-* "$target/.agents/skills/"\nprintf 'schema: spec-driven\\n' > "$target/openspec/config.yaml"\n`); await chmod(executable, 0o755);
+  return { source, target, bin, worktree };
+}
 
 test('canonical GitHub identities accept only credential-free literal transports', () => {
   for (const remote of ['https://github.com/Domestic0641/finance.git', 'git@github.com:Domestic0641/finance.git', 'ssh://git@github.com/Domestic0641/finance.git']) assert.equal(parseGithubIdentity(remote), 'Domestic0641/finance');
@@ -72,4 +100,54 @@ test('projection inventory resolves all nine canonical skill directory names', a
   assert.equal(skills.length, 9);
   assert.ok(skills.every((name) => name.startsWith('osgk-')));
   assert.ok(skills.includes('osgk-toolkit-sync'));
+});
+
+test('assessment binds fresh runtime admission and approved canary into both plans', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-assess-'));
+  try {
+    const fixture = await makeIntegrationFixture(base);
+    const plan = await assess({ sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-08T00:00:00.000Z', canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-install' });
+    assert.equal(plan.executionPayload.runtime.preflight.packageIdentity, '@fission-ai/openspec@1.8.0');
+    assert.equal(plan.publicPayload.runtime.preflight.doctor.healthy, true);
+    assert.deepEqual(plan.publicPayload.canary.generatedSkills, generatedSkills);
+    assert.equal(plan.publicPayload.canary.cleanup, 'removed');
+    await assert.rejects(() => assess({ sourceRoot: fixture.source, targetRoot: fixture.target, canary: null, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-install' }), /canary-not-approved/);
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
+
+test('approved apply validates generated and projected bytes, preservation, scope, and index', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-apply-')); const previous = { PATH: process.env.PATH, FAKE_SKILL_SOURCE: process.env.FAKE_SKILL_SOURCE };
+  try {
+    const fixture = await makeIntegrationFixture(base); process.env.PATH = `${fixture.bin}:${previous.PATH}`; process.env.FAKE_SKILL_SOURCE = fixture.source;
+    const input = { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-08T00:00:00.000Z', canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-install' };
+    const plan = await assess(input); const result = await applyApproved({ ...input, executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId });
+    assert.deepEqual(result.completedOperations, ['worktree-create', 'payload', 'managed-block', 'openspec-setup', 'skill-projection', 'preservation', 'installed-state', 'scoped-staging']);
+    assert.ok(result.stagedPaths.includes('.openspec-kit/install-state.json')); assert.ok(result.stagedPaths.includes('openspec/config.yaml'));
+    assert.equal(run(fixture.target, 'git', 'status', '--porcelain=v1'), '');
+    assert.equal(JSON.parse(await readFile(join(fixture.worktree, '.openspec-kit/install-state.json'))).runtime.preflight.status, 'ready');
+    for (const skill of [...generatedSkills, ...customSkills]) assert.equal(await readFile(join(fixture.worktree, '.agents/skills', skill, 'SKILL.md'), 'utf8'), `${skill}\n`);
+  } finally { process.env.PATH = previous.PATH; if (previous.FAKE_SKILL_SOURCE === undefined) delete process.env.FAKE_SKILL_SOURCE; else process.env.FAKE_SKILL_SOURCE = previous.FAKE_SKILL_SOURCE; await rm(base, { recursive: true, force: true }); }
+});
+
+test('apply failure reports completed operations, changed paths, missing success, and recovery', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-failure-')); const previous = { PATH: process.env.PATH, FAKE_SKILL_SOURCE: process.env.FAKE_SKILL_SOURCE, FAKE_OPENSPEC_FAIL: process.env.FAKE_OPENSPEC_FAIL };
+  try {
+    const fixture = await makeIntegrationFixture(base); process.env.PATH = `${fixture.bin}:${previous.PATH}`; process.env.FAKE_SKILL_SOURCE = fixture.source;
+    const input = { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-08T00:00:00.000Z', canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-failure' };
+    const plan = await assess(input); process.env.FAKE_OPENSPEC_FAIL = '1';
+    await assert.rejects(() => applyApproved({ ...input, executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }), (error) => {
+      assert.equal(error.code, 'openspec-setup-failed'); assert.deepEqual(error.completedOperations, ['worktree-create', 'payload', 'managed-block']); assert.ok(error.changedPaths.length > 0); assert.equal(error.missingSuccessfulState, true); assert.deepEqual(error.recoveryChoices, ['retain-and-inspect', 'approved-exact-revert']); return true;
+    });
+    await assert.rejects(readFile(join(fixture.worktree, '.openspec-kit/install-state.json')), /ENOENT/);
+  } finally { process.env.PATH = previous.PATH; for (const key of ['FAKE_SKILL_SOURCE', 'FAKE_OPENSPEC_FAIL']) previous[key] === undefined ? delete process.env[key] : process.env[key] = previous[key]; await rm(base, { recursive: true, force: true }); }
+});
+
+test('assessment rejects local Git callbacks and failed runtime admission', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-refusal-'));
+  try {
+    const fixture = await makeIntegrationFixture(base); run(fixture.target, 'git', 'config', 'core.hooksPath', '.hooks');
+    await assert.rejects(() => assess({ sourceRoot: fixture.source, targetRoot: fixture.target, canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-refusal' }), /git-callback-config/);
+    run(fixture.target, 'git', 'config', '--unset', 'core.hooksPath'); await writePreflight(fixture.source, false); commitAll(fixture.source, 'break preflight');
+    await assert.rejects(() => assess({ sourceRoot: fixture.source, targetRoot: fixture.target, canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-refusal' }), /runtime-preflight-failed/);
+  } finally { await rm(base, { recursive: true, force: true }); }
 });

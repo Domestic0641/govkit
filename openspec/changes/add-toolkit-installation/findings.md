@@ -55,7 +55,9 @@
 - **Disposition:** Accept. This is a blocking implementation-only contradiction, not cured by the successful manually governed Finance run.
 - **Class and route:** Change Execute remediation under the existing exact source execution authority, followed by the originating Change Review.
 - **Required result:** Fresh accepted preflight at assessment and delayed apply, complete sanitized runtime result, exact approved canary summary bound into canonical plans, and refusal before mutation on any gap.
-- **Status:** Open; correction waits on the roadmap-effect decision below.
+- **Status:** Resolved in the linked source correction. Assessment and delayed
+  apply now execute the accepted preflight, sanitize and bind its result, require
+  the approved ten-skill canary summary, and refuse gaps before mutation.
 
 ## Review Finding 2: Advertised preservation and validation safeguards are not implemented
 
@@ -64,7 +66,12 @@
 - **Disposition:** Accept. Current Git state proves the observed Finance installation, not the reusable safeguard contract.
 - **Class and route:** Change Execute remediation under existing authority, followed by the originating Change Review.
 - **Required result:** Implement the reviewed Git containment, validations-before-success, completed-operation and changed-path accounting, and exact recovery output.
-- **Status:** Open; correction waits on the roadmap-effect decision below.
+- **Status:** Resolved in the linked source correction. The helper now refuses
+  local callback, filter, transform, signing, replacement, and graft surfaces;
+  forces callback-neutral Git process configuration; validates generated and
+  projected bytes, user configuration, primary-checkout identity, scoped paths,
+  staged blobs, and exact inventories; writes success state last; and reports
+  completed operations, changed paths, retained state, and recovery choices.
 
 ## Review Finding 3: Completion and test-coverage claims are overstated
 
@@ -72,7 +79,10 @@
 - **Evidence:** Forty-three repository tests pass, but only nine directly target Toolkit Sync and none exercises `assess` or `applyApproved`; the final evidence maps runtime admission, delayed apply, callback containment, preservation, validation, failure injection, and structured recovery to tests that do not exist.
 - **Disposition:** Accept. Checkboxes and Automated Evidence 1–3/5 cannot remain passing until focused integration/failure tests prove the corrected helper.
 - **Class and route:** Reopen affected execution tasks/evidence during the consolidated Change Execute remediation; preserve observed real-use facts separately.
-- **Status:** Open; source delivery is not acceptance-ready.
+- **Status:** Resolved in the linked source correction. The Toolkit Sync suite
+  now contains 13 tests, including four disposable-repository integration and
+  failure cases that call `assess` and `applyApproved`; the full suite passes
+  47/47. Evidence claims below are narrowed to those observed checks.
 
 ## Review Finding 4: Canonical roadmap item 9 and next-action pointer are stale
 
@@ -90,8 +100,13 @@
 - **Evidence:** Finance Human Acceptance 1 records the post-review owner decision as passed, but the later Independent Change Review section still says Human Acceptance 1 remains pending.
 - **Disposition:** Accept as a local record correction preserving the actual owner decision and viewport waiver.
 - **Class and route:** Correct through the Finance Change Review record owner. Because source `b294603` names the existing Finance checkpoint, preserve it and create one linked Finance record successor; then update the source evidence link during consolidated remediation.
-- **Status:** Open; no acceptance inference or delivery mutation is required.
+- **Status:** Resolved by linked Finance record-only successor
+  `65964a162de9934110ef56964253227b859bb1db`; no delivery behavior or acceptance
+  decision changed.
 
 ## Source Change Review Stage 2 stop
 
-Findings 1–3 and 5 have exact corrections and routes. The owner chose `defer`, so Finding 4 records standalone divergence and no roadmap mutation. Existing exact execution authority now resumes the non-roadmap correction sequence. Acceptance, completion, archive, push, publication, and worktree cleanup remain unauthorized.
+Findings 1–3 and 5 are resolved. The owner chose `defer`, so Finding 4 records
+standalone divergence and no roadmap mutation. The linked source correction is
+ready for the originating bounded Change Review. Acceptance, completion,
+archive, push, publication, and worktree cleanup remain unauthorized.
