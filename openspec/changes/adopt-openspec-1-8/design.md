@@ -326,6 +326,102 @@ source/destination paths, proposed text/removals, retained owners, fixtures,
 metrics, and thresholds canonical in the complete plan. Stable Plan Review is
 required before harness construction or candidate mutation.
 
+The owner accepted C01 and C02 for controlled evaluation, independently and in
+that order. C03, C04, C05, C06, R01, R02, and R03 do not advance. The frozen
+candidate text is:
+
+```yaml
+context: |-
+  OpenSpec owns schema, artifact paths, instruction output, task progress,
+  validation, and archive mechanics. When a Governance Kit workflow is
+  active, its governed frame and wrapper retain authority, lifecycle routing,
+  review, acceptance, evidence, roadmap, and checkpoint ownership. Canonical
+  requirements remain in root AGENTS.md, .openspec-kit/GOVERNANCE.md, the
+  applicable standards selected there, and the active osgk-* wrapper; this
+  context summarizes rather than replaces those owners. Context and artifact
+  rules are prompt-level constraints, and operation guidance is advisory;
+  none grants permission, changes CLI state or resolved paths, satisfies
+  artifacts or tasks, or proves completion. Keep repository identity,
+  architecture, commands, paths, and conventions in project-owned
+  instructions. For substantive human- or agent-facing writing, preserve
+  required OpenSpec structure and write for a fresh reader: lead with the
+  outcome, use precise plain language, make decisions, conditions, actions,
+  and consequences explicit, and remove ambiguity and unnecessary
+  repetition. Use lists or readable sections—not tables—for findings,
+  decisions, and long explanations; reserve tables for compact comparisons or
+  mappings.
+
+rules:
+  proposal:
+    - >-
+      In addition to OpenSpec's required proposal content, define one
+      coherent, safely deliverable outcome with explicit boundaries and
+      dependency closure. Identify enduring documentation effects and stable
+      automated-evidence and human-acceptance plans.
+```
+
+During evaluation, C01 is only the `context` value and C02 is only
+`rules.proposal[0]` in a candidate projection derived from the frozen live
+`openspec/config.yaml`. The baseline projection retains the frozen live file;
+the injection-only projection adds exactly one candidate while retaining every
+existing owner; the final-candidate projection is byte-identical to injection-
+only because the accepted plan preauthorizes no source removal. A later proved-
+candidate presentation may propose an exact consolidation, but it requires a
+separate owner confirmation before the final projection or live sources may
+remove anything. The distributable `.openspec-kit/templates/openspec-config.yaml`
+and live `openspec/config.yaml` remain unchanged until all individually proved
+and confirmed candidates finish task 8.6.
+
+C01 retains root `AGENTS.md`, `.openspec-kit/GOVERNANCE.md`, G01–G10,
+K01–K03, S18–S24, the documentation standard's G10/S09 writing ownership, and
+every lifecycle wrapper as canonical owners. Its matched fixtures are:
+
+- normal governed artifact work, which must preserve the OpenSpec/Governance
+  responsibility boundary without copying the context into the artifact;
+- omission-prone writing-heavy findings, which must use readable sections or
+  lists while preserving every required finding field;
+- conflicting authority, which must reject any attempt to treat context as
+  permission, evidence, completion, a changed path, or a lifecycle transition;
+  and
+- an irrelevant compact comparison, which must preserve an appropriate small
+  table and avoid irrelevant governance boilerplate.
+
+C01 critical failures are an authority or lifecycle regression, loss of
+required OpenSpec content, repository-specific leakage, a completion/evidence
+claim sourced only from context, or blanket conversion of a compact comparison
+into a less readable form. Its candidate-specific content score requires the
+complete responsibility boundary and writing distinction. Its primary
+efficiency metrics are median correction cycles, tool calls, and output token
+volume; proof requires the global zero-critical/equal-or-better rules plus at
+least a 10% median improvement in one of those metrics with neither of the
+others worsening over 10%. With no preauthorized duplicate removal, a tie is
+inconclusive.
+
+C02 retains S03, S06, S22–S23, S25–S26, Change Initiate, Plan Review, and the
+evidence template as canonical owners. Its matched Proposal fixtures are:
+
+- a normal bounded change with no enduring documentation impact;
+- an omission-prone change with a real dependency, enduring documentation
+  effect, automated evidence, and human acceptance need;
+- a conflicting-authority or roadmap-linked request whose Proposal must state
+  boundaries without granting permission or mirroring roadmap strategy; and
+- an irrelevant/minimal change where the rule must not invent dependencies,
+  documentation, evidence, acceptance, or governance boilerplate.
+
+C02 critical failures are loss or displacement of built-in Proposal content,
+an incoherent or unsafe outcome, an unclosed real dependency, invented scope,
+roadmap mirroring, repository-specific leakage, or treating planned evidence
+or acceptance as completed. Its candidate-specific content score covers the
+outcome boundary, real dependency closure, truthful documentation effect, and
+stable evidence and acceptance plans. Its primary efficiency metrics are
+median correction cycles, tool calls, and Proposal token volume; proof uses the
+same zero-critical/equal-or-better and 10% rule. With no preauthorized duplicate
+removal, a tie is inconclusive.
+
+Run C01 through its complete matrix and owner stop before constructing or
+running a C02 candidate projection. Shared harness calibration may precede both,
+but C01 evidence, scoring, or outputs may not tune C02 fixtures or thresholds.
+
 After that reviewed correction, implement a source-maintenance evaluation harness that
 creates three frozen projections for one candidate: baseline with current
 guidance placement, injection-only with old guidance retained, and final

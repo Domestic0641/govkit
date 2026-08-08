@@ -216,8 +216,7 @@ mechanics that upstream now provides safely.
   qualification, harness, fixture, calibration, and evaluation sessions so
   controlled tests do not stand in for ordinary work, and do not treat earlier
   workflow behavior as current runtime evidence. For each finally selected
-  item then made exact by
-  Change Update and stable Plan Review, use an
+  item then made exact by Change Update and stable Plan Review, use an
   automated harness to create frozen
   baseline, injection-only, and final-candidate projections; capture the exact
   instruction JSON and combined agent-visible text; run matched fresh-agent
@@ -228,6 +227,12 @@ mechanics that upstream now provides safely.
   volume, duplicated sources, and maintenance surfaces. Test Verify separately
   against the Apply instruction result it requests, distinguishing raw-packet
   visibility from explicit `contextFiles` consumption.
+- **Selected candidates:** Evaluate C01 common responsibility, precedence, and
+  fresh-reader writing context first, followed only after its required owner
+  stop by C02 Proposal governance-quality rules. Test each item independently
+  in an owned projection of `openspec/config.yaml`; do not change the live
+  source configuration or create the distributable template during evaluation.
+  No existing guidance is a preauthorized removal for either candidate.
 - **Expected result:** Every injection appears only in its supported output and
   every proposed governance deletion has a retained owner. The final candidate
   has no critical failure, is equal or better on every required behavior, and

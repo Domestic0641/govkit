@@ -1558,7 +1558,7 @@ path, removal, retained owner, fixture, metric, threshold, and order exact;
 stable Plan Review must approve that correction before any harness or candidate
 implementation begins.
 
-## Naturalistic audited recommendation awaiting owner disposition
+## Accepted naturalistic recommendation and controlled-evaluation packet
 
 The expanded audit freezes 30 ordinary Codex sessions across the complete
 locally available exact-root window through the original audit cutoff. It
@@ -1569,7 +1569,8 @@ repository-work sessions contribute coverage; it is not adaptively replaced.
 Full selection, per-session findings, unavailable output, duplicate-target
 limitations, and pre/post-generation provenance are recorded in `evidence.md`.
 
-The authoritative candidate statuses are:
+The owner accepted the recommendation on 2026-08-08. The authoritative
+candidate dispositions are:
 
 1. **C01 — Common responsibility and precedence context:** `supported for
    controlled evaluation`. Cross-family outputs repeatedly use Markdown tables
@@ -1597,13 +1598,18 @@ authority, warnings, recovery, roadmap effects, or checkpoint order. R03
 direct Verify guidance remains `unsupported` because OpenSpec 1.8 exposes no
 Verify-specific guidance channel.
 
-The exact recommendation is to advance only C01 and C02 to controlled-
-evaluation planning. Owner Direction is required to accept, reject, or revise
-advancement for C01 and C02 separately and record each final disposition. Do
-not advance C03, C04, C05, C06, R01, R02, or R03 on this evidence.
-`Supported for controlled evaluation` is diagnostic selection, not adoption or
-proof. After the decision, Change Update must make only the accepted
-candidates' exact wording, paths, retained owners, fixtures, metrics,
-thresholds, and order canonical, followed by stable Plan Review. No
+Only C01 and C02 advance to controlled-evaluation planning, in that order. C01
+uses the exact `context` text in Design, including the audited distinction:
+“Use lists or readable sections—not tables—for findings, decisions, and long
+explanations; reserve tables for compact comparisons or mappings.” C02 uses
+the exact `rules.proposal[0]` text in Design. Candidate projections derive from
+the frozen live `openspec/config.yaml`; no live configuration or distributable
+template changes during evaluation. No source removal is preauthorized, so
+injection-only and final-candidate projections are initially byte-identical.
+Canonical owners, candidate-specific fixtures, failures, metrics, the 10%
+threshold, and the C01-before-C02 stop are exact in Design.
+
+This acceptance is diagnostic selection, not adoption or proof. Change Update
+and stable Plan Review must finish before harness construction. No
 configuration, injected guidance, source removal, harness, external effect, or
-group 7 work is authorized now.
+group 7 work is authorized by the acceptance itself.

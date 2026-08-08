@@ -185,6 +185,16 @@ Plan Review. The complete plan SHALL name every selected candidate, exact inject
 text, source/destination path, removal, retained owner, fixture, metric,
 threshold, and order before harness construction or candidate mutation begins.
 
+The accepted evaluation set SHALL contain only C01 common responsibility,
+precedence, and fresh-reader writing context followed by C02 Proposal
+governance-quality rules. Each SHALL be evaluated independently in baseline,
+injection-only, and final-candidate projections derived from the same frozen
+source configuration. No existing guidance SHALL be removed in an evaluation
+projection without a later exact proved-item presentation and separate owner
+confirmation. The live source configuration and distributable template SHALL
+remain unchanged until the individually proved and confirmed sequence is
+complete.
+
 After final post-audit mapping approval, the distributable Governance Kit SHALL
 provide a canonical configuration template containing only approved concise
 project-neutral context, applicable artifact-specific quality rules under
@@ -263,6 +273,10 @@ inconclusive or failed candidate.
 #### Scenario: Mapping candidates are approved
 - **WHEN** the owner dispositions the audited high-effort mapping recommendation
 - **THEN** candidate implementation remains blocked until exact scope and proof rules pass Change Update and stable Plan Review
+
+#### Scenario: Two mapping candidates advance
+- **WHEN** the owner accepts C01 and C02 for controlled evaluation
+- **THEN** C01 is evaluated first as common context, C02 follows only after C01's owner stop, all other candidates remain out of scope, and neither live configuration nor existing guidance changes during evaluation
 
 #### Scenario: Evaluation harness is uncalibrated
 - **WHEN** the harness cannot distinguish a known compliant fixture from an incomplete, authority-violating, forbidden, or unnecessarily repetitive fixture

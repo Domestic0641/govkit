@@ -1064,5 +1064,61 @@ audit finding.
   universe provenance rather than sampled exclusions.
 - **Limitations:** This was documentation comprehension only. It did not
   validate session evidence, canonical sources, or behavioral improvement and
-  cannot approve a candidate or authorize implementation. Task 6.6 remains
-  incomplete until the owner records final candidate disposition.
+  cannot approve a candidate or authorize implementation. At the time of the
+  check, task 6.6 remained incomplete pending owner disposition.
+
+## Owner disposition and Change Update entry
+
+- **Direction:** On 2026-08-08 the owner stated, “i accept the
+  recommendations,” after receiving the separate C01 and C02 decision request.
+- **Disposition:** C01 and C02 are accepted only for controlled-evaluation
+  planning, independently and in that order. C03, C04, C05, C06, R01, R02,
+  and R03 do not advance. Acceptance is not adoption, proof, live injection,
+  source removal, harness authority, or permission for an external effect.
+- **Exact correction:** Design now freezes the complete YAML text, C01 and C02
+  projection destinations, no-removal default, retained canonical owners,
+  matched fixtures, critical failures, metrics, global thresholds, rollback
+  boundary, and C01-before-C02 stop. Proposal, the runtime-integration delta,
+  Tasks, and the mapping record are reconciled to that decision.
+- **Return route:** Change Update followed by automatic Plan Review. Harness
+  construction remains blocked until the corrected plan is stable.
+
+## Bounded Plan Review: selected guidance candidates
+
+- **Entry and baseline:** Automatic Plan Review of Change Update working commit
+  `8cb780a` against immutable execution checkpoint `0bc29b5`. The prior stable
+  plan and accepted roadmap outcome remain the review baseline.
+- **Scope classification:** `bounded`. Exact changed surfaces and effects are
+  known: C01 and C02 wording, projection destinations, order, retained owners,
+  fixtures, critical failures, metrics, thresholds, and the no-removal/live-
+  configuration stop. No prior delivered behavior, roadmap meaning,
+  permission, external effect, or acceptance claim changes.
+- **Rigor and Stage 1:** `Focused`, context-integrated. The correction is
+  reversible and directly reviewable but has bounded authority, focus, and
+  evidence-design risks. Stage 1 finds no material defect. C01 distinguishes
+  long-form findings from compact comparisons and remains subordinate to
+  Governance. C02 is additive to built-in Proposal content. Each candidate has
+  matched normal, omission-prone, conflicting-authority, and irrelevant
+  coverage, explicit critical failures, and the existing preregistered global
+  thresholds. No isolated reviewer is dispatched for bounded automatic Plan
+  Review.
+- **Stage 2 disposition:** No correction item remains. The owner Direction is
+  represented exactly: C01 first, then the C01 owner stop, then C02. C03, C04,
+  C05, C06, R01, R02, and R03 remain out of scope. Evaluation uses frozen
+  projections only; existing guidance, the live source configuration, and the
+  future distributable template do not change. No removal is preauthorized.
+- **Archive applicability:** The runtime-integration capability is new. Direct
+  comparison with immutable base `0bc29b5` preserves all 40 prior scenario
+  titles and adds only `Two mapping candidates advance`; exact OpenSpec 1.8.0
+  strict validation passes.
+- **Roadmap and evidence preview:** Roadmap item 8 still owns the same measured
+  instruction-migration outcome and installation-successor boundary; `no
+  roadmap change`. Automated Evidence 1–2 remain delivered. Automated Evidence
+  3 remains feasible but pending harness calibration and individual candidate
+  trials. Automated Evidence 4–6 and Human Acceptance 1–2 remain pending. The
+  acceptance of candidates for testing is not Human Acceptance of delivery.
+- **Validation and result:** Planning is complete, strict target validation and
+  `git diff --check` pass, and the worktree contains only the review-owned
+  evidence amendment before checkpointing. Result: `Stable`. Execution may
+  resume only to record task 6.7 completion and stop before the separately
+  gated harness-calibration outcome.
