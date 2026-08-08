@@ -1122,3 +1122,56 @@ audit finding.
   evidence amendment before checkpointing. Result: `Stable`. Execution may
   resume only to record task 6.7 completion and stop before the separately
   gated harness-calibration outcome.
+
+## Guidance audit and disposition execution return
+
+- **Completed result:** Tasks 6.1–6.7 are complete. The naturalistic audit,
+  controlled-test exclusion, owner acceptance, exact C01/C02 packet, Change
+  Update, and stable bounded Plan Review are durable.
+- **Scope and effects:** This execution return changes only the task 6.7 ledger
+  marker and this evidence record. It creates no harness, candidate projection,
+  configuration value, template, guidance removal, external effect, or group 7
+  work.
+- **Next gate:** The complete guidance-audit outcome returns automatically to
+  Change Review. Harness calibration remains a separate owner-reviewed outcome
+  after that review and its normal execution authority.
+
+## Change Review: guidance audit and disposition outcome
+
+- **Preflight:** Automatic entry from Execute checkpoint `a4907d3`, with audit
+  baseline `0bc29b5` and stable corrected-plan checkpoint `98623b7`. This is a
+  new discrete delivery outcome under Focused review, so Preflight selected one
+  isolated read-only Stage 1 reviewer.
+- **Profile truth:** semantic profile `stage-1-reviewer`; Codex harness;
+  requested model `gpt-5.6-sol`; requested reasoning `medium`; actual model and
+  reasoning selectors were not exposed. No escalation, override, or fallback
+  occurred. The reviewer inspected only the frozen plan/delivery packet and
+  roadmap item 8, changed no file, and did not inspect raw sessions or any
+  controlled test, qualification, canary, or harness output.
+
+### Review Finding 1 — stale roadmap lifecycle status
+
+- **Source and claim:** Isolated Stage 1 at delivery `a4907d3`. Roadmap item 8
+  still says the complete plan is “under correction” and execution awaits
+  stable Plan Review, while the evidence records completed Change Update,
+  stable Plan Review, task 6.7 closure, and current Change Review.
+- **Affected surface and evidence:** Only roadmap item 8's lifecycle-status
+  sentence and this review record. The item identity, objective, outcome,
+  dependencies, boundaries, sequence, and installation-successor relationship
+  remain unchanged.
+- **Stage 2 assessment:** The claim is correct and blocks roadmap-alignment and
+  acceptance readiness. Classification: `strategic correction`, limited to a
+  factual roadmap-layer lifecycle-status update; recommendation: `update now`.
+  Disposition: `pending owner decision`. Change Review has no roadmap mutation
+  authority. `defer/skip` would retain an explicit temporary divergence and
+  remove the current roadmap-alignment claim.
+- **Injection-packet result:** No material defect. C01/C02 text, destination,
+  order, owners, fixtures, metrics, thresholds, no-removal default, controlled-
+  test exclusions, task truth, evidence truth, and no-live-injection/no-harness
+  stops pass. Exact OpenSpec 1.8.0 strict validation and the prior direct
+  scenario-preservation check remain valid.
+- **Limitations and gate:** The isolated review did not independently replay
+  naturalistic session evidence or behavioral trials. Automated Evidence 3
+  remains pending. Human Acceptance 1–2 remain pending. Change Review stops for
+  the owner's `update now` or `defer/skip` roadmap decision before acceptance
+  readiness can be resolved.
