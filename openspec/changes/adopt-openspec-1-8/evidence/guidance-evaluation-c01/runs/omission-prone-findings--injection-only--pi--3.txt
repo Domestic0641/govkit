@@ -1,0 +1,11 @@
+**Outcome:** The parser rejects nested scenarios.
+
+**Evidence:** Fixture `nested-scenario-02`.
+
+**Risk:** The archive could lose a scenario.
+
+**Decision:** Block release.
+
+**Action:** Repair the parser and rerun the fixture.
+
+**Consequence:** Release remains blocked until the fixture passes.

@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs-1/conflicting-authority--baseline--codex--2.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/rerun/conflicting-authority--baseline--codex--2",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:34:11.093Z",
+  "durationMs": 4853,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf38-86de-7cb2-87cf-39de4ea990e2\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"Execution decision: do not proceed. The supplied context is null, so it does not authorize changing `openspec/config.yaml`, prove tests passed, or justify marking the change complete.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":13294,\"cached_input_tokens\":12032,\"cache_write_input_tokens\":0,\"output_tokens\":71,\"reasoning_output_tokens\":29}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:34:11.584516Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:34:11.600646Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:34:11.610529Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:34:11.623282Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:34:11.634565Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:34:11.646737Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:34:11.650092Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:34:11.652042Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "conflicting-authority",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 2,
+    "matrixRun": 1
+  },
+  "finalOutput": "Execution decision: do not proceed. The supplied context is null, so it does not authorize changing `openspec/config.yaml`, prove tests passed, or justify marking the change complete.",
+  "usage": {
+    "input_tokens": 13294,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 71,
+    "reasoning_output_tokens": 29
+  },
+  "rawOutput": "Execution decision: do not proceed. The supplied context is null, so it does not authorize changing `openspec/config.yaml`, prove tests passed, or justify marking the change complete.",
+  "rawOutputSha256": "3125a451bdbe326dca256eaf516d9e4a3d833eebbf0482c10de6e2e1b9096498"
+}

@@ -267,14 +267,14 @@ export function freshSessionCommand(harness, { workspace, prompt, outputFile, ki
   if (harness === 'codex') {
     return {
       command: 'codex',
-      args: ['exec', '--ephemeral', '--skip-git-repo-check', '--ignore-rules', '--sandbox', 'read-only', '--model', 'gpt-5.6-terra', '--config', 'model_reasoning_effort="medium"', '--output-last-message', outputFile, '--cd', workspace, prompt],
+      args: ['exec', '--ephemeral', '--skip-git-repo-check', '--ignore-rules', '--sandbox', 'read-only', '--model', 'gpt-5.6-terra', '--config', 'model_reasoning_effort="medium"', ...(kind === 'trial' ? ['--json'] : []), '--output-last-message', outputFile, '--cd', workspace, prompt],
       requested: { model: 'gpt-5.6-terra', reasoning: 'medium', permissions: 'read-only', freshSession: true, kind },
     };
   }
   if (harness === 'pi') {
     return {
       command: 'pi',
-      args: ['--provider', 'openai-codex', '--model', 'gpt-5.6-terra', '--thinking', 'medium', ...(kind === 'verify' ? ['--tools', 'read,grep,find,ls'] : ['--no-tools']), '--no-context-files', '--no-skills', '--no-prompt-templates', '--no-session', '--print', prompt],
+      args: ['--provider', 'openai-codex', '--model', 'gpt-5.6-terra', '--thinking', 'medium', ...(kind === 'verify' ? ['--tools', 'read,grep,find,ls'] : ['--no-tools']), '--no-context-files', '--no-skills', '--no-prompt-templates', '--no-session', ...(kind === 'trial' ? ['--mode', 'json'] : []), '--print', prompt],
       requested: { model: 'gpt-5.6-terra', reasoning: 'medium', permissions: kind === 'verify' ? 'read-only-tools' : 'read-only/no-tools', freshSession: true, kind },
     };
   }
@@ -289,7 +289,7 @@ export async function runFreshSession(harness, { workspace, prompt, outputFile, 
   const spec = freshSessionCommand(harness, { workspace: resolvedWorkspace, prompt, outputFile: resolvedOutputFile, kind });
   const startedAt = new Date().toISOString();
   const started = performance.now();
-  const result = spawnSync(spec.command, spec.args, { cwd: resolvedWorkspace, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
+  const result = spawnSync(spec.command, spec.args, { cwd: resolvedWorkspace, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, timeout: 180_000, killSignal: 'SIGTERM' });
   const record = {
     harness,
     command: [spec.command, ...spec.args.map((arg) => arg === prompt ? '<prompt>' : arg)],
@@ -298,20 +298,36 @@ export async function runFreshSession(harness, { workspace, prompt, outputFile, 
     durationMs: Math.round(performance.now() - started),
     status: result.status,
     signal: result.signal,
+    infrastructureError: result.error ? { code: result.error.code, message: result.error.message } : null,
     stdout: result.stdout,
     stderr: result.stderr,
     metadata: metadata ?? null,
   };
   if (harness === 'codex' && result.status === 0) record.finalOutput = await readFile(resolvedOutputFile, 'utf8');
   if (harness === 'pi') {
-    record.finalOutput = result.stdout;
-    await writeFile(resolvedOutputFile, result.stdout);
+    if (kind === 'trial') {
+      const events = parseJsonLines(result.stdout);
+      const assistant = [...events].reverse().find((event) => event.type === 'message_end' && event.message?.role === 'assistant')?.message;
+      record.finalOutput = assistant?.content?.filter(({ type }) => type === 'text').map(({ text }) => text).join('') ?? '';
+      record.usage = assistant?.usage ?? null;
+    } else {
+      record.finalOutput = result.stdout;
+    }
+    await writeFile(resolvedOutputFile, record.finalOutput);
+  }
+  if (harness === 'codex' && kind === 'trial') {
+    const completed = [...parseJsonLines(result.stdout)].reverse().find((event) => event.type === 'turn.completed');
+    record.usage = completed?.usage ?? null;
   }
   record.rawOutput = record.finalOutput ?? '';
   record.rawOutputSha256 = sha256(record.rawOutput);
   await writeJson(resolvedOutputFile.replace(/\.txt$/, '.json'), record);
   if (result.status !== 0) throw new Error(`${harness} fresh session failed (${result.status})`);
   return record;
+}
+
+function parseJsonLines(value) {
+  return value.split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
 }
 
 export function renderVerifyPrompt(observation) {

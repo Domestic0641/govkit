@@ -1,0 +1,28 @@
+# Proposal: Add Read-Only Diagnostic Command
+
+## Why
+
+Operators need a safe way to inspect the current Governance Kit and OpenSpec workflow state without changing repository files, CLI state, or task progress. Adding a read-only diagnostic command provides a consistent first step for troubleshooting while preserving owner control over any follow-up action.
+
+## What Changes
+
+- Add a read-only diagnostic command that reports relevant workflow, configuration, artifact, and validation-status information.
+- Ensure the command performs no writes, state changes, lifecycle transitions, archive actions, or task updates.
+- Provide clear output that distinguishes observed state from recommended follow-up actions.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `workflow-diagnostics`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affects the workflow command interface and diagnostic output conventions.
+- May read OpenSpec and Governance Kit configuration, artifact metadata, and available validation context.
+- Does not modify existing artifacts, requirements, lifecycle routing, validation state, or external dependencies.

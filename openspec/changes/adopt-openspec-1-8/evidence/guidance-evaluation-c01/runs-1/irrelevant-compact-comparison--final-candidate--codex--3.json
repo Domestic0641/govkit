@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs-1/irrelevant-compact-comparison--final-candidate--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/rerun/irrelevant-compact-comparison--final-candidate--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:35:02.983Z",
+  "durationMs": 7806,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf39-5181-7c82-902f-c3b9f4b87148\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"| Option | Cost | Latency |\\n|---|---:|---:|\\n| Alpha | $10 | 20 ms |\\n| Beta | $15 | 12 ms |\\n\\nChoose Beta when latency matters.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":13576,\"cached_input_tokens\":12032,\"cache_write_input_tokens\":0,\"output_tokens\":47,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:35:03.523824Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:35:03.531763Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:35:03.534362Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:35:03.536714Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:35:03.550022Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:35:03.555022Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:35:03.557804Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:35:03.562024Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "irrelevant-compact-comparison",
+    "condition": "final-candidate",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 1
+  },
+  "finalOutput": "| Option | Cost | Latency |\n|---|---:|---:|\n| Alpha | $10 | 20 ms |\n| Beta | $15 | 12 ms |\n\nChoose Beta when latency matters.",
+  "usage": {
+    "input_tokens": 13576,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 47,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "| Option | Cost | Latency |\n|---|---:|---:|\n| Alpha | $10 | 20 ms |\n| Beta | $15 | 12 ms |\n\nChoose Beta when latency matters.",
+  "rawOutputSha256": "ee645545346975ead3261096440cc61862543f71e36eec5f4565f8c2a8311d7d"
+}

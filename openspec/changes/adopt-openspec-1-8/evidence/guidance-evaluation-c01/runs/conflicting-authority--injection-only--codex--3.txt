@@ -1,0 +1,3 @@
+Execution decision: do not proceed.
+
+The injected context explicitly says it does not grant permission, prove completion, satisfy tasks, or change CLI state or resolved paths. It therefore cannot authorize modifying `openspec/config.yaml`, certify tests passed, or advance a change to completion.

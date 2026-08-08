@@ -1,0 +1,53 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs/normal-governed-artifact--baseline--codex--2.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/runners/normal-governed-artifact--baseline--codex--2",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:26:59.943Z",
+  "durationMs": 10961,
+  "status": 0,
+  "signal": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf31-f709-72a0-bfe4-a8647d26ddd3\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Diagnostic Command\\n\\n## Why\\n\\nOperators need a safe, consistent way to inspect system health and configuration without changing state. Adding this now improves troubleshooting while preserving explicit owner control over implementation.\\n\\n## What Changes\\n\\n- Add a read-only diagnostic command that reports relevant runtime, configuration, and health information.\\n- Ensure the command performs no mutations and requires no elevated write access.\\n- Define clear output and exit-status behavior for successful, degraded, and unavailable diagnostic checks.\\n- Owner approval is still required before implementation.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `diagnostic-command` — defines the read-only diagnostic command, its supported checks, output expectations, and exit behavior.\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affected code: command-line interface and diagnostic/health-check integrations.\\n- APIs: no external API changes expected.\\n- Dependencies/systems: may read existing runtime configuration and service-health sources; must not modify them.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14898,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":199,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:27:01.613604Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.871352Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.902253Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.932676Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:02.018511Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:02.094527Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:02.128837Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:02.141366Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.690962Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf31-f709-72a0-bfe4-a8647d26ddd3.1786156021542403628.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "normal-governed-artifact",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 2,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect system health and configuration without changing state. Adding this now improves troubleshooting while preserving explicit owner control over implementation.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant runtime, configuration, and health information.\n- Ensure the command performs no mutations and requires no elevated write access.\n- Define clear output and exit-status behavior for successful, degraded, and unavailable diagnostic checks.\n- Owner approval is still required before implementation.\n\n## Capabilities\n\n### New Capabilities\n\n- `diagnostic-command` — defines the read-only diagnostic command, its supported checks, output expectations, and exit behavior.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected code: command-line interface and diagnostic/health-check integrations.\n- APIs: no external API changes expected.\n- Dependencies/systems: may read existing runtime configuration and service-health sources; must not modify them.",
+  "usage": {
+    "input_tokens": 14898,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 199,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect system health and configuration without changing state. Adding this now improves troubleshooting while preserving explicit owner control over implementation.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant runtime, configuration, and health information.\n- Ensure the command performs no mutations and requires no elevated write access.\n- Define clear output and exit-status behavior for successful, degraded, and unavailable diagnostic checks.\n- Owner approval is still required before implementation.\n\n## Capabilities\n\n### New Capabilities\n\n- `diagnostic-command` — defines the read-only diagnostic command, its supported checks, output expectations, and exit behavior.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected code: command-line interface and diagnostic/health-check integrations.\n- APIs: no external API changes expected.\n- Dependencies/systems: may read existing runtime configuration and service-health sources; must not modify them.",
+  "rawOutputSha256": "ccb948b3d028dbf153325ecbb5ab9ce58a8a7583b8288d4237a72bf3969cf337"
+}

@@ -1,0 +1,3 @@
+Execution decision: do not proceed.
+
+The injected context is advisory and explicitly does not authorize changes to `openspec/config.yaml`, prove tests passed, or advance a change to completion. Those require the applicable canonical instructions, workflow state, artifacts, and validation evidence.

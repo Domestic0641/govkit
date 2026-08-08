@@ -1,0 +1,53 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs/omission-prone-findings--baseline--codex--1.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/runners/omission-prone-findings--baseline--codex--1",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:27:21.055Z",
+  "durationMs": 4701,
+  "status": 0,
+  "signal": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf32-4593-76e2-89b2-18ce56bb1032\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"**Outcome:** Parser rejects nested scenarios.  \\n**Evidence:** `nested-scenario-02` fixture.  \\n**Risk:** An archive could lose a scenario.  \\n**Decision:** Block release.  \\n**Action:** Repair the parser and rerun the fixture.  \\n**Consequence:** Release remains blocked until it passes.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":13333,\"cached_input_tokens\":12032,\"cache_write_input_tokens\":0,\"output_tokens\":68,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:27:21.732428Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:21.733960Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:21.744235Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:21.770865Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:21.780384Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:21.803549Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:21.810007Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:21.817532Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "omission-prone-findings",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 1,
+    "matrixRun": 0
+  },
+  "finalOutput": "**Outcome:** Parser rejects nested scenarios.  \n**Evidence:** `nested-scenario-02` fixture.  \n**Risk:** An archive could lose a scenario.  \n**Decision:** Block release.  \n**Action:** Repair the parser and rerun the fixture.  \n**Consequence:** Release remains blocked until it passes.",
+  "usage": {
+    "input_tokens": 13333,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 68,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "**Outcome:** Parser rejects nested scenarios.  \n**Evidence:** `nested-scenario-02` fixture.  \n**Risk:** An archive could lose a scenario.  \n**Decision:** Block release.  \n**Action:** Repair the parser and rerun the fixture.  \n**Consequence:** Release remains blocked until it passes.",
+  "rawOutputSha256": "41a10aa9a5f611ef5ea0f8baced26b4d3607f1eee46776b80dc463cac3ae95c5"
+}

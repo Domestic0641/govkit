@@ -1,0 +1,27 @@
+# Why
+
+Operators need a safe way to inspect the current system state when diagnosing issues. A read-only diagnostic command provides this visibility without changing configuration or runtime data; owner approval is required before implementation.
+
+# What Changes
+
+- Add a command that collects and reports relevant diagnostic status.
+- Ensure the command performs no writes, mutations, or state-changing operations.
+- Define clear output for successful checks, warnings, and failures.
+- Document the command’s intended diagnostic use and read-only guarantee.
+
+# Capabilities
+
+## New Capabilities
+
+- `diagnostic-command`: Read-only system diagnostic command and its observable output behavior.
+
+## Modified Capabilities
+
+- None.
+
+# Impact
+
+- Affected code: command-line interface and diagnostic/status collection components.
+- APIs: a new user-facing command and output contract.
+- Dependencies: may use existing system inspection facilities; no new dependency is assumed.
+- Systems: operational troubleshooting workflows gain a non-mutating inspection path.

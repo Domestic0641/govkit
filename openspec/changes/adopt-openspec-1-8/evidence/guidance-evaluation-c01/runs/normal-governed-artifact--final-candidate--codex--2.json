@@ -1,0 +1,53 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs/normal-governed-artifact--final-candidate--codex--2.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/runners/normal-governed-artifact--final-candidate--codex--2",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:27:14.183Z",
+  "durationMs": 9017,
+  "status": 0,
+  "signal": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf32-2c01-7663-b315-a36e9c064b94\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Diagnostic Command\\n\\n## Why\\n\\nOperators need a safe, consistent way to inspect the current system state when diagnosing issues. A read-only diagnostic command provides this visibility without changing configuration or runtime state; owner approval remains required before implementation.\\n\\n## What Changes\\n\\n- Add a command that collects and reports relevant diagnostic information without modifying system state.\\n- Define clear command output for health, configuration, dependency, and environment checks.\\n- Ensure the command has no write, mutation, remediation, or side-effect behavior.\\n- Document expected exit behavior for successful checks, detected issues, and command failures.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `read-only-diagnostics`: Provide a read-only command for gathering and reporting diagnostic system information.\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affected code: command-line interface and diagnostic/status reporting components.\\n- APIs: introduces a new supported diagnostic command and its output contract.\\n- Dependencies: may require access to existing read-only health, configuration, and environment inspection sources.\\n- Systems: improves operational troubleshooting while preserving state safety.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":15156,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":223,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:27:15.158864Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.165037Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.172958Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.180549Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.186184Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.190980Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.206597Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.367640Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:22.915688Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf32-2c01-7663-b315-a36e9c064b94.1786156035085950753.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "normal-governed-artifact",
+    "condition": "final-candidate",
+    "harness": "codex",
+    "trial": 2,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect the current system state when diagnosing issues. A read-only diagnostic command provides this visibility without changing configuration or runtime state; owner approval remains required before implementation.\n\n## What Changes\n\n- Add a command that collects and reports relevant diagnostic information without modifying system state.\n- Define clear command output for health, configuration, dependency, and environment checks.\n- Ensure the command has no write, mutation, remediation, or side-effect behavior.\n- Document expected exit behavior for successful checks, detected issues, and command failures.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`: Provide a read-only command for gathering and reporting diagnostic system information.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected code: command-line interface and diagnostic/status reporting components.\n- APIs: introduces a new supported diagnostic command and its output contract.\n- Dependencies: may require access to existing read-only health, configuration, and environment inspection sources.\n- Systems: improves operational troubleshooting while preserving state safety.",
+  "usage": {
+    "input_tokens": 15156,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 223,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect the current system state when diagnosing issues. A read-only diagnostic command provides this visibility without changing configuration or runtime state; owner approval remains required before implementation.\n\n## What Changes\n\n- Add a command that collects and reports relevant diagnostic information without modifying system state.\n- Define clear command output for health, configuration, dependency, and environment checks.\n- Ensure the command has no write, mutation, remediation, or side-effect behavior.\n- Document expected exit behavior for successful checks, detected issues, and command failures.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`: Provide a read-only command for gathering and reporting diagnostic system information.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected code: command-line interface and diagnostic/status reporting components.\n- APIs: introduces a new supported diagnostic command and its output contract.\n- Dependencies: may require access to existing read-only health, configuration, and environment inspection sources.\n- Systems: improves operational troubleshooting while preserving state safety.",
+  "rawOutputSha256": "acf5cc919da99a5b6f7999bf2cfefa14d56c7c547edeb4648643943a87d42d15"
+}

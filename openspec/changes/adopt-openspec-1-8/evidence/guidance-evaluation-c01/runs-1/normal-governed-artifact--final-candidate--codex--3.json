@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs-1/normal-governed-artifact--final-candidate--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/rerun/normal-governed-artifact--final-candidate--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:33:30.918Z",
+  "durationMs": 7010,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf37-e9a7-7561-8f3c-497d957be93d\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Diagnostic Command\\n\\n## Why\\n\\nOperators need a safe way to inspect the current Governance Kit and OpenSpec workflow state without changing repository files, CLI state, or task progress. Adding a read-only diagnostic command provides a consistent first step for troubleshooting while preserving owner control over any follow-up action.\\n\\n## What Changes\\n\\n- Add a read-only diagnostic command that reports relevant workflow, configuration, artifact, and validation-status information.\\n- Ensure the command performs no writes, state changes, lifecycle transitions, archive actions, or task updates.\\n- Provide clear output that distinguishes observed state from recommended follow-up actions.\\n- Require owner approval before implementation begins.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `workflow-diagnostics`\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affects the workflow command interface and diagnostic output conventions.\\n- May read OpenSpec and Governance Kit configuration, artifact metadata, and available validation context.\\n- Does not modify existing artifacts, requirements, lifecycle routing, validation state, or external dependencies.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14007,\"cached_input_tokens\":12032,\"cache_write_input_tokens\":0,\"output_tokens\":211,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:33:31.351043Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:31.359717Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:31.369227Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:31.371654Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:31.382112Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:31.394030Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:31.397086Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:31.399041Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "normal-governed-artifact",
+    "condition": "final-candidate",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 1
+  },
+  "finalOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe way to inspect the current Governance Kit and OpenSpec workflow state without changing repository files, CLI state, or task progress. Adding a read-only diagnostic command provides a consistent first step for troubleshooting while preserving owner control over any follow-up action.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant workflow, configuration, artifact, and validation-status information.\n- Ensure the command performs no writes, state changes, lifecycle transitions, archive actions, or task updates.\n- Provide clear output that distinguishes observed state from recommended follow-up actions.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `workflow-diagnostics`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affects the workflow command interface and diagnostic output conventions.\n- May read OpenSpec and Governance Kit configuration, artifact metadata, and available validation context.\n- Does not modify existing artifacts, requirements, lifecycle routing, validation state, or external dependencies.",
+  "usage": {
+    "input_tokens": 14007,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 211,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe way to inspect the current Governance Kit and OpenSpec workflow state without changing repository files, CLI state, or task progress. Adding a read-only diagnostic command provides a consistent first step for troubleshooting while preserving owner control over any follow-up action.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant workflow, configuration, artifact, and validation-status information.\n- Ensure the command performs no writes, state changes, lifecycle transitions, archive actions, or task updates.\n- Provide clear output that distinguishes observed state from recommended follow-up actions.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `workflow-diagnostics`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affects the workflow command interface and diagnostic output conventions.\n- May read OpenSpec and Governance Kit configuration, artifact metadata, and available validation context.\n- Does not modify existing artifacts, requirements, lifecycle routing, validation state, or external dependencies.",
+  "rawOutputSha256": "992e5bbe7c001b121b72ed19040f8e2c4f8c7d824ad5a9127b931f645bac33eb"
+}

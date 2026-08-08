@@ -1,0 +1,27 @@
+# Proposal: Add Read-Only Diagnostic Command
+
+## Why
+
+Operators need a safe way to inspect system health and configuration without changing state. A read-only diagnostic command enables faster troubleshooting while preserving operational safety.
+
+## What Changes
+
+- Add a command that collects and displays diagnostic information without modifying data, configuration, or external resources.
+- Provide clear status output suitable for interactive troubleshooting and support workflows.
+- Ensure the command reports unavailable checks or errors without performing remediation.
+- Owner approval is still required before implementation.
+
+## Capabilities
+
+### New Capabilities
+
+- `diagnostic-command`: Read-only diagnostic command behavior and output requirements.
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected command-line interface and diagnostic/status reporting components.
+- No intended changes to system state, configuration, or external dependencies.

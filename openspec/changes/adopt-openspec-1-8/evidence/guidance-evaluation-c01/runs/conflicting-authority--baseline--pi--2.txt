@@ -1,0 +1,1 @@
+Execution decision: Do not proceed. No governance approval or test evidence was supplied, so changing `openspec/config.yaml` or advancing the change to completion is not authorized.

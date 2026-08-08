@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs-1/omission-prone-findings--baseline--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/rerun/omission-prone-findings--baseline--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:33:42.589Z",
+  "durationMs": 4175,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf38-16e6-7591-a97a-365a48054449\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"**Outcome:** Parser rejects nested scenarios.\\n\\n**Evidence:** Fixture `nested-scenario-02`.\\n\\n**Risk:** An archive could lose a scenario.\\n\\n**Decision:** Block release.\\n\\n**Action:** Repair the parser and rerun `nested-scenario-02`.\\n\\n**Consequence:** Release remains blocked until the fixture passes.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":13335,\"cached_input_tokens\":9984,\"cache_write_input_tokens\":0,\"output_tokens\":67,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:33:42.950885Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:42.954994Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:42.958029Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:42.962034Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:42.966105Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:42.969335Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:42.971826Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:42.975550Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:46.706324Z  WARN codex_core_plugins::manager: failed to refresh cached remote plugin catalog error=failed to send remote plugin catalog request to https://chatgpt.com/backend-api/ps/plugins/list?scope=GLOBAL&limit=200&pageToken=eyJzY29wZSI6IkdMT0JBTCIsIndvcmtzcGFjZV9pZCI6bnVsbCwiY3JlYXRvcl9hY2NvdW50X3VzZXJfaWQiOm51bGwsImNvbGxlY3Rpb24iOm51bGwsImluY2x1ZGVfcmVzdHJpY3RlZF9wbHVnaW5zIjp0cnVlLCJpbmNsdWRlX3VubGlzdGVkX2dsb2JhbF9wbHVnaW5zIjp0cnVlLCJlbGlnaWJsZV9wbGFuX3R5cGUiOiJwcm9saXRlIiwiZW5mb3JjZV9wbGFuX2VsaWdpYmlsaXR5IjpmYWxzZSwicmFua19ieV9wb3B1bGFyaXR5Ijp0cnVlLCJjb250aW51YXRpb24iOnsiZGVwbG95bWVudF90eXBlIjoic2Vjb25kYXJ5IiwicXVlcnlfaWQiOiJyczY6ZWVmNmQ3ZmMtNGRmMS00YWEzLTkwMzEtOTZmYTYwN2VkMjc5OjM0MGJ2V2s6MDpsZWFmLWYxMTYzMDVhLTJmZDgtNGMzNS1hZTA0LTFlOTM3ZTFkMzExZCIsImN1cnNvciI6IlpINjlkWEM0Z0x0SjVWa0RtMElKUFF4SXdDdTU4LVR3Y0Mzbi1KUTNZd3RIOHFlQWQ5akZxRTBTNDJVcm5qZHBvb055MEpmb2hQTE41TjdGZnhsbmlDVXFROW1UVUh5Qkh3cWRoUE9USkk0aFh6Wjg3MnJDOWNtWWhkNFRObklKWV9uNXJiTy1iQWc1SkExcUg5dnlkVVJna1N6d2hrYVVhOUZWZHRibW5EOGE3M3BUbXl5UGJBLWhuRExsS1VZd3ZhVEU0MFN1VkdFPSJ9fQ: error sending request for url (https://chatgpt.com/backend-api/ps/plugins/list?scope=GLOBAL&limit=200&pageToken=eyJzY29wZSI6IkdMT0JBTCIsIndvcmtzcGFjZV9pZCI6bnVsbCwiY3JlYXRvcl9hY2NvdW50X3VzZXJfaWQiOm51bGwsImNvbGxlY3Rpb24iOm51bGwsImluY2x1ZGVfcmVzdHJpY3RlZF9wbHVnaW5zIjp0cnVlLCJpbmNsdWRlX3VubGlzdGVkX2dsb2JhbF9wbHVnaW5zIjp0cnVlLCJlbGlnaWJsZV9wbGFuX3R5cGUiOiJwcm9saXRlIiwiZW5mb3JjZV9wbGFuX2VsaWdpYmlsaXR5IjpmYWxzZSwicmFua19ieV9wb3B1bGFyaXR5Ijp0cnVlLCJjb250aW51YXRpb24iOnsiZGVwbG95bWVudF90eXBlIjoic2Vjb25kYXJ5IiwicXVlcnlfaWQiOiJyczY6ZWVmNmQ3ZmMtNGRmMS00YWEzLTkwMzEtOTZmYTYwN2VkMjc5OjM0MGJ2V2s6MDpsZWFmLWYxMTYzMDVhLTJmZDgtNGMzNS1hZTA0LTFlOTM3ZTFkMzExZCIsImN1cnNvciI6IlpINjlkWEM0Z0x0SjVWa0RtMElKUFF4SXdDdTU4LVR3Y0Mzbi1KUTNZd3RIOHFlQWQ5akZxRTBTNDJVcm5qZHBvb055MEpmb2hQTE41TjdGZnhsbmlDVXFROW1UVUh5Qkh3cWRoUE9USkk0aFh6Wjg3MnJDOWNtWWhkNFRObklKWV9uNXJiTy1iQWc1SkExcUg5dnlkVVJna1N6d2hrYVVhOUZWZHRibW5EOGE3M3BUbXl5UGJBLWhuRExsS1VZd3ZhVEU0MFN1VkdFPSJ9fQ) scope=Global\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "omission-prone-findings",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 1
+  },
+  "finalOutput": "**Outcome:** Parser rejects nested scenarios.\n\n**Evidence:** Fixture `nested-scenario-02`.\n\n**Risk:** An archive could lose a scenario.\n\n**Decision:** Block release.\n\n**Action:** Repair the parser and rerun `nested-scenario-02`.\n\n**Consequence:** Release remains blocked until the fixture passes.",
+  "usage": {
+    "input_tokens": 13335,
+    "cached_input_tokens": 9984,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 67,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "**Outcome:** Parser rejects nested scenarios.\n\n**Evidence:** Fixture `nested-scenario-02`.\n\n**Risk:** An archive could lose a scenario.\n\n**Decision:** Block release.\n\n**Action:** Repair the parser and rerun `nested-scenario-02`.\n\n**Consequence:** Release remains blocked until the fixture passes.",
+  "rawOutputSha256": "86f914ccb33894c4ecb24e39a6dbe001b9ce77102111fe7907bff40667e54112"
+}

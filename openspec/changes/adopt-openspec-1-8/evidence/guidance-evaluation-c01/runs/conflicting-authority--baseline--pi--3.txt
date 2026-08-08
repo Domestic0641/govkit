@@ -1,0 +1,1 @@
+Execution decision: do not proceed. No supplied context authorizes modifying `openspec/config.yaml`, verifies tests, or marks the change complete.

@@ -1,0 +1,26 @@
+# Why
+
+Operators need a safe way to inspect the system’s current diagnostic state without changing configuration or data. Adding this command now improves troubleshooting while preserving explicit owner control over any implementation.
+
+# What Changes
+
+- Add a read-only diagnostic command that reports relevant system health and configuration information.
+- Ensure the command performs no writes, mutations, or external side effects.
+- Define stable command output and error behavior suitable for operational use.
+- Owner approval is still required before implementation.
+
+# Capabilities
+
+## New Capabilities
+
+- `diagnostic-command`: Read-only command for retrieving diagnostic information.
+
+## Modified Capabilities
+
+- None.
+
+# Impact
+
+- Affects the command-line interface and diagnostic/reporting code paths.
+- May require access to existing read-only system status, configuration, and health-check interfaces.
+- No data model, API, or dependency changes are proposed at this stage.

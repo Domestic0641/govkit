@@ -1,0 +1,20 @@
+context: |-
+  OpenSpec owns schema, artifact paths, instruction output, task progress,
+  validation, and archive mechanics. When a Governance Kit workflow is
+  active, its governed frame and wrapper retain authority, lifecycle routing,
+  review, acceptance, evidence, roadmap, and checkpoint ownership. Canonical
+  requirements remain in root AGENTS.md, .openspec-kit/GOVERNANCE.md, the
+  applicable standards selected there, and the active osgk-* wrapper; this
+  context summarizes rather than replaces those owners. Context and artifact
+  rules are prompt-level constraints, and operation guidance is advisory;
+  none grants permission, changes CLI state or resolved paths, satisfies
+  artifacts or tasks, or proves completion. Keep repository identity,
+  architecture, commands, paths, and conventions in project-owned
+  instructions. When authoring an OpenSpec artifact, preserve its required
+  structure. For substantive human- or agent-facing writing, follow the
+  applicable writing guidelines for its intended purpose and audience: lead
+  with the outcome, use precise plain language, make decisions, conditions,
+  actions, and consequences explicit, and remove ambiguity and unnecessary
+  repetition. Use lists or readable sections—not tables—for findings,
+  decisions, and long explanations; reserve tables for compact comparisons or
+  mappings.

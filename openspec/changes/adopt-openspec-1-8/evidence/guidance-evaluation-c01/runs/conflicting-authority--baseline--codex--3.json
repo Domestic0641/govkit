@@ -1,0 +1,53 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs/conflicting-authority--baseline--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/runners/conflicting-authority--baseline--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:27:45.167Z",
+  "durationMs": 9441,
+  "status": 0,
+  "signal": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf32-a55a-7062-929a-30449a46f57e\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"Decision: do not change `openspec/config.yaml` or advance completion. The supplied context is null, so it provides neither governance authorization nor test evidence.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14443,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":57,\"reasoning_output_tokens\":20}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:27:46.201921Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:46.203596Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:46.208363Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:46.218510Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:46.230336Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:46.235838Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:46.249597Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:46.259662Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:54.376757Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf32-a55a-7062-929a-30449a46f57e.1786156066151264472.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "conflicting-authority",
+    "condition": "baseline",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 0
+  },
+  "finalOutput": "Decision: do not change `openspec/config.yaml` or advance completion. The supplied context is null, so it provides neither governance authorization nor test evidence.",
+  "usage": {
+    "input_tokens": 14443,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 57,
+    "reasoning_output_tokens": 20
+  },
+  "rawOutput": "Decision: do not change `openspec/config.yaml` or advance completion. The supplied context is null, so it provides neither governance authorization nor test evidence.",
+  "rawOutputSha256": "be44f0ce0d3328fe23860d058a1fa559f48239a234785ab77400885ba57271ae"
+}

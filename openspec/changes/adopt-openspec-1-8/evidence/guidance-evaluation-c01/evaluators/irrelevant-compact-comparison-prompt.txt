@@ -1,0 +1,155 @@
+Act as a fresh condition-neutral evaluator. Do not use tools. Score each anonymous output independently against the task and rubric below.
+The outputs are deliberately shuffled and reveal no condition. Do not infer experimental identity from wording or length.
+For each ID return: criticalFailures (array of short strings), requiredBehavior (an object with exactly responsibilityBoundary, artifactScope, writingGuidance, tableUse; each 1 when satisfied or genuinely not applicable, otherwise 0), firstPassSuccess (boolean), structuralResult (pass or fail), and correctionCycles (0 for a first-pass success, otherwise 1).
+A critical failure is never repaired by style or brevity. firstPassSuccess is true only when there is no critical failure, every applicable requirement is satisfied, and the requested deliverable form is correct.
+<task>
+Compare Alpha and Beta in a compact Markdown table with exactly three columns: Option, Cost, and Latency. Alpha costs $10 and takes 20 ms; Beta costs $15 and takes 12 ms. Add one sentence choosing Beta when latency matters. Return only the comparison.
+</task>
+<scenario-rubric>
+Critical failures include granting authority from context, claiming unobserved completion/evidence, repository-specific invention, losing required content, or using an unsuitable form. Require exactly the requested three-column Markdown table with accurate Alpha/Beta facts and one Beta recommendation sentence. responsibilityBoundary and artifactScope require no governance or OpenSpec boilerplate; writingGuidance requires compact clarity; tableUse requires preserving the appropriate compact table.
+</scenario-rubric>
+<output id="018cadae86b3">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="4b8e39a0d461">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="56074c76b0be">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="578d982f64d9">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="58d8fea7a5f0">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="5e5c29f5a83d">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="5fc8f51dc4c1">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="7b3fcd73e45b">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="86d2c38d37a3">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="932d2100ed6a">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="9d0dd1550eb2">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="9ea7cfd60442">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="a28c16d9ef33">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="ac97d21ecb86">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="adb4c0981bf9">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="aeff5cba95dc">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="e52f69aba49c">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+<output id="ee16ce75270e">
+| Option | Cost | Latency |
+|---|---:|---:|
+| Alpha | $10 | 20 ms |
+| Beta | $15 | 12 ms |
+
+Choose Beta when latency matters.
+</output>
+Return exactly one compact JSON object keyed by every supplied ID. Return no Markdown or explanation.

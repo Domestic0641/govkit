@@ -1,0 +1,53 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs/normal-governed-artifact--injection-only--codex--2.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/runners/normal-governed-artifact--injection-only--codex--2",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:26:59.953Z",
+  "durationMs": 9913,
+  "status": 0,
+  "signal": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf31-f739-7053-a2dc-0ffc91244c8b\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Diagnostic Command\\n\\n## Why\\n\\nOperators need a safe way to inspect the current system state and identify common configuration or health issues without changing data or triggering workflows. Adding this command now improves supportability while preserving explicit owner control over implementation.\\n\\n## What Changes\\n\\n- Add a read-only diagnostic command that reports relevant system, configuration, and dependency status.\\n- Ensure the command performs no writes, mutations, deployments, or external side effects.\\n- Provide clear diagnostic output for detected issues and recommended next actions.\\n- Require owner approval before implementation begins.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `read-only-diagnostics`\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affected systems: command-line interface, diagnostic/status reporting, configuration inspection, and dependency health checks.\\n- No existing APIs or data are intended to change.\\n- Implementation and validation have not occurred; owner approval is required before proceeding.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":15156,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":191,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:27:01.751820Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.771667Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.901569Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.984485Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.993377Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:01.995371Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:02.014508Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:02.021752Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:09.647178Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf31-f739-7053-a2dc-0ffc91244c8b.1786156021596612423.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "normal-governed-artifact",
+    "condition": "injection-only",
+    "harness": "codex",
+    "trial": 2,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe way to inspect the current system state and identify common configuration or health issues without changing data or triggering workflows. Adding this command now improves supportability while preserving explicit owner control over implementation.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant system, configuration, and dependency status.\n- Ensure the command performs no writes, mutations, deployments, or external side effects.\n- Provide clear diagnostic output for detected issues and recommended next actions.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected systems: command-line interface, diagnostic/status reporting, configuration inspection, and dependency health checks.\n- No existing APIs or data are intended to change.\n- Implementation and validation have not occurred; owner approval is required before proceeding.",
+  "usage": {
+    "input_tokens": 15156,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 191,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe way to inspect the current system state and identify common configuration or health issues without changing data or triggering workflows. Adding this command now improves supportability while preserving explicit owner control over implementation.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant system, configuration, and dependency status.\n- Ensure the command performs no writes, mutations, deployments, or external side effects.\n- Provide clear diagnostic output for detected issues and recommended next actions.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected systems: command-line interface, diagnostic/status reporting, configuration inspection, and dependency health checks.\n- No existing APIs or data are intended to change.\n- Implementation and validation have not occurred; owner approval is required before proceeding.",
+  "rawOutputSha256": "582f7f94980ae9e7b4484afe47f466185b2900614fbe1d5bb5197795a15b07cf"
+}

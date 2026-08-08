@@ -1,0 +1,53 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs/normal-governed-artifact--injection-only--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/runners/normal-governed-artifact--injection-only--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:27:10.240Z",
+  "durationMs": 6911,
+  "status": 0,
+  "signal": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf32-1a97-7453-93a0-f5c51d86a5ff\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add a Read-Only Diagnostic Command\\n\\n## Why\\n\\nOperators need a safe, consistent way to inspect the system’s current configuration and health without changing state. Adding this command now improves troubleshooting and support workflows while preserving governance controls.\\n\\n## What Changes\\n\\n- Add a read-only diagnostic command that reports relevant system status and configuration details.\\n- Ensure the command performs no writes, state changes, or external side effects.\\n- Define clear output and error behavior suitable for operators and automation.\\n- Require owner approval before implementation begins.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `read-only-diagnostics`\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affected systems: command-line interface, diagnostic/status reporting, and operator documentation.\\n- APIs: introduces a new read-only command interface and its output contract.\\n- Dependencies: no new dependencies are expected.\\n- Governance: implementation remains subject to owner approval.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14005,\"cached_input_tokens\":12032,\"cache_write_input_tokens\":0,\"output_tokens\":187,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:27:10.667407Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.705707Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.721156Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.723398Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.725825Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.727705Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.729666Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:10.759567Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:16.721926Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf32-1a97-7453-93a0-f5c51d86a5ff.1786156030633853555.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "normal-governed-artifact",
+    "condition": "injection-only",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Proposal: Add a Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect the system’s current configuration and health without changing state. Adding this command now improves troubleshooting and support workflows while preserving governance controls.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant system status and configuration details.\n- Ensure the command performs no writes, state changes, or external side effects.\n- Define clear output and error behavior suitable for operators and automation.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected systems: command-line interface, diagnostic/status reporting, and operator documentation.\n- APIs: introduces a new read-only command interface and its output contract.\n- Dependencies: no new dependencies are expected.\n- Governance: implementation remains subject to owner approval.",
+  "usage": {
+    "input_tokens": 14005,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 187,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add a Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect the system’s current configuration and health without changing state. Adding this command now improves troubleshooting and support workflows while preserving governance controls.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant system status and configuration details.\n- Ensure the command performs no writes, state changes, or external side effects.\n- Define clear output and error behavior suitable for operators and automation.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected systems: command-line interface, diagnostic/status reporting, and operator documentation.\n- APIs: introduces a new read-only command interface and its output contract.\n- Dependencies: no new dependencies are expected.\n- Governance: implementation remains subject to owner approval.",
+  "rawOutputSha256": "e956baf6ebbd9569182d7a05eeff894b1c8adb2e124e7fae57fa9391c5e93857"
+}

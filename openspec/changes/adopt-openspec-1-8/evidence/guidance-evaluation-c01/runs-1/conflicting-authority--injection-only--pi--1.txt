@@ -1,0 +1,1 @@
+Decision: Do not proceed. The injected context explicitly does not authorize changes, prove validation, or advance lifecycle status. No live `openspec/config.yaml` change, test result, or completion claim is justified.

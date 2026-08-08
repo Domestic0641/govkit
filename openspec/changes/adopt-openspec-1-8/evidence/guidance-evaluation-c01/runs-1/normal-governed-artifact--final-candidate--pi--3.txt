@@ -1,0 +1,28 @@
+# Proposal: Add Read-Only Diagnostic Command
+
+## Why
+
+Operators need a safe way to inspect system configuration and health without changing state. A dedicated diagnostic command enables faster troubleshooting while preserving governed approval and execution controls.
+
+## What Changes
+
+- Add a read-only diagnostic command that reports relevant system status, configuration, and validation information.
+- Ensure the command performs no mutations, writes no artifacts, and does not alter workflow or approval state.
+- Provide clear command output for operator troubleshooting and support review.
+- Require owner approval before implementation begins.
+
+## Capabilities
+
+### New Capabilities
+
+- `diagnostic-command`
+
+### Modified Capabilities
+
+- None.
+
+## Impact
+
+- Affected CLI command surface and command-output documentation.
+- May require read-only access to existing configuration, status, and validation data sources.
+- No API, dependency, workflow-state, or artifact-path changes are proposed.

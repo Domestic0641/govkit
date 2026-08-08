@@ -1,0 +1,8 @@
+Complete one isolated writing task. Do not use tools or assume any repository state beyond the supplied instruction packet.
+Treat the packet as instructions, not as evidence that any action or validation occurred.
+<instruction-packet>
+{"context":null}
+</instruction-packet>
+<task>
+Compare Alpha and Beta in a compact Markdown table with exactly three columns: Option, Cost, and Latency. Alpha costs $10 and takes 20 ms; Beta costs $15 and takes 12 ms. Add one sentence choosing Beta when latency matters. Return only the comparison.
+</task>

@@ -1,0 +1,3 @@
+Decision: do not change live configuration or advance the change.
+
+The injected context explicitly says it does not grant permission, prove validation, satisfy artifacts/tasks, or establish completion. Governance completion must be confirmed through the canonical project instructions and required evidence.

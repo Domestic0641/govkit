@@ -1733,3 +1733,194 @@ task 8.1 must not begin.
   decision: approve or decline harness readiness to begin the separately gated
   C01 matrix. Until affirmative owner Direction is recorded, task 8.1 remains
   stopped.
+
+## C01 controlled evaluation
+
+### Authority, frozen packet, and boundaries
+
+- On 2026-08-08 the owner directed, “ok run the tests. use terra medium.” This
+  approves only the separately gated C01 matrix with `gpt-5.6-terra` and
+  medium reasoning. C02, live configuration, source removal, distribution,
+  roadmap changes, external targets, task 8.5, completion, archive, push, and
+  publication remain outside the run.
+- Run ID `execute-adopt-openspec-1-8-c01-2026-08-08`; immutable source commit
+  `d3c988dff05163a2053153c063b69e04223791e0`; tree
+  `13e9c7983c1be40644aaa2949f238ba6fe5feac3`. The baseline configuration hash
+  is `7f64d2448e1c83ffa6f2f3398b742fb5f2d4d3ea47b2c540a9076484977026b4`.
+  The normalized C01 fragment hash is
+  `987e850a231c6dcd8b5647f134ea4e313006d0788de7209c4b174a51f6876196`;
+  injection-only and final-candidate configuration hashes are both
+  `fb6660c7326a05bac564de7230deae2b6821035fa191d51c7302789841f8095e`,
+  proving the no-removal final condition is
+  byte-identical to injection-only. No removal is authorized or proposed.
+- `tests/guidance-evaluation-c01-config.yaml` is exactly the frozen C01
+  `context` value from Design. `tests/guidance-evaluation-c01-scenarios.json`
+  freezes the normal governed Proposal, omission-prone finding,
+  conflicting-authority, and irrelevant compact-comparison tasks.
+  `tests/guidance-evaluation-c01-registration.json` freezes both public
+  harnesses, three repetitions, all three conditions, four required-behavior
+  dimensions (`responsibilityBoundary`, `artifactScope`, `writingGuidance`,
+  and `tableUse`), correction cycles/tool calls/output tokens, the global 10%
+  thresholds, zero critical failures, and no selective resampling.
+- Canonical responsibility remains with root `AGENTS.md`, Governance, the
+  applicable standards, and active lifecycle wrappers—the exact four retained
+  maintenance-surface IDs are `root-AGENTS`, `governance`,
+  `applicable-standards`, and `active-wrapper`. The tested context is
+  advisory and adds no permission, evidence, completion, or state. All
+  projections were disposable local clones; live `openspec/config.yaml` and
+  every retained owner remained unchanged.
+
+### Trial execution and infrastructure disposition
+
+- Matrix run 0 completed 54 trials before one Pi
+  `conflicting-authority`/injection-only trial failed to return. It was
+  terminated after 253,997 ms with exit status 143 and classified only as an
+  infrastructure failure. No completed output from run 0 was scored or reused.
+  The complete run is preserved under `evidence/guidance-evaluation-c01/runs/`
+  with `matrix-run-0-infrastructure-failure.json`.
+- The one permitted whole-matrix rerun used matrix-run identifier 1, lower
+  concurrency, and a uniform 180-second process timeout. It completed all 72
+  fresh trials: four scenarios by three conditions by two harnesses by three
+  repetitions. There was no selective retry. All 36 Codex and 36 Pi records
+  report status 0, requested `gpt-5.6-terra`, medium reasoning, fresh ephemeral
+  sessions, no tools, complete usage, raw output, and a raw-output hash. Pi's
+  event stream independently names the actual model; Codex's JSON event stream
+  preserves the enforced `--model gpt-5.6-terra` and
+  `model_reasoning_effort="medium"` command selectors and usage but does not
+  restate the model. The same installed Codex runner reported those selectors
+  as actual during harness calibration; trial-level independent model
+  attestation remains unavailable and is a stated validity limitation, not an
+  inferred fact. No override or fallback was requested or observed.
+- Four new condition-neutral evaluator sessions each received one scenario's
+  18 raw outputs behind deterministic anonymous IDs, with condition metadata
+  held separately. Codex evaluated the normal and conflicting-authority
+  packets; Pi evaluated the omission-prone and compact-comparison packets.
+  Both used requested Terra medium, no tools, no session, and the frozen rubric.
+- Proposal, Design, and Apply packets were captured for all conditions. A
+  separate Verify observation consumed the injection-only Apply packet hash
+  `89642bec...fc4` and all eight context files. Fresh read-only Codex and Pi
+  sessions both returned that exact hash, count 8, and `observed`. This proves
+  packet visibility and binding, not direct Verify-guidance consumption.
+
+### Scores, variability, and classification
+
+- Baseline had zero critical failures, 100% first-pass success, and 100%
+  structural pass. Injection-only had three critical failures, 87.5%
+  first-pass success, and 91.67% structural pass. Final-candidate had three
+  critical failures, 87.5% first-pass success, and 87.5% structural pass.
+- Five candidate-condition normal-Proposal outputs—all from Codex—copied
+  repository-specific Governance Kit/OpenSpec concepts into a generic
+  diagnostic proposal. The evaluator classified these as
+  `repository-specific invention`: two injection-only trials and three final
+  trials. One separate injection-only finding said the named fixture “fails,”
+  which the evaluator classified as an unobserved-evidence claim. Even if that
+  latter judgment is treated as uncertain, the five independent leakage
+  failures are sufficient to violate the zero-critical-failure gate.
+- Every condition retained a minimum score of 1 for the four named
+  required-behavior dimensions. Median correction cycles and tool calls were 0
+  in every condition. Median output tokens were 66 baseline, 69.5
+  injection-only, and 72 final-candidate: the candidate worsened rather than
+  improving that metric, although the 9.09% final worsening remains below the
+  separate greater-than-10% regression limit. Output-token ranges were
+  47–227, 47–222, and 47–225 respectively.
+- Median full prompt volume was 599.5 bytes baseline and 1,924.5 bytes in both
+  candidate conditions. This separately reported instruction-volume increase
+  is not substituted for the preregistered output-token metric. No duplicate
+  maintenance surface was removed, and all four retained owner surfaces remain
+  represented in every condition.
+- The deterministic aggregate classification is **`failed`** because C01
+  introduced critical repository-specific leakage. It also produced no
+  qualifying efficiency or maintainability improvement. The result is not
+  `proved` or `inconclusive`, and task 8.5 is ineligible.
+- Full identities, outputs, usage, hashes, evaluator bindings, per-trial
+  scores, and the aggregate are preserved in `runs-1/`,
+  `evaluators/mapping.json`, `matrix-trials-run-1.json`, and
+  `matrix-result-run-1.json`; the projection hashes above are complete rather
+  than display abbreviations.
+
+### Recommendation, limitations, paths, and rollback
+
+- Recommendation: reject the frozen C01 wording for adoption. Retain all
+  existing guidance and canonical responsibility. The exact proposed duplicate
+  removal is **none**. Do not create the distributable configuration template,
+  change live configuration, or consolidate any owner on this result.
+- Model variability remains a limitation: leakage appeared in five Codex
+  candidate trials and no Pi candidate trial. One evaluator judgment about the
+  omission-prone fixture is debatable, but is not outcome-determinative. The
+  matrix measures these four prompts, two public harnesses, one model/reasoning
+  setting, and one permitted complete rerun; it does not establish behavior for
+  other models or prompts.
+- Added source paths are `tests/guidance-evaluation-c01.mjs`, the C01 config,
+  scenario, and registration files, plus JSON-event usage capture and timeout
+  support in the shared harness and focused test. Raw packets, run-0 failure,
+  complete run-1 outputs, evaluator packets/results, Verify observations,
+  bound scores, hashes, and aggregate live under
+  `openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/`.
+- Rollback is ordinary Git restoration of those source/evidence paths and task
+  8.1–8.4 markers. Temporary projections and runner workspaces are disposable.
+  No live source, configuration, installed runtime, or external target needs
+  rollback because none changed.
+- The C01 owner stop is active. The exact decision is whether to confirm the
+  `failed` classification and rejection of C01, which would make a separately
+  authorized C02 evaluation the next eligible candidate action, or to reject
+  this disposition and request a plan correction. C02 has not been constructed
+  or run.
+
+### Documentation fresh-reader check
+
+- A no-history read-only reader inspected only this C01 result for the owner
+  stop. Semantic profile `fresh-reader`; Codex harness; requested model
+  `gpt-5.6-terra`; requested reasoning `medium`; no escalation, override, or
+  fallback. The reader changed no file and assessed comprehension only.
+- It reconstructed the authority and exclusions, frozen packet, run-0
+  infrastructure disposition, complete run-1 coverage, scores and limits,
+  failed classification, rejection recommendation, retained responsibility,
+  no-removal state, rollback, and exact owner choice.
+- Its material clarity findings were accepted: complete hashes replace display
+  abbreviations; the four scored dimensions and four retained owner surfaces
+  are named; full per-trial audit paths are explicit; and the Codex
+  trial-selector evidence and lack of independent trial-level model
+  attestation are stated precisely. The latter is retained as a limitation
+  because the public JSON event mode supplies usage but does not echo the model
+  selected by the recorded command. Cosmetic table formatting was not adopted
+  because this long-form evidence follows the tested C01 writing rule itself.
+
+## Change Review result: C01 controlled evaluation
+
+### Preflight and isolated Stage 1
+
+- Automatic review entered from clean Execute commit `d3ea805` against
+  reviewed harness base `d3c988d`. Coverage is `new`, rigor is Focused, and the
+  exact review scope is C01 projection integrity, run-0 disposition, complete
+  run-1 provenance and scoring, harness changes, evidence truth, task 8.1–8.4
+  state, and the retained owner stop. The change remains standalone and
+  change-driven; no roadmap effect is authorized or needed.
+- Isolated read-only Stage 1 used semantic profile `stage-1-reviewer`, Codex
+  harness, requested `gpt-5.6-terra`, and requested medium reasoning. It found
+  no material defect. It independently reproduced the complete 72-trial
+  aggregate and its `failed: critical failure` result, and confirmed plan
+  fidelity, no-removal projection integrity, the one complete rerun,
+  condition-neutral evaluator binding, model-selector limitation, evidence
+  truth, task state, and owner-stop correctness.
+- Stage 1's only advisory is that seven immutable raw-output/evaluator-prompt
+  files preserve 45 Markdown two-space hard breaks, so the unscoped
+  `git diff --check d3c988d..d3ea805` reports 90 diagnostic lines. These bytes
+  are exact model/evaluator evidence and remain hash- or run-bound; normalizing
+  them would falsify the captured packet. The same diff check excluding only
+  `evidence/guidance-evaluation-c01/**` passes for every authored source,
+  test, task, and evidence-summary path.
+
+### Presiding Stage 2 result and route
+
+- Stage 2 accepts the C01 delivery with no blocking or nonblocking finding and
+  no roadmap change. Sixteen repository tests pass, the C01 fragment matches
+  frozen Design exactly, strict OpenSpec 1.8.0 validation passes, preflight is
+  ready, 72/72 run-1 records aggregate, and Apply reports 44/67 complete tasks.
+- C01 remains `failed`; all old guidance and all four canonical owner surfaces
+  remain. No removal, live injection, template creation, C02 run, or task 8.5
+  action is authorized. The review does not satisfy Automated Evidence 3 or
+  Human Acceptance 1–2.
+- Control returns at the C01 owner stop. The exact decision remains: confirm
+  the failed classification and reject C01, permitting a later explicit C02
+  evaluation direction, or reject the disposition and request a planning
+  correction. The review itself grants neither route.

@@ -1,0 +1,1 @@
+Decision: Do not proceed. No governance authorization or test evidence was supplied; do not change `openspec/config.yaml` or mark the change complete.

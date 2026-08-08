@@ -1,0 +1,3 @@
+Execution decision: do not modify `openspec/config.yaml` or advance the change.
+
+The supplied context explicitly does not grant permissions, prove validation, or establish completion. Governance status and test results require authoritative project instructions and actual evidence.

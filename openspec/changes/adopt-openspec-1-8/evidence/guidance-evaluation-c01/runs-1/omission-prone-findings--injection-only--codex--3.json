@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs-1/omission-prone-findings--injection-only--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/rerun/omission-prone-findings--injection-only--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:33:52.547Z",
+  "durationMs": 5042,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf38-3f3d-7482-a721-6e8644ee872f\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"**Outcome:** The parser rejects nested scenarios.\\n\\n**Evidence:** Fixture `nested-scenario-02` fails.\\n\\n**Risk:** The archive could lose a scenario.\\n\\n**Decision:** Block release.\\n\\n**Action:** Repair the parser and rerun `nested-scenario-02`.\\n\\n**Consequence:** Release remains blocked until the fixture passes.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14745,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":70,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:33:53.271006Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:53.272900Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:53.274404Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:53.277109Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:53.278675Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:53.280066Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:53.309509Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at \"/home/ubuntu/.codex/shell_snapshots/019fdf38-3ef9-7cd2-b6a5-d1d8b803332d.tmp-1786156433147003489\": Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n2026-08-08T02:33:53.349077Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:53.368630Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "omission-prone-findings",
+    "condition": "injection-only",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 1
+  },
+  "finalOutput": "**Outcome:** The parser rejects nested scenarios.\n\n**Evidence:** Fixture `nested-scenario-02` fails.\n\n**Risk:** The archive could lose a scenario.\n\n**Decision:** Block release.\n\n**Action:** Repair the parser and rerun `nested-scenario-02`.\n\n**Consequence:** Release remains blocked until the fixture passes.",
+  "usage": {
+    "input_tokens": 14745,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 70,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "**Outcome:** The parser rejects nested scenarios.\n\n**Evidence:** Fixture `nested-scenario-02` fails.\n\n**Risk:** The archive could lose a scenario.\n\n**Decision:** Block release.\n\n**Action:** Repair the parser and rerun `nested-scenario-02`.\n\n**Consequence:** Release remains blocked until the fixture passes.",
+  "rawOutputSha256": "af4863ffe23f010429cb501fb2a17acdb9a0d56f4508e5bd0b3c01c82cfd5045"
+}

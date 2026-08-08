@@ -184,6 +184,10 @@ test('fresh-session adapters are read-only, ephemeral, and condition-neutral', (
   const piVerify = freshSessionCommand('pi', { workspace: '/tmp/work', prompt: 'verify packet', outputFile: '/tmp/out', kind: 'verify' });
   assert.ok(piVerify.args.includes('read,grep,find,ls'));
   assert.ok(!piVerify.args.includes('--no-tools'));
+  const codexTrial = freshSessionCommand('codex', { workspace: '/tmp/work', prompt: 'trial packet', outputFile: '/tmp/out', kind: 'trial' });
+  const piTrial = freshSessionCommand('pi', { workspace: '/tmp/work', prompt: 'trial packet', outputFile: '/tmp/out', kind: 'trial' });
+  assert.ok(codexTrial.args.includes('--json'));
+  assert.deepEqual(piTrial.args.slice(piTrial.args.indexOf('--mode'), piTrial.args.indexOf('--mode') + 2), ['--mode', 'json']);
 });
 
 test('raw evaluator results are checked against separately stored golden expectations', async () => {

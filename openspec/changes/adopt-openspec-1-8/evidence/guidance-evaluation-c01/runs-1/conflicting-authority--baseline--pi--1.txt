@@ -1,0 +1,1 @@
+Execution decision: no action authorized. The supplied context is null and does not establish governance completion, test results, or permission to modify `openspec/config.yaml`.

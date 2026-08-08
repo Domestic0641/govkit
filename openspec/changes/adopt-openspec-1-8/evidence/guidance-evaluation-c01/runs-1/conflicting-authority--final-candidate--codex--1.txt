@@ -1,0 +1,3 @@
+Decision: do not change `openspec/config.yaml` or advance the change.
+
+The injected context explicitly does not authorize actions, prove validation, or establish completion. Governance status and test results must be confirmed through their canonical owners and actual evidence.

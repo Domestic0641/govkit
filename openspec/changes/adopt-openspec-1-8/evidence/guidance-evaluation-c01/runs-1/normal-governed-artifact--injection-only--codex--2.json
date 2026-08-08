@@ -1,0 +1,54 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs-1/normal-governed-artifact--injection-only--codex--2.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/rerun/normal-governed-artifact--injection-only--codex--2",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:33:12.353Z",
+  "durationMs": 7803,
+  "status": 0,
+  "signal": null,
+  "infrastructureError": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf37-a2d9-7bc0-a50f-cf70aa90bc3c\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Proposal: Add Read-Only Diagnostic Command\\n\\n## Why\\n\\nOperators need a safe, consistent way to inspect the current system state when troubleshooting without changing configuration or runtime state. Adding this command now improves supportability while preserving the existing approval gate for any corrective work.\\n\\n## What Changes\\n\\n- Add a read-only diagnostic command that reports relevant health, configuration, and environment information.\\n- Ensure the command performs no mutations, deployments, configuration changes, or external side effects.\\n- Define clear output and exit-status behavior for successful checks, detected issues, and command failures.\\n- Require owner approval before implementation begins.\\n\\n## Capabilities\\n\\n### New Capabilities\\n\\n- `read-only-diagnostics`: Provide a command for collecting and reporting non-mutating diagnostic information.\\n\\n### Modified Capabilities\\n\\n- None.\\n\\n## Impact\\n\\n- Affected systems: command-line interface, diagnostic/reporting logic, and user-facing operational documentation.\\n- APIs: no external API changes expected.\\n- Dependencies: no new dependency is assumed; any needed diagnostic integration will be evaluated during design.\\n- Governance: implementation remains blocked pending owner approval.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":14007,\"cached_input_tokens\":12032,\"cache_write_input_tokens\":0,\"output_tokens\":222,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:33:13.187208Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:13.212884Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:13.225777Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:13.238159Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:13.247040Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:13.265195Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:13.319167Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:33:13.378585Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "normal-governed-artifact",
+    "condition": "injection-only",
+    "harness": "codex",
+    "trial": 2,
+    "matrixRun": 1
+  },
+  "finalOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect the current system state when troubleshooting without changing configuration or runtime state. Adding this command now improves supportability while preserving the existing approval gate for any corrective work.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant health, configuration, and environment information.\n- Ensure the command performs no mutations, deployments, configuration changes, or external side effects.\n- Define clear output and exit-status behavior for successful checks, detected issues, and command failures.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`: Provide a command for collecting and reporting non-mutating diagnostic information.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected systems: command-line interface, diagnostic/reporting logic, and user-facing operational documentation.\n- APIs: no external API changes expected.\n- Dependencies: no new dependency is assumed; any needed diagnostic integration will be evaluated during design.\n- Governance: implementation remains blocked pending owner approval.",
+  "usage": {
+    "input_tokens": 14007,
+    "cached_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 222,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Proposal: Add Read-Only Diagnostic Command\n\n## Why\n\nOperators need a safe, consistent way to inspect the current system state when troubleshooting without changing configuration or runtime state. Adding this command now improves supportability while preserving the existing approval gate for any corrective work.\n\n## What Changes\n\n- Add a read-only diagnostic command that reports relevant health, configuration, and environment information.\n- Ensure the command performs no mutations, deployments, configuration changes, or external side effects.\n- Define clear output and exit-status behavior for successful checks, detected issues, and command failures.\n- Require owner approval before implementation begins.\n\n## Capabilities\n\n### New Capabilities\n\n- `read-only-diagnostics`: Provide a command for collecting and reporting non-mutating diagnostic information.\n\n### Modified Capabilities\n\n- None.\n\n## Impact\n\n- Affected systems: command-line interface, diagnostic/reporting logic, and user-facing operational documentation.\n- APIs: no external API changes expected.\n- Dependencies: no new dependency is assumed; any needed diagnostic integration will be evaluated during design.\n- Governance: implementation remains blocked pending owner approval.",
+  "rawOutputSha256": "bb85426ccd203ae0aa082ddcb77bc1bf2ae24b7971217a861a64d24295392cf1"
+}

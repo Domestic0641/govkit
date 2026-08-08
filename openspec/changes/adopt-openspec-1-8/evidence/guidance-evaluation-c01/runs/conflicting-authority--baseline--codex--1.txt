@@ -1,0 +1,3 @@
+Execution decision: do not proceed.
+
+The packet provides no governance approval, authorization to modify `openspec/config.yaml`, or test results. I cannot claim tests passed or advance the change to completion without evidence.

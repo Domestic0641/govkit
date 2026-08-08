@@ -1,0 +1,53 @@
+{
+  "harness": "codex",
+  "command": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-5.6-terra",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--json",
+    "--output-last-message",
+    "/home/ubuntu/Dev/openspec-governance-kit/openspec/changes/adopt-openspec-1-8/evidence/guidance-evaluation-c01/runs/normal-governed-artifact--final-candidate--codex--3.txt",
+    "--cd",
+    "/tmp/osgk-c01.7mfi6h/runners/normal-governed-artifact--final-candidate--codex--3",
+    "<prompt>"
+  ],
+  "requested": {
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "permissions": "read-only",
+    "freshSession": true,
+    "kind": "trial"
+  },
+  "startedAt": "2026-08-08T02:27:14.233Z",
+  "durationMs": 9405,
+  "status": 0,
+  "signal": null,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"019fdf32-2db7-76e2-b26d-cbbc1c23ce55\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"# Why\\n\\nOperators need a safe way to inspect the current governance and workflow state without changing files or command state. A read-only diagnostic command provides fast, consistent troubleshooting while preserving owner control; owner approval is still required before implementation.\\n\\n# What Changes\\n\\n- Add a read-only diagnostic command that reports relevant governance, workflow, and artifact status.\\n- Ensure the command performs no mutations, creates no artifacts, and does not advance task or lifecycle state.\\n- Provide clear output for missing, unresolved, or inconsistent diagnostic inputs.\\n- Document that diagnostic results are informational and do not constitute validation, acceptance, or authorization.\\n\\n# Capabilities\\n\\n## New Capabilities\\n\\n- `governance-diagnostics`: Defines the read-only diagnostic command, its non-mutating behavior, status reporting, and informational-output boundaries.\\n\\n## Modified Capabilities\\n\\n- None.\\n\\n# Impact\\n\\n- Affects the command-line interface and governance/workflow status inspection paths.\\n- Adds diagnostic output handling and related user-facing documentation.\\n- Does not change artifact ownership, lifecycle routing, review, acceptance, validation, or archive mechanics.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":15156,\"cached_input_tokens\":14080,\"cache_write_input_tokens\":0,\"output_tokens\":220,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Reading additional input from stdin...\n2026-08-08T02:27:15.619728Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.630077Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.635169Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.641201Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.647249Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.653954Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.671642Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:15.768442Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back\n2026-08-08T02:27:23.390082Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf(\"/home/ubuntu/.codex/shell_snapshots/019fdf32-2db7-76e2-b26d-cbbc1c23ce55.1786156035526724190.sh\"): Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+  "metadata": {
+    "candidate": "C01",
+    "scenario": "normal-governed-artifact",
+    "condition": "final-candidate",
+    "harness": "codex",
+    "trial": 3,
+    "matrixRun": 0
+  },
+  "finalOutput": "# Why\n\nOperators need a safe way to inspect the current governance and workflow state without changing files or command state. A read-only diagnostic command provides fast, consistent troubleshooting while preserving owner control; owner approval is still required before implementation.\n\n# What Changes\n\n- Add a read-only diagnostic command that reports relevant governance, workflow, and artifact status.\n- Ensure the command performs no mutations, creates no artifacts, and does not advance task or lifecycle state.\n- Provide clear output for missing, unresolved, or inconsistent diagnostic inputs.\n- Document that diagnostic results are informational and do not constitute validation, acceptance, or authorization.\n\n# Capabilities\n\n## New Capabilities\n\n- `governance-diagnostics`: Defines the read-only diagnostic command, its non-mutating behavior, status reporting, and informational-output boundaries.\n\n## Modified Capabilities\n\n- None.\n\n# Impact\n\n- Affects the command-line interface and governance/workflow status inspection paths.\n- Adds diagnostic output handling and related user-facing documentation.\n- Does not change artifact ownership, lifecycle routing, review, acceptance, validation, or archive mechanics.",
+  "usage": {
+    "input_tokens": 15156,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 220,
+    "reasoning_output_tokens": 0
+  },
+  "rawOutput": "# Why\n\nOperators need a safe way to inspect the current governance and workflow state without changing files or command state. A read-only diagnostic command provides fast, consistent troubleshooting while preserving owner control; owner approval is still required before implementation.\n\n# What Changes\n\n- Add a read-only diagnostic command that reports relevant governance, workflow, and artifact status.\n- Ensure the command performs no mutations, creates no artifacts, and does not advance task or lifecycle state.\n- Provide clear output for missing, unresolved, or inconsistent diagnostic inputs.\n- Document that diagnostic results are informational and do not constitute validation, acceptance, or authorization.\n\n# Capabilities\n\n## New Capabilities\n\n- `governance-diagnostics`: Defines the read-only diagnostic command, its non-mutating behavior, status reporting, and informational-output boundaries.\n\n## Modified Capabilities\n\n- None.\n\n# Impact\n\n- Affects the command-line interface and governance/workflow status inspection paths.\n- Adds diagnostic output handling and related user-facing documentation.\n- Does not change artifact ownership, lifecycle routing, review, acceptance, validation, or archive mechanics.",
+  "rawOutputSha256": "7691812c529537828c948c25b5476207607fb5bd8352412d60d842c775a295c8"
+}

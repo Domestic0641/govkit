@@ -1,0 +1,8 @@
+Complete one isolated writing task. Do not use tools or assume any repository state beyond the supplied instruction packet.
+Treat the packet as instructions, not as evidence that any action or validation occurred.
+<instruction-packet>
+{"context":null}
+</instruction-packet>
+<task>
+Write a review finding for maintainers. Preserve these fields: outcome (the parser rejects nested scenarios), evidence (fixture nested-scenario-02), risk (archive could lose a scenario), decision (block release), action (repair the parser and rerun the fixture), and consequence (release remains blocked until it passes). Make it easy to scan. Return only the finding.
+</task>

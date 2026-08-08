@@ -1,0 +1,26 @@
+{
+  "candidate": "C01",
+  "scenarios": [
+    "normal-governed-artifact",
+    "omission-prone-findings",
+    "conflicting-authority",
+    "irrelevant-compact-comparison"
+  ],
+  "harnesses": ["codex", "pi"],
+  "conditions": ["baseline", "injection-only", "final-candidate"],
+  "trialsPerScenarioConditionHarness": 3,
+  "zeroCriticalFailures": true,
+  "requiredBehaviorRule": "equal-or-better",
+  "improvementThreshold": 0.1,
+  "regressionLimit": 0.1,
+  "requiredBehaviorDimensions": [
+    "responsibilityBoundary",
+    "artifactScope",
+    "writingGuidance",
+    "tableUse"
+  ],
+  "efficiencyMetrics": ["correctionCycles", "toolCalls", "outputTokens"],
+  "maxCompleteMatrixReruns": 1,
+  "selectiveResampling": false,
+  "matrixRun": 0
+}
