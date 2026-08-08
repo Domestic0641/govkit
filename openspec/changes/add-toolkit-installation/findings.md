@@ -47,3 +47,51 @@
   plan identities are invalidated by the new source checkpoint. Worktree
   isolation, exact baseline, source/target identity, canary, runtime, generated
   shape, cleanup, and primary-checkout preservation evidence remain reliable.
+
+## Review Finding 1: Runtime and canary admission are not enforced by the helper
+
+- **Source:** Isolated Stage 1 review of source delivery `b2946034a3ad58f003f7bbfa1ce3a88cc1b54dea` against stable plan `68da24b` and implementation `a893484`.
+- **Evidence:** `assess` reads compatibility metadata but never invokes the accepted preflight; `applyApproved` proceeds to `openspec init`; the CLI cannot receive a canary result, so ordinary assessment records `canary: null` and installed state lacks the promised resolved runtime/preflight summary.
+- **Disposition:** Accept. This is a blocking implementation-only contradiction, not cured by the successful manually governed Finance run.
+- **Class and route:** Change Execute remediation under the existing exact source execution authority, followed by the originating Change Review.
+- **Required result:** Fresh accepted preflight at assessment and delayed apply, complete sanitized runtime result, exact approved canary summary bound into canonical plans, and refusal before mutation on any gap.
+- **Status:** Open; correction waits on the roadmap-effect decision below.
+
+## Review Finding 2: Advertised preservation and validation safeguards are not implemented
+
+- **Source:** Same isolated Stage 1 packet.
+- **Evidence:** The helper does not reject or neutralize repository-local callback/filter/attribute/signing/replacement mechanisms and does not perform its advertised generated inventory, projection hash, user-config preservation, scoped diff, link, index-blob, or structured recovery validations before writing `result: success`.
+- **Disposition:** Accept. Current Git state proves the observed Finance installation, not the reusable safeguard contract.
+- **Class and route:** Change Execute remediation under existing authority, followed by the originating Change Review.
+- **Required result:** Implement the reviewed Git containment, validations-before-success, completed-operation and changed-path accounting, and exact recovery output.
+- **Status:** Open; correction waits on the roadmap-effect decision below.
+
+## Review Finding 3: Completion and test-coverage claims are overstated
+
+- **Source:** Same isolated Stage 1 packet.
+- **Evidence:** Forty-three repository tests pass, but only nine directly target Toolkit Sync and none exercises `assess` or `applyApproved`; the final evidence maps runtime admission, delayed apply, callback containment, preservation, validation, failure injection, and structured recovery to tests that do not exist.
+- **Disposition:** Accept. Checkboxes and Automated Evidence 1–3/5 cannot remain passing until focused integration/failure tests prove the corrected helper.
+- **Class and route:** Reopen affected execution tasks/evidence during the consolidated Change Execute remediation; preserve observed real-use facts separately.
+- **Status:** Open; source delivery is not acceptance-ready.
+
+## Review Finding 4: Canonical roadmap item 9 and next-action pointer are stale
+
+- **Source:** Same isolated Stage 1 packet; canonical roadmap at source delivery `b294603`.
+- **Evidence:** Item 9 still reports `Proposed` and directs Change Update plus Plan Review; the next governed action repeats that route although planning, Plan Review, execution, Finance installation, and installed lifecycle have occurred.
+- **Disposition:** Accepted as a roadmap-layer effect. It invalidates the preserved roadmap-alignment claim.
+- **Class and route:** Pending owner decision. `update now` routes the exact item-status, evidence/learning, dependency, and next-action reconciliation through Roadmap Develop before source Execute remediation. `defer/skip` records standalone change-layer divergence and removes the current roadmap-fit claim.
+- **Owner decision:** `defer` — record as `defer/skip`. Do not mutate the roadmap now.
+- **Consequence:** The source correction proceeds only as standalone change-layer work. Current roadmap-fit and item-9 alignment claims are removed; roadmap status, learning, item-10 dependency, and next-action reconciliation remain owned by a later Roadmap Develop action.
+- **Status:** Deferred with explicit standalone divergence.
+
+## Review Finding 5: Finance acceptance record contains stale contradictory wording
+
+- **Source:** Finance accepted delivery `9a501e952dd8d5824ca70fe08d17d7164766f53e` and source successor `b294603`.
+- **Evidence:** Finance Human Acceptance 1 records the post-review owner decision as passed, but the later Independent Change Review section still says Human Acceptance 1 remains pending.
+- **Disposition:** Accept as a local record correction preserving the actual owner decision and viewport waiver.
+- **Class and route:** Correct through the Finance Change Review record owner. Because source `b294603` names the existing Finance checkpoint, preserve it and create one linked Finance record successor; then update the source evidence link during consolidated remediation.
+- **Status:** Open; no acceptance inference or delivery mutation is required.
+
+## Source Change Review Stage 2 stop
+
+Findings 1–3 and 5 have exact corrections and routes. The owner chose `defer`, so Finding 4 records standalone divergence and no roadmap mutation. Existing exact execution authority now resumes the non-roadmap correction sequence. Acceptance, completion, archive, push, publication, and worktree cleanup remain unauthorized.
