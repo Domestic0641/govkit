@@ -102,9 +102,11 @@ Precedence is:
 
 The classifier reads only Git metadata and allowlisted governance surfaces and
 excludes Git internals, dependencies, caches, generated evidence, nested
-fixtures, transient ignored paths, and product data. Only `clean-install` may
-produce an approval-eligible installation plan. All other classes write
-nothing and route to the roadmap item 10 upgrade assessment.
+fixtures, ordinary ignored transient paths, and product data. Ignored content
+blocks only when its path overlaps a planned or governance-owned root or can
+affect Git/OpenSpec configuration, callbacks, or installation behavior. Only
+`clean-install` may produce an approval-eligible installation plan. All other
+classes write nothing and route to the roadmap item 10 upgrade assessment.
 
 ### Use two canonical plan identities
 
@@ -112,11 +114,14 @@ Assessment emits unhashed `toolkit-installation-execution-payload/v1`. It binds
 the local target root, sanitized identities, commits and trees, classifier,
 exact operations, runtime contract and preflight, supported selected tools,
 qualified deduplicated roots, managed block, setup effects, validation,
-checkpoint inputs, and recovery.
+checkpoint inputs, recovery, and one UTC `assessedAt` value fixed before the
+plans are presented. `assessedAt` is the installed-state timestamp; apply does
+not invent a later time-dependent target byte.
 
 The helper derives an independently allowlisted
-`toolkit-installation-public-payload/v1` without local roots, raw transports,
-credentials, temporary paths, command output, or execution-only fields. RFC
+`toolkit-installation-public-payload/v1` with the same `assessedAt` and without
+local roots, raw transports, credentials, temporary paths, command output, or
+execution-only fields. RFC
 8785 canonical UTF-8 encoding and SHA-256 produce `executionPlanId` and
 `publicPlanId` from the two unhashed payloads. Only afterward does
 `toolkit-installation-plan/v1` envelope them.
@@ -167,9 +172,12 @@ assessment-support effect: source/runtime identity, owned temporary root and
 creation marker, isolated `XDG_CONFIG_HOME` and applicable agent homes,
 contract-selected tools and generation config, no-update/telemetry environment,
 expected generated paths, validation, cleanup identity, and failure output.
-Assessment Direction must name that effect. The helper rechecks it, writes
-neither Git repository, copies no canary file, removes only paths whose creation
-identity it proves, and stops on cleanup uncertainty. The canary establishes
+Assessment Direction must name that effect. The helper rechecks it, creates the
+root atomically with an unpredictable name under an owned temporary parent,
+records its filesystem identity, never follows links during cleanup, and
+refuses cleanup if its root identity or type changes. It writes neither Git
+repository, copies no canary file, removes only the unchanged root it created,
+and stops on cleanup uncertainty. The canary establishes
 expected roots, generated shape, preservation behavior, and planned target
 effects while proving normal user configuration remains unchanged.
 
@@ -214,18 +222,23 @@ remain verified installer-managed copies of one canonical source namespace.
 ### Require clean target state and callback-free Git proof
 
 Assessment records target identity, branch, commit, tree, and clean status.
-Apply repeats them. Any tracked, staged, untracked, or ignored dirt blocks the
-clean-install route. Preservation compares tracked Git object identity outside
-exact operations and validates the scoped diff and staging set; it does not
-open product contents merely to hash them.
+Apply repeats them. Tracked, staged, or untracked dirt blocks the clean-install
+route. Ignored transient content is permitted only when it is outside planned
+and governance-owned roots and cannot affect Git/OpenSpec configuration,
+callbacks, or installation behavior; otherwise it blocks with a stable reason.
+Preservation compares tracked Git object identity outside exact operations and
+validates the scoped diff and staging set; it does not open product contents
+merely to hash them.
 
-Before staging, Toolkit Sync binds repository and `.git/info` attributes and
-local Git configuration. It uses empty system/global config and attributes,
-rejects local includes, disables hooks/signing/pagers/editors/maintenance/
-filesystem monitors, and rejects filters, EOL transforms, encoding, `ident`,
-or any transformation applicable to planned paths. It stages exact paths,
-compares index blobs with planned bytes, commits under the same contained
-configuration, and verifies parent, tree, path set, and post-commit status.
+From the first source or target Git invocation through checkpointing, Toolkit
+Sync uses one contained Git environment. It clears inherited Git overrides,
+uses empty system/global config and attributes, rejects local includes and
+replacement/graft mechanisms, disables hooks/signing/pagers/editors/
+maintenance/filesystem monitors, and rejects filters, EOL transforms,
+encoding, `ident`, or any transformation applicable to planned paths. It uses
+bounded plumbing for identity evidence, stages exact paths, compares index
+blobs with planned bytes, commits under the same contained configuration, and
+verifies parent, tree, path set, and post-commit status.
 Sensitive configuration values never enter approval or evidence.
 
 ### Write minimal public installed state last
@@ -235,13 +248,16 @@ projections, links, plan identities, preservation, and validation pass, write
 `.openspec-kit/install-state.json` last. It contains only schema/success,
 canonical source and target identities and commits, `publicPlanId`, exact
 runtime/compatibility identity and preflight summary, payload roots, nine
-custom skill names, exact contract-selected tools and qualification, deduplicated
-roots, generated setup result, managed-block identity, validation, and
-timestamp.
+custom skill names, exact contract-selected tools and qualification,
+deduplicated roots, generated setup result, managed-block identity, validation,
+and the assessment timestamp already frozen into both approved plans.
 
-It excludes local paths, raw remotes, credentials, package command output,
-private plan state, product hashes, per-file ownership, compatibility promises
-beyond the exact recorded contract, and authority. The helper reports
+It excludes raw remotes, credentials, package command output, private plan
+state, product hashes, per-file ownership, compatibility promises beyond the
+exact recorded contract, and authority. The resolved executable path may be
+retained as an informational local observation, but it is never a portable
+runtime identity, replay input, drift condition, or upgrade gate; every later
+use runs a fresh preflight. The helper reports
 checkpoint candidates but does not stage or commit.
 
 ### Link immutable source and target checkpoints
@@ -324,7 +340,7 @@ none of those reads or writes.
 ### Explain classifier, provenance, and recovery
 
 - **Scope element:** Classes/reasons, two canonical payloads and digest envelope,
-  public state, callback-free checkpoints, failures, and exact recovery.
+  public state, callback-neutral Git, failures, and exact recovery.
 - **Audience and lasting need:** Owners and maintainers need to interpret
   refusals, approvals, provenance, and recovery choices.
 - **Document and location:** Installation guide with machine-readable contracts

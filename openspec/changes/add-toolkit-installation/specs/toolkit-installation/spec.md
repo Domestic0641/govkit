@@ -29,12 +29,19 @@ supported-generation canary, it SHALL separately present and obtain exact
 Direction for the owned temporary root and creation marker, isolated OpenSpec
 and agent homes, selected contract, no-update and telemetry environment,
 expected generated paths, validation, cleanup identity, and failure output.
-That contained effect SHALL write neither Git repository, remove only paths
-whose creation identity is proved, and stop on cleanup uncertainty.
+The helper SHALL create that root atomically with an unpredictable name under
+an owned temporary parent, record its filesystem identity, avoid link-following
+cleanup, and refuse cleanup if the root identity or type changes. That contained
+effect SHALL write neither Git repository, remove only the unchanged root it
+created, and stop on cleanup uncertainty.
 
 #### Scenario: Trusted source and target are assessed
 - **WHEN** an owner invokes installation from the canonical clean source checkout and names one distinct target Git repository
 - **THEN** assessment reports the sanitized exact source-bound target plan, writes neither Git repository, and requests no authority broader than the listed later effects
+
+#### Scenario: Canary cleanup identity changes
+- **WHEN** the approved temporary root becomes a link, changes filesystem identity or type, or cannot be verified without following a link
+- **THEN** cleanup stops without recursive deletion and reports the retained path and uncertainty
 
 #### Scenario: Repository identity is unsafe or ambiguous
 - **WHEN** a source or target remote contains sensitive transport data, cannot reduce to one permitted identity, conflicts across selected remotes, or the source resolves to another repository
@@ -58,9 +65,12 @@ and only a clean Git target with no blocking evidence or collision SHALL become
 `clean-install`. Unknown combinations SHALL become `ambiguous`.
 
 Scanning SHALL exclude Git internals, dependencies, caches, generated evidence,
-product data, nested fixtures, and ignored transient content. Every match SHALL
-report its stable predicate ID, allowlisted path, evidence type, and effect
-without reporting product contents. Only `clean-install` is installation-
+product data, nested fixtures, and ordinary ignored transient content. Ignored
+content SHALL block only when its path overlaps a planned or governance-owned
+root or can affect Git/OpenSpec configuration, callbacks, or installation
+behavior; otherwise assessment SHALL neither inspect its contents nor treat it
+as target dirt. Every blocking match SHALL report its stable predicate ID,
+allowlisted path, evidence type, and effect without reporting product contents. Only `clean-install` is installation-
 eligible; every other class SHALL remain read-only and route to upgrade or an
 owner decision.
 
@@ -71,6 +81,10 @@ owner decision.
 #### Scenario: Evidence is unknown, conflicting, malformed, or non-clean
 - **WHEN** observed governance cannot satisfy one exact clean rule or presents current, legacy, partial, malformed, or conflicting ownership evidence
 - **THEN** assessment returns the defined non-clean class, makes no target change, and reports the separately governed upgrade handoff
+
+#### Scenario: Ignored transient content is classified consistently
+- **WHEN** ignored content is outside every planned and governance-owned root and cannot affect Git/OpenSpec configuration, callbacks, or installation behavior
+- **THEN** assessment does not inspect its contents or treat it as target dirt, while any ignored overlap blocks with a stable reason
 
 #### Scenario: Non-clean target receives a privacy-bounded upgrade handoff
 - **WHEN** installation is refused for non-clean governance
@@ -85,8 +99,10 @@ version and ordered matches, exact payload and managed-block operations,
 required OpenSpec version and compatibility revision, preflight result, the
 approved canary validation summary and cleanup status, exact clean-source
 `selectedTools` IDs and qualified deduplicated repository roots, project-owned
-OpenSpec setup effects, validation, callback-free checkpoint inputs, and
-recovery choices.
+OpenSpec setup effects, validation, callback-neutral Git inputs, recovery
+choices, and one UTC `assessedAt` value fixed before owner approval. The same
+`assessedAt` value SHALL be the installed-state timestamp; apply SHALL NOT
+create a later time-dependent target byte.
 
 Canonical encoding SHALL use RFC 8785 JSON Canonicalization Scheme UTF-8 bytes.
 Set-like arrays SHALL sort by stable ID or NFC-normalized repository-relative
@@ -96,8 +112,9 @@ fields SHALL be excluded. SHA-256 of those bytes SHALL be `executionPlanId`.
 
 The helper SHALL derive a separate allowlisted
 `toolkit-installation-public-payload/v1` directly from the unhashed execution
-payload. It SHALL exclude local roots, raw transports, temporary paths,
-execution-only state, global-install command output, and both digest fields.
+payload. It SHALL include the same `assessedAt` value and exclude local roots,
+raw transports, temporary paths, execution-only state, global-install command
+output, and both digest fields.
 SHA-256 of its RFC 8785 bytes SHALL be `publicPlanId`. A
 `toolkit-installation-plan/v1` envelope SHALL then carry both payloads and
 identities; neither identity SHALL feed either digest.
@@ -112,6 +129,10 @@ target root. Only the public payload and `publicPlanId` MAY be committed.
 #### Scenario: Equivalent assessment is repeated
 - **WHEN** the same source, target, classifier result, operations, runtime contract, selected tools, and validation are serialized again
 - **THEN** both canonical plan identities are byte-for-byte reproducible
+
+#### Scenario: Apply occurs after assessment
+- **WHEN** approved installation runs later than assessment with every bound input unchanged
+- **THEN** target bytes retain the approved `assessedAt` value and no apply-time clock value changes either plan identity or installed-state bytes
 
 #### Scenario: Sensitive execution identity is present
 - **WHEN** the execution plan contains a local root or another execution-private field
@@ -244,14 +265,16 @@ before/after Git object identity for tracked files outside approved operations,
 scoped diff, and exact staging inspection. It SHALL NOT read or hash Finance
 data or other product contents merely to claim preservation.
 
-Before staging or checkpointing, the plan SHALL bind applicable repository and
-`.git/info` attributes and local Git configuration. It SHALL set
-`GIT_CONFIG_NOSYSTEM`, owned empty global Git configuration,
-`GIT_ATTR_NOSYSTEM`, and owned empty global attributes; reject local includes;
-disable hooks, signing, pagers, editors, automatic maintenance, and filesystem
+From the first source or target Git invocation through staging and
+checkpointing, the helper SHALL use one contained Git environment. It SHALL
+clear inherited Git override variables; set `GIT_CONFIG_NOSYSTEM`, owned empty
+global Git configuration, `GIT_ATTR_NOSYSTEM`, and owned empty global
+attributes; reject local includes and replacement/graft mechanisms; disable
+hooks, signing, pagers, editors, automatic maintenance, and filesystem
 monitors; reject clean/process filters, text/EOL transforms,
-`working-tree-encoding`, `ident`, and other transformations; stage exact paths;
-and verify index blobs against planned bytes. The checkpoint SHALL use the same
+`working-tree-encoding`, `ident`, and other transformations; use bounded
+plumbing for identity evidence; stage exact paths; and verify index blobs
+against planned bytes. The checkpoint SHALL use the same
 contained configuration and verify parent, tree, path set, and absence of
 post-commit mutation.
 
@@ -259,6 +282,10 @@ An allowlisted existing project instruction file MAY be read and bound by Git
 blob plus generated post-append hash. Target dirt, untracked content,
 collisions, current/legacy markers, or unprovable ownership SHALL block the
 clean-install route.
+
+#### Scenario: Assessment encounters callback-capable Git configuration
+- **WHEN** source or target Git configuration could invoke a filesystem monitor, hook, replacement object, include, filter, pager, editor, or other callback or evidence transformation
+- **THEN** the contained environment disables or rejects it before the first affected Git command and no callback runs
 
 #### Scenario: Clean target receives the exact plan
 - **WHEN** apply and validation finish successfully
@@ -276,13 +303,20 @@ success result; canonical source and target identities and commits;
 runtime identity and preflight summary; payload roots; nine custom skill names;
 exact contract-selected tool IDs and qualification results; deduplicated repository
 roots; generated integration result; managed-block identity; validation
-summary; and timestamp.
+summary; and the plan-bound UTC `assessedAt` timestamp.
 
-Installed state SHALL contain no local absolute path, raw remote, credential,
-private execution field, global package command output, product-content hash,
-per-file ownership inventory, compatibility promise beyond the recorded exact
-contract, or authority claim. The helper SHALL report exact checkpoint
+Installed state MAY contain the resolved local executable path as informational
+preflight evidence. That path SHALL NOT be treated as a portable runtime
+identity, replay input, drift condition, or later upgrade gate; every later
+operation SHALL run a fresh preflight. Installed state SHALL contain no other
+local absolute path, raw remote, credential, private execution field, global
+package command output, product-content hash, per-file ownership inventory,
+compatibility promise beyond the recorded exact contract, or authority claim. The helper SHALL report exact checkpoint
 candidates but SHALL NOT stage, commit, push, or publish.
+
+#### Scenario: Later operation resolves OpenSpec elsewhere
+- **WHEN** a later use or upgrade resolves the exact compatible OpenSpec runtime at a different local executable path
+- **THEN** fresh preflight decides admission and the earlier informational path does not cause drift or block the operation
 
 #### Scenario: Installation validates successfully
 - **WHEN** payload, runtime preflight, supported setup, projections, preservation, links, plan identities, and diff scope pass

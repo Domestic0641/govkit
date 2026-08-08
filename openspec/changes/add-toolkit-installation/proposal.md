@@ -31,13 +31,16 @@ installed lifecycle without reimplementing the accepted runtime architecture.
   the nine canonical `osgk-*` skills into each qualified repository-local
   selected-tool root with shared roots deduplicated.
 - Preserve project work through clean-source and clean-target gates, exact
-  operation allowlists, path and link containment, callback-free Git staging,
-  tracked-object and scoped-diff verification, explicit recovery, and linked
-  source/target checkpoints.
-- Record only sanitized public provenance after validation. Refuse current,
-  legacy, damaged, partial, ambiguous, dirty, or drifting targets and hand them
-  to the separately governed upgrade outcome without inspecting product
-  content or performing migration.
+  operation allowlists, path and link containment, callback-neutral Git from
+  the first assessment command through checkpointing, tracked-object and
+  scoped-diff verification, explicit recovery, and linked source/target
+  checkpoints.
+- Record minimal public provenance after validation, including a plan-bound
+  assessment timestamp. A resolved local executable path may be recorded as
+  informational evidence but never becomes a portable identity or later
+  upgrade gate. Refuse current, legacy, damaged, partial, ambiguous, dirty, or
+  drifting targets and hand them to the separately governed upgrade outcome
+  without inspecting product content or performing migration.
 - Prove the real installation in the owner-selected private
   `Domestic0641/finance` repository at qualified clean commit
   `45a7cca9c465b22f9cb423b652f9b215d9759edf`. After installation, require a
@@ -128,7 +131,7 @@ installed lifecycle without reimplementing the accepted runtime architecture.
 ### Automated Evidence 2: Installation preserves the qualified target
 
 - **Check:** Compare target commit, tree, clean status, planned paths, applicable
-  Git attributes/configuration, callback-free staging environment, index blobs,
+  Git attributes/configuration, callback-neutral environment from first assessment, index blobs,
   scoped diff, checkpoint tree, and post-install status; inject failures before
   and after writes and inspect recovery output.
 - **Expected result:** Only approved installation and project-owned OpenSpec

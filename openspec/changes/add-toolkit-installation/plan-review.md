@@ -2206,3 +2206,155 @@
   validation, direct scenario comparison, and clean Git entry pass. All-item
   strict validation remains 13/14 only because the unrelated
   `strengthen-project-exploration` change omits accepted scenarios.
+
+
+## Owner disposition and Change Update for Findings 32-37
+
+### Stage 2 owner decision
+
+- **Direction:** Keep the installation solution simple. Do not add a new source
+  authenticity, signature, release, or supply-chain architecture. Private local
+  executable paths may be committed when useful, but they must not prevent a
+  future use or upgrade on another machine. Apply the other findings through
+  the smallest coherent correction.
+- **Finding 32:** `accept`, narrowed to extending the already planned contained
+  Git environment from the first source or target Git command through
+  checkpointing. No new Git service or trust subsystem.
+- **Finding 33:** `reject`. The owner is the sole user and accepts the documented
+  canonical clone/remote plus exact clean commit/tree as sufficient source
+  trust for this project. No signature, verified release, trusted-ref, or
+  out-of-band pin is added. The existing statement that remote identity is
+  policy evidence rather than cryptographic authorship remains truthful.
+- **Finding 34:** `accept` with the simplest deterministic rule. One UTC
+  `assessedAt` value is fixed into both approved plans and becomes the public
+  installed-state timestamp. Apply adds no clock-dependent target byte; the
+  target checkpoint supplies the later installation-time evidence.
+- **Finding 35:** `accept` only for upgradeability, not path secrecy. Public
+  state may record the resolved local executable path as informational
+  preflight evidence. It is never portable identity, replay input, drift, or an
+  upgrade gate; every later operation runs fresh preflight.
+- **Finding 36:** `accept` with one practical rule. Ordinary ignored transient
+  content is permitted without content inspection. Ignored paths block only
+  when they overlap planned or governance-owned roots or can affect Git,
+  OpenSpec, callbacks, or installation behavior.
+- **Finding 37:** `accept` without a cleanup framework. Use atomic unpredictable
+  temporary-root creation under an owned parent, record filesystem identity,
+  never follow links, refuse deletion on identity/type change, and stop on any
+  uncertainty.
+- **Classification:** One within-item `plan correction`; `no roadmap change`.
+  The decisions preserve item 9's clean-install outcome and reduce rather than
+  expand complexity and authority.
+
+### Implemented correction
+
+- **Changed paths:** `proposal.md`, `design.md`, `research.md`, `tasks.md`,
+  `specs/toolkit-installation/spec.md`, and this `plan-review.md`.
+  `.openspec.yaml`, `specs/distribution-boundary/spec.md`, accepted specs,
+  roadmap, implementation, Finance, and acceptance remain unchanged.
+- **Finding 32 correction:** One contained Git environment now begins with the
+  first source or target Git invocation. It clears inherited overrides,
+  neutralizes callback-capable global/system behavior, rejects local includes
+  and replacement/graft mechanisms, uses bounded identity plumbing, and
+  continues unchanged through staging and checkpointing. Focused fixtures cover
+  callbacks, replacements, and filters.
+- **Finding 34 correction:** Both canonical payloads bind one UTC `assessedAt`.
+  Installed state reuses it, delayed apply does not change target bytes, and
+  clock-variation fixtures prove reproducibility.
+- **Finding 35 correction:** The local executable path is explicitly allowed as
+  an informational observation and explicitly forbidden as portable identity,
+  replay input, drift condition, or upgrade gate. Fresh preflight remains the
+  only later admission authority.
+- **Finding 36 correction:** Classifier, preservation, tasks, and documentation
+  now share one ignored-content rule. Safe transient ignored paths are omitted
+  without reading content; governed/configuration/callback/install overlaps
+  block with stable evidence.
+- **Finding 37 correction:** Canary plans and tests now bind atomic creation,
+  unpredictable naming, filesystem identity, no-follow cleanup, substitution
+  refusal, and retained-path reporting on uncertainty.
+- **Finding 33 preservation:** No plan artifact adds source signatures,
+  releases, pins, or another trust mechanism. The owner's accepted limitation
+  is recorded here rather than turned into implementation scope.
+- **`skip_specs`:** Remains absent. The correction changes the existing
+  `toolkit-installation` delta behavior and scenarios; schema-reported deltas
+  remain required.
+- **Invalidated and preserved claims:** The earlier staging-only Git timing,
+  generic timestamp, absolute-path prohibition, inconsistent ignored-content
+  wording, and marker-only cleanup wording are replaced. Exact target approval,
+  two plan identities, clean-only installation, source/target commit/tree
+  binding, accepted global runtime, selected tools, distribution boundary,
+  preservation, linked checkpoints, Finance lifecycle authority, upgrade
+  handoff, and acceptance ownership remain unchanged.
+- **Return route:** Automatic Plan Review Preflight receives this exact bounded
+  correction. Change Update does not declare the result stable.
+
+
+## Automatic bounded Plan Review after the simple-safeguards update
+
+### Preflight and Stage 1
+
+- **Entry:** Automatic from Change Update working commit `4be07c0`, with
+  immutable correction base `6ef6d7e` and prior frozen plan `20212ab`.
+- **Coverage and rigor:** `bounded`; `Focused challenge`; context-integrated.
+  Exact changed paths and effects are known, owner dispositions preserve the
+  roadmap outcome, and the correction narrows existing safeguards without a
+  replacement architecture. No isolated reviewer is required for this bounded
+  automatic recheck.
+- **Scope factors:** Risk remains consequential but directly provable. Git
+  containment timing, deterministic assessment time, nonbinding path behavior,
+  ignored-path classification, and temporary-root deletion are individually
+  reversible before implementation. Finding 33 is an explicit accepted owner
+  limitation rather than an unresolved choice.
+
+### Bounded finding verification
+
+- **Finding 32:** Resolved proportionally. The existing contained Git approach
+  now begins with the first assessment command and includes hostile callback,
+  replacement, and filter fixtures. It adds no service or trust subsystem.
+- **Finding 33:** Closed by owner rejection. The plan remains truthful that its
+  canonical remote is policy evidence, not cryptographic authorship proof, and
+  adds no signature, release, or pin architecture.
+- **Finding 34:** Resolved. One UTC `assessedAt` is explicitly present in both
+  approved payloads and installed state. Apply adds no clock-dependent target
+  byte; delayed-apply and clock-variation fixtures cover the claim.
+- **Finding 35:** Resolved under the owner's privacy choice. A resolved local
+  executable path may be committed as informational evidence but cannot act as
+  portable identity, replay input, drift, or upgrade gate. Fresh preflight owns
+  every later admission.
+- **Finding 36:** Resolved. Ordinary ignored transient paths are allowed without
+  content inspection; only overlaps with planned/governance roots or behavior-
+  affecting Git/OpenSpec/configuration/callback surfaces block with stable
+  evidence.
+- **Finding 37:** Resolved. Atomic unpredictable creation, recorded filesystem
+  identity, no-follow cleanup, substitution refusal, and retained-path failure
+  reporting define the smallest safe cleanup rule.
+- **New findings:** None. The bounded recheck added one in-scope coherence
+  clarification that the public payload contains the same `assessedAt`; this is
+  part of Finding 34, not another defect batch.
+
+### Stability, evidence, and acceptance preview
+
+- **Roadmap:** `no roadmap change`. Item 9 remains one clean Finance install and
+  genuine separately authorized lifecycle proof. Item 8 remains the accepted
+  runtime dependency and item 10 retains non-clean upgrade.
+- **Archive applicability:** Pass. OpenSpec 1.8.0 Show reports one complete
+  modified distribution requirement and ten added installation requirements.
+  The distribution delta is unchanged from `6ef6d7e`; direct comparison still
+  preserves all five accepted scenarios. Strict target validation passes.
+- **Automated Evidence:** Evidence 1 now covers `assessedAt` and nonbinding path
+  behavior; Evidence 2 first-command Git containment and ignored overlap;
+  Evidence 3 atomic/no-follow canary cleanup; Evidence 4 the real Finance state
+  under the chosen ignored rule; Evidence 5 remains coherent. Each claim has a
+  deterministic or real-target method and expected result.
+- **Human Acceptance:** Labels 1-3 remain clear and pending. Owner-visible
+  explanation must include the simple ignored, timestamp, local-path, and
+  cleanup rules. No acceptance is inferred.
+- **Validation:** Exact OpenSpec 1.8.0 preflight and Doctor pass; Status reports
+  every schema artifact done and `isPlanningComplete: true`; strict target
+  validation, direct archive comparison, focused terminology checks, UTF-8,
+  and `git diff --check` pass. No implementation, canary, Finance operation,
+  recovery, or acceptance was exercised.
+- **Governing result:** `Stable — Plan-Reviewed and Apply-ready`.
+- **Execution gate:** Stability grants no execution authority. Change Execute
+  still requires separately qualified owner Direction for the exact source
+  implementation and retains every canary, target, Finance, recovery,
+  acceptance, push, and publication stop.

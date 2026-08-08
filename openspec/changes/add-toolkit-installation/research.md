@@ -130,9 +130,11 @@ incomplete recognized identity becomes `damaged-or-partial`.
 
 The classifier contract supplies exact normalized values or hashes, path
 allowlists, exclusions, stable reason codes, and precedence. Production logic
-may not invent a sufficient threshold outside that contract. Git internals,
-dependencies, caches, transient ignored state, nested fixtures, generated
-evidence, and product data are excluded.
+may not invent a sufficient threshold outside that contract. Git internals, dependencies, caches, ordinary transient ignored state, nested
+fixtures, generated evidence, and product data are excluded. Ignored content is
+blocking only when its path overlaps planned or governance-owned roots or can
+affect Git/OpenSpec configuration, callbacks, or installation behavior; its
+contents remain unread.
 
 Only clean Finance-like state with no blocking match or collision may become
 `clean-install`. Current, legacy, damaged, partial, ambiguous, dirty, or
@@ -166,18 +168,24 @@ or filesystem equivalence ambiguity fail closed.
 Installed state needs only canonical source/target identities and commits,
 `publicPlanId`, exact runtime/compatibility identity and preflight summary,
 payload roots, nine custom skill names, exact contract-selected tools and qualified
-roots, generated setup result, managed block, validation, and timestamp. It is
-not an authority record or ownership database.
+roots, generated setup result, managed block, validation, and the UTC
+`assessedAt` timestamp already bound into the approved plans. A resolved local
+OpenSpec executable path may remain as informational evidence, but later use or
+upgrade always runs fresh preflight and never treats that old path as portable
+identity or drift. Installed state is not an authority record or ownership
+database.
 
 ## Supported setup and OSGK projection
 
 Before accepted supported setup runs in a canary, Toolkit Sync presents an
-exact contained temporary effect: source/runtime identity, owned root and
-creation marker, isolated generation settings and agent homes, exact clean-
-source `selectedTools`, no-update/telemetry environment, expected generated
-paths, validation, cleanup identity, and failure output. Assessment Direction
-must cover it. The helper writes neither Git repository, copies no canary file,
-cleans only proved owned paths, and stops on cleanup uncertainty.
+exact contained temporary effect: source/runtime identity, owned root and creation marker, isolated generation settings and agent homes,
+exact clean-source `selectedTools`, no-update/telemetry environment, expected
+generated paths, validation, cleanup identity, and failure output. Assessment
+Direction must cover it. The root is created atomically under an owned temporary
+parent with an unpredictable name and recorded filesystem identity; cleanup
+never follows links and refuses a changed identity or type. The helper writes
+neither Git repository, copies no canary file, cleans only the unchanged root it
+created, and stops on cleanup uncertainty.
 
 After exact target approval, supported `init` or `update` runs directly in the
 unchanged target with the accepted custom skills-only profile and the same
@@ -209,7 +217,8 @@ adds no quick refresh path.
   OpenSpec and agent files remain unchanged, generated command/permission shape
   is preserved, and shared selected roots are deduplicated.
 - Recheck Finance identity, commit, tree, clean state, allowlisted collisions,
-  selected roots, and Git callback/attribute controls. Drift requires a new
+  selected roots, and Git callback/attribute controls under the same contained
+  Git environment used from the first assessment command. Drift requires a new
   plan identity or stop.
 - Keep historical canary reads within their prior governance-only scope;
   unavailable canaries are limitations, not passing evidence.
