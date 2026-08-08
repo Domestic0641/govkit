@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { assertUniquePaths, canonicalize, classify, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
+import { assertUniquePaths, canonicalize, classify, FINANCE_BRANCH, FINANCE_WORKTREE, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
 
 const contract = JSON.parse(await readFile('.openspec-kit/config/toolkit-fingerprints.json', 'utf8'));
 
@@ -27,7 +27,7 @@ test('classifier contract covers clean, current, legacy, partial, conflict, malf
 });
 
 test('canonical payloads are stable, separated, and do not hash digest fields', () => {
-  const execution = { schema: 'toolkit-installation-execution-payload/v1', assessedAt: '2026-08-08T00:00:00.000Z', source: { identity: 'a/b' }, target: { identity: 'c/d', root: 'file:///private' }, classifier: {}, operations: [], runtime: {}, selectedTools: ['codex'], repositoryRoots: ['.agents/skills'], validation: [], recovery: [], private: 'secret' };
+  const execution = { schema: 'toolkit-installation-execution-payload/v1', assessedAt: '2026-08-08T00:00:00.000Z', source: { identity: 'a/b' }, target: { identity: 'c/d', primaryRoot: 'file:///private' }, worktree: { root: 'file:///private/worktree', commonGitDirectory: 'file:///private/.git', branch: FINANCE_BRANCH, baseCommit: 'abc', retained: true }, classifier: {}, operations: [], runtime: {}, selectedTools: ['codex'], repositoryRoots: ['.agents/skills'], validation: [], recovery: [], private: 'secret' };
   const first = makePlan(execution); const second = makePlan(structuredClone(execution));
   assert.equal(first.executionPlanId, second.executionPlanId); assert.equal(first.publicPlanId, second.publicPlanId);
   assert.equal(first.publicPayload.private, undefined); assert.equal(first.publicPayload.target.root, undefined);
@@ -52,4 +52,17 @@ test('owned canary removes only the unchanged directory and retains substituted 
 
 test('runtime help is exact and does not execute package administration', () => {
   assert.equal(RUNTIME_HELP, 'npm install --global @fission-ai/openspec@1.8.0');
+});
+
+test('Finance isolation contract binds one retained Codex worktree and branch', () => {
+  assert.equal(FINANCE_WORKTREE, '/home/ubuntu/Dev/finance-codex-toolkit-installation');
+  assert.equal(FINANCE_BRANCH, 'codex/toolkit-installation');
+});
+
+test('public plan keeps worktree behavior but excludes local Git paths', () => {
+  const plan = makePlan({ schema: 'toolkit-installation-execution-payload/v1', assessedAt: '2026-08-08T00:00:00.000Z', source: { identity: 'a/b' }, target: { identity: 'c/d', primaryRoot: 'file:///private/primary' }, worktree: { root: 'file:///private/worktree', commonGitDirectory: 'file:///private/.git', branch: FINANCE_BRANCH, baseCommit: 'abc', retained: true }, classifier: {}, operations: [{ id: 'worktree-create', root: 'file:///private/worktree', commonGitDirectory: 'file:///private/.git', branch: FINANCE_BRANCH }], runtime: {}, selectedTools: ['codex'], repositoryRoots: ['.agents/skills'], validation: [], recovery: [] });
+  assert.deepEqual(plan.publicPayload.worktree, { branch: FINANCE_BRANCH, baseCommit: 'abc', retained: true });
+  assert.equal(plan.publicPayload.target.primaryRoot, undefined);
+  assert.equal(plan.publicPayload.operations[0].root, undefined);
+  assert.equal(plan.publicPayload.operations[0].commonGitDirectory, undefined);
 });

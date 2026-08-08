@@ -9,7 +9,9 @@ import process from 'node:process';
 
 export const SOURCE_IDENTITY = 'Domestic0641/openspec-governance-kit';
 export const RUNTIME_HELP = 'npm install --global @fission-ai/openspec@1.8.0';
-const PUBLIC_FIELDS = ['schema', 'assessedAt', 'source', 'target', 'classifier', 'operations', 'runtime', 'selectedTools', 'repositoryRoots', 'validation', 'recovery'];
+const PUBLIC_FIELDS = ['schema', 'assessedAt', 'source', 'target', 'worktree', 'classifier', 'operations', 'runtime', 'selectedTools', 'repositoryRoots', 'validation', 'recovery'];
+export const FINANCE_WORKTREE = '/home/ubuntu/Dev/finance-codex-toolkit-installation';
+export const FINANCE_BRANCH = 'codex/toolkit-installation';
 
 export function parseGithubIdentity(value, role = 'target') {
   if (typeof value !== 'string' || /[\0\r\n]/u.test(value)) throw coded('unsafe-repository-identity');
@@ -75,6 +77,8 @@ export function makePlan(executionPayload) {
   publicPayload.schema = 'toolkit-installation-public-payload/v1';
   publicPayload.source = publicIdentity(executionPayload.source);
   publicPayload.target = publicIdentity(executionPayload.target);
+  publicPayload.worktree = { branch: executionPayload.worktree.branch, baseCommit: executionPayload.worktree.baseCommit, retained: true };
+  publicPayload.operations = executionPayload.operations.map(({ root, commonGitDirectory, ...operation }) => operation);
   const digest = (value) => createHash('sha256').update(Buffer.from(canonicalize(value), 'utf8')).digest('hex');
   return { schema: 'toolkit-installation-plan/v1', executionPayload, publicPayload, executionPlanId: digest(executionPayload), publicPlanId: digest(publicPayload) };
 }
@@ -108,9 +112,10 @@ export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().t
   const selectedTools = compatibility.selectedTools;
   if (!Array.isArray(selectedTools) || selectedTools.length === 0 || selectedTools.some((id) => !compatibility.supportedTools.includes(id))) throw coded('unsupported-selected-tool');
   const repositoryRoots = assertUniquePaths(selectedTools.flatMap((id) => compatibility.toolDiscovery[id]?.repositoryLocalSkillRoots ?? []));
-  const operations = [{ id: 'payload', roots: ['.openspec-kit/'] }, { id: 'managed-block', path: 'AGENTS.md' }, { id: 'openspec-setup', tools: selectedTools }, { id: 'skill-projection', roots: repositoryRoots }, { id: 'installed-state', path: '.openspec-kit/install-state.json' }];
+  const worktree = await assessWorktree(targetRoot, target.commit);
+  const operations = [{ id: 'worktree-create', root: worktree.root, branch: worktree.branch, baseCommit: target.commit, commonGitDirectory: worktree.commonGitDirectory }, { id: 'payload', roots: ['.openspec-kit/'] }, { id: 'managed-block', path: 'AGENTS.md' }, { id: 'openspec-setup', tools: selectedTools }, { id: 'skill-projection', roots: repositoryRoots }, { id: 'installed-state', path: '.openspec-kit/install-state.json' }];
   const executionPayload = {
-    schema: 'toolkit-installation-execution-payload/v1', assessedAt, source, target: { ...target, root: pathToFileURL(await realpath(targetRoot)).href }, classifier,
+    schema: 'toolkit-installation-execution-payload/v1', assessedAt, source, target: { ...target, primaryRoot: pathToFileURL(await realpath(targetRoot)).href }, worktree, classifier,
     operations, runtime: { requiredVersion: compatibility.requiredOpenSpecVersion, compatibilityRevision: compatibility.contractRevision }, canary,
     selectedTools: [...selectedTools].sort(), repositoryRoots, validation: ['runtime-preflight', 'generated-shape', 'projection-hashes', 'scoped-diff'],
     git: { callbackNeutral: true, configNoSystem: true, attributesNoSystem: true }, recovery: ['retain-and-inspect', 'approved-exact-revert']
@@ -122,15 +127,19 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
   const recomputed = await assess({ sourceRoot, targetRoot, assessedAt, canary });
   if (recomputed.executionPlanId !== executionPlanId || recomputed.publicPlanId !== publicPlanId) throw coded('plan-drift');
   if (recomputed.executionPayload.classifier.class !== 'clean-install') throw coded('target-not-installable');
+  const installationRoot = new URL(recomputed.executionPayload.worktree.root);
+  const installationPath = installationRoot.pathname;
+  const worktreeCreate = spawnSync('git', ['-C', targetRoot, 'worktree', 'add', '-b', recomputed.executionPayload.worktree.branch, installationPath, recomputed.executionPayload.worktree.baseCommit], { encoding: 'utf8', env: containedGitEnv() });
+  if (worktreeCreate.status !== 0) throw coded('worktree-create-failed', { operation: 'worktree-create', retainedPath: installationPath });
   const sourceFiles = git(sourceRoot, ['ls-files', '-z', '.openspec-kit']).split('\0').filter(Boolean).filter((path) => path !== '.openspec-kit/install-state.json');
   for (const path of assertUniquePaths(sourceFiles)) {
     const stat = await lstat(resolve(sourceRoot, path));
     if (!stat.isFile() || stat.isSymbolicLink()) throw coded('unsafe-source-payload');
-    await mkdir(resolve(targetRoot, posix.dirname(path)), { recursive: true });
-    await cp(resolve(sourceRoot, path), resolve(targetRoot, path), { force: false, errorOnExist: true });
+    await mkdir(resolve(installationPath, posix.dirname(path)), { recursive: true });
+    await cp(resolve(sourceRoot, path), resolve(installationPath, path), { force: false, errorOnExist: true });
   }
   const managedBlock = await readFile(resolve(sourceRoot, '.openspec-kit/templates/agents-block.md'), 'utf8');
-  const agentsPath = resolve(targetRoot, 'AGENTS.md');
+  const agentsPath = resolve(installationPath, 'AGENTS.md');
   try { await lstat(agentsPath); await appendFile(agentsPath, `\n${managedBlock}`); }
   catch (error) { if (error.code !== 'ENOENT') throw error; await writeFile(agentsPath, managedBlock, { flag: 'wx' }); }
   const generationHome = await mkdtemp(resolve(tmpdir(), 'osgk-generation-'));
@@ -138,19 +147,31 @@ export async function applyApproved({ sourceRoot, targetRoot, executionPlanId, p
     const env = { ...process.env, XDG_CONFIG_HOME: resolve(generationHome, 'xdg'), CODEX_HOME: resolve(generationHome, 'codex'), OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' };
     await mkdir(resolve(env.XDG_CONFIG_HOME, 'openspec'), { recursive: true }); await mkdir(env.CODEX_HOME, { recursive: true });
     await cp(resolve(sourceRoot, '.openspec-kit/config/openspec-generation/openspec/config.json'), resolve(env.XDG_CONFIG_HOME, 'openspec/config.json'), { force: false, errorOnExist: true });
-    const setup = spawnSync('openspec', ['init', targetRoot, '--tools', recomputed.executionPayload.selectedTools.join(','), '--profile', 'custom', '--no-animation', '--no-copilot-cloud'], { encoding: 'utf8', env });
+    const setup = spawnSync('openspec', ['init', installationPath, '--tools', recomputed.executionPayload.selectedTools.join(','), '--profile', 'custom', '--no-animation', '--no-copilot-cloud'], { encoding: 'utf8', env });
     if (setup.status !== 0) throw coded('openspec-setup-failed', { operation: 'openspec-init' });
   } finally { await rm(generationHome, { recursive: true, force: true }); }
   for (const root of recomputed.executionPayload.repositoryRoots) {
     for (const skill of await canonicalSkills(sourceRoot)) {
-      const from = resolve(sourceRoot, '.agents/skills', skill); const to = resolve(targetRoot, root, skill);
+      const from = resolve(sourceRoot, '.agents/skills', skill); const to = resolve(installationPath, root, skill);
       try { await lstat(to); throw coded('projection-collision'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-      await mkdir(resolve(targetRoot, root), { recursive: true }); await cp(from, to, { recursive: true, errorOnExist: true, force: false });
+      await mkdir(resolve(installationPath, root), { recursive: true }); await cp(from, to, { recursive: true, errorOnExist: true, force: false });
     }
   }
-  const state = { schema: 'toolkit-installation-state/v1', result: 'success', assessedAt, source: recomputed.publicPayload.source, target: recomputed.publicPayload.target, publicPlanId, runtime: recomputed.publicPayload.runtime, payloadRoots: ['.openspec-kit/'], customSkills: await canonicalSkills(sourceRoot), selectedTools: recomputed.publicPayload.selectedTools, repositoryRoots: recomputed.publicPayload.repositoryRoots, generatedIntegration: { status: 'generated' }, managedBlock: { status: 'installed' }, validation: recomputed.publicPayload.validation };
-  await writeFile(resolve(targetRoot, '.openspec-kit/install-state.json'), `${JSON.stringify(state, null, 2)}\n`, { flag: 'wx' });
-  return { ...recomputed, changedPaths: sourceFiles, installedState: state };
+  const primaryAfter = await gitIdentity(targetRoot, 'target');
+  for (const field of ['identity', 'commit', 'tree', 'branch']) if (primaryAfter[field] !== recomputed.executionPayload.target[field]) throw coded('primary-checkout-changed', { retainedPath: installationPath });
+  if (primaryAfter.status.length) throw coded('primary-checkout-changed', { retainedPath: installationPath });
+  const state = { schema: 'toolkit-installation-state/v1', result: 'success', assessedAt, source: recomputed.publicPayload.source, target: recomputed.publicPayload.target, worktree: recomputed.publicPayload.worktree, publicPlanId, runtime: recomputed.publicPayload.runtime, payloadRoots: ['.openspec-kit/'], customSkills: await canonicalSkills(sourceRoot), selectedTools: recomputed.publicPayload.selectedTools, repositoryRoots: recomputed.publicPayload.repositoryRoots, generatedIntegration: { status: 'generated' }, managedBlock: { status: 'installed' }, validation: recomputed.publicPayload.validation };
+  await writeFile(resolve(installationPath, '.openspec-kit/install-state.json'), `${JSON.stringify(state, null, 2)}\n`, { flag: 'wx' });
+  return { ...recomputed, changedPaths: sourceFiles, installedState: state, retainedWorktree: installationPath };
+}
+
+async function assessWorktree(targetRoot, baseCommit) {
+  try { await lstat(FINANCE_WORKTREE); throw coded('worktree-path-exists'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (git(targetRoot, ['show-ref', '--verify', '--quiet', `refs/heads/${FINANCE_BRANCH}`], false).status === 0) throw coded('worktree-branch-exists');
+  const registrations = git(targetRoot, ['worktree', 'list', '--porcelain']).split(/\r?\n/u).filter((line) => line.startsWith('worktree ')).map((line) => resolve(line.slice('worktree '.length)));
+  if (registrations.includes(resolve(FINANCE_WORKTREE))) throw coded('worktree-registration-exists');
+  const common = git(targetRoot, ['rev-parse', '--git-common-dir']).trim();
+  return { root: pathToFileURL(resolve(FINANCE_WORKTREE)).href, branch: FINANCE_BRANCH, baseCommit, commonGitDirectory: pathToFileURL(await realpath(resolve(targetRoot, common))).href, registration: 'absent', retained: true };
 }
 
 async function canonicalSkills(sourceRoot) {
@@ -180,10 +201,10 @@ async function observeTarget(root, contract) {
   return { ...result, ignoredPaths };
 }
 
-function git(root, args) {
+function git(root, args, checked = true) {
   const result = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', env: containedGitEnv() });
-  if (result.status !== 0) throw coded('git-failed', { operation: args[0] });
-  return result.stdout;
+  if (checked && result.status !== 0) throw coded('git-failed', { operation: args[0] });
+  return checked ? result.stdout : result;
 }
 
 function coded(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); return error; }

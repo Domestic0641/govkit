@@ -114,3 +114,26 @@ and public plan
 are superseded and authorize no write because they omit the worktree path,
 branch, common-Git-directory effects, primary-checkout preservation, and
 retained-worktree lifecycle root. Finance remains unchanged.
+
+## Worktree-aware source remediation
+
+- **Predecessors:** Immutable source-ready delivery `21c075b`; stable corrected
+  plan `68da24b`. The new source checkpoint is a linked successor and does not
+  amend either predecessor.
+- **Implementation:** Toolkit Sync now assesses absence of the exact worktree
+  path, branch, and registration; binds the primary root, proposed worktree,
+  common Git directory, branch, baseline, retention, and creation operation;
+  excludes local paths from the public plan; creates the approved worktree
+  before payload writes; runs setup/projection/state writes there; and verifies
+  the primary checkout identity/status unchanged. The skill and guide describe
+  the retained worktree and prohibited cleanup.
+- **Focused proof:** Worktree constants and public/private projection tests
+  cover exact path/branch binding and public local-path exclusion. Existing
+  classifier, identity, drift, containment, cleanup, generation, projection,
+  preservation, and failure-path tests remain green. Real worktree creation is
+  reserved for the exact Finance target approval and is not fixture evidence.
+- **Validation:** `node --test tests/*.test.mjs` passed 42/42; exact compatibility
+  preflight and Doctor passed; strict OpenSpec validation and `git diff --check`
+  passed. The corrected source checkpoint is created immediately after this
+  record; its exact commit/tree are reported in the next handoff and linked
+  evidence successor.

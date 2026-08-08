@@ -70,6 +70,14 @@ selected tools and roots, runtime result, callback-neutral Git procedure,
 validation, target checkpoint, identity disclosure, and recovery boundary.
 Apply recomputes every input and refuses drift before writing.
 
+For the qualified Finance installation, Direction also names the isolated
+worktree `/home/ubuntu/Dev/finance-codex-toolkit-installation`, branch
+`codex/toolkit-installation`, and the common-Git-directory registration/ref
+effects. The installer creates them from the exact baseline and performs every
+payload, setup, staging, checkpoint, and later lifecycle action there. It proves
+the primary checkout unchanged. The worktree is retained; removal, pruning,
+relocation, branch deletion, or checkout switching requires later authority.
+
 Before approving, check that the presented Direction includes:
 
 - the sanitized target and source commit;

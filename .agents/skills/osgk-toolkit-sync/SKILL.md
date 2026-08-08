@@ -22,6 +22,10 @@ or producing a plan grants no mutation authority.
    Use callback-neutral Git from the first repository command. Confirm target
    identity disclosure, clean commit/tree/branch, and the privacy-safe ignored
    overlap result.
+   For Finance, also prove the dedicated path
+   `/home/ubuntu/Dev/finance-codex-toolkit-installation`, branch
+   `codex/toolkit-installation`, and worktree registration are absent; bind the
+   primary root, proposed worktree root, and common Git directory.
 4. Before supported-generation assessment, present the unpredictable owned
    canary parent/root pattern, creation marker and filesystem identity,
    isolated `XDG_CONFIG_HOME` and applicable agent homes, selected-tool
@@ -45,12 +49,18 @@ procedure, validation, checkpoint, and recovery. Declare the exact external
 scope before mutation.
 
 Recompute assessment and refuse any drift. Apply only `clean-install`; copy
-only tracked regular distribution payload, compose the canonical managed
+create only the approved linked worktree and branch from the exact baseline,
+then copy only tracked regular distribution payload there, compose the canonical managed
 block, run supported OpenSpec `init` or `update` directly in the target under
 isolated generation settings, preserve generated commands and permissions,
 project all canonical `osgk-*` skills into qualified deduplicated roots, and
 write public installed state last after validation. Report completed/failed
 operations and changed paths; never stage or clean automatically.
+
+All target writes, staging, checkpointing, and the later Finance lifecycle run
+in the retained worktree. Prove the primary checkout keeps its branch, HEAD,
+index, status, and bytes. Never remove/prune/relocate the worktree, delete its
+branch, or switch either checkout without later exact authority.
 
 The governing agent then uses the same contained Git environment to stage
 exact approved paths, compare index blobs, prove unrelated tracked objects
