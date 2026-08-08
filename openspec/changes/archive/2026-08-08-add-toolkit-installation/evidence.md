@@ -180,4 +180,49 @@ and creates a new immutable successor; no target retry is inferred.
 - **Immutable execution predecessors:** `21c075b4dc1698812208023e7dd6a4dbbf014c95`, `98a5332c3d1ee2ec69b7d4a3137725e2d1933193`, and corrected source-ready `a893484a8bb4a88b427b722dde9ab64fd0b5aa12` remain unamended.
 - **Linked target checkpoints:** Finance installation `1339eda79c79f161f7b4583c4f60c1f2e48396af`; stable dashboard plan `e3b8cdc12d825ee48356a86ace10e7fb9910f10d`; accepted reviewed delivery `9a501e952dd8d5824ca70fe08d17d7164766f53e`; record correction `65964a162de9934110ef56964253227b859bb1db`.
 - **Correction scope:** Review Findings 1–3 change only `.openspec-kit/bin/toolkit-sync.mjs`, its focused tests, and this change's task/evidence/finding records. The roadmap remains untouched under the owner's `defer` decision.
-- **Limitations:** Finance lacked governance/OpenSpec/CI/package surfaces at the qualified baseline, so preservation does not claim prior behavior for absent surfaces. Private product contents were not scanned merely for installation proof. The accepted dashboard's representative viewport task was waived. Source Change Review found the roadmap pointer stale; the owner chose `defer`, so this source correction claims standalone change-layer delivery and no current roadmap fit. Human Acceptance 1–3 for this source installation change remain pending until stable source Change Review; no completion, archive, roadmap progression, push, or publication is inferred.
+- **Limitations at review-packet time:** Finance lacked governance/OpenSpec/CI/package surfaces at the qualified baseline, so preservation does not claim prior behavior for absent surfaces. Private product contents were not scanned merely for installation proof. The accepted dashboard's representative viewport task was waived. Source Change Review found the roadmap pointer stale; the owner chose `defer`, so this source correction claims standalone change-layer delivery and no current roadmap fit. Human Acceptance 1–3 were pending when this packet was prepared; no completion, archive, roadmap progression, push, or publication was inferred at that time.
+
+## Final source review and Human Acceptance
+
+- **Final bounded Change Review — passed:** Fresh isolated review of source
+  checkpoint `400b6b366ad9848602c629ddef3e41a816babbcd`, tree
+  `eace985c74789f4452f2469e9e2625ad56f81f96`, returned no findings. The
+  mutation-sensitive child-process containment proof, 18/18 focused Toolkit
+  Sync tests, 52/52 full source tests, exact OpenSpec 1.8.0 preflight, strict
+  validation, and clean Git status passed.
+- **Human Acceptance 1 — passed:** On 2026-08-08 the owner explicitly stated,
+  “I accept Human Acceptance 1–3 for add-toolkit-installation and authorize
+  completion.” This accepts the disclosed installation effects and authority
+  boundaries after stable review.
+- **Human Acceptance 2 — passed:** The same explicit post-review decision
+  accepts the installed orientation, generated/custom ownership explanation,
+  runtime admission, recovery, and upgrade routing.
+- **Human Acceptance 3 — passed:** The same explicit post-review decision
+  accepts the recorded Finance lifecycle as usable, discoverable, and
+  authority-bounded.
+- **Completion boundary:** Roadmap Finding 4 remains deliberately deferred, so
+  completion performs no roadmap mutation. Push, publication, deployment, and
+  Finance worktree cleanup remain outside this authority.
+
+## Completion result
+
+- **Archive transaction — passed:** On 2026-08-08, supported OpenSpec 1.8.0
+  archived the change as `2026-08-08-add-toolkit-installation`, synchronized 10
+  added toolkit-installation requirements and one modified
+  distribution-boundary requirement, and reported no removals or renames.
+- **Archive links — passed:** The roadmap link was adjusted only for the
+  archive directory's additional depth; external links and fragments remained
+  unchanged.
+- **Roadmap effect — not applicable by owner decision:** Finding 4 remains
+  deferred. No roadmap status, dependency, learning, or next-action text was
+  changed during completion.
+- **Excluded effects:** No push, publication, deployment, successor initiation,
+  or Finance worktree cleanup occurred.
+- **Completion validation — passed for owned scope:** Strict validation passed
+  for synchronized specifications `toolkit-installation` and
+  `distribution-boundary`; the full source test suite passed 52/52; archive
+  placement, link targets, roadmap nonmutation, and `git diff --check` passed.
+  Repository-wide `openspec validate --all --strict` also validated all 13
+  specifications but reported the unrelated active change
+  `strengthen-project-exploration` as invalid. Completion did not modify or
+  claim that separate change.

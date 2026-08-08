@@ -103,7 +103,7 @@ installed lifecycle without reimplementing the accepted runtime architecture.
 
 ## Roadmap Trace
 
-- **Roadmap:** [OpenSpec Governance Kit V1 item 9](../../../roadmaps/openspec-governance-kit-v1-roadmap.md#9-add-toolkit-installation).
+- **Roadmap:** [OpenSpec Governance Kit V1 item 9](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md#9-add-toolkit-installation).
 - **Outcome contribution:** Make the accepted kit installable in one genuine
   clean consumer while preserving project work and proving the first installed
   automatic governance flow.
