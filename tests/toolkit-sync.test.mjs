@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { applyApproved, assess, assertUniquePaths, canonicalize, canonicalSkills, classify, FINANCE_BRANCH, FINANCE_WORKTREE, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
+import { applyApproved, assess, assertUniquePaths, canonicalize, canonicalSkills, classify, containedGitEnv, FINANCE_BRANCH, FINANCE_WORKTREE, makePlan, normalizeRepoPath, parseGithubIdentity, RUNTIME_HELP, withOwnedCanary } from '../.openspec-kit/bin/toolkit-sync.mjs';
 
 const contract = JSON.parse(await readFile('.openspec-kit/config/toolkit-fingerprints.json', 'utf8'));
 const generatedSkills = ['openspec-apply-change', 'openspec-archive-change', 'openspec-continue-change', 'openspec-explore', 'openspec-ff-change', 'openspec-new-change', 'openspec-propose', 'openspec-sync-specs', 'openspec-update-change', 'openspec-verify-change'];
@@ -81,6 +81,16 @@ test('owned canary removes only the unchanged directory and retains substituted 
 
 test('runtime help is exact and does not execute package administration', () => {
   assert.equal(RUNTIME_HELP, 'npm install --global @fission-ai/openspec@1.8.0');
+});
+
+test('contained Git environment discards inherited config and repository overrides', () => {
+  const previous = { GIT_CONFIG_PARAMETERS: process.env.GIT_CONFIG_PARAMETERS, GIT_COMMON_DIR: process.env.GIT_COMMON_DIR, GIT_NAMESPACE: process.env.GIT_NAMESPACE };
+  try {
+    process.env.GIT_CONFIG_PARAMETERS = "'core.hooksPath'='/tmp/evil'"; process.env.GIT_COMMON_DIR = '/tmp/evil-common'; process.env.GIT_NAMESPACE = 'evil';
+    const env = containedGitEnv();
+    assert.equal(env.GIT_CONFIG_PARAMETERS, undefined); assert.equal(env.GIT_COMMON_DIR, undefined); assert.equal(env.GIT_NAMESPACE, undefined);
+    assert.equal(execFileSync('git', ['config', 'core.hooksPath'], { encoding: 'utf8', env }).trim(), '/dev/null');
+  } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
 test('Finance isolation contract binds one retained Codex worktree and branch', () => {

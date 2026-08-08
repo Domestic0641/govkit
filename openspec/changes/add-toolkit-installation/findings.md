@@ -151,3 +151,12 @@ status itself fails. The linked successor inventories paths from the index,
 checks every source-tracked and target-tracked/planned attribute before identity
 or status reads, and adds explicit replacement and unreadable-status recovery
 tests. Status: resolved, pending bounded re-review.
+
+Review of `4300e0708c06b47be529e5bf93d0753e0bf68190` accepted one
+remaining containment defect: inherited Git environment variables could
+override configuration or repository discovery before the first command. The
+linked successor removes every inherited `GIT_*` entry and admits only the
+explicit callback-neutral variables it constructs; its regression test injects
+config, common-directory, and namespace overrides and proves they are absent
+while forced hooks remain `/dev/null`. Status: resolved, pending final bounded
+re-review.
