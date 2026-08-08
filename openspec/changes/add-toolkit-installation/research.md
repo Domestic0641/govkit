@@ -225,3 +225,17 @@ adds no quick refresh path.
 - Do not begin Finance product planning or implementation until the owner
   independently selects an outcome and installed Initiate, Plan Review, and
   Execute qualify it.
+
+## Execution correction: isolated Finance Codex worktree
+
+Owner Direction after source-ready checkpoint `21c075b` requires every Finance
+write to occur in a dedicated linked worktree. The corrected plan uses
+`/home/ubuntu/Dev/finance-codex-toolkit-installation` on branch
+`codex/toolkit-installation`, based on exact qualified commit `45a7cca9`. This
+adds explicit common-Git-directory registration and branch/ref effects but
+keeps the installation outcome and roadmap relationship unchanged. Assessment
+must prove path, branch, and registration absence; bind both roots and the
+common Git directory; prove the primary checkout unchanged; and retain the
+worktree for the later separately authorized Finance lifecycle. Cleanup,
+pruning, relocation, checkout switching, and branch deletion remain outside
+installation authority.

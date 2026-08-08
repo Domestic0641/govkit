@@ -41,9 +41,10 @@ installed lifecycle without reimplementing the accepted runtime architecture.
   upgrade gate. Refuse current, legacy, damaged, partial, ambiguous, dirty, or
   drifting targets and hand them to the separately governed upgrade outcome
   without inspecting product content or performing migration.
-- Prove the real installation in the owner-selected private
-  `Domestic0641/finance` repository at qualified clean commit
-  `45a7cca9c465b22f9cb423b652f9b215d9759edf`. After installation, require a
+- Prove the real installation in an owner-required isolated Codex Git worktree
+  linked to the owner-selected private `Domestic0641/finance` repository at
+  qualified clean commit `45a7cca9c465b22f9cb423b652f9b215d9759edf`,
+  leaving the primary checkout unchanged. After installation, require a
   separately selected and authorized Finance outcome and exercise the installed
   automatic Plan Review, Execute, and Change Review route without inferring
   acceptance or completion.
@@ -80,9 +81,14 @@ installed lifecycle without reimplementing the accepted runtime architecture.
   contracts, accepted OpenSpec 1.8 lifecycle behavior, distribution namespace,
   and `.openspec-kit/docs/openspec-integration.md`.
 - **External target:** private `Domestic0641/finance` at the qualified commit.
-  Read-only requalification precedes any target plan. The contained temporary
-  canary effect, target installation and supported OpenSpec setup, staging,
-  target checkpoint, and later Finance lifecycle retain separate exact gates.
+  Read-only requalification precedes any target plan. Approved mutation occurs
+  only in `/home/ubuntu/Dev/finance-codex-toolkit-installation` on dedicated
+  branch `codex/toolkit-installation`; registration and branch/ref creation are
+  disclosed Finance common-Git-directory effects. The primary checkout remains
+  unchanged. The contained canary, worktree creation, target installation and
+  supported setup, staging, retained worktree, target checkpoint, and later
+  Finance lifecycle retain separate exact gates. Worktree removal, pruning,
+  branch deletion, or checkout switching requires later authority.
   Global prerequisite administration stays outside Toolkit Sync and target
   authority.
 - **Dependencies:** completed `adopt-openspec-1-8`, accepted intake and review

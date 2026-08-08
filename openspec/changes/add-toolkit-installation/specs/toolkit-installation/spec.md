@@ -124,7 +124,10 @@ roots SHALL use one documented canonical file-URL form. Unpaired Unicode,
 normalization collisions, case-fold collisions on either participating
 filesystem, alternate separators, and ambiguous filesystem equivalence SHALL
 be rejected. Apply SHALL compare both identities and the exact resolved runtime
-target root. Only the public payload and `publicPlanId` MAY be committed.
+target worktree root. The execution payload SHALL bind the unchanged primary
+checkout root, dedicated worktree root, common Git directory, exact new branch
+`codex/toolkit-installation`, and worktree-registration operation. Only the
+public payload and `publicPlanId` MAY be committed.
 
 #### Scenario: Equivalent assessment is repeated
 - **WHEN** the same source, target, classifier result, operations, runtime contract, selected tools, and validation are serialized again
@@ -192,6 +195,14 @@ classifier contract and result, operations, runtime contract, selected tools,
 qualified roots, validation, and both plan identities. Any drift SHALL
 invalidate target Direction and require a new read-only assessment.
 
+Apply SHALL create `/home/ubuntu/Dev/finance-codex-toolkit-installation` as one
+linked Git worktree on new branch `codex/toolkit-installation` from the exact
+qualified baseline. An existing path, branch, worktree registration, locked or
+prunable entry, changed primary checkout, or common-directory mismatch SHALL
+refuse before payload writes. Every installation write and checkpoint command
+SHALL run in that worktree. The primary checkout SHALL retain its branch, HEAD,
+index, status, and bytes.
+
 Direction SHALL NOT authorize upgrade, legacy replacement, product change,
 integration removal, destructive recovery, release, push, publication,
 deployment, or an unlisted path.
@@ -203,6 +214,14 @@ deployment, or an unlisted path.
 #### Scenario: Any bound input changes
 - **WHEN** a source or target identity, commit, tree, status, classifier result, operation, runtime contract, selected tool, destination, validation, or plan identity differs
 - **THEN** apply refuses before writing and returns a new read-only assessment
+
+#### Scenario: Isolated worktree cannot be created exactly
+- **WHEN** the approved worktree path, branch, registration, common Git directory, primary checkout state, or baseline differs from the plan
+- **THEN** apply refuses before payload writes and leaves the primary checkout unchanged
+
+#### Scenario: Installation runs in the approved worktree
+- **WHEN** the exact absent path and branch are created from the unchanged qualified baseline
+- **THEN** all installation and checkpoint mutations occur only in the linked worktree while the primary checkout retains its branch, HEAD, index, status, and bytes
 
 ### Requirement: Installation uses the namespace payload and supported generated integration
 The installer SHALL treat `.openspec-kit/distribution.txt` as the exact
@@ -264,6 +283,13 @@ use target commit and tree, clean status, exact operation allowlist,
 before/after Git object identity for tracked files outside approved operations,
 scoped diff, and exact staging inspection. It SHALL NOT read or hash Finance
 data or other product contents merely to claim preservation.
+
+The proof SHALL separately bind the primary checkout and linked worktree. It
+SHALL record the approved worktree/branch registration in the common Git
+directory, prove the primary checkout remains unchanged, and treat only the
+dedicated worktree as the installation worktree. The installed lifecycle SHALL
+continue there. Installation SHALL NOT remove, prune, unlock, relocate, or
+delete the worktree or branch without later exact authority.
 
 From the first source or target Git invocation through staging and
 checkpointing, the helper SHALL use one contained Git environment. It SHALL
@@ -352,7 +378,9 @@ amend a source commit on which the target depends or invoke upgrade implicitly.
 ### Requirement: Real Finance installation proves the installed governance flow
 Execution SHALL use private `Domestic0641/finance` at qualified clean `main`
 commit `45a7cca9c465b22f9cb423b652f9b215d9759edf`. It SHALL preserve the project
-tree outside approved operations, install the namespace payload and managed
+tree outside approved operations and leave the primary checkout unchanged. It
+SHALL create and use only the approved isolated Codex worktree and branch,
+install the namespace payload and managed
 block, complete supported project-owned OpenSpec setup for the exact contract-
 selected tools, prove exact global runtime admission and discovery of generated
 `openspec-*` plus projected `osgk-*` skills, and use one selected agent to

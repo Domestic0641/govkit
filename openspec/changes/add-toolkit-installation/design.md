@@ -273,11 +273,38 @@ The source sequence is:
    checkpoint, `publicPlanId`, lifecycle result, and limitations; and
 6. return completed source delivery automatically to Change Review.
 
+Owner Direction after source-ready checkpoint `21c075b` invalidates only the
+direct-target execution mechanism and its plan identities. Change Update and
+stable Plan Review precede a bounded Execute correction. That correction uses
+a new linked immutable source checkpoint; it never amends `21c075b`. Finance
+assessment and installation depend only on the corrected checkpoint.
+
 If review invalidates installed behavior, correction uses a new source
 checkpoint. Reusing Finance requires separate destructive authority to revert
 the known target checkpoint and remove only verified installer-created
 untracked state, then prove the original baseline before reassessment. Without
 that authority, evidence remains invalid and no cleanup occurs.
+
+### Isolate every Finance write in one dedicated Codex worktree
+
+After read-only assessment confirms the primary Finance checkout is clean at
+the qualified baseline, installation creates exactly one linked worktree at
+`/home/ubuntu/Dev/finance-codex-toolkit-installation` on new branch
+`codex/toolkit-installation`, based on
+`45a7cca9c465b22f9cb423b652f9b215d9759edf`. Creation is part of the approved
+target plan because it writes the Finance common Git directory: one worktree
+registration plus one branch/ref. The helper binds both checkout roots, the
+shared common Git directory, worktree HEAD, branch, commit, and tree. It refuses
+an existing path, branch, registration, locked/prunable entry, baseline drift,
+or identity mismatch.
+
+All payload, managed block, supported OpenSpec setup, projections, installed
+state, validation, staging, checkpointing, and the later Finance lifecycle run
+from the dedicated worktree. The primary checkout must retain its branch, HEAD,
+index, worktree status, and bytes. The worktree is retained after installation
+because the separately authorized Finance lifecycle depends on it. Installation
+never removes or prunes the worktree, deletes its branch, switches either
+checkout, or performs cleanup; those effects require later exact authority.
 
 ### Prove a genuine installed lifecycle without implicit authority
 

@@ -100,3 +100,17 @@ Review, Human Acceptance, push, or publication has occurred.
 - `git diff --check` passed. The source-ready commit remains unpublished and
   expects one linked evidence successor after the separately gated Finance
   result.
+
+## Worktree correction invalidates direct-target assessment
+
+Owner Direction after checkpoint `21c075b` requires Finance mutation in an
+isolated Codex worktree. The earlier read-only Finance classification, exact
+runtime admission, post-checkpoint canary, source commit/tree, Finance
+commit/tree, selected tools, payload boundary, and generated-shape evidence
+remain valid. Execution plan
+`4f3b9003c46bcba0fab8a07fe7da3c77aba4b453f3dba7f0ce134a49ae3aa38e`
+and public plan
+`d3153a8fb8648e3f78e4b2c9554556c1fc0f20d9f65ef87f4d1978468e08c34a`
+are superseded and authorize no write because they omit the worktree path,
+branch, common-Git-directory effects, primary-checkout preservation, and
+retained-worktree lifecycle root. Finance remains unchanged.

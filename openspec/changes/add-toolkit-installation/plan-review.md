@@ -2398,3 +2398,74 @@
   Change Update, then automatic Plan Review. Execution resumes only after the
   corrected plan is stable and a newly assessed worktree-bound target plan is
   presented and approved.
+
+## Change Update return: isolated Finance worktree
+
+- **Run:** `add-toolkit-installation-update-worktree-1`, returning automatically
+  to Plan Review Preflight.
+- **Immutable base and predecessor:** Plan Review route checkpoint `bed9cad`,
+  with immutable source delivery predecessor `21c075b` preserved.
+- **Implemented item:** Feedback Item 1. The plan now binds dedicated path
+  `/home/ubuntu/Dev/finance-codex-toolkit-installation`, new branch
+  `codex/toolkit-installation`, common-Git-directory registration/ref effects,
+  exact baseline, both roots, primary-checkout nonmutation, worktree-only
+  install/checkpoint/lifecycle use, retained worktree, collision/drift stops,
+  and no removal/prune/branch-delete/checkout-switch authority.
+- **Changed planning surfaces:** Proposal external-target scope and primary
+  scenario; toolkit-installation canonical-plan, approval, preservation, and
+  Finance requirements/scenarios; design architecture and linked-checkpoint
+  sequence; task groups 5-7; research correction note; this review record and
+  evidence invalidation.
+- **Implementation consequence:** Existing direct-target helper, tests, skill,
+  and guide from `21c075b` require bounded Execute remediation and a new linked
+  immutable source checkpoint after the corrected plan becomes stable.
+- **Invalidated and preserved proof:** Both previously presented plan IDs are
+  invalid. Direct-target apply and checkpoint claims are invalid. Runtime,
+  canary, classifier, source/Finance identity and clean-state, payload,
+  generated-shape, documentation reader, and source test evidence remain valid
+  except where worktree-specific behavior now requires added proof.
+- **Roadmap and `skip_specs`:** No roadmap change. The delta remains required;
+  `skip_specs` is false/absent. Existing accepted behavior is not silently
+  changed because the worktree requirement remains in this active delta.
+- **Return packet:** Exact correction paths and effects are complete; no
+  unresolved strategic choice remains. Automatic Plan Review shall inspect
+  every changed surface, repeat strict validation and archive applicability,
+  and decide stability before any Execute remediation or Finance write.
+
+## Automatic bounded Plan Review after the worktree correction
+
+- **Entry and packet:** Automatic from unpublished Change Update working commit
+  `97337b6`, immutable correction base `bed9cad`, source delivery predecessor
+  `21c075b`, and exact seven-path correction packet above.
+- **Coverage and rigor:** `bounded`; `Focused challenge`; context-integrated.
+  The owner selected one concrete isolation mechanism. It changes consequential
+  Git and recovery effects but preserves the repository, baseline, payload,
+  outcome, roadmap item, and separately gated lifecycle proof. The changed
+  surfaces and invalidated claims are exact; no isolated reviewer is required.
+- **Stage 1 result:** No new material finding. The plan now fails closed on
+  existing path/branch/registration, locked or prunable worktree state,
+  common-directory mismatch, baseline drift, or primary-checkout change. It
+  binds worktree creation as an approved Finance Git effect, runs all writes
+  and checkpointing only there, proves the primary checkout unchanged, retains
+  the worktree for the later lifecycle, and prohibits cleanup without new
+  authority.
+- **Roadmap:** `no roadmap change`. Item 9 still installs one clean Finance
+  consumer and proves one independently authorized lifecycle. Isolation is a
+  target execution constraint, not a new outcome or later-item dependency.
+- **Archive applicability and `skip_specs`:** Structured Show and direct
+  comparison preserve the modified distribution requirement and all accepted
+  scenarios. The toolkit-installation delta adds explicit worktree behavior and
+  remains required; `skip_specs` is false/absent. Strict validation passes.
+- **Evidence and acceptance preview:** Runtime, canary, classifier, source and
+  Finance baseline, distribution, documentation reader, and generated-shape
+  proof remain reliable. Worktree path/branch collision, registration,
+  common-directory identity, primary-checkout preservation, worktree-only
+  diff/staging/checkpoint, retained failure state, and cleanup refusal require
+  new Automated Evidence before target mutation. Human Acceptance 1 must show
+  the worktree/ref effects and retained cleanup boundary; Acceptance 2-3 remain
+  pending and otherwise unchanged.
+- **Governing result:** `Stable — Plan-Reviewed and Apply-ready for bounded
+  Execute remediation`. The prior direct-target plan identities remain
+  superseded and authorize no write. Existing owner Direction covers the exact
+  worktree correction and resumption of source remediation, but Finance
+  mutation requires a newly assessed worktree-bound plan and exact approval.
