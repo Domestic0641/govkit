@@ -31,7 +31,8 @@ async function makeIntegrationFixture(base) {
   commitAll(source, 'source fixture');
   await initRepo(target, 'https://github.com/Domestic0641/finance.git'); await writeFile(join(target, 'README.md'), 'product\n'); commitAll(target, 'target fixture');
   await mkdir(bin, { recursive: true }); const executable = join(bin, 'openspec');
-  await writeFile(executable, `#!/bin/sh\nif [ "$FAKE_OPENSPEC_FAIL" = 1 ]; then exit 23; fi\ntarget="$2"\nmkdir -p "$target/.agents/skills" "$target/openspec"\ncp -R "$FAKE_SKILL_SOURCE"/.agents/skills/openspec-* "$target/.agents/skills/"\nif [ "$FAKE_OPENSPEC_EXTRA" = 1 ]; then mkdir -p "$target/.agents/skills/openspec-extra"; printf 'extra\\n' > "$target/.agents/skills/openspec-extra/SKILL.md"; fi\nif [ "$FAKE_OPENSPEC_OSGK_EXTRA" = 1 ]; then mkdir -p "$target/.agents/skills/osgk-extra"; printf 'extra\\n' > "$target/.agents/skills/osgk-extra/SKILL.md"; fi\nif [ "$FAKE_OPENSPEC_MODE" = 1 ]; then chmod 600 "$target/.agents/skills/openspec-apply-change/SKILL.md"; fi\nif [ "$FAKE_OPENSPEC_EMPTY" = 1 ]; then mkdir -p "$target/.agents/skills/openspec-apply-change/unexpected-empty"; fi\nif [ "$FAKE_OPENSPEC_DIR_MODE" = 1 ]; then chmod 700 "$target/.agents/skills/openspec-apply-change"; fi\nprintf 'schema: spec-driven\\n' > "$target/openspec/config.yaml"\n`); await chmod(executable, 0o755);
+  await writeFile(executable, `#!/bin/sh\nif [ "$FAKE_OPENSPEC_FAIL" = 1 ]; then if [ -n "$FAKE_STATUS_MARKER" ]; then touch "$FAKE_STATUS_MARKER"; fi; exit 23; fi\ntarget="$2"\nmkdir -p "$target/.agents/skills" "$target/openspec"\ncp -R "$FAKE_SKILL_SOURCE"/.agents/skills/openspec-* "$target/.agents/skills/"\nif [ "$FAKE_OPENSPEC_EXTRA" = 1 ]; then mkdir -p "$target/.agents/skills/openspec-extra"; printf 'extra\\n' > "$target/.agents/skills/openspec-extra/SKILL.md"; fi\nif [ "$FAKE_OPENSPEC_OSGK_EXTRA" = 1 ]; then mkdir -p "$target/.agents/skills/osgk-extra"; printf 'extra\\n' > "$target/.agents/skills/osgk-extra/SKILL.md"; fi\nif [ "$FAKE_OPENSPEC_MODE" = 1 ]; then chmod 600 "$target/.agents/skills/openspec-apply-change/SKILL.md"; fi\nif [ "$FAKE_OPENSPEC_EMPTY" = 1 ]; then mkdir -p "$target/.agents/skills/openspec-apply-change/unexpected-empty"; fi\nif [ "$FAKE_OPENSPEC_DIR_MODE" = 1 ]; then chmod 700 "$target/.agents/skills/openspec-apply-change"; fi\nprintf 'schema: spec-driven\\n' > "$target/openspec/config.yaml"\n`); await chmod(executable, 0o755);
+  const gitExecutable = join(bin, 'git'); await writeFile(gitExecutable, '#!/bin/sh\nif [ -n "$FAKE_STATUS_MARKER" ] && [ -f "$FAKE_STATUS_MARKER" ] && [ "$3" = status ]; then exit 97; fi\nexec /usr/bin/git "$@"\n'); await chmod(gitExecutable, 0o755);
   return { source, target, bin, worktree };
 }
 
@@ -132,17 +133,17 @@ test('approved apply validates generated and projected bytes, preservation, scop
   } finally { process.env.PATH = previous.PATH; if (previous.FAKE_SKILL_SOURCE === undefined) delete process.env.FAKE_SKILL_SOURCE; else process.env.FAKE_SKILL_SOURCE = previous.FAKE_SKILL_SOURCE; await rm(base, { recursive: true, force: true }); }
 });
 
-test('apply failure reports completed operations, changed paths, missing success, and recovery', async () => {
-  const base = await mkdtemp(join(tmpdir(), 'osgk-failure-')); const previous = { PATH: process.env.PATH, FAKE_SKILL_SOURCE: process.env.FAKE_SKILL_SOURCE, FAKE_OPENSPEC_FAIL: process.env.FAKE_OPENSPEC_FAIL };
+test('apply failure retains its write ledger when status fails and reports missing success and recovery', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-failure-')); const previous = { PATH: process.env.PATH, FAKE_SKILL_SOURCE: process.env.FAKE_SKILL_SOURCE, FAKE_OPENSPEC_FAIL: process.env.FAKE_OPENSPEC_FAIL, FAKE_STATUS_MARKER: process.env.FAKE_STATUS_MARKER };
   try {
     const fixture = await makeIntegrationFixture(base); process.env.PATH = `${fixture.bin}:${previous.PATH}`; process.env.FAKE_SKILL_SOURCE = fixture.source;
     const input = { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-08T00:00:00.000Z', canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-failure' };
-    const plan = await assess(input); process.env.FAKE_OPENSPEC_FAIL = '1';
+    const plan = await assess(input); process.env.FAKE_OPENSPEC_FAIL = '1'; process.env.FAKE_STATUS_MARKER = join(base, 'status-failure-marker');
     await assert.rejects(() => applyApproved({ ...input, executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }), (error) => {
       assert.equal(error.code, 'openspec-setup-failed'); assert.deepEqual(error.completedOperations, ['worktree-create', 'payload', 'managed-block']); assert.ok(error.changedPaths.length > 0); assert.equal(error.missingSuccessfulState, true); assert.deepEqual(error.recoveryChoices, ['retain-and-inspect', 'approved-exact-revert']); return true;
     });
     await assert.rejects(readFile(join(fixture.worktree, '.openspec-kit/install-state.json')), /ENOENT/);
-  } finally { process.env.PATH = previous.PATH; for (const key of ['FAKE_SKILL_SOURCE', 'FAKE_OPENSPEC_FAIL']) previous[key] === undefined ? delete process.env[key] : process.env[key] = previous[key]; await rm(base, { recursive: true, force: true }); }
+  } finally { process.env.PATH = previous.PATH; for (const key of ['FAKE_SKILL_SOURCE', 'FAKE_OPENSPEC_FAIL', 'FAKE_STATUS_MARKER']) previous[key] === undefined ? delete process.env[key] : process.env[key] = previous[key]; await rm(base, { recursive: true, force: true }); }
 });
 
 test('apply rejects unexpected generated skills and generated permission drift before success state', async () => {
@@ -173,5 +174,13 @@ test('assessment rejects target attribute transformations before worktree creati
     const fixture = await makeIntegrationFixture(base); await writeFile(join(fixture.target, '.gitattributes'), '*.md filter=unsafe\n'); commitAll(fixture.target, 'add transform');
     await assert.rejects(() => assess({ sourceRoot: fixture.source, targetRoot: fixture.target, canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-attributes' }), /git-transform-attribute/);
     await assert.rejects(readFile(fixture.worktree), /ENOENT|EISDIR/);
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
+
+test('assessment rejects replacement refs before binding repository identity', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-replace-'));
+  try {
+    const fixture = await makeIntegrationFixture(base); await writeFile(join(fixture.target, 'SECOND.md'), 'second\n'); commitAll(fixture.target, 'second target commit'); run(fixture.target, 'git', 'replace', 'HEAD', 'HEAD^');
+    await assert.rejects(() => assess({ sourceRoot: fixture.source, targetRoot: fixture.target, canary, worktreeRoot: fixture.worktree, worktreeBranch: 'codex/test-replace' }), /git-replacement-active/);
   } finally { await rm(base, { recursive: true, force: true }); }
 });

@@ -143,3 +143,11 @@ repository-safety checks before identity reads, checks source and planned target
 attributes before checkout/copy, requires the exact custom-skill sibling set,
 and merges the in-memory write ledger into every failure report. Status:
 resolved, pending bounded re-review.
+
+Review of `e9418e73b5bab30eb0cd3dd7681905b43420f36f` accepted two
+remaining defects: attribute checks followed an attribute-sensitive status
+read, and focused proof omitted replacement-ref refusal plus recovery when
+status itself fails. The linked successor inventories paths from the index,
+checks every source-tracked and target-tracked/planned attribute before identity
+or status reads, and adds explicit replacement and unreadable-status recovery
+tests. Status: resolved, pending bounded re-review.

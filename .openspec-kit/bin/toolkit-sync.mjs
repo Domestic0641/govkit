@@ -163,23 +163,25 @@ export async function withOwnedCanary(parent, action) {
 
 export async function assess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, worktreeRoot = FINANCE_WORKTREE, worktreeBranch = FINANCE_BRANCH }) {
   assertSafeGit(sourceRoot); assertSafeGit(targetRoot);
-  const source = await gitIdentity(sourceRoot, 'source'); const target = await gitIdentity(targetRoot, 'target');
-  if (sourceRoot === targetRoot || source.status.length || target.status.length) throw coded('repository-not-clean');
-  const preflight = runPreflight(sourceRoot); const canarySummary = validateCanary(canary);
   const compatibility = JSON.parse(await readFile(resolve(sourceRoot, '.openspec-kit/config/openspec-compatibility.json'), 'utf8'));
-  const contract = JSON.parse(await readFile(resolve(sourceRoot, '.openspec-kit/config/toolkit-fingerprints.json'), 'utf8'));
-  const observations = await observeTarget(targetRoot, contract);
-  const classifier = classify(contract, { ...observations, clean: true });
   const selectedTools = compatibility.selectedTools;
   if (!Array.isArray(selectedTools) || selectedTools.length === 0 || selectedTools.some((id) => !compatibility.supportedTools.includes(id))) throw coded('unsupported-selected-tool');
   const repositoryRoots = assertUniquePaths(selectedTools.flatMap((id) => compatibility.toolDiscovery[id]?.repositoryLocalSkillRoots ?? []));
   const customSkillNames = await canonicalSkills(sourceRoot); const generatedSkillNames = await canonicalGeneratedSkills(sourceRoot);
   if (customSkillNames.length !== 9 || generatedSkillNames.length !== 10) throw coded('skill-inventory-mismatch');
+  const sourceTrackedPaths = git(sourceRoot, ['ls-files', '-z']).split('\0').filter(Boolean);
+  const targetTrackedPaths = git(targetRoot, ['ls-files', '-z']).split('\0').filter(Boolean);
+  const sourcePayloadPaths = sourceTrackedPaths.filter((path) => path.startsWith('.openspec-kit/'));
+  const skillPaths = sourceTrackedPaths.filter((path) => path.startsWith('.agents/skills/'));
+  const plannedTargetPaths = assertUniquePaths([...targetTrackedPaths, ...sourcePayloadPaths, ...skillPaths, 'AGENTS.md', 'openspec/config.yaml']);
+  assertSafeGit(sourceRoot, sourceTrackedPaths); assertSafeGit(targetRoot, plannedTargetPaths);
+  const source = await gitIdentity(sourceRoot, 'source'); const target = await gitIdentity(targetRoot, 'target');
+  if (sourceRoot === targetRoot || source.status.length || target.status.length) throw coded('repository-not-clean');
+  const preflight = runPreflight(sourceRoot); const canarySummary = validateCanary(canary);
   if (canonicalize(canarySummary.generatedSkills) !== canonicalize(generatedSkillNames)) throw coded('canary-shape-mismatch');
-  const sourcePayloadPaths = git(sourceRoot, ['ls-files', '-z', '.openspec-kit']).split('\0').filter(Boolean);
-  const skillPaths = git(sourceRoot, ['ls-files', '-z', '.agents/skills']).split('\0').filter(Boolean);
-  assertSafeGit(sourceRoot, [...sourcePayloadPaths, ...skillPaths]);
-  assertSafeGit(targetRoot, assertUniquePaths([...sourcePayloadPaths, ...skillPaths, 'AGENTS.md', 'openspec/config.yaml']));
+  const contract = JSON.parse(await readFile(resolve(sourceRoot, '.openspec-kit/config/toolkit-fingerprints.json'), 'utf8'));
+  const observations = await observeTarget(targetRoot, contract);
+  const classifier = classify(contract, { ...observations, clean: true });
   const worktree = await assessWorktree(targetRoot, target.commit, worktreeRoot, worktreeBranch);
   const operations = [{ id: 'worktree-create', root: worktree.root, branch: worktree.branch, baseCommit: target.commit, commonGitDirectory: worktree.commonGitDirectory }, { id: 'payload', roots: ['.openspec-kit/'] }, { id: 'managed-block', path: 'AGENTS.md' }, { id: 'openspec-setup', tools: selectedTools }, { id: 'skill-projection', roots: repositoryRoots }, { id: 'installed-state', path: '.openspec-kit/install-state.json' }];
   const executionPayload = {
