@@ -58,7 +58,7 @@
 
 ## 10. Ask the owner when Producer is unavailable
 
-- [ ] 10.1 Update review and isolated-profile guidance so unavailable, unsupported, or ambiguous current Producer lookup stops before mapping and asks the owner for an exact supported model/reasoning row.
-- [ ] 10.2 Record an owner answer as owner-provided, selected-only, and non-actual; preserve helper diagnostics, forbid inference or silent static fallback, and resume mapping only for one unambiguous supported row.
-- [ ] 10.3 Add focused unavailable-Producer, owner-answer, invalid-answer, non-isolated non-prompt, and selected/requested/actual record tests; update Automated Evidence 4.
-- [ ] 10.4 Repeat strict OpenSpec validation, archive applicability, focused and full suites, distribution/managed parity, links, UTF-8, scoped diff, and `git diff --check`, then return through Change Review without completion, archive, push, or publication.
+- [x] 10.1 Update review and isolated-profile guidance so unavailable, unsupported, or ambiguous current Producer lookup stops before mapping and asks the owner for an exact supported model/reasoning row.
+- [x] 10.2 Record an owner answer as owner-provided, selected-only, and non-actual; preserve helper diagnostics, forbid inference or silent static fallback, and resume mapping only for one unambiguous supported row.
+- [x] 10.3 Add focused unavailable-Producer, owner-answer, invalid-answer, non-isolated non-prompt, and selected/requested/actual record tests; update Automated Evidence 4.
+- [x] 10.4 Repeat strict OpenSpec validation, archive applicability, focused and full suites, distribution/managed parity, links, UTF-8, scoped diff, and `git diff --check`, then return through Change Review without completion, archive, push, or publication.

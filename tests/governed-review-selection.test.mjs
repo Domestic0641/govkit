@@ -70,12 +70,21 @@ test('only automatic isolated Preflight resolves the current Producer configurat
   const readme = await readFile('.openspec-kit/README.md', 'utf8');
 
   assert.match(shared, /Only after automatic Preflight selects isolated Stage 1/);
-  assert.match(shared, /Human entry and context-integrated Stage 1 perform no\s+Producer lookup/);
-  assert.match(shared, /earlier configuration transition\s+may remain diagnostic evidence but does not replace an unambiguous current\s+value or create a mixed selection row/);
+  assert.match(shared, /Human entry and context-integrated Stage 1 perform no\s+Producer lookup and do not ask for a Producer fallback/);
+  assert.match(shared, /which exact supported model and reasoning row to\s+use/);
+  assert.match(shared, /owner-provided, selected-only, and non-actual/);
+  assert.match(shared, /An invalid\s+or ambiguous answer remains stopped/);
+  assert.ok(shared.replace(/\s+/g, ' ').includes('earlier configuration transition may remain diagnostic evidence but does not replace an unambiguous current value or create a mixed selection row'));
   assert.match(profiles, /codex-current-config\.mjs/);
   assert.match(profiles, /Use its unambiguous\s+current effective model and reasoning for the table row/);
-  assert.match(profiles, /Human and context-integrated review do not\s+run this discovery procedure/);
+  assert.match(profiles, /accept\s+only an explicit owner answer that identifies exactly one supported model and\s+reasoning row/);
+  assert.match(profiles, /owner-provided,\s+selected-only, and non-actual/);
+  assert.match(profiles, /Missing, ambiguous, or unsupported answers remain stopped/);
+  assert.match(profiles, /Human and\s+context-integrated review do not run this discovery procedure or request this\s+fallback/);
   for (const text of [governance, operations, readme]) assert.doesNotMatch(text, /codex-current-config\.mjs/);
+  for (const path of Object.values(workflowPaths)) {
+    assert.doesNotMatch(await readFile(path, 'utf8'), /owner-provided, selected-only/, `${path} duplicates the owner-fallback procedure`);
+  }
 });
 
 test('bounded and human review never dispatch while automatic complete passes retain proportional isolation', async () => {
@@ -120,6 +129,7 @@ test('records distinguish selected, requested, and actual configuration and fres
   const standard = await readFile(profilePath, 'utf8');
   assert.match(standard, /selected, requested, and actual/);
   assert.match(standard, /actual configuration/);
+  assert.match(standard, /helper\s+failure separately and mark the supplied Producer row owner-provided,\s+selected-only, and non-actual/);
   assert.match(standard, /always\s+requests `gpt-5\.6-terra` with low reasoning for a fresh reader/);
   const documentation = await readFile('.openspec-kit/standards/documentation.md', 'utf8');
   assert.doesNotMatch(documentation, /gpt-5\.6-terra/);

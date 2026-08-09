@@ -350,3 +350,35 @@ fallback coherent, archive-applicable, and Apply-ready: helper failure remains
 truthful, one exact supported model/reasoning row is required, invalid answers
 stay stopped, and non-isolated paths never prompt. Strict validation passes;
 Human Acceptance 1 remains satisfied while Tasks 10.1–10.4 await execution.
+
+## Owner-selected Producer remediation evidence
+
+- **Implemented tasks:** 10.1–10.4.
+- **Focused proof:** governed-review and Codex-helper suites pass 10/10. They
+  establish automatic-isolated prompting after failed lookup, exact supported
+  model/reasoning input, owner-provided selected-only non-actual labeling,
+  invalid-answer stops, preserved helper diagnostics, non-isolated non-prompt,
+  and selected/requested/actual records.
+- **Full proof:** `node --test tests/*.test.mjs` passes 66/66, including
+  distribution-boundary and managed-block parity.
+- **Validation:** strict change validation passes 1/1; governed-review archive
+  applicability preserves all accepted scenarios; UTF-8 and
+  `git diff --check` pass. Repository-wide validation remains 14/15 only for
+  the previously attributed out-of-scope `strengthen-project-exploration`
+  omissions.
+- **Fresh reader:** requested `gpt-5.6-terra`/low; actual configuration was not
+  exposed. The reader found no material ambiguity or harmful duplication and
+  reconstructed trigger, exact question, truthful record, resume condition,
+  invalid-answer stop, ownership, and non-isolated boundary. No fallback was
+  used.
+- **Acceptance:** Human Acceptance 1 remains explicitly satisfied. Automated
+  Evidence 4 is restored for the new owner-choice path; lifecycle acceptance
+  awaits the originating Change Review.
+
+Bounded Change Review composed upstream Verify against corrected-plan
+checkpoint `bce6819` and remediation checkpoint `6b5586b`. It confirmed 35/35
+tasks, complete owner-choice failure-path coverage, coherent ownership without
+duplicated workflow procedure, and no material finding. Automated Evidence
+1–6 passes and Human Acceptance 1 remains explicitly satisfied. The delivery
+is acceptance-ready; Change Complete still requires its own explicit owner
+invocation and guards.

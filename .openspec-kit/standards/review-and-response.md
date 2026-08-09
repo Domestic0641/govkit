@@ -189,10 +189,15 @@ is immediate continuation from the completed mutation in the same presiding
 workflow, so this current configuration is the operational Producer for
 reviewer selection. Resolve it immediately before applying the mapping and
 freezing the packet. Human entry and context-integrated Stage 1 perform no
-Producer lookup. Missing, unsupported, or internally ambiguous current
-configuration stops automatic dispatch. An earlier configuration transition
-may remain diagnostic evidence but does not replace an unambiguous current
-value or create a mixed selection row.
+Producer lookup and do not ask for a Producer fallback. Missing, unsupported,
+or internally ambiguous current configuration stops automatic dispatch and
+returns one owner question: which exact supported model and reasoning row to
+use. Preserve the lookup diagnostic. After the owner supplies one unambiguous
+supported row, have the profile standard validate it, record it as
+owner-provided, selected-only, and non-actual, then resume mapping. An invalid
+or ambiguous answer remains stopped. An earlier configuration transition may
+remain diagnostic evidence but does not replace an unambiguous current value
+or create a mixed selection row.
 
 The isolated Stage 1 packet identifies that resolved Producer configuration
 and contains current normative artifacts, the change from the review baseline,

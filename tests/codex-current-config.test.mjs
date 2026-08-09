@@ -56,8 +56,11 @@ test('producer guidance resolves current state only for automatic isolated Prefl
   assert.match(profiles, /codex-current-config\.mjs/);
   assert.match(profiles, /immediately before profile mapping and packet freeze/);
   assert.match(profiles, /Earlier transitions\s+are diagnostic and do not replace the current value or create a mixed row/);
+  assert.match(profiles, /explicit owner answer that identifies exactly one supported model and\s+reasoning row/);
+  assert.match(profiles, /owner-provided,\s+selected-only, and non-actual/);
   assert.match(review, /Only after automatic Preflight selects isolated Stage 1/);
-  assert.match(review, /Human entry and context-integrated Stage 1 perform no\s+Producer lookup/);
+  assert.match(review, /Human entry and context-integrated Stage 1 perform no\s+Producer lookup and do not ask for a Producer fallback/);
+  assert.match(review, /which exact supported model and reasoning row to\s+use/);
 });
 
 function turn(timestamp, model, effort) {

@@ -668,3 +668,47 @@
 - **Result:** stable Apply-ready corrected plan. The owner's direct correction
   authority covers Change Execute Tasks 10.1–10.4 and return to the originating
   Change Review.
+
+## Owner-selected Producer execution return
+
+- **Implemented finding:** Feedback Item 4; Tasks 10.1–10.4.
+- **Stable plan base:** `bce6819`.
+- **Changed delivery surfaces:** review-and-response and isolated-agent-profile
+  standards; focused governed-review and Codex-helper tests; tasks, findings,
+  and evidence. The three review workflow consumers continue to reference the
+  shared procedure and do not duplicate it.
+- **Direct effect:** an unavailable, unsupported, or ambiguous automatic
+  isolated Producer lookup now stops before mapping and asks one owner question
+  for an exact supported model/reasoning row. A valid answer is recorded as
+  owner-provided, selected-only, and non-actual before mapping resumes; invalid
+  answers stay stopped. Human and context-integrated paths never prompt.
+- **Preserved claims:** helper diagnostics and privacy, no inference or static
+  fallback, table authority, internal-only dispatch, non-isolated routing,
+  permissions, satisfied Human Acceptance 1, standalone status, and unrelated
+  behavior.
+- **Proof:** focused tests pass 10/10; full suite passes 66/66; strict change
+  validation, archive applicability, distribution/managed parity, UTF-8,
+  scoped diff, and whitespace checks pass. The Terra/low fresh reader found no
+  material ambiguity or harmful duplication.
+- **Status:** execution correction complete and returning automatically to the
+  originating Change Review without completion, archive, push, or publication.
+
+## Owner-selected Producer bounded Change Review
+
+- **Preflight:** automatic Change Execute return at `6b5586b`; stable corrected
+  plan `bce6819`; exact paths, effects, invalidated proof, and preserved claims
+  established. Coverage is `bounded`, so Stage 1 is context-integrated with no
+  Producer lookup or isolated reviewer dispatch.
+- **Upstream Verify:** completeness 35/35 tasks. Correctness covers failed
+  lookup, exact owner question, supported and invalid answers, truthful
+  selected-only records, preserved diagnostics, mapping resume, and
+  non-isolated non-prompt. Coherence retains single owners for timing and
+  profile validation without workflow duplication.
+- **Stage 2:** no correction is required. Focused 10/10, full 66/66, strict
+  validation, archive applicability, distribution/managed parity, UTF-8,
+  fresh-reader, scoped diff, and whitespace evidence are sufficient.
+- **Acceptance:** Human Acceptance 1 remains explicitly satisfied and was not
+  inferred or invalidated by this correction.
+- **Result:** stable reviewed delivery with automated evidence and Human
+  Acceptance complete. The change is acceptance-ready for Change Complete;
+  completion, archive, push, and publication have not occurred.

@@ -36,9 +36,13 @@ current effective model and reasoning for the table row. Earlier transitions
 are diagnostic and do not replace the current value or create a mixed row.
 Missing thread identity, no unique rollout, malformed or unsupported state,
 missing fields, or conflicting latest context fail closed without inference
-or silent static-configuration fallback. An explicitly sourced selected-only
-fallback must be labeled non-actual. Human and context-integrated review do not
-run this discovery procedure for reviewer selection.
+or silent static-configuration fallback. Preserve that diagnostic, then accept
+only an explicit owner answer that identifies exactly one supported model and
+reasoning row in the active harness table. Record it as owner-provided,
+selected-only, and non-actual; do not claim it as recovered current state.
+Missing, ambiguous, or unsupported answers remain stopped. Human and
+context-integrated review do not run this discovery procedure or request this
+fallback for reviewer selection.
 
 ### Codex selection table
 
@@ -74,11 +78,15 @@ unsupported producer rows or reasoning values, non-read-only permissions, or
 empty fallback values fail closed.
 
 Record profile, producer, harness, selected, requested, and actual
-model/reasoning when known, override, fallback, findings, and limitations. If
-the isolated reviewer selector is unavailable, use only the manual reviewer
-packet path. A fresh reader may use Documentation's labeled simulated-reader
-fallback. Never claim a requested configuration ran when the host does not
-expose or honor it. Profile selection grants no mutation authority.
+model/reasoning when known, override, fallback source, findings, and
+limitations. For an owner-selected Producer fallback, record the helper
+failure separately and mark the supplied Producer row owner-provided,
+selected-only, and non-actual before recording the mapped reviewer as selected
+and requested. If the isolated reviewer selector is unavailable, use only the
+manual reviewer packet path. A fresh reader may use Documentation's labeled
+simulated-reader fallback. Never claim a requested configuration ran when the
+host does not expose or honor it. Profile selection grants no mutation
+authority.
 
 ## Keep role-specific behavior with its owner
 
