@@ -715,3 +715,44 @@ claimed.
   superseded, task 5.14 returns to pending, and a new clean checkpoint/package
   must pass complete source and exact Finance read-only assessment proof before
   another owner retry.
+
+### Final replacement and successful Finance assessment
+
+- **Source/package:** Final corrected source checkpoint
+  `ea1847e349ae540bc2b724ea8c759840e93134f6`, tree
+  `7e04ad42c3d62966dd076f039af0b7b964f8b349`; artifact
+  `/home/ubuntu/Dev/osgk-release-ea1847e/domestic0641-osgk-0.3.0.tgz`;
+  tarball SHA-256
+  `5d5caa88df84b00d8659c3b9f12a629a6736190b04d680f2a95cf1e61b3ce1ba`;
+  bundle SHA-256
+  `a206534d6b21d15dc126e2fbdd0eeb36c1821342dfea6c99b5e4f098e04a2eb7`.
+- **Source proof:** Complete source suite passed 67/67 in 153.0 seconds,
+  Toolkit Sync passed 9/9, strict OpenSpec validation passed, the package was
+  built from a clean source, and its checksum verifies `OK`.
+- **Finance invocation:** The exact package command was invoked without a TTY
+  against the owner-named Finance installation. Package/source verification,
+  contained canary, and bounded recognized-current assessment passed. The
+  utility recommended `upgrade`, displayed the complete direct-topology plan,
+  and cancelled at the mutation gate. Temporary source cleanup succeeded.
+- **Recognized predecessor:** v1 public plan
+  `d8042485814fc97d13ba2d349293962c08056804af79bf01f701fcf014947024`,
+  source `a893484a8bb4a88b427b722dde9ab64fd0b5aa12`, result checkpoint
+  `1339eda79c79f161f7b4583c4f60c1f2e48396af`.
+- **Presented plan:** Disclosure
+  `399134b79aaee9cd4aceba342b0f8ee8b3447792014eafa4301011d4b0d92a82`,
+  execution plan
+  `8e854e35f7e3c249f52acd9109ddfedbbc51b32008e0a8bdf46e57e0614f24f8`,
+  public plan
+  `a32f8396ed620c4121c39f58251279f20a9a1a3bf85fddb856969e76dcf33fda`.
+  The plan updates the kit payload, managed block, generated OpenSpec skills,
+  projected Governance Kit skills, public plan, and installed state on the
+  exact current branch; validates runtime/shape/hashes/scoped diff/checkpoint;
+  and creates one local `chore: upgrade OpenSpec Governance Kit` commit. It
+  changes no remote and performs no push or publication.
+- **Preservation:** Finance remains clean and unchanged at
+  `65964a162de9934110ef56964253227b859bb1db` on retained branch
+  `codex/toolkit-installation`. No mutation approval was supplied to the
+  noninteractive proof.
+- **Gate:** Tasks 5.14, 6.1, and 6.2 are complete. Task 5.13 and task 6.3 await
+  the owner's interactive retry and plan-bound `approve`; later verification,
+  evidence, and Human Acceptance remain unclaimed.
