@@ -1201,3 +1201,28 @@ historical evidence and is not the current recommendation.
   the safe unpublished `roadmap:` commit. The next action is the already
   authorized consolidated Change Update; no implementation or target access is
   started by Roadmap Review.
+
+## Align narrowed-plan review findings
+
+- **Run:** `roadmap-develop-align-narrowed-upgrade-review-2026-08-09`.
+- **Entry/authority:** Automatic Roadmap Review after narrowed-plan Review
+  Finding 4 accepted one factual status/pointer correction. Findings 1–3 remain
+  change-layer corrections.
+- **Authoring result:** Working commit `ffaf97f` says the narrowed complete plan
+  requires one correction batch and routes the stale classifier handoff,
+  predecessor evidence graph, and bounded read manifest to Change Update.
+- **Changed path/effects:** Only the roadmap item 10 status and next-action
+  pointer. Outcome, production boundary, Finance proof, future messy-upgrade
+  deferral, dependencies, item order, authority model, and execution prohibition
+  remain unchanged.
+- **Baseline/current:** Stable narrowed roadmap `f62e1a6`; narrowed plan/review
+  `322a7b8`; working commit `ffaf97f`, tree `2912053`.
+- **Review:** Automatic, bounded, Verification, context-integrated. Exact source
+  finding, stale text, replacement, and preserved strategy are mechanically
+  observable. No isolated reviewer or Explore is warranted.
+- **Stage 1/2:** No new finding; `accept resolution`. The pointer now identifies
+  the current correction without granting target read/write authority.
+- **Validation/result:** Exact diff/pointer inspection and `git diff --check`
+  pass. Stable Active roadmap; amend this record into the roadmap commit and
+  route the already-authorized Change Update. Roadmap Review starts no plan,
+  implementation, or target action.

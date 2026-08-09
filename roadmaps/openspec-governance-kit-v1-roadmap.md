@@ -463,8 +463,8 @@
 
 ### 10. Add toolkit upgrade
 
-- **Status:** Active. Its complete plan is under owner-directed production-loop
-  narrowing; execution is not authorized.
+- **Status:** Active. Its narrowed complete plan requires one Plan Review
+  correction batch; execution is not authorized.
 - **OpenSpec change:** `add-toolkit-upgrade`
 - **Outcome:** A project owner can close the first production loop with one
   shared Toolkit Sync workflow: create and install into a genuine local-only
@@ -748,11 +748,9 @@
 
 ## Next governed action
 
-Owner-directed Change Update must narrow `add-toolkit-upgrade` to new local
-setup, existing clean installation, and valid recognized-current upgrade;
-collapse read-only assessment authority into Toolkit Sync invocation; remove
-messy migration machinery and its `finance-tracker`/`dagster-etl` proof; retain
-Finance, exact mutation approval, preservation, HEAD-bound success, recovery,
-and the three-path documentation; then return automatically to Plan Review.
-This pointer starts no plan or implementation mutation and grants no target
-write authority.
+Change Update must reconcile the narrowed `add-toolkit-upgrade` plan by
+replacing the accepted classifier's stale messy-migration handoff, defining the
+bounded recognized-current predecessor evidence graph, and constraining
+invocation-authorized reads to one exact assessment manifest, then return
+automatically to Plan Review. This pointer starts no plan or implementation
+mutation and grants no target read or write authority.
