@@ -55,6 +55,22 @@ test('bootstrap admission fails for wrong runtime, malformed contracts, and exis
   assertFailure(wrongRoot, 'doctor_root_mismatch', { failedContract: 'doctor.root' });
 });
 
+test('wrong-typed structured values fail at their exact contract paths', async () => {
+  const cases = [
+    ['doctor', 'doctor:status'],
+    ['list', 'list:changes'],
+    ['schemas', 'schemas:$'],
+    ['schema-artifacts', 'schemas:0.artifacts'],
+    ['templates', 'templates:proposal'],
+  ];
+  for (const [wrongTypeContract, failedContract] of cases) {
+    const result = invokeBootstrap(await createFixture('1.8.0', { wrongTypeContract }));
+    assert.notEqual(result.status, 0, `${wrongTypeContract} unexpectedly passed`);
+    assertFailure(result, 'contract_mismatch', { failedContract });
+    assert.equal(JSON.parse(result.stderr).path, failedContract.split(':')[1]);
+  }
+});
+
 test('upstream scaffold remains the name authority and ordinary admission follows it', async () => {
   const fixture = await createFixture('1.8.0');
   const bootstrap = invokeBootstrap(fixture);
@@ -226,11 +242,11 @@ if (command === ${JSON.stringify(options.invalidJsonCommand ?? '')}) { console.l
 const values = {
  status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:${options.incompleteStatusRoot ? "{}" : `{path:${JSON.stringify(root)},source:'nearest'}`}},
  instructions:{changeName:'x',schemaName:'spec-driven',contextFiles:{},progress:{},tasks:[],state:'ready',instruction:'x',root:{}},
- show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${JSON.stringify(options.doctorRoot ?? root)},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${JSON.stringify(options.doctorStatus ?? [])}}`},
+ show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${JSON.stringify(options.doctorRoot ?? root)},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${options.wrongTypeContract === 'doctor' ? '{}' : JSON.stringify(options.doctorStatus ?? [])}}`},
  context:{root:{path:${JSON.stringify(options.contextRoot ?? root)},role:'openspec_root'},status:[]},
- list:${options.malformedContract === 'list' ? '{}' : `{changes:${JSON.stringify((options.existingChange ? [{ name: options.existingChange }] : []))}}`},
- schemas:[{name:'spec-driven',artifacts:['proposal','specs','design','tasks'],source:${JSON.stringify(options.schemaSource ?? 'package')}}],
- templates:{proposal:{path:'proposal.md',source:${JSON.stringify(options.templateSource ?? 'package')}},specs:{path:'spec.md',source:${JSON.stringify(options.templateSource ?? 'package')}},design:{path:'design.md',source:${JSON.stringify(options.templateSource ?? 'package')}},tasks:{path:'tasks.md',source:${JSON.stringify(options.templateSource ?? 'package')}}}
+ list:${options.malformedContract === 'list' ? '{}' : options.wrongTypeContract === 'list' ? '{changes:{}}' : `{changes:${JSON.stringify((options.existingChange ? [{ name: options.existingChange }] : []))}}`},
+ schemas:${options.wrongTypeContract === 'schemas' ? '{}' : `[{name:'spec-driven',artifacts:${options.wrongTypeContract === 'schema-artifacts' ? '{}' : "['proposal','specs','design','tasks']"},source:${JSON.stringify(options.schemaSource ?? 'package')}}]`},
+ templates:{proposal:${options.wrongTypeContract === 'templates' ? '[]' : `{path:'proposal.md',source:${JSON.stringify(options.templateSource ?? 'package')}}`},specs:{path:'spec.md',source:${JSON.stringify(options.templateSource ?? 'package')}},design:{path:'design.md',source:${JSON.stringify(options.templateSource ?? 'package')}},tasks:{path:'tasks.md',source:${JSON.stringify(options.templateSource ?? 'package')}}}
 };
 if (command === 'templates' && ${JSON.stringify(options.driftExecutable ?? false)}) {
   const fs = require('node:fs');

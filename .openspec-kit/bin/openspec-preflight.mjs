@@ -138,8 +138,46 @@ function probe(executable, commandArgs, contract, config) {
   let value;
   try { value = JSON.parse(output); }
   catch { fail('contract_mismatch', { failedContract: `${contract}:json`, contract, path: '$', reason: 'invalid_json' }); }
+  validateContractTypes(value, contract);
   for (const path of config.structuredContracts[contract] ?? []) requirePath(value, path, contract);
   return value;
+}
+
+function validateContractTypes(value, contract) {
+  const fields = {
+    status: [['$', 'object'], ['changeName', 'string'], ['schemaName', 'string'], ['isPlanningComplete', 'boolean'], ['artifactPaths', 'object'], ['actionContext', 'object'], ['artifacts', 'array'], ['root', 'object']],
+    instructionsApply: [['$', 'object'], ['changeName', 'string'], ['schemaName', 'string'], ['contextFiles', 'object'], ['progress', 'object'], ['tasks', 'array'], ['state', 'string'], ['instruction', 'string'], ['root', 'object']],
+    instructionsArchive: [['$', 'object'], ['changeName', 'string'], ['root', 'object']],
+    list: [['$', 'object'], ['changes', 'array']],
+    doctor: [['$', 'object'], ['root', 'object'], ['root.path', 'string'], ['root.healthy', 'boolean'], ['status', 'array']],
+    context: [['$', 'object'], ['root', 'object'], ['root.path', 'string'], ['root.role', 'string'], ['status', 'array']],
+    schemas: [['$', 'array']],
+    templates: [['$', 'object']],
+  }[contract] ?? [];
+  for (const [path, expected] of fields) requireType(value, path, expected, contract);
+
+  if (contract === 'list') {
+    value.changes.forEach((entry, index) => {
+      requireType(entry, '$', 'object', contract, `changes.${index}`);
+      requireType(entry, 'name', 'string', contract, `changes.${index}.name`);
+    });
+  }
+  if (contract === 'schemas') {
+    value.forEach((entry, index) => {
+      requireType(entry, '$', 'object', contract, `${index}`);
+      requireType(entry, 'name', 'string', contract, `${index}.name`);
+      requireType(entry, 'artifacts', 'array', contract, `${index}.artifacts`);
+      entry.artifacts.forEach((artifact, artifactIndex) => requireType(artifact, '$', 'string', contract, `${index}.artifacts.${artifactIndex}`));
+      requireType(entry, 'source', 'string', contract, `${index}.source`);
+    });
+  }
+  if (contract === 'templates') {
+    for (const [artifact, template] of Object.entries(value)) {
+      requireType(template, '$', 'object', contract, artifact);
+      requireType(template, 'path', 'string', contract, `${artifact}.path`);
+      requireType(template, 'source', 'string', contract, `${artifact}.source`);
+    }
+  }
 }
 
 function explicitDoctorErrors(doctor) {
@@ -167,6 +205,23 @@ function requirePath(value, path, contract) {
   for (const segment of path.split('.')) {
     if (current === null || typeof current !== 'object' || !(segment in current)) fail('contract_mismatch', { failedContract: `${contract}:${path}`, contract, path });
     current = current[segment];
+  }
+}
+
+function requireType(value, path, expected, contract, reportedPath = path) {
+  let current = value;
+  if (path !== '$') {
+    for (const segment of path.split('.')) current = current?.[segment];
+  }
+  const actual = Array.isArray(current) ? 'array' : current === null ? 'null' : typeof current;
+  if (actual !== expected) {
+    fail('contract_mismatch', {
+      failedContract: `${contract}:${reportedPath}`,
+      contract,
+      path: reportedPath,
+      expectedType: expected,
+      actualType: actual,
+    });
   }
 }
 

@@ -91,6 +91,13 @@ test('bounded and human review never dispatch while automatic complete passes re
     assert.match(workflow, /fresh session/, `${relationship} lacks manual fresh-session guidance`);
     assert.match(workflow, /Automatic .*?(Verification|`new`)/s, `${relationship} lacks automatic complete-pass routing`);
   }
+
+  for (const capability of ['change-review', 'plan-review', 'roadmap-development']) {
+    const delta = await readFile(`openspec/changes/govern-review-agent-selection/specs/${capability}/spec.md`, 'utf8');
+    const firstResult = delta.match(/#### Scenario: Owner directly requests first-[\s\S]*?(?=\n#### Scenario:|$)/)?.[0] ?? '';
+    assert.match(firstResult, /coverage is recorded as `new` and Stage 1 is context-integrated/, `${capability} changes first-result coverage`);
+    assert.doesNotMatch(firstResult, /invocation is bounded/, `${capability} conflates coverage with context ownership`);
+  }
 });
 
 test('automatic isolation is internal-only and has a frozen manual packet fallback', async () => {

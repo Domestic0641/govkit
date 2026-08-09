@@ -552,3 +552,50 @@
 - **Result:** stable Apply-ready corrected plan. The owner's consolidated
   Direction authorizes Change Execute for Tasks 9.1–9.4, which must return to
   the originating whole-delivery Change Review.
+
+## Whole-delivery findings execution return
+
+- **Implemented findings:** Whole-delivery Change Review Findings 1–2; Tasks
+  9.1–9.4.
+- **Stable plan base:** `1b2a5f7`.
+- **Changed delivery surfaces:** `.openspec-kit/bin/openspec-preflight.mjs`,
+  `tests/openspec-preflight.test.mjs`,
+  `tests/governed-review-selection.test.mjs`, tasks, findings, and evidence.
+- **Direct effects:** all three lifecycle projections are regression-guarded
+  to retain `new` coverage under context-integrated human first-result review.
+  Preflight validates required structured container and scalar types before
+  path traversal or downstream consumption and reports exact-path
+  `contract_mismatch` diagnostics.
+- **Preserved claims:** bootstrap sequencing, exact runtime admission, valid
+  contract behavior, review routing and isolation, Producer selection,
+  permissions, acceptance, standalone status, and unrelated functionality.
+- **Proof:** real OpenSpec admission passes; focused reviewer/helper/routing
+  and preflight tests pass 30/30; the full suite passes 66/66; strict change
+  validation, archive applicability, syntax, scoped diff, and whitespace
+  checks pass.
+- **Status:** execution-owned remediation is complete and returns
+  automatically to the originating whole-delivery Change Review without
+  acceptance, completion, archive, push, or publication.
+
+## Whole-delivery findings bounded Change Review
+
+- **Preflight:** automatic Change Execute return at `6e6ac24`; stable corrected
+  plan `1b2a5f7`; exact implementation paths, effects, proof dependencies, and
+  preserved claims established. Coverage is `bounded`, so Stage 1 is
+  context-integrated with no Producer lookup or isolated redispatch.
+- **Upstream Verify:** completeness 31/31 tasks. Correctness covers all three
+  first-result projections and all five wrong-type contract fixtures.
+  Coherence matches the reviewed probe-boundary validation design and retains
+  existing exact-version, bootstrap, review-routing, and diagnostic patterns.
+- **Finding 1:** resolved. Change Review, Plan Review, and Roadmap Develop each
+  record `new` coverage while keeping human first-result Stage 1
+  context-integrated, with focused regression protection.
+- **Finding 2:** resolved. Structured types are validated before required-path
+  traversal or downstream consumption, and wrong types return exact-path
+  `contract_mismatch` output rather than generic `preflight_error`.
+- **Stage 2:** no new correction is required. Real admission, focused 30/30,
+  full 66/66, strict validation, archive applicability, syntax, scoped diff,
+  and whitespace evidence are sufficient for the bounded correction.
+- **Result:** the originating first whole-delivery Change Review is stable and
+  acceptance-ready. Human Acceptance 1 remains the only unresolved gate; no
+  acceptance, completion, archive, push, or publication has occurred.

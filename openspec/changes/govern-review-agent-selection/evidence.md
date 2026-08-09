@@ -296,3 +296,36 @@ archive-applicability comparison pass; `skip_specs` remains absent. Automated
 Evidence 5 and affected routing assertions remain implementation-pending under
 Tasks 9.1–9.4, and Human Acceptance 1 remains pending the originating Change
 Review.
+
+## Whole-delivery findings remediation evidence
+
+- **Implemented tasks:** 9.1–9.4.
+- **Behavior:** human first-result projections for Change Review, Plan Review,
+  and Roadmap Develop now retain `new` coverage while Stage 1 remains
+  context-integrated. OpenSpec preflight validates structured types before
+  required-path traversal and downstream use.
+- **Wrong-type fixtures:** Doctor status, List changes, Schemas root, schema
+  artifacts, and Templates proposal values fail with `contract_mismatch` at
+  `doctor:status`, `list:changes`, `schemas:$`, `schemas:0.artifacts`, and
+  `templates:proposal` respectively. No case falls through to generic
+  `preflight_error`.
+- **Focused proof:** combined Codex-helper, governed-review, and OpenSpec
+  preflight tests pass 30/30.
+- **Full proof:** `node --test tests/*.test.mjs` passes 66/66, including all
+  distribution, managed-block, documentation, bootstrap, archive, and prior
+  workflow checks.
+- **Validation:** real exact-version OpenSpec admission, helper and test syntax,
+  strict change validation, archive-applicability comparison, scoped diff,
+  and `git diff --check` pass. Repository-wide strict validation retains only
+  the attributed out-of-scope `strengthen-project-exploration` failure.
+- **Acceptance:** Automated Evidence 5 and the affected routing assertions are
+  restored. Human Acceptance 1 and lifecycle acceptance remain pending the
+  originating whole-delivery Change Review and owner.
+
+Bounded Change Review composed upstream Verify against corrected-plan
+checkpoint `1b2a5f7` and remediation checkpoint `6e6ac24`. It confirmed 31/31
+tasks, complete coverage of the three corrected lifecycle projections and five
+wrong-type failure paths, coherent design adherence, and no critical, warning,
+or suggestion item. The earlier isolated whole-delivery findings are resolved;
+all Automated Evidence labels are satisfied. Human Acceptance 1 remains the
+only pending gate and must be decided explicitly by the owner.
