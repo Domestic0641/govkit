@@ -690,3 +690,28 @@ that invalidated the earlier artifact without accessing Finance.
 Task 5.14 is complete for this replacement. Task 5.13 and Finance tasks remain
 pending the owner's retry with this exact artifact. Human Acceptance is not
 claimed.
+
+### Finance walkthrough finding: v1 generated marker
+
+- **Observed result:** The owner invoked replacement artifact `252e9e9…`
+  against the named Finance target. Package/source verification and the canary
+  passed, then read-only assessment returned `v1-path-set-mismatch`. Temporary
+  source cleanup succeeded and Finance was not mutated.
+- **Bounded diagnosis:** Finance is clean at `65964a1` on its retained
+  `codex/toolkit-installation` worktree branch. Its v1 state names the accepted
+  source, baseline, public plan, and result checkpoint. Comparing only the
+  authorized result-checkpoint path inventory with the predecessor source
+  contract found one difference: the legitimate generated
+  `.agents/skills/.openspec-target` marker is present in the installation
+  checkpoint but absent from `expectedV1PathSet`. No product content was read.
+- **Root cause/correction:** Current install/apply and verification logic
+  already owns the marker, but the v1 predecessor compatibility calculation
+  filtered only `openspec-*` directories. It now includes the exact marker.
+  The v1 fixture creates, installs, and expects that marker so the test matches
+  the accepted Finance-shaped path set.
+- **Proof/status:** Focused v1 proof passed 1/1 and the complete Toolkit Sync
+  suite passed 9/9. The mismatch is an in-plan engine compatibility defect,
+  not Finance damage; no manual cleanup is warranted. Artifact `252e9e9…` is
+  superseded, task 5.14 returns to pending, and a new clean checkpoint/package
+  must pass complete source and exact Finance read-only assessment proof before
+  another owner retry.

@@ -43,12 +43,13 @@ async function makeSource(root) {
   await mkdir(join(root, 'openspec'), { recursive: true }); await writeFile(join(root, 'openspec/config.yaml'), 'schema: spec-driven\n');
   await writePreflight(root);
   for (const skill of [...generatedSkills, ...customSkills]) { await mkdir(join(root, '.agents/skills', skill), { recursive: true }); await writeFile(join(root, '.agents/skills', skill, 'SKILL.md'), `${skill}\n`); }
+  await writeFile(join(root, '.agents/skills/.openspec-target'), 'codex\n');
   return commitAll(root, 'source release one');
 }
 
 async function makeFakeOpenSpec(bin) {
   await mkdir(bin, { recursive: true }); const executable = join(bin, 'openspec');
-  await writeFile(executable, `#!/bin/sh\nif [ -n "\${GIT_CONFIG_PARAMETERS:-}" ] || [ -n "\${GIT_DIR:-}" ] || [ -n "\${GIT_WORK_TREE:-}" ] || [ -n "\${GIT_COMMON_DIR:-}" ] || [ -n "\${GIT_NAMESPACE:-}" ]; then exit 92; fi\nif [ "$FAKE_OPENSPEC_FAIL" = 1 ]; then exit 23; fi\nif [ "$1" = init ]; then target="$2"; else for arg do target="$arg"; done; fi\nmkdir -p "$target/.agents/skills" "$target/openspec"\nrm -rf "$target/.agents/skills"/openspec-*\ncp -R "$FAKE_SKILL_SOURCE"/.agents/skills/openspec-* "$target/.agents/skills/"\nif [ "$FAKE_OPENSPEC_EXTRA" = 1 ]; then mkdir -p "$target/.agents/skills/openspec-extra"; printf 'extra\\n' > "$target/.agents/skills/openspec-extra/SKILL.md"; fi\ncp "$FAKE_SKILL_SOURCE/openspec/config.yaml" "$target/openspec/config.yaml"\n`);
+  await writeFile(executable, `#!/bin/sh\nif [ -n "\${GIT_CONFIG_PARAMETERS:-}" ] || [ -n "\${GIT_DIR:-}" ] || [ -n "\${GIT_WORK_TREE:-}" ] || [ -n "\${GIT_COMMON_DIR:-}" ] || [ -n "\${GIT_NAMESPACE:-}" ]; then exit 92; fi\nif [ "$FAKE_OPENSPEC_FAIL" = 1 ]; then exit 23; fi\nif [ "$1" = init ]; then target="$2"; else for arg do target="$arg"; done; fi\nmkdir -p "$target/.agents/skills" "$target/openspec"\nrm -rf "$target/.agents/skills"/openspec-*\ncp -R "$FAKE_SKILL_SOURCE"/.agents/skills/openspec-* "$target/.agents/skills/"\ncp "$FAKE_SKILL_SOURCE/.agents/skills/.openspec-target" "$target/.agents/skills/.openspec-target"\nif [ "$FAKE_OPENSPEC_EXTRA" = 1 ]; then mkdir -p "$target/.agents/skills/openspec-extra"; printf 'extra\\n' > "$target/.agents/skills/openspec-extra/SKILL.md"; fi\ncp "$FAKE_SKILL_SOURCE/openspec/config.yaml" "$target/openspec/config.yaml"\n`);
   await chmod(executable, 0o755);
 }
 
@@ -161,12 +162,13 @@ test('v1 predecessor graph requires authoritative evidence, exact ancestry, and 
     const sourceFiles = run(source, 'git', 'ls-files', '.openspec-kit', '.agents/skills/osgk-*').trim().split(/\r?\n/u).filter(Boolean);
     for (const path of sourceFiles) { await mkdir(join(target, path, '..'), { recursive: true }); await cp(join(source, path), join(target, path)); }
     for (const skill of generatedSkills) { await mkdir(join(target, '.agents/skills', skill), { recursive: true }); await cp(join(source, '.agents/skills', skill, 'SKILL.md'), join(target, '.agents/skills', skill, 'SKILL.md')); }
+    await cp(join(source, '.agents/skills/.openspec-target'), join(target, '.agents/skills/.openspec-target'));
     await cp(join(source, '.openspec-kit/templates/agents-block.md'), join(target, 'AGENTS.md')); await mkdir(join(target, 'openspec'), { recursive: true }); await writeFile(join(target, 'openspec/config.yaml'), 'schema: spec-driven\n');
     const publicPlanId = 'a'.repeat(64); await writeFile(join(target, '.openspec-kit/install-state.json'), `${JSON.stringify({ schema: 'toolkit-installation-state/v1', result: 'success', source: { commit: predecessorSource }, target: { commit: baseline }, publicPlanId }, null, 2)}\n`);
     const resultCheckpoint = commitAll(target, 'v1 install'); const resultTree = run(target, 'git', 'rev-parse', 'HEAD^{tree}').trim();
     const actualPaths = run(target, 'git', 'diff-tree', '--no-commit-id', '--name-only', '-r', resultCheckpoint).split(/\r?\n/u).filter(Boolean).sort();
     const predecessorTracked = run(source, 'git', 'ls-tree', '-r', '--name-only', predecessorSource).split(/\r?\n/u).filter(Boolean);
-    const expectedPaths = [...predecessorTracked.filter((path) => path.startsWith('.openspec-kit/') || path.startsWith('.agents/skills/osgk-') || path.startsWith('.agents/skills/openspec-')), 'AGENTS.md', 'openspec/config.yaml', '.openspec-kit/install-state.json'].sort();
+    const expectedPaths = [...predecessorTracked.filter((path) => path.startsWith('.openspec-kit/') || path.startsWith('.agents/skills/osgk-') || path.startsWith('.agents/skills/openspec-') || path === '.agents/skills/.openspec-target'), 'AGENTS.md', 'openspec/config.yaml', '.openspec-kit/install-state.json'].sort();
     assert.deepEqual(actualPaths, expectedPaths);
     await writeFile(join(source, '.openspec-kit/config/toolkit-release-evidence.json'), `${JSON.stringify({ schema: 'toolkit-release-evidence/v1', v1: [{ publicPlanId, sourceCommit: predecessorSource, baseline, resultCheckpoint, resultTree, pathSetContract: 'v1-distribution-plus-generated-and-state', evidence: 'fixture' }] }, null, 2)}\n`); commitAll(source, 'incoming release evidence');
     await withFakeOpenSpec(fixture, async () => { const plan = await upgradeAssess(input(fixture)); assert.equal(plan.executionPayload.predecessor.stateSchema, 'toolkit-installation-state/v1'); });

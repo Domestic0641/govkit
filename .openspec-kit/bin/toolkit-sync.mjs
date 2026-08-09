@@ -300,7 +300,7 @@ async function verifyV1Predecessor(sourceRoot, targetRoot, state) {
 
 async function expectedV1PathSet(sourceRoot, sourceCommit) {
   const tracked = git(sourceRoot, ['ls-tree', '-r', '--name-only', sourceCommit]).trim().split(/\r?\n/u).filter(Boolean);
-  return assertUniquePaths([...await distributionPaths(sourceRoot, sourceCommit), ...tracked.filter((path) => path.startsWith('.agents/skills/openspec-')), 'AGENTS.md', 'openspec/config.yaml', STATE_PATH]);
+  return assertUniquePaths([...await distributionPaths(sourceRoot, sourceCommit), ...tracked.filter((path) => path === '.agents/skills/.openspec-target' || path.startsWith('.agents/skills/openspec-')), 'AGENTS.md', 'openspec/config.yaml', STATE_PATH]);
 }
 
 async function verifyV2Predecessor(sourceRoot, targetRoot, state) {
