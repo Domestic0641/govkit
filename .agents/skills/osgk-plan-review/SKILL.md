@@ -71,7 +71,6 @@ with these exact values:
 - **Approval evidence:** `<automatic handoff or exact owner review request>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
-- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<review-only record paths and checkpoint effect>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
@@ -87,30 +86,30 @@ with these exact values:
    context-integrated; automatic `new`/`effectively new` Focused, Deep, or
    Adversarial review uses isolated read-only Stage 1. Deep and Adversarial
    require read-only `openspec-explore`.
-4. For automatic isolation select `stage-1-reviewer` from the recorded producer
-   through the shared table and dispatch exactly one internal subagent of the
-   active harness. Give it only the frozen packet. Never launch another harness
-   or agent CLI. It writes nothing, returns labeled advice, and terminates;
-   never resume or follow up. If internal dispatch is unavailable, stop with
-   the frozen manual packet and later validate its returned identity and output
-   contract before Stage 2.
-5. Preserve reviewer and Explore findings with stable labels, sources,
+3. For automatic isolation apply the shared contained-packet procedure. It
+   resolves the current presiding configuration through the profile standard
+   immediately before mapping and packet freeze, then dispatches exactly one
+   internal subagent of the active harness. Never launch another harness or
+   agent CLI. If internal dispatch is unavailable, stop with the frozen manual
+   packet and later validate its returned identity and output contract. The
+   reviewer remains read-only and one-shot.
+4. Preserve reviewer and Explore findings with stable labels, sources,
    evidence, limitations, remedies, and affected surfaces. Send eligible
    supplied human input directly to Stage 2 under its original source and
    qualified authority.
-6. When the plan contains changed delta specifications, independently apply
+5. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.
-7. Verify the plan's `skip_specs` classification against accepted behavior.
+6. Verify the plan's `skip_specs` classification against accepted behavior.
    A true marker passes only when no accepted requirement or scenario changes
    and no schema-reported delta artifact exists. Missing or false metadata passes only when every
    required behavior change has coherent schema-reported deltas. Treat marker,
    delta, or rationale conflict as a blocking plan defect; never infer the
    classification from filenames.
-8. Verify `isPlanningComplete`, every schema-reported artifact path and action
+7. Verify `isPlanningComplete`, every schema-reported artifact path and action
    context constraint, and the full nested capability paths. Do not replace
    CLI state with flat-path or top-level-only inspection.
-9. For every roadmap-linked complete plan, apply the shared review standard's
+8. For every roadmap-linked complete plan, apply the shared review standard's
    roadmap alignment and response-impact procedure. Stage 1 records current
    alignment issues; Initiate and Update only supply the plan and trace.
 

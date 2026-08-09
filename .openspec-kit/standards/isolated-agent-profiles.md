@@ -2,9 +2,9 @@
 
 Use this standard when a governed workflow needs a fresh-context, read-only
 agent for lifecycle Stage 1 or documentation comprehension. It owns semantic
-profile fields, harness mapping, validation, escalation, fallback, and truthful
-configuration records. The consuming workflow owns the task, packet, result,
-and lifecycle decisions.
+profile fields, harness configuration discovery and mapping, validation,
+escalation, fallback, and truthful configuration records. The consuming
+workflow owns the task, packet, result, and lifecycle decisions.
 
 ## Required semantic profiles
 
@@ -24,17 +24,21 @@ checkpoints.
 
 ## Map semantics to the active harness
 
-Workflows select a semantic profile and supply the producer harness, model,
-and reasoning from the canonical declaration or frozen handoff packet. This
-standard is the sole model-selection authority. Workflow prose and structured
-profile data must not implement a second ladder or override one table row.
+This standard is the sole model-selection authority. Workflow prose and
+structured profile data must not implement a second ladder or override one
+table row. For lifecycle review, the review standard owns the condition and
+timing: only automatic Preflight that has selected isolated Stage 1 resolves
+the current presiding configuration and supplies it as Producer.
 
-For Codex, Governance's current-configuration helper supplies a boundary
-snapshot before mutation. Reviewer selection consumes the snapshot carried by
-the result under review, not a new lookup in the reviewer context. If the
-mutation record contains multiple effective producer configurations, preserve
-that mixed record and fail closed because the single-producer table below does
-not define a reduction rule.
+In Codex, run `node .openspec-kit/bin/codex-current-config.mjs` at that point,
+immediately before profile mapping and packet freeze. Use its unambiguous
+current effective model and reasoning for the table row. Earlier transitions
+are diagnostic and do not replace the current value or create a mixed row.
+Missing thread identity, no unique rollout, malformed or unsupported state,
+missing fields, or conflicting latest context fail closed without inference
+or silent static-configuration fallback. An explicitly sourced selected-only
+fallback must be labeled non-actual. Human and context-integrated review do not
+run this discovery procedure for reviewer selection.
 
 ### Codex selection table
 
@@ -59,12 +63,9 @@ requests `max` and never moves between model families. A future harness must
 add one complete authoritative table before automated selection is enabled;
 an unsupported or incomplete harness fails closed instead of inferring a row.
 
-Automatic isolated lifecycle review uses exactly one internal subagent of the
-active harness. It must not launch another harness, an agent CLI, or an
-external session. If the internal facility or selected configuration is
-unavailable, freeze and return the exact manual reviewer packet for use in a
-fresh owner-opened session. Validate the returned packet identity and output
-contract before Stage 2 and never launch a second reviewer.
+The review standard owns lifecycle dispatch, the one-shot internal-subagent
+boundary, and the frozen manual-packet route. This standard only supplies and
+validates the selected configuration.
 
 ## Validate and record the actual configuration
 

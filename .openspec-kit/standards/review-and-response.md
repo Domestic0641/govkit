@@ -182,16 +182,28 @@ consumed with provenance and target type by the mode rules above.
 
 ### Freeze a contained packet
 
-An isolated Stage 1 packet identifies the producer harness, model, and
-reasoning configuration and contains current normative artifacts, the change
-from the review baseline, the invalidated/preserved claim map, material risks,
-and an evidence index. Include only directly necessary primary evidence.
+Only after automatic Preflight selects isolated Stage 1, resolve the current
+presiding harness, model, and reasoning through the
+[isolated-agent profile standard](isolated-agent-profiles.md). Automatic entry
+is immediate continuation from the completed mutation in the same presiding
+workflow, so this current configuration is the operational Producer for
+reviewer selection. Resolve it immediately before applying the mapping and
+freezing the packet. Human entry and context-integrated Stage 1 perform no
+Producer lookup. Missing, unsupported, or internally ambiguous current
+configuration stops automatic dispatch. An earlier configuration transition
+may remain diagnostic evidence but does not replace an unambiguous current
+value or create a mixed selection row.
+
+The isolated Stage 1 packet identifies that resolved Producer configuration
+and contains current normative artifacts, the change from the review baseline,
+the invalidated/preserved claim map, material risks, and an evidence index.
+Include only directly necessary primary evidence.
 Exclude the authoring conversation, private reasoning, superseded support
 records, full history, unrelated deltas, and repeated deterministic output
 unless a reviewed claim depends on them.
 
 Validate the packet before dispatch. Select `stage-1-reviewer` through the
-[isolated-agent profile standard](isolated-agent-profiles.md) and dispatch
+profile standard and dispatch
 exactly one internal subagent of the active harness. Never launch another
 harness or agent CLI. The subagent writes nothing, returns one labeled advisory
 packet, and terminates; never resume or follow up with it. If internal dispatch

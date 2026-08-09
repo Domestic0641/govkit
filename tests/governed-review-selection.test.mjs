@@ -43,22 +43,39 @@ test('the profile standard owns the exact twelve-row Codex mapping', async () =>
   assert.equal(config.profiles['stage-1-reviewer'].permissions, 'read-only');
 });
 
-test('canonical declarations carry Producer while final footers omit it', async () => {
+test('canonical declarations and workflow projections omit Producer', async () => {
   const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
   const declaration = governance.slice(governance.indexOf('### 7. Declare'), governance.indexOf('### 8. Perform'));
-  const order = ['Phase', 'Lifecycle position / gate', 'Approval evidence', 'Mode', 'Change / roadmap', 'Producer', 'Approved scope', 'Checkpoint / commit'];
+  const order = ['Phase', 'Lifecycle position / gate', 'Approval evidence', 'Mode', 'Change / roadmap', 'Approved scope', 'Checkpoint / commit'];
   let previous = -1;
   for (const field of order) {
     const current = declaration.indexOf(`**${field}:**`);
     assert.ok(current > previous, `${field} is absent or out of order`);
     previous = current;
   }
+  assert.doesNotMatch(declaration, /^\s*- \*\*Producer:\*\*/m);
   const footer = governance.slice(governance.indexOf('#### Handoff and final footer'), governance.indexOf('## Apply exact owner overrides'));
   assert.doesNotMatch(footer, /^\s*- \*\*Producer:\*\*/m);
 
   for (const name of ['change-complete', 'change-execute', 'change-initiate', 'change-review', 'change-update', 'manage-documentation', 'plan-review', 'roadmap-develop']) {
-    assert.match(await readFile(`.agents/skills/osgk-${name}/SKILL.md`, 'utf8'), /^- \*\*Producer:\*\*/m, `${name} omits Producer`);
+    assert.doesNotMatch(await readFile(`.agents/skills/osgk-${name}/SKILL.md`, 'utf8'), /^- \*\*Producer:\*\*/m, `${name} declares Producer`);
   }
+});
+
+test('only automatic isolated Preflight resolves the current Producer configuration', async () => {
+  const shared = await readFile(reviewPath, 'utf8');
+  const profiles = await readFile(profilePath, 'utf8');
+  const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
+  const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  const readme = await readFile('.openspec-kit/README.md', 'utf8');
+
+  assert.match(shared, /Only after automatic Preflight selects isolated Stage 1/);
+  assert.match(shared, /Human entry and context-integrated Stage 1 perform no\s+Producer lookup/);
+  assert.match(shared, /earlier configuration transition\s+may remain diagnostic evidence but does not replace an unambiguous current\s+value or create a mixed selection row/);
+  assert.match(profiles, /codex-current-config\.mjs/);
+  assert.match(profiles, /Use its unambiguous\s+current effective model and reasoning for the table row/);
+  assert.match(profiles, /Human and context-integrated review do not\s+run this discovery procedure/);
+  for (const text of [governance, operations, readme]) assert.doesNotMatch(text, /codex-current-config\.mjs/);
 });
 
 test('bounded and human review never dispatch while automatic complete passes retain proportional isolation', async () => {
@@ -78,7 +95,7 @@ test('bounded and human review never dispatch while automatic complete passes re
 
 test('automatic isolation is internal-only and has a frozen manual packet fallback', async () => {
   const shared = await readFile(reviewPath, 'utf8');
-  for (const required of ['exactly one internal subagent', 'Never launch another', 'agent CLI', 'frozen manual packet', 'producer harness, model, and\nreasoning']) {
+  for (const required of ['exactly one internal subagent', 'Never launch another', 'agent CLI', 'frozen manual packet', 'current\npresiding harness, model, and reasoning']) {
     assert.ok(shared.includes(required), `shared review contract lacks: ${required}`);
   }
   for (const path of Object.values(workflowPaths)) {
@@ -96,7 +113,9 @@ test('records distinguish selected, requested, and actual configuration and fres
   const standard = await readFile(profilePath, 'utf8');
   assert.match(standard, /selected, requested, and actual/);
   assert.match(standard, /actual configuration/);
+  assert.match(standard, /always\s+requests `gpt-5\.6-terra` with low reasoning for a fresh reader/);
   const documentation = await readFile('.openspec-kit/standards/documentation.md', 'utf8');
-  assert.match(documentation, /always requests `gpt-5\.6-terra` with low reasoning/);
-  assert.doesNotMatch(documentation, /escalate.*reader/is);
+  assert.doesNotMatch(documentation, /gpt-5\.6-terra/);
+  assert.match(documentation, /does not restate or\s+escalate that mapping/);
+  assert.match(documentation, /route the\s+concern to its governed owner rather than escalating the reader/);
 });

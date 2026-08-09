@@ -137,18 +137,12 @@ Explore. Isolation answers whose context Stage 1 uses; rigor answers how deeply
 it challenges.
 
 The neutral [isolated-agent profile standard](standards/isolated-agent-profiles.md)
-defines `stage-1-reviewer` and `fresh-reader`. Both are read-only. The Codex
-table selects an in-family lifecycle reviewer capped at `xhigh` and a fixed
-`gpt-5.6-terra`/low documentation reader. Evidence records selected, requested,
-and actual selectors. Automatic isolated review uses exactly one internal
-subagent of the active harness; unavailable dispatch returns a frozen manual
-packet.
-
-In Codex, run `node .openspec-kit/bin/codex-current-config.mjs` immediately
-before a mutation declaration to obtain the active thread's current effective
-model/reasoning and transitions. Snapshot that result as Producer evidence;
-the helper is read-only, emits no session content, and fails closed when the
-thread record is unavailable or unsupported.
+defines the read-only `stage-1-reviewer` and `fresh-reader` profiles and owns
+harness discovery, exact model mapping, validation, and fallback. The
+[review standard](standards/review-and-response.md#freeze-a-contained-packet)
+owns conditional lookup and dispatch: only automatic Preflight that selects
+isolated Stage 1 resolves the presiding configuration and freezes a reviewer
+packet. Human and context-integrated review perform no Producer lookup.
 
 ## Group one authorized workflow as one commit
 

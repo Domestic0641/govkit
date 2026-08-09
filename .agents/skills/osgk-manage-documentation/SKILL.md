@@ -93,7 +93,6 @@ with these exact values:
 - **Approval evidence:** `<owner-selected recorded edit batch>`
 - **Mode:** prompt-driven
 - **Change / roadmap:** None
-- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<exact project-owned documentation paths and links>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
@@ -113,13 +112,13 @@ with these exact values:
    including intended reader and task, purpose, actor, action, next step,
    terminology, relationship, result, and limitation.
 5. Run the standard's fresh-reader procedure before the report. Select the
-   shared `fresh-reader` profile; under Codex always request `gpt-5.6-terra`
-   with low reasoning, independent of producer or passage complexity. Prefer one context-isolated
-   read-only subagent; otherwise label the simulated-reader fallback and its
-   limitation. Record profile, harness, requested and actual settings when
-   known, escalation, fallback, findings, and limitations. Evaluate and
-   disposition every comment against scope, facts, standards, and governed
-   intent.
+   shared `fresh-reader` profile, which owns exact harness selection and
+   fallback independently of producer or passage complexity. Prefer one
+   context-isolated read-only subagent; otherwise label the simulated-reader
+   fallback and its limitation. Record profile, harness, requested and actual
+   settings when known, escalation, fallback, findings, and limitations.
+   Evaluate and disposition every comment against scope, facts, standards, and
+   governed intent.
 6. Present one report with scope, lenses, project reality, coverage, reader
    contribution, assessment-only targets, deficiencies, exact improvement
    batches, dependencies, sequence, proof, exclusions, and one pathway per

@@ -257,23 +257,8 @@ field on its own line; do not collapse the fields into a prose paragraph.
 - **Approval evidence:** `<exact owner instruction, approved artifact, or recorded approval>`
 - **Mode:** `<prompt-driven | change-driven | roadmap-driven>`
 - **Change / roadmap:** `<selected change or roadmap item; None when none>`
-- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<authorized effects and exact paths or areas>`
 - **Checkpoint / commit:** `<trusted starting checkpoint and current status>`
-
-`Producer` identifies the configuration that produced the current result.
-Prefer harness-reported actual configuration; otherwise identify the selected
-value. Preserve selected, requested, and actual mismatches in evidence rather
-than expanding this compact field.
-
-In Codex, run
-`node .openspec-kit/bin/codex-current-config.mjs` immediately before declaring
-Producer and snapshot its successful current result. Preserve reported
-transitions when a mutation run spans more than one effective configuration.
-The helper reports current thread state only: never use a later invocation to
-replace carried producer evidence for an earlier result. A helper failure
-leaves actual configuration unavailable and never authorizes inference or a
-silent static-configuration fallback.
 
 This is the complete required declaration surface; preserve the frame's other
 values in the conversation and durable records. The declaration establishes or
@@ -284,9 +269,8 @@ supply those facts.
 Use exactly this point-form Markdown presentation: one bullet per field, bold
 labels, the listed order, and one lifecycle-specific value per line. Do not
 replace it with prose or a comma-separated summary. A declaration includes
-`Approved scope`; the final footer omits both `Producer` and `Approved scope`,
-adds `Next recommended action`,
-and keeps `Control returned because` as a separate line.
+`Approved scope`; the final footer omits `Approved scope`, adds `Next
+recommended action`, and keeps `Control returned because` as a separate line.
 
 Lifecycle phases are `planning`, `update`, `execution`, `review`, and
 `completion`; Roadmap Develop reports `roadmap development`. Supporting
@@ -370,7 +354,7 @@ Then add:
 
 `**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`
 
-The footer omits `Producer` and `Approved scope`; keep each value and the control-return
+The footer omits `Approved scope`; keep each value and the control-return
 reason to one concise line. It reports the frame but activates no phase,
 qualifies no skill, approves nothing, and grants no mutation.
 

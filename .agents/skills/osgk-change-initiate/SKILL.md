@@ -64,7 +64,6 @@ with these exact values:
 - **Approval evidence:** `<exact planning authority>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
-- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<exact first-plan and support-record paths>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 

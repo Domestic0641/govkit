@@ -133,19 +133,12 @@ Use ordinary, inspectable Git commands:
    `update:`, or `execute:`. A manual record-only review may use `review:`;
    completion uses `complete:`.
 7. Give Review Preflight the factual mutation packet: immutable base, exact
-   working commit/tree, target-specific baseline, producer harness/model/
-   reasoning, changed paths and effects,
+   working commit/tree, target-specific baseline, changed paths and effects,
    affected claims and evidence, limitations, and uncertainty. Preflight alone
-   classifies the review scope and selects Stage 1. If it selects isolation,
-   give exactly one internal subagent of the active harness the frozen
-   contained packet, rigor, and output contract; never launch another harness
-   or agent CLI. If internal dispatch is unavailable, return the frozen manual
-   packet and stop. The reviewer writes nothing and terminates after one advisory packet. Stage
-   2 writes records, routes corrections, and decides stability.
-   In Codex, obtain the producer boundary snapshot before mutation with
-   `node .openspec-kit/bin/codex-current-config.mjs`, carry that snapshot in the
-   packet, and preserve any later effective-configuration transition. Do not
-   replace carried producer evidence by querying the current reviewer session.
+   applies the shared review procedure to classify scope, select Stage 1, and
+   when required resolve and dispatch one isolated reviewer. The mutation
+   workflow does not choose review mode or a reviewer configuration. Stage 2
+   writes records, routes corrections, and decides stability.
 8. Immediately before amendment, verify all of the following; missing evidence
    fails closed:
    - expected working commit is unpublished `HEAD` with expected tree/parent;

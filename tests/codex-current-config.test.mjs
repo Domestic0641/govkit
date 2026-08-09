@@ -46,15 +46,18 @@ test('fails closed for malformed, missing-field, unsupported, and ambiguous curr
   ])), 'ambiguous_current_context');
 });
 
-test('producer guidance snapshots current state and preserves carried evidence', async () => {
+test('producer guidance resolves current state only for automatic isolated Preflight', async () => {
   const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
   const profiles = await readFile('.openspec-kit/standards/isolated-agent-profiles.md', 'utf8');
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
-  for (const text of [governance, operations]) assert.match(text, /codex-current-config\.mjs/);
-  assert.match(governance, /immediately before declaring\s+Producer/);
-  assert.match(governance, /never use a later invocation to\s+replace carried producer evidence/);
-  assert.match(profiles, /multiple effective producer configurations/);
-  assert.match(profiles, /single-producer table.*does\s+not define a reduction rule/s);
+  const review = await readFile('.openspec-kit/standards/review-and-response.md', 'utf8');
+  assert.doesNotMatch(governance, /codex-current-config\.mjs|\*\*Producer:\*\*/);
+  assert.doesNotMatch(operations, /codex-current-config\.mjs|producer boundary snapshot|carried producer/);
+  assert.match(profiles, /codex-current-config\.mjs/);
+  assert.match(profiles, /immediately before profile mapping and packet freeze/);
+  assert.match(profiles, /Earlier transitions\s+are diagnostic and do not replace the current value or create a mixed row/);
+  assert.match(review, /Only after automatic Preflight selects isolated Stage 1/);
+  assert.match(review, /Human entry and context-integrated Stage 1 perform no\s+Producer lookup/);
 });
 
 function turn(timestamp, model, effort) {

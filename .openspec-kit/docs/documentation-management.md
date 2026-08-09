@@ -84,9 +84,9 @@ The skill discovers the relevant surfaces, assesses them, recommends specific
 improvements, and groups them into coherent batches with one pathway each.
 For a substantial assessment, including a whole-repository sweep, it first
 records passage-specific observations, then runs one context-isolated
-read-only agent selected through the shared `fresh-reader` profile. Under the
-Codex mapping, every passage requests `gpt-5.6-terra` with low reasoning;
-selection never escalates relative to the producer or passage complexity. A
+read-only agent selected through the shared `fresh-reader` profile. The
+isolated-agent profile standard owns exact harness selection and fallback;
+documentation does not vary it with the producer or passage complexity. A
 consequential concern that exceeds the reader role is routed to its governed
 owner. The governing agent evaluates every comment and incorporates
 useful comments into the applicable recommendations. The report records the

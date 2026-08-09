@@ -78,7 +78,6 @@ with these exact values:
 - **Approval evidence:** `<automatic handoff or exact owner review request>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
-- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<review-only findings/evidence paths and checkpoint effect>`
 - **Checkpoint / commit:** `<trusted delivery checkpoint and current status>`
 
@@ -93,13 +92,13 @@ with these exact values:
    `effectively new` delivery uses isolated read-only Stage 1; automatic
    `bounded` correction or revision stays context-integrated. Unreliable
    provenance or `unbounded` coverage stops without dispatch.
-2. For automatic isolation select `stage-1-reviewer` from the recorded producer
-   through the shared table and dispatch exactly one internal subagent of the
-   active harness. Never launch another harness or agent CLI. The subagent
-   receives only the frozen packet, writes nothing, returns labeled advice, and
-   terminates; never resume or follow up. If internal dispatch is unavailable,
-   stop with the frozen manual packet and later validate its returned identity
-   and output contract before Stage 2.
+2. For automatic isolation apply the shared contained-packet procedure. It
+   resolves the current presiding configuration through the profile standard
+   immediately before mapping and packet freeze, then dispatches exactly one
+   internal subagent of the active harness. Never launch another harness or
+   agent CLI. If internal dispatch is unavailable, stop with the frozen manual
+   packet and later validate its returned identity and output contract. The
+   reviewer remains read-only and one-shot.
 3. Compose upstream Verify in Stage 1. Preserve Verify output, roadmap
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to

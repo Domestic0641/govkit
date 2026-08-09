@@ -80,7 +80,6 @@ with exact values:
 - **Approval evidence:** `<exact roadmap or review authority>`
 - **Mode:** roadmap-driven
 - **Change / roadmap:** `<objective and roadmap>`
-- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<exact Authoring or review-record paths and effects>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
@@ -111,13 +110,13 @@ with exact values:
    a fresh session and invoke Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` higher-rigor review
    may isolate. Deep and Adversarial require read-only Explore.
-3. For authorized automatic isolation select `stage-1-reviewer` from the
-   recorded producer through the shared table and dispatch exactly one internal
-   subagent of the active harness. Never launch another harness or agent CLI.
-   The subagent writes nothing, returns one advisory packet, and terminates.
-   Never resume or follow up. If internal dispatch is unavailable, stop with
+3. For authorized automatic isolation apply the shared contained-packet
+   procedure. It resolves the current presiding configuration through the
+   profile standard immediately before mapping and packet freeze, then
+   dispatches exactly one internal subagent of the active harness. Never launch
+   another harness or agent CLI. If internal dispatch is unavailable, stop with
    the frozen manual packet and later validate its returned identity and output
-   contract before Stage 2.
+   contract. The reviewer remains read-only and one-shot.
 4. Stage 2 receives eligible supplied human input directly, dispositions every
    item, writes the dedicated review record, routes an exact authorized local
    correction to Authoring, and performs bounded rechecks of Authoring's

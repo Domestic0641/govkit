@@ -405,3 +405,99 @@
   It preserves the original whole-delivery review requirement: the earlier
   mixed-producer delivery still awaits its isolated/manual Stage 1 and Human
   Acceptance 1 remains pending.
+
+## Preflight-only Producer execution return
+
+- **Implemented finding:** Feedback Item 3 and Plan Review Finding 1.
+- **Stable plan base:** `6302826`.
+- **Changed delivery surfaces:** Governance; review, isolated-agent,
+  Operations, and documentation standards; README and documentation-management
+  guidance; eight `osgk-*` declaration projections; the three review workflow
+  safety capsules; focused tests; tasks; findings; and evidence.
+- **Direct effect:** Producer is absent from universal mutation declarations.
+  Only automatic Preflight that selects isolated Stage 1 resolves the current
+  presiding configuration immediately before mapping and packet freeze.
+  Earlier transitions remain diagnostic; human and context-integrated paths do
+  not perform lookup or isolated dispatch.
+- **Ownership and deduplication:** Review owns timing, packet, dispatch, and
+  the manual stop. The isolated-agent profile owns the Codex command, exact
+  mapping, validation, and fallback. Operations, README, documentation, and
+  workflow consumers now carry only audience-specific orientation or locally
+  necessary safety boundaries.
+- **Preserved claims:** bounded/human routing, one internal subagent, manual
+  packet fallback, the twelve-row mapping, fixed reader, bootstrap admission,
+  permissions, acceptance, standalone status, and unrelated behavior.
+- **Proof:** focused tests pass 10/10; full suite passes 65/65; strict change
+  validation passes 1/1; archive applicability, distribution/managed parity,
+  links, UTF-8, helper syntax, scoped diff, and whitespace checks pass. The
+  fresh reader found no material issue.
+- **Limitation:** repository-wide strict validation remains red only for the
+  previously attributed out-of-scope `strengthen-project-exploration` change.
+- **Status:** implementation and execution-owned proof complete; returning
+  automatically to the originating Change Review without acceptance,
+  completion, archive, push, or publication.
+
+## Whole-delivery Change Review Finding 1 — preserve new coverage for human first-result review
+
+- **Source:** automatic first-delivery isolated Stage 1 at delivery checkpoint
+  `1564e59`.
+- **Finding:** the shared governed-review requirement says direct human review
+  of a first result retains `new` coverage while Stage 1 stays
+  context-integrated, but the lifecycle-specific change-review, plan-review,
+  and roadmap-development scenarios call those first-result invocations
+  `bounded`.
+- **Evidence:** `specs/governed-review/spec.md` records the shared `new`
+  coverage rule; `specs/change-review/spec.md`, `specs/plan-review/spec.md`, and
+  `specs/roadmap-development/spec.md` contain the contradictory scenario
+  results. The retained legacy scenario-title clarification does not redefine
+  their result text.
+- **Stage 2 disposition:** accepted as a blocking `plan correction`. Coverage
+  and context ownership are distinct, and the three projections must preserve
+  the shared `new` classification while keeping Stage 1 context-integrated.
+- **Required route:** Change Update -> Plan Review -> Change Execute -> this
+  originating whole-delivery Change Review. Re-run archive applicability and
+  affected routing proof. No roadmap-layer effect is introduced.
+
+## Whole-delivery Change Review Finding 2 — validate structured value types at the preflight boundary
+
+- **Source:** automatic first-delivery isolated Stage 1 at delivery checkpoint
+  `1564e59`.
+- **Finding:** the OpenSpec preflight probe verifies required property presence
+  but not the required container and scalar types. Wrong-typed values can then
+  reach `.some`, `.find`, or iteration and produce generic `preflight_error`
+  output instead of the promised path-specific `contract_mismatch` diagnostic.
+- **Evidence:** `.openspec-kit/bin/openspec-preflight.mjs` validates paths in
+  `requirePath` but assumes types for Doctor, List, Schemas, schema artifacts,
+  and Templates. Existing malformed-contract fixtures cover missing fields,
+  not wrong-typed containers.
+- **Stage 2 disposition:** accepted as a material implementation defect under
+  the existing malformed-structured-contract requirement and Tasks 2.1/2.3.
+  The correction must validate expected types at the probe boundary, identify
+  the exact failing contract path, and add wrong-type fixtures.
+- **Required route:** include the proof obligation in the same Change Update
+  correction packet, then implement it through Change Execute after Plan
+  Review. It changes no approved product meaning or roadmap layer.
+
+## First whole-delivery isolated Change Review return
+
+- **Preflight:** automatic first-delivery provenance; no prior whole-delivery
+  review baseline; coverage `new`; whole-target isolated Stage 1. The earlier
+  bounded remediation returns remain evidence inputs and do not shrink the
+  original review target.
+- **Configuration:** current Producer resolved immediately before packet freeze
+  as Codex `gpt-5.6-sol`/medium. The profile selected and requested
+  `gpt-5.6-sol`/high; the isolated reviewer reported actual
+  `gpt-5.6-sol`/high. Earlier Terra/high -> Sol/medium producer transitions
+  remain diagnostic only.
+- **Verify scorecard:** completeness 27/27 tasks; correctness blocked by the
+  coverage contradiction and structured-diagnostic defect; architecture and
+  ownership otherwise coherent.
+- **Proof:** exact-version preflight, focused 10/10 reviewer/helper tests,
+  focused 19/19 preflight tests, full 65/65 suite, strict change validation,
+  archive-applicability comparison, absent `skip_specs`, and whitespace checks
+  pass. Repository-wide strict validation remains limited only by the known
+  unrelated `strengthen-project-exploration` change.
+- **Stage 2 result:** both findings are accepted. The delivery is not stable or
+  ready to present Human Acceptance 1. One exact owner decision is required to
+  authorize the consolidated correction route; no acceptance, completion,
+  archive, push, or publication has occurred.

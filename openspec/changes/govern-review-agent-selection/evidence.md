@@ -49,51 +49,43 @@ mutation. Bootstrap admission must not be reused for later mutations.
   used `max`, and every reader was Terra/low.
 - **Limitation:** this delivery claims no mapping for an unsupported harness.
 
-## Automated Evidence 4 — producer records
+## Automated Evidence 4 — isolated Preflight configuration
 
-- **Claim:** declarations and isolated-review packets preserve compact producer identity and truthful selected, requested, and actual configuration records.
-- **Method:** declaration, packet, and mismatch fixtures.
-- **Command:** `node --test tests/governed-review-selection.test.mjs`.
-- **Result:** passed. Governance and all eight mutation-capable workflows carry
-  the compact Producer field; the footer omits it; packets and record contracts
-  retain producer plus selected/requested/actual detail.
-- **Producer record for this execution:** harness `codex`. Read-only
-  inspection of the host's thread-specific rollout record recovered the
-  effective `turn_context` values. The run began with
-  `gpt-5.6-terra/high` at 2026-08-09 01:37:06 UTC. Thread settings selected
-  `gpt-5.6-sol/high` at 01:43:47, changed its reasoning setting to `medium` at
-  01:43:49, and exposed `gpt-5.6-sol/medium` as effective from 01:43:55
-  through the delivery commit at 02:06:42. No work turn exposed Sol/high as
-  effective. The truthful compact producer is therefore
-  `codex · mixed Terra/high → Sol/medium`, not one inferred table row.
-- **Source boundary:** the selected configuration is also present in local
-  Codex configuration, but the thread-specific `turn_context` record is the
-  evidence for effective values because it captures session overrides and the
-  mid-run switch. No prompt content, private reasoning, credential, or token
-  value was read or copied into this record.
-- **Limitation:** the supported selector table contains only single-producer
-  rows. It defines no multi-producer reduction rule, so this mixed record
-  remains fail-closed for automatic isolated Stage 1.
-- **Correction implementation:**
-  `node .openspec-kit/bin/codex-current-config.mjs` now resolves the exact
-  active thread rollout by filename, parses only `turn_context` timestamp,
-  model, and reasoning-effort fields, deduplicates effective transitions, and
-  returns structured current configuration. Missing thread/home, no match,
-  multiple matches, malformed JSONL, missing fields, unsupported shape, and
-  conflicting latest context fail closed with structured diagnostics.
-- **Focused command:** `node --test tests/codex-current-config.test.mjs`.
-- **Focused result:** passed 4/4. Privacy canaries prove prompt, response,
-  reasoning, credential/token, thread-id, and source-path content is not
-  emitted. Guidance checks prove boundary snapshotting, carried-evidence
-  preservation, and mixed-run fail-closed selection.
-- **Real-use result:** the helper reported current effective
-  `gpt-5.6-sol/medium` and two effective transitions: Terra/high at
-  01:37:06 UTC and Sol/medium at 01:43:55 UTC. Its output contained only the
-  allowlisted structured fields.
-- **Correction limitation:** Codex rollout JSONL is host-private rather than a
-  documented stable API. The helper feature-detects required fields and fails
-  closed on drift; it does not silently use `config.toml` as actual thread
-  evidence.
+- **Claim:** only automatic Preflight that selects isolated Stage 1 resolves
+  the current presiding configuration; non-isolated review and universal
+  declarations do not. An unambiguous current value selects the reviewer even
+  when earlier transitions exist, while unavailable or conflicting current
+  state fails closed.
+- **Method:** declaration, ownership, routing, packet, transition, mismatch,
+  failure, and privacy fixtures.
+- **Commands:** `node --test tests/governed-review-selection.test.mjs
+  tests/codex-current-config.test.mjs`.
+- **Result:** passed 10/10. Governance and all eight declaration projections
+  omit Producer. The review standard owns conditional timing; the profile
+  standard alone owns the Codex command and mapping. Human and
+  context-integrated paths perform no lookup. Automatic isolated Preflight
+  selects from the unambiguous current value, treats earlier transitions as
+  diagnostic, freezes packet identity, and preserves selected, requested, and
+  actual reviewer records.
+- **Helper behavior:** `node .openspec-kit/bin/codex-current-config.mjs`
+  resolves the active rollout by filename, parses only allowlisted
+  `turn_context` timestamp, model, and reasoning-effort fields, deduplicates
+  effective transitions, and returns structured current configuration.
+  Missing thread/home, no match, multiple matches, malformed JSONL, missing
+  fields, unsupported shape, and conflicting latest context fail closed with
+  structured diagnostics.
+- **Privacy result:** prompt, response, reasoning, credential/token, thread-id,
+  and source-path canaries are not emitted.
+- **Real-use result:** execution admission reported current effective
+  `gpt-5.6-sol/medium`; the helper also reported earlier Terra/high and
+  Sol/medium transitions as diagnostic facts. Selection uses the current
+  Sol/medium value rather than forming a mixed row.
+- **Historical observation:** the earlier delivery spanned Terra/high and
+  Sol/medium. Under the corrected contract that history remains evidence about
+  the thread, not an isolated-review selection input.
+- **Limitation:** Codex rollout JSONL is host-private rather than a documented
+  stable API. The helper feature-detects required fields and fails closed on
+  drift; it does not silently use `config.toml` as actual thread evidence.
 
 ## Automated Evidence 5 — two-stage preflight
 
@@ -220,3 +212,68 @@ design, requirement, Tasks 8.1-8.4, documentation ownership, proof plan, and
 records coherent. Automated Evidence 4 and the affected part of Automated
 Evidence 6 remain explicitly pending implementation; Human Acceptance 1
 remains pending after Change Review.
+
+## Preflight-only Producer remediation evidence
+
+- **Implemented tasks:** 8.1-8.4.
+- **Focused proof:** the combined reviewer-selection and Codex-helper suite
+  passed 10/10.
+- **Full proof:** `node --test tests/*.test.mjs` passed 65/65, including
+  distribution-boundary, managed-block parity, documentation links, bootstrap,
+  archive-transaction, and all prior workflow checks.
+- **OpenSpec:** exact-version admission passed; strict validation for
+  `govern-review-agent-selection` passed 1/1. Repository-wide strict validation
+  reported 14/15 valid and failed only on the previously attributed
+  out-of-scope `strengthen-project-exploration` scenario omissions.
+- **Archive applicability:** the governed-review profile-interface delta
+  preserves all six accepted scenarios and adds nine coherent scenarios. The
+  governed-work delta remains absent, preserving its accepted declaration and
+  all three scenarios unchanged.
+- **Documentation and package checks:** distribution and managed-block parity,
+  local links, strict UTF-8 decoding for changed Markdown, helper syntax,
+  scoped names/diff, and `git diff --check` pass. No generated `openspec-*`
+  skill, roadmap, accepted specification, acceptance, archive, push, or
+  publication surface changed.
+- **Fresh-reader profile:** selected and requested `gpt-5.6-terra`/low; actual
+  model and reasoning were not exposed and remain unavailable. The read-only
+  reader found no material issue and correctly reconstructed conditional
+  automatic-isolated lookup, current-value selection, ownership, failure and
+  manual-packet routes, and non-isolated non-lookup. No fallback was used.
+- **Fresh-reader limitation:** restricted runtime passages only; no lifecycle
+  review, helper execution, configuration telemetry, history inspection, or
+  broader repository assessment.
+- **Acceptance:** Automated Evidence 4 and the affected portion of Automated
+  Evidence 6 are restored. Human Acceptance 1 and lifecycle acceptance remain
+  pending Change Review and the owner.
+
+## First whole-delivery isolated Change Review evidence
+
+- **Review target:** the complete first delivery from starting base
+  `07e66bc4c1b5913a06d64dc0b18cad4cf9f535ef` through checkpoint `1564e59`,
+  including all 27 tasks and every later correction. The target had no prior
+  whole-delivery review baseline, so automatic Preflight recorded `new`
+  coverage and isolated Stage 1.
+- **Producer and reviewer:** conditional Preflight resolved current Codex
+  `gpt-5.6-sol`/medium immediately before packet freeze. Selection and request
+  were `gpt-5.6-sol`/high; the reviewer reported actual
+  `gpt-5.6-sol`/high. Earlier Terra/high -> Sol/medium transitions were retained
+  only as diagnostics.
+- **Reviewer result:** completeness 27/27; correctness has one blocking
+  human-first-result coverage contradiction and one material wrong-type
+  structured-diagnostic gap; coherence is otherwise stable. The reviewer made
+  no writes and found the delivery not ready for Human Acceptance 1.
+- **Commands:** exact-version preflight; OpenSpec Status and Apply
+  Instructions; `node --test tests/governed-review-selection.test.mjs
+  tests/codex-current-config.test.mjs`; `node --test
+  tests/openspec-preflight.test.mjs`; `node --test tests/*.test.mjs`;
+  `openspec validate govern-review-agent-selection --strict`; repository-wide
+  strict validation; direct accepted-scenario comparison; `git diff --check`;
+  and `git show --check 1564e59`.
+- **Results:** focused reviewer/helper 10/10, focused preflight 19/19, full
+  65/65, and strict change validation 1/1 passed. Eleven MODIFIED requirements
+  omit no accepted scenario title and one requirement is added; `skip_specs`
+  is correctly absent. Repository-wide validation remains 14/15 only because
+  of the attributed out-of-scope `strengthen-project-exploration` failure.
+- **Limitation:** passing structural and behavioral checks did not detect the
+  semantic scenario contradiction or wrong-typed structured-value path. Human
+  Acceptance 1 cannot replace those corrections and remains pending.
