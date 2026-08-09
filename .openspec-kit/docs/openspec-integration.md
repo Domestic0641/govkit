@@ -15,16 +15,28 @@ lifecycle records, run a fresh admission check:
 node .openspec-kit/bin/openspec-preflight.mjs --change <change-name>
 ```
 
+For a proposed name that does not yet exist, use the explicit bootstrap mode:
+
+```sh
+node .openspec-kit/bin/openspec-preflight.mjs --change <change-name> --bootstrap --schema <schema-name>
+```
+
 The preflight resolves the command, requires exact version `1.8.0`, checks the
 command and structured-output contract recorded in
 `.openspec-kit/config/openspec-compatibility.json`, and consumes Doctor health.
-It uses Status for the selected root and action context, and calls Context only
-when that relationship is missing, ambiguous, or inconsistent. A missing,
+Existing-change admission uses Status for the selected root and action context,
+and calls Context only when that relationship is missing, ambiguous, or
+inconsistent. Bootstrap admission uses Doctor's root plus read-only List,
+Schemas, and Templates contracts; it does not call Status or change-scoped
+Instructions. It rejects a name already in use but leaves name syntax to
+`openspec new change`. A missing,
 different, or contract-incompatible runtime is a stop: report the detected and
 required versions. Do not install, upgrade, wrap, or rewrite a user's global
 command as an incidental workflow action.
 
-One successful preflight admits only the immediately following governed
+Bootstrap success permits only creation of the standard upstream scaffold.
+Change Initiate must then run ordinary existing-change admission before writing
+any planning artifact. Every successful preflight admits only the immediately following governed
 mutation boundary. Run it again before a later governed OpenSpec mutation,
 even in the same agent run. Because generated workflows intentionally retain
 the bare command, the check proves identity within preflight but does not bind
@@ -59,9 +71,12 @@ installer or mutate global tool configuration.
 
 ## Preserve the generated workflow profile
 
-The project selects OpenSpec's `spec-driven` schema. Upstream Propose is the
-normal creation path; Continue completes an existing artifact set; New plus
-Continue is exceptional. Apply implements the tasks, Verify checks delivery,
+The project selects OpenSpec's `spec-driven` schema. For a new target, Change
+Initiate bootstrap-admits the proposed name, uses upstream New only for its
+scaffold, ordinary-admits that scaffold, and then follows Propose's complete-
+plan artifact cadence from Status onward. Continue completes an existing
+artifact set and is the exceptional item-by-item cadence after an admitted
+scaffold. Apply implements the tasks, Verify checks delivery,
 Sync updates accepted specs, and Archive performs the lifecycle transaction.
 Generated setup uses the public OpenSpec custom, skills-only profile and the
 workflow selection qualified for the prescribed tool. Source maintainers must

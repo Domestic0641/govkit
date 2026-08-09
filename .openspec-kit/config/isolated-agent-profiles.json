@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "required_profiles": [
     "stage-1-reviewer",
     "fresh-reader"
@@ -14,9 +14,12 @@
       "permissions": "read-only",
       "record_fields": [
         "profile",
+        "producer",
         "harness",
+        "selected_model",
         "requested_model",
         "actual_model",
+        "selected_reasoning",
         "requested_reasoning",
         "actual_reasoning",
         "escalation_or_override",
@@ -24,7 +27,7 @@
         "findings",
         "limitations"
       ],
-      "fallback": "best-suitable-isolated-or-manual-read-only-stage-1"
+      "fallback": "manual-frozen-packet-only"
     },
     "fresh-reader": {
       "role": "documentation-fresh-reader",
@@ -35,9 +38,12 @@
       "permissions": "read-only",
       "record_fields": [
         "profile",
+        "producer",
         "harness",
+        "selected_model",
         "requested_model",
         "actual_model",
+        "selected_reasoning",
         "requested_reasoning",
         "actual_reasoning",
         "escalation_or_override",
@@ -51,32 +57,8 @@
   "harnesses": {
     "codex": {
       "enabled": true,
-      "profiles": {
-        "stage-1-reviewer": {
-          "model": "gpt-5.6-sol",
-          "reasoning": "medium",
-          "escalations": [
-            {
-              "when": "deep-adversarial-or-equivalent-high-risk-review",
-              "reasoning": "high"
-            }
-          ]
-        },
-        "fresh-reader": {
-          "model": "gpt-5.6-terra",
-          "reasoning": "low",
-          "escalations": [
-            {
-              "when": "consequential-routing-permission-safety-or-relationships",
-              "reasoning": "medium"
-            },
-            {
-              "when": "complexity-exceeds-reader-model",
-              "model_floor": "stage-1-reviewer"
-            }
-          ]
-        }
-      }
+      "dispatch": "internal-subagent-only",
+      "selection_authority": "../standards/isolated-agent-profiles.md#codex-selection-table"
     }
   }
 }

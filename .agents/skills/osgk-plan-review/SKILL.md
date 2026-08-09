@@ -1,6 +1,6 @@
 ---
 name: osgk-plan-review
-description: Review one complete Apply-ready OpenSpec plan through proportional isolated or bounded Stage 1 and presiding Stage 2.
+description: Review one complete Apply-ready OpenSpec plan through proportional context-integrated or isolated Stage 1 and presiding Stage 2.
 ---
 
 # Review a complete change plan
@@ -71,6 +71,7 @@ with these exact values:
 - **Approval evidence:** `<automatic handoff or exact owner review request>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<review-only record paths and checkpoint effect>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
@@ -81,16 +82,18 @@ with these exact values:
    Missing or conflicting provenance stops without reviewer dispatch.
 2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
-   stays context-integrated unless that invocation explicitly requests
-   isolated/fresh/sub-agent review. Automatic Verification stays
+   always stays context-integrated; direct a user seeking fresh context to open
+   a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` Focused, Deep, or
    Adversarial review uses isolated read-only Stage 1. Deep and Adversarial
    require read-only `openspec-explore`.
-4. For isolation select `stage-1-reviewer`; under Codex request
-   `gpt-5.6-sol`/medium or high for Deep/Adversarial. Give it only the frozen
-   packet. It writes nothing, returns labeled advice, and terminates. Never
-   resume or follow up. Record the entry source and review-only authority; an
-   explicit human isolation instruction grants no plan or execution mutation.
+4. For automatic isolation select `stage-1-reviewer` from the recorded producer
+   through the shared table and dispatch exactly one internal subagent of the
+   active harness. Give it only the frozen packet. Never launch another harness
+   or agent CLI. It writes nothing, returns labeled advice, and terminates;
+   never resume or follow up. If internal dispatch is unavailable, stop with
+   the frozen manual packet and later validate its returned identity and output
+   contract before Stage 2.
 5. Preserve reviewer and Explore findings with stable labels, sources,
    evidence, limitations, remedies, and affected surfaces. Send eligible
    supplied human input directly to Stage 2 under its original source and

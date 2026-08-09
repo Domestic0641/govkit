@@ -45,11 +45,12 @@ requalification. Repository state is evidence; it never activates a phase.
    accepted specs, archives, and applies authorized roadmap effects only after
    stable review and explicit acceptance.
 
-For a new change, Change Initiate uses upstream Propose by default. It uses
-Continue for an existing incomplete artifact set. Item-by-item New plus
-Continue is exceptional: use it only when the owner requests it or confirms it
-after the agent explains why material uncertainty makes intermediate review
-useful.
+For a new change, Change Initiate runs bootstrap admission, creates only the
+upstream scaffold, runs ordinary admission, and then follows Propose's
+complete-plan artifact cadence by default. It uses Continue for an existing
+incomplete artifact set. Item-by-item continuation after the admitted scaffold
+is exceptional: use it only when the owner requests it or confirms it after
+the agent explains why material uncertainty makes intermediate review useful.
 
 Supporting actions:
 
@@ -80,7 +81,7 @@ Human input remains human input; it is not converted into a Stage 1 finding.
 Automatic entry is continuous: the mutation workflow checkpoints and freezes
 its scope packet, ends only its mutation phase, and the presiding agent enters
 the owning review's Preflight before responding. No second owner prompt is
-required. Preflight—not the mutation workflow—chooses isolated or bounded
+required. Preflight—not the mutation workflow—chooses isolated or context-integrated
 Stage 1 and dispatches an isolated reviewer only when that selection requires
 one.
 
@@ -88,10 +89,11 @@ The presiding review owner uses one common procedure:
 
 1. **Preflight — scope the review** verifies the target-specific review
    baseline, changed and preserved coverage, rigor, packet, and limitations,
-   then chooses isolated or bounded Stage 1.
+   then chooses isolated or context-integrated Stage 1.
 2. **Stage 1 — inspect and challenge** inspects the scoped target and primary
-   evidence. Human entry stays in the presiding context unless that invocation
-   explicitly requests isolated/fresh/sub-agent review. Automatic Roadmap and
+   evidence. Human entry always stays in the presiding context; a user seeking
+   fresh context opens a fresh session and invokes review there without
+   redispatch. Automatic Roadmap and
    Plan Verification also stays context-integrated; higher-rigor automatic
    `new`/`effectively new` planning and automatic `new`/`effectively new`
    delivery may use isolated read-only Stage 1. Supplied human input goes
@@ -136,9 +138,11 @@ it challenges.
 
 The neutral [isolated-agent profile standard](standards/isolated-agent-profiles.md)
 defines `stage-1-reviewer` and `fresh-reader`. Both are read-only. The Codex
-mapping requests `gpt-5.6-sol` medium/high for lifecycle Stage 1 and
-`gpt-5.6-terra` low/medium for documentation reading, records requested versus
-actual selectors, and discloses fallback.
+table selects an in-family lifecycle reviewer capped at `xhigh` and a fixed
+`gpt-5.6-terra`/low documentation reader. Evidence records selected, requested,
+and actual selectors. Automatic isolated review uses exactly one internal
+subagent of the active harness; unavailable dispatch returns a frozen manual
+packet.
 
 ## Group one authorized workflow as one commit
 

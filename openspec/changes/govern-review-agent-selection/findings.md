@@ -115,3 +115,44 @@
 - **Result:** stable Apply-ready corrected plan. Existing execution authority
   remains applicable to the unchanged delivery outcome and may resume from the
   corrected checkpoint.
+
+## Execution disposition
+
+- **Implementation findings:** no implementation defect remained after the two
+  accepted plan corrections above. The delivery implements the corrected
+  stable plan without further protected-plan change.
+- **Validation:** focused and full tests pass; strict validation passes for this
+  change; every MODIFIED requirement preserves its accepted scenarios;
+  distribution/managed-block parity, links, UTF-8, scoped-diff, and whitespace
+  checks pass.
+- **Independent documentation evidence:** the fixed Terra/low fresh-reader
+  pass found no material issue. Actual model/reasoning telemetry was not
+  exposed and is recorded as unavailable rather than inferred.
+- **Unrelated diagnostic:** repository-wide strict validation remains red only
+  for accepted-scenario omissions in the active
+  `strengthen-project-exploration` change. That target is outside this run's
+  scope and was not changed.
+- **Acceptance:** Automated Evidence 1–6 is satisfied. Human Acceptance 1 and
+  lifecycle acceptance remain pending Change Review and the owner.
+
+## Feedback Item 1 — expose the producer settings
+
+- **Source:** owner Direction during Change Review on 2026-08-09.
+- **Request:** expose the root agent's model and reasoning details unless doing
+  so is extremely complex.
+- **Assessment:** accepted as a review-record evidence correction. The active
+  Codex thread's rollout record exposes effective per-turn `model` and
+  `effort` values, so recovering the facts required only bounded read-only
+  inspection. Building Governance Kit behavior around that private host-file
+  format would be brittle, host-specific, and outside this delivery's portable
+  contract, so no implementation or plan surface is changed.
+- **Result:** `evidence.md` now records the actual producer timeline:
+  Terra/high initially, followed by Sol/medium before the delivery checkpoint.
+  The transient Sol/high selection did not become an effective work-turn
+  context.
+- **Review consequence:** this corrects “unknown producer” to a truthful mixed
+  producer. It does not unblock automatic isolation because the authoritative
+  table defines no row or reduction rule for a delivery produced under two
+  configurations. The frozen manual reviewer packet remains the valid route.
+- **Roadmap impact:** none; this is a standalone change and a record-only
+  correction.

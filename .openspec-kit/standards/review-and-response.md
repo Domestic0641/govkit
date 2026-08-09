@@ -17,16 +17,15 @@ These are the two review entry points:
   owning review.
 - **Human entry:** eligible Feedback, Direction, comments, or a review request
   enters the owning review's Stage 2 under its original source and qualified
-  authority. Human input is not converted into a Stage 1 finding.
+authority. Human input is not converted into a Stage 1 finding.
 
 Preflight records one of those provenance values from the qualified route.
 Only a frozen mutation handoff is `automatic`; repository state, target
 freshness, an earlier mutation, or remembered session history cannot establish
 it. If provenance is missing or conflicts with the route, stop for Governance
-requalification and dispatch no reviewer. A human instruction in the current
-invocation to use isolated, fresh, or sub-agent review grants one isolated
-read-only Stage 1 only. It grants no roadmap, plan, delivery, acceptance, or
-completion mutation authority.
+requalification and dispatch no reviewer. Human entry always performs Stage 1
+in its presiding context. A user who wants a fresh context opens a fresh session
+and invokes the eligible review there; that session does not redispatch Stage 1.
 
 The common procedure is:
 
@@ -76,7 +75,7 @@ returns control. The mutation owner ends its mutation phase after freezing the
 working commit and scope packet; the presiding agent then enters the owning
 review's Preflight before any user-facing response. That packet is sufficient
 review-entry authority and requires no additional owner invocation. The source
-mutation workflow does not choose isolated or bounded Stage 1, dispatch a
+mutation workflow does not choose isolated or context-integrated Stage 1, dispatch a
 reviewer, perform review, or decide that the result is stable; Preflight and
 the owning review retain those decisions.
 
@@ -109,8 +108,7 @@ Preflight verifies:
 - invalidated and preserved claims and the earlier evidence or assumptions on
   which they rely; and
 - limitations, uncertainty, overlap, and evidence dependencies; and
-- review-entry provenance (`automatic` or `human`) and, for human entry, any
-  explicit isolated/fresh/sub-agent review-only authority in that invocation.
+- review-entry provenance (`automatic` or `human`).
 
 Missing, stale, conflicting, or unreconstructable facts fail closed. An
 unbounded return requires Governance requalification.
@@ -139,9 +137,10 @@ length, and target identity are not substitutes. Record one coverage result:
 The recorded provenance, coverage, and rigor control Stage 1 mode:
 
 - Human entry uses context-integrated Stage 1 in the presiding context,
-  regardless of `new` or `effectively new` coverage, unless that same
-  invocation explicitly requests isolated, fresh, or sub-agent review. The
-  exception dispatches exactly one isolated read-only Stage 1.
+  regardless of `new` or `effectively new` coverage and even when that
+  invocation asks for isolated, fresh, or sub-agent review. Direct the user to
+  open a fresh session manually when fresh context is desired; the fresh
+  session remains context-integrated and does not redispatch Stage 1.
 - Automatic Roadmap and Plan Review stays context-integrated for Verification.
   For Focused, Deep, or Adversarial rigor it uses isolated Stage 1 only when
   coverage is `new` or `effectively new`.
@@ -183,7 +182,8 @@ consumed with provenance and target type by the mode rules above.
 
 ### Freeze a contained packet
 
-An isolated Stage 1 packet contains current normative artifacts, the change
+An isolated Stage 1 packet identifies the producer harness, model, and
+reasoning configuration and contains current normative artifacts, the change
 from the review baseline, the invalidated/preserved claim map, material risks,
 and an evidence index. Include only directly necessary primary evidence.
 Exclude the authoring conversation, private reasoning, superseded support
@@ -191,10 +191,13 @@ records, full history, unrelated deltas, and repeated deterministic output
 unless a reviewed claim depends on them.
 
 Validate the packet before dispatch. Select `stage-1-reviewer` through the
-[isolated-agent profile standard](isolated-agent-profiles.md). The agent writes
-nothing, returns one labeled advisory packet, and terminates; never resume or
-follow up with it. Bounded Stage 1 runs in the presiding context and dispatches
-no reviewer.
+[isolated-agent profile standard](isolated-agent-profiles.md) and dispatch
+exactly one internal subagent of the active harness. Never launch another
+harness or agent CLI. The subagent writes nothing, returns one labeled advisory
+packet, and terminates; never resume or follow up with it. If internal dispatch
+is unavailable, stop with the frozen manual packet and validate any returned
+response before Stage 2. Bounded Stage 1 runs in the presiding context and
+dispatches no reviewer.
 
 ## Stage 1 — inspect and challenge
 

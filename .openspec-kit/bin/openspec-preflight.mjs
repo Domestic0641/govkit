@@ -10,6 +10,8 @@ let args;
 try { args = parseArgs(process.argv.slice(2)); }
 catch (error) { if (error?.osgkReported) process.exit(1); throw error; }
 failureContext.change = args.change;
+failureContext.mode = args.bootstrap ? 'bootstrap' : 'existing-change';
+failureContext.schema = args.schema;
 const projectRoot = resolve(args.root ?? process.cwd());
 const configPath = resolve(projectRoot, args.config ?? '.openspec-kit/config/openspec-compatibility.json');
 
@@ -42,25 +44,37 @@ try {
   const doctor = probe(before, ['doctor', '--json'], 'doctor', config);
   const doctorErrors = explicitDoctorErrors(doctor);
   if (doctor.root.healthy === false || doctorErrors.length > 0) fail('doctor_unhealthy', { failedContract: 'doctor.health', doctor });
-
-  const status = probe(before, ['status', '--change', change, '--json'], 'status', config);
-  const context = needsContext(status, projectRoot) ? probe(before, ['context', '--json'], 'context', config) : null;
+  const schemas = probe(before, ['schemas', '--json'], 'schemas', config);
+  const status = args.bootstrap ? null : probe(before, ['status', '--change', change, '--json'], 'status', config);
+  const schemaName = args.bootstrap ? args.schema : status.schemaName;
+  if (args.bootstrap && !schemaName) {
+    fail('missing_schema', { message: 'Bootstrap admission requires --schema <schema-name>.' });
+  }
+  if (args.bootstrap && doctor.root?.path && resolve(doctor.root.path) !== projectRoot) {
+    fail('doctor_root_mismatch', { failedContract: 'doctor.root', doctorRoot: doctor.root.path, projectRoot });
+  }
+  const context = status && needsContext(status, projectRoot) ? probe(before, ['context', '--json'], 'context', config) : null;
   if (context && !contextResolvesStatus(context, status, projectRoot)) {
     fail('context_unresolved', { failedContract: 'context.root', statusRoot: status.root, context });
   }
-  probe(before, ['instructions', 'apply', '--change', change, '--json'], 'instructionsApply', config);
-  probe(before, ['instructions', 'archive', '--change', change, '--json'], 'instructionsArchive', config);
-
-  const schemas = probe(before, ['schemas', '--json'], 'schemas', config);
-  const schema = schemas.find(candidate => candidate?.name === status.schemaName);
-  if (!schema || !Array.isArray(schema.artifacts) || schema.source !== 'package') {
-    fail('schema_provenance_mismatch', { failedContract: 'schemas.provenance', schemaName: status.schemaName, schema: schema ?? null });
+  if (args.bootstrap) {
+    const listed = probe(before, ['list', '--json'], 'list', config);
+    if (listed.changes.some(candidate => candidate?.name === change)) {
+      fail('change_already_exists', { failedContract: 'list.changes', change });
+    }
+  } else {
+    probe(before, ['instructions', 'apply', '--change', change, '--json'], 'instructionsApply', config);
+    probe(before, ['instructions', 'archive', '--change', change, '--json'], 'instructionsArchive', config);
   }
-  const templates = probe(before, ['templates', '--schema', status.schemaName, '--json'], 'templates', config);
+  const schema = schemas.find(candidate => candidate?.name === schemaName);
+  if (!schema || !Array.isArray(schema.artifacts) || schema.source !== 'package') {
+    fail('schema_provenance_mismatch', { failedContract: 'schemas.provenance', schemaName, schema: schema ?? null });
+  }
+  const templates = probe(before, ['templates', '--schema', schemaName, '--json'], 'templates', config);
   for (const artifact of schema.artifacts) {
     const template = templates[artifact];
     if (!template || typeof template.path !== 'string' || template.path.length === 0 || template.source !== schema.source) {
-      fail('template_provenance_mismatch', { failedContract: `templates.${artifact}.provenance`, schemaName: status.schemaName, artifact, template: template ?? null });
+      fail('template_provenance_mismatch', { failedContract: `templates.${artifact}.provenance`, schemaName, artifact, template: template ?? null });
     }
   }
 
@@ -71,10 +85,15 @@ try {
   succeed({
     status: 'ready', executable: before, version, requiredVersion: config.requiredOpenSpecVersion,
     packageIdentity: identity, repositoryIdentity,
+    admissionMode: args.bootstrap ? 'bootstrap' : 'existing-change',
+    change,
     doctor: { healthy: doctor.root.healthy, status: doctor.status },
     context: context ? { invoked: true, root: context.root, status: context.status } : { invoked: false },
     schema: { name: schema.name, source: schema.source, artifacts: schema.artifacts },
-    templates: Object.fromEntries(schema.artifacts.map(artifact => [artifact, templates[artifact]]))
+    templates: Object.fromEntries(schema.artifacts.map(artifact => [artifact, templates[artifact]])),
+    changeDependentChecks: args.bootstrap
+      ? { status: 'skipped: target change does not yet exist', instructionsApply: 'skipped: target change does not yet exist', instructionsArchive: 'skipped: target change does not yet exist' }
+      : { status: 'passed', instructionsApply: 'passed', instructionsArchive: 'passed' }
   });
 } catch (error) {
   if (error?.osgkReported) process.exitCode = 1;
@@ -88,10 +107,11 @@ function parseArgs(values) {
   const parsed = {};
   for (let index = 0; index < values.length; index += 1) {
     const token = values[index];
-    if (token === '--json') parsed[token.slice(2)] = true;
+    if (token === '--json' || token === '--bootstrap') parsed[token.slice(2)] = true;
     else if (token.startsWith('--')) parsed[token.slice(2)] = values[++index];
     else fail('unknown_argument', { token });
   }
+  if (parsed.bootstrap && parsed.schema === undefined) parsed.schema = null;
   return parsed;
 }
 
@@ -181,7 +201,7 @@ function reportFailure(code, details) {
     : 'Correct the reported prerequisite or contract without changing project files.';
   const remediation = {
     action: prerequisite,
-    rerun: `node .openspec-kit/bin/openspec-preflight.mjs --change ${change}`
+    rerun: `node .openspec-kit/bin/openspec-preflight.mjs --change ${change}${failureContext.mode === 'bootstrap' ? ` --bootstrap --schema ${failureContext.schema ?? '<schema-name>'}` : ''}`
   };
   process.stderr.write(`${JSON.stringify({ ok: false, code, ...failureContext, ...details, remediation }, null, 2)}\n`);
 }

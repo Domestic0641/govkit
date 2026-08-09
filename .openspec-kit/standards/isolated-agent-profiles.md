@@ -24,29 +24,53 @@ checkpoints.
 
 ## Map semantics to the active harness
 
-Workflows select a semantic profile, never a model name. Each enabled harness
-must map every required profile. The initial Codex mapping requests:
+Workflows select a semantic profile and supply the producer harness, model,
+and reasoning from the canonical declaration or frozen handoff packet. This
+standard is the sole model-selection authority. Workflow prose and structured
+profile data must not implement a second ladder or override one table row.
 
-- `gpt-5.6-sol` with medium reasoning for `stage-1-reviewer`, escalating to
-  high for Deep, Adversarial, or equivalent high-risk review; and
-- `gpt-5.6-terra` with low reasoning for `fresh-reader`, escalating to medium
-  for consequential routing, permission, safety, or document relationships and
-  to the Stage 1 capability floor only when complexity requires it.
+### Codex selection table
 
-A future harness may add a complete compatible mapping. Its presence does not
-claim that an adapter is installed or enabled.
+| Producer model | Independent reviewer | Fresh reader |
+|---|---|---|
+| Luna low | Luna medium | Terra low |
+| Luna medium | Luna high | Terra low |
+| Luna high | Luna xhigh | Terra low |
+| Luna xhigh | Luna xhigh | Terra low |
+| Terra low | Terra medium | Terra low |
+| Terra medium | Terra high | Terra low |
+| Terra high | Terra xhigh | Terra low |
+| Terra xhigh | Terra xhigh | Terra low |
+| Sol low | Sol medium | Terra low |
+| Sol medium | Sol high | Terra low |
+| Sol high | Sol xhigh | Terra low |
+| Sol xhigh | Sol xhigh | Terra low |
+
+Codex requests the row's reviewer for isolated lifecycle Stage 1 and always
+requests `gpt-5.6-terra` with low reasoning for a fresh reader. Selection never
+requests `max` and never moves between model families. A future harness must
+add one complete authoritative table before automated selection is enabled;
+an unsupported or incomplete harness fails closed instead of inferring a row.
+
+Automatic isolated lifecycle review uses exactly one internal subagent of the
+active harness. It must not launch another harness, an agent CLI, or an
+external session. If the internal facility or selected configuration is
+unavailable, freeze and return the exact manual reviewer packet for use in a
+fresh owner-opened session. Validate the returned packet identity and output
+contract before Stage 2 and never launch a second reviewer.
 
 ## Validate and record the actual configuration
 
-Unknown required profiles, missing common fields, incomplete enabled-harness
-mappings, unsupported reasoning values, non-read-only permissions, or empty
-fallback values fail closed.
+Unknown required profiles, missing common fields, incomplete harness tables,
+unsupported producer rows or reasoning values, non-read-only permissions, or
+empty fallback values fail closed.
 
-Record profile, harness, requested and actual model/reasoning when known,
-escalation or override, fallback, findings, and limitations. If selectors are
-unavailable, use the best suitable isolated fallback or the role-owned manual
-path. Never claim a requested configuration ran when the host does not expose
-or honor it. Profile selection grants no mutation authority.
+Record profile, producer, harness, selected, requested, and actual
+model/reasoning when known, override, fallback, findings, and limitations. If
+the isolated reviewer selector is unavailable, use only the manual reviewer
+packet path. A fresh reader may use Documentation's labeled simulated-reader
+fallback. Never claim a requested configuration ran when the host does not
+expose or honor it. Profile selection grants no mutation authority.
 
 ## Keep role-specific behavior with its owner
 

@@ -19,6 +19,59 @@ test('exact required version passes after contracts pass', async () => {
   assert.equal(JSON.parse(result.stdout).templates.tasks.source, 'package');
 });
 
+test('bootstrap admission accepts an unused change without change-dependent probes', async () => {
+  const callLog = join(await mkdtemp(join(tmpdir(), 'osgk-preflight-log-')), 'calls.log');
+  const fixture = await createFixture('1.8.0', { callLog });
+  const result = invokeBootstrap(fixture);
+  assert.equal(result.status, 0, result.stderr);
+  const admission = JSON.parse(result.stdout);
+  assert.equal(admission.admissionMode, 'bootstrap');
+  assert.equal(admission.schema.name, 'spec-driven');
+  assert.equal(admission.changeDependentChecks.status, 'skipped: target change does not yet exist');
+  const calls = await readFile(callLog, 'utf8');
+  assert.doesNotMatch(calls, /^status$/m);
+  assert.doesNotMatch(calls, /^instructions$/m);
+});
+
+test('bootstrap admission fails for wrong runtime, malformed contracts, and existing names', async () => {
+  const wrongVersion = invokeBootstrap(await createFixture('1.7.9'));
+  assert.notEqual(wrongVersion.status, 0);
+  assertFailure(wrongVersion, 'version_mismatch');
+
+  const malformed = invokeBootstrap(await createFixture('1.8.0', { malformedContract: 'list' }));
+  assert.notEqual(malformed.status, 0);
+  assertFailure(malformed, 'contract_mismatch', { failedContract: 'list:changes' });
+
+  const existing = invokeBootstrap(await createFixture('1.8.0', { existingChange: 'x' }));
+  assert.notEqual(existing.status, 0);
+  assertFailure(existing, 'change_already_exists', { failedContract: 'list.changes' });
+
+  const missingSchema = invokeBootstrap(await createFixture('1.8.0'), { schema: false });
+  assert.notEqual(missingSchema.status, 0);
+  assertFailure(missingSchema, 'missing_schema');
+
+  const wrongRoot = invokeBootstrap(await createFixture('1.8.0', { doctorRoot: '/different-root' }));
+  assert.notEqual(wrongRoot.status, 0);
+  assertFailure(wrongRoot, 'doctor_root_mismatch', { failedContract: 'doctor.root' });
+});
+
+test('upstream scaffold remains the name authority and ordinary admission follows it', async () => {
+  const fixture = await createFixture('1.8.0');
+  const bootstrap = invokeBootstrap(fixture);
+  assert.equal(bootstrap.status, 0, bootstrap.stderr);
+
+  const invalid = spawnSync(join(fixture, 'bin', 'openspec'), ['new', 'change', 'invalid!'], { encoding: 'utf8' });
+  assert.notEqual(invalid.status, 0);
+  assert.doesNotMatch(invalid.stderr, /renamed/i);
+  await assert.rejects(readFile(join(fixture, 'scaffold-name')), { code: 'ENOENT' });
+
+  const scaffold = spawnSync(join(fixture, 'bin', 'openspec'), ['new', 'change', 'x'], { encoding: 'utf8' });
+  assert.equal(scaffold.status, 0, scaffold.stderr);
+  const ordinary = invoke(fixture);
+  assert.equal(ordinary.status, 0, ordinary.stderr);
+  assert.equal(JSON.parse(ordinary.stdout).admissionMode, 'existing-change');
+});
+
 test('explicit unhealthy Doctor result blocks before mutation contracts', async () => {
   const fixture = await createFixture('1.8.0', { doctorHealthy: false });
   const result = invoke(fixture);
@@ -159,16 +212,23 @@ async function createFixture(version, options = {}) {
   spawnSync('git', ['init', '-q'], { cwd: root });
   const program = `#!/usr/bin/env node
 const args = process.argv.slice(2); const command = args[0];
+const fs = require('node:fs');
+${options.callLog ? `if (args[1] !== '--help' && command !== '--version') fs.appendFileSync(${JSON.stringify(options.callLog)}, command + '\\n');` : ''}
 if (args[0] === '--version') { console.log(${JSON.stringify(version)}); process.exit(0); }
 const commands = ${JSON.stringify(realConfig.commands)};
 if (args[1] === '--help') { if (command === ${JSON.stringify(options.missingCommand ?? '')}) { console.log('Usage: openspec'); } else { console.log('Usage: openspec ' + command); } process.exit(0); }
+if (command === 'new' && args[1] === 'change') {
+  if (!/^[a-z][a-z0-9-]*$/.test(args[2] ?? '')) { console.error('invalid change name'); process.exit(2); }
+  fs.writeFileSync(${JSON.stringify(join(root, 'scaffold-name'))}, args[2]); console.log('scaffolded'); process.exit(0);
+}
 if (command === ${JSON.stringify(options.failingCommand ?? '')}) { console.error('probe failed'); process.exit(2); }
 if (command === ${JSON.stringify(options.invalidJsonCommand ?? '')}) { console.log('{'); process.exit(0); }
 const values = {
  status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:${options.incompleteStatusRoot ? "{}" : `{path:${JSON.stringify(root)},source:'nearest'}`}},
  instructions:{changeName:'x',schemaName:'spec-driven',contextFiles:{},progress:{},tasks:[],state:'ready',instruction:'x',root:{}},
- show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${JSON.stringify(root)},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${JSON.stringify(options.doctorStatus ?? [])}}`},
+ show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${JSON.stringify(options.doctorRoot ?? root)},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${JSON.stringify(options.doctorStatus ?? [])}}`},
  context:{root:{path:${JSON.stringify(options.contextRoot ?? root)},role:'openspec_root'},status:[]},
+ list:${options.malformedContract === 'list' ? '{}' : `{changes:${JSON.stringify((options.existingChange ? [{ name: options.existingChange }] : []))}}`},
  schemas:[{name:'spec-driven',artifacts:['proposal','specs','design','tasks'],source:${JSON.stringify(options.schemaSource ?? 'package')}}],
  templates:{proposal:{path:'proposal.md',source:${JSON.stringify(options.templateSource ?? 'package')}},specs:{path:'spec.md',source:${JSON.stringify(options.templateSource ?? 'package')}},design:{path:'design.md',source:${JSON.stringify(options.templateSource ?? 'package')}},tasks:{path:'tasks.md',source:${JSON.stringify(options.templateSource ?? 'package')}}}
 };
@@ -191,6 +251,11 @@ console.log(JSON.stringify(values[command] ?? values.instructions));
 
 function invoke(root) {
   return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', join(root, 'bin', 'openspec')], { encoding: 'utf8' });
+}
+
+function invokeBootstrap(root, options = {}) {
+  const schema = options.schema === false ? [] : ['--schema', 'spec-driven'];
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', join(root, 'bin', 'openspec')], { encoding: 'utf8' });
 }
 
 function assertFailure(result, code, options = {}) {

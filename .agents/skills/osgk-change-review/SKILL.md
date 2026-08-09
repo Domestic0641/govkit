@@ -1,6 +1,6 @@
 ---
 name: osgk-change-review
-description: Verify one completed OpenSpec delivery through isolated or bounded Stage 1 and presiding Stage 2, then resolve acceptance readiness.
+description: Verify one completed OpenSpec delivery through context-integrated or isolated Stage 1 and presiding Stage 2, then resolve acceptance readiness.
 ---
 
 # Review completed delivery
@@ -78,6 +78,7 @@ with these exact values:
 - **Approval evidence:** `<automatic handoff or exact owner review request>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<review-only findings/evidence paths and checkpoint effect>`
 - **Checkpoint / commit:** `<trusted delivery checkpoint and current status>`
 
@@ -86,17 +87,19 @@ with these exact values:
 1. Run Preflight in the presiding context, verify the target-specific baseline
    and full scope packet, and record `automatic` or `human` provenance plus
    factor evidence and `new`, `bounded`, `effectively new`, or `unbounded`
-   coverage. Human entry stays context-integrated unless that invocation
-   explicitly requests isolated/fresh/sub-agent review. Automatic `new` or
+   coverage. Human entry always stays context-integrated; direct a user seeking
+   fresh context to open a fresh session and invoke Change Review there without
+   redispatch. Automatic `new` or
    `effectively new` delivery uses isolated read-only Stage 1; automatic
    `bounded` correction or revision stays context-integrated. Unreliable
    provenance or `unbounded` coverage stops without dispatch.
-2. For isolation select `stage-1-reviewer`; under Codex request
-   `gpt-5.6-sol`/medium, escalating to high for equivalent high risk. The agent
+2. For automatic isolation select `stage-1-reviewer` from the recorded producer
+   through the shared table and dispatch exactly one internal subagent of the
+   active harness. Never launch another harness or agent CLI. The subagent
    receives only the frozen packet, writes nothing, returns labeled advice, and
-   terminates. Never resume or follow up. Record the entry source and exact
-   review-only authority; explicit human isolation grants no delivery,
-   acceptance, or completion mutation.
+   terminates; never resume or follow up. If internal dispatch is unavailable,
+   stop with the frozen manual packet and later validate its returned identity
+   and output contract before Stage 2.
 3. Compose upstream Verify in Stage 1. Preserve Verify output, roadmap
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to

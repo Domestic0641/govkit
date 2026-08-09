@@ -316,10 +316,11 @@ the criterion it applied, and the resulting route or stop.
 When an owning skill requires a reader observation, select the semantic
 `fresh-reader` profile through the shared
 [isolated-agent profile interface](isolated-agent-profiles.md).
-Use one read-only subagent with no inherited conversation. For an ordinary
-bounded passage the Codex mapping requests `gpt-5.6-terra` with low reasoning;
-escalate for consequential routing, permission, safety, or document-
-relationship work as the profile configuration directs. The shared profile
+Use one read-only subagent with no inherited conversation. The Codex mapping
+always requests `gpt-5.6-terra` with low reasoning, regardless of producer or
+passage complexity. If that profile cannot assess a consequential concern
+reliably, route the concern to its governed owner rather than escalating the
+reader. The shared profile
 owns only selection and fallback. This standard retains the reader rubric,
 restricted packet, trigger, advisory boundary, and comment handling.
 

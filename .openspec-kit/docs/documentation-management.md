@@ -85,9 +85,10 @@ improvements, and groups them into coherent batches with one pathway each.
 For a substantial assessment, including a whole-repository sweep, it first
 records passage-specific observations, then runs one context-isolated
 read-only agent selected through the shared `fresh-reader` profile. Under the
-Codex mapping, an ordinary passage requests `gpt-5.6-terra` with low reasoning;
-routing-, permission-, safety-, or relationship-heavy passages escalate
-proportionally. The governing agent evaluates every comment and incorporates
+Codex mapping, every passage requests `gpt-5.6-terra` with low reasoning;
+selection never escalates relative to the producer or passage complexity. A
+consequential concern that exceeds the reader role is routed to its governed
+owner. The governing agent evaluates every comment and incorporates
 useful comments into the applicable recommendations. The report records the
 profile, harness, requested and actual settings when known, escalation or
 fallback, rejected comments with reasons, and limitations. If isolation is

@@ -90,6 +90,7 @@ with these exact values:
 - **Approval evidence:** `<exact completion instruction and Human Acceptance>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<exact sync, archive, roadmap, link, evidence, and checkpoint paths>`
 - **Checkpoint / commit:** `<trusted accepted-delivery base and current status>`
 

@@ -1,0 +1,128 @@
+# Execution evidence
+
+## Execution admission
+
+- **Run:** `govern-review-agent-selection` execution.
+- **Reviewed-plan checkpoint:** `14141a57f188ed1018f202be41d6fc7d1eccfc0e`.
+- **Starting commit:** `07e66bc4c1b5913a06d64dc0b18cad4cf9f535ef`.
+- **Runtime:** `/home/ubuntu/.hermes/node/lib/node_modules/@fission-ai/openspec/bin/openspec.js`, `@fission-ai/openspec@1.8.0`.
+- **Admission result:** existing-change preflight passed on 2026-08-09. Doctor was healthy with no reported status entries; the `spec-driven` schema and all package templates matched the compatibility contract.
+- **Overlap boundary:** the active `strengthen-project-exploration` change owns its own artifacts. This run must not mutate that change; repository-wide diagnostics remain attribution-limited where its known work affects them.
+
+## Admission-waiver history
+
+This change's initial scaffold was created under the approved one-time
+new-change scaffold exception described by the reviewed plan. It was not an
+ordinary existing-change admission and is recorded as **waived**, not passed.
+Its replacement criterion is this delivery's bootstrap-safe admission: a
+future new change must pass bootstrap admission before scaffolding and then
+pass ordinary existing-change admission before its first planning-artifact
+mutation. Bootstrap admission must not be reused for later mutations.
+
+## Automated Evidence 1 — bounded routing
+
+- **Claim:** bounded Stage 1 never dispatches an isolated reviewer; qualifying automatic complete passes retain their proportional routing.
+- **Method:** focused relationship-aware Roadmap Develop, Plan Review, and Change Review tests.
+- **Command:** `node --test tests/governed-review-selection.test.mjs`.
+- **Result:** passed 5/5. Relationship-aware assertions cover Roadmap Develop,
+  Plan Review, and Change Review human entry, bounded non-dispatch, automatic
+  Verification, higher-rigor complete-pass isolation, and unbounded stops.
+- **Limitation:** tests prove the supported workflow contract, not future harness behavior.
+
+## Automated Evidence 2 — internal dispatch boundary
+
+- **Claim:** automatic isolated Stage 1 uses exactly one internal subagent, never another harness or agent CLI; unavailable internal dispatch returns a frozen manual packet.
+- **Method:** focused dispatch, fallback, packet-return, and launch-canary tests.
+- **Command:** `node --test tests/governed-review-selection.test.mjs`.
+- **Result:** passed. Each review workflow requires exactly one internal
+  subagent, forbids cross-harness/agent-CLI launch, returns a frozen manual
+  packet when unavailable, and validates returned identity and output shape.
+- **Limitation:** a host's reported actual configuration remains evidence rather than an inferred fact.
+
+## Automated Evidence 3 — deterministic selection
+
+- **Claim:** every Codex producer row selects the approved in-family reviewer, never `max`, and always selects Terra/low for a fresh reader.
+- **Method:** exhaustive mapping tests.
+- **Command:** `node --test tests/governed-review-selection.test.mjs`.
+- **Result:** passed. The parser recovered all twelve authoritative rows; every
+  reviewer remained in-family, every xhigh row stayed xhigh, no selected cell
+  used `max`, and every reader was Terra/low.
+- **Limitation:** this delivery claims no mapping for an unsupported harness.
+
+## Automated Evidence 4 — producer records
+
+- **Claim:** declarations and isolated-review packets preserve compact producer identity and truthful selected, requested, and actual configuration records.
+- **Method:** declaration, packet, and mismatch fixtures.
+- **Command:** `node --test tests/governed-review-selection.test.mjs`.
+- **Result:** passed. Governance and all eight mutation-capable workflows carry
+  the compact Producer field; the footer omits it; packets and record contracts
+  retain producer plus selected/requested/actual detail.
+- **Producer record for this execution:** harness `codex`. Read-only
+  inspection of the host's thread-specific rollout record recovered the
+  effective `turn_context` values. The run began with
+  `gpt-5.6-terra/high` at 2026-08-09 01:37:06 UTC. Thread settings selected
+  `gpt-5.6-sol/high` at 01:43:47, changed its reasoning setting to `medium` at
+  01:43:49, and exposed `gpt-5.6-sol/medium` as effective from 01:43:55
+  through the delivery commit at 02:06:42. No work turn exposed Sol/high as
+  effective. The truthful compact producer is therefore
+  `codex · mixed Terra/high → Sol/medium`, not one inferred table row.
+- **Source boundary:** the selected configuration is also present in local
+  Codex configuration, but the thread-specific `turn_context` record is the
+  evidence for effective values because it captures session overrides and the
+  mid-run switch. No prompt content, private reasoning, credential, or token
+  value was read or copied into this record.
+- **Limitation:** the supported selector table contains only single-producer
+  rows. It defines no multi-producer reduction rule, so this mixed record
+  remains fail-closed for automatic isolated Stage 1.
+
+## Automated Evidence 5 — two-stage preflight
+
+- **Claim:** bootstrap admission is exact and read-only for a new name, and ordinary admission follows scaffold creation before substantive mutation.
+- **Method:** focused preflight fixtures, including malformed contracts, collision rejection, invalid upstream scaffold, call absence, and normal admission after scaffold.
+- **Commands:** `node --test tests/openspec-preflight.test.mjs`; real temporary-
+  repository sequence using `openspec init`, bootstrap admission for
+  `bootstrap-real-use`, rejected upstream scaffold for `Invalid Name`, valid
+  scaffold creation, and ordinary admission.
+- **Result:** focused fixtures passed. The real OpenSpec 1.8.0 sequence reported
+  bootstrap `ready`, explicitly skipped change-dependent checks, rejected the
+  invalid name without a change directory, created only the valid scaffold,
+  and then reported existing-change admission `ready`.
+- **Real-use location:** `/tmp/osgk-bootstrap-real-Y3HRPr` (temporary evidence,
+  not a project dependency).
+- **Limitation:** upstream OpenSpec remains the authority for change-name syntax.
+
+## Automated Evidence 6 — package integrity
+
+- **Claim:** the distributable kit, managed block, documentation, encoding, specs, and scoped diff remain coherent.
+- **Method:** strict validation, parity, link, terminology, UTF-8, fresh-reader, and diff checks.
+- **Commands:** `node --test tests/*.test.mjs`; `openspec validate
+  govern-review-agent-selection --strict`; `openspec validate --all --strict
+  --json`; direct accepted-scenario comparison for every MODIFIED requirement;
+  changed-Markdown local-link and strict UTF-8 checks; `git diff --check`; and
+  scoped generated-skill, roadmap, and accepted-spec diff checks.
+- **Result:** the full suite passed 60/60, including distribution-boundary and
+  managed-block parity tests. Strict validation passed for this change. All
+  twelve MODIFIED requirements preserved every accepted scenario title; the
+  change exposes thirteen deltas in total. Seventeen changed Markdown files
+  had no broken local targets and passed strict UTF-8 decoding. The scoped
+  diff and whitespace checks passed, with no generated `openspec-*` skill,
+  roadmap, or accepted-spec mutation.
+- **Fresh-reader profile:** selected and requested `gpt-5.6-terra/low`; actual
+  model and reasoning were not exposed and remain recorded as unavailable.
+  The read-only reader found no material documentation issue and confirmed the
+  declaration/footer boundary, sole selection authority, bounded human-entry
+  rule, internal-dispatch/manual-packet boundary, fixed reader contract, and
+  two-stage bootstrap sequence. No fallback was used.
+- **Repository-wide limitation:** `openspec validate --all --strict --json`
+  reported 14 of 15 items valid and failed only for the unrelated active
+  `strengthen-project-exploration` change, whose four MODIFIED capability
+  blocks omit accepted scenarios. This run neither attributes those defects
+  to this delivery nor mutates that change.
+- **Fresh-reader limitation:** the restricted reader did not perform lifecycle
+  review, runtime execution, link tooling, history inspection, or actual-model
+  telemetry; those checks remain separately evidenced above.
+
+## Human Acceptance 1 — owner acceptance
+
+- **Decision:** after independent Change Review and any remediation, the owner inspects the selection table and representative complete-pass, bounded-correction, manual-fresh-session, and unavailable-subagent behavior.
+- **Status:** pending owner acceptance; not implied by implementation or automated checks.

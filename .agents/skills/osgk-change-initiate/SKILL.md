@@ -16,8 +16,11 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   the complete reliable frame without rereading Governance; otherwise read
   Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
   for planning authority, lifecycle route, declaration, stops, and footer.
-- Run Operations' structured OpenSpec diagnostics, then status and use
-  schema-reported artifact paths. Read the authorized
+- For a new target, run bootstrap admission with the proposed name and selected
+  schema before scaffolding, then run ordinary structured OpenSpec diagnostics
+  immediately after the scaffold. For an existing target, run ordinary
+  diagnostics directly. Only then run status and use schema-reported artifact
+  paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
 
@@ -42,7 +45,8 @@ not load it merely because it is listed.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally)
   and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
   records, working commit, and handoff.
-- Installed `openspec-propose`: default for a new one-pass complete plan.
+- Installed `openspec-propose`: default complete-plan artifact cadence after a
+  new target's bootstrap, scaffold, and ordinary-admission sequence.
 - Installed `openspec-continue-change`: an existing incomplete artifact set.
 - Installed `openspec-new-change`: the exceptional item-by-item path, followed
   by `openspec-continue-change` until the first plan is complete.
@@ -60,25 +64,36 @@ with these exact values:
 - **Approval evidence:** `<exact planning authority>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<exact first-plan and support-record paths>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Procedure
 
-1. Select the upstream path in this order, then compose it through every
-   required existing schema artifact:
+1. For a new target, run
+   `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap
+   --schema <schema>` before any scaffold exists. Successful bootstrap
+   admission permits exactly one mutation: `openspec new change <name>
+   --schema <schema>`. If the upstream scaffold rejects the name, preserve its
+   diagnostic and stop without retrying under a rewritten name. Immediately
+   after scaffolding, run ordinary existing-change preflight before writing any
+   planning artifact. Bootstrap admission never substitutes for that check or
+   for a later mutation admission.
+2. Select the upstream artifact cadence in this order, then compose it through
+   every required existing schema artifact:
    - when an incomplete artifact set already exists, use
      `openspec-continue-change`;
-   - for a new target, use `openspec-propose` by default;
-   - use item-by-item `openspec-new-change` followed by
-     `openspec-continue-change` only when the owner explicitly requests it, or
+   - for a newly admitted target, follow `openspec-propose` from its Status and
+     artifact-generation steps by default, without repeating its scaffold;
+   - use item-by-item `openspec-continue-change` from the admitted scaffold only
+     when the owner explicitly requests it, or
      when material uncertainty makes intermediate artifact review useful and
      the agent explains that reason and obtains the owner's confirmation; and
    - if that confirmation is not obtained, use `openspec-propose`.
    Use `openspec-explore` before the selected authoring path when the outcome
    needs exploration; Explore does not imply item-by-item authoring or replace
    the selected path.
-2. Produce one coherent Apply-ready plan with proposal, requirements, design,
+3. Produce one coherent Apply-ready plan with proposal, requirements, design,
    tasks, documentation plan, evidence/acceptance labels, dependencies, risks,
    and roadmap trace. Before initiation the roadmap item is canonical for the
    candidate; after the change is established, its artifacts are canonical for
@@ -95,13 +110,13 @@ with these exact values:
    files. When behavior changes or remains uncertain, omit the marker and
    create the schema-reported delta artifacts. Supply the classification and
    evidence to Plan Review; metadata alone is not proof.
-3. Validate completeness/coherence and create one `initiate:` working commit
+4. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
-4. Hand the frozen first-plan scope packet automatically to Plan Review
+5. Hand the frozen first-plan scope packet automatically to Plan Review
    Preflight. Initiate does not classify coverage or rigor, choose Stage 1
    mode, launch a reviewer, disposition findings, edit after handoff, invite
    execution, or decide that the plan is stable.
-5. Shared Plan Review Stage 2 may add its record to the safe Initiation working
+6. Shared Plan Review Stage 2 may add its record to the safe Initiation working
    commit. Successive Change Update corrections for the same unpublished plan
    amend that working commit while safe; otherwise they use one linked
    consolidated successor under Operations.

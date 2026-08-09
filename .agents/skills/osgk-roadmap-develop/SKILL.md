@@ -80,6 +80,7 @@ with exact values:
 - **Approval evidence:** `<exact roadmap or review authority>`
 - **Mode:** roadmap-driven
 - **Change / roadmap:** `<objective and roadmap>`
+- **Producer:** `<harness> · <model>/<reasoning>; identify selected when actual is unavailable>`
 - **Approved scope:** `<exact Authoring or review-record paths and effects>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
@@ -106,15 +107,17 @@ with exact values:
    provenance stops without reviewer dispatch.
 2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
-   stays context-integrated unless that invocation explicitly requests
-   isolated/fresh/sub-agent review. Automatic Verification stays
+   always stays context-integrated; direct a user seeking fresh context to open
+   a fresh session and invoke Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` higher-rigor review
    may isolate. Deep and Adversarial require read-only Explore.
-3. For authorized isolation select `stage-1-reviewer`; under Codex request
-   `gpt-5.6-sol`/medium or high for Deep/Adversarial. The agent writes nothing,
-   returns one advisory packet, and terminates. Never resume or follow up.
-   Record the entry source and exact review-only authority. The explicit human
-   exception grants no roadmap mutation authority.
+3. For authorized automatic isolation select `stage-1-reviewer` from the
+   recorded producer through the shared table and dispatch exactly one internal
+   subagent of the active harness. Never launch another harness or agent CLI.
+   The subagent writes nothing, returns one advisory packet, and terminates.
+   Never resume or follow up. If internal dispatch is unavailable, stop with
+   the frozen manual packet and later validate its returned identity and output
+   contract before Stage 2.
 4. Stage 2 receives eligible supplied human input directly, dispositions every
    item, writes the dedicated review record, routes an exact authorized local
    correction to Authoring, and performs bounded rechecks of Authoring's
