@@ -463,8 +463,10 @@
 
 ### 10. Add toolkit upgrade
 
-- **Status:** Active. Its narrowed complete plan requires one Plan Review
-  correction batch; execution is not authorized.
+- **Status:** Active. Its initial engine delivery is checkpointed, but the
+  owner walkthrough exposed a blocking bootstrap-usability correction. The
+  corrected plan requires one consolidated Change Update and Plan Review;
+  implementation remains paused.
 - **OpenSpec change:** `add-toolkit-upgrade`
 - **Outcome:** A project owner can close the first production loop with one
   shared Toolkit Sync workflow: create and install into a genuine local-only
@@ -748,9 +750,11 @@
 
 ## Next governed action
 
-Change Update must reconcile the narrowed `add-toolkit-upgrade` plan by
-replacing the accepted classifier's stale messy-migration handoff, defining the
-bounded recognized-current predecessor evidence graph, and constraining
-invocation-authorized reads to one exact assessment manifest, then return
-automatically to Plan Review. This pointer starts no plan or implementation
-mutation and grants no target read or write authority.
+Change Update must reconcile `add-toolkit-upgrade` Plan Review Findings 1–6:
+generate a non-circular verified bundle/package from an immutable source
+checkpoint; limit local proof to post-acquisition utility experience; contain
+Git from the first bundle-clone operation; state and test the cleanup threat
+model; remove noninteractive mutation; and create absent targets atomically.
+It then returns automatically to Plan Review. This pointer starts no
+implementation mutation and grants no Finance read/write, registry
+publication, push, or product authority.

@@ -1226,3 +1226,36 @@ historical evidence and is not the current recommendation.
   pass. Stable Active roadmap; amend this record into the roadmap commit and
   route the already-authorized Change Update. Roadmap Review starts no plan,
   implementation, or target action.
+
+## Route the toolkit bootstrap correction
+
+- **Run:** `roadmap-develop-route-toolkit-bootstrap-correction-2026-08-09`.
+- **Entry/authority:** Automatic Roadmap Develop from `add-toolkit-upgrade`
+  Plan Review Finding 7. The owner approved one bootstrap utility; Stage 2
+  accepted only the stale item-10 lifecycle status and next-action pointer as
+  a roadmap-layer correction.
+- **Authoring result:** Working commit `abad601` records the initial engine
+  checkpoint, the blocking owner-observed bootstrap-usability correction, and
+  the required consolidated Change Update for Plan Review Findings 1–6.
+- **Changed path/effects:** Only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`, limited to item 10 status
+  and the next governed action. Item outcome and identity, three pathways,
+  dependencies, Finance real use, direct/optional topology, authority model,
+  compatibility boundary, messy-upgrade exclusion, item 11 relationship, and
+  publication prohibition remain unchanged.
+- **Baseline/current:** Stable narrowed roadmap `415094c`; reviewed bootstrap
+  plan checkpoint `d3846bd`; working commit `abad601`, tree
+  `d4a4b6ef96216a952091b5c573fd2e3cd77c34d6`.
+- **Preflight/review:** `automatic`, `bounded`, Verification,
+  context-integrated. The source finding, two stale text regions, exact
+  replacement, and preserved strategy are directly observable and reversible;
+  no isolated reviewer or Explore composition is warranted.
+- **Stage 1/2:** The status truthfully distinguishes completed engine work from
+  blocked bootstrap delivery, and the pointer names all six accepted plan
+  corrections without granting implementation or target authority. No new
+  finding; `accept resolution`.
+- **Validation/result:** Exact diff and status/pointer inspection, strict
+  `add-toolkit-upgrade` validation, and `git diff --check` pass. Stable Active
+  roadmap. Amend this record into the safe unpublished `roadmap:` commit and
+  route the already-authorized consolidated Change Update. Roadmap Review
+  starts no plan, implementation, Finance action, publication, or push.
