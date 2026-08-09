@@ -532,12 +532,22 @@
   launcher. A real `npm exec` invocation now passes package verification,
   contained source acquisition/canary, and clean-target assessment before the
   expected non-TTY cancellation, without mutation. Focused correction tests
-  passed 2/2, corrected bootstrap tests passed 7/7, and the full source suite
-  passed 67/67 in 153.2 seconds.
+  passed 2/2 and corrected bootstrap tests passed 7/7.
+- **Follow-on package probe:** The first replacement candidate passed its
+  package self-check but a disposable invocation from `/home/ubuntu/Dev`
+  stopped at `runtime-preflight-failed`. Direct inspection showed the packaged
+  preflight resolving `.openspec-kit` from the caller's working directory
+  because `toolkit-sync.mjs` did not set `cwd` on its source preflight process.
+  The helper now binds that process to the verified temporary source root. The
+  npm regression runs from a temporary directory outside the source repository
+  and refuses both `package-component-invalid` and
+  `runtime-preflight-failed`. The final full source rerun passed 67/67 in 151.6
+  seconds.
 - **Disposition:** Source defect within the approved bootstrap scope. Artifact
   `ca44b2c…` and checkpoint `8c7d9bc` remain immutable evidence of the failed
-  attempt but are superseded for use. Task 5.14 returns to pending until a new
-  source checkpoint and package pass the same post-acquisition proof.
+  owner attempt; the intermediate `291d8cd` package candidate is also
+  superseded. Task 5.14 returns to pending until a new source checkpoint and
+  package pass the same post-acquisition proof.
 
 ## Automated Evidence 4: Finance closes the real upgrade loop
 

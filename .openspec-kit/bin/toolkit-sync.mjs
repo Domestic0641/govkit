@@ -122,7 +122,7 @@ function sanitizedPreflight(value) {
 }
 
 function runPreflight(sourceRoot, sourceChange) {
-  const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', sourceChange], { encoding: 'utf8', env: containedGitEnv({ NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' }) });
+  const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', sourceChange], { encoding: 'utf8', cwd: sourceRoot, env: containedGitEnv({ NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' }) });
   let parsed;
   try { parsed = JSON.parse(result.stdout || result.stderr); } catch { throw coded('runtime-preflight-invalid', { status: result.status }); }
   if (result.status !== 0) throw coded('runtime-preflight-failed', { preflight: parsed });
