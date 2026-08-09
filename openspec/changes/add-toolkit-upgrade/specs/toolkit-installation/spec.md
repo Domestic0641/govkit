@@ -3,36 +3,25 @@
 ### Requirement: Installation begins with an exact trusted source and read-only target assessment
 The kit SHALL provide documented command-first quickstart paths and an
 `osgk-toolkit-sync` supporting skill. Assessment SHALL require a clean source
-checkout whose sanitized canonical repository identity is exactly
+checkout whose sanitized canonical identity is exactly
 `Domestic0641/openspec-governance-kit`, bind its commit and tree, and inspect
 one distinct owner-selected target Git repository without writing either Git
 repository.
 
-The source role SHALL require one credential-free canonical GitHub remote using
-HTTPS, GitHub's literal `git@` scp form, or
-`ssh://git@github.com/` with literal `git`, default transport, and no password,
-query, fragment, alias, or nondefault port. The target role SHALL accept either
-one safe canonical GitHub identity under the same parser or no remote. A
-local-only target SHALL be identified publicly by a non-secret local-only
-marker plus Git object facts; raw local roots SHALL remain execution-private.
-Missing target remote state SHALL NOT be ambiguous by itself. Credentialed,
-unsupported, multiple, or conflicting target remotes SHALL fail closed and
-safe target identity disclosure SHALL require owner confirmation. Toolkit Sync
-SHALL NOT add, remove, or change a target remote.
+The source SHALL require one credential-free canonical GitHub remote under the
+accepted parser. The target SHALL accept either one safe canonical GitHub
+identity or no remote. A local-only target SHALL be identified publicly by a
+non-secret marker plus Git object facts; raw local roots remain private.
+Missing target remote state SHALL NOT be ambiguous. Unsafe, credentialed,
+multiple, or conflicting target remotes SHALL fail closed. Toolkit Sync SHALL
+NOT add, remove, or change a target remote.
 
 The skill SHALL remain prompt-driven with `Phase: None`. Selection,
-assessment, repository state, and invocation SHALL NOT grant global package
-installation, target installation, OpenSpec setup, staging, checkpoint,
-recovery, upgrade, push, or publication authority. Before assessment uses a
-supported-generation canary, it SHALL separately present and obtain exact
-Direction for the owned temporary root and creation marker, isolated OpenSpec
-and agent homes, selected contract, no-update and telemetry environment,
-expected generated paths, validation, cleanup identity, and failure output.
-The helper SHALL create that root atomically with an unpredictable name under
-an owned temporary parent, record its filesystem identity, avoid link-following
-cleanup, and refuse cleanup if the root identity or type changes. That
-contained effect SHALL write neither Git repository, remove only the unchanged
-root it created, and stop on cleanup uncertainty.
+assessment, state, and invocation SHALL NOT grant package installation, target
+installation, OpenSpec setup, staging, checkpoint, recovery, upgrade, push, or
+publication authority. The accepted separately approved supported-generation
+canary, identity-bound temporary root, isolated homes, cleanup, and failure
+contracts remain required and SHALL write neither Git repository.
 
 #### Scenario: Trusted source and target are assessed
 - **WHEN** an owner invokes installation from the canonical clean source checkout and names one distinct clean target Git repository with one safe GitHub identity
@@ -55,49 +44,33 @@ root it created, and stop on cleanup uncertainty.
 - **THEN** the next installation or upgrade assessment treats that as fresh target identity and Toolkit Sync does not rewrite it automatically
 
 ### Requirement: Canonical plans bind execution without committing private identity
-Assessment SHALL emit an unhashed execution payload using schema
-`toolkit-installation-execution-payload/v2`. It SHALL contain sanitized source
-identity and either sanitized GitHub target identity or the local-only target
-class; source and target commits and trees; normalized local target root;
-target branch and clean status; classifier version and ordered matches; exact
-payload and managed-block operations; required OpenSpec version and
-compatibility revision; preflight result; approved canary validation summary
-and cleanup status; exact clean-source `selectedTools` IDs and qualified
-deduplicated repository roots; project-owned OpenSpec setup effects; exact
-owner-selected target worktree path and new branch; validation;
-callback-neutral Git inputs; recovery choices; and one UTC `assessedAt` value
-fixed before owner approval. The same `assessedAt` value SHALL be the
-installed-state timestamp; apply SHALL NOT create a later time-dependent
-target byte.
+Assessment SHALL emit canonical v2 execution and allowlisted public payloads
+with separate SHA-256 identities over RFC 8785 UTF-8 bytes. The execution
+payload SHALL bind sanitized source and target identity class; commits, trees,
+private target root, clean current checkout and branch; classifier evidence;
+exact payload/managed-block/OpenSpec/tool operations; runtime and canary result;
+validation, callback-neutral Git, recovery, fixed `assessedAt`; and exact
+approved mutation topology.
 
-Canonical encoding SHALL use RFC 8785 JSON Canonicalization Scheme UTF-8 bytes.
-Set-like arrays SHALL sort by stable ID or NFC-normalized repository-relative
-POSIX path; ordered operations SHALL retain execution order. Volatile process
-facts, temporary paths, raw remotes, credentials, command output, and digest
-fields SHALL be excluded. SHA-256 of those bytes SHALL be `executionPlanId`.
+Normal topology SHALL bind the clean current branch and checkout. Optional
+linked-worktree topology SHALL be separately selected and bind the primary
+checkout, all existing worktrees and registrations, common Git directory,
+exact absent worktree path, private new ref, and proposed ref/registration
+effects. Arbitrary branch and ref names SHALL remain private by default; the
+public payload and installed state SHALL contain only an allowlisted safe
+topology marker unless the owner explicitly approves a particular disclosure.
 
-The helper SHALL derive a separate allowlisted
-`toolkit-installation-public-payload/v2` directly from the unhashed execution
-payload. It SHALL include the same `assessedAt` value and exclude local roots,
-raw transports, temporary paths, execution-only state, global-install command
-output, and both digest fields. A local-only target SHALL expose no synthetic
-hosted identity or local-path digest. SHA-256 of the public payload's RFC 8785
-bytes SHALL be `publicPlanId`. A `toolkit-installation-plan/v2` envelope SHALL
-then carry both payloads and identities; neither identity SHALL feed either
-digest.
-
-Repository-relative paths SHALL be NFC-normalized UTF-8 POSIX paths. Local
-roots SHALL use one documented canonical file-URL form. Unpaired Unicode,
-normalization collisions, case-fold collisions on either participating
-filesystem, alternate separators, and ambiguous filesystem equivalence SHALL
-be rejected. Apply SHALL compare both identities and the exact resolved runtime
-target worktree root. The execution payload SHALL bind the unchanged primary
-checkout root, exact approved dedicated worktree root, common Git directory,
-exact approved absent branch, and worktree-registration operation. Only the
-public payload and `publicPlanId` MAY be committed.
+The public payload SHALL contain only the safe target class/identity and
+portable allowlisted facts, excluding local roots, raw transports, arbitrary
+refs, credentials, temporary paths, command output, execution-only state, and
+digest fields. A local-only target SHALL expose no synthetic hosted identity or
+local-path digest. Canonical path normalization, collision rejection, digest
+envelopes, and apply-time identity comparison SHALL retain the accepted v1
+security properties. Only the public payload and `publicPlanId` MAY be
+committed.
 
 #### Scenario: Equivalent assessment is repeated
-- **WHEN** the same source, target identity class, classifier result, operations, worktree choice, runtime contract, selected tools, and validation are serialized again
+- **WHEN** the same source, target identity class, classifier result, operations, mutation topology, runtime contract, selected tools, and validation are serialized again
 - **THEN** both canonical plan identities are byte-for-byte reproducible
 
 #### Scenario: Apply occurs after assessment
@@ -105,7 +78,7 @@ public payload and `publicPlanId` MAY be committed.
 - **THEN** target bytes retain the approved `assessedAt` value and no apply-time clock value changes either plan identity or installed-state bytes
 
 #### Scenario: Sensitive execution identity is present
-- **WHEN** the execution plan contains a local target root, worktree root, or another execution-private field
+- **WHEN** the execution plan contains a local target root, private branch/ref, optional worktree root, or another execution-private field
 - **THEN** approval may display it to the owner but installed state and durable source evidence contain only the allowlisted public projection and `publicPlanId`
 
 #### Scenario: Digest envelope is constructed
@@ -113,32 +86,25 @@ public payload and `publicPlanId` MAY be committed.
 - **THEN** each digest covers only its canonical unhashed payload and the completed envelope cannot feed either identity back into its own input
 
 ### Requirement: Apply requires exact approval and unchanged clean state
-Target mutation SHALL require exact Direction naming the target identity class
-and safe disclosure, source commit, both plan identities, every tracked and
-untracked target write, exact clean-source `selectedTools` IDs and
-destinations, project-owned OpenSpec setup, runtime preflight result, exact
-absent target worktree path and new branch, callback-free Git procedure,
-validation, recovery boundary, and checkpoint. External administration of a
-missing global prerequisite SHALL remain outside Toolkit Sync and SHALL NOT
-grant target write authority.
+Target mutation SHALL require exact Direction naming safe target disclosure,
+source commit, both plan identities, every target write, selected tools and
+destinations, OpenSpec setup, runtime result, exact private topology,
+callback-neutral Git, validation, recovery, and checkpoint. External package
+administration remains outside Toolkit Sync and grants no target authority.
 
-Immediately before writing, apply SHALL recompute the assessment and verify
-canonical roots, source and target identity classes, remotes, commits, trees,
-clean statuses, classifier contract and result, operations, runtime contract,
-selected tools, qualified roots, worktree choice, validation, and both plan
-identities. Any drift SHALL invalidate target Direction and require a new
-read-only assessment.
+Immediately before writing, apply SHALL recompute source/target identity,
+remotes, commits, trees, clean statuses, classifier, operations, runtime,
+selected roots/tools, topology, validation, and both identities. Any drift
+SHALL refuse before writes.
 
-Apply SHALL create the exact approved linked Git worktree on the exact approved
-new branch from the qualified target baseline. An existing path, branch,
-worktree registration, locked or prunable entry, changed primary checkout, or
-common-directory mismatch SHALL refuse before payload writes. Every
-installation write and checkpoint command SHALL run in that worktree. The
-primary checkout SHALL retain its branch, HEAD, index, status, remotes,
-configuration, and bytes. The real Finance acceptance path SHALL retain its
-recorded `/home/ubuntu/Dev/finance-codex-toolkit-installation` worktree and
-`codex/toolkit-installation` branch; those values SHALL NOT be defaults for
-another target.
+Normal apply SHALL mutate the exact clean current target branch after unchanged
+baseline replay, stage only exact paths, and create only the approved
+checkpoint. Failure SHALL retain exact evidence without automatic destructive
+reset, checkout, or cleanup. When the owner separately selects worktree
+isolation, apply SHALL create only the approved absent path and private ref and
+preserve every existing checkout/registration/ref outside named effects.
+Finance's recorded installation worktree is existing topology to preserve, not
+a default for any operation.
 
 Direction SHALL NOT authorize upgrade, legacy replacement, product change,
 integration removal, destructive recovery, release, push, publication,
@@ -149,36 +115,67 @@ deployment, remote mutation, or an unlisted path.
 - **THEN** apply may perform only the approved operations and validations
 
 #### Scenario: Any bound input changes
-- **WHEN** a source or target identity class, remote, commit, tree, status, classifier result, operation, runtime contract, selected tool, destination, worktree choice, validation, or plan identity differs
+- **WHEN** a source or target identity class, remote, commit, tree, status, classifier result, operation, runtime contract, selected tool, destination, topology, validation, or plan identity differs
 - **THEN** apply refuses before writing and returns a new read-only assessment
 
 #### Scenario: Isolated worktree cannot be created exactly
-- **WHEN** the approved worktree path, branch, registration, common Git directory, primary checkout state, or baseline differs from the plan
-- **THEN** apply refuses before payload writes and leaves the primary checkout unchanged
+- **WHEN** optional isolation was approved and its path, private ref, registration, common Git directory, existing checkout state, or baseline differs from the plan
+- **THEN** apply refuses before payload writes and leaves every existing checkout unchanged
 
 #### Scenario: Installation runs in the approved worktree
-- **WHEN** the exact owner-selected absent path and branch are created from the unchanged qualified baseline
-- **THEN** all installation and checkpoint mutations occur only in the linked worktree while the primary checkout retains its branch, HEAD, index, status, remotes, configuration, and bytes
+- **WHEN** the owner separately approves optional isolation and its exact absent path and private ref from the unchanged baseline
+- **THEN** installation and checkpoint mutation occurs only there while every existing checkout retains state outside approved effects
+
+### Requirement: Preservation proof is exact, bounded, and privacy-safe
+The target SHALL be clean before assessment and apply. Preservation proof SHALL
+use target commit/tree/status, exact operation allowlist, before/after Git
+object identity for tracked files outside approved operations, scoped diff,
+and exact staging inspection. It SHALL NOT read or hash product contents merely
+to claim preservation.
+
+Direct topology SHALL bind the current checkout/branch, pre-write baseline,
+staged paths, result commit, and retained failure ledger. Recovery SHALL require
+later exact authority and SHALL NOT use automatic destructive reset, checkout,
+or cleanup. Optional worktree topology SHALL bind every existing checkout,
+worktree/registration/ref, common Git directory, and only the approved new
+path/ref/registration effects. No worktree or branch may be removed, pruned,
+unlocked, relocated, or deleted without later authority.
+
+The accepted contained Git environment SHALL continue from the first source or
+target Git invocation through checkpoint: inherited overrides cleared; system
+and global configuration/attributes isolated; includes, replacement/graft
+mechanisms, callbacks, signing, filters, transforms, editors, pagers,
+maintenance, and monitors disabled or rejected; exact paths staged; index blobs
+verified; and checkpoint parent/tree/path set rechecked. An allowlisted project
+instruction file MAY be bound by Git blob plus generated result hash. Dirt,
+untracked content, collision, kit markers, or unprovable ownership SHALL block
+clean installation.
+
+#### Scenario: Assessment encounters callback-capable Git configuration
+- **WHEN** source or target Git configuration could invoke a filesystem monitor, hook, replacement object, include, filter, pager, editor, or other callback or evidence transformation
+- **THEN** the contained environment disables or rejects it before the first affected Git command and no callback runs
+
+#### Scenario: Clean target receives the exact plan
+- **WHEN** apply and validation finish successfully
+- **THEN** every tracked path outside approved operations retains its original Git object identity, the scoped diff contains only approved paths, and only those paths are staged
+
+#### Scenario: Privacy-safe proof cannot establish preservation
+- **WHEN** target dirt, untracked content, collision, transformation, or unexpected diff prevents bounded proof
+- **THEN** installation stops without scanning product contents or weakening the preservation claim
 
 ### Requirement: Successful installed state is public, minimal, and written last
 After every approved operation and validation passes, the helper SHALL write
-`.openspec-kit/install-state.json` last. It SHALL contain only schema and
-success result; canonical source identity and commit; target identity class,
-safe canonical GitHub identity when present, and target commit; `publicPlanId`;
-required OpenSpec version, compatibility revision, resolved runtime identity
-and preflight summary; payload roots; canonical custom skill names; exact
-contract-selected tool IDs and qualification results; deduplicated repository
-roots; generated integration result; managed-block identity; validation
-summary; and the plan-bound UTC `assessedAt` timestamp.
+`.openspec-kit/install-state.json` last. It SHALL contain only schema/success;
+safe source/target identities and commits; `publicPlanId`; exact runtime and
+compatibility; payload roots and canonical skill/tool/repository inventories;
+generated integration; managed-block identity; validation; safe topology
+marker; and plan-bound `assessedAt`.
 
-Installed state MAY contain the resolved local executable path as
-informational preflight evidence. That path SHALL NOT be treated as a portable
-runtime identity, replay input, drift condition, or later upgrade gate; every
-later operation SHALL run a fresh preflight. Installed state SHALL contain no
-other local absolute path, synthetic hosted identity, raw remote, credential,
-private execution field, global package command output, product-content hash,
-per-file ownership inventory, compatibility promise beyond the recorded exact
-contract, or authority claim. The helper SHALL report exact checkpoint
+The resolved OpenSpec executable MAY remain informational and SHALL not become
+portable identity or drift input. Installed state SHALL contain no other local
+path, arbitrary branch/ref, synthetic hosted identity, raw remote, credential,
+private execution field, package output, product hash, ownership inventory,
+unearned compatibility promise, or authority. The helper reports checkpoint
 candidates but SHALL NOT stage, commit, push, or publish.
 
 #### Scenario: Later operation resolves OpenSpec elsewhere
@@ -187,7 +184,7 @@ candidates but SHALL NOT stage, commit, push, or publish.
 
 #### Scenario: Installation validates successfully
 - **WHEN** a GitHub-identified or local-only target passes payload, runtime, setup, projection, preservation, link, plan, and diff validation
-- **THEN** successful public provenance records only the applicable safe target identity class and is written last without a raw path or invented hosted identity
+- **THEN** successful public provenance records only applicable safe identity and topology facts and is written last without a raw path, arbitrary ref, or invented hosted identity
 
 #### Scenario: Apply fails after writing
 - **WHEN** any mutation or validation fails before successful state and checkpoint
@@ -196,39 +193,41 @@ candidates but SHALL NOT stage, commit, push, or publish.
 ## ADDED Requirements
 
 ### Requirement: Command-first quickstart routes each target state honestly
-The distributable kit SHALL provide one getting-started guide linked from the
-source README, kit README, source documentation index, and detailed
-installation guide. It SHALL give copyable terminal commands, required working
-directory, placeholders, expected result, approval boundary, and next step for
-exactly three pathways:
+The distributable kit SHALL provide `.openspec-kit/docs/getting-started.md`,
+linked from the source README, kit README, source documentation index,
+installation guide, and complete `.openspec-kit/docs/toolkit-upgrade.md` guide.
+It SHALL give exact copyable commands, working directories, placeholders,
+expected result, approval boundary, and next step for three pathways:
 
-1. create a genuine local Git project with an initial commit and no required
-   hosted remote, then use a separate trusted kit clone for clean installation;
-2. use a separate trusted kit clone to assess and install into an existing
-   clean Git project with no Governance Kit or OpenSpec state; and
-3. use the incoming trusted source to assess and upgrade an existing current,
-   recognized legacy, damaged, or partial kit-enabled project.
+1. create a genuine local Git project with an initial commit and no hosted
+   remote, then install from a separate trusted source clone;
+2. install from that source into an existing clean Git project with no kit or
+   OpenSpec state; and
+3. assess and upgrade an existing current, older, damaged, partial, or varied
+   kit-enabled project from the trusted incoming source.
 
-The commands SHALL keep source and target distinct, require an explicit target
-worktree path and branch, and separate read-only assessment from later exact
-approval. The new-project path SHALL NOT create or require GitHub state. A
-repository created or padded only to prove installer acceptance SHALL NOT count
-as real-use evidence. Advanced provenance, canary, recovery, and classifier
-details MAY remain in linked focused guides, but prerequisites, permissions,
-safety stops, and unavailable routes SHALL appear before the reader acts.
+The new-project commands SHALL fail if the chosen target exists, avoid
+overwriting files, and make the initial commit with command-scoped Git identity
+instead of changing global configuration. Commands SHALL keep source/target
+distinct, use the exact clean current branch as normal topology, present
+optional worktree isolation explicitly, and stop before every separately
+required read or write approval. They SHALL NOT create or require GitHub state.
+Tests SHALL execute shell setup blocks directly and exercise assessment/apply
+mechanics separately through disposable helper integrations; fresh-reader and
+Human Acceptance evidence SHALL cover prompts, gates, and comprehension.
 
 #### Scenario: Owner starts a local project
 - **WHEN** a reader follows the first command block on a machine with Git and the exact OpenSpec prerequisite
-- **THEN** it creates a committed local target with no remote, keeps the trusted source separate, and reaches read-only installation assessment without implying write approval
+- **THEN** it safely creates a committed local target with no remote, keeps the trusted source separate, and reaches read-only installation assessment without implying write approval
 
 #### Scenario: Owner installs into an existing clean project
 - **WHEN** a reader follows the second command block with a clean committed target
-- **THEN** it reaches the same read-only clean-install assessment with an explicit worktree choice and exact later approval stop
+- **THEN** it reaches the same read-only clean-install assessment on its exact current branch with optional worktree isolation and an exact later approval stop
 
 #### Scenario: Owner has existing kit state
-- **WHEN** the target is current, recognized legacy, damaged, or partial
+- **WHEN** the target is current, older, damaged, partial, or otherwise varied
 - **THEN** the third command block routes to staged upgrade assessment rather than attempting clean installation or overwriting governance
 
 #### Scenario: Documented commands are tested
 - **WHEN** automated documentation evidence extracts and runs the copyable command sequences in disposable repositories
-- **THEN** their observed source/target layout, Git state, assessment class, prompts, and stops match the guide
+- **THEN** shell setup and helper integration evidence separately match the documented layout, Git state, assessment class, topology, and stops

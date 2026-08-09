@@ -322,3 +322,197 @@
   one consolidated Change Update back to Plan Review. No implementation,
   repository inspection, execution, acceptance, completion, push, or
   publication is authorized.
+
+## Consolidated Change Update return
+
+- **Run:** `add-toolkit-upgrade-consolidated-update-2026-08-09`.
+- **Authority:** Initial Plan Review Findings 2–9 plus owner Feedback Items 1–4,
+  after Roadmap Develop stabilized the corrected item at `6e13c62`.
+- **Predecessors:** initiated plan `1912dcc`; human review record `3a5a4ae`;
+  corrected roadmap/current run base `6e13c62`.
+- **Amendment safety:** The initiated plan is depended on by later review and
+  roadmap commits, so it was not amended. This update is one linked
+  consolidated successor.
+- **Changed paths:** Existing `proposal.md`, `design.md`, `tasks.md`, both
+  existing delta specifications, and this lifecycle record only. No artifact,
+  implementation, roadmap, external repository, target, package, or product
+  state was created or changed.
+
+### Implemented corrections
+
+- **Finding 2:** Requires metadata for every non-Git entry; a collapsed subtree
+  is an explicit inventoried root with reason, and uncertain relevance blocks
+  apply.
+- **Finding 3:** Defines traversal/link/binary/encoding/search semantics,
+  complete result indexes, and candidate-or-exclusion records. The helper
+  proves structural closure; independent review and owner-visible limitations
+  assess semantic adequacy.
+- **Finding 4:** Defines memory/stdin preference, identity-bound `0700`/`0600`
+  temporary storage, no private repository/argv/public-output leakage,
+  redacted errors, retention, no-follow cleanup, and failure tests.
+- **Finding 5 / Feedback 2:** Makes exact clean current-branch mutation normal
+  and worktree isolation optional. Optional topology binds all existing
+  checkouts, worktrees, registrations, refs, and common Git; Finance's retained
+  installation worktree is state to preserve, not a default.
+- **Finding 6:** Adds exact valid-v1-installed, unapplied-v1-plan,
+  malformed-v1, valid-v2, and unsupported-future handling, predecessor
+  identity, and recovery behavior.
+- **Finding 7:** Keeps arbitrary refs private by default and exposes only a
+  safe topology marker absent explicit disclosure authority.
+- **Finding 8:** Makes new-project setup fail on an existing path, avoids
+  overwrites and global Git config, and separates shell, helper integration,
+  fresh-reader, and Human Acceptance evidence.
+- **Finding 9:** Fixes `.openspec-kit/docs/toolkit-upgrade.md` as the complete
+  upgrade guide and `.openspec-kit/docs/getting-started.md` as the quickstart,
+  with exact entry links and reader-review packet.
+- **Feedback 1:** Replaces the bounded single-version promise with generalized
+  target assessment and a complete safe migration plan or explicit
+  `no-safe-plan`, without promising every unknown state can migrate.
+- **Feedback 3:** Replaces vague relationship language with concrete candidate
+  categories and required evidence, likely owner, affected behavior,
+  uncertainty, and disposition.
+- **Feedback 4:** Separates the genuine new local install, Finance upgrade,
+  `finance-tracker`, and `dagster-etl` into exact independently authorized
+  execution/evidence paths and Human Acceptance observations.
+
+### Scope and claim effects
+
+- **Invalidated:** Mandatory-worktree proof; Finance-specific topology defaults;
+  bounded Roadmap Kit 0.2.0 compatibility as the capability boundary;
+  mechanically complete semantic relevance; persistent private packet safety
+  by implication; public arbitrary branch identity; combined automated/human
+  quickstart proof; optional placement of full upgrade guidance.
+- **Preserved:** Exact incoming source trust, distinct source and target,
+  local-only target support, staged content-read and apply authority,
+  deterministic replay, callback-neutral Git, project-owned and unresolved
+  preservation, installed-state-last, no remote mutation, no automatic
+  destructive recovery, immutable source-before-target sequencing, and no
+  target/product authority from planning.
+- **Evidence dependencies:** Source/disposable proof precedes one immutable
+  checkpoint. Each genuine local creation, Finance, `finance-tracker`, and
+  `dagster-etl` effect requires fresh exact authority. A real varied target may
+  validly end at `no-safe-plan`; only a safe unchanged plan may be applied.
+- **Limitations:** Semantic relevance remains reviewed judgment; example
+  repositories demonstrate the method but do not establish universal
+  compatibility. No external repository has been inspected in this update.
+- **Specification classification:** `skip_specs` remains absent because the
+  correction changes accepted installation behavior and planned new upgrade
+  behavior; both schema-reported delta artifacts remain necessary.
+- **Archive applicability:** OpenSpec 1.8.0 reports 15 deltas. Direct comparison
+  against the accepted `toolkit-installation` specification confirms that all
+  accepted scenarios remain present in each of the five `MODIFIED`
+  requirements; new local-target and later-remote scenarios are additive, and
+  the direct/optional-topology wording deliberately replaces the prior
+  mandatory-worktree meaning. The new `toolkit-upgrade` requirements have no
+  accepted counterpart. Strict validation and `git diff --check` pass.
+- **Return route:** Fresh Plan Review Preflight must validate this packet,
+  classify coverage/rigor, apply archive applicability to the changed deltas,
+  and select Stage 1. Change Execute remains gated on a stable Plan Review.
+
+## Corrected-plan review
+
+- **Run:** `add-toolkit-upgrade-corrected-plan-review-2026-08-09`.
+- **Entry provenance:** `automatic` from the consolidated Change Update.
+- **Immutable run base:** `6e13c62`; corrected plan `dc2147f`, tree
+  `fc6bbacb50e3eb7fe3df5151469ccba53c7dce04`.
+- **Review baseline:** independently reviewed first plan `1912dcc`. The
+  correction replaced interacting legacy, topology, privacy, evidence, and
+  real-use premises, so coverage is `effectively new` rather than bounded.
+- **Rigor/mode:** Adversarial premise review; automatic effectively-new Plan
+  Review used exactly one isolated read-only Stage 1 with read-only Explore.
+- **Profile:** `stage-1-reviewer`; Codex. Current configuration was recovered as
+  Producer `gpt-5.6-sol` medium; selection and request were `gpt-5.6-sol` high.
+  No override or fallback was used. Actual model/reasoning was not separately
+  observable inside the reviewer packet. The reviewer wrote nothing and was
+  not resumed.
+- **Preflight:** Exact OpenSpec 1.8.0 admission, healthy Doctor, package
+  `spec-driven` schema/templates, planning-complete Status, strict validation,
+  15-delta Show output, and clean checkpoint all passed. `skip_specs` remains
+  correctly absent.
+
+### Review Finding 1: Modified installation blocks lose accepted normative detail
+
+- **Source/severity:** Isolated Stage 1; high.
+- **Assessment:** Verified. Retaining scenario labels is insufficient because
+  archive replaces each complete requirement. Referential summaries such as
+  “accepted parser,” “accepted v1 security properties,” and “accepted
+  contained Git environment” omit exact parser, canary, canonicalization,
+  filesystem, and Git-containment clauses.
+- **Disposition:** `accept`, plan correction. Change Update must restore every
+  retained normative clause in each complete `MODIFIED` requirement, apply
+  only the local-only/direct-or-optional topology changes, and repeat a
+  clause-by-clause archive-applicability comparison.
+
+### Review Finding 2: Candidate closure and semantic review remain circular
+
+- **Source/severity:** Isolated Stage 1; high.
+- **Assessment:** Verified. “Governance-adjacent” is itself an unbound semantic
+  filter, and the plan has no executable semantic-review gate.
+- **Disposition:** `accept`, plan correction. Every inventory entry must receive
+  a candidate, collapsed-root, or explicit exclusion record. A named read-only
+  migration-plan review must receive the complete private bounded packet,
+  return reviewed/limited/not-safe status and findings, bind its result and
+  limitations into the private plan identity, and complete before write-plan
+  approval. The helper still proves only mechanical total accounting.
+
+### Review Finding 3: Private helper transport is unspecified
+
+- **Source/severity:** Isolated Stage 1; high.
+- **Assessment:** Verified. The lifecycle policy does not say how the skill and
+  helper exchange private observations/plans without argv or public stdout.
+- **Disposition:** `accept`, plan correction. Select one exact structured-stdin
+  and restricted-output protocol, including creator/owner, schema, atomic
+  creation, `umask`, permissions, descriptors, normal/error separation,
+  signals/partial writes, retention decision, cleanup identity, and private
+  owner notification. Reconcile helper modes, tests, and documentation.
+
+### Review Finding 4: Direct-branch success can precede verified checkpoint
+
+- **Source/severity:** Isolated Stage 1; high.
+- **Assessment:** Verified. Installed state is written before the governing
+  skill stages/commits; checkpoint failure can leave a dirty current checkout
+  containing an apparently successful state.
+- **Disposition:** `accept`, plan correction. Define installed success as valid
+  only when its exact blob is contained in the verified approved checkpoint at
+  `HEAD`; every consumer fails closed otherwise. Specify the exact direct
+  sequence, checkpoint-failure ledger/status, and non-destructive recovery.
+
+### Review Finding 5: Automated Evidence 4 claims human and authority judgments
+
+- **Source/severity:** Isolated Stage 1; medium.
+- **Assessment:** Verified. Four real-use records can mechanically prove bound
+  inputs, operations, preservation, results, and no-safe-plan behavior, but not
+  authority validity, semantic adequacy, or usability.
+- **Disposition:** `accept`, plan correction. Keep the label and four cases but
+  narrow its automated terminal claim; delegate authority provenance,
+  semantic-review adequacy, and usability to their exact records and Human
+  Acceptance labels.
+
+### Review Finding 6: Roadmap lifecycle and boundary text is stale
+
+- **Source/severity:** Isolated Stage 1; medium.
+- **Assessment:** Verified. Item status/next action still says Change Update is
+  pending; a revision trigger retains the obsolete bounded-legacy premise; and
+  the target-access guard omits `dagster-etl`.
+- **Disposition:** `accept`, factual strategic correction. Roadmap Develop must
+  align item 10 to corrected plan under Plan Review, change the trigger to the
+  generalized plan-or-no-safe-plan boundary, add `dagster-etl` to the guard,
+  and set the next route to consolidated Change Update for Findings 1–5,
+  followed by Plan Review. No plan or roadmap mutation occurs here.
+
+## Acceptance preview and result
+
+- Automated Evidence 1–3 and 5 remain necessary but are not feasible until
+  Findings 1–4 are corrected. Automated Evidence 4 requires Finding 5's honest
+  split. Human Acceptance 1–3 remain unclaimed and correctly follow stable
+  delivery review.
+- No target was inspected. Finance, `finance-tracker`, and `dagster-etl`
+  feasibility remains execution-time evidence; semantic ownership remains
+  judgment-based; examples do not prove universal compatibility.
+- The exploration overlap remains explicitly sequenced; no new overlap defect
+  was found.
+- **Current result:** `Correction required`. This is the one allowed newly
+  exposed defect batch. Route Finding 6 through Roadmap Develop, then Findings
+  1–5 through one consolidated Change Update, returning automatically to Plan
+  Review. No execution, target access, acceptance, completion, push, or
+  publication is authorized.

@@ -1,33 +1,32 @@
 ## Purpose
 
-Define a privacy-gated, approval-bound way to upgrade current, bounded legacy,
-or recoverable partial Governance Kit state from one exact trusted source while
-preserving project-owned work and providing deterministic recovery evidence.
+Define a privacy-gated, approval-bound method that assesses varied Governance
+Kit states from one trusted incoming source and produces either a complete
+target-specific migration plan or an explicit no-safe-plan result while
+preserving project-owned work and recoverable evidence.
 
 ## ADDED Requirements
 
 ### Requirement: Upgrade begins with the incoming trusted source and fresh admission
 Upgrade SHALL run from a clean canonical source checkout whose sanitized
-identity is exactly `Domestic0641/openspec-governance-kit`, not from the older
-installed helper. It SHALL bind the incoming source commit and tree, require
-fresh exact OpenSpec runtime admission, and name one distinct clean target Git
-repository at an exact commit, tree, branch, primary root, approved worktree
-root, and approved worktree branch.
+identity is exactly `Domestic0641/openspec-governance-kit`, never from the
+target's installed helper. It SHALL bind the incoming source commit and tree,
+require fresh exact OpenSpec runtime admission, and name one distinct clean
+target Git repository at an exact commit, tree, current branch, status, and
+approved mutation topology.
 
-The target MAY have one safe canonical GitHub identity or no remote. A
-local-only target SHALL be identified publicly as local-only plus non-secret
-Git object facts and SHALL NOT expose, hash, or persist its local path as a
-portable identity. Missing remote state SHALL NOT be ambiguous by itself;
-multiple, credential-bearing, unsupported, or conflicting remotes SHALL fail
-closed. Adding, removing, or changing a target remote after assessment SHALL
-invalidate that assessment without Toolkit Sync changing the remote.
+The target MAY have one safe canonical GitHub identity or no remote. Public
+local-only identity SHALL contain only its class and non-secret Git object
+facts, never its raw or hashed local path. Unsafe, credential-bearing,
+multiple, or conflicting remotes SHALL fail closed. Remote drift invalidates
+assessment; Toolkit Sync SHALL NOT change remote configuration.
 
-Invocation and admission SHALL authorize no target search, candidate-content
-read, worktree creation, upgrade write, package mutation, staging, checkpoint,
-recovery, push, or publication.
+Invocation and admission SHALL authorize no target content read, worktree or
+ref creation, write, package mutation, staging, checkpoint, recovery, push, or
+publication.
 
 #### Scenario: Incoming source assesses a local-only target
-- **WHEN** the owner selects the trusted clean source and a distinct clean target Git repository with no remote
+- **WHEN** the owner selects the trusted source and a distinct clean target Git repository with no remote
 - **THEN** upgrade may bind private execution location and public local-only Git facts without requiring GitHub or writing either repository
 
 #### Scenario: Installed helper differs from incoming source
@@ -38,49 +37,62 @@ recovery, push, or publication.
 - **WHEN** a remote is added, removed, changed, conflicting, credential-bearing, or unsupported after assessment
 - **THEN** apply refuses before writes and requires fresh assessment without modifying remote configuration
 
-### Requirement: Candidate discovery expands only through explicit read approval
-Initial upgrade assessment SHALL read only callback-neutral Git metadata and
-content-free repository inventory consisting of repository-relative paths,
-entry types, file sizes, tracked/ignored/untracked status, modes needed for
-safety, and versioned known-state predicates. It SHALL exclude Git internals,
-dependencies, caches, product data, file bytes, text excerpts, and content
-hashes from this stage.
+### Requirement: Inventory and inspection establish a structurally complete candidate record
+Initial assessment SHALL enumerate metadata for every non-Git repository entry:
+repository-relative path, entry type, size when applicable, safety-relevant
+mode, and tracked/ignored/untracked status. It SHALL not follow links or read
+file bytes, excerpts, or content hashes. A dependency, cache, product-data, or
+other subtree MAY be represented by one explicit collapsed-root entry only
+when the proposed inspection explains the exclusion; uncertain kit relevance
+SHALL block apply.
 
-The workflow SHALL present the proposed repository-wide text-search patterns,
-excluded roots, candidate-content paths or bounded selection rule, privacy
-limits, output treatment, and stop behavior before requesting separate read
-Direction. Only after that exact approval MAY it search or inspect the approved
-contents. Discovery SHALL combine known current and legacy signals with agent
-judgment about plausible relationships so fixed fingerprints or a legacy
-version table cannot silently define the complete candidate set.
+Before content inspection, the workflow SHALL present and obtain exact read
+Direction for roots, traversal and no-follow behavior, search patterns,
+case/locale semantics, supported encodings, binary handling, exclusions,
+candidate-content selection, output treatment, and stop behavior. Approved
+search SHALL produce a complete indexed result record. Every search match and
+every governance-adjacent inventory entry SHALL receive either a candidate
+record or an explicit exclusion explanation.
+
+A candidate is a file or rule that appears kit-created, kit-managed, generated
+by OpenSpec, copied from an earlier wrapper, or in conflict with incoming kit
+behavior. Its record SHALL state observed evidence, likely owner, affected
+incoming behavior, uncertainty, and proposed disposition. The helper SHALL
+prove inventory, search-index, and candidate-or-exclusion structural closure;
+independent review and owner-visible limitations SHALL assess semantic
+adequacy. Neither fingerprints nor a version table SHALL define relevance.
 
 #### Scenario: Content-free inventory is sufficient to request reads
-- **WHEN** a current, recognized legacy, damaged, partial, or ambiguous target is inventoried
-- **THEN** the owner receives path/type/size/status facts and an exact proposed read scope before any repository-wide text search or candidate-content inspection
+- **WHEN** a current, older, damaged, partial, varied, or ambiguous target is inventoried
+- **THEN** the owner receives complete metadata or explicit collapsed roots and an exact proposed read scope before any repository-wide text search or candidate-content inspection
 
 #### Scenario: Read approval is withheld or narrower
 - **WHEN** the owner rejects or narrows the proposed search or candidate-content scope
 - **THEN** the workflow reads only the approved subset, reports resulting uncertainty, and performs no upgrade write
 
-#### Scenario: Plausible candidate is not in a known table
-- **WHEN** approved inspection shows a relationship to installed or legacy kit behavior outside fixed fingerprints
-- **THEN** agent judgment adds that path to the candidate set with evidence and does not silently ignore it
+#### Scenario: Candidate is not in a known table
+- **WHEN** approved inspection reveals a file or rule matching a candidate definition outside fixed fingerprints
+- **THEN** the record includes it with evidence and uncertainty rather than silently ignoring it
+
+#### Scenario: Structural closure does not establish semantic certainty
+- **WHEN** every inventory and search entry is accounted for but relevance remains uncertain
+- **THEN** the limitation remains owner-visible and apply is blocked unless the target-specific plan resolves it safely
 
 ### Requirement: Every candidate receives an explicit owner-reviewable disposition
-After approved inspection, assessment SHALL list every plausible candidate and
-assign exactly one proposed disposition: `preserve`, `replace`, `remove`,
-`merge`, or `unresolved`. Each proposal SHALL state ownership evidence,
-incoming successor when applicable, exact read and write effects, dependency
-order, risk, preservation proof, rollback or recovery consequence, and
-limitation. Project-owned and unresolved candidates SHALL be preserved unless
-the owner later resolves them explicitly.
+Every candidate SHALL receive exactly one proposed `preserve`, `replace`,
+`remove`, `merge`, or `unresolved` disposition with evidence, likely ownership,
+affected behavior, exact read/write effects, order, risk, preservation proof,
+recovery consequence, uncertainty, and limitation. Project-owned and unresolved
+state SHALL be preserved. Replace or remove SHALL require proved ownership and
+an incoming successor or truthful retirement; merge SHALL use only canonical
+managed-block composition or exact approved result bytes.
 
-The plan SHALL preserve project-owned governance, root and nested instructions,
-roadmaps, active and archived OpenSpec state, product code, data,
-documentation, CI, Git configuration, history, branches, remotes, ignored
-state, and unapproved untracked content. A legacy kit-owned path MAY be removed
-or replaced only when the approved plan proves its ownership and names its
-successor or truthful retirement result.
+The workflow SHALL produce an apply-ready migration plan only when structural
+closure, semantic review, and every disposition are complete. Otherwise it
+SHALL produce `no-safe-plan` with exact unresolved evidence and no writes. It
+SHALL preserve project governance, instructions, roadmaps, OpenSpec state,
+code, data, documentation, CI, Git configuration/history/refs/remotes, ignored
+state, and unapproved untracked content.
 
 #### Scenario: Candidate ownership is clear
 - **WHEN** inspection proves one candidate is kit-owned and identifies its exact incoming successor
@@ -88,88 +100,127 @@ successor or truthful retirement result.
 
 #### Scenario: Candidate ownership is ambiguous
 - **WHEN** project and kit ownership cannot be resolved from approved evidence
-- **THEN** the disposition remains unresolved, the path is preserved, and apply is blocked from changing it
+- **THEN** the disposition remains unresolved, the path is preserved, and the result is no-safe-plan rather than apply-ready
 
-#### Scenario: Candidate set is incomplete
-- **WHEN** a plausible affected path has no disposition or required inspection was not approved
-- **THEN** assessment cannot present an apply-ready plan and reports the exact gap without writing
+#### Scenario: Candidate record is incomplete
+- **WHEN** an inventory/search entry lacks its required candidate or exclusion record, or a candidate lacks one complete disposition
+- **THEN** structural validation fails and no apply-ready plan is emitted
 
-### Requirement: Canonical upgrade plans bind inspection, dispositions, and replay
-Assessment SHALL produce private execution and allowlisted public payloads with
-separate SHA-256 identities over RFC 8785 canonical UTF-8 bytes. The execution
-payload SHALL bind source and target facts, initial inventory, approved search
-and inspection scope, inspected candidate identities, complete dispositions,
-ordered operations, exact bytes or merge inputs where applicable, runtime
-preflight, selected tools and roots, worktree path and branch, callback-neutral
-Git procedure, validation, checkpoint, recovery, and one fixed UTC assessment
-time. The public payload SHALL exclude raw remotes, local roots, credentials,
-private content, excerpts, content hashes that reveal product state, temporary
-paths, execution-only values, and digest fields.
+### Requirement: Private packets have an exact non-leaking lifecycle
+Inspection observations, private roots and refs, content hashes, result bytes,
+execution plans, and recovery ledgers SHALL remain memory- or stdin-bound where
+possible. When storage is required, the workflow SHALL create an unpredictable
+identity-bound directory under an owned temporary parent with mode `0700`,
+files with mode `0600`, and no links; it SHALL write no private packet into the
+source or target repository.
 
-Apply SHALL recompute every observable input and both plan identities. Any
-source, target, remote, Git state, inventory, inspected candidate, disposition,
-operation, runtime, payload, tool, path, worktree, validation, or recovery drift
-SHALL refuse before writes and require a new assessment and approvals.
+Secrets and private content SHALL NOT appear in command arguments, public
+payloads, normal stdout, durable source evidence, or unredacted errors. The
+plan SHALL state retention or cleanup before use. Cleanup SHALL use no-follow
+identity/type checks and stop on mismatch; retention SHALL report the private
+location only to the owner and preserve restrictive permissions. Failure tests
+SHALL cover creation, arguments, output, redaction, permissions, retention,
+cleanup, and identity drift.
+
+#### Scenario: Private packet storage is required
+- **WHEN** an approved inspection or exact-byte merge cannot remain entirely in memory or stdin
+- **THEN** it uses only the approved identity-bound restricted temporary root and never source, target, argv, or public evidence storage
+
+#### Scenario: Private cleanup identity changes
+- **WHEN** the private root or file becomes a link or changes identity, type, or ownership expectation
+- **THEN** cleanup stops without recursive deletion and reports the retained uncertainty privately
+
+### Requirement: Canonical plans bind inspection, dispositions, compatibility, and replay
+Assessment SHALL create distinct canonical private execution and allowlisted
+public payloads and identities. Private data SHALL include source/target state,
+inventory, approved inspection and complete result index, candidate records,
+dispositions, ordered bytes/operations, runtime, tools, topology, validation,
+checkpoint, recovery, and fixed assessment time. Public data SHALL exclude raw
+remotes, paths, arbitrary branch/ref names, credentials, inspected contents,
+product-revealing hashes, temporary paths, and execution-only values; topology
+SHALL be represented only by safe allowlisted markers unless the owner
+explicitly approves a particular ref disclosure.
+
+Compatibility SHALL be explicit: a valid v1 installed state is accepted as a
+predecessor and may upgrade; a valid unapplied v1 installation plan SHALL be
+replayed only by its v1 rules or freshly reassessed before v2 use; malformed v1
+state SHALL classify as damaged without fabricated predecessor identity; v2
+plans/state SHALL use v2 rules; unsupported future versions SHALL fail closed.
+A valid predecessor public identity SHALL be linked into v2 state; absent or
+invalid predecessor identity SHALL be reported truthfully. Failure SHALL retain
+the applicable versioned ledger and require exact reassessment or recovery.
+
+Apply SHALL recompute all observable inputs and both identities. Any drift
+SHALL refuse before writes and require new staged assessment and approvals.
 
 #### Scenario: Delayed unchanged upgrade is replayed
 - **WHEN** apply runs later and every bound public and private input is unchanged
 - **THEN** both plan identities match and apply may perform only the approved ordered operations
 
+#### Scenario: Versioned predecessor is interpreted
+- **WHEN** assessment encounters a valid v1 state, unapplied v1 plan, malformed v1 state, v2 state, or unsupported future version
+- **THEN** it follows the explicit compatibility rule, never fabricates predecessor success, and fails closed where required
+
 #### Scenario: Inspected or uninspected state drifts
-- **WHEN** any bound candidate changes or the content-free inventory gains, loses, or changes a plausible candidate
+- **WHEN** any bound inventory, search result, candidate, Git fact, topology, runtime, or operation changes
 - **THEN** apply refuses before writes and returns to fresh staged assessment
 
 #### Scenario: Public evidence is recorded
 - **WHEN** source or target evidence records the approved upgrade
-- **THEN** it includes only the allowlisted public plan and identity without leaking target roots or inspected private contents
+- **THEN** it includes only the allowlisted public plan and identity without target roots, arbitrary refs, or inspected private contents
 
-### Requirement: Apply requires exact write approval and isolated preservation
-Target mutation SHALL require exact Direction naming the target disclosure,
-immutable source commit, both plan identities, fixed assessment time, every
-candidate disposition and ordered operation, runtime result, selected tools
-and roots, exact absent worktree path and new branch, callback-neutral Git
-procedure, validation, checkpoint, failure report, and recovery boundary. Read
-approval, an installation refusal, or a successful assessment SHALL NOT grant
-apply authority.
+### Requirement: Apply requires exact write approval and approved mutation topology
+Target mutation SHALL require exact Direction naming the safe target
+disclosure, immutable source, both plan identities, assessment time, every
+disposition/operation, runtime, tools, exact private topology, validation,
+checkpoint, failure report, and recovery boundary. Read approval, assessment,
+or `no-safe-plan` SHALL NOT grant apply authority.
 
-Apply SHALL create the approved linked worktree and branch from the exact
-target baseline, write and checkpoint only there, and prove the primary
-checkout retains its branch, HEAD, index, status, remotes, configuration, and
-bytes. It SHALL verify before/after Git object identity for unmodified tracked
-files, exact planned bytes and index blobs for writes, exact scoped diff, and
-no unexpected untracked or ignored effect. It SHALL never overwrite an
-unresolved path or perform destructive cleanup automatically.
+Normal apply SHALL mutate the exact clean current target branch after unchanged
+baseline replay, use callback-neutral Git, stage only exact paths, checkpoint
+only the approved result, and retain a failure ledger without automatic reset
+or cleanup. Optional linked-worktree isolation SHALL be separately selected,
+assessed, and approved; it SHALL bind the common Git directory, original
+checkout, all existing worktrees/registrations/refs, and only the proposed new
+worktree/ref effects. Every existing checkout SHALL retain its HEAD, branch,
+index, status, configuration, and bytes outside approved effects.
 
-#### Scenario: Exact upgrade approval remains valid
-- **WHEN** all recomputed plan inputs match and the owner approved every named effect
-- **THEN** apply creates only the approved worktree/branch and performs only the approved write, validation, and checkpoint operations there
+Proof SHALL compare tracked objects, planned bytes, index blobs, scoped diff,
+untracked/ignored effects, refs, registrations, and checkout state. No
+unresolved path may be overwritten. Failure after writes SHALL report exact
+completed/failed effects and require new exact recovery authority.
 
-#### Scenario: Worktree or preservation proof is unsafe
-- **WHEN** the path or branch exists, registration differs, callbacks or transformations cannot be contained, primary state changes, or scoped proof is incomplete
+#### Scenario: Exact direct-branch approval remains valid
+- **WHEN** the clean current-branch baseline and every approved plan input still match
+- **THEN** apply performs only the approved writes, validation, staging, and checkpoint on that branch
+
+#### Scenario: Optional worktree approval remains valid
+- **WHEN** the owner selected worktree isolation and all checkout, common-Git, registration, ref, path, and plan facts still match
+- **THEN** apply creates only the approved optional topology and preserves every existing checkout outside the named effects
+
+#### Scenario: Topology or preservation proof is unsafe
+- **WHEN** direct state drifts, optional path/ref exists, registration differs, callbacks cannot be contained, or proof is incomplete
 - **THEN** apply refuses or stops without weakening preservation and reports every known effect
 
 #### Scenario: Failure follows one or more writes
 - **WHEN** an operation or validation fails before successful installed state
-- **THEN** the helper reports completed and failed operations, changed paths, missing success state, retained worktree, and exact retain-or-approved-recovery choices without destructive action
+- **THEN** the helper reports the exact ledger and missing success state without destructive reset, cleanup, retry, push, or publication
 
 ### Requirement: Upgrade composes the exact incoming payload and records success last
-Upgrade SHALL derive the incoming tracked regular payload from
-`.openspec-kit/distribution.txt`, compose only the canonical managed
-`AGENTS.md` block, run supported OpenSpec update with isolated configuration,
-and project every canonical incoming `osgk-*` skill into the approved selected
-tool roots. It SHALL recheck the exact global OpenSpec prerequisite recorded by
-the incoming release, preserve upstream-generated `openspec-*` ownership, and
-reject source links, untracked payload, path escape, collisions, unsupported
-types, or unexpected generated/projection shape.
+Upgrade SHALL derive the incoming regular tracked payload from the distribution
+manifest, compose only the canonical managed `AGENTS.md` block, run supported
+OpenSpec update with isolated configuration, preserve upstream-generated
+`openspec-*` ownership, and project every canonical incoming `osgk-*` skill.
+It SHALL reject links, untracked payload, escape, collision, unsupported types,
+or unexpected generated/projection shape and recheck the incoming exact runtime
+contract.
 
-Only after all approved operations and validation pass SHALL the helper write
-the new installed state. That state SHALL identify the incoming source and
-target using privacy-safe public facts, previous public installed-state
-identity when valid, public upgrade plan, runtime and compatibility contract,
-payload and skill inventory, generated integration, managed block, validation,
-and fixed assessment time. It SHALL contain no authority claim, raw remote,
-local target/worktree path, private candidate content, execution plan, or
-product-content hash.
+Successful installed state SHALL be written last and contain only privacy-safe
+source/target facts, valid predecessor public identity when available, public
+upgrade plan, runtime contract, payload/workflow inventories, generated
+integration, managed block, validation, and fixed assessment time. It SHALL
+contain no authority, raw remote, root, arbitrary ref, private content or plan,
+or product-content hash.
 
 #### Scenario: Current installation upgrades successfully
 - **WHEN** approved current state is upgraded from one recorded source release to another
@@ -180,53 +231,50 @@ product-content hash.
 - **THEN** upgrade stops without reporting success or silently changing the global package or generated ownership
 
 ### Requirement: Source and target checkpoints preserve recoverable upgrade proof
-Change Execute SHALL finalize an immutable source implementation checkpoint
-before either real target assessment depends on it. Each target assessment,
-read approval, apply approval, and checkpoint SHALL name that source. Source
-evidence SHALL later record target baseline, target result, public plan,
-checkpoint, observations, limitations, and recovery state in a linked
-successor without amending a source commit on which a target depends.
-
-If source review invalidates target evidence, the target SHALL remain unchanged
-until new exact recovery or re-upgrade Direction names the affected checkpoint,
-verified installer-owned effects, intended restored or successor state, and
-proof. No review finding SHALL silently authorize target rollback or retry.
+Change Execute SHALL finalize an immutable source checkpoint before any real
+target depends on it. Each separately authorized target result SHALL link its
+baseline, public plan or no-safe-plan, checkpoint when applicable, observations,
+limitations, and recovery state into a source successor without amending a
+depended-on source commit. Review invalidation SHALL require exact recovery or
+successor-upgrade Direction and SHALL never authorize rollback implicitly.
 
 #### Scenario: Target depends on an immutable source
-- **WHEN** a real upgrade begins
-- **THEN** its plan and result name the immutable source checkpoint and source evidence links the target checkpoint afterward
+- **WHEN** a real assessment or upgrade begins
+- **THEN** its plan and result name the immutable source checkpoint and source evidence links the target result afterward
 
 #### Scenario: Review invalidates a target result
 - **WHEN** a source defect makes an upgraded target unsafe or untrustworthy
-- **THEN** execution stops for exact target recovery or successor-upgrade authority without rewriting source history or destroying target state
+- **THEN** execution stops for exact recovery or successor-upgrade authority without rewriting source history or destroying target state
 
-### Requirement: Real normal and bounded legacy paths prove upgrade
-Execution SHALL upgrade the installed Finance worktree from its recorded
-installation provenance to the immutable incoming source, preserve its accepted
-governed dashboard work and Git state, recheck runtime and workflow discovery,
-and invoke one separately authorized legitimate governed action afterward.
+### Requirement: Real varied-state cases prove the method without universal compatibility
+Under fresh separate authority, execution SHALL create and install into one
+genuine new local repository, upgrade the previously installed Finance target,
+and assess `finance-tracker` and `dagster-etl`. Each varied target SHALL receive
+the same complete inventory, approved inspection, concrete candidate records,
+and plan-or-no-safe-plan result without assuming its version or ownership from
+another repository. Apply SHALL occur only for an unchanged approved safe plan.
 
-Execution SHALL also use the real `finance-tracker` repository only after fresh
-content-free inventory and explicit approval for repository-wide text search
-and candidate-content inspection. Its one bounded Roadmap Kit 0.2.0 plan SHALL
-classify `.roadmap-kit` runtime and metadata, legacy skills, standards, scripts,
-templates, root and local instructions, active roadmap and OpenSpec change,
-project code, data, documentation, and Git state. It SHALL preserve the active
-objective and change and SHALL NOT claim a compatibility promise for another
-legacy state.
-
-Each target apply and later governed action SHALL require its own exact owner
-Direction. Source planning or implementation authority SHALL grant neither
-target access nor product authority.
+Finance proof SHALL account for its original checkout, installed worktree, all
+then-current worktrees/registrations/refs, and common Git state whether the
+chosen upgrade topology is direct or optional-worktree. `finance-tracker`
+inspection SHALL include its observed Roadmap Kit 0.2.0 surfaces without
+turning them into a version guarantee. `dagster-etl` SHALL be assessed from its
+own observed state. One later governed action in each successfully upgraded
+target requires separate authority. Planning grants no target or product
+access.
 
 #### Scenario: Finance normal upgrade succeeds
 - **WHEN** the owner separately approves the unchanged Finance assessment and apply plan
-- **THEN** the target records new source provenance, preserves project-owned work, passes runtime and skill discovery, and remains stopped before unapproved product work
+- **THEN** the target records new provenance, preserves all existing checkout and project-owned state, and remains stopped before unapproved product work
 
-#### Scenario: Bounded legacy upgrade succeeds
-- **WHEN** the owner approves the exact `finance-tracker` read scopes, dispositions, and apply plan for its observed Roadmap Kit 0.2.0 state
-- **THEN** only proved legacy-owned surfaces change, active project state is preserved, and the result claims no generic legacy compatibility
+#### Scenario: Varied target has a safe plan
+- **WHEN** `finance-tracker` or `dagster-etl` inspection supports one complete approved migration plan
+- **THEN** only its exact approved effects may be applied and the result claims no compatibility beyond that observed target
+
+#### Scenario: Varied target has no safe plan
+- **WHEN** approved inspection leaves ambiguity or an unsafe effect unresolved
+- **THEN** the target receives an explicit no-safe-plan result and remains unchanged
 
 #### Scenario: Real-target authority is absent
 - **WHEN** any required inventory, content-read, apply, recovery, or later governed-action Direction is missing
-- **THEN** execution stops at that gate and reports the corresponding evidence incomplete without accessing or changing the target beyond prior exact authority
+- **THEN** execution stops at that gate and reports evidence incomplete without exceeding prior exact authority
