@@ -985,3 +985,62 @@ historical evidence and is not the current recommendation.
   working commit and finalize Roadmap Develop. The already owner-authorized
   next action is Change Initiate for `add-toolkit-upgrade`; Roadmap Develop
   does not start it.
+
+## Combine local setup correction with toolkit upgrade
+
+- **Run:** `roadmap-develop-combine-setup-and-upgrade-2026-08-09`.
+- **Entry and authority:** Initial Plan Review Finding 1 established that the
+  owner-directed local-only target, generic worktree, and three-path quickstart
+  materially broaden item 10 beyond its canonical upgrade-only wording. The
+  owner's instruction to package that work with the next roadmap item supplied
+  the exact `update now` decision. Roadmap Develop owns only item 10 meaning,
+  status, proof, boundaries, and next action plus this review record.
+- **Authoring result:** Working commit `7ebd885` makes item 10 Active, includes
+  the shared installation/usability correction in its outcome, adds disposable
+  exact-command and owner-facing supporting proof, explains why the correction
+  belongs with the shared engine now, preserves source/target and permission
+  boundaries, and routes the eight remaining findings to Change Update.
+- **Changed path and direct effects:** Authoring changed only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`. Item order, primary Finance
+  upgrade, bounded `finance-tracker` acceptance, installation/upgrade
+  distinction, item 11 dependency, external target gates, and rejection of a
+  generic compatibility matrix remain unchanged.
+- **Review baseline:** Stable roadmap checkpoint `a8c7fc8` plus the completed
+  first-plan and Plan Review checkpoint `1912dcc`. Working tree `93efb29` has
+  no concurrent roadmap or review-record overlap.
+
+### Preflight, Stage 1, and Stage 2
+
+- **Provenance:** `automatic` from the frozen Authoring handoff.
+- **Coverage and rigor:** `bounded`, Focused challenge, context-integrated. The
+  exact owner choice, one affected item, supporting accepted-installation
+  contract, changed roadmap fields, and correction route are known. The
+  extension changes strategic scope but not item order, external authority, or
+  the two real upgrade targets.
+- **Sufficiency challenge:** Local-only identity, generic worktree selection,
+  and the quickstart have installation value, but the accepted implementation
+  overfit the one Finance proof and the upgrade must change the same target
+  identity, worktree, provenance, and Toolkit Sync interfaces. The combined
+  item avoids a false documented path and duplicate shared-engine migration.
+  Disposable installation proof remains supporting evidence; normal Finance
+  and bounded legacy upgrades remain the primary real-use evidence.
+- **Boundary challenge:** The roadmap does not reopen accepted installation,
+  create a repository template or hosting workflow, add or change remotes,
+  weaken source trust, expose private paths/refs, generalize legacy migration,
+  or grant target access. Plan Review retains exact correction ownership for
+  privacy, candidate proof, topology, schema, command safety, and documentation
+  placement.
+- **Stage 1 result:** No additional material finding. The owner-selected
+  combined result remains one shared-helper outcome that can be delivered and
+  proved in one governed execution without changing the successor sequence.
+- **Stage 2 disposition:** `accept resolution`. No further roadmap correction
+  or owner decision is required.
+- **Validation:** Item status/outcome/proof/boundary/next-action inspection,
+  11-link resolution with no missing local target, strict
+  `add-toolkit-upgrade` validation, and `git diff --check` pass. Repository-wide
+  strict validation remains limited only by the separately owned stale
+  `strengthen-project-exploration` plan.
+- **Result:** `Active`. Amend this review record into the safe unpublished
+  `roadmap:` working commit and finalize Roadmap Develop. The next action is
+  the already-authorized Change Update for initial Plan Review Findings 2–9 and
+  corrected-roadmap alignment; Roadmap Develop does not start it.

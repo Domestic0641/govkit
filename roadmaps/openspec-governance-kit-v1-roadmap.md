@@ -463,7 +463,8 @@
 
 ### 10. Add toolkit upgrade
 
-- **Status:** Ready.
+- **Status:** Active. Its first complete plan is under correction after initial
+  Plan Review; execution is not authorized.
 - **OpenSpec change:** `add-toolkit-upgrade`
 - **Outcome:** An installed, legacy, or damaged target can be assessed by an
   exact incoming source commit and an approved installed kit can be upgraded
@@ -472,6 +473,11 @@
   plausible affected or candidate surface, then uses agent inspection and
   judgment to propose an explicit disposition for owner approval rather than
   relying only on known paths, fixed fingerprints, or a legacy-version table.
+  The same shared Toolkit Sync outcome corrects the accepted installation
+  entry path so a genuine local-only Git target needs no GitHub remote, every
+  target uses an explicit owner-approved worktree path and branch rather than a
+  Finance-specific default, and one command-first quickstart covers local
+  creation and installation, existing clean installation, and upgrade.
 - **Primary real use scenario:** During implementation, upgrade the same
   owner-selected `finance` project installed by the preceding change from
   one recorded source commit to another using the incoming engine, verify the
@@ -496,14 +502,25 @@
   when the approved plan establishes their ownership and successor; and run
   one governed action afterward. This named path is acceptance evidence for
   one observed legacy state, not a generic migration or compatibility promise.
+- **Supporting installation and documentation proof:** Run the exact quickstart
+  shell blocks in disposable repositories for a newly committed local-only Git
+  target and an existing clean target, prove neither path creates or requires a
+  hosted remote, and separately prove helper assess/apply mechanics without
+  bypassing agent approval. Fresh-reader and owner observation cover prompts,
+  gates, and usability; disposable repositories are proof of the correction,
+  not substitutes for the real upgrade targets.
 - **Dependencies:** `add-toolkit-installation`, accepted OpenSpec 1.8 adoption,
   and the owner-selected real
   `finance` project with recorded installation provenance; the additional
   legacy acceptance also depends on a fresh read-only assessment and explicit
   apply approval for the then-current `finance-tracker` state.
 - **Why now:** Upgrade has independent value, safety risks, rollback concerns,
-  and proof from first installation; separating it keeps installation
-  deliverable and reviewable while reusing the same narrow helper.
+  and proof from first installation. Documentation assessment exposed that the
+  accepted shared helper overfit target identity and worktree selection to its
+  Finance acceptance run. Correcting those shared inputs with upgrade avoids
+  documenting a false generic route or implementing the same identity,
+  worktree, provenance, and command boundary twice while leaving the accepted
+  installation result intact.
 - **Boundaries:** The owner-approved `finance-tracker` acceptance path is the
   one bounded legacy migration earned by an inspected real former adopter. Do
   not generalize it to other legacy states, add a compatibility matrix,
@@ -513,7 +530,13 @@
   text search and candidate-content inspection require explicit read approval,
   and every proposed write remains subject to exact owner approval. Any
   material difference between the qualified and implementation-time state
-  requires renewed assessment and plan approval.
+  requires renewed assessment and plan approval. Local repository creation is
+  a documented Git setup path, not a project template or hosted-repository
+  generator. The trusted source remains the distinct canonical GitHub checkout;
+  Toolkit Sync does not create, remove, or change target remotes. Do not add a
+  second installer or upgrader, retain Finance-specific defaults for another
+  target, or expose private local roots or arbitrary ref names as public
+  identity.
 
 ### 11. Add improvement capture
 
@@ -750,9 +773,12 @@
 
 ## Next governed action
 
-Toolkit installation is Done. Change Initiate may now establish the first
-complete plan for `add-toolkit-upgrade` and return it automatically to Plan
-Review; this pointer does not begin planning. The installed
+Initial Plan Review accepted one strategic correction and eight plan
+corrections for `add-toolkit-upgrade`. Change Update must align the complete
+plan with this combined shared-helper outcome, define complete metadata and
+candidate proof, private packet handling, Finance topology, schema/ref privacy,
+safe command evidence, and exact upgrade-document placement, then return it
+automatically to Plan Review. This pointer begins no correction. The installed
 `Domestic0641/finance` target and the bounded legacy `finance-tracker` target
 remain reserved for later upgrade qualification and evidence; no target
 access, content search, candidate inspection, or write is authorized by this
