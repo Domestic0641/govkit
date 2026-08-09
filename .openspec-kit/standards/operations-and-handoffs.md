@@ -142,6 +142,10 @@ Use ordinary, inspectable Git commands:
    or agent CLI. If internal dispatch is unavailable, return the frozen manual
    packet and stop. The reviewer writes nothing and terminates after one advisory packet. Stage
    2 writes records, routes corrections, and decides stability.
+   In Codex, obtain the producer boundary snapshot before mutation with
+   `node .openspec-kit/bin/codex-current-config.mjs`, carry that snapshot in the
+   packet, and preserve any later effective-configuration transition. Do not
+   replace carried producer evidence by querying the current reviewer session.
 8. Immediately before amendment, verify all of the following; missing evidence
    fails closed:
    - expected working commit is unpublished `HEAD` with expected tree/parent;

@@ -29,6 +29,13 @@ and reasoning from the canonical declaration or frozen handoff packet. This
 standard is the sole model-selection authority. Workflow prose and structured
 profile data must not implement a second ladder or override one table row.
 
+For Codex, Governance's current-configuration helper supplies a boundary
+snapshot before mutation. Reviewer selection consumes the snapshot carried by
+the result under review, not a new lookup in the reviewer context. If the
+mutation record contains multiple effective producer configurations, preserve
+that mixed record and fail closed because the single-producer table below does
+not define a reduction rule.
+
 ### Codex selection table
 
 | Producer model | Independent reviewer | Fresh reader |

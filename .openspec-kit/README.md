@@ -144,6 +144,12 @@ and actual selectors. Automatic isolated review uses exactly one internal
 subagent of the active harness; unavailable dispatch returns a frozen manual
 packet.
 
+In Codex, run `node .openspec-kit/bin/codex-current-config.mjs` immediately
+before a mutation declaration to obtain the active thread's current effective
+model/reasoning and transitions. Snapshot that result as Producer evidence;
+the helper is read-only, emits no session content, and fails closed when the
+thread record is unavailable or unsupported.
+
 ## Group one authorized workflow as one commit
 
 Each lifecycle workflow and the review or same-workflow corrections it owns

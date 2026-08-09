@@ -74,6 +74,26 @@ mutation. Bootstrap admission must not be reused for later mutations.
 - **Limitation:** the supported selector table contains only single-producer
   rows. It defines no multi-producer reduction rule, so this mixed record
   remains fail-closed for automatic isolated Stage 1.
+- **Correction implementation:**
+  `node .openspec-kit/bin/codex-current-config.mjs` now resolves the exact
+  active thread rollout by filename, parses only `turn_context` timestamp,
+  model, and reasoning-effort fields, deduplicates effective transitions, and
+  returns structured current configuration. Missing thread/home, no match,
+  multiple matches, malformed JSONL, missing fields, unsupported shape, and
+  conflicting latest context fail closed with structured diagnostics.
+- **Focused command:** `node --test tests/codex-current-config.test.mjs`.
+- **Focused result:** passed 4/4. Privacy canaries prove prompt, response,
+  reasoning, credential/token, thread-id, and source-path content is not
+  emitted. Guidance checks prove boundary snapshotting, carried-evidence
+  preservation, and mixed-run fail-closed selection.
+- **Real-use result:** the helper reported current effective
+  `gpt-5.6-sol/medium` and two effective transitions: Terra/high at
+  01:37:06 UTC and Sol/medium at 01:43:55 UTC. Its output contained only the
+  allowlisted structured fields.
+- **Correction limitation:** Codex rollout JSONL is host-private rather than a
+  documented stable API. The helper feature-detects required fields and fails
+  closed on drift; it does not silently use `config.toml` as actual thread
+  evidence.
 
 ## Automated Evidence 5 — two-stage preflight
 
@@ -100,11 +120,13 @@ mutation. Bootstrap admission must not be reused for later mutations.
   --json`; direct accepted-scenario comparison for every MODIFIED requirement;
   changed-Markdown local-link and strict UTF-8 checks; `git diff --check`; and
   scoped generated-skill, roadmap, and accepted-spec diff checks.
-- **Result:** the full suite passed 60/60, including distribution-boundary and
+- **Result:** the corrected full suite passed 64/64, including
+  distribution-boundary and
   managed-block parity tests. Strict validation passed for this change. All
   twelve MODIFIED requirements preserved every accepted scenario title; the
-  change exposes thirteen deltas in total. Seventeen changed Markdown files
-  had no broken local targets and passed strict UTF-8 decoding. The scoped
+  change exposes thirteen deltas in total. The seven Markdown files changed by
+  the helper correction had no broken local targets and passed strict UTF-8
+  decoding. The scoped
   diff and whitespace checks passed, with no generated `openspec-*` skill,
   roadmap, or accepted-spec mutation.
 - **Fresh-reader profile:** selected and requested `gpt-5.6-terra/low`; actual
@@ -113,6 +135,11 @@ mutation. Bootstrap admission must not be reused for later mutations.
   declaration/footer boundary, sole selection authority, bounded human-entry
   rule, internal-dispatch/manual-packet boundary, fixed reader contract, and
   two-stage bootstrap sequence. No fallback was used.
+- **Correction fresh-reader:** selected and requested
+  `gpt-5.6-terra/low`; actual model/reasoning was not exposed. The reader found
+  no material issue and correctly recovered when to run the helper, its
+  output/privacy and failure contracts, carried-evidence preservation, and the
+  mixed-producer fail-closed consequence. No fallback was used.
 - **Repository-wide limitation:** `openspec validate --all --strict --json`
   reported 14 of 15 items valid and failed only for the unrelated active
   `strengthen-project-exploration` change, whose four MODIFIED capability
@@ -129,10 +156,12 @@ mutation. Bootstrap admission must not be reused for later mutations.
 
 ## Review correction dependency
 
-Feedback Item 2 invalidates Automated Evidence 4's completeness claim until a
-planned Codex current-configuration helper is implemented and tested. Automated
-Evidence 1–3 and 5–6 remain reliable because their behavior and assumptions do
-not depend on producer metadata discovery. Human Acceptance 1 remains pending.
+Feedback Item 2 initially invalidated Automated Evidence 4's completeness
+claim. The implemented helper, focused 4/4 fixtures, real-use result, full
+64/64 suite, documentation fresh-reader pass, strict validation, applicability,
+links, UTF-8, distribution parity, and scoped-diff checks now restore Automated
+Evidence 4 and the affected portion of Automated Evidence 6. Automated Evidence
+1–3 and 5 remained reliable throughout. Human Acceptance 1 remains pending.
 
 The Change Update preserved all three accepted scenarios in the corrected
 `State declarations use the canonical point-form presentation` requirement and
@@ -142,6 +171,12 @@ behavior. The implementation checkpoint and helper evidence remain pending.
 
 Bounded Plan Review independently confirmed that comparison, selected
 context-integrated Verification, found no material defect, and declared the
-corrected plan stable. Automated Evidence 4 and the affected portion of
-Automated Evidence 6 remain invalidated until Change Execute supplies the
-helper implementation and proof.
+corrected plan stable. Change Execute has now supplied and validated the helper
+implementation and proof.
+
+Bounded Change Review composed upstream Verify against correction checkpoint
+`637fd17` and corrected-plan baseline `a3c3b8b`. It confirmed 23/23 tasks,
+complete implementation of all seven helper/snapshot scenarios, coherent
+design adherence, and no material finding. Feedback Item 2 is resolved. This
+bounded pass does not replace the original whole-delivery isolated/manual
+Stage 1 or imply Human Acceptance 1.

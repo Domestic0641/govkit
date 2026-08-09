@@ -37,7 +37,7 @@
 
 ## 7. Correct Codex producer discovery
 
-- [ ] 7.1 Add one distributable read-only Codex helper that resolves the active thread's current effective model/reasoning and relevant transitions from allowlisted rollout fields, with structured fail-closed diagnostics.
-- [ ] 7.2 Make Producer guidance snapshot the helper result at mutation boundaries, preserve mixed-run transitions, and forbid retrospective replacement of carried producer evidence or silent static-config fallback.
-- [ ] 7.3 Add focused current, switched, missing-thread, no-match, multi-match, malformed, missing-field, unsupported-shape, and privacy-canary fixtures; extend Automated Evidence 4 with real-use output and limitations.
-- [ ] 7.4 Repeat affected documentation, distribution, full-suite, strict-validation, archive-applicability, and scoped-diff checks, then return the bounded correction to the originating Change Review without accepting, completing, archiving, pushing, or publishing.
+- [x] 7.1 Add one distributable read-only Codex helper that resolves the active thread's current effective model/reasoning and relevant transitions from allowlisted rollout fields, with structured fail-closed diagnostics.
+- [x] 7.2 Make Producer guidance snapshot the helper result at mutation boundaries, preserve mixed-run transitions, and forbid retrospective replacement of carried producer evidence or silent static-config fallback.
+- [x] 7.3 Add focused current, switched, missing-thread, no-match, multi-match, malformed, missing-field, unsupported-shape, and privacy-canary fixtures; extend Automated Evidence 4 with real-use output and limitations.
+- [x] 7.4 Repeat affected documentation, distribution, full-suite, strict-validation, archive-applicability, and scoped-diff checks, then return the bounded correction to the originating Change Review without accepting, completing, archiving, pushing, or publishing.

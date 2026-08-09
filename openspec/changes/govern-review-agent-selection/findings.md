@@ -238,3 +238,46 @@
   Direction supplies execution authority for the exact helper, consuming
   guidance, tests, documentation, and evidence; execution returns to the
   originating Change Review.
+
+## Codex-helper execution return
+
+- **Implemented finding:** Feedback Item 2.
+- **Changed delivery surfaces:** `.openspec-kit/bin/codex-current-config.mjs`,
+  Governance, README, isolated-agent and operations standards,
+  `tests/codex-current-config.test.mjs`, tasks, findings, and evidence.
+- **Direct effect:** Codex workflows have one easy read-only command for the
+  active effective model/reasoning and transition history, with privacy
+  allowlisting and structured fail-closed diagnostics. Producer guidance
+  snapshots that result and preserves carried/mixed evidence.
+- **Preserved claims:** selector table, reviewer dispatch, bounded routing,
+  bootstrap admission, generated-workflow ownership, roadmap status,
+  permissions, acceptance, and all unrelated delivery behavior.
+- **Proof:** focused helper tests pass 4/4 and real active-thread use returns
+  Sol/medium plus the Terra/high → Sol/medium transition without session
+  content.
+- **Validation:** focused tests pass 4/4; the full suite passes 64/64; strict
+  change validation, all MODIFIED accepted-scenario comparisons, distribution
+  and managed-block parity, links, UTF-8, helper syntax, scoped diff, and
+  `git diff --check` pass. Repository-wide validation remains red only for the
+  previously attributed out-of-scope `strengthen-project-exploration` change.
+  The Terra/low fresh-reader found no material documentation issue.
+- **Status:** implementation and execution-owned proof complete; returning
+  automatically to bounded Change Review.
+
+## Codex-helper bounded Change Review
+
+- **Preflight:** automatic Change Execute return at `637fd17`; corrected-plan
+  baseline `a3c3b8b`; exact changed surfaces and dependencies established;
+  `bounded` coverage; context-integrated Stage 1 with no reviewer dispatch.
+- **Upstream Verify:** completeness 23/23 tasks; correctness covers all seven
+  helper/snapshot scenarios; coherence matches the feature-detection, privacy,
+  transition, snapshot, and fail-closed design. No critical, warning, or
+  suggestion item remains on the bounded correction.
+- **Stage 2:** no correction is required. Focused 4/4, full 64/64, real-use,
+  strict validation, applicability, distribution/managed-block parity, links,
+  UTF-8, fresh-reader, scoped-diff, and whitespace evidence are sufficient for
+  the correction.
+- **Result:** Feedback Item 2 is resolved and the bounded correction is stable.
+  It preserves the original whole-delivery review requirement: the earlier
+  mixed-producer delivery still awaits its isolated/manual Stage 1 and Human
+  Acceptance 1 remains pending.

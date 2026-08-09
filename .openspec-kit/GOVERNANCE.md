@@ -266,6 +266,15 @@ Prefer harness-reported actual configuration; otherwise identify the selected
 value. Preserve selected, requested, and actual mismatches in evidence rather
 than expanding this compact field.
 
+In Codex, run
+`node .openspec-kit/bin/codex-current-config.mjs` immediately before declaring
+Producer and snapshot its successful current result. Preserve reported
+transitions when a mutation run spans more than one effective configuration.
+The helper reports current thread state only: never use a later invocation to
+replace carried producer evidence for an earlier result. A helper failure
+leaves actual configuration unavailable and never authorizes inference or a
+silent static-configuration fallback.
+
 This is the complete required declaration surface; preserve the frame's other
 values in the conversation and durable records. The declaration establishes or
 requalifies the visible frame but does not enter a phase, approve work, qualify
