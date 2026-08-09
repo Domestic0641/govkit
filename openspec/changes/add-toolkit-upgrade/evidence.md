@@ -551,14 +551,33 @@
 
 ## Automated Evidence 4: Finance closes the real upgrade loop
 
-- **Result:** Pending. Source execution deliberately stops before Finance
-  assessment and mutation.
-- **Required next evidence:** Invoke Toolkit Sync naming the exact Finance
-  target and this immutable source checkpoint; validate or refuse the v1
-  predecessor; present the exact plan; obtain separate mutation Direction;
-  apply/checkpoint/verify; and link only portable public facts.
-- **Boundary:** If Finance is unsupported, stop incomplete without messy
-  migration. No source result below claims this evidence.
+- **Result:** Passed. The final local package recognized the accepted Finance
+  v1 predecessor, presented one exact direct-topology upgrade disclosure, and
+  received the owner's in-terminal `approve` bound to the fresh plan.
+- **Apply/checkpoint:** The unchanged engine plan updated only its exact
+  managed paths and created checkpoint
+  `9a5bfcd7ccd18a9bfd889cdfbe025780a61981c9` with parent
+  `65964a162de9934110ef56964253227b859bb1db`, tree
+  `406c393301eb3a7d7d82517a9a641120a1d39fa3`, and state blob
+  `9066aa6fe36fee03f86e426f31d473e3e89049fd`. The commit message is
+  `chore: upgrade OpenSpec Governance Kit`.
+- **State/preservation:** Committed v2 state records source `ea1847e…`, the v1
+  predecessor, public plan `26fecd1…`, exact operation paths, direct topology,
+  and successful runtime/shape/hash/diff/checkpoint validations. Independent
+  comparison found the checkpoint path set identical to `operationPaths`;
+  Finance is clean at that `HEAD`, its branch is preserved, and no remote,
+  push, publication, recovery, or product effect occurred. Temporary source
+  cleanup reported success.
+- **Fresh-session proof:** A new read-only selected-agent session resolved
+  exact OpenSpec 1.8.0, healthy structured Doctor with no status entries, ten
+  tracked generated `openspec-*` workflows, nine tracked `osgk-*` workflows,
+  and tracked `.agents/skills/.openspec-target` value `codex`. Worktree state
+  and marker blobs equal `HEAD`.
+- **Limitation/gate:** The fresh session intentionally did not run
+  change-scoped preflight, Status, Instructions, or any Finance product
+  workflow and did not inspect product content. One legitimate governed
+  Finance action still requires separate exact owner authority; Human
+  Acceptance remains unclaimed until Change Review.
 
 ## Automated Evidence 5: Source contracts and documentation stay coherent
 
@@ -570,9 +589,9 @@
 - **Change validation:** `openspec validate add-toolkit-upgrade --strict`
   passed. `openspec show add-toolkit-upgrade --json --deltas-only` completed for
   direct structured delta inspection. `skip_specs` remains absent.
-- **Source suite:** Corrected `node --test tests/*.test.mjs` passed 67/67 in
-  142.5 seconds, including the 101.7-second packed create/install/upgrade
-  lifecycle integration.
+- **Source suite:** Final `node --test tests/*.test.mjs` passed 67/67 in 153.0
+  seconds after the Finance-shaped marker correction, including the packed
+  create/install/upgrade lifecycle integration.
 - **Focused suite:** Toolkit Sync, quickstart commands, distribution boundary,
   reusable OpenSpec documentation, links, managed-block parity, UTF-8 decoding,
   topology, state allowlist, and workflow inventories passed 17/17 before the
@@ -597,13 +616,12 @@
   unsupported-state refusal, deterministic replay, and incoming-source trust:
   helper recognition/manifest functions, skill decision path, upgrade guide,
   and v1/v2/sentinel/refusal integrations.
-- Tasks 1.1–5.4 are complete in the initial engine delivery. Tasks 5.5–5.12
-  complete the implementation and corrected automated source proof; task 5.13
-  retains the owner's corrected utility walkthrough, and task 5.14 remains
-  pending until the immutable checkpoint is packed and independently verified.
-  Tasks 6.1–7.3 remain pending for
-  the utility-driven Finance assessment, exact target mutation Direction,
-  linked evidence, final review, and later acceptance steps.
+- Tasks 1.1–5.14 complete the engine, utility, corrected owner walkthrough,
+  source package, and source proof. Tasks 6.1–6.4 and 6.6 complete the Finance
+  assessment, exact mutation Direction, upgrade, checkpoint, preservation, and
+  portable evidence. Task 6.5 retains only the separately authorized governed
+  Finance action after its successful fresh-session runtime/discovery check;
+  task 7.3 remains the final execution-state confirmation after that gate.
 
 ## Source-ready checkpoint
 
@@ -753,6 +771,36 @@ claimed.
   `65964a162de9934110ef56964253227b859bb1db` on retained branch
   `codex/toolkit-installation`. No mutation approval was supplied to the
   noninteractive proof.
-- **Gate:** Tasks 5.14, 6.1, and 6.2 are complete. Task 5.13 and task 6.3 await
-  the owner's interactive retry and plan-bound `approve`; later verification,
-  evidence, and Human Acceptance remain unclaimed.
+- **Gate at this assessment point:** Tasks 5.14, 6.1, and 6.2 were complete;
+  task 5.13 and task 6.3 awaited the owner's interactive retry and plan-bound
+  `approve`. The subsequent result is recorded below.
+
+### Successful owner upgrade and post-checkpoint verification
+
+- **Owner walkthrough:** The owner ran the documented final local-package
+  command, received recommendation `upgrade`, reviewed disclosure
+  `382886014701b452e800d710ad94461823e1f32e404af5d158a3bb4b69ab4455`
+  with execution plan `5c5f6aab7c15b1e08585c7b16da3ef67dac3d502fa9649103609fb5c0be4fd91`
+  and public plan
+  `26fecd13b61ba5bb9793231ef9315d0de38dc3aad77babaaefd70f6c7ce7dbfe`,
+  and typed `approve` in the utility terminal. This completes the corrected
+  utility walkthrough but does not claim Human Acceptance before review.
+- **Verified result:** Utility status `success`, route `upgrade`, immutable
+  source `ea1847e349ae540bc2b724ea8c759840e93134f6`, and verified Finance
+  checkpoint `9a5bfcd7ccd18a9bfd889cdfbe025780a61981c9`. Parent, tree, exact paths,
+  state blob, clean `HEAD`, and commit message independently match the public
+  plan and transcript.
+- **Fresh reader/session:** A separate fresh read-only selected-agent session
+  confirmed exact runtime health and complete generated/governed workflow
+  discovery. Its limitation is installation verification only: it performed no
+  product readiness check or product action.
+- **Privacy/recovery:** Durable evidence contains only public source/target
+  identities, commits, trees, plan IDs, path inventories, runtime facts, and
+  checkpoint results. It omits raw remotes, local roots, arbitrary refs,
+  credentials, and product content. No recovery was needed; the approved
+  recovery boundary remains retain-and-inspect or later approved exact revert.
+- **Delegation/applicability:** Fresh-session verification is the only
+  delegated execution evidence in this completion batch and is recorded with
+  its limitation. No evidence item is waived. Registry publication, push,
+  deployment, GitHub Release creation, and product work remain not authorized,
+  not performed, and not evidence for this change.
