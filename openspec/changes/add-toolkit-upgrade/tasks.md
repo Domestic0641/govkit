@@ -43,14 +43,24 @@
 - [x] 5.1 Run focused Toolkit Sync, schema, topology, recognized-current/unsupported-state, distribution, command, link, UTF-8, managed-block, state-allowlist, and workflow-inventory checks.
 - [x] 5.2 Run `node --test tests/*.test.mjs`, strict change validation, structured delta/archive inspection, fresh preflight, link checks, and `git diff --check`; record Automated Evidence 5 without claiming unrelated stale-change validity.
 - [x] 5.3 Map requirements/evidence/tasks to implementation and observations; confirm no target access or unrelated mutation occurred.
-- [x] 5.4 Create and verify the immutable source-ready checkpoint; stop before Finance mutation authority.
+- [x] 5.4 Create and verify the initial immutable engine checkpoint; stop before Finance mutation authority. Human walkthrough later invalidated its manual quickstart as the final source-ready interface.
+- [ ] 5.5 Add locally packable `@domestic0641/osgk` package metadata and one `osgk` executable without publishing or changing global package state.
+- [ ] 5.6 Implement optional/default target selection, canonical resolution, target-state classification, and plain-language create-and-install, install, upgrade, or unsupported recommendation without environment variables or internal helper arguments.
+- [ ] 5.7 Embed one exact canonical source commit/tree in the local package; clone it detached into an unpredictable identity-bound operating-system temporary root, verify source identity/commit/tree/clean state, and reject containment inside the target before clone creation.
+- [ ] 5.8 Fold temporary source and generation-canary effects into invocation authority; for an absent target disclose and approve directory/Git/README/initial-checkpoint creation before writes, then present the knowable clean-install plan; for existing targets present one concise exact plan; require every applicable plan-bound confirmation and fail closed noninteractively without it.
+- [ ] 5.9 Delegate assessment/apply to the existing Toolkit Sync engine, stage only verified candidates, create and verify the local checkpoint, and keep unsupported/cancel/failure behavior non-destructive.
+- [ ] 5.10 Clean only the unchanged identity-bound temporary clone after every safe terminal outcome; retain/report identity uncertainty, never edit target ignore rules, and disclose that ordinary npm cache is outside clone cleanup.
+- [ ] 5.11 Replace environment-variable/agent-prompt quickstart steps with the single locally packed command; retain raw helper usage only as maintainer diagnostics and update every entry point and guide.
+- [ ] 5.12 Pack and execute the utility in disposable new/existing/current/unsupported targets; test prompt/default/argument paths, absent-target creation with command-scoped identity and two verified checkpoints, recommendation, source trust, outside-target containment, cleanup/cancellation/uncertainty, drift, approval, cache disclosure, and no publication/remote/ignore/product effects.
+- [ ] 5.13 Repeat fresh-reader review and owner walkthrough through the utility; record the failed environment-variable attempt and corrected experience without claiming Human Acceptance before Change Review.
+- [ ] 5.14 Run the complete corrected source evidence set and create a new immutable source-ready package/engine checkpoint linked as successor to `5ef58c7`.
 
 ## 6. Prove recognized-current Finance upgrade
 
-- [ ] 6.1 Invoke Toolkit Sync with exact Finance target and immutable source; under invocation authority inspect only what recognized-current assessment needs and bind original checkout, existing worktrees/registrations/refs, and common Git state.
+- [ ] 6.1 Invoke the locally packed utility, identify the exact Finance target, acquire and verify its temporary immutable source, and under invocation authority inspect only what recognized-current assessment needs while binding original checkout, existing worktrees/registrations/refs, and common Git state.
 - [ ] 6.2 If Finance is not a valid recognized predecessor, record exact unsupported facts and stop without mutation or messy migration; otherwise produce and present the exact upgrade plan.
-- [ ] 6.3 Obtain exact Finance mutation Direction naming plan identities, every write/topology/validation/checkpoint/failure/recovery effect; refuse drift.
-- [ ] 6.4 Apply only the unchanged plan in approved direct or optional topology, prove project/Git preservation, verify exact v2 state at checkpoint `HEAD`, and checkpoint only approved paths.
+- [ ] 6.3 Through the utility's single disclosure obtain exact Finance mutation Direction bound to both plan identities and every write/topology/validation/checkpoint/failure/recovery effect; refuse drift.
+- [ ] 6.4 Through the existing engine apply only the unchanged plan in approved direct or optional topology, prove project/Git preservation, verify exact v2 state at checkpoint `HEAD`, checkpoint only approved paths, and verify safe temporary-source cleanup.
 - [ ] 6.5 In a fresh selected-agent session verify runtime and generated/custom workflow discovery; obtain separate authority before one legitimate governed Finance action.
 - [ ] 6.6 Link immutable source, Finance predecessor, public plan, checkpoint, observations, limitations, and recovery state into source evidence without private paths/content. Record Automated Evidence 4 and prepare Human Acceptance 2.
 

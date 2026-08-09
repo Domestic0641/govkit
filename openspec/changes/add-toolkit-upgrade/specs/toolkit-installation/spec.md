@@ -1,9 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: Installation begins with an exact trusted source and read-only target assessment
-The kit SHALL provide documented command-first quickstart paths and an
-`osgk-toolkit-sync` supporting skill. Assessment SHALL require a clean source
-checkout whose sanitized canonical repository identity is exactly
+The kit SHALL provide one interactive bootstrap utility, documented
+command-first quickstart paths, and an `osgk-toolkit-sync` supporting skill.
+The utility SHALL be locally packable as `@domestic0641/osgk`; registry
+publication SHALL remain a separately authorized external action. Assessment
+SHALL require a clean source checkout whose sanitized canonical repository identity is exactly
 `Domestic0641/openspec-governance-kit`, bind its commit and tree, and inspect
 one distinct owner-selected target Git repository without writing either Git
 repository.
@@ -30,15 +32,15 @@ The skill SHALL remain prompt-driven with `Phase: None`. Selection,
 assessment, repository state, and invocation SHALL NOT grant global package
 installation, target installation, OpenSpec setup, staging, checkpoint,
 recovery, upgrade, push, or publication authority. Before assessment uses a
-supported-generation canary, it SHALL separately present and obtain exact
-Direction for the owned temporary root and creation marker, isolated OpenSpec
-and agent homes, selected contract, no-update and telemetry environment,
-expected generated paths, validation, cleanup identity, and failure output.
-The helper SHALL create that root atomically with an unpredictable name under
-an owned temporary parent, record its filesystem identity, avoid link-following
-cleanup, and refuse cleanup if the root identity or type changes. That
-contained effect SHALL write neither Git repository, remove only the unchanged
-root it created, and stop on cleanup uncertainty.
+supported-generation canary, the utility SHALL disclose the owned temporary
+root class, isolated OpenSpec and agent homes, selected contract, no-update and
+telemetry environment, expected generated paths, validation, cleanup identity,
+and failure behavior. Invoking the utility SHALL authorize that bounded
+temporary canary and the bootstrap source lifecycle without a second prompt;
+neither effect writes a Git repository. The helper SHALL create each owned
+root atomically with an unpredictable name, record its filesystem identity,
+avoid link-following cleanup, remove only the unchanged root it created, and
+refuse cleanup if the root identity or type changes.
 
 #### Scenario: Trusted source and target are assessed
 - **WHEN** an owner invokes installation from the canonical clean source checkout and names one distinct clean target Git repository with one safe GitHub identity
@@ -51,6 +53,10 @@ root it created, and stop on cleanup uncertainty.
 #### Scenario: Canary cleanup identity changes
 - **WHEN** the approved temporary root becomes a link, changes filesystem identity or type, or cannot be verified without following a link
 - **THEN** cleanup stops without recursive deletion and reports the retained path and uncertainty
+
+#### Scenario: Invocation reaches assessment without setup prompts
+- **WHEN** the owner invokes the bootstrap utility and identifies one target
+- **THEN** exact source acquisition and the contained generation canary run under invocation authority, assessment requires no additional approval, and the workflow stops only at unsupported state, failure, cancellation, or the exact target-mutation gate
 
 #### Scenario: Repository identity is unsafe or ambiguous
 - **WHEN** a source or target remote contains sensitive transport data, cannot reduce to one permitted identity, conflicts across selected remotes, or the source resolves to another repository
@@ -325,7 +331,7 @@ later exact recovery authority.
 The distributable kit SHALL provide `.openspec-kit/docs/getting-started.md`,
 linked from the source README, kit README, source documentation index,
 installation guide, and complete `.openspec-kit/docs/toolkit-upgrade.md` guide.
-It SHALL give exact copyable commands, working directories, placeholders,
+It SHALL give one copyable bootstrap command, target-selection behavior,
 expected result, approval boundary, and next step for three pathways:
 
 1. create a genuine local Git project with an initial commit and no hosted
@@ -335,27 +341,28 @@ expected result, approval boundary, and next step for three pathways:
 3. assess and upgrade an existing valid recognized current kit installation
    from the trusted incoming source.
 
-The new-project commands SHALL fail if the chosen target exists, avoid
+The new-project route SHALL fail if the chosen target exists, avoid
 overwriting files, and make the initial commit with command-scoped Git identity
 instead of changing global configuration. Commands SHALL keep source/target
-distinct, use the exact clean current branch as normal topology, present
-optional worktree isolation explicitly, perform assessment under invocation
-authority, and stop before every separately required target mutation. They
-SHALL NOT create or require GitHub state.
-Tests SHALL execute shell setup blocks directly and exercise assessment/apply
-mechanics separately through disposable helper integrations; fresh-reader and
-Human Acceptance evidence SHALL cover prompts, gates, and comprehension.
+distinct, require no environment variable or internal helper argument, use the
+exact clean current branch as normal topology, present optional worktree
+isolation explicitly, perform assessment under invocation authority, and stop
+before every separately required target mutation. They SHALL NOT create or
+require GitHub state. Tests SHALL pack and run the local utility and exercise
+assessment/apply mechanics separately through disposable helper integrations;
+fresh-reader and Human Acceptance evidence SHALL cover target selection,
+recommendation, prompts, gates, cleanup, and comprehension.
 
 #### Scenario: Owner starts a local project
-- **WHEN** a reader follows the first command block on a machine with Git and the exact OpenSpec prerequisite
+- **WHEN** a reader invokes the utility, selects a genuinely absent local-project path, and accepts the recommended creation/install route
 - **THEN** it safely creates a committed local target with no remote, keeps the trusted source separate, and reaches read-only installation assessment without implying write approval
 
 #### Scenario: Owner installs into an existing clean project
-- **WHEN** a reader follows the second command block with a clean committed target
+- **WHEN** a reader invokes the same utility for an existing clean committed target
 - **THEN** it reaches the same read-only clean-install assessment on its exact current branch with optional worktree isolation and an exact later approval stop
 
 #### Scenario: Owner has existing kit state
-- **WHEN** the target has a valid recognized current installation
+- **WHEN** the same utility finds a valid recognized current installation
 - **THEN** the third command block reaches read-only upgrade assessment without another read approval and stops before exact mutation approval
 
 #### Scenario: Owner has unsupported kit state
@@ -363,5 +370,78 @@ Human Acceptance evidence SHALL cover prompts, gates, and comprehension.
 - **THEN** the guide reports that messy migration is outside this release and stops without installation or upgrade mutation
 
 #### Scenario: Documented commands are tested
-- **WHEN** automated documentation evidence extracts and runs the copyable command sequences in disposable repositories
-- **THEN** shell setup and helper integration evidence separately match the documented layout, Git state, assessment class, topology, and stops
+- **WHEN** automated documentation evidence packs and runs the copyable utility invocation in disposable repositories
+- **THEN** bootstrap and helper integration evidence separately match target selection, temporary-source containment and cleanup, Git state, assessment class, recommendation, topology, approval stop, and result
+
+### Requirement: One bootstrap utility coordinates source, route, approval, and completion
+The locally packable bootstrap utility SHALL expose one `osgk` executable and
+accept an optional target argument. Without an argument it SHALL ask for a
+target and offer the current directory as the default. It SHALL resolve the
+target to one canonical absolute Git root or one genuinely absent local-project
+path without requiring an environment variable. It SHALL reject an ambiguous,
+missing-parent, nested-source, or unsafe target before repository mutation.
+
+Each utility release SHALL embed one exact canonical source commit and tree.
+The utility SHALL atomically create an unpredictable, identity-bound clone root
+under the operating system temporary directory, resolve both clone and target
+containment without following unsafe links, and refuse before cloning if the
+clone could be inside the target. It SHALL clone only
+`Domestic0641/openspec-governance-kit`, checkout the embedded exact commit in a
+detached clean state, and verify canonical remote identity, commit, and tree
+before executing the incoming helper. It SHALL never select a moving branch,
+execute the installed target helper, or edit target ignore rules to conceal a
+source clone. If an in-target clone is ever observed, it SHALL be treated as a
+blocking invariant failure; an unignored nested clone SHALL never be created.
+
+After source qualification, the utility SHALL classify the target and display
+one recommendation: create-and-install, install, recognized-current upgrade,
+or unsupported. For an absent target whose parent is safe, the utility SHALL
+first disclose and require exact approval for directory creation, Git
+initialization on `main`, one minimal project `README.md`, and one initial
+commit made with disclosed command-scoped identity. Only after that verified
+initial checkpoint exists SHALL it run ordinary clean-install assessment and
+present the exact install plan. This keeps the entire create-and-install path
+inside one utility invocation while preserving separate approval for the
+new-project mutation and the subsequently knowable install plan.
+
+For an existing target, the utility SHALL perform the invocation-authorized
+source lifecycle, canary, and assessment without additional prompts, then show
+one concise plan containing the recognized route, source and predecessor
+identity, both plan IDs, ordered target effects, validation, local checkpoint,
+failure behavior, and recovery boundary. It SHALL require an interactive exact
+confirmation of each displayed mutation plan before its writes. Cancellation
+and unsupported results SHALL leave all not-yet-approved effects unchanged.
+Noninteractive input SHALL fail closed unless it supplies every exact
+plan-bound confirmation defined by the utility contract.
+
+After approved apply, the utility SHALL use the existing Toolkit Sync engine,
+stage only its checkpoint candidates under the contained Git contract, create
+one local checkpoint, and verify parent, tree, path set, installed-state blob,
+clean status, and target `HEAD`. It SHALL report success only after that proof.
+It SHALL clean the temporary source clone after success, cancellation,
+unsupported refusal, or safely reportable failure by comparing the owned
+creation marker, type, device, and inode and removing only the unchanged root
+without following links. Identity or cleanup uncertainty SHALL retain the root
+and report its private path without treating the operation as fully cleaned.
+The utility SHALL not alter npm cache state itself and SHALL disclose that
+ordinary `npx` cache behavior is outside clone cleanup.
+
+#### Scenario: One command recommends the route
+- **WHEN** an owner invokes the locally packed `osgk` utility and identifies a new, clean existing, valid current, or unsupported target
+- **THEN** the utility verifies its temporary exact source and reports respectively create-and-install, install, recognized-current upgrade, or unsupported without requiring source preparation or environment variables
+
+#### Scenario: Owner creates a project based on the kit
+- **WHEN** the owner selects an absent safe target, approves the exact project-creation disclosure, and then approves the resulting exact clean-install plan
+- **THEN** the same utility invocation creates a local `main` Git project with a minimal initial checkpoint and no remote, installs the kit in a second verified checkpoint, and leaves the project ready for ordinary governed work
+
+#### Scenario: Temporary source would be inside the target
+- **WHEN** canonical containment or link-safe resolution cannot prove the proposed clone root is outside the target
+- **THEN** the utility stops before cloning or target inspection and creates no ignored or unignored nested source directory
+
+#### Scenario: Owner approves the recommended plan
+- **WHEN** the owner confirms the exact displayed plan and recomputation finds no drift
+- **THEN** the utility completes only that route through the existing engine, creates and verifies one local checkpoint, and removes its unchanged temporary source clone
+
+#### Scenario: Owner cancels or cleanup becomes unsafe
+- **WHEN** the owner declines mutation or the temporary clone changes identity or type
+- **THEN** cancellation leaves the target unchanged and removes the safely owned clone, while cleanup uncertainty retains only the uncertain clone and reports it without recursive deletion

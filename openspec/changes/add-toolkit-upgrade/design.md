@@ -7,6 +7,12 @@ truthful installed state to a later source release. Its generic setup path also
 inherits hosted-target and mandatory-worktree assumptions from the original
 Finance acceptance run.
 
+The first owner walkthrough of the implemented quickstart failed before
+assessment because it required manually exporting and debugging a target path
+variable. Documentation cannot turn that internal orchestration surface into a
+usable installer. The corrected design adds one thin public coordinator while
+retaining Toolkit Sync as the sole assessment/apply engine.
+
 The product-ready loop is smaller than generalized migration:
 
 ```text
@@ -33,6 +39,9 @@ overlaps workflow inventory and must requalify after this change executes.
   isolation explicitly.
 - Preserve project/Git state and make success depend on verified `HEAD`.
 - Prove the real install-to-upgrade loop in Finance.
+- Provide one interactive command that obtains the exact source, identifies
+  the target, recommends the eligible route, preserves exact mutation gates,
+  and completes and verifies the approved operation.
 
 **Non-Goals:**
 
@@ -40,9 +49,9 @@ overlaps workflow inventory and must requalify after this change executes.
   divergent wrappers, repository archaeology, candidate/disposition/merge
   planning, semantic-review workers, private assessment-packet protocols, or
   generic `no-safe-plan` machinery.
-- Repository templates, hosting/remote changes, source auto-selection, release
-  automation, global package mutation, product work, destructive recovery,
-  push, or publication.
+- Repository templates, hosting/remote changes, moving-branch source
+  selection, release automation, global package mutation, product work,
+  destructive recovery, push, registry publication, or publication.
 
 ## Decisions
 
@@ -54,6 +63,44 @@ explicit `install-assess`, `install-apply`, `upgrade-assess`, and
 `upgrade-apply` modes. Assessment validates one supported current predecessor
 and derives exact operations; apply replays them. Unsupported state stops with
 focused guidance rather than invoking a migration planner.
+
+### Put one thin bootstrap coordinator in front of Toolkit Sync
+
+Package one `osgk` executable locally as `@domestic0641/osgk`. The executable
+owns only interaction and orchestration: target selection, exact temporary
+source acquisition, route recommendation, concise disclosure, plan-bound
+confirmation, delegation to the existing engine, exact staging/checkpoint
+verification, and safe temporary cleanup. It does not reimplement classifier,
+plan, payload, OpenSpec, preservation, or upgrade behavior and therefore is not
+a second installer engine.
+
+The command accepts an optional target and otherwise prompts with the current
+directory as default. It needs no environment variable, prepared source clone,
+helper JSON, copied plan ID, or agent-authored shell sequence. A locally packed
+artifact proves the experience in this change. Registry publication and its
+visibility remain a separate external decision.
+
+Each package release embeds one exact canonical source commit and tree. The
+coordinator creates an unpredictable identity-bound root under the operating
+system temporary directory, proves canonical containment outside the target,
+clones only the canonical repository, checks out the embedded commit detached,
+and verifies remote identity, commit, tree, and clean state. It stops before
+clone creation if the root could resolve inside the target; it never edits
+`.gitignore` to hide a nested clone. Cleanup compares marker, type, device, and
+inode, follows no links, removes only the unchanged owned root after every safe
+terminal outcome, and retains and reports it on uncertainty. Ordinary npm
+cache is disclosed but is not the source clone or a cleanup target.
+
+Invocation authorizes this bounded bootstrap lifecycle and the contained
+generation canary so the next human decision is meaningful: after assessment,
+the coordinator recommends create/install, install, upgrade, or unsupported
+and displays the exact plan in plain language. For an absent target, it first
+obtains approval for directory creation, `main` Git initialization, a minimal
+README, and a command-scoped-identity initial commit; only that real checkpoint
+allows an exact clean-install plan to be calculated and presented as the
+second meaningful approval in the same utility run. Existing install and
+upgrade need only their exact plan confirmation. Noninteractive operation
+fails closed unless it supplies every applicable confirmation contract.
 
 ### Make invocation the assessment authority
 
@@ -141,7 +188,8 @@ every later consumer fails closed and recovery needs new authority.
 
 ### Publish and test three exact pathways
 
-Add `.openspec-kit/docs/getting-started.md` with:
+Make the single locally packed utility the primary entry point in
+`.openspec-kit/docs/getting-started.md` for:
 
 1. fail-closed local repo creation and install, using command-scoped Git
    identity and no remote;
@@ -151,14 +199,16 @@ Add `.openspec-kit/docs/getting-started.md` with:
 Add `.openspec-kit/docs/toolkit-upgrade.md` for predecessor recognition,
 assessment, mutation approval, replay, topology, checkpoint success,
 unsupported-state stop, and recovery. Update source/kit README and docs index
-links. Execute shell blocks directly; test helper mechanics separately; use a
-fresh reader and Human Acceptance for prompt/gate comprehension.
+links. Execute the locally packed command directly; test helper mechanics
+separately; use a fresh reader and Human Acceptance for target selection,
+recommendation, prompt/gate comprehension, and temporary cleanup.
 
 ### Sequence source and Finance proof without hidden authority
 
-Finish source implementation/disposable evidence and freeze an immutable source
-checkpoint. Invoking Toolkit Sync for Finance then authorizes its read-only
-assessment. Exact Finance mutation still needs separate approval. If Finance is
+Finish the local package, bootstrap integration evidence, and immutable
+embedded source checkpoint. Invoking the utility for Finance then authorizes
+temporary source acquisition and its read-only assessment. Exact Finance
+mutation still needs separate approval. If Finance is
 not a valid recognized predecessor, stop and report incomplete real-use proof;
 do not expand into messy migration. After successful upgrade, one product
 governed action needs separate authority. Link only portable evidence back to a
@@ -169,9 +219,10 @@ source successor.
 ### Add the three-path quickstart
 
 - **Location/action:** ADD `.openspec-kit/docs/getting-started.md`.
-- **Content:** prerequisites, exact commands/prompts, source/target separation,
-  invocation-authorized assessment, mutation stop, expected result, and links.
-- **Proof:** executable shell blocks, helper integrations, fresh-reader review,
+- **Content:** one locally packable `npx` command, target selection, automatic
+  route recommendation, invocation-authorized bootstrap/assessment, mutation
+  stop, temporary-source cleanup, expected result, and links.
+- **Proof:** local package execution, helper integrations, fresh-reader review,
   and Human Acceptance 1.
 
 ### Add the focused upgrade guide
@@ -193,6 +244,19 @@ source successor.
 
 ## Risks / Trade-offs
 
+- **The public command needs a distribution channel.** This change builds and
+  tests a local npm package without publishing it. Registry publication,
+  visibility, credentials, naming availability, and release operations remain
+  separately approved external work.
+- **Bootstrap downloads and executes code.** Package version, canonical source
+  commit/tree, source identity, detached checkout, and fresh runtime checks
+  bind the trust chain. Network or verification failure stops before target
+  writes.
+- **Temporary cleanup can be unsafe.** Link-safe identity checks remove only
+  the unchanged root created by the invocation; uncertainty retains and
+  reports it. The utility never puts its clone in the target or hides it with
+  ignore mutation.
+
 - **Unsupported existing repositories cannot upgrade now.** This is deliberate:
   fail closed and preserve messy migration as future work.
 - **Direct mutation makes failure visible in the active checkout.** Clean
@@ -211,8 +275,11 @@ source successor.
 3. Implement recognized-current assessment, unsupported-state refusal,
    deterministic apply, HEAD-bound success, failure, and recovery.
 4. Publish and test quickstart, installation correction, and upgrade guide.
-5. Complete disposable proof and freeze an immutable source checkpoint.
-6. Invoke Finance assessment; if recognized, obtain exact mutation approval,
+5. Build and locally pack the bootstrap coordinator; prove target selection,
+   temporary source acquisition/cleanup, route recommendation, approval,
+   delegation, checkpointing, and failure behavior.
+6. Complete disposable proof and freeze an immutable package/source checkpoint.
+7. Invoke Finance through the utility; if recognized, obtain exact mutation approval,
    apply/checkpoint/verify, and link portable evidence. Otherwise stop.
-7. Run review and request Human Acceptance. Any target recovery needs new exact
+8. Run review and request Human Acceptance. Any target recovery needs new exact
    authority.

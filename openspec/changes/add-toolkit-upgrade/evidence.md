@@ -13,6 +13,171 @@
 - **Target access:** None. Archived source-side Finance installation evidence
   was read; the earlier Plan Review scope breach was not used as evidence.
 
+## Plan-changing Human Acceptance finding: single utility required
+
+- **Source:** Owner walkthrough after source checkpoint `5ef58c7`.
+- **Observed result:** The documented upgrade preparation required the owner to
+  export a target-path environment variable and invoke several Git checks.
+  Literal `~` and a leading colon produced repeated path failures before
+  assessment. The owner classified the experience as “a nightmare” and
+  required one utility that acquires its own source, identifies the target,
+  recommends the route, obtains approval, and completes the operation.
+- **Material claim:** Verified. The engine is capable but its manual
+  environment-variable, agent-prompt, canary-summary, plan-ID, apply, staging,
+  and checkpoint orchestration is not a usable product interface. Automated
+  shell correctness and the earlier fresh-reader pass did not predict this
+  owner failure.
+- **Owner correction:** Accept a locally packable `@domestic0641/osgk`
+  bootstrap utility. It accepts or prompts for the target; creates a verified
+  exact canonical source clone in an identity-bound operating-system temporary
+  directory outside the target; recommends create-and-install, install,
+  recognized-current upgrade, or unsupported; presents plain-language exact
+  approval gates; delegates to the existing engine; verifies checkpoints; and
+  safely removes its temporary clone. An absent target is created as a local
+  `main` Git project with no remote under a first exact creation approval, then
+  receives the kit under the knowable exact install-plan approval in the same
+  utility run.
+- **Cleanup correction:** The normal utility never clones inside the target.
+  Canonical containment uncertainty stops before clone creation, so it never
+  edits `.gitignore` to hide bootstrap state. Cleanup is marker/type/device/
+  inode-bound and retains/reports uncertainty. Ordinary npm cache is disclosed
+  but is not the source clone.
+- **Distribution boundary:** Construct and test the package locally. Registry
+  publication, visibility, credentials, and release remain separately approved
+  external actions and are not authorized here.
+- **Stage 2 disposition:** `accept`; `plan correction`. This remains roadmap
+  item 10's same three production pathways and reuses the sole Toolkit Sync
+  engine, so no roadmap-layer effect or second outcome is introduced. It
+  changes proposal, installation/upgrade requirements, design, tasks,
+  documentation/evidence expectations, canary authority, packaging, tests, and
+  Finance execution order. Route through Change Update, then Plan Review,
+  Change Execute, and Change Review.
+- **Archive applicability:** OpenSpec 1.8.0 Show reports fourteen delta
+  requirements. Every modified installation requirement retains its accepted
+  scenario set. The trusted-source requirement explicitly replaces the
+  accepted separate canary approval with invocation-authorized bootstrap and
+  canary effects while preserving target-mutation approval; the added
+  bootstrap requirement owns the new source-clone, interaction, project-
+  creation, cleanup, and delegation behavior. Unmodified accepted runtime,
+  payload/integration, linked-checkpoint, and prior Finance-installation
+  requirements remain applicable. `skip_specs` remains absent and strict
+  validation passes.
+- **Target effects:** Preparation read only bounded Git metadata after the
+  owner named Finance. It did not run recognized-current content assessment,
+  clone a source, write Finance, stage, commit, change a remote, or begin
+  product work.
+
+## Bootstrap correction Plan Review
+
+- **Entry/baseline:** Automatic Change Update return. Immutable run base and
+  prior engine checkpoint `5ef58c7`; reviewed working commit `38897ab`, tree
+  `88fad16a566ba3d31eb1a07337c27931627552b4`; six changed plan/record paths.
+- **Preflight:** `effectively new` coverage and `Deep challenge`. The public
+  interface, package/source trust chain, temporary cleanup, project creation,
+  approval sequence, failure behavior, evidence, and acceptance interact
+  materially. Roadmap outcome, narrow compatibility, sole engine, no target
+  remote, bounded reads, exact target mutation approval, topology, and no messy
+  migration remain preserved.
+- **Reviewer profile:** `stage-1-reviewer`; Codex producer resolved by the
+  current-config helper as `gpt-5.6-sol` with medium reasoning. Mapping selected
+  and requested `gpt-5.6-sol` with high reasoning in one fresh-context,
+  read-only subagent. The host did not independently expose actual reviewer
+  model/reasoning, so both actual fields are unknown. No override or fallback.
+- **Explore:** The isolated reviewer applied the required read-only Deep
+  Explore stance to the frozen packet and returned seven advisory findings;
+  it wrote nothing and was not resumed.
+
+### Review Finding 1: Source pin and acquisition sequence is circular/unavailable
+
+- **Assessment:** Verified, high confidence. A tracked package cannot embed the
+  hash of the same source commit that contains the value, and a local unpushed
+  checkpoint cannot be fetched from GitHub while push/publication is excluded.
+- **Disposition:** `accept`; `plan correction`. Finalize one immutable source
+  checkpoint first. In a separate temporary packaging stage, generate a Git
+  bundle and release manifest containing that commit/tree and bundle digest,
+  then pack/hash the tarball. Do not commit the generated artifact or require a
+  push. The utility clones the verified bundled repository into its temporary
+  root. Route through Change Update after the roadmap pointer correction.
+
+### Review Finding 2: Local packing does not prove public acquisition
+
+- **Assessment:** Verified, high confidence. A local tarball proves the command
+  only after the owner obtains that tarball; it does not prove npm discovery or
+  internet delivery.
+- **Disposition:** `accept`; `plan correction`. Evidence and docs must say “one
+  command after obtaining the verified local package artifact.” Local pack,
+  tarball integrity, and interaction are in scope. Registry name availability,
+  publication, public/private access, and end-to-end internet acquisition stay
+  unproved and separately authorized.
+
+### Review Finding 3: Source acquisition precedes contained Git
+
+- **Assessment:** Verified, high confidence. Post-clone identity checks cannot
+  undo ambient URL rewrites, credentials, prompts, filters, or callbacks.
+- **Disposition:** `accept`; `plan correction`. Use no runtime network Git in
+  the locally packed path. Verify the package manifest and bundle digest, then
+  run the first bundle-clone Git command and every later Git command inside the
+  contained environment. Reject submodules, alternate-object mechanisms,
+  filters/transforms, unsafe configuration, unexpected refs/objects, and
+  checkout callbacks before executing the incoming helper.
+
+### Review Finding 4: Root identity does not prove recursive cleanup
+
+- **Assessment:** Verified with medium-high confidence. Root inode/type checks
+  alone do not prevent descendant replacement or a check-to-delete race.
+- **Disposition:** `accept`; `plan correction`. State the supported local-user,
+  non-concurrent-adversary threat model. Inventory descendants without
+  following links, reject links, mounts/device changes, unexpected types, and
+  identity drift, remove bottom-up only when the complete owned tree still
+  matches, and retain/report any uncertainty. Test descendant/link/device
+  substitution. Do not claim protection from a privileged concurrent attacker.
+
+### Review Finding 5: Noninteractive approval contract is undefined
+
+- **Assessment:** Verified, high confidence. No flag/token schema could bind
+  both the absent-target creation gate and later install plan.
+- **Disposition:** `accept`; `plan correction`. Remove noninteractive mutation
+  from this release. Require a TTY and exact interactive, plan-bound
+  confirmations; reject `--yes`, piped blanket approval, stale IDs, and
+  noninteractive mutation. Tests may inject the interaction adapter directly
+  without creating a public bypass.
+
+### Review Finding 6: New-project failure can strand a partial target
+
+- **Assessment:** Verified, high confidence. Failure between directory creation
+  and the first commit would make the next invocation neither absent-target nor
+  clean-install eligible.
+- **Disposition:** `accept`; `plan correction`. After the exact creation
+  approval, build and verify the minimal `main` repository in an unpredictable
+  identity-bound sibling path on the target filesystem, then atomically rename
+  it to the still-absent target. Failure before rename safely removes or retains
+  only the owned sibling under the cleanup contract; target appearance is the
+  final creation effect. Test every boundary and rename/containment failure.
+
+### Review Finding 7: Roadmap lifecycle pointer is stale
+
+- **Assessment:** Verified, high confidence. Item 10 still points to the earlier
+  classifier/predecessor correction even though that work executed at
+  `5ef58c7` and the current blocker is bootstrap usability.
+- **Disposition:** `accept`; `roadmap correction`. Update only item 10 status
+  and the next governed action to the bootstrap correction/Plan Review route.
+  The item outcome, three pathways, dependencies, boundaries, item 11
+  relationship, and messy-upgrade exclusion remain unchanged. Route Roadmap
+  Develop before the consolidated Change Update.
+
+### Stage 2 result and route
+
+- **Result:** `Correction required`. Findings 1–6 require one consolidated
+  complete-plan correction; Finding 7 requires the owning roadmap lifecycle
+  first. The existing implementation remains paused and no prior acceptance or
+  source-ready claim is restored.
+- **Route:** Finalize this reviewed correction checkpoint; Roadmap Develop
+  updates only the stale lifecycle pointer; Change Update reconciles Findings
+  1–6; automatic Plan Review rechecks the corrected plan. Stable review then
+  returns to Change Execute under the owner's still-applicable utility
+  direction. Finance assessment and mutation remain prohibited until the new
+  source-ready artifact exists.
+
 ## Automated Evidence 1: Recognized-current assessment is exact and read-only
 
 - **Implementation:** `.openspec-kit/bin/toolkit-sync.mjs` now exposes distinct
@@ -69,6 +234,12 @@
   pending exact target invocation and mutation approval.
 
 ## Automated Evidence 3: Three quickstart paths are executable
+
+- **Correction status:** The shell blocks and helper integrations below passed
+  for the initial engine checkpoint, but the owner walkthrough invalidated
+  them as sufficient product-interface evidence. Corrected Evidence 3 must pack
+  and run the single utility across create-and-install, existing install,
+  recognized-current upgrade, and unsupported recommendation paths.
 
 - **Documents:** Added `.openspec-kit/docs/getting-started.md` and
   `.openspec-kit/docs/toolkit-upgrade.md`; replaced stale Finance-specific
@@ -164,18 +335,20 @@
   unsupported-state refusal, deterministic replay, and incoming-source trust:
   helper recognition/manifest functions, skill decision path, upgrade guide,
   and v1/v2/sentinel/refusal integrations.
-- Tasks 1.1–5.3 are complete in this source delivery. Tasks 6.1–7.3 remain
-  pending because they require the separately invoked Finance assessment,
-  exact target mutation Direction, linked evidence, final review, and later
-  acceptance steps.
+- Tasks 1.1–5.4 are complete in the initial engine delivery. Tasks 5.5–5.14
+  now own the approved bootstrap correction. Tasks 6.1–7.3 remain pending for
+  the utility-driven Finance assessment, exact target mutation Direction,
+  linked evidence, final review, and later acceptance steps.
 
 ## Source-ready checkpoint
 
-Tasks 1.1–5.4 are completed by the immutable `execute:` checkpoint that
-contains this record. Its exact commit and tree are verified immediately after
-creation and reported in the execution handoff. No Finance assessment, target
-mutation, acceptance, Change Review, completion, archive, push, publication,
-deployment, or cleanup is included.
+Tasks 1.1–5.4 were completed by immutable engine checkpoint `5ef58c7`. The
+owner walkthrough then invalidated that checkpoint as the final source-ready
+product interface. It remains the immutable predecessor for the approved
+bootstrap correction; tasks 5.5–5.14 now own the corrected source-ready
+package/engine successor. No Finance assessment, target mutation, acceptance,
+Change Review, completion, archive, push, publication, deployment, or cleanup
+is included in `5ef58c7`.
 
 Immediately before checkpoint creation, the focused Toolkit Sync and
 quickstart suite passed 12/12 and the complete source suite passed 60/60.

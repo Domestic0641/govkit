@@ -7,6 +7,12 @@ Closing the first production loop requires three clear paths: create a local
 Git repository and install, install into an existing clean repository, and
 upgrade a recognized current installation.
 
+The first owner walkthrough showed that documentation plus environment
+variables and agent prompts is not a usable product entry point. The loop also
+requires one interactive utility that obtains its own trusted source, asks for
+the target, recommends the eligible route, preserves the mutation gate, and
+completes the approved operation.
+
 General migration across unknown historical versions, Roadmap Kit state,
 damaged or partial installs, and divergent wrapper skills is not required for
 that loop and is deferred to the messy/variant-upgrade future idea.
@@ -43,6 +49,15 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   local creation/install, existing clean install, and recognized-current
   upgrade. Publish focused upgrade detail at
   `.openspec-kit/docs/toolkit-upgrade.md` and update all entry links.
+- Add one locally packable `@domestic0641/osgk` bootstrap utility. One `npx`
+  invocation asks for or accepts the target, creates and verifies an exact
+  canonical source clone in an identity-bound operating-system temporary
+  directory outside the target, classifies the target, recommends install or
+  recognized-current upgrade, or creates a new local Git project and then
+  installs the kit. It presents one plain-language approval per knowable
+  mutation boundary, delegates installation/upgrade to the existing Toolkit
+  Sync engine, verifies each local checkpoint, and safely removes its temporary
+  clone. Registry publication remains a separate external action.
 - Prove disposable setup paths and one real recognized-current Finance upgrade.
 
 ## Capabilities
@@ -63,7 +78,8 @@ that loop and is deferred to the messy/variant-upgrade future idea.
 ## Impact
 
 - `.agents/skills/osgk-toolkit-sync/SKILL.md` and
-  `.openspec-kit/bin/toolkit-sync.mjs`.
+  `.openspec-kit/bin/toolkit-sync.mjs`, plus the thin bootstrap entry point and
+  local package metadata.
 - Versioned plan/state, recognized-current classification, replay,
   preservation, checkpoint, failure, and recovery contracts under
   `.openspec-kit/config/`.
@@ -80,7 +96,8 @@ that loop and is deferred to the messy/variant-upgrade future idea.
 - Excluded: unknown/legacy/damaged/partial migration, Roadmap Kit archaeology,
   candidate/disposition or merge engines, private assessment-packet workflows,
   semantic-review agents, generic compatibility matrices, repository templates,
-  hosted-repository creation, remote mutation, release automation, product
+  hosted-repository creation, remote mutation, registry publication, release
+  automation, product
   change, destructive recovery, push, or publication.
 
 ## Evidence and Acceptance Plan
@@ -107,12 +124,15 @@ that loop and is deferred to the messy/variant-upgrade future idea.
 
 ### Automated Evidence 3: Three quickstart paths are executable
 
-- **Check:** Execute fail-closed shell setup blocks and separately exercise
-  helper assessment/apply integrations for a new local target, existing clean
-  target, and valid recognized-current target.
+- **Check:** Pack the bootstrap locally, invoke it through `npx` against a new
+  local target, existing clean target, and valid recognized-current target,
+  and separately exercise helper assessment/apply integrations.
 - **Expected result:** No target needs GitHub, source and target remain distinct,
-  direct branch is normal, worktree isolation is explicit, assessment needs no
-  second read approval, and mutation still stops for exact approval.
+  no environment variable or manual helper argument is required, the temporary
+  clone remains outside the target and is safely removed, route recommendation
+  is correct, direct branch is normal, worktree isolation is explicit,
+  assessment needs no second read approval, and mutation still stops for exact
+  approval.
 
 ### Automated Evidence 4: Finance closes the real upgrade loop
 
@@ -134,8 +154,9 @@ that loop and is deferred to the messy/variant-upgrade future idea.
 
 ### Human Acceptance 1: The three pathways are clear
 
-- **Observation:** The owner reviews or follows the exact commands, prompts,
-  assessment behavior, mutation stop, and expected result for all three paths.
+- **Observation:** The owner invokes the single utility and reviews its target
+  selection, route recommendation, prompts, assessment behavior, mutation
+  stop, temporary-source cleanup, and expected result for all three paths.
 - **Expected result:** A new owner can create/install locally, install into an
   existing clean repo, or upgrade a recognized current repo without GitHub or
   redundant read approval.
@@ -147,5 +168,6 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   approval, preservation proof, verified checkpoint/state, and one separately
   authorized governed action in Finance.
 - **Expected result:** The owner can identify what was read, what changed, why
-  it was safe, and where mutation authority began.
+  it was safe, where mutation authority began, and whether the single-command
+  experience is suitable for repeated use.
 - **Timing:** After stable Change Review and before acceptance.

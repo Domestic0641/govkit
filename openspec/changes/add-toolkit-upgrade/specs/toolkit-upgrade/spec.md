@@ -8,11 +8,16 @@ Governance Kit installation to one exact incoming source release.
 ### Requirement: Toolkit Sync invocation authorizes read-only upgrade assessment
 Upgrade SHALL run from a clean canonical source checkout whose sanitized
 identity is exactly `Domestic0641/openspec-governance-kit`, never from the
-target's installed helper. It SHALL bind the incoming source commit/tree and
-require fresh exact OpenSpec runtime admission.
+target's installed helper. The public bootstrap utility SHALL obtain that
+checkout in its identity-bound operating-system temporary directory at the
+exact commit/tree embedded by the locally packed utility release; direct skill
+invocation MAY instead name an already prepared canonical source. Both routes
+SHALL bind the same incoming source commit/tree and require fresh exact
+OpenSpec runtime admission.
 
-When the owner invokes Toolkit Sync and names one distinct target Git
-repository, that invocation SHALL authorize one versioned
+When the owner invokes the bootstrap utility or Toolkit Sync and identifies
+one distinct target Git repository, that invocation SHALL authorize source
+acquisition, the contained generation canary, and one versioned
 `recognized-current-assessment/v1` manifest. The manifest SHALL be derived
 mechanically from the supported installed-state fields plus the exact incoming
 and recorded predecessor distribution manifests. It SHALL allow
@@ -36,7 +41,11 @@ arbitrary refs, credentials, and product contents out of durable public
 evidence and unredacted diagnostics.
 
 Invocation SHALL authorize no target mutation, staging, checkpoint, recovery,
-remote change, package mutation, push, publication, or product work.
+remote change, global package installation, unrelated package mutation, push,
+publication, or product work. Explicit local or registry-backed `npx`
+invocation MAY use ordinary npm download/cache behavior disclosed by the
+bootstrap contract; that behavior grants no repository or global-install
+authority.
 
 #### Scenario: Named target is assessed
 - **WHEN** the owner invokes Toolkit Sync from the trusted source and names a distinct target repository
@@ -45,6 +54,10 @@ remote change, package mutation, push, publication, or product work.
 #### Scenario: Installed helper differs from incoming source
 - **WHEN** the valid target contains an older Toolkit Sync helper than the incoming release
 - **THEN** the exact incoming source helper remains authoritative and the installed copy receives no execution trust
+
+#### Scenario: Bootstrap obtains the incoming source
+- **WHEN** the owner invokes the locally packed utility without preparing a source checkout
+- **THEN** it creates a link-safe temporary clone outside the target, verifies the release-pinned canonical source commit/tree, executes only that incoming helper, and safely removes the clone after the operation
 
 #### Scenario: Unrelated product sentinel exists
 - **WHEN** a non-allowlisted product file records whether it was opened during assessment
@@ -139,6 +152,10 @@ disclosure, immutable source, both plan identities, predecessor, every ordered
 write, runtime, selected tools/roots, exact private topology, validation,
 checkpoint, failure report, and recovery boundary. Invocation and assessment
 SHALL NOT grant apply authority.
+The bootstrap utility SHALL present those facts in one plain-language
+interactive disclosure and bind the owner's exact confirmation to both plan
+identities. It SHALL not require the owner to copy plan IDs, construct JSON,
+or invoke assessment/apply helper modes manually.
 
 Normal apply SHALL mutate the exact clean current target branch after unchanged
 replay, use the contained Git environment, stage exact approved paths, and
@@ -192,9 +209,10 @@ checkpoint at target `HEAD`; every later consumer SHALL fail closed otherwise.
 - **THEN** upgrade reports no success and retains exact non-destructive failure/recovery evidence
 
 ### Requirement: Finance proves the recognized-current production loop
-Change Execute SHALL finalize an immutable source checkpoint before Finance
-assessment. Under owner invocation, Toolkit Sync MAY perform the read-only
-Finance assessment without another read approval. It SHALL require exact
+Change Execute SHALL finalize an immutable locally packable utility release
+and embedded source checkpoint before Finance assessment. Under owner
+invocation, the utility MAY acquire its temporary source and perform the
+read-only Finance assessment without another read approval. It SHALL require exact
 mutation Direction before apply, preserve the original checkout and every
 existing worktree/common-Git fact, upgrade only from Finance's valid recorded
 installation predecessor, checkpoint the exact result, and link privacy-safe
@@ -205,7 +223,7 @@ verified afterward; the governed product action requires separate authority.
 Planning and source execution SHALL grant no target mutation or product work.
 
 #### Scenario: Finance recognized-current upgrade succeeds
-- **WHEN** Finance has a valid recognized predecessor and the owner approves the unchanged mutation plan
+- **WHEN** the single utility recognizes Finance's valid predecessor and the owner approves the unchanged mutation plan
 - **THEN** it records exact incoming provenance at verified `HEAD`, preserves project and Git state, and remains stopped before unapproved product work
 
 #### Scenario: Finance is not a valid current predecessor
