@@ -1150,3 +1150,54 @@ historical evidence and is not the current recommendation.
   The already-authorized next route is one Change Update for corrected-plan
   Review Findings 1–5, returning automatically to Plan Review. Roadmap Review
   starts neither mutation nor target access.
+
+## Narrow toolkit upgrade to the production loop
+
+- **Run:** `roadmap-develop-narrow-toolkit-upgrade-2026-08-09`.
+- **Entry/authority:** Automatic Roadmap Review from the frozen authoring
+  handoff implementing the owner Direction recorded in Plan Review at
+  `7773c98`.
+- **Authoring result:** Working commit `c928b30` narrows item 10 to local
+  creation, existing clean installation, and valid recognized-current upgrade;
+  makes skill invocation the read-only assessment authority; retains exact
+  mutation approval, Finance proof, topology/preservation/recovery, and
+  documentation; removes varied-target proof; and records messy/variant
+  migration as an unapproved future idea.
+- **Changed paths:** `roadmaps/openspec-governance-kit-v1-roadmap.md` and
+  `roadmaps/future-ideas.md` only. Item order, accepted predecessors, item 11
+  dependency, distinct source/target, no target remote requirement, direct or
+  optional-worktree topology, and no inferred write/product authority remain.
+- **Baseline/current:** Stable roadmap `46e5f7e`; owner review `7773c98`;
+  working commit `c928b30`, tree `a2c1096`.
+
+### Preflight, Stage 1, and Stage 2
+
+- **Provenance/coverage/rigor:** `automatic`, `bounded`, Focused challenge,
+  context-integrated. The owner chose the exact product-ready boundary and the
+  correction removes architecture, targets, and risk rather than adding an
+  independent active outcome.
+- **Sufficiency challenge:** Valid recognized-current upgrade closes the loop
+  created by installation: install one recorded release, assess the same
+  truthful installed state from a later exact source, approve mutation, and
+  verify the successor. Unknown/damaged migration is not necessary to prove
+  that loop and would require materially different ownership and merge logic.
+- **Authority challenge:** Invocation is a clear owner act for read-only
+  assessment of the named target. It does not grant mutation, recovery,
+  product work, remote changes, push, or publication. Assessment/apply drift
+  still invalidates mutation approval.
+- **Deferral challenge:** The future idea records possible value, why it is not
+  needed now, evidence-based reconsideration, and example repositories without
+  activating a roadmap item or granting access. No roadmap dependency remains
+  on `finance-tracker` or `dagster-etl`.
+- **Stage 1 result:** No material finding. The narrowed item remains one
+  sufficient production outcome with proportional real proof.
+- **Stage 2:** `accept resolution`; no additional roadmap correction or owner
+  choice remains.
+- **Validation:** Exact item/decision/trigger/guard/pointer inspection, local
+  link inspection, `git diff --check`, and current change status inspection
+  pass. The OpenSpec plan intentionally remains stale until its routed Change
+  Update; that expected mismatch is not roadmap instability.
+- **Result:** Stable Active item under plan correction. Amend this review into
+  the safe unpublished `roadmap:` commit. The next action is the already
+  authorized consolidated Change Update; no implementation or target access is
+  started by Roadmap Review.

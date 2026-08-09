@@ -140,13 +140,33 @@ rationale live in the
   limitation: the entry is preserved as a hypothesis, not a reviewed
   recommendation or active-roadmap commitment.
 
+## Messy and variant Governance Kit upgrades
+
+- **Possible value:** Assess and migrate repositories containing unknown or
+  historical Governance Kit versions, Roadmap Kit state, damaged or partial
+  installations, locally divergent wrapper skills, and project-specific
+  OpenSpec or roadmap conflicts without overwriting project-owned work.
+- **Why not now:** The first production loop needs only new/clean installation
+  and upgrade of a valid recognized current installation. Generalized
+  repository archaeology, ownership inference, merge/disposition planning,
+  private inspection transport, and multi-project compatibility proof would
+  delay that loop and substantially enlarge its security and recovery surface.
+- **Reconsider when:** Recognized-current upgrade is accepted and real
+  unsupported repositories show recurring, materially similar migration needs.
+  Start from current target evidence; decide whether bounded adapters, manual
+  migration guidance, or a separate migration framework is justified. Do not
+  infer read, write, recovery, or compatibility authority from this entry.
+- **Prior examples:** `finance-tracker` and `dagster-etl` remain possible future
+  evidence targets only after fresh owner selection; they are not acceptance
+  dependencies for V1 toolkit upgrade.
+
 ## Session audit disposition
 
 - **Already owned by active V1:** point-form skills and managed instructions,
   the visible frame and compact footer, shared human/reviewer assessment,
   bounded post-mutation review, owner-response re-entry, the maintained
   Markdown flowchart, installation, upgrade, and improvement capture.
-- **Preserved beyond V1:** the five entries above. Cost and model choice is
+- **Preserved beyond V1:** the six entries above. Cost and model choice is
   evidence for non-review worker evolution rather than a separate product.
 - **Rejected launch mechanisms, not catalog candidates:** hidden controller or
   session state, phase mutex, worker per command, nested workers, isolating
