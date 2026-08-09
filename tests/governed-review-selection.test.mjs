@@ -102,8 +102,8 @@ test('bounded and human review never dispatch while automatic complete passes re
   }
 
   for (const capability of ['change-review', 'plan-review', 'roadmap-development']) {
-    const delta = await readFile(`openspec/changes/govern-review-agent-selection/specs/${capability}/spec.md`, 'utf8');
-    const firstResult = delta.match(/#### Scenario: Owner directly requests first-[\s\S]*?(?=\n#### Scenario:|$)/)?.[0] ?? '';
+    const acceptedSpec = await readFile(`openspec/specs/${capability}/spec.md`, 'utf8');
+    const firstResult = acceptedSpec.match(/#### Scenario: Owner directly requests first-[\s\S]*?(?=\n#### Scenario:|$)/)?.[0] ?? '';
     assert.match(firstResult, /coverage is recorded as `new` and Stage 1 is context-integrated/, `${capability} changes first-result coverage`);
     assert.doesNotMatch(firstResult, /invocation is bounded/, `${capability} conflates coverage with context ownership`);
   }

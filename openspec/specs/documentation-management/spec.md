@@ -463,56 +463,98 @@ fallback. The owning execution or standalone documentation workflow SHALL
 retain timing, comment disposition, correction handling, and evidence
 placement.
 
-A fresh-reader observation SHALL remain a documentation copy-and-comprehension
-check outside Roadmap, Plan, and Change Review. It SHALL NOT be described as
-lifecycle Stage 1 or share lifecycle review findings, records, routing, or
-acceptance ownership merely because it uses the neutral profile interface.
+A fresh-reader observation SHALL remain a documentation
+copy-and-comprehension check outside Roadmap, Plan, and Change Review. It SHALL
+NOT be described as lifecycle Stage 1 or share lifecycle review findings,
+records, routing, or acceptance ownership merely because it uses the neutral
+profile interface.
 
-The profile configuration, not the documentation standard or consuming skill,
-SHALL map a harness to requested model and reasoning settings. The initial
-Codex mapping SHALL request `gpt-5.6-terra` with low reasoning for an ordinary
-bounded passage; SHALL escalate to medium reasoning for routing-, permission-,
-safety-, or relationship-heavy passages; and MAY escalate to the
-`stage-1-reviewer` capability floor when the passage cannot otherwise be
-assessed reliably. Selection SHALL remain the fastest, lowest-cost available
-configuration suitable for the actual reader task.
+The shared profile standard, not the documentation standard or consuming
+skill, SHALL map a harness to requested model and reasoning settings. For
+Codex, the selected fresh reader SHALL be `gpt-5.6-terra` with low reasoning
+for every producer row. The selector SHALL NOT compute a producer-relative
+downgrade, infer a different model from document complexity, or escalate
+reasoning automatically. If a passage cannot be assessed reliably at that
+profile, the governing workflow SHALL route the consequential concern to its
+proper review owner rather than turn fresh reading into lifecycle review.
 
-The governing workflow SHALL record profile, harness, requested and actual
-model and reasoning when known, escalation or override, fallback, findings,
-and limitations. If the host cannot honor the requested selector, it SHALL use
-the best suitable context-isolated fallback or the documentation standard's
-labeled simulated-reader path and SHALL NOT claim that the requested
-configuration ran.
+The governing workflow SHALL record profile, harness, selected, requested,
+and actual model and reasoning when known, fallback, findings, and limitations.
+If the host cannot honor the requested selector, it SHALL use the best suitable
+context-isolated configured fallback or the documentation standard's labeled
+simulated-reader path and SHALL NOT claim that the requested configuration ran.
 
 The configuration schema SHALL permit a future Pi Agent or other harness
 mapping to implement the same `fresh-reader` profile without changing the
-reader packet, rubric, workflow authority, or comment disposition. This
-change SHALL deliver and claim support only for Codex.
+reader packet, rubric, workflow authority, or comment disposition. This change
+SHALL deliver and claim support only for Codex. A harness without an
+authoritative reader mapping SHALL report the configuration gap rather than
+infer a selector.
+
+#### Scenario: Producer uses Sol xhigh
+
+- **WHEN** documentation produced by `Sol xhigh` is sent to a Codex fresh
+  reader
+- **THEN** the selected reader is `Terra low`
+
+#### Scenario: Producer uses Luna low
+
+- **WHEN** documentation produced by `Luna low` is sent to a Codex fresh
+  reader
+- **THEN** the selected reader is still `Terra low`
+
+#### Scenario: Harness reports a different actual reader
+
+- **WHEN** the requested fresh reader is `Terra low` but the harness reports a
+  different actual configuration
+- **THEN** the evidence preserves selected, requested, and actual values
+
+#### Scenario: No separate reader is available
+
+- **WHEN** the documentation workflow uses its allowed simulated-reader
+  fallback
+- **THEN** it labels that result simulated and does not claim independent
+  fresh-reader review
 
 #### Scenario: Ordinary passage uses the Codex reader default
-- **WHEN** a bounded documentation passage requires a fresh-reader check and has no material routing, permission, safety, or relationship complexity
-- **THEN** the workflow selects `fresh-reader` and requests the Codex `gpt-5.6-terra` low-reasoning mapping
+
+- **WHEN** ordinary documentation is sent to a separate Codex fresh reader
+- **THEN** the requested reader is Terra/low
 
 #### Scenario: Agent-facing procedure needs more reasoning
-- **WHEN** a fresh reader must reconstruct consequential routing, permission, safety, or cross-document relationships
-- **THEN** the workflow escalates the Codex `fresh-reader` mapping proportionally and records why the stronger setting is suitable
+
+- **WHEN** agent-facing procedure is complex or judgment-heavy
+- **THEN** fresh-reader selection remains Terra/low and any need for stronger
+  review is routed as governed review rather than reader escalation
 
 #### Scenario: Requested reader selector is unavailable
-- **WHEN** the host cannot provide the mapped Codex model or reasoning setting
-- **THEN** the workflow uses the best suitable isolated fallback or labeled simulated-reader path and records requested and actual configuration when known plus the limitation
+
+- **WHEN** Codex cannot satisfy the Terra/low reader request
+- **THEN** the workflow records the gap and applies its truthfully labelled
+  fallback rule
 
 #### Scenario: Reader recommends a governed change
-- **WHEN** the configured fresh reader recommends changing behavior, authority, permission, architecture, or another protected meaning
-- **THEN** the governing workflow applies the documentation-owned comment boundary and routes or rejects the recommendation without treating the profile as mutation authority
+
+- **WHEN** a fresh reader identifies a correction outside documentation
+  authority
+- **THEN** it records the recommendation without mutating governed product or
+  lifecycle state
 
 #### Scenario: Fresh reader runs during delivery
-- **WHEN** Change Execute uses a fresh reader for a documentation copy-and-comprehension check
-- **THEN** the task remains execution/documentation evidence and is not recorded as Change Review Stage 1
+
+- **WHEN** the documentation fresh-reader check runs during delivery
+- **THEN** its evidence records selected, requested, and actual configuration;
+  the task remains execution/documentation evidence and is not Change Review
+  Stage 1
 
 #### Scenario: Future harness mapping is added
-- **WHEN** a maintainer later defines valid `fresh-reader` and `stage-1-reviewer` mappings for Pi Agent or another harness
-- **THEN** documentation workflows can select the new mapping without changing their editorial packet, rubric, triggers, or disposition contract
+
+- **WHEN** a future harness defines a complete authoritative reader mapping
+- **THEN** documentation management consumes it through the shared profile
+  interface
 
 #### Scenario: No future harness mapping exists
-- **WHEN** a non-Codex harness has no valid profile mapping
-- **THEN** the workflow follows explicit fallback and does not claim that the harness is supported
+
+- **WHEN** a future harness has no authoritative reader mapping
+- **THEN** the workflow reports the configuration gap rather than inferring a
+  model

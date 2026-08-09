@@ -382,3 +382,41 @@ duplicated workflow procedure, and no material finding. Automated Evidence
 1–6 passes and Human Acceptance 1 remains explicitly satisfied. The delivery
 is acceptance-ready; Change Complete still requires its own explicit owner
 invocation and guards.
+
+## Completion and archive evidence
+
+- **Authority and guard:** the owner invoked completion with “complete.” on
+  2026-08-09 after Human Acceptance 1 was explicitly satisfied. Completion
+  admitted accepted-delivery checkpoint
+  `1d18035c468b265f76ee7a4e1d69cbb1c46205e1` from a clean working tree.
+- **Applicability:** OpenSpec 1.8.0 Show reported twelve deltas. Direct
+  comparison found that all eleven `MODIFIED` requirements preserve every
+  accepted scenario; the remaining delta adds the five-scenario two-stage
+  admission requirement. No removal, rename, retirement, migration, note-loss,
+  or `skip_specs` decision applies.
+- **Archive transaction:** `openspec archive govern-review-agent-selection
+  --json --yes` succeeded exactly once without warnings. It added one and
+  modified eleven requirements, updated seven accepted capabilities, removed
+  no accepted requirement, and moved the change transactionally to
+  `openspec/changes/archive/2026-08-09-govern-review-agent-selection/`.
+- **Accepted specifications:** `change-initiation`, `change-review`,
+  `documentation-management`, `governed-review`,
+  `openspec-runtime-integration`, `plan-review`, and `roadmap-development`
+  each pass strict validation after synchronization.
+- **Archive and links:** the active change path is absent and the change exists
+  only at the reported archive path. Its sole repository-relative link,
+  `design.md` to `proposal.md`, still resolves from the archived location, so
+  no link rewrite was required.
+- **Validation support:** the archive retired the delta path used by one
+  relationship test. Completion retargeted that assertion to the synchronized
+  accepted specifications and removed transaction-added terminal blank lines.
+  The focused reviewer/helper suite then passed 10/10, the full repository
+  suite passed 66/66, all accepted specs passed strict validation, and
+  `git diff --check` passed.
+- **Repository-wide limitation:** `openspec validate --all --strict --json`
+  reports 13 of 14 items valid after this archive. The sole failure remains
+  the separately owned active `strengthen-project-exploration` change and its
+  previously attributed scenario omissions; completion did not mutate it.
+- **Roadmap effect:** not applicable because this is a standalone
+  change-driven outcome. No roadmap, successor, push, publication, deployment,
+  or release effect occurred.
