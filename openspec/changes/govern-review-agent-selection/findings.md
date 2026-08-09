@@ -1,0 +1,117 @@
+# Execution findings
+
+## Implementation Finding 1 — bootstrap admission conflicts with the retained new-plan route
+
+- **Source:** execution inspection on 2026-08-09.
+- **Affected surface:** the retained `Adaptive upstream planning workflow`
+  requirement in `openspec/specs/change-initiation/spec.md`, the added
+  bootstrap-admission requirement, Change Initiate, and the OpenSpec
+  integration guide.
+- **Evidence:** the retained requirement requires `openspec-propose` for a
+  clear new change. The installed upstream Propose workflow creates the change
+  and all planning artifacts in one operation. The added bootstrap requirement
+  permits only the initial scaffold after bootstrap admission and requires
+  ordinary existing-change admission before any planning-artifact mutation.
+  Therefore no implementation can keep Propose as the clear-new default and
+  reliably interpose ordinary admission before proposal/spec/design/task
+  writes.
+- **Impact:** the stable plan needs an explicit disposition of the new-change
+  authoring route and a coherent MODIFIED accepted requirement; treating the
+  added requirement as merely additive would leave contradictory accepted
+  behavior.
+- **Stage 2 assessment:** accepted. This is a `plan correction`: the retained
+  Propose-first rule and the reviewed two-stage admission sequence are
+  mechanically incompatible. The correction preserves the approved outcome,
+  upstream ownership, runtime pin, evidence plan, permissions, and standalone
+  status. It changes no roadmap-layer meaning and adds no external or
+  destructive effect.
+- **Governing response:** Change Update must modify the complete retained
+  new-plan routing requirements so a new target is scaffolded after bootstrap
+  admission, admitted through ordinary preflight, and then completed through
+  the schema-reported artifact workflow. Existing incomplete-plan cadence and
+  all review, execution, and acceptance boundaries remain unchanged.
+- **Affected planning surfaces:** the `change-initiation` delta, Design's
+  upstream-composition and migration wording, Tasks only if needed for exact
+  coverage, and this disposition record.
+- **Route:** exact Change Update, followed automatically by bounded Plan Review
+  in this presiding context. Execution remains stopped until that plan is
+  stable.
+- **Status:** implemented by the consolidated Change Update. The corrected
+  delta preserves all eight accepted scenarios for `Adaptive upstream planning
+  workflow` and all four accepted scenarios for `Initiation creates the first
+  complete plan and delegates later edits`.
+- **Preserved work:** the bootstrap preflight utility, compatibility contract,
+  focused fixtures, and execution evidence are within the intended outcome but
+  remain unaccepted pending the corrected plan.
+
+## Implementation Finding 2 — retained first-plan scenario contradicts proportional routing
+
+- **Source:** Change Update coherence inspection on 2026-08-09.
+- **Affected surface:** the retained `Initiation creates the first complete
+  plan and delegates later edits` requirement in
+  `openspec/specs/change-initiation/spec.md` and the change's shared governed
+  review delta.
+- **Evidence:** the retained `First plan becomes complete` scenario says Plan
+  Review “must select isolated Stage 1” for every first plan. The reviewed
+  shared rule requires context-integrated Stage 1 for automatic Verification-
+  tier first plans and isolation only for higher-rigor `new` or `effectively
+  new` plans.
+- **Stage 2 assessment:** accepted as a `plan correction`. The stale scenario
+  is directly inside the approved review-routing outcome. Replacing its
+  absolute isolation clause with proportional Plan Review routing preserves
+  the original Initiate/Plan Review ownership boundary and creates no new
+  roadmap, permission, external, or acceptance effect.
+- **Governing response:** include the complete retained requirement in the
+  `change-initiation` delta, change only its new-change bootstrap composition
+  and first-plan mode clause, and preserve every other requirement and
+  scenario.
+- **Route:** one consolidated Change Update covering Implementation Findings 1
+  and 2, followed by bounded Plan Review in this presiding context.
+- **Status:** implemented by the consolidated Change Update. The first-plan
+  handoff now delegates mode selection to proportional Plan Review routing.
+
+## Change Update return
+
+- **Implemented findings:** Implementation Findings 1–2.
+- **Changed plan paths:**
+  `openspec/changes/govern-review-agent-selection/specs/change-initiation/spec.md`
+  and `openspec/changes/govern-review-agent-selection/design.md`.
+- **Direct effect:** every new change uses bootstrap admission, upstream New
+  only for scaffolding, ordinary admission, then either the remaining Propose
+  complete-plan mechanics or confirmed item-by-item Continue cadence. The
+  first-plan handoff now consumes the shared proportional routing rule.
+- **Preserved claims:** standalone status, runtime pin, upstream artifact
+  ownership, schema-driven paths, evidence labels, review/acceptance authority,
+  rollback, permissions, and all unaffected accepted scenarios.
+- **Invalidated proof:** the prior direct delta-to-accepted applicability
+  comparison for `change-initiation`; all unrelated plan proof remains valid.
+- **Recheck:** strict validation passes; direct comparison reports all eight
+  and all four accepted scenario titles preserved in the two MODIFIED
+  requirements; `skip_specs` remains absent/false; `git diff --check` passes.
+- **Limitations and uncertainty:** implementation work remains uncommitted and
+  outside this plan-correction packet. No unresolved planning choice remains.
+- **Return route:** bounded Plan Review in this presiding context, then resume
+  the originating Change Execute only if the corrected plan is stable.
+
+## Bounded Plan Review recheck
+
+- **Preflight:** automatic return from Change Update; prior plan baseline
+  `07e66bc4c1b5913a06d64dc0b18cad4cf9f535ef`; corrected working commit
+  `4b82ac3`; coverage `bounded`; rigor Focused because the correction changes
+  two interacting new-change routing requirements; Stage 1 context-integrated
+  with no reviewer dispatch.
+- **Stage 1 result:** the corrected requirements consistently interpose
+  bootstrap and ordinary admission around upstream scaffolding while retaining
+  upstream ownership of artifact mechanics. The first-plan scenario now
+  delegates mode selection to the shared proportional rule. No new material
+  finding remains.
+- **Scope proof:** both corrected MODIFIED requirements preserve every accepted
+  scenario title (eight and four respectively). Other plan artifacts, evidence
+  labels, risks, authority, roadmap status, and acceptance obligations remain
+  unchanged.
+- **Validation:** OpenSpec 1.8.0 preflight, strict change validation, direct
+  archive-applicability comparison, `git show --check`, and `git diff --check`
+  pass. `skip_specs` remains absent/false.
+- **Result:** stable Apply-ready corrected plan. Existing execution authority
+  remains applicable to the unchanged delivery outcome and may resume from the
+  corrected checkpoint.
