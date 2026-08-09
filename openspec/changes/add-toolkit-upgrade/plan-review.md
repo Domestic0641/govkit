@@ -661,3 +661,79 @@
   successor. The complete plan is Apply-ready, but execution still requires a
   separately qualified Change Execute Direction. Plan Review grants no target
   access, implementation, acceptance, completion, push, or publication.
+
+## Owner production-loop narrowing
+
+- **Run:** `add-toolkit-upgrade-production-loop-scope-review-2026-08-09`.
+- **Entry provenance:** `human`. The owner supplied plan-changing Direction
+  after the stable plan at `634bbec`; human entry remains context-integrated
+  and dispatches no isolated Stage 1.
+- **Owner intent:** Invoking Toolkit Sync for a named target authorizes the
+  read-only repository inspection needed to classify the target and produce an
+  installation or upgrade assessment/plan. No additional content-read approval
+  is required. Exact approval remains required before target mutation. Remove
+  “messy upgrade” support from this change and keep only what is necessary to
+  close the production loop; defer varied historical, damaged, partial, and
+  locally divergent migration to a future idea.
+
+### Feedback Item 1: Invocation supplies read-only assessment authority
+
+- **Assessment:** Valid. The stable plan's separate inventory, search, content,
+  semantic-review, and write gates over-apply privacy controls to the owner's
+  intended local agent workflow. The supporting skill already has a named
+  target and explicit assessment purpose. Invocation can authorize read-only
+  inspection within that target while remaining unable to mutate it.
+- **Protected effect:** Toolkit Sync may read Git metadata and repository
+  contents needed to classify and plan for the named target when invoked. It
+  must still disclose the assessment result and exact proposed mutations, bind
+  source/target state, refuse drift, and obtain exact apply Direction before
+  any target write, staging, checkpoint, recovery, remote effect, push, or
+  publication.
+- **Disposition:** `accept`, strategic and plan correction. Remove the separate
+  content-read and semantic-review authority gates and their private packet
+  protocol. Preserve privacy-safe durable/public evidence and non-leaking
+  diagnostics as ordinary implementation constraints, not a multi-gate
+  assessment subsystem.
+
+### Feedback Item 2: Remove messy upgrade from the production change
+
+- **Assessment:** Valid. Generalized migration across unknown wrapper skills,
+  legacy roadmaps, damaged OpenSpec state, and arbitrary local variations
+  created most of the plan's inventory, candidate, disposition, packet,
+  semantic-review, no-safe-plan, and multi-target complexity. Those mechanisms
+  are not required to deliver the first complete product loop.
+- **Production-ready boundary:** Keep exact-source local-only and hosted target
+  identity; safe creation of a new local Git repository; clean installation in
+  an existing repository; direct clean-current-branch mutation with optional
+  worktree isolation; upgrade only from a valid recognized current installed
+  state to the exact incoming source; v1 installed-state consumption and v2
+  emission as required by that path; deterministic assessment/apply replay;
+  project preservation; HEAD-bound success; failure/recovery; quickstart and
+  focused upgrade documentation; disposable proof; and one real Finance
+  current-installation upgrade.
+- **Deferred boundary:** Varied/unknown historical kit versions, Roadmap Kit
+  archaeology, damaged/partial/local-wrapper migration, full repository
+  candidate accounting, preserve/replace/remove/merge disposition planning,
+  semantic-review agents, private assessment packets, generic no-safe-plan
+  planning, and `finance-tracker`/`dagster-etl` migration acceptance.
+- **Disposition:** `accept`, strategic correction. Roadmap Develop must narrow
+  item 10 outcome/proof/boundaries and record messy upgrades in the existing
+  future-ideas roadmap without creating a new active item. Change Update must
+  then simplify every affected artifact and delta before Plan Review.
+
+## Route and current result
+
+- **Roadmap effect:** Replace generalized varied-state migration with one
+  recognized-current upgrade that closes install-to-upgrade production use;
+  retain local setup/quickstart corrections; remove the two messy real-target
+  cases; preserve Finance as the real current-upgrade proof; capture generalized
+  messy migration as deferred future work.
+- **Plan effect:** Remove inventory/search/candidate/disposition/semantic-review/
+  private-packet/no-safe-plan machinery and associated evidence/tasks; collapse
+  read authority into skill invocation; retain exact mutation approval and the
+  minimal schema, topology, preservation, recovery, documentation, and Finance
+  upgrade contracts.
+- **Current result:** `Correction required`. Checkpoint this review record,
+  route the strategic correction through Roadmap Develop, then apply one
+  consolidated Change Update and return automatically to Plan Review. No
+  implementation or target access is authorized by this record.
