@@ -463,10 +463,10 @@
 
 ### 10. Add toolkit upgrade
 
-- **Status:** Active. Its initial engine delivery is checkpointed, but the
-  owner walkthrough exposed a blocking bootstrap-usability correction. The
-  corrected plan requires one consolidated Change Update and Plan Review;
-  implementation remains paused.
+- **Status:** Active. Its initial engine delivery is checkpointed, and the
+  owner-observed bootstrap-usability correction now has a stable reviewed plan.
+  Implementation may resume with the locally packable utility before any
+  Finance assessment or target mutation.
 - **OpenSpec change:** `add-toolkit-upgrade`
 - **Outcome:** A project owner can close the first production loop with one
   shared Toolkit Sync workflow: create and install into a genuine local-only
@@ -750,11 +750,10 @@
 
 ## Next governed action
 
-Change Update must reconcile `add-toolkit-upgrade` Plan Review Findings 1–6:
-generate a non-circular verified bundle/package from an immutable source
-checkpoint; limit local proof to post-acquisition utility experience; contain
-Git from the first bundle-clone operation; state and test the cleanup threat
-model; remove noninteractive mutation; and create absent targets atomically.
-It then returns automatically to Plan Review. This pointer starts no
-implementation mutation and grants no Finance read/write, registry
-publication, push, or product authority.
+Change Execute may resume `add-toolkit-upgrade` at tasks 5.5–5.14: implement
+and prove the locally packable utility, exact package/bundle trust boundary,
+three pathways, approval flow, cleanup, documentation, and immutable
+source-ready checkpoint. Only after that verified local package exists may the
+owner invoke it for the bounded Finance assessment; Finance mutation retains
+its exact later approval gate. This pointer grants no registry publication,
+push, product work, Human Acceptance, or target mutation authority.

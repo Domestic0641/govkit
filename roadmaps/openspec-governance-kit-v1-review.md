@@ -1259,3 +1259,36 @@ historical evidence and is not the current recommendation.
   roadmap. Amend this record into the safe unpublished `roadmap:` commit and
   route the already-authorized consolidated Change Update. Roadmap Review
   starts no plan, implementation, Finance action, publication, or push.
+
+## Resume toolkit bootstrap delivery
+
+- **Run:** `roadmap-develop-resume-toolkit-bootstrap-delivery-2026-08-09`.
+- **Entry/authority:** Automatic Roadmap Develop from the stable bounded
+  `add-toolkit-upgrade` Plan Review at `3596697`. The owner directed that the
+  utility be packaged with item 10 and approved proceeding; Plan Review
+  dispositioned only the stale lifecycle status and next-action pointer as an
+  `update now` roadmap-layer effect.
+- **Authoring result:** Working commit `d6c30c2`, tree
+  `4985f5cf5ddb4137965c577e6bf5d67c8fe077e5`, records that the corrected
+  plan is stable and points next to Change Execute tasks 5.5–5.14 before any
+  Finance assessment.
+- **Changed path/effects:** Only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`, limited to item 10's
+  explanatory status and the next governed action. The item remains `Active`;
+  its outcome, identity, three pathways, dependencies, Finance proof,
+  direct/optional topology, authority, compatibility and messy-upgrade
+  boundaries, item 11 relationship, and publication prohibition are unchanged.
+- **Preflight/review:** `automatic`, `bounded`, Verification,
+  context-integrated. The stable plan checkpoint, two stale text regions,
+  exact replacement, and preserved strategy are directly observable and
+  reversible. No isolated reviewer or Explore is warranted.
+- **Stage 1/2:** No material finding. The status and pointer now match the
+  stable plan, retain every downstream gate, and grant no target mutation.
+  `accept resolution`; no further roadmap or plan correction and no owner
+  choice remains.
+- **Validation/result:** Exact diff and item/pointer inspection, strict
+  `add-toolkit-upgrade` validation, and `git diff --check` pass. Stable Active
+  roadmap. Amend this record into the unpublished `roadmap:` checkpoint.
+  Change Execute is the recommended next governed action; Roadmap Review
+  itself starts no implementation, Finance action, publication, push, product
+  work, or Human Acceptance.
