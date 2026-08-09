@@ -50,17 +50,23 @@ Before content inspection, the workflow SHALL present and obtain exact read
 Direction for roots, traversal and no-follow behavior, search patterns,
 case/locale semantics, supported encodings, binary handling, exclusions,
 candidate-content selection, output treatment, and stop behavior. Approved
-search SHALL produce a complete indexed result record. Every search match and
-every governance-adjacent inventory entry SHALL receive either a candidate
-record or an explicit exclusion explanation.
+search SHALL produce a complete indexed result record. Every inventory entry
+SHALL receive exactly one candidate, collapsed-root, or explicit exclusion
+record, and every search result SHALL link to one of those records. Exclusions
+SHALL state their observed basis and uncertainty; they SHALL NOT rely on an
+unbound “governance-adjacent” filter.
 
 A candidate is a file or rule that appears kit-created, kit-managed, generated
 by OpenSpec, copied from an earlier wrapper, or in conflict with incoming kit
 behavior. Its record SHALL state observed evidence, likely owner, affected
 incoming behavior, uncertainty, and proposed disposition. The helper SHALL
-prove inventory, search-index, and candidate-or-exclusion structural closure;
-independent review and owner-visible limitations SHALL assess semantic
-adequacy. Neither fingerprints nor a version table SHALL define relevance.
+prove inventory, search-index, and total-accounting structural closure. One
+named read-only migration-plan review, using the separately disclosed and
+owner-approved fresh selected-agent/tool identity, SHALL assess semantic
+adequacy from the complete private bounded packet. Its result SHALL be `reviewed`,
+`reviewed-with-limitations`, or `not-safe`, include findings and limitations,
+and be bound into the private plan identity before write approval. Neither
+fingerprints nor a version table SHALL define relevance.
 
 #### Scenario: Content-free inventory is sufficient to request reads
 - **WHEN** a current, older, damaged, partial, varied, or ambiguous target is inventoried
@@ -76,7 +82,11 @@ adequacy. Neither fingerprints nor a version table SHALL define relevance.
 
 #### Scenario: Structural closure does not establish semantic certainty
 - **WHEN** every inventory and search entry is accounted for but relevance remains uncertain
-- **THEN** the limitation remains owner-visible and apply is blocked unless the target-specific plan resolves it safely
+- **THEN** the named review records the limitation in the private plan and apply is blocked on `not-safe` or an unresolved limitation
+
+#### Scenario: Semantic review is absent or stale
+- **WHEN** the named read-only review is missing, its packet identity differs, or its result is not bound into the current private plan
+- **THEN** no apply-ready plan may be approved or replayed
 
 ### Requirement: Every candidate receives an explicit owner-reviewable disposition
 Every candidate SHALL receive exactly one proposed `preserve`, `replace`,
@@ -107,24 +117,30 @@ state, and unapproved untracked content.
 - **THEN** structural validation fails and no apply-ready plan is emitted
 
 ### Requirement: Private packets have an exact non-leaking lifecycle
-Inspection observations, private roots and refs, content hashes, result bytes,
-execution plans, and recovery ledgers SHALL remain memory- or stdin-bound where
-possible. When storage is required, the workflow SHALL create an unpredictable
-identity-bound directory under an owned temporary parent with mode `0700`,
-files with mode `0600`, and no links; it SHALL write no private packet into the
-source or target repository.
+The skill SHALL send one versioned, length-bounded private request as structured
+UTF-8 JSON through helper stdin, never argv. Before invocation it SHALL set
+`umask 077`, atomically create an unpredictable identity-bound directory under
+an owned temporary parent with mode `0700`, open one no-follow regular result
+file with exclusive creation and mode `0600`, and pass only its already-opened
+output descriptor to the helper. The helper SHALL validate request schema and
+bounds before use, write the versioned private response atomically to that
+descriptor, flush and close it, emit only an allowlisted redacted status
+envelope on stdout, and use only stable redacted codes on stderr. It SHALL
+write no private packet into source or target.
 
-Secrets and private content SHALL NOT appear in command arguments, public
-payloads, normal stdout, durable source evidence, or unredacted errors. The
-plan SHALL state retention or cleanup before use. Cleanup SHALL use no-follow
-identity/type checks and stop on mismatch; retention SHALL report the private
-location only to the owner and preserve restrictive permissions. Failure tests
-SHALL cover creation, arguments, output, redaction, permissions, retention,
-cleanup, and identity drift.
+The skill SHALL treat nonzero exit, signal, truncated input/output, schema
+error, partial write, descriptor mismatch, or missing flush/close as failure
+and SHALL not consume or disclose partial data. Retention or cleanup SHALL be
+declared before invocation. Cleanup SHALL close descriptors and use no-follow
+identity/type/owner checks before removing only the created files/root;
+retention SHALL preserve permissions and report the location only through the
+private owner-facing channel. Private roots, refs, contents, hashes, bytes, and
+plans SHALL NOT appear in argv, public payloads, stdout, durable evidence,
+terminal errors, or logs.
 
 #### Scenario: Private packet storage is required
 - **WHEN** an approved inspection or exact-byte merge cannot remain entirely in memory or stdin
-- **THEN** it uses only the approved identity-bound restricted temporary root and never source, target, argv, or public evidence storage
+- **THEN** the skill uses structured stdin and the pre-opened restricted output descriptor without source, target, argv, stdout, or public-evidence storage
 
 #### Scenario: Private cleanup identity changes
 - **WHEN** the private root or file becomes a link or changes identity, type, or ownership expectation
@@ -152,6 +168,8 @@ the applicable versioned ledger and require exact reassessment or recovery.
 
 Apply SHALL recompute all observable inputs and both identities. Any drift
 SHALL refuse before writes and require new staged assessment and approvals.
+The private payload SHALL bind the exact semantic-review packet identity,
+result, findings, and limitations; a missing or changed review SHALL be drift.
 
 #### Scenario: Delayed unchanged upgrade is replayed
 - **WHEN** apply runs later and every bound public and private input is unchanged
@@ -222,6 +240,12 @@ integration, managed block, validation, and fixed assessment time. It SHALL
 contain no authority, raw remote, root, arbitrary ref, private content or plan,
 or product-content hash.
 
+The state SHALL be valid success only when its exact planned blob is contained
+in the verified approved checkpoint at target `HEAD`. Every later consumer
+SHALL fail closed otherwise. Checkpoint failure after the helper writes state
+SHALL retain the exact dirty checkout or optional worktree and failure ledger
+without treating state as success or performing destructive recovery.
+
 #### Scenario: Current installation upgrades successfully
 - **WHEN** approved current state is upgraded from one recorded source release to another
 - **THEN** the exact incoming payload and integrations validate before new truthful installed state is written last
@@ -229,6 +253,10 @@ or product-content hash.
 #### Scenario: Runtime or payload contract fails
 - **WHEN** fresh preflight, source payload, generated integration, projection, or validation differs from the approved incoming contract
 - **THEN** upgrade stops without reporting success or silently changing the global package or generated ownership
+
+#### Scenario: Upgrade checkpoint does not contain success state
+- **WHEN** the planned installed-state blob is absent from the verified approved checkpoint at target `HEAD`
+- **THEN** the result is unsuccessful and later consumers fail closed while exact recovery evidence is retained
 
 ### Requirement: Source and target checkpoints preserve recoverable upgrade proof
 Change Execute SHALL finalize an immutable source checkpoint before any real

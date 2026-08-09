@@ -19,26 +19,26 @@
 
 - [ ] 3.1 Enumerate metadata for every non-Git entry with no-follow traversal; permit collapsed subtree roots only with explicit reason and block apply on uncertain relevance.
 - [ ] 3.2 Define inspection manifests for exact roots, traversal, links, patterns, case/locale, encoding, binary handling, exclusions, candidate-content selection, output, source/target state, and stop behavior.
-- [ ] 3.3 Produce a complete indexed search result and require a candidate or explicit exclusion explanation for every match and governance-adjacent inventory entry.
+- [ ] 3.3 Produce a complete indexed search result; require exactly one candidate, collapsed-root, or explicit exclusion record for every inventory entry and link every search result to that total-accounting set.
 - [ ] 3.4 Define candidates concretely as kit-created, kit-managed, OpenSpec-generated, copied from an earlier wrapper, or conflicting with incoming behavior; record evidence, likely owner, affected behavior, uncertainty, and disposition.
-- [ ] 3.5 Make the helper validate structural closure only; require independent semantic review, owner-visible limitations, and `no-safe-plan` whenever uncertainty prevents safe apply.
+- [ ] 3.5 Define `migration-plan-review/v1` for one separately disclosed and owner-approved fresh selected-agent/tool read-only session over the complete private packet; record packet/reviewer identity, reviewed/limited/not-safe result, findings, limitations, and completion, bind it into the private plan, and require `no-safe-plan` for unsafe or unresolved review.
 - [ ] 3.6 Validate one complete `preserve`, `replace`, `remove`, `merge`, or `unresolved` disposition per candidate; allow only managed-block composition or exact approved result bytes and preserve project-owned/unresolved state.
 - [ ] 3.7 Update Toolkit Sync to present inventory, request exact read Direction, conduct only approved inspection, and stop again before any write.
 - [ ] 3.8 Add withheld/narrowed approval, ignored/collapsed roots, link/binary/encoding/search, missing/duplicate closure, ambiguous ownership, and callback-neutral inspection tests. Record Automated Evidence 1 structural/privacy-gate results.
 
 ## 4. Protect private packets and implement canonical plan/apply
 
-- [ ] 4.1 Prefer memory/stdin for private observations and plans; otherwise implement unpredictable identity-bound `0700` temporary roots and `0600` regular files with no repository packet writes.
-- [ ] 4.2 Exclude private data from argv, public stdout/evidence, and unredacted errors; implement predeclared retention/cleanup, no-follow identity checks, and stop-on-drift behavior.
-- [ ] 4.3 Test private packet creation, permissions, argv/output/error leakage, retention, cleanup, identity/type/link drift, and failure paths. Complete Automated Evidence 1.
+- [ ] 4.1 Implement the exact versioned length-bounded structured-stdin request and pre-opened output-descriptor response protocol, including `umask 077`, atomic identity-bound `0700` root, exclusive no-follow `0600` file, schema validation, flush/close, redacted stdout envelope, and stable stderr codes.
+- [ ] 4.2 Make the skill own descriptors, predeclared retain/cleanup, signals/nonzero exits, truncation/partial writes, schema/descriptor failures, private owner notification, and no-follow identity/type/owner cleanup; prohibit private source/target/argv/stdout/evidence/error/log data.
+- [ ] 4.3 Test every normal and failure transition for input/output bounds, permissions, descriptors, argv/stdout/stderr/log leakage, signals, partial writes, retention, cleanup, and identity/type/link/owner drift. Complete Automated Evidence 1.
 - [ ] 4.4 Implement canonical inventory, inspection, private execution, public plan, `no-safe-plan`, and result packets with stable identities and allowlists.
 - [ ] 4.5 Bind immutable source/target facts, complete indexes/candidates/dispositions, exact bytes/order, runtime, tools, topology, validation, checkpoint, recovery, and fixed assessment time.
-- [ ] 4.6 Make `upgrade-plan` write neither repository and emit apply-ready only after structural closure and reviewed semantic adequacy; otherwise emit exact `no-safe-plan`.
+- [ ] 4.6 Make `upgrade-plan` write neither repository, emit a provisional plan after total accounting, and emit apply-ready only after the exact current `migration-plan-review/v1` result is bound and safe; otherwise emit exact `no-safe-plan`.
 - [ ] 4.7 Make `upgrade-apply` recompute every input, refuse drift before writes, and replay only exact approved operations in direct or optional-worktree topology.
 - [ ] 4.8 Reuse tracked payload derivation, managed-block composition, exact runtime preflight, isolated supported update, generated workflow preservation, and dynamic canonical skill projection.
-- [ ] 4.9 Prove tracked objects, planned bytes, index blobs, scoped diff, untracked/ignored effects, refs/registrations, and every existing checkout; write truthful v2 installed state last.
+- [ ] 4.9 Prove tracked objects, planned bytes, index blobs, scoped diff, untracked/ignored effects, refs/registrations, and every existing checkout; write v2 state last, then make success valid only after its exact blob is in the verified approved checkpoint at target `HEAD`.
 - [ ] 4.10 Retain exact failure ledger and state; allow only retain-and-inspect or later exact recovery, with no automatic reset, cleanup, retry, push, or publication.
-- [ ] 4.11 Add delayed replay, schema matrix, drift, collision, hostile Git, payload shape, direct/optional topology, partial failure, installed-state-last, preservation, and recovery integrations. Record Automated Evidence 2.
+- [ ] 4.11 Add delayed replay, schema matrix, semantic-review drift, collision, hostile Git, payload shape, direct/optional topology, partial/checkpoint failure, HEAD-bound installed success, preservation, and recovery integrations. Record Automated Evidence 2.
 
 ## 5. Publish and test exact setup and upgrade guidance
 
@@ -67,7 +67,7 @@
 
 - [ ] 8.1 Present exact Finance identity, immutable source, metadata scope, all-checkout/common-Git boundary, and stop behavior; obtain read-only access Direction before reading it.
 - [ ] 8.2 Inventory Finance metadata, bind original checkout plus every existing worktree/registration/ref, present exact inspection scope, and stop for content-read Direction.
-- [ ] 8.3 Conduct only approved inspection, create complete candidates and safe plan or no-safe-plan, present every private topology/write/proof/recovery effect, and stop for exact apply Direction.
+- [ ] 8.3 Conduct only approved inspection, complete total accounting, run the separate bound `migration-plan-review/v1`, and create a reviewed safe plan or no-safe-plan; present every private topology/write/proof/recovery effect and stop for exact apply Direction.
 - [ ] 8.4 Apply only an unchanged safe plan in the approved direct or optional topology; validate project/Git preservation, installed provenance, checkpoint, and failure state honestly.
 - [ ] 8.5 In a fresh selected-agent session verify runtime/workflow discovery; obtain separate authority before one legitimate governed action, then link public evidence and prepare Human Acceptance 2.
 
@@ -75,7 +75,7 @@
 
 - [ ] 9.1 Present exact target/source/metadata/privacy scope and obtain read-only access Direction before reading `finance-tracker`.
 - [ ] 9.2 Inventory all non-Git metadata; present exact inspection of observed `.roadmap-kit`, wrapper skills/standards/scripts/templates, instructions, roadmaps, OpenSpec state, code/data/docs/CI/Git surfaces; stop for content-read Direction.
-- [ ] 9.3 Conduct only approved inspection, record every candidate/exclusion and disposition, and emit a target-specific safe plan or no-safe-plan without a generic Roadmap Kit 0.2.0 promise.
+- [ ] 9.3 Conduct only approved inspection, account for every inventory entry/search result, run the separate bound `migration-plan-review/v1`, and emit a reviewed target-specific safe plan or no-safe-plan without a generic Roadmap Kit 0.2.0 promise.
 - [ ] 9.4 If safe, present and obtain exact apply Direction, replay unchanged inputs in approved topology, validate/checkpoint exact effects, and preserve active project state; otherwise retain the unchanged no-safe-plan result.
 - [ ] 9.5 Obtain separate authority before one later governed action in any successful result; link public evidence and prepare Human Acceptance 3.
 
@@ -83,12 +83,12 @@
 
 - [ ] 10.1 Present exact target/source/metadata/privacy scope and obtain read-only access Direction before reading `dagster-etl`.
 - [ ] 10.2 Inventory all non-Git metadata, propose inspection from its own observed wrapper-skill/OpenSpec/roadmap/kit state without assuming another target's version, and stop for content-read Direction.
-- [ ] 10.3 Conduct only approved inspection, record every candidate/exclusion and disposition, and emit a target-specific safe plan or no-safe-plan.
+- [ ] 10.3 Conduct only approved inspection, account for every inventory entry/search result, run the separate bound `migration-plan-review/v1`, and emit a reviewed target-specific safe plan or no-safe-plan.
 - [ ] 10.4 If safe, present and obtain exact apply Direction, replay unchanged inputs in approved topology, validate/checkpoint exact effects, and preserve project state; otherwise retain the unchanged no-safe-plan result.
 - [ ] 10.5 Obtain separate authority before one later governed action in any successful result; link public evidence and complete preparation for Human Acceptance 3.
 
 ## 11. Finalize delivery evidence
 
 - [ ] 11.1 Re-run source checks affected by real findings; repeat target proof only when invalidated and never amend a source checkpoint on which a target depends.
-- [ ] 11.2 Complete `evidence.md` for Automated Evidence 1–5, requirement/task mapping, source/target checkpoints, approvals, privacy limits, plan/no-safe-plan results, recovery, and all delegated/not-applicable/waived items without claiming Human Acceptance.
+- [ ] 11.2 Complete `evidence.md` for Automated Evidence 1–5, requirement/task mapping, source/target checkpoints, mechanized four-run facts, approval provenance, semantic-review records, privacy limits, plan/no-safe-plan results, recovery, and all delegated/not-applicable/waived items without claiming authority validity, semantic adequacy, usability, or Human Acceptance through automation.
 - [ ] 11.3 Confirm all tasks and reviewable states, no unrelated active-change mutation, and no acceptance, completion, archive, roadmap transition, cleanup, push, publication, or deployment.

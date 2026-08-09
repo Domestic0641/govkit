@@ -79,17 +79,24 @@ worktree apply preserves every existing checkout. Finance's retained install
 worktree is evidence to inventory, not a generic default; execution will choose
 its actual topology only after fresh qualification and approval.
 
-### Use four privacy and authority gates
+### Use five privacy, review, and authority gates
 
 1. `upgrade-inventory` reads callback-neutral Git facts and metadata for every
    non-Git entry. An excluded subtree may collapse to an explicit root only
    with reason; uncertain relevance blocks apply.
 2. The owner approves exact traversal/no-follow, search, case/locale,
    encoding/binary, exclusion, candidate-content, output, and stop semantics.
-3. `upgrade-plan` binds a complete search-result index and a candidate or
-   exclusion explanation for every match and governance-adjacent inventory
-   entry, then emits an apply-ready plan or `no-safe-plan` without writes.
-4. The owner approves every disposition, byte/effect, topology, validation,
+3. `upgrade-plan` binds a complete search-result index and exactly one
+   candidate, collapsed-root, or explicit exclusion record for every inventory
+   entry, then emits a provisional plan or `no-safe-plan` without writes.
+4. After disclosure and exact owner approval of its agent/tool identity and
+   private read scope, a separate fresh selected-agent session runs named
+   `migration-plan-review/v1` read-only over the complete private packet. It
+   records packet identity, reviewer/tool identity, `reviewed`,
+   `reviewed-with-limitations`, or `not-safe`, findings, limitations, and UTC
+   completion. The helper binds that result into the execution identity; stale,
+   absent, unsafe, or unresolved review cannot become apply-ready.
+5. The owner approves every disposition, byte/effect, topology, validation,
    checkpoint, failure, and recovery fact before `upgrade-apply`.
 
 Narrow or withheld inspection yields visible uncertainty and cannot become an
@@ -104,21 +111,27 @@ affected behavior, uncertainty, and proposed disposition. The helper proves
 exhaustive inventory/search indexes, required candidate-or-exclusion records,
 and exactly one complete disposition. Independent review and the owner decide
 whether relevance explanations and limitations are semantically adequate.
-Uncertainty stays `unresolved` and produces `no-safe-plan` when unsafe.
+Uncertainty stays `unresolved` and produces `no-safe-plan` when unsafe. Total
+accounting covers every inventory entry, so semantic exclusion is an explicit
+reviewed record rather than a hidden filter.
 
 Only the accepted managed `AGENTS.md` block has built-in composition. Other
 merges use exact approved result bytes or remain unresolved.
 
 ### Give private packets an owned lifecycle
 
-Prefer memory and stdin. If storage is necessary, create an unpredictable
-identity-bound directory under an owned temporary parent (`0700`) with regular
-files (`0600`), no links, and no repository writes. Private roots, refs,
-contents, hashes, merge bytes, and plans never appear in argv, public stdout,
-durable evidence, or unredacted errors. The owner sees retain/cleanup policy in
-advance. Cleanup uses no-follow identity/type checks and stops on drift;
-retention preserves permissions and reports the location privately. Tests
-exercise normal and failing creation, output, redaction, retention, and cleanup.
+Use one protocol: the skill sends versioned length-bounded UTF-8 JSON through
+stdin. With `umask 077`, it atomically creates an identity-bound `0700` root and
+exclusive no-follow `0600` result file, opens the file, and passes only its
+descriptor. The helper schema-validates input, writes the versioned response to
+that descriptor, flushes/closes, emits a redacted allowlisted status envelope
+on stdout, and uses stable redacted stderr codes. The skill owns the root,
+descriptor lifecycle, predeclared retain/cleanup choice, signal/partial-write
+handling, and no-follow identity/type/owner checks. Partial or failed responses
+are never consumed. Retained locations are disclosed only through the private
+owner-facing channel. Private roots, refs, contents, hashes, bytes, and plans
+never enter argv, public output/evidence, terminal errors, logs, source, or
+target. Tests exercise every normal and failure transition.
 
 ### Version only the compatibility states this change consumes
 
@@ -147,8 +160,11 @@ Upgrade reuses distribution-manifest payload derivation, canonical managed
 block composition, exact incoming runtime preflight, isolated supported
 OpenSpec update, upstream-generated workflow preservation, dynamic canonical
 `osgk-*` projection, callback-neutral Git, exact index/diff proof, and
-installed-state-last. Partial failure retains exact evidence and offers only
-retain-and-inspect or later separately approved recovery.
+installed-state-last. Installed success becomes valid only after the governing
+skill verifies that the exact state blob is in the approved checkpoint at
+target `HEAD`; every later consumer rechecks that invariant. Checkpoint failure
+leaves an invalid dirty state plus exact ledger, never fabricated success.
+Partial failure offers only retain-and-inspect or later approved recovery.
 
 ### Make quickstart commands exact, safe, and honestly tested
 

@@ -26,13 +26,17 @@ local installation and three-path quickstart correction.
   `merge`, or `unresolved` disposition. Produce either a complete
   target-specific migration plan or an explicit `no-safe-plan`; never promise
   that every unknown state can be migrated.
+- Account for every inventory entry, then bind one named read-only
+  `migration-plan-review/v1` result over the complete private packet before an
+  apply-ready plan can be approved.
 - Bind inventory, approved inspection, dispositions, immutable source and
   target state, mutation topology, runtime, validation, checkpoint, failure,
   recovery, and private/public packet identities. The helper proves structural
   closure; agent review and owner-visible limitations assess semantic adequacy.
 - Protect private inspection and execution packets throughout their lifecycle,
-  keep arbitrary ref names private by default, refuse drift, and write
-  successful installed state last.
+  using structured stdin and one restricted pre-opened result descriptor; keep
+  arbitrary ref names private, refuse drift, and treat installed state as
+  successful only when its exact blob is in the verified checkpoint at `HEAD`.
 - Preserve project-owned governance, instructions, roadmaps, OpenSpec state,
   code, data, documentation, CI, Git state, and ambiguous files. Change a
   legacy path only when the approved plan establishes the effect safely.
@@ -126,17 +130,18 @@ local installation and three-path quickstart correction.
   distinct, direct-current-branch is normal, optional worktree is explicit,
   and no read or write approval is bypassed.
 
-### Automated Evidence 4: Four real-use cases are honestly demonstrated
+### Automated Evidence 4: Mechanized facts from four authorized real-use runs are recorded
 
-- **Check:** After an immutable source checkpoint and fresh exact authority for
-  each external effect, create and install into one genuine new local Git
-  repository; upgrade Finance; and assess `finance-tracker` and `dagster-etl`,
-  applying only an unchanged exact safe plan when one exists. Invoke one later
-  governed action in each successfully upgraded target only under separate
-  authority.
-- **Expected result:** Each target preserves project-owned work and records
-  truthful provenance. An unsafe or unresolved variant returns `no-safe-plan`
-  without weakening the method or fabricating success.
+- **Check:** For each separately authorized new-local, Finance,
+  `finance-tracker`, and `dagster-etl` run, mechanically verify bound source and
+  target inputs, structural accounting, semantic-review record identity,
+  approved operations when applicable, preservation, checkpoint/result, and
+  `no-safe-plan` behavior.
+- **Expected result:** The recorded mechanics match each exact authorization
+  and plan, project-owned state remains within approved effects, and unsafe or
+  unresolved variants remain unchanged with `no-safe-plan`. Authority validity,
+  semantic adequacy, and usability are delegated to their source records,
+  named review, and Human Acceptance rather than claimed by automation.
 
 ### Automated Evidence 5: Source contracts and documentation stay coherent
 

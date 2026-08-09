@@ -516,3 +516,148 @@
   1–5 through one consolidated Change Update, returning automatically to Plan
   Review. No execution, target access, acceptance, completion, push, or
   publication is authorized.
+
+## Newly exposed correction batch return
+
+- **Run:** `add-toolkit-upgrade-newly-exposed-update-2026-08-09`.
+- **Authority:** Corrected-plan Review Findings 1–5 after Roadmap Develop
+  stabilized Finding 6 at `46e5f7e`.
+- **Predecessor:** Corrected plan/review `8e01db7`; current immutable run base
+  and stable roadmap `46e5f7e`. The earlier update is depended on by the
+  roadmap successor, so this batch requires one linked `update:` successor and
+  SHALL NOT amend either predecessor.
+- **Changed paths:** Existing proposal, design, tasks, both delta specs, and
+  this record only. No implementation, roadmap, accepted spec, external target,
+  package, or product state changed.
+
+### Implemented findings
+
+- **Finding 1:** Restored the exact retained parser transports/rejections,
+  owner disclosure, canary approval/atomic cleanup, RFC 8785 ordering/digest,
+  normalization/collision, contained Git controls, staging/index/checkpoint,
+  installed-state allowlist, and failure clauses in the five complete
+  `MODIFIED` installation requirements. Deliberate replacements are limited to
+  command-first/local-only target identity, v2 tagged identity and topology,
+  direct-current-branch normal mutation with optional worktree isolation,
+  dynamic canonical skill inventory, private refs, and HEAD-bound success.
+- **Finding 2:** Requires exactly one candidate, collapsed-root, or explicit
+  exclusion record for every inventory entry and links every search result to
+  that set. Adds owner-approved read-only `migration-plan-review/v1` in a fresh
+  selected-agent session, with packet/reviewer identity, terminal result,
+  findings, limitations, and completion bound into the private plan before
+  write approval.
+- **Finding 3:** Selects one exact transport: bounded versioned JSON over stdin;
+  skill-owned `umask 077`, atomic `0700` root, exclusive no-follow `0600` file,
+  pre-opened result descriptor; helper schema/bounds validation, flush/close,
+  redacted stdout and stable stderr; exact signal/partial/schema/descriptor,
+  retention, owner notification, and cleanup behavior.
+- **Finding 4:** Makes installed success valid only when its exact planned blob
+  is contained in the verified approved checkpoint at target `HEAD`; later
+  consumers fail closed, and checkpoint failure retains dirty state and ledger
+  without destructive recovery or fabricated success.
+- **Finding 5:** Narrows Automated Evidence 4 to mechanized input, accounting,
+  review-identity, operation, preservation, checkpoint/result, and
+  no-safe-plan facts. Authority validity, semantic adequacy, and usability stay
+  with their source records, named review, and Human Acceptance.
+
+### Archive applicability and claim map
+
+- OpenSpec 1.8.0 Show continues to report changed installation and upgrade
+  deltas. Clause-by-clause comparison, not scenario-label comparison alone,
+  confirms all retained accepted parser, canary, canonicalization, privacy,
+  replay, approval, drift, containment, preservation, installed-state,
+  failure, and recovery clauses are present in the complete modified blocks.
+  The accepted Finance-specific mandatory worktree, v1 schema names, hosted-
+  only target identity, fixed nine-skill count, and pre-checkpoint success
+  meaning are explicitly replaced by the reviewed behavior above. All accepted
+  scenario labels remain; additive local-only, optional/direct topology,
+  checkpoint-validity, and quickstart scenarios express new behavior.
+- **Invalidated:** Prior claims that scenario retention alone established
+  archive applicability; subset-based candidate closure; unspecified private
+  transport; helper-written state alone proving success; automation proving
+  authority, semantic adequacy, or usability.
+- **Preserved:** Generalized plan-or-no-safe-plan outcome, exact incoming source,
+  staged read/write authority, project/unresolved preservation, local-only
+  targets, direct/optional topology, ref privacy, version handling, immutable
+  source sequencing, four gated cases, and no target/product authority.
+- **Limitations/evidence dependencies:** Semantic adequacy remains judgment but
+  now has a named auditable gate. No real target has been inspected. Every
+  external effect still requires exact later authority, and example results do
+  not prove universal compatibility.
+- **Classification:** `skip_specs` remains absent; both deltas remain required.
+- **Return:** Fresh Plan Review Preflight owns coverage, rigor, archive
+  applicability, Stage 1 selection, acceptance preview, and stability.
+
+## Bounded recheck and stable result
+
+- **Run:** `add-toolkit-upgrade-bounded-recheck-2026-08-09`.
+- **Entry provenance:** `automatic` from the newly exposed Change Update.
+- **Baseline/current:** Reviewed corrected-plan checkpoint `8e01db7`; stable
+  roadmap `46e5f7e`; update successor `3097702`, tree
+  `f986c7926c7fd7e7c69b8bf6395b8359a2956115`.
+- **Coverage/rigor/mode:** `bounded`, Focused challenge, context-integrated. The
+  exact five findings, six changed plan/record paths, prior evidence claims,
+  and preserved boundaries are known. The governed run already used its one
+  isolated Stage 1 for this target/baseline; no second reviewer was dispatched.
+- **Preflight:** Exact OpenSpec 1.8.0 admission, healthy Doctor, package
+  `spec-driven` schema/templates, planning-complete Status, strict validation,
+  15-delta Show output, and clean update checkpoint pass. `skip_specs` remains
+  correctly absent.
+
+### Stage 1 recheck
+
+- **Finding 1:** Resolved. Direct full-block comparison confirms retained
+  parser, canary, canonical encoding/order/digest, normalization/collision,
+  approval/drift, contained Git, staging/index/checkpoint, installed-state
+  allowlist, and failure clauses remain explicit. Every accepted scenario is
+  retained. The five deliberate behavior replacements are explicit rather than
+  referential.
+- **Finding 2:** Resolved. Total accounting now covers every inventory entry and
+  search-result link. `migration-plan-review/v1` is a named, owner-approved,
+  separate fresh-agent read-only gate whose packet/result/findings/limitations
+  are identity-bound before write approval; unsafe, missing, stale, or
+  unresolved review cannot apply.
+- **Finding 3:** Resolved. The skill/helper protocol has one request/response
+  channel, creator/owner, schema/bounds, restrictive creation, descriptor,
+  output/error, signal/partial-write, retention, private-notification, and
+  no-follow cleanup contract with corresponding tasks/tests/docs.
+- **Finding 4:** Resolved. Installation and upgrade success require the exact
+  planned state blob in the verified approved checkpoint at target `HEAD`.
+  Checkpoint failure leaves invalid dirty state and exact recovery evidence;
+  later consumers fail closed and no destructive action is implied.
+- **Finding 5:** Resolved. Automated Evidence 4 now claims only mechanized facts
+  from separately authorized runs and delegates authority provenance,
+  semantic adequacy, and usability to their actual records/review/Human
+  Acceptance.
+- **Roadmap alignment:** Stable `46e5f7e` accurately routes this plan recheck,
+  preserves generalized plan-or-no-safe-plan meaning, protects all three real
+  upgrade targets, and retains item order/dependencies. No roadmap effect.
+- **Overlap/limitations:** `strengthen-project-exploration` remains separately
+  sequenced and must requalify later. No external target has been inspected;
+  semantic ownership remains reviewed judgment; examples do not prove
+  universal compatibility.
+- **New findings:** None. This recheck exposes no second defect batch.
+
+### Archive applicability, acceptance preview, and Stage 2
+
+- **Archive applicability:** OpenSpec 1.8.0 reports 15 deltas: five complete
+  modified installation requirements and ten added requirements. Every
+  accepted installation scenario remains. Clause-by-clause comparison confirms
+  retained normative behavior is explicit and the intentional v1/v2,
+  hosted/local, Finance-worktree/direct-or-optional, fixed/dynamic inventory,
+  and checkpoint-validity replacements are expressed in full. Strict
+  validation and `git diff --check` pass.
+- **Automated Evidence 1–5:** Feasible as planned. Evidence 1 owns total
+  accounting, review binding, and private protocol; Evidence 2 owns replay,
+  topology, HEAD-bound success, failure/recovery; Evidence 3 owns shell/helper
+  separation; Evidence 4 owns mechanized four-run facts only; Evidence 5 owns
+  source/spec/docs coherence. None is inferred.
+- **Human Acceptance 1–3:** Correctly cover genuine local creation/install,
+  Finance upgrade usability, and varied-target plan/no-safe-plan
+  understandability. They remain unclaimed and require later exact authority.
+- **Stage 2 disposition:** `accept resolution`. No plan or roadmap correction
+  or owner decision remains.
+- **Result:** `Stable`. Amend this record into the safe unpublished `update:`
+  successor. The complete plan is Apply-ready, but execution still requires a
+  separately qualified Change Execute Direction. Plan Review grants no target
+  access, implementation, acceptance, completion, push, or publication.
