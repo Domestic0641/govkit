@@ -1044,3 +1044,65 @@ historical evidence and is not the current recommendation.
   `roadmap:` working commit and finalize Roadmap Develop. The next action is
   the already-authorized Change Update for initial Plan Review Findings 2–9 and
   corrected-roadmap alignment; Roadmap Develop does not start it.
+
+## Generalize target review and make worktrees optional
+
+- **Run:** `roadmap-develop-generalize-toolkit-migration-2026-08-09`.
+- **Entry and authority:** Human Plan Review accepted the owner's exact
+  correction that upgrade must assess varied kit repositories through agent
+  review, direct current-branch mutation is normal, worktree isolation is
+  optional, candidate language must be concrete, and acceptance must cover
+  Finance, `finance-tracker`, `dagster-etl`, and a new local installation.
+- **Authoring result:** Working commit `e7fcedf` replaces the single bounded
+  legacy promise with complete inventory, separately approved inspection,
+  concrete kit-related candidate identification, and target-specific migration
+  planning or an explicit no-safe-plan result. It makes direct clean-branch
+  operation normal with optional approved worktree isolation and expands the
+  real proof cases without claiming every unknown state can be migrated.
+- **Changed path and direct effects:** Authoring changed only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`: item 10 outcome, varied-state
+  evidence, supporting installation proof, dependencies, boundaries, and next
+  action. Item status remains Active. Item order, accepted predecessors,
+  improvement-capture dependency, incoming-source trust, privacy/read/apply
+  gates, project preservation, and no-automatic-overwrite meaning remain
+  unchanged.
+- **Review baseline:** Stable combined-scope roadmap `5a0c26a`, human Plan
+  Review correction record `3a5a4ae`, and working tree `4d214e6`. No concurrent
+  work changed either roadmap surface.
+
+### Preflight, Stage 1, and Stage 2
+
+- **Provenance:** `automatic` from the frozen Authoring handoff.
+- **Coverage and rigor:** `bounded`, Focused challenge, context-integrated. The
+  exact owner decisions, one roadmap item, preserved sequence, changed
+  architecture boundary, evidence examples, and correction route are known.
+- **Promise challenge:** “Assess varied observed states” is actionable without
+  promising universal migration. Every selected target receives content-free
+  inventory and separately approved inspection; the result may be a complete
+  target-specific plan or a no-safe-plan stop. Example success demonstrates
+  breadth but does not create a version matrix or erase unknown-state risk.
+- **Topology challenge:** Direct current-branch operation removes exceptional
+  worktree machinery from the normal path but raises rollback and partial-
+  failure risk. The roadmap preserves exact clean state, unchanged-plan
+  approval, scoped checkpointing, failure reporting, and new authority for
+  destructive recovery. Optional worktree refs/registrations remain separately
+  visible effects.
+- **Evidence challenge:** Finance proves normal installed upgrade;
+  `finance-tracker` and `dagster-etl` exercise different observed variant
+  states; one genuine new local repository proves local creation/install.
+  Each external case still requires fresh identity/state qualification and
+  separate read/apply/product authority. No target access is implied.
+- **Stage 1 result:** No material finding. The generalized capability remains
+  bounded by target-specific evidence and safe stops, and the four cases are
+  proportional to its user-visible claims.
+- **Stage 2 disposition:** `accept resolution`. No additional roadmap
+  correction or owner choice is required.
+- **Validation:** Exact item outcome/evidence/dependency/boundary/next-action
+  inspection, 11-link resolution with no missing local target, strict
+  `add-toolkit-upgrade` validation, and `git diff --check` pass. Repository-wide
+  strict validation remains limited by the separately owned stale
+  `strengthen-project-exploration` plan.
+- **Result:** `Active`. Amend this record into the safe unpublished `roadmap:`
+  working commit and finalize Roadmap Develop. One consolidated Change Update
+  must apply the human Feedback Items plus initial Review Findings 2–9 and
+  return automatically to Plan Review; Roadmap Develop does not start it.
