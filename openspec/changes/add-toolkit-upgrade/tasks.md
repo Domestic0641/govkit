@@ -1,49 +1,49 @@
 ## 1. Requalify the accepted baseline
 
-- [ ] 1.1 Run fresh structured OpenSpec preflight and record exact runtime/schema/template facts in `evidence.md`; stop on unhealthy admission.
-- [ ] 1.2 Re-read accepted installation/runtime contracts, distribution manifest, installation evidence, roadmap item 10, helper/skill/tests, and valid v1 plan/state fixtures; map retained and changed behavior.
-- [ ] 1.3 Recheck Git status and `strengthen-project-exploration` overlap; execute upgrade first and require that separate plan to requalify later without editing it.
-- [ ] 1.4 Inventory current generated/custom workflows, Finance installation provenance/topology evidence, and source test commands without assuming stale counts.
+- [x] 1.1 Run fresh structured OpenSpec preflight and record exact runtime/schema/template facts in `evidence.md`; stop on unhealthy admission.
+- [x] 1.2 Re-read accepted installation/runtime contracts, distribution manifest, installation evidence, roadmap item 10, helper/skill/tests, and valid v1 plan/state fixtures; map retained and changed behavior.
+- [x] 1.3 Recheck Git status and `strengthen-project-exploration` overlap; execute upgrade first and require that separate plan to requalify later without editing it.
+- [x] 1.4 Inventory current generated/custom workflows, Finance installation provenance/topology evidence, and source test commands without assuming stale counts.
 
 ## 2. Generalize installation identity and mutation topology
 
-- [ ] 2.1 Implement safe GitHub or local-only target identity while keeping source identity exact, rejecting unsafe remotes, and never changing target remote configuration.
-- [ ] 2.2 Implement v2 private/public/envelope/state schemas with portable public allowlists and private roots/refs; consume valid v1 installed state and valid v2 state, fail closed on malformed/unsupported schemas, and test predecessor identity.
-- [ ] 2.3 Make exact clean-current-branch mutation normal, binding baseline, exact writes/staging/checkpoint, HEAD-bound success, and non-destructive failure ledger.
-- [ ] 2.4 Add optional explicitly selected worktree topology binding common Git, every existing checkout/worktree/registration/ref, exact absent path/private new ref, and sole approved effects.
-- [ ] 2.5 Remove Finance topology defaults while preserving its existing install worktree as state; test direct/optional paths, drift, occupied paths/refs, sensitive refs, and all-checkout preservation.
-- [ ] 2.6 Prove new local-only and existing clean disposable targets assess and install without a hosted target or hidden worktree.
+- [x] 2.1 Implement safe GitHub or local-only target identity while keeping source identity exact, rejecting unsafe remotes, and never changing target remote configuration.
+- [x] 2.2 Implement v2 private/public/envelope/state schemas with portable public allowlists and private roots/refs; consume valid v1 installed state and valid v2 state, fail closed on malformed/unsupported schemas, and test predecessor identity.
+- [x] 2.3 Make exact clean-current-branch mutation normal, binding baseline, exact writes/staging/checkpoint, HEAD-bound success, and non-destructive failure ledger.
+- [x] 2.4 Add optional explicitly selected worktree topology binding common Git, every existing checkout/worktree/registration/ref, exact absent path/private new ref, and sole approved effects.
+- [x] 2.5 Remove Finance topology defaults while preserving its existing install worktree as state; test direct/optional paths, drift, occupied paths/refs, sensitive refs, and all-checkout preservation.
+- [x] 2.6 Prove new local-only and existing clean disposable targets assess and install without a hosted target or hidden worktree.
 
 ## 3. Add recognized-current assessment and exact apply
 
-- [ ] 3.1 Add `upgrade-assess` and versioned `recognized-current-assessment/v1`; derive its exact Git metadata and content paths from supported state plus predecessor/incoming distributions, bind path/type/no-follow/size/encoding rules, authorize it through named-target invocation, and prove unrelated product sentinels remain unopened.
-- [ ] 3.2 Implement the v1 predecessor graph from baseline/state/source/public-plan plus authoritative source evidence naming result checkpoint/parent/tree/path set; require ancestry to current `HEAD`, exact unchanged state/managed surfaces through later project-only commits, and fail closed on missing/conflicting evidence or objects.
-- [ ] 3.3 Implement the v2 predecessor graph from applied-from baseline, predecessor identity, source, operation paths, managed identities, exact state blob, and one unique ancestor checkpoint; permit later project-only commits, use bounded Git-object/managed-path inspection only, and test ambiguous/non-ancestor/managed-drift refusal.
-- [ ] 3.4 Fail closed with exact unsupported-state guidance for manifest overflow, unsafe path/type/link/size/encoding/collision, missing evidence, malformed/future schema, legacy, Roadmap Kit, damaged, partial, ambiguous, or locally divergent state; add no broad history/content search, candidate/disposition, merge, semantic-review, private-packet, or generic migration mechanism.
-- [ ] 3.5 Construct canonical private/public upgrade plans binding immutable source/target/predecessor graph, exact assessment manifest, operations, runtime, topology, validation, checkpoint, failure/recovery, fixed assessment time, and portable public evidence.
-- [ ] 3.6 Present exact mutation disclosure and require owner Direction for every write, selected tool/root, topology effect, validation, staging, checkpoint, and recovery boundary; invocation/assessment grants none of them.
-- [ ] 3.7 Implement `upgrade-apply` to recompute all inputs/identities, refuse drift before writes, and replay only exact approved operations in the selected topology.
-- [ ] 3.8 Reuse incoming tracked payload, managed-block composition, exact OpenSpec preflight, isolated supported update, generated-workflow preservation, and dynamic canonical skill projection.
-- [ ] 3.9 Prove tracked objects, planned bytes, index blobs, scoped diff, untracked/ignored effects, refs/registrations, and every existing checkout; write v2 state last and validate success only in the verified checkpoint at target `HEAD`.
-- [ ] 3.10 Retain exact dirty state and failure ledger; allow only inspect/retain or later approved recovery, with no automatic reset, cleanup, retry, push, or publication.
-- [ ] 3.11 Add manifest/sentinel, v1/v2 graph, later-project-commit, missing-evidence/object, delayed replay, drift, collision, hostile Git, payload/integration shape, direct/optional topology, partial/checkpoint failure, HEAD-bound success, preservation, and recovery tests. Record Automated Evidence 1–2.
+- [x] 3.1 Add `upgrade-assess` and versioned `recognized-current-assessment/v1`; derive its exact Git metadata and content paths from supported state plus predecessor/incoming distributions, bind path/type/no-follow/size/encoding rules, authorize it through named-target invocation, and prove unrelated product sentinels remain unopened.
+- [x] 3.2 Implement the v1 predecessor graph from baseline/state/source/public-plan plus authoritative source evidence naming result checkpoint/parent/tree/path set; require ancestry to current `HEAD`, exact unchanged state/managed surfaces through later project-only commits, and fail closed on missing/conflicting evidence or objects.
+- [x] 3.3 Implement the v2 predecessor graph from applied-from baseline, predecessor identity, source, operation paths, managed identities, exact state blob, and one unique ancestor checkpoint; permit later project-only commits, use bounded Git-object/managed-path inspection only, and test ambiguous/non-ancestor/managed-drift refusal.
+- [x] 3.4 Fail closed with exact unsupported-state guidance for manifest overflow, unsafe path/type/link/size/encoding/collision, missing evidence, malformed/future schema, legacy, Roadmap Kit, damaged, partial, ambiguous, or locally divergent state; add no broad history/content search, candidate/disposition, merge, semantic-review, private-packet, or generic migration mechanism.
+- [x] 3.5 Construct canonical private/public upgrade plans binding immutable source/target/predecessor graph, exact assessment manifest, operations, runtime, topology, validation, checkpoint, failure/recovery, fixed assessment time, and portable public evidence.
+- [x] 3.6 Present exact mutation disclosure and require owner Direction for every write, selected tool/root, topology effect, validation, staging, checkpoint, and recovery boundary; invocation/assessment grants none of them.
+- [x] 3.7 Implement `upgrade-apply` to recompute all inputs/identities, refuse drift before writes, and replay only exact approved operations in the selected topology.
+- [x] 3.8 Reuse incoming tracked payload, managed-block composition, exact OpenSpec preflight, isolated supported update, generated-workflow preservation, and dynamic canonical skill projection.
+- [x] 3.9 Prove tracked objects, planned bytes, index blobs, scoped diff, untracked/ignored effects, refs/registrations, and every existing checkout; write v2 state last and validate success only in the verified checkpoint at target `HEAD`.
+- [x] 3.10 Retain exact dirty state and failure ledger; allow only inspect/retain or later approved recovery, with no automatic reset, cleanup, retry, push, or publication.
+- [x] 3.11 Add manifest/sentinel, v1/v2 graph, later-project-commit, missing-evidence/object, delayed replay, drift, collision, hostile Git, payload/integration shape, direct/optional topology, partial/checkpoint failure, HEAD-bound success, preservation, and recovery tests. Record Automated Evidence 1–2.
 
 ## 4. Publish and test the three pathways
 
-- [ ] 4.1 Add `.openspec-kit/docs/getting-started.md` with prerequisites, placeholders, working directories, exact commands/prompts, expected result, mutation stop, and next steps for local create/install, existing clean install, and recognized-current upgrade.
-- [ ] 4.2 Make local creation fail when the target exists, avoid overwrites, commit with command-scoped Git identity, require no remote, and keep the trusted source clone separate.
-- [ ] 4.3 Make existing-install and current-upgrade paths verify clean state, preserve optional remotes, use current branch normally, present worktree isolation explicitly, perform assessment under invocation authority, and stop before mutation.
-- [ ] 4.4 Add `.openspec-kit/docs/toolkit-upgrade.md` with supported predecessor table, assessment, public/private plan facts, mutation approval, topology, replay, unsupported-state stop, HEAD-bound success, failure, and recovery.
-- [ ] 4.5 Update `.openspec-kit/docs/toolkit-installation.md`, `.openspec-kit/README.md`, `README.md`, and `docs/README.md` with exact routing and links.
-- [ ] 4.6 Execute runnable shell blocks in disposable absent roots and separately test helper assessment/apply integrations; fail on remote creation, nesting, hidden topology, overwrite risk, redundant read approval, missing mutation stop, or mismatched result. Record Automated Evidence 3 and documentation portions of Evidence 5.
-- [ ] 4.7 Run one isolated fresh-reader check over quickstart, installation/upgrade guides, and entry passages; disposition comments and prepare, but do not claim, Human Acceptance 1–2.
+- [x] 4.1 Add `.openspec-kit/docs/getting-started.md` with prerequisites, placeholders, working directories, exact commands/prompts, expected result, mutation stop, and next steps for local create/install, existing clean install, and recognized-current upgrade.
+- [x] 4.2 Make local creation fail when the target exists, avoid overwrites, commit with command-scoped Git identity, require no remote, and keep the trusted source clone separate.
+- [x] 4.3 Make existing-install and current-upgrade paths verify clean state, preserve optional remotes, use current branch normally, present worktree isolation explicitly, perform assessment under invocation authority, and stop before mutation.
+- [x] 4.4 Add `.openspec-kit/docs/toolkit-upgrade.md` with supported predecessor table, assessment, public/private plan facts, mutation approval, topology, replay, unsupported-state stop, HEAD-bound success, failure, and recovery.
+- [x] 4.5 Update `.openspec-kit/docs/toolkit-installation.md`, `.openspec-kit/README.md`, `README.md`, and `docs/README.md` with exact routing and links.
+- [x] 4.6 Execute runnable shell blocks in disposable absent roots and separately test helper assessment/apply integrations; fail on remote creation, nesting, hidden topology, overwrite risk, redundant read approval, missing mutation stop, or mismatched result. Record Automated Evidence 3 and documentation portions of Evidence 5.
+- [x] 4.7 Run one isolated fresh-reader check over quickstart, installation/upgrade guides, and entry passages; disposition comments and prepare, but do not claim, Human Acceptance 1–2.
 
 ## 5. Complete and checkpoint source delivery
 
-- [ ] 5.1 Run focused Toolkit Sync, schema, topology, recognized-current/unsupported-state, distribution, command, link, UTF-8, managed-block, state-allowlist, and workflow-inventory checks.
-- [ ] 5.2 Run `node --test tests/*.test.mjs`, strict change validation, structured delta/archive inspection, fresh preflight, link checks, and `git diff --check`; record Automated Evidence 5 without claiming unrelated stale-change validity.
-- [ ] 5.3 Map requirements/evidence/tasks to implementation and observations; confirm no target access or unrelated mutation occurred.
-- [ ] 5.4 Create and verify the immutable source-ready checkpoint; stop before Finance mutation authority.
+- [x] 5.1 Run focused Toolkit Sync, schema, topology, recognized-current/unsupported-state, distribution, command, link, UTF-8, managed-block, state-allowlist, and workflow-inventory checks.
+- [x] 5.2 Run `node --test tests/*.test.mjs`, strict change validation, structured delta/archive inspection, fresh preflight, link checks, and `git diff --check`; record Automated Evidence 5 without claiming unrelated stale-change validity.
+- [x] 5.3 Map requirements/evidence/tasks to implementation and observations; confirm no target access or unrelated mutation occurred.
+- [x] 5.4 Create and verify the immutable source-ready checkpoint; stop before Finance mutation authority.
 
 ## 6. Prove recognized-current Finance upgrade
 

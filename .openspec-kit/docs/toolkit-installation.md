@@ -1,111 +1,152 @@
-# Install the Governance Kit from a trusted source
+# Install the Governance Kit into a clean Git project
 
-Use Toolkit Sync when a Git project has no Governance Kit or OpenSpec state.
-It deliberately refuses upgrades, repairs, and ambiguous ownership. The route
-is target-read-only during assessment; generation validation uses a separately
-approved, contained temporary canary described below.
+Use Toolkit Sync when a clean Git project has no Governance Kit or OpenSpec
+state. The target may have one safe GitHub identity or no remote. Toolkit Sync
+never creates or changes its remote.
 
-From a clean canonical source checkout whose sanitized remote is exactly
+For exact commands, start with [Get started with the Governance
+Kit](getting-started.md). That guide covers a new local repository, an existing
+clean repository, and a recognized-current upgrade. Keep the clean canonical
+source clone separate from the target; do not clone the kit inside the project
+that will receive it.
+
+## What invoking Toolkit Sync authorizes
+
+From a clean source checkout whose sanitized identity is exactly
 `Domestic0641/openspec-governance-kit`, ask the agent:
 
-> Use `osgk-toolkit-sync` to assess `<target repository>` for a clean install.
+> Use `osgk-toolkit-sync` to assess `<target repository>` for a clean install
+> on its current branch.
 
-Assessment writes neither source nor target. The installer reduces credential-free GitHub remotes
-to `owner/repository`, binds both commits and trees, and never puts a raw remote
-or local target path into durable public evidence. Confirm the sanitized target
-identity before it may be recorded.
+Naming the target authorizes the bounded read-only classifier assessment. It
+requires no second target-read approval and writes neither repository. It does
+not authorize the generation canary, target mutation, staging, checkpoint,
+recovery, package administration, remote effects, product work, push, or
+publication.
+At this point the agent may inspect only the bounded governance surfaces; it
+cannot create the canary or change the target.
 
-## What assessment proves
+The same safe parser accepts credential-free HTTPS, GitHub's literal `git@`
+form, and `ssh://git@github.com/`. Credentialed, aliased, conflicting, or
+otherwise unsafe remotes fail closed without displaying the sensitive value.
+A target with no remote is recorded publicly as `local-only` plus commit and
+tree facts. Its absolute path and branch remain private.
 
-The versioned fingerprint contract checks only allowlisted governance entry
-points and Git metadata. It reports `clean-install`, `current-installation`,
-`recognized-legacy`, `damaged-or-partial`, or `ambiguous`, with stable reason
-codes. Ordinary ignored caches outside governance and planned roots are not
-opened or treated as dirt. Ignored Git/OpenSpec/configuration or planned-root
-overlap blocks.
+## How a target is classified
 
-Non-clean results do not trigger migration. Upgrade starts with content-free
-path/type/size/status metadata, then asks before broad text search or candidate
-content reads, and asks again before any write.
+The shared `governance-fingerprint/v1` contract checks only allowlisted
+governance entry points and callback-neutral Git metadata. It returns one of:
 
-Assessment creates two RFC 8785 canonical plans. The execution plan binds the
-normalized local target root and other private replay facts. The public plan is
-an allowlist projection and excludes those facts. Both bind one UTC
-`assessedAt`; apply reuses that time, so a delayed apply creates no new
-time-dependent target byte. A resolved OpenSpec executable path is only a
-local observation: fresh preflight, not the old path, admits later work.
+- `clean-install`: eligible for installation;
+- `current-installation`: route to the recognized-current upgrade assessment;
+- `recognized-legacy`;
+- `damaged-or-partial`; or
+- `ambiguous`.
 
-## Runtime and generated integration
+Only `clean-install` may install. Valid current state routes to [the focused
+upgrade workflow](toolkit-upgrade.md). Every other non-clean result stops as
+unsupported. Toolkit Sync does not broaden reads, perform a repository-wide
+search, infer ownership, merge wrappers, or devise a cleanup plan.
 
-The exact prerequisite is globally resolved `@fission-ai/openspec@1.8.0`.
-Toolkit Sync runs the accepted preflight. If it fails, the workflow reports:
+Ordinary ignored content outside governance, configuration, and planned roots
+is not opened and does not make the target dirty. Ignored overlap with a
+managed or execution-affecting path blocks with a stable reason.
+
+## Runtime and contained generation
+
+The exact global prerequisite is `@fission-ai/openspec@1.8.0`. Toolkit Sync
+runs the accepted structured preflight. If it fails, it reports this command:
 
 ```sh
 npm install --global @fission-ai/openspec@1.8.0
 ```
 
-This is help, not an action. Toolkit Sync never invokes npm or changes global
-package, network, cache, prefix, executable, proxy, credential, OpenSpec, or
-agent state. Retry later; the retry reruns the full preflight.
+This is help, not an action. Toolkit Sync never invokes npm or changes package,
+network, cache, prefix, executable, proxy, credential, normal OpenSpec, or
+agent state. A later invocation reruns full preflight.
 
-Before assessment relies on generation, the workflow separately asks to make
-one unpredictable temporary canary beneath a named owned parent. It discloses
-the creation marker and filesystem identity, isolated OpenSpec and agent homes,
-no-update/telemetry settings, exact selected tools, expected generated paths,
-validation, cleanup, and failure output. Cleanup never follows links and stops
-if the created directory's type or filesystem identity changes.
+Before assessment relies on generated integration, the workflow asks for exact
+approval to create one unpredictable canary under a named owned temporary
+parent. It discloses the creation marker and filesystem identity, isolated
+OpenSpec and agent homes, no-update and telemetry settings, selected tools,
+expected paths, validation, identity-bound no-follow cleanup, and failure
+output. The canary writes neither Git repository. If its identity or type
+changes, cleanup stops and retains it.
 
-After target approval, supported `openspec init` or `update` runs directly in
-the target with isolated generation-only configuration. The compatibility
-contract—not an assessment-time menu—selects tools (currently Codex). Generated
-`openspec-*` skills remain project-owned upstream output. All nine custom
-`osgk-*` skills are hash-verified projections from the source-canonical
-namespace into qualified repository-local roots; shared roots are deduplicated.
+The clean source compatibility contract selects the tools—currently Codex.
+After later target approval, supported OpenSpec `init` runs directly in the
+target under isolated generation settings. Generated `openspec-*` workflows
+remain project-owned upstream output. Canonical incoming `osgk-*` skills are
+verified and projected into every qualified repository-local selected-tool
+root.
 
-## Approve and recover
+## Plans and exact approval
 
-Target Direction must name the sanitized target, immutable source commit, both
-plan IDs, every payload and managed-block write, supported OpenSpec setup,
-selected tools and roots, runtime result, callback-neutral Git procedure,
-validation, target checkpoint, identity disclosure, and recovery boundary.
-Apply recomputes every input and refuses drift before writing.
+Assessment creates deterministic v2 private and public plans. Both use RFC
+8785 canonical JSON and SHA-256 identities and share one fixed `assessedAt`
+time. The private plan binds local roots, current branch, optional private ref,
+and replay facts. The public plan contains only portable safe identity,
+operation, runtime, topology-marker, validation, checkpoint, and recovery
+facts. It excludes raw remotes, paths, arbitrary refs, credentials, command
+output, temporary values, and product content.
 
-For the qualified Finance installation, Direction also names the isolated
-worktree `/home/ubuntu/Dev/finance-codex-toolkit-installation`, branch
-`codex/toolkit-installation`, and the common-Git-directory registration/ref
-effects. The installer creates them from the exact baseline and performs every
-payload, setup, staging, checkpoint, and later lifecycle action there. It proves
-the primary checkout unchanged. The worktree is retained; removal, pruning,
-relocation, branch deletion, or checkout switching requires later authority.
+Direct mutation on the exact clean current branch is normal. Optional linked
+worktree isolation must be selected explicitly and binds every existing
+worktree/registration, the common Git directory, one absent root, and one new
+private ref. An occupied or changed fact refuses before payload writes.
 
-Before approving, check that the presented Direction includes:
+Target mutation requires exact Direction naming:
 
-- the sanitized target and source commit;
-- both exact plan IDs and the frozen assessment time;
-- every payload, managed-block, setup, projection, and installed-state path;
-- selected tools and qualified repository-local roots;
-- runtime preflight, callback-neutral Git, validation, and checkpoint steps;
-- public identity disclosure; and
-- failure reporting and the exact recovery boundary.
+- safe target disclosure, immutable source, and both plan IDs;
+- every tracked and untracked target path;
+- managed block, selected tools/roots, and supported OpenSpec setup;
+- direct or optional-worktree topology;
+- runtime, contained Git, validation, staging, and local checkpoint; and
+- failure reporting and the non-destructive recovery boundary.
 
-The payload is exactly `.openspec-kit/`, the canonical managed `AGENTS.md`
-block, generated project OpenSpec state, and custom-skill projections. It does
-not include source roadmaps, active changes, tests, generated source skills,
-product packages, or product data. Public installed state—the minimal
-`.openspec-kit/install-state.json` provenance record—is written last.
+Apply recomputes every bound input and refuses drift before writing.
 
-On failure, the helper lists completed and failed operations, changed paths,
-missing success state, and recovery choices: retain the partial state for
-inspection or request new authority for an exact recovery operation. It never stages, commits, pushes,
-publishes, recursively cleans uncertain paths, or performs destructive recovery.
-The governing workflow checkpoints only exact approved target paths under the
-same callback-neutral Git environment.
+## Payload, preservation, and checkpoint success
 
-After installation, a fresh selected-agent session proves runtime and skill
-discovery, then stops. The owner must independently choose a genuine target
-outcome, authorize Change Initiate, obtain stable Plan Review, and later give
-exact Execute Direction. Installation grants none of that product authority.
+The payload is exactly tracked `.openspec-kit/` files from the distribution
+manifest, the canonical managed `AGENTS.md` block, project-owned generated
+OpenSpec state, and projected custom workflows. It excludes source roadmaps,
+active changes, tests, source documentation, product packages, and product
+data.
 
-See [OpenSpec integration](openspec-integration.md) for generated-workflow
-ownership and runtime contracts, and [Governance](../GOVERNANCE.md) for the
-permission and lifecycle model.
+The contained Git environment clears inherited overrides, disables callbacks,
+hooks, signing, pagers, editors, maintenance, and replacement objects, and
+rejects dangerous local configuration, grafts, filters, encodings, and
+attribute transforms. Preservation checks the target commit/tree, exact
+operation allowlist, scoped diff, index blobs, refs/registrations, and all
+existing checkouts without reading product contents merely to hash them.
+
+The helper writes the portable public plan and then v2 installed state last. It
+reports exact checkpoint candidates but does not stage or commit. The governing
+agent stages only approved paths, verifies index bytes, creates one explicit
+local checkpoint, and verifies its parent, tree, changed path set, state blob,
+clean status, and position at target `HEAD`.
+
+Installed state is not valid merely because the file says `success`. Its exact
+blob must be contained in the verified approved checkpoint at `HEAD`. Every
+later install or upgrade fails closed otherwise.
+
+## Failure, recovery, and later work
+
+Failure after writes reports completed operations, changed paths, missing
+successful checkpoint, and two choices: retain and inspect, or request new
+authority for exact recovery. Toolkit Sync never automatically resets,
+checks out, cleans, retries, removes a worktree/ref, stages, commits, pushes, or
+publishes.
+
+An unsupported repository may receive a manual cleanup commit through a
+separate governed target change. That is permissible, but Toolkit Sync does
+not silently perform it. Retry only after the target is clean and checkpointed.
+
+After successful installation, a fresh selected-agent session proves runtime
+and workflow discovery, then stops. The owner must independently authorize any
+product roadmap, plan, execution, acceptance, completion, push, or publication.
+
+Read [Use OpenSpec with the Governance Kit](openspec-integration.md) for the
+generated-workflow and runtime contracts, and [Governance](../GOVERNANCE.md)
+for permission and lifecycle boundaries.

@@ -5,6 +5,9 @@ plan, deliver, review, and complete bounded project work. The owner sees the
 current gate and supplies only decisions or authority that require human
 judgment.
 
+Installing or upgrading? Start with [the exact three-path
+quickstart](docs/getting-started.md).
+
 The distributable payload has two roots:
 
 - `.openspec-kit/` contains Governance, standards, owner guidance,
@@ -63,12 +66,18 @@ Supporting actions:
   assesses documentation and applies only exact approved documentation-only
   updates that preserve behavior and governed decisions.
 - [Toolkit Sync](../.agents/skills/osgk-toolkit-sync/SKILL.md) assesses one
-  clean target read-only, obtains exact effect-specific approvals, and installs
-  the trusted payload without granting product or global-package authority.
+  named target read-only, obtains exact effect-specific approvals, and installs
+  or upgrades the trusted payload without granting product or global-package
+  authority.
 
-Read [Install the Governance Kit](docs/toolkit-installation.md) for the source
-prompt, classifier, canonical plans, runtime help, canary, target approval,
-generated integration, provenance, checkpoint, and recovery route.
+Start with [exact commands for the three supported pathways](docs/getting-started.md):
+create a local Git project and install, install into an existing clean project,
+or upgrade a recognized current installation. Read [Install the Governance
+Kit](docs/toolkit-installation.md) for the shared source, classifier, plans,
+runtime, canary, approval, generated integration, checkpoint, and recovery
+contracts. Read [Upgrade a recognized current
+installation](docs/toolkit-upgrade.md) for predecessor recognition and upgrade
+replay.
 
 ## Understand the review procedure
 

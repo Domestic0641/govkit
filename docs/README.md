@@ -30,7 +30,9 @@ worktree.
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
 | Configure isolated Stage 1 reviewers and documentation fresh readers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
+| Follow exact commands for local creation/install, existing install, or current upgrade | [Governance Kit getting-started guide](../.openspec-kit/docs/getting-started.md) |
 | Install the kit into a clean project | [Toolkit installation guide](../.openspec-kit/docs/toolkit-installation.md) |
+| Upgrade a recognized current installation | [Toolkit upgrade guide](../.openspec-kit/docs/toolkit-upgrade.md) |
 | Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
 
 These kit-owned surfaces may change only through governed work that explicitly

@@ -15,7 +15,7 @@
     "clean-install"
   ],
   "predicates": [
-    { "id": "current-state", "path": ".openspec-kit/install-state.json", "evidence": "json-schema", "value": "toolkit-installation-state/v1", "category": "current", "requiredWith": ["kit-governance", "managed-agents"] },
+    { "id": "current-state", "path": ".openspec-kit/install-state.json", "evidence": "json-schema", "value": ["toolkit-installation-state/v1", "toolkit-installation-state/v2"], "category": "current", "requiredWith": ["kit-governance", "managed-agents"] },
     { "id": "kit-governance", "path": ".openspec-kit/GOVERNANCE.md", "evidence": "regular-file", "value": true, "category": "current" },
     { "id": "managed-agents", "path": "AGENTS.md", "evidence": "managed-marker", "value": "OPENSPEC GOVERNANCE KIT", "category": "current" },
     { "id": "legacy-state", "path": ".openspec-kit/state.json", "evidence": "regular-file", "value": true, "category": "legacy" },

@@ -1,0 +1,14 @@
+{
+  "schema": "toolkit-release-evidence/v1",
+  "v1": [
+    {
+      "publicPlanId": "d8042485814fc97d13ba2d349293962c08056804af79bf01f701fcf014947024",
+      "sourceCommit": "a893484a8bb4a88b427b722dde9ab64fd0b5aa12",
+      "baseline": "45a7cca9c465b22f9cb423b652f9b215d9759edf",
+      "resultCheckpoint": "1339eda79c79f161f7b4583c4f60c1f2e48396af",
+      "resultTree": "6495e9ace1c235ad11014a02d896054491ee0687",
+      "pathSetContract": "v1-distribution-plus-generated-and-state",
+      "evidence": "openspec/changes/archive/2026-08-08-add-toolkit-installation/evidence.md"
+    }
+  ]
+}

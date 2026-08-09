@@ -9,7 +9,7 @@ The distributable kit lives in two repository namespaces:
 - [`.openspec-kit/`](.openspec-kit/) contains the governance contract, shared
   standards, installed-user documentation, and blank templates.
 - [Kit-delivered `osgk-*` workflows](.openspec-kit/README.md#use-the-primary-actions)
-  are the eight distributable Governance Kit workflows. Other skill
+  are the nine distributable Governance Kit workflows. Other skill
   namespaces in `.agents/skills/` are project-owned and are not distributed by
   the kit.
 
@@ -30,8 +30,11 @@ namespace. Before maintaining the integration, read the reusable
 [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md); its
 preflight and source-generation boundaries are mandatory.
 
-For guidance on using the installed kit, start with the
-[kit README](.openspec-kit/README.md). To maintain this repository, read
+To create a local Git project and install, install into an existing clean
+project, or upgrade a recognized current installation, follow the exact
+commands in [Get started with the Governance
+Kit](.openspec-kit/docs/getting-started.md). For broader installed-kit guidance,
+start with the [kit README](.openspec-kit/README.md). To maintain this repository, read
 [`AGENTS.md`](AGENTS.md) and the project
 [documentation index](docs/README.md). The index links the local placement
 map, active strategy, reusable kit documentation, and current or archived
