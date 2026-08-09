@@ -86,6 +86,36 @@ Alternative considered: record only the model or infer the producer from the
 current session. This was rejected because model names are harness-specific
 and a reviewer may run in a different context from the producer.
 
+### 3.1. Codex exposes current configuration for boundary snapshots
+
+The distributable kit will add one read-only Codex helper. It resolves the
+active `CODEX_THREAD_ID` against the current Codex state root, feature-detects
+the matching rollout JSONL record, and reads only effective `turn_context`
+model, reasoning-effort, and timestamp fields plus configuration transitions
+needed to explain a switch. Its structured output identifies the current
+effective configuration, source kind, transition history, and whether the
+result is complete enough to snapshot. It never emits the thread id, source
+path, prompt or response content, reasoning content, credentials, token
+counts, or unrelated event metadata.
+
+Workflows call the helper immediately before a Producer declaration and
+snapshot the returned value into their durable handoff/evidence. A later call
+reports the later current configuration; it never overwrites or infers the
+producer of an earlier result. Multiple effective configurations during one
+mutation run remain a truthful mixed-producer record and do not reduce to one
+selection-table row unless a future approved rule defines that behavior.
+
+The Codex rollout format is host-private rather than a stable OpenAI API. The
+helper therefore feature-detects required fields, rejects missing, ambiguous,
+malformed, or unsupported state, and provides no silent static-config
+fallback. A separately labeled selected-only fallback may be added only when
+its source and non-actual status are explicit. The helper grants no review,
+mutation, or model-selection authority.
+
+Alternative considered: read only `config.toml`. This was rejected because a
+thread override or mid-run model switch can make static defaults differ from
+the active effective configuration.
+
 ### 4. The relevant standard owns a readable selection table
 
 The Codex producer/reviewer/reader table in the governed-review delta will be
@@ -158,7 +188,8 @@ Execution will collect these minimum evidence classes:
 - **Automated Evidence 3 — selection table:** all twelve Codex rows resolve exactly, no row uses
   `max`, every reader is Terra/low, and each `xhigh` row stays in-family.
 - **Automated Evidence 4 — producer records:** declaration and packet tests cover harness,
-  model, reasoning, and truthful selected/requested/actual mismatch evidence.
+  model, reasoning, truthful selected/requested/actual mismatch evidence, and
+  Codex-helper current/switch/failure/privacy fixtures.
 - **Automated Evidence 5 — two-stage preflight:** nonexistent-change bootstrap, wrong-version
   failure, existing-name rejection, invalid-name scaffold failure without
   artifact writes, scaffold-followed-by-normal-admission, and ordinary
@@ -173,6 +204,12 @@ Execution will collect these minimum evidence classes:
 - **[A harness reports incomplete producer metadata]** → Use a clearly marked
   selected value when available and stop reviewer selection when no complete
   authoritative row can be identified.
+- **[Codex changes its private rollout record]** → Feature-detect only the
+  required thread/model/effort/timestamp fields and fail closed with a
+  structured diagnostic instead of guessing or falling back silently.
+- **[A configuration helper exposes session content]** → Parse an allowlist of
+  scalar configuration fields and exercise prompt, reasoning, credential,
+  token, path, and unrelated-metadata privacy canaries.
 - **[Manual reviewer output does not match the frozen packet]** → Validate
   identity, baseline, and response shape before Stage 2; otherwise keep the
   workflow stopped.

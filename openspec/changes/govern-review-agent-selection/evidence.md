@@ -133,3 +133,15 @@ Feedback Item 2 invalidates Automated Evidence 4's completeness claim until a
 planned Codex current-configuration helper is implemented and tested. Automated
 Evidence 1–3 and 5–6 remain reliable because their behavior and assumptions do
 not depend on producer metadata discovery. Human Acceptance 1 remains pending.
+
+The Change Update preserved all three accepted scenarios in the corrected
+`State declarations use the canonical point-form presentation` requirement and
+adds seven helper/snapshot scenarios. Strict validation and `git diff --check`
+pass; `skip_specs` remains absent because the correction changes governed
+behavior. The implementation checkpoint and helper evidence remain pending.
+
+Bounded Plan Review independently confirmed that comparison, selected
+context-integrated Verification, found no material defect, and declared the
+corrected plan stable. Automated Evidence 4 and the affected portion of
+Automated Evidence 6 remain invalidated until Change Execute supplies the
+helper implementation and proof.

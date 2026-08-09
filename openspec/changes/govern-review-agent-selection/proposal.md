@@ -18,6 +18,10 @@ because it requires change Status before the initial scaffold exists.
 - Add a compact producer harness/model/reasoning field to the governed
   workflow declaration and use it as the source for isolated-reviewer
   selection.
+- Add a Codex-specific read-only helper that reports the active thread's
+  current effective model/reasoning and relevant transitions for producer
+  snapshotting, without exposing prompt or reasoning content or inferring a
+  completed result's producer from a later session state.
 - Replace duplicated model-selection prose and hard-to-follow selector data
   with one authoritative, human-readable producer/reviewer/reader table.
   Codex review increases reasoning within the producer model through `xhigh`,
@@ -105,10 +109,12 @@ change-specific admission before artifact mutation.
 
 - **Check:** Exercise declarations and reviewer packets with known actual
   configuration, selected-only configuration, and selected/requested/actual
-  mismatch fixtures.
+  mismatch fixtures; exercise the Codex helper with current, switched,
+  missing, ambiguous, malformed, and privacy-canary rollout fixtures.
 - **Expected result:** The canonical declaration adds only the compact
   Producer field; packets carry sufficient identity; evidence preserves every
-  mismatch without changing footer fields.
+  mismatch without changing footer fields; the helper returns only structured
+  configuration facts and fails closed without leaking unrelated content.
 
 #### Automated Evidence 5: New-change admission is bootstrap-safe and exact
 

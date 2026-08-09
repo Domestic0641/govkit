@@ -190,4 +190,51 @@
 - **Route:** Change Update -> bounded Plan Review -> Change Execute -> the
   originating Change Review. No roadmap effect, permission expansion,
   external effect, archive, completion, push, or publication is authorized.
-- **Status:** accepted and awaiting Change Update.
+- **Status:** implemented by Change Update. The corrected plan adds the helper
+  contract to the proposal, governed-work delta, design, tasks, and Automated
+  Evidence 4 while preserving the original outcome and all accepted scenarios.
+
+## Codex-helper Change Update return
+
+- **Implemented finding:** Feedback Item 2.
+- **Changed plan paths:** `proposal.md`, `design.md`,
+  `specs/governed-work/spec.md`, `tasks.md`, `findings.md`, and `evidence.md`.
+- **Direct effect:** the plan now requires a distributable read-only Codex
+  helper for current effective model/reasoning snapshots, transition evidence,
+  privacy allowlisting, and structured fail-closed behavior. It explicitly
+  preserves carried producer snapshots and mixed-producer evidence.
+- **Preserved claims:** standalone outcome, authoritative reviewer table,
+  routing and dispatch rules, bootstrap admission, permission boundaries,
+  acceptance authority, roadmap status, and all unaffected evidence.
+- **Invalidated proof:** Automated Evidence 4 and package-integrity proof for
+  the new helper surface; all other automated evidence remains reusable.
+- **Validation:** strict change validation, complete accepted-scenario
+  comparison for the corrected MODIFIED requirement (3 accepted, 10 planned),
+  absent `skip_specs`, and `git diff --check` pass.
+- **Return route:** bounded Plan Review, then Change Execute and the originating
+  Change Review if the corrected plan is stable.
+
+## Codex-helper bounded Plan Review
+
+- **Preflight:** automatic Change Update return at `80929c8`; predecessor
+  review checkpoint `4b658c4`; `bounded` coverage; Verification rigor; Stage 1
+  context-integrated with no reviewer dispatch.
+- **Factor evidence:** the correction has one read-only private-helper surface,
+  no permission or migration effect, bounded privacy risk, direct fixture and
+  real-use proof, simple rollback, and one rejected static-config alternative.
+- **Stage 1 result:** the helper contract consistently distinguishes current
+  effective configuration from carried producer evidence, covers transitions
+  and mixed runs, forbids retrospective inference and silent fallback, and
+  defines a narrow privacy allowlist with structured failure behavior. No new
+  material finding remains.
+- **Scope proof:** the corrected MODIFIED requirement preserves all three
+  accepted scenarios and adds seven coherent scenarios. All other deltas,
+  decisions, tasks, evidence labels, authority, acceptance, and standalone
+  status remain stable.
+- **Validation:** OpenSpec 1.8.0 preflight, complete planning status, strict
+  change validation, archive-applicability comparison, absent `skip_specs`,
+  and `git diff --check` pass.
+- **Result:** stable Apply-ready corrected plan. The owner's correction
+  Direction supplies execution authority for the exact helper, consuming
+  guidance, tests, documentation, and evidence; execution returns to the
+  originating Change Review.

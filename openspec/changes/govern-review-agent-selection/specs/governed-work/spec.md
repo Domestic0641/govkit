@@ -26,6 +26,25 @@ workflow evidence rather than expanded into the declaration.
 The producer MUST be carried in any review handoff packet that depends on
 reviewer selection.
 
+For Codex, the installed kit SHALL provide one read-only helper that resolves
+the active thread's current effective model and reasoning effort from
+harness-recorded thread context. The helper SHALL return structured current
+configuration, timestamp, source classification, relevant effective
+configuration transitions, and a completeness result suitable for snapshotting
+at the declaration boundary. It SHALL read and emit only allowlisted
+configuration facts and SHALL NOT expose a thread identifier, source path,
+prompt or response content, reasoning content, credentials, token counts, or
+unrelated event metadata.
+
+A workflow SHALL snapshot the helper result when it declares Producer and
+preserve later model/reasoning changes as transitions or mixed-producer
+evidence. A later current configuration SHALL NOT be used to infer or rewrite
+the producer of an earlier result. Missing thread identity, no unique matching
+record, malformed JSONL, missing required fields, ambiguous latest context, or
+an unsupported record shape SHALL fail closed with a structured diagnostic.
+Static configuration SHALL NOT silently substitute for effective thread
+context; any selected-only fallback MUST be explicit and labeled non-actual.
+
 #### Scenario: Mutation begins with a known producer
 
 - **WHEN** a governed workflow is about to mutate and the active harness
@@ -39,6 +58,34 @@ reviewer selection.
   harness does not report the actual configuration
 - **THEN** the declaration compactly identifies the selected value and the
   evidence records that actual configuration is unavailable
+
+#### Scenario: Codex snapshots the current effective configuration
+
+- **WHEN** a Codex workflow is about to declare Producer and its active thread
+  has one valid latest effective model/reasoning context
+- **THEN** the helper returns only the allowlisted structured facts and the
+  workflow snapshots them into the declaration and durable evidence
+
+#### Scenario: Codex configuration changes during a mutation run
+
+- **WHEN** the active Codex thread changes effective model or reasoning after
+  an earlier producer snapshot
+- **THEN** the helper exposes the relevant transition and the workflow records
+  truthful mixed-producer evidence without reducing it to one table row
+
+#### Scenario: Current Codex configuration is not authoritative
+
+- **WHEN** active thread identity, matching rollout state, required context,
+  or supported record shape is missing, ambiguous, or malformed
+- **THEN** the helper fails closed with a structured diagnostic and emits no
+  session content or inferred producer value
+
+#### Scenario: A later session inspects an earlier result
+
+- **WHEN** the current Codex configuration differs from the producer snapshot
+  carried by a completed result
+- **THEN** the workflow keeps the carried snapshot as producer evidence and
+  does not replace it with the helper's later current value
 
 #### Scenario: Review packet is frozen
 
