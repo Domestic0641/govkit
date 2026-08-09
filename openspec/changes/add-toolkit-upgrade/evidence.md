@@ -569,10 +569,46 @@
 Tasks 1.1–5.4 were completed by immutable engine checkpoint `5ef58c7`. The
 owner walkthrough then invalidated that checkpoint as the final source-ready
 product interface. It remains the immutable predecessor for the approved
-bootstrap correction; tasks 5.5–5.14 now own the corrected source-ready
-package/engine successor. No Finance assessment, target mutation, acceptance,
-Change Review, completion, archive, push, publication, deployment, or cleanup
-is included in `5ef58c7`.
+bootstrap correction.
 
 Immediately before checkpoint creation, the focused Toolkit Sync and
 quickstart suite passed 12/12 and the complete source suite passed 60/60.
+
+The corrected immutable source-ready checkpoint is
+`8c7d9bcfc0cbf77b1f8d1e1d81fcc886b5f73924`, tree
+`a5c501908b9a5694e8816c8d9fe85c091f583f39`. Its commit message explicitly
+identifies it as the bootstrap successor to `5ef58c7`; its direct Git parent is
+the stable reviewed-plan/roadmap base `1cb90c2`. Immediately before that
+checkpoint, the complete source suite passed 67/67, strict OpenSpec validation
+passed with 14 deltas, fresh structured preflight reported exact healthy
+`@fission-ai/openspec@1.8.0`, all three executable syntax checks passed,
+documentation checks passed 3/3, and `git diff --check` passed.
+
+From that clean checkpoint, `pack-osgk.mjs` produced the untracked local
+artifact at
+`/home/ubuntu/Dev/osgk-release-8c7d9bc/domestic0641-osgk-0.3.0.tgz`:
+
+- tarball SHA-256:
+  `ca44b2ccc30982fba2ac1541ccc39d99ecec98ca2a19d18e0e267673d2be9dad`;
+- tarball size: 3,734,263 bytes;
+- bundled source SHA-256:
+  `82b0662ec3e742b3b31f8b60a6d02db2e28ecab0ae02546634b6a45a76e6e6c3`;
+- manifest source commit/tree: the checkpoint and tree above;
+- refs: exact `refs/osgk/source` plus the required predecessor source ref at
+  `a893484a8bb4a88b427b722dde9ab64fd0b5aa12`.
+
+Independent verification reported the tarball checksum `OK` and exactly four
+regular entries with modes `0644`, `0644`, `0644`, and `0755` for the bundle,
+manifest, package metadata, and launcher respectively. Exact post-acquisition
+`npm exec --ignore-scripts --yes --package=<tarball> -- osgk --yes` reached the
+installed executable and returned the required `blanket-approval-rejected`
+refusal, proving npm's `--yes` did not become repository approval. The source
+worktree remained clean and contained no `refs/osgk/*` after packing. Package
+proof exposed no new source defect, so no replacement source checkpoint was
+required.
+
+Task 5.13 remains open only for the owner's corrected utility walkthrough.
+Tasks 6.1–7.3 remain open for the named Finance run, final evidence, and review.
+No Finance access or mutation, Human Acceptance, Change Review, completion,
+archive, push, registry publication, deployment, global package change, or
+product work is claimed by this checkpoint or artifact.
