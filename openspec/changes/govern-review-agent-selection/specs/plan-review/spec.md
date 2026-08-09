@@ -45,7 +45,7 @@ automatic Verification-tier review SHALL remain context-integrated.
 #### Scenario: Owner directly requests first-plan review
 
 - **WHEN** the owner directly invokes Plan Review for an existing first plan
-- **THEN** the invocation is bounded and context-integrated
+- **THEN** coverage is recorded as `new` and Stage 1 is context-integrated
 
 #### Scenario: Human input concerns an effectively new plan
 

@@ -250,7 +250,7 @@ Verification-tier review SHALL remain context-integrated.
 
 - **WHEN** the owner directly invokes Roadmap Develop Review for an existing
   first roadmap
-- **THEN** the invocation is bounded and context-integrated
+- **THEN** coverage is recorded as `new` and Stage 1 is context-integrated
 
 #### Scenario: Human input concerns effectively new strategy
 

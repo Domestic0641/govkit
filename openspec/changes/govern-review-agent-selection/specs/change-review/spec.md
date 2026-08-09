@@ -46,7 +46,7 @@ SHALL keep reliably `bounded` correction or revision context-integrated.
 
 - **WHEN** the owner directly invokes Change Review for an existing first
   delivery
-- **THEN** the invocation is bounded and context-integrated
+- **THEN** coverage is recorded as `new` and Stage 1 is context-integrated
 
 #### Scenario: Human input concerns an effectively new delivery
 

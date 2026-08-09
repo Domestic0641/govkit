@@ -86,8 +86,10 @@ retry under a rewritten name without owner authority.
 #### Scenario: Bootstrap structured contract is malformed
 
 - **WHEN** Doctor, schemas, templates, context, or another bootstrap response
-  is missing required structured fields
-- **THEN** bootstrap admission fails with the command and contract identified
+  is missing required structured fields or supplies a required container or
+  scalar with the wrong type
+- **THEN** bootstrap admission fails with the command and exact contract path
+  identified rather than falling through to a generic preflight error
 
 #### Scenario: Existing change is passed to bootstrap mode
 

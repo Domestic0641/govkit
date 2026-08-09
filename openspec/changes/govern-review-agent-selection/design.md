@@ -157,6 +157,12 @@ The utility will not duplicate OpenSpec's name parser; the upstream scaffold
 operation remains authoritative for syntax and must fail without artifact
 writes when the name is invalid.
 
+Structured-contract validation occurs at the probe boundary and validates both
+required-field presence and the container or scalar type consumed by the
+preflight. A wrong-typed value fails as `contract_mismatch` with its exact
+contract path before downstream selection, iteration, or property access can
+turn it into a generic preflight error.
+
 After this succeeds, Change Initiate may create only the standard scaffold and
 must immediately invoke the existing change-specific preflight before any
 planning artifact is written. For a clear new change, it then resumes the

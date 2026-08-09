@@ -277,3 +277,22 @@ remains pending after Change Review.
 - **Limitation:** passing structural and behavioral checks did not detect the
   semantic scenario contradiction or wrong-typed structured-value path. Human
   Acceptance 1 cannot replace those corrections and remains pending.
+
+## Whole-delivery findings correction dependency
+
+Whole-delivery Findings 1–2 invalidate the affected human-first-result routing
+assertions and Automated Evidence 5's malformed-contract completeness claim.
+The corrected plan requires the three lifecycle projections to retain `new`
+coverage under context-integrated human entry and requires OpenSpec preflight
+to reject wrong-typed structured containers and scalars with an exact-path
+`contract_mismatch`. Tasks 9.1–9.4 must restore that proof through focused and
+full tests, strict validation, archive applicability, and scoped diff checks.
+All unaffected evidence remains reusable; Human Acceptance 1 remains pending.
+
+Bounded Plan Review independently confirmed `bounded` coverage and
+Verification rigor, used context-integrated Stage 1 without Producer lookup or
+isolated dispatch, and found the corrected plan stable. Strict validation and
+archive-applicability comparison pass; `skip_specs` remains absent. Automated
+Evidence 5 and affected routing assertions remain implementation-pending under
+Tasks 9.1–9.4, and Human Acceptance 1 remains pending the originating Change
+Review.

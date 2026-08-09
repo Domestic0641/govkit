@@ -48,3 +48,10 @@
 - [x] 8.2 Make the review standard own conditional timing and the isolated-agent profile standard own the Codex helper, authoritative mapping, validation, and fallback. Replace duplicated README, Operations, documentation, and workflow procedure copies with audience-sized references while retaining locally necessary dispatch and stop boundaries.
 - [x] 8.3 Update focused tests and Automated Evidence 4 for automatic-isolated lookup, non-isolated non-lookup, current-value selection despite earlier diagnostic transitions, unavailable or ambiguous current configuration, privacy canaries, packet identity, and selected/requested/actual reviewer records.
 - [x] 8.4 Repeat strict OpenSpec validation, archive-applicability comparison, focused and full suites, distribution and managed-block parity, links, UTF-8, documentation fresh-reader, scoped diff, and `git diff --check`, then return remediation through Change Review without acceptance, completion, archive, push, or publication.
+
+## 9. Resolve first whole-delivery review findings
+
+- [ ] 9.1 Align the change-review, plan-review, and roadmap-development first-result human-entry scenarios with the shared rule: record `new` coverage while keeping Stage 1 context-integrated.
+- [ ] 9.2 Validate required structured container and scalar types at the OpenSpec preflight probe boundary, returning `contract_mismatch` with the exact failed path before downstream consumers can raise a generic error.
+- [ ] 9.3 Add wrong-type Doctor, List, Schemas, schema-artifacts, and Templates fixtures; repeat the focused routing and preflight suites and restore Automated Evidence 5.
+- [ ] 9.4 Repeat strict OpenSpec validation, archive-applicability comparison, full repository tests, scoped diff, and `git diff --check`, then return the bounded remediation to the originating whole-delivery Change Review without acceptance, completion, archive, push, or publication.

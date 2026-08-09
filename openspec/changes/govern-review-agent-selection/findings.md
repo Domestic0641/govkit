@@ -501,3 +501,54 @@
   ready to present Human Acceptance 1. One exact owner decision is required to
   authorize the consolidated correction route; no acceptance, completion,
   archive, push, or publication has occurred.
+
+## Whole-delivery findings Change Update return
+
+- **Authority:** owner Direction “ok go” for the consolidated correction of
+  Whole-delivery Change Review Findings 1–2.
+- **Run base:** review checkpoint `3c394c6`.
+- **Changed plan paths:** the change-review, plan-review,
+  roadmap-development, and openspec-runtime-integration delta specs;
+  `design.md`; `tasks.md`; `findings.md`; and `evidence.md`.
+- **Direct effects:** every human first-result projection now records `new`
+  coverage while keeping Stage 1 context-integrated. The bootstrap contract
+  now explicitly requires presence-and-type validation at the probe boundary,
+  exact-path `contract_mismatch` diagnostics, and wrong-type fixtures.
+- **Preserved claims:** automatic first-delivery isolation, bounded correction
+  routing, Producer lookup timing, reviewer mapping, bootstrap sequencing,
+  permissions, acceptance, standalone status, and all unrelated behavior.
+- **Invalidated proof:** affected routing scenario assertions and Automated
+  Evidence 5's malformed-contract completeness claim. Tasks 9.1–9.4 are
+  execution-pending; Human Acceptance 1 remains pending.
+- **Spec classification:** `skip_specs` remains absent because accepted review
+  and runtime behavior are modified through coherent deltas.
+- **Return route:** automatic bounded Plan Review, then Change Execute and the
+  originating whole-delivery Change Review if the corrected plan is stable.
+
+## Whole-delivery findings bounded Plan Review
+
+- **Entry and baseline:** automatic Change Update return at `0e69bf6`;
+  predecessor whole-delivery review checkpoint `3c394c6`; standalone change
+  with no roadmap trace or roadmap-layer effect.
+- **Preflight:** the correction has exact changed paths, effects, invalidated
+  proof, preserved claims, and owner authority. Coverage is `bounded` and
+  rigor is Verification: the correction is narrow, directly inspectable,
+  reversible, has no permission or external effect, and leaves no credible
+  design alternative. Stage 1 is context-integrated with no Producer lookup
+  or reviewer dispatch.
+- **Stage 1:** the three lifecycle scenarios now agree with the shared rule
+  that coverage remains `new` for a human first-result review while Stage 1 is
+  context-integrated. The runtime delta and design bind wrong-type validation
+  to the probe boundary and exact failed path; Tasks 9.1–9.4 provide complete
+  implementation and proof coverage. No material plan defect remains.
+- **Archive applicability:** all accepted scenario titles remain present in
+  the four changed MODIFIED requirements. The corrected scenario meaning is
+  additive or clarifying and does not omit accepted behavior.
+- **Spec classification:** `skip_specs` remains absent because the plan changes
+  governed review and runtime behavior through coherent delta specifications.
+- **Validation:** exact OpenSpec 1.8.0 preflight, complete planning status,
+  strict change validation 1/1, applicability comparison, and
+  `git diff --check` pass.
+- **Result:** stable Apply-ready corrected plan. The owner's consolidated
+  Direction authorizes Change Execute for Tasks 9.1–9.4, which must return to
+  the originating whole-delivery Change Review.
