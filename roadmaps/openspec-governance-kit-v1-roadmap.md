@@ -463,8 +463,8 @@
 
 ### 10. Add toolkit upgrade
 
-- **Status:** Active. Its first complete plan is under correction after initial
-  Plan Review; execution is not authorized.
+- **Status:** Active. Its corrected complete plan is in Plan Review and requires
+  one newly exposed correction batch; execution is not authorized.
 - **OpenSpec change:** `add-toolkit-upgrade`
 - **Outcome:** An installed, legacy, locally varied, or damaged target can be
   assessed by an exact incoming source commit and receive a target-specific
@@ -745,11 +745,12 @@
   that separate delivery creates an unsafe or unusable intermediate state;
   split either item further if its helper, workstreams, decisions, or real
   scenarios exceed the approved complexity budget.
-- Reconsider whether the bounded `finance-tracker` legacy path still fits
-  toolkit upgrade if its implementation-time state materially differs from
-  the inspected Roadmap Kit 0.2.0 state or requires generalized compatibility
-  machinery. Assessment and target selection do not authorize its later
-  external writes.
+- Reconsider the generalized plan-or-no-safe-plan boundary if implementation
+  evidence shows that complete target accounting, reviewed semantic adequacy,
+  or preservation cannot be made safe without fixed-version compatibility
+  machinery or a separate migration framework. An observed repository ending
+  at `no-safe-plan` does not by itself invalidate the boundary, and assessment
+  or target selection authorizes no later external writes.
 - Reassess runtime design and sequencing when implementation-time primary
   evidence shows a material OpenSpec, Codex, Node, platform, or security
   constraint not captured here.
@@ -782,7 +783,7 @@
 - Do not execute toolkit upgrade until its complete plan passes Plan Review and
   the then-current target states receive every required read and apply
   approval. Initiation authorizes planning only; it grants no Finance or
-  `finance-tracker` access or write authority.
+  `finance-tracker`, or `dagster-etl` access or write authority.
 - After every completed item, inspect its review findings, acceptance evidence,
   and learning before confirming the next item. V1 requires at least one
   evidence-backed material roadmap revision; do not manufacture a ceremonial
@@ -790,14 +791,14 @@
 
 ## Next governed action
 
-Plan Review accepted the owner's generalized assessment, direct-branch default,
-clear candidate terminology, and expanded acceptance cases in addition to its
-earlier findings. Change Update must now apply one consolidated correction to
-the complete `add-toolkit-upgrade` plan, including complete metadata and
-candidate proof, private packet handling, direct/worktree topology,
-schema/ref privacy, safe command evidence, exact upgrade-document placement,
-and the four real acceptance cases, then return it automatically to Plan
-Review. This pointer begins no correction. The installed
+Plan Review found one newly exposed correction batch in the corrected complete
+`add-toolkit-upgrade` plan. Change Update must restore every retained accepted
+installation clause in the modified delta, make every inventory entry
+accountable, add a bound read-only semantic-review gate, define the exact
+private skill/helper transport, make installed success depend on the verified
+checkpoint at `HEAD`, and narrow Automated Evidence 4 to mechanized facts,
+then return automatically to Plan Review. This pointer begins no correction.
+The installed
 `Domestic0641/finance` target, observed legacy `finance-tracker`, and
 `dagster-etl` remain reserved for later target-specific qualification and
 evidence; no target access, content search, candidate inspection, or write is

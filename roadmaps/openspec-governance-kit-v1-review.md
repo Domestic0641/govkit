@@ -1106,3 +1106,47 @@ historical evidence and is not the current recommendation.
   working commit and finalize Roadmap Develop. One consolidated Change Update
   must apply the human Feedback Items plus initial Review Findings 2–9 and
   return automatically to Plan Review; Roadmap Develop does not start it.
+
+## Align the newly exposed toolkit-upgrade correction route
+
+- **Run:** `roadmap-develop-align-toolkit-upgrade-correction-2026-08-09`.
+- **Entry and authority:** Corrected-plan Plan Review Finding 6 established an
+  exact factual mismatch after the consolidated Change Update returned to
+  review. It accepted alignment of item status, the stale bounded-legacy
+  revision trigger, the real-target access guard, and the next-action pointer.
+- **Authoring result:** Working commit `31110fc` records the corrected complete
+  plan under Plan Review with one newly exposed correction batch, replaces the
+  obsolete bounded-version trigger with the generalized
+  plan-or-no-safe-plan boundary, includes `dagster-etl` in the access guard,
+  and routes Findings 1–5 to one consolidated Change Update.
+- **Changed path/effects:** Only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`. Item 10 outcome, identity,
+  order, dependencies, proof cases, direct/optional topology, no-safe-plan
+  meaning, item 11 relationship, and all target approval boundaries remain
+  unchanged.
+- **Review baseline:** Stable generalized roadmap `6e13c62`, corrected-plan
+  review checkpoint `8e01db7`, working commit `31110fc`, tree `9d4b725`.
+
+### Preflight, Stage 1, and Stage 2
+
+- **Provenance:** `automatic` from the frozen Authoring handoff.
+- **Coverage/rigor/mode:** `bounded`, Verification, context-integrated. The four
+  stale facts, their accepted source finding, exact replacement, and preserved
+  strategy are directly observable and reversible. No isolated reviewer or
+  Explore composition is warranted.
+- **Stage 1:** The status now matches the active review gate; the revision
+  trigger distinguishes a valid observed `no-safe-plan` from evidence that the
+  generalized boundary itself is unsafe; all three reserved external upgrade
+  targets are protected; and the pointer names only the five accepted plan
+  corrections. No material new finding.
+- **Stage 2 disposition:** `accept resolution`. No further roadmap correction
+  or owner choice is required.
+- **Validation:** Exact diff inspection, item/trigger/guard/pointer search,
+  strict `add-toolkit-upgrade` validation, local-link inspection, and
+  `git diff --check` pass. The unrelated stale
+  `strengthen-project-exploration` plan remains outside this result.
+- **Result:** `Active` with corrected plan under correction. Amend this record
+  into the safe unpublished `roadmap:` commit and finalize Roadmap Develop.
+  The already-authorized next route is one Change Update for corrected-plan
+  Review Findings 1–5, returning automatically to Plan Review. Roadmap Review
+  starts neither mutation nor target access.
