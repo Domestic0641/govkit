@@ -5,6 +5,13 @@ description: Assess and, after exact approval, install or upgrade one trusted Go
 
 # Toolkit Sync
 
+The primary owner route is the single `osgk` package command in the
+[getting-started guide](../../../.openspec-kit/docs/getting-started.md). It
+obtains and verifies the incoming source, selects the route, and delegates to
+the helper contract below. Use this skill directly only as a maintainer
+diagnostic with an already prepared trusted source checkout; do not present its
+internal helper arguments as the ordinary install or upgrade quickstart.
+
 Use this supporting workflow from a clean canonical source checkout. It is
 prompt-driven (`Phase: None`). The owner names one target when invoking this
 skill; that invocation authorizes the bounded read-only assessment below. It

@@ -396,32 +396,32 @@
 
 ## Automated Evidence 3: Three quickstart paths are executable
 
-- **Correction status:** The shell blocks and helper integrations below passed
-  for the initial engine checkpoint, but the owner walkthrough invalidated
-  them as sufficient product-interface evidence. Corrected Evidence 3 must pack
-  and run the single utility across create-and-install, existing install,
+- **Correction status:** Complete for the source utility. The initial manual
+  environment-variable flow failed the owner walkthrough; the corrected proof
+  packs and runs one utility across create-and-install, existing install,
   recognized-current upgrade, and unsupported recommendation paths.
 
 - **Documents:** Added `.openspec-kit/docs/getting-started.md` and
   `.openspec-kit/docs/toolkit-upgrade.md`; replaced stale Finance-specific
   installation guidance; linked all three routes from source/kit entry points
   and the documentation index.
-- **Shell proof:** `tests/toolkit-documentation.test.mjs` extracts and executes
-  the documented local-project creation block. It proves an initial clean
-  commit, no remote, and no persistent local Git identity. It also executes
-  the existing-install and current-upgrade prerequisite blocks against matching
-  disposable repositories.
-- **Helper proof:** Disposable integrations install directly into both a
-  local-only target and a target with one safe GitHub identity without changing
-  remote configuration, then upgrade a valid v2 installation. Optional
-  worktree behavior is exercised separately and is never hidden.
-- **Authority proof:** Documentation states that naming the target grants the
-  bounded read-only assessment, canary creation still needs exact Direction,
-  and every target write/stage/checkpoint/recovery needs later exact Direction.
-- **Result:** `node --test tests/toolkit-documentation.test.mjs` passed 3/3;
-  the focused install/upgrade integrations passed.
+- **Package/route proof:** `tests/osgk-bootstrap.test.mjs` creates the exact
+  four-file tarball from a disposable immutable source, then uses that package
+  to create a new local project, install into a clean existing project, upgrade
+  the resulting valid current installation from a later source package, and
+  refuse unsupported state. It also covers prompted/default target selection,
+  the absent-target two-approval sequence, verified checkpoints, no remote,
+  no ignored bootstrap clone, TTY refusal, cancellation, and cleanup.
+- **Authority proof:** Naming a target authorizes source acquisition, the
+  contained canary, and bounded read-only assessment. Each repository mutation
+  still requires a fresh terminal `approve` bound to the displayed plan; the
+  utility rejects its own `--yes`. The exact documented npm command uses
+  `--ignore-scripts --yes`, and a package-manager integration proves those
+  options do not bypass repository approval.
+- **Result:** Complete bootstrap suite passed 7/7; documentation checks passed
+  3/3; existing focused install/upgrade integrations also passed.
 
-## Documentation fresh-reader check
+## Initial documentation fresh-reader check
 
 - **Passage:** Getting started, installation, upgrade, and only the direct
   source/kit/index entry passages.
@@ -449,6 +449,65 @@
 - **Human Acceptance:** Human Acceptance 1–2 remain unclaimed and follow stable
   Change Review.
 
+## Corrected utility fresh-reader check
+
+- **Passage:** Corrected getting-started, installation, and upgrade guides plus
+  the direct source and kit entry passages.
+- **Audience/task:** A Git-capable owner new to the kit choosing and safely
+  following one post-acquisition package pathway.
+- **Profile/harness:** `fresh-reader`; isolated read-only subagent; selected and
+  requested `gpt-5.6-terra` with low reasoning. The host did not independently
+  expose the actual model or reasoning, so both actual fields are unknown. No
+  override or fallback occurred.
+- **Result:** Pass with minor clarity findings only. The reader reconstructed
+  the three routes, local-tarball boundary, separate npm and repository
+  approvals, source cleanup, unsupported-state stop, and no-registry claim.
+- **Disposition:** Clarified that the `osgk` CLI invokes Toolkit Sync internally
+  while `osgk-toolkit-sync` names the agent-facing diagnostic workflow; defined
+  clean Git root and recognized current installation at the route chooser;
+  defined digest as the expected checksum; replaced governance shorthand in
+  manual-cleanup guidance with concrete owner/agent steps; and added the fresh-
+  session, owner-authorization stop after upgrade.
+- **Limitation:** Documentation-only restricted packet; it did not run the
+  utility or inspect implementation. Automated package and lifecycle tests own
+  those claims.
+- **Human Acceptance:** The failed environment-variable walkthrough is recorded
+  as the finding that caused this correction. The corrected utility has not yet
+  received Human Acceptance; that remains a Change Review activity.
+
+## Bootstrap utility implementation evidence
+
+- **Package/packer:** `.openspec-kit/package/package.json` exposes only the
+  allowed metadata and one `osgk` executable. `pack-osgk.mjs` verifies a clean
+  immutable source, creates exact release/predecessor refs in a temporary bare
+  repository, checks the all-and-only reachable bundle closure, packs with npm
+  scripts disabled, and verifies the four-entry inventory, modes, sizes, and
+  digest without changing source refs or publishing anything.
+- **Utility:** `osgk.mjs` rechecks its extracted package, acquires and verifies
+  the bundled source under contained Git in an operating-system temporary
+  directory, runs the contained generation canary, selects/classifies the
+  target, presents canonical escaped disclosures, obtains terminal-only exact
+  approvals, and delegates assessment/apply/checkpoint verification to the
+  existing Toolkit Sync engine. New projects are built in an unpredictable
+  same-filesystem sibling and appear only by final atomic rename.
+- **Cleanup:** The utility inventories owned temporary trees without following
+  links, rechecks descendant type/device/filesystem identity, removes only a
+  fully reverified tree bottom-up, and reports retained uncertainty. It never
+  creates a target-nested source clone or edits target ignore rules; npm cache
+  remains explicitly separate.
+- **Engine corrections exposed by package integration:** Contained OpenSpec
+  subprocesses now remove inherited `NODE_TEST_CONTEXT`; generated-path and
+  checkpoint proof includes the tracked `.agents/skills/.openspec-target`
+  marker; and recognized predecessor proof treats target-owned
+  `openspec/config.yaml` as checkpoint-bound drift-protected state instead of
+  requiring it to equal the source repository's project configuration. npm bin
+  symlink execution now resolves the launcher before its main-module check.
+- **Adversarial proof:** Tests reject lifecycle/dependency metadata, oversize
+  components, links/special entries, duplicate/colliding tar paths, wrong or
+  extra bundle refs, unreachable objects, hostile ambient Git variables, and
+  terminal controls; they retain cleanup uncertainty and refuse non-TTY or
+  blanket approval.
+
 ## Automated Evidence 4: Finance closes the real upgrade loop
 
 - **Result:** Pending. Source execution deliberately stops before Finance
@@ -470,8 +529,9 @@
 - **Change validation:** `openspec validate add-toolkit-upgrade --strict`
   passed. `openspec show add-toolkit-upgrade --json --deltas-only` completed for
   direct structured delta inspection. `skip_specs` remains absent.
-- **Source suite:** Final `node --test tests/*.test.mjs` passed 60/60 after all
-  detached-target, generated-shape, index-blob, and refusal assertions.
+- **Source suite:** Corrected `node --test tests/*.test.mjs` passed 67/67 in
+  142.5 seconds, including the 101.7-second packed create/install/upgrade
+  lifecycle integration.
 - **Focused suite:** Toolkit Sync, quickstart commands, distribution boundary,
   reusable OpenSpec documentation, links, managed-block parity, UTF-8 decoding,
   topology, state allowlist, and workflow inventories passed 17/17 before the
@@ -479,9 +539,9 @@
 - **Inventory:** Current source contains ten generated `openspec-*` workflows
   and nine canonical `osgk-*` workflows. The trusted distribution remains only
   `.openspec-kit/` plus `.agents/skills/osgk-*/`.
-- **Static checks:** `node --check .openspec-kit/bin/toolkit-sync.mjs`, strict
-  UTF-8 decoding of changed documentation, stale Finance-default/broad-read
-  searches, `git diff --check`, and exact entry-link tests passed.
+- **Static checks:** `node --check` passed for `toolkit-sync.mjs`, `osgk.mjs`,
+  and `pack-osgk.mjs`; strict UTF-8 decoding, entry-link tests, and
+  `git diff --check` passed.
 - **Overlap:** `strengthen-project-exploration` remains a separate complete but
   unexecuted plan that overlaps workflow inventory. This change did not edit
   it; it must requalify after upgrade executes first.
@@ -496,8 +556,11 @@
   unsupported-state refusal, deterministic replay, and incoming-source trust:
   helper recognition/manifest functions, skill decision path, upgrade guide,
   and v1/v2/sentinel/refusal integrations.
-- Tasks 1.1–5.4 are complete in the initial engine delivery. Tasks 5.5–5.14
-  now own the approved bootstrap correction. Tasks 6.1–7.3 remain pending for
+- Tasks 1.1–5.4 are complete in the initial engine delivery. Tasks 5.5–5.12
+  complete the implementation and corrected automated source proof; task 5.13
+  retains the owner's corrected utility walkthrough, and task 5.14 remains
+  pending until the immutable checkpoint is packed and independently verified.
+  Tasks 6.1–7.3 remain pending for
   the utility-driven Finance assessment, exact target mutation Direction,
   linked evidence, final review, and later acceptance steps.
 

@@ -109,6 +109,7 @@ export function makePlan(executionPayload) {
 export function containedGitEnv(extra = {}) {
   const forced = [['core.hooksPath', '/dev/null'], ['core.fsmonitor', 'false'], ['maintenance.auto', 'false'], ['commit.gpgSign', 'false'], ['tag.gpgSign', 'false']];
   const inherited = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
+  delete inherited.NODE_TEST_CONTEXT;
   const additions = Object.fromEntries(Object.entries(extra).filter(([key]) => !key.startsWith('GIT_')));
   const env = { ...inherited, ...additions, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_ATTR_NOSYSTEM: '1', GIT_ATTRIBUTES_FILE: '/dev/null', GIT_NO_REPLACE_OBJECTS: '1', GIT_PAGER: 'cat', GIT_EDITOR: ':', GIT_SEQUENCE_EDITOR: ':', GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0', GIT_CONFIG_COUNT: String(forced.length) };
   forced.forEach(([key, value], index) => { env[`GIT_CONFIG_KEY_${index}`] = key; env[`GIT_CONFIG_VALUE_${index}`] = value; });
@@ -202,7 +203,7 @@ async function loadSourceContract(sourceRoot) {
   const customSkillNames = await canonicalSkills(sourceRoot); const generatedSkillNames = await canonicalGeneratedSkills(sourceRoot);
   if (!customSkillNames.length || !generatedSkillNames.length) throw coded('skill-inventory-mismatch');
   const tracked = git(sourceRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean);
-  const generatedPaths = tracked.filter((path) => path.startsWith('.agents/skills/openspec-'));
+  const generatedPaths = tracked.filter((path) => path === '.agents/skills/.openspec-target' || path.startsWith('.agents/skills/openspec-'));
   const customPaths = tracked.filter((path) => path.startsWith('.agents/skills/osgk-'));
   return { compatibility, selectedTools: [...selectedTools].sort(), repositoryRoots, customSkillNames, generatedSkillNames, generatedPaths, customPaths };
 }
@@ -334,7 +335,7 @@ function assertManagedUnchanged(root, checkpoint, paths) { if (paths.length && g
 
 async function verifyPredecessorSource(sourceRoot, targetRoot, sourceCommit, checkpoint, managedPaths) {
   if (git(sourceRoot, ['cat-file', '-e', `${sourceCommit}^{commit}`], false).status !== 0) throw coded('predecessor-source-object-missing');
-  for (const path of managedPaths.filter((path) => isDistributionManaged(path) || path.startsWith('.agents/skills/openspec-') || path === 'openspec/config.yaml').filter((path) => path !== STATE_PATH && path !== PUBLIC_PLAN_PATH)) {
+  for (const path of managedPaths.filter((path) => isDistributionManaged(path) || path.startsWith('.agents/skills/openspec-')).filter((path) => path !== STATE_PATH && path !== PUBLIC_PLAN_PATH)) {
     const sourcePath = path.startsWith('.pi/skills/osgk-') ? path.replace(/^\.pi\/skills/u, '.agents/skills') : path;
     const expected = git(sourceRoot, ['rev-parse', `${sourceCommit}:${sourcePath}`], false);
     if (expected.status !== 0 || expected.stdout.trim() !== git(targetRoot, ['rev-parse', `${checkpoint}:${path}`], false).stdout.trim()) throw coded('predecessor-source-mismatch', { path });
@@ -347,7 +348,7 @@ async function verifyPredecessorSource(sourceRoot, targetRoot, sourceCommit, che
 async function makeAssessmentManifest(sourceRoot, targetRoot, state, predecessor, incomingPaths, base) {
   const targetTracked = new Set(git(targetRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean));
   const targetPaths = assertUniquePaths([...new Set([STATE_PATH, ...(state.schema === STATE_SCHEMA ? [PUBLIC_PLAN_PATH] : []), ...predecessor.managedPaths, 'AGENTS.md', 'openspec/config.yaml'])]);
-  const sourcePaths = assertUniquePaths([...new Set([...incomingPaths, '.openspec-kit/config/openspec-compatibility.json', '.openspec-kit/config/toolkit-fingerprints.json', '.openspec-kit/config/toolkit-release-evidence.json', '.openspec-kit/distribution.txt', '.openspec-kit/templates/agents-block.md', ...base.generatedSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`), ...base.customSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`)])]);
+  const sourcePaths = assertUniquePaths([...new Set([...incomingPaths, '.openspec-kit/config/openspec-compatibility.json', '.openspec-kit/config/toolkit-fingerprints.json', '.openspec-kit/config/toolkit-release-evidence.json', '.openspec-kit/distribution.txt', '.openspec-kit/templates/agents-block.md', ...base.generatedPaths, ...base.customSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`)])]);
   const content = [];
   for (const [source, paths] of [['target', targetPaths], ['incoming-source', sourcePaths]]) for (const path of paths) {
     const exists = source === 'target' ? targetTracked.has(path) : git(sourceRoot, ['cat-file', '-e', `HEAD:${path}`], false).status === 0;
@@ -478,6 +479,8 @@ async function verifyGeneratedAndProjected(sourceRoot, targetRoot, plan) {
   const actualGenerated = (await readdir(resolve(targetRoot, '.agents/skills'), { withFileTypes: true })).filter((entry) => entry.isDirectory() && entry.name.startsWith('openspec-')).map(({ name }) => name).sort();
   if (canonicalize(actualGenerated) !== canonicalize(expectedGenerated)) throw coded('generated-shape-mismatch');
   for (const skill of expectedGenerated) await assertTreeEqual(sourceRoot, targetRoot, `.agents/skills/${skill}`);
+  if (await isRegularFile(sourceRoot, '.agents/skills/.openspec-target')) await assertFileEqual(sourceRoot, targetRoot, '.agents/skills/.openspec-target');
+  else if (await pathExists(resolve(targetRoot, '.agents/skills/.openspec-target'))) throw coded('generated-shape-mismatch');
   for (const root of plan.executionPayload.repositoryRoots) for (const skill of await canonicalSkills(sourceRoot)) await assertTreeEqual(sourceRoot, targetRoot, posix.join(root, skill), `.agents/skills/${skill}`);
 }
 
@@ -485,6 +488,11 @@ async function assertTreeEqual(sourceRoot, targetRoot, targetPrefix, sourcePrefi
   const expected = await fileInventory(sourceRoot, sourcePrefix); const actual = await fileInventory(targetRoot, targetPrefix);
   const normalizedExpected = expected.map((entry) => ({ ...entry, path: entry.path.replace(sourcePrefix, targetPrefix) }));
   if (canonicalize(actual) !== canonicalize(normalizedExpected)) throw coded('managed-inventory-mismatch', { path: targetPrefix });
+}
+
+async function assertFileEqual(sourceRoot, targetRoot, path) {
+  const source = await lstat(resolve(sourceRoot, path)); const target = await lstat(resolve(targetRoot, path));
+  if (!source.isFile() || source.isSymbolicLink() || !target.isFile() || target.isSymbolicLink() || (source.mode & 0o777) !== (target.mode & 0o777) || hashBytes(await readFile(resolve(sourceRoot, path))) !== hashBytes(await readFile(resolve(targetRoot, path)))) throw coded('managed-inventory-mismatch', { path });
 }
 
 async function assertTopologyPreserved(targetRoot, topology) {
@@ -512,6 +520,7 @@ async function makeCheckpointCandidates(root, paths) {
 }
 
 async function isRegularFile(root, path) { try { const info = await lstat(resolve(root, path)); return info.isFile() && !info.isSymbolicLink(); } catch (error) { if (error.code === 'ENOENT') return false; throw error; } }
+async function pathExists(path) { try { await lstat(path); return true; } catch (error) { if (error.code === 'ENOENT') return false; throw error; } }
 
 export function verifyInstalledCheckpoint({ targetRoot, expectedParent, expectedPaths, expectedStateBlob }) {
   const head = git(targetRoot, ['rev-parse', 'HEAD']).trim(); const parent = git(targetRoot, ['rev-parse', 'HEAD^']).trim(); const paths = checkpointPaths(targetRoot, head); const stateBlob = git(targetRoot, ['rev-parse', `HEAD:${STATE_PATH}`]).trim();
@@ -570,7 +579,7 @@ export async function canonicalGeneratedSkills(sourceRoot) { return git(sourceRo
 function statusPaths(root) { return parseStatusPaths(git(root, ['status', '--porcelain=v1', '--untracked-files=all'])); }
 function safeStatusPaths(root) { try { return statusPaths(root); } catch { return []; } }
 function parseStatusPaths(output) { return output.split(/\r?\n/u).filter(Boolean).map((line) => line.slice(3).split(' -> ').at(-1)).sort(); }
-function assertScoped(paths) { const allowed = ['.openspec-kit/', '.agents/skills/openspec-', '.agents/skills/osgk-', '.pi/skills/osgk-', 'AGENTS.md', 'openspec/config.yaml']; if (paths.some((path) => !allowed.some((item) => item.endsWith('/') || item.endsWith('-') ? path.startsWith(item) : path === item))) throw coded('scoped-diff-mismatch', { changedPaths: paths }); }
+function assertScoped(paths) { const allowed = ['.openspec-kit/', '.agents/skills/.openspec-target', '.agents/skills/openspec-', '.agents/skills/osgk-', '.pi/skills/osgk-', 'AGENTS.md', 'openspec/config.yaml']; if (paths.some((path) => !allowed.some((item) => item.endsWith('/') || item.endsWith('-') ? path.startsWith(item) : path === item))) throw coded('scoped-diff-mismatch', { changedPaths: paths }); }
 function userConfigFiles() { const userRoot = process.env.HOME ?? ''; return [resolve(process.env.XDG_CONFIG_HOME ?? resolve(userRoot, '.config'), 'openspec/config.json'), resolve(process.env.CODEX_HOME ?? resolve(userRoot, '.codex'), 'config.toml')]; }
 async function optionalHash(path) { try { return hashBytes(await readFile(path)); } catch (error) { if (error.code === 'ENOENT') return null; throw error; } }
 

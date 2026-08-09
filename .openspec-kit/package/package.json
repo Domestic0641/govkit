@@ -1,0 +1,17 @@
+{
+  "name": "@domestic0641/osgk",
+  "version": "0.3.0",
+  "bin": {
+    "osgk": "bin/osgk.mjs"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin/osgk.mjs",
+    "release/manifest.json",
+    "release/source.bundle"
+  ],
+  "license": "MIT"
+}

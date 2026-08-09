@@ -1,10 +1,15 @@
 # Upgrade a recognized current Governance Kit installation
 
-Use Toolkit Sync to move one valid current installation to one exact incoming
-source release. This release does not migrate arbitrary historical, legacy,
+Use the verified local `osgk` package command to move one valid current
+installation to one exact incoming source release. The `osgk` CLI verifies and
+temporarily checks out its packaged source, then invokes the Toolkit Sync
+workflow internally for assessment and apply. `osgk-toolkit-sync` is the
+agent-facing workflow name used for maintainer diagnostics; owners normally
+run the `osgk` command from the getting-started guide. This release does not
+migrate arbitrary historical, legacy,
 damaged, partial, Roadmap Kit, or locally modified installations.
 
-For the shortest runnable setup, begin with [the three-path getting-started
+For the exact command, begin with [the single-command three-path getting-started
 guide](getting-started.md).
 
 ## What Toolkit Sync accepts
@@ -33,7 +38,8 @@ target.
 
 ## What invocation permits the agent to read
 
-When you invoke `osgk-toolkit-sync` and name a target, you authorize one
+When you run `osgk` and name a target—or explicitly invoke the agent-facing
+`osgk-toolkit-sync` workflow for maintainer diagnostics—you authorize one
 read-only `recognized-current-assessment/v1`. No additional read approval is
 required. The assessment contains:
 

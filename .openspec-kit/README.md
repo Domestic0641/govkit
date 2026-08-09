@@ -5,8 +5,9 @@ plan, deliver, review, and complete bounded project work. The owner sees the
 current gate and supplies only decisions or authority that require human
 judgment.
 
-Installing or upgrading? Start with [the exact three-path
-quickstart](docs/getting-started.md).
+Installing or upgrading? Start with [the single-command three-path
+quickstart](docs/getting-started.md). It uses a verified local package tarball;
+this release is not published to an npm registry.
 
 The distributable payload has two roots:
 

@@ -1,30 +1,24 @@
 # Install the Governance Kit into a clean Git project
 
-Use Toolkit Sync when a clean Git project has no Governance Kit or OpenSpec
-state. The target may have one safe GitHub identity or no remote. Toolkit Sync
-never creates or changes its remote.
+Use the `osgk` bootstrap utility when creating a new local project or when a
+clean Git project has no Governance Kit or OpenSpec state. The target may have
+one safe GitHub identity or no remote. The utility delegates to Toolkit Sync,
+which never creates or changes a target remote.
 
 For exact commands, start with [Get started with the Governance
 Kit](getting-started.md). That guide covers a new local repository, an existing
-clean repository, and a recognized-current upgrade. Keep the clean canonical
-source clone separate from the target; do not clone the kit inside the project
-that will receive it.
+clean repository, and a recognized-current upgrade with one verified local
+tarball command. The utility obtains its immutable source from the packaged Git
+bundle in an owned operating-system temporary directory outside the target.
 
-## What invoking Toolkit Sync authorizes
+## What invoking the utility authorizes
 
-From a clean source checkout whose sanitized identity is exactly
-`Domestic0641/openspec-governance-kit`, ask the agent:
-
-> Use `osgk-toolkit-sync` to assess `<target repository>` for a clean install
-> on its current branch.
-
-Naming the target authorizes the bounded read-only classifier assessment. It
-requires no second target-read approval and writes neither repository. It does
-not authorize the generation canary, target mutation, staging, checkpoint,
-recovery, package administration, remote effects, product work, push, or
-publication.
-At this point the agent may inspect only the bounded governance surfaces; it
-cannot create the canary or change the target.
+Invoking the verified local package and naming a target authorizes temporary
+source acquisition, its contained generation canary, and the bounded read-only
+classifier assessment. It requires no second target-read approval. It does not
+authorize target mutation, recovery, global package administration, remote
+effects, product work, push, or publication. The utility stops at an exact
+interactive approval before each target mutation.
 
 The same safe parser accepts credential-free HTTPS, GitHub's literal `git@`
 form, and `ssh://git@github.com/`. Credentialed, aliased, conflicting, or
@@ -65,13 +59,12 @@ This is help, not an action. Toolkit Sync never invokes npm or changes package,
 network, cache, prefix, executable, proxy, credential, normal OpenSpec, or
 agent state. A later invocation reruns full preflight.
 
-Before assessment relies on generated integration, the workflow asks for exact
-approval to create one unpredictable canary under a named owned temporary
-parent. It discloses the creation marker and filesystem identity, isolated
-OpenSpec and agent homes, no-update and telemetry settings, selected tools,
-expected paths, validation, identity-bound no-follow cleanup, and failure
-output. The canary writes neither Git repository. If its identity or type
-changes, cleanup stops and retains it.
+Before assessment relies on generated integration, invocation authorizes one
+contained canary under the utility's owned temporary root. It uses isolated
+OpenSpec and agent homes, no-update and telemetry settings, the selected tools,
+exact generated paths, and identity-bound no-follow cleanup. The canary writes
+neither Git repository. If any cleanup identity or type changes, cleanup stops
+and reports the retained root.
 
 The clean source compatibility contract selects the tools—currently Codex.
 After later target approval, supported OpenSpec `init` runs directly in the

@@ -1,48 +1,35 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const guidePath = '.openspec-kit/docs/getting-started.md';
-const guide = await readFile(guidePath, 'utf8');
+const guide = await readFile('.openspec-kit/docs/getting-started.md', 'utf8');
 
-function shellBlockAfter(heading) {
-  const start = guide.indexOf(heading); assert.notEqual(start, -1, `missing heading: ${heading}`);
-  const fence = guide.indexOf('```sh\n', start); const end = guide.indexOf('\n```', fence + 6);
-  assert.ok(fence > start && end > fence, `missing shell block after: ${heading}`);
-  return guide.slice(fence + 6, end);
+function section(heading, nextHeading) {
+  const start = guide.indexOf(heading); assert.notEqual(start, -1, `missing heading: ${heading}`); const end = nextHeading ? guide.indexOf(nextHeading, start + heading.length) : guide.length; return guide.slice(start, end < 0 ? guide.length : end);
 }
 
-function runShell(cwd, script) { return execFileSync('/bin/sh', ['-eu', '-c', script], { cwd, encoding: 'utf8' }); }
-function git(cwd, ...args) { return execFileSync('git', args, { cwd, encoding: 'utf8' }).trim(); }
-
-test('documented local-project setup block executes without a remote or global identity', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-quickstart-'));
-  try {
-    runShell(root, shellBlockAfter('## Path 1: Create a local Git project and install'));
-    const target = join(root, 'my-local-project');
-    assert.equal(git(target, 'status', '--porcelain=v1'), ''); assert.equal(git(target, 'remote'), ''); assert.equal(git(target, 'log', '-1', '--format=%s'), 'chore: initialize local project');
-    assert.throws(() => git(target, 'config', '--local', '--get', 'user.email'));
-  } finally { await rm(root, { recursive: true, force: true }); }
-});
-
-test('documented existing-install and upgrade verification blocks execute on matching fixtures', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-quickstart-state-'));
-  try {
-    const target = join(root, 'target'); await mkdir(target); runShell(target, "git init -q && printf 'x\\n' > README.md && git add README.md && git -c user.name=Test -c user.email=test@example.invalid commit -q -m baseline");
-    const existing = shellBlockAfter('## Path 2: Install in an existing clean project').replace('/absolute/path/to/existing-project', target); runShell(root, existing);
-    await mkdir(join(target, '.openspec-kit')); await writeFile(join(target, '.openspec-kit/install-state.json'), '{}\n'); runShell(target, "git add .openspec-kit/install-state.json && git -c user.name=Test -c user.email=test@example.invalid commit -q -m state");
-    const upgrade = shellBlockAfter('## Path 3: Upgrade a valid current installation').replace('/absolute/path/to/kit-enabled-project', target); runShell(root, upgrade);
-  } finally { await rm(root, { recursive: true, force: true }); }
-});
-
-test('entry points link all three pathways and retain the mutation stop', async () => {
-  for (const path of ['README.md', '.openspec-kit/README.md', 'docs/README.md', '.openspec-kit/docs/toolkit-installation.md']) {
-    const content = await readFile(path, 'utf8'); assert.match(content, /getting-started\.md/, `${path} does not link getting started`);
+test('three pathways use one script-disabled local-package command', () => {
+  const paths = [
+    section('## Path 1: Create a local Git project and install', '## Path 2:'),
+    section('## Path 2: Install in an existing clean project', '## Path 3:'),
+    section('## Path 3: Upgrade a valid current installation', '## Understand'),
+  ];
+  for (const passage of paths) {
+    assert.match(passage, /npm exec --ignore-scripts --yes --package='\/absolute\/path\/to\/domestic0641-osgk-0\.3\.0\.tgz' -- osgk/u);
+    assert.doesNotMatch(passage, /OSGK_SOURCE|OSGK_TARGET|git clone/u);
   }
-  for (const pattern of [/no remote/u, /no second read approval/u, /stop for your exact approval/u, /Do not clone the source inside the target/u, /cleanup manually/u]) assert.match(guide, pattern);
-  const upgrade = await readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8');
-  for (const pattern of [/recognized-current-assessment\/v1/u, /v1 state/u, /v2 state/u, /current branch is normal/u, /verified checkpoint at `HEAD`/u]) assert.match(upgrade, pattern);
+  assert.match(paths[0], /two clean local commits/u); assert.match(paths[0], /no remote/u); assert.match(paths[1], /one verified\s+local checkpoint/u); assert.match(paths[2], /unsupported state stops without mutation/u);
+});
+
+test('package verification and approval boundaries are explicit', () => {
+  for (const pattern of [/sha256sum --check/u, /not published to an npm\s+registry/u, /`npm exec --yes` tells npm/u, /`--ignore-scripts` prevents package lifecycle scripts/u, /rejects its own\n`--yes`/u, /requires typing `approve`/u, /recomputes that plan immediately before mutation/u, /npm's ordinary cache is separate/u, /never edits target ignore rules/u]) assert.match(guide, pattern);
+});
+
+test('entry points route to the single-command guide and retain focused detail', async () => {
+  for (const path of ['README.md', '.openspec-kit/README.md', 'docs/README.md', '.openspec-kit/docs/toolkit-installation.md']) {
+    const content = await readFile(path, 'utf8'); assert.match(content, /getting-started\.md/u, `${path} does not link getting started`);
+  }
+  assert.match(await readFile('README.md', 'utf8'), /single `osgk` command/u); assert.match(await readFile('.openspec-kit/README.md', 'utf8'), /single-command/u);
+  const install = await readFile('.openspec-kit/docs/toolkit-installation.md', 'utf8'); assert.match(install, /contained canary/u); assert.match(install, /no second target-read approval/u);
+  const upgrade = await readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8'); for (const pattern of [/recognized-current-assessment\/v1/u, /v1 state/u, /v2 state/u, /current branch is normal/u, /verified checkpoint at `HEAD`/u]) assert.match(upgrade, pattern);
 });
