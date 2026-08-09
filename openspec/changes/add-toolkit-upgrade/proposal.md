@@ -1,181 +1,149 @@
 ## Why
 
-Toolkit installation created the first real consumer state, but the kit cannot
-yet carry a later trusted source release into a repository containing current,
-older, partial, damaged, or locally varied kit state. The setup boundary also
-still overfits its original Finance proof: it assumes a hosted target and a
-mandatory linked worktree, and it lacks exact-command guidance for creating a
-local repository, installing into an existing repository, or upgrading a
-kit-enabled repository.
+The kit can be installed once but cannot yet carry a valid recognized current
+installation to a later exact source release. Its setup guidance also overfits
+the original Finance proof by implying a hosted target and mandatory worktree.
+Closing the first production loop requires three clear paths: create a local
+Git repository and install, install into an existing clean repository, and
+upgrade a recognized current installation.
+
+General migration across unknown historical versions, Roadmap Kit state,
+damaged or partial installs, and divergent wrapper skills is not required for
+that loop and is deferred to the messy/variant-upgrade future idea.
 
 **Roadmap:** [OpenSpec Governance Kit V1 item 10](../../../roadmaps/openspec-governance-kit-v1-roadmap.md#10-add-toolkit-upgrade).
-The corrected item combines generalized migration assessment with the shared
-local installation and three-path quickstart correction.
 
 ## What Changes
 
-- Extend the incoming-source Toolkit Sync engine with a separately gated
-  upgrade route for selected clean Git repositories containing current,
-  recognized older, partial, damaged, or locally varied Governance Kit state.
-- Inventory every non-Git repository entry without reading file contents,
-  obtain exact approval before text search or content inspection, and identify
-  each file or rule that appears kit-created, kit-managed, OpenSpec-generated,
-  copied from an earlier wrapper, or in conflict with incoming kit behavior.
-- For every candidate, record observed evidence, likely owner, affected
-  behavior, uncertainty, and one proposed `preserve`, `replace`, `remove`,
-  `merge`, or `unresolved` disposition. Produce either a complete
-  target-specific migration plan or an explicit `no-safe-plan`; never promise
-  that every unknown state can be migrated.
-- Account for every inventory entry, then bind one named read-only
-  `migration-plan-review/v1` result over the complete private packet before an
-  apply-ready plan can be approved.
-- Bind inventory, approved inspection, dispositions, immutable source and
-  target state, mutation topology, runtime, validation, checkpoint, failure,
-  recovery, and private/public packet identities. The helper proves structural
-  closure; agent review and owner-visible limitations assess semantic adequacy.
-- Protect private inspection and execution packets throughout their lifecycle,
-  using structured stdin and one restricted pre-opened result descriptor; keep
-  arbitrary ref names private, refuse drift, and treat installed state as
-  successful only when its exact blob is in the verified checkpoint at `HEAD`.
-- Preserve project-owned governance, instructions, roadmaps, OpenSpec state,
-  code, data, documentation, CI, Git state, and ambiguous files. Change a
-  legacy path only when the approved plan establishes the effect safely.
-- Generalize target identity so the trusted source remains the distinct
-  canonical GitHub checkout while a clean target may have one safe GitHub
-  identity or no remote. Toolkit Sync never creates or changes a target remote.
-- Make mutation of the exact clean current target branch the normal install and
-  upgrade topology. Permit a linked worktree only when it is separately
-  selected, assessed, and approved; preserve every existing checkout and
-  common-Git effect when that option is used.
-- Publish a command-first three-path quickstart at
-  `.openspec-kit/docs/getting-started.md` and a complete upgrade guide at
-  `.openspec-kit/docs/toolkit-upgrade.md`, with exact commands for creating a
-  local Git repository, installing in an existing repository, and upgrading a
-  kit-enabled repository.
-- Prove the shared method with a genuine new local installation, normal Finance
-  upgrade, and separately authorized assessment and safe-plan-dependent upgrade
-  attempts for `finance-tracker` and `dagster-etl`. These are examples, not a
-  universal compatibility promise.
+- Extend the incoming-source Toolkit Sync engine with a recognized-current
+  upgrade assessment and apply route. The target must have valid supported
+  installed state and recorded provenance; unsupported, malformed, legacy,
+  damaged, partial, or locally divergent state fails closed without mutation.
+- Treat invocation of Toolkit Sync for a named target as authority for the
+  read-only inspection necessary to classify it and produce the exact
+  installation or upgrade plan. Require separate exact approval before any
+  target write, staging, checkpoint, recovery, remote effect, push, or
+  publication.
+- Bind the immutable incoming source, recognized installed predecessor, target
+  commit/tree/status, exact payload operations, runtime, mutation topology,
+  validation, checkpoint, failure, recovery, and private/public plan identities.
+  Refuse drift before writes.
+- Preserve project-owned files and Git state, reuse the accepted payload,
+  OpenSpec integration, managed block, tool projection, and contained Git
+  contracts, and treat installed state as successful only when its exact blob
+  is in the verified approved checkpoint at target `HEAD`.
+- Permit targets with one safe canonical GitHub identity or no remote. Toolkit
+  Sync never creates or changes a target remote and never commits private local
+  roots or arbitrary refs as public evidence.
+- Make exact clean-current-branch mutation normal. Permit linked-worktree
+  isolation only when explicitly selected and approved; preserve all existing
+  checkout/common-Git state.
+- Publish `.openspec-kit/docs/getting-started.md` with exact commands for new
+  local creation/install, existing clean install, and recognized-current
+  upgrade. Publish focused upgrade detail at
+  `.openspec-kit/docs/toolkit-upgrade.md` and update all entry links.
+- Prove disposable setup paths and one real recognized-current Finance upgrade.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `toolkit-upgrade`: Define incoming-source admission, complete metadata
-  inventory, privacy-gated inspection, target-specific disposition planning,
-  plan-or-no-safe-plan outcomes, exact approval and replay, direct or optional
-  worktree mutation, preservation, installed-state transition, recovery, and
-  real varied-state proof.
+- `toolkit-upgrade`: Assess and deterministically upgrade one valid recognized
+  current installation from its recorded predecessor to one exact incoming
+  source, with exact mutation approval, replay, preservation, checkpoint-bound
+  success, and non-destructive failure/recovery.
 
 ### Modified Capabilities
 
-- `toolkit-installation`: Permit a distinct clean local-only target, make the
-  clean current branch the normal mutation topology with optional approved
-  worktree isolation, protect private branch and path identity, and provide the
-  exact-command quickstart routes.
+- `toolkit-installation`: Permit a distinct local-only target, use the clean
+  current branch normally with optional approved worktree isolation, protect
+  private path/ref identity, and publish the exact three-path quickstart.
 
 ## Impact
 
-- Toolkit Sync workflow and helper:
-  `.agents/skills/osgk-toolkit-sync/SKILL.md` and
+- `.agents/skills/osgk-toolkit-sync/SKILL.md` and
   `.openspec-kit/bin/toolkit-sync.mjs`.
-- Versioned plan, inventory, inspection, installed-state, candidate,
-  disposition, replay, preservation, private-packet, failure, and recovery
-  contracts under `.openspec-kit/config/`.
-- Focused Toolkit Sync, schema, privacy, topology, varied-state, distribution,
-  and documentation tests under `tests/`.
-- Reusable guidance: `.openspec-kit/docs/getting-started.md`,
+- Versioned plan/state, recognized-current classification, replay,
+  preservation, checkpoint, failure, and recovery contracts under
+  `.openspec-kit/config/`.
+- Focused Toolkit Sync, schema, topology, distribution, and documentation tests
+  under `tests/`.
+- `.openspec-kit/docs/getting-started.md`,
   `.openspec-kit/docs/toolkit-installation.md`,
   `.openspec-kit/docs/toolkit-upgrade.md`, `.openspec-kit/README.md`, `README.md`,
   and `docs/README.md`.
-- Accepted contracts: `toolkit-upgrade` and `toolkit-installation` after
+- Accepted `toolkit-upgrade` and `toolkit-installation` specifications after
   completion.
-- The separate `strengthen-project-exploration` plan overlaps the distributed
-  workflow inventory. Upgrade executes first; exploration must later
-  requalify against the accepted result.
-- Excluded: repository templates, hosted-repository creation, remote mutation,
-  automatic source selection, a fixed legacy compatibility matrix, guaranteed
-  migration of unknown states, release automation, global package mutation,
-  product change, unapproved target access, destructive recovery, push, or
-  publication.
+- `strengthen-project-exploration` still overlaps distributed workflow
+  inventory and must requalify after this change executes first.
+- Excluded: unknown/legacy/damaged/partial migration, Roadmap Kit archaeology,
+  candidate/disposition or merge engines, private assessment-packet workflows,
+  semantic-review agents, generic compatibility matrices, repository templates,
+  hosted-repository creation, remote mutation, release automation, product
+  change, destructive recovery, push, or publication.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Inventory and inspection are complete, staged, and private
+### Automated Evidence 1: Recognized-current assessment is exact and read-only
 
-- **Check:** Exercise exhaustive non-Git metadata traversal, explicit collapsed
-  roots, no-follow links, binary/encoding/search semantics, complete result
-  indexes, candidate-or-exclusion closure, withheld reads, and private packet
-  creation/output/error/retention/cleanup paths.
-- **Expected result:** The helper proves structural closure without unapproved
-  content reads or leakage; unresolved semantic relevance is visible and blocks
-  apply rather than being called complete.
+- **Check:** Exercise valid installed-state recognition, source/target identity,
+  plan determinism, invocation-authorized inspection, unsupported-state refusal,
+  and no target mutation during assessment.
+- **Expected result:** A valid current installation produces one exact plan;
+  malformed, unsupported, legacy, damaged, or partial state fails closed; no
+  extra read approval or target write occurs.
 
-### Automated Evidence 2: Approved migration is deterministic and preserving
+### Automated Evidence 2: Approved upgrade is deterministic and preserving
 
-- **Check:** Exercise schema v1/v2 compatibility, plan/no-safe-plan results,
-  delayed replay, drift, collision, direct-branch and optional-worktree
-  topology, callback-capable Git, partial failure, installed-state-last,
-  preservation, and recovery in disposable varied-state repositories.
-- **Expected result:** Unchanged approved inputs produce only the exact write
-  set; drift or ambiguity refuses before writes; existing project bytes,
-  checkouts, refs, and Git state remain within the approved effects.
+- **Check:** Exercise unchanged and drifted replay, direct and optional-worktree
+  topology, payload/runtime/integration reuse, callbacks, collisions, partial
+  and checkpoint failure, HEAD-bound installed success, preservation, and
+  recovery in disposable repositories.
+- **Expected result:** Only the exact approved write set occurs; drift refuses
+  before writes; project and Git state remain within approved effects; failed
+  checkpoints never become successful installation state.
 
-### Automated Evidence 3: Quickstart shell and helper paths are real
+### Automated Evidence 3: Three quickstart paths are executable
 
-- **Check:** Execute fail-closed shell setup blocks in disposable locations,
-  and separately test assessment/apply mechanics through helper integrations
-  for a new local-only target, an existing clean target, and an upgrade target.
-- **Expected result:** No target needs a GitHub remote, source and target remain
-  distinct, direct-current-branch is normal, optional worktree is explicit,
-  and no read or write approval is bypassed.
+- **Check:** Execute fail-closed shell setup blocks and separately exercise
+  helper assessment/apply integrations for a new local target, existing clean
+  target, and valid recognized-current target.
+- **Expected result:** No target needs GitHub, source and target remain distinct,
+  direct branch is normal, worktree isolation is explicit, assessment needs no
+  second read approval, and mutation still stops for exact approval.
 
-### Automated Evidence 4: Mechanized facts from four authorized real-use runs are recorded
+### Automated Evidence 4: Finance closes the real upgrade loop
 
-- **Check:** For each separately authorized new-local, Finance,
-  `finance-tracker`, and `dagster-etl` run, mechanically verify bound source and
-  target inputs, structural accounting, semantic-review record identity,
-  approved operations when applicable, preservation, checkpoint/result, and
-  `no-safe-plan` behavior.
-- **Expected result:** The recorded mechanics match each exact authorization
-  and plan, project-owned state remains within approved effects, and unsafe or
-  unresolved variants remain unchanged with `no-safe-plan`. Authority validity,
-  semantic adequacy, and usability are delegated to their source records,
-  named review, and Human Acceptance rather than claimed by automation.
+- **Check:** Under separately authorized target mutation, replay the valid
+  Finance installed predecessor against the immutable incoming source and
+  verify operations, preservation, checkpoint, installed provenance, runtime,
+  and workflow discovery.
+- **Expected result:** Finance records the exact new source at verified `HEAD`,
+  preserves its project work and existing Git topology, and remains stopped
+  before separately authorized product work.
 
 ### Automated Evidence 5: Source contracts and documentation stay coherent
 
-- **Check:** Run the source test suite, strict OpenSpec validation, distribution
-  and link checks, exact-command documentation checks, UTF-8 decoding, archive
-  applicability, and `git diff --check`.
-- **Expected result:** Implementation, deltas, installed payload, quickstart,
-  installation and upgrade guides, source entry points, and workflow
-  inventories agree without changing unrelated generated or project state.
+- **Check:** Run the source suite, strict OpenSpec validation, distribution and
+  link checks, exact-command tests, UTF-8 decoding, archive applicability, and
+  `git diff --check`.
+- **Expected result:** Implementation, deltas, payload, guides, entry points,
+  and workflow inventories agree without messy-migration machinery.
 
-### Human Acceptance 1: A genuine local repository can be created and installed
+### Human Acceptance 1: The three pathways are clear
 
-- **Observation:** The owner uses the documented commands to create and commit
-  a new local-only Git repository and follows the separately gated install.
-- **Expected result:** Installation succeeds without GitHub, without hidden
-  worktree creation, and with every approval stop understandable.
+- **Observation:** The owner reviews or follows the exact commands, prompts,
+  assessment behavior, mutation stop, and expected result for all three paths.
+- **Expected result:** A new owner can create/install locally, install into an
+  existing clean repo, or upgrade a recognized current repo without GitHub or
+  redundant read approval.
 - **Timing:** After stable Change Review and before acceptance.
 
 ### Human Acceptance 2: Finance upgrade is understandable and usable
 
-- **Observation:** Review and use the Finance inventory, inspection request,
-  candidate dispositions, exact plan, preservation proof, result, and one
-  separately authorized governed action.
-- **Expected result:** The prior installation upgrades safely while every
-  existing checkout and project-owned surface remains accounted for.
-- **Timing:** After stable Change Review and before acceptance.
-
-### Human Acceptance 3: Varied repositories receive honest target-specific outcomes
-
-- **Observation:** Review the separately authorized `finance-tracker` and
-  `dagster-etl` assessments, candidate evidence, limitations, and resulting
-  safe plan or `no-safe-plan`; inspect any approved result and later governed
-  action.
-- **Expected result:** The owner can see why each candidate matters, what would
-  change, what remains unresolved, and why the examples do not imply universal
-  compatibility.
+- **Observation:** Review the recognized predecessor, exact plan, mutation
+  approval, preservation proof, verified checkpoint/state, and one separately
+  authorized governed action in Finance.
+- **Expected result:** The owner can identify what was read, what changed, why
+  it was safe, and where mutation authority began.
 - **Timing:** After stable Change Review and before acceptance.

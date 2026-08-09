@@ -8,6 +8,11 @@ checkout whose sanitized canonical repository identity is exactly
 one distinct owner-selected target Git repository without writing either Git
 repository.
 
+Invoking Toolkit Sync and naming the target SHALL authorize the read-only Git
+metadata and allowlisted repository-content inspection necessary to classify
+the target and produce the installation assessment/plan. It SHALL require no
+second target-read approval and SHALL authorize no target mutation.
+
 Source and target SHALL use one canonical GitHub identity parser. It SHALL
 accept only credential-free HTTPS, GitHub's literal `git@` scp form, or
 `ssh://git@github.com/` with literal `git`, default transport, and no password,
@@ -280,15 +285,16 @@ expected result, approval boundary, and next step for three pathways:
    remote, then install from a separate trusted source clone;
 2. install from that source into an existing clean Git project with no kit or
    OpenSpec state; and
-3. assess and upgrade an existing current, older, damaged, partial, or varied
-   kit-enabled project from the trusted incoming source.
+3. assess and upgrade an existing valid recognized current kit installation
+   from the trusted incoming source.
 
 The new-project commands SHALL fail if the chosen target exists, avoid
 overwriting files, and make the initial commit with command-scoped Git identity
 instead of changing global configuration. Commands SHALL keep source/target
 distinct, use the exact clean current branch as normal topology, present
-optional worktree isolation explicitly, and stop before every separately
-required read or write approval. They SHALL NOT create or require GitHub state.
+optional worktree isolation explicitly, perform assessment under invocation
+authority, and stop before every separately required target mutation. They
+SHALL NOT create or require GitHub state.
 Tests SHALL execute shell setup blocks directly and exercise assessment/apply
 mechanics separately through disposable helper integrations; fresh-reader and
 Human Acceptance evidence SHALL cover prompts, gates, and comprehension.
@@ -302,8 +308,12 @@ Human Acceptance evidence SHALL cover prompts, gates, and comprehension.
 - **THEN** it reaches the same read-only clean-install assessment on its exact current branch with optional worktree isolation and an exact later approval stop
 
 #### Scenario: Owner has existing kit state
-- **WHEN** the target is current, older, damaged, partial, or otherwise varied
-- **THEN** the third command block routes to staged upgrade assessment rather than attempting clean installation or overwriting governance
+- **WHEN** the target has a valid recognized current installation
+- **THEN** the third command block reaches read-only upgrade assessment without another read approval and stops before exact mutation approval
+
+#### Scenario: Owner has unsupported kit state
+- **WHEN** the target is legacy, damaged, partial, ambiguous, Roadmap Kit based, locally divergent, or otherwise unsupported
+- **THEN** the guide reports that messy migration is outside this release and stops without installation or upgrade mutation
 
 #### Scenario: Documented commands are tested
 - **WHEN** automated documentation evidence extracts and runs the copyable command sequences in disposable repositories

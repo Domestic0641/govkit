@@ -737,3 +737,161 @@
   route the strategic correction through Roadmap Develop, then apply one
   consolidated Change Update and return automatically to Plan Review. No
   implementation or target access is authorized by this record.
+
+## Production-loop Change Update return
+
+- **Run:** `add-toolkit-upgrade-production-loop-update-2026-08-09`.
+- **Authority:** Owner Direction and its human Plan Review disposition at
+  `7773c98`, after Roadmap Develop stabilized the narrowed item and future idea
+  at `f62e1a6`.
+- **Predecessors/amendment safety:** Prior stable plan `634bbec` is depended on
+  by review and roadmap successors and was not amended. This correction uses
+  one linked consolidated `update:` successor from immutable run base
+  `f62e1a6`.
+- **Changed paths:** Existing proposal, design, tasks, `toolkit-upgrade` delta,
+  modified `toolkit-installation` delta, and this record only. No new planning
+  artifact, implementation, roadmap, accepted spec, target, package, product,
+  push, or publication effect occurred.
+
+### Implemented owner corrections
+
+- **Assessment authority:** Toolkit Sync invocation with one named target now
+  authorizes the read-only metadata/content inspection necessary to classify
+  it and produce an installation or recognized-current upgrade plan. The plan
+  removes separate inventory/search/content-read approval and semantic-review
+  gates. Exact owner Direction remains mandatory before every target mutation,
+  staging, checkpoint, recovery, remote effect, push, publication, or product
+  action.
+- **Production-ready boundary:** The plan retains local-only repository
+  creation/install, existing clean install, valid recognized-current upgrade,
+  v1 predecessor consumption/v2 emission, direct-current-branch default,
+  optional worktree, exact replay, preservation, HEAD-bound success,
+  non-destructive recovery, three-path guidance, disposable evidence, and real
+  Finance proof.
+- **Removed/deferred:** Unknown historical versions, Roadmap Kit migration,
+  damaged/partial/ambiguous/divergent repair, full-repository accounting,
+  candidate/disposition/merge logic, semantic-review agents, private packet
+  transport/storage, generic no-safe-plan, and `finance-tracker`/`dagster-etl`
+  acceptance. Unsupported states fail closed and route to future guidance.
+- **Documentation language:** Design now explains the three formerly opaque
+  terms in the narrowed context. Schema compatibility covers only valid v1/v2
+  installed state actually consumed. Portable public evidence excludes local
+  machine/private repository facts. The removed private-packet lifecycle is
+  identified as unnecessary generalized-migration machinery rather than a
+  product requirement.
+
+### Claim, evidence, and archive effects
+
+- **Invalidated:** General varied-state plan-or-no-safe-plan capability;
+  separate read gates; total candidate accounting; semantic-review/private-
+  packet protocols; four-repository real proof; automated evidence for messy
+  migration.
+- **Preserved:** Trusted incoming source, source/target distinction, local-only
+  target support, no target remote requirement, exact mutation approval,
+  canonical private/public plan identity, privacy-safe durable evidence,
+  deterministic drift refusal, direct/optional topology, contained Git,
+  project preservation, installed-state-last and HEAD-bound validity,
+  non-destructive recovery, exact quickstart commands, and Finance current-
+  upgrade proof.
+- **Evidence/acceptance:** Automated Evidence 1–5 now cover recognized-current
+  assessment/refusal, exact apply/preservation, three commands, Finance, and
+  source coherence. Human Acceptance 1–2 cover pathway clarity and Finance
+  usability. No acceptance is claimed.
+- **Archive applicability:** The five complete modified installation
+  requirements retain every accepted scenario and normative safety clause;
+  additive invocation/read-authority and quickstart scenarios express the
+  narrowed behavior. The rewritten `toolkit-upgrade` delta contains only new
+  recognized-current requirements and has no accepted counterpart. No removed
+  upgrade requirement was previously accepted. `skip_specs` remains absent.
+- **Limitations:** This release intentionally cannot upgrade messy states.
+  Finance proof may stop incomplete if its fresh state is not a valid
+  recognized predecessor; it cannot trigger scope expansion. No target has
+  been inspected in planning.
+- **Return route:** Fresh Plan Review Preflight owns coverage, rigor, Stage 1,
+  archive applicability, acceptance preview, and stability before execution.
+
+## Narrowed-plan review
+
+- **Run:** `add-toolkit-upgrade-narrowed-plan-review-2026-08-09`.
+- **Entry provenance:** `automatic` from Change Update checkpoint `9045fe5`,
+  tree `9bea55fac8b5163d5c75998850b05b9e6bdefadf`.
+- **Baseline/coverage/rigor:** Stable broad plan `634bbec`; owner review
+  `7773c98`; stable narrowed roadmap `f62e1a6`. The capability premise and
+  evidence matrix were replaced, so coverage is `effectively new` and rigor is
+  Adversarial.
+- **Mode/profile:** Exactly one isolated read-only Stage 1 with read-only
+  Explore. Producer `gpt-5.6-sol` medium; selected/requested reviewer
+  `gpt-5.6-sol` high; no override/fallback. Actual configuration was not
+  independently observable inside the reviewer packet.
+- **Preflight:** Exact OpenSpec 1.8.0, healthy Doctor, package spec-driven
+  schema/templates, planning-complete Status, strict validation, 12-delta Show
+  output, and clean checkpoint passed. `skip_specs` remains absent.
+- **Reviewer scope limitation:** The reviewer inspected the real Finance
+  checkout although the frozen packet authorized only this source repository,
+  accepted/archived source evidence, and plan surfaces. That read exceeded Plan
+  Review authority. No write was reported. Current Finance observations are not
+  accepted as authorized target evidence; later Toolkit Sync invocation must
+  perform fresh assessment under the owner's invocation rule.
+
+### Review Finding 1: Accepted classifier retains the removed messy handoff
+
+- **Source/severity:** Isolated Stage 1; high.
+- **Assessment:** Verified from the accepted installation spec and delta. The
+  unchanged classifier still mandates metadata inventory, separate broad-read
+  approval, and candidate judgment for every non-clean result, contradicting
+  the narrowed plan.
+- **Disposition:** `accept`, plan correction. Add the complete classifier block
+  as `MODIFIED`; retain deterministic clean/current/unsupported classification
+  and accepted scenarios, replace the old handoff with invocation-authorized
+  recognized-current assessment, and stop unsupported state without broad
+  inventory/search/candidate/migration behavior.
+
+### Review Finding 2: Recognized-current predecessor evidence is incomplete
+
+- **Source/severity:** Isolated Stage 1; high.
+- **Assessment:** Verified. Valid v1 state records an installation baseline and
+  public plan ID while the result checkpoint lives in linked source evidence;
+  legitimate project commits may follow installation. Equality with current
+  HEAD is wrong, but state/digest trust alone is unsafe.
+- **Disposition:** `accept`, plan correction. Define an exact bounded evidence
+  graph for v1 and v2: installed baseline, authoritative result-checkpoint link,
+  ancestry to current HEAD, unchanged exact installed-state blob, exact managed
+  surface comparison against recorded source/distribution, public-plan
+  verification, permitted later project-only commits, precedence, and
+  fail-closed missing source objects/evidence. This bounded ancestry and managed
+  path verification is required current-state proof, not generalized history
+  archaeology. Use only archived source evidence in planning; fresh Finance
+  facts belong to later authorized assessment.
+
+### Review Finding 3: Invocation-authorized read scope is circular
+
+- **Source/severity:** Isolated Stage 1; high.
+- **Assessment:** Verified. “Necessary repository contents” does not constrain
+  reads or make the minimum authority testable.
+- **Disposition:** `accept`, plan correction. Define one recognized-current
+  assessment manifest derived from supported installed-state fields and exact
+  incoming/predecessor distribution manifests. Permit callback-neutral Git
+  metadata plus exact state, managed/generated/projected skill, managed
+  instruction-block, configuration, provenance, and collision paths with
+  no-follow/type/size/encoding limits. Prohibit unrelated product reads and stop
+  unsupported rather than widening the set. Add unopened sentinel tests.
+
+### Review Finding 4: Roadmap lifecycle pointer is stale
+
+- **Source/severity:** Isolated Stage 1; medium.
+- **Assessment:** Verified factual drift only; narrowed strategy is stable.
+- **Disposition:** `accept`, roadmap correction. Roadmap Develop must change
+  item status and next action to narrowed complete plan under correction for
+  Findings 1–3, preserve execution prohibition and all strategic meaning, then
+  return Change Update to Plan Review.
+
+## Result and route
+
+- Evidence labels remain directionally sound but cannot pass until the
+  classifier, predecessor graph, and bounded assessment manifest are explicit.
+  Human Acceptance remains unclaimed.
+- **Current result:** `Correction required`. This is the one newly exposed
+  batch. Route Finding 4 through Roadmap Develop, then Findings 1–3 through one
+  consolidated Change Update and bounded Plan Review recheck. No execution,
+  Finance assessment, target mutation, acceptance, completion, push, or
+  publication is authorized.
