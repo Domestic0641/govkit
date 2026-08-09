@@ -508,6 +508,37 @@
   terminal controls; they retain cleanup uncertainty and refuse non-TTY or
   blanket approval.
 
+## Owner walkthrough finding: npm extraction modes
+
+- **Observed command:** The owner ran the documented local-package `npm exec`
+  command against the named Finance installation target using artifact
+  `ca44b2c…` from source checkpoint `8c7d9bc`.
+- **Observed result:** The utility printed `Verifying local package and target.`
+  and stopped with `package-component-invalid`. It failed before bundled-source
+  acquisition, target assessment, or any Finance mutation.
+- **Root cause:** The tarball correctly records modes `0644` and `0755`, but npm
+  materialized its cache under the owner's group-writable umask as `0664` and
+  `0775`. Runtime verification incorrectly required the packed modes to remain
+  numerically identical after npm's documented extraction boundary. The prior
+  exact npm test passed only because its deliberate utility `--yes` rejection
+  occurred before package-root verification.
+- **Correction:** Preserve exact mode enforcement on the tarball. At the
+  extracted-root check, allow only npm's added group-write bit; after removing
+  that bit, every component must still equal its packed mode. World-writable
+  data, changed executable bits, wrong types, inventory drift, and size
+  overflow remain rejected.
+- **Regression proof:** A focused test applies observed `0664/0775` modes and
+  passes verification, then rejects a `0666` bundle and a non-executable
+  launcher. A real `npm exec` invocation now passes package verification,
+  contained source acquisition/canary, and clean-target assessment before the
+  expected non-TTY cancellation, without mutation. Focused correction tests
+  passed 2/2, corrected bootstrap tests passed 7/7, and the full source suite
+  passed 67/67 in 153.2 seconds.
+- **Disposition:** Source defect within the approved bootstrap scope. Artifact
+  `ca44b2c…` and checkpoint `8c7d9bc` remain immutable evidence of the failed
+  attempt but are superseded for use. Task 5.14 returns to pending until a new
+  source checkpoint and package pass the same post-acquisition proof.
+
 ## Automated Evidence 4: Finance closes the real upgrade loop
 
 - **Result:** Pending. Source execution deliberately stops before Finance
@@ -584,7 +615,8 @@ passed with 14 deltas, fresh structured preflight reported exact healthy
 `@fission-ai/openspec@1.8.0`, all three executable syntax checks passed,
 documentation checks passed 3/3, and `git diff --check` passed.
 
-From that clean checkpoint, `pack-osgk.mjs` produced the untracked local
+From that clean checkpoint, `pack-osgk.mjs` produced the now-superseded
+untracked local
 artifact at
 `/home/ubuntu/Dev/osgk-release-8c7d9bc/domestic0641-osgk-0.3.0.tgz`:
 
@@ -603,8 +635,9 @@ manifest, package metadata, and launcher respectively. Exact post-acquisition
 `npm exec --ignore-scripts --yes --package=<tarball> -- osgk --yes` reached the
 installed executable and returned the required `blanket-approval-rejected`
 refusal, proving npm's `--yes` did not become repository approval. The source
-worktree remained clean and contained no `refs/osgk/*` after packing. Package
-proof exposed no new source defect, so no replacement source checkpoint was
+worktree remained clean and contained no `refs/osgk/*` after packing. The
+owner's next real invocation exposed the extracted-mode defect recorded above;
+this artifact must not be used again and a replacement checkpoint/package is
 required.
 
 Task 5.13 remains open only for the owner's corrected utility walkthrough.

@@ -86,7 +86,13 @@ export async function verifyPackageRoot(packageRoot) {
   packageRoot = await realpath(resolve(packageRoot)); const actual = await inventory(packageRoot);
   if (JSON.stringify(actual.map(([name]) => name)) !== JSON.stringify(PACKAGE_FILES.map(([name]) => name).sort())) throw coded('package-inventory-mismatch');
   for (const [name, mode, maximum] of PACKAGE_FILES) {
-    const item = actual.find(([path]) => path === name); if (!item || item[1] !== mode || item[2] > maximum) throw coded('package-component-invalid', { name });
+    const item = actual.find(([path]) => path === name);
+    // npm applies the invoking user's umask while materializing its cache and
+    // may therefore add group-write permission to the verified tar entry.
+    // Accept only that normalization; executable and world-write bits must
+    // still match the packed contract exactly.
+    const normalizedMode = item ? item[1] & ~0o020 : -1;
+    if (!item || normalizedMode !== mode || item[2] > maximum) throw coded('package-component-invalid', { name });
   }
   const metadata = await readBoundedJson(join(packageRoot, 'package.json'));
   if (JSON.stringify(Object.keys(metadata).sort()) !== JSON.stringify(PACKAGE_KEYS) || metadata.name !== '@domestic0641/osgk' || metadata.bin?.osgk !== 'bin/osgk.mjs' || metadata.type !== 'module') throw coded('package-metadata-invalid');

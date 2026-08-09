@@ -31,6 +31,11 @@ test('packer emits the exact bounded four-file package and immutable bundle', as
 });
 
 test('package metadata, type, size, and bundle-ref violations fail closed', async () => {
+  const npmModeRoot = await extract(tarball, 'npm-mode');
+  for (const [name, mode] of [['package.json', 0o664], ['bin/osgk.mjs', 0o775], ['release/manifest.json', 0o664], ['release/source.bundle', 0o664]]) await chmod(join(npmModeRoot, name), mode);
+  await verifyPackageRoot(npmModeRoot);
+  await chmod(join(npmModeRoot, 'release/source.bundle'), 0o666); await assert.rejects(() => verifyPackageRoot(npmModeRoot), /package-component-invalid/);
+  await chmod(join(npmModeRoot, 'release/source.bundle'), 0o664); await chmod(join(npmModeRoot, 'bin/osgk.mjs'), 0o664); await assert.rejects(() => verifyPackageRoot(npmModeRoot), /package-component-invalid/);
   const metadataRoot = await extract(tarball, 'bad-metadata'); const metadata = JSON.parse(await readFile(join(metadataRoot, 'package.json'))); metadata.scripts = { preinstall: 'exit 99' }; await writeFile(join(metadataRoot, 'package.json'), `${JSON.stringify(metadata)}\n`); await assert.rejects(() => verifyPackageRoot(metadataRoot), /package-metadata-invalid/);
   const sizeRoot = await extract(tarball, 'bad-size'); execFileSync('truncate', ['-s', String(2 * 1024 * 1024 + 1), join(sizeRoot, 'bin/osgk.mjs')]); await assert.rejects(() => verifyPackageRoot(sizeRoot), /package-component-invalid/);
   const linkStage = join(root, 'link-stage'); await mkdir(join(linkStage, 'package/bin'), { recursive: true }); await mkdir(join(linkStage, 'package/release')); await writeFile(join(linkStage, 'package/package.json'), '{}'); await writeFile(join(linkStage, 'package/bin/osgk.mjs'), 'x'); await writeFile(join(linkStage, 'package/release/source.bundle'), 'x'); await symlink('source.bundle', join(linkStage, 'package/release/manifest.json')); const linkTar = join(root, 'link.tgz'); run(linkStage, 'tar', '-czf', linkTar, 'package'); await assert.rejects(() => verifyPackedTarball(linkTar), /unsafe-tar-entry|tarball-inventory|tarball-entry-type/);
@@ -65,6 +70,7 @@ test('one utility creates, installs, upgrades, refuses unsupported state, and re
   assert.ok(lines.filter((line) => line === 'Temporary source clone removed. npm cache, if used, is managed separately by npm.').length >= 5);
 });
 
-test('npm script suppression is accepted by the installed package manager', () => {
+test('npm extraction modes and script suppression are accepted without bypassing approval', async () => {
   const env = { ...process.env }; delete env.NODE_TEST_CONTEXT; const result = spawnSync('npm', ['exec', '--ignore-scripts', '--yes', `--package=${tarball}`, '--', 'osgk', '--yes'], { encoding: 'utf8', env }); assert.notEqual(result.status, 0); assert.match(result.stderr, /blanket-approval-rejected/u); assert.equal(spawnSync('test', ['-e', join(root, 'npm-script-ran')]).status, 1);
+  const target = join(root, 'npm-extracted-target'); await initTarget(target); const extracted = spawnSync('npm', ['exec', '--ignore-scripts', '--yes', `--package=${tarball}`, '--', 'osgk', target], { encoding: 'utf8', env }); assert.equal(extracted.status, 2); assert.doesNotMatch(extracted.stderr, /package-component-invalid/u); assert.match(extracted.stdout, /"status": "cancelled"/u); assert.equal(run(target, 'git', 'status', '--porcelain=v1'), '');
 });
