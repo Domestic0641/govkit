@@ -40,13 +40,11 @@
   two owner-facing usability acceptances were waived. It establishes a
   structurally valid review baseline without proving that the resulting
   workflow is yet understandable or efficient in real owner use.
-- `add-toolkit-installation` and `strengthen-project-exploration` each have a
-  complete pending plan and remain unexecuted. Installation was reconciled
-  with the streamlined architecture and reviewed, but subsequent assessment
-  found that it also embeds source-repository adoption of OpenSpec 1.8.0. That
-  independently valuable, source-only outcome now precedes installation, so
-  the preserved installation plan is no longer Apply-ready and must be
-  narrowed through Change Update after adoption is accepted.
+- `add-toolkit-installation` is accepted and archived. Its reviewed source
+  delivery, real Finance installation, generated and custom workflow
+  discovery, governed Finance lifecycle, and Human Acceptance 1–3 passed.
+  `strengthen-project-exploration` retains a separate complete pending plan
+  and remains unexecuted.
 - On 2026-07-27 the owner removed `change-fast` from this objective because a
   second composite delivery route is not required to install and improve the
   working kit in production repositories. The unimplemented
@@ -55,13 +53,10 @@
   completion. Its rationale is preserved in
   [`future-ideas.md`](future-ideas.md), the linked
   [`future-ideas support brief`](future-ideas-brief.md), and Git history.
-- Before distribution, the remaining sequence first streamlines governance
-  intake and material-change handling, then unifies Plan Review and Change
-  Review around one review architecture. Installation follows only after both
-  results are accepted, then adopts and qualifies OpenSpec 1.8 in this source
-  repository before its complete installation plan is narrowed and reviewed.
-  Installation creates the first real consumer state, upgrade proves that
-  improvements can reach it safely, and improvement capture uses evidence from
+- The accepted governance-intake, unified-review, OpenSpec 1.8 adoption, and
+  installation outcomes now supply the first real consumer state. Upgrade is
+  next and proves that improvements can reach installed, bounded legacy, and
+  damaged consumer states safely; improvement capture then uses evidence from
   those real operations.
 - Custom OpenSpec schemas remain rejected for V1 because no active outcome
   needs one.
@@ -79,20 +74,19 @@
   dependency-ready and have no genuine conflict across outcomes, write sets,
   decisions, proof, or safe delivery. Each governed action still targets one
   objective or change, and every transition requires governance authority.
-  The current documentation action and later distribution actions remain
-  sequenced because each needs the accepted result or real target state
-  produced by its predecessor.
+  The pending standalone exploration change and remaining roadmap distribution
+  actions must still resolve material overlap because upgrade and improvement
+  capture consume the accepted payload and real target state produced by their
+  predecessors.
 - Each item below must retain standalone present value, dependency closure, an
   honest primary real use scenario, safe delivery, and feasibility in one
   governed execution. Documentation, tests, and cleanup required for an
   outcome belong in that outcome's change.
 - The locally available upstream OpenSpec CLI and this repository's generated
-  integration remain at version 1.6.0. The owner selected the exact globally
-  installed OpenSpec 1.8.0 CLI as the next baseline after a focused
-  1.6-to-1.8 assessment exposed source integration, workflow-profile, and
-  lifecycle-contract work that has independent value before external
-  installation. A project-private packaged runtime is deferred unless real
-  global-version conflicts later justify that added machinery.
+  integration are at the accepted exact 1.8.0 baseline. Installation proved
+  the same release prerequisite in Finance. A project-private packaged runtime
+  remains deferred unless real global-version conflicts later justify that
+  added machinery.
 - No external research was needed to choose this sequence because the
   repository's controlling specification, approved decisions, current
   implementation, review evidence, and installed OpenSpec behavior resolve the
@@ -415,11 +409,8 @@
 
 ### 9. Add toolkit installation
 
-- **Status:** Proposed. Its complete pending OpenSpec plan is preserved but is
-  no longer Apply-ready after the approved boundary split. OpenSpec 1.8
-  adoption is now Done, so the plan is eligible for its required Change Update;
-  it must be narrowed to installation-only work and pass Plan Review again
-  before it can become Ready.
+- **Status:** Done. The accepted change is archived at
+  `openspec/changes/archive/2026-08-08-add-toolkit-installation/`.
 - **OpenSpec change:** `add-toolkit-installation`
 - **Outcome:** A project with no working kit can use one source-clone prompt to
   resolve an exact source commit, assess and classify its repository, approve
@@ -443,12 +434,9 @@
 - **Dependencies:** Done `adopt-openspec-1-8`,
   `streamline-governance-intake`, and `unify-governed-review`, plus the
   previously accepted documentation, simplification, lifecycle, and evidence
-  foundations. After adoption is Done, Change Update must remove source
-  adoption work from the complete installation plan, consume the accepted
-  runtime and workflow contracts, replace private-runtime packaging with the
-  accepted global-version preflight and help path, preserve the qualified
-  `finance` target and installation safety decisions, and return the result to
-  Plan Review before execution.
+  foundations. The completed correction consumed those accepted contracts,
+  preserved the qualified `finance` target and installation safety decisions,
+  and passed Plan Review before execution.
 - **Why now:** Installation distributes the streamlined normal lifecycle,
   documentation model, and qualified exact OpenSpec 1.8.0 baseline only after
   all three have been proved in this source repository. It supplies the first
@@ -475,7 +463,7 @@
 
 ### 10. Add toolkit upgrade
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **OpenSpec change:** `add-toolkit-upgrade`
 - **Outcome:** An installed, legacy, or damaged target can be assessed by an
   exact incoming source commit and an approved installed kit can be upgraded
@@ -751,12 +739,10 @@
   substantially duplicate shared rules, the standalone skill cannot
   demonstrate independent value, or wrapper-local procedures become too large
   to remain clear.
-- Do not begin toolkit-installation Change Update until OpenSpec 1.8 adoption
-  is accepted. Do not mark installation Ready until its qualified real target
-  remains incorporated into the narrowed plan and that plan passes Plan Review.
-  Read-only target qualification does not authorize installation writes;
-  Execute must present the exact unchanged target plan and obtain that separate
-  Direction.
+- Do not execute toolkit upgrade until its complete plan passes Plan Review and
+  the then-current target states receive every required read and apply
+  approval. Initiation authorizes planning only; it grants no Finance or
+  `finance-tracker` access or write authority.
 - After every completed item, inspect its review findings, acceptance evidence,
   and learning before confirming the next item. V1 requires at least one
   evidence-backed material roadmap revision; do not manufacture a ceremonial
@@ -764,10 +750,10 @@
 
 ## Next governed action
 
-OpenSpec 1.8 adoption is Done. Change Update must now narrow the preserved
-`add-toolkit-installation` plan to consume that accepted baseline and return it
-to Plan Review; this pointer does not begin that successor work. The
-qualified `Domestic0641/finance` target remains reserved for installation
-evidence at commit
-`45a7cca9c465b22f9cb423b652f9b215d9759edf`; no target access or write is
-authorized by this pointer.
+Toolkit installation is Done. Change Initiate may now establish the first
+complete plan for `add-toolkit-upgrade` and return it automatically to Plan
+Review; this pointer does not begin planning. The installed
+`Domestic0641/finance` target and the bounded legacy `finance-tracker` target
+remain reserved for later upgrade qualification and evidence; no target
+access, content search, candidate inspection, or write is authorized by this
+pointer.

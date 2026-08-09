@@ -907,3 +907,81 @@ historical evidence and is not the current recommendation.
   installation-owned effects remain separate. Focused stale-wording search,
   UTF-8/link checks, and `git diff --check` pass. Result `Ready`; return to
   Change Update for `adopt-openspec-1-8` before execution resumes.
+
+## Advance from accepted installation to toolkit upgrade
+
+- **Run:** `roadmap-develop-advance-to-toolkit-upgrade-2026-08-09`.
+- **Entry and authority:** The owner approved the exact sequence to reconcile
+  the stale roadmap after accepted toolkit installation, make
+  `add-toolkit-upgrade` Ready and next, and then initiate that change. Roadmap
+  Develop owns only the roadmap reconciliation and this review record; it
+  grants no planning, implementation, target access, content inspection,
+  upgrade, push, or publication authority.
+- **Authoring result:** At working commit `3936fea`, the canonical roadmap now
+  records `add-toolkit-installation` as Done, records the accepted OpenSpec
+  1.8.0 source and Finance installation state, makes `add-toolkit-upgrade`
+  Ready, and points the next governed action to Change Initiate. Directly
+  contradictory pending-installation, 1.6-runtime, and obsolete installation
+  gate wording was removed. The historical support brief and flowchart remain
+  noncanonical snapshots that already defer to the roadmap.
+- **Changed path and effects:** Authoring changed only
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`. The roadmap's lifecycle
+  status, current-state summary, dependency result, execution guard, and next
+  pointer changed; item 10's outcome, targets, boundaries, legacy limitation,
+  and later approval gates remain unchanged.
+- **Evidence basis:** Accepted installation archive
+  `openspec/changes/archive/2026-08-08-add-toolkit-installation/`, completion
+  checkpoint `0496373`, final bounded source review, passed Human Acceptance
+  1–3, recorded Finance installation checkpoint, accepted OpenSpec 1.8
+  adoption, and current `openspec --version` output `1.8.0`.
+- **Review baseline:** Immutable run base `0c1f20c` and its canonical roadmap
+  tree, with the latest dedicated Roadmap Review at `dacff84` plus later
+  accepted completion effects. Working commit `3936fea` has tree `008045d`.
+  No concurrent work changed either roadmap path.
+
+### Preflight and Stage 1
+
+- **Provenance:** `automatic` from the frozen Authoring handoff.
+- **Coverage:** `bounded`. The exact two lifecycle statuses, accepted
+  predecessor evidence, current runtime fact, next-action pointer, preserved
+  strategy, and affected roadmap path are known. The separate pending
+  `strengthen-project-exploration` plan changes no roadmap file and cannot
+  invalidate installation acceptance or upgrade planning eligibility.
+- **Rigor:** `Focused challenge`. Status and gate corrections are directly
+  supported and reversible, but they authorize entry to a consequential
+  upgrade plan whose later target inspection and writes retain explicit
+  permission boundaries. Automatic bounded review remains context-integrated
+  and dispatches no isolated reviewer.
+- **Dependency challenge:** Installation and OpenSpec 1.8 adoption are accepted
+  and archived, and the real Finance installation provenance exists. The
+  `finance-tracker` assessment and its separate read/apply approvals are
+  execution-time evidence dependencies, not prerequisites to first-plan
+  authoring. The pending exploration plan may affect the future distributed
+  payload, so Change Initiate must record it as overlap and prevent execution
+  from relying on an unresolved baseline; it does not block roadmap readiness.
+- **Boundary challenge:** The correction does not redesign upgrade, generalize
+  legacy compatibility, inspect either target, claim a new repository-creation
+  workflow, or authorize any external effect. Installation and upgrade retain
+  distinct value, risks, proof, recovery, and approval gates.
+- **Stage 1 result:** No material finding. The corrected item status and pointer
+  reflect accepted evidence, item 10 remains a sufficient next change, and no
+  protected strategic meaning changed beyond the exact owner-approved
+  lifecycle reconciliation.
+
+### Stage 2 disposition and result
+
+- **Disposition:** `accept resolution`. No further roadmap correction or owner
+  decision is required.
+- **Validation:** Roadmap link inspection found 11 links and no missing local
+  targets; accepted `toolkit-installation` and `distribution-boundary`
+  specifications pass strict validation; exact status, pointer, runtime, and
+  stale-claim inspection passes; `git diff --check` passes. Repository-wide
+  strict validation remains limited by the pre-existing unexecuted
+  `strengthen-project-exploration` plan, whose four modified requirements omit
+  scenarios accepted after that plan was authored. That unrelated failure is
+  preserved for its owning Change Update and does not invalidate this roadmap
+  result.
+- **Result:** `Ready`. Amend this record into the safe unpublished `roadmap:`
+  working commit and finalize Roadmap Develop. The already owner-authorized
+  next action is Change Initiate for `add-toolkit-upgrade`; Roadmap Develop
+  does not start it.
