@@ -9,11 +9,12 @@ Governance Kit installation to one exact incoming source release.
 Upgrade SHALL run from a clean canonical source checkout whose sanitized
 identity is exactly `Domestic0641/openspec-governance-kit`, never from the
 target's installed helper. The public bootstrap utility SHALL obtain that
-checkout in its identity-bound operating-system temporary directory at the
-exact commit/tree embedded by the locally packed utility release; direct skill
-invocation MAY instead name an already prepared canonical source. Both routes
-SHALL bind the same incoming source commit/tree and require fresh exact
-OpenSpec runtime admission.
+checkout by cloning its release-manifest-verified packaged Git bundle in an
+identity-bound operating-system temporary directory at the exact immutable
+commit/tree from which the package was generated; direct skill invocation MAY
+instead name an already prepared canonical source. Both routes SHALL bind the
+same incoming source commit/tree and require fresh exact OpenSpec runtime
+admission.
 
 When the owner invokes the bootstrap utility or Toolkit Sync and identifies
 one distinct target Git repository, that invocation SHALL authorize source
@@ -36,7 +37,8 @@ documentation, dependency, cache, ignored, or untracked contents. A required
 path outside the manifest, unsafe type/link, oversize/undecodable managed text,
 or unresolved collision SHALL classify the target unsupported rather than
 widening reads. Invocation SHALL require no second content-read approval.
-Assessment SHALL write neither repository and SHALL keep raw local paths,
+Assessment SHALL write neither the target nor a prepared source checkout; the
+bootstrap route writes only its owned temporary clone. It SHALL keep raw local paths,
 arbitrary refs, credentials, and product contents out of durable public
 evidence and unredacted diagnostics.
 
@@ -57,7 +59,7 @@ authority.
 
 #### Scenario: Bootstrap obtains the incoming source
 - **WHEN** the owner invokes the locally packed utility without preparing a source checkout
-- **THEN** it creates a link-safe temporary clone outside the target, verifies the release-pinned canonical source commit/tree, executes only that incoming helper, and safely removes the clone after the operation
+- **THEN** it verifies the package manifest and Git-bundle digest, clones that bundle under contained Git into a link-safe temporary root outside the target, verifies the exact canonical source commit/tree, executes only that incoming helper, and safely removes the clone after the operation
 
 #### Scenario: Unrelated product sentinel exists
 - **WHEN** a non-allowlisted product file records whether it was opened during assessment
@@ -209,8 +211,9 @@ checkpoint at target `HEAD`; every later consumer SHALL fail closed otherwise.
 - **THEN** upgrade reports no success and retains exact non-destructive failure/recovery evidence
 
 ### Requirement: Finance proves the recognized-current production loop
-Change Execute SHALL finalize an immutable locally packable utility release
-and embedded source checkpoint before Finance assessment. Under owner
+Change Execute SHALL finalize an immutable source checkpoint and generate a
+verified local utility tarball with bundled source from that checkpoint before
+Finance assessment. Under owner
 invocation, the utility MAY acquire its temporary source and perform the
 read-only Finance assessment without another read approval. It SHALL require exact
 mutation Direction before apply, preserve the original checkout and every

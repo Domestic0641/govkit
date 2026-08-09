@@ -77,30 +77,54 @@ a second installer engine.
 The command accepts an optional target and otherwise prompts with the current
 directory as default. It needs no environment variable, prepared source clone,
 helper JSON, copied plan ID, or agent-authored shell sequence. A locally packed
-artifact proves the experience in this change. Registry publication and its
-visibility remain a separate external decision.
+artifact proves the post-acquisition experience in this change. Registry
+discovery, publication, internet delivery, and visibility remain separate
+external decisions.
 
-Each package release embeds one exact canonical source commit and tree. The
-coordinator creates an unpredictable identity-bound root under the operating
-system temporary directory, proves canonical containment outside the target,
-clones only the canonical repository, checks out the embedded commit detached,
-and verifies remote identity, commit, tree, and clean state. It stops before
-clone creation if the root could resolve inside the target; it never edits
-`.gitignore` to hide a nested clone. Cleanup compares marker, type, device, and
-inode, follows no links, removes only the unchanged owned root after every safe
-terminal outcome, and retains and reports it on uncertainty. Ordinary npm
-cache is disclosed but is not the source clone or a cleanup target.
+Avoid a self-referential pin by finalizing the clean source commit first. A
+contained packaging command then builds in a separate temporary staging root:
+it verifies canonical source identity/commit/tree and required history,
+creates a Git bundle, generates a release manifest with exact source facts and
+the bundle digest, packs the executable/bundle/manifest, and reports the
+tarball digest. Bundle, manifest, embedded pin, and tarball are generated
+artifacts and are never committed back into the source checkpoint. Local proof
+starts only after the owner obtains and verifies that tarball; it makes no
+registry-availability claim.
+
+The coordinator verifies the manifest/bundle, creates an unpredictable
+identity-bound root under the operating system temporary directory, proves
+canonical containment outside the target, and clones the bundle under the
+contained Git environment established before the first Git command. It sets
+the sanitized canonical source identity without network access, checks out the
+manifest commit detached, and verifies identity, commit, tree, required
+objects, refs, inventories, and clean state. It rejects submodules, ambient URL
+rewrites, credentials/prompts, includes, hooks, filters/transforms,
+alternate/replacement objects, and checkout callbacks. It stops before clone
+creation if containment is uncertain and never edits `.gitignore` to hide a
+nested clone.
+
+Cleanup targets the ordinary single-owner, non-concurrent-adversary case. It
+rechecks the root and every descendant without following links, rejects links,
+unexpected types, mount/device changes, or identity drift, removes only the
+fully reverified owned tree bottom-up, and retains/reports any uncertainty. It
+does not claim safety against a privileged concurrent local attacker. Ordinary
+npm cache is disclosed but is not the source clone or a cleanup target.
 
 Invocation authorizes this bounded bootstrap lifecycle and the contained
 generation canary so the next human decision is meaningful: after assessment,
 the coordinator recommends create/install, install, upgrade, or unsupported
 and displays the exact plan in plain language. For an absent target, it first
-obtains approval for directory creation, `main` Git initialization, a minimal
-README, and a command-scoped-identity initial commit; only that real checkpoint
-allows an exact clean-install plan to be calculated and presented as the
-second meaningful approval in the same utility run. Existing install and
-upgrade need only their exact plan confirmation. Noninteractive operation
-fails closed unless it supplies every applicable confirmation contract.
+obtains approval for an owned sibling staging path, atomic final target rename,
+`main` Git initialization, a minimal README, and a command-scoped-identity
+initial commit. It builds and verifies that repository in the same-filesystem
+sibling, then makes target appearance the final atomic operation; failure
+before rename leaves the target absent. Only that real checkpoint allows an
+exact clean-install plan to be calculated and presented as the second
+meaningful approval in the same utility run. Existing install and upgrade need
+only their exact plan confirmation. This release permits target mutation only
+through an interactive TTY and rejects `--yes`, piped blanket approval, stale
+identities, or other noninteractive mutation. Tests inject the same interaction
+adapter without exposing a public bypass.
 
 ### Make invocation the assessment authority
 
@@ -205,9 +229,10 @@ recommendation, prompt/gate comprehension, and temporary cleanup.
 
 ### Sequence source and Finance proof without hidden authority
 
-Finish the local package, bootstrap integration evidence, and immutable
-embedded source checkpoint. Invoking the utility for Finance then authorizes
-temporary source acquisition and its read-only assessment. Exact Finance
+Finish the immutable source checkpoint, generate its verified local package
+and bundle, and complete bootstrap integration evidence. Invoking the utility
+for Finance then authorizes temporary bundled-source acquisition and its
+read-only assessment. Exact Finance
 mutation still needs separate approval. If Finance is
 not a valid recognized predecessor, stop and report incomplete real-use proof;
 do not expand into messy migration. After successful upgrade, one product
@@ -219,11 +244,12 @@ source successor.
 ### Add the three-path quickstart
 
 - **Location/action:** ADD `.openspec-kit/docs/getting-started.md`.
-- **Content:** one locally packable `npx` command, target selection, automatic
-  route recommendation, invocation-authorized bootstrap/assessment, mutation
-  stop, temporary-source cleanup, expected result, and links.
-- **Proof:** local package execution, helper integrations, fresh-reader review,
-  and Human Acceptance 1.
+- **Content:** exact verified-local-tarball prerequisite followed by one `npx`
+  command, target selection, automatic route recommendation, invocation-
+  authorized bootstrap/assessment, mutation stops, temporary-source cleanup,
+  expected result, and links. Do not claim registry acquisition.
+- **Proof:** post-acquisition local package execution, helper integrations,
+  fresh-reader review, and Human Acceptance 1.
 
 ### Add the focused upgrade guide
 
@@ -248,14 +274,15 @@ source successor.
   tests a local npm package without publishing it. Registry publication,
   visibility, credentials, naming availability, and release operations remain
   separately approved external work.
-- **Bootstrap downloads and executes code.** Package version, canonical source
-  commit/tree, source identity, detached checkout, and fresh runtime checks
-  bind the trust chain. Network or verification failure stops before target
-  writes.
-- **Temporary cleanup can be unsafe.** Link-safe identity checks remove only
-  the unchanged root created by the invocation; uncertainty retains and
-  reports it. The utility never puts its clone in the target or hides it with
-  ignore mutation.
+- **Bootstrap executes acquired code.** Local proof begins with an owner-
+  obtained tarball and verified digest. The release manifest, bundle digest,
+  canonical source commit/tree, contained clone, detached checkout, and fresh
+  runtime checks bind the trust chain. Registry acquisition remains unproved.
+- **Temporary cleanup has a bounded threat model.** Full descendant checks
+  remove only a reverified owned tree in ordinary single-owner operation;
+  uncertainty retains and reports it. The utility never puts its clone in the
+  target or hides it with ignore mutation and does not claim resistance to a
+  privileged concurrent attacker.
 
 - **Unsupported existing repositories cannot upgrade now.** This is deliberate:
   fail closed and preserve messy migration as future work.
@@ -275,10 +302,12 @@ source successor.
 3. Implement recognized-current assessment, unsupported-state refusal,
    deterministic apply, HEAD-bound success, failure, and recovery.
 4. Publish and test quickstart, installation correction, and upgrade guide.
-5. Build and locally pack the bootstrap coordinator; prove target selection,
-   temporary source acquisition/cleanup, route recommendation, approval,
-   delegation, checkpointing, and failure behavior.
-6. Complete disposable proof and freeze an immutable package/source checkpoint.
+5. Complete bootstrap source, tests, and documentation, then freeze one
+   immutable source checkpoint.
+6. From that checkpoint, generate and verify the local package's Git bundle,
+   release manifest, and tarball in temporary staging; prove post-acquisition
+   target selection, contained clone/cleanup, route recommendation, interactive
+   approval, atomic project creation, delegation, checkpointing, and failure.
 7. Invoke Finance through the utility; if recognized, obtain exact mutation approval,
    apply/checkpoint/verify, and link portable evidence. Otherwise stop.
 8. Run review and request Human Acceptance. Any target recovery needs new exact

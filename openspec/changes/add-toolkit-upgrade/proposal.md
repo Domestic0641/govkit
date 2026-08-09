@@ -51,8 +51,9 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   `.openspec-kit/docs/toolkit-upgrade.md` and update all entry links.
 - Add one locally packable `@domestic0641/osgk` bootstrap utility. One `npx`
   invocation asks for or accepts the target, creates and verifies an exact
-  canonical source clone in an identity-bound operating-system temporary
-  directory outside the target, classifies the target, recommends install or
+  source clone from the package's verified Git bundle in an identity-bound
+  operating-system temporary directory outside the target, classifies the
+  target, recommends install or
   recognized-current upgrade, or creates a new local Git project and then
   installs the kit. It presents one plain-language approval per knowable
   mutation boundary, delegates installation/upgrade to the existing Toolkit
@@ -132,7 +133,9 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   clone remains outside the target and is safely removed, route recommendation
   is correct, direct branch is normal, worktree isolation is explicit,
   assessment needs no second read approval, and mutation still stops for exact
-  approval.
+  approval. This proves one-command behavior after acquisition of the verified
+  local tarball; it does not claim registry discovery, publication, or internet
+  delivery.
 
 ### Automated Evidence 4: Finance closes the real upgrade loop
 

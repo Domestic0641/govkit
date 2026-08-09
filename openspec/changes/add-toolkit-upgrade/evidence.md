@@ -29,8 +29,9 @@
   owner failure.
 - **Owner correction:** Accept a locally packable `@domestic0641/osgk`
   bootstrap utility. It accepts or prompts for the target; creates a verified
-  exact canonical source clone in an identity-bound operating-system temporary
-  directory outside the target; recommends create-and-install, install,
+  exact source clone from its release-manifest-verified Git bundle in an
+  identity-bound operating-system temporary directory outside the target;
+  recommends create-and-install, install,
   recognized-current upgrade, or unsupported; presents plain-language exact
   approval gates; delegates to the existing engine; verifies checkpoints; and
   safely removes its temporary clone. An absent target is created as a local
@@ -39,9 +40,10 @@
   utility run.
 - **Cleanup correction:** The normal utility never clones inside the target.
   Canonical containment uncertainty stops before clone creation, so it never
-  edits `.gitignore` to hide bootstrap state. Cleanup is marker/type/device/
-  inode-bound and retains/reports uncertainty. Ordinary npm cache is disclosed
-  but is not the source clone.
+  edits `.gitignore` to hide bootstrap state. Cleanup revalidates root and
+  descendants under the documented single-owner threat model and retains/
+  reports uncertainty. Ordinary npm cache is disclosed but is not the source
+  clone.
 - **Distribution boundary:** Construct and test the package locally. Registry
   publication, visibility, credentials, and release remain separately approved
   external actions and are not authorized here.
@@ -177,6 +179,90 @@
   returns to Change Execute under the owner's still-applicable utility
   direction. Finance assessment and mutation remain prohibited until the new
   source-ready artifact exists.
+
+## Consolidated bootstrap correction return
+
+- **Authority/route:** Implemented Plan Review Findings 1–6 after stable roadmap
+  checkpoint `a50a174`; automatic return to Plan Review. The immutable engine
+  base remains `5ef58c7`, and reviewed predecessor plan checkpoint is
+  `d3846bd`.
+- **Finding 1:** Replaced the circular/unavailable embedded-source pin with a
+  post-checkpoint contained pack step. It generates an untracked Git bundle,
+  release manifest, and tarball/digests from one immutable canonical source
+  commit without modifying that commit.
+- **Finding 2:** Narrowed documentation, Automated Evidence 3, and Human
+  Acceptance inference to the one-command experience after the owner obtains
+  and verifies a local tarball. Registry discovery, naming, publication,
+  visibility, and internet delivery remain unproved and unauthorized.
+- **Finding 3:** Removed runtime network Git from local proof. Manifest/bundle
+  verification and contained Git now begin before the first clone operation;
+  the plan rejects ambient rewrites, credentials/prompts, includes, hooks,
+  filters/transforms, alternate/replacement objects, submodules, and checkout
+  callbacks before executing the incoming helper.
+- **Finding 4:** Bounded cleanup to ordinary single-owner operation, requires
+  no-follow descendant inventory plus type/device/mount/identity checks and
+  bottom-up removal, retains uncertainty, adds hostile cleanup tests, and
+  disclaims privileged concurrent-adversary safety.
+- **Finding 5:** Removed public noninteractive mutation. Exact target changes
+  require a TTY-bound confirmation; `--yes`, piped blanket approval, stale
+  identities, and noninteractive mutation fail closed. npm's own acquisition
+  `--yes` is explicitly not target approval.
+- **Finding 6:** Makes project creation atomic: build and verify the minimal Git
+  project in an identity-bound same-filesystem sibling after exact approval,
+  recheck target absence, then rename as the final creation effect. Failure
+  before rename leaves the target absent and applies the temporary-tree cleanup
+  contract.
+- **Preserved:** Same create/install, existing install, and recognized-current
+  upgrade outcome; sole Toolkit Sync engine; invocation-authorized bounded
+  assessment; exact target mutation approval; local-only targets; direct/
+  optional topology; no messy migration; no registry publication, push, or
+  Finance authority.
+- **Changed artifacts:** Existing `proposal.md`, installation and upgrade delta
+  specs, `design.md`, `tasks.md`, and this evidence record only. No roadmap,
+  implementation, accepted specification, target, or package artifact changed
+  in this Update.
+
+## Bounded Plan Review recheck of Findings 1–6
+
+- **Entry/baseline:** Automatic return at `d1c5a94`, tree
+  `e60f33e85fa7199fa14553079460655819233486`; reviewed predecessor
+  `d3846bd`; stable roadmap `a50a174`.
+- **Coverage/rigor/mode:** `bounded`, Focused challenge,
+  context-integrated. Each prior finding, affected artifact, correction, and
+  preserved claim is exact; no isolated reviewer or Explore is warranted.
+- **Findings 1–6:** Verified resolved as specified in the consolidated return:
+  pack-time bundle removes circular/unavailable source acquisition; claims are
+  post-acquisition only; contained Git starts before bundle clone; cleanup has
+  a bounded threat model; noninteractive mutation is removed; and atomic
+  sibling construction prevents a partial absent target.
+
+### Review Finding 8: Package and terminal boundaries are not exact
+
+- **Source/evidence:** Bounded Stage 1; installed npm/npx 10.9.7 primary help;
+  corrected package, bundle, and interactive requirements. npm documents
+  lifecycle scripts such as `prepare`, `prepack`, and `postpack`; the plan does
+  not yet prohibit runtime package scripts/dependencies or define exact tarball
+  contents. It also says to verify bundle refs/objects without defining their
+  allowlist, and plain-language prompts can display owner-controlled paths/
+  refs without a terminal-safe escaping contract.
+- **Assessment:** Verified, high confidence. A source-trusted bundle does not
+  by itself constrain npm extraction/install behavior, hidden package files,
+  extra bundle tips/object closure, size exhaustion, or control/ANSI/bidi prompt
+  spoofing. These are directly introduced by the accepted bootstrap interface.
+- **Disposition:** `accept`; `plan correction`; this is the one allowed newly
+  exposed defect batch. Define an exact tarball allowlist, no dependencies or
+  install/runtime lifecycle scripts, configured manifest/bundle/tarball size
+  bounds, package-manager script suppression, exact generated bundle refs and
+  reachable-object closure, and terminal-safe rendering/confirmation over a
+  canonical structured disclosure. Add packed-artifact, hostile npm metadata,
+  extra-ref/object, oversize, and control-text tests. Route one final Change
+  Update, then bounded Plan Review recheck.
+- **Roadmap/authority:** No roadmap effect or owner choice. Same locally packed
+  post-acquisition utility, bundle, engine, pathways, approval model, and
+  publication boundary remain. Existing execution authority can resume only
+  after stable review.
+- **Result:** `Correction required`. No implementation, Finance action,
+  publication, push, acceptance, or product work is authorized.
 
 ## Automated Evidence 1: Recognized-current assessment is exact and read-only
 
