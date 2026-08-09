@@ -14,7 +14,10 @@ identity-bound operating-system temporary directory at the exact immutable
 commit/tree from which the package was generated; direct skill invocation MAY
 instead name an already prepared canonical source. Both routes SHALL bind the
 same incoming source commit/tree and require fresh exact OpenSpec runtime
-admission.
+admission. The packaged route SHALL first satisfy the installation contract's
+exact four-file tarball inventory, npm-script/dependency prohibition, byte
+bounds, exact bundle-ref/reachable-object closure, and terminal-safe canonical
+disclosure requirements.
 
 When the owner invokes the bootstrap utility or Toolkit Sync and identifies
 one distinct target Git repository, that invocation SHALL authorize source

@@ -59,6 +59,12 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   mutation boundary, delegates installation/upgrade to the existing Toolkit
   Sync engine, verifies each local checkpoint, and safely removes its temporary
   clone. Registry publication remains a separate external action.
+- Constrain the locally packed artifact to four exact regular files, no npm
+  lifecycle scripts or dependencies, fixed size ceilings, and a source bundle
+  whose declared refs and reachable-object closure are exact. Invoke the local
+  tarball with package-manager script execution disabled. Render every approval
+  from a versioned canonical disclosure with terminal-control escaping and bind
+  the in-process `approve` response to its recomputed plan identity.
 - Prove disposable setup paths and one real recognized-current Finance upgrade.
 
 ## Capabilities

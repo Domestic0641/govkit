@@ -264,6 +264,81 @@
 - **Result:** `Correction required`. No implementation, Finance action,
   publication, push, acceptance, or product work is authorized.
 
+### Final correction return: Finding 8
+
+- **Implemented correction:** The plan now allowlists the four tarball entries,
+  their regular-file types and modes, the permitted package metadata keys, and
+  fixed tarball/bundle/JSON/launcher size ceilings. It prohibits lifecycle
+  scripts, dependencies, bundled dependencies, install hooks, and extra
+  package entries; requires script-disabled packing/invocation and an extracted
+  root self-check; and adds the corresponding hostile-artifact tests.
+- **Bundle closure:** Packaging uses a temporary bare staging repository and
+  leaves source refs unchanged. The manifest owns exactly one release-source
+  ref and sorted unique predecessor-source refs; verification requires the
+  exact tips and an all-and-only reachable object closure with no dangling or
+  unreachable objects.
+- **Terminal boundary:** Creation and helper approval use canonical
+  `osgk-disclosure/v1`; owner-controlled control/ANSI/bidi/newline/tab content
+  is visibly escaped, credentials/remotes are not rendered raw, and plain
+  interactive `approve` is bound internally to the displayed identity and an
+  immediate recomputation.
+- **Preserved meaning:** The local post-acquisition utility, exact source
+  checkpoint, create/install/recognized-current-upgrade routes, existing engine,
+  TTY-only mutation, atomic creation, cleanup boundary, no registry claim, and
+  no publication/push/Finance authority are unchanged. `skip_specs` remains
+  absent because accepted behavior contracts are still modified.
+- **Return route:** Run strict validation and archive-applicability checks,
+  checkpoint this consolidated correction, then return only Finding 8 and its
+  directly affected surfaces to bounded Plan Review. Stable review may return
+  to the already-authorized Change Execute route.
+- **Update validation:** Installed OpenSpec `1.8.0` preflight is ready and
+  `openspec validate add-toolkit-upgrade --strict` passes with 14 deltas.
+  Direct archive-applicability comparison found all accepted scenarios retained
+  in each of the six `MODIFIED` installation requirements (accepted/delta
+  counts: 3/6, 4/4, 4/4, 4/4, 3/3, and 3/4); the corrected bootstrap and
+  upgrade requirements are `ADDED`. `skip_specs` is absent and
+  `git diff --check` passes.
+
+## Bounded Plan Review recheck of Finding 8
+
+- **Entry/baseline:** Automatic Change Update return at `2e85de8`, tree
+  `86cc482a6090c7c72ddd4a06c30984026a6a8c11`; correction-required review
+  baseline `cb2d68c`; stable roadmap checkpoint `a50a174`.
+- **Coverage/rigor/mode:** `bounded`, Focused challenge,
+  context-integrated. The correction changes only the known package inventory,
+  npm execution, bundle closure, terminal rendering/confirmation, tests, and
+  their records. Protected pathways, authority, engine ownership, source and
+  target boundaries, publication exclusion, and acceptance labels remain
+  stable. No second isolated reviewer or Explore is permitted or warranted.
+- **Stage 1:** Finding 8 is resolved. The package has an exact four-file/type/
+  mode and metadata contract, explicit component limits, no executable npm
+  hooks or dependencies, script-disabled packing/invocation, and an entry-time
+  inventory check. Bundle generation and verification now own exact refs, tips,
+  history, and reachable-object closure without changing source refs. Canonical
+  terminal disclosure escapes hostile controls and binds plain interactive
+  approval to immediate plan recomputation. Tasks cover each hostile case.
+  No additional technical plan finding remains.
+- **Archive/spec review:** OpenSpec `1.8.0` preflight and strict validation pass
+  with 14 deltas. Independent direct comparison retains every accepted scenario
+  in all six `MODIFIED` installation requirements; the corrected requirements
+  are represented in schema-reported deltas and `skip_specs` remains absent.
+- **Evidence/acceptance preview:** Automated Evidence 1–2 and the initial
+  source checks remain valid for the predecessor engine but do not prove the
+  new utility. Automated Evidence 3–5, tasks 5.5–5.14, Finance proof, fresh-reader
+  observation, and Human Acceptance 1–2 remain explicitly pending. No
+  acceptance is inferred from plan stability.
+- **Stage 2/result:** `accept resolution`; `no plan correction`. The plan is
+  stable and Apply-ready for the already-approved utility implementation.
+  Registry publication, push, Finance mutation, product work, and Human
+  Acceptance remain unauthorized or gated as recorded.
+- **Roadmap alignment:** Item 10's outcome, boundaries, dependencies, and
+  `Active` status remain correct, but its explanatory status and next-action
+  pointer still name the completed Findings 1–6 correction. Under the owner's
+  explicit direction to package this utility with item 10 and approval to go,
+  disposition this bounded roadmap-layer lifecycle effect as `update now`:
+  route only those two pointer texts to Roadmap Develop, then resume Change
+  Execute. This does not change plan meaning or reopen Plan Review.
+
 ## Automated Evidence 1: Recognized-current assessment is exact and read-only
 
 - **Implementation:** `.openspec-kit/bin/toolkit-sync.mjs` now exposes distinct

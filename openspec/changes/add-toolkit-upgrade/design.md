@@ -91,6 +91,31 @@ artifacts and are never committed back into the source checkpoint. Local proof
 starts only after the owner obtains and verifies that tarball; it makes no
 registry-availability claim.
 
+The staged package has exactly four regular-file entries:
+`package/package.json` at mode `0644`, `package/bin/osgk.mjs` at mode `0755`,
+`package/release/manifest.json` at mode `0644`, and
+`package/release/source.bundle` at mode `0644`. It rejects links, special
+files, duplicate or case/normalization-colliding names, traversal or absolute
+names, and every extra or missing entry. `package.json` is limited to the
+required `name`, `version`, `bin`, `type`, `engines`, `files`, and `license`
+keys. It has no `scripts`, dependency field, bundled dependency, optional
+installer configuration, or other executable package hook. The pack command
+and documented local `npx`/`npm exec` command disable package-manager scripts,
+and the launched executable rechecks the extracted package inventory and file
+types before any source or target action. The tarball is at most 64 MiB, the
+bundle at most 60 MiB, each JSON file at most 64 KiB, and the launcher at most
+2 MiB; packing and execution fail closed above any limit.
+
+The packer creates no source refs. In a temporary bare staging repository it
+generates exactly `refs/osgk/source`, pointing to the release source commit,
+and one sorted `refs/osgk/predecessors/<40-lowercase-hex-source-commit>` for
+each unique predecessor source commit required by supported v1 release
+evidence. The manifest enumerates every allowed ref and tip. Verification
+requires exactly that ref set, the recorded commit/tree identities and required
+history, and an object database containing only objects reachable from those
+tips, with no dangling or unreachable objects. Missing or extra refs/objects
+fail closed before checkout or helper execution.
+
 The coordinator verifies the manifest/bundle, creates an unpredictable
 identity-bound root under the operating system temporary directory, proves
 canonical containment outside the target, and clones the bundle under the
@@ -125,6 +150,15 @@ only their exact plan confirmation. This release permits target mutation only
 through an interactive TTY and rejects `--yes`, piped blanket approval, stale
 identities, or other noninteractive mutation. Tests inject the same interaction
 adapter without exposing a public bypass.
+
+Every creation or helper-plan prompt is rendered from a canonical
+`osgk-disclosure/v1` record. The renderer visibly escapes ESC/ANSI, C0/C1,
+DEL, bidi controls, and embedded newline/tab characters in paths, branches,
+refs, and other owner-controlled text; it never renders raw credentials or
+remote URLs. The utility hashes the canonical record into the displayed plan
+identity, accepts only a fresh interactive `approve` response inside that same
+process, then recomputes and compares the record immediately before mutation.
+The owner never has to copy an internal plan identifier.
 
 ### Make invocation the assessment authority
 

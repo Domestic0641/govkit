@@ -397,6 +397,33 @@ pin. This ordering SHALL prevent the source checkpoint from containing its own
 commit identity. Local evidence SHALL verify the tarball digest before `npx`
 execution and SHALL NOT claim that the package is available from a registry.
 
+The tarball SHALL contain exactly four regular files:
+`package/package.json` mode `0644`, `package/bin/osgk.mjs` mode `0755`,
+`package/release/manifest.json` mode `0644`, and
+`package/release/source.bundle` mode `0644`. It SHALL reject any missing or
+extra entry, link or special file, absolute or traversal path, duplicate name,
+or case/Unicode-normalization collision. `package.json` SHALL contain only the
+required `name`, `version`, `bin`, `type`, `engines`, `files`, and `license`
+keys and SHALL contain no lifecycle `scripts`, dependency field, bundled
+dependency, installer configuration, or other executable package hook. Both
+packing and the documented local package invocation SHALL disable npm script
+execution. On entry, the executable SHALL reverify its extracted package root
+against the same exact inventory and types before any source or target action.
+The tarball SHALL be no larger than 64 MiB, the bundle no larger than 60 MiB,
+each JSON file no larger than 64 KiB, and the launcher no larger than 2 MiB;
+every overflow SHALL fail closed.
+
+The packer SHALL leave source refs unchanged and construct the bundle through a
+temporary bare staging repository. The bundle SHALL expose exactly
+`refs/osgk/source` at the release source commit and one sorted
+`refs/osgk/predecessors/<40-lowercase-hex-source-commit>` for every unique
+predecessor source commit required by supported v1 release evidence. The
+manifest SHALL enumerate the exact ref/tip allowlist. Pack-time and run-time
+verification SHALL require exactly those refs, the recorded commit/tree and
+required history, and an object database whose objects are all and only
+reachable from the allowed tips, with no dangling or unreachable object.
+Missing or extra refs or objects SHALL stop before checkout or helper execution.
+
 The utility SHALL atomically create an unpredictable, identity-bound clone root
 under the operating system temporary directory, resolve both clone and target
 containment without following unsafe links, and refuse before cloning if the
@@ -447,6 +474,16 @@ An `npx --yes` option consumed by npm MAY suppress only npm's package-
 acquisition prompt; it SHALL never reach or satisfy an `osgk` target-mutation
 gate, and the guide SHALL distinguish those two approvals plainly.
 
+Every creation and helper-plan disclosure SHALL be a canonical versioned
+`osgk-disclosure/v1` record. Its terminal renderer SHALL visibly escape ESC and
+ANSI sequences, C0/C1 controls, DEL, bidi controls, and embedded newline or tab
+characters in paths, branches, refs, and other owner-controlled text, and SHALL
+not display raw credentials or remote URLs. The displayed plan identity SHALL
+bind the canonical record. The utility SHALL accept only a fresh interactive
+`approve` response in that same process, recompute the disclosure immediately
+before mutation, and require an exact identity match; the owner SHALL NOT need
+to copy an internal plan identifier.
+
 After approved apply, the utility SHALL use the existing Toolkit Sync engine,
 stage only its checkpoint candidates under the contained Git contract, create
 one local checkpoint, and verify parent, tree, path set, installed-state blob,
@@ -485,3 +522,7 @@ ordinary `npx` cache behavior is outside clone cleanup.
 #### Scenario: Noninteractive mutation is attempted
 - **WHEN** invocation lacks an interactive TTY or supplies blanket, piped, stale, or unbound approval
 - **THEN** the utility performs no target mutation and reports that this release requires exact interactive confirmation
+
+#### Scenario: Packed input or terminal text is hostile
+- **WHEN** the acquired package has an unallowlisted entry, executable npm metadata, an oversize component, an extra bundle ref or object, or owner-controlled terminal control text
+- **THEN** the utility fails closed before mutation or renders a visibly escaped canonical disclosure whose fresh approval remains bound to the recomputed plan
