@@ -126,3 +126,10 @@ mutation. Bootstrap admission must not be reused for later mutations.
 
 - **Decision:** after independent Change Review and any remediation, the owner inspects the selection table and representative complete-pass, bounded-correction, manual-fresh-session, and unavailable-subagent behavior.
 - **Status:** pending owner acceptance; not implied by implementation or automated checks.
+
+## Review correction dependency
+
+Feedback Item 2 invalidates Automated Evidence 4's completeness claim until a
+planned Codex current-configuration helper is implemented and tested. Automated
+Evidence 1–3 and 5–6 remain reliable because their behavior and assumptions do
+not depend on producer metadata discovery. Human Acceptance 1 remains pending.

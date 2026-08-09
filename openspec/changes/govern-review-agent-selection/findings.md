@@ -156,3 +156,38 @@
   configurations. The frozen manual reviewer packet remains the valid route.
 - **Roadmap impact:** none; this is a standalone change and a record-only
   correction.
+
+## Feedback Item 2 — add a Codex current-configuration helper
+
+- **Source:** owner Direction during Change Review on 2026-08-09.
+- **Request:** incorporate a special Codex-specific helper that makes the
+  currently selected model easy to find.
+- **Verified concern:** Codex stores effective per-turn model and reasoning in
+  the active thread rollout record, but the delivery provides no supported
+  way for a workflow to retrieve those values. Reading static configuration is
+  insufficient because thread overrides and mid-run switches can differ.
+- **Protected meaning:** the Producer field identifies the configuration that
+  creates a result; actual is preferred, selected is a labeled fallback, and
+  a reviewer must not infer a completed result's producer from whatever
+  configuration happens to be current later.
+- **Assessment:** accept as a `plan correction`. A private Codex helper used by
+  the Producer workflow belongs to this change, but its interface, privacy
+  boundary, failure behavior, snapshot semantics, documentation, and proof
+  must be planned explicitly before implementation.
+- **Governing response:** add one distributable read-only helper that resolves
+  the active `CODEX_THREAD_ID`, reads only model/reasoning/timestamp fields
+  from the matching Codex rollout record, and returns structured current
+  effective configuration plus relevant transitions. It must expose no prompt,
+  reasoning content, credential, token, or unrelated metadata; must fail
+  closed on absent, ambiguous, malformed, or unsupported state; and must never
+  substitute static defaults for thread evidence without an explicit
+  selected-only label.
+- **Affected surfaces:** proposal/design only where needed to clarify the
+  approved producer mechanism; governed-work or governed-review delta
+  requirements; tasks and Automated Evidence 4; `.openspec-kit/bin/`, the
+  profile/Governance guidance that consumes the snapshot, focused tests,
+  documentation, and lifecycle evidence.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute -> the
+  originating Change Review. No roadmap effect, permission expansion,
+  external effect, archive, completion, push, or publication is authorized.
+- **Status:** accepted and awaiting Change Update.
