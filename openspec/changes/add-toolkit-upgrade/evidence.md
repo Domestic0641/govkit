@@ -655,3 +655,38 @@ Tasks 6.1–7.3 remain open for the named Finance run, final evidence, and revie
 No Finance access or mutation, Human Acceptance, Change Review, completion,
 archive, push, registry publication, deployment, global package change, or
 product work is claimed by this checkpoint or artifact.
+
+### Replacement source-ready checkpoint and artifact
+
+The owner walkthrough invalidated the first artifact as recorded above. The
+group-write correction was checkpointed at `291d8cd`, and the outside-source
+preflight probe exposed the second defect before that candidate was handed to
+the owner. The final replacement source-ready checkpoint is
+`eea7e282dfa63ba727877a0f5091c0a25877bde1`, tree
+`ac09a1fc74a83cefb2bd0fd043a8ebb5e4fe3e2a`. It supersedes both `8c7d9bc` and
+the intermediate `291d8cd` candidate for package use.
+
+From the clean final checkpoint, the packer produced:
+
+- artifact:
+  `/home/ubuntu/Dev/osgk-release-eea7e28/domestic0641-osgk-0.3.0.tgz`;
+- tarball SHA-256:
+  `252e9e96aff138e65bc4ce76d7e020b3a808f7b63b255bec5d4a68435a8068b9`;
+- tarball size: 3,738,341 bytes;
+- bundled source SHA-256:
+  `238a2751ebcedc588675469c75c2220518af2a9cd2ae506c96454c6dfc4d27fb`;
+- exact source and predecessor refs required by the manifest, with no source
+  repository `refs/osgk/*` left behind.
+
+Independent checksum and exact four-entry/type/mode verification passed. A
+post-acquisition invocation from `/home/ubuntu/Dev` against a disposable clean
+Git target passed package verification, contained source acquisition, canary,
+runtime preflight, and install assessment; recommended `install`; rendered the
+complete plan; and cancelled at the non-TTY mutation gate. The target remained
+clean with its single baseline commit, and temporary source cleanup succeeded.
+This directly reproduces the working-directory and npm extraction conditions
+that invalidated the earlier artifact without accessing Finance.
+
+Task 5.14 is complete for this replacement. Task 5.13 and Finance tasks remain
+pending the owner's retry with this exact artifact. Human Acceptance is not
+claimed.
