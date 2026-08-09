@@ -144,7 +144,9 @@ mutation. Bootstrap admission must not be reused for later mutations.
 ## Human Acceptance 1 — owner acceptance
 
 - **Decision:** after independent Change Review and any remediation, the owner inspects the selection table and representative complete-pass, bounded-correction, manual-fresh-session, and unavailable-subagent behavior.
-- **Status:** pending owner acceptance; not implied by implementation or automated checks.
+- **Status:** satisfied explicitly by the owner on 2026-08-09 after stable
+  whole-delivery Change Review. This acceptance is recorded rather than
+  inferred and remains distinct from lifecycle completion.
 
 ## Review correction dependency
 
@@ -329,3 +331,22 @@ wrong-type failure paths, coherent design adherence, and no critical, warning,
 or suggestion item. The earlier isolated whole-delivery findings are resolved;
 all Automated Evidence labels are satisfied. Human Acceptance 1 remains the
 only pending gate and must be decided explicitly by the owner.
+
+## Owner-selected Producer correction dependency
+
+The owner explicitly satisfied Human Acceptance 1 and then authorized one
+additional correction: if automatic isolated Preflight cannot identify a
+supported current Producer, ask the owner which exact supported model and
+reasoning row to use. The answer must be recorded as owner-provided,
+selected-only, and non-actual; helper diagnostics remain unchanged, and no
+static or historical value may be inferred. Tasks 10.1–10.4 must implement and
+prove the prompt, validation, record, and non-isolated non-prompt boundaries.
+Human Acceptance 1 remains satisfied; lifecycle acceptance awaits correction
+review.
+
+Bounded Plan Review confirmed Verification rigor and context-integrated Stage
+1 without Producer lookup or isolated dispatch. It found the owner-choice
+fallback coherent, archive-applicable, and Apply-ready: helper failure remains
+truthful, one exact supported model/reasoning row is required, invalid answers
+stay stopped, and non-isolated paths never prompt. Strict validation passes;
+Human Acceptance 1 remains satisfied while Tasks 10.1–10.4 await execution.

@@ -599,3 +599,72 @@
 - **Result:** the originating first whole-delivery Change Review is stable and
   acceptance-ready. Human Acceptance 1 remains the only unresolved gate; no
   acceptance, completion, archive, push, or publication has occurred.
+
+## Feedback Item 4 — ask the owner when Producer is unavailable
+
+- **Source:** owner Direction after stable whole-delivery Change Review on
+  2026-08-09.
+- **Request:** if Producer is not identifiable, ask the owner which model to
+  use; treat this as a direct authorized correction. The owner also explicitly
+  satisfied Human Acceptance 1.
+- **Assessment:** accepted as a bounded `plan correction`. Reviewer mapping
+  requires both model and reasoning, so the owner prompt requests one exact
+  supported model/reasoning row. The answer is operational fallback input,
+  not recovered Producer truth.
+- **Governing response:** preserve the helper's structured failure and stop
+  automatic dispatch before mapping. Ask for one exact supported row, record
+  it as owner-provided, selected-only, and non-actual, reject ambiguous or
+  unsupported answers, and resume only after a valid answer. Human and
+  context-integrated review neither run lookup nor ask this question.
+- **Roadmap impact:** none; the correction stays within the existing standalone
+  reviewer-selection outcome and changes no permissions or external effects.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute -> the
+  originating Change Review. Human Acceptance 1 is satisfied; completion,
+  archive, push, and publication remain unauthorized.
+
+## Owner-selected Producer Change Update return
+
+- **Implemented finding:** Feedback Item 4.
+- **Run base:** accepted-review checkpoint `e37bdfa`.
+- **Changed plan paths:** proposal, design, governed-review delta, tasks,
+  findings, and evidence.
+- **Direct effect:** unavailable current Producer becomes an exact owner-choice
+  stop instead of a terminal configuration gap. A supported answer resumes
+  mapping only as owner-provided selected-only non-actual input.
+- **Preserved claims:** conditional lookup timing, non-isolated non-lookup,
+  helper privacy and failure truth, table authority, internal-only dispatch,
+  permissions, satisfied Human Acceptance 1, standalone status, and unrelated
+  behavior.
+- **Invalidated proof:** the prior terminal configuration-gap assertion and
+  affected Automated Evidence 4 cases. Tasks 10.1–10.4 are execution-pending.
+- **Spec classification:** `skip_specs` remains absent because the correction
+  changes governed-review behavior through an existing coherent delta.
+- **Return route:** automatic bounded Plan Review, then Change Execute and the
+  originating Change Review if stable.
+
+## Owner-selected Producer bounded Plan Review
+
+- **Entry and baseline:** automatic Change Update return at `e1b27b3`;
+  predecessor accepted-review checkpoint `e37bdfa`; standalone change with no
+  roadmap-layer effect.
+- **Preflight:** coverage is `bounded` and rigor is Verification. The change
+  affects one failure branch, is reversible and directly provable, adds no
+  permission or external effect, and leaves no credible design alternative.
+  Stage 1 is context-integrated with no Producer lookup or reviewer dispatch.
+- **Stage 1:** the plan preserves helper failure truth, privacy, and the no-
+  inference rule while replacing only the terminal configuration-gap outcome
+  with one explicit owner decision. Requiring both model and reasoning is
+  necessary to identify one authoritative table row. Invalid or ambiguous
+  answers remain stopped; human and context-integrated paths never prompt.
+- **Archive applicability:** the governed-review MODIFIED requirement retains
+  all accepted scenarios and adds a coherent owner-choice result to the
+  existing unavailable-configuration scenario.
+- **Spec classification and validation:** `skip_specs` remains absent. Exact
+  OpenSpec 1.8.0 preflight, complete planning status, strict validation 1/1,
+  archive applicability, and `git diff --check` pass.
+- **Acceptance:** Human Acceptance 1 remains explicitly satisfied; the new
+  correction requires lifecycle review but does not invalidate the accepted
+  selection table or representative routing observations.
+- **Result:** stable Apply-ready corrected plan. The owner's direct correction
+  authority covers Change Execute Tasks 10.1–10.4 and return to the originating
+  Change Review.

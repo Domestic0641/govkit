@@ -118,9 +118,12 @@ not invoke the helper for reviewer selection.
 The Codex rollout format is host-private rather than a stable OpenAI API. The
 helper therefore feature-detects required fields, rejects missing, ambiguous,
 malformed, or unsupported state, and provides no silent static-config
-fallback. A separately labeled selected-only fallback may be added only when
-its source and non-actual status are explicit. The helper grants no review,
-mutation, or model-selection authority.
+fallback. When it cannot identify a supported current Producer, Review stops
+before mapping and asks the owner for an exact supported model and reasoning
+row. The supplied answer is recorded as owner-provided, selected-only, and
+non-actual; it never rewrites helper diagnostics or claims recovered runtime
+truth. Mapping resumes only after an unambiguous supported answer. The helper
+grants no review, mutation, or model-selection authority.
 
 Alternative considered: read only `config.toml`. This was rejected because a
 thread override or mid-run model switch can make static defaults differ from

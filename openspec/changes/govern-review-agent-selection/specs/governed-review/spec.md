@@ -70,9 +70,13 @@ mutation handoff. Preflight SHALL resolve it immediately before applying the
 shared profile mapping and freezing the packet. Human entry and every
 context-integrated Stage 1 SHALL NOT perform this Producer lookup for reviewer
 selection. Missing, unsupported, or internally ambiguous current
-configuration SHALL stop automatic dispatch; an earlier configuration
-transition in the same thread MAY be retained as diagnostic evidence but
-SHALL NOT replace an unambiguous current value or create a mixed-producer row.
+configuration SHALL stop automatic dispatch and require one owner decision:
+the exact supported model and reasoning row to use. The workflow SHALL record
+that answer as owner-provided, selected-only, and non-actual, and SHALL resume
+mapping only after receiving one unambiguous supported row. An earlier
+configuration transition in the same thread MAY be retained as diagnostic
+evidence but SHALL NOT replace an unambiguous current value or create a
+mixed-producer row.
 
 The packet for an isolated Stage 1 SHALL contain current normative artifacts,
 the diff from the prior baseline when one exists, an invalidated/preserved
@@ -265,8 +269,9 @@ response content, reasoning content, credentials, token counts, or unrelated
 event metadata. Missing thread identity, no unique record, malformed input,
 missing fields, conflicting latest context, or an unsupported shape SHALL
 produce a structured failure without inferred or silent static-configuration
-fallback. A selected-only fallback MUST be explicitly identified as
-non-actual.
+fallback. After that failure, Review MUST ask the owner which exact supported
+model and reasoning row to use. An owner-supplied fallback MUST be explicitly
+identified as owner-provided, selected-only, and non-actual.
 
 An automatic isolated reviewer MUST be an internal subagent of the active
 harness. The workflow MUST NOT launch another harness, a CLI agent process, or
@@ -372,7 +377,10 @@ relative downgrade rule.
 - **WHEN** automatic Preflight selects isolated Stage 1 but the helper cannot
   establish one supported current configuration
 - **THEN** automatic reviewer selection stops with a structured configuration
-  gap and no session content or inferred static value is emitted
+  gap, asks the owner for an exact supported model and reasoning row, records
+  the answer as owner-provided selected-only and non-actual, and resumes only
+  after one unambiguous supported answer without emitting session content or
+  an inferred static value
 
 #### Scenario: Profile permission is validated
 

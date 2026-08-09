@@ -117,7 +117,10 @@ change-specific admission before artifact mutation.
   it uses the presiding workflow's current configuration to select and freeze
   the reviewer packet. Earlier transitions remain diagnostic, non-isolated
   paths do not resolve a producer, and the helper fails closed without leaking
-  unrelated content.
+  unrelated content. When no supported current Producer can be identified,
+  the workflow asks the owner for an exact supported model/reasoning row,
+  records the answer as selected-only and non-actual, and resumes only after
+  that answer is supplied.
 
 #### Automated Evidence 5: New-change admission is bootstrap-safe and exact
 
