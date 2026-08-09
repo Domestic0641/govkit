@@ -72,38 +72,48 @@ provide a fresh context. This was rejected because the active harness cannot
 reliably enforce the declared subagent identity, lifecycle, or one-shot packet
 contract across that boundary.
 
-### 3. Producer identity is compact at the declaration boundary
+### 3. Resolve Producer only when automatic Preflight selects isolation
 
-The canonical pre-mutation declaration gains one field:
-`Producer: <harness> · <model>/<reasoning>`. The producer is the configuration
-that created the result under review, including a corrected result from a
-later execution pass. Actual configuration is preferred when reported;
-otherwise the declaration identifies the selected value. Detailed
-`selected`, `requested`, and `actual` values live in evidence and reviewer
-packets, not in the compact declaration or final footer.
+Producer configuration is an input to isolated reviewer selection, not a
+universal governance or mutation-state field. The canonical pre-mutation
+declaration therefore remains unchanged. Human entry and context-integrated
+Stage 1 do not resolve or record a Producer for reviewer selection.
 
-Alternative considered: record only the model or infer the producer from the
-current session. This was rejected because model names are harness-specific
-and a reviewer may run in a different context from the producer.
+Automatic review is immediate continuation from the completed mutation in the
+same presiding workflow. After Preflight classifies the target and selects
+isolated Stage 1, that workflow resolves its current harness, model, and
+reasoning and treats them operationally as the Producer for the immediately
+preceding mutation handoff. It then selects the reviewer and freezes that value
+in the one-shot packet. Detailed `selected`, `requested`, and `actual` reviewer
+values live in evidence.
 
-### 3.1. Codex exposes current configuration for boundary snapshots
+Alternative considered: snapshot Producer at every mutation declaration and
+carry it through every handoff. This was rejected because only automatic
+isolated review consumes the value, while universal capture broadens the
+declaration, duplicates guidance, and records unused state on human and
+context-integrated paths. Historical attribution could be more exact if a host
+changes configuration between mutation completion and Preflight, but the
+governed automatic-entry invariant makes that a low-probability risk and an
+explicitly conflicting current value still fails closed.
+
+### 3.1. Codex exposes current configuration for isolated Preflight
 
 The distributable kit will add one read-only Codex helper. It resolves the
 active `CODEX_THREAD_ID` against the current Codex state root, feature-detects
 the matching rollout JSONL record, and reads only effective `turn_context`
 model, reasoning-effort, and timestamp fields plus configuration transitions
-needed to explain a switch. Its structured output identifies the current
+that may diagnose a switch. Its structured output identifies the current
 effective configuration, source kind, transition history, and whether the
-result is complete enough to snapshot. It never emits the thread id, source
+current result is complete enough for selection. It never emits the thread id, source
 path, prompt or response content, reasoning content, credentials, token
 counts, or unrelated event metadata.
 
-Workflows call the helper immediately before a Producer declaration and
-snapshot the returned value into their durable handoff/evidence. A later call
-reports the later current configuration; it never overwrites or infers the
-producer of an earlier result. Multiple effective configurations during one
-mutation run remain a truthful mixed-producer record and do not reduce to one
-selection-table row unless a future approved rule defines that behavior.
+Only automatic Preflight that has selected isolated Stage 1 calls the helper,
+immediately before profile selection and packet freeze. The current effective
+configuration is the selection input. Earlier transitions are diagnostic and
+do not create a mixed-producer selection state merely because the same thread
+previously used another configuration. Human and context-integrated paths do
+not invoke the helper for reviewer selection.
 
 The Codex rollout format is host-private rather than a stable OpenAI API. The
 helper therefore feature-detects required fields, rejects missing, ambiguous,
@@ -167,7 +177,7 @@ Implementation will use this surface plan:
 
 | Concern | Update | No change |
 |---|---|---|
-| Shared routing, profiles, declarations | Governance, isolated/review standards, distributed `osgk-*` workflows, installed-user guidance, focused tests | Generated `openspec-*` skills |
+| Shared routing and profiles | Restore the Governance declaration, update isolated/review/Operations standards, affected distributed `osgk-*` workflows, installed-user and documentation guidance, and focused tests | Generated `openspec-*` skills |
 | Roadmap/Plan/Change parity | The three owning workflow skills and their accepted behavioral tests | Roadmap strategy content |
 | New-change admission | Preflight utility, compatibility contract/config where required, Change Initiate, integration guide, focused preflight tests | Runtime version pin |
 | Lifecycle evidence | Change findings/evidence and task checkpoint records | Main accepted specs before completion/archive |
@@ -187,8 +197,9 @@ Execution will collect these minimum evidence classes:
   review, forbid external CLI launch, and verify the manual frozen-packet stop.
 - **Automated Evidence 3 — selection table:** all twelve Codex rows resolve exactly, no row uses
   `max`, every reader is Terra/low, and each `xhigh` row stays in-family.
-- **Automated Evidence 4 — producer records:** declaration and packet tests cover harness,
-  model, reasoning, truthful selected/requested/actual mismatch evidence, and
+- **Automated Evidence 4 — isolated Preflight selection:** automatic isolated
+  and non-isolated controls cover conditional current-configuration lookup,
+  packet identity, selected/requested/actual mismatch evidence, and
   Codex-helper current/switch/failure/privacy fixtures.
 - **Automated Evidence 5 — two-stage preflight:** nonexistent-change bootstrap, wrong-version
   failure, existing-name rejection, invalid-name scaffold failure without
@@ -201,9 +212,9 @@ Execution will collect these minimum evidence classes:
 
 ## Risks / Trade-offs
 
-- **[A harness reports incomplete producer metadata]** → Use a clearly marked
-  selected value when available and stop reviewer selection when no complete
-  authoritative row can be identified.
+- **[A harness reports incomplete current configuration]** → Use a clearly
+  marked selected value when available and stop isolated reviewer selection
+  when no complete authoritative row can be identified.
 - **[Codex changes its private rollout record]** → Feature-detect only the
   required thread/model/effort/timestamp fields and fail closed with a
   structured diagnostic instead of guessing or falling back silently.
@@ -226,8 +237,8 @@ Execution will collect these minimum evidence classes:
 
 1. Add bootstrap admission and its tests first so subsequent Change Initiate
    runs no longer need a scaffold waiver.
-2. Centralize the model table and producer record, then update shared review
-   and harness dispatch contracts.
+2. Centralize the model table and conditional Preflight lookup, then update
+   shared review and harness dispatch contracts.
 3. Apply the shared bounded invariant consistently to Roadmap Develop, Plan
    Review, and Change Review and update representative tests.
 4. Refresh installed-user and maintainer guidance, evidence artifacts, and

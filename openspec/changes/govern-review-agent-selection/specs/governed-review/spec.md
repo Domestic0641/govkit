@@ -61,6 +61,19 @@ revision. `Unbounded` coverage SHALL stop for requalification. Roadmap, plan,
 and delivery SHALL be distinct targets. Missing, stale, conflicting, or
 untrusted baseline or packet facts SHALL fail closed to requalification.
 
+Only after automatic Preflight selects isolated Stage 1 SHALL the presiding
+workflow resolve its current harness, model, and reasoning for reviewer
+selection. Because automatic entry is immediate continuation from the
+completed mutation in the same presiding workflow, that current configuration
+SHALL be treated operationally as the Producer of the immediately preceding
+mutation handoff. Preflight SHALL resolve it immediately before applying the
+shared profile mapping and freezing the packet. Human entry and every
+context-integrated Stage 1 SHALL NOT perform this Producer lookup for reviewer
+selection. Missing, unsupported, or internally ambiguous current
+configuration SHALL stop automatic dispatch; an earlier configuration
+transition in the same thread MAY be retained as diagnostic evidence but
+SHALL NOT replace an unambiguous current value or create a mixed-producer row.
+
 The packet for an isolated Stage 1 SHALL contain current normative artifacts,
 the diff from the prior baseline when one exists, an invalidated/preserved
 claim map, material risks, and an evidence index. It SHALL exclude
@@ -233,13 +246,27 @@ shared interface. It SHALL have one authoritative human-readable
 producer/reviewer/reader mapping per supported harness rather than a second
 selector algorithm in workflow prose or data.
 
-The governed declaration and reviewer packet MUST identify the producer of
-the current result compactly by harness, model, and reasoning level. For
-selection and evidence:
+When automatic Preflight selects isolated Stage 1, it MUST resolve the current
+presiding configuration compactly by harness, model, and reasoning level and
+freeze that Producer value in the reviewer packet. Reviewer selection MUST
+obtain Producer only through this conditional Preflight procedure and MUST NOT
+depend on a universal mutation declaration. For selection and evidence:
 
 - `selected` is the mapping decision;
 - `requested` is the exact configuration sent to the harness; and
 - `actual` is the configuration the harness reports it used.
+
+For Codex, the isolated-agent instructions SHALL provide one read-only helper
+that resolves the active thread's unambiguous current effective model and
+reasoning from allowlisted `turn_context` fields. The helper MAY return earlier
+effective transitions as diagnostic facts, but selection SHALL consume the
+current value. It SHALL NOT emit the thread identifier, source path, prompt or
+response content, reasoning content, credentials, token counts, or unrelated
+event metadata. Missing thread identity, no unique record, malformed input,
+missing fields, conflicting latest context, or an unsupported shape SHALL
+produce a structured failure without inferred or silent static-configuration
+fallback. A selected-only fallback MUST be explicitly identified as
+non-actual.
 
 An automatic isolated reviewer MUST be an internal subagent of the active
 harness. The workflow MUST NOT launch another harness, a CLI agent process, or
@@ -283,8 +310,8 @@ relative downgrade rule.
 
 - **WHEN** a complete review requires isolated Stage 1 and the active harness
   supports internal subagents
-- **THEN** the workflow selects the table row from the recorded producer and
-  dispatches exactly one internal subagent with the frozen packet
+- **THEN** Preflight resolves the current presiding configuration, selects its
+  table row, and dispatches exactly one internal subagent with the frozen packet
 
 #### Scenario: Internal subagents are unavailable
 
@@ -301,13 +328,15 @@ relative downgrade rule.
 
 #### Scenario: Producer configuration selects a reviewer
 
-- **WHEN** the current result was produced by `Terra medium` in Codex
+- **WHEN** automatic isolated Preflight resolves the current presiding Codex
+  configuration as `Terra medium`
 - **THEN** the selected independent reviewer is `Terra high` and the selected
   fresh reader is `Terra low`
 
 #### Scenario: Producer already uses xhigh
 
-- **WHEN** the current result was produced by Luna, Terra, or Sol at `xhigh`
+- **WHEN** isolated Preflight resolves Luna, Terra, or Sol at `xhigh` as the
+  current presiding configuration
 - **THEN** the independent reviewer keeps the same model at `xhigh` and never
   requests `max`
 
@@ -321,8 +350,29 @@ relative downgrade rule.
 #### Scenario: Independent review launches in Codex
 
 - **WHEN** Codex requires isolated Stage 1 and has internal subagents
-- **THEN** it resolves the producer row and launches one internal reviewer with
-  the selected configuration
+- **THEN** it resolves the current presiding configuration through the shared
+  helper, applies the producer row, and launches one internal reviewer with the
+  selected configuration
+
+#### Scenario: Context-integrated review needs no Producer lookup
+
+- **WHEN** human entry or proportional routing selects context-integrated Stage 1
+- **THEN** the workflow does not invoke current-configuration discovery for
+  reviewer selection and does not add Producer to the governed declaration
+
+#### Scenario: Earlier thread transition is diagnostic
+
+- **WHEN** the Codex helper returns one unambiguous current configuration plus
+  an earlier effective transition in the same thread
+- **THEN** isolated Preflight selects from the current configuration and may
+  retain the transition as diagnostic evidence without creating a mixed row
+
+#### Scenario: Current presiding configuration is unavailable
+
+- **WHEN** automatic Preflight selects isolated Stage 1 but the helper cannot
+  establish one supported current configuration
+- **THEN** automatic reviewer selection stops with a structured configuration
+  gap and no session content or inferred static value is emitted
 
 #### Scenario: Profile permission is validated
 

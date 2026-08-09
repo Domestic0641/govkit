@@ -15,13 +15,15 @@ because it requires change Status before the initial scaffold exists.
   subagent facility. Forbid launching another harness or CLI process as the
   reviewer. When internal subagents are unavailable, stop and provide the
   frozen reviewer packet for manual use in a fresh session.
-- Add a compact producer harness/model/reasoning field to the governed
-  workflow declaration and use it as the source for isolated-reviewer
-  selection.
+- Resolve the presiding workflow's current harness/model/reasoning only after
+  automatic Review Preflight selects isolated Stage 1, and use that value as
+  the producer row for reviewer selection. Human and context-integrated review
+  do not resolve a producer for this purpose.
 - Add a Codex-specific read-only helper that reports the active thread's
-  current effective model/reasoning and relevant transitions for producer
-  snapshotting, without exposing prompt or reasoning content or inferring a
-  completed result's producer from a later session state.
+  current effective model/reasoning for that conditional Preflight lookup,
+  without exposing prompt, reasoning, credential, path, or unrelated session
+  content. Earlier transitions remain diagnostic and do not replace the
+  authoritative current selection value.
 - Replace duplicated model-selection prose and hard-to-follow selector data
   with one authoritative, human-readable producer/reviewer/reader table.
   Codex review increases reasoning within the producer model through `xhigh`,
@@ -50,8 +52,6 @@ None.
   the shared reviewer mapping.
 - `change-review`: Prevent isolated dispatch for bounded Change Review and
   consume the shared reviewer mapping.
-- `governed-work`: Add the compact producer configuration to the canonical
-  workflow declaration and shared-rule ownership.
 - `documentation-management`: Use the centralized fixed Terra/low
   fresh-reader mapping without producer-relative downgrading.
 - `change-initiation`: Admit a new change through a bootstrap-safe preflight
@@ -61,8 +61,9 @@ None.
 
 ## Impact
 
-The change affects the shared review and isolated-agent standards, Governance
-declarations, Roadmap Develop, Plan Review, Change Review, Change Initiate,
+The change affects the shared review and isolated-agent standards, the
+delivered Governance declaration and handoff guidance, Roadmap Develop, Plan
+Review, Change Review, Change Initiate,
 documentation workflows, the preflight utility and compatibility contract,
 distributable skills and guides, accepted specifications, and focused
 behavioral and preflight tests. It changes no implementation, roadmap
@@ -105,16 +106,18 @@ change-specific admission before artifact mutation.
   crosses model families, all `xhigh` reviewers remain in-family, and every
   fresh reader is Terra/low.
 
-#### Automated Evidence 4: Producer configuration is compact and truthful
+#### Automated Evidence 4: Isolated Preflight resolves configuration truthfully
 
-- **Check:** Exercise declarations and reviewer packets with known actual
-  configuration, selected-only configuration, and selected/requested/actual
-  mismatch fixtures; exercise the Codex helper with current, switched,
-  missing, ambiguous, malformed, and privacy-canary rollout fixtures.
-- **Expected result:** The canonical declaration adds only the compact
-  Producer field; packets carry sufficient identity; evidence preserves every
-  mismatch without changing footer fields; the helper returns only structured
-  configuration facts and fails closed without leaking unrelated content.
+- **Check:** Exercise automatic isolated and context-integrated Preflight with
+  known current configuration, selected-only configuration, and
+  selected/requested/actual mismatch fixtures; exercise the Codex helper with
+  current, switched, missing, ambiguous, malformed, and privacy-canary rollout
+  fixtures.
+- **Expected result:** Only automatic isolated Preflight performs the lookup;
+  it uses the presiding workflow's current configuration to select and freeze
+  the reviewer packet. Earlier transitions remain diagnostic, non-isolated
+  paths do not resolve a producer, and the helper fails closed without leaking
+  unrelated content.
 
 #### Automated Evidence 5: New-change admission is bootstrap-safe and exact
 

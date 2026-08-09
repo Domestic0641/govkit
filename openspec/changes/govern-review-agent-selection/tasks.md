@@ -11,7 +11,7 @@
 
 ## 3. Centralize producer and profile selection
 
-- [x] 3.1 Add the compact producer harness/model/reasoning field to the canonical workflow declaration and carry the current producer into isolated-review packets, with selected, requested, and actual detail retained in evidence.
+- [x] 3.1 Add the compact producer harness/model/reasoning field to the canonical workflow declaration and carry the current producer into isolated-review packets, with selected, requested, and actual detail retained in evidence. Superseded by the owner-approved correction in 8.1.
 - [x] 3.2 Make the isolated-agent standard the sole owner of the twelve-row Codex producer/reviewer/reader table, remove duplicate model-selection algorithms, preserve semantic profile contracts, forbid `max` and automatic cross-family escalation, and leave unsupported harnesses fail-closed.
 - [x] 3.3 Update documentation fresh-reader behavior to use fixed Terra/low selection rather than a producer-relative downgrade while preserving truthful simulated-reader fallback labeling.
 - [x] 3.4 Add exhaustive mapping, declaration, packet, mismatch, xhigh-cap, no-max, and fixed-reader tests; record Automated Evidence 3-4.
@@ -38,6 +38,13 @@
 ## 7. Correct Codex producer discovery
 
 - [x] 7.1 Add one distributable read-only Codex helper that resolves the active thread's current effective model/reasoning and relevant transitions from allowlisted rollout fields, with structured fail-closed diagnostics.
-- [x] 7.2 Make Producer guidance snapshot the helper result at mutation boundaries, preserve mixed-run transitions, and forbid retrospective replacement of carried producer evidence or silent static-config fallback.
+- [x] 7.2 Make Producer guidance snapshot the helper result at mutation boundaries, preserve mixed-run transitions, and forbid retrospective replacement of carried producer evidence or silent static-config fallback. Superseded by the owner-approved correction in 8.1.
 - [x] 7.3 Add focused current, switched, missing-thread, no-match, multi-match, malformed, missing-field, unsupported-shape, and privacy-canary fixtures; extend Automated Evidence 4 with real-use output and limitations.
 - [x] 7.4 Repeat affected documentation, distribution, full-suite, strict-validation, archive-applicability, and scoped-diff checks, then return the bounded correction to the originating Change Review without accepting, completing, archiving, pushing, or publishing.
+
+## 8. Resolve Producer only for automatic isolated review
+
+- [ ] 8.1 Remove Producer from the canonical declaration and every general mutation workflow. After automatic Review Preflight selects isolated Stage 1, resolve the current presiding harness/model/reasoning immediately before reviewer selection and packet freeze; do not perform this lookup for human or context-integrated review.
+- [ ] 8.2 Make the review standard own conditional timing and the isolated-agent profile standard own the Codex helper, authoritative mapping, validation, and fallback. Replace duplicated README, Operations, documentation, and workflow procedure copies with audience-sized references while retaining locally necessary dispatch and stop boundaries.
+- [ ] 8.3 Update focused tests and Automated Evidence 4 for automatic-isolated lookup, non-isolated non-lookup, current-value selection despite earlier diagnostic transitions, unavailable or ambiguous current configuration, privacy canaries, packet identity, and selected/requested/actual reviewer records.
+- [ ] 8.4 Repeat strict OpenSpec validation, archive-applicability comparison, focused and full suites, distribution and managed-block parity, links, UTF-8, documentation fresh-reader, scoped diff, and `git diff --check`, then return remediation through Change Review without acceptance, completion, archive, push, or publication.

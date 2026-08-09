@@ -180,3 +180,43 @@ complete implementation of all seven helper/snapshot scenarios, coherent
 design adherence, and no material finding. Feedback Item 2 is resolved. This
 bounded pass does not replace the original whole-delivery isolated/manual
 Stage 1 or imply Human Acceptance 1.
+
+## Preflight-only Producer correction dependency
+
+Feedback Item 3 invalidates the delivered universal declaration field,
+mutation-boundary snapshot guidance, mixed-producer selection stop, and the
+corresponding portions of Automated Evidence 4 and Automated Evidence 6. It
+preserves the helper's demonstrated current-context resolution and privacy
+allowlist, the complete reviewer table, routing and dispatch evidence,
+bootstrap evidence, and all unrelated claims. Corrected proof must establish
+that only automatic isolated Preflight performs current-configuration lookup,
+that non-isolated paths do not, that an unambiguous current value remains
+selectable despite earlier diagnostic transitions, and that missing or
+conflicting current state still stops safely. Human Acceptance 1 remains
+pending after remediation and independent Change Review.
+
+Change Update ran the installed OpenSpec 1.8.0 existing-change preflight,
+confirmed complete `spec-driven` planning status, passed strict validation
+1/1, and reduced the delta inventory from thirteen to twelve by removing the
+now-unneeded governed-work delta. Direct comparison confirms that the changed
+governed-review profile-interface requirement preserves all six accepted
+scenario titles and adds nine corrected-plan scenarios. The removed
+governed-work delta leaves the accepted declaration requirement and all three
+of its scenarios unchanged. `skip_specs` remains absent and `git diff --check`
+passes. No implementation proof is claimed for Tasks 8.1-8.4.
+
+Bounded Plan Review Finding 1 identified one declaration-ownership sentence
+inside the governed-review delta. The embedded Change Update replaced it with
+a review-owned dependency rule and invalidated no evidence or acceptance
+obligation beyond the same Feedback Item 3 scope.
+
+Plan Review re-ran the exact-version preflight and strict validation after the
+embedded correction. The plan remained complete and strict validation passed
+1/1. Direct archive-applicability comparison again found all six accepted
+profile-interface scenarios in the governed-review delta plus nine new
+scenarios; the accepted governed-work declaration remains untouched. Scoped
+diff and whitespace checks passed. Verification found the corrected proposal,
+design, requirement, Tasks 8.1-8.4, documentation ownership, proof plan, and
+records coherent. Automated Evidence 4 and the affected part of Automated
+Evidence 6 remain explicitly pending implementation; Human Acceptance 1
+remains pending after Change Review.

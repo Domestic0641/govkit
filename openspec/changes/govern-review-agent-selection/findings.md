@@ -194,6 +194,130 @@
   contract to the proposal, governed-work delta, design, tasks, and Automated
   Evidence 4 while preserving the original outcome and all accepted scenarios.
 
+## Feedback Item 3 — resolve Producer only for automatic isolated review
+
+- **Source:** owner Feedback and subsequent Direction during Change Review on
+  2026-08-09.
+- **Request:** stop capturing Producer in every mutation declaration. Resolve
+  the presiding workflow's current model settings during Review Preflight when
+  automatic routing actually selects isolated Stage 1, and deduplicate the
+  resulting execution guidance under clear owners.
+- **Verified concern:** Producer is consumed only by isolated reviewer
+  selection. Automatic review is immediate continuation from the completed
+  mutation in the same presiding workflow, while human and context-integrated
+  review dispatch no isolated reviewer. Universal declaration-time capture
+  therefore adds unused state and repeats one procedure across Governance,
+  Operations, README, mutation skills, and profile guidance.
+- **Assessment:** accept as a `plan correction`. The corrected operational
+  definition treats the current presiding configuration at automatic isolated
+  Preflight as the Producer of the immediately preceding mutation handoff. The
+  small residual risk of a host configuration change between completion and
+  Preflight is accepted; explicitly unavailable, unsupported, or conflicting
+  current configuration still fails closed.
+- **Governing response:** remove Producer from the canonical declaration and
+  general mutation handoffs. Make the review standard own conditional timing;
+  make the isolated-agent profile standard own Codex discovery, mapping,
+  validation, and fallback; retain only audience-sized references and locally
+  necessary safety stops in consuming surfaces. Earlier thread transitions
+  remain diagnostic and do not create a mixed selection row when current state
+  is unambiguous.
+- **Affected surfaces:** proposal, design, tasks, governed-review and
+  governed-work deltas, findings, evidence; during remediation, Governance,
+  review/profile/Operations standards, distributed `osgk-*` consumers,
+  installed-user and documentation guidance, helper behavior where necessary,
+  and focused/integrated tests.
+- **Preserved behavior:** bounded and human-entry routing, one internal
+  subagent, manual packet fallback, the twelve-row reviewer mapping, fixed
+  Terra/low reader, bootstrap admission, permissions, acceptance, roadmap
+  status, and all unrelated delivery behavior.
+- **Route:** Change Update -> Plan Review -> Change Execute remediation -> the
+  originating Change Review. No roadmap mutation, acceptance, completion,
+  archive, push, publication, external effect, or permission expansion is
+  authorized.
+- **Status:** accepted and authorized for Change Update by the owner.
+
+## Preflight-only Producer Change Update return
+
+- **Implemented finding:** Feedback Item 3.
+- **Run base:** clean delivery checkpoint `b8302cf`.
+- **Changed plan paths:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/governed-review/spec.md`, removed
+  `specs/governed-work/spec.md`, `findings.md`, and `evidence.md`.
+- **Direct effect:** the corrected plan resolves current presiding
+  configuration only after automatic Preflight selects isolated Stage 1,
+  freezes that value for profile selection, keeps earlier transitions
+  diagnostic, and leaves the universal Governance declaration unchanged.
+- **Ownership and deduplication:** Review owns lookup timing; the isolated-agent
+  profile owns Codex discovery, mapping, validation, and fallback; consumers
+  retain only audience-sized references and locally necessary safety stops.
+- **Preserved claims:** all routing, dispatch, reviewer-table, fresh-reader,
+  bootstrap, permission, acceptance, standalone-status, and unrelated delivery
+  meaning remains stable.
+- **Invalidated proof:** the universal Producer declaration, mutation-boundary
+  snapshots, mixed-producer selection stop, completed Tasks 3.1 and 7.2, and
+  affected portions of Automated Evidence 4 and 6. Corrected Tasks 8.1-8.4 are
+  execution-pending.
+- **Spec classification:** `skip_specs` remains absent because isolated-review
+  behavior changes. The governed-work delta is removed because the accepted
+  canonical declaration remains unchanged.
+- **Archive applicability:** the changed governed-review MODIFIED requirement
+  preserves all six accepted profile-interface scenarios and adds nine
+  coherent scenarios; removing the governed-work delta leaves all three
+  accepted declaration scenarios untouched.
+- **Validation:** exact-version preflight and complete planning status pass;
+  strict validation reports 1/1 valid; the delta inventory reports 12 deltas;
+  accepted-scenario comparison and `git diff --check` pass.
+- **Return route:** Plan Review, then Change Execute remediation and the
+  originating Change Review if the corrected plan is stable.
+
+## Plan Review Finding 1 — keep declaration ownership out of governed review
+
+- **Source:** bounded context-integrated Plan Review Stage 1 of `588b143`.
+- **Finding:** the corrected governed-review requirement directly stated what
+  the universal governed declaration must not contain. That repeated a schema
+  decision already owned by the accepted governed-work requirement and
+  weakened the intended ownership boundary.
+- **Disposition:** accept as one exact `plan correction` covered by Feedback
+  Item 3 Direction.
+- **Correction:** state only the review-owned dependency: isolated reviewer
+  selection obtains Producer through conditional Preflight and does not depend
+  on a universal mutation declaration.
+- **Affected surface:** `specs/governed-review/spec.md`; proposal, design,
+  tasks, evidence obligations, roadmap status, and implementation scope remain
+  unchanged.
+- **Route:** embedded Change Update followed by bounded Plan Review recheck.
+
+## Preflight-only Producer bounded Plan Review
+
+- **Entry and target:** automatic Change Update return; prior stable plan
+  `a3c3b8b`; automatic-entry checkpoint `81667a8`; standalone change with no
+  roadmap trace or roadmap effect.
+- **Preflight:** exact changed paths, removed governed-work delta, direct
+  effects, invalidated proof, preserved claims, limitations, and automatic
+  provenance are established. Coverage is `bounded`.
+- **Rigor:** Verification. The correction is narrow, reversible, directly
+  inspectable, has no permission, external, destructive, migration, security,
+  or acceptance-authority effect, and leaves no credible unresolved design
+  alternative. Stage 1 is context-integrated and dispatches no reviewer.
+- **Stage 1:** proposal, requirements, design, tasks, ownership boundaries,
+  documentation plan, evidence obligations, and lifecycle records are
+  coherent. Finding 1's embedded correction removes the only cross-owner
+  declaration rule; bounded recheck finds no remaining material item.
+- **Archive applicability:** the governed-review profile-interface delta
+  preserves all six accepted scenarios and adds nine coherent scenarios. The
+  governed-work delta is absent, so the accepted declaration requirement and
+  its three scenarios remain unchanged.
+- **Spec classification:** `skip_specs` remains absent because conditional
+  Preflight lookup changes governed-review behavior and has a coherent delta.
+- **Evidence preview:** Automated Evidence 1-3 and 5 remain reusable. Tasks
+  8.3-8.4 must restore the invalidated portions of Automated Evidence 4 and 6;
+  no corrected implementation result is claimed yet.
+- **Acceptance preview:** Human Acceptance 1 remains pending until remediation
+  completes and independent Change Review presents the final behavior.
+- **Result:** stable Apply-ready corrected plan. Tasks 8.1-8.4 remain open.
+  Change Execute requires separately qualified implementation Direction and
+  must return remediation to the originating Change Review.
+
 ## Codex-helper Change Update return
 
 - **Implemented finding:** Feedback Item 2.
