@@ -58,10 +58,17 @@ focused guidance rather than invoking a migration planner.
 ### Make invocation the assessment authority
 
 The owner invokes Toolkit Sync from the trusted source and names a target. That
-act authorizes the agent and helper to read the Git metadata, installed state,
-managed surfaces, collision paths, and repository contents necessary to
-classify the target and produce its plan. There is no second inventory/search/
-content-read approval and no semantic-review agent.
+act authorizes one mechanically derived `recognized-current-assessment/v1`
+manifest—no second inventory/search/content-read approval and no semantic-
+review agent. The manifest includes callback-neutral Git identity/status/
+ancestry/worktree/ref/remote/configuration metadata; exact installed state and
+linked public evidence; predecessor/incoming distribution paths; managed
+`AGENTS.md` block; recorded generated OpenSpec/custom-skill projections; and
+exact destination/collision paths. Every content entry binds normalized path,
+type, no-follow, size, and encoding/binary rules. Unrelated product/data/docs,
+dependencies, caches, ignored and untracked contents are never opened; a need
+outside the manifest stops unsupported rather than widening reads. Sentinel
+tests prove that boundary.
 
 Assessment remains read-only. The workflow presents the recognized predecessor,
 source/target facts, exact writes, topology, validation, checkpoint, failure,
@@ -74,13 +81,25 @@ Drift returns to a fresh invocation-authorized assessment.
 
 | Input | Handling |
 | --- | --- |
-| Valid installed state v1 at its verified checkpoint | Recognized predecessor; assess and emit v2 after approved success. |
+| Valid installed state v1 with authoritative linked source evidence | Verify the bounded evidence graph; assess and emit v2 after approved success. |
 | Valid installed state v2 | Interpret and upgrade under v2 rules. |
 | Malformed v1/v2 or unsupported future schema | Fail closed without mutation. |
 | Legacy, Roadmap Kit, damaged, partial, missing, ambiguous, or divergent state | Unsupported by this release; defer messy migration. |
 
 No unapplied-plan migration, compatibility matrix, or ownership inference is
 needed.
+
+The predecessor graph solves a necessary product-loop detail without becoming
+history archaeology. For v1 it links the installed baseline/state/source/public
+plan to source-side evidence naming the installation result checkpoint; that
+checkpoint must have the baseline as parent and be an ancestor of current
+`HEAD`. For v2 the public plan/state supplies applied-from baseline, source,
+operation paths, and managed identities so exactly one matching ancestor
+checkpoint can be located. In both cases the state blob and all managed,
+generated, projected, and managed-block surfaces must remain exact through
+later ancestry; later commits may affect only project-owned paths. Inspection
+uses Git objects and managed paths only. Missing evidence/objects, ambiguous
+checkpoint, non-ancestry, or managed drift stops unsupported.
 
 ### Keep public evidence portable
 
@@ -158,9 +177,10 @@ source successor.
 ### Add the focused upgrade guide
 
 - **Location/action:** ADD `.openspec-kit/docs/toolkit-upgrade.md`.
-- **Content:** valid predecessor, supported state table, assessment, public and
-  private plan facts, mutation approval, topology, replay, HEAD-bound success,
-  unsupported-state stop, failure, and recovery.
+- **Content:** valid predecessor/evidence graph, bounded assessment manifest and
+  read exclusions, supported state table, public/private plan facts, mutation
+  approval, topology, replay, HEAD-bound success, unsupported-state stop,
+  failure, and recovery.
 - **Proof:** link/command checks, focused tests, and fresh-reader review.
 
 ### Correct installation and entry guidance

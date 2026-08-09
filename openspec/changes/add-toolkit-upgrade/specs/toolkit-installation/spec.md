@@ -60,6 +60,53 @@ root it created, and stop on cleanup uncertainty.
 - **WHEN** a local-only project later adds a Git remote outside Toolkit Sync
 - **THEN** the next installation or upgrade assessment treats that as fresh target identity and Toolkit Sync does not rewrite it automatically
 
+### Requirement: One versioned classifier contract authorizes clean installation
+Assessment SHALL consume one repository-owned `governance-fingerprint/v1`
+data contract shared unchanged by production and tests. The contract SHALL
+define allowlisted paths, stable predicate IDs, exact evidence types and values,
+exclusions, direct and correlated rules, conflict precedence, malformed
+outcomes, and expected class and reason codes.
+
+Assessment SHALL inspect only allowlisted governance entry points and stable
+Git metadata and assign exactly one class: `clean-install`,
+`current-installation`, `recognized-legacy`, `damaged-or-partial`, or
+`ambiguous`. Unsafe paths or conflicting ownership SHALL become `ambiguous`;
+incomplete current or legacy identity SHALL become `damaged-or-partial`; one
+valid current identity SHALL become `current-installation`; one direct legacy
+rule or complete multi-category correlation SHALL become `recognized-legacy`;
+and only a clean Git target with no blocking evidence or collision SHALL become
+`clean-install`. Unknown combinations SHALL become `ambiguous`.
+
+Scanning SHALL exclude Git internals, dependencies, caches, generated evidence,
+product data, nested fixtures, and ordinary ignored transient content. Ignored
+content SHALL block only when its path overlaps a planned or governance-owned
+root or can affect Git/OpenSpec configuration, callbacks, or installation
+behavior; otherwise assessment SHALL neither inspect its contents nor treat it
+as target dirt. Every blocking match SHALL report its stable predicate ID,
+allowlisted path, evidence type, and effect without reporting product contents.
+Only `clean-install` is installation-eligible. `current-installation` SHALL
+route, under the same invocation-authorized read-only assessment, to the exact
+recognized-current upgrade predicate. `recognized-legacy`,
+`damaged-or-partial`, and `ambiguous` SHALL stop as unsupported without broad
+inventory, repository-wide search, candidate-content inspection, ownership
+inference, disposition planning, or mutation.
+
+#### Scenario: Classifier corpus determines the result
+- **WHEN** assessment evaluates a target against `governance-fingerprint/v1`
+- **THEN** production and table-driven tests produce the same class and ordered reason codes from the same predicate definitions
+
+#### Scenario: Evidence is unknown, conflicting, malformed, or non-clean
+- **WHEN** observed governance cannot satisfy one exact clean rule or presents current, legacy, partial, malformed, or conflicting ownership evidence
+- **THEN** assessment returns the defined class, makes no target change, routes only valid current state to recognized-current upgrade, and stops every other non-clean class as unsupported
+
+#### Scenario: Ignored transient content is classified consistently
+- **WHEN** ignored content is outside every planned and governance-owned root and cannot affect Git/OpenSpec configuration, callbacks, or installation behavior
+- **THEN** assessment does not inspect its contents or treat it as target dirt, while any ignored overlap blocks with a stable reason
+
+#### Scenario: Non-clean target receives a privacy-bounded upgrade handoff
+- **WHEN** installation is refused for non-clean governance
+- **THEN** invocation-authorized assessment reads only the recognized-current manifest, produces an upgrade plan only for valid current state, and stops all other classes without a second read approval or messy migration
+
 ### Requirement: Canonical plans bind execution without committing private identity
 Assessment SHALL emit an unhashed execution payload using schema
 `toolkit-installation-execution-payload/v2`. It SHALL contain sanitized source

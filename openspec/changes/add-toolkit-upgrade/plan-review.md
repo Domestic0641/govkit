@@ -895,3 +895,115 @@
   consolidated Change Update and bounded Plan Review recheck. No execution,
   Finance assessment, target mutation, acceptance, completion, push, or
   publication is authorized.
+
+## Narrowed-plan correction return
+
+- **Run:** `add-toolkit-upgrade-narrowed-plan-update-2026-08-09`.
+- **Authority/base:** Narrowed-plan Review Findings 1–3 after Roadmap Develop
+  stabilized Finding 4 at `415094c`. The earlier plan/review `322a7b8` is
+  depended on by that roadmap successor, so this is one linked consolidated
+  `update:` successor rather than an amendment.
+- **Changed paths:** Existing proposal, design, tasks, both delta specs, and
+  this record only. No implementation, accepted spec, roadmap, target, package,
+  product, push, or publication mutation occurred.
+
+### Implemented findings
+
+- **Finding 1:** Adds the complete accepted
+  `One versioned classifier contract authorizes clean installation` block as
+  `MODIFIED`, preserving classifier rules and every accepted scenario while
+  replacing the stale inventory/read-approval/candidate handoff. Valid current
+  state routes to invocation-authorized recognized-current assessment; legacy,
+  damaged/partial, and ambiguous state stops unsupported without messy
+  migration.
+- **Finding 2:** Defines exact bounded v1 and v2 predecessor graphs. V1 binds
+  state baseline/source/public-plan/blob to authoritative source evidence
+  naming the result checkpoint, then proves parent, ancestry, path set, and
+  unchanged managed surfaces through later project-only commits. V2 records
+  applied-from baseline, predecessor/source/operation/managed identities and
+  locates one matching ancestor checkpoint. Missing evidence/objects,
+  ambiguity, non-ancestry, state drift, or managed drift fails closed. This is
+  bounded Git-object and managed-path verification, not generalized history
+  archaeology.
+- **Finding 3:** Defines versioned `recognized-current-assessment/v1`, derived
+  from supported state and predecessor/incoming distribution manifests. It
+  allowlists exact Git metadata and state/managed/generated/projected/
+  instruction/configuration/collision paths with normalized path, type,
+  no-follow, size, and encoding rules. Unrelated product/data/docs/dependency/
+  cache/ignored/untracked content remains unopened; an out-of-manifest need
+  stops unsupported. Sentinel tests prove the boundary.
+
+### Claim and archive effects
+
+- **Invalidated:** Unqualified “necessary contents” read authority; state/blob
+  trust without a checkpoint graph; equality of installation checkpoint and
+  current HEAD; claim that five modified installation blocks fully removed the
+  stale handoff.
+- **Preserved:** Merciless production-loop boundary, invocation-authorized
+  bounded read-only assessment, exact mutation approval, no messy migration,
+  local-only setup, recognized-current v1/v2 upgrade, direct/optional topology,
+  portable public evidence, HEAD-bound success, recovery, docs, and Finance
+  proof.
+- **Archive applicability:** The installation delta now has six complete
+  `MODIFIED` requirements and retains every accepted scenario and applicable
+  safety clause. The classifier's final handoff is explicitly replaced; the
+  new upgrade delta still has no accepted counterpart. `skip_specs` remains
+  absent. Strict validation and direct scenario comparison must pass before
+  checkpoint.
+- **Limitations:** V1 upgrade depends on authoritative source evidence and
+  required Git objects; unavailable evidence correctly makes the target
+  unsupported. The earlier reviewer Finance read remains unauthorized and is
+  not used as plan evidence. Fresh Finance assessment remains execution work.
+- **Return:** Fresh Plan Review Preflight owns the bounded recheck, archive
+  applicability, acceptance preview, and stability. No second isolated Stage 1
+  may be dispatched for this target/baseline.
+
+## Final bounded recheck
+
+- **Run:** `add-toolkit-upgrade-final-narrowed-recheck-2026-08-09`.
+- **Entry:** Automatic return from Change Update successor `5de3af2`, tree
+  `80f275222904a1271271e06904099e40176b38d9`.
+- **Baseline/coverage/rigor:** Narrowed-plan review `322a7b8` and stable roadmap
+  `415094c`; `bounded`, Focused, context-integrated. This governed target/
+  baseline already used its one isolated Stage 1, so none was redispatched.
+- **Preflight:** Exact OpenSpec 1.8.0, healthy Doctor, package schema/templates,
+  planning-complete Status, strict validation, 13-delta Show output, clean
+  checkpoint, and `git diff --check` pass. `skip_specs` remains absent.
+
+### Stage 1 recheck and Stage 2
+
+- **Finding 1:** Resolved. The complete classifier requirement is now modified;
+  every accepted rule/scenario remains, valid current state routes to the
+  bounded upgrade predicate, and all other non-clean classes stop unsupported
+  without inventory/search/candidate/migration handoff.
+- **Finding 2:** Resolved. V1 and v2 have explicit baseline, source, public-plan,
+  state-blob, result-checkpoint, parent/path/tree, ancestry, managed-surface,
+  later-project-commit, precedence, missing-evidence/object, and ambiguity
+  rules. Verification is bounded to Git objects and managed paths; it neither
+  requires current HEAD to equal installation checkpoint nor permits broad
+  archaeology.
+- **Finding 3:** Resolved. `recognized-current-assessment/v1` derives an exact
+  path manifest from supported state and predecessor/incoming distributions;
+  content entries bind path/type/no-follow/size/encoding, unrelated product and
+  ignored/untracked content is prohibited, and sentinel tests prove no access.
+  Invocation supplies this read authority only; mutation remains separately
+  exact.
+- **Roadmap:** Stable `415094c` accurately identifies this correction and
+  preserves the narrowed product-loop outcome and future messy-upgrade entry.
+- **New findings:** None. The reviewer scope breach remains recorded and its
+  Finance observation remains excluded from evidence; no target was inspected
+  during this recheck.
+- **Archive applicability:** Six complete modified installation requirements
+  retain every accepted scenario and applicable normative clause. The
+  classifier handoff replacement and additive invocation/quickstart scenarios
+  are explicit. Seven new recognized-current upgrade requirements have no
+  accepted counterpart. No archive mismatch remains.
+- **Acceptance preview:** Automated Evidence 1–5 now prove bounded recognition/
+  reads, deterministic apply/preservation, commands, Finance mechanics, and
+  coherence. Human Acceptance 1–2 cover pathway and authority comprehension
+  plus Finance usability. None is inferred or claimed.
+- **Disposition/result:** `accept resolution`; `Stable`. Amend this record into
+  the safe unpublished `update:` successor. The complete plan is Apply-ready,
+  but Change Execute still requires separate owner Direction. Plan Review
+  grants no implementation, Finance assessment, target mutation, acceptance,
+  completion, push, or publication.

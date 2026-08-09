@@ -24,10 +24,11 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   installation or upgrade plan. Require separate exact approval before any
   target write, staging, checkpoint, recovery, remote effect, push, or
   publication.
-- Bind the immutable incoming source, recognized installed predecessor, target
-  commit/tree/status, exact payload operations, runtime, mutation topology,
-  validation, checkpoint, failure, recovery, and private/public plan identities.
-  Refuse drift before writes.
+- Bind the immutable incoming source, bounded v1/v2 predecessor evidence graph,
+  exact invocation-authorized assessment manifest, target commit/tree/status,
+  payload operations, runtime, mutation topology, validation, checkpoint,
+  failure, recovery, and private/public plan identities. Refuse drift before
+  writes and never open unrelated product contents.
 - Preserve project-owned files and Git state, reuse the accepted payload,
   OpenSpec integration, managed block, tool projection, and contained Git
   contracts, and treat installed state as successful only when its exact blob
@@ -86,9 +87,10 @@ that loop and is deferred to the messy/variant-upgrade future idea.
 
 ### Automated Evidence 1: Recognized-current assessment is exact and read-only
 
-- **Check:** Exercise valid installed-state recognition, source/target identity,
-  plan determinism, invocation-authorized inspection, unsupported-state refusal,
-  and no target mutation during assessment.
+- **Check:** Exercise valid installed-state recognition, v1/v2 checkpoint and
+  ancestry graphs with later project-only commits, the exact invocation-
+  authorized manifest, unopened product sentinels, plan determinism,
+  unsupported-state refusal, and no target mutation during assessment.
 - **Expected result:** A valid current installation produces one exact plan;
   malformed, unsupported, legacy, damaged, or partial state fails closed; no
   extra read approval or target write occurs.

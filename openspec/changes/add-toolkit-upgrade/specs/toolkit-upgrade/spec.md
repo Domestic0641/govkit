@@ -12,13 +12,28 @@ target's installed helper. It SHALL bind the incoming source commit/tree and
 require fresh exact OpenSpec runtime admission.
 
 When the owner invokes Toolkit Sync and names one distinct target Git
-repository, that invocation SHALL authorize the workflow to read Git metadata
-and repository contents necessary to classify the target, validate installed
-state and provenance, detect collisions, derive operations, and produce the
-upgrade assessment and plan. It SHALL NOT require a second content-read
-approval. Assessment SHALL use callback-neutral Git, write neither repository,
-and keep raw local paths, arbitrary refs, credentials, and product contents out
-of durable public evidence and unredacted diagnostics.
+repository, that invocation SHALL authorize one versioned
+`recognized-current-assessment/v1` manifest. The manifest SHALL be derived
+mechanically from the supported installed-state fields plus the exact incoming
+and recorded predecessor distribution manifests. It SHALL allow
+callback-neutral Git metadata for identity, commit/tree/status, ancestry,
+worktrees/registrations/refs, remotes, and callback safety; the exact installed
+state and linked public predecessor evidence; every predecessor/incoming
+distribution path; canonical managed `AGENTS.md` block; recorded/generated
+OpenSpec integration paths; recorded canonical `osgk-*` projections; repository
+Git/OpenSpec configuration paths that can affect execution; and exact incoming
+destination/collision paths.
+
+Every content entry SHALL be an NFC-normalized repository-relative path with an
+expected entry type, no-follow rule, maximum byte size, and exact UTF-8 or
+binary treatment. The workflow SHALL NOT open unrelated product, data,
+documentation, dependency, cache, ignored, or untracked contents. A required
+path outside the manifest, unsafe type/link, oversize/undecodable managed text,
+or unresolved collision SHALL classify the target unsupported rather than
+widening reads. Invocation SHALL require no second content-read approval.
+Assessment SHALL write neither repository and SHALL keep raw local paths,
+arbitrary refs, credentials, and product contents out of durable public
+evidence and unredacted diagnostics.
 
 Invocation SHALL authorize no target mutation, staging, checkpoint, recovery,
 remote change, package mutation, push, publication, or product work.
@@ -31,12 +46,37 @@ remote change, package mutation, push, publication, or product work.
 - **WHEN** the valid target contains an older Toolkit Sync helper than the incoming release
 - **THEN** the exact incoming source helper remains authoritative and the installed copy receives no execution trust
 
+#### Scenario: Unrelated product sentinel exists
+- **WHEN** a non-allowlisted product file records whether it was opened during assessment
+- **THEN** assessment leaves the sentinel unopened and either completes from the exact manifest or stops unsupported
+
 ### Requirement: Upgrade accepts only a valid recognized current installation
-Assessment SHALL require one valid supported installed-state schema whose
-success blob is contained in its recorded verified checkpoint, whose target
-Git facts and public plan identity are truthful, and whose source provenance,
-runtime compatibility revision, payload, generated integration, managed block,
-and canonical custom-skill inventory form one recognized current predecessor.
+Assessment SHALL require one valid supported installed-state schema and an
+exact bounded predecessor evidence graph.
+
+For v1, the graph SHALL bind the state's recorded installation baseline commit,
+source commit/tree, public plan ID, exact unchanged state blob, and the
+authoritative source-side installation evidence that names the result
+checkpoint, its parent/tree/path set, and public plan ID. The named checkpoint
+SHALL be an ancestor of current target `HEAD`; its parent SHALL equal the state
+baseline; its committed state blob and managed paths SHALL match the recorded
+source commit and v1 distribution contract. All later commits on the ancestry
+path MAY change project-owned paths but SHALL leave the exact state blob and
+every managed/generated/projected/managed-block surface unchanged.
+
+For v2, installed state and its public plan SHALL record the applied-from
+baseline, predecessor public identity, source commit/tree, operation path set,
+and planned managed-surface identities. Assessment SHALL locate exactly one
+ancestor checkpoint of current `HEAD` whose parent is the applied-from baseline,
+whose path set and exact state blob match that public plan, and whose managed
+surfaces match the recorded source/distribution identities. Later project-only
+commits are permitted under the same unchanged-managed-surface rule.
+
+Ancestry and exact managed-path/blob comparison SHALL use bounded Git object
+inspection only; it SHALL NOT search unrelated history or product contents. If
+the authoritative v1 source evidence, required source objects, unique v2
+checkpoint, public plan, ancestry, exact state blob, or managed identities are
+missing, conflicting, or unavailable, assessment SHALL fail closed.
 
 This change SHALL consume a valid v1 installed state as the supported
 predecessor and emit v2 state after success. Valid v2 state SHALL use v2 rules.
@@ -50,6 +90,10 @@ dispositions, arbitrary repair, or generic migration.
 #### Scenario: Valid current predecessor is recognized
 - **WHEN** installed state, checkpoint, provenance, payload, integration, managed block, and skill inventory satisfy the supported current contract
 - **THEN** assessment may produce an exact recognized-current upgrade plan
+
+#### Scenario: Project commits follow installation
+- **WHEN** the recognized result checkpoint is an ancestor of current `HEAD` and later commits change only project-owned paths
+- **THEN** the target remains recognized current when the state blob and every managed surface retain their exact recorded identities
 
 #### Scenario: Target is unsupported or non-current
 - **WHEN** state is missing, malformed, unsupported, legacy, damaged, partial, ambiguous, Roadmap Kit based, locally divergent, or not contained in its recorded checkpoint

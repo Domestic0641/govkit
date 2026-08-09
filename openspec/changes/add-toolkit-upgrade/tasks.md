@@ -16,16 +16,17 @@
 
 ## 3. Add recognized-current assessment and exact apply
 
-- [ ] 3.1 Add `upgrade-assess` to the incoming helper and update Toolkit Sync so invocation with a named target authorizes the necessary read-only metadata/content inspection without another read approval or repository writes.
-- [ ] 3.2 Validate one recognized predecessor from supported installed state, verified checkpoint/HEAD, public plan identity, source provenance, runtime compatibility, payload, generated integration, managed block, and canonical custom-skill inventory.
-- [ ] 3.3 Fail closed with exact unsupported-state guidance for missing/malformed/future schema, legacy, Roadmap Kit, damaged, partial, ambiguous, or locally divergent state; add no archaeology, candidate/disposition, merge, semantic-review, private-packet, or generic migration mechanism.
-- [ ] 3.4 Construct canonical private/public upgrade plans binding immutable source/target/predecessor, operations, runtime, topology, validation, checkpoint, failure/recovery, fixed assessment time, and portable public evidence.
-- [ ] 3.5 Present exact mutation disclosure and require owner Direction for every write, selected tool/root, topology effect, validation, staging, checkpoint, and recovery boundary; invocation/assessment grants none of them.
-- [ ] 3.6 Implement `upgrade-apply` to recompute all inputs/identities, refuse drift before writes, and replay only exact approved operations in the selected topology.
-- [ ] 3.7 Reuse incoming tracked payload, managed-block composition, exact OpenSpec preflight, isolated supported update, generated-workflow preservation, and dynamic canonical skill projection.
-- [ ] 3.8 Prove tracked objects, planned bytes, index blobs, scoped diff, untracked/ignored effects, refs/registrations, and every existing checkout; write v2 state last and validate success only in the verified checkpoint at target `HEAD`.
-- [ ] 3.9 Retain exact dirty state and failure ledger; allow only inspect/retain or later approved recovery, with no automatic reset, cleanup, retry, push, or publication.
-- [ ] 3.10 Add recognized/unsupported predecessor, delayed replay, drift, collision, hostile Git, payload/integration shape, direct/optional topology, partial/checkpoint failure, HEAD-bound success, preservation, and recovery tests. Record Automated Evidence 1–2.
+- [ ] 3.1 Add `upgrade-assess` and versioned `recognized-current-assessment/v1`; derive its exact Git metadata and content paths from supported state plus predecessor/incoming distributions, bind path/type/no-follow/size/encoding rules, authorize it through named-target invocation, and prove unrelated product sentinels remain unopened.
+- [ ] 3.2 Implement the v1 predecessor graph from baseline/state/source/public-plan plus authoritative source evidence naming result checkpoint/parent/tree/path set; require ancestry to current `HEAD`, exact unchanged state/managed surfaces through later project-only commits, and fail closed on missing/conflicting evidence or objects.
+- [ ] 3.3 Implement the v2 predecessor graph from applied-from baseline, predecessor identity, source, operation paths, managed identities, exact state blob, and one unique ancestor checkpoint; permit later project-only commits, use bounded Git-object/managed-path inspection only, and test ambiguous/non-ancestor/managed-drift refusal.
+- [ ] 3.4 Fail closed with exact unsupported-state guidance for manifest overflow, unsafe path/type/link/size/encoding/collision, missing evidence, malformed/future schema, legacy, Roadmap Kit, damaged, partial, ambiguous, or locally divergent state; add no broad history/content search, candidate/disposition, merge, semantic-review, private-packet, or generic migration mechanism.
+- [ ] 3.5 Construct canonical private/public upgrade plans binding immutable source/target/predecessor graph, exact assessment manifest, operations, runtime, topology, validation, checkpoint, failure/recovery, fixed assessment time, and portable public evidence.
+- [ ] 3.6 Present exact mutation disclosure and require owner Direction for every write, selected tool/root, topology effect, validation, staging, checkpoint, and recovery boundary; invocation/assessment grants none of them.
+- [ ] 3.7 Implement `upgrade-apply` to recompute all inputs/identities, refuse drift before writes, and replay only exact approved operations in the selected topology.
+- [ ] 3.8 Reuse incoming tracked payload, managed-block composition, exact OpenSpec preflight, isolated supported update, generated-workflow preservation, and dynamic canonical skill projection.
+- [ ] 3.9 Prove tracked objects, planned bytes, index blobs, scoped diff, untracked/ignored effects, refs/registrations, and every existing checkout; write v2 state last and validate success only in the verified checkpoint at target `HEAD`.
+- [ ] 3.10 Retain exact dirty state and failure ledger; allow only inspect/retain or later approved recovery, with no automatic reset, cleanup, retry, push, or publication.
+- [ ] 3.11 Add manifest/sentinel, v1/v2 graph, later-project-commit, missing-evidence/object, delayed replay, drift, collision, hostile Git, payload/integration shape, direct/optional topology, partial/checkpoint failure, HEAD-bound success, preservation, and recovery tests. Record Automated Evidence 1–2.
 
 ## 4. Publish and test the three pathways
 
