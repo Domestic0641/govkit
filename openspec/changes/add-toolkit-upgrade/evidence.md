@@ -1095,3 +1095,21 @@ claimed.
   `ecccf556ba73b86a307f1b1050d0be442d456aa9`.
 - **Disposition:** Task 7.5 is complete and supports Human Acceptance 1 and 4
   after Change Review. Formal Human Acceptance remains unclaimed.
+
+## Owner-observed safe preflight failure
+
+- **Invocation/result:** The owner invoked the final local package command with
+  utility argument `--yes`. The utility returned the single structured fatal
+  diagnostic `{"ok":false,"code":"blanket-approval-rejected"}`. Argument
+  parsing rejected the forbidden blanket approval before target selection,
+  package/source acquisition, canary, assessment, disclosure, or mutation.
+- **Preservation/cleanup:** No target was named or accessed, and the source
+  worktree remains clean. The command created no owned clone by construction
+  and reported no retained private path. Pre-existing `/tmp/osgk-source-*`
+  directories were observed but cannot be attributed to this invocation and
+  were not inspected or removed; this evidence therefore makes no global
+  temporary-directory cleanup claim.
+- **Disposition:** Together with the recorded existing-target cancellation and
+  automated creation/helper cancellation plus post-approval failure coverage,
+  this completes task 7.8 and supports Human Acceptance 4 after Change Review.
+  Formal Human Acceptance remains unclaimed.
