@@ -1077,3 +1077,60 @@ remain unauthorized.
 - **Return route:** Automatic bounded Plan Review, then return the updated
   corrected-plan summary for explicit execution approval. Change Execute and
   all later/external effects remain unauthorized.
+
+## Bounded Plan Review return — protected-planning pre-write confirmation
+
+- **Reviewed checkpoint:** `ba5232d`, the bounded authority-evidence correction
+  successor to initial update checkpoint `d1a3438`.
+- **Review shape:** Automatic Change Update return; `bounded` coverage,
+  Focused rigor, context-integrated Stage 1 and presiding Stage 2. The owner
+  precisely selected one shared rule and the three planning mutation skills;
+  no isolated reviewer or Explore was required.
+- **Single-owner coherence:** The plan gives
+  `.openspec-kit/standards/planning-and-exploration.md` sole ownership of the
+  complete summary/confirmation procedure. Roadmap Develop, Change Initiate,
+  and Change Update receive only thin timing and consequence references.
+  Shared review assembles the same summary when routing a correction and does
+  not create a fourth procedure.
+- **Timing and admission safety:** Roadmap Develop confirms before strategy
+  writes. Change Initiate performs read-only outcome/roadmap qualification,
+  confirms before mutation admission or scaffold, and then runs the required
+  admission immediately beside its admitted mutation. Change Update reuses an
+  exact review/owner confirmation or confirms before its correction write.
+- **Protected meaning and authority:** The summary covers proposed and
+  preserved meaning, governing objective, affected artifacts and direct
+  consequences, evidence/acceptance impact, planning effects, and lifecycle
+  sequence. Approval grants only those planning writes; implementation,
+  external effects, acceptance, and unnamed later phases remain excluded.
+- **Simpler-alternative challenge:** Three self-contained skill procedures
+  would duplicate and drift. A new confirmation artifact would add lifecycle
+  state without improving the decision. One canonical rule, thin references,
+  and preservation in existing records/scope packets is the minimum complete
+  result across auditability, reversibility, documentation, and proof.
+- **Review Finding 1 — corrected:** The initial update did not explicitly make
+  the approved summary and authority durable. The bounded successor now
+  preserves the exact summary, confirmation source, and named sequence in the
+  existing lifecycle record and frozen scope packet without adding an
+  artifact. Recheck found no introduced conflict.
+- **Evidence and acceptance:** Automated Evidence 3, Human Acceptance 1, and
+  Documentation Fresh-Reader Check 1 cover the three authoring timings,
+  immediate post-confirmation admission, durable authority evidence,
+  incomplete approval, exact-prior-approval reuse, and absence of
+  implementation authority.
+- **Roadmap and plan sufficiency:** The correction implements the owner's
+  control requirement without changing roadmap item 11, the improvement
+  intake/Future Ideas outcome, task count, release identity, lifecycle phases,
+  or external-effect boundaries. Task 12.1 is the existing appropriate
+  implementation unit; a new task or change would add no independent value.
+- **Archive applicability and validation:** The plan remains complete with
+  `skip_specs` unset/false. Its nine delta capabilities contain 24 requirements,
+  all under `ADDED Requirements`. Strict validation passes for all 15 supported
+  specs/changes; OpenSpec reports 56 tasks, 48 complete and 8 pending.
+- **Findings and disposition:** Review Finding 1 is corrected. No material
+  finding remains and no nonblocking opportunity warrants scope expansion.
+
+**Stable result:** The corrected plan now requires one canonical protected-
+planning pre-write confirmation rule referenced by Roadmap Develop, Change
+Initiate, and Change Update. It is Plan-Reviewed and stops before Change
+Execute. Explicit owner approval is still required to begin tasks 12.1–12.8;
+all external, acceptance, completion, and release effects remain unauthorized.
