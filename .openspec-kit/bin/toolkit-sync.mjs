@@ -10,6 +10,7 @@ import process from 'node:process';
 export const SOURCE_IDENTITY = 'Domestic0641/openspec-governance-kit';
 export const RUNTIME_HELP = 'npm install --global @fission-ai/openspec@1.8.0';
 export const ASSESSMENT_SCHEMA = 'recognized-current-assessment/v1';
+export const ALREADY_CURRENT_SCHEMA = 'toolkit-already-current/v1';
 export const INSTALL_EXECUTION_SCHEMA = 'toolkit-installation-execution-payload/v2';
 export const INSTALL_PUBLIC_SCHEMA = 'toolkit-installation-public-payload/v2';
 export const INSTALL_PLAN_SCHEMA = 'toolkit-installation-plan/v2';
@@ -238,10 +239,13 @@ export async function upgradeAssess({ sourceRoot, targetRoot, sourceChange = 'ad
   if (!['toolkit-installation-state/v1', STATE_SCHEMA].includes(state.schema)) throw coded('unsupported-installed-state');
   const incomingPaths = await distributionPaths(sourceRoot); const predecessor = state.schema === 'toolkit-installation-state/v1' ? await verifyV1Predecessor(sourceRoot, targetRoot, state) : await verifyV2Predecessor(sourceRoot, targetRoot, state);
   const assessmentManifest = await makeAssessmentManifest(sourceRoot, targetRoot, state, predecessor, incomingPaths, base);
-  const operations = upgradeOperations(base, incomingPaths, predecessor.managedPaths);
-  const exactCheckpointPaths = await expectedUpgradeCheckpointPaths(sourceRoot, targetRoot, operations);
   assertSafeGit(sourceRoot, assessmentManifest.content.filter(({ source }) => source === 'incoming-source').map(({ path }) => path));
   assertSafeGit(targetRoot, assessmentManifest.content.filter(({ source }) => source === 'target').map(({ path }) => path));
+  if (state.schema === STATE_SCHEMA && state.source.commit === base.source.commit && state.source.tree === base.source.tree) {
+    return { schema: ALREADY_CURRENT_SCHEMA, status: 'already-current', source: safeIdentity(base.source), target: safeIdentity(base.target), predecessor: predecessor.publicIdentity, assessmentManifest };
+  }
+  const operations = upgradeOperations(base, incomingPaths, predecessor.managedPaths);
+  const exactCheckpointPaths = await expectedUpgradeCheckpointPaths(sourceRoot, targetRoot, operations);
   return makePlan({ schema: UPGRADE_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, predecessor, assessmentManifest, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: exactCheckpointPaths, requiredAtHead: true }, recovery: RECOVERY });
 }
 
@@ -304,11 +308,12 @@ async function expectedV1PathSet(sourceRoot, sourceCommit) {
 }
 
 async function verifyV2Predecessor(sourceRoot, targetRoot, state) {
-  if (!state.publicPlanId || !state.appliedFrom || !state.source?.commit || !Array.isArray(state.operationPaths) || typeof state.managedIdentities !== 'object') throw coded('malformed-installed-state');
+  if (!state.publicPlanId || !state.appliedFrom || !state.source?.commit || !state.source?.tree || !Array.isArray(state.operationPaths) || typeof state.managedIdentities !== 'object') throw coded('malformed-installed-state');
   const plan = await readJsonManaged(targetRoot, PUBLIC_PLAN_PATH);
   if (digest(plan) !== state.publicPlanId || plan.schema !== UPGRADE_PUBLIC_SCHEMA && plan.schema !== INSTALL_PUBLIC_SCHEMA) throw coded('public-plan-mismatch');
   const plannedPaths = assertUniquePaths(plan.checkpoint?.exactPaths ?? []);
-  if (plan.source?.commit !== state.source.commit || plan.target?.commit !== state.appliedFrom || plan.checkpoint?.parent !== state.appliedFrom || canonicalize(plannedPaths) !== canonicalize(assertUniquePaths(state.operationPaths))) throw coded('public-plan-state-mismatch');
+  const sourceTree = git(sourceRoot, ['rev-parse', `${state.source.commit}^{tree}`], false);
+  if (sourceTree.status !== 0 || plan.source?.commit !== state.source.commit || plan.source?.tree !== state.source.tree || sourceTree.stdout.trim() !== state.source.tree || plan.target?.commit !== state.appliedFrom || plan.checkpoint?.parent !== state.appliedFrom || canonicalize(plannedPaths) !== canonicalize(assertUniquePaths(state.operationPaths))) throw coded('public-plan-state-mismatch');
   const stateBlob = git(targetRoot, ['rev-parse', `HEAD:${STATE_PATH}`]).trim();
   const ancestry = git(targetRoot, ['rev-list', '--max-count=10001', 'HEAD']).trim().split(/\r?\n/u).filter(Boolean);
   if (ancestry.length > 10000) throw coded('assessment-manifest-overflow');

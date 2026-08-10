@@ -16,6 +16,10 @@ guide](getting-started.md).
 
 Toolkit Sync recognizes only these predecessor states:
 
+The terms `v1` and `v2` below name tool-owned installation-record formats.
+Owners do not identify, edit, or repair these records; the utility validates
+them and either recommends a route or stops safely.
+
 - A valid v1 state is accepted when incoming source evidence identifies its
   original public plan, source release, installation baseline, result
   checkpoint, and result tree. The target must still contain that checkpoint,
@@ -24,6 +28,11 @@ Toolkit Sync recognizes only these predecessor states:
 - A valid v2 state is accepted when its committed public plan, applied-from
   baseline, operation paths, state blob, and managed identities locate exactly
   one result checkpoint in target ancestry.
+
+When complete v2 recognition succeeds and its recorded source commit and tree
+equal the incoming package, `osgk` reports `already-current` and exits
+successfully without a mutation plan, approval prompt, write, or checkpoint.
+Matching source fields never bypass the rest of v2 recognition.
 
 In both cases, later commits may change project-owned files. They must not
 change the installed state, managed `AGENTS.md` block, kit payload, generated
@@ -95,6 +104,9 @@ After read-only assessment, the agent must present and obtain Direction naming:
 - direct current-branch or optional-worktree topology;
 - contained Git, validation, staging, and local checkpoint steps; and
 - the dirty-state failure ledger and non-destructive recovery boundary.
+
+For an owner running `osgk`, this Direction is the displayed mutation plan and
+the interactive `approve` response described in Getting Started.
 
 Direct operation on the clean current branch is normal. Optional worktree
 isolation must be requested explicitly and binds the common Git directory,

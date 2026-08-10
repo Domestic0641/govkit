@@ -901,3 +901,42 @@ claimed.
   migration boundary. Return to Change Execute under the existing owner
   authority for tasks 6.5 and 7.3–7.9; completed delivery then returns to
   Change Review.
+
+## Already-current implementation and source requalification
+
+- **Behavior:** Toolkit Sync now completes the v2 predecessor graph, source-
+  tree/public-plan consistency, bounded assessment manifest, and callback-safe
+  source/target checks before returning versioned result
+  `toolkit-already-current/v1`. The bootstrap maps that result to status/route
+  `already-current`, prints no mutation disclosure, invokes no approval/apply/
+  checkpoint path, exits zero, and safely cleans its temporary source. v1 and
+  invalid or incomplete equal-source state do not receive the no-op.
+- **Outcome coverage:** Focused Toolkit Sync/bootstrap/documentation tests
+  passed 21/21. They cover successful create-and-install, install, and upgrade;
+  already-current with unchanged Git and no plan; unsupported refusal;
+  cancellation at the project-creation and helper-mutation gates; invalid
+  source-tree refusal; package/preflight failures; and post-approval plan drift
+  with no toolkit writes and safe temporary-source cleanup.
+- **Complete source checks:** `node --test tests/*.test.mjs` passed 69/69 in
+  185.6 seconds. `node --check` passed for `toolkit-sync.mjs`, `osgk.mjs`, and
+  `pack-osgk.mjs`; strict OpenSpec validation, structured delta inspection,
+  exact 1.8.0 healthy preflight, strict UTF-8 decoding, documentation/link/
+  distribution tests, and `git diff --check` passed. A final documentation
+  rerun after reader-driven wording changes passed 3/3.
+- **Fresh-reader check:** Restricted packet: `getting-started.md` and
+  `toolkit-upgrade.md`; audience: terminal-capable project owner unfamiliar
+  with the installer; task: select every route and understand the exact-release
+  no-op. Profile `fresh-reader`; Codex harness; selected/requested/actual
+  `gpt-5.6-terra`, low reasoning; read-only; no override or fallback. Verdict:
+  pass with moderate friction. The reader correctly reconstructed package
+  verification, the three mutation pathways, approval counts, unsupported
+  stop, and already-current no-op. Accepted recommendations define existing-
+  state examples, distinguish a supported prior installation from
+  already-current, explain v1/v2 as tool-owned records, and connect agent
+  Direction to the visible plan/`approve` prompt. A larger at-a-glance rewrite
+  was rejected as redundant with Getting Started. Limitation: documentation-
+  only; no runtime or broader repository correctness claim.
+- **Checkpoint/package gate:** The implementation and source evidence are ready
+  for a new immutable successor to reviewed plan `cd3388f`. Task 7.3 remains
+  pending until a package is generated from that exact clean checkpoint and
+  its digest, source commit/tree, bundle, and extracted integrations verify.

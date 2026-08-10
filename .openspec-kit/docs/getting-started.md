@@ -60,7 +60,11 @@ target absent.
 The existing target must be a clean Git root on a branch with at least one
 commit and no Governance Kit or OpenSpec state. Here, *clean* means no
 uncommitted changes, and *Git root* means the repository's top-level directory.
-A safe remote is optional.
+Governance state includes markers such as `.openspec-kit/`, the managed
+Governance Kit block in `AGENTS.md`, or a legacy kit skill. If any such state
+exists, run the command and let its read-only assessment classify the target;
+do not assume this first-install path or remove the state yourself. A safe
+remote is optional.
 
 ```sh
 npm exec --ignore-scripts --yes --package='/absolute/path/to/domestic0641-osgk-0.3.0.tgz' -- osgk '/absolute/path/to/existing-project'
@@ -71,7 +75,7 @@ and displays every operation, plan identity, validation, checkpoint, and
 failure/recovery boundary. Type `approve` to install and create one verified
 local checkpoint. Cancellation leaves the target unchanged.
 
-## Path 3: Upgrade a valid current installation
+## Path 3: Upgrade a recognized supported prior installation
 
 Use the same command with the clean kit-enabled repository:
 
@@ -82,11 +86,18 @@ npm exec --ignore-scripts --yes --package='/absolute/path/to/domestic0641-osgk-0
 The utility recommends `upgrade` only for a recognized current installation:
 a prior supported kit install whose recorded evidence and kit-managed files
 still match a committed checkpoint in the repository's history. The detailed
-guide calls the two supported evidence formats `v1` and `v2`. Type `approve`
+guide calls the two supported tool-owned installation-record formats `v1` and
+`v2`; you do not identify or edit them yourself. Type `approve`
 to replay the displayed plan and create one verified upgrade checkpoint.
 Legacy, damaged, partial, ambiguous, locally divergent, or otherwise
 unsupported state stops without mutation; the utility does not attempt messy
 migration.
+
+If that valid v2 installation already records the exact source commit and tree
+in the package, the utility instead reports `already-current` and exits
+successfully. It shows no mutation plan, asks for no approval, writes nothing,
+and creates no checkpoint. This is the expected result when you repeat the
+same package command after a successful install or upgrade.
 
 After a successful upgrade, start a fresh selected-agent session so it loads
 the new kit instructions. Do not begin subsequent project work until the owner

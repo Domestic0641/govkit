@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  ASSESSMENT_SCHEMA, INSTALL_EXECUTION_SCHEMA, PUBLIC_PLAN_PATH, RUNTIME_HELP,
+  ALREADY_CURRENT_SCHEMA, ASSESSMENT_SCHEMA, INSTALL_EXECUTION_SCHEMA, PUBLIC_PLAN_PATH, RUNTIME_HELP,
   STATE_SCHEMA, UPGRADE_EXECUTION_SCHEMA, assertUniquePaths, canonicalize,
   classify, containedGitEnv, installApply, installAssess, makePlan,
   normalizeRepoPath, parseGithubIdentity, upgradeApply, upgradeAssess,
@@ -152,6 +152,26 @@ test('v2 recognized-current upgrade uses a bounded manifest, leaves product sent
       await assert.rejects(() => upgradeAssess(input(fixture, { assessedAt: '2026-08-12T00:00:00.000Z' })), /managed-surface-drift/);
     });
   } finally { await chmod(join(base, 'target/sentinel.bin'), 0o644).catch(() => {}); await rm(base, { recursive: true, force: true }); }
+});
+
+test('a fully recognized exact-source v2 installation is already current and invalid source-tree state stays unsupported', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-already-current-'));
+  try {
+    const fixture = await makeFixture(base);
+    await withFakeOpenSpec(fixture, async () => {
+      const installPlan = await installAssess(input(fixture));
+      const installed = await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId });
+      checkpoint(fixture.target, installed, 'install kit');
+      const before = { head: run(fixture.target, 'git', 'rev-parse', 'HEAD').trim(), status: run(fixture.target, 'git', 'status', '--porcelain=v1'), tree: run(fixture.target, 'git', 'rev-parse', 'HEAD^{tree}').trim() };
+      const current = await upgradeAssess(input(fixture));
+      assert.deepEqual({ schema: current.schema, status: current.status }, { schema: ALREADY_CURRENT_SCHEMA, status: 'already-current' });
+      assert.equal(current.executionPlanId, undefined); assert.equal(current.publicPlanId, undefined); assert.equal(current.source.commit, run(fixture.source, 'git', 'rev-parse', 'HEAD').trim());
+      assert.deepEqual({ head: run(fixture.target, 'git', 'rev-parse', 'HEAD').trim(), status: run(fixture.target, 'git', 'status', '--porcelain=v1'), tree: run(fixture.target, 'git', 'rev-parse', 'HEAD^{tree}').trim() }, before);
+
+      const statePath = join(fixture.target, '.openspec-kit/install-state.json'); const state = JSON.parse(await readFile(statePath, 'utf8')); state.source.tree = '0'.repeat(40); await writeFile(statePath, `${JSON.stringify(state, null, 2)}\n`); run(fixture.target, 'git', 'add', statePath); run(fixture.target, 'git', 'commit', '-q', '--amend', '--no-edit');
+      await assert.rejects(() => upgradeAssess(input(fixture)), /public-plan-state-mismatch/);
+    });
+  } finally { await rm(base, { recursive: true, force: true }); }
 });
 
 test('v1 predecessor graph requires authoritative evidence, exact ancestry, and unchanged managed surfaces', async () => {

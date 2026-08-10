@@ -209,6 +209,10 @@ export async function runBootstrap({ target: requestedTarget, packageRoot, topol
     let plan;
     try { plan = await assess({ sourceRoot: sourceLease.source, targetRoot, sourceChange: 'add-toolkit-upgrade', assessedAt, canary, topology }); }
     catch (error) { return { status: 'unsupported', route: 'unsupported', reason: error.code ?? 'assessment-failed' }; }
+    if (plan.status === 'already-current') {
+      output('Recommended pathway: already-current');
+      return { status: 'already-current', route: 'already-current', target: targetRoot, source: { identity: SOURCE_IDENTITY, commit: sourceLease.manifest.sourceCommit, tree: sourceLease.manifest.sourceTree } };
+    }
     output(`Recommended pathway: ${target.kind === 'absent' ? 'create-and-install' : route}`); const disclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, plan)); output(renderDisclosure(disclosure));
     if (!interaction.isTTY || await interaction.approve(disclosure) !== 'approve') return { status: 'cancelled', route: target.kind === 'absent' ? 'create-and-install' : route };
     const fresh = await assess({ sourceRoot: sourceLease.source, targetRoot, sourceChange: 'add-toolkit-upgrade', assessedAt, canary, topology }); const freshDisclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, fresh));
@@ -231,7 +235,7 @@ async function main() {
   const args = parseCli(process.argv.slice(2)); const interaction = await cliInteraction();
   try {
     const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..'); const topology = args['worktree-root'] ? { kind: 'worktree', root: resolve(args['worktree-root']), branch: args['worktree-ref'] } : { kind: 'direct' };
-    const result = await runBootstrap({ target: args.positionals[0], packageRoot, topology, interaction }); process.stdout.write(`${JSON.stringify(terminalSafe(result), null, 2)}\n`); if (result.status !== 'success') process.exitCode = result.status === 'cancelled' ? 2 : 1;
+    const result = await runBootstrap({ target: args.positionals[0], packageRoot, topology, interaction }); process.stdout.write(`${JSON.stringify(terminalSafe(result), null, 2)}\n`); if (!['success', 'already-current'].includes(result.status)) process.exitCode = result.status === 'cancelled' ? 2 : 1;
   } finally { interaction.close(); }
 }
 async function invokedAsMain() { try { return process.argv[1] && await realpath(process.argv[1]) === await realpath(fileURLToPath(import.meta.url)); } catch { return false; } }
