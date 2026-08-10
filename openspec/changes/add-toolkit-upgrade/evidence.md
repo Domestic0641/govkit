@@ -1220,3 +1220,17 @@ claimed.
   publication, and broader compatibility remain excluded. Human Acceptance
   remains pending; the prior observations are preserved only where their
   claims and assumptions are unaffected by these corrections.
+
+## Plan Review: first review correction is stable
+
+- **Result:** Context-integrated bounded Plan Review found no new material
+  item. The v2 state wording is coherent with the predecessor graph; CLI
+  failure-ledger and submodule safeguards have exact implementation and proof
+  tasks; roadmap fit and exclusions are unchanged.
+- **Archive applicability:** Exact OpenSpec 1.8.0 Show reports 14 deltas. All
+  accepted scenarios remain in the six modified installation requirements,
+  including the complete installed-state scenarios; the new public-ledger
+  scenario is additive. Strict validation and whitespace checks pass.
+- **Return:** The corrected plan is Stable and Apply-ready. Existing execution
+  authority covers this exact correction batch, which must return to the
+  originating Change Review before Human Acceptance.

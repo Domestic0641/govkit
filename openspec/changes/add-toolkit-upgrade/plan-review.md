@@ -1007,3 +1007,41 @@
   but Change Execute still requires separate owner Direction. Plan Review
   grants no implementation, Finance assessment, target mutation, acceptance,
   completion, push, or publication.
+
+## First Change Review correction recheck
+
+- **Entry:** Automatic bounded return from Change Update checkpoint `cb446b8`,
+  correcting Change Review Findings 1–3 recorded at `8762710`.
+- **Preflight:** Exact OpenSpec 1.8.0 admission and healthy Doctor passed;
+  Status reports complete planning artifacts and 57/61 delivery tasks;
+  Instructions reports the four exact correction tasks; strict validation and
+  `git diff --check` pass.
+- **Coverage/mode:** `bounded`, context-integrated Stage 1. The correction
+  changes one contradictory installed-state paragraph, its design explanation,
+  one public failure-ledger contract/scenario, and four correction tasks. It
+  preserves the reviewed outcome, architecture, authority, and roadmap fit.
+
+### Stage 1 and Stage 2
+
+- **Finding 1:** Resolved in plan. Installed state now expressly permits the
+  privacy-safe applied-from, predecessor, source/target tree, exact operation
+  path, and kit-managed identities required by the v2 graph, while prohibiting
+  product-path inventories, out-of-operation identities, and private data.
+- **Finding 2:** Apply-ready. The delta requires an exact allowlisted CLI
+  projection of engine recovery fields, rejects malformed/arbitrary error
+  serialization, and tasks require a controlled packed-CLI after-write test.
+- **Finding 3:** Apply-ready. Tasks require `.gitmodules` and mode-`160000`
+  rejection both before packing and after acquisition across the release tip
+  and every supported predecessor, with hostile regression coverage.
+- **Archive applicability:** Show reports 14 changed requirements. Direct
+  comparison confirms all accepted scenarios remain in the six modified
+  installation requirements; one explicit failure-ledger scenario is added.
+  The upgrade requirements remain additive because no accepted upgrade spec
+  exists. `skip_specs` remains absent and strict validation passes.
+- **Roadmap/acceptance:** No roadmap change. The correction remains inside item
+  10 and does not add messy migration or publication. Prior owner observations
+  are preserved where unaffected; Human Acceptance remains pending until the
+  corrected delivery returns to Change Review.
+- **New findings/result:** None. `Stable`; the corrected plan is Apply-ready and
+  returns automatically to the already-authorized Change Execute correction
+  sequence.
