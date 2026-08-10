@@ -95,7 +95,19 @@ with these exact values:
 5. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
 6. Mark tasks complete only after implementation and required proof exist.
-7. Create one `execute:` working commit through Operations and hand its exact
+7. For a roadmap-linked change, verify that the applicable roadmap, selected
+   item, current Active status, and target `change-review <change>` pointer are
+   exact and unambiguous. In the same delivery checkpoint, leave that item
+   Active without changing any other item's state and advance only its
+   canonical next-action pointer to Change Review.
+   Do not require a separate Roadmap Develop action for this phase-caused
+   mechanical effect. A standalone change receives no roadmap mutation. Stop
+   and route the exact decision through Roadmap Develop if any relationship,
+   item, status, pointer, or consequence is absent, conflicting, or strategic;
+   never change objective, sequence, dependencies, scope, another item,
+   accepted completion, or successor selection here.
+8. Create one `execute:` working commit through Operations, including the
+   qualified mechanical roadmap edit when applicable, and hand its exact
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
@@ -118,8 +130,9 @@ with these exact values:
 ## Writes, validation, and checkpoint
 
 - Write only approved implementation, documentation, cleanup,
-  validation-support, tasks, evidence, conditional findings, and checkpoint
-  paths. Do not edit accepted specs, roadmap, generated upstream skills,
+  validation-support, tasks, evidence, conditional findings, checkpoint paths,
+  and the exact mechanical roadmap item/pointer effect qualified above. Do not
+  edit accepted specs, other roadmap meaning, generated upstream skills,
   acceptance, completion, archive, push, publication, or deployment.
 - Run narrow then broader risk-justified checks, strict OpenSpec validation,
   exact-scope inspection, and `git diff --check`.

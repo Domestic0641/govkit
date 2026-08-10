@@ -19,6 +19,12 @@ function decideRoute(input) {
     return { route: 'OPERATE', mutation: true };
   }
   if (input.kind === 'review-opportunity') return { disposition: 'defer', promoted: false, consolidatedReturns: 1 };
+  if (input.kind === 'roadmap-lifecycle-sync') {
+    if (input.phase === 'initiate' && input.roadmapLinked && input.unambiguous) return { status: 'Active', pointer: `change-execute ${input.change}`, mutation: true };
+    if (input.phase === 'execute' && input.roadmapLinked && input.unambiguous) return { status: 'Active', pointer: `change-review ${input.change}`, mutation: true };
+    if (!input.roadmapLinked) return { route: 'standalone', mutation: false };
+    return { route: 'roadmap-develop', mutation: false };
+  }
   throw new Error('unsupported fixture');
 }
 
@@ -106,6 +112,15 @@ test('roadmap review history preserves closed headings and checkpoint identity',
 
 test('representative routing fixtures produce observable route and stop decisions', () => {
   for (const fixture of fixtures.routes) assert.deepEqual(decideRoute(fixture.input), fixture.expected, fixture.name);
+});
+
+test('roadmap lifecycle synchronization belongs to the causing phase', async () => {
+  const standard = await read('.openspec-kit/standards/roadmaps.md');
+  const execute = await read('.agents/skills/osgk-change-execute/SKILL.md');
+  assert.match(standard, /phase-caused transitions do not require a separate Roadmap Develop/u);
+  assert.match(execute, /same delivery checkpoint/u);
+  assert.match(execute, /standalone change receives no roadmap mutation/u);
+  for (const fixture of fixtures.lifecycleSync) assert.deepEqual(decideRoute(fixture.input), fixture.expected, fixture.name);
 });
 
 test('representative capture fixtures sanitize, classify, and produce no side effects', () => {

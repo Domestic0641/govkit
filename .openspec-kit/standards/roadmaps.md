@@ -130,6 +130,22 @@ Before `osgk-change-initiate` starts planning:
   Proposed and leave the normal next-action pointer and dependency gate in
   place.
 
+When roadmap-linked `osgk-change-initiate` completes an eligible plan, it owns
+the unambiguous mechanical transition that marks only the selected item Active
+and sets its canonical next-action pointer to `change-execute <change>` in the
+same planning checkpoint. When roadmap-linked `osgk-change-execute` completes
+delivery, it leaves the selected item Active without changing any other item's
+state and advances its canonical next-action pointer to
+`change-review <change>` in the same delivery checkpoint. A standalone change
+receives neither roadmap effect.
+
+These phase-caused transitions do not require a separate Roadmap Develop
+action. Stop before roadmap mutation and use `osgk-roadmap-develop` if the
+applicable roadmap, selected item, required status, pointer, or consequence is
+missing, conflicting, or strategically ambiguous. Neither workflow may change
+the objective, sequence, dependencies, scope, another item's state, accepted
+completion, or successor selection through this mechanical rule.
+
 When `osgk-change-complete` finishes an item:
 
 - **The roadmap declares one Proposed next item:** mark it Ready only when

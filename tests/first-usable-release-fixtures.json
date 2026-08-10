@@ -9,6 +9,12 @@
     {"name":"operation-without-authority","input":{"kind":"operation","contractChange":false,"authority":false},"expected":{"route":"stop","mutation":false}},
     {"name":"useful-later-review-opportunity","input":{"kind":"review-opportunity"},"expected":{"disposition":"defer","promoted":false,"consolidatedReturns":1}}
   ],
+  "lifecycleSync": [
+    {"name":"initiate-activates-and-points-to-execute","input":{"kind":"roadmap-lifecycle-sync","phase":"initiate","roadmapLinked":true,"unambiguous":true,"change":"example"},"expected":{"status":"Active","pointer":"change-execute example","mutation":true}},
+    {"name":"execute-keeps-active-and-points-to-review","input":{"kind":"roadmap-lifecycle-sync","phase":"execute","roadmapLinked":true,"unambiguous":true,"change":"example"},"expected":{"status":"Active","pointer":"change-review example","mutation":true}},
+    {"name":"standalone-has-no-roadmap-effect","input":{"kind":"roadmap-lifecycle-sync","phase":"execute","roadmapLinked":false,"unambiguous":true,"change":"example"},"expected":{"route":"standalone","mutation":false}},
+    {"name":"ambiguous-transition-routes-to-roadmap-develop","input":{"kind":"roadmap-lifecycle-sync","phase":"execute","roadmapLinked":true,"unambiguous":false,"change":"example"},"expected":{"route":"roadmap-develop","mutation":false}}
+  ],
   "capture": [
     {"name":"kit-owned-private-evidence","input":{"owner":"Governance Kit","evidence":["OpenSpec 1.8.0","private path /srv/customer","credential token=secret","fixture failure code"],"finding":"Installed guidance routed incorrectly","recommendation":"Reproduce with the sanitized fixture"},"expectedDestination":"Domestic0641/openspec-governance-kit","expectLimitation":true},
     {"name":"project-local","input":{"owner":"consumer project","evidence":["project-owned policy caused stop"],"finding":"Project policy owns the behavior","recommendation":"Use the consumer project route"},"expectedDestination":"consumer project route","expectLimitation":false},

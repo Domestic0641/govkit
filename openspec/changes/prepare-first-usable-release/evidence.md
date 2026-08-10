@@ -266,3 +266,30 @@ source-ready test package.
 - **Remaining gate:** Review Finding 3 requires the owner's roadmap-layer
   `update now` or `defer/skip` decision before Change Review can become stable
   and present Human Acceptance 1–5.
+
+## Mechanical lifecycle synchronization correction
+
+- **Authority and plan:** The owner's 2026-08-10 `update now` and explicit
+  phase-owned synchronization direction were recorded through roadmap
+  checkpoint `5db4384`, Change Update checkpoint `ec253bd`, and stable bounded
+  Plan Review checkpoint `ed88ee2`.
+- **Implementation:** The roadmap standard now assigns unambiguous Initiate
+  activation and Execute-to-Review pointer advancement to the causing phase.
+  `osgk-change-execute` applies the roadmap-linked effect in the same delivery
+  checkpoint, gives standalone changes no roadmap effect, and stops strategic
+  or ambiguous transitions for Roadmap Develop.
+- **Representative proof:** `node --test tests/first-usable-release.test.mjs`
+  passed 9/9, including Initiate activation, Execute review-pointer
+  advancement, standalone no-op, and ambiguous-transition stop fixtures.
+- **Fresh-reader check:** An independent `fresh-reader` documentation pass
+  found one high-confidence ambiguity in “only the selected item Active” and
+  one low-severity preexisting-pointer ambiguity. Both were corrected to leave
+  the selected item Active without changing any other item and to verify the
+  target pointer. The reader then found ownership, same-checkpoint behavior,
+  standalone exclusion, ambiguity routing, and prohibited effects clear. The
+  check was documentation-only and did not substitute for behavioral proof or
+  Change Review.
+- **Broad proof:** OpenSpec 1.8.0 strict accepted-spec and active-change
+  validation passed; the complete `node --test tests/*.test.mjs` source suite
+  passed 81/81; `git diff --check` passed. Package and disposable-install
+  replacement evidence follows from the immutable source-ready checkpoint.
