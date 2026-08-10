@@ -672,3 +672,92 @@ preflight, strict selected-change and full-set validation, and
 `git diff --check` must pass before amendment. The amended working checkpoint
 then returns automatically to Plan Review; Change Update does not declare the
 plan stable. No Human Acceptance has been requested, observed, or inferred.
+
+## Bounded Plan Review return for Feedback Item 1
+
+### Preflight classification
+
+- **Entry provenance:** Automatic handoff from the authorized Change Update.
+- **Review target:** `b41deea081ee9a453fd62399a92e843e905bed5e`.
+- **Prior reviewed baseline:**
+  `35ca50c8f375f6853c92d094d84dd02501a664f0`.
+- **Coverage:** `bounded`. One known implementation decision changed from a
+  guide-only route to a thin skill over the same guide/template; all affected
+  planning, reporting, distribution, release, evidence, acceptance, privacy,
+  permission, and failure surfaces are identified. Item identity, sequence,
+  outcome, package/checkpoint architecture, and external-effect boundary remain
+  stable.
+- **Rigor:** `Focused challenge`. The review tested minimum sufficiency,
+  duplication, discoverability, integration absence, destination accuracy,
+  privacy, external authority, package inclusion, and evidence feasibility.
+- **Stage 1 mode:** Context-integrated. Automatic bounded Plan Review does not
+  dispatch another isolated reviewer.
+
+### Stage 1 and Stage 2 result
+
+No material defect or unresolved choice remains.
+
+- The skill has standalone present value as the discoverable agent entry point
+  for the roadmap's required improvement packet; it is not a new lifecycle
+  phase or generalized capture system.
+- Packet fields and sanitization rules remain canonical in one guide/template.
+  The skill owns only qualification, minimal read-only evidence gathering,
+  routing, application of that contract, stop behavior, and handoff.
+- The exact official destination is
+  `Domestic0641/openspec-governance-kit`. The output remains useful without a
+  GitHub connector because it always includes a manual copy route.
+- A compatible integration is optional and cannot be invoked by preparation.
+  Every issue write remains a new owner-authorized action over the previewed
+  repository and content. No credentials, integration, permission, label, or
+  external availability is assumed.
+- Distribution inventory, packaged disposable proof, Automated Evidence 5 and
+  9, Human Acceptance 3, and Documentation Fresh-Reader Check 1 cover the new
+  surface proportionately.
+- Decisions 7 and 8 remain necessary and unchanged; the correction only adds
+  the new delivered skill to their distribution and release evidence.
+- The roadmap brief remains outside the correction and is not split by change.
+
+Feedback Item 1 is **closed**. No correction cycle is opened.
+
+### Archive, validation, and acceptance preview
+
+- OpenSpec 1.8.0 reports eight delta capability paths, 16 ADDED requirements,
+  and 34 scenarios. There are no MODIFIED, REMOVED, or RENAMED operations.
+- `skip_specs` remains unset/false and coherent with observable behavior
+  changes.
+- The changed improvement-reporting and release-readiness requirements are
+  unarchived ADDED operations with no accepted counterparts. Scenario-loss
+  accounting is not applicable.
+- Exact-version preflight passed with healthy Doctor state, `spec-driven`
+  schema, and matching templates.
+- `openspec status --change prepare-first-usable-release --json` reports the
+  complete Apply-ready artifact graph.
+- `openspec validate prepare-first-usable-release --strict --json` and
+  `openspec validate --all --strict --json` pass; existing informational
+  long-text notes remain nonblocking.
+- `git diff --check` passes for the bounded plan correction.
+- Automated Evidence 5 can prove deterministic skill output and the no-write
+  stop without GitHub access. Human Acceptance 3 remains after independent
+  Change Review and owns usefulness and handoff clarity; no acceptance is
+  inferred here.
+
+### Concurrent overlap and checkpoint consequence
+
+An unstaged concurrent edit appeared in
+`.openspec-kit/docs/getting-started.md` after Update validation and before the
+amendment. It was not staged or included in the plan checkpoint. It does not
+change the reviewed plan's meaning, but it is a future Change Execute evidence
+dependency because that execution already plans to reconcile getting-started
+guidance. Change Execute must preserve or deliberately reconcile that edit and
+repeat only affected documentation proof.
+
+The unrelated dirty path makes further amendment of the working checkpoint
+unsafe under the Operations rule. This review record therefore uses one linked
+`update:` successor and leaves the documentation edit untouched.
+
+**Stable result:** `prepare-first-usable-release` is Plan-Reviewed with the
+agent-facing `osgk-improvement-capture` correction. The next eligible lifecycle
+action is a separately invoked Change Execute after its overlap gate confirms
+how to preserve the existing getting-started edit. This review grants no
+implementation, GitHub write, Human Acceptance, tag, push, publication, or
+deployment authority.

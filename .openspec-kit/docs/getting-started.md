@@ -4,13 +4,20 @@ Use one `osgk` command to create and install into a new local Git project,
 install into an existing clean Git project, or upgrade a valid current
 installation. The target never needs a GitHub remote.
 
-This release is provided as a local npm tarball. It is not published to an npm
-registry. Before choosing a path, obtain the tarball and its SHA-256 digest—the
-expected checksum—from the kit maintainer, then verify that digest before
-running it. The package contains an immutable
-Git bundle; `osgk` creates its source checkout in the operating system's
-temporary directory, never inside the target, and removes it after the run
-when its complete identity can be reverified.
+This release is provided as a local npm tarball; it is not published to an npm
+registry. You need that `.tgz` file before running `npm exec`. A kit maintainer
+normally supplies the tarball and its SHA-256 digest—the expected checksum. If
+you maintain this source repository, create the tarball with the command in
+[Package a source checkpoint as a maintainer](#package-a-source-checkpoint-as-a-maintainer);
+that command prints the exact path and digest to use.
+
+`npm exec` does not create or discover the tarball. The `--package` value in
+each command below is the path to the local file you received or created. npm
+uses that file in its own temporary or cache location to run `osgk`; the
+package itself remains at the path you supplied. The package contains an
+immutable Git bundle; `osgk` creates its source checkout in the operating
+system's temporary directory, never inside the target, and removes it after
+the run only after verifying that it is still the complete tree it created.
 
 ## Check prerequisites and verify the package
 
