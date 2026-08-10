@@ -943,7 +943,17 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
 
 ## Next governed action
 
-Item 11 is Active. After its complete plan passes the current Change Update and
-Plan Review correction route, the owner may separately invoke Change Execute
-for `prepare-first-usable-release`; this pointer does not authorize
-implementation, tagging, push, publication, or deployment.
+Item 11 is Active. `prepare-first-usable-release` has completed execution and
+is in Change Review; its remaining Human Acceptance follows only after that
+review is stable. This pointer authorizes no acceptance, completion, tagging,
+push, publication, or deployment.
+
+Unambiguous roadmap lifecycle bookkeeping belongs to the workflow that causes
+it. Change Initiate mechanically activates an eligible selected item and sets
+its Change Execute pointer in the same planning checkpoint. Change Execute
+keeps that item Active and advances its pointer to Change Review in the same
+delivery checkpoint. Change Complete owns the accepted item transition and
+eligible successor pointer. These mechanical effects require no separate
+Roadmap Develop action. Use Roadmap Develop when objective, sequence,
+dependencies, boundaries, item identity, or the correct status/pointer is
+ambiguous or would change strategically.
