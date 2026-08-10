@@ -1260,3 +1260,27 @@ claimed.
 - **Acceptance effect:** Prior owner observations did not depend on accepting a
   submodule or experiencing an after-write failure and remain preserved.
   Human Acceptance is still unclaimed pending the originating Change Review.
+
+### Corrected immutable package
+
+- **Source:** Commit `2734470e22cc72967d620b15bcc6b160ea8ee708`,
+  tree `ae3b39f65ec30f577fd72112c885ae20ad5e598a`.
+- **Artifact:**
+  `/home/ubuntu/Dev/osgk-release-2734470/domestic0641-osgk-0.3.0.tgz`,
+  3,782,017 bytes, SHA-256
+  `e7e581d847e8d06ef6bf84ac67ec0bbb40a3a75ade7153320342b5e2cebe438f`;
+  bundle SHA-256
+  `f943db67629c67054ae9e5a75ba5546a589f87b4402e0eb8ff7b5068ae86d35c`.
+  Independent verification confirmed the exact four-file tar inventory and
+  manifest source commit/tree/ref allowlist.
+- **Post-acquisition proof:** `npm exec --ignore-scripts --yes` extracted and
+  ran the corrected package against the clean earlier acceptance installation.
+  Package/source/canary/recognized-current assessment passed and recommended
+  `upgrade`; lack of an interactive TTY returned `cancelled/upgrade` with exit
+  2, safe temporary-source removal, identical target HEAD before/after, and
+  clean target status. No target mutation or repeated owner acceptance was
+  needed.
+- **Final checks:** Complete suite 72/72, strict OpenSpec validation,
+  archive-applicability comparison, package verification, and
+  `git diff --check` pass. Tasks 8.1–8.4 are complete and the correction returns
+  to the originating Change Review.
