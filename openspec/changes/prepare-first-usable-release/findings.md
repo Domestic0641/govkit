@@ -51,7 +51,14 @@
   through Roadmap Develop, or `defer/skip` and record standalone divergence
   with no roadmap lifecycle effect. Change Review has no roadmap-write
   authority.
-- **Status:** Pending after separable delivery corrections return.
+- **Owner decision and resolution:** The owner selected `update now` and
+  directed phase-owned mechanical synchronization. Roadmap checkpoint
+  `5db4384`, Change Update `ec253bd`, Plan Review `ed88ee2`, source-ready
+  delivery `bd2807e`, and evidence successor `658e1b1` implement and prove the
+  correction. The canonical roadmap now keeps item 11 Active, identifies
+  Change Review as the next action, and assigns unambiguous Initiate/Execute
+  transitions to their causing phases without separate Roadmap Develop work.
+- **Status:** Resolved by bounded Change Review.
 
 ## Review Finding 4: improvement destination is unconditional
 
@@ -122,3 +129,31 @@
 - **Finding 3:** Still `pending owner decision`; separable and unchanged.
 - **Convergence:** The consolidated correction and one newly exposed follow-up
   are complete. No further correction cycle is available or needed.
+
+## Final bounded Change Review return for Finding 3
+
+- **Target:** Source-ready `bd2807e` and evidence successor `658e1b1`, against
+  reviewed correction checkpoint `ed88ee2`.
+- **Coverage/mode:** `bounded`; context-integrated Stage 1 and presiding Stage
+  2 covered every changed source, documentation, fixture, task, evidence, and
+  roadmap-dependency surface. No isolated reviewer was dispatched for this
+  automatic bounded recheck.
+- **Plan and behavior:** The implementation leaves the selected roadmap item
+  Active without changing another item, advances its pointer to Change Review
+  in the same delivery checkpoint, gives standalone changes no roadmap effect,
+  and stops ambiguity for Roadmap Develop. Initiate and Complete ownership and
+  strategic roadmap meaning remain unchanged.
+- **Proof:** The focused suite passes 9/9, the complete source suite passes
+  81/81, strict OpenSpec validation passes, all 42 tasks are complete, and the
+  replacement package/disposable proof is internally consistent and bound to
+  `bd2807e`.
+- **Fresh reader:** Both advisory wording findings were implemented; no
+  unresolved documentation finding remains.
+- **External-state limitation:** `origin/main` now contains `bd2807e`. This
+  workflow performed no push and the local evidence successor remains one
+  commit ahead, but local Git cannot attribute the concurrent remote update.
+  No tag contains the candidate, and no tarball publication or deployment was
+  performed or observed.
+- **Result:** Finding 3 is resolved. No material finding or separately
+  preservable nonblocking opportunity remains. Change Review is stable and
+  Human Acceptance 1–5 remain explicit owner decisions.
