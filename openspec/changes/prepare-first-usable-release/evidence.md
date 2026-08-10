@@ -556,3 +556,73 @@ source-ready test package.
   results, package name/version, OpenSpec 1.8.0 contract, roadmap item 11
   identity/status, no-release/no-publication boundaries, and Human Acceptance
   1–5 pending state remain reliable.
+
+## Owner-confirmed correction replacement package proof
+
+- **Immutable source-ready checkpoint:**
+  `c0852791b8bb3f7a8510714b300b4bab2b4979d0`, tree
+  `607999ff643706f927f561a8d498692327a0a698`. This commit is not amended after
+  the package depends on it.
+- **Package command/result:** `node .openspec-kit/bin/pack-osgk.mjs .
+  /tmp/osgk-task12-package.WMVOmq` produced and verified
+  `@domestic0641/osgk@0.3.0`, 4,028,430 bytes, tarball SHA-256
+  `a58604faa4b49d8881d570abfc1c6a317c2b0416faacd7c048573b0a6cd9a29c`,
+  bundle SHA-256
+  `b8a476b9b6f8da252a8d80f250cff5b81f1a03aa9ec0c86c5de722b2314feb41`,
+  compatibility revision `openspec-1.8-v1`, exact four-file npm package
+  inventory, source ref at `c085279`, and predecessor ref at `a893484`.
+- **Interactive limitation:** A pseudo-terminal pipeline stopped before project
+  creation with `ERR_USE_AFTER_CLOSE` because pre-supplied input closed before
+  the interactive prompt. The target remained absent; no partial mutation
+  occurred. This failed method is not credited as proof.
+- **Exact-package disposable proof:** The exact tarball was extracted and its
+  exported bootstrap engine ran with a deterministic interaction that returned
+  `approve` separately at both required gates. The `create-and-install` route
+  produced baseline `dd04ec76cea5c0e8a20ec38bb8497dcb3f9e5c98` and clean
+  installation checkpoint `023122a67e1d950634d37d73ef4d206c57b413b2`, with
+  no remote. Installed payload inspection confirmed the dated packet path,
+  no-GitHub-Issue boundary, agent-owned classification, and canonical
+  checkpoint table. Existing packaged CLI tests preserve the interactive
+  launcher contract; this deterministic proof uses the same package verifier
+  and mutation engine without a real remote or owner decision.
+- **Cleanup:** The exact package and disposable proof roots were identity- and
+  state-checked, then moved to the system trash with `gio trash`; their former
+  `/tmp` paths are absent and the operation is recoverable until trash is
+  emptied. No real project was touched.
+- **Final effects:** No real GitHub branch, commit, push, draft PR, Issue,
+  merge, Human Acceptance, tag, publication, deployment, accepted-spec sync,
+  archive, completion, or release effect occurred. Human Acceptance 1–5 remain
+  pending after independent Change Review. Any later authorized release must
+  rebuild and revalidate from the final accepted/taggable commit rather than
+  publish this source-ready test package.
+
+## Final bounded Change Review verification for the owner-confirmed correction
+
+- **Preflight:** The automatic review handoff was admitted as a bounded,
+  context-integrated review. OpenSpec `1.8.0` Doctor, status, apply
+  instructions, and archive instructions were healthy and compatible.
+- **Checkpoint chain:** Plan-Reviewed base `cf52db0`; immutable package source
+  `c085279`; safe, unpublished evidence/review successor. The source checkpoint
+  remains immutable because the verified package manifest depends on it.
+- **Plan and specification coverage:** All 56/56 tasks are complete. The
+  applicable deltas contain 25 operations (24 `ADDED`, one `MODIFIED`) and 68
+  scenarios. The five accepted governed-review scenarios remain present;
+  `skip_specs` is unset, as required for this behavioral correction.
+- **Automated verification:** The focused behavior/documentation/distribution
+  suite passes 24/24; `node --test tests/*.test.mjs` passes; strict OpenSpec
+  validation passes 15/15; all six changed skills pass `quick_validate.py`;
+  and `git diff --check` passes.
+- **Package and fresh-reader evidence:** The exact `@domestic0641/osgk@0.3.0`
+  package hashes, four-file inventory, clean disposable installation, and
+  cleanup remain as recorded above. The constrained fresh reader reconstructed
+  every compatible and incompatible route without an authority or routing
+  defect; its four low editorial comments were incorporated and revalidated.
+- **Roadmap alignment:** V1 item 11 remains Active. The correction changes no
+  strategic outcome, dependency, sequence, or acceptance boundary and creates
+  no authority for another roadmap item.
+- **External-effect audit:** No real remote write, GitHub Issue, branch, push,
+  draft pull request, merge, accepted-spec sync, archive, tag, publication,
+  deployment, release, completion, or Human Acceptance occurred.
+- **Review conclusion:** No material or nonblocking finding remains. The
+  delivery is stable and ready for Human Acceptance 1–5; those checks remain
+  pending and acceptance must not be inferred.
