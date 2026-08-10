@@ -875,3 +875,49 @@ completion, publication, push, tag, deployment, or unrelated roadmap authority.
   the owner's authorized correction sequence, then the originating Change
   Review. No acceptance, completion, push, tag, publication, or deployment is
   authorized.
+
+## Bounded Plan Review return — Phase 1 documentation hardening
+
+- **Reviewed checkpoint:** `7702a43`, successor to human Change Review
+  checkpoint `3e26a1e`.
+- **Review shape:** Automatic Update return; `bounded` coverage, Focused rigor,
+  context-integrated Stage 1 and presiding Stage 2. Every changed planning
+  surface and its documentation, behavior, evidence, and acceptance dependency
+  is known; the correction does not replace the release outcome or review
+  architecture.
+- **Parent/outcome/plan sufficiency:** The correction is necessary for roadmap
+  item 11's usable-release and documentation-truth outcome. Tasks 11.1–11.6
+  include only the owner-supplied instruction-placement issues, the seven
+  Phase 1 handoff groups, directly affected tests/links, fresh-reader proof,
+  and invalidated candidate evidence. The post-release documentation-machinery
+  redesign is explicitly excluded.
+- **Simpler-alternative challenge:** An implementation-only prose patch would
+  bypass changed governed-work, change-execution, and improvement-reporting
+  meaning. A separate new change would defer known release-blocking
+  documentation defects beyond the first usable release. The selected bounded
+  correction is the smallest complete route that keeps plan and deltas honest.
+- **Coherence:** OPERATE exits before development routing without gaining
+  authority; Execute minimizes only within the stable plan; Plan Review and
+  Roadmap rule placement changes no architecture; Initiate must settle one
+  exact roadmap/item or standalone route before declaration; improvement
+  capture produces an official Kit packet only for supported Kit ownership and
+  never promotes project-owned or unresolved learning.
+- **Documentation and evidence:** README/Getting Started simplification retains
+  required safety through focused links. Structural inventory replaces manual
+  counts only in current durable guidance, not historical records. Distributed
+  payload changes correctly invalidate package identity, Automated Evidence
+  8–9, the fresh-reader result, and Human Acceptance observations; task 11.6
+  requires replacements while permitting unaffected evidence reuse.
+- **Roadmap alignment:** `no roadmap change`. Item 11 remains Active and in
+  Change Review; objective, sequence, dependencies, boundaries, status, and
+  next action remain exact.
+- **Archive applicability:** OpenSpec reports 18 delta operations, all `ADDED`;
+  `skip_specs` is unset/false and strict validation passes.
+- **Findings:** No material defect. No nonblocking opportunity warrants an
+  active preservation route.
+
+**Stable result:** Tasks 11.1–11.6 are Plan-Reviewed and Apply-ready under the
+owner's authorized correction sequence. Change Execute must return the
+replacement delivery and evidence to the originating Change Review. Human
+Acceptance 1–5, completion, push, tag, publication, and deployment remain
+unauthorized.
