@@ -1,0 +1,24 @@
+## ADDED Requirements
+
+### Requirement: Release-candidate distribution surfaces are internally consistent
+
+The canonical include-only distribution inventory SHALL enumerate every
+kit-owned source surface required by the supported package and installed
+product and SHALL exclude maintenance-only content. The packed payload,
+package metadata, installed custom skill set, managed agent block, product
+documentation, compatibility declaration, release evidence, and source tree
+at the candidate commit SHALL agree with that inventory and with one package
+identity and version.
+
+Validation SHALL fail when a required distributed surface is absent,
+unexpected content enters the payload, a delivered skill or document claims a
+capability not present in the payload, or package-facing identity differs
+across supported release surfaces.
+
+#### Scenario: Candidate payload agrees with its inventory
+- **WHEN** the supported package is built from the release-candidate commit
+- **THEN** its verified inventory, package metadata, installed surfaces, documentation, compatibility inputs, and release evidence agree exactly with the canonical distribution boundary
+
+#### Scenario: Distribution surface drifts
+- **WHEN** a required file is missing, maintenance content is included, or package identity differs across a supported surface
+- **THEN** release-candidate validation fails with the mismatched surface identified
