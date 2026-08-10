@@ -1071,3 +1071,27 @@ claimed.
   complete and supports Human Acceptance 4 after Change Review. Task 7.8
   remains pending only for its separate representative safe-preflight-failure
   observation; formal Human Acceptance remains unclaimed.
+
+## Owner-observed existing-repository install
+
+- **Invocation/result:** The owner repeated the final package command against
+  the unchanged clean existing repository, reviewed install disclosure
+  `a1964bbc6fe0137f6afc8d2718cf8eea3946e73398ed1d2affb44bf517a9847c`
+  with execution plan
+  `aea6e5314cf2e2f461050152cff16f2a840208ae875b8081c8b87411dabd0d96`
+  and public plan
+  `cbc09a1625b981d5a53183b1620a907af708512556cc8a7ec24918966c0ff8fb`,
+  and typed `approve`. The utility returned `success/install`, verified
+  checkpoint `bbc2774b7d48fd2f942ea7d45e71192b9fe8bd07`, and safely removed its
+  temporary source.
+- **Independent target proof:** The repository is clean on preserved branch
+  `main`, has no remote and one unchanged worktree, and contains exactly two
+  commits. The install checkpoint's parent is the sole original baseline
+  `0706014c2a7a27da64362edac2a6feb14e5945e4`; the original `README.md` is
+  byte-identical before and after installation. Installed state blob
+  `5ec086514193ed4d5be34c70b5a95521d59fd76f` records v2 success, applied-from
+  baseline `0706014c`, public plan `cbc09a16`, and final package source commit
+  `92e7de84c4ecc36d3c4f617346e5fbc816edc1e8` / tree
+  `ecccf556ba73b86a307f1b1050d0be442d456aa9`.
+- **Disposition:** Task 7.5 is complete and supports Human Acceptance 1 and 4
+  after Change Review. Formal Human Acceptance remains unclaimed.
