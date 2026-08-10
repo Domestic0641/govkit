@@ -13,7 +13,7 @@ test('OpenSpec guide documents the exact public integration boundary', async () 
     '.agents/skills/openspec-*',
     '.agents/skills/osgk-*',
     'openspec archive <change-name> --json --yes',
-    'no injection',
+    'current `osgk` install and recognized-current upgrade paths project',
     'shared by every repository',
     'ordinary Git restoration',
   ]) {
@@ -21,6 +21,7 @@ test('OpenSpec guide documents the exact public integration boundary', async () 
   }
 
   assert.doesNotMatch(guide, /\.codex\/skills|private runtime|private selector/i);
+  assert.doesNotMatch(guide, /\bC01\b|\bC02\b|future installation workflow|does not implement that installer/iu);
 });
 
 test('human and agent entry points link the reusable guide', async () => {

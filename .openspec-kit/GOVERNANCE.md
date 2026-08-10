@@ -84,6 +84,23 @@ Approval, Decision, Phase request, Correction, and Sequence are Direction
 subtypes. None bypasses qualification or grants authority beyond its exact
 target, result, and effects.
 
+Before looking for or reconstructing a governed frame, classify any requested
+action as BUILD/CHANGE or OPERATE. BUILD/CHANGE requires changing source,
+architecture, governed behavior, defining configuration, specifications, agent
+or workflow definitions, governing operational policy, or deployment contract;
+continue through steps 2–7. OPERATE is ordinary use of an already accepted
+project capability under its project-owned operational contract, even when it
+changes project data or operational state, calls an API, sends an intended
+notification, or produces output. OPERATE creates no Governance Kit frame,
+phase, or development mode. Stop this procedure and use the project's own
+authority, safety, and external-effect rules. The classification grants no
+permission. If the operation cannot complete without changing its contract,
+reclassify it as BUILD/CHANGE before mutation.
+
+When a Question or Feedback proposes no action, do not force it into either
+class. Continue read-only handling against the relevant governed frame when
+one applies.
+
 For example, “Could Package X simplify this?” is Feedback unless it clearly
 directs adoption. “Replace the approved mechanism with Package X” is
 Direction, but its plan and delivery effects must be reconciled before
@@ -130,19 +147,7 @@ there; related Direction still passes steps 4 through 7.
 
 ### 4. Determine the mode and current lifecycle owner
 
-First classify the requested work as BUILD/CHANGE or OPERATE. BUILD/CHANGE is
-work that requires changing source, architecture, governed behavior, defining
-configuration, specifications, agent or workflow definitions, governing
-operational policy, or deployment contract; route it through the applicable
-governed qualification below. OPERATE is ordinary use of an already accepted
-project capability under its project-owned operational contract, even when it
-changes project data or operational state, calls an API, sends an intended
-notification, or produces output. OPERATE creates no Governance Kit phase and
-grants no permission: the project's own authority, safety, and external-effect
-rules still control. If ordinary operation cannot complete without changing
-its contract, reclassify that work as BUILD/CHANGE before mutation.
-
-Use one mode:
+For BUILD/CHANGE and related governed read-only handling, use one mode:
 
 - **Prompt-driven:** Work outside a formally entered or continued phase,
   including questions, inspections, explanations, and small direct edits.

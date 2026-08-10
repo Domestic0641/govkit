@@ -63,8 +63,9 @@ not load it merely because it is listed.
 
 For a whole-repository assessment of this kit source repository, include root
 `README.md`, the project-owned portion of root `AGENTS.md`, `docs/`,
-`.openspec-kit/`, and the eight kit-delivered skill directories. Exclude
-generated `.agents/skills/openspec-*/`, OpenSpec records, and roadmaps unless explicitly
+`.openspec-kit/`, and every distributable `.agents/skills/osgk-*/` directory
+selected by `.openspec-kit/distribution.txt`. Exclude generated
+`.agents/skills/openspec-*/`, OpenSpec records, and roadmaps unless explicitly
 named. This source-repository exception does not authorize standalone edits to
 kit behavior.
 

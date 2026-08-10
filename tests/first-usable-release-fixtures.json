@@ -4,10 +4,16 @@
     {"name":"legitimate-no-roadmap","input":{"kind":"roadmap-admission","applicableRoadmap":false,"requestedRoute":"standalone"},"expected":{"route":"standalone","mutation":true}},
     {"name":"accepted-informed-bypass","input":{"kind":"roadmap-admission","applicableRoadmap":true,"requestedRoute":"standalone","informedDisclosure":true,"ownerDecision":true},"expected":{"route":"standalone-bypass","mutation":true}},
     {"name":"uninformed-bypass-stops","input":{"kind":"roadmap-admission","applicableRoadmap":true,"requestedRoute":"standalone","informedDisclosure":false,"ownerDecision":false},"expected":{"route":"stop","mutation":false}},
-    {"name":"ordinary-api-data-notification-output","input":{"kind":"operation","contractChange":false,"authority":true},"expected":{"route":"OPERATE","mutation":true}},
+    {"name":"multiple-roadmaps-require-resolution","input":{"kind":"roadmap-admission","applicableRoadmap":true,"applicableRoadmaps":2,"requestedRoute":"roadmap"},"expected":{"route":"roadmap-resolution","mutation":false}},
+    {"name":"ordinary-api-data-notification-output","input":{"kind":"operation","contractChange":false,"authority":true},"expected":{"route":"OPERATE","mutation":true,"governancePhase":false}},
     {"name":"contract-changing-work","input":{"kind":"operation","contractChange":true,"authority":true},"expected":{"route":"BUILD/CHANGE","mutation":false}},
     {"name":"operation-without-authority","input":{"kind":"operation","contractChange":false,"authority":false},"expected":{"route":"stop","mutation":false}},
-    {"name":"useful-later-review-opportunity","input":{"kind":"review-opportunity"},"expected":{"disposition":"defer","promoted":false,"consolidatedReturns":1}}
+    {"name":"useful-later-review-opportunity","input":{"kind":"review-opportunity"},"expected":{"disposition":"defer","promoted":false,"consolidatedReturns":1}},
+    {"name":"separately-authorized-preservation","input":{"kind":"review-opportunity","preservationAuthority":true},"expected":{"disposition":"preserve-separately","promoted":false,"consolidatedReturns":1}}
+  ],
+  "executionSufficiency": [
+    {"name":"minimal-complete-implementation","input":{"kind":"execute-sufficiency","omitsReviewedWork":false},"expected":{"route":"implement-minimal-complete","implementation":true}},
+    {"name":"smaller-but-incomplete-routes-to-update","input":{"kind":"execute-sufficiency","omitsReviewedWork":true},"expected":{"route":"change-update","implementation":false}}
   ],
   "lifecycleSync": [
     {"name":"initiate-activates-and-points-to-execute","input":{"kind":"roadmap-lifecycle-sync","phase":"initiate","roadmapLinked":true,"unambiguous":true,"change":"example"},"expected":{"status":"Active","pointer":"change-execute example","mutation":true}},
@@ -16,8 +22,8 @@
     {"name":"ambiguous-transition-routes-to-roadmap-develop","input":{"kind":"roadmap-lifecycle-sync","phase":"execute","roadmapLinked":true,"unambiguous":false,"change":"example"},"expected":{"route":"roadmap-develop","mutation":false}}
   ],
   "capture": [
-    {"name":"kit-owned-private-evidence","input":{"owner":"Governance Kit","evidence":["OpenSpec 1.8.0","private path /srv/customer","credential token=secret","fixture failure code"],"finding":"Installed guidance routed incorrectly","recommendation":"Reproduce with the sanitized fixture"},"expectedDestination":"Domestic0641/openspec-governance-kit","expectLimitation":true},
-    {"name":"project-local","input":{"owner":"consumer project","evidence":["project-owned policy caused stop"],"finding":"Project policy owns the behavior","recommendation":"Use the consumer project route"},"expectedDestination":"consumer project route","expectLimitation":false},
-    {"name":"ambiguous-unshareable","input":{"owner":"unresolved","evidence":["proprietary customer log"],"finding":"Ownership cannot be distinguished","recommendation":"Gather one safe minimal reproduction"},"expectedDestination":"unresolved","expectLimitation":true}
+    {"name":"kit-owned-private-evidence","input":{"owner":"Governance Kit","evidence":["OpenSpec 1.8.0","private path /srv/customer","credential token=secret","fixture failure code"],"finding":"Installed guidance routed incorrectly","recommendation":"Reproduce with the sanitized fixture"},"expectedDestination":"Domestic0641/openspec-governance-kit","expectedRoute":"kit-handoff","expectPacket":true,"expectLimitation":true},
+    {"name":"project-local","input":{"owner":"consumer project","evidence":["project-owned policy caused stop"],"finding":"Project policy owns the behavior","recommendation":"Use the consumer project route"},"expectedDestination":null,"expectedRoute":"project-owned","expectPacket":false,"expectLimitation":false},
+    {"name":"ambiguous-unshareable","input":{"owner":"unresolved","evidence":["proprietary customer log"],"finding":"Ownership cannot be distinguished","recommendation":"Gather one safe minimal reproduction"},"expectedDestination":null,"expectedRoute":"unresolved-stop","expectPacket":false,"expectLimitation":true}
   ]
 }

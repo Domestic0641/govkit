@@ -7,14 +7,26 @@ handoffs. This kernel permits only related read-only input and qualified
 continuation with a reliable, complete frame. Always read full Governance for
 these triggers or when unsure this kernel permits an action.
 
-- Preserve the latest visible governed frame for related work: target,
-  lifecycle position or gate, phase, mode, authority, approved scope and
-  evidence dependencies, trusted checkpoint, authorized sequence, and
-  outstanding owner decisions. Load Governance if a field, protected plan
-  meaning, risk, or consequence may no longer be reliable.
 - Classify input as Question, Feedback, or Direction. Question is read-only;
   Feedback requests assessment only; Direction requires qualification, scope,
   permission, and safety.
+- Before looking for a governed frame, classify any requested action.
+  BUILD/CHANGE alters
+  source, architecture, governed behavior, defining configuration,
+  specifications, workflows, governing policy, or deployment contract and
+  continues through Governance. OPERATE is ordinary use of an accepted project
+  capability under its project-owned contract, even when it changes data,
+  calls an API, sends an intended notification, or produces output. OPERATE
+  creates no governed frame and no Governance Kit phase or development mode:
+  stop governed routing and use project-owned permission and safety. If the
+  contract must change, reclassify that action as BUILD/CHANGE. A Question or
+  Feedback with no proposed action remains read-only and need not be forced
+  into either class.
+- Preserve the latest visible governed frame for related governed work:
+  target, lifecycle position or gate, phase, mode, authority, approved scope
+  and evidence dependencies, trusted checkpoint, authorized sequence, and
+  outstanding owner decisions. Load Governance if a field, protected plan
+  meaning, risk, or consequence may no longer be reliable.
 - With a reliable, complete frame, this kernel may handle related read-only
   input, resume authorized active-phase work, apply a recorded owner
   decision, or hand off an explicit owner request for the recorded next
@@ -40,13 +52,6 @@ these triggers or when unsure this kernel permits an action.
   `osgk-change-execute` for approved delivery, `osgk-change-review` for
   completed delivery, and `osgk-change-complete` only after review and explicit
   acceptance.
-- Classify requested work before routing it. BUILD/CHANGE alters source,
-  architecture, governed behavior, defining configuration, specifications,
-  workflows, governing policy, or deployment contract and enters governance.
-  OPERATE is ordinary use of an accepted project capability under its
-  project-owned contract, even when it changes data, calls an API, sends an
-  intended notification, or produces output. OPERATE creates no phase and
-  grants no authority; project-owned permission and safety still control.
 - Before governed OpenSpec mutation, use the installed exact-version preflight.
   Generated `openspec-*` workflows are project-owned upstream integration;
   custom `osgk-*` workflows are kit-owned. Use `osgk-toolkit-sync` for a

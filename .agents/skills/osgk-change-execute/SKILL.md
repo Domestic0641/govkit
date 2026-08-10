@@ -81,21 +81,27 @@ with these exact values:
    runs Change Update and returns to Plan Review before execution resumes.
 2. Follow upstream Apply through every approved implementation,
    documentation, cleanup, validation, evidence, and ledger task.
-3. Use CLI-reported tracked tasks and progress, including every nested
+3. Choose the minimum sufficient implementation that completely satisfies the
+   stable plan. Remove unnecessary implementation complexity, generality,
+   redundancy, and unrelated work, but do not omit or redefine an approved
+   requirement, task, safeguard, document, or proof obligation. Route a real
+   plan contradiction through Change Update rather than silently re-scoping
+   delivery.
+4. Use CLI-reported tracked tasks and progress, including every nested
    checkbox, rather than parsing a familiar top-level task file. Preserve
    schema-reported artifact and nested capability paths plus action context.
    Before marking delivery complete, compare actual behavior with the reviewed
    `skip_specs` classification. If delivery changes an accepted behavior while
    `skip_specs: true` remains, stop and route the contradiction through Change
    Update and stable Plan Review; do not create a delta during execution.
-4. Run the documentation fresh-reader check for substantive writing, selecting
+5. Run the documentation fresh-reader check for substantive writing, selecting
    `fresh-reader` through the neutral profile standard. Preserve the
    documentation-owned packet/rubric and record requested/actual settings,
    findings, dispositions, fallback, and limitations.
-5. Record actual behavior and proof under stable evidence labels. Leave
+6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
-6. Mark tasks complete only after implementation and required proof exist.
-7. For a roadmap-linked change, verify that the applicable roadmap, selected
+7. Mark tasks complete only after implementation and required proof exist.
+8. For a roadmap-linked change, verify that the applicable roadmap, selected
    item, current Active status, and target `change-review <change>` pointer are
    exact and unambiguous. In the same delivery checkpoint, leave that item
    Active without changing any other item's state and advance only its
@@ -106,7 +112,7 @@ with these exact values:
    item, status, pointer, or consequence is absent, conflicting, or strategic;
    never change objective, sequence, dependencies, scope, another item,
    accepted completion, or successor selection here.
-8. Create one `execute:` working commit through Operations, including the
+9. Create one `execute:` working commit through Operations, including the
    qualified mechanical roadmap edit when applicable, and hand its exact
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal

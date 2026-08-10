@@ -36,11 +36,11 @@ command as an incidental workflow action.
 
 Bootstrap success permits only creation of the standard upstream scaffold.
 Change Initiate must then run ordinary existing-change admission before writing
-any planning artifact. Every successful preflight admits only the immediately following governed
-mutation boundary. Run it again before a later governed OpenSpec mutation,
-even in the same agent run. Because generated workflows intentionally retain
-the bare command, the check proves identity within preflight but does not bind
-one executable continuously between checks.
+any planning artifact. Every successful preflight admits only the immediately
+following governed mutation boundary. Run it again before a later governed
+OpenSpec mutation, even in the same agent run. Because generated workflows
+intentionally retain the bare command, the check proves identity within
+preflight but does not bind one executable continuously between checks.
 
 The global prerequisite is shared by every repository on the same `PATH`.
 This kit does not yet provide per-project OpenSpec runtimes. If repositories
@@ -64,10 +64,12 @@ generated commands. The kit's custom workflows are the separately owned
 `.agents/skills/osgk-*` namespace. Only `.openspec-kit/` and
 `.agents/skills/osgk-*/` are distributed.
 
-A future installation workflow may project canonical `osgk-*` skills into
-qualified tool roots. It must deduplicate shared roots and may remove only a
-verified managed projection. This source-adoption work does not implement that
-installer or mutate global tool configuration.
+The current `osgk` install and recognized-current upgrade paths project the
+canonical `osgk-*` skills into qualified selected-tool roots. They deduplicate
+shared roots, verify projection hashes, and remove only a verified managed
+projection. They do not mutate global tool configuration. Read [installation](toolkit-installation.md)
+and [upgrade](toolkit-upgrade.md) for the target qualification, approval,
+checkpoint, and recovery contracts.
 
 ## Preserve the generated workflow profile
 
@@ -88,30 +90,13 @@ Context and operation guidance are prompt inputs only. They cannot grant
 authority, change an approved plan, prove implementation, waive validation, or
 override Governance, owner direction, or CLI-reported state.
 
-## Maintain guidance with measured evidence
+## Keep reusable guidance evidence-based
 
-Before adding reusable injected guidance, map the complete current guidance
-surface: Governance, managed agent instructions, standards, `osgk-*` skills,
-kit documentation and templates, OpenSpec configuration, and behavioral tests.
-Session-output review may identify candidates, but it does not decide their
-destination or authorize a change.
-
-Evaluate one candidate at a time against baseline, injection-only, and final
-conditions. Calibrate the evaluator, use the recorded behavior rubric, keep raw
-trial evidence in the active change, and stop for the owner before injection,
-removal, or the next candidate. A failed or inconclusive candidate keeps all
-existing owners and guidance.
-
-For this source adoption, C01 was a common `context` candidate summarizing the
-OpenSpec/Governance responsibility boundary and writing guidance. C02 was a
-`rules.proposal` candidate for outcome boundaries, dependency closure,
-documentation effects, evidence, and acceptance planning. Each failed its
-controlled evaluation and the owner rejected each candidate, then confirmed
-**no injection**. No live project context, artifact rule, operation guidance,
-duplicate-guidance removal, or reusable configuration template was added. All
-existing guidance owners remain. The evaluation harness remains maintenance
-evidence; it is not a prompt template or predetermined text for another
-project.
+Before changing reusable OpenSpec guidance, inspect its current canonical
+owners and directly affected behavior. Evaluation evidence can support a
+candidate, but it does not choose the destination, authorize mutation, or
+override Governance and owner decisions. Keep experiment-specific results in
+their owning change evidence rather than enduring installed-user guidance.
 
 ## Use structured diagnostics and feature policy
 

@@ -9,7 +9,7 @@ The distributable kit lives in two repository namespaces:
 - [`.openspec-kit/`](.openspec-kit/) contains the governance contract, shared
   standards, installed-user documentation, and blank templates.
 - [Kit-delivered `osgk-*` workflows](.openspec-kit/README.md#use-the-primary-actions)
-  are the nine distributable Governance Kit workflows. Other skill
+  are selected structurally by the distribution contract. Other skill
   namespaces in `.agents/skills/` are project-owned and are not distributed by
   the kit.
 

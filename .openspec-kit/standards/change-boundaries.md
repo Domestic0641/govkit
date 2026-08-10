@@ -26,8 +26,18 @@ promote itself into active scope.
 Apply one distinct decision at each boundary: Roadmap Develop minimizes the
 objective-to-sequence relationship; Change Initiate minimizes the roadmap or
 legitimate standalone parent-to-outcome relationship and the outcome-to-plan
-relationship; Plan Review independently challenges all three and compares at
-least one credible simpler complete alternative when one exists.
+relationship; Plan Review independently challenges those latter two planning
+decisions and compares at least one credible simpler complete alternative when
+one exists. For roadmap-linked plans it also verifies alignment with the
+reviewed roadmap sequence; Roadmap Develop Review owns any challenge to the
+objective-to-sequence decision itself.
+
+After the plan is stable, Change Execute chooses the smallest implementation
+that completely satisfies its approved requirements, tasks, safeguards,
+documentation, and proof. It may remove unnecessary implementation complexity,
+but it may not omit reviewed work or reopen parent, outcome, or plan decisions.
+Change Review verifies the result through its complexity, redundancy,
+maintainability, owner-intent, and direct-effect checks.
 
 ## A sufficient change
 

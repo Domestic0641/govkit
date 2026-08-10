@@ -8,6 +8,7 @@ const fixtures = JSON.parse(await read('tests/first-usable-release-fixtures.json
 
 function decideRoute(input) {
   if (input.kind === 'roadmap-admission') {
+    if ((input.applicableRoadmaps ?? 0) > 1 && !input.selectedRoadmap) return { route: 'roadmap-resolution', mutation: false };
     if (!input.applicableRoadmap) return { route: 'standalone', mutation: true };
     if (input.requestedRoute !== 'standalone') return { route: 'roadmap', mutation: true };
     if (!input.informedDisclosure || !input.ownerDecision) return { route: 'stop', mutation: false };
@@ -16,9 +17,10 @@ function decideRoute(input) {
   if (input.kind === 'operation') {
     if (input.contractChange) return { route: 'BUILD/CHANGE', mutation: false };
     if (!input.authority) return { route: 'stop', mutation: false };
-    return { route: 'OPERATE', mutation: true };
+    return { route: 'OPERATE', mutation: true, governancePhase: false };
   }
-  if (input.kind === 'review-opportunity') return { disposition: 'defer', promoted: false, consolidatedReturns: 1 };
+  if (input.kind === 'review-opportunity') return input.preservationAuthority ? { disposition: 'preserve-separately', promoted: false, consolidatedReturns: 1 } : { disposition: 'defer', promoted: false, consolidatedReturns: 1 };
+  if (input.kind === 'execute-sufficiency') return input.omitsReviewedWork ? { route: 'change-update', implementation: false } : { route: 'implement-minimal-complete', implementation: true };
   if (input.kind === 'roadmap-lifecycle-sync') {
     if (input.phase === 'initiate' && input.roadmapLinked && input.unambiguous) return { status: 'Active', pointer: `change-execute ${input.change}`, mutation: true };
     if (input.phase === 'execute' && input.roadmapLinked && input.unambiguous) return { status: 'Active', pointer: `change-review ${input.change}`, mutation: true };
@@ -31,12 +33,15 @@ function decideRoute(input) {
 function capture(input) {
   const sensitive = /token|credential|private path|customer|proprietary/iu;
   const evidence = input.evidence.filter((item) => !sensitive.test(item));
+  const kitOwned = input.owner === 'Governance Kit';
   return {
     owner: input.owner,
     evidence,
-    finding: input.finding,
-    recommendation: input.recommendation,
-    destination: input.owner === 'Governance Kit' ? 'Domestic0641/openspec-governance-kit' : input.owner === 'consumer project' ? 'consumer project route' : 'unresolved',
+    packetPrepared: kitOwned,
+    finding: kitOwned ? input.finding : null,
+    recommendation: kitOwned ? input.recommendation : input.owner === 'consumer project' ? 'Use the project-owned route' : 'Gather the minimum safe evidence',
+    destination: kitOwned ? 'Domestic0641/openspec-governance-kit' : null,
+    route: input.owner === 'consumer project' ? 'project-owned' : kitOwned ? 'kit-handoff' : 'unresolved-stop',
     limitation: evidence.length === input.evidence.length ? null : 'Sensitive or unshareable evidence omitted',
     sideEffects: [],
   };
@@ -49,10 +54,12 @@ test('minimum sufficiency is canonical and lifecycle checks remain distinct', as
   const roadmap = await read('.agents/skills/osgk-roadmap-develop/SKILL.md');
   const initiate = await read('.agents/skills/osgk-change-initiate/SKILL.md');
   const review = await read('.agents/skills/osgk-plan-review/SKILL.md');
+  const execute = await read('.agents/skills/osgk-change-execute/SKILL.md');
   assert.match(roadmap, /objective-to-sequence/u);
-  assert.match(initiate, /applicable active roadmap/u);
+  assert.match(initiate, /active\nroadmaps that could apply/u);
   assert.match(initiate, /informed disclosure/u);
-  assert.match(review, /credible simpler complete alternative/u);
+  assert.match(review, /credible simpler-complete-/u);
+  assert.match(execute, /minimum sufficient implementation/u);
 });
 
 test('review completes one pass and findings cannot promote scope', async () => {
@@ -60,7 +67,7 @@ test('review completes one pass and findings cannot promote scope', async () => 
   assert.match(review, /Complete the material review pass/u);
   assert.match(review, /one consolidated response/u);
   assert.match(review, /finding never creates implementation, change, roadmap, or external scope/u);
-  assert.match(review, /newly introduced-defect/u);
+  assert.match(review, /one follow-up mutation -> review cycle only for a defect newly introduced or\nexposed/u);
 });
 
 test('operation classification covers effects without granting authority', async () => {
@@ -71,8 +78,11 @@ test('operation classification covers effects without granting authority', async
     assert.match(text, /OPERATE/u);
     assert.match(text, /calls? an API/u);
     assert.match(text, /notification/u);
-    assert.match(text, /grants? no (?:permission|authority)/u);
+    assert.match(text, /grants? no\s+(?:permission|authority)/u);
+    assert.match(text, /no (?:Governance Kit frame,\s+phase, or|governed frame and no Governance Kit phase or) development mode/u);
   }
+  assert.ok(governance.indexOf('classify any requested\naction as BUILD/CHANGE or OPERATE') < governance.indexOf('### 2. Find the current visible frame'));
+  assert.ok(kernel.indexOf('Before looking for a governed frame') < kernel.indexOf('Preserve the latest visible governed frame'));
 });
 
 test('improvement capture is canonical, sanitized, and non-writing', async () => {
@@ -82,7 +92,10 @@ test('improvement capture is canonical, sanitized, and non-writing', async () =>
   for (const text of [skill, guide, template]) assert.match(text, /Domestic0641\/openspec-governance-kit/u);
   assert.match(skill, /minimum relevant read-only evidence/u);
   assert.match(skill, /Do not write the packet to disk/u);
-  assert.match(guide, /credentials, personal data, private paths/u);
+  assert.match(guide, /credentials, personal data, private project identity/u);
+  assert.match(skill, /Governance Kit-owned or project-owned/u);
+  assert.match(skill, /stop without an official Kit packet/u);
+  assert.doesNotMatch(template, /project-owned|unresolved/iu);
   for (const heading of ['Evidence', 'Finding', 'Recommendation or next investigation', 'Limitations', 'Handoff']) assert.match(template, new RegExp(`## ${heading}`, 'u'));
 });
 
@@ -92,7 +105,11 @@ test('release identity and distributed skill inventory agree', async () => {
   assert.equal(metadata.version, '0.3.0');
   const skills = (await readdir('.agents/skills')).filter((name) => name.startsWith('osgk-'));
   assert.ok(skills.includes('osgk-improvement-capture'));
-  assert.match(await read('.openspec-kit/README.md'), /ten kit-delivered workflows/u);
+  for (const path of ['README.md', '.openspec-kit/README.md', '.agents/skills/osgk-manage-documentation/SKILL.md']) {
+    const content = await read(path);
+    assert.match(content, /distribution\.txt/u, `${path} lacks structural inventory owner`);
+    assert.doesNotMatch(content, /\b(?:eight|nine|ten)\b[^\n]*(?:workflow|skill)/iu, `${path} hard-codes workflow inventory`);
+  }
   assert.match(await read('.openspec-kit/distribution.txt'), /\.agents\/skills\/osgk-\*\//u);
 });
 
@@ -114,6 +131,10 @@ test('representative routing fixtures produce observable route and stop decision
   for (const fixture of fixtures.routes) assert.deepEqual(decideRoute(fixture.input), fixture.expected, fixture.name);
 });
 
+test('execution sufficiency implements the stable plan without re-scoping it', () => {
+  for (const fixture of fixtures.executionSufficiency) assert.deepEqual(decideRoute(fixture.input), fixture.expected, fixture.name);
+});
+
 test('roadmap lifecycle synchronization belongs to the causing phase', async () => {
   const standard = await read('.openspec-kit/standards/roadmaps.md');
   const execute = await read('.agents/skills/osgk-change-execute/SKILL.md');
@@ -127,10 +148,12 @@ test('representative capture fixtures sanitize, classify, and produce no side ef
   for (const fixture of fixtures.capture) {
     const packet = capture(fixture.input);
     assert.equal(packet.destination, fixture.expectedDestination, fixture.name);
+    assert.equal(packet.route, fixture.expectedRoute, fixture.name);
+    assert.equal(packet.packetPrepared, fixture.expectPacket, fixture.name);
     assert.deepEqual(packet.sideEffects, []);
     assert.equal(packet.evidence.some((item) => /token|credential|private path|customer|proprietary/iu.test(item)), false);
     assert.equal(Boolean(packet.limitation), fixture.expectLimitation);
-    assert.ok(packet.finding);
+    assert.equal(Boolean(packet.finding), fixture.expectPacket);
     assert.ok(packet.recommendation);
   }
 });

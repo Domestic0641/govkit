@@ -218,13 +218,6 @@ dispatches no reviewer.
 
 ## Stage 1 — inspect and challenge
 
-For Plan Review, independently test the parent-to-outcome and outcome-to-plan
-decisions against the canonical
-[minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result).
-Compare any credible simpler complete alternative across behavior,
-dependencies, risk, reversibility, documentation, proof, and roadmap effects.
-Do not recommend deletion merely to reduce files or tasks.
-
 Stage 1 inspects the scoped roadmap, plan, or delivery and its primary
 evidence. It checks:
 
@@ -236,6 +229,13 @@ evidence. It checks:
   documentation;
 - whether the result follows the owner's underlying intent without an
   over-literal or over-broad interpretation;
+- for Plan Review, whether the parent-to-outcome and outcome-to-plan decisions
+  satisfy the canonical [minimum-sufficiency
+  hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result),
+  including comparison with any credible simpler complete alternative across
+  behavior, dependencies, risk, reversibility, documentation, proof, and
+  roadmap effects without treating fewer files or tasks as sufficient by
+  itself;
 - assumptions, credible alternatives, failure paths, risks, proof, and direct
   effects; and
 - governance integrity, including authority, scope, evidence, checkpoint,
@@ -263,12 +263,11 @@ Stage 1 finding merely to carry human input into Stage 2.
 ## Stage 2 — assess, decide, and route
 
 Complete the material review pass before returning one consolidated response.
-Explicitly disposition every useful nonblocking opportunity as rejected,
-deferred, or eligible for a separately authorized preservation route. A
-finding never creates implementation, change, roadmap, or external scope by
-itself. Preserve the existing bounded recheck and newly introduced-defect
-follow-up rules; do not open recursive review merely because later learning is
-useful.
+A finding never creates implementation, change, roadmap, or external scope by
+itself. Reject a nonblocking opportunity when it is not useful. Defer it when
+it may be useful but is not part of this result; deferral creates no active
+scope. Preserve it in future ideas, an issue, a roadmap, or a change only
+through that route's separate authority.
 
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:

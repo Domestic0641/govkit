@@ -76,12 +76,6 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-Independently apply the shared minimum-sufficiency hierarchy to the roadmap or
-legitimate standalone parent-to-outcome decision and the outcome-to-plan
-decision. Test at least one credible simpler complete alternative when
-available, while retaining dependency closure, safe delivery, documentation,
-and truthful proof.
-
 1. Run Preflight in the presiding context, verify the target-specific review
    baseline and packet, and record `automatic` or `human` entry provenance.
    Missing or conflicting provenance stops without reviewer dispatch.
@@ -99,10 +93,12 @@ and truthful proof.
    agent CLI. If internal dispatch is unavailable, stop with the frozen manual
    packet and later validate its returned identity and output contract. The
    reviewer remains read-only and one-shot.
-4. Preserve reviewer and Explore findings with stable labels, sources,
-   evidence, limitations, remedies, and affected surfaces. Send eligible
-   supplied human input directly to Stage 2 under its original source and
-   qualified authority.
+4. Apply the shared Stage 1 inspection checklist, including its Plan Review
+   parent-to-outcome, outcome-to-plan, and credible simpler-complete-
+   alternative check. Preserve reviewer and Explore findings with stable
+   labels, sources, evidence, limitations, remedies, and affected surfaces.
+   Send eligible supplied human input directly to Stage 2 under its original
+   source and qualified authority.
 5. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.

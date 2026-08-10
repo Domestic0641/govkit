@@ -328,3 +328,79 @@ source-ready test package.
   remained one local commit ahead. Local Git cannot attribute that remote
   update. No tag contained the candidate, and no tarball publication or
   deployment was performed or observed.
+
+## Phase 1 documentation hardening execution
+
+- **Authority and reviewed plan:** The owner's 2026-08-10 review feedback and
+  attached “Phase 1 Handoff — V0.1 Documentation Release Hardening” were
+  assessed in `3e26a1e`, incorporated through Change Update `7702a43`, and
+  approved by bounded Plan Review at `fb1b03a`.
+- **Governance and workflow placement:** Action classification now precedes
+  governed-frame reconstruction and gives OPERATE an explicit exit. Roadmap
+  qualification precedes Change Initiate's authority declaration; Plan Review
+  sufficiency is a Stage 1 inspection; roadmap sufficiency and episode closure
+  occur in their authoring and review-close steps; Execute chooses the minimum
+  sufficient faithful implementation without re-scoping the reviewed plan;
+  and Stage 2 distinguishes inactive deferral from separately authorized
+  preservation without repeating convergence rules.
+- **Improvement reporting:** The human guide now owns only trigger, result,
+  privacy, no-write, and next-authorization orientation. The skill owns the
+  procedure, the template owns the Kit packet shape, and qualification is
+  Governance Kit-owned or project-owned with an unresolved stop. Project-owned
+  or unresolved observations create no official Kit packet, future idea,
+  roadmap item, change, file, or external write.
+- **Installed documentation:** The kit README is an owner-action front door;
+  Getting Started covers first installation, existing-roadmap work, and
+  standalone change work; maintainer packaging remains in release readiness.
+  Workflow inventory is structural rather than manually counted. The OpenSpec
+  integration guide describes current generated-skill projection and omits
+  future-installer and historical C01/C02 material. Reusable planning guidance
+  no longer names the retired change.
+- **Focused verification:** The affected behavior, documentation, integration,
+  distribution, and review-selection set passes 24/24; strict validation of
+  `prepare-first-usable-release` passes; managed `AGENTS.md` content is
+  byte-identical to its template; and `git diff --check` passes.
+
+### Documentation Fresh-Reader Check 2
+
+- **Profile/configuration:** `fresh-reader`; internal Codex subagent. The
+  actual model and reasoning settings were not independently exposed.
+  Read-only whole-document review over the materially changed human and agent
+  passages; no lifecycle review, implementation, testing, or acceptance.
+- **FR2-1 — high confidence, accepted:** BUILD/CHANGE versus OPERATE was still
+  classified after governed-frame reconstruction in full Governance. The
+  classification and OPERATE exit now occur before frame discovery, and the
+  managed kernel presents classification before frame preservation.
+- **FR2-2 — medium confidence, accepted:** Shared boundary prose implied Plan
+  Review owned objective-to-sequence judgment although Roadmap Develop Review
+  owns that decision. The ownership statement now distinguishes roadmap
+  objective-to-sequence review from Plan Review's parent-to-outcome,
+  outcome-to-plan, roadmap-alignment, and simpler-alternative checks.
+- **FR2-3 — medium confidence, accepted:** The improvement template still
+  offered project-owned and unresolved classifications despite the narrowed
+  Kit-packet route. The template is now Kit-only; project-owned and unresolved
+  outcomes stop in the skill without producing the template.
+- **FR2-4 — low confidence, accepted:** One OpenSpec integration paragraph had
+  a sentence fragment caused by wrapping. The paragraph was repaired without
+  changing its current-state meaning.
+- **Result:** Representative OPERATE, multi-roadmap, Plan Review, Execute,
+  project-owned improvement, unresolved improvement, and first-installation
+  requests were otherwise understandable and correctly routed. No advisory
+  comment remains undisposed.
+- **Limitations:** The reader did not run commands, inspect package output,
+  decide lifecycle acceptance, or prove external-state absence. Those claims
+  require the execution and package gates below.
+
+### Replacement source gate
+
+- **Runtime:** Node `v22.22.2` and exact OpenSpec `1.8.0`.
+- **Strict validation:** `openspec validate --specs --strict --json` passes all
+  accepted specifications; `openspec validate --changes --strict --json`
+  passes the one supported active change. Long-requirement notices are
+  informational only.
+- **Complete source suite:** `node --test tests/*.test.mjs` passes 82/82 in
+  220,210 ms after the final fresh-reader corrections.
+- **Other gates:** The retired `strengthen-project-exploration` change is
+  absent and `git diff --check` passes. This invalidates all earlier package
+  identities for release-candidate use and requires a replacement immutable
+  source-ready checkpoint and exact-package disposable proof.

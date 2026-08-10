@@ -31,6 +31,3 @@ authoring conversation or private reasoning. Explore:
 Explore does not disposition, route, authorize, write a review record, or
 checkpoint. Stage 2 owns those actions. This narrow composition
 does not expand ordinary Explore.
-
-The pending `strengthen-project-exploration` change is an extension point, not
-part of this delivery. Requalify it against this boundary before execution.

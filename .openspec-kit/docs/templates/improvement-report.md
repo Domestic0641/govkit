@@ -6,7 +6,8 @@
 
 ## Likely owner
 
-`<consumer project | Governance Kit | OpenSpec | harness or model | environment or tooling | unresolved>`
+`Governance Kit` — use this template only after the capture workflow supports
+Governance Kit ownership.
 
 ## Observed and expected behavior
 
@@ -40,6 +41,6 @@ Expected: `<contract or documented result>`
 
 ## Handoff
 
-Proposed destination: `<Domestic0641/openspec-governance-kit only when Governance Kit ownership is supported; otherwise the owning project/tool route or unresolved>`
+Proposed destination: `<Domestic0641/openspec-governance-kit; use this template only after Governance Kit ownership is supported>`
 
 `<manual copy instructions and, if available, separately authorized GitHub integration route; do not submit during preparation>`

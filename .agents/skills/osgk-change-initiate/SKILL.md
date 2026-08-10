@@ -51,6 +51,26 @@ not load it merely because it is listed.
 - Installed `openspec-new-change`: the exceptional item-by-item path, followed
   by `openspec-continue-change` until the first plan is complete.
 
+## Qualify the roadmap relationship
+
+Before the authority gate, compare the proposed durable work with the active
+roadmaps that could apply. A repository may have several active roadmaps for
+independent objectives; this change still needs one exact selected roadmap and
+item, or one legitimate standalone parent.
+
+Compare objective, next usable state, items, sequence, dependencies,
+boundaries, and overlap. Use the ordinary roadmap route when one applies. If
+more than one roadmap materially applies and the selected relationship cannot
+be resolved exactly, stop for Roadmap Develop or an owner decision before
+declaring planning authority.
+
+A standalone route remains available only after the owner receives and
+explicitly decides an informed disclosure covering relationship, sequencing,
+dependencies, overlap, divergence, risks, and omitted roadmap lifecycle
+effects. Record that decision. If no roadmap applies, record the legitimate
+standalone parent. An uninformed or absent bypass decision stops before the
+authority declaration, scaffold, or artifact mutation.
+
 ## Authority gate and declaration
 
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
@@ -68,16 +88,6 @@ with these exact values:
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Procedure
-
-0. Before scaffolding or artifact mutation, compare the proposed durable work
-   with every applicable active roadmap's objective, next usable state, items,
-   sequence, dependencies, boundaries, and overlap. Use the ordinary roadmap
-   route when one applies. A standalone route remains available only after the
-   owner receives and explicitly decides an informed disclosure covering the
-   relationship, sequencing, dependencies, overlap, divergence, risks, and
-   omitted roadmap lifecycle effects. Record that decision. If no roadmap
-   applies, record the legitimate standalone parent and continue normally; if
-   a bypass decision is uninformed or absent, stop before mutation.
 
 1. For a new target, run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap

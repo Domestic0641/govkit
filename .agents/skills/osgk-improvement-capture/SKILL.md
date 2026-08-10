@@ -9,20 +9,27 @@ description: Prepare a sanitized, issue-ready OpenSpec Governance Kit improvemen
 
 Read the canonical [reporting guide](../../../.openspec-kit/docs/improvement-reporting.md)
 and [template](../../../.openspec-kit/docs/templates/improvement-report.md).
-Classify likely ownership as consumer project, Governance Kit, OpenSpec,
-harness or model, environment or tooling, or unresolved. Gather only the
-minimum relevant read-only evidence. A project-local request stays with the
-project and follows the lifecycle-owner map in
-[Governance](../../../.openspec-kit/GOVERNANCE.md#4-determine-the-mode-and-current-lifecycle-owner);
-speculative learning is not active roadmap or change scope.
+Gather only the minimum relevant read-only evidence and classify the
+observation as Governance Kit-owned or project-owned. Governance Kit ownership
+requires evidence that installed Kit behavior or guidance caused the problem.
+Project-owned behavior, configuration, or policy stays with the project's
+current operational or lifecycle owner under
+[Governance](../../../.openspec-kit/GOVERNANCE.md#4-determine-the-mode-and-current-lifecycle-owner).
+Return that route and stop without a Kit packet. It does not automatically
+become a future idea, roadmap item, or change.
+
+If the evidence supports neither classification, return `unresolved`, name
+the minimum safe investigation, and stop without an official Kit packet or
+repository destination. Do not invent additional ownership categories merely
+to force a handoff.
 
 ## Prepare the packet
 
-Apply the canonical template. Sanitize credentials, personal data, private
-repository paths and names, proprietary content, and unrelated logs. Separate
-observed evidence from findings and recommendations. If decisive evidence
-cannot be shared safely, state the limitation instead of claiming unsupported
-reproducibility.
+Only after Governance Kit ownership is supported, apply the canonical
+template. Sanitize credentials, personal data, private repository paths and
+names, proprietary content, and unrelated logs. Separate observed evidence
+from findings and recommendations. If decisive evidence cannot be shared
+safely, state the limitation instead of claiming unsupported reproducibility.
 
 Return:
 
