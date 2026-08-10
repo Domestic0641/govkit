@@ -967,3 +967,63 @@ claimed.
 - **Disposition:** Task 7.3 and the extended Automated Evidence 3/source
   portion of Evidence 5 are complete. Owner-observed outcomes remain tasks
   7.4–7.8 and do not yet constitute Human Acceptance.
+
+## Owner-observed new-project outcome
+
+- **Transcript:** The owner invoked final artifact
+  `domestic0641-osgk-0.3.0.tgz` against a genuinely absent local path, reviewed
+  creation disclosure `0d292f377fe60c422931f11ecc7e766aa9d56b97b2708ad231aa01d83ba0428c`,
+  typed the first `approve`, reviewed install disclosure
+  `511c20e58419f9661cf49dd9bc6e818e847fec707c7d54fce0ca899bdbda4718`,
+  and typed the second `approve`. The utility reported
+  `success/create-and-install` and successful temporary-source cleanup.
+- **Independent target proof:** The resulting repository is clean on `main`,
+  has no remote, and contains exactly two commits: creation checkpoint
+  `47a50fcf2657ad22ebb83d3b19a8885eef294af7` and installation checkpoint
+  `3f76434c2439006a02cac3cbf3c38d56a26935bb`. Its v2 installed state records
+  package source commit `92e7de84c4ecc36d3c4f617346e5fbc816edc1e8`, tree
+  `ecccf556ba73b86a307f1b1050d0be442d456aa9`, applied-from creation checkpoint,
+  and public plan
+  `99e8f619ad511d8799bec06e2e5b2ef0ed89e068905544c1ac724f9ad1a9b84a`.
+- **Disposition:** Task 7.4 is complete and supports Human Acceptance 1 and 4
+  after Change Review. It does not itself claim formal Human Acceptance.
+
+## Finance governed-action proof after upgrade
+
+- **Session chain:** Fresh VS Code/Codex sessions rooted at the upgraded Finance
+  worktree loaded the installed managed `AGENTS.md` kernel and invoked the
+  installed `osgk-change-initiate`, Plan Review, `osgk-change-execute`, Change
+  Review, and Change Complete workflows for standalone change
+  `add-dashboard-graphs`. Session records preserve separate initiation,
+  isolated plan review, execution, isolated delivery review, bounded
+  correction/recheck, explicit owner `accept`, and completion/archive. The
+  delivery reviewer found a real test-proof gap; governance routed and resolved
+  it before acceptance rather than treating the initial implementation as
+  complete.
+- **Runtime/discovery:** Finance remains a clean v2 installation of source
+  `ea1847e349ae540bc2b724ea8c759840e93134f6`; exact OpenSpec 1.8.0 reports a
+  healthy Finance root with no Doctor entries. Ten generated `openspec-*` and
+  nine installed `osgk-*` workflows are discoverable. The committed installed-
+  state blob at current `HEAD` remains
+  `9066aa6fe36fee03f86e426f31d473e3e89049fd`.
+- **Lifecycle checkpoints:** Plan `d4876d7`; initial delivery `2fbf54a`; review
+  finding `dab3c9b`; bounded proof correction `713f498`; stable review
+  `be53088`; completion/archive `b62ca51af2cf306f22ac56141297a495a69ec432`.
+  Final status is clean on retained branch `codex/toolkit-installation`.
+- **Artifact proof:** The archive contains proposal, design, delta, tasks,
+  plan-review, and delivery evidence; all eight tasks are complete. Completion
+  synchronized two `dashboard-graphs` requirements into the accepted spec.
+  Independent rerun passed all 9/9 focused dashboard tests and strict accepted-
+  spec validation. The complete diff from the upgrade checkpoint changes only
+  three dashboard product/documentation/test paths plus governed OpenSpec plan,
+  evidence, archive, and accepted-spec paths; `git diff --check` passes.
+- **Human evidence limitation:** The required desktop/narrow browser check is
+  owner-reported as `Pass.` because no browser executable was available to the
+  agent. The archive states that limitation and records the later explicit
+  post-review `accept` separately. Session inspection validates the recorded
+  workflow and repository artifacts, not the unavailable visual observation
+  itself.
+- **Disposition:** Task 6.5 is complete. This is direct evidence that the
+  upgraded kit can govern a legitimate product change through planning,
+  independent review, execution, correction, acceptance, spec synchronization,
+  archive, and completion without altering installed-kit provenance.
