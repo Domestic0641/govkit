@@ -1472,3 +1472,93 @@ historical evidence and is not the current recommendation.
   Change Initiate and Plan Review. No OpenSpec artifact, accepted spec, archive,
   source implementation, external project, tag, push, publication, or
   deployment changed in this run.
+
+## Bound active roadmap-review working context
+
+- **Run:** `roadmap-develop-bound-active-review-context-2026-08-10`.
+- **Entry and authority:** Automatic Roadmap Review from Roadmap Develop
+  Authoring at working commit `74cc32e`. The attached owner Direction
+  authorized only a bounded correction to the reviewed V0.1 strategy: add
+  launch-hardening ownership for usable active roadmap-review context, clarify
+  release terminology and the green release baseline, preserve broader
+  post-launch optimization, and stop before exploration disposition, planning,
+  or implementation.
+- **Immutable base and review baseline:** Clean synchronized `main` at
+  `e1c1cf77913f61a5ba2307a1b005513659407cd6`, which contains the prior Deep
+  reviewed first-usable-release strategy. The working diff changed only the
+  canonical roadmap and `future-ideas.md`; item identity, status, sequence,
+  dependencies, review semantics, and exact next action remained stable.
+
+### Preflight and Stage 1
+
+- **Coverage:** `bounded`. Every changed surface and direct effect is known.
+  The correction adds one launch prerequisite to item 11 and clarifies two
+  existing release claims without reframing the objective or invalidating the
+  prior review baseline. The 1,474-line active review record directly supports
+  the manageability problem; file length alone did not determine coverage.
+- **Rigor:** `Verification`. The result is narrow, reversible, directly
+  supported, and has no external or destructive effect. It introduces no new
+  review behavior, lifecycle route, technical subsystem, or credible competing
+  launch approach. Automatic bounded Roadmap Review therefore used
+  context-integrated Stage 1 and dispatched no isolated reviewer.
+- **Minimum sufficiency:** One current review file plus durable closed episodes
+  under a simple `roadmaps/reviews/archive/` shape and a direct active pointer
+  or index is enough to preserve usable working context and recoverable
+  history. Git history remains evidence but not the sole usable locator.
+  Databases, caches, retrieval engines, numerical budgets, compaction
+  frameworks, and generalized plan-review/findings/evidence treatment have no
+  current requirement and remain outside launch scope.
+- **Protected meaning:** Review Preflight, Stage 1, Stage 2, target-specific
+  baselines, findings, dispositions, correction cycles, and durable evidence
+  semantics remain unchanged. The correction changes only where closed
+  roadmap-review episodes are kept by default and how readers locate them.
+- **Release identity:** `.openspec-kit/package/package.json` declares `0.3.0`,
+  and supported getting-started commands use the matching package name. No Git
+  tag exists. The roadmap now names “first usable release” as the conceptual
+  product state and `0.3.0` as the evidence-supported planned release
+  identifier without claiming that a release or tag already exists.
+- **Release validation:** Strict validation passes all 14 accepted
+  specifications. Repository-wide strict validation passes 14/15 items and is
+  blocked only by the active zero-task `strengthen-project-exploration` change,
+  whose four modified deltas omit accepted scenarios. The live complete source
+  suite passes 68/72; all four failures are the already recorded packaged-
+  bootstrap `runtime-preflight-failed` defect. These facts support an actually
+  green launch gate rather than an intentionally dispositioned non-green
+  release baseline.
+
+#### Review Finding 1: The green-baseline wording retained an avoidable scope qualifier
+
+- **Evidence:** Authoring required that no known “in-scope” product
+  inconsistency remain. That phrase could imply a known inconsistency elsewhere
+  in the product is compatible with release, contrary to the requested
+  internally consistent release baseline.
+- **Disposition:** `accept`; local wording correction. The roadmap now requires
+  that no known product inconsistency remain across the release surfaces. This
+  does not expand item 11 beyond the product, distribution, documentation,
+  validation, package, and release surfaces it already owns.
+
+### Stage 2 result and bounded recheck
+
+- **Correction and record paths:**
+  `roadmaps/openspec-governance-kit-v1-roadmap.md`,
+  `roadmaps/future-ideas.md`, and this existing roadmap review record. No
+  support brief changed because none owns or contradicts the corrected
+  launch-hardening requirement.
+- **Bounded recheck:** The roadmap now states the active-versus-closed split,
+  preferred simple file/archive shape, direct locator, preserved review
+  semantics and baseline, roadmap-review-only scope, rejected machinery, actual
+  `0.3.0` identifier, and fully green launch gate. `future-ideas.md` retains
+  broader review and context optimization after launch. Item 11 remains one
+  coherent Proposed outcome behind the same exploration-retirement gate, and
+  the exact next governed action is unchanged.
+- **Validation:** `openspec validate --specs --strict --json` passes 14/14;
+  `openspec validate --all --strict --json` truthfully remains 14/15 because of
+  the unchanged exploration plan; `node --test tests/*.test.mjs` truthfully
+  remains 68/72 because of the unchanged bootstrap defect; and
+  `git diff --check` passes. Documentation-only roadmap changes do not alter
+  those product results.
+- **Result and limitation:** Stable reviewed bounded correction with no
+  remaining finding or owner decision inside this scope. This run records the
+  new launch requirement in the currently required existing review record; it
+  does not implement the future archive split, dispose of exploration, create
+  an OpenSpec plan, modify product behavior, or authorize release effects.

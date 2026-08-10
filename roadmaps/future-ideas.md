@@ -121,9 +121,12 @@ owner approval; validity or usefulness alone does not promote it.
 - **Possible value:** Reduce repeated reads and correction-loop cost while
   preserving complete material finding passes, consolidated correction
   batches, bounded rechecks, target/baseline isolation, and truthful review.
-- **Why not now:** Launch hardening owns the missing convergence rules. It does
-  not need a context service, review cache, numerical budget, or new reviewer
-  architecture before production sessions show a recurring bottleneck.
+- **Why not now:** Launch hardening owns only the bounded active-versus-closed
+  roadmap-review history split needed for usable working context. Broader
+  optimization across review packets, plan reviews, findings, evidence, or
+  lifecycle context does not need a context service, review cache, numerical
+  budget, compaction framework, or new reviewer architecture before production
+  sessions show a recurring bottleneck.
 - **Reconsider when:** Owner-selected source and installed sessions show
   repeated material latency, context exhaustion, duplicate findings, or
   non-convergence after the V0.1 rules are in use. Prefer instruction and

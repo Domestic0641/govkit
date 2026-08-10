@@ -13,10 +13,13 @@
 
 ## Next usable state
 
-V0.1 is the first source release from which a project owner can install the
-kit or upgrade a recognized current installation, use the normal governed
-lifecycle for project development, and operate already accepted project
-capabilities without entering Governance Kit development. The release must:
+The **first usable release** is the roadmap's V0.1 product-state concept. The
+supported package evidence identifies its actual release identifier as
+`0.3.0`; V0.1 does not imply a separate `0.1.0` package or tag. From that
+release, a project owner can install the kit or upgrade a recognized current
+installation, use the normal governed lifecycle for project development, and
+operate already accepted project capabilities without entering Governance Kit
+development. The release must:
 
 - apply one shared minimum-sufficiency doctrine at the roadmap, change-outcome,
   complete-plan, and review boundaries without duplicating a scope checklist;
@@ -25,6 +28,9 @@ capabilities without entering Governance Kit development. The release must:
 - let an installed user turn an observed Governance Kit problem into a
   sanitized, evidence-backed, issue-ready report without telemetry, automatic
   kit mutation, or automatic roadmap or change promotion;
+- keep the active roadmap-review record usable as current working context while
+  making closed review episodes durably and directly locatable outside the
+  default context;
 - keep useful deferred ideas durable but outside active strategy until Roadmap
   Develop qualifies and the owner approves them;
 - present one internally consistent product, distribution, getting-started,
@@ -66,8 +72,11 @@ evidence-backed near-term consumer.
   obligation; this roadmap controls if either snapshot differs.
 - The project-owned
   [`roadmap review record`](openspec-governance-kit-v1-review.md) preserves
-  Roadmap Develop governed workflow runs, findings, dispositions, validation, and limitations
-  without mixing operational review history into the strategic support brief.
+  Roadmap Develop governed workflow runs, findings, dispositions, validation,
+  and limitations without mixing operational review history into the
+  strategic support brief. It currently accumulates closed episodes in one
+  active file; item 11 must bound that default working context while retaining
+  direct durable access to its history.
 - `establish-governance-core`, `add-change-planning-actions`,
   `add-change-delivery-actions`, `repair-roadmap-transition-recovery`, and
   `simplify-governance-controls` are accepted and archived. Together they
@@ -598,6 +607,15 @@ evidence-backed near-term consumer.
   recheck, correction-cycle, and effectively-new rules unchanged; add only the
   missing explicit rule that useful nonblocking opportunities are captured for
   later and no finding promotes itself into active roadmap scope.
+  Keep the active roadmap-review record limited to current usable working
+  context. Move closed review episodes to durable non-default history, with an
+  active pointer or index that locates them without relying on Git history as
+  the only usable locator. Prefer the simple existing review file plus
+  `roadmaps/reviews/archive/` shape; preserve review meaning and the current
+  target-specific baseline rather than introducing a database, cache,
+  retrieval engine, numerical budget, or compaction framework. Limit this
+  requirement to roadmap-review history; generalized plan-review, findings,
+  evidence, or context optimization remains post-launch work.
   Define BUILD/CHANGE versus OPERATE without creating an operation phase or
   granting operational authority. Provide a documented, copyable,
   privacy-bounded improvement-report route and clarify project idea, product
@@ -605,8 +623,10 @@ evidence-backed near-term consumer.
   Correct the observed packaged-bootstrap/source-validation defect, reconcile
   product-facing documentation and the canonical distribution inventory, and
   prepare one verified `0.3.0` package/release candidate tied to its immutable
-  source commit. Give every required validation an honest supported terminal
-  result before release.
+  source commit. Release only from an actually green baseline: all accepted
+  specifications and every supported active change pass strict validation,
+  required source checks pass, the obsolete exploration plan is absent, and
+  no known product inconsistency remains across the release surfaces.
 - **Boundaries:** No new skill unless existing contracts and documentation
   cannot deliver the required behavior; no separate scope-analysis artifact,
   complexity score, strategy database, numerical review budget, operation
@@ -682,13 +702,19 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
   surfaces. After launch, initiate a new roadmap-driven exploration outcome
   from current contracts rather than executing or cosmetically validating the
   obsolete plan.
-- Use the existing package version `0.3.0` as the first release identity. It is
+- Use the existing package version `0.3.0` as the first usable release's actual
+  release identity. It is
   already consistent across package metadata and getting-started commands;
   renumbering to `0.1.0` would add churn without product value. V0.1 names the
   first usable product state, not a second conflicting package version. A
   simple `v0.3.0` tag or release tied to the final immutable accepted commit is
   sufficient after launch hardening; tagging, push, and publication remain
   separate owner-authorized effects.
+- Treat roadmap-review history manageability as narrow pre-launch hardening,
+  not a review redesign. Preserve one active current record and a direct index
+  to durably archived closed episodes. Keep the broader questions of review
+  packets, other lifecycle records, context optimization, caches, retrieval,
+  and compaction in the post-launch learning queue.
 
 - Preserve the V1 objective and add two pre-installation prerequisites rather
   than creating a new objective. The identified problems affect the
