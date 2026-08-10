@@ -761,3 +761,31 @@ action is a separately invoked Change Execute after its overlap gate confirms
 how to preserve the existing getting-started edit. This review grants no
 implementation, GitHub write, Human Acceptance, tag, push, publication, or
 deployment authority.
+
+## Checkpoint reconciliation after concurrent publication
+
+The checkpoint expectation above was superseded while its exact record path
+was staged. A concurrent process created and pushed
+`b35a6fdc34c004f084f522e9ed1ff3760afe45a9` with parent
+`b41deea081ee9a453fd62399a92e843e905bed5e`. That published commit contains:
+
+- the staged bounded Plan Review record; and
+- the separately authored `.openspec-kit/docs/getting-started.md` edit.
+
+The concurrent commit message is `documetnation update: package creation`; it
+is not the intended record-only `update:` checkpoint. Publication makes both
+`b41deea` and `b35a6fd` unsafe to amend. This record-only `update:` successor
+therefore preserves the actual predecessor, publication, path composition, and
+limitation without rewriting history or changing the documentation.
+
+The getting-started edit is not credited as implementation, review, or release
+evidence for `prepare-first-usable-release`. Its content is compatible with the
+plan's future package-orientation work on inspection, but Change Execute must
+still treat it as inherited state, reconcile it with the approved tasks, and
+run the required documentation and fresh-reader proof.
+
+The bounded Plan Review result remains stable because the concurrent document
+does not change proposal, specification, design, task, evidence, acceptance,
+roadmap, permission, privacy, or external-effect meaning. The trusted final
+plan checkpoint is this linked record-correction successor, not the earlier
+expected record-only commit.
