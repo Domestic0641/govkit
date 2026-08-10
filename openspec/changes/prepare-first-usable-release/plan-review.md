@@ -789,3 +789,25 @@ does not change proposal, specification, design, task, evidence, acceptance,
 roadmap, permission, privacy, or external-effect meaning. The trusted final
 plan checkpoint is this linked record-correction successor, not the earlier
 expected record-only commit.
+
+## Change Update — mechanical roadmap lifecycle synchronization
+
+- **Direction:** On 2026-08-10 the owner selected `update now` for Change
+  Review Finding 3 and directed that roadmap status caused by Change Initiate
+  or Change Execute be updated by that workflow phase without a separate
+  Roadmap Develop action.
+- **Roadmap predecessor:** `5db4384` records the bounded Roadmap Review result:
+  Initiate owns Ready-to-Active activation and its Execute pointer; Execute
+  keeps the item Active and advances its pointer to Change Review; Complete
+  owns accepted completion; ambiguity remains Roadmap Develop work.
+- **Exact plan correction:** The proposal and design add the phase-owned
+  mechanical transition, the new `change-execution` delta specifies its limits
+  and stops, and tasks 10.1–10.3 add implementation, representative proof,
+  replacement release-candidate evidence, and return to Change Review.
+- **Preserved meaning:** The accepted Change Initiate activation requirement,
+  standalone route, strategic Roadmap Develop ownership, Change Complete
+  acceptance ownership, release identity, Human Acceptance gates, and all
+  other approved scope remain unchanged.
+- **Authority boundary:** This update grants no publication, push, tag,
+  deployment, acceptance, completion, unrelated roadmap mutation, or external
+  effect.

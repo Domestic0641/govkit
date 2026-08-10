@@ -83,6 +83,23 @@ none applies. A repository-wide mandatory-roadmap rule was rejected because it
 would turn the preference into a lifecycle lock and erase legitimate
 change-driven work.
 
+### 2A. The phase that causes an unambiguous lifecycle transition owns it
+
+Roadmap-linked Change Initiate already owns the mechanical transition from a
+Ready item to an Active item whose canonical next action is Change Execute.
+Completed Change Execute will symmetrically keep that selected item Active and
+advance only its canonical next-action pointer to Change Review in the same
+delivery checkpoint. Neither transition requires a separate Roadmap Develop
+invocation because it records the direct, predetermined consequence of the
+phase rather than changing roadmap strategy.
+
+Standalone changes receive no roadmap effect. If the selected item, required
+status, next action, sequencing, or consequence is ambiguous or would change
+strategy, the workflow stops the mechanical update and routes the question to
+Roadmap Develop. Change Complete remains the owner of accepted completion and
+successor selection. A universal roadmap updater was rejected because it would
+separate causation from evidence and could mutate unrelated roadmap meaning.
+
 ### 3. Review hardening extends, but does not redesign, shared review
 
 The accepted shared review contract already owns complete-pass inspection,

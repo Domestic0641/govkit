@@ -63,3 +63,9 @@
 - [x] 9.6 Record post-package evidence and review-record writes in one explicitly linked consolidated `execute:` successor under the Operations unsafe-to-amend exception; never relabel the package as bound to that successor.
 - [x] 9.7 Recheck all product-facing release surfaces for one internally consistent `0.3.0` identity and green-baseline claim, confirm no tag/push/publication/deployment occurred, and prepare the stable-labeled evidence and acceptance packet for Change Review. If candidate proof fails, discard stale evidence, correct the source, create a new source-ready checkpoint, and rebuild.
 - [x] 9.8 State in the handoff that Human Acceptance occurs only after independent Change Review and before explicit acceptance, and that any separately authorized release action must rebuild and revalidate from the final accepted/taggable commit rather than publish the source-ready test package.
+
+## 10. Synchronize roadmap lifecycle state in the causing workflow
+
+- [ ] 10.1 Update the roadmap standard and `osgk-change-execute` so a completed roadmap-linked execution keeps only its selected item Active and advances its canonical next-action pointer to Change Review in the same delivery checkpoint; preserve Change Initiate's existing activation rule and Change Complete's acceptance ownership.
+- [ ] 10.2 Add representative fixtures for Initiate activation, Execute-to-Review pointer advancement, standalone execution with no roadmap mutation, and an ambiguous transition that stops and routes to Roadmap Develop.
+- [ ] 10.3 Run affected documentation and fresh-reader checks, strict OpenSpec validation, the complete source suite, package identity proof, and exact-package disposable installation; record replacement evidence and return the corrected delivery to Change Review.

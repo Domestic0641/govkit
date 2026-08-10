@@ -17,6 +17,10 @@ automation or repeating accepted installation and upgrade proof.
 - Admit durable work against an applicable active roadmap by default while
   preserving an informed, explicit owner decision to proceed as a standalone
   change.
+- Make unambiguous roadmap lifecycle synchronization part of the phase that
+  causes it: Change Initiate activates the selected item and points to Change
+  Execute, while completed Change Execute keeps it Active and points to Change
+  Review. Strategic or ambiguous changes still route through Roadmap Develop.
 - Preserve the existing proportional two-stage review architecture while
   making complete-pass batching, simpler-alternative challenge, consolidated
   return, and non-promoting capture of useful later opportunities explicit.
@@ -54,6 +58,9 @@ automation or repeating accepted installation and upgrade proof.
 - `change-initiation`: Check an outcome against its roadmap or legitimate
   standalone parent, minimize the complete plan against that outcome, and
   require an informed explicit bypass when an applicable roadmap is not used.
+- `change-execution`: For roadmap-linked delivery, advance only the selected
+  item's canonical next-action pointer to Change Review in the same completed
+  execution checkpoint, without requiring a separate Roadmap Develop action.
 - `plan-review`: Independently challenge outcome and plan sufficiency,
   including credible simpler alternatives, before declaring a plan stable.
 - `governed-review`: Complete the material review pass before returning one
@@ -70,7 +77,8 @@ automation or repeating accepted installation and upgrade proof.
 - Governance and standards: the shared change-boundary doctrine, roadmap,
   review, operational-boundary, evidence, and documentation guidance.
 - Workflow surfaces: `osgk-roadmap-develop`, `osgk-change-initiate`,
-  `osgk-plan-review`, and the new thin `osgk-improvement-capture`, plus only
+  `osgk-change-execute`, `osgk-plan-review`, and the new thin
+  `osgk-improvement-capture`, plus only
   the smallest directly affected shared review and managed-agent guidance.
 - Product learning and documentation: a project-neutral improvement-report
   guide and template, agent-facing capture route, explicit maintenance-inbox
