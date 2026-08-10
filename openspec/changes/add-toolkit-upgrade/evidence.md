@@ -1169,3 +1169,31 @@ claimed.
   immutable package evidence, Finance proof, owner-observed outcome evidence,
   and this bounded test-harness correction. Control passes automatically to
   Change Review Preflight.
+
+## Change Review return: material correction required
+
+- **Preflight:** Exact OpenSpec 1.8.0 admission passed with healthy Doctor,
+  complete `spec-driven` artifacts, and 57/57 tasks complete. Automatic entry
+  from clean checkpoint `a7acbc6` was classified effectively new because this
+  is the first whole-delivery review of the interacting package, trust,
+  mutation, recovery, documentation, and real-target result.
+- **Reviewer selection:** Current Codex configuration resolved unambiguously as
+  Producer `gpt-5.6-sol` low. The profile table selected and requested one
+  read-only `gpt-5.6-sol` medium Stage 1 reviewer. The internal reviewer ran
+  once and returned a labeled advisory packet; actual host configuration was
+  consistent with the requested selection.
+- **Independent verification:** The reviewer independently observed 57/57
+  tasks, 69/69 tests, strict validation, clean whitespace, and the documented
+  tarball size, digest, four-entry inventory, and source commit/tree. Presiding
+  archive-applicability review confirmed every accepted scenario remains in
+  the six modified installation requirements; the upgrade spec is added.
+- **Findings:** Stage 1 identified and Stage 2 confirmed three material gaps:
+  contradictory v2 installed-state requirements, dropped failure-ledger fields
+  at the public CLI, and missing submodule rejection at package/acquisition
+  boundaries. Full assessments and dispositions are in `findings.md`.
+- **Route/limitations:** All three findings are accepted with no roadmap
+  change. One combined plan correction must precede implementation. Existing
+  owner observations remain evidence for unaffected outcomes but Human
+  Acceptance is not yet requested or inferred. No delivery, plan, roadmap,
+  acceptance, completion, archive, push, publication, or deployment mutation
+  occurred during review.
