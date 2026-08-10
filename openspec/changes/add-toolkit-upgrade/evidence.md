@@ -1027,3 +1027,24 @@ claimed.
   upgraded kit can govern a legitimate product change through planning,
   independent review, execution, correction, acceptance, spec synchronization,
   archive, and completion without altering installed-kit provenance.
+
+## Owner-observed already-current outcome
+
+- **Invocation/result:** The owner repeated the final package command against
+  the clean repository created and installed in the preceding observation.
+  Package/source verification, contained canary, and complete target assessment
+  passed. The utility recommended `already-current`, displayed no mutation
+  disclosure, requested no approval, safely removed its temporary source, and
+  returned status/route `already-current` for source commit
+  `92e7de84c4ecc36d3c4f617346e5fbc816edc1e8` and tree
+  `ecccf556ba73b86a307f1b1050d0be442d456aa9`.
+- **Independent no-op proof:** The target remains clean on `main` at
+  `3f76434c2439006a02cac3cbf3c38d56a26935bb`, tree
+  `bace53fcf4e0a25ee935475913b8a1b734eebff8`, with exactly the same two
+  creation/installation commits, no remote, and one unchanged worktree. Its
+  committed installed-state blob remains
+  `9cbed03b7be103ae177ed977a1ca9562a997768d`; v2 source, applied-from checkpoint,
+  and public plan are unchanged. No checkpoint was created.
+- **Disposition:** Task 7.7 is complete and supplies the already-current
+  observation for Human Acceptance 4 after Change Review. Formal Human
+  Acceptance remains unclaimed.
