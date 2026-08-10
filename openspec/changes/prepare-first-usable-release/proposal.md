@@ -50,10 +50,14 @@ automation or repeating accepted installation and upgrade proof.
   correction transitions, and keep Getting Started focused on the three
   supported owner journeys while moving maintainer packaging to release
   readiness.
-- Require explicit owner confirmation before an agent-selected interpretation
-  changes protected meaning. Feedback-derived Plan Review must summarize the
-  corrected plan and stop before Execute unless the owner already approved the
-  exact meaning and sequence. Clarify agent-owned governance activation,
+- Put one protected-planning confirmation rule in the planning standard and
+  reference it thinly from Roadmap Develop, Change Initiate, and Change Update.
+  Before any of those skills writes new or corrected protected meaning, the
+  agent must summarize the proposed and preserved meaning, affected surfaces
+  and consequences, proof impact, and authorized sequence for exact owner
+  confirmation. Feedback-derived Plan Review must summarize the corrected plan
+  and stop before Execute unless the owner already approved the exact meaning
+  and sequence. Clarify agent-owned governance activation,
   objective-to-change-outcome terminology, human-first OpenSpec guidance, and
   direct package download/build plus agent prompts for new, existing, and
   upgrade installation paths.
@@ -74,12 +78,14 @@ automation or repeating accepted installation and upgrade proof.
 
 - `roadmap-development`: Apply minimum sufficiency at the objective sequence
   boundary, keep active roadmap-review context usable through directly
-  locatable archived episodes, and inspect/adopt only relevant active
+  locatable archived episodes, confirm the canonical protected-planning
+  summary before strategy writes, and inspect/adopt only relevant active
   improvement packets while preserving their archived support value.
 - `change-initiation`: Check a change outcome against its roadmap objective/item
   or legitimate standalone owner objective, inspect linked or clearly relevant
-  improvement packets, minimize the complete plan against that outcome, and
-  require an informed explicit bypass when an applicable roadmap is not used.
+  improvement packets, return the canonical change-framing summary before
+  scaffold or artifact writes, minimize the complete plan against that outcome,
+  and require an informed explicit bypass when an applicable roadmap is not used.
 - `change-execution`: For roadmap-linked delivery, advance only the selected
   item's canonical next-action pointer to Change Review in the same completed
   execution checkpoint without requiring a separate Roadmap Develop action,
@@ -90,8 +96,10 @@ automation or repeating accepted installation and upgrade proof.
   summarize protected-meaning corrections and stop before Execute without
   exact prior execution-sequence authority.
 - `governed-review`: Complete the material review pass before returning one
-  consolidated response and preserve useful nonblocking opportunities without
-  allowing findings to promote themselves into active scope.
+  consolidated response, route consequential feedback through the canonical
+  protected-planning confirmation rule, and preserve useful nonblocking
+  opportunities without allowing findings to promote themselves into active
+  scope.
 - `governed-work`: Distinguish ordinary operation under an accepted
   project-owned contract from BUILD/CHANGE work that must enter Governance Kit
   qualification, without adding an operation phase or authority.
@@ -100,12 +108,13 @@ automation or repeating accepted installation and upgrade proof.
 
 ## Impact
 
-- Governance and standards: the shared change-boundary doctrine, roadmap,
-  review, operational-boundary, evidence, and documentation guidance.
+- Governance and standards: the shared change-boundary doctrine, canonical
+  protected-planning confirmation rule, roadmap, review, operational-boundary,
+  evidence, and documentation guidance.
 - Strategy support: the current roadmap's terminology only, without changing
   its objective, item identity, sequence, dependencies, status, or boundaries.
 - Workflow surfaces: `osgk-roadmap-develop`, `osgk-change-initiate`,
-  `osgk-change-execute`, `osgk-plan-review`, and the new thin
+  `osgk-change-update`, `osgk-change-execute`, `osgk-plan-review`, and the new thin
   `osgk-improvement-capture`, plus only
   the smallest directly affected shared review and managed-agent guidance.
 - Product learning and documentation: dated improvement packet templates,
@@ -197,11 +206,12 @@ automation or repeating accepted installation and upgrade proof.
 
 - **Check:** Run focused fixtures for the simpler-alternative challenge,
   nonpromoting later-opportunity disposition, protected-meaning confirmation
-  packet, and feedback-derived Plan Review stop/summary, plus regression
-  fixtures for complete-pass, consolidated-return, and bounded-follow-up
-  behavior.
+  packet across Roadmap Develop, Change Initiate, and Change Update, and
+  feedback-derived Plan Review stop/summary, plus regression fixtures for
+  complete-pass, consolidated-return, and bounded-follow-up behavior.
 - **Expected result:** New behavior works without changing the proportional
-  review architecture, accepted batching, or correction-cycle limits.
+  review architecture, accepted batching, or correction-cycle limits; exact
+  prior approval is reused only when it already covers the complete summary.
 - **Timing, stable input, and limitations:** Run after review edits against
   versioned fixtures; this does not substitute for independent Change Review.
 
@@ -293,8 +303,10 @@ automation or repeating accepted installation and upgrade proof.
 - **Observation or decision:** The owner, using separately confirmed authority
   in a disposable project, exercises the representative overbroad outcome
   through Roadmap Develop, Change Initiate, Plan Review, an informed standalone
-  bypass decision, and one consolidated return; intermediate checkpoints,
-  limitations, and cleanup ownership are recorded.
+  bypass decision, and one consolidated return. The owner reviews the canonical
+  pre-write summary when each planning mutation first establishes or changes
+  protected meaning; intermediate checkpoints, limitations, and cleanup
+  ownership are recorded.
 - **Expected result:** The distinct decisions are understandable, preserve
   required closure, honor the owner's bypass choice, and create no recursive or
   unauthorized scope.
@@ -362,7 +374,8 @@ automation or repeating accepted installation and upgrade proof.
 - **Check:** Give restricted packets covering minimum sufficiency and routing,
   review and operation boundaries, the improvement-capture skill plus its
   guidance/templates, archive adoption, Future Ideas retirement, and GitHub
-  draft-PR stop/handoff; agent-owned activation and OPERATE exit; human-first
+  draft-PR stop/handoff; the canonical protected-planning summary and its three
+  thin skill references; agent-owned activation and OPERATE exit; human-first
   OpenSpec/setup guidance; roadmap-history navigation; and release readiness
   to a reviewer using the `fresh-reader` semantic profile.
   Include representative compatible and incompatible requests for every

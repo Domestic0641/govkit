@@ -1034,3 +1034,44 @@ returns the corrected-plan summary and stops before Change Execute. Explicit
 owner approval is required to begin those eight tasks. External GitHub writes,
 Human Acceptance, completion, tag, release push, publication, and deployment
 remain unauthorized.
+
+## Change Update — canonical protected-planning pre-write confirmation
+
+- **Source and confirmation:** After reviewed checkpoint `9ccb534`, the owner
+  confirmed that Change Initiate must return the same kind of protected-meaning
+  summary before writing change artifacts and directed one shared rule in the
+  planning standard referenced by all three planning mutation skills.
+- **Qualified interpretation:** The three skills are Roadmap Develop, Change
+  Initiate, and Change Update: the workflows that author new or corrected
+  protected roadmap/plan meaning. Plan Review and Change Review assemble the
+  same summary through shared correction routing rather than duplicate it.
+- **Exact correction:** The plan now requires one canonical owner-visible
+  summary of proposed and preserved meaning, governing objective, affected
+  artifacts and direct consequences, evidence/acceptance impact, planning
+  effects, and lifecycle sequence. Roadmap Develop applies it before strategy
+  writes; Change Initiate applies it after read-only qualification but before
+  mutation admission, scaffold, or first-plan writes; Change Update applies it
+  before correction writes unless review or earlier exact Direction already
+  confirmed the complete summary.
+- **Authority boundary:** Summary approval authorizes only the stated planning
+  writes. It supplies no implementation, external-effect, acceptance, or
+  unnamed later-phase authority. Exact prior approval prevents redundant
+  confirmation only when it covers every required field and named sequence.
+- **Changed planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, this
+  record, and `specs/governed-review/spec.md`. The product implementation will
+  update `.openspec-kit/standards/planning-and-exploration.md`, thin references
+  in the three named skills, shared review routing, focused fixtures, and only
+  directly affected guidance/tests.
+- **Evidence impact:** Automated Evidence 3, Human Acceptance 1, and the
+  documentation fresh-reader packet now cover all three authoring routes,
+  exact-prior-approval reuse, incomplete approval, immediate post-confirmation
+  admission, and absence of implementation authority. Other tasks and
+  acceptance labels remain unchanged.
+- **Preserved meaning:** The improvement intake, Future Ideas retirement,
+  roadmap/item identity and status, release outcome/version, lifecycle phases,
+  automatic review handoffs, execution scope, and external/release boundaries
+  remain unchanged. `skip_specs` remains unset/false; the existing governed-
+  review delta is revised and remains `ADDED`.
+- **Return route:** Automatic bounded Plan Review, then return the updated
+  corrected-plan summary for explicit execution approval. Change Execute and
+  all later/external effects remain unauthorized.

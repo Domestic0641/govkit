@@ -119,13 +119,25 @@ selection, effectively-new rule, correction-cycle limit, and acceptance
 ownership remain unchanged. A new review subsystem or recursive reviewer was
 rejected because current architecture already owns the required behavior.
 
+The planning standard will own one pre-write protected-meaning summary rule.
+Roadmap Develop, Change Initiate, and Change Update will each link to that
+single owner and state only their timing: before a strategy write, before a
+Change Initiate mutation admission/scaffold/first-plan write, and before a
+correction write when review or earlier exact Direction has not already
+confirmed the complete summary. Initiate performs read-only qualification
+first, then runs mutation admission only after confirmation so admission stays
+adjacent to its permitted write.
+The summary covers proposed and preserved meaning, governing objective,
+affected artifacts and consequences, proof/acceptance impact, planning effects,
+and lifecycle sequence. This avoids three drifting approval procedures.
+
 When feedback would require the agent to select new protected meaning, review
-will first return the interpreted correction, preserved meaning, affected
-surfaces, evidence/roadmap consequences, and proposed lifecycle sequence for
-owner confirmation. A stable feedback-derived Plan Review will likewise
-return a corrected-plan summary and stop before Execute unless that exact
-meaning and execution sequence was already approved. This makes confirmation
-a protected-meaning gate, not a redundant approval for clerical corrections.
+will assemble the same canonical summary before routing Change Update. A
+stable feedback-derived Plan Review will return a corrected-plan summary and
+stop before Execute unless that exact meaning and execution sequence was
+already approved. Exact prior approval is reusable only when it covers the
+complete summary; planning confirmation never supplies implementation or
+external-effect authority.
 
 ### 4. OPERATE is a classification, not a phase
 
@@ -320,14 +332,17 @@ repository's migrated maintenance packets.
 ### Shared minimum sufficiency and roadmap-fit admission
 
 - **Scope element:** Canonical doctrine plus Roadmap Develop, Change Initiate,
-  and Plan Review decisions, including informed standalone bypass.
+  and Plan Review decisions, including informed standalone bypass, plus one
+  canonical pre-write confirmation rule for protected planning meaning.
 - **Audience and lasting need:** Installed agents and project owners need one
   predictable way to minimize strategy, outcomes, and plans and understand
   when standalone treatment is legitimate.
 - **Document and location:** UPDATE
   `.openspec-kit/standards/change-boundaries.md`, directly affected standards,
+  `.openspec-kit/standards/planning-and-exploration.md`,
   `.agents/skills/osgk-roadmap-develop/SKILL.md`,
   `.agents/skills/osgk-change-initiate/SKILL.md`,
+  `.agents/skills/osgk-change-update/SKILL.md`,
   `.agents/skills/osgk-plan-review/SKILL.md`, `.openspec-kit/GOVERNANCE.md`,
   the managed agent template only where routing changes, and the current
   roadmap only to replace superseded terminology without changing strategy.
@@ -438,6 +453,10 @@ surfaces to those stable labels.
 - **[Minimum sufficiency could become a vague slogan]** → Tie each phase to an
   exact objective/outcome decision and behavioral fixtures, while explicitly
   retaining dependency closure and safe proof.
+- **[A confirmation rule could become repetitive ceremony]** → Keep one
+  canonical planning-standard summary, use thin timing references in the three
+  authoring skills, and reuse exact prior approval only when it covers every
+  required field and the named sequence.
 - **[Roadmap preference could become a mandatory lock]** → Preserve the
   no-applicable-roadmap route and require a specific informed bypass rather
   than a blanket prohibition.
