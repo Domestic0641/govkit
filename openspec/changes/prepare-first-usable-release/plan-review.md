@@ -970,3 +970,67 @@ unauthorized.
   plan summary for explicit owner approval. Change Execute, external writes,
   Human Acceptance, completion, tag, release push, publication, and deployment
   are not authorized by this route.
+
+## Bounded Plan Review return — consolidated improvement intake correction
+
+- **Reviewed checkpoint:** `8fc6a03`, including the bounded Stage 2 correction
+  successor to initial Change Update checkpoint `43d280b`.
+- **Review shape:** Automatic Change Update return; `bounded` coverage,
+  Focused rigor, context-integrated Stage 1 and presiding Stage 2. The owner
+  already settled the protected meaning and the correction does not replace
+  roadmap item 11, the release outcome, or lifecycle architecture.
+- **Objective-to-change-outcome sufficiency:** One durable improvement intake,
+  lossless retirement of the competing Future Ideas route, protected-meaning
+  confirmation, terminology/setup corrections, and exact authority stops are
+  all necessary to make item 11's first usable release coherent. Removing the
+  migration, adoption archive, project/Kit split, or proof would leave two
+  supported routes, lose existing evidence, or claim an unproved external
+  effect.
+- **Change-outcome-to-plan sufficiency:** Tasks 12.1–12.8 separate behavior,
+  migration, workflow integration, GitHub effect boundaries, documentation,
+  focused proof, and replacement candidate evidence without creating another
+  phase, intake, issue tracker, general migration system, or release action.
+  Fewer files/tasks alone would not close the required distribution,
+  preservation, authority, and package-proof dependencies.
+- **Simpler-alternative challenge:** Keeping Future Ideas as an alias or using
+  separate bug/idea intake is simpler only superficially and preserves the
+  duplication the owner rejected. Using GitHub Issues removes local project
+  ownership and conflicts with the selected repository-packet route. One dated
+  packet lifecycle with optional support material is the simplest complete
+  alternative across behavior, risk, reversibility, documentation, and proof.
+- **Coherence corrections during review:** Stage 1 found that the first update
+  still prohibited every source mutation while supporting approved local
+  packet writes, and that preview-only Human Acceptance did not exercise the
+  roadmap's authorized draft-PR scenario. Checkpoint `8fc6a03` narrows the
+  prohibition to unapproved mutation, restores one separately authorized
+  unmerged draft-PR observation after Change Review, and includes the current
+  roadmap's stale terminology in task 12.1 without changing strategy.
+- **Authority and safety:** Local packet creation requires exact preview
+  approval. Project packets remain local. Kit transfer requires exact
+  destination/content/branch/commit/push/draft-PR authority; no Issue,
+  direct-main write, merge, or lifecycle activation is implied. Execute uses
+  deterministic remote-effect fixtures only; any real draft PR remains a
+  later Human Acceptance action with separate authority.
+- **Roadmap alignment:** Reviewed roadmap checkpoint `3d5ab7a` retains item 11
+  Active with the same objective, outcome, sequence, dependencies, status, and
+  release boundaries. The plan adds only change-layer detail and a future
+  terminology-only roadmap edit already settled by that reviewed meaning.
+- **Evidence feasibility:** The current three legacy surfaces exist and can be
+  inventoried before removal. The plan defines focused preservation and
+  no-effect cases, full documentation/distribution/source validation,
+  immutable package replacement, disposable installation, fresh-reader proof,
+  and a separately timed real-use acceptance observation.
+- **Archive applicability:** OpenSpec reports a complete `spec-driven` plan;
+  `skip_specs` is unset/false. The nine capability deltas contain 24
+  requirements, all under `ADDED Requirements`, and strict validation of all
+  15 supported specs/changes passes.
+- **Findings and dispositions:** The two material coherence findings were
+  corrected and rechecked in the bounded cycle. No material finding remains.
+  No nonblocking opportunity warrants another packet or scope expansion.
+
+**Stable result:** The owner-confirmed corrected plan is Plan-Reviewed with 56
+tasks total, 48 previously complete and tasks 12.1–12.8 pending. This review
+returns the corrected-plan summary and stops before Change Execute. Explicit
+owner approval is required to begin those eight tasks. External GitHub writes,
+Human Acceptance, completion, tag, release push, publication, and deployment
+remain unauthorized.
