@@ -216,10 +216,13 @@ checkpoint, non-ancestry, or managed drift stops unsupported.
 
 Private execution plans bind exact roots, refs, remotes, and local runtime
 facts needed for replay. Committed public plans and installed state retain only
-safe source/target identity class, commits, predecessor/public plan IDs,
-operation inventory, runtime contract, topology marker, validation/checkpoint
-result, and assessment time. They omit raw paths/remotes, arbitrary refs,
-credentials, product contents/hashes, command output, and temporary values.
+safe source/target identity class, commits/trees, applied-from and predecessor
+identity, public plan ID, exact operation inventory and managed identities for
+those kit-owned paths, runtime contract, topology marker,
+validation/checkpoint result, and assessment time. They omit raw
+paths/remotes, arbitrary refs, credentials, product paths/contents/hashes,
+command output, and temporary values. Managed identities are portable Git blob
+identities for the explicit kit operation set, not inferred product ownership.
 
 This is ordinary evidence minimization. The removed “private packet lifecycle”
 was a separate transport/storage subsystem needed by broad content-search and

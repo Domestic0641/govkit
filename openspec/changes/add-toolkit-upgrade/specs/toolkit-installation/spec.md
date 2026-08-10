@@ -283,8 +283,12 @@ clean-install route.
 ### Requirement: Successful installed state is public, minimal, and written last
 After every approved operation and validation passes, the helper SHALL write
 `.openspec-kit/install-state.json` last. It SHALL contain only schema and
-success result; canonical source identity and commit; target identity class,
-safe canonical GitHub identity when present, and target commit; `publicPlanId`;
+success result; canonical source identity, commit, and tree; target identity
+class, safe canonical GitHub identity when present, target commit, and target
+tree; the applied-from baseline; predecessor public identity when applicable;
+`publicPlanId`; the exact operation path set; identities for managed kit,
+generated-workflow, projected-skill, managed-block, public-plan, and state
+surfaces only;
 required OpenSpec version, compatibility revision, resolved runtime identity
 and preflight summary; payload roots; canonical custom skill names; exact
 contract-selected tool IDs and qualification results; deduplicated repository
@@ -297,8 +301,9 @@ identity, replay input, drift condition, or later upgrade gate; every later
 operation SHALL run a fresh preflight. Installed state SHALL contain no other
 local absolute path, arbitrary branch or ref, synthetic hosted identity, raw
 remote, credential, private execution field, global package command output,
-product-content hash, per-file ownership inventory, compatibility promise
-beyond the recorded exact contract, or authority claim. The helper SHALL
+product-content hash, product-path ownership inventory, managed identity for a
+path outside the exact operation set, compatibility promise beyond the
+recorded exact contract, or authority claim. The helper SHALL
 report exact checkpoint candidates but SHALL NOT stage, commit, push, or
 publish.
 
@@ -516,6 +521,14 @@ claim protection from a privileged concurrent local attacker.
 The utility SHALL not alter npm cache state itself and SHALL disclose that
 ordinary `npx` cache behavior is outside clone cleanup.
 
+If approved helper mutation fails, the public utility diagnostic SHALL
+preserve only the engine's allowlisted `completedOperations`, `changedPaths`,
+`missingSuccessfulCheckpoint`, `recoveryChoices`, and escaped `retainedPath`
+fields alongside the error code. It SHALL reject malformed ledger values and
+SHALL NOT serialize arbitrary error properties, raw private paths outside the
+explicit retained-path case, stack traces, commands, environment, or product
+content.
+
 #### Scenario: One command recommends the route
 - **WHEN** an owner verifies and invokes the acquired local `osgk` package and identifies a new, clean existing, older valid current, exact-release valid v2, or unsupported target
 - **THEN** the utility verifies its temporary exact source and reports respectively create-and-install, install, recognized-current upgrade, already-current, or unsupported without requiring source preparation or environment variables
@@ -539,6 +552,10 @@ ordinary `npx` cache behavior is outside clone cleanup.
 #### Scenario: Owner cancels or cleanup becomes unsafe
 - **WHEN** the owner declines mutation or the temporary clone or creation sibling changes identity, type, descendants, device, or mount state
 - **THEN** cancellation leaves the target unchanged and removes every safely owned temporary root, while cleanup uncertainty retains only the uncertain owned root and reports it without recursive deletion
+
+#### Scenario: Approved mutation fails after target writes
+- **WHEN** the helper returns a bounded failure ledger after one or more approved writes
+- **THEN** the public utility reports the allowlisted completed operations, changed paths, missing checkpoint, recovery choices, and any safely escaped retained path without dropping the ledger or exposing arbitrary error data
 
 #### Scenario: Noninteractive mutation is attempted
 - **WHEN** invocation lacks an interactive TTY or supplies blanket, piped, stale, or unbound approval

@@ -1197,3 +1197,26 @@ claimed.
   Acceptance is not yet requested or inferred. No delivery, plan, roadmap,
   acceptance, completion, archive, push, publication, or deployment mutation
   occurred during review.
+
+## Change Update: first review correction plan
+
+- **Source:** Change Review checkpoint `8762710` accepted Review Findings 1–3
+  as one correction batch. The original approved design already requires
+  privacy-safe v2 predecessor proof, complete non-destructive failure
+  reporting, and submodule rejection, so no new roadmap or product choice is
+  introduced.
+- **Plan correction:** The installation delta now expressly allowlists the
+  v2 applied-from, predecessor, source/target tree, operation-path, and
+  kit-managed identity fields needed by recognized-current proof while
+  continuing to prohibit product inventories and private execution data. It
+  also defines an exact public failure-ledger projection. Design text adopts
+  the same public/private boundary.
+- **Delivery correction tasks:** Tasks 8.1–8.4 require the exact CLI ledger
+  projection and packed after-write proof; pack-time and acquisition-time
+  `.gitmodules`/gitlink rejection across release and predecessor tips; focused
+  and complete validation; and return to the originating Change Review without
+  repeating unaffected owner observations.
+- **Roadmap/acceptance effect:** No roadmap change. Messy migration,
+  publication, and broader compatibility remain excluded. Human Acceptance
+  remains pending; the prior observations are preserved only where their
+  claims and assumptions are unaffected by these corrections.
