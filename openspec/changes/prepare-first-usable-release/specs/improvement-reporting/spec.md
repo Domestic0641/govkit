@@ -1,85 +1,124 @@
 ## Purpose
 
-Provide a safe, copyable way to turn evidence from ordinary project use into a sanitized, issue-ready Governance Kit improvement report without automatic product or external effects.
+Provide one privacy-bounded, evidence-backed intake for project and Governance
+Kit defects, documentation findings, usability opportunities, enhancements,
+and capability proposals without automatic lifecycle or external effects.
 
 ## ADDED Requirements
 
-### Requirement: A discoverable agent workflow prepares the canonical handoff
+### Requirement: Improvement capture uses one dated durable packet
 
-The kit SHALL deliver an `osgk-improvement-capture` agent workflow. The concise
-human guide SHALL explain when to ask for capture, the expected result,
-privacy/no-write boundary, and later authorization. The skill SHALL own request
-qualification and preparation; the canonical template SHALL own packet shape.
-The workflow SHALL gather only the minimum relevant read-only evidence,
-sanitize the input, distinguish evidence from findings and recommendations,
-and, only for supported Governance Kit ownership, return a copyable packet
-containing `Domestic0641/openspec-governance-kit`, proposed issue title and
-body, optional labels only when supported, and limitations.
+The kit SHALL deliver an `osgk-improvement-capture` agent workflow and
+canonical packet templates. A proposal SHALL use
+`improvements/YYYY-MM-DD-<short-description>/` with `improvement.md` and
+`evidence.md`, plus optional `support-brief.md` and sanitized `references/`
+when research, ideas, external recommendations, alternatives, or supporting
+material would otherwise be lost. Type—defect, documentation, usability,
+enhancement, or capability—and likely owner—project, Governance Kit, or
+unresolved—SHALL be packet metadata, not separate intake workflows.
 
-The returned handoff SHALL explain a manual copy route and, when an appropriate
-GitHub integration is available, the exact separately authorized submission
-route. It SHALL stop before either route writes externally and SHALL NOT assume
-GitHub credentials, connector availability, or permission.
+The workflow SHALL first gather only minimum relevant read-only evidence,
+sanitize it, preview the exact owner, packet path, files, and effects, and stop
+for owner approval before any local or GitHub write. An unresolved proposal
+SHALL state the minimum safe investigation and SHALL NOT be written merely to
+force a destination.
 
-#### Scenario: Agent prepares a Governance Kit maintenance packet
-- **WHEN** an owner asks the installed agent to capture evidence of a likely Governance Kit problem
-- **THEN** the workflow returns a sanitized canonical packet and exact non-writing maintenance-repository handoff without requiring the owner to discover a documentation file first
+#### Scenario: Project opportunity is captured
+- **WHEN** evidence supports a project-owned usability or capability opportunity and the owner approves the previewed local packet write
+- **THEN** the workflow creates one dated project-owned proposal folder with separated evidence and no roadmap, change, or external effect
 
-#### Scenario: Owner asks how to submit the prepared packet
-- **WHEN** a complete packet exists but no separate external-write authority has been qualified
-- **THEN** the workflow explains the manual and available-integration routes, identifies the proposed destination and content, and stops without creating or updating a GitHub issue
+#### Scenario: Research needs durable support
+- **WHEN** an improvement has material research, alternatives, external recommendations, or reconsideration conditions that would overload the main proposal
+- **THEN** the packet preserves them in an optional support brief or sanitized references linked from the proposal
 
-### Requirement: Observed problems are classified before reporting
+#### Scenario: Ownership remains unresolved
+- **WHEN** available evidence supports neither project nor Governance Kit ownership
+- **THEN** the workflow returns the minimum safe investigation and stops without writing a packet or inventing another ownership class
 
-The reporting route SHALL classify supported evidence as Governance Kit-owned
-or project-owned. A Governance Kit-owned observation may produce the official
-Kit packet. A project-owned observation SHALL remain with the project's
-current operational or lifecycle owner and SHALL NOT automatically become a
-future idea, roadmap item, or change. When the evidence cannot support either
-classification, the route SHALL stop as unresolved, name the minimum safe
-investigation, and SHALL NOT prepare an official Kit handoff.
+### Requirement: Disposition archives the complete packet without losing support value
 
-#### Scenario: Governance Kit ownership is supported
-- **WHEN** sanitized evidence shows that installed Governance Kit behavior or documentation caused the observed problem
-- **THEN** the route classifies it as a Governance Kit report candidate and explains the product surface and evidence supporting that classification
+An active proposal SHALL remain under `improvements/` until it receives a
+durable disposition. The workflow that adopts, transfers, rejects, resolves,
+duplicates, or supersedes the proposal SHALL move the intact folder to
+`improvements/archive/` and add `disposition.md` containing the disposition,
+date, authority, and destination link when one exists. A merely deferred
+proposal SHALL remain active unless the owner explicitly dispositions it.
 
-#### Scenario: Project ownership is supported
-- **WHEN** sanitized evidence shows that project behavior, configuration, or policy caused the observation rather than installed Governance Kit behavior
-- **THEN** the route identifies the project-owned route and stops without a Kit repository handoff or automatic future-idea, roadmap, or change promotion
+Roadmap Develop SHALL inspect only active packets relevant to its objective.
+Change Initiate SHALL inspect only explicitly linked or clearly relevant
+packets. Adoption SHALL NOT copy packet detail into the roadmap or change;
+those artifacts SHALL link the archived packet as supporting evidence while
+owning their normal strategy or plan meaning.
 
-#### Scenario: Ownership remains ambiguous
-- **WHEN** available evidence supports neither Governance Kit nor project ownership
-- **THEN** the route stops without an official Kit packet and identifies the minimum safe evidence needed to investigate further
+#### Scenario: Roadmap adopts a proposal
+- **WHEN** Roadmap Develop adopts an improvement into one roadmap item
+- **THEN** the same roadmap workflow archives the intact packet with its roadmap link while preserving evidence and optional support material for later planning
 
-### Requirement: Issue-ready reports are privacy-bounded and reproducible
+#### Scenario: Change directly adopts a proposal
+- **WHEN** Change Initiate adopts an authorized standalone project improvement
+- **THEN** the same planning workflow archives the intact packet with its change link and does not treat the packet itself as an approved plan
 
-The route SHALL produce copyable issue-ready content containing a concise
-outcome or problem statement, observed and expected behavior, sanitized
-reproduction context, relevant versions or immutable identities, evidence,
-impact, known limitations, and a proposed next investigation or acceptance
-check. It SHALL remove credentials, personal data, private repository paths,
-proprietary project content, unrelated logs, and any other detail unnecessary
-to reproduce or assess the product claim. When safe sanitization would make
-the claim unprovable, the report SHALL state that limitation instead of
-including sensitive evidence.
+#### Scenario: Proposal is deferred
+- **WHEN** an owner decides an improvement may be useful later but gives it no terminal or transfer disposition
+- **THEN** it remains an active deferred packet and creates no roadmap item or change
 
-#### Scenario: Project evidence contains sensitive detail
-- **WHEN** an observed problem includes private paths, project names, data, credentials, or unrelated logs
-- **THEN** the issue-ready report omits or generalizes those details while retaining only evidence necessary to assess the product claim
+### Requirement: Governance Kit proposals enter the maintenance repository through an authorized draft pull request
 
-#### Scenario: Sanitization removes decisive evidence
-- **WHEN** the decisive evidence cannot be shared safely in issue-ready form
-- **THEN** the report states the limitation and does not claim reproducibility it cannot support
+When sanitized evidence supports Governance Kit ownership, the workflow SHALL
+prepare the exact dated packet, destination
+`Domestic0641/openspec-governance-kit`, branch, commit, and draft-pull-request
+preview. Only a separate exact owner authorization for that content and those
+effects may create the branch, commit, push, and draft PR. The route SHALL NOT
+use GitHub Issues, push directly to the default branch, merge the PR, activate
+roadmap or change scope, or assume credentials, integration availability, or
+write access. When direct repository write access is unavailable, an
+authorized fork branch and draft PR MAY provide the same proposal route.
 
-### Requirement: Reporting has no automatic external or lifecycle effect
+#### Scenario: Kit proposal is previewed without submission authority
+- **WHEN** a sanitized Kit-owned packet exists but exact GitHub-write authority is absent
+- **THEN** the workflow returns the destination, files, branch, commit, and draft-PR preview and stops without any GitHub write
 
-Preparing a report SHALL NOT create or update an issue, send telemetry, modify
-the consumer project or Governance Kit, add a backlog or roadmap item,
-initiate a change, or authorize any external action. GitHub Issues SHALL be
-described as the product improvement inbox, not as active roadmap strategy.
-Every later external write or lifecycle transition SHALL require its own
-qualified owner authority.
+#### Scenario: Exact draft-PR submission is authorized
+- **WHEN** the owner authorizes the previewed Kit packet, destination, branch, commit, push, and draft PR
+- **THEN** the workflow performs only those effects, returns the draft-PR link, and does not merge or activate lifecycle scope
 
-#### Scenario: Issue-ready content is complete
-- **WHEN** the route finishes a sanitized report
-- **THEN** it returns copyable content and stops without creating an issue, changing either repository, or promoting the report into governed scope
+### Requirement: Improvement packets are privacy-bounded and non-promoting
+
+Every packet and external preview SHALL distinguish direct evidence from
+findings, desired outcome, likely value, alternatives, and recommendations.
+It SHALL remove credentials, personal data, private repository paths and
+identity, proprietary content, unrelated logs, and unnecessary detail. When
+safe sanitization makes a claim unprovable, the packet SHALL state the
+limitation rather than include sensitive evidence or claim reproducibility.
+
+Capture, local preservation, archival, transfer, and draft-PR submission SHALL
+grant no roadmap, change, implementation, acceptance, merge, release,
+publication, or deployment authority. Each later lifecycle action requires its
+own qualified owner authority.
+
+#### Scenario: Sensitive evidence cannot be transferred
+- **WHEN** decisive project evidence cannot be safely included in a Kit proposal
+- **THEN** the Kit packet records the limitation and omits the evidence rather than transferring private material
+
+#### Scenario: Proposal is durable but unadopted
+- **WHEN** an active proposal has been recorded but no roadmap or change owner adopts it
+- **THEN** it remains evidence-backed intake and creates no active scope
+
+### Requirement: Future Ideas infrastructure is removed through lossless migration
+
+The release SHALL replace the distributable Future Ideas template and every
+current project Future Ideas file, support brief, route, link, and current
+terminology with improvement packets. Migration SHALL inventory every legacy
+idea, research section, decision, source, and reconsideration trigger; map each
+to one dated packet and optional support brief without semantic loss; update
+affected links; and remove the legacy files and template only after
+preservation checks pass. Historical archive text SHALL remain unchanged when
+it is accurate evidence of the former mechanism.
+
+#### Scenario: Legacy Future Ideas content is migrated
+- **WHEN** the source project contains active Future Ideas entries and supporting research
+- **THEN** every entry and support section is accounted for in dated improvement packets before the active files and distributable template are removed
+
+#### Scenario: Historical record names Future Ideas
+- **WHEN** an immutable or archived record accurately describes the former infrastructure
+- **THEN** migration preserves that historical text and excludes it from current-route assertions

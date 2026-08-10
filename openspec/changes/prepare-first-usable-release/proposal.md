@@ -28,12 +28,16 @@ automation or repeating accepted installation and upgrade proof.
 - Distinguish ordinary operation of accepted project capabilities from work
   that changes governed product behavior, without creating a new phase or
   granting operational authority.
-- Add a thin agent-facing `osgk-improvement-capture` skill over one canonical
-  template and concise human orientation so evidence is first classified as
-  Governance Kit-owned or project-owned. Only supported Kit ownership produces
-  a sanitized, issue-ready Governance Kit packet and maintenance-repository
-  handoff; unresolved evidence stops for investigation and preparation
-  performs no telemetry, issue creation, source mutation, or roadmap promotion.
+- Add a thin agent-facing `osgk-improvement-capture` skill and one dated
+  improvement-proposal intake for defects, documentation, usability,
+  enhancements, and capabilities. Project packets remain project-owned; a
+  sanitized Kit packet may enter `Domestic0641/openspec-governance-kit` only
+  through a separately authorized branch and draft PR. Preparation performs no
+  telemetry, automatic submission, merge, source mutation, or scope promotion.
+- Replace the complete Future Ideas infrastructure with active proposal folders
+  and disposition archives. Migrate every useful legacy idea and support-brief
+  passage without loss; retain evidence, optional research briefs, and
+  sanitized references after adoption so roadmaps and changes can link them.
 - Keep the active roadmap-review record focused on current working context and
   move closed episodes into directly indexed durable history.
 - Correct the packaged-bootstrap validation defect, reconcile product-facing
@@ -45,15 +49,22 @@ automation or repeating accepted installation and upgrade proof.
   correction transitions, and keep Getting Started focused on the three
   supported owner journeys while moving maintainer packaging to release
   readiness.
+- Require explicit owner confirmation before an agent-selected interpretation
+  changes protected meaning. Feedback-derived Plan Review must summarize the
+  corrected plan and stop before Execute unless the owner already approved the
+  exact meaning and sequence. Clarify agent-owned governance activation,
+  objective-to-change-outcome terminology, human-first OpenSpec guidance, and
+  direct package download/build plus agent prompts for new, existing, and
+  upgrade installation paths.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `improvement-reporting`: Provide a discoverable agent workflow that
-  classifies, sanitizes, and formats evidence from real use as an issue-ready
-  Governance Kit improvement packet and prepares—but does not execute—its
-  maintenance-repository handoff.
+- `improvement-reporting`: Provide a discoverable agent workflow and durable
+  dated packet structure that classify, sanitize, preserve, disposition, and
+  archive project or Governance Kit improvement evidence, including optional
+  support research and an authorized Kit draft-PR handoff.
 - `release-readiness`: Establish the source, specification, distribution,
   documentation, package-identity, installation-canary, and immutable-commit
   checks required for the first usable `0.3.0` release candidate.
@@ -61,10 +72,12 @@ automation or repeating accepted installation and upgrade proof.
 ### Modified Capabilities
 
 - `roadmap-development`: Apply minimum sufficiency at the objective sequence
-  boundary and keep active roadmap-review context usable through directly
-  locatable archived episodes.
-- `change-initiation`: Check an outcome against its roadmap or legitimate
-  standalone parent, minimize the complete plan against that outcome, and
+  boundary, keep active roadmap-review context usable through directly
+  locatable archived episodes, and inspect/adopt only relevant active
+  improvement packets while preserving their archived support value.
+- `change-initiation`: Check a change outcome against its roadmap objective/item
+  or legitimate standalone owner objective, inspect linked or clearly relevant
+  improvement packets, minimize the complete plan against that outcome, and
   require an informed explicit bypass when an applicable roadmap is not used.
 - `change-execution`: For roadmap-linked delivery, advance only the selected
   item's canonical next-action pointer to Change Review in the same completed
@@ -72,7 +85,9 @@ automation or repeating accepted installation and upgrade proof.
   and choose the minimum sufficient implementation that completely satisfies
   the stable plan without re-scoping it.
 - `plan-review`: Independently challenge outcome and plan sufficiency,
-  including credible simpler alternatives, before declaring a plan stable.
+  including credible simpler alternatives, before declaring a plan stable;
+  summarize protected-meaning corrections and stop before Execute without
+  exact prior execution-sequence authority.
 - `governed-review`: Complete the material review pass before returning one
   consolidated response and preserve useful nonblocking opportunities without
   allowing findings to promote themselves into active scope.
@@ -90,9 +105,10 @@ automation or repeating accepted installation and upgrade proof.
   `osgk-change-execute`, `osgk-plan-review`, and the new thin
   `osgk-improvement-capture`, plus only
   the smallest directly affected shared review and managed-agent guidance.
-- Product learning and documentation: an improvement-report template, concise
-  human trigger guidance, agent-facing capture route, conditional maintenance-
-  inbox handoff, simplified source and installed-user orientation, task-
+- Product learning and documentation: dated improvement packet templates,
+  legacy Future Ideas migration/removal, concise human trigger guidance,
+  agent-facing capture and disposition routes, conditional maintenance-
+  repository draft-PR handoff, simplified source and installed-user orientation, task-
   focused getting-started and validation guidance, OpenSpec-integration
   corrections, documentation indexes, and roadmap-review history/index paths.
 - Release surfaces: `.openspec-kit/distribution.txt`, package metadata and
@@ -100,7 +116,8 @@ automation or repeating accepted installation and upgrade proof.
   focused source, distribution, documentation, OpenSpec, and disposable-install
   checks. The existing package version remains `0.3.0`; tagging, push,
   publication, deployment, release automation, and registry work remain out of
-  scope.
+  scope except for the separately authorized Kit-proposal branch push and draft
+  PR defined above.
 
 ## Roadmap Trace
 
@@ -125,7 +142,8 @@ automation or repeating accepted installation and upgrade proof.
 - **Primary real-use proof:** Build the candidate and deterministically prove
   clean disposable installation, routing structure, ordinary-operation
   classification, invocation of the distributed improvement-capture skill,
-  returned sanitized packet and non-writing GitHub handoff, and immutable
+  durable project and Kit packet routing, disposition/archive preservation,
+  authorized-but-unmerged GitHub handoff fixtures, and immutable
   identity. After independent Change Review, Human Acceptance 1 separately
   owns the owner's real overbroad roadmap/change/plan walkthrough, informed
   standalone decision, and consolidated nonrecursive return.
@@ -133,11 +151,12 @@ automation or repeating accepted installation and upgrade proof.
   9, Human Acceptance 1 through Human Acceptance 5, and Documentation
   Fresh-Reader Check 1 are defined below; their delivery preparation is traced
   in `tasks.md`.
-- **Future boundary and non-goals:** Enhanced exploration, issue creation,
-  telemetry, automatic promotion, generalized migration, review-context
-  optimization outside roadmap history, release automation, tagging, push,
-  publication, and deployment remain outside this change. This plan does not
-  pre-implement post-launch learning items.
+- **Future boundary and non-goals:** Enhanced exploration, GitHub Issues,
+  automatic GitHub submission or merge, telemetry, automatic promotion, generalized migration, review-context
+  optimization outside roadmap history, release automation, tagging, release
+  push, publication, and deployment remain outside this change. The one
+  separately authorized Kit-proposal branch/draft-PR route is not release
+  authority. This plan does not pre-implement post-launch learning items.
 - **Canonical-layer transition:** The roadmap retains objective, item identity,
   sequence, dependencies, status, inter-item boundaries, and later-item
   relationships. This established change owns detailed requirements, design,
@@ -160,9 +179,10 @@ automation or repeating accepted installation and upgrade proof.
 #### Automated Evidence 2: Minimum sufficiency and roadmap admission
 
 - **Check:** Run focused structural and behavioral fixtures over an overbroad
-  proposal, applicable-roadmap routing, legitimate no-roadmap work, informed
-  bypass, uninformed-bypass stop, and an Execute choice between a minimal
-  complete implementation and an implementation that omits reviewed work.
+  proposal, one exact roadmap/objective/item selection across potentially
+  applicable active roadmaps, legitimate no-roadmap work, informed bypass,
+  uninformed-bypass stop, and an Execute choice between a minimal complete
+  implementation and one that omits reviewed work.
 - **Expected result:** Each lifecycle boundary minimizes only what it owns,
   preserves required closure, and stops before mutation without the required
   decision.
@@ -172,9 +192,11 @@ automation or repeating accepted installation and upgrade proof.
 
 #### Automated Evidence 3: Review behavior
 
-- **Check:** Run focused fixtures for the new simpler-alternative challenge and
-  nonpromoting later-opportunity disposition, plus regression fixtures for the
-  accepted complete-pass, consolidated-return, and bounded-follow-up behavior.
+- **Check:** Run focused fixtures for the simpler-alternative challenge,
+  nonpromoting later-opportunity disposition, protected-meaning confirmation
+  packet, and feedback-derived Plan Review stop/summary, plus regression
+  fixtures for complete-pass, consolidated-return, and bounded-follow-up
+  behavior.
 - **Expected result:** New behavior works without changing the proportional
   review architecture, accepted batching, or correction-cycle limits.
 - **Timing, stable input, and limitations:** Run after review edits against
@@ -191,19 +213,21 @@ automation or repeating accepted installation and upgrade proof.
 - **Timing, stable input, and limitations:** Run after guidance edits against
   representative versioned requests; Human Acceptance 2 covers clarity.
 
-#### Automated Evidence 5: Privacy-bounded reporting
+#### Automated Evidence 5: Privacy-bounded improvement lifecycle
 
 - **Check:** Invoke the distributed `osgk-improvement-capture` skill with
-  representative private project evidence, then inspect its canonical packet,
-  binary ownership gate, unresolved stop, sanitization, limitations,
-  conditional maintenance-repository handoff, and side effects.
+  representative private project and Kit evidence, then inspect its dated
+  packet preview/approval boundary, type/ownership gate, unresolved stop,
+  sanitization, optional support brief/references, disposition/archive route,
+  roadmap/change linkage, and conditional Kit draft-PR handoff.
 - **Expected result:** Useful fields remain, sensitive and unrelated details
-  are absent; the handoff supplies copyable title/body and separately
-  authorized manual or supported-integration next steps; and no filesystem,
-  issue, telemetry, roadmap, or change mutation occurs.
-- **Timing, stable input, and limitations:** Run after skill, guide, template,
-  and fixture edits with synthetic versioned inputs; it proves preparation and
-  the stop boundary, not external submission or GitHub availability.
+  are absent; local writes occur only after exact approval; adopted packets are
+  archived intact and linked; the Kit handoff requires a separately authorized
+  exact branch/draft-PR sequence; and no GitHub Issue, real remote write,
+  merge, telemetry, or automatic scope promotion occurs.
+- **Timing, stable input, and limitations:** Run after skill, guidance,
+  templates, migration, and fixture edits with synthetic versioned inputs; it
+  proves local behavior and the external-effect stop, not GitHub availability.
 
 #### Automated Evidence 6: Roadmap-review history preservation
 
@@ -222,8 +246,10 @@ automation or repeating accepted installation and upgrade proof.
 - **Check:** Run the complete supported source suite and focused documentation,
   link, distribution, generated-integration, and identity checks. Verify that
   current human guidance uses structural workflow inventory, current install
-  behavior, owner-first lifecycle orientation, and task-focused three-path
-  setup without depending on historical experiment prose or a retired change.
+  behavior, owner-first lifecycle orientation, direct package download/build,
+  three copyable agent-assisted setup paths including a brand-new project,
+  human-first OpenSpec guidance, and no current Future Ideas intake or retired
+  change dependency.
 - **Expected result:** All supported checks pass with no unexplained failure and
   all payload and identity surfaces agree.
 - **Timing, stable input, and limitations:** Run before the source-ready
@@ -244,11 +270,14 @@ automation or repeating accepted installation and upgrade proof.
 
 - **Check:** Install the verified package in a clean disposable Git project and
   run deterministic bootstrap, routing-structure, operation-classification,
-  distributed improvement-capture, reporting-output, non-writing handoff, and
-  cleanup fixtures without making owner decisions.
-- **Expected result:** Installation and deterministic fixtures pass, reporting
-  has no side effect, checkpoints are recorded, and only proved-owned
-  disposable state is removed.
+  distributed improvement-capture, exact-approved local packet creation,
+  support evidence, disposition/archive linkage, simulated Kit draft-PR
+  effects, and cleanup fixtures without making owner decisions or using a real
+  remote.
+- **Expected result:** Installation and deterministic fixtures pass, local
+  effects stay within the approved disposable packet, no Issue/real remote/
+  merge/scope-promotion effect occurs, checkpoints are recorded, and only
+  proved-owned disposable state is removed.
 - **Timing, stable input, and limitations:** Run after Automated Evidence 8
   against its exact package; owner judgment and real workflow usability belong
   only to Human Acceptance 1. Accepted Finance evidence is reused whenever its
@@ -281,19 +310,21 @@ automation or repeating accepted installation and upgrade proof.
   reviewed documentation. The safe alternative is to stop and request a
   narrower clarification or reject acceptance.
 
-#### Human Acceptance 3: Safe improvement report
+#### Human Acceptance 3: Useful improvement packet and disposition
 
 - **Observation or decision:** The owner invokes the reviewed skill over
-  representative sanitized evidence and reviews its returned packet and exact
-  maintenance-repository handoff; no file or issue is written as part of the
-  route.
-- **Expected result:** The packet is useful, correctly owned, copyable, free of
-  private or unnecessary detail, and clear about how a later separately
-  authorized GitHub submission would proceed.
+  representative sanitized evidence, approves a local project packet with an
+  optional support brief, reviews its disposition/archive linkage, and reviews
+  the exact separately-authorized Kit draft-PR preview without performing the
+  external write.
+- **Expected result:** The packet is useful, correctly typed and owned, free of
+  private or unnecessary detail, remains available as linked support after
+  adoption, and clearly distinguishes local approval from later GitHub branch,
+  push, draft-PR, and merge authority.
 - **Timing:** After independent Change Review and before acceptance against the
-  reviewed skill, guide, template, and fixture output. The safe alternative is
-  to redact further, omit unshareable evidence, retain the packet locally, use
-  the manual copy route, or decline any later external write.
+  reviewed skill, guidance, templates, and fixture output. The safe alternative
+  is to redact further, omit unshareable evidence, retain/defer the packet
+  locally, or decline any external write.
 
 #### Human Acceptance 4: Roadmap-history usability
 
@@ -309,8 +340,11 @@ automation or repeating accepted installation and upgrade proof.
 #### Human Acceptance 5: Release identity and commands
 
 - **Observation or decision:** The owner follows the reviewed release-readiness
-  and getting-started instructions and inspects the evidence summary.
-- **Expected result:** Commands are usable, the source-ready package identity is
+  and Getting Started instructions from both an existing package and a clean
+  maintainer checkout, then reviews the new-project, existing-project, and
+  upgrade agent prompts and evidence summary.
+- **Expected result:** Acquisition/build/verification commands and prompts are
+  usable, the source-ready package identity is
   unambiguous, V0.1 is not represented as package `0.1.0`, and no tag,
   publication, push, or deployment is implied.
 - **Timing:** After independent Change Review and before acceptance against the
@@ -323,8 +357,10 @@ automation or repeating accepted installation and upgrade proof.
 
 - **Check:** Give restricted packets covering minimum sufficiency and routing,
   review and operation boundaries, the improvement-capture skill plus its
-  guide/template and GitHub stop/handoff, roadmap-history navigation, and
-  release readiness to a reviewer using the `fresh-reader` semantic profile.
+  guidance/templates, archive adoption, Future Ideas retirement, and GitHub
+  draft-PR stop/handoff; agent-owned activation and OPERATE exit; human-first
+  OpenSpec/setup guidance; roadmap-history navigation; and release readiness
+  to a reviewer using the `fresh-reader` semantic profile.
   Include representative compatible and incompatible requests for every
   routing procedure.
 - **Expected result:** The intended installed owner, source maintainer, or agent

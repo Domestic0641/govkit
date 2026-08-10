@@ -33,7 +33,7 @@ Within a stable Plan-Reviewed change, Change Execute SHALL choose the smallest
 implementation that completely satisfies the approved requirements, tasks,
 safeguards, documentation, and proof. It SHALL avoid unnecessary complexity,
 generality, redundancy, and unrelated work, but SHALL NOT omit or redefine
-reviewed scope, reopen parent-to-outcome or outcome-to-plan decisions, or treat
+reviewed scope, reopen objective-to-change-outcome or change-outcome-to-plan decisions, or treat
 minimum sufficiency as authority to weaken correctness, safety, compatibility,
 recovery, documentation, or evidence.
 

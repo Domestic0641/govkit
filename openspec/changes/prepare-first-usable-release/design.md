@@ -45,8 +45,10 @@ Current constraints that shape the approach:
   compaction engine, numerical scope/review budget, release automation, or
   custom skill beyond the one thin improvement-capture entry point required
   for agent discoverability;
-- no telemetry, automatic issue creation, self-modification, automatic
-  backlog/roadmap promotion, registry publication, tag, push, or deployment;
+- no telemetry, GitHub Issue creation, self-modification, automatic
+  backlog/roadmap promotion, registry publication, tag, release push, or
+  deployment; the exact separately authorized Kit-proposal draft-PR route is
+  the only remote-write exception;
 - no generalized migration, damaged-install recovery, or review-record
   reorganization outside roadmap-review history; and
 - no repetition of accepted Finance installation or upgrade proof unless this
@@ -59,10 +61,10 @@ Current constraints that shape the approach:
 The canonical minimum-sufficiency doctrine will live in the existing
 `.openspec-kit/standards/change-boundaries.md`. Roadmap Develop will minimize
 the sequence against the objective; Change Initiate will minimize the outcome
-against its roadmap or standalone parent and the plan against that outcome;
-Plan Review will independently challenge both with credible simpler
-alternatives. Governance, the relevant skills, and human guidance will link to
-that owner and state only their phase-specific decision.
+against its roadmap objective/item or standalone owner objective and the plan
+against that change outcome; Plan Review will independently challenge both
+with credible simpler alternatives. Governance, the relevant skills, and human
+guidance will link to that owner and state only their phase-specific decision.
 
 This avoids two rejected alternatives: copying one large checklist into every
 workflow, and introducing a separate scope-analysis artifact or skill. Both
@@ -70,9 +72,11 @@ would create divergence and ceremony without a distinct product outcome.
 
 ### 2. Roadmap fit is an initiation admission decision
 
-Change Initiate will inspect active roadmap objective, next usable state,
-items, order, dependencies, boundaries, and overlap before a standalone first
-plan is created. A covered or contributing outcome uses the roadmap route. A
+Change Initiate will inspect every active roadmap that could materially apply
+before its authority declaration and before a standalone first plan is
+created. Independent strategic objectives can make multiple roadmaps active,
+but one change selects exactly one roadmap and item; ambiguity stops for owner
+or Roadmap Develop resolution. A covered or contributing outcome uses the roadmap route. A
 legitimate standalone route remains available only after a compact disclosure
 of relationship, sequencing, dependency, overlap, divergence, and missing
 roadmap effects followed by an explicit owner decision.
@@ -115,6 +119,14 @@ selection, effectively-new rule, correction-cycle limit, and acceptance
 ownership remain unchanged. A new review subsystem or recursive reviewer was
 rejected because current architecture already owns the required behavior.
 
+When feedback would require the agent to select new protected meaning, review
+will first return the interpreted correction, preserved meaning, affected
+surfaces, evidence/roadmap consequences, and proposed lifecycle sequence for
+owner confirmation. A stable feedback-derived Plan Review will likewise
+return a corrected-plan summary and stop before Execute unless that exact
+meaning and execution sequence was already approved. This makes confirmation
+a protected-meaning gate, not a redundant approval for clerical corrections.
+
 ### 4. OPERATE is a classification, not a phase
 
 Governance and installed-user guidance will distinguish ordinary use of an
@@ -124,36 +136,46 @@ governing policy, or deployment contracts. The former remains under its
 project-owned operational contract; the latter enters BUILD/CHANGE
 qualification.
 
-The classification grants no operational authority and adds no operation
-phase, skill, checkpoint, or state. That preserves consumer-project ownership
+The classification grants no operational authority and adds no governed
+frame, operation phase, skill, checkpoint, or state. The agent—not the
+requesting human—classifies the work and explains the boundary when it matters.
+That preserves consumer-project ownership
 and prevents ordinary API calls, notifications, data changes, or output from
 being misclassified as kit development.
 
-### 5. Improvement reporting uses a thin skill over one guide and template
+### 5. Improvement capture uses one durable dated proposal route
 
-The smallest reliable product surface is a new distributed
-`.agents/skills/osgk-improvement-capture/SKILL.md` entry point backed by one
-canonical reusable guide and packet template under `.openspec-kit/docs/`. The
-skill owns trigger, qualification, minimal read-only evidence gathering,
-ownership classification, sanitization, evidence-versus-finding separation,
-stop behavior, and the final handoff. The guide and template own the packet
-fields and reusable human-readable rules; the skill links to them and does not
-copy their complete content.
+The smallest reliable product surface is the distributed
+`.agents/skills/osgk-improvement-capture/SKILL.md` entry point backed by
+canonical reusable guidance and packet templates under `.openspec-kit/docs/`.
+After preview and exact approval, capture writes
+`improvements/YYYY-MM-DD-<short-description>/` with required `improvement.md`
+and `evidence.md`, optional `support-brief.md`, and sanitized `references/`.
+Type distinguishes defects, documentation, usability, enhancements, and new
+capabilities; ownership is project-owned, Kit-owned, or unresolved. The human
+guide stays a concise trigger/result/privacy orientation while the skill owns
+qualification and procedure and the templates own packet shape.
 
-The returned packet will identify the official Governance Kit maintenance
-repository as `Domestic0641/openspec-governance-kit` and include its proposed
-issue title and body, supported labels only when known, limitations, and two
-possible next routes: manual copy, or a separately invoked compatible GitHub
-integration. Preparation will stop before either route writes a file or issue,
-and it will never assume credentials, connector availability, or external
-authority. Any later issue submission is a new qualified owner action over the
-exact previewed destination and content.
+Project packets remain in the project. Kit-owned packets are prepared for
+`Domestic0641/openspec-governance-kit`; only a separately authorized exact
+branch/commit/push/draft-PR sequence may place the packet in that maintenance
+repository, with a fork PR as the permission-safe fallback. Capture never
+creates a GitHub Issue, writes directly to the default branch, merges, or
+promotes a packet into active roadmap/change scope.
+
+Disposition moves the intact packet to `improvements/archive/` and adds a
+disposition record. When Roadmap Develop or Change Initiate adopts a relevant
+packet, that same workflow performs the archive move and links the archived
+support from the roadmap item or change. Unrelated packets are not loaded as
+planning overhead, and deferred packets remain active.
 
 Guide-only preparation was rejected because the primary operator is an agent:
 without a skill trigger, an ordinary improvement-capture request does not
-reliably discover the guide or apply its privacy and authority stops. A skill
-that directly creates issues was also rejected because it would couple the kit
-to one integration and merge preparation authority with an external write.
+reliably discover the guide or apply its privacy and authority stops. Separate
+bug and idea systems were rejected because ownership, evidence, research,
+disposition, and later adoption are the same lifecycle. GitHub Issues were
+rejected because the owner does not want an issue tracker for project or Kit
+intake.
 
 ### 6. Archive closed roadmap-review episodes with a direct index
 
@@ -233,8 +255,9 @@ independent objectives; if more than one materially applies and one exact
 relationship cannot be established, Initiate stops for roadmap/owner
 resolution.
 
-Plan Review's parent-to-outcome and outcome-to-plan challenge will be one
-explicit Stage 1 inspection check. Roadmap objective-to-sequence sufficiency
+Plan Review's roadmap/owner-objective-to-change-outcome and
+change-outcome-to-plan challenge will be one explicit Stage 1 inspection check.
+Roadmap objective-to-sequence sufficiency
 will sit in the authoring step that settles the sequence, and roadmap-review
 episode archival will occur only at review close. Stage 2 will retain the rule
 that findings cannot self-promote, explain that deferral creates no active
@@ -243,7 +266,7 @@ recursive-review wording will remain only with convergence ownership.
 
 Execute will choose the minimum sufficient implementation that fully satisfies
 the stable plan. This is not authority to omit reviewed tasks or reassess the
-parent/outcome/plan decisions. Change Review's existing complexity, redundancy,
+objective/outcome/plan decisions. Change Review's existing complexity, redundancy,
 maintainability, intent, and direct-effect checks verify the delivered result.
 
 ### 10. Layer Phase 1 documentation around owner tasks
@@ -262,13 +285,35 @@ behavior and omit historical C01/C02 results; reusable planning guidance will
 omit retired-change status. Tests will prove owner-needed facts and derive
 inventory from the distribution contract instead of pinning incidental prose.
 
-For improvement reporting, the human guide owns only trigger, result,
-privacy/no-write boundary, and next authorization; the skill owns qualification
-and procedure; the template owns packet shape. The skill distinguishes
-Governance Kit-owned from project-owned observations. Unresolved evidence stops
-for the minimum safe investigation. Project-owned learning remains with the
-project's current owner and is never automatically promoted to future ideas,
-roadmap scope, or a change.
+Getting Started will also explain how a maintainer obtains a prepared tarball
+or builds and verifies one from a clean source checkout, then provide copyable
+agent prompts for a brand-new project, an existing clean project, and a
+recognized-current upgrade. Human-facing OpenSpec guidance will explain the
+prerequisite and actionable stop; exact command/structured-contract mechanics
+remain in the maintainer integration reference.
+
+For improvement capture, the human guide owns only trigger, result, privacy,
+and authorization boundaries; the skill owns qualification and procedure; the
+templates own packet shape. Project-owned learning remains with the project's
+current owner. Kit-owned learning can enter the maintenance repository only by
+the separately authorized draft-PR route. Unresolved ownership stops for the
+minimum safe investigation. No packet promotes itself to roadmap scope or a
+change.
+
+### 11. Future Ideas is replaced through lossless migration
+
+The current `roadmaps/future-ideas.md`, its support brief, the distributable
+Future Ideas template, and all current guidance/tests that present that route
+will be retired. Execution will first inventory every legacy idea and every
+support-brief section, map each useful unit into one or more dated improvement
+packets without losing provenance or support context, and verify the inventory
+before deleting active legacy surfaces. Historical archived records remain
+untouched even when they mention the former system accurately.
+
+This is a bounded source migration for the Kit repository, not a generalized
+consumer migration framework. The distributable product supplies the new
+packet templates for future project use but does not distribute this source
+repository's migrated maintenance packets.
 
 ## Documentation Plan
 
@@ -320,23 +365,25 @@ roadmap scope, or a change.
 - **Proof:** Automated Evidence 4, Human Acceptance 2, and Documentation
   Fresh-Reader Check 1.
 
-### Improvement reporting
+### Improvement capture and Future Ideas retirement
 
-- **Scope element:** Ownership classification, sanitization, issue-ready
-  structure, agent discoverability, exact maintenance handoff, and no-effect
-  boundary.
+- **Scope element:** Ownership/type classification, sanitization, dated packet
+  structure, optional support research, disposition/archive lifecycle, exact
+  maintenance draft-PR handoff, and lossless Future Ideas retirement.
 - **Audience and lasting need:** Installed project owners and agents need to
   preserve evidence-backed product learning safely after real use.
 - **Document and location:** ADD
   `.agents/skills/osgk-improvement-capture/SKILL.md`,
-  `.openspec-kit/docs/improvement-reporting.md`, and the canonical packet
-  template at `.openspec-kit/docs/templates/improvement-report.md`; UPDATE
-  `.openspec-kit/README.md` and `docs/README.md` to expose the human and agent
-  routes.
+  `.openspec-kit/docs/improvement-reporting.md`, and canonical packet templates
+  under `.openspec-kit/docs/templates/`; UPDATE `.openspec-kit/README.md`,
+  `docs/README.md`, Roadmap Develop, Change Initiate, and the distribution
+  inventory; MIGRATE `roadmaps/future-ideas.md` and its support brief into
+  source-owned dated packets; REMOVE the legacy active files and distributable
+  template only after preservation proof.
 - **References to update:** Distribution/link tests and any getting-started or
   troubleshooting surface that claims the supported learning loop, plus the
-  exact `Domestic0641/openspec-governance-kit` maintenance-repository link used
-  by the handoff.
+  exact `Domestic0641/openspec-governance-kit` maintenance-repository draft-PR
+  destination used by the handoff.
 - **Proof:** Automated Evidence 5, Human Acceptance 3, and Documentation
   Fresh-Reader Check 1.
 
@@ -388,7 +435,7 @@ surfaces to those stable labels.
   doctrine, use thin phase-specific edits, group tasks by independently
   testable behavior, and have Plan Review challenge one-execution feasibility.
 - **[Minimum sufficiency could become a vague slogan]** → Tie each phase to an
-  exact parent/child decision and behavioral fixtures, while explicitly
+  exact objective/outcome decision and behavioral fixtures, while explicitly
   retaining dependency closure and safe proof.
 - **[Roadmap preference could become a mandatory lock]** → Preserve the
   no-applicable-roadmap route and require a specific informed bypass rather
@@ -404,24 +451,31 @@ surfaces to those stable labels.
 - **[Repeated Finance proof adds cost or external risk]** → Map changed claims
   to accepted evidence first and repeat only invalidated proof.
 - **[A capture skill could duplicate documentation or imply upload authority]**
-  → Keep packet and sanitization rules canonical in the guide/template; make
-  the skill a thin routing and handoff layer that stops before every external
-  write.
+  → Keep packet and sanitization rules canonical in the guide/templates; make
+  local creation require an exact preview approval and every remote write a
+  separately authorized exact draft-PR sequence.
+- **[Future Ideas migration could lose useful rationale]** → Inventory every
+  idea and support-brief section first, retain provenance in dated packets,
+  compare coverage before deletion, and preserve historical archives.
 
 ## Migration Plan
 
 1. Add behavior and documentation changes with focused fixtures while keeping
    accepted installation, upgrade, and review contracts intact.
-2. Extract closed roadmap-review episodes and validate content/index
+2. Inventory and losslessly migrate the Future Ideas files into dated
+   source-owned improvement packets, validate every idea/support section, then
+   remove the active files, distributable template, links, and tests for the
+   retired intake.
+3. Extract closed roadmap-review episodes and validate content/index
    preservation in the same delivery checkpoint.
-3. Replace active-change package preflight with the read-only reserved
+4. Replace active-change package preflight with the read-only reserved
    bootstrap probe and rerun the previously failing bootstrap suite.
-4. Reconcile distribution, package, documentation, and version surfaces; run
+5. Reconcile distribution, package, documentation, and version surfaces; run
    the complete green baseline.
-5. Create the clean immutable `execute:` source-ready checkpoint, build and
+6. Create the clean immutable `execute:` source-ready checkpoint, build and
    verify its package, run deterministic disposable proof, and record remaining
    evidence in one linked consolidated `execute:` successor.
-6. After independent Change Review, present Human Acceptance against the exact
+7. After independent Change Review, present Human Acceptance against the exact
    reviewed delivery identity. Only explicit owner acceptance can produce the
    later accepted/taggable identity, and any separately authorized release
    action must rebuild and revalidate from it.

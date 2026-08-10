@@ -44,16 +44,18 @@ usable product state and SHALL NOT imply a separate `0.1.0` package or tag.
 Release evidence SHALL build and verify the supported local package, install it
 into a clean disposable Git project, and deterministically prove bootstrap,
 routing structure, operation classification, invocation of the distributed
-improvement-capture workflow, its returned sanitized packet and non-writing
-maintenance-repository handoff, checkpoint identity, and cleanup without
-making an owner decision or requiring GitHub access. After
+improvement-capture workflow, local dated-packet creation after exact approval,
+optional support evidence, disposition/archive preservation, and a simulated
+authorized Kit branch/draft-PR handoff without external GitHub access,
+checkpoint identity, and cleanup without making an owner decision. After
 independent Change Review and before acceptance, the owner SHALL separately
 exercise the roadmap's primary human scenario under confirmed authority: one
 roadmap-related overbroad proposal passes through roadmap minimization, change
 outcome-versus-plan minimization, Plan Review's simpler-alternative challenge,
 an informed standalone-bypass decision, and one consolidated finding return
-without recursive scope growth. The reporting route SHALL NOT mutate the
-project or kit as a side effect.
+without recursive scope growth. No fixture SHALL create a GitHub Issue, write
+a real remote, merge a branch, or promote the proposal into roadmap/change
+scope as a side effect.
 
 The release evidence SHALL reuse accepted Finance installation and
 recognized-current upgrade evidence whenever this change does not alter a
@@ -67,6 +69,24 @@ repeat only invalidated proof and SHALL state every retained limitation.
 #### Scenario: Accepted predecessor evidence remains valid
 - **WHEN** a prior Finance installation or upgrade claim depends only on unchanged behavior and evidence assumptions
 - **THEN** the release packet cites that accepted evidence and states why the claim remains reliable instead of repeating real-target proof
+
+### Requirement: Maintainer setup guidance explains acquisition and agent-assisted installation
+
+Getting Started SHALL tell a kit maintainer how to obtain an existing package
+artifact and how to build the tarball from a clean source checkout when no
+artifact is available. It SHALL provide copyable agent prompts for installing
+the exact package into a brand-new project, installing into an existing clean
+Git project, and upgrading a recognized-current installation. Detailed runtime
+and structured-diagnostic mechanics SHALL remain in the OpenSpec integration
+or maintainer reference rather than obstruct the human setup path.
+
+#### Scenario: Maintainer has no package artifact
+- **WHEN** a maintainer follows Getting Started from a clean kit checkout without an existing tarball
+- **THEN** the guide gives the supported build command, resulting artifact location, verification step, and a copyable new-project installation prompt
+
+#### Scenario: Human needs OpenSpec troubleshooting detail
+- **WHEN** setup fails because the exact runtime or structured contract is incompatible
+- **THEN** the human-facing guide explains the actionable stop and links the detailed maintainer contract without requiring the reader to parse internal admission sequencing
 
 ### Requirement: Candidate preparation has no release-publication authority
 

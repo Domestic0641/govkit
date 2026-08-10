@@ -12,13 +12,13 @@ migration breadth, and future extensibility unless a current requirement or
 evidence-backed near-term consumer requires them.
 
 Roadmap Develop SHALL record useful but unnecessary opportunities outside the
-active sequence only through an authorized future-idea route. Neither an
-observation nor a review finding SHALL promote itself into an active roadmap
-item.
+active sequence only through an owner-authorized dated improvement packet.
+Neither an observation, packet, nor review finding SHALL promote itself into
+an active roadmap item.
 
 #### Scenario: Overbroad proposal is minimized
 - **WHEN** a proposed roadmap sequence contains work that is useful but not required for the objective's next usable state
-- **THEN** Roadmap Develop removes it from the active sequence or, with owner authority, preserves it as a future idea without weakening required dependency closure or proof
+- **THEN** Roadmap Develop removes it from the active sequence or, with owner authority, preserves it as an active improvement packet without weakening required dependency closure or proof
 
 #### Scenario: Supporting work is necessary for honest value
 - **WHEN** documentation, recovery, security, compatibility, or evidence is required for one candidate outcome to be safe and independently useful
@@ -26,7 +26,28 @@ item.
 
 #### Scenario: Finding identifies a later opportunity
 - **WHEN** roadmap review identifies a valid nonblocking opportunity that is unnecessary for the current objective
-- **THEN** the finding receives an explicit disposition and does not enter active strategy without the qualified owner-approved roadmap or future-idea route
+- **THEN** the finding receives an explicit disposition and does not enter active strategy without the qualified owner-approved roadmap or improvement-packet route
+
+### Requirement: Roadmap development considers and preserves relevant improvement packets
+
+Roadmap Develop SHALL inspect only active improvement packets whose ownership
+and content are relevant to the objective being authored or reviewed. Adoption
+SHALL remain an owner-controlled roadmap decision. In the same workflow that
+adopts a packet, Roadmap Develop SHALL move the intact packet to
+`improvements/archive/`, add its disposition and adopted roadmap locator, and
+link the archived packet from the roadmap item or its supporting context.
+
+Irrelevant or deferred packets SHALL remain unchanged. Packet review SHALL NOT
+become a requirement to enumerate unrelated improvements or a substitute for
+minimum-sufficient strategy.
+
+#### Scenario: Relevant proposal is adopted into a roadmap item
+- **WHEN** the owner adopts a relevant active improvement packet into one roadmap item
+- **THEN** Roadmap Develop archives the intact packet with its disposition and links that archived support from the adopted roadmap context
+
+#### Scenario: Active packet is irrelevant to the objective
+- **WHEN** an active improvement packet does not materially inform the objective or candidate sequence
+- **THEN** Roadmap Develop neither loads nor mutates it merely because it exists
 
 ### Requirement: Active roadmap review context remains usable and history remains locatable
 

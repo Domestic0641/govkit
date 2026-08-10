@@ -921,3 +921,52 @@ owner's authorized correction sequence. Change Execute must return the
 replacement delivery and evidence to the originating Change Review. Human
 Acceptance 1–5, completion, push, tag, publication, and deployment remain
 unauthorized.
+
+## Change Update — consolidated improvement intake and protected-meaning correction
+
+- **Source and confirmation:** Human Change Review Feedback Items 11–17 are
+  recorded at `b7466c1`. The owner then authorized roadmap and plan routing and
+  explicitly required complete deprecation of Future Ideas. Reviewed roadmap
+  checkpoint `3d5ab7a` retains item 11 and its outcome while adopting the
+  consolidated correction.
+- **Corrected meaning:** Feedback that requires agent-selected protected
+  meaning receives an exact confirmation packet before mutation. A stable
+  feedback-derived Plan Review returns a corrected-plan summary and stops
+  before Execute unless the exact meaning and execution sequence were already
+  authorized. The current authorization ends at Plan Review.
+- **Improvement intake:** One dated `improvements/` packet route covers defects,
+  documentation, usability, enhancements, and capabilities. Packets preserve
+  evidence, optional support briefs/references, and disposition history;
+  Roadmap Develop or Change Initiate archives and links an adopted relevant
+  packet in the same workflow. Project packets remain project-owned. Kit
+  packets may enter `Domestic0641/openspec-governance-kit` only through a
+  separately authorized exact branch/commit/push/draft-PR sequence; GitHub
+  Issues, direct-main writes, merge, and automatic lifecycle promotion are
+  excluded.
+- **Legacy migration:** Tasks now require a lossless inventory and migration of
+  every Future Ideas entry and support-brief section into dated packets before
+  removing both active source files, the distributable template, and current
+  links/tests. Accurate archived history remains unchanged.
+- **Documentation and terminology:** The plan makes the agent the classifier of
+  governed work, keeps OPERATE outside a governed frame, explains exceptional
+  independent multi-roadmap coexistence while selecting one exact roadmap/item
+  per change, uses objective-to-change-outcome terminology, simplifies the
+  human OpenSpec explanation, and adds package obtain/build/verify instructions
+  plus agent prompts for new, existing, and upgrade installation.
+- **Changed planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, and the
+  `change-execution`, `change-initiation`, `distribution-boundary`,
+  `governed-review`, `improvement-reporting`, `plan-review`,
+  `release-readiness`, and `roadmap-development` delta specifications.
+- **Evidence and acceptance impact:** Tasks 12.1–12.8 invalidate distributed
+  behavior, documentation, package, disposable-install, and fresh-reader proof
+  for candidate use. Unchanged earlier evidence may be cited only with its
+  assumptions. Human Acceptance 1–5 remain pending; no real GitHub submission
+  is part of execution or deterministic proof.
+- **Preserved meaning:** Roadmap objective, item identity/status/sequence,
+  release version, lifecycle architecture, accepted installation/upgrade
+  behavior, Change Complete ownership, and release-effect boundaries remain
+  unchanged. `skip_specs` remains unset/false; all operations remain `ADDED`.
+- **Return route:** Automatic bounded Plan Review, then return the corrected
+  plan summary for explicit owner approval. Change Execute, external writes,
+  Human Acceptance, completion, tag, release push, publication, and deployment
+  are not authorized by this route.
