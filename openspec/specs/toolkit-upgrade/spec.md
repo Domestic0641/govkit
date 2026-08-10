@@ -1,0 +1,245 @@
+# toolkit-upgrade Specification
+
+## Purpose
+Define a safe, approval-bound upgrade from one valid recognized current
+Governance Kit installation to one exact incoming source release.
+## Requirements
+### Requirement: Toolkit Sync invocation authorizes read-only upgrade assessment
+Upgrade SHALL run from a clean canonical source checkout whose sanitized
+identity is exactly `Domestic0641/openspec-governance-kit`, never from the
+target's installed helper. The public bootstrap utility SHALL obtain that
+checkout by cloning its release-manifest-verified packaged Git bundle in an
+identity-bound operating-system temporary directory at the exact immutable
+commit/tree from which the package was generated; direct skill invocation MAY
+instead name an already prepared canonical source. Both routes SHALL bind the
+same incoming source commit/tree and require fresh exact OpenSpec runtime
+admission. The packaged route SHALL first satisfy the installation contract's
+exact four-file tarball inventory, npm-script/dependency prohibition, byte
+bounds, exact bundle-ref/reachable-object closure, and terminal-safe canonical
+disclosure requirements.
+
+When the owner invokes the bootstrap utility or Toolkit Sync and identifies
+one distinct target Git repository, that invocation SHALL authorize source
+acquisition, the contained generation canary, and one versioned
+`recognized-current-assessment/v1` manifest. The manifest SHALL be derived
+mechanically from the supported installed-state fields plus the exact incoming
+and recorded predecessor distribution manifests. It SHALL allow
+callback-neutral Git metadata for identity, commit/tree/status, ancestry,
+worktrees/registrations/refs, remotes, and callback safety; the exact installed
+state and linked public predecessor evidence; every predecessor/incoming
+distribution path; canonical managed `AGENTS.md` block; recorded/generated
+OpenSpec integration paths; recorded canonical `osgk-*` projections; repository
+Git/OpenSpec configuration paths that can affect execution; and exact incoming
+destination/collision paths.
+
+Every content entry SHALL be an NFC-normalized repository-relative path with an
+expected entry type, no-follow rule, maximum byte size, and exact UTF-8 or
+binary treatment. The workflow SHALL NOT open unrelated product, data,
+documentation, dependency, cache, ignored, or untracked contents. A required
+path outside the manifest, unsafe type/link, oversize/undecodable managed text,
+or unresolved collision SHALL classify the target unsupported rather than
+widening reads. Invocation SHALL require no second content-read approval.
+Assessment SHALL write neither the target nor a prepared source checkout; the
+bootstrap route writes only its owned temporary clone. It SHALL keep raw local paths,
+arbitrary refs, credentials, and product contents out of durable public
+evidence and unredacted diagnostics.
+
+Invocation SHALL authorize no target mutation, staging, checkpoint, recovery,
+remote change, global package installation, unrelated package mutation, push,
+publication, or product work. Explicit local or registry-backed `npx`
+invocation MAY use ordinary npm download/cache behavior disclosed by the
+bootstrap contract; that behavior grants no repository or global-install
+authority.
+
+#### Scenario: Named target is assessed
+- **WHEN** the owner invokes Toolkit Sync from the trusted source and names a distinct target repository
+- **THEN** the workflow performs the necessary read-only assessment and produces a result without another read approval or either repository being changed
+
+#### Scenario: Installed helper differs from incoming source
+- **WHEN** the valid target contains an older Toolkit Sync helper than the incoming release
+- **THEN** the exact incoming source helper remains authoritative and the installed copy receives no execution trust
+
+#### Scenario: Bootstrap obtains the incoming source
+- **WHEN** the owner invokes the locally packed utility without preparing a source checkout
+- **THEN** it verifies the package manifest and Git-bundle digest, clones that bundle under contained Git into a link-safe temporary root outside the target, verifies the exact canonical source commit/tree, executes only that incoming helper, and safely removes the clone after the operation
+
+#### Scenario: Unrelated product sentinel exists
+- **WHEN** a non-allowlisted product file records whether it was opened during assessment
+- **THEN** assessment leaves the sentinel unopened and either completes from the exact manifest or stops unsupported
+
+### Requirement: Upgrade accepts only a valid recognized current installation
+Assessment SHALL require one valid supported installed-state schema and an
+exact bounded predecessor evidence graph.
+
+For v1, the graph SHALL bind the state's recorded installation baseline commit,
+source commit/tree, public plan ID, exact unchanged state blob, and the
+authoritative source-side installation evidence that names the result
+checkpoint, its parent/tree/path set, and public plan ID. The named checkpoint
+SHALL be an ancestor of current target `HEAD`; its parent SHALL equal the state
+baseline; its committed state blob and managed paths SHALL match the recorded
+source commit and v1 distribution contract. All later commits on the ancestry
+path MAY change project-owned paths but SHALL leave the exact state blob and
+every managed/generated/projected/managed-block surface unchanged.
+
+For v2, installed state and its public plan SHALL record the applied-from
+baseline, predecessor public identity, source commit/tree, operation path set,
+and planned managed-surface identities. Assessment SHALL locate exactly one
+ancestor checkpoint of current `HEAD` whose parent is the applied-from baseline,
+whose path set and exact state blob match that public plan, and whose managed
+surfaces match the recorded source/distribution identities. Later project-only
+commits are permitted under the same unchanged-managed-surface rule.
+
+Ancestry and exact managed-path/blob comparison SHALL use bounded Git object
+inspection only; it SHALL NOT search unrelated history or product contents. If
+the authoritative v1 source evidence, required source objects, unique v2
+checkpoint, public plan, ancestry, exact state blob, or managed identities are
+missing, conflicting, or unavailable, assessment SHALL fail closed.
+
+This change SHALL consume a valid v1 installed state as the supported
+predecessor and emit v2 state after success. Valid v2 state SHALL use v2 rules.
+A fully valid recognized v2 installation whose recorded source commit and tree
+equal the exact incoming verified release SHALL return `already-current` as a
+successful no-op before plan disclosure or mutation approval. It SHALL make no
+target write or checkpoint. Source equality SHALL NOT bypass any v2 state,
+checkpoint, public-plan, ancestry, or managed-surface validation.
+Malformed v1/v2, unsupported future versions, missing or uncheckpointed state,
+recognized legacy, damaged, partial, ambiguous, Roadmap Kit, or locally
+divergent wrapper state SHALL fail closed without an upgrade plan or mutation
+and SHALL point to unsupported-state guidance. The workflow SHALL NOT attempt
+repository archaeology, ownership inference, preserve/replace/remove/merge
+dispositions, arbitrary repair, or generic migration.
+
+#### Scenario: Valid current predecessor is recognized
+- **WHEN** installed state, checkpoint, provenance, payload, integration, managed block, and skill inventory satisfy the supported current contract
+- **THEN** assessment may produce an exact recognized-current upgrade plan
+
+#### Scenario: Valid v2 target already contains the incoming release
+- **WHEN** complete v2 recognition succeeds and the recorded installed source commit and tree equal the incoming release commit and tree
+- **THEN** assessment reports `already-current` without constructing a mutation plan, requesting approval, writing the target, or creating a checkpoint
+
+#### Scenario: Project commits follow installation
+- **WHEN** the recognized result checkpoint is an ancestor of current `HEAD` and later commits change only project-owned paths
+- **THEN** the target remains recognized current when the state blob and every managed surface retain their exact recorded identities
+
+#### Scenario: Target is unsupported or non-current
+- **WHEN** state is missing, malformed, unsupported, legacy, damaged, partial, ambiguous, Roadmap Kit based, locally divergent, or not contained in its recorded checkpoint
+- **THEN** assessment reports the exact supported-current mismatch and stops without proposing or performing migration
+
+### Requirement: Canonical upgrade plans bind recognized predecessor and replay
+Assessment SHALL produce distinct canonical private execution and allowlisted
+public payloads and SHA-256 identities over RFC 8785 UTF-8 bytes. The execution
+payload SHALL bind sanitized source and target identity class; source/target
+commits, trees, clean status, and private roots/refs; valid predecessor state
+and public identity; exact payload, managed-block, OpenSpec, generated-workflow,
+and tool-projection operations; runtime admission; mutation topology;
+callback-neutral Git inputs; validation; checkpoint; failure/recovery; and one
+fixed UTC assessment time.
+
+The public payload SHALL contain only portable safe source/target facts,
+predecessor public identity, operation inventory, runtime contract, safe
+topology marker, validation/checkpoint intent, and assessment time. It SHALL
+exclude raw remotes, local roots, arbitrary refs, credentials, product content
+or hashes, command output, temporary paths, and execution-only fields. Neither
+digest SHALL feed its own input.
+
+Apply SHALL recompute every observable source, target, predecessor, runtime,
+payload, operation, topology, validation, checkpoint, and recovery input plus
+both identities. Any drift SHALL refuse before writes and require a new
+assessment and mutation approval.
+
+#### Scenario: Delayed unchanged plan is replayed
+- **WHEN** apply runs later and every bound input is unchanged
+- **THEN** both plan identities match and apply may perform only the approved operations
+
+#### Scenario: Any plan input drifts
+- **WHEN** source, target, predecessor, Git state, runtime, payload, operation, topology, validation, checkpoint, recovery, or plan identity differs
+- **THEN** apply refuses before writes and returns a new read-only assessment
+
+#### Scenario: Public evidence is recorded
+- **WHEN** source or target evidence records the upgrade
+- **THEN** it uses only the allowlisted portable public plan and identity without private roots, refs, credentials, or product contents
+
+### Requirement: Apply requires exact mutation approval and approved topology
+Target mutation SHALL require exact Direction naming the safe target
+disclosure, immutable source, both plan identities, predecessor, every ordered
+write, runtime, selected tools/roots, exact private topology, validation,
+checkpoint, failure report, and recovery boundary. Invocation and assessment
+SHALL NOT grant apply authority.
+The bootstrap utility SHALL present those facts in one plain-language
+interactive disclosure and bind the owner's exact confirmation to both plan
+identities. It SHALL not require the owner to copy plan IDs, construct JSON,
+or invoke assessment/apply helper modes manually.
+
+Normal apply SHALL mutate the exact clean current target branch after unchanged
+replay, use the contained Git environment, stage exact approved paths, and
+create and verify only the approved checkpoint. Optional linked-worktree
+isolation SHALL be separately selected and approved and SHALL bind the common
+Git directory, every existing checkout/worktree/registration/ref, exact absent
+path/private new ref, and sole proposed topology effects. Every existing
+checkout SHALL retain its HEAD, branch, index, status, remotes, configuration,
+and bytes outside approved effects.
+
+Proof SHALL compare tracked objects, planned bytes, index blobs, scoped diff,
+untracked/ignored effects, refs/registrations, and checkout state. Failure
+SHALL retain exact changed state and ledger and require later recovery
+Direction; no destructive reset, cleanup, retry, push, or publication occurs
+automatically.
+
+#### Scenario: Exact direct-branch approval remains valid
+- **WHEN** the clean current-branch baseline and approved plan still match
+- **THEN** apply performs only the approved writes, validation, staging, and checkpoint there
+
+#### Scenario: Optional worktree approval remains valid
+- **WHEN** optional isolation and every common-Git, checkout, registration, ref, path, and plan fact still match
+- **THEN** apply creates only the approved optional topology and preserves every existing checkout outside named effects
+
+#### Scenario: Apply fails after writes
+- **WHEN** an operation, validation, staging, checkpoint, or verification step fails
+- **THEN** the workflow reports exact effects and retains state for inspection or later approved recovery without fabricated success
+
+### Requirement: Upgrade reuses the exact incoming kit and records checkpoint-bound success
+Upgrade SHALL derive regular tracked payload from
+`.openspec-kit/distribution.txt`, compose only the canonical managed
+`AGENTS.md` block, run supported OpenSpec update with isolated configuration,
+preserve upstream-generated `openspec-*` ownership, project every canonical
+incoming `osgk-*` skill, and recheck the incoming exact runtime contract. It
+SHALL reject links, untracked payload, escape, collision, unsupported types,
+or unexpected generated/projection shape.
+
+The helper SHALL write v2 installed state last with only privacy-safe
+source/target facts, valid predecessor public identity, public plan, runtime,
+payload/workflow inventories, generated integration, managed block,
+validation, safe topology, and fixed assessment time. It SHALL be valid success
+only when its exact planned blob is contained in the verified approved
+checkpoint at target `HEAD`; every later consumer SHALL fail closed otherwise.
+
+#### Scenario: Current installation upgrades successfully
+- **WHEN** a valid recognized predecessor is upgraded under the unchanged approved plan
+- **THEN** the incoming payload and integrations validate and exact installed state is contained in the verified checkpoint at target `HEAD`
+
+#### Scenario: Runtime, payload, or checkpoint contract fails
+- **WHEN** runtime, payload, integration, projection, validation, or checkpoint differs from the approved contract
+- **THEN** upgrade reports no success and retains exact non-destructive failure/recovery evidence
+
+### Requirement: Finance proves the recognized-current production loop
+Change Execute SHALL finalize an immutable source checkpoint and generate a
+verified local utility tarball with bundled source from that checkpoint before
+Finance assessment. Under owner
+invocation, the utility MAY acquire its temporary source and perform the
+read-only Finance assessment without another read approval. It SHALL require exact
+mutation Direction before apply, preserve the original checkout and every
+existing worktree/common-Git fact, upgrade only from Finance's valid recorded
+installation predecessor, checkpoint the exact result, and link privacy-safe
+public evidence into a source successor.
+
+Runtime/workflow discovery and one legitimate governed Finance action SHALL be
+verified afterward; the governed product action requires separate authority.
+Planning and source execution SHALL grant no target mutation or product work.
+
+#### Scenario: Finance recognized-current upgrade succeeds
+- **WHEN** the single utility recognizes Finance's valid predecessor and the owner approves the unchanged mutation plan
+- **THEN** it records exact incoming provenance at verified `HEAD`, preserves project and Git state, and remains stopped before unapproved product work
+
+#### Scenario: Finance is not a valid current predecessor
+- **WHEN** fresh assessment cannot validate the supported recognized-current contract
+- **THEN** Finance remains unchanged and the real-use evidence is incomplete rather than invoking messy migration

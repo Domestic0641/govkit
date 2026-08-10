@@ -53,11 +53,12 @@
   completion. Its rationale is preserved in
   [`future-ideas.md`](future-ideas.md), the linked
   [`future-ideas support brief`](future-ideas-brief.md), and Git history.
-- The accepted governance-intake, unified-review, OpenSpec 1.8 adoption, and
-  installation outcomes now supply the first real consumer state. Upgrade is
-  next and proves that improvements can reach installed, bounded legacy, and
-  damaged consumer states safely; improvement capture then uses evidence from
-  those real operations.
+- The accepted governance-intake, unified-review, OpenSpec 1.8 adoption,
+  installation, and toolkit-upgrade outcomes now supply the first real
+  consumer loop. Upgrade proved that one utility can create/install, install,
+  upgrade recognized current state, and refuse unsupported legacy state
+  safely; improvement capture is next and uses evidence from those real
+  operations.
 - Custom OpenSpec schemas remain rejected for V1 because no active outcome
   needs one.
 - The streamlined owner model has five primary actions: Roadmap, Initiate,
@@ -463,10 +464,8 @@
 
 ### 10. Add toolkit upgrade
 
-- **Status:** Active. Its initial engine delivery is checkpointed, and the
-  owner-observed bootstrap-usability correction now has a stable reviewed plan.
-  Implementation may resume with the locally packable utility before any
-  Finance assessment or target mutation.
+- **Status:** Done. The accepted change is archived at
+  `openspec/changes/archive/2026-08-10-add-toolkit-upgrade/`.
 - **OpenSpec change:** `add-toolkit-upgrade`
 - **Outcome:** A project owner can close the first production loop with one
   shared Toolkit Sync workflow: create and install into a genuine local-only
@@ -518,7 +517,7 @@
 
 ### 11. Add improvement capture
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **OpenSpec change:** `add-improvement-capture`
 - **Outcome:** `improvement-capture` can turn observed real-work problems into
   the smallest correctly owned project, kit, upstream OpenSpec, agent-usage, or
@@ -750,10 +749,8 @@
 
 ## Next governed action
 
-Change Execute may resume `add-toolkit-upgrade` at tasks 5.5–5.14: implement
-and prove the locally packable utility, exact package/bundle trust boundary,
-three pathways, approval flow, cleanup, documentation, and immutable
-source-ready checkpoint. Only after that verified local package exists may the
-owner invoke it for the bounded Finance assessment; Finance mutation retains
-its exact later approval gate. This pointer grants no registry publication,
-push, product work, Human Acceptance, or target mutation authority.
+Item 11, `add-improvement-capture`, is Ready because its toolkit-upgrade and
+governed-lifecycle dependencies are Done and no unresolved owner decision or
+important conflict blocks planning. The owner may invoke Change Initiate for
+that item. This pointer does not initiate planning or grant implementation,
+consumer-repository mutation, push, publication, or deployment authority.

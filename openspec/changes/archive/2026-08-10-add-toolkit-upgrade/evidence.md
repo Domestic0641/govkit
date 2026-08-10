@@ -1305,3 +1305,54 @@ claimed.
   proof.
 - **Result:** Stable and acceptance-ready. Human Acceptance 1–4 remain explicit
   owner decisions; none is inferred from the observations or automated checks.
+
+## Human Acceptance
+
+- **Decision:** `passed` for Human Acceptance 1–4. After the stable bounded
+  Change Review, the owner replied `accept` to the explicit four-item
+  acceptance request.
+- **Human Acceptance 1:** Passed. The owner accepts that create-and-install,
+  existing-repository install, and recognized-current upgrade are clear.
+- **Human Acceptance 2:** Passed. The owner accepts that the Finance upgrade
+  and subsequent governed lifecycle were understandable and usable.
+- **Human Acceptance 3:** Passed. The owner accepts that the real
+  `dagster-etl` legacy state refused safely without target mutation.
+- **Human Acceptance 4:** Passed. The owner accepts that successful,
+  already-current, unsupported, cancellation, and safe-failure outcomes are
+  understandable and predictable.
+- **Scope:** The decision accepts the reviewed delivery and preserved owner
+  observations. It grants completion of this change, not push, registry
+  publication, deployment, messy migration, or successor initiation.
+
+## Completion
+
+- **Archive transaction:** Exact OpenSpec 1.8.0 archived
+  `add-toolkit-upgrade` once as
+  `openspec/changes/archive/2026-08-10-add-toolkit-upgrade/` with structured
+  success. It synchronized 8 added and 6 modified requirements, with no
+  removals or renames.
+- **Accepted specifications:** `openspec/specs/toolkit-installation/spec.md`
+  contains the six reviewed modifications and two added requirements;
+  `openspec/specs/toolkit-upgrade/spec.md` contains the six added upgrade
+  requirements. Direct scenario comparison and strict validation remain
+  consistent with the reviewed archive-applicability result.
+- **Links:** The archive contains one repository-relative roadmap link. Its
+  destination was adjusted by one directory level after the move and verified;
+  no external, image, query, title, or fragment meaning changed.
+- **Roadmap effect:** Item 10 is Done and links to this archive. Item 11 is the
+  sole dependency-ready successor and is Ready; the next-action pointer names
+  optional owner-invoked Change Initiate without starting it.
+- **Exclusions:** No implementation, remediation, successor initiation,
+  consumer mutation, push, registry publication, deployment, or release was
+  performed during completion.
+- **Completion validation:** Both synchronized accepted capabilities pass
+  strict validation. Eight focused distribution/OpenSpec/documentation tests
+  pass, the archived roadmap link resolves, the active change is absent, the
+  dated archive is present, and `git diff --check` passes after removing one
+  archive-generated trailing blank line. Repository-wide strict validation
+  passes all 14 accepted specifications and fails only the known unrelated
+  active `strengthen-project-exploration` change; its pending plan was not
+  edited. A probed `.roadmap-kit` test path was absent in this repository, so
+  roadmap completion was verified directly from item 10/item 11 statuses,
+  dependency text, archive link, and next-action pointer rather than claiming
+  that nonexistent test.

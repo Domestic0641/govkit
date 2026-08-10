@@ -17,7 +17,7 @@ General migration across unknown historical versions, Roadmap Kit state,
 damaged or partial installs, and divergent wrapper skills is not required for
 that loop and is deferred to the messy/variant-upgrade future idea.
 
-**Roadmap:** [OpenSpec Governance Kit V1 item 10](../../../roadmaps/openspec-governance-kit-v1-roadmap.md#10-add-toolkit-upgrade).
+**Roadmap:** [OpenSpec Governance Kit V1 item 10](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md#10-add-toolkit-upgrade).
 
 ## What Changes
 
