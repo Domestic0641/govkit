@@ -1048,3 +1048,26 @@ claimed.
 - **Disposition:** Task 7.7 is complete and supplies the already-current
   observation for Human Acceptance 4 after Change Review. Formal Human
   Acceptance remains unclaimed.
+
+## Owner-observed existing-target cancellation
+
+- **Invocation/result:** The owner invoked the final package against a clean
+  existing local repository without the kit. Source/package verification,
+  contained canary, and clean-install assessment passed; the utility
+  recommended `install` and displayed disclosure
+  `be29a07aa20c837637bae8048cf2447d65d541bc0a193c29ad9ab908cf212f44`
+  with execution plan
+  `4eb9cd47a3f66aa2db437382f6b01bd8000f0f9e54f58b5edd250fca20e1037b`
+  and public plan
+  `44fa593d3f17f3c672c37c2e8937199782259dfe38b4437a4abdd33420620931`.
+  The owner typed `cancel`; the utility returned `cancelled/install` and safely
+  removed its temporary source.
+- **Independent preservation proof:** The target remains clean on `main` at its
+  sole baseline commit `0706014c2a7a27da64362edac2a6feb14e5945e4`, tree
+  `e010ff1ed59c5bbf2f80962624d71138699b4e32`, with no remote and unchanged
+  single-worktree topology. Installed state and public plan remain absent; no
+  target mutation or checkpoint occurred.
+- **Disposition:** The cancellation observation required by task 7.8 is
+  complete and supports Human Acceptance 4 after Change Review. Task 7.8
+  remains pending only for its separate representative safe-preflight-failure
+  observation; formal Human Acceptance remains unclaimed.
