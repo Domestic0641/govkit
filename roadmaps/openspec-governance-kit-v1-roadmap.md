@@ -86,18 +86,19 @@ evidence-backed near-term consumer.
 - `add-documentation-management` is accepted and archived. Its fresh
   independent review and human acceptance passed.
 - The standalone `add-independent-plan-critique` change is accepted and
-  archived. All 14 current accepted specifications pass strict validation, but
-  repository-wide validation is blocked by the unrelated stale active
-  exploration plan. The critique change's two owner-facing usability
+  archived. All 14 current accepted specifications pass strict validation. The
+  critique change's two owner-facing usability
   acceptances were waived, so it establishes a structurally valid review
   baseline without proving that the resulting workflow is yet understandable
   or efficient in real owner use.
 - `add-toolkit-installation` is accepted and archived. Its reviewed source
   delivery, real Finance installation, generated and custom workflow
   discovery, governed Finance lifecycle, and Human Acceptance 1–3 passed.
-  `strengthen-project-exploration` remains unexecuted at 0/33 tasks, but its
-  standalone plan predates the accepted architecture and is now strict-invalid.
-  It is preserved only until the owner authorizes truthful retirement.
+  `strengthen-project-exploration` was abandoned unexecuted at 0/33 tasks under
+  the one-time owner authorization, without specification synchronization,
+  archive, completion, or acceptance claim. Its standalone plan predates the
+  accepted architecture, is strict-invalid, and remains preserved at immutable
+  Git commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949`.
 - On 2026-07-27 the owner removed `change-fast` from this objective because a
   second composite delivery route is not required to install and improve the
   working kit in production repositories. The unimplemented
@@ -568,9 +569,9 @@ evidence-backed near-term consumer.
 
 ### 11. Prepare the first usable release
 
-- **Status:** Proposed, pending truthful retirement of the obsolete active
-  `strengthen-project-exploration` plan. The accepted installation, upgrade,
-  and governed-lifecycle dependencies are Done.
+- **Status:** Ready. The obsolete `strengthen-project-exploration` plan was
+  truthfully abandoned under the recorded one-time owner authorization; the
+  accepted installation, upgrade, and governed-lifecycle dependencies are Done.
 - **Candidate OpenSpec change:** `prepare-first-usable-release`.
 - **Outcome:** Make the accepted Governance Kit safe for ordinary project use,
   disciplined against unnecessary scope, able to preserve evidence-backed
@@ -588,10 +589,10 @@ evidence-backed near-term consumer.
   documentation, package identity, and release commit agree. Reuse accepted
   Finance installation and recognized-current upgrade evidence unless this
   change invalidates a claim on which that proof depends.
-- **Dependencies:** Done items 1–10; exact owner-authorized retirement of the
-  strict-invalid, zero-task `strengthen-project-exploration` plan without spec
-  synchronization or a completion claim; and no inseparable overlap at
-  initiation.
+- **Dependencies:** Done items 1–10; the completed exact owner-authorized
+  abandonment of the strict-invalid, zero-task
+  `strengthen-project-exploration` plan without specification synchronization
+  or a completion claim; and no inseparable overlap at initiation.
 - **Why now:** The production loop exists, but current `HEAD` is not a credible
   release candidate. Repository-wide strict OpenSpec validation fails on the
   stale exploration plan, and the complete source suite currently passes
@@ -694,14 +695,14 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
   opportunities for later. A valid finding alone never creates roadmap scope,
   and file count, terminology, review subject matter, or another useful idea
   alone never makes a bounded target effectively new.
-- Retire rather than repair the active `strengthen-project-exploration` plan
-  before launch. It has 0/33 completed tasks, predates the current `osgk-*`
-  workflow architecture and accepted installation/upgrade baselines, claims no
-  roadmap parent, and is strict-invalid because four `MODIFIED` deltas omit
-  accepted scenarios. Preserve its research in Git and the future-ideas
+- The abandoned `strengthen-project-exploration` plan had 0/33 completed
+  tasks, predated the current `osgk-*` workflow architecture and accepted
+  installation/upgrade baselines, claimed no roadmap parent, and was
+  strict-invalid because four `MODIFIED` deltas omitted accepted scenarios.
+  Its research remains in immutable Git evidence and the future-ideas
   surfaces. After launch, initiate a new roadmap-driven exploration outcome
-  from current contracts rather than executing or cosmetically validating the
-  obsolete plan.
+  from current contracts rather than restoring, executing, or cosmetically
+  validating the obsolete plan.
 - Use the existing package version `0.3.0` as the first usable release's actual
   release identity. It is
   already consistent across package metadata and getting-started commands;
@@ -942,15 +943,6 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
 
 ## Next governed action
 
-The owner must first authorize one exact abandonment operation under a
-one-time Governance override. That operation deletes only
-`openspec/changes/strengthen-project-exploration/`, performs no specification
-synchronization or archive, claims no completion or acceptance, preserves the
-plan at immutable Git commit
-`a536a05ad822be4e98bc6fbb11cda54c6bc57949`, replaces affected live-tree links,
-records the terminal disposition in the roadmap and future-ideas surfaces,
-verifies accepted-spec validation and active-change status, and creates one
-reviewed `roadmap:` checkpoint. The same operation may mark item 11 Ready and
-point to Change Initiate only if those checks pass and no overlap remains.
-This pointer does not supply the required override or authorize planning,
+Item 11 is Ready. The owner may separately invoke Change Initiate for
+`prepare-first-usable-release`; this pointer does not authorize planning,
 implementation, tagging, push, publication, or deployment.

@@ -11,9 +11,9 @@ roadmap-layer artifact and controls if this snapshot differs. The linked
 Current correction: the sequence diagram below is historical. Installation
 and recognized-current upgrade are accepted, the former full improvement-
 capture item has been replaced by one launch-hardening item, and the obsolete
-active exploration plan is recommended for exact owner-authorized abandonment
-before launch planning. The canonical roadmap owns the current sequence and
-next action.
+exploration plan was abandoned unexecuted under the one-time owner
+authorization. The canonical roadmap owns the current sequence and next
+action.
 
 ## The whole model
 

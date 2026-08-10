@@ -7,13 +7,14 @@ document. Nothing in this brief is an approved active-roadmap commitment.
 Activation requires either explicit requalification of an existing plan or
 development and approval of the applicable roadmap result.
 
-Current correction: enhanced exploration remains valuable, but the active
-`strengthen-project-exploration` plan is obsolete and strict-invalid rather
-than a candidate for Change Update. Its complete record is preserved at
-immutable Git commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949`.
-References below to preserving or requalifying the live plan are historical;
-after V0.1, Roadmap Develop must shape a new outcome from current contracts and
-real-use evidence.
+Current correction: enhanced exploration remains valuable, but the obsolete
+and strict-invalid `strengthen-project-exploration` plan was abandoned
+unexecuted under the one-time owner authorization, without specification sync,
+archive, completion, or acceptance claim. Its complete record is preserved at
+immutable Git commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949`. References
+below to preserving or requalifying the live plan are historical; after V0.1,
+Roadmap Develop must shape a new outcome from current contracts and real-use
+evidence.
 
 ## Session audit disposition
 
@@ -25,7 +26,7 @@ mechanisms.
 |---|---|---|
 | Point-form operational instructions, visible frame and footer, shared human/reviewer disposition, bounded correction review, owner-response re-entry, and maintained Markdown flowchart | Active V1 | Items 6 and 7 and their canonical architecture brief already own delivery and proof. |
 | Installation, upgrade, and improvement capture | Active V1 | Items 8–10 already own these outcomes. |
-| Stronger project exploration | Preserve and requalify | The complete pending `strengthen-project-exploration` plan remains the detailed planning record; this brief preserves its post-core gate and decisions. |
+| Stronger project exploration | Preserve as historical evidence | Immutable Git commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949` preserves the abandoned plan; a later roadmap-driven outcome must start from current contracts and evidence. |
 | Isolated planning, isolated execution, and a possible later shared worker contract | Preserve as one evidence-gated initiative | Each non-review worker has an independent evidence and authority gate; a generic contract is optional and later. |
 | Evaluated writing quality, CLI assistance, and fast workflow | Already preserved here | Their existing sections remain outside the active sequence. |
 | Hidden controller or session state, phase mutex, worker per command, nested workers, isolated small actions, automatic remediation, raw telemetry, binary flowchart restoration, and an unproved roadmap-review wrapper | Rejected for launch, not separate catalog candidates | They add no independently evidenced post-V1 outcome. Their reconsideration conditions remain with the related future idea where one exists. |

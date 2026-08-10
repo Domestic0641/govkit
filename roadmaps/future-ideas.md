@@ -37,8 +37,10 @@ owner approval; validity or usefulness alone does not promote it.
 - **Existing asset:** Immutable Git commit
   `a536a05ad822be4e98bc6fbb11cda54c6bc57949` preserves the complete
   `strengthen-project-exploration` proposal, design, research, deltas, and
-  tasks. The active representation is obsolete and strict-invalid; cataloging
-  its value does not authorize execution, repair, retirement, or completion.
+  tasks. The active representation was abandoned unexecuted under a one-time
+  owner authorization, without specification synchronization, archive,
+  completion, or acceptance claim; cataloging its value does not authorize
+  restoration, execution, repair, or completion.
 - **Why not now:** Minimum-sufficiency launch contracts do not depend on a new
   exploration workflow. The plan predates the current `osgk-*` architecture,
   accepted installation and upgrade, roadmap-first admission, and the shared

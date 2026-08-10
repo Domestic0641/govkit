@@ -31,9 +31,10 @@ Current correction: the canonical roadmap now targets one launch-hardening
 item after accepted installation and recognized-current upgrade. References
 below to pending installation, toolkit upgrade, improvement capture as a full
 pre-release loop, or requalification of the active
-`strengthen-project-exploration` plan are historical. That obsolete plan must
-be abandoned under an exact later owner override; its complete planning record
-is preserved at immutable Git commit
+`strengthen-project-exploration` plan are historical. That obsolete plan was
+abandoned unexecuted under the one-time owner authorization, without
+specification synchronization, archive, completion, or acceptance claim; its
+complete planning record is preserved at immutable Git commit
 `a536a05ad822be4e98bc6fbb11cda54c6bc57949` and enhanced exploration is a new
 post-launch roadmap candidate.
 
@@ -1538,11 +1539,10 @@ Before `add-toolkit-installation` can execute, Change Update must reconcile its
 complete plan with the delivered intake and review contracts. Because that
 cross-cutting reconciliation is expected to create a new plan review version,
 Plan Review pre-flight selects fresh Stage 1 unless the returned review-scope
-packet proves a reliably bounded effect. Before
-`strengthen-project-exploration` can execute, its route and complete plan must
-be requalified against the new review ownership and the narrower read-only use
-of Explore inside Deep or Adversarial Plan Review; any resulting complete-plan
-mutation is reviewed under the same pre-flight, scope, and intensity rules.
+packet proves a reliably bounded effect. A future roadmap-driven exploration
+outcome must be initiated from current contracts and evidence; it must not
+restore or execute `strengthen-project-exploration`. Any resulting complete-
+plan mutation is reviewed under the same pre-flight, scope, and intensity rules.
 
 For fresh and bounded Stage 1, automated evidence covers automatic review
 transitions, proportional Roadmap and Plan Review intensity, governed workflow
@@ -1727,8 +1727,8 @@ system without credible evidence or consumers.
 
 ### Conditional later work
 
-A near-term post-launch Change Update may requalify
-`strengthen-project-exploration`. Preserve proportional depth, premise
+A near-term post-launch roadmap-driven outcome may rebuild enhanced project
+exploration. Preserve proportional depth, premise
 challenge, current project grounding, primary-source research, alternatives,
 build-versus-reuse analysis, minimal and durable choices, and a substantial
 self-contained handoff. Reconsider the combined planning-and-exploration

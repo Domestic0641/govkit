@@ -1562,3 +1562,56 @@ historical evidence and is not the current recommendation.
   new launch requirement in the currently required existing review record; it
   does not implement the future archive split, dispose of exploration, create
   an OpenSpec plan, modify product behavior, or authorize release effects.
+
+## Abandon obsolete exploration plan
+
+- **Run:** `roadmap-develop-abandon-obsolete-exploration-2026-08-10`.
+- **Entry and authority:** Automatic Roadmap Review from the exact one-time
+  owner-authorized abandonment operation. The owner authorized deletion only of
+  `openspec/changes/strengthen-project-exploration/`, no specification
+  synchronization or archive, no completion or acceptance claim, preservation
+  of immutable Git evidence at `a536a05ad822be4e98bc6fbb11cda54c6bc57949`,
+  affected live-record updates, accepted-spec and active-change validation,
+  and one reviewed `roadmap:` checkpoint.
+- **Immutable base and review baseline:** Clean `main` at
+  `4e8a81d500f297431a8aea92f7bc6b1d4955e0f8`, containing the prior reviewed
+  V1 roadmap correction. The preservation commit resolves independently,
+  contains all 12 original plan files, and is not rewritten or moved.
+
+### Preflight and Stage 1
+
+- **Coverage:** `bounded`. The exact deleted tree, five current-support and
+  roadmap paths, review record, preservation commit, affected validation
+  claims, and successor-readiness effect are known. The operation preserves
+  the V1 objective, item 11 outcome, accepted specifications, and all archived
+  change history; it creates no implementation, specification, archive, or
+  acceptance effect.
+- **Rigor:** `Focused challenge`. Deleting an obsolete active OpenSpec tree is
+  irreversible in the working tree, but the exact owner authority, immutable
+  recovery evidence, direct validation, and narrow documentation effects make
+  the result reviewable without a competing strategic approach. Automatic
+  bounded Roadmap Review therefore uses context-integrated Stage 1.
+- **Stage 1 finding:** No correction is required. The deleted plan was
+  unexecuted (0/33), strict-invalid, standalone, and superseded by the accepted
+  architecture. Its removal resolves the only active-change validation blocker
+  without altering accepted behavior. Item 11 may become Ready because all
+  prior dependencies are Done and no active-change overlap remains.
+
+### Stage 2 result and bounded recheck
+
+- **Disposition:** `accept`; no additional correction. The roadmap records the
+  terminal abandonment and Ready item-11 status; the future-ideas catalog and
+  support brief preserve the immutable historical record; the V1 support brief
+  and flowchart no longer describe a live plan; and this review record leaves
+  earlier historical validation results intact while recording the current
+  result.
+- **Validation:** `openspec validate --specs --strict --json` passes all 14
+  accepted specifications. `openspec validate --all --strict --json` passes
+  all 14 items. `openspec list --json` reports no active changes, and direct
+  status for `strengthen-project-exploration` reports it not found. `git diff
+  --check` passes.
+- **Result and limitation:** The obsolete plan is abandoned, not archived or
+  completed. No specification synchronization, archive operation, completion
+  or acceptance claim, implementation, planning, tag, push, publication, or
+  deployment occurred. Item 11 is Ready, but Change Initiate remains a
+  separately owner-invoked action.
