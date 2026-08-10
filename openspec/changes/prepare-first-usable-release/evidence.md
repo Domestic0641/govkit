@@ -225,3 +225,27 @@ source-ready test package.
 - **Preserved claims:** Strict OpenSpec validation, ADDED-only archive
   applicability, prior Finance evidence, no-write/privacy/permission
   boundaries, and pending Human Acceptance remain reliable.
+
+## Replacement candidate and disposable proof
+
+- **Replacement source-ready checkpoint:**
+  `6f152f7cc2f54951a361677aa878e9055a2f7172`, tree
+  `af6ababce2b11cc19e807be5fadb8dc66a7fbc76`.
+- **Complete source gate:** 80/80 tests pass; strict OpenSpec validation and
+  `git diff --check` pass. This supersedes the failed `bec9952` candidate.
+- **Replacement package:** `@domestic0641/osgk@0.3.0`; tarball SHA-256
+  `ea3dc36bc33a7cff2918b165c00a820173a36953adf8a6d4430852c856532d31`;
+  size 3,924,702 bytes; compatibility revision `openspec-1.8-v1`; bundle
+  SHA-256 `4b98f9b2d70ae4e97e362fb04373587860509d791049e769d271fc49c9bbc935`;
+  exact source and predecessor refs/modes/inventory verified.
+- **Replacement disposable proof:** Clean local baseline
+  `b860e6a44135c4d98cd341564112c64fd2339e2c` installed successfully from that
+  exact tarball at checkpoint `711e1b6540161f70b1a9a6a974a016f8bc1a165a`.
+  The installed template conditions the official destination on supported Kit
+  ownership, the installed skill retains its disk/GitHub stop, the target is
+  clean, and no GitHub access or owner lifecycle decision occurred.
+- **Cleanup:** Both uniquely owned replacement proof roots were type- and
+  identity-checked and removed. No real target changed.
+- **Binding:** The replacement package is bound only to `6f152f7...`; this
+  post-package evidence successor does not relabel it. No tag, push,
+  publication, or deployment occurred.
