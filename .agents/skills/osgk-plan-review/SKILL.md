@@ -76,6 +76,12 @@ with these exact values:
 
 ## Preflight and Stage 1
 
+Independently apply the shared minimum-sufficiency hierarchy to the roadmap or
+legitimate standalone parent-to-outcome decision and the outcome-to-plan
+decision. Test at least one credible simpler complete alternative when
+available, while retaining dependency closure, safe delivery, documentation,
+and truthful proof.
+
 1. Run Preflight in the presiding context, verify the target-specific review
    baseline and packet, and record `automatic` or `human` entry provenance.
    Missing or conflicting provenance stops without reviewer dispatch.

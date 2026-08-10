@@ -130,6 +130,18 @@ there; related Direction still passes steps 4 through 7.
 
 ### 4. Determine the mode and current lifecycle owner
 
+First classify the requested work as BUILD/CHANGE or OPERATE. BUILD/CHANGE is
+work that requires changing source, architecture, governed behavior, defining
+configuration, specifications, agent or workflow definitions, governing
+operational policy, or deployment contract; route it through the applicable
+governed qualification below. OPERATE is ordinary use of an already accepted
+project capability under its project-owned operational contract, even when it
+changes project data or operational state, calls an API, sends an intended
+notification, or produces output. OPERATE creates no Governance Kit phase and
+grants no permission: the project's own authority, safety, and external-effect
+rules still control. If ordinary operation cannot complete without changing
+its contract, reclassify that work as BUILD/CHANGE before mutation.
+
 Use one mode:
 
 - **Prompt-driven:** Work outside a formally entered or continued phase,

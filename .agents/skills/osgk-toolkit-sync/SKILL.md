@@ -34,7 +34,11 @@ the fingerprint contract, and the release-evidence contract before acting.
    roots, branches, and arbitrary refs private. Never create or change a target
    remote.
 3. Run `node .openspec-kit/bin/openspec-preflight.mjs --change
-   <source-change>`. If exact OpenSpec 1.8.0 is unavailable, report all known
+   osgk-bootstrap-admission-probe --bootstrap --schema spec-driven`. The
+   reserved probe must be absent; fail closed on collision or admission error
+   and never scaffold it. This read-only check proves runtime, Doctor, root,
+   schema, and templates independently of maintenance-change lifecycle state.
+   If exact OpenSpec 1.8.0 is unavailable, report all known
    diagnostics and the official
    `npm install --global @fission-ai/openspec@1.8.0` command, then stop. Never
    execute that command or change package, network, cache, prefix, executable,

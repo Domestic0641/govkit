@@ -1,5 +1,11 @@
 # Install the Governance Kit into a clean Git project
 
+Source assessment uses read-only OpenSpec bootstrap admission with the
+reserved absent `osgk-bootstrap-admission-probe`. It proves the exact runtime,
+Doctor health, selected root, `spec-driven` schema, and package templates
+without scaffolding and without depending on any maintenance change. A probe
+collision or admission failure stops assessment as `runtime-preflight-failed`.
+
 Use the `osgk` bootstrap utility when creating a new local project or when a
 clean Git project has no Governance Kit or OpenSpec state. The target may have
 one safe GitHub identity or no remote. The utility delegates to Toolkit Sync,

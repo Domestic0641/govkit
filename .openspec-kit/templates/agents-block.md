@@ -40,6 +40,13 @@ these triggers or when unsure this kernel permits an action.
   `osgk-change-execute` for approved delivery, `osgk-change-review` for
   completed delivery, and `osgk-change-complete` only after review and explicit
   acceptance.
+- Classify requested work before routing it. BUILD/CHANGE alters source,
+  architecture, governed behavior, defining configuration, specifications,
+  workflows, governing policy, or deployment contract and enters governance.
+  OPERATE is ordinary use of an accepted project capability under its
+  project-owned contract, even when it changes data, calls an API, sends an
+  intended notification, or produces output. OPERATE creates no phase and
+  grants no authority; project-owned permission and safety still control.
 - Before governed OpenSpec mutation, use the installed exact-version preflight.
   Generated `openspec-*` workflows are project-owned upstream integration;
   custom `osgk-*` workflows are kit-owned. Use `osgk-toolkit-sync` for a

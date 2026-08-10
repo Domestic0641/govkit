@@ -14,6 +14,12 @@ research, architecture, or implementation complexity.
 
 ## Define bounded items
 
+Apply the [minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result)
+to the objective and candidate sequence. Keep only independently valuable,
+dependency-closed outcomes required for the next usable state. Retain their
+necessary safety, documentation, and proof; route useful optional work only
+through separately authorized future-idea handling.
+
 Use the [change-boundary standard](change-boundaries.md) to propose the
 smallest sequence that can reach the objective. Each item must still fit one
 coherent governed execution. Do not add items for ceremony or combine work

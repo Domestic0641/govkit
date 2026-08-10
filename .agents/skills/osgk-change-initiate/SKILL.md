@@ -69,6 +69,16 @@ with these exact values:
 
 ## Procedure
 
+0. Before scaffolding or artifact mutation, compare the proposed durable work
+   with every applicable active roadmap's objective, next usable state, items,
+   sequence, dependencies, boundaries, and overlap. Use the ordinary roadmap
+   route when one applies. A standalone route remains available only after the
+   owner receives and explicitly decides an informed disclosure covering the
+   relationship, sequencing, dependencies, overlap, divergence, risks, and
+   omitted roadmap lifecycle effects. Record that decision. If no roadmap
+   applies, record the legitimate standalone parent and continue normally; if
+   a bypass decision is uninformed or absent, stop before mutation.
+
 1. For a new target, run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap
    --schema <schema>` before any scaffold exists. Successful bootstrap

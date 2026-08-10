@@ -11,6 +11,9 @@ you maintain this source repository, create the tarball with the command in
 [Package a source checkpoint as a maintainer](#package-a-source-checkpoint-as-a-maintainer);
 that command prints the exact path and digest to use.
 
+The first usable product state is V0.1; the supported package identity is
+`@domestic0641/osgk@0.3.0`. V0.1 does not name a `0.1.0` package or tag.
+
 `npm exec` does not create or discover the tarball. The `--package` value in
 each command below is the path to the local file you received or created. npm
 uses that file in its own temporary or cache location to run `osgk`; the

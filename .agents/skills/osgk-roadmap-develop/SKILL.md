@@ -85,6 +85,12 @@ with exact values:
 
 ## Authoring procedure
 
+Before settling the sequence, apply the shared minimum-sufficiency hierarchy
+at the objective-to-sequence boundary. Retain required dependency closure,
+safe delivery, documentation, and truthful proof; exclude unsupported optional
+generality. A useful excluded opportunity enters `future-ideas.md` only through
+the separately authorized route.
+
 1. Verify one owner-visible functional outcome and audience, its functional
    component results, sequence, dependencies, strategic boundaries, important
    architecture, primary real-use proof, current evidence, and active work.
@@ -99,6 +105,12 @@ with exact values:
 5. Hand the exact scope packet automatically to Review Preflight.
 
 ## Review procedure
+
+When a roadmap-review episode closes, move its complete text without semantic
+rewriting to one stable file under `roadmaps/reviews/archive/`, add a direct
+entry with its immutable checkpoint to `roadmaps/reviews/README.md`, and keep
+the active review record focused on the current target-specific baseline.
+Apply this only to roadmap-review episodes, not other lifecycle records.
 
 1. Run Preflight in the presiding context and record whether entry is
    `automatic` from the frozen Authoring handoff or `human` from qualified

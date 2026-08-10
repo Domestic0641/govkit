@@ -2,6 +2,33 @@
 
 Use this standard when shaping, updating, or reviewing an OpenSpec change.
 
+## Choose the minimum sufficient result
+
+At every planning boundary, keep the smallest complete result that reaches the
+settled next usable state. Apply this hierarchy in order:
+
+1. preserve the parent objective and its required next usable state;
+2. preserve dependency closure and safe delivery, including correctness,
+   security, permission, recovery, compatibility, migration, and cleanup that
+   the result actually needs;
+3. preserve the documentation and observable proof needed to use the result
+   honestly and verify its claims; and
+4. remove independently deferrable behavior, optional generality,
+   infrastructure, compatibility breadth, or future extensibility that no
+   current requirement or evidence-backed near-term consumer needs.
+
+Minimum sufficiency is not minimum files or tasks. A smaller proposal is not
+sufficient when it weakens required behavior, safety, delivery, documentation,
+or truthful proof. Record useful excluded work only through a separately
+authorized future-idea or roadmap route; an observation or finding does not
+promote itself into active scope.
+
+Apply one distinct decision at each boundary: Roadmap Develop minimizes the
+objective-to-sequence relationship; Change Initiate minimizes the roadmap or
+legitimate standalone parent-to-outcome relationship and the outcome-to-plan
+relationship; Plan Review independently challenges all three and compares at
+least one credible simpler complete alternative when one exists.
+
 ## A sufficient change
 
 One OpenSpec change must satisfy all of these criteria:

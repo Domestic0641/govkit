@@ -13,6 +13,7 @@ worktree.
 | Understand the repository and distributable payload | [Root README](../README.md) |
 | Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.agents/skills/openspec-*/`](../README.md#generated-openspec-integration) |
 | Maintain the exact OpenSpec runtime, generation, and compatibility contract | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
+| Verify the first usable release candidate | [Release-readiness commands](release-readiness.md) |
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Understand active strategy | [OpenSpec Governance Kit v1 roadmap](../roadmaps/openspec-governance-kit-v1-roadmap.md) |
@@ -25,6 +26,7 @@ worktree.
 | Use the installed kit | [Kit README](../.openspec-kit/README.md) |
 | Understand governance, permission, and phase boundaries | [Governance contract](../.openspec-kit/GOVERNANCE.md) |
 | Improve documentation | [Documentation-management guide](../.openspec-kit/docs/documentation-management.md) |
+| Prepare a privacy-bounded Governance Kit improvement report | [Improvement-reporting guide](../.openspec-kit/docs/improvement-reporting.md) and [copyable template](../.openspec-kit/docs/templates/improvement-report.md) |
 | Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
@@ -34,6 +36,7 @@ worktree.
 | Install the kit into a clean project | [Toolkit installation guide](../.openspec-kit/docs/toolkit-installation.md) |
 | Upgrade a recognized current installation | [Toolkit upgrade guide](../.openspec-kit/docs/toolkit-upgrade.md) |
 | Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
+| Find closed roadmap-review episodes | [Roadmap review archive index](../roadmaps/reviews/README.md) |
 
 These kit-owned surfaces may change only through governed work that explicitly
 develops the kit in this source repository.

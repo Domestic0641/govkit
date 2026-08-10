@@ -9,11 +9,15 @@ Installing or upgrading? Start with [the single-command three-path
 quickstart](docs/getting-started.md). It uses a verified local package tarball;
 this release is not published to an npm registry.
 
+The first usable product state is V0.1; the package identity is
+`@domestic0641/osgk@0.3.0`. Candidate preparation never implies a `0.1.0` tag,
+push, publication, or deployment.
+
 The distributable payload has two roots:
 
 - `.openspec-kit/` contains Governance, standards, owner guidance,
   configuration, and blank templates.
-- `.agents/skills/osgk-*/` contains the nine kit-delivered workflows. Generated
+- `.agents/skills/osgk-*/` contains the ten kit-delivered workflows. Generated
   `openspec-*` and other project-owned skills are outside the kit payload.
 
 Everything else belongs to the project. The kit does not own project source,
@@ -70,6 +74,20 @@ Supporting actions:
   named target read-only, obtains exact effect-specific approvals, and installs
   or upgrades the trusted payload without granting product or global-package
   authority.
+- [Improvement Capture](../.agents/skills/osgk-improvement-capture/SKILL.md)
+  prepares a sanitized, issue-ready product-learning packet and stops before
+  any file or GitHub write. See the
+  [reporting guide](docs/improvement-reporting.md) and
+  [template](docs/templates/improvement-report.md).
+
+## Distinguish BUILD/CHANGE from OPERATE
+
+Use governance for BUILD/CHANGE work that alters source, architecture,
+governed behavior, defining configuration, specifications, workflows,
+governing policy, or deployment contract. Ordinary use of an accepted project
+capability is OPERATE even when it changes data, calls an API, sends an
+intended notification, or produces output. This classification grants no
+authority and never weakens project-owned permission or safety rules.
 
 Start with [exact commands for the three supported pathways](docs/getting-started.md):
 create a local Git project and install, install into an existing clean project,

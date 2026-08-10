@@ -122,8 +122,10 @@ function sanitizedPreflight(value) {
   return { ok: true, status: 'ready', version: value.version, requiredVersion: value.requiredVersion, packageIdentity: value.packageIdentity, doctor: { healthy: value.doctor?.healthy === true, status: value.doctor?.status ?? [] }, schema: { name: value.schema?.name, source: value.schema?.source, artifacts: value.schema?.artifacts ?? [] }, templates: Object.fromEntries(Object.entries(value.templates ?? {}).map(([id, entry]) => [id, { source: entry.source }])) };
 }
 
-function runPreflight(sourceRoot, sourceChange) {
-  const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', sourceChange], { encoding: 'utf8', cwd: sourceRoot, env: containedGitEnv({ NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' }) });
+const BOOTSTRAP_PROBE = 'osgk-bootstrap-admission-probe';
+
+function runPreflight(sourceRoot) {
+  const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', BOOTSTRAP_PROBE, '--bootstrap', '--schema', 'spec-driven'], { encoding: 'utf8', cwd: sourceRoot, env: containedGitEnv({ NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' }) });
   let parsed;
   try { parsed = JSON.parse(result.stdout || result.stderr); } catch { throw coded('runtime-preflight-invalid', { status: result.status }); }
   if (result.status !== 0) throw coded('runtime-preflight-failed', { preflight: parsed });
@@ -209,20 +211,20 @@ async function loadSourceContract(sourceRoot) {
   return { compatibility, selectedTools: [...selectedTools].sort(), repositoryRoots, customSkillNames, generatedSkillNames, generatedPaths, customPaths };
 }
 
-async function baseAssessment({ sourceRoot, targetRoot, sourceChange, assessedAt, canary, topology }) {
+async function baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology }) {
   assertSafeGit(sourceRoot); assertSafeGit(targetRoot);
   const source = await repositoryIdentity(sourceRoot, 'source'); const target = await repositoryIdentity(targetRoot, 'target');
   if (await realpath(sourceRoot) === await realpath(targetRoot) || source.status.length || target.status.length) throw coded('repository-not-clean');
   const contract = await loadSourceContract(sourceRoot);
-  const preflight = runPreflight(sourceRoot, sourceChange);
+  const preflight = runPreflight(sourceRoot);
   const canarySummary = validateCanary(canary, contract.generatedSkillNames);
   const topologyFacts = await topologySnapshot(targetRoot, topology);
   if (topologyFacts.kind === 'direct' && !target.privateBranch) throw coded('detached-target-head');
   return { source, target, ...contract, runtime: { requiredVersion: contract.compatibility.requiredOpenSpecVersion, compatibilityRevision: contract.compatibility.contractRevision, preflight }, canary: canarySummary, topology: topologyFacts, assessedAt };
 }
 
-export async function installAssess({ sourceRoot, targetRoot, sourceChange = 'add-toolkit-upgrade', assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
-  const base = await baseAssessment({ sourceRoot, targetRoot, sourceChange, assessedAt, canary, topology });
+export async function installAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
+  const base = await baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology });
   const fingerprint = await readJsonManaged(sourceRoot, '.openspec-kit/config/toolkit-fingerprints.json');
   const classifier = classify(fingerprint, { ...(await observeTarget(targetRoot, fingerprint)), clean: true });
   if (classifier.class !== 'clean-install') throw coded(classifier.class === 'current-installation' ? 'target-requires-upgrade' : 'unsupported-target-state', { classifier });
@@ -233,8 +235,8 @@ export async function installAssess({ sourceRoot, targetRoot, sourceChange = 'ad
   return makePlan({ schema: INSTALL_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, classifier, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: assertUniquePaths([...new Set(operations.flatMap(operationPaths))]), requiredAtHead: true }, recovery: RECOVERY });
 }
 
-export async function upgradeAssess({ sourceRoot, targetRoot, sourceChange = 'add-toolkit-upgrade', assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
-  const base = await baseAssessment({ sourceRoot, targetRoot, sourceChange, assessedAt, canary, topology });
+export async function upgradeAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
+  const base = await baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology });
   const state = await readJsonManaged(targetRoot, STATE_PATH);
   if (!['toolkit-installation-state/v1', STATE_SCHEMA].includes(state.schema)) throw coded('unsupported-installed-state');
   const incomingPaths = await distributionPaths(sourceRoot); const predecessor = state.schema === 'toolkit-installation-state/v1' ? await verifyV1Predecessor(sourceRoot, targetRoot, state) : await verifyV2Predecessor(sourceRoot, targetRoot, state);
@@ -596,7 +598,7 @@ async function main() {
   const [command, ...tokens] = process.argv.slice(2); const args = parseArgs(tokens);
   if (!['install-assess', 'install-apply', 'upgrade-assess', 'upgrade-apply'].includes(command) || !args.source || !args.target || !args['canary-summary']) throw coded('usage', { help: 'toolkit-sync.mjs <install-assess|install-apply|upgrade-assess|upgrade-apply> --source <root> --target <root> --source-change <name> --canary-summary <approved-json> [--assessed-at <UTC>] [--execution-plan <sha256> --public-plan <sha256>] [--topology direct|worktree --worktree-root <absent-root> --worktree-ref refs/heads/<new-ref>]' });
   const topology = args.topology === 'worktree' ? { kind: 'worktree', root: args['worktree-root'], branch: args['worktree-ref'] } : { kind: 'direct' };
-  const input = { sourceRoot: resolve(args.source), targetRoot: resolve(args.target), sourceChange: args['source-change'] ?? 'add-toolkit-upgrade', assessedAt: args['assessed-at'], canary: JSON.parse(await readFile(resolve(args['canary-summary']), 'utf8')), topology };
+  const input = { sourceRoot: resolve(args.source), targetRoot: resolve(args.target), assessedAt: args['assessed-at'], canary: JSON.parse(await readFile(resolve(args['canary-summary']), 'utf8')), topology };
   const fn = { 'install-assess': installAssess, 'install-apply': installApply, 'upgrade-assess': upgradeAssess, 'upgrade-apply': upgradeApply }[command];
   const result = await fn(command.endsWith('apply') ? { ...input, executionPlanId: args['execution-plan'], publicPlanId: args['public-plan'] } : input); process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }

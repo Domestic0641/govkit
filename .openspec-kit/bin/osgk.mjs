@@ -217,7 +217,7 @@ export async function runBootstrap({ target: requestedTarget, packageRoot, topol
     else targetRoot = target.root;
     const hasState = !await absent(lstat(join(targetRoot, '.openspec-kit/install-state.json'))); const route = hasState ? 'upgrade' : 'install'; const assess = route === 'upgrade' ? engine.upgradeAssess : engine.installAssess; const apply = route === 'upgrade' ? engine.upgradeApply : engine.installApply; const assessedAt = new Date().toISOString();
     let plan;
-    try { plan = await assess({ sourceRoot: sourceLease.source, targetRoot, sourceChange: 'add-toolkit-upgrade', assessedAt, canary, topology }); }
+    try { plan = await assess({ sourceRoot: sourceLease.source, targetRoot, assessedAt, canary, topology }); }
     catch (error) { return { status: 'unsupported', route: 'unsupported', reason: error.code ?? 'assessment-failed' }; }
     if (plan.status === 'already-current') {
       output('Recommended pathway: already-current');
@@ -225,9 +225,9 @@ export async function runBootstrap({ target: requestedTarget, packageRoot, topol
     }
     output(`Recommended pathway: ${target.kind === 'absent' ? 'create-and-install' : route}`); const disclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, plan)); output(renderDisclosure(disclosure));
     if (!interaction.isTTY || await interaction.approve(disclosure) !== 'approve') return { status: 'cancelled', route: target.kind === 'absent' ? 'create-and-install' : route };
-    const fresh = await assess({ sourceRoot: sourceLease.source, targetRoot, sourceChange: 'add-toolkit-upgrade', assessedAt, canary, topology }); const freshDisclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, fresh));
+    const fresh = await assess({ sourceRoot: sourceLease.source, targetRoot, assessedAt, canary, topology }); const freshDisclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, fresh));
     if (freshDisclosure.planId !== disclosure.planId) throw coded('approval-plan-drift');
-    const result = await apply({ sourceRoot: sourceLease.source, targetRoot, sourceChange: 'add-toolkit-upgrade', canary, topology, assessedAt: fresh.executionPayload.assessedAt, executionPlanId: fresh.executionPlanId, publicPlanId: fresh.publicPlanId }); const verified = await checkpoint(engine, topology.kind === 'worktree' ? topology.root : targetRoot, route, result);
+    const result = await apply({ sourceRoot: sourceLease.source, targetRoot, canary, topology, assessedAt: fresh.executionPayload.assessedAt, executionPlanId: fresh.executionPlanId, publicPlanId: fresh.publicPlanId }); const verified = await checkpoint(engine, topology.kind === 'worktree' ? topology.root : targetRoot, route, result);
     return { status: 'success', route: target.kind === 'absent' ? 'create-and-install' : route, target: targetRoot, source: { identity: SOURCE_IDENTITY, commit: sourceLease.manifest.sourceCommit, tree: sourceLease.manifest.sourceTree }, checkpoint: verified };
   } finally { const cleanup = await safeOwnedCleanup(sourceLease.root, sourceLease.identity); if (!cleanup.removed) output(`Temporary source retained because cleanup could not be proved safe: ${escapeTerminal(cleanup.retainedPath)}`); else output('Temporary source clone removed. npm cache, if used, is managed separately by npm.'); }
 }

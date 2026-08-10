@@ -218,6 +218,13 @@ dispatches no reviewer.
 
 ## Stage 1 — inspect and challenge
 
+For Plan Review, independently test the parent-to-outcome and outcome-to-plan
+decisions against the canonical
+[minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result).
+Compare any credible simpler complete alternative across behavior,
+dependencies, risk, reversibility, documentation, proof, and roadmap effects.
+Do not recommend deletion merely to reduce files or tasks.
+
 Stage 1 inspects the scoped roadmap, plan, or delivery and its primary
 evidence. It checks:
 
@@ -254,6 +261,14 @@ human input is Feedback or already-qualified Direction. Do not manufacture a
 Stage 1 finding merely to carry human input into Stage 2.
 
 ## Stage 2 — assess, decide, and route
+
+Complete the material review pass before returning one consolidated response.
+Explicitly disposition every useful nonblocking opportunity as rejected,
+deferred, or eligible for a separately authorized preservation route. A
+finding never creates implementation, change, roadmap, or external scope by
+itself. Preserve the existing bounded recheck and newly introduced-defect
+follow-up rules; do not open recursive review merely because later learning is
+useful.
 
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:
