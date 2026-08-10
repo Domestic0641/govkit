@@ -1052,7 +1052,9 @@ remain unauthorized.
   writes; Change Initiate applies it after read-only qualification but before
   mutation admission, scaffold, or first-plan writes; Change Update applies it
   before correction writes unless review or earlier exact Direction already
-  confirmed the complete summary.
+  confirmed the complete summary. The workflow preserves the exact summary,
+  confirmation source, and authorized sequence in its existing record and
+  frozen scope packet without creating a separate confirmation artifact.
 - **Authority boundary:** Summary approval authorizes only the stated planning
   writes. It supplies no implementation, external-effect, acceptance, or
   unnamed later-phase authority. Exact prior approval prevents redundant

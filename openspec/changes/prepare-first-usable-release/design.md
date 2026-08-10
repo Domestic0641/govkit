@@ -129,7 +129,9 @@ first, then runs mutation admission only after confirmation so admission stays
 adjacent to its permitted write.
 The summary covers proposed and preserved meaning, governing objective,
 affected artifacts and consequences, proof/acceptance impact, planning effects,
-and lifecycle sequence. This avoids three drifting approval procedures.
+and lifecycle sequence. The workflow preserves the exact summary and approval
+source in its existing record and scope packet rather than creating another
+artifact. This avoids three drifting approval procedures and hidden authority.
 
 When feedback would require the agent to select new protected meaning, review
 will assemble the same canonical summary before routing Change Update. A
@@ -456,7 +458,8 @@ surfaces to those stable labels.
 - **[A confirmation rule could become repetitive ceremony]** → Keep one
   canonical planning-standard summary, use thin timing references in the three
   authoring skills, and reuse exact prior approval only when it covers every
-  required field and the named sequence.
+  required field and the named sequence; preserve it in existing records rather
+  than introducing a confirmation artifact.
 - **[Roadmap preference could become a mandatory lock]** → Preserve the
   no-applicable-roadmap route and require a specific informed bypass rather
   than a blanket prohibition.

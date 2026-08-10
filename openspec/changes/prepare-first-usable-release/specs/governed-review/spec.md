@@ -32,8 +32,11 @@ The workflow SHALL stop for owner confirmation or revision unless an earlier
 exact Direction already confirms that complete summary and sequence. Approval
 of the summary authorizes only its stated planning writes and SHALL NOT
 authorize implementation, external effects, acceptance, or a later unnamed
-phase. Each of the three skills SHALL link to this canonical planning-standard
-rule and state only its phase-specific timing and consequence.
+phase. The workflow SHALL preserve the exact summary, confirmation source, and
+authorized sequence in its existing lifecycle-appropriate record and frozen
+scope packet; it SHALL NOT create a separate confirmation artifact. Each of
+the three skills SHALL link to this canonical planning-standard rule and state
+only its phase-specific timing and consequence.
 
 When Feedback, a broad correction request, or an agent interpretation could
 change protected meaning, Stage 2 SHALL assemble this same summary before
