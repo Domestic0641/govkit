@@ -222,6 +222,54 @@ execution/review. The gate will not tag or publish. A general release pipeline
 was rejected because the roadmap requires one source candidate, not release
 automation.
 
+### 9. Put phase-specific rules where their decision occurs
+
+BUILD/CHANGE versus OPERATE classification will precede Governance Kit mode
+and lifecycle-owner selection, and OPERATE will exit to the project-owned
+contract without entering the development route. Change Initiate will resolve
+the applicable roadmap and selected item—or an informed standalone route—
+before its authority declaration. Multiple active roadmaps are possible as
+independent objectives; if more than one materially applies and one exact
+relationship cannot be established, Initiate stops for roadmap/owner
+resolution.
+
+Plan Review's parent-to-outcome and outcome-to-plan challenge will be one
+explicit Stage 1 inspection check. Roadmap objective-to-sequence sufficiency
+will sit in the authoring step that settles the sequence, and roadmap-review
+episode archival will occur only at review close. Stage 2 will retain the rule
+that findings cannot self-promote, explain that deferral creates no active
+scope, and reserve preservation for a separately authorized route; duplicate
+recursive-review wording will remain only with convergence ownership.
+
+Execute will choose the minimum sufficient implementation that fully satisfies
+the stable plan. This is not authority to omit reviewed tasks or reassess the
+parent/outcome/plan decisions. Change Review's existing complexity, redundancy,
+maintainability, intent, and direct-effect checks verify the delivered result.
+
+### 10. Layer Phase 1 documentation around owner tasks
+
+The installed README will be the human product front door: purpose,
+installation, primary owner actions, automatic/correction transitions, stops,
+acceptance, and links to reference owners. Getting Started will retain the
+three supported install/upgrade journeys, prerequisites, verification,
+approval meaning, results, next action, and concise failure links; maintainer
+packaging moves to `docs/release-readiness.md` and detailed cleanup/topology
+mechanics stay in focused installation/upgrade references.
+
+Durable guidance will use structural `osgk-*` inventory language rather than
+manual counts. The OpenSpec integration guide will describe current projection
+behavior and omit historical C01/C02 results; reusable planning guidance will
+omit retired-change status. Tests will prove owner-needed facts and derive
+inventory from the distribution contract instead of pinning incidental prose.
+
+For improvement reporting, the human guide owns only trigger, result,
+privacy/no-write boundary, and next authorization; the skill owns qualification
+and procedure; the template owns packet shape. The skill distinguishes
+Governance Kit-owned from project-owned observations. Unresolved evidence stops
+for the minimum safe investigation. Project-owned learning remains with the
+project's current owner and is never automatically promoted to future ideas,
+roadmap scope, or a change.
+
 ## Documentation Plan
 
 ### Shared minimum sufficiency and roadmap-fit admission

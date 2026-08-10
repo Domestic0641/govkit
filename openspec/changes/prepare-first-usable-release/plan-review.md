@@ -841,3 +841,37 @@ expected record-only commit.
 Apply-ready under the existing Execute authority and return automatically to
 the originating Change Review. This result grants no Human Acceptance,
 completion, publication, push, tag, deployment, or unrelated roadmap authority.
+
+## Change Update — owner instruction placement and Phase 1 documentation hardening
+
+- **Source:** Human Change Review Feedback Items 1–10 at checkpoint `3e26a1e`
+  and the attached “Phase 1 Handoff — V0.1 Documentation Release Hardening.”
+- **Correction:** Proposal and design now distinguish planning sufficiency from
+  minimum-sufficient faithful implementation, put classification and phase-
+  specific rules at their decision points, adopt binary Kit/project
+  improvement ownership, and define owner-first documentation layering. The
+  governed-work, change-execution, and improvement-reporting deltas capture
+  the affected behavior; tasks 11.1–11.6 name exact delivery and proof.
+- **Documentation surfaces:** Governance/managed block; review, roadmap,
+  planning, and change-boundary standards; Initiate, Execute, Plan Review,
+  Roadmap Develop, Improvement Capture, and Manage Documentation skills;
+  installed/source READMEs, OpenSpec integration, Getting Started, release
+  readiness, improvement guide/template, directly affected indexes/links, and
+  focused tests.
+- **Evidence impact:** Prior source/package/disposable identities are
+  superseded for candidate use because distributed payload changes. Earlier
+  behavioral proof remains reusable only where its claim and assumptions are
+  unchanged. Automated Evidence 2–5 and 7 are expanded; Automated Evidence
+  8–9 and Documentation Fresh-Reader Check 1 must be replaced. Human
+  Acceptance 1–5 remain pending and must use the new reviewed identity.
+- **Preserved meaning:** No roadmap change, lifecycle redesign, permission
+  expansion, release-version change, publication authority, or documentation-
+  machinery redesign. Historical archived records are not rewritten merely to
+  remove their once-accurate counts or experiment facts.
+- **Classification:** `skip_specs` remains unset/false because governed-work,
+  change-execution, and improvement-reporting behavior is clarified or
+  narrowed through coherent ADDED deltas.
+- **Return route:** Automatic bounded Plan Review, then Change Execute under
+  the owner's authorized correction sequence, then the originating Change
+  Review. No acceptance, completion, push, tag, publication, or deployment is
+  authorized.

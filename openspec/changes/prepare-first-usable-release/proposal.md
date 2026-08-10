@@ -13,7 +13,8 @@ automation or repeating accepted installation and upgrade proof.
 
 - Establish one canonical minimum-sufficiency doctrine and apply distinct,
   thin checks at roadmap shaping, change-outcome and plan shaping, and Plan
-  Review.
+  Review, while requiring Execute to choose the smallest faithful
+  implementation within—not instead of—the stable plan.
 - Admit durable work against an applicable active roadmap by default while
   preserving an informed, explicit owner decision to proceed as a standalone
   change.
@@ -28,15 +29,22 @@ automation or repeating accepted installation and upgrade proof.
   that changes governed product behavior, without creating a new phase or
   granting operational authority.
 - Add a thin agent-facing `osgk-improvement-capture` skill over one canonical
-  guide and template so an observed problem becomes a sanitized, issue-ready
-  Governance Kit improvement packet with an exact maintenance-repository
-  handoff; preparation performs no telemetry, issue creation, source mutation,
-  or roadmap promotion.
+  template and concise human orientation so evidence is first classified as
+  Governance Kit-owned or project-owned. Only supported Kit ownership produces
+  a sanitized, issue-ready Governance Kit packet and maintenance-repository
+  handoff; unresolved evidence stops for investigation and preparation
+  performs no telemetry, issue creation, source mutation, or roadmap promotion.
 - Keep the active roadmap-review record focused on current working context and
   move closed episodes into directly indexed durable history.
 - Correct the packaged-bootstrap validation defect, reconcile product-facing
   documentation and the distribution inventory, and define a green `0.3.0`
   release-candidate gate tied to one immutable source commit.
+- Harden the V0.1 documentation around the first-time owner: remove manual
+  workflow counts and stale source-history claims, make the installed README a
+  human front door, distinguish primary owner actions from automatic and
+  correction transitions, and keep Getting Started focused on the three
+  supported owner journeys while moving maintainer packaging to release
+  readiness.
 
 ## Capabilities
 
@@ -60,7 +68,9 @@ automation or repeating accepted installation and upgrade proof.
   require an informed explicit bypass when an applicable roadmap is not used.
 - `change-execution`: For roadmap-linked delivery, advance only the selected
   item's canonical next-action pointer to Change Review in the same completed
-  execution checkpoint, without requiring a separate Roadmap Develop action.
+  execution checkpoint without requiring a separate Roadmap Develop action,
+  and choose the minimum sufficient implementation that completely satisfies
+  the stable plan without re-scoping it.
 - `plan-review`: Independently challenge outcome and plan sufficiency,
   including credible simpler alternatives, before declaring a plan stable.
 - `governed-review`: Complete the material review pass before returning one
@@ -80,11 +90,11 @@ automation or repeating accepted installation and upgrade proof.
   `osgk-change-execute`, `osgk-plan-review`, and the new thin
   `osgk-improvement-capture`, plus only
   the smallest directly affected shared review and managed-agent guidance.
-- Product learning and documentation: a project-neutral improvement-report
-  guide and template, agent-facing capture route, explicit maintenance-inbox
-  handoff, source and installed-user orientation, getting-started and
-  validation guidance, documentation indexes, and roadmap-review
-  history/index paths.
+- Product learning and documentation: an improvement-report template, concise
+  human trigger guidance, agent-facing capture route, conditional maintenance-
+  inbox handoff, simplified source and installed-user orientation, task-
+  focused getting-started and validation guidance, OpenSpec-integration
+  corrections, documentation indexes, and roadmap-review history/index paths.
 - Release surfaces: `.openspec-kit/distribution.txt`, package metadata and
   pack/bootstrap utilities, compatibility and release-evidence inputs, and
   focused source, distribution, documentation, OpenSpec, and disposable-install
@@ -151,7 +161,8 @@ automation or repeating accepted installation and upgrade proof.
 
 - **Check:** Run focused structural and behavioral fixtures over an overbroad
   proposal, applicable-roadmap routing, legitimate no-roadmap work, informed
-  bypass, and uninformed-bypass stop.
+  bypass, uninformed-bypass stop, and an Execute choice between a minimal
+  complete implementation and an implementation that omits reviewed work.
 - **Expected result:** Each lifecycle boundary minimizes only what it owns,
   preserves required closure, and stops before mutation without the required
   decision.
@@ -184,8 +195,8 @@ automation or repeating accepted installation and upgrade proof.
 
 - **Check:** Invoke the distributed `osgk-improvement-capture` skill with
   representative private project evidence, then inspect its canonical packet,
-  ownership classification, sanitization, limitations, exact documented
-  maintenance-repository handoff, and side effects.
+  binary ownership gate, unresolved stop, sanitization, limitations,
+  conditional maintenance-repository handoff, and side effects.
 - **Expected result:** Useful fields remain, sensitive and unrelated details
   are absent; the handoff supplies copyable title/body and separately
   authorized manual or supported-integration next steps; and no filesystem,
@@ -209,7 +220,10 @@ automation or repeating accepted installation and upgrade proof.
 #### Automated Evidence 7: Source and distribution suite
 
 - **Check:** Run the complete supported source suite and focused documentation,
-  link, distribution, generated-integration, and identity checks.
+  link, distribution, generated-integration, and identity checks. Verify that
+  current human guidance uses structural workflow inventory, current install
+  behavior, owner-first lifecycle orientation, and task-focused three-path
+  setup without depending on historical experiment prose or a retired change.
 - **Expected result:** All supported checks pass with no unexplained failure and
   all payload and identity surfaces agree.
 - **Timing, stable input, and limitations:** Run before the source-ready
