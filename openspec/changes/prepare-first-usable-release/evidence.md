@@ -293,3 +293,23 @@ source-ready test package.
   validation passed; the complete `node --test tests/*.test.mjs` source suite
   passed 81/81; `git diff --check` passed. Package and disposable-install
   replacement evidence follows from the immutable source-ready checkpoint.
+- **Immutable replacement package:** Source-ready commit
+  `bd2807e69ed564d5a33559f5f767229c63b2e14d`, tree
+  `8042d6f9e24fc0cb2f97c0f5d87c38bcc1e8446e`; package
+  `@domestic0641/osgk@0.3.0`, 3,934,595 bytes, tarball SHA-256
+  `e1d81503cc6ee1f3bfa9e5a73698b6b6db525bc28163bdc34a7bbf6a9f0b9fb3`,
+  bundle SHA-256
+  `618cd9b64d82c416b15dd43b4afbb7fbaacf62d5a044ee95c32fa3da4e1402ce`,
+  compatibility revision `openspec-1.8-v1`. The manifest's source and
+  predecessor refs, inventory, limits, modes, and hashes verified during pack.
+- **Exact-package disposable proof:** A clean local-only baseline
+  `16fa980f9684c46ac097d13cb89aa2bfa4a106aa` installed successfully from that
+  exact tarball at checkpoint `62f1eb023b4997d41188edc251793e38c43e2bee`.
+  The result had exactly two commits, no remote, a clean worktree, and installed
+  copies of the same-checkpoint, other-item-preservation, standalone no-op, and
+  ambiguity-stop rules. No GitHub access or owner lifecycle decision occurred.
+- **Cleanup and binding:** The two uniquely named package/target proof roots
+  were checked as real directories, removed, and verified absent. The package
+  remains bound only to `bd2807e`; this post-package evidence successor does
+  not relabel it. No tag, push, publication, deployment, Human Acceptance, or
+  completion occurred.

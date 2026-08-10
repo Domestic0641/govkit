@@ -68,4 +68,4 @@
 
 - [x] 10.1 Update the roadmap standard and `osgk-change-execute` so a completed roadmap-linked execution keeps only its selected item Active and advances its canonical next-action pointer to Change Review in the same delivery checkpoint; preserve Change Initiate's existing activation rule and Change Complete's acceptance ownership.
 - [x] 10.2 Add representative fixtures for Initiate activation, Execute-to-Review pointer advancement, standalone execution with no roadmap mutation, and an ambiguous transition that stops and routes to Roadmap Develop.
-- [ ] 10.3 Run affected documentation and fresh-reader checks, strict OpenSpec validation, the complete source suite, package identity proof, and exact-package disposable installation; record replacement evidence and return the corrected delivery to Change Review.
+- [x] 10.3 Run affected documentation and fresh-reader checks, strict OpenSpec validation, the complete source suite, package identity proof, and exact-package disposable installation; record replacement evidence and return the corrected delivery to Change Review.
