@@ -157,3 +157,176 @@
 - **Result:** Finding 3 is resolved. No material finding or separately
   preservable nonblocking opportunity remains. Change Review is stable and
   Human Acceptance 1–5 remain explicit owner decisions.
+
+## Human Change Review feedback — documentation and instruction hardening
+
+**Source:** Owner review on 2026-08-10, including the attached “Phase 1
+Handoff — V0.1 Documentation Release Hardening.” The owner directed that the
+handoff be addressed through the current change rather than by ad hoc edits.
+
+### Feedback Item 1: Classify OPERATE before governed mode and lifecycle routing
+
+- **Concern:** Governance and the managed agent block introduce BUILD/CHANGE
+  versus OPERATE, but do not make the early exit explicit enough. “Use one
+  mode” can read as applying to OPERATE even though OPERATE creates no phase
+  and may have no governed frame.
+- **Assessment:** Verified wording and procedure-order defect. Existing
+  protected meaning already says OPERATE creates no Governance Kit phase and
+  uses project-owned authority. Clarifying that only BUILD/CHANGE continues
+  through governed mode/owner routing preserves behavior.
+- **Disposition/class:** `accept`; `plan correction`. Put classification before
+  governed mode/owner selection, state the OPERATE exit explicitly, and make
+  the managed block give that decision early prominence without substantially
+  redesigning the kernel.
+
+### Feedback Item 2: Place Plan Review's inception challenge inside Stage 1 checks
+
+- **Concern:** The parent-to-outcome and outcome-to-plan sufficiency challenge
+  appears as a detached preface rather than one of the things Stage 1 checks.
+- **Assessment:** Verified organization defect. This is a Plan Review-specific
+  Stage 1 check and belongs in the shared inspection list, with the skill
+  composing that owner rather than restating it before procedural steps.
+- **Disposition/class:** `accept`; `plan correction`. Integrate the check into
+  the Stage 1 list and align the Plan Review skill without changing rigor,
+  isolation, or review architecture.
+
+### Feedback Item 3: Bound implementation sufficiency without reopening the plan
+
+- **Concern/question:** Whether minimum sufficiency also applies to Change
+  Execute and Change Review.
+- **Assessment:** The parent-to-outcome-to-plan hierarchy is a planning
+  judgment and must not let Execute re-scope a reviewed plan. Execute does have
+  implementation judgment: it should choose the smallest faithful
+  implementation that satisfies the approved requirements, tasks, safeguards,
+  and proof. Change Review already checks unnecessary complexity, redundancy,
+  maintainability, owner intent, and over-broad effects.
+- **Disposition/class:** `accept in part`; `plan correction`. Clarify
+  minimum-sufficient *implementation within the stable plan* in Execute and
+  identify the existing Change Review complexity checks as its verification.
+  Do not add a fourth parent/outcome hierarchy decision or authority to omit
+  reviewed tasks.
+
+### Feedback Item 4: Simplify Stage 2 nonblocking-opportunity wording
+
+- **Concern:** The opening paragraph is opaque, appears to repeat recursive
+  review limits, and does not explain deferral versus a separately authorized
+  preservation route.
+- **Assessment:** Verified clarity and placement defect. The intended rule is
+  that useful review learning cannot self-promote into active scope.
+  `deferred` means record “not in this result” with no new active work;
+  preservation means a separately authorized future-ideas, issue, roadmap, or
+  change action. The recursive-review sentence repeats an existing convergence
+  rule.
+- **Disposition/class:** `accept`; `plan correction`. Keep the nonpromotion
+  rule, define the two outcomes plainly, and remove or relocate duplicate
+  convergence wording without changing correction-cycle behavior.
+
+### Feedback Item 5: Qualify the roadmap relationship before Initiate's authority gate
+
+- **Concern:** Change Initiate's roadmap discovery currently appears in
+  Procedure step 0 after an authority gate that already requires an exact
+  roadmap relationship. “Every applicable active roadmap” also leaves
+  multiple-roadmap handling unclear.
+- **Assessment:** Verified procedural-order defect. A repository may have
+  multiple active objectives, but a single change needs one exact selected
+  roadmap/item or a qualified standalone route. If more than one roadmap
+  materially applies and the relationship cannot be resolved mechanically,
+  initiation must stop for Roadmap Develop/owner resolution before declaring
+  planning authority.
+- **Disposition/class:** `accept`; `plan correction`. Move roadmap discovery,
+  item selection, ambiguity handling, and informed standalone choice before
+  the authority gate and declaration; leave artifact authoring in Procedure.
+
+### Feedback Item 6: Separate human improvement-report orientation from agent procedure
+
+- **Concern:** `improvement-reporting.md` reads as agent instructions although
+  the normal human action is simply to ask the agent to capture a likely Kit
+  improvement.
+- **Assessment:** Verified audience and canonical-ownership defect. The human
+  guide should explain trigger, result, privacy/no-write boundary, and next
+  authorization. The skill should own qualification and packet procedure; the
+  template should own packet shape.
+- **Disposition/class:** `accept`; `plan correction`. Shorten the human guide
+  and remove duplicated procedural detail rather than adding another summary.
+
+### Feedback Item 7: Use a binary project-owned versus Kit-owned reporting gate
+
+- **Concern:** OpenSpec, harness/model, environment/tooling, and unresolved
+  categories make the skill vague, and the route for project-local learning is
+  unclear.
+- **Assessment:** The broad categories were intended to prevent false Kit
+  attribution, but they exceed the skill's supported outcome. Project-local
+  observations do not automatically become future ideas: they remain with the
+  project's current lifecycle or operational owner and require separate
+  authority. Evidence insufficient to establish Kit ownership should not
+  produce an official Kit handoff.
+- **Disposition/class:** `accept`; `plan correction`. Qualify only
+  `Governance Kit-owned` or `project-owned`; when neither is supportable, stop
+  as unresolved and request the minimum safe investigation. The skill prepares
+  a Kit issue packet only for supported Kit ownership and otherwise returns a
+  concise project-owned/unresolved route with no promotion or write.
+
+### Feedback Item 8: Put workflow rules in their natural procedural position
+
+- **Concern:** New minimum-sufficiency and archive rules were placed at the
+  start of Plan Review, Roadmap Authoring, and Roadmap Review rather than at
+  the step where they apply.
+- **Assessment:** Verified document-organization defect. The rules are sound,
+  but their placement obscures sequence.
+- **Disposition/class:** `accept`; `plan correction`. Integrate roadmap
+  sufficiency into the authoring step that settles sequence and move episode
+  archival to the final review-close step. Apply the same placement discipline
+  to directly affected skills without changing ownership or architecture.
+
+### Feedback Item 9: Apply the attached Phase 1 documentation hardening packet
+
+- **Concern:** The delivered documentation contains hard-coded conflicting
+  workflow counts, stale OpenSpec integration/future-installer claims,
+  historical C01/C02 experiment material in installed guidance, a retired
+  active-change reference, and overly internal README/Getting Started content.
+- **Assessment:** Verified against current files. Current examples include
+  `nine` in root README, `ten` in the installed README and its focused test,
+  `eight` in Manage Documentation, future-installer and C01/C02 passages in
+  the integration guide, and `strengthen-project-exploration` in the reusable
+  planning standard. README and Getting Started also expose review/controller
+  and maintainer mechanics before owner tasks.
+- **Disposition/class:** `accept`; `plan correction`. Apply all seven required
+  correction groups from the handoff: structural inventory language; current
+  integration truth; removal of active-change residue; human-front-door
+  README; primary versus automatic/supporting actions; task-focused three-path
+  Getting Started with maintainer packaging owned by release readiness; and
+  tests that verify owner-needed facts rather than incidental prose.
+
+### Feedback Item 10: Preserve Phase 1 boundaries and defer architecture redesign
+
+- **Concern:** Documentation corrections must not become the broader planned
+  redesign of governance instructions, documentation-management machinery,
+  canonical-owner testing, or workflow architecture.
+- **Assessment:** This boundary is necessary and compatible with roadmap item
+  11. The accepted inline corrections are targeted clarification and
+  information placement, not a governance or review redesign.
+- **Disposition/class:** `accept`; `no roadmap change`. Keep the managed block,
+  Governance, review standard, shared lifecycle architecture, profiles,
+  controller, and documentation machinery structurally intact. Record broader
+  consolidation and machinery work only as separate post-release learning;
+  do not add it to active scope or `future-ideas.md` without separate authority.
+
+## Consolidated route for Feedback Items 1–10
+
+- **Protected meaning:** Existing BUILD/CHANGE and OPERATE behavior,
+  minimum-sufficiency outcomes, lifecycle ownership, review architecture,
+  permissions, package identity, release boundary, and Human Acceptance remain
+  authoritative. The correction improves sequencing, audience fit, factual
+  currency, ownership, and the bounded improvement-capture contract.
+- **Roadmap impact:** `no roadmap change`. Item 11 remains Active in Change
+  Review; objective, item identity, sequence, dependencies, status, and next
+  action remain accurate.
+- **Correction class:** One bounded complete-plan correction. The improvement
+  ownership gate and Execute sufficiency clarification affect reviewed plan and
+  delta meaning; the documentation handoff adds exact delivery and evidence
+  surfaces. Ad hoc implementation-only editing is therefore not permitted.
+- **Authority and route:** The owner's direction to address the attached
+  packet authorizes the bounded sequence `Change Update -> Plan Review ->
+  Change Execute -> Change Review`, subject to each retained gate. No push,
+  tag, publication, deployment, acceptance, completion, broad documentation
+  architecture redesign, or unrelated cleanup is authorized.
