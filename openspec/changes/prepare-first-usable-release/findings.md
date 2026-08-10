@@ -367,3 +367,117 @@ handoff be addressed through the current change rather than by ad hoc edits.
   remains Active with Change Review/Human Acceptance as its canonical next
   action. Human Acceptance 1–5 remain explicit owner decisions and are not
   inferred by review.
+
+## Human Change Review feedback — protected-meaning confirmation and improvement intake
+
+**Source:** Owner feedback following the Phase 1 documentation review. The
+owner required the agent to confirm its interpretation before changing
+protected meaning, approved routing the consolidated correction plan, and
+directed the improvement-proposal system to replace the entire Future Ideas
+infrastructure.
+
+### Feedback Item 11: Confirm protected-meaning interpretations before correction
+
+- **Concern:** General direction to “address” feedback was treated as approval
+  of the agent's consequential interpretation and of the full Update/Review/
+  Execute sequence.
+- **Assessment:** Verified authority defect. Feedback or broad correction
+  direction does not approve an agent-selected protected-meaning result.
+- **Disposition/class:** `accept`; `plan correction`. Add an explicit
+  protected-meaning confirmation packet before Change Update. For a
+  feedback-derived correction, stable Plan Review must summarize the corrected
+  plan and stop before Execute unless the owner previously approved the exact
+  meaning and execution sequence.
+
+### Feedback Item 12: Keep multi-roadmap support exceptional and unambiguous
+
+- **Concern:** Multiple active roadmaps/objectives sounded like the ordinary
+  case and obscured how one change selects its governing relationship.
+- **Assessment:** Independent objectives may coexist, but one action and
+  change must target one exact roadmap/item. Several plausible relationships
+  are strategic ambiguity.
+- **Disposition/class:** `accept`; `plan correction`. Preserve current support
+  for independent objectives, describe it as exceptional, and stop for owner/
+  Roadmap Develop resolution when more than one roadmap plausibly applies.
+
+### Feedback Item 13: Replace bug-oriented capture with one improvement intake
+
+- **Concern:** Improvement capture and its packet read like bug reporting and
+  gave project-owned proposals no durable route.
+- **Assessment:** Verified outcome defect. Improvements also include
+  documentation, usability, adoption, enhancements, and new capabilities.
+- **Disposition/class:** `accept`; `strategic correction`. Replace separate
+  bug/idea concepts with one project-owned dated `improvements/` intake whose
+  active proposal folders contain `improvement.md`, `evidence.md`, and optional
+  `support-brief.md`/sanitized references. Type and likely owner are metadata,
+  not separate workflows.
+
+### Feedback Item 14: Archive disposition without discarding support value
+
+- **Concern:** Research, ideas, external recommendations, and other support
+  remain useful after a roadmap or change adopts a proposal.
+- **Assessment:** Accepted. Intake disposition and evidence usefulness have
+  different lifetimes.
+- **Disposition/class:** `accept`; `strategic correction`. The workflow that
+  durably adopts, rejects, resolves, duplicates, supersedes, or transfers a
+  proposal moves its complete packet to `improvements/archive/` and adds a
+  disposition record. Roadmaps and changes link the archived packet as
+  supporting evidence. Deferred proposals remain active unless the owner
+  dispositions them otherwise.
+
+### Feedback Item 15: Omit GitHub Issues and route Kit proposals to maintenance
+
+- **Concern:** Project issues are not a supported near-term route; Kit-owned
+  proposals should enter the Kit maintenance repository directly.
+- **Assessment:** Accepted. A branch and draft pull request can add a sanitized
+  dated proposal folder without merging it or activating lifecycle scope.
+- **Disposition/class:** `accept`; `plan correction`. Remove issue creation
+  from the supported outcome. Project-owned packets remain in the project.
+  After exact external-write authorization, Kit-owned packets use a branch,
+  commit, push, and draft PR targeting
+  `Domestic0641/openspec-governance-kit`; no direct-main write or merge occurs.
+
+### Feedback Item 16: Deprecate the Future Ideas infrastructure
+
+- **Concern/direction:** The improvement intake should replace, not coexist
+  with, the current Future Ideas template, files, routes, and terminology.
+- **Assessment:** This changes roadmap-layer strategy and the distributable
+  product contract. Existing useful Future Ideas content must be migrated
+  without loss and linked from its new proposal packets.
+- **Disposition/class:** `accept`; `strategic correction`, `update now`.
+  Roadmap Develop must replace Future Ideas ownership with the improvement
+  intake, preserve active objective/item meaning, and define migration and
+  archival boundaries before Change Update revises the plan.
+
+### Feedback Item 17: Clarify activation, terminology, setup, and runtime guidance
+
+- **Concern:** The README sounds as though the user classifies governed work;
+  `parent-to-outcome` is opaque; Getting Started does not explain package
+  download/build or give all agent prompts; and the human OpenSpec guide leads
+  with maintainer-level contract mechanics.
+- **Assessment:** Verified documentation and contract-terminology defects.
+  OPERATE should remain outside the governed frame so the Kit does not acquire
+  operational ownership.
+- **Disposition/class:** `accept`; `plan correction`. Explain when the agent
+  activates governance; use explicit roadmap/owner objective-to-change-outcome
+  and change-outcome-to-plan language; provide simple download/build guidance
+  plus prompts for new-project creation, existing install, and upgrade; and
+  move structured runtime detail beneath a short human explanation.
+
+## Consolidated route for Feedback Items 11–17
+
+- **Owner confirmation:** The owner approved routing this consolidated packet
+  and explicitly added full Future Ideas deprecation. The approved sequence is
+  `Roadmap Develop -> Change Update -> Plan Review`, then return control with a
+  corrected-plan summary. It does not authorize Change Execute.
+- **Roadmap effect:** Replace the Future Ideas strategy/support mechanism with
+  the dated improvement-proposal intake while keeping item 11 Active, its
+  first-usable-release outcome, sequence, dependencies, status, and Human
+  Acceptance boundary intact.
+- **Protected meaning:** The new confirmation gates, improvement lifecycle,
+  Kit repository external-write route, and Future Ideas deprecation require
+  roadmap and plan correction. OPERATE remains outside the governed frame;
+  multi-roadmap support remains exceptional rather than prohibited.
+- **External boundary:** Planning may specify branch/draft-PR behavior but may
+  not write GitHub, push, merge, publish, or deploy. Every future submission
+  requires exact destination/content/effect authorization.

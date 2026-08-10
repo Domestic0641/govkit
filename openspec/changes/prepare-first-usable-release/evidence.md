@@ -463,3 +463,30 @@ source-ready test package.
 - **Result:** Feedback Items 1–10 are resolved with no new material finding or
   separately preservable opportunity. The delivery is stable and ready for
   Human Acceptance 1–5; review does not infer any acceptance result.
+
+## Human correction routing after Phase 1 review
+
+- **Entry/provenance:** Human Change Review feedback at reviewed checkpoint
+  `fb909e6`. Exact OpenSpec 1.8.0 preflight passed with healthy Doctor,
+  repo-local `spec-driven` schema/templates, and supported status/apply/archive
+  diagnostics. CLI progress remains 48/48 and the worktree was clean.
+- **Confirmed correction:** The owner approved routing the consolidated
+  protected-meaning proposal and directed the dated improvement intake to
+  deprecate the complete Future Ideas infrastructure. The retained
+  multi-roadmap interpretation is supported-but-exceptional with ambiguity
+  stopping for owner/Roadmap Develop resolution.
+- **GitHub feasibility evidence:** GitHub supports repository content commits,
+  topic branches, pull requests, fork-based pull requests, and protected-branch
+  review. The planned Kit route is an exactly authorized branch/commit/push/
+  draft-PR that adds a sanitized improvement folder; it excludes direct-main
+  writes, issues, merge, roadmap activation, publication, and deployment.
+- **Classification/route:** Strategic roadmap-and-plan correction. The exact
+  authorized sequence is `Roadmap Develop -> Change Update -> Plan Review`,
+  followed by owner review of the corrected-plan summary. Change Execute is
+  explicitly unauthorized at this gate.
+- **Invalidated evidence:** Improvement-capture behavior, Future Ideas
+  distribution and roadmap references, protected-meaning authority routing,
+  package acquisition/setup documentation, and affected terminology/proof are
+  stale until corrected and revalidated. Unaffected installation/upgrade
+  mechanics, package version, accepted Finance results, roadmap item status,
+  and no-write/no-publication boundaries remain preserved.
