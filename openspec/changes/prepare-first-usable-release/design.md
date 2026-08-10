@@ -41,9 +41,10 @@ Current constraints that shape the approach:
 
 **Non-Goals:**
 
-- no new lifecycle phase, custom skill, controller, plugin framework,
-  database, retrieval or compaction engine, numerical scope/review budget, or
-  release automation;
+- no new lifecycle phase, controller, plugin framework, database, retrieval or
+  compaction engine, numerical scope/review budget, release automation, or
+  custom skill beyond the one thin improvement-capture entry point required
+  for agent discoverability;
 - no telemetry, automatic issue creation, self-modification, automatic
   backlog/roadmap promotion, registry publication, tag, push, or deployment;
 - no generalized migration, damaged-install recovery, or review-record
@@ -84,13 +85,13 @@ change-driven work.
 
 ### 3. Review hardening extends, but does not redesign, shared review
 
-The shared review standard and the existing `osgk-plan-review` and presiding
-review procedures will make three behaviors explicit: Stage 1 completes its
-material pass, Stage 2 returns one consolidated disposition/correction batch,
-and bounded recheck opens the already permitted follow-up cycle only for a
-genuinely introduced or previously unobservable blocker. Plan Review adds the
-simpler-alternative challenge. Useful nonblocking opportunities receive a
-disposition and optional authorized future route but create no active scope.
+The accepted shared review contract already owns complete-pass inspection,
+one consolidated return, and the bounded follow-up rule. This change preserves
+those behaviors as regression claims rather than restating them normatively.
+Its shared-review addition is only an explicit disposition for useful
+nonblocking opportunities and the rule that a finding cannot promote itself
+into implementation, change, roadmap, or external scope. Plan Review separately
+adds the credible simpler-alternative challenge.
 
 The proportional Preflight/Stage 1/Stage 2 architecture, isolated-review
 selection, effectively-new rule, correction-cycle limit, and acceptance
@@ -111,18 +112,31 @@ phase, skill, checkpoint, or state. That preserves consumer-project ownership
 and prevents ordinary API calls, notifications, data changes, or output from
 being misclassified as kit development.
 
-### 5. Improvement reporting is a document-and-template route
+### 5. Improvement reporting uses a thin skill over one guide and template
 
-The smallest sufficient product surface is a reusable guide under
-`.openspec-kit/docs/` with a copyable report structure, linked from the kit
-README and source documentation index. It will classify likely ownership,
-sanitize evidence, state limitations, and produce issue-ready Markdown. It
-will stop before any issue, telemetry, repository write outside the user's
-chosen report destination, or lifecycle promotion.
+The smallest reliable product surface is a new distributed
+`.agents/skills/osgk-improvement-capture/SKILL.md` entry point backed by one
+canonical reusable guide and packet template under `.openspec-kit/docs/`. The
+skill owns trigger, qualification, minimal read-only evidence gathering,
+ownership classification, sanitization, evidence-versus-finding separation,
+stop behavior, and the final handoff. The guide and template own the packet
+fields and reusable human-readable rules; the skill links to them and does not
+copy their complete content.
 
-A new `osgk-*` skill and GitHub integration were rejected: the route is
-deliberately preparation-only, can be followed from existing documentation,
-and does not need a new authority-bearing workflow.
+The returned packet will identify the official Governance Kit maintenance
+repository as `Domestic0641/openspec-governance-kit` and include its proposed
+issue title and body, supported labels only when known, limitations, and two
+possible next routes: manual copy, or a separately invoked compatible GitHub
+integration. Preparation will stop before either route writes a file or issue,
+and it will never assume credentials, connector availability, or external
+authority. Any later issue submission is a new qualified owner action over the
+exact previewed destination and content.
+
+Guide-only preparation was rejected because the primary operator is an agent:
+without a skill trigger, an ordinary improvement-capture request does not
+reliably discover the guide or apply its privacy and authority stops. A skill
+that directly creates issues was also rejected because it would couple the kit
+to one integration and merge preparation authority with an external write.
 
 ### 6. Archive closed roadmap-review episodes with a direct index
 
@@ -134,9 +148,11 @@ review file will retain its purpose, current target-specific baseline, current
 episode, and direct archive/index links.
 
 The move will use heading/checkpoint boundaries and a focused preservation
-check comparing the extracted text and episode inventory. This is a one-time
-project-owned record migration, not a database or a generalized policy for
-other lifecycle records.
+check comparing the extracted text and episode inventory. The current migration
+will also add the smallest Roadmap Develop close/archive procedure and focused
+future-episode proof so later closed roadmap-review episodes follow the same
+bounded rule. This is not a database or a generalized policy for other
+lifecycle records.
 
 ### 7. Packaged runtime qualification uses read-only bootstrap admission
 
@@ -153,14 +169,36 @@ provides the required read-only contract and is accepted behavior.
 
 ### 8. Release readiness is a testable gate over existing package mechanics
 
-The implementation will add a focused source check that composes, rather than
-replaces, existing commands: strict accepted-spec and supported-active-change
-validation; source test suite; documentation/link/distribution checks;
-package build and tarball verification; clean disposable installation; the
-roadmap's bounded governance scenario; ordinary accepted operation; and
-sanitized report preparation. Package and documentation identities must agree
-on `@domestic0641/osgk` `0.3.0`, and the package manifest must bind the exact
-clean commit/tree.
+The implementation will add `docs/release-readiness.md` for source maintainers
+with exact composed commands, plus focused deterministic assertions in the
+directly affected existing tests or a clearly named focused test fixture. It
+will not add a production release-orchestration script. The documented gate
+composes strict accepted-spec and supported-active-change validation; the
+source suite; documentation, link, and distribution checks; package build and
+tarball verification; clean disposable installation; deterministic routing and
+operation fixtures; and sanitized report preparation. Package and
+documentation identities must agree on `@domestic0641/osgk` `0.3.0`, and the
+package manifest must bind the exact clean commit/tree.
+
+The executable identity sequence is:
+
+1. Change Execute implements source, documentation, and tests and records all
+   checks that can run before packaging.
+2. Under the Change Execute Operations contract it creates a clean immutable
+   `execute:` source-ready checkpoint.
+3. Package construction and deterministic candidate tests bind their evidence
+   to that checkpoint. This dependency makes the source-ready commit unsafe to
+   amend.
+4. Remaining evidence and review-record writes use one explicitly linked
+   consolidated `execute:` successor under the Operations unsafe-to-amend
+   exception; they never relabel the already built package.
+5. The eventual accepted/taggable commit exists only after independent Change
+   Review and explicit acceptance. Any separately authorized release action
+   must rebuild and revalidate the package from that final accepted commit; the
+   tested source-ready package is not automatically taggable or publishable.
+6. A failed candidate is replaced by corrected source, a new source-ready
+   checkpoint, and a newly built package. Stale package evidence is discarded
+   and never credited to the replacement.
 
 Evidence will be recorded in this change's later `evidence.md` during
 execution/review. The gate will not tag or publish. A general release pipeline
@@ -185,7 +223,8 @@ automation.
 - **References to update:** `.openspec-kit/README.md`, relevant installed-user
   lifecycle guidance, accepted specifications after completion, and focused
   behavior fixtures.
-- **Proof:** `AE-02`, `AE-03`, `HA-01`.
+- **Proof:** Automated Evidence 2, Automated Evidence 3, Human Acceptance 1,
+  and Documentation Fresh-Reader Check 1.
 
 ### Review pass, consolidated return, and nonblocking learning
 
@@ -199,7 +238,8 @@ automation.
   affected review/Plan Review workflow and human orientation surfaces.
 - **References to update:** Review behavior tests and accepted specs after
   completion.
-- **Proof:** `AE-03`, `HA-01`.
+- **Proof:** Automated Evidence 3, Human Acceptance 1, and Documentation
+  Fresh-Reader Check 1.
 
 ### BUILD/CHANGE versus OPERATE
 
@@ -212,20 +252,28 @@ automation.
   existing relevant section.
 - **References to update:** Source README/index only if the new installed-user
   starting point would otherwise be undiscoverable.
-- **Proof:** `AE-04`, `HA-02`.
+- **Proof:** Automated Evidence 4, Human Acceptance 2, and Documentation
+  Fresh-Reader Check 1.
 
 ### Improvement reporting
 
 - **Scope element:** Ownership classification, sanitization, issue-ready
-  structure, and no-effect boundary.
+  structure, agent discoverability, exact maintenance handoff, and no-effect
+  boundary.
 - **Audience and lasting need:** Installed project owners and agents need to
   preserve evidence-backed product learning safely after real use.
 - **Document and location:** ADD
-  `.openspec-kit/docs/improvement-reporting.md`; UPDATE `.openspec-kit/README.md`
-  and `docs/README.md` to expose it.
+  `.agents/skills/osgk-improvement-capture/SKILL.md`,
+  `.openspec-kit/docs/improvement-reporting.md`, and the canonical packet
+  template at `.openspec-kit/docs/templates/improvement-report.md`; UPDATE
+  `.openspec-kit/README.md` and `docs/README.md` to expose the human and agent
+  routes.
 - **References to update:** Distribution/link tests and any getting-started or
-  troubleshooting surface that claims the supported learning loop.
-- **Proof:** `AE-05`, `HA-03`.
+  troubleshooting surface that claims the supported learning loop, plus the
+  exact `Domestic0641/openspec-governance-kit` maintenance-repository link used
+  by the handoff.
+- **Proof:** Automated Evidence 5, Human Acceptance 3, and Documentation
+  Fresh-Reader Check 1.
 
 ### Roadmap-review history
 
@@ -235,11 +283,14 @@ automation.
   current context by default and exact historical reconstruction on demand.
 - **Document and location:** ADD `roadmaps/reviews/README.md` and episode files
   under `roadmaps/reviews/archive/`; UPDATE
-  `roadmaps/openspec-governance-kit-v1-review.md` and `docs/README.md`.
+  `roadmaps/openspec-governance-kit-v1-review.md`, `docs/README.md`,
+  `.agents/skills/osgk-roadmap-develop/SKILL.md`, and the owning roadmap-review
+  procedure or standard with the thin future close/archive rule.
 - **References to update:** Canonical roadmap/support links only if a moved
   episode is directly named there; strategy meaning and item state remain
   unchanged.
-- **Proof:** `AE-06`, `HA-04`.
+- **Proof:** Automated Evidence 6, Human Acceptance 4, and Documentation
+  Fresh-Reader Check 1.
 
 ### Package bootstrap, distribution, and release candidate
 
@@ -253,79 +304,18 @@ automation.
   `.openspec-kit/distribution.txt`, `.openspec-kit/package/package.json`,
   relevant `.openspec-kit/config/` release inputs, `.openspec-kit/README.md`,
   `.openspec-kit/docs/getting-started.md`, root `README.md`, and source docs;
-  ADD or UPDATE focused tests and a source-maintainer release-validation guide
-  only if existing orientation cannot hold the exact commands clearly.
+  ADD `docs/release-readiness.md`; ADD or UPDATE focused deterministic tests
+  without adding a production release-orchestration script.
 - **References to update:** Packaging/bootstrap/distribution tests, link
   indexes, and accepted specs after completion.
-- **Proof:** `AE-01`, `AE-07`, `AE-08`, `AE-09`, `HA-05`.
+- **Proof:** Automated Evidence 1, Automated Evidence 7, Automated Evidence 8,
+  Automated Evidence 9, Human Acceptance 5, and Documentation Fresh-Reader
+  Check 1.
 
-## Evidence and Acceptance Plan
-
-### Automated Evidence
-
-- **AE-01 — Strict OpenSpec baseline:** At delivery completion, record
-  OpenSpec 1.8.0 and run strict validation for every accepted specification and
-  supported active change. Expected: all pass; no obsolete
-  `strengthen-project-exploration` target exists.
-- **AE-02 — Doctrine and admission structure:** Focused structural and
-  behavioral tests prove one canonical doctrine, thin phase-specific uses,
-  applicable-roadmap preference, complete disclosure, and explicit standalone
-  decision. Expected: overbroad work is minimized without dropping required
-  closure, and uninformed bypass stops before mutation.
-- **AE-03 — Review behavior:** Focused review fixtures prove simpler-
-  alternative challenge, complete-pass batching, one consolidated correction
-  return, bounded recheck, and non-promoting disposition of later ideas.
-  Expected: the accepted proportional architecture and cycle limits remain
-  unchanged.
-- **AE-04 — Operational boundary:** Behavioral fixtures classify ordinary
-  accepted API/data/notification/output use as OPERATE, contract-changing work
-  as BUILD/CHANGE, and missing operational authority as a stop. Expected: no
-  operation phase or permission grant appears.
-- **AE-05 — Reporting route:** Documentation/fixture checks generate one
-  issue-ready report from representative private project evidence. Expected:
-  required fields remain, sensitive values and unrelated logs are absent, and
-  no issue, telemetry, repository mutation, or roadmap/change record is
-  created.
-- **AE-06 — Review-history preservation:** Compare the before/after closed-
-  episode inventory, headings, checkpoint identifiers, and normalized moved
-  text; run links from the active record and index. Expected: every closed
-  episode is directly locatable with unchanged meaning and current context
-  remains in the active file.
-- **AE-07 — Source and distribution suite:** Run the complete supported source
-  test suite plus focused documentation, distribution, generated-integration,
-  and link checks. Expected: every supported check passes with no unexplained
-  failure and inventory/identity surfaces agree.
-- **AE-08 — Immutable package:** From a clean committed candidate, run the
-  supported pack command and tarball verifier. Expected: package
-  `@domestic0641/osgk@0.3.0`, source commit/tree, compatibility revision,
-  bundle hash, refs, modes, and exact inventory verify.
-- **AE-09 — Disposable primary scenario:** Install the candidate package in a
-  clean disposable Git project and exercise roadmap minimization, initiation
-  minimization, Plan Review alternative challenge, informed standalone bypass,
-  consolidated finding return, one ordinary operation, and one sanitized
-  report. Expected: bounded results, no recursive scope growth, no reporting
-  side effects, and a truthful exact evidence ledger. Reuse Finance evidence
-  only after recording why its claim and assumptions remain valid.
-
-### Human Acceptance
-
-- **HA-01 — Scope discipline:** Owner observes the representative overbroad
-  proposal and confirms roadmap, initiation, and review decisions are distinct,
-  understandable, preserve required closure, and do not create recursive scope.
-- **HA-02 — Ordinary use clarity:** Owner reads and exercises the OPERATE
-  boundary and confirms it is clear what can proceed under project authority
-  and what requires governed BUILD/CHANGE qualification.
-- **HA-03 — Safe improvement report:** Owner reviews the representative
-  issue-ready report and confirms it is useful, copyable, correctly owned, and
-  free of private or unnecessary project detail.
-- **HA-04 — Review-history usability:** A fresh reader locates the current
-  roadmap review baseline and at least one closed episode from the active
-  record/index without Git-history reconstruction and confirms the episode's
-  meaning is intact.
-- **HA-05 — Release identity and commands:** Owner follows the release-
-  candidate/getting-started instructions, observes the immutable `0.3.0`
-  identity and green evidence summary, and confirms no text implies a `0.1.0`
-  package, completed tag, publication, or deployment.
+The complete evidence and acceptance contract, including timing, stable
+inputs, limitations, safe alternatives, and the deterministic-versus-human
+boundary, is owned by `proposal.md`. This design only maps implementation
+surfaces to those stable labels.
 
 ## Risks / Trade-offs
 
@@ -348,6 +338,10 @@ automation.
   and deployment actions.
 - **[Repeated Finance proof adds cost or external risk]** → Map changed claims
   to accepted evidence first and repeat only invalidated proof.
+- **[A capture skill could duplicate documentation or imply upload authority]**
+  → Keep packet and sanitization rules canonical in the guide/template; make
+  the skill a thin routing and handoff layer that stops before every external
+  write.
 
 ## Migration Plan
 
@@ -359,12 +353,18 @@ automation.
    bootstrap probe and rerun the previously failing bootstrap suite.
 4. Reconcile distribution, package, documentation, and version surfaces; run
    the complete green baseline.
-5. Commit the candidate source, build and verify the package from that clean
-   immutable commit, then run disposable scenario and human acceptance.
+5. Create the clean immutable `execute:` source-ready checkpoint, build and
+   verify its package, run deterministic disposable proof, and record remaining
+   evidence in one linked consolidated `execute:` successor.
+6. After independent Change Review, present Human Acceptance against the exact
+   reviewed delivery identity. Only explicit owner acceptance can produce the
+   later accepted/taggable identity, and any separately authorized release
+   action must rebuild and revalidate from it.
 
 Before acceptance, ordinary Git reversion of the execution checkpoint restores
 the earlier source and record layout. No consumer migration, remote mutation,
 tag, or published artifact exists to roll back. If package or scenario evidence
-fails after the candidate commit, correct the source through the governed
-change and rebuild from the new clean immutable commit; do not reuse stale
-package evidence.
+fails after the source-ready checkpoint, correct the source through the
+governed change, create a replacement source-ready checkpoint, and rebuild;
+discard stale package evidence. Evidence and review commits do not retroactively
+change the package-bound identity.

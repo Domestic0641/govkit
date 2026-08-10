@@ -42,27 +42,31 @@ usable product state and SHALL NOT imply a separate `0.1.0` package or tag.
 ### Requirement: Disposable installation and representative use prove the candidate
 
 Release evidence SHALL build and verify the supported local package, install it
-into a clean disposable Git project, and exercise the roadmap's primary
-release-candidate scenario: one roadmap-related overbroad proposal passes
-through roadmap minimization, change outcome-versus-plan minimization, Plan
-Review's simpler-alternative challenge, an informed standalone-bypass
-decision, and one consolidated finding return without recursive scope growth.
-It SHALL then exercise one ordinary accepted project operation and prepare one
-sanitized issue-ready improvement report without mutating the project or kit as
-a reporting side effect.
+into a clean disposable Git project, and deterministically prove bootstrap,
+routing structure, operation classification, invocation of the distributed
+improvement-capture workflow, its returned sanitized packet and non-writing
+maintenance-repository handoff, checkpoint identity, and cleanup without
+making an owner decision or requiring GitHub access. After
+independent Change Review and before acceptance, the owner SHALL separately
+exercise the roadmap's primary human scenario under confirmed authority: one
+roadmap-related overbroad proposal passes through roadmap minimization, change
+outcome-versus-plan minimization, Plan Review's simpler-alternative challenge,
+an informed standalone-bypass decision, and one consolidated finding return
+without recursive scope growth. The reporting route SHALL NOT mutate the
+project or kit as a side effect.
 
-The release evidence MAY reuse accepted Finance installation and
-recognized-current upgrade evidence only when this change does not alter a
+The release evidence SHALL reuse accepted Finance installation and
+recognized-current upgrade evidence whenever this change does not alter a
 claim, assumption, or product surface on which that evidence depends. It SHALL
 repeat only invalidated proof and SHALL state every retained limitation.
 
-#### Scenario: Disposable release-candidate use succeeds
-- **WHEN** the package installs into a clean disposable project and the complete roadmap, planning, review, operation, and reporting scenario produces the expected bounded results
-- **THEN** release evidence records the exact candidate identity, observations, automated results, human acceptance obligations, and limitations
+#### Scenario: Disposable release-candidate proof and later owner observation succeed
+- **WHEN** deterministic package proof passes and the owner later performs the authorized human scenario after independent Change Review
+- **THEN** release evidence records the exact candidate and reviewed delivery identities, deterministic results, owner observations, checkpoints, safe alternatives, cleanup, and limitations without conflating automation with acceptance
 
 #### Scenario: Accepted predecessor evidence remains valid
 - **WHEN** a prior Finance installation or upgrade claim depends only on unchanged behavior and evidence assumptions
-- **THEN** the release packet may cite that accepted evidence and states why the claim remains reliable instead of repeating real-target proof
+- **THEN** the release packet cites that accepted evidence and states why the claim remains reliable instead of repeating real-target proof
 
 ### Requirement: Candidate preparation has no release-publication authority
 

@@ -4,6 +4,30 @@ Provide a safe, copyable way to turn evidence from ordinary project use into a s
 
 ## ADDED Requirements
 
+### Requirement: A discoverable agent workflow prepares the canonical handoff
+
+The kit SHALL deliver an `osgk-improvement-capture` agent workflow that uses
+the canonical improvement-reporting guide and template rather than duplicating
+their packet and sanitization rules. The workflow SHALL gather only the
+minimum relevant read-only evidence, classify likely ownership, sanitize the
+input, distinguish evidence from findings and recommendations, and return a
+copyable packet containing the documented Governance Kit maintenance
+repository `Domestic0641/openspec-governance-kit`, proposed issue title and
+body, optional labels only when supported, and limitations.
+
+The returned handoff SHALL explain a manual copy route and, when an appropriate
+GitHub integration is available, the exact separately authorized submission
+route. It SHALL stop before either route writes externally and SHALL NOT assume
+GitHub credentials, connector availability, or permission.
+
+#### Scenario: Agent prepares a Governance Kit maintenance packet
+- **WHEN** an owner asks the installed agent to capture evidence of a likely Governance Kit problem
+- **THEN** the workflow returns a sanitized canonical packet and exact non-writing maintenance-repository handoff without requiring the owner to discover a documentation file first
+
+#### Scenario: Owner asks how to submit the prepared packet
+- **WHEN** a complete packet exists but no separate external-write authority has been qualified
+- **THEN** the workflow explains the manual and available-integration routes, identifies the proposed destination and content, and stops without creating or updating a GitHub issue
+
 ### Requirement: Observed problems are classified before reporting
 
 The reporting route SHALL classify an observed problem as owned by the

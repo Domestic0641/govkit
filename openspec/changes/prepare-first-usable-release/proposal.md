@@ -23,9 +23,11 @@ automation or repeating accepted installation and upgrade proof.
 - Distinguish ordinary operation of accepted project capabilities from work
   that changes governed product behavior, without creating a new phase or
   granting operational authority.
-- Add a documented, copyable, privacy-bounded route from an observed problem
-  to a sanitized, issue-ready Governance Kit improvement report; it performs no
-  telemetry, issue creation, source mutation, or roadmap promotion.
+- Add a thin agent-facing `osgk-improvement-capture` skill over one canonical
+  guide and template so an observed problem becomes a sanitized, issue-ready
+  Governance Kit improvement packet with an exact maintenance-repository
+  handoff; preparation performs no telemetry, issue creation, source mutation,
+  or roadmap promotion.
 - Keep the active roadmap-review record focused on current working context and
   move closed episodes into directly indexed durable history.
 - Correct the packaged-bootstrap validation defect, reconcile product-facing
@@ -36,9 +38,10 @@ automation or repeating accepted installation and upgrade proof.
 
 ### New Capabilities
 
-- `improvement-reporting`: Classify, sanitize, and format evidence from real
-  use as an issue-ready Governance Kit improvement report without automatic
-  external or product effects.
+- `improvement-reporting`: Provide a discoverable agent workflow that
+  classifies, sanitizes, and formats evidence from real use as an issue-ready
+  Governance Kit improvement packet and prepares—but does not execute—its
+  maintenance-repository handoff.
 - `release-readiness`: Establish the source, specification, distribution,
   documentation, package-identity, installation-canary, and immutable-commit
   checks required for the first usable `0.3.0` release candidate.
@@ -66,12 +69,14 @@ automation or repeating accepted installation and upgrade proof.
 
 - Governance and standards: the shared change-boundary doctrine, roadmap,
   review, operational-boundary, evidence, and documentation guidance.
-- Workflow surfaces: `osgk-roadmap-develop`, `osgk-change-initiate`, and
-  `osgk-plan-review`, plus only the smallest directly affected shared review
-  and managed-agent guidance.
+- Workflow surfaces: `osgk-roadmap-develop`, `osgk-change-initiate`,
+  `osgk-plan-review`, and the new thin `osgk-improvement-capture`, plus only
+  the smallest directly affected shared review and managed-agent guidance.
 - Product learning and documentation: a project-neutral improvement-report
-  route, source and installed-user orientation, getting-started and validation
-  guidance, documentation indexes, and roadmap-review history/index paths.
+  guide and template, agent-facing capture route, explicit maintenance-inbox
+  handoff, source and installed-user orientation, getting-started and
+  validation guidance, documentation indexes, and roadmap-review
+  history/index paths.
 - Release surfaces: `.openspec-kit/distribution.txt`, package metadata and
   pack/bootstrap utilities, compatibility and release-evidence inputs, and
   focused source, distribution, documentation, OpenSpec, and disposable-install
@@ -99,15 +104,17 @@ automation or repeating accepted installation and upgrade proof.
   archived. The strict-invalid zero-task `strengthen-project-exploration` plan
   was abandoned under the recorded owner authorization and is absent from the
   active change set.
-- **Primary real-use proof:** Build the candidate, install it into a clean
-  disposable project, exercise the overbroad roadmap/change/plan scenario and
-  informed standalone decision through one consolidated nonrecursive review
-  return, perform one ordinary accepted operation, prepare a sanitized
-  issue-ready report without side effects, and prove every release surface
-  agrees with the immutable candidate commit.
-- **Acceptance obligations:** Automated Evidence `AE-01` through `AE-09` and
-  Human Acceptance `HA-01` through `HA-05` are defined in `design.md`; their
-  delivery preparation is traced in `tasks.md`.
+- **Primary real-use proof:** Build the candidate and deterministically prove
+  clean disposable installation, routing structure, ordinary-operation
+  classification, invocation of the distributed improvement-capture skill,
+  returned sanitized packet and non-writing GitHub handoff, and immutable
+  identity. After independent Change Review, Human Acceptance 1 separately
+  owns the owner's real overbroad roadmap/change/plan walkthrough, informed
+  standalone decision, and consolidated nonrecursive return.
+- **Acceptance obligations:** Automated Evidence 1 through Automated Evidence
+  9, Human Acceptance 1 through Human Acceptance 5, and Documentation
+  Fresh-Reader Check 1 are defined below; their delivery preparation is traced
+  in `tasks.md`.
 - **Future boundary and non-goals:** Enhanced exploration, issue creation,
   telemetry, automatic promotion, generalized migration, review-context
   optimization outside roadmap history, release automation, tagging, push,
@@ -117,3 +124,192 @@ automation or repeating accepted installation and upgrade proof.
   sequence, dependencies, status, inter-item boundaries, and later-item
   relationships. This established change owns detailed requirements, design,
   tasks, documentation, evidence, and acceptance meaning.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence
+
+#### Automated Evidence 1: Strict OpenSpec baseline
+
+- **Check:** Record OpenSpec 1.8.0, strictly validate every accepted
+  specification and supported active change, and prove the obsolete
+  `strengthen-project-exploration` target is absent.
+- **Expected result:** Every supported target passes and the obsolete target is
+  absent.
+- **Timing, stable input, and limitations:** Run at delivery completion against
+  the evidence checkpoint; this proves only the recorded repository state.
+
+#### Automated Evidence 2: Minimum sufficiency and roadmap admission
+
+- **Check:** Run focused structural and behavioral fixtures over an overbroad
+  proposal, applicable-roadmap routing, legitimate no-roadmap work, informed
+  bypass, and uninformed-bypass stop.
+- **Expected result:** Each lifecycle boundary minimizes only what it owns,
+  preserves required closure, and stops before mutation without the required
+  decision.
+- **Timing, stable input, and limitations:** Run after workflow and doctrine
+  edits against versioned fixtures; usability judgment remains Human
+  Acceptance 1.
+
+#### Automated Evidence 3: Review behavior
+
+- **Check:** Run focused fixtures for the new simpler-alternative challenge and
+  nonpromoting later-opportunity disposition, plus regression fixtures for the
+  accepted complete-pass, consolidated-return, and bounded-follow-up behavior.
+- **Expected result:** New behavior works without changing the proportional
+  review architecture, accepted batching, or correction-cycle limits.
+- **Timing, stable input, and limitations:** Run after review edits against
+  versioned fixtures; this does not substitute for independent Change Review.
+
+#### Automated Evidence 4: Operational boundary
+
+- **Check:** Run fixtures classifying ordinary accepted API, data,
+  notification, and output use; contract-changing work; and operation without
+  project-owned authority.
+- **Expected result:** Ordinary operation remains project-owned, BUILD/CHANGE
+  enters governance, and missing authority stops without adding a phase or
+  permission.
+- **Timing, stable input, and limitations:** Run after guidance edits against
+  representative versioned requests; Human Acceptance 2 covers clarity.
+
+#### Automated Evidence 5: Privacy-bounded reporting
+
+- **Check:** Invoke the distributed `osgk-improvement-capture` skill with
+  representative private project evidence, then inspect its canonical packet,
+  ownership classification, sanitization, limitations, exact documented
+  maintenance-repository handoff, and side effects.
+- **Expected result:** Useful fields remain, sensitive and unrelated details
+  are absent; the handoff supplies copyable title/body and separately
+  authorized manual or supported-integration next steps; and no filesystem,
+  issue, telemetry, roadmap, or change mutation occurs.
+- **Timing, stable input, and limitations:** Run after skill, guide, template,
+  and fixture edits with synthetic versioned inputs; it proves preparation and
+  the stop boundary, not external submission or GitHub availability.
+
+#### Automated Evidence 6: Roadmap-review history preservation
+
+- **Check:** Compare before/after episode inventory, headings, immutable
+  checkpoints, normalized moved text, index targets, current baseline, and a
+  fixture for a future closed episode using the Roadmap Develop procedure.
+- **Expected result:** Closed history remains directly locatable and unchanged
+  in meaning, current context remains active, and future closure follows the
+  same bounded route.
+- **Timing, stable input, and limitations:** Run after migration and procedure
+  edits against the recorded pre-move inventory; it does not generalize to
+  other lifecycle records.
+
+#### Automated Evidence 7: Source and distribution suite
+
+- **Check:** Run the complete supported source suite and focused documentation,
+  link, distribution, generated-integration, and identity checks.
+- **Expected result:** All supported checks pass with no unexplained failure and
+  all payload and identity surfaces agree.
+- **Timing, stable input, and limitations:** Run before the source-ready
+  checkpoint and repeat invalidated checks after correction.
+
+#### Automated Evidence 8: Immutable package identity
+
+- **Check:** From the clean immutable source-ready checkpoint, run the supported
+  pack command and tarball verifier.
+- **Expected result:** `@domestic0641/osgk@0.3.0`, source commit/tree,
+  compatibility revision, bundle hash, refs, modes, and exact inventory all
+  verify.
+- **Timing, stable input, and limitations:** The package is bound only to that
+  source-ready commit; later evidence or acceptance commits require an
+  authorized rebuild/revalidation before any release effect.
+
+#### Automated Evidence 9: Disposable package and deterministic fixtures
+
+- **Check:** Install the verified package in a clean disposable Git project and
+  run deterministic bootstrap, routing-structure, operation-classification,
+  distributed improvement-capture, reporting-output, non-writing handoff, and
+  cleanup fixtures without making owner decisions.
+- **Expected result:** Installation and deterministic fixtures pass, reporting
+  has no side effect, checkpoints are recorded, and only proved-owned
+  disposable state is removed.
+- **Timing, stable input, and limitations:** Run after Automated Evidence 8
+  against its exact package; owner judgment and real workflow usability belong
+  only to Human Acceptance 1. Accepted Finance evidence is reused whenever its
+  claim and assumptions remain valid, and only invalidated proof is repeated.
+
+### Human Acceptance
+
+#### Human Acceptance 1: Scope discipline in a real governed workflow
+
+- **Observation or decision:** The owner, using separately confirmed authority
+  in a disposable project, exercises the representative overbroad outcome
+  through Roadmap Develop, Change Initiate, Plan Review, an informed standalone
+  bypass decision, and one consolidated return; intermediate checkpoints,
+  limitations, and cleanup ownership are recorded.
+- **Expected result:** The distinct decisions are understandable, preserve
+  required closure, honor the owner's bypass choice, and create no recursive or
+  unauthorized scope.
+- **Timing:** After independent Change Review and before acceptance, against the
+  exact reviewed delivery and package identity. Safe alternatives are to use a
+  scripted walkthrough without approval effects, decline the bypass, retain
+  the disposable project for diagnosis, or reject acceptance.
+
+#### Human Acceptance 2: Ordinary use clarity
+
+- **Observation or decision:** The owner reads and exercises representative
+  OPERATE and BUILD/CHANGE cases under separately confirmed project authority.
+- **Expected result:** It is clear what may proceed under the project contract,
+  what requires governance, and that the classification grants no authority.
+- **Timing:** After independent Change Review and before acceptance against the
+  reviewed documentation. The safe alternative is to stop and request a
+  narrower clarification or reject acceptance.
+
+#### Human Acceptance 3: Safe improvement report
+
+- **Observation or decision:** The owner invokes the reviewed skill over
+  representative sanitized evidence and reviews its returned packet and exact
+  maintenance-repository handoff; no file or issue is written as part of the
+  route.
+- **Expected result:** The packet is useful, correctly owned, copyable, free of
+  private or unnecessary detail, and clear about how a later separately
+  authorized GitHub submission would proceed.
+- **Timing:** After independent Change Review and before acceptance against the
+  reviewed skill, guide, template, and fixture output. The safe alternative is
+  to redact further, omit unshareable evidence, retain the packet locally, use
+  the manual copy route, or decline any later external write.
+
+#### Human Acceptance 4: Roadmap-history usability
+
+- **Observation or decision:** The owner locates the current review baseline
+  and a closed episode through the active record and index without Git-history
+  reconstruction.
+- **Expected result:** Current context is concise, archived meaning is intact,
+  and the future close/archive procedure is discoverable.
+- **Timing:** After independent Change Review and before acceptance against the
+  reviewed delivery checkpoint. The safe alternative is to reject acceptance
+  and retain the existing record layout until navigation is corrected.
+
+#### Human Acceptance 5: Release identity and commands
+
+- **Observation or decision:** The owner follows the reviewed release-readiness
+  and getting-started instructions and inspects the evidence summary.
+- **Expected result:** Commands are usable, the source-ready package identity is
+  unambiguous, V0.1 is not represented as package `0.1.0`, and no tag,
+  publication, push, or deployment is implied.
+- **Timing:** After independent Change Review and before acceptance against the
+  exact reviewed delivery identity. The safe alternative is to stop before any
+  release effect and require corrected documentation or a rebuilt package.
+
+### Documentation Fresh-Reader Check
+
+#### Documentation Fresh-Reader Check 1: New and materially rewritten guidance
+
+- **Check:** Give restricted packets covering minimum sufficiency and routing,
+  review and operation boundaries, the improvement-capture skill plus its
+  guide/template and GitHub stop/handoff, roadmap-history navigation, and
+  release readiness to a reviewer using the `fresh-reader` semantic profile.
+  Include representative compatible and incompatible requests for every
+  routing procedure.
+- **Expected result:** The intended installed owner, source maintainer, or agent
+  can identify purpose, authority, route, stop, next action, and non-goals from
+  the supplied passage and links; advisory comments and their dispositions are
+  recorded separately from lifecycle review and Human Acceptance.
+- **Timing, stable input, and limitations:** Run during execution after the
+  relevant documentation is materially complete and before Change Review,
+  against the exact reviewed passages. It is editorial evidence, not approval
+  or an implementation finding.

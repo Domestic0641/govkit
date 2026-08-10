@@ -392,3 +392,283 @@ Review.
 mechanical item-11 activation and Change Execute pointer. Review Findings 2–10
 remain one consolidated Change Update packet after the roadmap correction;
 none authorizes implementation.
+
+## Consolidated Change Update return — 2026-08-10
+
+### Authority and predecessor
+
+- **Owner decision:** `update now` for Review Finding 1 and the resulting
+  consolidated correction route.
+- **Roadmap predecessor:** Roadmap Develop and bounded Roadmap Review completed
+  the exact mechanical item-11 activation and Change Execute pointer at clean
+  checkpoint `ba2d94d1d86f3e1b8a5dd35d1cfc3978532f6e0c`.
+- **Update route:** Because that roadmap checkpoint depends on the Initiate
+  checkpoint, Change Update cannot amend the earlier `initiate:` commit. It
+  will create one linked consolidated `update:` successor.
+- **Scope:** Planning artifacts and this review record only. No source
+  implementation, release effect, or Human Acceptance is authorized or
+  credited.
+
+### Corrections applied
+
+- **Finding 2 — implemented:** `proposal.md` now owns full stable Automated
+  Evidence 1–9, Human Acceptance 1–5, and Documentation Fresh-Reader Check 1
+  sections, including expected results, timing, stable identities,
+  limitations, authority, and safe alternatives. `design.md` now maps rather
+  than owns abbreviated evidence labels.
+- **Finding 3 — implemented:** The governed-review delta adds only explicit
+  nonpromotion and authorized later-opportunity disposition. Existing
+  complete-pass, consolidated-return, bounded-recheck, and follow-up behavior
+  remains a regression claim rather than a duplicate new contract.
+- **Finding 4 — implemented:** Design and tasks now include the smallest
+  ongoing Roadmap Develop close/archive procedure and a focused future-episode
+  proof in addition to the current history migration.
+- **Finding 5 — implemented:** Design and tasks define a clean immutable
+  `execute:` source-ready checkpoint, package-bound identity, one linked
+  post-package evidence successor, later accepted/taggable identity, mandatory
+  later rebuild/revalidation, and stale-package replacement behavior.
+- **Finding 6 — implemented:** Automated Evidence 9 is limited to deterministic
+  disposable package and fixture proof. Human Acceptance 1 separately owns the
+  owner-authorized real governed workflow after independent Change Review,
+  with checkpoints, safe alternatives, cleanup, and limitations.
+- **Finding 7 — implemented:** The supported improvement-report route returns
+  copyable content with no filesystem mutation. Every later file or issue write
+  requires separately qualified authority.
+- **Finding 8 — implemented:** Documentation Fresh-Reader Check 1 uses the
+  `fresh-reader` semantic profile over restricted passage packets, includes
+  compatible and incompatible routing examples, and records advisory comments
+  separately from lifecycle review and Human Acceptance.
+- **Finding 9 — implemented:** The exact release-readiness route is an added
+  project-owned `docs/release-readiness.md` with composed commands and focused
+  deterministic assertions; no production release-orchestration script is
+  planned.
+- **Finding 10 — implemented:** Release readiness now requires reuse of
+  accepted Finance evidence whenever its claim and assumptions remain valid
+  and permits repetition only for invalidated proof.
+
+### Changed paths and semantic effect
+
+- `proposal.md`: full evidence and acceptance contract and corrected primary
+  proof boundary.
+- `design.md`: narrowed review ownership; exact no-write reporting boundary;
+  durable history procedure; exact release guide/test route; executable
+  checkpoint, package, review, and accepted-identity sequence.
+- `tasks.md`: full stable labels, corrected new-versus-regression review work,
+  durable history proof, exact release documentation route, separate
+  deterministic and owner-observed proof, fresh-reader work, and reordered
+  checkpoint/evidence tasks.
+- `specs/governed-review/spec.md`: narrowed ADDED behavior to nonpromotion and
+  separately authorized later preservation.
+- `specs/release-readiness/spec.md`: deterministic/human proof split and
+  mandatory valid Finance-evidence reuse.
+- `plan-review.md`: this exact consolidated correction and return record.
+
+### Delta and archive applicability
+
+- **Prior `skip_specs`:** unset/false under `spec-driven` schema.
+- **New `skip_specs`:** unchanged and unset/false; delta specifications remain
+  required.
+- **Operations:** Eight capability delta files contain 15 ADDED requirements
+  and 32 scenarios. No MODIFIED, REMOVED, or RENAMED operation exists.
+- **Scenario-loss rule:** Not applicable. The governed-review correction
+  narrows an unarchived ADDED requirement and removes duplicate proposed
+  scenarios; it does not replace scenarios from an accepted requirement.
+
+### Return state
+
+All nine queued plan findings are implemented as one bounded correction packet.
+Strict validation and full target checks must be repeated at the Change Update
+checkpoint, after which the target returns automatically to Plan Review for an
+independent bounded recheck. No Human Acceptance has been requested, observed,
+or inferred.
+
+## Bounded Plan Review return — 2026-08-10
+
+### Preflight
+
+- **Entry provenance:** Automatic return from Change Update.
+- **Reviewed checkpoint:**
+  `4ceb2faf47b54a7961c1bd805c064c97c6f2bf77`, the clean unpublished
+  `update:` successor to roadmap checkpoint
+  `ba2d94d1d86f3e1b8a5dd35d1cfc3978532f6e0c`.
+- **Coverage:** `bounded`; only Findings 2–10 and their directly affected plan
+  and review-record surfaces changed.
+- **Rigor:** `Focused challenge`; the original Deep review already selected the
+  correction alternatives, so this pass tested implementation of those exact
+  decisions, interactions, evidence feasibility, and roadmap alignment.
+- **Stage 1 mode:** Context-integrated bounded recheck. No new isolated reviewer
+  was used because this is not new or effectively new coverage.
+
+### Finding recheck
+
+Review Findings 2–10 are **closed**. The corrected proposal, design, tasks, and
+deltas implement each accepted governing correction without introducing a new
+blocker or expanding delivery scope:
+
+- the proposal is the sole owner of complete stable evidence and acceptance
+  labels;
+- shared-review additions are narrowed to nonpromotion and authorized later
+  preservation while accepted review behavior remains regression coverage;
+- roadmap-review history has both a current migration and a thin durable owner
+  procedure;
+- package, evidence, reviewed-delivery, and eventual accepted identities have
+  an executable Operations-compatible sequence and replacement rule;
+- deterministic package proof and owner judgment are separate;
+- improvement reporting is return-only and has no filesystem effect;
+- documentation fresh-reader evidence is separate and complete;
+- `docs/release-readiness.md` plus focused deterministic assertions is the
+  selected implementation route; and
+- valid Finance evidence reuse is mandatory.
+
+No ordinary file-count, terminology, or cross-reference consequence was
+promoted into a follow-up finding. No follow-up correction cycle is opened.
+
+### Independent archive and evidence preview
+
+- Eight capability paths retain 15 ADDED requirements and now contain 32
+  scenarios. There are no MODIFIED, REMOVED, or RENAMED operations.
+- `skip_specs` remains unset/false. Delta specifications are required.
+- Scenario-loss accounting remains inapplicable because no accepted
+  requirement is replaced; narrowing the unarchived governed-review addition
+  removes only duplicate proposed behavior.
+- Automated Evidence 1–9 each identify a check, expected result, timing, stable
+  input, and limitation. Human Acceptance 1–5 identify the owner observation,
+  expected result, post-review timing, exact identity, and safe alternative.
+- Documentation Fresh-Reader Check 1 covers every new or materially rewritten
+  guidance family with the required semantic profile and routing examples.
+- Human Acceptance 1 owns the real governed workflow and separately confirmed
+  authority; Automated Evidence 9 cannot make or simulate its owner decision.
+- The source-ready package is explicitly nonpublishable as the later accepted
+  identity. A separately authorized release action must rebuild and revalidate
+  from the final accepted/taggable commit.
+
+No Human Acceptance was requested, performed, inferred, or credited by this
+review.
+
+### Validation and stable result
+
+- Installed exact-version preflight passed with OpenSpec 1.8.0, healthy Doctor
+  state, `spec-driven` schema, and matching package templates.
+- `openspec status --change prepare-first-usable-release --json` reports all
+  required planning artifacts complete.
+- `openspec validate prepare-first-usable-release --strict --json` passes.
+- `openspec validate --all --strict --json` passes all 14 accepted
+  specifications and the active change; existing informational long-text notes
+  are nonblocking.
+- `git diff --check` passes for the bounded update.
+- The roadmap records item 11 as Active and points to a separately invoked
+  Change Execute only after this Plan Review passes.
+
+**Stable result:** `prepare-first-usable-release` is Plan-Reviewed. Its next
+eligible lifecycle action is owner-invoked Change Execute against the reviewed
+checkpoint. This result grants no implementation, tag, push, publication,
+deployment, or Human Acceptance authority.
+
+## Feedback Item 1 — Agent-facing improvement capture
+
+- **Source:** Owner feedback and subsequent Direction on 2026-08-10.
+- **Concern and requested result:** A documentation-only improvement-report
+  route is not reliably discoverable or repeatable when an agent is the primary
+  packet producer. Add a skill that tells the agent how to gather and sanitize
+  evidence, distinguish evidence/findings/recommendations, prepare the packet,
+  hand it to the Governance Kit maintenance repository, and explain GitHub
+  submission without silently performing an external write.
+- **Protected meaning affected:** Item 11's minimum privacy-bounded product-
+  learning route, the design's guide-only implementation choice, the roadmap
+  boundary allowing a new skill only when existing contracts and documentation
+  cannot deliver the required behavior, distribution identity, reporting
+  evidence, and the no-automatic-issue/no-self-promotion boundary.
+- **Assessment:** The concern is verified. The guide remains necessary as a
+  human-readable canonical contract and fallback, but it does not supply a
+  reliable agent trigger or enforce qualification and stop behavior when the
+  ordinary request is phrased as “capture this Governance Kit problem.” A thin
+  skill adds discoverability and repeatability without creating a new phase or
+  external effect. The correction remains within the same item-11 outcome and
+  one governed execution.
+- **Response class:** `plan correction`.
+- **Disposition:** `accept`.
+- **Governing correction:** Add distributed
+  `osgk-improvement-capture` as a thin workflow over one canonical guide and
+  template. It gathers minimum relevant read-only evidence, classifies
+  ownership, sanitizes, separates evidence/findings/recommendations, and
+  returns an issue-ready packet naming
+  `Domestic0641/openspec-governance-kit`, proposed title/body, supported labels
+  only when known, limitations, and manual or available-integration handoff
+  routes. It stops before filesystem or GitHub mutation. Every later issue
+  write requires separate exact owner authority over the previewed destination
+  and content.
+- **Preserved decisions:** Decisions 7 and 8 remain unchanged. Installation and
+  recognized-current upgrade are not repeated except where this new delivered
+  skill invalidates package, distribution, documentation, or disposable-use
+  proof. Roadmap-brief restructuring remains outside item 11; the brief is not
+  split by change.
+- **Authority and route:** The owner explicitly directed this exact correction
+  after the Plan Review assessment. Change Update owns mutation and returns
+  automatically to Plan Review.
+- **Status:** Implemented in the correction packet below; stability remains
+  with the bounded Plan Review return.
+
+## Change Update return for Feedback Item 1
+
+### Amendment and scope
+
+- **Immutable predecessor:**
+  `ba2d94d1d86f3e1b8a5dd35d1cfc3978532f6e0c`.
+- **Prior reviewed working checkpoint:**
+  `35ca50c8f375f6853c92d094d84dd02501a664f0`, an unpublished `HEAD`
+  with no dependent commit or tag. It remains safe to amend as the same
+  governed plan-correction run.
+- **Changed planning paths:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/improvement-reporting/spec.md`, and
+  `specs/release-readiness/spec.md`.
+- **Changed record path:** `plan-review.md`.
+- **No implementation paths:** No skill, guide, template, test, distribution,
+  source, roadmap, accepted specification, GitHub issue, tag, push,
+  publication, or deployment was created or changed during Update.
+
+### Coherence and impact packet
+
+- `proposal.md` now names the agent-facing skill in change scope, capability
+  behavior, impact, primary proof, Automated Evidence 5 and 9, Human
+  Acceptance 3, and Documentation Fresh-Reader Check 1.
+- `specs/improvement-reporting/spec.md` adds the observable distributed-skill
+  and non-writing handoff contract with compatible capture and unauthorized-
+  submission scenarios. Existing privacy, ownership, and no-effect behavior is
+  preserved.
+- `specs/release-readiness/spec.md` requires the packaged disposable scenario
+  to invoke the delivered skill and prove its returned packet and handoff
+  without GitHub access.
+- `design.md` replaces the guide-only decision with one thin skill over a
+  canonical guide/template, selects the exact official maintenance repository,
+  rejects both rule duplication and direct issue creation, and adds the
+  corresponding documentation and risk controls.
+- `tasks.md` adds exact implementation, documentation, handoff, fixture,
+  distribution, disposable-package, and fresh-reader work. It assumes neither
+  credentials nor a GitHub integration.
+- Security and privacy remain bounded by minimum read-only evidence,
+  sanitization, explicit limitations, and a stop before every filesystem or
+  external write.
+- Human Acceptance 3 is invalidated only enough to require observing the
+  delivered skill and its clear handoff. Other Human Acceptance labels and all
+  package/checkpoint ordering remain preserved.
+
+### Delta and archive applicability
+
+- **Prior `skip_specs`:** unset/false.
+- **New `skip_specs`:** unchanged and unset/false; observable reporting and
+  packaged-release behavior require delta specifications.
+- **Inventory:** Eight capability paths now contain 16 ADDED requirements and
+  34 scenarios. No MODIFIED, REMOVED, or RENAMED operation exists.
+- **Accepted counterparts:** The `improvement-reporting` and
+  `release-readiness` capabilities are new and have no accepted counterparts.
+  All edits remain inside their unarchived ADDED operations.
+- **Scenario-loss rule:** Not applicable; no accepted requirement or scenario
+  is replaced or omitted.
+
+### Return state
+
+The exact correction is complete at the planning layer. Fresh exact-version
+preflight, strict selected-change and full-set validation, and
+`git diff --check` must pass before amendment. The amended working checkpoint
+then returns automatically to Plan Review; Change Update does not declare the
+plan stable. No Human Acceptance has been requested, observed, or inferred.
