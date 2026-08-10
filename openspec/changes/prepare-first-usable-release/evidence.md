@@ -128,3 +128,54 @@ automation, accepted-spec synchronization, archive, completion, or roadmap
 transition occurred during execution. A later authorized release must rebuild
 and revalidate from the final accepted/taggable commit; it must not publish the
 source-ready test package.
+
+## Automated Evidence 8: immutable package identity
+
+- **Source-ready checkpoint:** `bec9952cda82f8134e502a108c02a32ecc26d82c`,
+  tree `3a111506d99d273cc6c83d45e1fa0aab06fb5d48`.
+- **Command:** `node .openspec-kit/bin/pack-osgk.mjs . <owned-output>`.
+- **Package:** `@domestic0641/osgk@0.3.0`; tarball SHA-256
+  `abbb67045a4f15dff20c17810ae7476b1ef4e4adbbfad235658182880579ac45`;
+  size 3,916,491 bytes; compatibility revision `openspec-1.8-v1`; bundle
+  SHA-256 `1644c9649c054d29516175573e66f4d1f6cdb8c63b13bad92c8dab402b10c41e`.
+- **Verified refs:** `refs/osgk/source` at `bec9952c...` and predecessor
+  `refs/osgk/predecessors/a893484a8bb4a88b427b722dde9ab64fd0b5aa12`.
+- **Inventory/modes:** exact four package entries verified: package metadata,
+  executable launcher, manifest, and source bundle. No source ref changed and
+  no tag, push, publication, or deployment occurred.
+
+## Automated Evidence 9: exact-package disposable installation
+
+- **Tarball:** the exact Automated Evidence 8 artifact above.
+- **Disposable baseline:** clean local Git project at checkpoint
+  `b7222df80ecdb504394d36d1d34a6ab96da4bf91`, no remote.
+- **Result:** the packaged command selected `install`, disclosed the exact
+  routing structure and ten custom skills, required an explicit fixture
+  approval, installed successfully, and produced clean checkpoint
+  `7150b19da2e250c4f49cd3f7c808e96ce5d02781`.
+- **Representative behavior:** the installed payload contains BUILD/CHANGE
+  versus OPERATE classification, the distributed
+  `osgk-improvement-capture` skill, official
+  `Domestic0641/openspec-governance-kit` handoff, and explicit stop before
+  disk or GitHub writes. The deterministic check inspected those returned
+  packet/handoff contracts without GitHub access and made no owner lifecycle
+  decision.
+- **Cleanup:** the package output and disposable project were created under
+  uniquely owned `/tmp/osgk-release-proof.*` and
+  `/tmp/osgk-disposable-proof.*` roots. They were identity-checked and removed
+  after proof; the real source and every external project remained unchanged.
+- **Limitation:** deterministic package proof does not perform Human
+  Acceptance 1–5 and does not authorize release effects.
+
+## Final execution recheck and handoff packet
+
+- Product-facing package metadata, getting-started guidance, kit README,
+  distribution inventory, delivered skill inventory, release checklist, pack
+  result, and disposable install agree on `@domestic0641/osgk@0.3.0` and source
+  checkpoint `bec9952c...`.
+- The package remains bound to `bec9952c...`, not to this post-package evidence
+  successor. No tag, push, publication, or deployment occurred.
+- Human Acceptance occurs only after independent Change Review and before
+  explicit acceptance. Any separately authorized release action must rebuild
+  and revalidate from the final accepted/taggable commit rather than publish
+  the source-ready test package.
