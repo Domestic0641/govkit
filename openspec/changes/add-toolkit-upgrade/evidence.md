@@ -1234,3 +1234,29 @@ claimed.
 - **Return:** The corrected plan is Stable and Apply-ready. Existing execution
   authority covers this exact correction batch, which must return to the
   originating Change Review before Human Acceptance.
+
+## First review correction delivery
+
+- **State-contract correction:** The reviewed installation delta and design now
+  distinguish portable Git identities for the exact kit operation set from a
+  prohibited product-path ownership inventory. No runtime state shape changed;
+  the planning contract now truthfully describes the existing v2 graph.
+- **Failure-ledger correction:** `publicFailureDiagnostic` forwards only a
+  validated error code, completed operations, changed managed paths, the
+  missing-checkpoint flag, recovery choices, and an escaped retained path. It
+  rejects partial/malformed ledgers and omits arbitrary properties, stacks,
+  commands, environment, and product data. A packed executable with a
+  controlled post-write engine failure reported the complete ledger and left
+  the target dirty for later recovery.
+- **Submodule correction:** Packing now rejects `.gitmodules` and Git mode
+  `160000` across the release source and every supported predecessor tip.
+  Acquisition independently repeats the same tree check after fetching all
+  allowlisted tips and before checkout or helper execution. Tests prove both
+  pack-time forms and a hostile otherwise-valid bundle are rejected.
+- **Validation:** Focused packed-bootstrap checks pass, including the real PTY
+  failure path. The complete suite passes 72/72. Strict OpenSpec validation,
+  direct archive-applicability comparison, package checks, and whitespace
+  validation remain required after the immutable corrected source checkpoint.
+- **Acceptance effect:** Prior owner observations did not depend on accepting a
+  submodule or experiencing an after-write failure and remain preserved.
+  Human Acceptance is still unclaimed pending the originating Change Review.

@@ -32,6 +32,15 @@ function parseIdentity(value) {
   const match = value.match(/^https:\/\/github\.com\/([^/?#]+)\/([^/?#]+?)(?:\.git)?$/u);
   if (!match || `${match[1]}/${match[2]}` !== SOURCE_IDENTITY) fail('untrusted-source');
 }
+function assertNoSubmodules(root, commits) {
+  for (const commit of commits) {
+    const entries = git(root, ['ls-tree', '-r', '-z', '--full-tree', commit]).split('\0').filter(Boolean);
+    for (const entry of entries) {
+      const separator = entry.indexOf('\t'); const metadata = entry.slice(0, separator).split(' '); const path = entry.slice(separator + 1);
+      if (separator < 0 || metadata.length !== 3 || metadata[0] === '160000' || path === '.gitmodules' || path.endsWith('/.gitmodules')) fail('source-submodule-rejected', { commit });
+    }
+  }
+}
 async function exactPackageJson(path) {
   const bytes = await readFile(path); if (bytes.length > LIMITS.json) fail('package-json-oversize');
   const value = JSON.parse(bytes); const keys = Object.keys(value).sort();
@@ -74,6 +83,7 @@ export async function packOsgk({ sourceRoot, outputDirectory }) {
   const evidence = JSON.parse(evidenceBytes); if (evidence.schema !== 'toolkit-release-evidence/v1' || !Array.isArray(evidence.v1)) fail('release-evidence-invalid');
   const predecessors = [...new Set(evidence.v1.map((item) => item.sourceCommit))].sort();
   for (const commit of predecessors) if (!/^[0-9a-f]{40}$/u.test(commit) || git(sourceRoot, ['cat-file', '-t', commit]).trim() !== 'commit') fail('predecessor-object-missing');
+  assertNoSubmodules(sourceRoot, [sourceCommit, ...predecessors]);
   const root = await mkdtemp(join(tmpdir(), 'osgk-pack-'));
   try {
     const bare = join(root, 'bundle.git'); const stage = join(root, 'stage'); await mkdir(stage, { recursive: true }); git(root, ['init', '--bare', bare]);

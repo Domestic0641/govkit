@@ -67,6 +67,15 @@ function run(command, args, options = {}) {
   return result.stdout;
 }
 function git(root, args, options = {}) { return run('git', ['-C', root, ...args], { ...options, operation: args[0] }); }
+function assertNoSubmodules(root, commits) {
+  for (const commit of commits) {
+    const entries = git(root, ['ls-tree', '-r', '-z', '--full-tree', commit]).split('\0').filter(Boolean);
+    for (const entry of entries) {
+      const separator = entry.indexOf('\t'); const metadata = entry.slice(0, separator).split(' '); const path = entry.slice(separator + 1);
+      if (separator < 0 || metadata.length !== 3 || metadata[0] === '160000' || path === '.gitmodules' || path.endsWith('/.gitmodules')) throw coded('source-submodule-rejected', { commit });
+    }
+  }
+}
 async function readBoundedJson(path) {
   const info = await lstat(path); if (!info.isFile() || info.isSymbolicLink() || info.size > LIMITS.json) throw coded('invalid-json-component');
   try { return JSON.parse(await readFile(path, 'utf8')); } catch { throw coded('malformed-json-component'); }
@@ -141,6 +150,7 @@ export async function acquireSource(packageRoot, targetRoot) {
   try {
     git(root, ['init', source]);
     git(source, ['fetch', '--no-tags', release.bundlePath, ...release.expectedRefs.map(({ name }) => `+${name}:${name}`)]);
+    assertNoSubmodules(source, release.expectedRefs.map(({ tip }) => tip));
     git(source, ['remote', 'add', 'origin', `https://github.com/${SOURCE_IDENTITY}.git`]); git(source, ['checkout', '--detach', release.manifest.sourceCommit]);
     const refs = git(source, ['for-each-ref', '--format=%(refname) %(objectname)', 'refs/osgk']).trim().split(/\r?\n/u).filter(Boolean).map((line)=>{const [name,tip]=line.split(' ');return {name,tip};}).sort((a,b)=>a.name.localeCompare(b.name));
     if (JSON.stringify(refs) !== JSON.stringify(release.expectedRefs) || git(source, ['rev-parse', 'HEAD']).trim() !== release.manifest.sourceCommit || git(source, ['rev-parse', 'HEAD^{tree}']).trim() !== release.manifest.sourceTree || git(source, ['status', '--porcelain=v1', '--untracked-files=all']).trim()) throw coded('source-checkout-invalid');
@@ -239,4 +249,20 @@ async function main() {
   } finally { interaction.close(); }
 }
 async function invokedAsMain() { try { return process.argv[1] && await realpath(process.argv[1]) === await realpath(fileURLToPath(import.meta.url)); } catch { return false; } }
-if (await invokedAsMain()) main().catch((error) => { process.stderr.write(`${JSON.stringify({ ok: false, code: error.code ?? 'osgk-failed', ...(error.retainedPath ? { retainedPath: escapeTerminal(error.retainedPath) } : {}) })}\n`); process.exitCode = 1; });
+export function publicFailureDiagnostic(error) {
+  const base = { ok: false, code: typeof error?.code === 'string' ? escapeTerminal(error.code) : 'osgk-failed' };
+  const arrayFields = ['completedOperations', 'changedPaths', 'recoveryChoices'];
+  const hasLedger = arrayFields.some((field) => error?.[field] !== undefined) || error?.missingSuccessfulCheckpoint !== undefined;
+  if (hasLedger) {
+    const validArrays = arrayFields.every((field) => Array.isArray(error?.[field]) && error[field].every((value) => typeof value === 'string' && !/[\0\r\n]/u.test(value)));
+    if (!validArrays || error?.missingSuccessfulCheckpoint !== true) return { ok: false, code: 'invalid-failure-ledger' };
+    for (const field of arrayFields) base[field] = error[field].map(escapeTerminal);
+    base.missingSuccessfulCheckpoint = true;
+  }
+  if (error?.retainedPath !== undefined) {
+    if (typeof error.retainedPath !== 'string' || /[\0\r\n]/u.test(error.retainedPath)) return { ok: false, code: 'invalid-failure-ledger' };
+    base.retainedPath = escapeTerminal(error.retainedPath);
+  }
+  return base;
+}
+if (await invokedAsMain()) main().catch((error) => { process.stderr.write(`${JSON.stringify(publicFailureDiagnostic(error))}\n`); process.exitCode = 1; });
