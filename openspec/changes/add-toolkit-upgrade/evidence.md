@@ -940,3 +940,30 @@ claimed.
   for a new immutable successor to reviewed plan `cd3388f`. Task 7.3 remains
   pending until a package is generated from that exact clean checkpoint and
   its digest, source commit/tree, bundle, and extracted integrations verify.
+
+### Final already-current package
+
+- **Immutable source:** Commit
+  `92e7de84c4ecc36d3c4f617346e5fbc816edc1e8`, tree
+  `ecccf556ba73b86a307f1b1050d0be442d456aa9`, an unpublished successor to
+  reviewed plan `cd3388f`. Depended-on source `ea1847e` and Finance checkpoint
+  `9a5bfcd` were not amended.
+- **Artifact:**
+  `/home/ubuntu/Dev/osgk-release-92e7de8/domestic0641-osgk-0.3.0.tgz`;
+  SHA-256
+  `0072050514bfd4016b41d932f4b07d14bdd57ec9b454a9c4753f68b1c2d132e0`;
+  size 3,754,123 bytes; bundle SHA-256
+  `6c24f09eba872ac9373490ddce297366b9a8df1386108b4ed5f8001231bc6083`.
+  Manifest source identity, commit/tree, exact source/predecessor refs, limits,
+  and package version 0.3.0 verified through `verifyPackedTarball`.
+- **Real npm extraction proof:** The documented `npm exec --ignore-scripts
+  --yes --package=<tarball> -- osgk <target>` command ran against one explicit
+  disposable clean local repository. Package/source verification, contained
+  canary, and install assessment passed; absence of interactive TTY returned
+  `cancelled/install` with exit 2, one unchanged baseline commit, clean status,
+  no kit state, and successful temporary-source cleanup. The disposable proof
+  repository was then removed. This proves the final artifact's extracted
+  entry path without granting mutation approval.
+- **Disposition:** Task 7.3 and the extended Automated Evidence 3/source
+  portion of Evidence 5 are complete. Owner-observed outcomes remain tasks
+  7.4–7.8 and do not yet constitute Human Acceptance.
