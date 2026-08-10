@@ -330,3 +330,40 @@ handoff be addressed through the current change rather than by ad hoc edits.
   Change Execute -> Change Review`, subject to each retained gate. No push,
   tag, publication, deployment, acceptance, completion, broad documentation
   architecture redesign, or unrelated cleanup is authorized.
+
+## Bounded Change Review return for Phase 1 documentation hardening
+
+- **Target/baseline:** Automatic bounded review of source-ready `c06844a` and
+  evidence successor `84ab032` against corrected Plan Review `fb1b03a` and the
+  previously stable delivery at `b3594fc`.
+- **Coverage/mode:** Context-integrated Stage 1 covered all 26 changed paths,
+  their governing deltas, documentation relationships, distribution and
+  package effects, roadmap trace, invalidated proof, and preserved claims. The
+  exact paths and effects are known, the owner-reviewed correction is bounded,
+  and protected release and roadmap meaning remains stable; no isolated
+  reviewer was dispatched.
+- **Feedback Items 1–5:** `resolved`. Action classification exits OPERATE before
+  frame/mode routing; Plan Review inception sufficiency is in the Stage 1
+  checklist; Execute uses minimum-sufficient faithful implementation without
+  re-scoping; Stage 2 plainly distinguishes deferral from separately
+  authorized preservation; and Change Initiate qualifies one exact
+  roadmap/item or informed standalone route before its authority declaration.
+- **Feedback Items 6–8:** `resolved`. Human improvement guidance, agent
+  procedure, and Kit-only packet shape have distinct owners; project-owned and
+  unresolved observations stop without a Kit packet or automatic promotion;
+  and the Plan Review and Roadmap Develop instructions now occur at their
+  procedural decision points.
+- **Feedback Items 9–10:** `resolved`. Installed documentation is owner-first
+  and current, inventory is structural, integration guidance omits historical
+  experiment/future-installer prose, retired-change residue is absent from
+  reusable planning guidance, and the correction did not introduce the
+  excluded architecture or machinery redesign.
+- **Stage 1 result:** No critical issue, warning, suggestion, or separately
+  preservable nonblocking opportunity remains. Completeness is 48/48 tasks and
+  18/18 requirements; all 41 scenarios have matching implementation or
+  representative structural/behavioral evidence. Design and project patterns
+  remain coherent.
+- **Stage 2 result:** Stable reviewed delivery; `no roadmap change`. Item 11
+  remains Active with Change Review/Human Acceptance as its canonical next
+  action. Human Acceptance 1–5 remain explicit owner decisions and are not
+  inferred by review.
