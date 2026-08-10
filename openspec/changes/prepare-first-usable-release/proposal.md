@@ -122,7 +122,8 @@ automation or repeating accepted installation and upgrade proof.
 - Strategy support: the current roadmap's terminology only, without changing
   its objective, item identity, sequence, dependencies, status, or boundaries.
 - Workflow surfaces: `osgk-roadmap-develop`, `osgk-change-initiate`,
-  `osgk-change-update`, `osgk-change-execute`, `osgk-plan-review`, and the new thin
+  `osgk-change-update`, `osgk-change-execute`, `osgk-plan-review`,
+  `osgk-change-review`, and the new thin
   `osgk-improvement-capture`, plus only
   the smallest directly affected shared review and managed-agent guidance.
 - Product learning and documentation: dated improvement packet templates,
@@ -218,9 +219,9 @@ automation or repeating accepted installation and upgrade proof.
   feedback-derived Plan Review stop/summary, plus regression fixtures for
   complete-pass, consolidated-return, and bounded-follow-up behavior.
   Add structural cases proving one canonical checkpoint decision table, thin
-  Change Update and Plan Review references, and no conflicting instruction
-  that treats commentary/reference as dependency evidence or automatic review
-  as a separate `review:` commit.
+  Change Update, Plan Review, and Change Review references, and no conflicting
+  instruction that treats commentary/reference as dependency evidence or
+  automatic review as a separate `review:` commit.
 - **Expected result:** New behavior works without changing the proportional
   review architecture, accepted batching, or correction-cycle limits; exact
   prior approval is reused only when it already covers the complete summary.

@@ -1226,3 +1226,67 @@ Plan-Reviewed. This governed run must amend this review record into its single
 safe provisional `update:` commit and report only the resulting final identity.
 The plan stops before Change Execute; tasks 12.1–12.8 still require explicit
 execution approval.
+
+## Change Update — add the Change Review checkpoint consequence
+
+- **Source and authority:** After reviewing the instruction-only checkpoint
+  plan, the owner confirmed that Change Review must also link to the canonical
+  decision table and state its local automatic-versus-manual consequence.
+- **Exact correction:** The planned thin-reference set is now Change Update,
+  Plan Review, and Change Review. Automatic Change Review adds `findings.md`
+  and `evidence.md` to the safe `execute:` working commit by amendment and
+  preserves its prefix/message. A human record-only Change Review outside an
+  active Execute/Review run may use the existing manual `review:` exception.
+  Unsafe states follow the Operations table.
+- **Changed planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, this
+  record, and the full `MODIFIED` governed-review requirement. No additional
+  task, helper, artifact, or executable mechanism is added.
+- **Evidence impact:** Automated Evidence 3 and Documentation Fresh-Reader
+  Check 1 now include the Change Review reference and automatic/manual
+  distinction. The limitation on structural tests remains unchanged.
+- **Preserved meaning:** Canonical Operations ownership, Change Execute's
+  existing handoff consequence, the decision table, unsafe-successor rule,
+  protected-planning confirmation, roadmap/release meaning, and tasks
+  12.1–12.8 remain unchanged.
+- **Return route and checkpoint rule:** Automatic bounded Plan Review, then
+  return for execution approval. This Update and its review use one provisional
+  `update:` commit amended through stability; only the final identity is
+  reported.
+
+## Bounded Plan Review return — Change Review checkpoint consequence
+
+- **Review shape:** Automatic Change Update return; `bounded` coverage,
+  Verification rigor, context-integrated Stage 1 and presiding Stage 2. The
+  correction adds one previously missing thin consumer of an already reviewed
+  canonical table and introduces no new mechanism or choice.
+- **Coherence:** Change Review now distinguishes automatic entry from Change
+  Execute—amend findings/evidence into the safe `execute:` commit and preserve
+  its prefix—from human record-only review outside an active Execute/Review
+  run, where `review:` remains permitted. Unsafe states defer entirely to the
+  Operations table.
+- **Minimum sufficiency:** Adding Change Review is necessary because it writes
+  the delivery-review records and must distinguish automatic from manual entry.
+  Copying the table would create drift. Adding more thin references is not
+  required by this correction: Change Execute and Change Initiate already state
+  their same-run amendment consequences, and Roadmap Develop already owns one
+  combined Authoring/Review run through its Operations checkpoint rule.
+- **Evidence and limitation:** Automated Evidence 3 and Documentation
+  Fresh-Reader Check 1 now cover all three directly affected thin consumers:
+  Change Update, Plan Review, and Change Review. Structural proof remains
+  explicitly limited and does not certify universal agent behavior.
+- **Roadmap and plan effect:** No roadmap, outcome, task count, package,
+  acceptance, external-effect, helper, or execution boundary changes. Task
+  12.7 remains the exact implementation unit.
+- **Archive applicability:** OpenSpec 1.8.0 reports 25 delta operations: 24
+  `ADDED` and one full `MODIFIED` governed-review requirement with nine
+  scenarios. All five accepted scenarios remain; the new Change Review
+  scenario is additive and consistent with the accepted one-run contract.
+  `skip_specs` remains unset/false.
+- **Validation and findings:** All 15 supported specs/changes pass strict
+  validation. OpenSpec reports 56 tasks, 48 complete and 8 pending. No material
+  or nonblocking finding remains.
+
+**Stable result:** The instruction-only checkpoint plan now includes the thin
+Change Review consequence and is Plan-Reviewed. This review record must be
+amended into the same safe provisional `update:` commit; only its resulting
+final identity may be reported. Change Execute remains unauthorized.

@@ -110,6 +110,10 @@ claim that structural tests certify universal agent compliance.
 - **WHEN** the unpublished working commit is scope-clean and remains dependency-free `HEAD`
 - **THEN** Stage 2 follows Operations to amend the review record into that commit rather than creating a record-only commit
 
+#### Scenario: Change Review enters automatically from Change Execute
+- **WHEN** Change Review adds findings or evidence during the active automatic review of a safe `execute:` working commit
+- **THEN** it amends those records into that commit, preserves the `execute:` prefix and message, and does not create a separate `review:` commit
+
 #### Scenario: Provisional hash was mentioned during the run
 - **WHEN** commentary or the automatic review packet names the current working hash but no actual dependent commit or publishing ref exists
 - **THEN** the mention does not justify a successor and the workflow amends the safe working commit

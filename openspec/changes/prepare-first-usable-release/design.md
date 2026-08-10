@@ -340,13 +340,16 @@ depended-on, or otherwise unsafe commit may have one consolidated successor;
 later work amends that successor or stops if it too becomes unsafe. Only a
 manual record-only review outside a mutation run may use `review:`.
 
-Change Update and Plan Review will link to the table and state only their local
-consequence. The change will add structural checks for canonical ownership and
-non-conflicting references, but no helper, wrapper, hook, controller, or other
-executable enforcement. Those checks prove instruction integrity, not
-universal agent compliance. This is the minimum current correction because the
-failure came from misapplying an existing policy, while the owner expressly
-excluded new enforcement machinery.
+Change Update, Plan Review, and Change Review will link to the table and state
+only their local consequence. For automatic delivery review, Change Review
+amends its findings/evidence into the safe `execute:` working commit and
+preserves that prefix; only a human record-only review outside an active
+Execute/Review run may use `review:`. The change will add structural checks for
+canonical ownership and non-conflicting references, but no helper, wrapper,
+hook, controller, or other executable enforcement. Those checks prove
+instruction integrity, not universal agent compliance. This is the minimum
+current correction because the failure came from misapplying an existing
+policy, while the owner expressly excluded new enforcement machinery.
 
 ## Documentation Plan
 
@@ -472,7 +475,8 @@ excluded new enforcement machinery.
 - **Document and location:** UPDATE
   `.openspec-kit/standards/operations-and-handoffs.md`; UPDATE only thin
   references in `.agents/skills/osgk-change-update/SKILL.md` and
-  `.agents/skills/osgk-plan-review/SKILL.md`; UPDATE directly affected
+  `.agents/skills/osgk-plan-review/SKILL.md`, and
+  `.agents/skills/osgk-change-review/SKILL.md`; UPDATE directly affected
   structural tests. Add no executable checkpoint mechanism.
 - **References to update:** Only directly affected reusable workflow guidance
   or tests whose current wording conflicts with the canonical table.
