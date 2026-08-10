@@ -30,7 +30,11 @@
   Update must reconcile the delta, design, tasks, and evidence without
   weakening privacy or predecessor proof, then return through Plan Review and
   Change Execute.
-- **Status:** Open.
+- **Resolution evidence:** The installation delta and design now expressly
+  allow only the v2 graph's portable kit-operation identities while preserving
+  product/private-data prohibitions. Plan Review repeated direct archive
+  applicability and strict validation successfully.
+- **Status:** Resolved at corrected delivery checkpoint `94dcc8f`.
 
 ## Review Finding 2: Preserve the failure ledger through the public CLI
 
@@ -50,7 +54,12 @@
   plan; no roadmap change. The combined plan correction must add an exact
   allowlisted diagnostic contract and packed-CLI regression evidence before
   Change Execute implements it.
-- **Status:** Open.
+- **Resolution evidence:** `publicFailureDiagnostic` validates and projects
+  only the named ledger fields. A packed executable under a real PTY reported
+  the complete ledger after a controlled post-write failure and retained dirty
+  target state for recovery; malformed-ledger and arbitrary-property checks
+  pass.
+- **Status:** Resolved at corrected delivery checkpoint `94dcc8f`.
 
 ## Review Finding 3: Reject submodules at the package trust boundary
 
@@ -69,7 +78,11 @@
   plan; no roadmap change. The combined plan correction must require pack-time
   and acquisition-time rejection across the release source and supported
   predecessor tips, with hostile-source regression tests.
-- **Status:** Open.
+- **Resolution evidence:** Packer and acquired-source validation reject
+  `.gitmodules` and mode-`160000` entries across source and predecessor tips.
+  Pack-time `.gitmodules`/gitlink fixtures and a hostile otherwise-valid bundle
+  all fail closed before helper execution.
+- **Status:** Resolved at corrected delivery checkpoint `94dcc8f`.
 
 ## Governing response
 
@@ -81,3 +94,18 @@ invalidates the completed owner observations for unaffected terminal outcomes.
 Route: Change Update → Plan Review → Change Execute → originating Change
 Review. Human Acceptance remains pending and is not presented until the
 corrected delivery returns stable.
+
+## Bounded correction recheck
+
+- **Entry/checkpoint:** Automatic return from Change Execute evidence
+  checkpoint `94dcc8ff576a2cf07c672473bc52a29bf955d3c9`.
+- **Coverage:** Bounded to Findings 1–3 and their dependent package/proof
+  surfaces. Prior unaffected implementation and owner observations were not
+  repeated.
+- **Verification:** Exact OpenSpec 1.8.0 preflight is healthy; Status and
+  Instructions report 61/61 tasks; all three focused correction tests pass;
+  the complete recorded suite is 72/72; strict validation, package
+  verification, archive applicability, and whitespace checks pass.
+- **Stage 2 result:** All three accepted findings are resolved with no new
+  material finding, roadmap effect, privacy expansion, messy-migration scope,
+  or publication effect. Delivery is stable and acceptance-ready.

@@ -1284,3 +1284,24 @@ claimed.
   archive-applicability comparison, package verification, and
   `git diff --check` pass. Tasks 8.1–8.4 are complete and the correction returns
   to the originating Change Review.
+
+## Change Review bounded recheck: stable
+
+- **Preflight/coverage:** Automatic bounded return at `94dcc8f`; exact OpenSpec
+  1.8.0 is healthy and reports 61/61 tasks. No second isolated reviewer was
+  dispatched because the originating review already used its one Stage 1 and
+  the correction surfaces and dependencies are exact.
+- **Finding resolution:** The v2 state contract is coherent and privacy-safe;
+  the public CLI preserves only a validated recovery ledger; and package plus
+  acquisition reject `.gitmodules` and gitlinks across all allowed tips.
+  Focused recheck passes 3/3, the complete suite passes 72/72, and strict
+  validation, archive applicability, corrected-package verification, and
+  whitespace checks pass.
+- **Preserved evidence:** The correction does not alter ordinary successful,
+  already-current, unsupported, cancellation, or preflight-failure behavior,
+  so the owner's earlier observations remain applicable. Finance's governed
+  post-upgrade lifecycle evidence also remains applicable; it does not prove
+  the newly corrected failure/submodule guards, which have separate automated
+  proof.
+- **Result:** Stable and acceptance-ready. Human Acceptance 1–4 remain explicit
+  owner decisions; none is inferred from the observations or automated checks.
