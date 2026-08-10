@@ -33,7 +33,8 @@ automation or repeating accepted installation and upgrade proof.
   enhancements, and capabilities. Project packets remain project-owned; a
   sanitized Kit packet may enter `Domestic0641/openspec-governance-kit` only
   through a separately authorized branch and draft PR. Preparation performs no
-  telemetry, automatic submission, merge, source mutation, or scope promotion.
+  telemetry, automatic submission, merge, unapproved source mutation, or scope
+  promotion; exact approval may create the dated local packet.
 - Replace the complete Future Ideas infrastructure with active proposal folders
   and disposition archives. Migrate every useful legacy idea and support-brief
   passage without loss; retain evidence, optional research briefs, and
@@ -101,6 +102,8 @@ automation or repeating accepted installation and upgrade proof.
 
 - Governance and standards: the shared change-boundary doctrine, roadmap,
   review, operational-boundary, evidence, and documentation guidance.
+- Strategy support: the current roadmap's terminology only, without changing
+  its objective, item identity, sequence, dependencies, status, or boundaries.
 - Workflow surfaces: `osgk-roadmap-develop`, `osgk-change-initiate`,
   `osgk-change-execute`, `osgk-plan-review`, and the new thin
   `osgk-improvement-capture`, plus only
@@ -314,17 +317,18 @@ automation or repeating accepted installation and upgrade proof.
 
 - **Observation or decision:** The owner invokes the reviewed skill over
   representative sanitized evidence, approves a local project packet with an
-  optional support brief, reviews its disposition/archive linkage, and reviews
-  the exact separately-authorized Kit draft-PR preview without performing the
-  external write.
+  optional support brief, reviews its disposition/archive linkage, and—under a
+  separate exact authorization for the destination and effects—submits one
+  sanitized Kit packet through the reviewed branch/commit/push/draft-PR route.
 - **Expected result:** The packet is useful, correctly typed and owned, free of
   private or unnecessary detail, remains available as linked support after
-  adoption, and clearly distinguishes local approval from later GitHub branch,
-  push, draft-PR, and merge authority.
+  adoption, and produces one unmerged draft PR while clearly distinguishing
+  local approval, branch/push/draft-PR authority, merge authority, and lifecycle
+  authority.
 - **Timing:** After independent Change Review and before acceptance against the
   reviewed skill, guidance, templates, and fixture output. The safe alternative
   is to redact further, omit unshareable evidence, retain/defer the packet
-  locally, or decline any external write.
+  locally, or decline the external write and withhold acceptance of this claim.
 
 #### Human Acceptance 4: Roadmap-history usability
 

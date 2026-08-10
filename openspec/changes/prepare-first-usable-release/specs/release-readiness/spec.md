@@ -53,9 +53,11 @@ exercise the roadmap's primary human scenario under confirmed authority: one
 roadmap-related overbroad proposal passes through roadmap minimization, change
 outcome-versus-plan minimization, Plan Review's simpler-alternative challenge,
 an informed standalone-bypass decision, and one consolidated finding return
-without recursive scope growth. No fixture SHALL create a GitHub Issue, write
-a real remote, merge a branch, or promote the proposal into roadmap/change
-scope as a side effect.
+without recursive scope growth; and one sanitized Kit proposal uses an exact
+separately authorized branch, commit, push, and draft PR without merge or scope
+activation. No deterministic fixture SHALL create a GitHub Issue, write a real
+remote, merge a branch, or promote the proposal into roadmap/change scope as a
+side effect.
 
 The release evidence SHALL reuse accepted Finance installation and
 recognized-current upgrade evidence whenever this change does not alter a

@@ -329,7 +329,8 @@ repository's migrated maintenance packets.
   `.agents/skills/osgk-roadmap-develop/SKILL.md`,
   `.agents/skills/osgk-change-initiate/SKILL.md`,
   `.agents/skills/osgk-plan-review/SKILL.md`, `.openspec-kit/GOVERNANCE.md`,
-  and the managed agent template only where routing changes.
+  the managed agent template only where routing changes, and the current
+  roadmap only to replace superseded terminology without changing strategy.
 - **References to update:** `.openspec-kit/README.md`, relevant installed-user
   lifecycle guidance, accepted specifications after completion, and focused
   behavior fixtures.
