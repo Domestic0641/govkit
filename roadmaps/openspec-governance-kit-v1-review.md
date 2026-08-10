@@ -1615,3 +1615,53 @@ historical evidence and is not the current recommendation.
   or acceptance claim, implementation, planning, tag, push, publication, or
   deployment occurred. Item 11 is Ready, but Change Initiate remains a
   separately owner-invoked action.
+
+## Activate the first usable release change
+
+- **Run:** `roadmap-develop-activate-first-usable-release-2026-08-10`.
+- **Entry and authority:** Automatic Roadmap Review from Roadmap Develop
+  Authoring at working commit `db080ce555d9cdfb101453c051a691e7d4be52f7`.
+  The owner selected `update now` for Plan Review Finding 1 at Initiate
+  predecessor `9f28ecf053bb571634e158e95fef733327ef7503`, authorizing only
+  the missed mechanical item-11 activation and Change Execute pointer.
+- **Immutable base and review baseline:** The clean Initiate predecessor
+  `9f28ecf053bb571634e158e95fef733327ef7503` contains the new complete plan,
+  its first Plan Review record, and the accepted finding dispositions. The
+  prior independently reviewed roadmap strategy is unchanged.
+
+### Preflight and Stage 1
+
+- **Coverage:** `bounded`. The only roadmap changes are `Ready` to `Active` for
+  item 11 and replacement of the stale Change Initiate pointer with the
+  separately owner-invoked Change Execute pointer after the current Change
+  Update and Plan Review correction route passes. Every changed surface and
+  direct effect is exact.
+- **Rigor:** `Verification`. The correction is narrow, reversible, directly
+  required by the accepted change-initiation contract, and creates no new
+  objective, item, outcome, sequence, dependency, boundary, proof strategy,
+  permission, implementation, or release effect. Automatic Verification stayed
+  context-integrated and dispatched no isolated reviewer.
+- **Protected meaning:** The V1 objective, first usable state, item-11 identity,
+  outcome, primary scenario, dependencies, minimum scope, boundaries, and
+  release identity remain unchanged. The correction records only the lifecycle
+  state already established by the owner-invoked complete plan.
+- **Stage 1 result:** No material finding. `Active` truthfully reflects the
+  initiated change, while the pointer explicitly retains the unstable-plan
+  correction gate and does not authorize execution.
+
+### Stage 2 result
+
+- **Disposition:** `accept`; no correction required.
+- **Roadmap effect:** Exact mechanical activation only. The plan remains
+  unstable until the consolidated Change Update packet from Plan Review
+  Findings 2–10 returns and passes Plan Review.
+- **Validation:** The roadmap diff changes only the two authorized lifecycle
+  facts, focused status/pointer searches pass, links and named target resolve,
+  and `git diff --check` passes. OpenSpec artifacts and accepted specifications
+  are unchanged by this roadmap run.
+- **Result and limitation:** Stable roadmap correction. No support brief,
+  flowchart, future idea, OpenSpec artifact, source implementation, accepted
+  specification, external project, tag, push, publication, or deployment
+  changed. The next internal correction route is Change Update; the next
+  separately owner-invoked delivery action remains Change Execute only after
+  Plan Review stability.

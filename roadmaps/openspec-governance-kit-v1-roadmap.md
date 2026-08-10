@@ -569,7 +569,7 @@ evidence-backed near-term consumer.
 
 ### 11. Prepare the first usable release
 
-- **Status:** Ready. The obsolete `strengthen-project-exploration` plan was
+- **Status:** Active. The obsolete `strengthen-project-exploration` plan was
   truthfully abandoned under the recorded one-time owner authorization; the
   accepted installation, upgrade, and governed-lifecycle dependencies are Done.
 - **Candidate OpenSpec change:** `prepare-first-usable-release`.
@@ -943,6 +943,7 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
 
 ## Next governed action
 
-Item 11 is Ready. The owner may separately invoke Change Initiate for
-`prepare-first-usable-release`; this pointer does not authorize planning,
+Item 11 is Active. After its complete plan passes the current Change Update and
+Plan Review correction route, the owner may separately invoke Change Execute
+for `prepare-first-usable-release`; this pointer does not authorize
 implementation, tagging, push, publication, or deployment.
