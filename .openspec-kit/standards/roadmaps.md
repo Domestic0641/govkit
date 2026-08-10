@@ -17,8 +17,8 @@ research, architecture, or implementation complexity.
 Apply the [minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result)
 to the objective and candidate sequence. Keep only independently valuable,
 dependency-closed outcomes required for the next usable state. Retain their
-necessary safety, documentation, and proof; route useful optional work only
-through separately authorized future-idea handling.
+necessary safety, documentation, and proof; preserve useful optional work only
+through a separately authorized dated improvement packet.
 
 Use the [change-boundary standard](change-boundaries.md) to propose the
 smallest sequence that can reach the objective. Each item must still fit one
@@ -60,9 +60,11 @@ A support brief:
   reasoning and is explicitly linked as canonical; and
 - must not be an empty placeholder or a copy of a controlling source.
 
-An unrelated but useful idea may be recorded in
-`roadmaps/future-ideas.md` only with owner approval. It does not enter the
-active sequence.
+An unrelated but useful opportunity may be recorded under `improvements/`
+only after an exact packet preview and owner-approved local write. It does not
+enter the active sequence. Inspect only linked or clearly relevant active
+packets during roadmap work. When the owner adopts one, archive its intact
+folder with a disposition and link that archived support from the roadmap.
 
 ## Own and preserve roadmap files
 
@@ -71,8 +73,9 @@ The kit ships blank templates, not a live project roadmap.
 relevant project evidence and receiving owner approval. Revise that file while
 the objective remains active; Git preserves its history.
 
-The live roadmap, linked support briefs, and future-ideas file are
-project-owned. Keep active material under `roadmaps/`.
+The live roadmap and linked support briefs are project-owned. Keep active
+strategy under `roadmaps/`; keep active improvement proposals under
+`improvements/` and dispositioned packets under `improvements/archive/`.
 
 The roadmap is the only canonical roadmap-layer state. A linked support brief
 may preserve reasoning and a manually maintained flowchart may help readers,

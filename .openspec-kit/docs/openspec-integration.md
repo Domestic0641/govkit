@@ -6,6 +6,12 @@ OpenSpec is a prerequisite, not part of the kit payload.
 
 ## Check the runtime before governed work
 
+For an owner: governed OpenSpec writes require exact OpenSpec 1.8.0 and a
+healthy project root. If the agent reports a missing, different, unhealthy, or
+contract-incompatible runtime, stop and install or repair that prerequisite as
+a separate action; the lifecycle workflow will not change global tooling for
+you. The structured mechanics below are maintainer reference detail.
+
 Installations currently require the globally resolved
 `@fission-ai/openspec@1.8.0`. Generated workflows intentionally call the bare
 `openspec` command. Before a governed workflow mutates OpenSpec artifacts or

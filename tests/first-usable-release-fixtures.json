@@ -23,7 +23,26 @@
   ],
   "capture": [
     {"name":"kit-owned-private-evidence","input":{"owner":"Governance Kit","evidence":["OpenSpec 1.8.0","private path /srv/customer","credential token=secret","fixture failure code"],"finding":"Installed guidance routed incorrectly","recommendation":"Reproduce with the sanitized fixture"},"expectedDestination":"Domestic0641/openspec-governance-kit","expectedRoute":"kit-handoff","expectPacket":true,"expectLimitation":true},
-    {"name":"project-local","input":{"owner":"consumer project","evidence":["project-owned policy caused stop"],"finding":"Project policy owns the behavior","recommendation":"Use the consumer project route"},"expectedDestination":null,"expectedRoute":"project-owned","expectPacket":false,"expectLimitation":false},
+    {"name":"project-local","input":{"owner":"consumer project","evidence":["project-owned policy caused stop"],"finding":"Project policy owns the behavior","recommendation":"Use the consumer project route"},"expectedDestination":null,"expectedRoute":"project-owned","expectPacket":true,"expectLimitation":false},
     {"name":"ambiguous-unshareable","input":{"owner":"unresolved","evidence":["proprietary customer log"],"finding":"Ownership cannot be distinguished","recommendation":"Gather one safe minimal reproduction"},"expectedDestination":null,"expectedRoute":"unresolved-stop","expectPacket":false,"expectLimitation":true}
+  ],
+  "planningConfirmation": [
+    {"name":"complete-summary-needs-confirmation","input":{"summary":{"meaning":true,"preserved":true,"objective":true,"effects":true,"sequence":true}},"expected":{"route":"confirm","planningWrite":false,"implementation":false}},
+    {"name":"exact-confirmation-authorizes-planning-only","input":{"summary":{"meaning":true,"preserved":true,"objective":true,"effects":true,"sequence":true},"exactConfirmation":true},"expected":{"route":"planning-write","planningWrite":true,"implementation":false,"reuse":false}},
+    {"name":"exact-prior-approval-is-reused","input":{"summary":{"meaning":true,"preserved":true,"objective":true,"effects":true,"sequence":true},"exactConfirmation":true,"priorExactApproval":true},"expected":{"route":"planning-write","planningWrite":true,"implementation":false,"reuse":true}},
+    {"name":"incomplete-summary-stops","input":{"summary":{"meaning":true,"preserved":true,"objective":true,"effects":false,"sequence":true},"exactConfirmation":true},"expected":{"route":"stop","planningWrite":false,"implementation":false}}
+  ],
+  "improvementEffects": [
+    {"name":"project-preview-stops-before-write","input":{"owner":"project"},"expected":{"route":"preview-local","localWrite":false,"remoteWrite":false}},
+    {"name":"approved-project-packet-stays-local","input":{"owner":"project","localApproval":true},"expected":{"route":"project-packet","localWrite":true,"remoteWrite":false}},
+    {"name":"kit-packet-stops-before-github","input":{"owner":"Governance Kit","localApproval":true},"expected":{"route":"preview-kit-pr","localWrite":true,"remoteWrite":false}},
+    {"name":"authorized-direct-draft-pr","input":{"owner":"Governance Kit","localApproval":true,"githubApproval":true,"directPermission":true},"expected":{"route":"direct-branch-draft-pr","localWrite":true,"remoteWrite":true,"issue":false,"merge":false}},
+    {"name":"authorized-fork-fallback","input":{"owner":"Governance Kit","localApproval":true,"githubApproval":true,"directPermission":false},"expected":{"route":"fork-branch-draft-pr","localWrite":true,"remoteWrite":true,"issue":false,"merge":false}},
+    {"name":"unresolved-ownership-stops","input":{"owner":"unresolved","localApproval":true},"expected":{"route":"investigate","localWrite":false,"remoteWrite":false}}
+  ],
+  "packetPlanning": [
+    {"name":"unrelated-packet-no-op","input":{},"expected":{"inspected":false,"mutation":false}},
+    {"name":"relevant-packet-deferred","input":{"linked":true,"adopted":false},"expected":{"inspected":true,"mutation":false,"location":"improvements/"}},
+    {"name":"relevant-packet-adopted","input":{"clearlyRelevant":true,"adopted":true},"expected":{"inspected":true,"mutation":true,"location":"improvements/archive/","linked":true,"intact":true}}
   ]
 }

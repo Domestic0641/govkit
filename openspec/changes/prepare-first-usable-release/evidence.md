@@ -490,3 +490,69 @@ source-ready test package.
   stale until corrected and revalidated. Unaffected installation/upgrade
   mechanics, package version, accepted Finance results, roadmap item status,
   and no-write/no-publication boundaries remain preserved.
+
+## Owner-confirmed correction execution — prepackage evidence
+
+- **Run/base:** `execute-prepare-first-usable-release-task12-2026-08-10` from
+  stable Plan-Reviewed checkpoint
+  `cf52db0a91bf0d8cbaa0653a7123d67dbbff9af2`; clean `main` on entry.
+  OpenSpec 1.8.0 compatibility admission and Doctor health passed. Apply
+  reported 48/56 complete before tasks 12.1–12.8.
+- **Protected planning:** One canonical pre-write summary rule now owns the
+  proposed/preserved meaning, governing objective, affected artifacts and
+  consequences, and authorized sequence. Roadmap Develop, Change Initiate,
+  and Change Update link it at their phase-specific write boundaries. Shared
+  review protects broad feedback; feedback-derived Plan Review stops before
+  Execute without exact sequence authority. Focused fixtures cover complete,
+  incomplete, newly confirmed, and exact-prior-approval cases and prove that
+  planning approval grants no implementation authority.
+- **Improvement lifecycle:** Project and Kit opportunities now use dated
+  `improvements/YYYY-MM-DD-<short-description>/` packets with required
+  proposal/evidence, optional support brief/references, type and ownership,
+  exact local-write approval, unresolved stop, intact archive/disposition, and
+  nonpromotion. Kit transfer is separately previewed and authorized for an
+  exact branch/commit/push/draft-PR, with fork fallback; GitHub Issues,
+  direct-default-branch writes, merge, and real remote effects were not used.
+- **Lossless migration:** Ten active idea packets map every former catalog
+  entry. The complete former `roadmaps/future-ideas.md` and
+  `roadmaps/future-ideas-brief.md` bytes are preserved under the dated
+  migration packet, including its session-audit disposition and full research
+  sections. Deterministic comparison with `cf52db0` passes before the active
+  files and distributable template are removed. Accurate archived historical
+  references remain unchanged.
+- **Human setup and routing:** Guidance states that the agent classifies
+  BUILD/CHANGE versus OPERATE, OPERATE creates no governed frame, and one
+  change selects one exact roadmap/item even when independent objectives have
+  independent active roadmaps. Getting Started gives a direct clean-source
+  pack/verify path and copyable agent prompts for new-project, existing-project,
+  and recognized-current upgrade routes. OpenSpec's human opening gives the
+  exact prerequisite and actionable stop before maintainer mechanics.
+- **Checkpoint integrity:** Operations owns the only checkpoint decision
+  table. It distinguishes first creation, safe amendment, provisional narrated
+  hashes, one consolidated unsafe successor, unsafe-successor stop, and the
+  manual record-only exception. Change Update, Plan Review, and Change Review
+  use thin local references; automatic Change Review amends review records into
+  safe `execute:` work. No helper, wrapper, hook, controller, or executable
+  enforcement was added. Structural checks prove instruction ownership and do
+  not certify universal agent behavior.
+- **Documentation Fresh-Reader Check 1:** Requested semantic profile
+  `fresh-reader`, Codex harness, `gpt-5.6-terra` low, read-only and with no
+  inherited conversation. Actual model/reasoning was not exposed and remains
+  unknown. The reader reconstructed all compatible and incompatible routes
+  correctly and found no authority or routing defect. Four low editorial
+  comments were accepted: explicit later owner decision, advisory template
+  preambles, condition-first exact-prior-Direction wording, and clearer
+  V0.1/package-0.3.0 pairing. The reader inspected only the restricted packet,
+  not lifecycle records or command behavior; this is advisory documentation
+  evidence, not review or Human Acceptance.
+- **Checks:** The focused documentation/distribution/behavior suite passes
+  24/24; all six changed skill folders pass `quick_validate.py`; the complete
+  supported `node --test tests/*.test.mjs` command passes; strict accepted-spec
+  and active-change validation passes; the obsolete exploration change is
+  absent; and `git diff --check` passes.
+- **Invalidated/preserved claims:** Distributed skills, templates, guidance,
+  and all earlier package identities are invalidated and require a replacement
+  immutable package proof. The accepted Finance install/recognized-current
+  results, package name/version, OpenSpec 1.8.0 contract, roadmap item 11
+  identity/status, no-release/no-publication boundaries, and Human Acceptance
+  1–5 pending state remain reliable.

@@ -1138,15 +1138,13 @@ This objective warrants the present brief because its strategy depends on
 substantial product research, architectural choices, bootstrap evidence, and
 cross-change trade-offs.
 
-### Future ideas
+### Improvement proposals
 
-An idea outside the active objective may enter
-`roadmaps/future-ideas.md` only when useful to preserve and explicitly approved.
-That file is the concise presentation document. Extensive research, options,
-rejected paths, candidate sequences, and reconsideration conditions belong in
-the linked `roadmaps/future-ideas-brief.md` when they would overload the
-catalog. Neither file is an active commitment, and an idea cannot enter the
-current sequence automatically.
+An opportunity outside the active objective may enter a dated `improvements/`
+packet only after an exact preview and approved local write. Evidence and
+optional support research remain with the packet. A packet is not an active
+commitment and cannot enter the current sequence automatically; adoption is a
+separate owner-controlled roadmap or change decision.
 
 ## Governed lifecycle
 
@@ -1761,7 +1759,7 @@ changes. A fast workflow becomes eligible for renewed roadmap development only
 when real production-repository use shows repeated material cost in the normal
 lifecycle without corresponding safety, review, documentation, decision, or
 owner-control value. Evidence-led read-only CLI assistance remains in the
-future-ideas catalog and requires measured repeated discovery cost without
+dated CLI-assistance packet and requires measured repeated discovery cost without
 policy automation.
 
 After real use, retain only concise operational evidence such as worker
@@ -1891,7 +1889,7 @@ V1 is complete only when real evidence demonstrates:
   Change Update must disposition.
 - The owner-approved 2026-07-27 scope reduction, cancelled
   `add-change-fast-workflow` plan preserved at commit `916e856`, and the
-  project-owned future-ideas catalog and support brief.
+  project-owned dated migration and active improvement packets.
 - Accepted delivery evidence showing completion changed its item from Active
   to Done but left the declared successor Proposed and the next action stale.
 - Owner-selected consumer repositories inspected read-only:
@@ -1979,8 +1977,8 @@ Revisit this brief and the roadmap when:
 - support briefs become ceremonial, duplicated, hidden, or too rigid;
 - a canary is mistaken for primary real-use proof;
 - installed ownership boundaries prove ambiguous in a real project;
-- production use supplies the fast-workflow evidence named in the future-ideas
-  support brief; or
+- production use supplies the fast-workflow evidence named in the dated
+  improvement packet; or
 - completed-change evidence materially changes the minimum viable sequence.
 
 Revisions should update this same brief and roadmap while the objective remains

@@ -14,6 +14,8 @@ This file has two layers:
 Orient before acting:
 
 - `roadmaps/` contains active strategy and any supporting decision context.
+- `improvements/` contains active evidence-backed opportunities and archived
+  dispositions; packets create no roadmap or change scope by themselves.
 - `openspec/` contains active and archived changes, canonical specifications,
   planning artifacts, and durable evidence.
 - `.openspec-kit/` and `.agents/skills/osgk-*/` contain the distributable kit.
@@ -41,7 +43,8 @@ these triggers or when unsure this kernel permits an action.
 - Classify input as Question, Feedback, or Direction. Question is read-only;
   Feedback requests assessment only; Direction requires qualification, scope,
   permission, and safety.
-- Before looking for a governed frame, classify any requested action.
+- Before looking for a governed frame, the agent classifies any requested
+  action; the user need only state the requested outcome.
   BUILD/CHANGE alters
   source, architecture, governed behavior, defining configuration,
   specifications, workflows, governing policy, or deployment contract and

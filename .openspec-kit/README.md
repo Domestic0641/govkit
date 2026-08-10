@@ -24,7 +24,10 @@ read-only until the utility displays an exact plan and asks you to type
 use the focused [installation](docs/toolkit-installation.md) and
 [upgrade](docs/toolkit-upgrade.md) guides.
 
-## Decide whether the request is governed work
+## How the agent activates the kit
+
+The agent—not the user—classifies each requested action before looking for a
+governed frame. You can describe the outcome in ordinary language.
 
 Ordinary use of an accepted project capability is OPERATE, even when it
 changes data, calls an API, sends an intended notification, or produces
@@ -58,7 +61,10 @@ Use a roadmap for a functional objective that needs multiple sequenced
 changes. One coherent outcome can proceed as a standalone change when no
 roadmap applies. When an active roadmap does apply, Change Initiate uses that
 route unless you make an informed standalone decision after seeing the
-relationship and consequences.
+relationship and consequences. Independent objectives may have independent
+active roadmaps, but one change always selects one exact roadmap and item; if
+more than one materially applies, the agent stops for that relationship to be
+resolved.
 
 ## Let automatic and correction transitions continue
 
@@ -81,10 +87,11 @@ change, or external scope by themselves.
 
 Ask the agent to use
 [Improvement Capture](../.agents/skills/osgk-improvement-capture/SKILL.md) when
-project use reveals a likely Governance Kit problem. It prepares a sanitized
-preview only when Kit ownership is supported and stops before any file,
-telemetry, roadmap, change, or GitHub write. See [Report Governance Kit
-improvements safely](docs/improvement-reporting.md).
+project use reveals a defect or an opportunity to improve documentation,
+usability, features, or capability. It previews a dated project or Kit packet,
+then requires exact approval before a local write. Kit submission has a
+separate draft-PR gate. See [Preserve an improvement
+opportunity](docs/improvement-reporting.md).
 
 ## Use focused reference material
 

@@ -4,9 +4,10 @@ Use one `osgk` command to create and install into a new local Git project,
 install into an existing clean Git project, or upgrade a recognized current
 installation. The target does not need a GitHub remote.
 
-This release is an unpublished local npm tarball. Obtain the `.tgz` file and
-its SHA-256 digest from the Kit maintainer before continuing. The first usable
-product state is V0.1; its supported package identity is
+This release is an unpublished local npm tarball. As the Kit maintainer, use a
+previously prepared `.tgz` plus its SHA-256 digest, or build and verify one from
+a clean source checkout before continuing. The first usable product state is
+V0.1 (released package version 0.3.0); its supported package identity is
 `@domestic0641/osgk@0.3.0`, not a `0.1.0` package or tag.
 
 ## Check prerequisites and verify the package
@@ -30,6 +31,18 @@ npm install --global @fission-ai/openspec@1.8.0
 ```
 
 `osgk` reports this command when needed but never runs it for you.
+
+If no prepared artifact exists, from the clean Kit source checkout run:
+
+```sh
+node .openspec-kit/bin/pack-osgk.mjs . /absolute/path/to/package-output
+sha256sum /absolute/path/to/package-output/domestic0641-osgk-0.3.0.tgz
+```
+
+The pack command verifies the tarball before returning its path, digest, and
+source identity. Use that reported tarball and digest below. Package
+construction requires a clean committed source tree and binds the artifact to
+that commit.
 
 ## Understand approval before choosing a path
 
@@ -66,6 +79,14 @@ Next, start a fresh selected-agent session in the new project and ask it to
 initiate one authorized outcome. Use Roadmap Develop first only when the
 objective genuinely needs several sequenced changes.
 
+Copyable agent prompt:
+
+> Create a brand-new local Git project at `/absolute/path/to/new-project` and
+> install the Governance Kit from
+> `/absolute/path/to/domestic0641-osgk-0.3.0.tgz`. First verify the package and
+> prerequisites, show me every proposed effect, and stop for the exact approval
+> required by the installer. Do not create a remote.
+
 ## Path 2: Install into an existing clean project
 
 The target must be the root of a clean Git repository on a branch with at
@@ -83,6 +104,14 @@ and leaves the worktree clean. Cancellation leaves the target unchanged.
 Next, start a fresh selected-agent session so it loads the installed
 instructions, then ask it to initiate the authorized project outcome.
 
+Copyable agent prompt:
+
+> Install the Governance Kit from
+> `/absolute/path/to/domestic0641-osgk-0.3.0.tgz` into the existing clean Git
+> project at `/absolute/path/to/existing-project`. Verify prerequisites and
+> target eligibility first, show the complete plan, and stop for the exact
+> installer approval before mutation.
+
 ## Path 3: Upgrade a recognized current installation
 
 Use the same command with a clean Kit-enabled repository:
@@ -99,6 +128,14 @@ writes nothing.
 
 Next, start a fresh selected-agent session before beginning more project work.
 
+Copyable agent prompt:
+
+> Assess the clean Kit-enabled project at
+> `/absolute/path/to/kit-enabled-project` against
+> `/absolute/path/to/domestic0641-osgk-0.3.0.tgz`. Proceed only if it is a
+> recognized-current upgrade, show the exact plan, and stop for the required
+> approval. Do not repair unsupported or divergent state.
+
 ## If the utility stops
 
 Do not remove governance files or repair an unsupported repository merely to
@@ -107,6 +144,5 @@ contract](toolkit-installation.md) for target qualification, approval,
 checkpoint, cleanup, and recovery details, or the [upgrade
 contract](toolkit-upgrade.md) for recognized predecessors and replay.
 
-Source maintainers—not ordinary installers—can find package-build and release-
-candidate instructions in [Verify the first usable release
-candidate](../../docs/release-readiness.md).
+Maintainers can find the full package-build and release-candidate evidence gate
+in [Verify the first usable release candidate](../../docs/release-readiness.md).

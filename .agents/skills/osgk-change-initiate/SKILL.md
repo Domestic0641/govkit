@@ -38,7 +38,9 @@ not load it merely because it is listed.
   and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   documentation plan and stable evidence/acceptance obligations.
 - The planning standard's [upstream Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore)
-  and installed `openspec-explore`: necessary pre-authoring exploration.
+  and [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
+  plus installed `openspec-explore`: necessary pre-authoring exploration and
+  the pre-write owner gate.
 - The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
   first-plan scope packet and Plan Review handoff.
@@ -56,7 +58,7 @@ not load it merely because it is listed.
 Before the authority gate, compare the proposed durable work with the active
 roadmaps that could apply. A repository may have several active roadmaps for
 independent objectives; this change still needs one exact selected roadmap and
-item, or one legitimate standalone parent.
+item, or one legitimate standalone owner objective.
 
 Compare objective, next usable state, items, sequence, dependencies,
 boundaries, and overlap. Use the ordinary roadmap route when one applies. If
@@ -68,7 +70,7 @@ A standalone route remains available only after the owner receives and
 explicitly decides an informed disclosure covering relationship, sequencing,
 dependencies, overlap, divergence, risks, and omitted roadmap lifecycle
 effects. Record that decision. If no roadmap applies, record the legitimate
-standalone parent. An uninformed or absent bypass decision stops before the
+standalone owner objective. An uninformed or absent bypass decision stops before the
 authority declaration, scaffold, or artifact mutation.
 
 ## Authority gate and declaration
@@ -89,7 +91,19 @@ with these exact values:
 
 ## Procedure
 
-1. For a new target, run
+1. After read-only roadmap/outcome qualification, inspect only linked or
+   clearly relevant active improvement packets. Roadmap adoption routes through
+   Roadmap Develop. For an owner-authorized standalone adoption, preserve the
+   packet intact, then archive it with a disposition and change locator and
+   link that support from the plan. Leave unrelated and deferred packets
+   unchanged.
+2. Before mutation admission, scaffolding, or a first-plan write, present the
+   planning standard's complete protected-meaning summary. Preserve the exact
+   summary, confirmation source, and authorized sequence in the proposal and
+   frozen scope packet. Reuse an earlier Direction only when it covers the
+   exact summary and sequence. Planning confirmation grants no implementation
+   authority.
+3. For a new target, run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap
    --schema <schema>` before any scaffold exists. Successful bootstrap
    admission permits exactly one mutation: `openspec new change <name>
@@ -98,7 +112,7 @@ with these exact values:
    after scaffolding, run ordinary existing-change preflight before writing any
    planning artifact. Bootstrap admission never substitutes for that check or
    for a later mutation admission.
-2. Select the upstream artifact cadence in this order, then compose it through
+4. Select the upstream artifact cadence in this order, then compose it through
    every required existing schema artifact:
    - when an incomplete artifact set already exists, use
      `openspec-continue-change`;
@@ -112,7 +126,7 @@ with these exact values:
    Use `openspec-explore` before the selected authoring path when the outcome
    needs exploration; Explore does not imply item-by-item authoring or replace
    the selected path.
-3. Produce one coherent Apply-ready plan with proposal, requirements, design,
+5. Produce one coherent Apply-ready plan with proposal, requirements, design,
    tasks, documentation plan, evidence/acceptance labels, dependencies, risks,
    and roadmap trace. Before initiation the roadmap item is canonical for the
    candidate; after the change is established, its artifacts are canonical for
@@ -129,9 +143,9 @@ with these exact values:
    files. When behavior changes or remains uncertain, omit the marker and
    create the schema-reported delta artifacts. Supply the classification and
    evidence to Plan Review; metadata alone is not proof.
-4. Validate completeness/coherence and create one `initiate:` working commit
+6. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
-5. Hand the frozen first-plan scope packet automatically to Plan Review
+7. Hand the frozen first-plan scope packet automatically to Plan Review
    Preflight. Initiate does not classify coverage or rigor, choose Stage 1
    mode, launch a reviewer, disposition findings, edit after handoff, invite
    execution, or decide that the plan is stable.

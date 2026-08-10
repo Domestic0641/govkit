@@ -17,7 +17,8 @@ The exact distribution boundary is declared in
 [`.openspec-kit/distribution.txt`](.openspec-kit/distribution.txt). Everything
 outside those payload roots is project-owned maintenance material, including
 roadmaps, OpenSpec plans and evidence, source-repository documentation, and
-archived work.
+archived work. Source-owned improvement proposals live under
+[`improvements/`](improvements/) and are not distributed.
 
 ## Generated OpenSpec integration
 

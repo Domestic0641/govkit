@@ -41,6 +41,8 @@ not load it merely because it is listed.
 - The review standard's [Stage 2 route](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections)
   and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
   exact correction packet and Plan Review return.
+- The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
+  the shared pre-write summary and exact-prior-approval test.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
@@ -76,7 +78,13 @@ with these exact values:
 
 1. Verify the qualified correction packet and that no unresolved strategic
    choice, independent outcome, path, effect, or risk remains.
-2. Invoke `openspec-update-change`, follow its artifact discovery and revision
+2. Before a correction write, verify that the existing record preserves the
+   complete canonical protected-meaning summary, confirmation source, and
+   authorized sequence. If exact prior approval does not cover all fields and
+   this Update/Review sequence, present the summary and stop for confirmation.
+   Confirmation grants no implementation authority and creates no separate
+   artifact.
+3. Invoke `openspec-update-change`, follow its artifact discovery and revision
    instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,
    and roadmap-trace surface. Edit only existing planning artifacts. Keep
@@ -85,23 +93,23 @@ with these exact values:
    already dispositioned by Plan Review Stage 2. Preserve the roadmap trace and
    return the complete corrected plan to Plan Review under the shared review
    standard. Update does not assess or disposition roadmap consequences.
-3. Preserve stable labels and unaffected decisions. Stop for any unqualified
+4. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
-4. Reassess `skip_specs` after every complete-plan correction. Preserve the
+5. Reassess `skip_specs` after every complete-plan correction. Preserve the
    marker only when the corrected outcome still changes no accepted behavior
    contract and no schema-reported delta artifact exists. Add it and remove
    delta files only under
    exact correction authority for a newly proved behavior-preserving plan;
    remove it and restore coherent schema-reported deltas whenever behavior
    changes or remains uncertain. Record the prior and new classification.
-5. When the correction changes a delta specification, apply Operations'
+6. When the correction changes a delta specification, apply Operations'
    archive-applicability protocol before checkpointing and include its result
    in the Plan Review packet.
-6. Validate every mutation. For successive corrections to the same unpublished
+7. Validate every mutation. For successive corrections to the same unpublished
    plan, amend its existing governed working commit through stability. If it is
    published, depended on, or otherwise unsafe to amend, preserve it and put
    all remaining corrections in one explicitly linked consolidated successor.
-7. Return every plan mutation first to Plan Review with:
+8. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
    - implemented finding labels;
@@ -125,7 +133,11 @@ with these exact values:
   checks, and `git diff --check`.
 - Follow Operations for one governed plan-correction run. Supply exact paths,
   dependencies, `update:` message, handoff, amendment-safety evidence, and
-  stops. Do not create one commit per correction.
+  stops. Use its [checkpoint decision
+  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action):
+  amend the safe plan-run working commit and create a consolidated successor
+  only after a genuine amendment-safety failure. Do not create one commit per
+  correction.
 
 ## Stop and return
 

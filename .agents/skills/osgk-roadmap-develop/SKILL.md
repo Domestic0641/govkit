@@ -35,7 +35,8 @@ not load it merely because it is listed.
   [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
   and [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route):
   scope, challenge, response, correction, and convergence.
-- The planning standard's [upstream Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore)
+- The planning standard's [upstream Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore),
+  [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
   and [read-only review composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review),
   plus installed `openspec-explore`: ordinary authoring exploration and
   Deep/Adversarial review exploration.
@@ -92,16 +93,27 @@ with exact values:
    at the objective-to-sequence boundary. Retain required dependency closure,
    safe delivery, documentation, and truthful proof; exclude unsupported
    optional generality. A useful excluded opportunity enters
-   `future-ideas.md` only through the separately authorized route.
+   `improvements/` only through an exact preview and separately authorized
+   local packet write.
 2. Use Explore proportionally for new/ambiguous strategy. Keep it read-only
    until exact paths and mutation authority are qualified.
 3. Propose the smallest roadmap/support write set. Keep the roadmap as the
    sole canonical roadmap-layer state. Create a noncanonical support brief or
    maintained flowchart only when important reasoning or orientation would
    otherwise be lost or overload the roadmap.
-4. Apply only authorized mutations, validate them, and create the working
+4. Inspect only linked or clearly relevant active improvement packets. Adoption
+   remains an owner decision. In the same authorized roadmap workflow, move an
+   adopted intact packet to `improvements/archive/`, add its disposition and
+   roadmap locator, and link that archived support. Leave deferred and
+   unrelated packets unchanged.
+5. Before the first roadmap/support write, present the planning standard's
+   complete protected-meaning summary. Preserve the exact summary,
+   confirmation source, and authorized sequence in the existing roadmap review
+   record and frozen scope packet. Reuse prior approval only when it covers the
+   exact summary and sequence; confirmation grants no implementation authority.
+6. Apply only authorized mutations, validate them, and create the working
    `roadmap:` commit through Operations.
-5. Hand the exact scope packet automatically to Review Preflight.
+7. Hand the exact scope packet automatically to Review Preflight.
 
 ## Review procedure
 

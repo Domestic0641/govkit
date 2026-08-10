@@ -170,6 +170,27 @@ include unrelated dirt. Do not commit failed validation, unsafe partial state,
 or inseparable overlap unless the owning lifecycle explicitly requires an
 evidence-only recovery record.
 
+### Choose the checkpoint action
+
+This table is the canonical instructional decision for a mutation and its
+automatic review. A hash mentioned in commentary or a review packet is
+provisional narration, not Git dependency evidence.
+
+| Observed state | Required action |
+| --- | --- |
+| No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
+| The expected unpublished working commit is dependency-free `HEAD`, its base and tree are reliable, and all dirt is run-owned | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
+| Commentary or a review packet names that safe working hash, but no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
+| The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. |
+| A safe consolidated successor already exists | Amend that successor through stability. |
+| The consolidated successor also fails amendment safety | Stop; do not create another correction commit. |
+| A human invokes review outside an active mutation/review run and only the review record changes | The manual record-only exception may create one `review:` commit. |
+
+Automatic review never creates a separate `review:` commit. Immediately before
+every amendment, repeat the safety checks in step 8 above. These instructions
+add no helper, wrapper, hook, controller, or executable enforcement, and
+structural tests of their ownership do not certify universal agent behavior.
+
 ## Hand off exact state
 
 Report:

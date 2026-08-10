@@ -37,14 +37,35 @@ function capture(input) {
   return {
     owner: input.owner,
     evidence,
-    packetPrepared: kitOwned,
-    finding: kitOwned ? input.finding : null,
-    recommendation: kitOwned ? input.recommendation : input.owner === 'consumer project' ? 'Use the project-owned route' : 'Gather the minimum safe evidence',
+    packetPrepared: input.owner !== 'unresolved',
+    finding: input.owner !== 'unresolved' ? input.finding : null,
+    recommendation: input.owner !== 'unresolved' ? input.recommendation : 'Gather the minimum safe evidence',
     destination: kitOwned ? 'Domestic0641/openspec-governance-kit' : null,
     route: input.owner === 'consumer project' ? 'project-owned' : kitOwned ? 'kit-handoff' : 'unresolved-stop',
     limitation: evidence.length === input.evidence.length ? null : 'Sensitive or unshareable evidence omitted',
     sideEffects: [],
   };
+}
+
+function planningConfirmation(input) {
+  const complete = ['meaning', 'preserved', 'objective', 'effects', 'sequence'].every((field) => input.summary?.[field]);
+  if (!complete) return { route: 'stop', planningWrite: false, implementation: false };
+  if (!input.exactConfirmation) return { route: 'confirm', planningWrite: false, implementation: false };
+  return { route: 'planning-write', planningWrite: true, implementation: false, reuse: Boolean(input.priorExactApproval) };
+}
+
+function improvementEffect(input) {
+  if (input.owner === 'unresolved') return { route: 'investigate', localWrite: false, remoteWrite: false };
+  if (!input.localApproval) return { route: 'preview-local', localWrite: false, remoteWrite: false };
+  if (input.owner === 'project') return { route: 'project-packet', localWrite: true, remoteWrite: false };
+  if (!input.githubApproval) return { route: 'preview-kit-pr', localWrite: true, remoteWrite: false };
+  return { route: input.directPermission ? 'direct-branch-draft-pr' : 'fork-branch-draft-pr', localWrite: true, remoteWrite: true, issue: false, merge: false };
+}
+
+function packetPlanning(input) {
+  if (!input.linked && !input.clearlyRelevant) return { inspected: false, mutation: false };
+  if (!input.adopted) return { inspected: true, mutation: false, location: 'improvements/' };
+  return { inspected: true, mutation: true, location: 'improvements/archive/', linked: true, intact: true };
 }
 
 test('minimum sufficiency is canonical and lifecycle checks remain distinct', async () => {
@@ -80,23 +101,29 @@ test('operation classification covers effects without granting authority', async
     assert.match(text, /notification/u);
     assert.match(text, /grants? no\s+(?:permission|authority)/u);
     assert.match(text, /no (?:Governance Kit frame,\s+phase, or|governed frame and no Governance Kit phase or) development mode/u);
+    assert.match(text, /agent classifies/u);
   }
   assert.ok(governance.indexOf('classify any requested\naction as BUILD/CHANGE or OPERATE') < governance.indexOf('### 2. Find the current visible frame'));
   assert.ok(kernel.indexOf('Before looking for a governed frame') < kernel.indexOf('Preserve the latest visible governed frame'));
 });
 
-test('improvement capture is canonical, sanitized, and non-writing', async () => {
+test('improvement capture uses one dated preview and exact effect gates', async () => {
   const skill = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
   const guide = await read('.openspec-kit/docs/improvement-reporting.md');
-  const template = await read('.openspec-kit/docs/templates/improvement-report.md');
-  for (const text of [skill, guide, template]) assert.match(text, /Domestic0641\/openspec-governance-kit/u);
+  const proposal = await read('.openspec-kit/docs/templates/improvement-proposal.md');
+  const evidence = await read('.openspec-kit/docs/templates/improvement-evidence.md');
+  const support = await read('.openspec-kit/docs/templates/improvement-support-brief.md');
+  for (const text of [skill, guide]) assert.match(text, /Domestic0641\/openspec-governance-kit/u);
   assert.match(skill, /minimum relevant read-only evidence/u);
-  assert.match(skill, /Do not write the packet to disk/u);
-  assert.match(guide, /credentials, personal data, private project identity/u);
-  assert.match(skill, /Governance Kit-owned or project-owned/u);
-  assert.match(skill, /stop without an official Kit packet/u);
-  assert.doesNotMatch(template, /project-owned|unresolved/iu);
-  for (const heading of ['Evidence', 'Finding', 'Recommendation or next investigation', 'Limitations', 'Handoff']) assert.match(template, new RegExp(`## ${heading}`, 'u'));
+  assert.match(skill, /Stop for exact local-write approval/u);
+  assert.match(skill, /branch, commit message,[\s\S]*push target, and draft-PR/u);
+  assert.match(skill, /Never create a GitHub Issue/u);
+  assert.match(guide, /credentials, personal data, private project\n+identity/u);
+  assert.match(skill, /`project`, `Governance Kit`, or\n+`unresolved`/u);
+  assert.match(skill, /stop without a\n+packet write/u);
+  for (const phrase of ['defect', 'documentation', 'usability', 'enhancement', 'capability']) assert.match(proposal, new RegExp(phrase, 'u'));
+  assert.match(evidence, /Direct observations/u);
+  assert.match(support, /Research and sources/u);
 });
 
 test('release identity and distributed skill inventory agree', async () => {
@@ -124,7 +151,54 @@ test('roadmap review history preserves closed headings and checkpoint identity',
   assert.match(await read('roadmaps/reviews/README.md'), /2026-08-10-v1-roadmap-review-through-item-11-activation\.md/u);
   const active = await read('roadmaps/openspec-governance-kit-v1-review.md');
   assert.match(active, /Current baseline: first usable release/u);
-  assert.match(active, /e147a3a/u);
+  assert.match(active, /b7466c1/u);
+});
+
+test('protected planning meaning has one canonical confirmation rule and thin consumers', async () => {
+  const planning = await read('.openspec-kit/standards/planning-and-exploration.md');
+  for (const phrase of ['proposed protected meaning and intended outcome', 'boundaries, and non-goals', 'roadmap objective and item', 'dependency, risk, evidence', 'exact planning effects and proposed lifecycle sequence']) assert.match(planning, new RegExp(phrase, 'u'));
+  assert.match(planning, /general feedback such as “address these comments” does not/u);
+  assert.match(planning, /grants no\n+implementation/u);
+  for (const path of ['.agents/skills/osgk-roadmap-develop/SKILL.md', '.agents/skills/osgk-change-initiate/SKILL.md', '.agents/skills/osgk-change-update/SKILL.md']) {
+    const text = await read(path); assert.match(text, /confirm-protected-planning-meaning-before-writing/u, path);
+  }
+  const review = await read('.openspec-kit/standards/review-and-response.md');
+  const planReview = await read('.agents/skills/osgk-plan-review/SKILL.md');
+  assert.match(review, /general feedback does not approve/u);
+  assert.match(planReview, /Stop before Change Execute/u);
+  assert.doesNotMatch(`${planning}\n${review}\n${planReview}`, /parent-to-outcome/u);
+});
+
+test('checkpoint decision table is canonical and automatic reviews remain in the mutation commit', async () => {
+  const operations = await read('.openspec-kit/standards/operations-and-handoffs.md');
+  assert.equal((operations.match(/\| Observed state \| Required action \|/gu) ?? []).length, 1);
+  for (const phrase of ['provisional narration', 'one explicitly linked consolidated successor', 'consolidated successor also fails', 'manual record-only exception']) assert.match(operations, new RegExp(phrase, 'u'));
+  for (const path of ['.agents/skills/osgk-change-update/SKILL.md', '.agents/skills/osgk-plan-review/SKILL.md', '.agents/skills/osgk-change-review/SKILL.md']) {
+    const text = await read(path); assert.match(text, /#choose-the-checkpoint-action/u, path);
+  }
+  const changeReview = await read('.agents/skills/osgk-change-review/SKILL.md');
+  assert.match(changeReview, /amends `findings\.md` and `evidence\.md` into the safe\n+  `execute:`/u);
+  assert.match(operations, /structural tests[\s\S]*do not certify universal agent behavior/u);
+});
+
+test('Future Ideas migration preserves every source byte and maps each active idea', async () => {
+  const base = 'cf52db0a91bf0d8cbaa0653a7123d67dbbff9af2';
+  for (const name of ['future-ideas.md', 'future-ideas-brief.md']) {
+    const before = execFileSync('git', ['show', `${base}:roadmaps/${name}`], { encoding: 'utf8' });
+    const after = await read(`improvements/2026-08-10-legacy-future-ideas-migration/references/${name}`);
+    assert.equal(after, before, name);
+  }
+  const mapping = await read('improvements/2026-08-10-legacy-future-ideas-migration/improvement.md');
+  assert.equal((mapping.match(/^-/gmu) ?? []).length, 15); // five metadata/result bullets plus ten mapped ideas
+  const active = (await readdir('improvements', { withFileTypes: true })).filter((entry) => entry.isDirectory() && !['archive', '2026-08-10-legacy-future-ideas-migration'].includes(entry.name));
+  assert.equal(active.length, 10);
+  for (const entry of active) {
+    assert.match(await read(`improvements/${entry.name}/improvement.md`), /\*\*Likely owner:\*\* Governance Kit/u);
+    assert.match(await read(`improvements/${entry.name}/evidence.md`), /^# Evidence/mu);
+  }
+  await assert.rejects(() => read('.openspec-kit/templates/future-ideas.md'), /ENOENT/u);
+  await assert.rejects(() => read('roadmaps/future-ideas.md'), /ENOENT/u);
+  await assert.rejects(() => read('roadmaps/future-ideas-brief.md'), /ENOENT/u);
 });
 
 test('representative routing fixtures produce observable route and stop decisions', () => {
@@ -156,4 +230,16 @@ test('representative capture fixtures sanitize, classify, and produce no side ef
     assert.equal(Boolean(packet.finding), fixture.expectPacket);
     assert.ok(packet.recommendation);
   }
+});
+
+test('planning confirmation fixtures preserve the pre-write and implementation boundary', () => {
+  for (const fixture of fixtures.planningConfirmation) assert.deepEqual(planningConfirmation(fixture.input), fixture.expected, fixture.name);
+});
+
+test('improvement effect fixtures require distinct local and draft-PR authority', () => {
+  for (const fixture of fixtures.improvementEffects) assert.deepEqual(improvementEffect(fixture.input), fixture.expected, fixture.name);
+});
+
+test('planning inspects only relevant packets and archives only adopted packets', () => {
+  for (const fixture of fixtures.packetPlanning) assert.deepEqual(packetPlanning(fixture.input), fixture.expected, fixture.name);
 });

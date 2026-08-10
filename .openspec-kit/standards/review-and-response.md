@@ -229,7 +229,8 @@ evidence. It checks:
   documentation;
 - whether the result follows the owner's underlying intent without an
   over-literal or over-broad interpretation;
-- for Plan Review, whether the parent-to-outcome and outcome-to-plan decisions
+- for Plan Review, whether the roadmap/owner objective-to-change-outcome and
+  change-outcome-to-plan decisions
   satisfy the canonical [minimum-sufficiency
   hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result),
   including comparison with any credible simpler complete alternative across
@@ -266,8 +267,16 @@ Complete the material review pass before returning one consolidated response.
 A finding never creates implementation, change, roadmap, or external scope by
 itself. Reject a nonblocking opportunity when it is not useful. Defer it when
 it may be useful but is not part of this result; deferral creates no active
-scope. Preserve it in future ideas, an issue, a roadmap, or a change only
-through that route's separate authority.
+scope. Preserve it as a dated improvement packet only through exact
+local-write authority, or adopt it later through separately authorized roadmap
+or change work. Deferral alone creates neither a packet nor active scope.
+
+When Feedback or agent interpretation could change protected planning
+meaning, assemble the canonical [pre-write
+summary](planning-and-exploration.md#confirm-protected-planning-meaning-before-writing)
+before routing Roadmap Develop or Change Update. Preserve the owner's exact
+confirmation and sequence; general feedback does not approve the interpreted
+protected result.
 
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:

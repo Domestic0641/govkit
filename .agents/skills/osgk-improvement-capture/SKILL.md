@@ -1,51 +1,53 @@
 ---
 name: osgk-improvement-capture
-description: Prepare a sanitized, issue-ready OpenSpec Governance Kit improvement packet from observed project use. Use when an owner asks to capture, report, or hand off a likely Governance Kit problem or product-learning opportunity; never use it to create an issue or mutate files without a separate exact authorization.
+description: Preview and, after exact approval, preserve one privacy-bounded project or Governance Kit improvement packet with no automatic lifecycle effect.
 ---
 
-# Capture a Governance Kit improvement
+# Capture an improvement
 
 ## Qualify and inspect
 
-Read the canonical [reporting guide](../../../.openspec-kit/docs/improvement-reporting.md)
-and [template](../../../.openspec-kit/docs/templates/improvement-report.md).
-Gather only the minimum relevant read-only evidence and classify the
-observation as Governance Kit-owned or project-owned. Governance Kit ownership
-requires evidence that installed Kit behavior or guidance caused the problem.
-Project-owned behavior, configuration, or policy stays with the project's
-current operational or lifecycle owner under
-[Governance](../../../.openspec-kit/GOVERNANCE.md#4-determine-the-mode-and-current-lifecycle-owner).
-Return that route and stop without a Kit packet. It does not automatically
-become a future idea, roadmap item, or change.
+Read the canonical [human guide](../../../.openspec-kit/docs/improvement-reporting.md)
+and packet [proposal](../../../.openspec-kit/docs/templates/improvement-proposal.md),
+[evidence](../../../.openspec-kit/docs/templates/improvement-evidence.md), and
+optional [support-brief](../../../.openspec-kit/docs/templates/improvement-support-brief.md)
+templates. Gather only minimum relevant read-only evidence.
 
-If the evidence supports neither classification, return `unresolved`, name
-the minimum safe investigation, and stop without an official Kit packet or
-repository destination. Do not invent additional ownership categories merely
-to force a handoff.
+Classify type as `defect`, `documentation`, `usability`, `enhancement`, or
+`capability`. Classify likely ownership as `project`, `Governance Kit`, or
+`unresolved`. Project behavior, configuration, policy, and product opportunity
+stay with that project's owner. Installed Kit behavior, distributed guidance,
+or reusable Kit capability may support Governance Kit ownership. If evidence
+supports neither, return the minimum safe investigation and stop without a
+packet write or invented destination.
 
-## Prepare the packet
+## Preview and local write
 
-Only after Governance Kit ownership is supported, apply the canonical
-template. Sanitize credentials, personal data, private repository paths and
-names, proprietary content, and unrelated logs. Separate observed evidence
-from findings and recommendations. If decisive evidence cannot be shared
-safely, state the limitation instead of claiming unsupported reproducibility.
+Sanitize credentials, personal data, private repository paths and identity,
+proprietary content, unrelated logs, and unnecessary detail. Separate direct
+evidence from findings, desired outcome, value, alternatives, and
+recommendations. Preserve unshareable-evidence limitations instead of claiming
+reproducibility.
 
-Return:
+Preview the exact owner, `improvements/YYYY-MM-DD-<short-description>/` path,
+`improvement.md`, `evidence.md`, optional `support-brief.md` and sanitized
+`references/`, content, and effects. Stop for exact local-write approval.
+After approval, create only that packet. The packet remains active until an
+authorized workflow moves it intact to `improvements/archive/` and adds
+`disposition.md` with date, authority, disposition, and destination link.
+Deferral alone leaves it active.
 
-- the likely owner and supporting evidence;
-- a proposed issue title and copyable body;
-- `Domestic0641/openspec-governance-kit` as the official maintenance
-  repository when Governance Kit ownership is supported;
-- labels only when their support is known;
-- limitations and the minimum safe next investigation; and
-- a manual copy route plus an available GitHub-integration route that both
-  require a separate exact owner authorization before submission.
+## Governance Kit draft-PR route
 
-## Stop boundary
+For a sanitized Kit-owned packet, first return a second exact preview naming
+`Domestic0641/openspec-governance-kit`, packet paths, branch, commit message,
+push target, and draft-PR title/body. A separate owner authorization must name
+those exact effects before any remote write. Use a fork branch and draft PR
+only when direct branch permission is unavailable and that fallback is also
+authorized.
 
-Stop after returning the preview. Do not write the packet to disk, create or
-update a GitHub issue, send telemetry, modify either repository, add roadmap or
-change scope, or assume credentials, integration availability, labels, or
-external-write permission. If the owner later requests submission, qualify
-the exact destination and previewed content as a new action.
+Never create a GitHub Issue, push to the default branch, merge, assume
+credentials or write access, or activate roadmap/change scope. Packet capture
+does not authorize implementation, acceptance, release, publication, or
+deployment. If the exact GitHub route cannot be qualified, return manual copy
+instructions and stop.

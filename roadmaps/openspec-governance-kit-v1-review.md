@@ -19,9 +19,9 @@ preserved without semantic rewriting in the
   archives, and a separately authorized Kit branch/draft-PR route. It preserves
   objective, item identity/outcome, sequence, dependencies, package identity,
   Human Acceptance, and release boundaries.
-- **Next route:** Change Update must reconcile the complete OpenSpec plan and
-  return it to Plan Review. The owner-authorized planning sequence stops after
-  Plan Review summarizes the corrected plan; it does not authorize Execute.
+- **Next route:** The corrected plan is Plan-Reviewed and under the owner's
+  Change Execute authority. Completed delivery returns automatically to Change
+  Review; Human Acceptance remains pending after stable independent review.
 - **Excluded effects:** No legacy migration, implementation, GitHub write,
   acceptance, completion, tag, push, publication, deployment, or final roadmap
   transition occurred in Roadmap Develop.

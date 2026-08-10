@@ -53,6 +53,8 @@ Examples:
 | Archived change work | `openspec/changes/archive/` | `osgk-change-complete` |
 | Active multi-change strategy | `roadmaps/` | `osgk-roadmap-develop` and authorized completion effects |
 | Archived strategy | `roadmaps/archive/` | `osgk-roadmap-develop` or authorized completion |
+| Active improvement proposals | `improvements/YYYY-MM-DD-<short-description>/` | `osgk-improvement-capture` after exact local-write approval |
+| Dispositioned improvement proposals | `improvements/archive/` | the authorized adopting or dispositioning workflow |
 
 Create and revise these records only through the applicable change skill or
 `osgk-roadmap-develop`.

@@ -32,6 +32,7 @@ test('entry points route to the single-command guide and retain focused detail',
   assert.match(await readFile('README.md', 'utf8'), /single `osgk` command/u); assert.match(await readFile('.openspec-kit/README.md', 'utf8'), /five actions/u);
   const install = await readFile('.openspec-kit/docs/toolkit-installation.md', 'utf8'); assert.match(install, /contained canary/u); assert.match(install, /no second target-read approval/u);
   const upgrade = await readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8'); for (const pattern of [/recognized-current-assessment\/v1/u, /v1 state/u, /v2 state/u, /current branch is normal/u, /verified checkpoint at `HEAD`/u, /`already-current`/u, /without a mutation plan/u]) assert.match(upgrade, pattern);
-  assert.doesNotMatch(guide, /pack-osgk\.mjs/u);
+  assert.match(guide, /pack-osgk\.mjs \. \/absolute\/path\/to\/package-output/u);
+  for (const phrase of ['Create a brand-new local Git project', 'Install the Governance Kit', 'recognized-current upgrade']) assert.match(guide, new RegExp(phrase, 'u'));
   assert.match(await readFile('docs/release-readiness.md', 'utf8'), /pack-osgk\.mjs/u);
 });

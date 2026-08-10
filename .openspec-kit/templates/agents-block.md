@@ -10,7 +10,8 @@ these triggers or when unsure this kernel permits an action.
 - Classify input as Question, Feedback, or Direction. Question is read-only;
   Feedback requests assessment only; Direction requires qualification, scope,
   permission, and safety.
-- Before looking for a governed frame, classify any requested action.
+- Before looking for a governed frame, the agent classifies any requested
+  action; the user need only state the requested outcome.
   BUILD/CHANGE alters
   source, architecture, governed behavior, defining configuration,
   specifications, workflows, governing policy, or deployment contract and

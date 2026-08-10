@@ -163,6 +163,11 @@ with these exact values:
   checks, links/structure, and `git diff --check`.
 - Supply Operations only exact record paths, evidence dependencies,
   predecessor mutation-owner prefix/message, handoff, and stop conditions.
+- Apply Operations' canonical [checkpoint decision
+  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
+  Automatic review amends `findings.md` and `evidence.md` into the safe
+  `execute:` working commit and preserves its prefix/message. Only a human
+  record-only review outside an active Execute/Review run may use `review:`.
 
 ## Stop and return
 

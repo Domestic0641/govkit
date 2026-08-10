@@ -17,7 +17,7 @@ worktree.
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Understand active strategy | [OpenSpec Governance Kit v1 roadmap](../roadmaps/openspec-governance-kit-v1-roadmap.md) |
-| Review ideas not yet approved for the roadmap | [Future ideas](../roadmaps/future-ideas.md) |
+| Review evidence-backed opportunities not yet adopted | [`improvements/`](../improvements/) |
 
 ## Understand or change the reusable kit
 
@@ -26,7 +26,7 @@ worktree.
 | Use the installed kit | [Kit README](../.openspec-kit/README.md) |
 | Understand governance, permission, and phase boundaries | [Governance contract](../.openspec-kit/GOVERNANCE.md) |
 | Improve documentation | [Documentation-management guide](../.openspec-kit/docs/documentation-management.md) |
-| Prepare a privacy-bounded Governance Kit improvement report | [Improvement-reporting guide](../.openspec-kit/docs/improvement-reporting.md) and [copyable template](../.openspec-kit/docs/templates/improvement-report.md) |
+| Preserve a privacy-bounded project or Governance Kit improvement | [Improvement guide](../.openspec-kit/docs/improvement-reporting.md) and [packet templates](../.openspec-kit/docs/templates/improvement-proposal.md) |
 | Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |

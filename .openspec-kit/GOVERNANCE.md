@@ -84,8 +84,9 @@ Approval, Decision, Phase request, Correction, and Sequence are Direction
 subtypes. None bypasses qualification or grants authority beyond its exact
 target, result, and effects.
 
-Before looking for or reconstructing a governed frame, classify any requested
-action as BUILD/CHANGE or OPERATE. BUILD/CHANGE requires changing source,
+Before looking for or reconstructing a governed frame, the agent classifies
+any requested action as BUILD/CHANGE or OPERATE; the user need only state the
+requested outcome. BUILD/CHANGE requires changing source,
 architecture, governed behavior, defining configuration, specifications, agent
 or workflow definitions, governing operational policy, or deployment contract;
 continue through steps 2–7. OPERATE is ordinary use of an already accepted

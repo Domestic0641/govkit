@@ -25,7 +25,8 @@ promote itself into active scope.
 
 Apply one distinct decision at each boundary: Roadmap Develop minimizes the
 objective-to-sequence relationship; Change Initiate minimizes the roadmap or
-legitimate standalone parent-to-outcome relationship and the outcome-to-plan
+legitimate standalone owner objective-to-change-outcome relationship and the
+change-outcome-to-plan
 relationship; Plan Review independently challenges those latter two planning
 decisions and compares at least one credible simpler complete alternative when
 one exists. For roadmap-linked plans it also verifies alignment with the

@@ -94,7 +94,7 @@ with these exact values:
    packet and later validate its returned identity and output contract. The
    reviewer remains read-only and one-shot.
 4. Apply the shared Stage 1 inspection checklist, including its Plan Review
-   parent-to-outcome, outcome-to-plan, and credible simpler-complete-
+   roadmap/owner objective-to-change-outcome, change-outcome-to-plan, and credible simpler-complete-
    alternative check. Preserve reviewer and Explore findings with stable
    labels, sources, evidence, limitations, remedies, and affected surfaces.
    Send eligible supplied human input directly to Stage 2 under its original
@@ -139,6 +139,12 @@ with these exact values:
 - Allow one newly introduced/exposed-defect batch, then stop.
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.
+- For a feedback-derived protected-meaning correction, return the confirmed
+  correction, final requirements/design/tasks, preserved meaning, roadmap,
+  evidence/acceptance, and execution consequences. Stop before Change Execute
+  unless exact prior authority already approved that final meaning and the
+  Execute-after-stable-review sequence; plan stability supplies no execution
+  authority.
 
 ## Writes, validation, and checkpoint
 
@@ -154,6 +160,10 @@ with these exact values:
   paths, evidence dependencies, the source workflow's commit prefix/message,
   handoff, and stop conditions. Shared Stage 2 may add records to the current
   safe commit; isolated Stage 1 cannot.
+- Apply Operations' canonical [checkpoint decision
+  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
+  During an automatic plan run, amend the safe mutation-owner working commit;
+  `review:` is only for a human record-only review outside an active run.
 
 ## Stop and return
 

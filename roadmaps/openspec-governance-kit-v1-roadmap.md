@@ -105,9 +105,9 @@ evidence-backed near-term consumer.
   working kit in production repositories. The unimplemented
   `add-change-fast-workflow` plan was cancelled under an explicit one-time
   override, without synchronizing its delta specifications or claiming
-  completion. Its rationale remains in the legacy Future Ideas files and Git
-  history; item 11 must migrate that useful content into dated improvement
-  packets before removing the legacy surfaces.
+  completion. Its rationale is preserved in the dated
+  [migration packet](../improvements/2026-08-10-legacy-future-ideas-migration/)
+  and Git history; the retired Future Ideas surfaces are no longer active.
 - The accepted governance-intake, unified-review, OpenSpec 1.8 adoption,
   installation, and toolkit-upgrade outcomes now supply the first real
   consumer loop. Upgrade proved that one utility can create/install, install,
@@ -663,9 +663,9 @@ evidence-backed near-term consumer.
 
 ## Uncommitted improvement candidates
 
-The following are not active V0.1 commitments. Item 11 must migrate their
-durable value, research, and reconsideration evidence from the legacy Future
-Ideas files into dated improvement packets before deleting those files:
+The following are not active V0.1 commitments. Their durable value, research,
+and reconsideration evidence is preserved as dated active packets under
+[`improvements/`](../improvements/):
 
 - enhanced project exploration as the first major post-launch decision-quality
   improvement;
@@ -687,7 +687,7 @@ Ideas files into dated improvement packets before deleting those files:
 - Treat minimum sufficiency as a hierarchy, not a synonym for small patches.
   Roadmap Develop minimizes the sequence against the objective; Change
   Initiate challenges the outcome against its roadmap or legitimate standalone
-  parent and minimizes the plan against the settled outcome; Plan Review
+  owner objective and minimizes the plan against the settled outcome; Plan Review
   independently challenges both levels. Keep one canonical doctrine in the
   smallest existing shared owner and use thin workflow references.
 - When an applicable active roadmap exists, classify proposed durable work
@@ -728,8 +728,9 @@ Ideas files into dated improvement packets before deleting those files:
   tasks, predated the current `osgk-*` workflow architecture and accepted
   installation/upgrade baselines, claimed no roadmap parent, and was
   strict-invalid because four `MODIFIED` deltas omitted accepted scenarios.
-  Its research remains in immutable Git evidence and the legacy Future Ideas
-  surfaces pending item-11 migration. After launch, initiate a new roadmap-
+  Its research remains in immutable Git evidence and the dated
+  [exploration packet](../improvements/2026-08-10-enhanced-project-exploration/).
+  After launch, initiate a new roadmap-
   driven exploration outcome
   from current contracts rather than restoring, executing, or cosmetically
   validating the obsolete plan.
