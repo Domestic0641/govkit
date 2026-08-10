@@ -1113,3 +1113,59 @@ claimed.
   automated creation/helper cancellation plus post-approval failure coverage,
   this completes task 7.8 and supports Human Acceptance 4 after Change Review.
   Formal Human Acceptance remains unclaimed.
+
+## Owner-observed legacy-repository refusal
+
+- **Target baseline:** The owner freshly cloned the real `dagster-etl`
+  repository at `/home/ubuntu/Dev/dagster-etl`. Before invocation it was clean
+  on `master` at commit
+  `2b50552921517ed5b3c13839c5a2fcd2a872dc48`, tree
+  `b27559760cdb4e17aa9bd8a2475299224cc1e94b`, with one worktree and the
+  preserved `origin` remote. It contains legacy Roadmap Kit/OpenSpec workflow
+  variants under `.agent`, `.agents`, `.cline`, and `.codex`, plus
+  `.roadmap-kit`, while current Governance Kit install state and managed
+  Governance paths are absent.
+- **Invocation/result:** The owner invoked final artifact
+  `domestic0641-osgk-0.3.0.tgz` against that exact target. Package/source
+  verification and the contained generation canary passed. Assessment returned
+  `unsupported` / `unsupported` with exact reason
+  `git-transform-attribute`; the utility displayed no mutation disclosure or
+  approval prompt and reported successful removal of its temporary source
+  clone.
+- **Independent preservation proof:** After invocation the target remained
+  clean on `master` at the identical commit and tree, with the identical
+  `origin`, single worktree, and absent current-kit state and Governance paths.
+  No repair, cleanup, migration, checkpoint, remote edit, or other target
+  mutation occurred.
+- **Disposition:** Task 7.6 is complete and supplies the safe legacy refusal
+  observation for Human Acceptance 3 and 4 after Change Review. The result
+  demonstrates fail-closed behavior; it does not promise messy migration or
+  claim formal Human Acceptance.
+
+## Final execution reconciliation
+
+- **Outcome completeness:** Tasks 6.5 and 7.3–7.8 are complete. Owner-observed
+  evidence now covers create-and-install, existing-repository install,
+  already-current no-op, unsupported legacy refusal, declined mutation, and a
+  safe preflight failure. Finance separately proves a legitimate governed
+  post-upgrade lifecycle. These observations prepare Human Acceptance 1–4 but
+  do not claim it before Change Review.
+- **Final validation:** The first final-suite run passed 61 tests and exposed
+  one shared bootstrap-fixture setup failure affecting eight tests: after the
+  final launcher bytes were already committed, recopying those same bytes left
+  no tree change for the synthetic fixture release commit. The fixture commit
+  helper was corrected to permit an intentional empty release commit; no
+  package or production behavior changed. The complete rerun then passed all
+  69/69 tests. Strict OpenSpec validation passed and `git diff --check` found
+  no whitespace error.
+- **Boundary confirmation:** The final package remains the immutable artifact
+  from source commit `92e7de84c4ecc36d3c4f617346e5fbc816edc1e8` and tree
+  `ecccf556ba73b86a307f1b1050d0be442d456aa9`; the test-only fixture correction
+  does not replace or amend it. Execution added no messy-migration machinery
+  and did not mutate another active change. No acceptance, completion,
+  archive, target cleanup/repair, push, publication, or deployment is claimed.
+- **Disposition:** Task 7.9 and Change Execute delivery are complete. The
+  reviewable state consists of the approved implementation checkpoints, final
+  immutable package evidence, Finance proof, owner-observed outcome evidence,
+  and this bounded test-harness correction. Control passes automatically to
+  Change Review Preflight.

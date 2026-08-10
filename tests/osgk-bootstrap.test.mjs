@@ -9,7 +9,7 @@ import { acquireSource, escapeTerminal, makeDisclosure, runBootstrap, safeOwnedC
 
 let root; let source; let packageRoot; let tarball; let firstSourceCommit;
 function run(cwd, command, ...args) { return execFileSync(command, args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' } }).trim(); }
-function commit(rootPath, message) { run(rootPath, 'git', 'add', '-A'); run(rootPath, 'git', '-c', 'user.name=Bootstrap Test', '-c', 'user.email=bootstrap@example.invalid', 'commit', '-q', '-m', message); return run(rootPath, 'git', 'rev-parse', 'HEAD'); }
+function commit(rootPath, message) { run(rootPath, 'git', 'add', '-A'); run(rootPath, 'git', '-c', 'user.name=Bootstrap Test', '-c', 'user.email=bootstrap@example.invalid', 'commit', '--allow-empty', '-q', '-m', message); return run(rootPath, 'git', 'rev-parse', 'HEAD'); }
 async function initTarget(path, content = 'product\n') { await mkdir(path); run(path, 'git', 'init', '-q', '--initial-branch=main'); await writeFile(join(path, 'README.md'), content); commit(path, 'baseline'); }
 async function extract(archive, name) { const destination = join(root, name); await mkdir(destination); run(destination, 'tar', '-xzf', archive); return join(destination, 'package'); }
 function approving(targetChoice) { let count = 0; return { get count(){return count;}, isTTY: true, async chooseTarget(){ if (!targetChoice) throw new Error('unexpected target prompt'); return targetChoice; }, async approve(){ count += 1; return 'approve'; } }; }
