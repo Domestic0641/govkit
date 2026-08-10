@@ -47,7 +47,8 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   checkout/common-Git state.
 - Publish `.openspec-kit/docs/getting-started.md` with exact commands for new
   local creation/install, existing clean install, and recognized-current
-  upgrade. Publish focused upgrade detail at
+  upgrade, including the successful `already-current` result when the same
+  exact release is invoked again. Publish focused upgrade detail at
   `.openspec-kit/docs/toolkit-upgrade.md` and update all entry links.
 - Add one locally packable `@domestic0641/osgk` bootstrap utility. One `npx`
   invocation asks for or accepts the target, creates and verifies an exact
@@ -59,6 +60,11 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   mutation boundary, delegates installation/upgrade to the existing Toolkit
   Sync engine, verifies each local checkpoint, and safely removes its temporary
   clone. Registry publication remains a separate external action.
+- Treat a fully valid v2 installation whose recorded source commit and tree
+  exactly equal the incoming verified release as `already-current`. Report a
+  successful no-op without a mutation disclosure, approval prompt, write, or
+  checkpoint; source equality without valid v2 recognition remains
+  unsupported.
 - Constrain the locally packed artifact to four exact regular files, no npm
   lifecycle scripts or dependencies, fixed size ceilings, and a source bundle
   whose declared refs and reachable-object closure are exact. Invoke the local
@@ -129,19 +135,24 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   before writes; project and Git state remain within approved effects; failed
   checkpoints never become successful installation state.
 
-### Automated Evidence 3: Three quickstart paths are executable
+### Automated Evidence 3: Installer outcomes are executable
 
 - **Check:** Pack the bootstrap locally, invoke it through `npx` against a new
-  local target, existing clean target, and valid recognized-current target,
-  and separately exercise helper assessment/apply integrations.
+  local target, existing clean target, older valid recognized-current target,
+  exact-release valid v2 target, and unsupported target, and separately
+  exercise helper assessment/apply integrations. Exercise cancellation at
+  both creation and helper mutation gates and representative preflight and
+  post-approval failures.
 - **Expected result:** No target needs GitHub, source and target remain distinct,
   no environment variable or manual helper argument is required, the temporary
   clone remains outside the target and is safely removed, route recommendation
   is correct, direct branch is normal, worktree isolation is explicit,
   assessment needs no second read approval, and mutation still stops for exact
-  approval. This proves one-command behavior after acquisition of the verified
-  local tarball; it does not claim registry discovery, publication, or internet
-  delivery.
+  approval. The exact-release target returns `already-current` with exit zero,
+  no prompt, write, or checkpoint. Unsupported, cancelled, and failed outcomes
+  preserve their specified boundaries and diagnostics. This proves one-command
+  behavior after acquisition of the verified local tarball; it does not claim
+  registry discovery, publication, or internet delivery.
 
 ### Automated Evidence 4: Finance closes the real upgrade loop
 
@@ -163,9 +174,13 @@ that loop and is deferred to the messy/variant-upgrade future idea.
 
 ### Human Acceptance 1: The three pathways are clear
 
-- **Observation:** The owner invokes the single utility and reviews its target
-  selection, route recommendation, prompts, assessment behavior, mutation
-  stop, temporary-source cleanup, and expected result for all three paths.
+- **Observation:** The owner invokes the single utility for all three paths
+  and reviews target selection, route recommendation, prompts, assessment
+  behavior, mutation stop, temporary-source cleanup, and expected result. The
+  new-project observation is a standalone real run against a genuinely absent
+  path: approve project creation and then installation, verify a clean local
+  `main` repository with exactly the creation and installation checkpoints,
+  and verify that no remote was created.
 - **Expected result:** A new owner can create/install locally, install into an
   existing clean repo, or upgrade a recognized current repo without GitHub or
   redundant read approval.
@@ -180,3 +195,34 @@ that loop and is deferred to the messy/variant-upgrade future idea.
   it was safe, where mutation authority began, and whether the single-command
   experience is suitable for repeated use.
 - **Timing:** After stable Change Review and before acceptance.
+
+### Human Acceptance 3: Legacy state refuses safely
+
+- **Observation:** The owner invokes the same utility against one clean,
+  committed repository containing a known legacy Governance Kit state. Review
+  the unsupported recommendation, reason and cleanup message, then compare
+  branch, `HEAD`, status, tracked path identities, remotes, and worktree state
+  with the pre-invocation checkpoint.
+- **Expected result:** The utility performs bounded assessment, requests no
+  mutation approval, reports that legacy/messy migration is outside this
+  release, removes its verified temporary source, and leaves the target exactly
+  unchanged. Any later manual cleanup remains a separate governed change.
+- **Timing:** After stable Change Review and before acceptance. A matching
+  supporting owner observation collected during execution may be preserved if
+  review leaves its behavior and evidence dependencies unchanged.
+
+### Human Acceptance 4: Every user-visible outcome is understandable
+
+- **Observation:** Through the final verified package, the owner observes
+  successful create-and-install, install, and upgrade; the `already-current`
+  no-op; unsupported legacy refusal; one declined existing-target mutation;
+  and one representative safe preflight failure in a disposable target. The
+  already-current run uses a clean valid v2 installation of that exact package.
+- **Expected result:** Each run ends with one unambiguous outcome and route or
+  error code. Success creates only its approved checkpoints; already-current
+  exits successfully without approval or mutation; unsupported requests no
+  mutation approval; cancellation preserves all unapproved effects; failure
+  identifies the failed boundary and follows its documented recovery rule.
+- **Timing:** After stable Change Review and before acceptance. The completed
+  Finance upgrade may supply the upgrade observation if review preserves its
+  behavior and evidence dependencies.

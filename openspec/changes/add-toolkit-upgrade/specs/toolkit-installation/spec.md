@@ -344,6 +344,11 @@ owner obtains one verified local package tarball:
 3. assess and upgrade an existing valid recognized current kit installation
    from the trusted incoming source.
 
+The third pathway SHALL also document repeat invocation against a fully valid
+v2 installation of the exact incoming release: it reports
+`already-current`, exits successfully, requests no mutation approval, writes
+nothing, and creates no checkpoint.
+
 The new-project route SHALL fail if the chosen target exists, avoid
 overwriting files, and make the initial commit with command-scoped Git identity
 instead of changing global configuration. Commands SHALL keep source/target
@@ -369,6 +374,10 @@ experience from unproved registry discovery, publication, or internet delivery.
 #### Scenario: Owner has existing kit state
 - **WHEN** the same utility finds a valid recognized current installation
 - **THEN** the third command block reaches read-only upgrade assessment without another read approval and stops before exact mutation approval
+
+#### Scenario: Owner repeats the exact installed release
+- **WHEN** the same utility finds a fully valid v2 installation whose source commit and tree equal the incoming package
+- **THEN** the quickstart identifies the successful `already-current` no-op, no mutation prompt, and unchanged target as the expected result
 
 #### Scenario: Owner has unsupported kit state
 - **WHEN** the target is legacy, damaged, partial, ambiguous, Roadmap Kit based, locally divergent, or otherwise unsupported
@@ -443,7 +452,13 @@ blocking invariant failure; an unignored nested clone SHALL never be created.
 
 After source qualification, the utility SHALL classify the target and display
 one recommendation: create-and-install, install, recognized-current upgrade,
-or unsupported. For an absent target whose parent is safe, the utility SHALL
+already-current, or unsupported. `Already-current` SHALL require a fully valid
+recognized v2 installation whose recorded source commit and tree exactly equal
+the incoming verified release. It SHALL be a successful no-op with exit status
+zero and SHALL present no mutation disclosure, request no approval, write no
+target byte, and create no checkpoint. Matching source fields without complete
+valid v2 recognition SHALL remain unsupported. For an absent target whose
+parent is safe, the utility SHALL
 first disclose and require exact approval for an unpredictable owned sibling
 staging path, final directory creation by atomic rename, Git initialization on
 `main`, one minimal project `README.md`, and one initial commit made with
@@ -459,12 +474,14 @@ separate approval for new-project mutation and the subsequently knowable
 install plan.
 
 For an existing target, the utility SHALL perform the invocation-authorized
-source lifecycle, canary, and assessment without additional prompts, then show
-one concise plan containing the recognized route, source and predecessor
-identity, both plan IDs, ordered target effects, validation, local checkpoint,
-failure behavior, and recovery boundary. It SHALL require an interactive exact
-confirmation of each displayed mutation plan before its writes. Cancellation
-and unsupported results SHALL leave all not-yet-approved effects unchanged.
+source lifecycle, canary, and assessment without additional prompts. For a
+mutation-eligible install or upgrade, it SHALL then show one concise plan
+containing the recognized route, source and predecessor identity, both plan
+IDs, ordered target effects, validation, local checkpoint, failure behavior,
+and recovery boundary. It SHALL require an interactive exact confirmation of
+each displayed mutation plan before its writes. Already-current SHALL return
+without such a plan or confirmation. Cancellation and unsupported results
+SHALL leave all not-yet-approved effects unchanged.
 Target mutation SHALL require an interactive TTY confirmation bound to the
 displayed canonical target and exact creation facts or both helper plan IDs and
 ordered effects. The utility SHALL reject `--yes`, piped blanket approval,
@@ -500,8 +517,12 @@ The utility SHALL not alter npm cache state itself and SHALL disclose that
 ordinary `npx` cache behavior is outside clone cleanup.
 
 #### Scenario: One command recommends the route
-- **WHEN** an owner verifies and invokes the acquired local `osgk` package and identifies a new, clean existing, valid current, or unsupported target
-- **THEN** the utility verifies its temporary exact source and reports respectively create-and-install, install, recognized-current upgrade, or unsupported without requiring source preparation or environment variables
+- **WHEN** an owner verifies and invokes the acquired local `osgk` package and identifies a new, clean existing, older valid current, exact-release valid v2, or unsupported target
+- **THEN** the utility verifies its temporary exact source and reports respectively create-and-install, install, recognized-current upgrade, already-current, or unsupported without requiring source preparation or environment variables
+
+#### Scenario: Exact incoming release is already installed
+- **WHEN** the target is a fully valid recognized v2 installation whose recorded source commit and tree equal the verified incoming package
+- **THEN** the utility reports `already-current`, exits successfully without a mutation disclosure or approval prompt, leaves branch, `HEAD`, index, status, refs, remotes, worktrees, and all target bytes unchanged, creates no checkpoint, and safely removes its temporary source clone
 
 #### Scenario: Owner creates a project based on the kit
 - **WHEN** the owner selects an absent safe target, approves the exact project-creation disclosure, and then approves the resulting exact clean-install plan
@@ -526,3 +547,7 @@ ordinary `npx` cache behavior is outside clone cleanup.
 #### Scenario: Packed input or terminal text is hostile
 - **WHEN** the acquired package has an unallowlisted entry, executable npm metadata, an oversize component, an extra bundle ref or object, or owner-controlled terminal control text
 - **THEN** the utility fails closed before mutation or renders a visibly escaped canonical disclosure whose fresh approval remains bound to the recomputed plan
+
+#### Scenario: Every terminal outcome is covered
+- **WHEN** bootstrap acceptance evidence is completed
+- **THEN** automated tests exercise successful create-and-install, install, and upgrade; already-current; unsupported; cancellation at project-creation and helper-mutation gates; one preflight failure; and one post-approval failure, while owner observation covers each meaningful route plus representative cancellation and safe failure behavior

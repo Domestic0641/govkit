@@ -20,6 +20,7 @@ new local repo ─┐
 existing clean ─┼─> install recorded release ─> recognized-current upgrade
                 ┘
 
+valid v2 at exact incoming source ─> already current; successful no-op
 legacy / damaged / partial / divergent ─> unsupported; future messy upgrade
 ```
 
@@ -42,6 +43,8 @@ overlaps workflow inventory and must requalify after this change executes.
 - Provide one interactive command that obtains the exact source, identifies
   the target, recommends the eligible route, preserves exact mutation gates,
   and completes and verifies the approved operation.
+- Make repeat invocation against the exact valid installed release an
+  idempotent successful no-op.
 
 **Non-Goals:**
 
@@ -137,8 +140,10 @@ npm cache is disclosed but is not the source clone or a cleanup target.
 
 Invocation authorizes this bounded bootstrap lifecycle and the contained
 generation canary so the next human decision is meaningful: after assessment,
-the coordinator recommends create/install, install, upgrade, or unsupported
-and displays the exact plan in plain language. For an absent target, it first
+the coordinator recommends create/install, install, upgrade, already-current,
+or unsupported. It displays an exact plan in plain language only for a
+mutation-eligible route; already-current reports its verified no-op without a
+mutation disclosure or approval. For an absent target, it first
 obtains approval for an owned sibling staging path, atomic final target rename,
 `main` Git initialization, a minimal README, and a command-scoped-identity
 initial commit. It builds and verifies that repository in the same-filesystem
@@ -187,7 +192,8 @@ Drift returns to a fresh invocation-authorized assessment.
 | Input | Handling |
 | --- | --- |
 | Valid installed state v1 with authoritative linked source evidence | Verify the bounded evidence graph; assess and emit v2 after approved success. |
-| Valid installed state v2 | Interpret and upgrade under v2 rules. |
+| Valid installed state v2 at an older source | Interpret and upgrade under v2 rules. |
+| Valid installed state v2 whose source commit/tree equal the incoming release | Report `already-current`; no plan, approval, write, or checkpoint. |
 | Malformed v1/v2 or unsupported future schema | Fail closed without mutation. |
 | Legacy, Roadmap Kit, damaged, partial, missing, ambiguous, or divergent state | Unsupported by this release; defer messy migration. |
 
@@ -244,7 +250,7 @@ only after the governing skill creates and verifies the approved checkpoint at
 target `HEAD`. Checkpoint failure leaves dirty state plus an exact ledger;
 every later consumer fails closed and recovery needs new authority.
 
-### Publish and test three exact pathways
+### Publish and test every terminal outcome
 
 Make the single locally packed utility the primary entry point in
 `.openspec-kit/docs/getting-started.md` for:
@@ -259,7 +265,18 @@ assessment, mutation approval, replay, topology, checkpoint success,
 unsupported-state stop, and recovery. Update source/kit README and docs index
 links. Execute the locally packed command directly; test helper mechanics
 separately; use a fresh reader and Human Acceptance for target selection,
-recommendation, prompt/gate comprehension, and temporary cleanup.
+recommendation, prompt/gate comprehension, and temporary cleanup. Make the
+owner-observed absent-target create-and-install run independently check its two
+checkpoints and lack of a remote. Also run the utility against one clean,
+committed known-legacy kit repository and prove an unsupported result leaves
+its Git and managed state unchanged without entering messy migration. Run the
+same final package again against a clean valid v2 target at its exact source
+commit/tree and prove `already-current` exits successfully without presenting
+a mutation disclosure or changing Git. Automated coverage SHALL exercise all
+terminal outcomes: successful create-and-install/install/upgrade,
+already-current, unsupported, cancellation at both mutation gates, preflight
+failure, and post-approval failure. Human observation SHALL cover the five
+meaningful routes plus one cancellation and one safe representative failure.
 
 ### Sequence source and Finance proof without hidden authority
 

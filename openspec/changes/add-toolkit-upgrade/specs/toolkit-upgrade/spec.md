@@ -98,6 +98,11 @@ missing, conflicting, or unavailable, assessment SHALL fail closed.
 
 This change SHALL consume a valid v1 installed state as the supported
 predecessor and emit v2 state after success. Valid v2 state SHALL use v2 rules.
+A fully valid recognized v2 installation whose recorded source commit and tree
+equal the exact incoming verified release SHALL return `already-current` as a
+successful no-op before plan disclosure or mutation approval. It SHALL make no
+target write or checkpoint. Source equality SHALL NOT bypass any v2 state,
+checkpoint, public-plan, ancestry, or managed-surface validation.
 Malformed v1/v2, unsupported future versions, missing or uncheckpointed state,
 recognized legacy, damaged, partial, ambiguous, Roadmap Kit, or locally
 divergent wrapper state SHALL fail closed without an upgrade plan or mutation
@@ -108,6 +113,10 @@ dispositions, arbitrary repair, or generic migration.
 #### Scenario: Valid current predecessor is recognized
 - **WHEN** installed state, checkpoint, provenance, payload, integration, managed block, and skill inventory satisfy the supported current contract
 - **THEN** assessment may produce an exact recognized-current upgrade plan
+
+#### Scenario: Valid v2 target already contains the incoming release
+- **WHEN** complete v2 recognition succeeds and the recorded installed source commit and tree equal the incoming release commit and tree
+- **THEN** assessment reports `already-current` without constructing a mutation plan, requesting approval, writing the target, or creating a checkpoint
 
 #### Scenario: Project commits follow installation
 - **WHEN** the recognized result checkpoint is an ancestor of current `HEAD` and later commits change only project-owned paths

@@ -804,3 +804,100 @@ claimed.
   its limitation. No evidence item is waived. Registry publication, push,
   deployment, GitHub Release creation, and product work remain not authorized,
   not performed, and not evidence for this change.
+
+## Owner-requested additional real-use tests
+
+- **Source/direction:** During execution, after the successful Finance upgrade,
+  the owner required additional owner-run tests for a messy repository with a
+  legacy kit, creation of a brand-new repository, repeat invocation against the
+  latest installed release, and at least one test of every installer outcome.
+- **Stage 2 disposition:** `accept`; bounded plan correction. Brand-new local
+  creation was already implemented, covered by Automated Evidence 3, and
+  included generally in Human Acceptance 1, but it lacked a standalone task
+  with exact owner-visible checkpoint and no-remote evidence. Legacy refusal
+  was specified and automated but was not an explicit owner-run acceptance
+  scenario. Exact-release repeat invocation exposed one missing production
+  behavior: a valid v2 target at the identical source should report a
+  successful `already-current` no-op instead of proposing another checkpoint.
+  Adding that narrow idempotence behavior and an outcome-complete acceptance
+  matrix preserves the same product loop, roadmap fit, permissions, and
+  explicit messy-migration exclusion; it adds no migration mechanism.
+- **Test A — brand-new repository:** Pending. Use the final verified package
+  with a genuinely absent owner-selected local path. Record both displayed
+  plans and approvals, creation/install checkpoints, `main`, clean state, no
+  remote, source separation, and temporary cleanup. Formal disposition remains
+  Human Acceptance 1 after stable Change Review.
+- **Test B — known legacy refusal:** Pending. Use a clean committed owner-named
+  repository whose legacy marker/state is known before invocation. Record the
+  unsupported class/reason and cleanup, plus before/after branch, `HEAD`, clean
+  status, tracked identities, remotes, and worktree facts. Do not inspect
+  unrelated product content, approve mutation, repair, clean, or invoke messy
+  migration. Formal disposition is Human Acceptance 3 after stable Change
+  Review.
+- **Test C — existing clean install:** Pending. Use the final package with a
+  clean committed local repository without the kit. Record its exact plan and
+  approval, single installation checkpoint, clean state, preservation, no
+  remote requirement, and temporary cleanup.
+- **Test D — already current:** Pending implementation and final packaging.
+  Invoke the exact package a second time against its clean valid v2 result and
+  record exit zero, `already-current`, no mutation disclosure or approval,
+  unchanged Git/bytes, no checkpoint, and temporary cleanup.
+- **Test E — cancellation and safe failure:** Pending. In disposable targets,
+  record one declined existing-target mutation and one representative preflight
+  failure. Automated evidence separately covers both cancellation gates and a
+  representative post-approval failure.
+- **Live Finance probe limitation:** A repeat invocation of package source
+  `ea1847e349ae540bc2b724ea8c759840e93134f6` against Finance returned
+  `unsupported/repository-not-clean` because the owner had begun concurrent
+  work there. Temporary cleanup succeeded and no mutation occurred. This is
+  evidence of the dirty-state refusal only; it is not an already-current test,
+  and the concurrent target was not inspected further or changed.
+- **Invalidation/preservation:** The Finance checkpoint and successful upgrade
+  observation remain valid. Adding `already-current` invalidates the prior
+  package as the final public interface and extends Automated Evidence 3,
+  documentation coherence, final execution completeness, and Human Acceptance.
+  A successor source checkpoint and package are required; depended-on source
+  and Finance checkpoints SHALL NOT be amended. Human Acceptance remains
+  unclaimed.
+- **Return route:** Change Update must checkpoint only this acceptance/evidence
+  correction and return it to bounded Plan Review. Stable review returns to
+  Change Execute for tasks 6.5 and 7.3–7.9, then Change Review.
+
+### Bounded Plan Review return
+
+- **Review baseline and packet:** Automatic Plan Review received successor
+  `f36f8b8` over immutable base `3df1b0d`, limited to the six corrected plan
+  and evidence paths, the `already-current` behavior, and the explicit
+  installer-outcome acceptance matrix. Prior implementation and Finance proof
+  were evidence dependencies, not review mutation scope.
+- **Preflight:** Coverage `bounded`; rigor `Focused challenge`; Stage 1
+  context-integrated. The change is narrow, reversible, directly testable, and
+  preserves roadmap item 10, the three initial pathways, authority boundaries,
+  and the messy-migration exclusion. No isolated reviewer was required.
+- **Review Finding 1:** The bootstrap requirement specified
+  `already-current`, but the command-first quickstart requirement did not yet
+  require that repeat-invocation result to be documented. Stage 2 disposition:
+  `accept`, exact plan correction under the owner's outcome-complete direction;
+  add the quickstart clause/scenario, reconcile proposal wording, and restrict
+  mutation-plan disclosure language to install/upgrade routes so the no-prompt
+  contract is unambiguous. No other behavior, roadmap, permission, or
+  implementation effect changes.
+- **Archive applicability:** OpenSpec 1.8.0 reports the affected requirements
+  as `ADDED`; direct inspection found no accepted counterpart or scenario set
+  to preserve or replace. Strict validation agreed.
+- **Bounded recheck:** The consolidated correction makes quickstart wording,
+  bootstrap routing, v2 recognition, plan disclosure, tasks, and acceptance
+  agree: only a completely recognized exact-source v2 target receives
+  `already-current`; mutation-eligible install/upgrade routes alone receive a
+  mutation plan; invalid equal-source state remains unsupported. No additional
+  material finding remains.
+- **Evidence and acceptance preview:** Automated Evidence 1–2 and the completed
+  Finance upgrade portion of Evidence 4 remain supported. Automated Evidence 3
+  and the affected documentation portion of Evidence 5 require task 7.3 and a
+  successor package. Human Acceptance 1–4 remain unclaimed; the Finance
+  walkthrough may support only its preserved upgrade observation.
+- **Stage 2 result:** `stable`. The correction remains aligned with roadmap
+  item 10 and changes no authority, remote, publication, recovery, or messy-
+  migration boundary. Return to Change Execute under the existing owner
+  authority for tasks 6.5 and 7.3–7.9; completed delivery then returns to
+  Change Review.
