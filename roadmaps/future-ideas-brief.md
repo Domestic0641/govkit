@@ -7,6 +7,14 @@ document. Nothing in this brief is an approved active-roadmap commitment.
 Activation requires either explicit requalification of an existing plan or
 development and approval of the applicable roadmap result.
 
+Current correction: enhanced exploration remains valuable, but the active
+`strengthen-project-exploration` plan is obsolete and strict-invalid rather
+than a candidate for Change Update. Its complete record is preserved at
+immutable Git commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949`.
+References below to preserving or requalifying the live plan are historical;
+after V0.1, Roadmap Develop must shape a new outcome from current contracts and
+real-use evidence.
+
 ## Session audit disposition
 
 This audit preserves every useful idea raised by the streamlined-governance
@@ -394,27 +402,23 @@ This is a research-backed candidate sequence, not an approved roadmap.
   development; the external guidance and measured model behavior are
   time-sensitive.
 
-## Requalify project exploration after the streamlined core
+## Rebuild project exploration after V0.1
 
 - **Possible value:** Give owners one proportional, grounded, read-only way to
   challenge a premise, investigate current project and primary evidence,
   compare credible alternatives and build-versus-reuse choices, and hand
   consequential reasoning to the applicable planning workflow without making
   simple questions ceremonial.
-- **Current disposition:** Preserve the complete pending
-  [`proposal`](../openspec/changes/strengthen-project-exploration/proposal.md),
-  [`design`](../openspec/changes/strengthen-project-exploration/design.md), and
-  [`research`](../openspec/changes/strengthen-project-exploration/research.md)
-  as the detailed planning record. Cataloging this idea does not activate,
-  approve, cancel, or amend that plan.
-- **Why not now:** The plan predates the streamlined intake and review
-  architecture. Its combined planning-and-exploration standard, proposed
-  direct `explore-develop` wrapper, consumer responsibilities, skill
-  inventory, and isolation assumptions must be reconciled with accepted Items
-  6 and 7 and with real installed use.
-- **Related objective:** The current V1 roadmap deliberately keeps this plan
-  outside its active minimum sequence. Installation supplies the evidence gate
-  rather than an automatic successor transition.
+- **Current disposition:** Preserve the complete planning record at immutable
+  Git commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949`. Cataloging this
+  idea does not activate, approve, repair, abandon, or complete the live plan.
+- **Why not now:** The plan predates the current `osgk-*` workflow architecture,
+  accepted installation and upgrade, roadmap-first admission, and the shared
+  minimum-sufficiency doctrine it should consume. Repairing it before real use
+  would delay launch and retain the wrong planning baseline.
+- **Related objective:** The current V1 roadmap keeps enhanced exploration
+  outside the launch critical path. V0.1 use supplies the evidence gate for a
+  new roadmap-driven outcome rather than an automatic successor transition.
 
 ### Decisions to preserve
 

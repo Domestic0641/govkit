@@ -11,6 +11,47 @@
   completion, receive safe upgrades, and turn real use into evidence-led
   improvements without taking ownership of consumer-project work.
 
+## Next usable state
+
+V0.1 is the first source release from which a project owner can install the
+kit or upgrade a recognized current installation, use the normal governed
+lifecycle for project development, and operate already accepted project
+capabilities without entering Governance Kit development. The release must:
+
+- apply one shared minimum-sufficiency doctrine at the roadmap, change-outcome,
+  complete-plan, and review boundaries without duplicating a scope checklist;
+- prefer an applicable active roadmap for new durable work while preserving an
+  explicit, informed owner choice to proceed standalone;
+- let an installed user turn an observed Governance Kit problem into a
+  sanitized, evidence-backed, issue-ready report without telemetry, automatic
+  kit mutation, or automatic roadmap or change promotion;
+- keep useful deferred ideas durable but outside active strategy until Roadmap
+  Develop qualifies and the owner approves them;
+- present one internally consistent product, distribution, getting-started,
+  validation, and release identity tied to an immutable source commit; and
+- have no known invalid active plan presented as current work and no
+  unexplained failing supported source check.
+
+Installation, recognized-current upgrade, and a real installed governed
+lifecycle are already accepted foundations. V0.1 does not require enhanced
+exploration, automated issue creation, generalized legacy migration, release
+automation, telemetry, or a new runtime or lifecycle phase.
+
+## Governing strategic principle
+
+Prefer the minimum sufficient outcome on the shortest credible path to the
+next usable state. A minimum sufficient outcome is the smallest independently
+valuable, safe, complete, and honestly provable result needed to materially
+advance its parent objective. Each roadmap item must justify itself against
+the objective; each planned change outcome against its roadmap item or
+legitimate standalone owner objective; and each requirement, design choice,
+task, safeguard, document, proof, and acceptance obligation against the
+approved change outcome. Required dependency closure, correctness, security,
+permissions, recovery, documentation, and truthful proof remain mandatory.
+Optional generality, compatibility or migration breadth, infrastructure,
+abstraction, and future extensibility require a current requirement or an
+evidence-backed near-term consumer.
+
 ## Evidence and constraints
 
 - This roadmap is the only canonical roadmap-layer artifact. It owns the
@@ -36,15 +77,18 @@
 - `add-documentation-management` is accepted and archived. Its fresh
   independent review and human acceptance passed.
 - The standalone `add-independent-plan-critique` change is accepted and
-  archived. The current repository passes strict OpenSpec validation, but its
-  two owner-facing usability acceptances were waived. It establishes a
-  structurally valid review baseline without proving that the resulting
-  workflow is yet understandable or efficient in real owner use.
+  archived. All 14 current accepted specifications pass strict validation, but
+  repository-wide validation is blocked by the unrelated stale active
+  exploration plan. The critique change's two owner-facing usability
+  acceptances were waived, so it establishes a structurally valid review
+  baseline without proving that the resulting workflow is yet understandable
+  or efficient in real owner use.
 - `add-toolkit-installation` is accepted and archived. Its reviewed source
   delivery, real Finance installation, generated and custom workflow
   discovery, governed Finance lifecycle, and Human Acceptance 1–3 passed.
-  `strengthen-project-exploration` retains a separate complete pending plan
-  and remains unexecuted.
+  `strengthen-project-exploration` remains unexecuted at 0/33 tasks, but its
+  standalone plan predates the accepted architecture and is now strict-invalid.
+  It is preserved only until the owner authorizes truthful retirement.
 - On 2026-07-27 the owner removed `change-fast` from this objective because a
   second composite delivery route is not required to install and improve the
   working kit in production repositories. The unimplemented
@@ -57,8 +101,8 @@
   installation, and toolkit-upgrade outcomes now supply the first real
   consumer loop. Upgrade proved that one utility can create/install, install,
   upgrade recognized current state, and refuse unsupported legacy state
-  safely; improvement capture is next and uses evidence from those real
-  operations.
+  safely. The remaining launch item uses evidence from those real operations
+  while limiting improvement capture to an issue-ready report.
 - Custom OpenSpec schemas remain rejected for V1 because no active outcome
   needs one.
 - The streamlined owner model has five primary actions: Roadmap, Initiate,
@@ -75,10 +119,9 @@
   dependency-ready and have no genuine conflict across outcomes, write sets,
   decisions, proof, or safe delivery. Each governed action still targets one
   objective or change, and every transition requires governance authority.
-  The pending standalone exploration change and remaining roadmap distribution
-  actions must still resolve material overlap because upgrade and improvement
-  capture consume the accepted payload and real target state produced by their
-  predecessors.
+  The obsolete standalone exploration change must be retired before launch
+  planning because it overlaps the shared workflow and distribution surfaces
+  that item 11 must correct.
 - Each item below must retain standalone present value, dependency closure, an
   honest primary real use scenario, safe delivery, and feasibility in one
   governed execution. Documentation, tests, and cleanup required for an
@@ -330,11 +373,10 @@
   bounded or is effectively new. Stage 1 inspects and challenges. Automatic
   mutation-to-review entry may use one isolated read-only reviewer for a first
   or effectively new result. Human entry by Feedback, Direction, comment, or
-  direct invocation always uses bounded Stage 1 in the presiding context and
-  never dispatches an isolated reviewer unless that same human invocation
-  explicitly requests an isolated, fresh, or sub-agent review. That explicit
-  mode request directs isolated read-only Stage 1 but grants no mutation
-  authority. Stage 2 stays with the
+  direct invocation always uses context-integrated Stage 1 in the presiding
+  context, including when that invocation requests isolation. An owner seeking
+  fresh context opens a fresh review session, which performs Stage 1 itself
+  without internal redispatch. Stage 2 stays with the
   presiding owner to assess and decide all items, authority, corrections,
   routing, and control. Reliable later review is bounded to changed surfaces
   and dependent evidence.
@@ -515,28 +557,138 @@
   roots/refs publicly. Direct-branch recovery remains non-destructive; optional
   worktree effects remain explicit.
 
-### 11. Add improvement capture
+### 11. Prepare the first usable release
 
-- **Status:** Ready.
-- **OpenSpec change:** `add-improvement-capture`
-- **Outcome:** `improvement-capture` can turn observed real-work problems into
-  the smallest correctly owned project, kit, upstream OpenSpec, agent-usage, or
-  environment improvement without silently expanding active work.
-- **Primary real use scenario:** Start with one problem actually observed while
-  implementing, installing, upgrading, or using the preceding changes,
-  preserve its reproduction and evidence, classify its owner, route one kit
-  improvement through an issue and roadmap decision, deliver it through the
-  governed lifecycle, and upgrade the same real project without automatically
-  promoting unrelated ideas.
-- **Dependencies:** `add-toolkit-upgrade` and the complete governed lifecycle.
-- **Why now:** Improvement routing needs real completed changes, installed
-  consumers, and a working upgrade path; before those exist it would be an
-  abstract feedback system without credible consumers.
-- **Boundaries:** No automatic backlog promotion, issue triage platform,
-  telemetry system, release automation, generic feedback database, or
-  automatic roadmap/change initiation.
+- **Status:** Proposed, pending truthful retirement of the obsolete active
+  `strengthen-project-exploration` plan. The accepted installation, upgrade,
+  and governed-lifecycle dependencies are Done.
+- **Candidate OpenSpec change:** `prepare-first-usable-release`.
+- **Outcome:** Make the accepted Governance Kit safe for ordinary project use,
+  disciplined against unnecessary scope, able to preserve evidence-backed
+  product learning without self-modification, internally consistent, and
+  ready for one first source release.
+- **Primary real use scenario:** From the release candidate, build and verify
+  the supported local package, install it into a clean disposable project,
+  exercise one roadmap-related overbroad proposal through Roadmap Develop,
+  Change Initiate outcome-versus-plan minimization, Plan Review's simpler-
+  alternative challenge, an informed standalone-bypass decision, and one
+  consolidated finding return without recursive scope growth. Then exercise
+  one ordinary accepted project operation, produce a sanitized issue-ready
+  Governance Kit improvement report from an observed problem without mutating
+  either project, and prove the source checks, accepted specs, distribution,
+  documentation, package identity, and release commit agree. Reuse accepted
+  Finance installation and recognized-current upgrade evidence unless this
+  change invalidates a claim on which that proof depends.
+- **Dependencies:** Done items 1–10; exact owner-authorized retirement of the
+  strict-invalid, zero-task `strengthen-project-exploration` plan without spec
+  synchronization or a completion claim; and no inseparable overlap at
+  initiation.
+- **Why now:** The production loop exists, but current `HEAD` is not a credible
+  release candidate. Repository-wide strict OpenSpec validation fails on the
+  stale exploration plan, and the complete source suite currently passes
+  68/72 tests because the packaged bootstrap still preflights the now-archived
+  upgrade change. The shared scope doctrine, roadmap admission, ordinary-
+  operation boundary, minimum improvement-report route, and release identity
+  are also not yet complete product contracts.
+- **Minimum sufficient scope:** Establish the doctrine canonically in the
+  existing change-boundary standard and apply it thinly and distinctly in
+  Roadmap Develop, Change Initiate, and Plan Review. Add lightweight roadmap-
+  fit admission and an informed explicit standalone bypass. Preserve the
+  existing proportional review architecture, complete-pass batching, bounded
+  recheck, correction-cycle, and effectively-new rules unchanged; add only the
+  missing explicit rule that useful nonblocking opportunities are captured for
+  later and no finding promotes itself into active roadmap scope.
+  Define BUILD/CHANGE versus OPERATE without creating an operation phase or
+  granting operational authority. Provide a documented, copyable,
+  privacy-bounded improvement-report route and clarify project idea, product
+  issue inbox, speculative Governance Kit idea, and active-roadmap ownership.
+  Correct the observed packaged-bootstrap/source-validation defect, reconcile
+  product-facing documentation and the canonical distribution inventory, and
+  prepare one verified `0.3.0` package/release candidate tied to its immutable
+  source commit. Give every required validation an honest supported terminal
+  result before release.
+- **Boundaries:** No new skill unless existing contracts and documentation
+  cannot deliver the required behavior; no separate scope-analysis artifact,
+  complexity score, strategy database, numerical review budget, operation
+  phase, automatic issue creation, telemetry, self-modifying kit, automatic
+  backlog or roadmap promotion, general migration system, plugin framework,
+  controller, release automation, registry publication, deployment, or
+  repeated real-target proof whose claim remains valid.
+
+## Post-launch learning queue
+
+The following are not active V0.1 commitments. Their durable value and
+reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
+
+- enhanced project exploration as the first major post-launch decision-quality
+  improvement;
+- fuller improvement-capture and issue-creation automation;
+- generalized damaged, historical, or locally divergent kit migration;
+- Prime Agent and other harness experiments;
+- evidence-led CLI help plus review and context optimization; and
+- other ideas activated only by their recorded real-use evidence triggers.
 
 ## Decisions and rejected paths
+
+- Reach the first usable release through the completed installation and
+  recognized-current upgrade foundations plus one coherent launch-hardening
+  change. Reject separate pre-launch doctrine, operation-boundary,
+  improvement-reporting, validation, documentation, and release-mechanism
+  changes: none has an independent prerequisite gate, and splitting them
+  would leave an incomplete release candidate while multiplying planning and
+  review overhead.
+- Treat minimum sufficiency as a hierarchy, not a synonym for small patches.
+  Roadmap Develop minimizes the sequence against the objective; Change
+  Initiate challenges the outcome against its roadmap or legitimate standalone
+  parent and minimizes the plan against the settled outcome; Plan Review
+  independently challenges both levels. Keep one canonical doctrine in the
+  smallest existing shared owner and use thin workflow references.
+- When an applicable active roadmap exists, classify proposed durable work
+  against its objective, next usable state, items, order, dependencies,
+  boundaries, and active overlap. Prefer the roadmap route for covered work,
+  an item correction, or an independently valuable contribution to that
+  objective. Preserve an explicit change-driven bypass only after the owner
+  sees the material relationship, sequencing, overlap, dependency, divergence,
+  and missing roadmap-lifecycle effects and deliberately accepts standalone
+  treatment. Do not require a roadmap when none applies.
+- Ordinary use of an accepted project capability under its project-owned
+  operational contract is not Governance Kit development merely because it
+  changes data, calls an API, sends an intended notification, produces output,
+  or changes operational state. The exemption grants no operational authority.
+  Stop and qualify Governance Kit work only when completion requires changing
+  source, architecture, governed behavior or defining configuration,
+  specifications, agent/workflow definitions, governing operational policy,
+  or deployment contract.
+- Ship only a documented, copyable, evidence-backed improvement-report route
+  for V0.1. Classify likely ownership as consumer project, Governance Kit,
+  OpenSpec, harness/model, environment/tooling, or unresolved; sanitize project
+  evidence; and prepare issue-ready content. GitHub Issues are the product
+  improvement inbox, not the active roadmap. Automatic telemetry, issue
+  creation, kit mutation, roadmap promotion, and change initiation remain
+  deferred.
+- Preserve the proportional Preflight, Stage 1, and Stage 2 architecture and
+  one-target/baseline isolation constraints. Stage 1 normally completes its
+  material pass before Stage 2 returns one consolidated authorized correction
+  batch. Recheck returned and directly affected surfaces; allow a genuinely
+  introduced or previously unobservable blocker; preserve useful nonblocking
+  opportunities for later. A valid finding alone never creates roadmap scope,
+  and file count, terminology, review subject matter, or another useful idea
+  alone never makes a bounded target effectively new.
+- Retire rather than repair the active `strengthen-project-exploration` plan
+  before launch. It has 0/33 completed tasks, predates the current `osgk-*`
+  workflow architecture and accepted installation/upgrade baselines, claims no
+  roadmap parent, and is strict-invalid because four `MODIFIED` deltas omit
+  accepted scenarios. Preserve its research in Git and the future-ideas
+  surfaces. After launch, initiate a new roadmap-driven exploration outcome
+  from current contracts rather than executing or cosmetically validating the
+  obsolete plan.
+- Use the existing package version `0.3.0` as the first release identity. It is
+  already consistent across package metadata and getting-started commands;
+  renumbering to `0.1.0` would add churn without product value. V0.1 names the
+  first usable product state, not a second conflicting package version. A
+  simple `v0.3.0` tag or release tied to the final immutable accepted commit is
+  sufficient after launch hardening; tagging, push, and publication remain
+  separate owner-authorized effects.
 
 - Preserve the V1 objective and add two pre-installation prerequisites rather
   than creating a new objective. The identified problems affect the
@@ -560,9 +712,10 @@
   the review baseline, scope, rigor, provenance, and Stage 1 form. Stage 1
   supplies inspection and challenge. Isolation is available only to automatic
   mutation-to-review entry when the result is first or effectively new. Human
-  review entry always stays bounded in the presiding context, regardless of
-  target identity, baseline, or earlier work in the session, unless the same
-  invocation explicitly requests isolated, fresh, or sub-agent review.
+  review entry always stays in the presiding context, regardless of target
+  identity, baseline, earlier session work, or an isolation request. An owner
+  seeking fresh context opens a fresh session and invokes review there without
+  internal redispatch.
   Stage 2 owns dispositions, authority,
   records, routing, and bounded rechecks.
 - Keep supplied Feedback, finding advice, governing disposition, owner
@@ -577,20 +730,20 @@
   remain inline in the main governance context.
 - Use isolated agents only for read-only Stage 1 entered automatically after a
   governed mutation when the result is first or effectively new. Never isolate
-  human review entry by Feedback, Direction, comment, or direct invocation,
-  even if the target otherwise qualifies as first or effectively new, unless
-  that invocation explicitly directs an isolated, fresh, or sub-agent review.
-  Keep optional fresh-reader checks
+  human review entry by Feedback, Direction, comment, or direct invocation;
+  fresh context requires a fresh owner-opened review session, which performs
+  Stage 1 itself rather than redispatching. Keep optional fresh-reader checks
   outside lifecycle review. Reject generic worker contracts, nested workers,
   worker-per-command orchestration, isolated small actions, and automatic
   remediation. Reconsider isolated planning or execution only after measured
   installed-session evidence.
-- Keep `strengthen-project-exploration` pending outside the active V1 sequence.
-  Requalify it through Change Update after the streamlined core and
-  installation produce evidence. Preserve its premise challenge, project
-  grounding, current primary research, alternative and build-versus-reuse
-  analysis, and substantial handoff; reconsider its wrapper, standard
-  ownership, and isolation assumptions.
+- Keep enhanced exploration outside the launch critical path. Preserve premise
+  challenge, project grounding, current primary research, alternative and
+  build-versus-reuse analysis, minimum sufficient outcome, deferral, and a
+  reusable planning handoff. The existing active plan is obsolete and must be
+  retired rather than updated; create a current roadmap-driven outcome after
+  V0.1 when real use can inform its wrapper, shared-standard ownership, and
+  proof.
 - Do not restore the removed binary governance-flowchart PDF. Preserve the
   Markdown flowchart as a noncanonical context snapshot; update or replace it
   only when that is independently useful, not to mirror every roadmap change.
@@ -662,8 +815,10 @@
   wrapper skills require separate evidence and migration architecture after the
   recognized-current production loop works. Preserve that outcome in
   `future-ideas.md`; do not infer a generic legacy bridge from current upgrade.
-- Keep improvement capture last because its issue-to-roadmap-to-upgrade proof
-  depends on actual consumer evidence and all preceding capabilities.
+- Keep only minimum improvement reporting before release. A documented,
+  sanitized, issue-ready report closes the launch safety-valve requirement;
+  issue creation, triage, issue-to-roadmap-to-delivery automation, and another
+  consumer upgrade need real post-launch evidence and remain deferred.
 - Reject purpose-built acceptance repositories. Installation and upgrade need
   an owner-selected project with real work and separately authorized external
   writes; the source repository's lifecycle and documentation capabilities are
@@ -675,6 +830,19 @@
   remains focused.
 
 ## Revision triggers
+
+- Split item 11 only if planning proves that its required contracts cannot be
+  delivered and proved safely in one governed execution, or that one component
+  has independent prerequisite value and a materially different risk,
+  acceptance, or rollback boundary. File count, terminology breadth, or
+  multiple consuming workflows is not enough.
+- Reconsider any V0.1 omission only when current evidence shows the simpler
+  launch state would be unsafe, incomplete, operationally intrusive,
+  unprovable, or misleading. Valid or useful ideas without that effect remain
+  deferred.
+- Reconsider the `0.3.0` release identity only if launch planning finds a
+  current package, installation, upgrade, or user-facing compatibility
+  contract that makes that identity false or unsafe.
 
 - Reconsider the two-item split if either item cannot deliver a safe,
   independently useful intermediate result or if the shared write set cannot
@@ -689,8 +857,8 @@
 - Reconsider the review architecture if the presiding owner's decision and
   authority role becomes unclear, small work incurs material review overhead,
   or repeated bounded reviews obscure the current stable result.
-- Return to roadmap development if the installation or exploration plan cannot
-  be coherently updated against the accepted streamlined architecture.
+- Return to roadmap development if a current launch or post-launch plan cannot
+  be reconciled coherently with the accepted architecture and active objective.
 - Revisit the sequence if real installed-session evidence contradicts the
   one-conversation model, exposes an unsafe installation/upgrade boundary, or
   shows that owner decisions and correction routes remain difficult to
@@ -738,10 +906,9 @@
   substantially duplicate shared rules, the standalone skill cannot
   demonstrate independent value, or wrapper-local procedures become too large
   to remain clear.
-- Do not execute toolkit upgrade until its narrowed complete plan passes Plan
-  Review. Invoking Toolkit Sync for a named target authorizes its read-only
-  assessment; target mutation, recovery, product work, push, and publication
-  retain their exact later authority gates.
+- Preserve the accepted Toolkit Sync authority boundary: invoking it for a
+  named target authorizes read-only assessment only; target mutation, recovery,
+  product work, push, and publication retain their exact later authority gates.
 - After every completed item, inspect its review findings, acceptance evidence,
   and learning before confirming the next item. V1 requires at least one
   evidence-backed material roadmap revision; do not manufacture a ceremonial
@@ -749,8 +916,15 @@
 
 ## Next governed action
 
-Item 11, `add-improvement-capture`, is Ready because its toolkit-upgrade and
-governed-lifecycle dependencies are Done and no unresolved owner decision or
-important conflict blocks planning. The owner may invoke Change Initiate for
-that item. This pointer does not initiate planning or grant implementation,
-consumer-repository mutation, push, publication, or deployment authority.
+The owner must first authorize one exact abandonment operation under a
+one-time Governance override. That operation deletes only
+`openspec/changes/strengthen-project-exploration/`, performs no specification
+synchronization or archive, claims no completion or acceptance, preserves the
+plan at immutable Git commit
+`a536a05ad822be4e98bc6fbb11cda54c6bc57949`, replaces affected live-tree links,
+records the terminal disposition in the roadmap and future-ideas surfaces,
+verifies accepted-spec validation and active-change status, and creates one
+reviewed `roadmap:` checkpoint. The same operation may mark item 11 Ready and
+point to Change Initiate only if those checks pass and no overlap remains.
+This pointer does not supply the required override or authorize planning,
+implementation, tagging, push, publication, or deployment.

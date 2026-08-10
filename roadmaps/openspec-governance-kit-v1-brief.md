@@ -27,6 +27,16 @@ The roadmap owns active roadmap state. This brief owns no current state.
 OpenSpec changes own the requirements, design, tasks, implementation evidence,
 and review findings for individual deliverables.
 
+Current correction: the canonical roadmap now targets one launch-hardening
+item after accepted installation and recognized-current upgrade. References
+below to pending installation, toolkit upgrade, improvement capture as a full
+pre-release loop, or requalification of the active
+`strengthen-project-exploration` plan are historical. That obsolete plan must
+be abandoned under an exact later owner override; its complete planning record
+is preserved at immutable Git commit
+`a536a05ad822be4e98bc6fbb11cda54c6bc57949` and enhanced exploration is a new
+post-launch roadmap candidate.
+
 This brief supersedes the former v4 rebuild brief and standalone Codex
 bootstrap runbook under `docs/`. Their completed command sequences, staged
 prompts, duplicated OpenSpec text, and obsolete intermediate decisions are not

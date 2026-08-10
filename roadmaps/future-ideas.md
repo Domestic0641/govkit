@@ -6,6 +6,13 @@ develops and approves the applicable roadmap result. Detailed research and
 rationale live in the
 [`future-ideas support brief`](future-ideas-brief.md).
 
+This file holds speculative or deferred Governance Kit product ideas only. An
+idea about a consumer project belongs in that project's own future-idea or
+issue surface. An observed Governance Kit defect or friction belongs in the
+product improvement inbox as an evidence-backed issue-ready report. A product
+idea becomes active strategy only through Roadmap Develop qualification and
+owner approval; validity or usefulness alone does not promote it.
+
 ## Evaluated writing quality for Codex-authored governance documentation
 
 - **Possible value:** Turn recurring owner feedback into a small, testable
@@ -21,24 +28,27 @@ rationale live in the
 - **Supporting rationale:** See
   [Evaluated writing quality](future-ideas-brief.md#evaluated-writing-quality-for-codex-authored-governance-documentation).
 
-## Requalify project exploration after the streamlined core
+## Rebuild enhanced project exploration after V0.1
 
 - **Possible value:** Provide proportional, grounded, read-only exploration
   that challenges the premise, investigates the current project and primary
   sources, compares credible alternatives and build-versus-reuse choices, and
   returns a substantial decision handoff without burdening simple questions.
-- **Existing asset:** The complete pending
-  [`strengthen-project-exploration` plan](../openspec/changes/strengthen-project-exploration/proposal.md)
-  preserves the original research and design. Cataloging the idea does not
-  activate, approve, cancel, or amend that plan.
-- **Why not now:** Its combined-standard ownership, proposed direct wrapper,
-  and isolation assumptions predate the streamlined intake and review
-  architecture. Installation and real use must first provide the evidence
-  needed to requalify those decisions.
-- **Reconsider when:** Items 6 and 7 are accepted and installed use shows a
-  real exploration need. Reinspect current OpenSpec and Codex behavior, then
-  use Change Update only if the corrected result preserves the plan's outcome;
-  otherwise route the changed strategy or independent outcome normally.
+- **Existing asset:** Immutable Git commit
+  `a536a05ad822be4e98bc6fbb11cda54c6bc57949` preserves the complete
+  `strengthen-project-exploration` proposal, design, research, deltas, and
+  tasks. The active representation is obsolete and strict-invalid; cataloging
+  its value does not authorize execution, repair, retirement, or completion.
+- **Why not now:** Minimum-sufficiency launch contracts do not depend on a new
+  exploration workflow. The plan predates the current `osgk-*` architecture,
+  accepted installation and upgrade, roadmap-first admission, and the shared
+  doctrine it should now consume. Repairing six capability deltas and a
+  proposed extra wrapper before real use would delay launch and preserve the
+  wrong baseline.
+- **Reconsider when:** V0.1 is released and real planning use can test whether
+  upstream Explore plus thin existing-workflow composition is sufficient.
+  Start a new roadmap-driven outcome from current accepted contracts; do not
+  revive the obsolete plan automatically.
 - **Supporting rationale:** See
   [Requalify project exploration](future-ideas-brief.md#requalify-project-exploration-after-the-streamlined-core).
 
@@ -91,6 +101,46 @@ rationale live in the
   target, granting approval, weakening safeguards, or making policy decisions.
 - **Supporting rationale:** See
   [Evidence-led CLI assistance](future-ideas-brief.md#evidence-led-cli-assistance-for-governed-workflows).
+
+## Fuller Governance Kit improvement capture
+
+- **Possible value:** Turn a V0.1 issue-ready report into optional issue
+  creation, triage assistance, evidence linking, roadmap reconsideration, and
+  later upgrade feedback while preserving owner authority at every external
+  write and lifecycle boundary.
+- **Why not now:** V0.1 needs only immediate, private, evidence-backed capture
+  and a copyable report. Automation without several real reports would invent
+  taxonomy and workflow machinery before the recurring cost is known.
+- **Reconsider when:** Several sanitized reports show repeated manual work,
+  stable ownership fields, and a clear benefit from one bounded automation.
+  Start with the smallest repeated step. Do not add telemetry, automatic issue
+  creation, kit mutation, roadmap promotion, or change initiation by default.
+
+## Review and context optimization
+
+- **Possible value:** Reduce repeated reads and correction-loop cost while
+  preserving complete material finding passes, consolidated correction
+  batches, bounded rechecks, target/baseline isolation, and truthful review.
+- **Why not now:** Launch hardening owns the missing convergence rules. It does
+  not need a context service, review cache, numerical budget, or new reviewer
+  architecture before production sessions show a recurring bottleneck.
+- **Reconsider when:** Owner-selected source and installed sessions show
+  repeated material latency, context exhaustion, duplicate findings, or
+  non-convergence after the V0.1 rules are in use. Prefer instruction and
+  packet simplification before infrastructure.
+
+## Prime Agent and harness experiments
+
+- **Possible value:** Compare another supported harness or agent configuration
+  against the same governed workflow contracts and learn whether different
+  tool discovery, context, or review behavior improves quality or cost.
+- **Why not now:** A first usable release needs one supported path, not a
+  harness matrix. Existing profile and OpenSpec tool-selection contracts
+  preserve an extension point without promising unproved parity.
+- **Reconsider when:** V0.1 is stable and there is an owner-selected real task,
+  exact supported configuration, isolated evidence boundary, and decision that
+  the comparison can change. Treat experiments as evidence, never as authority
+  or automatic product scope.
 
 ## Explicit fast workflow for small changes
 
@@ -162,12 +212,15 @@ rationale live in the
 
 ## Session audit disposition
 
-- **Already owned by active V1:** point-form skills and managed instructions,
+- **Already delivered or owned by active V1:** point-form skills and managed instructions,
   the visible frame and compact footer, shared human/reviewer assessment,
   bounded post-mutation review, owner-response re-entry, the maintained
-  Markdown flowchart, installation, upgrade, and improvement capture.
-- **Preserved beyond V1:** the six entries above. Cost and model choice is
-  evidence for non-review worker evolution rather than a separate product.
+  Markdown flowchart, installation, recognized-current upgrade, and the
+  minimum issue-ready improvement-report route in launch hardening.
+- **Preserved beyond V1:** every catalog entry above remains inactive until its
+  own evidence trigger and owner-approved Roadmap Develop result. Cost and
+  model choice is evidence for non-review worker evolution rather than a
+  separate product.
 - **Rejected launch mechanisms, not catalog candidates:** hidden controller or
   session state, phase mutex, worker per command, nested workers, isolating
   small questions or corrections, automatic remediation, raw telemetry,

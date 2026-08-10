@@ -1292,3 +1292,183 @@ historical evidence and is not the current recommendation.
   Change Execute is the recommended next governed action; Roadmap Review
   itself starts no implementation, Finance action, publication, push, product
   work, or Human Acceptance.
+
+## Define the first usable release
+
+- **Run:** `roadmap-develop-define-first-usable-release-2026-08-10`.
+- **Entry and authority:** Automatic Roadmap Review from the frozen Authoring
+  handoff at working commit `75ed97b`. The attached owner Direction authorized
+  Roadmap Develop only: reconcile the V1 objective around the minimum remaining
+  work for a first usable release, preserve completed installation and upgrade,
+  and stop before planning or implementation.
+- **Immutable base and review baseline:** Authoring began from clean `main` at
+  `401754fe650c64da7472873a27e53c271455ad2c`. The target-specific independent
+  roadmap baseline is the strategy reviewed through `1cb90c2`, followed by the
+  accepted mechanical toolkit-upgrade completion at `401754f`. Items 1–10,
+  accepted installation and recognized-current upgrade evidence, and the real
+  Finance lifecycle remain closed foundations.
+- **Initial authoring scope:** The canonical roadmap and `future-ideas.md`.
+  The authoring result replaced the former full improvement-capture successor
+  with one proposed launch-hardening item, defined the V0.1 state and
+  hierarchical minimum-sufficiency doctrine, preserved post-launch candidates,
+  and stopped on the strict-invalid active exploration plan.
+
+### Preflight and Deep Stage 1
+
+- **Provenance and coverage:** `automatic`; `effectively new`. The changed
+  surfaces and direct effects are known, but replacing the remaining V1
+  outcome, next usable state, dependency gate, release identity, and
+  post-launch boundary is replacement-level strategic reframing. File count,
+  terminology, and review subject matter did not determine coverage.
+- **Rigor factors:** Deep challenge. Consequence is bounded to pre-release
+  strategy but affects multiple workflow contracts and release readiness;
+  risk is moderate because overbreadth would delay launch and underbreadth
+  could make normal operation intrusive or proof misleading; complexity lies
+  in doctrine consumption and boundary interactions rather than implementation
+  size; the stale-plan disposition and credible simpler launch alternative add
+  uncertainty; roadmap/support corrections are reversible; accepted
+  installation and upgrade claims remain preserved; exact implementation
+  feasibility awaits Change Initiate.
+- **Explore composition:** Read-only upstream OpenSpec Explore challenged the
+  premise, materially simpler alternatives, build-versus-reuse, deferral, and
+  stale-plan disposition. It created no artifact and supplied no authority.
+- **Profile and configuration:** `stage-1-reviewer`; Codex producer resolved by
+  `codex-current-config.mjs` as actual `gpt-5.6-sol` with `high` reasoning.
+  The canonical profile selected and requested `gpt-5.6-sol` with `xhigh`
+  reasoning; the internal one-shot reviewer ran that requested configuration.
+  Permission was `read-only`; no override or fallback. The packet excluded the
+  authoring conversation and contained the owner Direction, current normative
+  contracts, exact baseline/diff, active-plan evidence, accepted-spec result,
+  current source-suite result, and limitations.
+
+### Required strategic challenge
+
+1. **Objective:** Deliver a lightweight installable and upgradable kit that
+   governs development without owning consumer work and learns from real use.
+2. **Next usable state:** One immutable `0.3.0` source release that supports
+   installation, recognized-current upgrade, the normal governed lifecycle,
+   ordinary accepted operations outside OSGK development, issue-ready product
+   learning, coherent product guidance, and truthful green or intentionally
+   dispositioned release validation.
+3. **Minimum outcomes:** Accepted items 1–10 plus one launch-hardening change
+   and one later owner-authorized source tag. No second pre-launch change is
+   justified by current evidence.
+4. **Why item 11 is sufficient:** Its doctrine, roadmap admission, operational
+   boundary, minimum report route, stale-state cleanup, source defect repair,
+   documentation/distribution consistency, and release candidate are all
+   required to make the same release usable and honestly provable; none needs
+   an independent predecessor gate.
+5. **Safe deferrals:** Enhanced exploration, fuller improvement automation,
+   generalized damaged/legacy migration, Prime or other harness experiments,
+   evidence-led CLI assistance, review/context optimization, fast workflow,
+   telemetry, registry publication, and release automation.
+6. **Optional-scope complexity removed:** No new skill by default, operation
+   phase, scope artifact, score, database, review budget, issue system,
+   controller, plugin system, migration framework, or repeated real-target
+   proof whose claim remains valid.
+7. **Finding-driven expansion:** No valid idea enters active work merely because
+   it is useful. The future-ideas catalog and issue-ready product inbox retain
+   value without roadmap promotion.
+8. **One-change fit:** One governed execution remains credible because all
+   required corrections converge on release readiness and share one acceptance
+   scenario. Planning must split only if proof, rollback, or a genuine
+   prerequisite boundary invalidates that conclusion.
+9. **Materially simpler alternative:** Fix the four bootstrap tests, reconcile
+   release documentation, and tag the result.
+10. **Why that alternative is insufficient:** It would leave no canonical
+    minimum-sufficiency pressure, informed roadmap-first admission, ordinary-
+    operation exemption, or private product-learning safety valve, so first use
+    could expand scope, burden accepted operations, or lose actionable defects.
+11. **Stale plan:** Retire rather than repair
+    `strengthen-project-exploration`; it is standalone, 0/33, strict-invalid,
+    and based on superseded architecture. Preserve its record at immutable
+    commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949`.
+12. **Highest-value post-launch improvement:** Rebuild enhanced exploration
+    from current contracts and observed use so premise challenge, reuse,
+    alternatives, minimum sufficiency, and decision handoff improve later
+    planning without delaying release.
+
+### Stage 1 findings and Stage 2 dispositions
+
+#### Review Finding 1: The exploration retirement route was not operationally closed
+
+- **Evidence:** The initial roadmap required unspecified retirement, while no
+  normal lifecycle owner can archive or complete a zero-task strict-invalid
+  plan. Three support snapshots and live-tree links still recommended updating
+  the obsolete plan.
+- **Disposition:** `accept`; local strategic correction. The next action now
+  names one exact later owner override, deleted tree, forbidden sync/archive/
+  completion claims, immutable preservation commit, affected-link and terminal
+  records, validation, reviewed checkpoint, and readiness effect. The two
+  briefs and flowchart are explicitly historicized, and live-tree planning
+  links are replaced by the immutable commit. This review does not grant or
+  perform abandonment.
+
+#### Review Finding 2: Accepted review-convergence behavior was described as unfinished
+
+- **Evidence:** Complete Stage 1 passes, consolidated correction batches,
+  bounded recheck, correction-cycle limits, and the high `effectively new`
+  threshold already exist in accepted contracts.
+- **Disposition:** `accept`; local scope correction. Item 11 now preserves
+  those behaviors unchanged and adds only the missing non-promotion and useful
+  nonblocking-opportunity deferral rules. No review redesign is active scope.
+
+#### Review Finding 3: The primary scenario did not prove all cross-workflow claims
+
+- **Evidence:** The initial scenario named only a generic governed boundary and
+  did not demonstrate hierarchical minimization, roadmap fit and bypass, or
+  nonrecursive finding handling.
+- **Disposition:** `accept`; local proof correction. The scenario now exercises
+  one roadmap-related overbroad outcome across Roadmap Develop, Change
+  Initiate, Plan Review, an informed standalone-bypass decision, and one
+  consolidated finding return. The split trigger remains if a complete plan
+  cannot prove these surfaces coherently.
+
+#### Review Finding 4: The roadmap made a false repository-wide validation claim
+
+- **Evidence:** All accepted specs pass, but the active exploration change has
+  four strict-invalid `MODIFIED` deltas.
+- **Disposition:** `accept`; factual local correction. The roadmap now states
+  14/14 accepted-spec validity separately from the known repository-wide
+  active-plan failure.
+
+#### Review Finding 5: Item 7 retained a superseded human-isolation exception
+
+- **Evidence:** The completed item allowed explicit human isolation, while the
+  accepted review standard requires every human entry to stay
+  context-integrated and directs fresh context to a fresh owner-opened session.
+- **Disposition:** `accept`; factual local correction. Item 7 now matches the
+  accepted rule without reopening review architecture.
+
+### Consolidated correction and bounded recheck
+
+- **Correction paths:** `roadmaps/openspec-governance-kit-v1-roadmap.md`,
+  `roadmaps/future-ideas.md`, `roadmaps/openspec-governance-kit-v1-brief.md`,
+  `roadmaps/openspec-governance-kit-v1-flowchart.md`, and
+  `roadmaps/future-ideas-brief.md`. The latter three receive current-status
+  historicization only; their historical detail remains noncanonical.
+- **Affected claims:** Exploration disposition and next action, current
+  accepted-versus-repository validation, human review isolation, review scope,
+  item 11 proof, improvement-capture position, and post-launch ownership.
+  Objective, completed item identity/status/evidence, accepted installation and
+  upgrade behavior, normal lifecycle proof, distribution inventory, and
+  external authority remain preserved.
+- **Bounded recheck:** Context-integrated recheck inspected every returned
+  surface and directly affected claim. It confirmed all five findings resolved,
+  no live-tree link remains for the obsolete exploration plan in the corrected
+  catalog/section, historicized snapshots direct readers to the canonical
+  roadmap, the item remains one coherent proposed change, and no newly
+  introduced or previously unobservable blocker exists. No follow-up correction
+  batch is needed.
+- **Validation:** `openspec validate --specs --strict --json` passes all 14
+  accepted specifications. Focused distribution and toolkit-documentation
+  tests pass 5/5. All five support paths exist, the immutable preservation
+  commit resolves, and `git diff --check` passes. The earlier complete source
+  suite remains truthfully non-green at 68/72; fixing its archived-change
+  bootstrap preflight defect is item 11 launch scope, not a roadmap correction.
+- **Result and limitation:** Stable roadmap strategy with one owner decision
+  remaining. No complete `prepare-first-usable-release` plan exists yet, so
+  exact implementation write-set size and one-execution feasibility remain for
+  Change Initiate and Plan Review. No OpenSpec artifact, accepted spec, archive,
+  source implementation, external project, tag, push, publication, or
+  deployment changed in this run.
