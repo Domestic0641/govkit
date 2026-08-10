@@ -25,14 +25,15 @@ development. The release must:
   complete-plan, and review boundaries without duplicating a scope checklist;
 - prefer an applicable active roadmap for new durable work while preserving an
   explicit, informed owner choice to proceed standalone;
-- let an installed user turn an observed Governance Kit problem into a
-  sanitized, evidence-backed, issue-ready report without telemetry, automatic
-  kit mutation, or automatic roadmap or change promotion;
+- let an installed user preserve a defect, usability finding, enhancement, or
+  capability opportunity as a sanitized, evidence-backed improvement proposal
+  without telemetry, automatic kit mutation, or automatic roadmap or change
+  promotion;
 - keep the active roadmap-review record usable as current working context while
   making closed review episodes durably and directly locatable outside the
   default context;
-- keep useful deferred ideas durable but outside active strategy until Roadmap
-  Develop qualifies and the owner approves them;
+- keep useful deferred improvement proposals durable but outside active
+  strategy until Roadmap Develop qualifies and the owner approves them;
 - present one internally consistent product, distribution, getting-started,
   validation, and release identity tied to an immutable source commit; and
 - have no known invalid active plan presented as current work and no
@@ -40,7 +41,7 @@ development. The release must:
 
 Installation, recognized-current upgrade, and a real installed governed
 lifecycle are already accepted foundations. V0.1 does not require enhanced
-exploration, automated issue creation, generalized legacy migration, release
+exploration, GitHub Issues intake, generalized legacy migration, release
 automation, telemetry, or a new runtime or lifecycle phase.
 
 ## Governing strategic principle
@@ -104,15 +105,16 @@ evidence-backed near-term consumer.
   working kit in production repositories. The unimplemented
   `add-change-fast-workflow` plan was cancelled under an explicit one-time
   override, without synchronizing its delta specifications or claiming
-  completion. Its rationale is preserved in
-  [`future-ideas.md`](future-ideas.md), the linked
-  [`future-ideas support brief`](future-ideas-brief.md), and Git history.
+  completion. Its rationale remains in the legacy Future Ideas files and Git
+  history; item 11 must migrate that useful content into dated improvement
+  packets before removing the legacy surfaces.
 - The accepted governance-intake, unified-review, OpenSpec 1.8 adoption,
   installation, and toolkit-upgrade outcomes now supply the first real
   consumer loop. Upgrade proved that one utility can create/install, install,
   upgrade recognized current state, and refuse unsupported legacy state
   safely. The remaining launch item uses evidence from those real operations
-  while limiting improvement capture to an issue-ready report.
+  while limiting improvement capture to a durable proposal and separately
+  authorized maintenance-repository submission.
 - Custom OpenSpec schemas remain rejected for V1 because no active outcome
   needs one.
 - The streamlined owner model has five primary actions: Roadmap, Initiate,
@@ -132,6 +134,10 @@ evidence-backed near-term consumer.
   The obsolete standalone exploration change must be retired before launch
   planning because it overlaps the shared workflow and distribution surfaces
   that item 11 must correct.
+- Multiple independent roadmap objectives are supported but exceptional. One
+  change must select exactly one governing roadmap and item; when more than one
+  relationship plausibly applies, planning stops for owner/Roadmap Develop
+  resolution rather than treating ambiguity as ordinary parallel work.
 - Each item below must retain standalone present value, dependency closure, an
   honest primary real use scenario, safe delivery, and feasibility in one
   governed execution. Documentation, tests, and cleanup required for an
@@ -583,9 +589,11 @@ evidence-backed near-term consumer.
   Change Initiate outcome-versus-plan minimization, Plan Review's simpler-
   alternative challenge, an informed standalone-bypass decision, and one
   consolidated finding return without recursive scope growth. Then exercise
-  one ordinary accepted project operation, produce a sanitized issue-ready
-  Governance Kit improvement report from an observed problem without mutating
-  either project, and prove the source checks, accepted specs, distribution,
+  one ordinary accepted project operation, preserve a sanitized dated
+  improvement proposal with evidence and optional supporting research, and
+  exercise an authorized draft-PR handoff to the Governance Kit maintenance
+  repository without merge or scope activation. Then prove the source checks,
+  accepted specs, distribution,
   documentation, package identity, and release commit agree. Reuse accepted
   Finance installation and recognized-current upgrade evidence unless this
   change invalidates a claim on which that proof depends.
@@ -598,7 +606,7 @@ evidence-backed near-term consumer.
   stale exploration plan, and the complete source suite currently passes
   68/72 tests because the packaged bootstrap still preflights the now-archived
   upgrade change. The shared scope doctrine, roadmap admission, ordinary-
-  operation boundary, minimum improvement-report route, and release identity
+  operation boundary, improvement-proposal route, and release identity
   are also not yet complete product contracts.
 - **Minimum sufficient scope:** Establish the doctrine canonically in the
   existing change-boundary standard and apply it thinly and distinctly in
@@ -618,9 +626,25 @@ evidence-backed near-term consumer.
   requirement to roadmap-review history; generalized plan-review, findings,
   evidence, or context optimization remains post-launch work.
   Define BUILD/CHANGE versus OPERATE without creating an operation phase or
-  granting operational authority. Provide a documented, copyable,
-  privacy-bounded improvement-report route and clarify project idea, product
-  issue inbox, speculative Governance Kit idea, and active-roadmap ownership.
+  granting operational authority. Provide one documented, privacy-bounded
+  improvement-proposal intake for project and Governance Kit defects,
+  documentation, usability, enhancements, and capabilities. Store each active
+  proposal in a dated folder with evidence and optional support research;
+  archive the intact packet with a disposition when a roadmap, change, or Kit
+  transfer adopts it so later plans can retain its evidence. Migrate and
+  remove the entire Future Ideas template, project files, routes, and
+  terminology. Keep project proposals project-owned; route a sanitized Kit-
+  owned proposal only through a separately authorized branch and draft PR into
+  `Domestic0641/openspec-governance-kit`, never through GitHub Issues or a
+  direct-main write.
+  Require explicit owner confirmation of an agent's protected-meaning
+  interpretation before correction, and make feedback-derived Plan Review
+  summarize the corrected plan and stop before Execute unless the exact
+  meaning and execution sequence were already approved. Explain that the agent
+  activates governance only for BUILD/CHANGE, use explicit objective-to-change-
+  outcome and change-outcome-to-plan terminology, simplify the human OpenSpec
+  runtime explanation, and give maintainers direct package download/build plus
+  agent-prompt paths for a new project, existing install, and upgrade.
   Correct the observed packaged-bootstrap/source-validation defect, reconcile
   product-facing documentation and the canonical distribution inventory, and
   prepare one verified `0.3.0` package/release candidate tied to its immutable
@@ -631,19 +655,21 @@ evidence-backed near-term consumer.
 - **Boundaries:** No new skill unless existing contracts and documentation
   cannot deliver the required behavior; no separate scope-analysis artifact,
   complexity score, strategy database, numerical review budget, operation
-  phase, automatic issue creation, telemetry, self-modifying kit, automatic
-  backlog or roadmap promotion, general migration system, plugin framework,
+  phase, GitHub Issues intake, automatic GitHub submission, telemetry,
+  self-modifying kit, automatic backlog or roadmap promotion, general
+  migration system, plugin framework,
   controller, release automation, registry publication, deployment, or
   repeated real-target proof whose claim remains valid.
 
-## Post-launch learning queue
+## Uncommitted improvement candidates
 
-The following are not active V0.1 commitments. Their durable value and
-reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
+The following are not active V0.1 commitments. Item 11 must migrate their
+durable value, research, and reconsideration evidence from the legacy Future
+Ideas files into dated improvement packets before deleting those files:
 
 - enhanced project exploration as the first major post-launch decision-quality
   improvement;
-- fuller improvement-capture and issue-creation automation;
+- fuller improvement intake and maintenance-repository submission automation;
 - generalized damaged, historical, or locally divergent kit migration;
 - Prime Agent and other harness experiments;
 - evidence-led CLI help plus review and context optimization; and
@@ -680,13 +706,16 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
   source, architecture, governed behavior or defining configuration,
   specifications, agent/workflow definitions, governing operational policy,
   or deployment contract.
-- Ship only a documented, copyable, evidence-backed improvement-report route
-  for V0.1. Classify likely ownership as consumer project, Governance Kit,
-  OpenSpec, harness/model, environment/tooling, or unresolved; sanitize project
-  evidence; and prepare issue-ready content. GitHub Issues are the product
-  improvement inbox, not the active roadmap. Automatic telemetry, issue
-  creation, kit mutation, roadmap promotion, and change initiation remain
-  deferred.
+- Ship one documented, evidence-backed improvement-proposal route for V0.1.
+  Classify ownership as project, Governance Kit, or unresolved and type as
+  defect, documentation, usability, enhancement, or capability without
+  creating separate intake workflows. Preserve sanitized evidence and optional
+  research in a dated packet. Roadmap Develop and Change Initiate inspect only
+  relevant packets and never promote them automatically. Project packets stay
+  project-owned; an exactly authorized Kit transfer creates a branch and draft
+  PR in the maintenance repository. GitHub Issues, direct-main writes,
+  automatic submission, merge, telemetry, kit mutation, roadmap promotion, and
+  change initiation remain excluded.
 - Preserve the proportional Preflight, Stage 1, and Stage 2 architecture and
   one-target/baseline isolation constraints. Stage 1 normally completes its
   material pass before Stage 2 returns one consolidated authorized correction
@@ -699,8 +728,9 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
   tasks, predated the current `osgk-*` workflow architecture and accepted
   installation/upgrade baselines, claimed no roadmap parent, and was
   strict-invalid because four `MODIFIED` deltas omitted accepted scenarios.
-  Its research remains in immutable Git evidence and the future-ideas
-  surfaces. After launch, initiate a new roadmap-driven exploration outcome
+  Its research remains in immutable Git evidence and the legacy Future Ideas
+  surfaces pending item-11 migration. After launch, initiate a new roadmap-
+  driven exploration outcome
   from current contracts rather than restoring, executing, or cosmetically
   validating the obsolete plan.
 - Use the existing package version `0.3.0` as the first usable release's actual
@@ -803,7 +833,8 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
   evidence-led improvement depend on the normal lifecycle and documentation
   contract, not on a second composite delivery route. The owner cancelled its
   unimplemented OpenSpec plan without specification synchronization or a
-  completion claim and preserved it as a future idea.
+  completion claim and preserved its rationale for migration into an
+  improvement packet.
 - Use a hybrid documentation architecture. The universal standard, default
   map, and common documentation-plan contract own shared rules. Each lifecycle
   wrapper owns only its distinct phase responsibility, while a narrow
@@ -840,21 +871,21 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
 - Keep messy/variant upgrade outside V1 item 10. Unknown historical versions,
   Roadmap Kit states, damaged or partial installations, and locally divergent
   wrapper skills require separate evidence and migration architecture after the
-  recognized-current production loop works. Preserve that outcome in
-  `future-ideas.md`; do not infer a generic legacy bridge from current upgrade.
-- Keep only minimum improvement reporting before release. A documented,
-  sanitized, issue-ready report closes the launch safety-valve requirement;
-  issue creation, triage, issue-to-roadmap-to-delivery automation, and another
-  consumer upgrade need real post-launch evidence and remain deferred.
+  recognized-current production loop works. Preserve that outcome in its
+  migrated improvement packet; do not infer a generic legacy bridge from
+  current upgrade.
+- Keep one minimum improvement intake before release. A dated, sanitized,
+  evidence-backed proposal and optional support brief close the launch safety-
+  valve requirement; automatic submission, triage, proposal-to-roadmap-to-
+  delivery automation, and another consumer upgrade need real post-launch
+  evidence and remain deferred.
 - Reject purpose-built acceptance repositories. Installation and upgrade need
   an owner-selected project with real work and separately authorized external
   writes; the source repository's lifecycle and documentation capabilities are
   proved by implementing the roadmap changes themselves.
-- Keep out-of-objective ideas concise in
-  [`future-ideas.md`](future-ideas.md). Preserve their extensive research,
-  options, rejected paths, and reconsideration conditions in the linked
-  [`future-ideas support brief`](future-ideas-brief.md) so the active roadmap
-  remains focused.
+- Keep out-of-objective improvements in dated active proposal folders. Preserve
+  extensive research, options, rejected paths, and reconsideration conditions
+  in optional packet support briefs so the active roadmap remains focused.
 
 ## Revision triggers
 
@@ -926,9 +957,8 @@ reconsideration evidence remain in [`future-ideas.md`](future-ideas.md):
   non-`spec-driven` schema cannot keep the complete plan discoverable,
   reviewable, and task-traceable without adding a ceremonial artifact.
 - Reconsider a fast workflow only through a new roadmap decision after real
-  production-repository evidence satisfies the triggers in
-  [`future-ideas.md`](future-ideas.md). Do not restore the cancelled plan
-  automatically.
+  production-repository evidence satisfies the triggers in its migrated
+  improvement packet. Do not restore the cancelled plan automatically.
 - Reconsider the hybrid documentation boundary if phase responsibilities
   substantially duplicate shared rules, the standalone skill cannot
   demonstrate independent value, or wrapper-local procedures become too large
