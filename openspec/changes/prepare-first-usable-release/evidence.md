@@ -179,3 +179,20 @@ source-ready test package.
   explicit acceptance. Any separately authorized release action must rebuild
   and revalidate from the final accepted/taggable commit rather than publish
   the source-ready test package.
+
+## Initial Change Review return
+
+- **Preflight:** Automatic first-delivery entry; `new` coverage over the whole
+  target; isolated read-only Stage 1.
+- **Verification:** OpenSpec reports 39/39 and strict validation passes. Delta
+  archive applicability is coherent: 16 ADDED requirements and 34 scenarios,
+  no MODIFIED, REMOVED, or RENAMED operation, and `skip_specs` unset/false.
+- **Result:** Corrections required. Review Findings 1, 2, 4, and 5 are exact
+  within-plan delivery/proof corrections covered by existing execution
+  authority and route as one consolidated Change Execute return. Review
+  Finding 3 remains a separable roadmap-layer owner decision after that return.
+- **Invalidated proof:** The `bec9952` green-suite claim and its package
+  candidate are stale. OpenSpec validation, normative delta structure, prior
+  Finance results, permission/nonpublication boundaries, and unaffected
+  focused checks remain preserved.
+- **Acceptance:** Human Acceptance remains closed; no result is inferred.
