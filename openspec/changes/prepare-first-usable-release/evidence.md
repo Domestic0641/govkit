@@ -404,3 +404,33 @@ source-ready test package.
   absent and `git diff --check` passes. This invalidates all earlier package
   identities for release-candidate use and requires a replacement immutable
   source-ready checkpoint and exact-package disposable proof.
+
+### Phase 1 replacement package and disposable proof
+
+- **Immutable source-ready checkpoint:**
+  `c06844ae578fef2366364979ca98a2911522735a`, tree
+  `238b23ec714a69c69f278da72ee44da77ae5ea23`.
+- **Package:** `@domestic0641/osgk@0.3.0`; 3,962,352 bytes; tarball SHA-256
+  `99de2c5f2808398af564b6549b148c66fc1f9f647db18ea94019623efd3eaf3f`;
+  bundle SHA-256
+  `31f6cf278dcbb826852ca739cb9554ca19ed520606a4a879769a69dd8d61c014`;
+  compatibility revision `openspec-1.8-v1`. Manifest source and predecessor
+  refs, inventory, size limits, hashes, and modes verified during pack.
+- **Exact-package disposable proof:** A clean local-only baseline
+  `128c45ef6f071fbc57476c2bd17e8833874181ba` installed successfully from that
+  exact tarball at checkpoint
+  `739b8e90d37556be266a55012c609949f38cbf76`. The result has exactly two
+  commits, no remote, a clean worktree, and installed copies of the early
+  OPERATE exit, minimum-sufficient faithful Execute rule, binary improvement
+  ownership gate, and three-path Getting Started guide.
+- **Invalidated/preserved evidence:** Every earlier candidate package is stale
+  for release use because distributed documentation and skills changed.
+  Accepted OpenSpec behavior outside the bounded correction, prior Finance
+  results, roadmap item identity/status/next action, permission and no-write
+  boundaries, and pending Human Acceptance remain reliable. This replacement
+  package is bound only to `c06844a`; the evidence successor does not relabel
+  it.
+- **Effects and limitations:** The proof used no GitHub access and made no
+  roadmap decision, Human Acceptance decision, push, tag, publication, or
+  deployment. The owned package and disposable target roots were verified and
+  removed after evidence capture; no real target changed.
