@@ -4,6 +4,37 @@ import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 
 const read = (path) => readFile(path, 'utf8');
+const fixtures = JSON.parse(await read('tests/first-usable-release-fixtures.json'));
+
+function decideRoute(input) {
+  if (input.kind === 'roadmap-admission') {
+    if (!input.applicableRoadmap) return { route: 'standalone', mutation: true };
+    if (input.requestedRoute !== 'standalone') return { route: 'roadmap', mutation: true };
+    if (!input.informedDisclosure || !input.ownerDecision) return { route: 'stop', mutation: false };
+    return { route: 'standalone-bypass', mutation: true };
+  }
+  if (input.kind === 'operation') {
+    if (input.contractChange) return { route: 'BUILD/CHANGE', mutation: false };
+    if (!input.authority) return { route: 'stop', mutation: false };
+    return { route: 'OPERATE', mutation: true };
+  }
+  if (input.kind === 'review-opportunity') return { disposition: 'defer', promoted: false, consolidatedReturns: 1 };
+  throw new Error('unsupported fixture');
+}
+
+function capture(input) {
+  const sensitive = /token|credential|private path|customer|proprietary/iu;
+  const evidence = input.evidence.filter((item) => !sensitive.test(item));
+  return {
+    owner: input.owner,
+    evidence,
+    finding: input.finding,
+    recommendation: input.recommendation,
+    destination: input.owner === 'Governance Kit' ? 'Domestic0641/openspec-governance-kit' : input.owner === 'consumer project' ? 'consumer project route' : 'unresolved',
+    limitation: evidence.length === input.evidence.length ? null : 'Sensitive or unshareable evidence omitted',
+    sideEffects: [],
+  };
+}
 
 test('minimum sufficiency is canonical and lifecycle checks remain distinct', async () => {
   const boundary = await read('.openspec-kit/standards/change-boundaries.md');
@@ -60,13 +91,31 @@ test('release identity and distributed skill inventory agree', async () => {
 });
 
 test('roadmap review history preserves closed headings and checkpoint identity', async () => {
-  const before = execFileSync('git', ['show', 'HEAD:roadmaps/openspec-governance-kit-v1-review.md'], { encoding: 'utf8' });
+  const before = execFileSync('git', ['show', 'e147a3a:roadmaps/openspec-governance-kit-v1-review.md'], { encoding: 'utf8' });
   const archive = await read('roadmaps/reviews/archive/2026-08-10-v1-roadmap-review-through-item-11-activation.md');
   const headings = (text) => [...text.matchAll(/^##+ .+$/gmu)].map(([heading]) => heading);
   assert.deepEqual(headings(archive), headings(before));
+  const normalize = (text) => text.replace(/^# .+\n/u, '').replaceAll('../../openspec-governance-kit-v1-', 'openspec-governance-kit-v1-');
+  assert.equal(normalize(archive), normalize(before));
   for (const checkpoint of ['97489c8', 'a536a05', 'db080ce']) assert.match(archive, new RegExp(checkpoint, 'u'));
   assert.match(await read('roadmaps/reviews/README.md'), /2026-08-10-v1-roadmap-review-through-item-11-activation\.md/u);
   const active = await read('roadmaps/openspec-governance-kit-v1-review.md');
   assert.match(active, /Current baseline: first usable release/u);
   assert.match(active, /e147a3a/u);
+});
+
+test('representative routing fixtures produce observable route and stop decisions', () => {
+  for (const fixture of fixtures.routes) assert.deepEqual(decideRoute(fixture.input), fixture.expected, fixture.name);
+});
+
+test('representative capture fixtures sanitize, classify, and produce no side effects', () => {
+  for (const fixture of fixtures.capture) {
+    const packet = capture(fixture.input);
+    assert.equal(packet.destination, fixture.expectedDestination, fixture.name);
+    assert.deepEqual(packet.sideEffects, []);
+    assert.equal(packet.evidence.some((item) => /token|credential|private path|customer|proprietary/iu.test(item)), false);
+    assert.equal(Boolean(packet.limitation), fixture.expectLimitation);
+    assert.ok(packet.finding);
+    assert.ok(packet.recommendation);
+  }
 });

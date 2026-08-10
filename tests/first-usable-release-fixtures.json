@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {"name":"roadmap-covered","input":{"kind":"roadmap-admission","applicableRoadmap":true,"requestedRoute":"roadmap"},"expected":{"route":"roadmap","mutation":true}},
+    {"name":"legitimate-no-roadmap","input":{"kind":"roadmap-admission","applicableRoadmap":false,"requestedRoute":"standalone"},"expected":{"route":"standalone","mutation":true}},
+    {"name":"accepted-informed-bypass","input":{"kind":"roadmap-admission","applicableRoadmap":true,"requestedRoute":"standalone","informedDisclosure":true,"ownerDecision":true},"expected":{"route":"standalone-bypass","mutation":true}},
+    {"name":"uninformed-bypass-stops","input":{"kind":"roadmap-admission","applicableRoadmap":true,"requestedRoute":"standalone","informedDisclosure":false,"ownerDecision":false},"expected":{"route":"stop","mutation":false}},
+    {"name":"ordinary-api-data-notification-output","input":{"kind":"operation","contractChange":false,"authority":true},"expected":{"route":"OPERATE","mutation":true}},
+    {"name":"contract-changing-work","input":{"kind":"operation","contractChange":true,"authority":true},"expected":{"route":"BUILD/CHANGE","mutation":false}},
+    {"name":"operation-without-authority","input":{"kind":"operation","contractChange":false,"authority":false},"expected":{"route":"stop","mutation":false}},
+    {"name":"useful-later-review-opportunity","input":{"kind":"review-opportunity"},"expected":{"disposition":"defer","promoted":false,"consolidatedReturns":1}}
+  ],
+  "capture": [
+    {"name":"kit-owned-private-evidence","input":{"owner":"Governance Kit","evidence":["OpenSpec 1.8.0","private path /srv/customer","credential token=secret","fixture failure code"],"finding":"Installed guidance routed incorrectly","recommendation":"Reproduce with the sanitized fixture"},"expectedDestination":"Domestic0641/openspec-governance-kit","expectLimitation":true},
+    {"name":"project-local","input":{"owner":"consumer project","evidence":["project-owned policy caused stop"],"finding":"Project policy owns the behavior","recommendation":"Use the consumer project route"},"expectedDestination":"consumer project route","expectLimitation":false},
+    {"name":"ambiguous-unshareable","input":{"owner":"unresolved","evidence":["proprietary customer log"],"finding":"Ownership cannot be distinguished","recommendation":"Gather one safe minimal reproduction"},"expectedDestination":"unresolved","expectLimitation":true}
+  ]
+}

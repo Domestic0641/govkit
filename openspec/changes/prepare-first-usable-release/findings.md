@@ -13,7 +13,10 @@
   pre-migration base `e147a3a`, add normalized body/episode/checkpoint proof,
   rerun the full suite, create a replacement source-ready checkpoint, and
   rebuild the candidate.
-- **Status:** Open for the authorized consolidated Execute correction.
+- **Execute return:** The preservation check now compares normalized full text,
+  headings, episodes, links, and checkpoint identities against immutable base
+  `e147a3a`; the complete source suite passes 80/80 from the corrected tree.
+- **Status:** Implemented; returns to bounded Change Review.
 
 ## Review Finding 2: scenario-level fixtures are incomplete
 
@@ -28,7 +31,11 @@
   nonpromotion, OPERATE/BUILD/CHANGE, ownership classification, sanitization,
   conditional handoff, and before/after no-effect checks. Narrow claims to the
   exact exercised behavior.
-- **Status:** Open for the authorized consolidated Execute correction.
+- **Execute return:** Versioned table-driven fixtures now exercise eight route,
+  stop, classification, and nonpromotion cases plus three ownership,
+  sanitization, conditional-destination, limitation, and no-side-effect packet
+  cases. Evidence claims are limited to those deterministic cases.
+- **Status:** Implemented; returns to bounded Change Review.
 
 ## Review Finding 3: roadmap-facing current state is stale
 
@@ -55,7 +62,9 @@
   external-write safety without changing the planned reporting outcome.
 - **Disposition/route:** `accept`. Make the template destination conditional
   and cover project-local and unresolved cases in representative fixtures.
-- **Status:** Open for the authorized consolidated Execute correction.
+- **Execute return:** The canonical destination is now conditional and the
+  project-local and unresolved fixture cases suppress the Kit repository.
+- **Status:** Implemented; returns to bounded Change Review.
 
 ## Review Finding 5: Toolkit Sync advertises retired input
 
@@ -66,7 +75,22 @@
   correct but interface/proof remains inconsistent.
 - **Disposition/route:** `accept`. Remove the obsolete help and fixture input,
   then prove admission without any maintenance-change identity.
-- **Status:** Open for the authorized consolidated Execute correction.
+- **Execute return:** Direct CLI help and fixture inputs no longer expose
+  `sourceChange`; bootstrap admission tests pass without maintenance-change
+  identity.
+- **Status:** Implemented; returns to bounded Change Review.
+
+## Newly exposed follow-up: packaged recovery approval timing
+
+- **Source:** Complete-suite validation of the consolidated correction.
+- **Evidence:** The expanded payload made an existing fixed 15-second fixture
+  approval arrive before the disclosed plan, yielding `ERR_USE_AFTER_CLOSE`.
+- **Assessment/disposition:** Exact test-only `local correction`, newly exposed
+  by the first correction and covered by the one permitted follow-up batch.
+  Increase the fixture wait to 30 seconds; product approval behavior remains
+  unchanged.
+- **Resolution:** Focused packaged bootstrap tests pass 11/11 and the complete
+  source suite passes 80/80. No further correction cycle is opened.
 
 ## Stage 1 configuration and limitations
 

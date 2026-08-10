@@ -40,6 +40,6 @@ Expected: `<contract or documented result>`
 
 ## Handoff
 
-Proposed destination: `Domestic0641/openspec-governance-kit`
+Proposed destination: `<Domestic0641/openspec-governance-kit only when Governance Kit ownership is supported; otherwise the owning project/tool route or unresolved>`
 
 `<manual copy instructions and, if available, separately authorized GitHub integration route; do not submit during preparation>`

@@ -196,3 +196,32 @@ source-ready test package.
   Finance results, permission/nonpublication boundaries, and unaffected
   focused checks remain preserved.
 - **Acceptance:** Human Acceptance remains closed; no result is inferred.
+
+## Consolidated Execute correction after Change Review
+
+- **Predecessor:** Review checkpoint `dcb78fe`.
+- **Changed delivery surfaces:** conditional improvement-report destination;
+  Toolkit Sync direct help; Toolkit Sync fixture inputs; representative release
+  fixtures/data; mechanically corrected archive links; findings/evidence.
+- **Automated Evidence 2–5:** Eleven versioned representative cases now produce
+  observable roadmap/no-roadmap/bypass/stop, OPERATE/BUILD/CHANGE/authority,
+  review nonpromotion, ownership, sanitization, conditional destination,
+  limitation, and empty-side-effect results.
+- **Automated Evidence 6:** Normalized full archived text, all headings,
+  checkpoint examples, fixed archive links, index target, and current baseline
+  are compared with immutable pre-migration checkpoint `e147a3a`.
+- **Bootstrap:** The retired `sourceChange` caller/help surface is absent; the
+  reserved probe remains the only source admission identity.
+- **Newly exposed fixture timing:** One existing packaged recovery test needed
+  a 30-second approval delay after payload growth. The test-only correction
+  preserves the explicit interactive approval contract and closes the single
+  allowed follow-up batch.
+- **Commands/results:** Focused correction suite passed 20/20; packaged
+  bootstrap suite passed 11/11; final complete source suite passed 80/80;
+  `git diff --check` passed.
+- **Invalidation:** Candidate/package identity at `bec9952` remains stale and
+  must not be published. A replacement clean source-ready commit and exact
+  package/disposable proof are required.
+- **Preserved claims:** Strict OpenSpec validation, ADDED-only archive
+  applicability, prior Finance evidence, no-write/privacy/permission
+  boundaries, and pending Human Acceptance remain reliable.

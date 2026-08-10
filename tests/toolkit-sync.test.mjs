@@ -59,7 +59,7 @@ async function makeFixture(base, remote = null) {
   return { source, target, bin, worktree };
 }
 
-function input(fixture, extra = {}) { return { sourceRoot: fixture.source, targetRoot: fixture.target, sourceChange: 'add-toolkit-upgrade', assessedAt: '2026-08-09T00:00:00.000Z', canary, topology: { kind: 'direct' }, ...extra }; }
+function input(fixture, extra = {}) { return { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-09T00:00:00.000Z', canary, topology: { kind: 'direct' }, ...extra }; }
 
 async function withFakeOpenSpec(fixture, action) {
   const previous = { PATH: process.env.PATH, FAKE_SKILL_SOURCE: process.env.FAKE_SKILL_SOURCE };

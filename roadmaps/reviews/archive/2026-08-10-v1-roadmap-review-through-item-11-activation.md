@@ -2,9 +2,9 @@
 
 This project-owned record preserves Roadmap Develop review episodes, findings,
 dispositions, corrections, validation, and limitations for the
-[OpenSpec Governance Kit V1 roadmap](openspec-governance-kit-v1-roadmap.md).
+[OpenSpec Governance Kit V1 roadmap](../../openspec-governance-kit-v1-roadmap.md).
 It is operational evidence, not canonical roadmap strategy or supporting design
-meaning. The [support brief](openspec-governance-kit-v1-brief.md) remains the
+meaning. The [support brief](../../openspec-governance-kit-v1-brief.md) remains the
 human-oriented source for critical context, decisions, and recommendations.
 
 ## Roadmap review episodes
