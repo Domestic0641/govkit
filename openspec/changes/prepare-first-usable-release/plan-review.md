@@ -1134,3 +1134,95 @@ planning pre-write confirmation rule referenced by Roadmap Develop, Change
 Initiate, and Change Update. It is Plan-Reviewed and stops before Change
 Execute. Explicit owner approval is still required to begin tasks 12.1–12.8;
 all external, acceptance, completion, and release effects remain unauthorized.
+
+## Change Update — instruction-only governed-run checkpoint consolidation
+
+- **Source and confirmation:** The owner identified that recent Update -> Plan
+  Review runs incorrectly created back-to-back commits, confirmed an
+  instruction-only correction with a canonical decision table, and explicitly
+  excluded a helper or other executable enforcement.
+- **Exact correction:** The plan requires one Operations-owned table that
+  directs create for the first working commit, amend for a safe unpublished
+  working commit through automatic review and bounded correction, one
+  consolidated successor only after a genuine amendment-safety failure, amend
+  for later work on that successor, and stop if it too is unsafe. Manual
+  record-only review outside an active mutation run remains the sole `review:`
+  exception.
+- **Clarified evidence:** A hash mentioned in commentary or an automatic review
+  packet is provisional narration, not an actual dependent Git commit. The
+  final hash is reported only after the last amendment and stable return.
+- **Implementation boundary:** Change Update and Plan Review receive thin
+  references to the canonical table. Structural tests prove canonical
+  ownership and absence of conflicting instructions; they do not certify
+  universal agent behavior. No helper, wrapper, hook, controller, Git-history
+  repair, or live agent-evaluation system is planned.
+- **Changed planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, this
+  record, and `specs/governed-review/spec.md`. Task 12.7 owns the instruction
+  and structural-test implementation without adding another pending task.
+- **Evidence and acceptance impact:** Automated Evidence 3 and Documentation
+  Fresh-Reader Check 1 gain the decision-table assertions and explicit
+  behavioral limitation. Other Automated Evidence and Human Acceptance labels
+  remain unchanged.
+- **Preserved meaning:** The protected-planning confirmation rule, improvement
+  intake, Future Ideas migration, roadmap/item meaning and status, package
+  identity, lifecycle phases, commit prefixes, cross-owner finalization,
+  external boundaries, and tasks 12.1–12.8 remain unchanged.
+- **Archive applicability:** `skip_specs` remains unset/false. The existing
+  governed-review delta gains the checkpoint behavior and stays `ADDED`.
+- **Return route and current-run rule:** Automatic bounded Plan Review, then
+  return for execution approval. This Update, its review record, and any
+  bounded correction use one provisional `update:` commit amended through
+  stability; only its final identity is reported.
+
+## Bounded Plan Review return — instruction-only checkpoint consolidation
+
+- **Review shape:** Automatic Change Update return; `bounded` coverage,
+  Focused rigor, context-integrated Stage 1 and presiding Stage 2. The exact
+  owner decision limits the result to strengthened instructions and structural
+  regression checks, with no executable enforcement.
+- **Canonical ownership:** The plan assigns the complete decision table only
+  to `.openspec-kit/standards/operations-and-handoffs.md`. Change Update and
+  Plan Review receive thin references and local consequences. No other skill,
+  Governance surface, helper, wrapper, hook, or controller duplicates or
+  enforces the table.
+- **Decision completeness:** The table distinguishes first-commit creation,
+  safe amendment, narration versus actual dependency evidence, an unsafe
+  finalized predecessor, one consolidated successor run, an unsafe successor
+  stop, the manual record-only `review:` exception, and provisional versus
+  final identity. It preserves cross-owner finalization and existing mutation
+  prefixes.
+- **Simpler-alternative challenge:** Adding only another admonition would leave
+  the exact commit choice ambiguous; copying a table into two skills would
+  create drift. Executable enforcement was explicitly rejected by the owner.
+  One canonical instructional table plus two references is the smallest
+  complete instruction-only correction.
+- **Review Finding 1 — corrected:** The initial delta added a new checkpoint
+  requirement even though accepted `governed-review` already owns “One
+  governed workflow run finalizes one durable commit,” and its unsafe-commit
+  scenario required preservation. The bounded correction now uses one full
+  `MODIFIED` requirement, preserves every accepted scenario, ends the unsafe
+  predecessor run without rewriting it, and permits the qualified remaining
+  work to open at most one consolidated successor run.
+- **Evidence and limitation:** Automated Evidence 3 and Documentation
+  Fresh-Reader Check 1 can prove canonical ownership, reference consistency,
+  and understandable decisions. The plan explicitly states that structural
+  checks do not certify universal agent or harness compliance. No ongoing
+  agent-evaluation claim is made.
+- **Roadmap and scope:** Item 11's objective, outcome, sequence, dependencies,
+  status, release identity, improvement intake, Future Ideas migration,
+  protected-planning confirmation, and external boundaries are unchanged.
+  Task 12.7 is the minimum existing delivery unit; task count remains stable.
+- **Archive applicability:** OpenSpec 1.8.0 reports 25 delta operations: 24
+  `ADDED` and one full `MODIFIED` governed-review requirement. Direct comparison
+  confirms that all five accepted scenarios remain and three focused scenarios
+  clarify provisional hashes, consolidated successor runs, and manual review.
+  `skip_specs` remains unset/false.
+- **Validation and findings:** All 15 supported specs/changes pass strict
+  validation. OpenSpec reports 56 tasks, 48 complete and 8 pending. Review
+  Finding 1 is corrected; no material or nonblocking finding remains.
+
+**Stable result:** The instruction-only checkpoint consolidation is
+Plan-Reviewed. This governed run must amend this review record into its single
+safe provisional `update:` commit and report only the resulting final identity.
+The plan stops before Change Execute; tasks 12.1–12.8 still require explicit
+execution approval.

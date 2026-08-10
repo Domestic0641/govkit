@@ -58,3 +58,78 @@ comments” SHALL NOT by itself approve the interpreted result.
 #### Scenario: Owner approves an exact correction sequence
 - **WHEN** the owner confirms the proposed protected meaning and explicitly authorizes named later workflow steps
 - **THEN** review records only that exact meaning and sequence without requesting redundant approval while no new material choice appears
+
+## MODIFIED Requirements
+
+### Requirement: One governed workflow run finalizes one durable commit
+
+One lifecycle mutation owner SHALL own each roadmap, plan, or delivery
+**governed workflow run**. A run begins with an owner invocation or automatic
+handoff, includes the mutation, required review, and same-owner authorized
+corrections, and ends at a stable result, qualified stop, or cross-owner
+handoff. The run SHALL finalize one durable commit containing its initial
+mutation, review records, consolidated correction batch, bounded recheck, and
+any permitted newly introduced-defect follow-up.
+
+The operations-and-handoffs standard SHALL exclusively own one instructional
+checkpoint decision table covering staging, working-commit creation, safe
+amendment, publication/dependency checks, validation, finalization, and the
+manual record-only review exception. Each lifecycle workflow SHALL supply only
+its exact path set, evidence dependencies, prefix, message, handoff, stop
+conditions, and thin reference to that table. Missing required operational
+evidence SHALL fail closed.
+
+When the current working commit is unpublished `HEAD`, no actual dependent
+commit names it as parent, all dirt is run-owned, and the remaining
+amendment-safety checks pass, every automatic review record and same-run
+correction SHALL amend that commit while preserving its mutation prefix and
+message. Crossing between mutation and automatic review, or mentioning the
+provisional hash in commentary or a review packet, SHALL NOT by itself make the
+commit depended upon or final. The final commit identity SHALL be reported only
+after the last amendment and stable return.
+
+A cross-owner mutation handoff or qualified stop SHALL finalize the current
+run. When a working commit is genuinely published, has an actual dependent
+commit, or otherwise cannot be amended safely, the current run SHALL stop
+without rewriting it. One qualified remaining correction MAY open one
+explicitly linked consolidated successor run; every later correction covered
+by that successor SHALL amend its safe working commit. If that successor also
+becomes unsafe, the workflow SHALL stop rather than create another correction
+commit. A separate `review:` commit SHALL be permitted only for a manual
+record-only review outside an active mutation/review run.
+
+This release SHALL strengthen instructions and structural regression checks
+only. It SHALL NOT add a checkpoint helper, Git wrapper, hook, controller, or
+claim that structural tests certify universal agent compliance.
+
+#### Scenario: Isolated Stage 1 returns findings
+- **WHEN** isolated Stage 1 returns one labeled advisory packet
+- **THEN** that invocation ends and Stage 2 dispositions and routes the result
+
+#### Scenario: Review record changes during an active run
+- **WHEN** the unpublished working commit is scope-clean and remains dependency-free `HEAD`
+- **THEN** Stage 2 follows Operations to amend the review record into that commit rather than creating a record-only commit
+
+#### Scenario: Provisional hash was mentioned during the run
+- **WHEN** commentary or the automatic review packet names the current working hash but no actual dependent commit or publishing ref exists
+- **THEN** the mention does not justify a successor and the workflow amends the safe working commit
+
+#### Scenario: Working commit cannot be amended safely
+- **WHEN** the working commit is published, is not `HEAD`, has an actual dependent commit, contains unrelated paths, or has an unreliable base
+- **THEN** the workflow stops the current run with the exact boundary and does not rewrite history
+
+#### Scenario: Qualified work follows an unsafe finalized commit
+- **WHEN** remaining same-owner correction is qualified after the unsafe predecessor run stops
+- **THEN** it opens at most one consolidated successor run and amends that successor through stability
+
+#### Scenario: Correction crosses lifecycle owners
+- **WHEN** Change Review routes a roadmap or plan correction before delivery resumes
+- **THEN** it finalizes the current delivery run and links separate roadmap, plan, and successor-delivery run commits in dependency order
+
+#### Scenario: Owner responds after a finalized stop
+- **WHEN** a qualified owner response permits work after a run finalized at a stop
+- **THEN** the applicable mutation owner opens a linked successor run without amending the stopped commit
+
+#### Scenario: Manual record-only review is invoked
+- **WHEN** no mutation/review run is active and an owner invokes a review that changes only its review record
+- **THEN** the workflow may create one `review:` commit under the manual record-only exception

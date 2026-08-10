@@ -329,6 +329,25 @@ consumer migration framework. The distributable product supplies the new
 packet templates for future project use but does not distribute this source
 repository's migrated maintenance packets.
 
+### 12. Checkpoint consolidation remains an instructional contract
+
+The Operations standard will own one compact decision table for the commit
+created by a mutation and completed through its automatic review. Safe,
+unpublished `HEAD` remains a provisional working commit and is amended through
+review records and bounded corrections. Mentioning its hash in commentary or
+the review packet is not an actual Git dependency. A genuinely published,
+depended-on, or otherwise unsafe commit may have one consolidated successor;
+later work amends that successor or stops if it too becomes unsafe. Only a
+manual record-only review outside a mutation run may use `review:`.
+
+Change Update and Plan Review will link to the table and state only their local
+consequence. The change will add structural checks for canonical ownership and
+non-conflicting references, but no helper, wrapper, hook, controller, or other
+executable enforcement. Those checks prove instruction integrity, not
+universal agent compliance. This is the minimum current correction because the
+failure came from misapplying an existing policy, while the owner expressly
+excluded new enforcement machinery.
+
 ## Documentation Plan
 
 ### Shared minimum sufficiency and roadmap-fit admission
@@ -442,6 +461,24 @@ repository's migrated maintenance packets.
   Automated Evidence 9, Human Acceptance 5, and Documentation Fresh-Reader
   Check 1.
 
+### Governed-run checkpoint instructions
+
+- **Scope element:** One canonical commit-decision table, provisional versus
+  final identity, safe amendment, one consolidated unsafe successor, and the
+  manual record-only exception.
+- **Audience and lasting need:** Mutation and review agents need to preserve a
+  readable one-run/one-commit history without mistaking narration for a Git
+  dependency or adding a commit at each automatic handoff.
+- **Document and location:** UPDATE
+  `.openspec-kit/standards/operations-and-handoffs.md`; UPDATE only thin
+  references in `.agents/skills/osgk-change-update/SKILL.md` and
+  `.agents/skills/osgk-plan-review/SKILL.md`; UPDATE directly affected
+  structural tests. Add no executable checkpoint mechanism.
+- **References to update:** Only directly affected reusable workflow guidance
+  or tests whose current wording conflicts with the canonical table.
+- **Proof:** Automated Evidence 3 and Documentation Fresh-Reader Check 1, with
+  an explicit limitation that structural checks do not certify agent behavior.
+
 The complete evidence and acceptance contract, including timing, stable
 inputs, limitations, safe alternatives, and the deterministic-versus-human
 boundary, is owned by `proposal.md`. This design only maps implementation
@@ -460,6 +497,9 @@ surfaces to those stable labels.
   authoring skills, and reuse exact prior approval only when it covers every
   required field and the named sequence; preserve it in existing records rather
   than introducing a confirmation artifact.
+- **[Instruction strengthening cannot guarantee agent compliance]** → State
+  the limitation, test canonical ownership and non-conflicting references, and
+  avoid claiming executable enforcement or behavioral certification.
 - **[Roadmap preference could become a mandatory lock]** → Preserve the
   no-applicable-roadmap route and require a specific informed bypass rather
   than a blanket prohibition.

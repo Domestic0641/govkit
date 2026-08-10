@@ -25,6 +25,13 @@ automation or repeating accepted installation and upgrade proof.
 - Preserve the existing proportional two-stage review architecture while
   making complete-pass batching, simpler-alternative challenge, consolidated
   return, and non-promoting capture of useful later opportunities explicit.
+- Strengthen the canonical checkpoint instructions so one governed mutation,
+  its automatic review, and bounded corrections retain one provisional working
+  commit while amendment is safe. Add one decision table, distinguish a
+  mentioned hash from an actual dependent commit, permit at most one
+  consolidated successor when amendment is genuinely unsafe, and reserve
+  `review:` for manual record-only review. Add no helper or executable
+  enforcement mechanism.
 - Distinguish ordinary operation of accepted project capabilities from work
   that changes governed product behavior, without creating a new phase or
   granting operational authority.
@@ -97,9 +104,10 @@ automation or repeating accepted installation and upgrade proof.
   exact prior execution-sequence authority.
 - `governed-review`: Complete the material review pass before returning one
   consolidated response, route consequential feedback through the canonical
-  protected-planning confirmation rule, and preserve useful nonblocking
+  protected-planning confirmation rule, preserve useful nonblocking
   opportunities without allowing findings to promote themselves into active
-  scope.
+  scope, and keep automatic mutation/review/correction records in one safe
+  working commit.
 - `governed-work`: Distinguish ordinary operation under an accepted
   project-owned contract from BUILD/CHANGE work that must enter Governance Kit
   qualification, without adding an operation phase or authority.
@@ -110,7 +118,7 @@ automation or repeating accepted installation and upgrade proof.
 
 - Governance and standards: the shared change-boundary doctrine, canonical
   protected-planning confirmation rule, roadmap, review, operational-boundary,
-  evidence, and documentation guidance.
+  checkpoint decision table, evidence, and documentation guidance.
 - Strategy support: the current roadmap's terminology only, without changing
   its objective, item identity, sequence, dependencies, status, or boundaries.
 - Workflow surfaces: `osgk-roadmap-develop`, `osgk-change-initiate`,
@@ -209,11 +217,17 @@ automation or repeating accepted installation and upgrade proof.
   packet across Roadmap Develop, Change Initiate, and Change Update, and
   feedback-derived Plan Review stop/summary, plus regression fixtures for
   complete-pass, consolidated-return, and bounded-follow-up behavior.
+  Add structural cases proving one canonical checkpoint decision table, thin
+  Change Update and Plan Review references, and no conflicting instruction
+  that treats commentary/reference as dependency evidence or automatic review
+  as a separate `review:` commit.
 - **Expected result:** New behavior works without changing the proportional
   review architecture, accepted batching, or correction-cycle limits; exact
   prior approval is reused only when it already covers the complete summary.
 - **Timing, stable input, and limitations:** Run after review edits against
-  versioned fixtures; this does not substitute for independent Change Review.
+  versioned fixtures; instruction-only structural checks do not certify that
+  every agent or harness will comply and do not substitute for independent
+  Change Review.
 
 #### Automated Evidence 4: Operational boundary
 
@@ -375,7 +389,9 @@ automation or repeating accepted installation and upgrade proof.
   review and operation boundaries, the improvement-capture skill plus its
   guidance/templates, archive adoption, Future Ideas retirement, and GitHub
   draft-PR stop/handoff; the canonical protected-planning summary and its three
-  thin skill references; agent-owned activation and OPERATE exit; human-first
+  thin skill references; the checkpoint decision table and representative
+  safe-amend, unsafe-successor, and manual-review interpretations; agent-owned
+  activation and OPERATE exit; human-first
   OpenSpec/setup guidance; roadmap-history navigation; and release readiness
   to a reviewer using the `fresh-reader` semantic profile.
   Include representative compatible and incompatible requests for every
