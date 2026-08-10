@@ -249,3 +249,20 @@ source-ready test package.
 - **Binding:** The replacement package is bound only to `6f152f7...`; this
   post-package evidence successor does not relabel it. No tag, push,
   publication, or deployment occurred.
+
+## Bounded Change Review verification
+
+- **Target:** `6f152f7` plus post-package successor `97fddd8`.
+- **Commands/results:** Fresh exact-version preflight passed; CLI progress is
+  39/39; strict validation passes all 15 supported targets; ADDED-only delta
+  applicability and unset/false `skip_specs` remain coherent; focused
+  correction/package/bootstrap tests pass; `git diff --check` passes.
+- **Resolution:** Review Findings 1, 2, 4, and 5 and the permitted newly exposed
+  fixture-timing follow-up are resolved. Replacement package/disposable proof
+  is internally consistent and bound to `6f152f7`.
+- **Publication:** No local tag or remote-tracking ref contains the replacement
+  candidate. This local check cannot prove every external system or unfetched
+  ref, but no external action was authorized or performed in this run.
+- **Remaining gate:** Review Finding 3 requires the owner's roadmap-layer
+  `update now` or `defer/skip` decision before Change Review can become stable
+  and present Human Acceptance 1–5.

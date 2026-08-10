@@ -100,3 +100,25 @@
 - **Limitations:** The deleted tarball/disposable root could not be replayed;
   external publication absence cannot be proven from local refs alone. The
   reviewer made no writes and no acceptance judgment.
+
+## Bounded Change Review return
+
+- **Target:** Corrected source-ready `6f152f7` and replacement evidence
+  successor `97fddd8`.
+- **Coverage/mode:** `bounded`; context-integrated Stage 1 over every changed
+  surface and invalidated proof. No second reviewer was dispatched.
+- **Finding 1:** `resolved`. Immutable-base normalized history proof passes and
+  the replacement complete suite passes 80/80.
+- **Finding 2:** `resolved`. Eleven representative deterministic cases cover
+  the promised route, stop, classification, nonpromotion, sanitization,
+  conditional handoff, limitation, and no-effect outcomes.
+- **Finding 4:** `resolved`. The canonical destination is conditional and
+  non-Kit/unresolved cases do not target the Kit repository.
+- **Finding 5:** `resolved`. No direct help or fixture caller uses the retired
+  maintenance-change input; reserved-probe admission remains covered.
+- **Follow-up timing defect:** `resolved`. The existing fixture now reaches the
+  intended after-write recovery path; the complete package/bootstrap subset
+  passes.
+- **Finding 3:** Still `pending owner decision`; separable and unchanged.
+- **Convergence:** The consolidated correction and one newly exposed follow-up
+  are complete. No further correction cycle is available or needed.
