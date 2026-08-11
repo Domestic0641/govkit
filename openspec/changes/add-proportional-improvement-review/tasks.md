@@ -4,9 +4,9 @@
   proportional review, correct-or-stop, confirmation, write, and fidelity-check
   sequence required by the delta spec.
 - [x] 1.2 Encode factor-based concise verification versus fuller challenge,
-  consume the shared material review assessment, include its explicit
-  risk/reward comparison, and preserve the finding/owner-decision route without
-  fixed scores or mandatory review records.
+  consume the shared material review assessment without restating its generic
+  factors, and preserve the finding/owner-decision route without fixed scores
+  or mandatory review records.
 - [x] 1.3 Add and verify the unconditional rule that Improvement Capture never
   dispatches an isolated reviewer or subagent, requests fresh-context review,
   or claims independent assurance; preserve read-only Explore only as
@@ -34,8 +34,9 @@
 
 - [x] 3.1 Extend focused structural tests for review ordering, calibration
   factors, the single shared-assessment owner and all four consumers,
-  risk/reward, material surfaces, finding routing, the categorical no-isolation
-  invariant, and preserved local and remote approval gates.
+  risk/reward as an ordinary material-finding factor, capture-specific
+  surfaces, finding routing, the categorical no-isolation invariant, and
+  preserved local and remote approval gates.
 - [x] 3.2 Exercise disposable narrow and consequential capture flows covering
   concise verification, fuller challenge, supported correction, a material
   owner decision, pre-approval refusal, approved capture, an induced post-write

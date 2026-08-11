@@ -207,3 +207,49 @@ and Human Acceptance 1 remain coherent and are not inferred.
 **Bounded recheck result:** `Stable`. The corrected plan is Apply-ready.
 Execution, capture writes, external effects, acceptance, completion, archive,
 push, and publication remain unauthorized.
+
+## Feedback Item 2: Risk/reward must follow the shared finding-output rule
+
+- **Source:** owner Feedback and subsequent implementation Direction after
+  delivery
+- **Observation:** The corrected plan required the agent to state its
+  risk/reward judgment even though no other shared assessment factor had a
+  factor-specific reporting requirement. The Improvement Capture skill also
+  repeated generic assessment and calibration factors beside its shared-rule
+  reference.
+- **Assessment:** Valid within-change protected-meaning correction. The special
+  output rule is arbitrary and overfits the motivating incident. Risk/reward
+  should be assessed by the shared rule and reported under the existing
+  material-findings-and-limitations contract. The consumer should state only
+  Improvement Capture-specific application details.
+- **Disposition:** `accept`; authorized plan correction.
+- **Correction:** Remove the risk/reward-only explicit-output requirement and
+  the illustrative automation/recovery/files/controls restatement. Preserve
+  the shared risk/reward assessment itself. Require risk/reward, like every
+  other factor, to appear when it yields a material finding or limitation.
+  Remove generic factor duplication from Improvement Capture while preserving
+  its specific privacy, ownership, proposal relationship, roadmap fit, packet,
+  sequencing, routing, and no-isolation rules.
+- **Roadmap effect:** none.
+- **Return route:** Change Update → bounded Plan Review → Change Execute → the
+  originating Change Review.
+
+## Bounded recheck after Feedback Item 2
+
+- **Coverage and mode:** bounded and context-integrated; the correction changes
+  only shared-assessment output semantics, consumer composition, and their
+  directly dependent planning and proof claims.
+- **Protected meaning:** preserved. Improvement Capture still reviews before
+  confirmation, applies the shared risk/reward assessment proportionally,
+  remains context-integrated, and follows the same correction, approval,
+  fidelity, privacy, and authority boundaries.
+- **Minimum sufficiency:** passed. The plan removes a factor-specific reporting
+  rule and duplicated generic factors instead of adding another output schema
+  or consumer checklist.
+- **Delta applicability:** passed under OpenSpec 1.8.0. The complete modified
+  requirement retains all six accepted scenarios, and the corrected added
+  requirement retains all seven scenarios.
+- **Validation:** strict change validation and `git diff --check` pass.
+- **Result:** stable and Apply-ready for the exact bounded remediation. The
+  owner's implementation Direction authorizes Change Execute after this stable
+  review; completed remediation returns to the originating Change Review.

@@ -85,23 +85,19 @@ rules rather than duplicate them.
 The shared assessment SHALL compare expected value and risk reduction with
 introduced risk, implementation effort, routine operational overhead,
 maintenance burden, reversibility, and the simplest credible complete
-alternative when one exists. It SHALL make the resulting risk/reward judgment
-explicit at depth proportional to its materiality. It SHALL NOT treat greater
-automation, broader recovery, more files, or more controls as inherently more
-complete when a simpler safe stop or bounded result reaches the required next
-usable state.
+alternative when one exists. Like every other assessment factor, risk/reward
+SHALL be reported when it produces a material finding or limitation; it SHALL
+NOT require a separate statement when it does not.
 
-Improvement Capture SHALL calibrate depth from the proposal's consequence,
-uncertainty, evidence strength, privacy and transfer risk, reversibility,
-dependencies, credible alternatives, and that risk/reward judgment. A narrow,
-directly supported result SHALL receive concise verification. A consequential,
-uncertain, option-rich, or potentially disproportionate result SHALL receive a
-fuller challenge of the material proposal surface.
+Improvement Capture SHALL apply the shared assessment at proportional depth. A
+narrow, directly supported result SHALL receive concise verification. A
+consequential, uncertain, option-rich, or potentially disproportionate result
+SHALL receive a fuller challenge of the material proposal surface.
 
-Every review SHALL inspect the applicable evidence and assumptions,
-recommendation and likely value, credible alternatives, costs and risk/reward,
-privacy and sanitization, ownership, related active proposals, roadmap fit,
-boundaries, unresolved points, and intended packet and supporting material. The workflow
+In addition to the shared assessment, every review SHALL inspect the
+Improvement Capture-specific privacy and sanitization, ownership, related
+active proposals, roadmap fit, boundaries, unresolved points, and intended
+packet and supporting material. The workflow
 SHALL incorporate supported corrections that remain within the proposal being
 developed. It SHALL stop for the owner when a material finding exposes more
 than one consequential option, changes the intended result or effects, or

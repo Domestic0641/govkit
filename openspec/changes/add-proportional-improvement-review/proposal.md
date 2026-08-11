@@ -12,7 +12,7 @@ the shared review rules required risks and simpler alternatives but did not
 explicitly compare expected benefit and risk reduction with implementation,
 routine-operation, and maintenance cost. Improvement Capture should consume
 those existing shared assessment rules rather than grow a parallel checklist,
-and that shared assessment should name risk/reward directly.
+and that shared assessment should assess risk/reward directly.
 
 The owner approved this standalone planning outcome on 2026-08-11 after the v1
 roadmap was archived: add proportional context-integrated review to Improvement
@@ -33,7 +33,7 @@ approval, privacy, non-promotion, and external-effect boundary.
 - Make Improvement Capture consume the existing shared material review rules
   owned by `review-and-response.md` and the minimum-sufficiency rule owned by
   `change-boundaries.md`, without importing lifecycle orchestration.
-- Add one explicit risk/reward element to the shared review assessment:
+- Add one risk/reward element to the shared review assessment:
   compare expected value and risk reduction with introduced risk,
   implementation effort, routine operational overhead, maintenance burden,
   reversibility, and the simplest credible complete alternative.
@@ -87,7 +87,7 @@ consequences, and the sequence below.
 
 The owner later clarified that proportional Improvement Capture review must
 reuse the existing shared review assessment rather than establish a separate
-rule. The only shared-rule extension is explicit risk/reward analysis. Existing
+rule. The only shared-rule extension is direct risk/reward analysis. Existing
 Roadmap, Plan, and Change Review orchestration remains unchanged, and
 Improvement Capture still does not acquire Preflight, Stage 1/Stage 2 routing,
 isolation, independent assurance, or lifecycle records.
@@ -110,7 +110,7 @@ remain unauthorized.
   test file.
 - **Expected result:** Narrow and consequential cases receive appropriately
   different depth through the one shared material assessment, including its
-  explicit risk/reward comparison; every Improvement Capture review runs in
+  shared risk/reward comparison; every Improvement Capture review runs in
   the presiding context, no branch can dispatch an isolated reviewer or
   subagent, and no result is labeled independent.
 

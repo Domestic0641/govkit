@@ -26,7 +26,7 @@ independent-review semantics.
 - Make every affected review surface visible enough to test while keeping the
   ordinary narrow flow lightweight.
 - Reuse one shared material review assessment across Roadmap, Plan, Change,
-  and Improvement Capture review and make risk/reward explicit there.
+  and Improvement Capture review and assess risk/reward there.
 - Resolve supported in-scope findings before confirmation and surface
   consequential choices to the owner.
 - Preserve a categorical no-isolation invariant for this workflow.
@@ -102,14 +102,11 @@ Rejected alternatives:
 
 ### Calibrate depth from material factors without fixed scores
 
-The workflow will consider consequence, uncertainty, evidence strength,
-privacy and transfer risk, reversibility, dependencies, credible alternatives,
-expected value, introduced and reduced risk, implementation effort, routine
-operational overhead, and maintenance burden. Directly supported narrow work
-receives concise verification; material uncertainty, consequence, or an
-unfavorable risk/reward relationship expands the challenge only as far as the
-affected surfaces require. Every run still checks the applicable shared
-assessment surfaces named by the spec.
+The workflow will apply the shared assessment proportionally. Directly
+supported narrow work receives concise verification; material uncertainty,
+consequence, or an unfavorable risk/reward relationship expands the challenge
+only as far as the affected surfaces require. The skill states only the
+Improvement Capture-specific consequences of that shared assessment.
 
 This matches the intent of proportional roadmap review without copying its
 four-tier lifecycle routing or isolated-review rules.
@@ -187,7 +184,7 @@ Rejected alternatives:
   and the fresh-reader observation in the evidence plan.
 - **Scope element:** Shared material review assessment. **Audience and lasting
   need:** Roadmap, Plan, Change, and Improvement Capture reviewers need one
-  canonical quality rule with an explicit risk/reward comparison. **Document
+  canonical quality rule with a risk/reward comparison. **Document
   and location:** `.openspec-kit/standards/review-and-response.md`, retaining
   `.openspec-kit/standards/change-boundaries.md` as the minimum-sufficiency
   owner. **Action:** UPDATE the shared assessment and add only thin consumer
