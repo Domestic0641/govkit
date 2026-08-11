@@ -1,0 +1,129 @@
+## Why
+
+Improvement Capture develops advisory proposals proportionally, but it does not
+explicitly review the developed result before asking the owner to preserve it.
+Adding a lightweight review in the same conversational context can catch weak
+evidence, missed alternatives, privacy problems, duplication, roadmap-fit
+errors, and overbroad recommendations without introducing isolated-review
+cost or implying independent assurance.
+
+The owner approved this standalone planning outcome on 2026-08-11 after the v1
+roadmap was archived: add proportional context-integrated review to Improvement
+Capture, never dispatch an isolated reviewer, and preserve every advisory,
+approval, privacy, non-promotion, and external-effect boundary.
+
+## What Changes
+
+- Make Improvement Capture review its developed proposal in the presiding
+  context before presenting the durable-content and local-effects confirmation.
+- Calibrate the review depth to evidence, consequence, uncertainty, risk, and
+  credible alternatives: concise verification for narrow well-supported
+  defects, and a fuller challenge for consequential or option-rich proposals.
+- Require the review to inspect the material proposal surface, including
+  evidence and assumptions, recommendation quality, alternatives, privacy,
+  related proposals, roadmap fit, boundaries, unresolved points, and intended
+  supporting material.
+- Let the workflow correct supported in-scope defects before confirmation,
+  while unresolved consequential choices remain owner decisions. Verify after
+  capture that the written packet matches the reviewed and approved result.
+- Prohibit isolated review, subagent dispatch, and claims of independence for
+  Improvement Capture regardless of proposal size or review depth. Read-only
+  Explore may still support deeper thinking without becoming a reviewer.
+- Preserve the existing conversational confirmation, explicit local capture
+  approval, separate Governance Kit draft-PR authorization, privacy controls,
+  and rule that proposals create no roadmap or lifecycle authority.
+
+## Capabilities
+
+### New Capabilities
+
+None.
+
+### Modified Capabilities
+
+- `improvement-reporting`: Require one proportional context-integrated review
+  inside Improvement Capture before local capture confirmation, with no
+  isolated reviewer or independent-review claim.
+
+## Impact
+
+This standalone change affects the Kit-owned Improvement Capture skill, its
+human guide and direct summaries, the accepted `improvement-reporting`
+contract, and focused source tests. It introduces no dependency, reviewer
+profile, lifecycle phase, roadmap mutation, proposal-format migration, or
+external effect.
+
+The active `fuller-improvement-capture` and `review-context-optimization`
+packets remain advisory and unchanged. This plan advances only the owner's
+narrow review outcome: it deliberately excludes intake automation, caches,
+context services, numerical review budgets, and reviewer architecture. No
+active roadmap applies and no roadmap status or pointer changes.
+
+## Protected Meaning and Authorized Sequence
+
+The confirmed protected meaning is the outcome and boundaries stated above.
+The existing advisory capture model, exact local-write approval, remote-write
+gate, and non-promotion rules remain unchanged. The owner approved the summary
+in this session after being informed of the standalone relationship, relevant
+proposal constraints, affected surfaces, risks, evidence and acceptance
+consequences, and the sequence below.
+
+Planning may create and review this complete first plan, including this
+proposal, the `improvement-reporting` delta, design, tasks, and Plan Review
+record. It may not implement the change. After validation and an `initiate:`
+checkpoint, the frozen plan enters Plan Review automatically. Execution,
+external effects, acceptance, completion, archive, push, and publication each
+remain unauthorized.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence
+
+#### Automated Evidence 1: Review depth is proportional and always context-integrated
+
+- **Check:** Add focused structural assertions over the Improvement Capture
+  skill, accepted delta, guidance, and direct consumers, then run the focused
+  test file.
+- **Expected result:** Narrow and consequential cases receive appropriately
+  different depth, every review runs in the presiding context, no branch can
+  dispatch an isolated reviewer or subagent, and no result is labeled
+  independent.
+
+#### Automated Evidence 2: Review preserves the capture and authority boundaries
+
+- **Check:** Exercise representative narrow and consequential proposal flows
+  in disposable project state, including a material finding, an unresolved
+  owner choice, an unapproved local write, an approved write, and a Kit-owned
+  proposal without remote authorization.
+- **Expected result:** Review precedes confirmation, supported corrections are
+  reflected in the summary, consequential choices stop, no packet is written
+  before approval, the written packet matches the reviewed approved result,
+  and no remote or lifecycle effect occurs.
+
+#### Automated Evidence 3: Distributed contracts remain coherent
+
+- **Check:** Run focused tests, strict OpenSpec validation, repository link and
+  structure checks, the supported source suite, and `git diff --check`.
+- **Expected result:** Every command passes with no contradictory isolation,
+  review-order, confirmation, privacy, or authority rule.
+
+#### Automated Evidence 4: A fresh reader can apply the review interaction
+
+- **Check:** Run the documentation fresh-reader check against one narrow and
+  one consequential request using the changed documentation set.
+- **Expected result:** The reader chooses proportionate depth, performs the
+  complete material review in context, never dispatches a reviewer, resolves
+  or surfaces findings correctly, and preserves the confirmation and capture
+  gates.
+
+### Human Acceptance
+
+#### Human Acceptance 1: The built-in review improves proposal quality without process excess
+
+- **Observation or decision:** After delivery review, inspect the representative
+  evidence and decide whether the narrow flow remains lightweight while the
+  consequential flow receives useful challenge, all without isolated review.
+- **Expected result:** The owner confirms that the interaction is proportional,
+  remains conversational, and preserves the intended approval and authority
+  boundaries.
+- **Timing:** After independent Change Review and any authorized remediation.
