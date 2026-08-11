@@ -1,63 +1,63 @@
 ## 1. Strengthen checkpoint ownership and evidence
 
-- [ ] 1.1 Update the Operations checkpoint decision and procedure so every
+- [x] 1.1 Update the Operations checkpoint decision and procedure so every
   amendment captures the predecessor and intended tree, resolves one publishing
   remote by explicit precedence, permits only the unambiguous common topology,
   performs one refresh, checks ancestor containment, records the bounded
   current-ref claim, and fails closed on positive or unreliable evidence.
-- [ ] 1.2 Add the immediate cheap post-amendment predecessor observation and
+- [x] 1.2 Add the immediate cheap post-amendment predecessor observation and
   exact stop report for a same-repository publication race, with no automatic
   successor, ref move, merge, reset, push, or history rewrite.
-- [ ] 1.3 Reconcile only direct lifecycle skill consumers that need a thin
+- [x] 1.3 Reconcile only direct lifecycle skill consumers that need a thin
   clarification, preserving Operations as the sole decision owner and the
   normal one-durable-commit behavior for current-ref-safe work.
 
 ## 2. Add user-controlled Sync protection
 
-- [ ] 2.1 Update the getting-started guidance and smallest necessary summary or
+- [x] 2.1 Update the getting-started guidance and smallest necessary summary or
   link to recommend repository-local fast-forward-only pull, explain the
   visible divergence stop, and state that the Kit neither changes Git
   configuration nor replaces amendment checks.
 
 ## 3. Checkpoint approved improvement captures
 
-- [ ] 3.1 Update Operations and `osgk-improvement-capture` so each verified
+- [x] 3.1 Update Operations and `osgk-improvement-capture` so each verified
   owner-approved new or enhanced packet stages only its exact paths, validates
   them, and creates one local `improvement: <short description>` commit before
   reporting durable capture; require the pre-write confirmation to disclose
   the local commit effect and proposed message.
-- [ ] 3.2 Preserve the post-write fidelity and overlap stops: leave unresolved
+- [x] 3.2 Preserve the post-write fidelity and overlap stops: leave unresolved
   or inseparable state uncommitted and report it exactly; also stop on an
   unavailable Git repository or identity or failed commit, and keep separable
   unrelated dirt unstaged.
-- [ ] 3.3 Update improvement-proposal guidance to explain that each later
+- [x] 3.3 Update improvement-proposal guidance to explain that each later
   approved enhancement creates a new checkpoint and that local commit authority
   grants no branch, push, draft-PR, promotion, or lifecycle effect.
 
 ## 4. Prove the safety behavior
 
-- [ ] 4.1 Implement and run `Automated Evidence 1` with disposable repositories
+- [x] 4.1 Implement and run `Automated Evidence 1` with disposable repositories
   and bare remotes for local-only state, the supported common topology,
   already-published ancestor containment, differing fetch/push endpoints,
   restricted refspecs, multiple remotes, unavailable state, and a
   published-then-moved ref limitation.
-- [ ] 4.2 Implement and run `Automated Evidence 2` for publication during the
+- [x] 4.2 Implement and run `Automated Evidence 2` for publication during the
   check/amendment window from the same repository, verifying detection and an
   exact stop report with no automatic successor, ref move, merge, or remote
   mutation.
-- [ ] 4.3 Implement and run `Automated Evidence 3` for ordinary unpublished
+- [x] 4.3 Implement and run `Automated Evidence 3` for ordinary unpublished
   one-commit convergence and thin lifecycle consumers without a duplicate
   checkpoint ladder.
-- [ ] 4.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
+- [x] 4.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
   strict OpenSpec validation, documentation link and structure checks, and
   `git diff --check`; record commands, results, and limitations in
   `evidence.md`.
-- [ ] 4.5 Run a documentation fresh-reader check over the unsafe-amendment and
+- [x] 4.5 Run a documentation fresh-reader check over the unsafe-amendment and
   fast-forward-only guidance and record its configuration, findings,
   dispositions, result, and limitations under `Automated Evidence 4`.
-- [ ] 4.6 Implement and run `Automated Evidence 5` for new and enhanced packet
+- [x] 4.6 Implement and run `Automated Evidence 5` for new and enhanced packet
   capture, exact-path staging with unrelated dirt, mismatch and overlap stops,
   distinct enhancement commits, and absence of remote or lifecycle effects.
-- [ ] 4.7 Prepare `Human Acceptance 1` as pending for the owner's post-review
+- [x] 4.7 Prepare `Human Acceptance 1` as pending for the owner's post-review
   confirmation that refusal and race stops are understandable, actionable, and
   preserve one-commit convergence when safe.

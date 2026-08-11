@@ -107,7 +107,8 @@ Apply the shared durable-content confirmation rule. Label the result advisory,
 identify the exact owner and
 `improvements/YYYY-MM-DD-<short-description>/` path, name the intended files,
 state whether the write creates or enhances a proposal, and disclose all local
-effects. Also state that capture grants no roadmap, change, implementation, or
+effects, including one local checkpoint and its proposed
+`improvement: <short description>` message. Also state that capture grants no roadmap, change, implementation, or
 external authority. Stop for explicit owner approval to capture that result.
 
 After approval, author only the agreed packet from the settled conversation.
@@ -130,6 +131,16 @@ result, path, file set, or effect requires a new exact owner decision before
 another material write. After an authorized reconciliation, repeat the
 fidelity check. Keep all later and remote effects stopped until that check
 confirms the packet matches the reviewed and approved result.
+
+After fidelity passes, follow Operations' approved-improvement checkpoint
+contract: validate proportionally, stage only the exact packet paths, inspect
+the staged names and diff, and create the disclosed `improvement:` commit
+before reporting durable capture. Leave separable unrelated dirt unstaged.
+Stop with the exact uncommitted state for unavailable Git or identity, failed
+validation or commit, inseparable overlap, or unresolved mismatch. Every later
+approved enhancement creates a new checkpoint and never amends the earlier
+packet commit. Local checkpoint authority creates no branch, push, draft pull
+request, merge, promotion, lifecycle scope, implementation, or external effect.
 
 The packet remains active until an authorized workflow moves it intact to
 `improvements/archive/` and adds `disposition.md` with date, authority,

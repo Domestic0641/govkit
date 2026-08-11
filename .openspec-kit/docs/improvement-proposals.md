@@ -49,7 +49,8 @@ reconsideration conditions.
 Before writing, the agent summarizes the intended durable content without
 reproducing complete proposed files. It identifies the owner, exact local path,
 intended files, create-or-enhance result, boundaries, and local effects, then
-asks you to approve capture. After approval it authors only that packet from
+names the proposed `improvement: <short description>` local commit and asks you
+to approve capture. After approval it authors only that packet from
 the settled reviewed conversation, checks the written paths, files, content,
 boundaries, and effects against the approved result, and reports the result.
 If they materially differ, it reports the exact residual local state and stops
@@ -61,6 +62,14 @@ the Kit maintenance repository, `Domestic0641/openspec-governance-kit`, only
 through a separately previewed and authorized branch, commit, push, and draft
 pull request. Capture never creates a GitHub Issue, merges, or activates
 roadmap, change, implementation, acceptance, release, or deployment scope.
+
+Once fidelity and proportionate validation pass, the agent stages only the
+approved packet paths and creates the disclosed local `improvement:` commit.
+Separable unrelated changes remain unstaged. A later approved enhancement gets
+a new commit rather than rewriting the earlier checkpoint. Missing Git or
+identity, a failed check or commit, inseparable overlap, or unresolved mismatch
+stops with exact uncommitted state. Local checkpoint approval does not grant a
+branch, push, draft pull request, promotion, lifecycle, or external effect.
 
 A proposal is input to a later owner decision; it does not select a roadmap or
 change workflow. When it fits an active roadmap objective, the agent recommends

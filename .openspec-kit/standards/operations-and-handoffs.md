@@ -127,7 +127,7 @@ dependency evidence.
 | Observed state | Required action |
 | --- | --- |
 | No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
-| The expected unpublished working commit is dependency-free `HEAD`, its base and tree are reliable, and all dirt is run-owned | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
+| The expected working commit is dependency-free `HEAD`, its base and tree are reliable, all dirt is run-owned, and the current-ref publication procedure below passes | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
 | Commentary or a review packet names that safe working hash, but no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
 | The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. A package manifest that embeds the source commit is a genuine dependency: preserve that immutable source and put package evidence plus automatic review into the one successor. |
 | A safe consolidated successor already exists | Amend that successor through stability. |
@@ -138,6 +138,35 @@ Automatic review never creates a separate `review:` commit. Immediately before
 every amendment, repeat the safety checks in step 8 below. These instructions
 add no helper, wrapper, hook, controller, or executable enforcement, and
 structural tests of their ownership do not certify universal agent behavior.
+
+### Establish current publication evidence before amendment
+
+Immediately before amendment, capture the predecessor commit and intended tree.
+Resolve one publishing remote by this precedence: the current branch's
+`branch.<name>.pushRemote`, `remote.pushDefault`, then its
+`branch.<name>.remote`. A repository with no configured remote may proceed as
+local-only. Stop as ambiguous when more than one destination remains plausible,
+fetch and push endpoints differ, either endpoint has multiple URLs, the fetch
+refspec restricts or excludes remote heads, or the remote lacks the complete
+`refs/heads/*:refs/remotes/<remote>/*` mapping.
+
+For the supported common topology, run one fresh fetch of the selected named
+remote and test whether the captured predecessor is an ancestor of any mapped
+remote-tracking branch. Record the command class, sanitized remote identity,
+observed containment, result, and limitation. Containment, a failed fetch, an
+unavailable or ambiguous fact, or stale evidence makes amendment unsafe. No
+containment establishes only that the predecessor is not currently reachable
+from the declared freshly observed publishing refs; it cannot prove that the
+commit was never published historically or sent elsewhere.
+
+Immediately after amendment, recheck the already mapped remote-tracking refs
+against the captured predecessor without another network refresh. If they now
+contain it, report the predecessor, provisional amended commit, intended tree,
+ref relationship, and separately qualified recovery needed, then stop. Do not
+create a successor, move a ref, merge, reset, push, or rewrite automatically.
+A push from another clone can remain invisible until a later fetch; record that
+limitation. User-controlled fast-forward-only pull is defense in depth for
+that later discovery, not a replacement for these checks.
 
 After selecting the action, use these ordinary, inspectable Git commands:
 
@@ -164,8 +193,8 @@ After selecting the action, use these ordinary, inspectable Git commands:
 8. Immediately before amendment, verify all of the following; missing evidence
    fails closed:
    - expected working commit is unpublished `HEAD` with expected tree/parent;
-   - no known publishing ref contains it and no dependent commit names it as
-     parent;
+   - the immediately preceding current-publication procedure passed and no
+     dependent commit names it as parent;
    - staged, unstaged, untracked, and deleted paths are run-owned;
    - immutable base remains an ancestor and evidence dependencies are reliable;
    - focused validation and `git diff --check` pass.
@@ -173,6 +202,8 @@ After selecting the action, use these ordinary, inspectable Git commands:
    working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
+   Perform the immediate local post-amendment observation above before any
+   later mutation or handoff.
 10. A first-plan mutation, its Plan Review record, and successive Change Update
     corrections for that same unpublished plan are one governed correction
     run. While amendment remains safe, every Update return and bounded recheck
@@ -192,6 +223,24 @@ recovery, history rewriting outside the safe working commit, or permission to
 include unrelated dirt. Do not commit failed validation, unsafe partial state,
 or inseparable overlap unless the owning lifecycle explicitly requires an
 evidence-only recovery record.
+
+## Checkpoint an approved improvement packet
+
+Improvement Capture uses a separate local checkpoint contract. Its pre-write
+confirmation discloses one local commit effect and the proposed
+`improvement: <short description>` message. After the settled approved packet
+passes fidelity verification and proportionate validation, stage only its
+exact new or enhanced packet paths, inspect staged names and diff, and create
+that commit before reporting durable capture. Leave separable unrelated dirt
+unstaged.
+
+Stop with the exact uncommitted state when fidelity remains mismatched,
+validation fails, Git or commit identity is unavailable, commit creation
+fails, or overlap cannot be separated safely. Each later approved enhancement
+creates a new `improvement:` commit; never amend its earlier checkpoint merely
+to reduce commit count. This local permission creates no branch, push, draft
+pull request, merge, proposal adoption, roadmap or change scope,
+implementation, publication, or other external effect.
 
 ## Hand off exact state
 

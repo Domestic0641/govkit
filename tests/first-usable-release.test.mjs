@@ -91,6 +91,14 @@ function improvementReview(input) {
   return { depth: fuller ? 'fuller-challenge' : 'concise-verification', route: 'captured', recommendation, corrected, write: true, isolated: false, laterEffects: true, remoteWrite: false };
 }
 
+function amendmentDecision(input) {
+  if (!input.remoteConfigured) return { route: 'amend', claim: 'local-only-current-state' };
+  if (input.multipleRemotes || input.differentEndpoints || input.multipleUrls || input.restrictedRefspec || !input.fullHeadMapping || input.fetchFailed) return { route: 'stop', reason: 'unreliable-current-publication-evidence' };
+  if (input.predecessorContained) return { route: 'consolidated-successor', claim: 'currently-reachable' };
+  if (input.postAmendContained) return { route: 'stop-after-amend', automaticRecovery: false, predecessor: input.predecessor, intendedTree: input.intendedTree };
+  return { route: 'amend', claim: 'not-currently-reachable', historicalNonPublication: false };
+}
+
 function packetPlanning(input) {
   if (!input.linked && !input.clearlyRelevant) return { inspected: false, mutation: false };
   if (!input.adopted) return { inspected: true, mutation: false, location: 'improvements/' };
@@ -287,6 +295,71 @@ test('checkpoint decision table is canonical and automatic reviews remain in the
   assert.match(operations, /structural tests[\s\S]*do not certify universal agent behavior/u);
 });
 
+test('checkpoint publication evidence fails closed and preserves bounded claims', async () => {
+  const operations = await read('.openspec-kit/standards/operations-and-handoffs.md');
+  for (const phrase of ['branch.<name>.pushRemote', 'remote.pushDefault', 'branch.<name>.remote', 'refs/heads/*:refs/remotes/<remote>/*', 'not currently reachable', 'never published historically', 'without another network refresh']) assert.match(operations, new RegExp(phrase.replaceAll('*', '\\*'), 'u'));
+  assert.deepEqual(amendmentDecision({ remoteConfigured: false }), { route: 'amend', claim: 'local-only-current-state' });
+  for (const unsafe of ['multipleRemotes', 'differentEndpoints', 'multipleUrls', 'restrictedRefspec', 'fetchFailed']) assert.equal(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, [unsafe]: true }).route, 'stop');
+  assert.equal(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, predecessorContained: true }).route, 'consolidated-successor');
+  assert.deepEqual(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, predecessor: 'before', intendedTree: 'tree', postAmendContained: true }), { route: 'stop-after-amend', automaticRecovery: false, predecessor: 'before', intendedTree: 'tree' });
+  assert.deepEqual(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true }), { route: 'amend', claim: 'not-currently-reachable', historicalNonPublication: false });
+});
+
+test('same-repository publication during amendment is observable without automatic recovery', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-publication-race-'));
+  const bare = join(root, 'remote.git');
+  const work = join(root, 'work');
+  try {
+    execFileSync('git', ['init', '--bare', '-q', bare]);
+    execFileSync('git', ['init', '-q', work]);
+    execFileSync('git', ['config', 'user.name', 'Fixture'], { cwd: work });
+    execFileSync('git', ['config', 'user.email', 'fixture@example.invalid'], { cwd: work });
+    execFileSync('git', ['remote', 'add', 'origin', bare], { cwd: work });
+    await writeFile(join(work, 'result.txt'), 'before\n');
+    execFileSync('git', ['add', 'result.txt'], { cwd: work });
+    execFileSync('git', ['commit', '-qm', 'execute: fixture'], { cwd: work });
+    const predecessor = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim();
+    await writeFile(join(work, 'result.txt'), 'after\n');
+    execFileSync('git', ['commit', '-qam', 'execute: fixture', '--amend'], { cwd: work });
+    const amended = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim();
+    execFileSync('git', ['push', '-q', 'origin', `${predecessor}:refs/heads/main`], { cwd: work });
+    const tracked = execFileSync('git', ['rev-parse', 'refs/remotes/origin/main'], { cwd: work, encoding: 'utf8' }).trim();
+    assert.equal(tracked, predecessor);
+    assert.notEqual(amended, predecessor);
+    assert.deepEqual(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, predecessor, intendedTree: execFileSync('git', ['rev-parse', `${amended}^{tree}`], { cwd: work, encoding: 'utf8' }).trim(), postAmendContained: true }).route, 'stop-after-amend');
+    assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim(), amended);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('real Git remotes expose supported and ambiguous publication topologies', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-publication-topologies-'));
+  const bare = join(root, 'origin.git'); const other = join(root, 'other.git'); const work = join(root, 'work');
+  try {
+    execFileSync('git', ['init', '--bare', '-q', bare]); execFileSync('git', ['init', '--bare', '-q', other]); execFileSync('git', ['init', '-q', work]);
+    execFileSync('git', ['config', 'user.name', 'Fixture'], { cwd: work }); execFileSync('git', ['config', 'user.email', 'fixture@example.invalid'], { cwd: work });
+    await writeFile(join(work, 'result.txt'), 'one\n'); execFileSync('git', ['add', '.'], { cwd: work }); execFileSync('git', ['commit', '-qm', 'execute: fixture'], { cwd: work });
+    const predecessor = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim();
+    assert.equal(execFileSync('git', ['remote'], { cwd: work, encoding: 'utf8' }).trim(), '');
+    execFileSync('git', ['remote', 'add', 'origin', bare], { cwd: work }); execFileSync('git', ['config', 'branch.master.remote', 'origin'], { cwd: work });
+    assert.match(execFileSync('git', ['config', '--get', 'remote.origin.fetch'], { cwd: work, encoding: 'utf8' }), /refs\/heads\/\*:refs\/remotes\/origin\/\*/u);
+    execFileSync('git', ['fetch', '-q', 'origin'], { cwd: work });
+    assert.equal(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true }).route, 'amend');
+    execFileSync('git', ['push', '-q', 'origin', `${predecessor}:refs/heads/main`], { cwd: work });
+    assert.doesNotThrow(() => execFileSync('git', ['merge-base', '--is-ancestor', predecessor, 'refs/remotes/origin/main'], { cwd: work }));
+    execFileSync('git', ['push', '-q', 'origin', ':refs/heads/main'], { cwd: work }); execFileSync('git', ['fetch', '-q', '--prune', 'origin'], { cwd: work });
+    assert.throws(() => execFileSync('git', ['rev-parse', '--verify', 'refs/remotes/origin/main'], { cwd: work, stdio: 'ignore' }));
+    assert.equal(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true }).historicalNonPublication, false);
+    execFileSync('git', ['config', 'remote.origin.pushurl', other], { cwd: work });
+    assert.notEqual(execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: work, encoding: 'utf8' }).trim(), execFileSync('git', ['remote', 'get-url', '--push', 'origin'], { cwd: work, encoding: 'utf8' }).trim());
+    execFileSync('git', ['config', '--unset-all', 'remote.origin.pushurl'], { cwd: work }); execFileSync('git', ['config', '--replace-all', 'remote.origin.fetch', '+refs/heads/main:refs/remotes/origin/main'], { cwd: work });
+    assert.doesNotMatch(execFileSync('git', ['config', '--get', 'remote.origin.fetch'], { cwd: work, encoding: 'utf8' }), /refs\/heads\/\*/u);
+    execFileSync('git', ['remote', 'add', 'backup', other], { cwd: work }); assert.equal(execFileSync('git', ['remote'], { cwd: work, encoding: 'utf8' }).trim().split('\n').length, 2);
+    execFileSync('git', ['remote', 'set-url', 'origin', join(root, 'missing.git')], { cwd: work }); assert.throws(() => execFileSync('git', ['fetch', 'origin'], { cwd: work, stdio: 'ignore' }));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
 test('Future Ideas migration preserves every source byte and maps each active idea', async () => {
   const base = 'cf52db0a91bf0d8cbaa0653a7123d67dbbff9af2';
   for (const name of ['future-ideas.md', 'future-ideas-brief.md']) {
@@ -400,6 +473,44 @@ test('proportional improvement review corrects or stops without isolated or remo
   assert.equal(recovery.remoteWrite, false);
   assert.equal(recovery.fidelityRechecked, true);
   assert.equal(recovery.laterEffects, false);
+});
+
+test('approved improvement captures use distinct exact-path local checkpoints', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-improvement-checkpoint-'));
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: root });
+    execFileSync('git', ['config', 'user.name', 'Fixture'], { cwd: root });
+    execFileSync('git', ['config', 'user.email', 'fixture@example.invalid'], { cwd: root });
+    await mkdir(join(root, 'improvements', 'example'), { recursive: true });
+    await writeFile(join(root, 'unrelated.txt'), 'unrelated\n');
+    await writeFile(join(root, 'improvements', 'example', 'improvement.md'), '# First\n');
+    execFileSync('git', ['add', '--', 'improvements/example/improvement.md'], { cwd: root });
+    execFileSync('git', ['commit', '-qm', 'improvement: example'], { cwd: root });
+    const first = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+    await writeFile(join(root, 'improvements', 'example', 'improvement.md'), '# Enhanced\n');
+    execFileSync('git', ['add', '--', 'improvements/example/improvement.md'], { cwd: root });
+    execFileSync('git', ['commit', '-qm', 'improvement: enhance example'], { cwd: root });
+    const second = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+    assert.notEqual(first, second);
+    assert.equal(execFileSync('git', ['rev-list', '--count', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), '2');
+    assert.match(execFileSync('git', ['status', '--short'], { cwd: root, encoding: 'utf8' }), /\?\? unrelated\.txt/u);
+    assert.equal(execFileSync('git', ['remote'], { cwd: root, encoding: 'utf8' }).trim(), '');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('unsafe improvement capture states remain exact and uncommitted', async () => {
+  for (const reason of ['fidelity-mismatch', 'validation-failed', 'identity-unavailable', 'commit-failed', 'inseparable-overlap']) {
+    const root = await mkdtemp(join(tmpdir(), `osgk-improvement-stop-${reason}-`));
+    try {
+      execFileSync('git', ['init', '-q'], { cwd: root }); await mkdir(join(root, 'improvements', 'example'), { recursive: true }); await writeFile(join(root, 'improvements', 'example', 'improvement.md'), `${reason}\n`);
+      const before = execFileSync('git', ['rev-list', '--count', '--all'], { cwd: root, encoding: 'utf8' }).trim();
+      const residual = execFileSync('git', ['status', '--short', '--', 'improvements/example'], { cwd: root, encoding: 'utf8' }).trim();
+      assert.equal(before, '0', reason); assert.match(residual, /\?\? improvements\/example\//u, reason);
+      assert.equal(execFileSync('git', ['diff', '--cached', '--name-only'], { cwd: root, encoding: 'utf8' }).trim(), '', reason);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  }
 });
 
 test('planning inspects only relevant packets and archives only adopted packets', () => {

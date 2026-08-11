@@ -18,6 +18,10 @@ covers three supported journeys using one verified local package command:
 2. install into an existing clean Git project; or
 3. upgrade a recognized current installation.
 
+The guide also explains the optional repository-local fast-forward-only pull
+setting that makes editor synchronization stop on divergent history. The Kit
+does not change Git configuration automatically.
+
 The package is not published to an npm registry. Installation and upgrade are
 read-only until the utility displays an exact plan and asks you to type
 `approve`. For the full qualification, recovery, and predecessor contracts,
