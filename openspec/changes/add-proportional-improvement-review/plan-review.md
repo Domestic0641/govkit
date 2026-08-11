@@ -253,3 +253,39 @@ push, and publication remain unauthorized.
 - **Result:** stable and Apply-ready for the exact bounded remediation. The
   owner's implementation Direction authorizes Change Execute after this stable
   review; completed remediation returns to the originating Change Review.
+
+## Feedback Item 3: Correction history does not belong in normative surfaces
+
+- **Source:** owner Feedback and exact implementation Direction after the
+  remediation at `39d096d`.
+- **Observation:** The remediation replaced the original special output rule
+  with explanatory sentences saying risk/reward follows the general rule and
+  telling Improvement Capture not to copy shared factors. Those sentences
+  preserve the correction conversation instead of expressing necessary
+  durable behavior.
+- **Assessment:** Valid within-change correction. The general shared output
+  rule already governs every assessment bullet, and the skill's shared-rule
+  reference already establishes composition. No replacement explanation is
+  needed.
+- **Disposition:** `accept`; authorized plan correction.
+- **Correction:** Delete the factor-specific output explanation from the delta
+  and shared standard. Reduce the skill to applying the shared assessment
+  proportionally followed by capture-specific instructions. Remove tests that
+  require either explanatory sentence while retaining structural proof of the
+  shared owner and thin consumer.
+- **Roadmap effect:** none.
+- **Return route:** Change Update → bounded Plan Review → Change Execute → the
+  originating Change Review.
+
+## Bounded recheck after Feedback Item 3
+
+- **Coverage and mode:** bounded and context-integrated.
+- **Protected meaning:** preserved. Risk/reward remains a shared assessment
+  factor; the existing material-findings rule remains its output contract; and
+  Improvement Capture retains its proportional review and capture-specific
+  behavior.
+- **Minimum sufficiency:** passed. The corrected plan deletes redundant
+  explanation without adding replacement policy.
+- **Delta applicability:** the complete modified requirement retains all six
+  accepted scenarios, and the added requirement retains all seven scenarios.
+- **Result:** stable and Apply-ready for the exact owner-authorized remediation.

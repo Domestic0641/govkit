@@ -85,9 +85,7 @@ rules rather than duplicate them.
 The shared assessment SHALL compare expected value and risk reduction with
 introduced risk, implementation effort, routine operational overhead,
 maintenance burden, reversibility, and the simplest credible complete
-alternative when one exists. Like every other assessment factor, risk/reward
-SHALL be reported when it produces a material finding or limitation; it SHALL
-NOT require a separate statement when it does not.
+alternative when one exists.
 
 Improvement Capture SHALL apply the shared assessment at proportional depth. A
 narrow, directly supported result SHALL receive concise verification. A
