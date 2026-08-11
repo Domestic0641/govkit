@@ -72,9 +72,7 @@ content before approval.
 
 Before asking for capture confirmation, make a distinct proportional review
 pass over the developed advisory result in this presiding context. Apply the
-shared material review assessment proportionally; do not copy its factors into
-this workflow or add a factor-specific reporting rule. Report only material
-findings and limitations under that shared rule. In addition, inspect the
+shared material review assessment proportionally. In addition, inspect the
 Improvement Capture-specific privacy and sanitization concerns, ownership,
 related active proposals, roadmap fit, boundaries, unresolved points, and
 intended packet or supporting material. Use concise verification for a narrow

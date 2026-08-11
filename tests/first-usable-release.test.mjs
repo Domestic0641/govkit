@@ -165,8 +165,6 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /Report the written paths/u);
   assert.match(skill, /Before asking for capture confirmation/u);
   assert.match(skill, /shared material review assessment/u);
-  assert.match(skill, /do not copy its factors/u);
-  assert.match(skill, /Report only material\n+findings and limitations/u);
   assert.match(skill, /Improvement Capture-specific privacy and sanitization/u);
   assert.match(skill, /concise verification/u);
   assert.match(skill, /fuller challenge/u);
@@ -213,15 +211,11 @@ test('one shared material assessment serves all review consumers', async () => {
     assert.match(shared, new RegExp(phrase, 'u'));
   }
   assert.match(shared, /shared material review assessment/u);
-  assert.match(shared, /Roadmap, Plan, Change, and\n+Improvement Capture/u);
-  assert.match(shared, /Risk\/reward follows that same output rule/u);
-  assert.match(shared, /with no separate statement otherwise/u);
-  assert.doesNotMatch(shared, /Make the resulting risk\/reward judgment explicit/u);
-  assert.doesNotMatch(shared, /Greater automation, broader recovery/u);
+  assert.match(shared, /Roadmap, Plan, Change,\s+and Improvement Capture/u);
+  assert.match(shared, /Stage 1 returns only material findings and limitations/u);
   assert.match(boundary, /Choose the minimum sufficient result/u);
   for (const consumer of [improvement, roadmap, plan, change]) assert.match(consumer, /review-and-response\.md/u);
   assert.doesNotMatch(improvement, /Stage 1 mode|Preflight packet|stage-1-reviewer/u);
-  assert.doesNotMatch(improvement, /Choose depth from|cost and risk\/reward/u);
 });
 
 test('roadmap and change planning reuse improvement proposals without granting authority', async () => {

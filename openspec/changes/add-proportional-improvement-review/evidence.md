@@ -142,3 +142,24 @@
   generic consumer factors.
 - **Result:** `passed`.
 - **Acceptance status:** Human Acceptance 1 remains pending and is not inferred.
+
+## Owner-directed correction: remove correction commentary
+
+- **Plan checkpoint:** `82ad1f3`.
+- **Changed behavior:** none beyond removing redundant normative explanation.
+  The shared risk/reward assessment, general material-findings output rule, and
+  Improvement Capture-specific review behavior are preserved.
+- **Implementation paths:**
+  `.openspec-kit/standards/review-and-response.md`,
+  `.agents/skills/osgk-improvement-capture/SKILL.md`, and
+  `tests/first-usable-release.test.mjs`.
+- **Commands:** `node --test tests/first-usable-release.test.mjs`,
+  `node --test tests/*.test.mjs`,
+  `openspec validate add-proportional-improvement-review --strict`,
+  `openspec validate --all --strict`, and `git diff --check`.
+- **Observation:** all 24 focused tests passed; the complete source suite,
+  strict validations, and whitespace check passed. Tests retain positive proof
+  of the shared owner and capture-specific consumer behavior without requiring
+  replacement prose.
+- **Result:** `passed`.
+- **Acceptance status:** Human Acceptance 1 remains pending and is not inferred.

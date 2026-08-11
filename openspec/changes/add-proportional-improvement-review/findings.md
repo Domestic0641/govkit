@@ -127,3 +127,29 @@
   strict change and repository validation and `git diff --check` passed.
 - **Result:** stable and acceptance-ready. Human Acceptance 1 remains pending
   and is not inferred.
+
+## Feedback Item 2: Remove correction commentary from normative surfaces
+
+- **Source and checkpoint:** owner Feedback and exact remediation Direction
+  after `39d096d`.
+- **Concern:** The prior remediation left correction-history explanations in
+  the shared standard, Improvement Capture skill, delta, and tests.
+- **Assessment:** Valid blocking plan-and-delivery defect. The shared output
+  rule and canonical reference already express the required behavior.
+- **Disposition:** `accept`; bounded correction.
+- **Governing response:** Delete the explanations without replacement. Preserve
+  the risk/reward assessment bullet, general material-findings rule, shared
+  owner, and capture-specific instructions.
+- **Roadmap effect:** none.
+- **Status:** corrected; passed bounded recheck.
+
+## Bounded recheck after Feedback Item 2
+
+- **Coverage and mode:** bounded and context-integrated; no isolated reviewer.
+- **Normative surfaces:** passed. The standard contains the shared assessment
+  and general output rule without correction commentary. The skill applies the
+  shared assessment and states only capture-specific behavior.
+- **Validation:** all 24 focused tests and the complete source suite passed;
+  strict change and repository validation and `git diff --check` passed.
+- **Result:** stable and acceptance-ready. Human Acceptance 1 remains pending
+  and is not inferred.
