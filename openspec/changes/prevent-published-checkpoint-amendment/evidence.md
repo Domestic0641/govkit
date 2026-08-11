@@ -100,3 +100,27 @@
   history, failure stops, publication safety, and remote/lifecycle boundaries.
 - **Bounded Plan Review:** `passed` at update checkpoint `c61ec4a`; no new
   finding. Automated Evidence 3–5 remain pending delivery recheck.
+
+### Delivery recheck after owner correction
+
+- **Automated Evidence 3:** `passed`. Structural checks confirm one shared
+  Operations checkpoint table/procedure and no separate approved-improvement
+  section; Improvement Capture supplies only its exact inputs and stops.
+- **Automated Evidence 4:** `passed`. Focused 25-test and complete source suites,
+  strict change/repository validation, documentation checks, and
+  `git diff --check` pass. A `fresh-reader` (`gpt-5.6-terra`, low) reconstructed
+  the shared route, thin consumer, new enhancement commit, and no-remote rules;
+  it confirmed onboarding and README omit internal amendment mechanics and
+  returned no finding.
+- **Automated Evidence 5:** `passed`. Existing successful and failure fixtures
+  remain valid because only checkpoint ownership and documentation placement
+  changed; exact packet commits, distinct enhancement commits, zero-commit
+  stops, and remote absence are preserved.
+- **Human Acceptance 1:** remains `pending`; no acceptance is inferred.
+- **Originating Change Review:** bounded recheck `passed` at delivery
+  `969ead2`; Feedback Item 1 is resolved and the corrected delivery is
+  acceptance-ready.
+- **Feedback Item 2:** Step 8 now explicitly invokes the separately explained
+  publication-evidence procedure immediately before amendment. Focused
+  structural proof covers the link and ordering; Human Acceptance remains
+  pending.

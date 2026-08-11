@@ -127,6 +127,7 @@ dependency evidence.
 | Observed state | Required action |
 | --- | --- |
 | No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
+| An approved non-lifecycle local write has no checkpoint yet | After its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor. |
 | The expected working commit is dependency-free `HEAD`, its base and tree are reliable, all dirt is run-owned, and the current-ref publication procedure below passes | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
 | Commentary or a review packet names that safe working hash, but no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
 | The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. A package manifest that embeds the source commit is a genuine dependency: preserve that immutable source and put package evidence plus automatic review into the one successor. |
@@ -138,6 +139,12 @@ Automatic review never creates a separate `review:` commit. Immediately before
 every amendment, repeat the safety checks in step 8 below. These instructions
 add no helper, wrapper, hook, controller, or executable enforcement, and
 structural tests of their ownership do not certify universal agent behavior.
+The approved non-lifecycle local-write row uses the same exact-path staging,
+diff inspection, validation, commit, and failure-stop procedure below. Its
+consumer supplies the approved prefix/message, paths, evidence dependencies,
+and stop conditions. A failed check, unavailable Git or identity, failed
+commit, or inseparable overlap leaves the exact state uncommitted. Local commit
+authority grants no branch, push, merge, publication, or lifecycle effect.
 
 ### Establish current publication evidence before amendment
 
@@ -190,10 +197,11 @@ After selecting the action, use these ordinary, inspectable Git commands:
    when required resolve and dispatch one isolated reviewer. The mutation
    workflow does not choose review mode or a reviewer configuration. Stage 2
    writes records, routes corrections, and decides stability.
-8. Immediately before amendment, verify all of the following; missing evidence
-   fails closed:
+8. Immediately before amendment, run
+   [Establish current publication evidence before amendment](#establish-current-publication-evidence-before-amendment),
+   then verify all of the following. Missing evidence fails closed:
    - expected working commit is unpublished `HEAD` with expected tree/parent;
-   - the immediately preceding current-publication procedure passed and no
+   - the immediately preceding publication-evidence procedure passed and no
      dependent commit names it as parent;
    - staged, unstaged, untracked, and deleted paths are run-owned;
    - immutable base remains an ancestor and evidence dependencies are reliable;
@@ -223,24 +231,6 @@ recovery, history rewriting outside the safe working commit, or permission to
 include unrelated dirt. Do not commit failed validation, unsafe partial state,
 or inseparable overlap unless the owning lifecycle explicitly requires an
 evidence-only recovery record.
-
-## Checkpoint an approved improvement packet
-
-Improvement Capture uses a separate local checkpoint contract. Its pre-write
-confirmation discloses one local commit effect and the proposed
-`improvement: <short description>` message. After the settled approved packet
-passes fidelity verification and proportionate validation, stage only its
-exact new or enhanced packet paths, inspect staged names and diff, and create
-that commit before reporting durable capture. Leave separable unrelated dirt
-unstaged.
-
-Stop with the exact uncommitted state when fidelity remains mismatched,
-validation fails, Git or commit identity is unavailable, commit creation
-fails, or overlap cannot be separated safely. Each later approved enhancement
-creates a new `improvement:` commit; never amend its earlier checkpoint merely
-to reduce commit count. This local permission creates no branch, push, draft
-pull request, merge, proposal adoption, roadmap or change scope,
-implementation, publication, or other external effect.
 
 ## Hand off exact state
 

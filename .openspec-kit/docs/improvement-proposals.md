@@ -64,7 +64,8 @@ pull request. Capture never creates a GitHub Issue, merges, or activates
 roadmap, change, implementation, acceptance, release, or deployment scope.
 
 Once fidelity and proportionate validation pass, the agent stages only the
-approved packet paths and creates the disclosed local `improvement:` commit.
+approved packet paths and creates the disclosed local `improvement:` commit
+through the same shared Operations checkpoint framework used by other writes.
 Separable unrelated changes remain unstaged. A later approved enhancement gets
 a new commit rather than rewriting the earlier checkpoint. Missing Git or
 identity, a failed check or commit, inseparable overlap, or unresolved mismatch

@@ -132,15 +132,13 @@ another material write. After an authorized reconciliation, repeat the
 fidelity check. Keep all later and remote effects stopped until that check
 confirms the packet matches the reviewed and approved result.
 
-After fidelity passes, follow Operations' approved-improvement checkpoint
-contract: validate proportionally, stage only the exact packet paths, inspect
-the staged names and diff, and create the disclosed `improvement:` commit
-before reporting durable capture. Leave separable unrelated dirt unstaged.
-Stop with the exact uncommitted state for unavailable Git or identity, failed
-validation or commit, inseparable overlap, or unresolved mismatch. Every later
-approved enhancement creates a new checkpoint and never amends the earlier
-packet commit. Local checkpoint authority creates no branch, push, draft pull
-request, merge, promotion, lifecycle scope, implementation, or external effect.
+After fidelity passes, use Operations' shared checkpoint decision and procedure
+as an approved non-lifecycle local write. Supply the exact packet paths,
+`improvement:` message, evidence dependencies, and the mismatch, validation,
+Git/identity, commit, and overlap stops. Each later approved enhancement is a
+new write and commit, not an amendment of the earlier packet checkpoint. The
+shared procedure grants no branch, push, draft pull request, merge, promotion,
+lifecycle scope, implementation, or external effect.
 
 The packet remains active until an authorized workflow moves it intact to
 `improvements/archive/` and adds `disposition.md` with date, authority,

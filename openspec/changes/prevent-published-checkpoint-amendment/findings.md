@@ -82,3 +82,32 @@
   evidence remain valid. Human Acceptance stays pending.
 - **Result:** Stable and Apply-ready. Existing execution authority covers the
   exact correction and return to the originating Change Review.
+
+### Originating Change Review after Feedback Item 1
+
+- **Coverage/mode:** bounded and context-integrated; no second isolated
+  reviewer.
+- **Delivery:** passed. Getting Started and the Kit README no longer carry
+  internal amendment mechanics. Operations owns one shared checkpoint table
+  and procedure for governed runs and approved non-lifecycle local writes.
+  Improvement Capture supplies only its paths, message, evidence dependencies,
+  and stops while retaining the distinct new-commit enhancement rule.
+- **Evidence:** Automated Evidence 3–5 passed after correction. The fresh reader
+  reconstructed both compatible and incompatible routes without a finding;
+  focused and complete suites, strict validation, documentation checks, and
+  `git diff --check` passed.
+- **Result:** Stable and acceptance-ready. Feedback Item 1 is resolved; Human
+  Acceptance 1 remains pending and is not inferred.
+
+## Feedback Item 2: Publication evidence must be an explicit procedure step
+
+- **Source:** owner direction after reviewed delivery `76ba8cd`.
+- **Concern:** The detailed publication-evidence section appeared before the
+  numbered Git procedure, while step 8 only assumed that it had passed.
+- **Assessment:** Valid bounded documentation correction. The detailed
+  algorithm should remain separate for readability, but the numbered procedure
+  must explicitly invoke it immediately before amendment.
+- **Disposition:** `accept`; local correction.
+- **Result:** Step 8 now links to and requires the publication-evidence
+  procedure before its fail-closed predicates. No plan, behavior, roadmap, or
+  acceptance meaning changes.

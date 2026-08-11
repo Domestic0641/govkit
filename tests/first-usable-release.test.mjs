@@ -290,9 +290,19 @@ test('checkpoint decision table is canonical and automatic reviews remain in the
   const changeReview = await read('.agents/skills/osgk-change-review/SKILL.md');
   assert.match(changeReview, /amends `findings\.md` and `evidence\.md` into the safe\n+  `execute:`/u);
   assert.ok(operations.indexOf('### Choose the checkpoint action') < operations.indexOf('After selecting the action, use these ordinary'));
+  assert.match(operations, /8\. Immediately before amendment, run\n+   \[Establish current publication evidence before amendment\]\(#establish-current-publication-evidence-before-amendment\)/u);
+  assert.match(operations, /approved non-lifecycle local write/u);
+  assert.doesNotMatch(operations, /^## Checkpoint an approved improvement packet$/mu);
   assert.match(operations, /Apply the selected table action/u);
   assert.match(operations, /package manifest that embeds the source commit/u);
   assert.match(operations, /structural tests[\s\S]*do not certify universal agent behavior/u);
+});
+
+test('internal amendment mechanics stay out of onboarding and the Kit README', async () => {
+  for (const path of ['.openspec-kit/docs/getting-started.md', '.openspec-kit/README.md']) {
+    const text = await read(path);
+    assert.doesNotMatch(text, /pull\.ff|fast-forward-only|publication evidence|post-amendment/u, path);
+  }
 });
 
 test('checkpoint publication evidence fails closed and preserves bounded claims', async () => {

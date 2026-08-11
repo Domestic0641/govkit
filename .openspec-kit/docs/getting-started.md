@@ -136,25 +136,6 @@ Copyable agent prompt:
 > recognized-current upgrade, show the exact plan, and stop for the required
 > approval. Do not repair unsupported or divergent state.
 
-## Make editor synchronization stop on divergence
-
-As a user-controlled defense against an editor Sync automatically merging
-divergent local and remote histories, you may enable fast-forward-only pulls in
-this repository:
-
-```sh
-git config --local pull.ff only
-```
-
-With this setting, `git pull` and editor synchronization stop visibly when a
-fast-forward is impossible. Inspect the divergent refs and qualify recovery
-before changing history. The Governance Kit does not run this command, change
-Git configuration or branch protection, select a remote, push, or recover refs
-for you. Fast-forward-only pull cannot prove a commit unpublished and does not
-replace the workflow's fresh publication and amendment-safety checks. A push
-from another clone may remain invisible until the next fetch; this setting
-prevents that later discovery from becoming an automatic merge.
-
 ## If the utility stops
 
 Do not remove governance files or repair an unsupported repository merely to
