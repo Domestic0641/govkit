@@ -37,7 +37,11 @@ create-or-enhance result, and local effects. It SHALL then stop for explicit
 owner approval to capture the reviewed result. After approval it SHALL author
 only the agreed packet from the settled conversation, verify that the written
 packet matches the reviewed and approved result, and report the written paths
-and result. This confirmation and review SHALL NOT establish protected planning
+and result. If that fidelity check finds a material mismatch, the workflow
+SHALL stop every later or external effect, report the exact residual local
+state, and perform another material write only to reconcile safely to the
+already approved packet when existing authority covers it or after a new exact
+owner decision. This confirmation and review SHALL NOT establish protected planning
 meaning or grant roadmap, change, or implementation authority. An unresolved
 proposal SHALL state the minimum safe investigation and SHALL NOT be written
 merely to force a destination.
@@ -97,6 +101,14 @@ scope. Review SHALL create no separate review phase, review artifact, or
 authority; material reasoning useful to the proposal SHALL be preserved in
 the ordinary packet content after approval.
 
+A post-write fidelity mismatch SHALL NOT authorize a broader repair. The
+workflow SHALL stop remote draft-PR routing and every other later effect,
+identify the divergent paths, files, content, boundaries, or effects, and
+report the exact residual local state. It MAY reconcile the packet only to the
+reviewed and approved result when the existing approval still covers that
+exact safe write. Any materially different result, path, file set, or effect
+SHALL require a new exact owner decision before another material write.
+
 #### Scenario: Narrow proposal receives concise verification
 - **WHEN** the proposal is directly supported, low-consequence, reversible, and has no credible competing approach
 - **THEN** the presiding workflow verifies the applicable review surfaces concisely and proceeds to confirmation when no material finding remains
@@ -119,4 +131,4 @@ the ordinary packet content after approval.
 
 #### Scenario: Written packet diverges from the reviewed approved result
 - **WHEN** the post-write fidelity check finds a material difference in content, path, files, boundaries, or effects
-- **THEN** the workflow reports the mismatch and does not represent the packet as the approved reviewed result
+- **THEN** the workflow stops later and remote effects, reports the exact residual local state, does not represent the packet as the approved reviewed result, and either reconciles only to that result under existing authority or obtains a new exact owner decision before another material write

@@ -49,7 +49,9 @@ The skill will use this order:
    stop for a consequential owner decision;
 4. present the shared durable-content and exact-effects confirmation;
 5. after approval, write only the agreed packet; and
-6. verify fidelity and report the result.
+6. verify fidelity and report the result; on mismatch, stop later and remote
+   effects, disclose exact residual state, and apply the recovery boundary
+   below.
 
 Putting review before confirmation ensures the owner approves the reviewed
 result. The post-write check protects against authoring drift without creating
@@ -97,6 +99,28 @@ No dedicated review log will be created. After approval, useful evidence,
 alternatives, rationale, limitations, and unresolved points live in the normal
 proposal or optional support files. This keeps the packet usable and avoids a
 new artifact system.
+
+### Recover from authoring drift without broadening approval
+
+The post-write check compares the actual paths, file set, material content,
+boundaries, and effects with the reviewed result and exact capture approval. A
+mismatch immediately stops draft-PR routing and every later effect. The
+workflow reports the exact residual local state and does not label it approved.
+
+When the existing approval still covers a safe write that merely reconciles
+the packet to the exact reviewed and approved result, the workflow may make
+that correction and repeat the fidelity check. If recovery would change the
+result, path, files, boundaries, or effects—or existing authority is unclear—it
+must obtain a new exact owner decision before another material write.
+
+Rejected alternatives:
+
+- Report mismatch without a recovery route: leaves a divergent local packet
+  available for accidental remote routing.
+- Automatically rewrite any mismatch: could convert detection into authority
+  for a materially different packet or effect.
+- Delete the packet automatically: is destructive, can discard useful residual
+  state, and is not authorized by capture approval.
 
 ### Make no isolation an unconditional workflow invariant
 
@@ -148,8 +172,8 @@ Rejected alternatives:
 - **[Risk] Findings expand proposal scope** → Correct only within the intended
   result and stop for material choices or effect changes.
 - **[Risk] Reviewed content changes during authoring** → Run a post-write
-  fidelity check and do not claim success when paths, files, content, or
-  effects materially diverge.
+  fidelity check; stop later and remote effects, report residual state, and
+  limit repair to exact already-approved reconciliation or a new owner decision.
 - **[Trade-off] No isolated reviewer limits fresh-context challenge** → Accept
   that limitation intentionally to keep Improvement Capture lightweight and
   conversational; later roadmap and change workflows retain their own review.

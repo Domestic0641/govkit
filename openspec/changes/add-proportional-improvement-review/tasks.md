@@ -30,13 +30,17 @@
   invariant, and preserved local and remote approval gates.
 - [ ] 3.2 Exercise disposable narrow and consequential capture flows covering
   concise verification, fuller challenge, supported correction, a material
-  owner decision, pre-approval refusal, approved capture, post-write fidelity,
-  and remote-effect refusal; record actual results and limitations in
+  owner decision, pre-approval refusal, approved capture, an induced post-write
+  mismatch, authority-safe recovery or owner-decision routing, exact residual-
+  state reporting, and remote-effect refusal; record actual results and limitations in
   `evidence.md` under the stable Automated Evidence IDs.
 - [ ] 3.3 Run the documentation fresh-reader check for the changed guidance and
-  record whether a reader can apply both depths and the no-dispatch rule. Treat
-  this as delivery documentation evidence, not as Improvement Capture's
-  built-in review or an authorization source.
+  record whether a reader can reconstruct the sequence, classify narrow and
+  consequential examples, identify applicable review surfaces and the
+  correct-or-stop route, and explain the no-dispatch boundary. Do not provide
+  proposal content or ask the reader to perform proposal review; treat this as
+  delivery documentation evidence, not as Improvement Capture's built-in
+  review or an authorization source.
 - [ ] 3.4 Run focused tests, strict change and repository OpenSpec validation,
   repository link and structure checks, the supported source suite, and
   `git diff --check`; record commands, observations, results, paths, and

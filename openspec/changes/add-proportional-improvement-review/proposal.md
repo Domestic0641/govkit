@@ -25,7 +25,9 @@ approval, privacy, non-promotion, and external-effect boundary.
   supporting material.
 - Let the workflow correct supported in-scope defects before confirmation,
   while unresolved consequential choices remain owner decisions. Verify after
-  capture that the written packet matches the reviewed and approved result.
+  capture that the written packet matches the reviewed and approved result;
+  on mismatch, stop later effects, disclose the residual state, and repair
+  only within existing authority or obtain a new exact owner decision.
 - Prohibit isolated review, subagent dispatch, and claims of independence for
   Improvement Capture regardless of proposal size or review depth. Read-only
   Explore may still support deeper thinking without becoming a reviewer.
@@ -93,12 +95,16 @@ remain unauthorized.
 
 - **Check:** Exercise representative narrow and consequential proposal flows
   in disposable project state, including a material finding, an unresolved
-  owner choice, an unapproved local write, an approved write, and a Kit-owned
-  proposal without remote authorization.
+  owner choice, an unapproved local write, an approved write, an induced
+  post-write mismatch and recovery decision, and a Kit-owned proposal without
+  remote authorization.
 - **Expected result:** Review precedes confirmation, supported corrections are
   reflected in the summary, consequential choices stop, no packet is written
   before approval, the written packet matches the reviewed approved result,
-  and no remote or lifecycle effect occurs.
+  and any induced mismatch stops remote and later effects, reports exact
+  residual state, and permits another write only when existing approval covers
+  exact reconciliation or a new exact owner decision authorizes it. No remote
+  or lifecycle effect occurs.
 
 #### Automated Evidence 3: Distributed contracts remain coherent
 
@@ -110,11 +116,11 @@ remain unauthorized.
 #### Automated Evidence 4: A fresh reader can apply the review interaction
 
 - **Check:** Run the documentation fresh-reader check against one narrow and
-  one consequential request using the changed documentation set.
-- **Expected result:** The reader chooses proportionate depth, performs the
-  complete material review in context, never dispatches a reviewer, resolves
-  or surfaces findings correctly, and preserves the confirmation and capture
-  gates.
+  one consequential request using only the changed documentation set.
+- **Expected result:** The reader reconstructs the workflow sequence,
+  classifies both requests, identifies the applicable review surfaces and
+  correct-or-stop route, and explains the no-dispatch, confirmation, and
+  capture boundaries. The reader does not perform proposal review.
 
 ### Human Acceptance
 
