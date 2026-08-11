@@ -106,7 +106,7 @@ evidence-backed near-term consumer.
   `add-change-fast-workflow` plan was cancelled under an explicit one-time
   override, without synchronizing its delta specifications or claiming
   completion. Its rationale is preserved in the dated
-  [migration packet](../improvements/2026-08-10-legacy-future-ideas-migration/)
+  [migration packet](../../../improvements/2026-08-10-legacy-future-ideas-migration/)
   and Git history; the retired Future Ideas surfaces are no longer active.
 - The accepted governance-intake, unified-review, OpenSpec 1.8 adoption,
   installation, and toolkit-upgrade outcomes now supply the first real
@@ -278,7 +278,7 @@ evidence-backed near-term consumer.
 ### 5. Add documentation management
 
 - **Status:** Done. The accepted change is archived at
-  [`2026-07-29-add-documentation-management`](../openspec/changes/archive/2026-07-29-add-documentation-management/).
+  [`2026-07-29-add-documentation-management`](../../../openspec/changes/archive/2026-07-29-add-documentation-management/).
 - **OpenSpec change:** `add-documentation-management`
 - **Outcome:** Lifecycle wrappers consistently plan, implement, independently
   review, and completion-check documentation through one shared documentation
@@ -368,7 +368,7 @@ evidence-backed near-term consumer.
 ### 7. Unify governed review and lifecycle routing
 
 - **Status:** Done. The accepted change is archived at
-  [`2026-08-06-unify-governed-review`](../openspec/changes/archive/2026-08-06-unify-governed-review/).
+  [`2026-08-06-unify-governed-review`](../../../openspec/changes/archive/2026-08-06-unify-governed-review/).
 - **OpenSpec change:** `unify-governed-review`
 - **Functional outcome:** Every completed governed roadmap, plan, or delivery
   mutation enters one proportional review model before its result becomes
@@ -413,7 +413,7 @@ evidence-backed near-term consumer.
 ### 8. Adopt OpenSpec 1.8
 
 - **Status:** Done. Its accepted delivery is archived at
-  [`openspec/changes/archive/2026-08-08-adopt-openspec-1-8`](../openspec/changes/archive/2026-08-08-adopt-openspec-1-8/).
+  [`openspec/changes/archive/2026-08-08-adopt-openspec-1-8`](../../../openspec/changes/archive/2026-08-08-adopt-openspec-1-8/).
 - **OpenSpec change:** `adopt-openspec-1-8`
 - **Outcome:** This source repository and the distributable Governance Kit use
   the exact globally installed OpenSpec 1.8.0 runtime required by this kit
@@ -575,7 +575,10 @@ evidence-backed near-term consumer.
 
 ### 11. Prepare the first usable release
 
-- **Status:** Active. The obsolete `strengthen-project-exploration` plan was
+- **Status:** Done. The accepted change is archived at
+  [`2026-08-11-prepare-first-usable-release`](../../../openspec/changes/archive/2026-08-11-prepare-first-usable-release/).
+  Human Acceptance 1–4 passed and Human Acceptance 5 was explicitly waived;
+  the obsolete `strengthen-project-exploration` plan was
   truthfully abandoned under the recorded one-time owner authorization; the
   accepted installation, upgrade, and governed-lifecycle dependencies are Done.
 - **Candidate OpenSpec change:** `prepare-first-usable-release`.
@@ -665,7 +668,7 @@ evidence-backed near-term consumer.
 
 The following are not active V0.1 commitments. Their durable value, research,
 and reconsideration evidence is preserved as dated active packets under
-[`improvements/`](../improvements/):
+[`improvements/`](../../../improvements/):
 
 - enhanced project exploration as the first major post-launch decision-quality
   improvement;
@@ -729,7 +732,7 @@ and reconsideration evidence is preserved as dated active packets under
   installation/upgrade baselines, claimed no roadmap parent, and was
   strict-invalid because four `MODIFIED` deltas omitted accepted scenarios.
   Its research remains in immutable Git evidence and the dated
-  [exploration packet](../improvements/2026-08-10-enhanced-project-exploration/).
+  [exploration packet](../../../improvements/2026-08-10-enhanced-project-exploration/).
   After launch, initiate a new roadmap-
   driven exploration outcome
   from current contracts rather than restoring, executing, or cosmetically
@@ -974,10 +977,11 @@ and reconsideration evidence is preserved as dated active packets under
 
 ## Next governed action
 
-Item 11 is Active. `prepare-first-usable-release` has completed execution and
-is in Change Review; its remaining Human Acceptance follows only after that
-review is stable. This pointer authorizes no acceptance, completion, tagging,
-push, publication, or deployment.
+The V1 objective is realized and every item is Done. There is no automatic
+successor. Any post-launch improvement, including streamlined packaging and
+installation, requires its own qualified proposal, roadmap relationship or
+standalone change, and lifecycle authority. This completion authorizes no tag,
+push, publication, deployment, or release.
 
 Unambiguous roadmap lifecycle bookkeeping belongs to the workflow that causes
 it. Change Initiate mechanically activates an eligible selected item and sets

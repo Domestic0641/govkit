@@ -153,11 +153,11 @@ automation or repeating accepted installation and upgrade proof.
 ## Roadmap Trace
 
 - **Canonical roadmap and item:** Item 11, “Prepare the first usable release,”
-  in the [OpenSpec Governance Kit v1 roadmap](../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
+  in the [OpenSpec Governance Kit v1 roadmap](../../../../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md).
 - **Supporting context:** The noncanonical
-  [support brief](../../../roadmaps/openspec-governance-kit-v1-brief.md) and
-  [flowchart](../../../roadmaps/openspec-governance-kit-v1-flowchart.md), plus
-  the project-owned [roadmap review record](../../../roadmaps/openspec-governance-kit-v1-review.md),
+  [support brief](../../../../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-brief.md) and
+  [flowchart](../../../../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-flowchart.md), plus
+  the project-owned [roadmap review record](../../../../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-review.md),
   preserve prior rationale and review evidence; the canonical roadmap controls
   if they differ.
 - **Objective and intended outcome:** Reach the roadmap's first usable state by

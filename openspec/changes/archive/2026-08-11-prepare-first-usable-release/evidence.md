@@ -925,3 +925,49 @@ source-ready test package.
   local completion checkpoint only. It does not authorize a successor change,
   packaging automation, tag, push, GitHub Release, registry publication,
   deployment, or release.
+
+## Change Complete — synchronized and archived
+
+- **Authority and guard:** The owner explicitly waived Human Acceptance 5,
+  accepted the reviewed delivery, and directed the agent to `wrap up this
+  change`. The waiver risk is recorded above and was not treated as a pass.
+  Exact OpenSpec 1.8.0 compatibility preflight returned `ready`; Status reported
+  complete planning; Apply instructions reported 64/64 tasks complete; all
+  Automated Evidence labels and Human Acceptance 1–5 have honest terminal
+  results; and the worktree entered completion clean at accepted checkpoint
+  `f615481febffc3ee1f68ef4e7d45a6ff2ede79cb`.
+- **Delta applicability:** OpenSpec Show reported 25 operations: 24 `ADDED`, one
+  `MODIFIED`, no removals, and no renames. Direct comparison of the sole
+  modified `One governed workflow run finalizes one durable commit`
+  requirement confirmed that all five accepted scenarios remain and the delta
+  adds the reviewed checkpoint cases without scenario loss.
+- **Archive transaction:** One
+  `openspec archive prepare-first-usable-release --json --yes` invocation
+  succeeded without warnings. It synchronized 24 added and one modified
+  requirement and moved the active change intact to
+  `openspec/changes/archive/2026-08-11-prepare-first-usable-release/`. The active
+  path is absent.
+- **Accepted capabilities:** Synchronization updated `change-execution`,
+  `change-initiation`, `distribution-boundary`, `governed-review`,
+  `governed-work`, `improvement-reporting`, `plan-review`,
+  `release-readiness`, and `roadmap-development`. Strict validation passes all
+  16 accepted specifications; there are zero active changes.
+- **Roadmap effect:** V1 item 11 is Done and the final objective is recorded as
+  realized. With no successor inferred or started, the roadmap, support brief,
+  flowchart, and final review record moved together under
+  `roadmaps/archive/2026-08-11-openspec-governance-kit-v1/`. Project-owned
+  indexes and inbound links now route to the archived final sources. Historical
+  review prose remains preserved; only actual destinations and the
+  completion-aware validation locator changed.
+- **Validation:** The focused documentation, distribution, release, and
+  preservation suite passes 25/25. The complete supported
+  `node --test tests/*.test.mjs` command exits successfully. Strict accepted-spec
+  and active-change validation passes, active/archive absence and presence
+  checks pass, and `git diff --check` passes.
+- **Effects and limitations:** Completion creates one local `complete:`
+  checkpoint. It creates no successor proposal or change, packaging or install
+  automation, tag, push, merge, GitHub Release, registry publication,
+  deployment, or product release. Draft PR 2 remains a separate unmerged
+  advisory improvement proposal. The waived HA5 maintainer-usability limitation
+  remains; future streamlined packaging and installation requires separately
+  qualified scope and authority.

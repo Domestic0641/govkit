@@ -1,8 +1,8 @@
 # Roadmap review archive
 
 This index keeps closed Roadmap Develop review episodes directly locatable.
-The [active review record](../openspec-governance-kit-v1-review.md) contains
-only the current target-specific baseline.
+The [archived final review record](../archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-review.md)
+contains the completed V1 target-specific baseline.
 
 ## Closed episode history
 

@@ -19,8 +19,8 @@ delivery lifecycle.
 
 - **Objective:** Deliver a complete, lightweight governance kit for project
   owners and coding agents maintaining AI-assisted software projects.
-- **Canonical roadmap:** [OpenSpec Governance Kit v1 roadmap](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md).
-- **Supporting context:** [OpenSpec Governance Kit v1 brief](../../../../roadmaps/openspec-governance-kit-v1-brief.md).
+- **Canonical roadmap:** [OpenSpec Governance Kit v1 roadmap](../../../../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md).
+- **Supporting context:** [OpenSpec Governance Kit v1 brief](../../../../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-brief.md).
 - **Planning research:** [Delivery-actions planning research](research.md).
 - **Owner feedback:** [Delivery-plan findings](findings.md).
 - **Roadmap item:** Add change delivery actions.

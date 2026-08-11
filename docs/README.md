@@ -16,7 +16,7 @@ worktree.
 | Verify the first usable release candidate | [Release-readiness commands](release-readiness.md) |
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
-| Understand active strategy | [OpenSpec Governance Kit v1 roadmap](../roadmaps/openspec-governance-kit-v1-roadmap.md) |
+| Review the completed V1 strategy | [Archived OpenSpec Governance Kit v1 roadmap](../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md) |
 | Review evidence-backed opportunities not yet adopted | [`improvements/`](../improvements/) |
 
 ## Understand or change the reusable kit

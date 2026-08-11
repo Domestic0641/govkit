@@ -174,11 +174,14 @@ test('roadmap review history preserves closed headings and checkpoint identity',
   const archive = await read('roadmaps/reviews/archive/2026-08-10-v1-roadmap-review-through-item-11-activation.md');
   const headings = (text) => [...text.matchAll(/^##+ .+$/gmu)].map(([heading]) => heading);
   assert.deepEqual(headings(archive), headings(before));
-  const normalize = (text) => text.replace(/^# .+\n/u, '').replaceAll('../../openspec-governance-kit-v1-', 'openspec-governance-kit-v1-');
+  const normalize = (text) => text
+    .replace(/^# .+\n/u, '')
+    .replaceAll('../../archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-', 'openspec-governance-kit-v1-')
+    .replaceAll('../../openspec-governance-kit-v1-', 'openspec-governance-kit-v1-');
   assert.equal(normalize(archive), normalize(before));
   for (const checkpoint of ['97489c8', 'a536a05', 'db080ce']) assert.match(archive, new RegExp(checkpoint, 'u'));
   assert.match(await read('roadmaps/reviews/README.md'), /2026-08-10-v1-roadmap-review-through-item-11-activation\.md/u);
-  const active = await read('roadmaps/openspec-governance-kit-v1-review.md');
+  const active = await read('roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-review.md');
   assert.match(active, /Current baseline: first usable release/u);
   assert.match(active, /b7466c1/u);
 });

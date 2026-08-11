@@ -150,7 +150,7 @@ mechanics that upstream now provides safely.
 
 ## Roadmap Trace
 
-- **Roadmap:** [OpenSpec Governance Kit V1 item 8](../../../../roadmaps/openspec-governance-kit-v1-roadmap.md#8-adopt-openspec-18).
+- **Roadmap:** [OpenSpec Governance Kit V1 item 8](../../../../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md#8-adopt-openspec-18).
 - **Outcome contribution:** Establish a tested source-repository OpenSpec 1.8
   baseline that toolkit installation can consume without also diagnosing a
   source migration.
