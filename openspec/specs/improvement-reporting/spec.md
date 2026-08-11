@@ -30,14 +30,27 @@ likely owner—project, Governance Kit, or unresolved—SHALL be packet metadata
 not separate intake workflows.
 
 The workflow SHALL first gather only minimum relevant read-only evidence,
-sanitize it, preview the exact owner, packet path, files, and effects, and stop
-for owner approval before any local or GitHub write. An unresolved proposal
+sanitize it, and present its analysis, recommendation, and intended proposal
+and optional support-brief content through the shared conversational pre-write
+confirmation rule rather than reproducing complete proposed file content. Its
+application SHALL label the proposal advisory, distinguish evidence,
+assumptions, recommendations, and unresolved points, state non-promotion
+boundaries, and disclose the exact owner, packet path, intended files,
+create-or-enhance result, and local effects. It SHALL then stop for explicit
+owner approval to capture the packet. After approval it SHALL author only the
+agreed packet from the settled conversation and report the written paths and
+result. This confirmation SHALL NOT establish protected planning meaning or
+grant roadmap, change, or implementation authority. An unresolved proposal
 SHALL state the minimum safe investigation and SHALL NOT be written merely to
 force a destination.
 
 #### Scenario: Project opportunity is captured
-- **WHEN** evidence supports a project-owned usability or capability opportunity and the owner approves the previewed local packet write
-- **THEN** the workflow creates one dated project-owned proposal with proportional ideas and recommendation, normally inline evidence, and no roadmap, change, or external effect
+- **WHEN** evidence supports a project-owned usability or capability opportunity, the workflow has discussed its intended content and disclosed the exact packet effects, and the owner approves capture
+- **THEN** the workflow authors one dated project-owned proposal from the settled conversation, reports the written paths and result, and creates no roadmap, change, or external effect
+
+#### Scenario: Owner has not approved capture
+- **WHEN** the workflow has discussed the intended proposal content but the owner has not explicitly approved the disclosed local capture effects
+- **THEN** it stops without writing the packet and without requiring a complete Markdown or file-content preview
 
 #### Scenario: Small defect receives a concise recommendation
 - **WHEN** a well-supported defect has a narrow likely remedy and little material uncertainty
@@ -66,13 +79,13 @@ proposal SHALL remain active unless the owner explicitly dispositions it.
 
 Before creating a project-owned packet, Improvement Capture SHALL inspect
 active proposal metadata and only likely related packet content. It SHALL
-recommend enhancing an existing packet when the observation is duplicate or
-complementary, and SHALL assess credible fit with the applicable active roadmap
-objective. A fit SHALL recommend Roadmap Develop or follow an exact
-already-authorized handoff; it SHALL NOT automatically adopt or promote the
-proposal. If more than one roadmap objective is a credible fit and no exact
-relationship is already selected, the workflow SHALL report the alternatives
-and stop for an owner or Roadmap Develop selection.
+recommend conversationally enhancing an existing packet when the observation
+is duplicate or complementary, and SHALL assess credible fit with the
+applicable active roadmap objective. A fit SHALL recommend Roadmap Develop or
+follow an exact already-authorized handoff; it SHALL NOT automatically adopt or
+promote the proposal. If more than one roadmap objective is a credible fit and
+no exact relationship is already selected, the workflow SHALL report the
+alternatives and stop for an owner or Roadmap Develop selection.
 
 Roadmap Develop SHALL inspect active packets relevant to its objective and
 SHALL support explicit owner requests to compare a named or criterion-bounded
@@ -87,7 +100,7 @@ supporting evidence while owning their normal strategy or plan meaning.
 
 #### Scenario: Related observation enhances an existing proposal
 - **WHEN** a new observation duplicates or materially strengthens an active improvement proposal
-- **THEN** the workflow proposes an exact enhancement to that packet rather than creating a competing proposal
+- **THEN** the workflow discusses and recommends the enhancement to that packet rather than creating a competing proposal or reproducing complete proposed file content
 
 #### Scenario: Project proposal fits an active roadmap objective
 - **WHEN** a project-owned proposal credibly supports an active roadmap objective

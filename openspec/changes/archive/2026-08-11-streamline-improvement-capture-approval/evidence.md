@@ -167,3 +167,33 @@ Result: stable and ready for Human Acceptance 1; no correction required.
 
 Human Acceptance 1 passed through the owner's explicit post-review decision.
 Change Review grants no push or publication authority.
+
+## Completion
+
+Result: passed on 2026-08-11.
+
+- Completion authority: the owner's exact post-review instruction
+  `accept change.`, recorded as passed Human Acceptance 1.
+- Accepted delivery base:
+  `1076d5b157c185bb5b9b67c5bbffe4a9aa99aadc`.
+- Runtime: `@fission-ai/openspec` 1.8.0; compatibility preflight and Doctor
+  checks passed.
+- Transaction: `openspec archive streamline-improvement-capture-approval
+  --json --yes` ran exactly once and returned structured success with no
+  warnings.
+- Specification synchronization: `openspec/specs/improvement-reporting/spec.md`
+  received two modified requirements; no requirements were added, removed, or
+  renamed and no capability was retired.
+- Archive result: the active change was removed and the complete change is at
+  `openspec/changes/archive/2026-08-11-streamline-improvement-capture-approval/`.
+- Link result: not applicable; the active change contained no Markdown links
+  or image destinations requiring an archive-position rewrite.
+- Roadmap effect: not applicable; the accepted change was standalone and no
+  active roadmap item or objective was linked.
+- Final validation: the focused source suite passed 17 of 17 tests, strict
+  OpenSpec validation passed all 16 accepted specifications with no active
+  changes, archive-state checks passed, and `git diff --check` passed after
+  removing one transaction-produced trailing blank line from the synchronized
+  specification.
+- Remote effects: none. No push, publication, draft pull request, merge,
+  release, or deployment was authorized or performed.
