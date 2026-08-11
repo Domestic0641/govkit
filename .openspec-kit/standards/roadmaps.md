@@ -61,10 +61,11 @@ A support brief:
 - must not be an empty placeholder or a copy of a controlling source.
 
 An unrelated but useful opportunity may be recorded under `improvements/`
-only after an exact packet preview and owner-approved local write. It does not
-enter the active sequence. Inspect only linked or clearly relevant active
-packets during roadmap work. When the owner adopts one, archive its intact
-folder with a disposition and link that archived support from the roadmap.
+only through Improvement Capture's conversational durable-content confirmation
+and owner-approved exact local effects. It does not enter the active sequence.
+Inspect only linked or clearly relevant active packets during roadmap work.
+When the owner adopts one, archive its intact folder with a disposition and
+link that archived support from the roadmap.
 An explicit owner request to compare a named proposal set or proposals matching
 one bounded outcome criterion makes that set relevant. Use summary-first
 comparison, identify duplicate and reinforcing ideas, and load detailed briefs

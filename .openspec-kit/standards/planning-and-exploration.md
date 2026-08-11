@@ -32,12 +32,41 @@ Explore does not disposition, route, authorize, write a review record, or
 checkpoint. Stage 2 owns those actions. This narrow composition
 does not expand ordinary Explore.
 
+## Confirm intended durable content before writing
+
+A workflow that explicitly consumes this rule first develops the intended
+durable result in ordinary conversation. Before its first write, give the owner
+one concise confirmation summary that:
+
+- states the intended result and distinguishes direct evidence, assumptions,
+  recommendations, and unresolved points when they apply;
+- identifies the result's owner, boundaries, and effects;
+- names the exact target path and intended files; and
+- states what the write creates or changes and which later effects it does not
+  authorize.
+
+Do not reproduce complete proposed file content merely to obtain approval.
+Stop for explicit confirmation of the interpreted result and disclosed write,
+or revise the summary when the owner corrects it. After confirmation, write
+only the disclosed result, then report the written paths, result, and any
+limitation. A materially different result, path, file set, or effect requires a
+new confirmation.
+
+The consuming workflow owns any additional meaning, authority, privacy,
+evidence, sequence, or record fields its result needs. It preserves the
+confirmation source in its normal durable result or owning lifecycle record;
+this rule creates no separate confirmation artifact. Confirmation authorizes
+only the named write and never supplies an unmentioned lifecycle or external
+effect.
+
 ## Confirm protected planning meaning before writing
 
 Roadmap Develop, Change Initiate, and Change Update use one pre-write rule
 when they would establish or change protected roadmap or plan meaning. After
-read-only qualification and before mutation admission, scaffolding, or the
-first protected write, show the owner one concise summary of:
+read-only qualification, apply
+[Confirm intended durable content before writing](#confirm-intended-durable-content-before-writing).
+Before mutation admission, scaffolding, or the first protected write, extend
+that confirmation summary with:
 
 - the proposed protected meaning and intended outcome;
 - the protected meaning, boundaries, and non-goals that remain unchanged;
@@ -53,7 +82,7 @@ run the required mutation admission immediately before the admitted write.
 
 Preserve the exact summary, its confirmation source, and the authorized
 sequence in the workflow's existing roadmap review, proposal, or plan-review
-record and frozen scope packet. Do not create a confirmation artifact.
-Confirmation authorizes only the stated planning writes. It grants no
+record and frozen scope packet. Protected-planning confirmation authorizes
+only the stated planning writes. It grants no
 implementation, external-effect, acceptance, completion, or later unnamed
 phase authority.

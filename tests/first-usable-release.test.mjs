@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 
 const read = (path) => readFile(path, 'utf8');
@@ -56,10 +58,13 @@ function planningConfirmation(input) {
 
 function improvementEffect(input) {
   if (input.owner === 'unresolved') return { route: 'investigate', localWrite: false, remoteWrite: false };
-  if (!input.localApproval) return { route: 'preview-local', localWrite: false, remoteWrite: false };
-  if (input.owner === 'project') return { route: 'project-packet', localWrite: true, remoteWrite: false };
-  if (!input.githubApproval) return { route: 'preview-kit-pr', localWrite: true, remoteWrite: false };
-  return { route: input.directPermission ? 'direct-branch-draft-pr' : 'fork-branch-draft-pr', localWrite: true, remoteWrite: true, issue: false, merge: false };
+  if (!input.summaryConfirmed) return { route: 'discuss', localWrite: false, remoteWrite: false };
+  if (!input.effectsDisclosed) return { route: 'disclose-local-effects', localWrite: false, remoteWrite: false };
+  if (!input.localApproval) return { route: 'await-local-approval', localWrite: false, remoteWrite: false };
+  const local = { localWrite: true, writtenPaths: input.disclosedPaths, reported: true };
+  if (input.owner === 'project') return { route: 'project-packet', ...local, remoteWrite: false };
+  if (!input.githubApproval) return { route: 'preview-kit-pr', ...local, remoteWrite: false };
+  return { route: input.directPermission ? 'direct-branch-draft-pr' : 'fork-branch-draft-pr', ...local, remoteWrite: true, issue: false, merge: false };
 }
 
 function packetPlanning(input) {
@@ -107,9 +112,10 @@ test('operation classification covers effects without granting authority', async
   assert.ok(kernel.indexOf('Before looking for a governed frame') < kernel.indexOf('Preserve the latest visible governed frame'));
 });
 
-test('improvement capture supports proportional thinking with exact effect gates', async () => {
+test('improvement capture develops proposals conversationally with exact effect gates', async () => {
   const skill = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
   const guide = await read('.openspec-kit/docs/improvement-proposals.md');
+  const planning = await read('.openspec-kit/standards/planning-and-exploration.md');
   const proposal = await read('.openspec-kit/docs/templates/improvement-proposal.md');
   const evidence = await read('.openspec-kit/docs/templates/improvement-evidence.md');
   const support = await read('.openspec-kit/docs/templates/improvement-support-brief.md');
@@ -119,10 +125,20 @@ test('improvement capture supports proportional thinking with exact effect gates
   assert.match(skill, /brainstorm,[\s\S]*architecture or phasing/u);
   assert.match(skill, /compose installed\n+`openspec-explore` as read-only exploration/u);
   assert.match(skill, /must not create an OpenSpec change or artifact/u);
-  assert.match(skill, /preview an exact enhancement/u);
+  assert.match(skill, /discuss and recommend enhancing/u);
   assert.match(skill, /If several roadmap objectives credibly fit[\s\S]*stop/u);
   assert.match(skill, /Never adopt the\n+proposal, alter strategy, or promote scope/u);
-  assert.match(skill, /Stop for exact local-write approval/u);
+  assert.match(skill, /#confirm-intended-durable-content-before-writing/u);
+  assert.match(skill, /Do not reproduce complete proposed file\n+content before approval/u);
+  assert.match(skill, /explicit owner approval to capture/u);
+  assert.match(skill, /Report the written paths/u);
+  assert.match(planning, /states the intended result and distinguishes direct evidence, assumptions/u);
+  assert.match(planning, /names the exact target path and intended files/u);
+  assert.match(planning, /Do not reproduce complete proposed file content/u);
+  assert.match(planning, /report the written paths, result, and any\n+limitation/u);
+  assert.match(planning, /proposed protected meaning and intended outcome/u);
+  assert.match(planning, /exact planning effects and proposed lifecycle sequence/u);
+  assert.match(planning, /grants no\n+implementation/u);
   assert.match(skill, /branch, commit message,[\s\S]*push target, and draft-PR/u);
   assert.match(skill, /Never create a GitHub Issue/u);
   assert.match(guide, /credentials, personal data, private project\n+identity/u);
@@ -283,8 +299,27 @@ test('planning confirmation fixtures preserve the pre-write and implementation b
   for (const fixture of fixtures.planningConfirmation) assert.deepEqual(planningConfirmation(fixture.input), fixture.expected, fixture.name);
 });
 
-test('improvement effect fixtures require distinct local and draft-PR authority', () => {
-  for (const fixture of fixtures.improvementEffects) assert.deepEqual(improvementEffect(fixture.input), fixture.expected, fixture.name);
+test('improvement effect fixtures require conversational confirmation and distinct write authority', async () => {
+  const project = await mkdtemp(join(tmpdir(), 'osgk-improvement-capture-'));
+  try {
+    for (const fixture of fixtures.improvementEffects) {
+      const result = improvementEffect(fixture.input);
+      assert.deepEqual(result, fixture.expected, fixture.name);
+      if (result.localWrite) {
+        assert.deepEqual(result.writtenPaths, fixture.input.disclosedPaths, fixture.name);
+        for (const path of result.writtenPaths) {
+          const destination = join(project, path); await mkdir(dirname(destination), { recursive: true }); await writeFile(destination, `${fixture.name}\n`);
+        }
+      }
+      const written = await readdir(project, { recursive: true });
+      const files = written.filter((path) => path.endsWith('.md')).sort();
+      const expected = result.localWrite ? result.writtenPaths.map((path) => path.replaceAll('/', '/')).sort() : [];
+      assert.deepEqual(files, expected, `${fixture.name} writes only disclosed packet paths`);
+      await rm(join(project, 'improvements'), { recursive: true, force: true });
+    }
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
 });
 
 test('planning inspects only relevant packets and archives only adopted packets', () => {

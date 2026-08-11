@@ -11,7 +11,9 @@ Read the canonical [human guide](../../../.openspec-kit/docs/improvement-proposa
 and packet [proposal](../../../.openspec-kit/docs/templates/improvement-proposal.md),
 optional [detailed-evidence](../../../.openspec-kit/docs/templates/improvement-evidence.md),
 and optional [support-brief](../../../.openspec-kit/docs/templates/improvement-support-brief.md)
-templates. Gather only relevant read-only evidence.
+templates, plus the planning standard's shared
+[durable-content confirmation rule](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-intended-durable-content-before-writing).
+Gather only relevant read-only evidence.
 
 Classify type as `defect`, `documentation`, `usability`, `enhancement`, or
 `capability`. Classify likely ownership as `project`, `Governance Kit`, or
@@ -38,7 +40,7 @@ proposal or optional support brief.
 
 Before proposing a new project packet, inspect active proposal titles,
 metadata, and summaries. Load only likely related packets. When the observation
-duplicates or materially strengthens one, preview an exact enhancement to that
+duplicates or materially strengthens one, discuss and recommend enhancing that
 packet instead of creating a competitor. Otherwise explain why a separate
 proposal is useful.
 
@@ -50,7 +52,7 @@ sequence. If several roadmap objectives credibly fit or the relationship is
 uncertain, stop for owner or Roadmap Develop selection. Never adopt the
 proposal, alter strategy, or promote scope from this assessment.
 
-## Preview and local write
+## Discuss, confirm, and write locally
 
 Sanitize credentials, personal data, private repository paths and identity,
 proprietary content, unrelated logs, and unnecessary detail. Distinguish direct
@@ -58,19 +60,31 @@ evidence, assumptions, desired outcome, ideas, likely value, alternatives, and
 recommendations. Preserve unshareable-evidence limitations instead of claiming
 reproducibility.
 
-Draft one flexible `improvement.md` using as much depth as the opportunity
-needs. Keep evidence inline by default. Add optional `evidence.md` only when
-detailed observations or reproduction would obscure the proposal. Add optional
+Develop the intended `improvement.md` and optional supporting substance in
+ordinary conversation. Explain the proposed evidence, desired outcome, ideas,
+alternatives, recommendation, likely value, roadmap relationship, boundaries,
+and unresolved points proportionally. Do not reproduce complete proposed file
+content before approval.
+
+Apply the shared durable-content confirmation rule. Label the result advisory,
+identify the exact owner and
+`improvements/YYYY-MM-DD-<short-description>/` path, name the intended files,
+state whether the write creates or enhances a proposal, and disclose all local
+effects. Also state that capture grants no roadmap, change, implementation, or
+external authority. Stop for explicit owner approval to capture that result.
+
+After approval, author only the agreed packet from the settled conversation.
+Use one flexible `improvement.md` with as much depth as the opportunity needs.
+Keep evidence inline by default. Add optional `evidence.md` only when detailed
+observations or reproduction would obscure the proposal. Add optional
 open-ended `support-brief.md` for extended research, brainstorming, rationale,
 external recommendations, architecture, suggested phasing, alternatives,
-sources, or reconsideration conditions.
+sources, or reconsideration conditions. Report the written paths, whether the
+packet was created or enhanced, the result, and any limitation.
 
-Preview the exact owner, `improvements/YYYY-MM-DD-<short-description>/` path,
-files, complete content, whether this creates or enhances a proposal, and all
-effects. Stop for exact local-write approval. After approval, create or enhance
-only the previewed packet. It remains active until an authorized workflow moves
-it intact to `improvements/archive/` and adds `disposition.md` with date,
-authority, disposition, and destination link. Deferral alone leaves it active.
+The packet remains active until an authorized workflow moves it intact to
+`improvements/archive/` and adds `disposition.md` with date, authority,
+disposition, and destination link. Deferral alone leaves it active.
 
 ## Governance Kit draft-PR route
 
