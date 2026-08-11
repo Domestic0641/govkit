@@ -52,6 +52,9 @@ result, and limitation.
 
 The fresh publication-evidence check SHALL be a distinct numbered procedure
 action immediately before final safety verification and amendment. The
+complete numbered ordinary-Git procedure SHALL be its own section, sibling to
+the detailed publication-evidence section, and SHALL link to that detail from
+the pre-amendment action. The
 workflow SHALL NOT perform a second publication recheck after amendment or
 claim to close the interval in which another process may publish. It SHALL
 state that concurrency limitation. Fast-forward-only pull guidance may stop
@@ -116,6 +119,10 @@ rather than amend the source or create one successor per record.
 #### Scenario: Another process publishes after the fresh check
 - **WHEN** another process publishes after the distinct pre-amendment publication-evidence action
 - **THEN** the workflow makes no post-amendment recheck or race-closure claim and reports this concurrency interval as a limitation
+
+#### Scenario: Reader locates the complete checkpoint procedure
+- **WHEN** a reader follows the Operations checkpoint mechanics
+- **THEN** the complete numbered ordinary-Git procedure appears in its own section and its pre-amendment action links to the sibling publication-evidence detail
 
 #### Scenario: Former publication is no longer visible
 - **WHEN** a commit was previously published but the observed publishing ref moved or was deleted before the current check

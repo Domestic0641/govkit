@@ -147,6 +147,26 @@
 - **Limitations:** another client may publish after the fresh check; the text
   states this interval and makes no race-closure claim.
 - **Result:** stable and acceptance-ready. Human Acceptance 1 remains pending.
+
+## Feedback Item 4: Make the complete Git procedure a sibling section
+
+- **Source:** owner correction after reviewed delivery `4043998`.
+- **Concern:** Although step 8 links correctly, the entire numbered procedure
+  remains structurally nested under the publication-evidence heading.
+- **Assessment:** Valid documentation-structure correction. Add a sibling
+  heading immediately before “After selecting the action” and retain the link.
+- **Disposition:** `accept`; Change Update → bounded Plan Review → Execute →
+  originating Change Review.
+- **Roadmap effect:** none.
+
+### Bounded Plan Review after Feedback Item 4
+
+- **Coverage/mode:** bounded and context-integrated; no isolated reviewer.
+- **Minimum sufficiency:** passed. One sibling heading fixes the hierarchy
+  without changing commands, ordering, publication behavior, or ownership.
+- **Delta applicability:** passed under OpenSpec 1.8.0; the complete MODIFIED
+  requirement and added structural scenario preserve all prior behavior.
+- **Result:** stable and Apply-ready for the exact structural correction.
 - **Result:** Step 8 now links to and requires the publication-evidence
   procedure before its fail-closed predicates. No plan, behavior, roadmap, or
   acceptance meaning changes.

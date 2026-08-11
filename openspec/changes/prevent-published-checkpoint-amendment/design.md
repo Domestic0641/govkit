@@ -61,6 +61,11 @@ the evidence must distinguish remote discovery, refresh result, ref-containment
 result, and any limitation. Raw credential-bearing remote values do not belong
 in public evidence.
 
+The detailed publication-evidence explanation and the complete numbered
+ordinary-Git procedure are sibling sections. The procedure links back to the
+evidence explanation at its dedicated pre-amendment step; it is not structurally
+nested beneath that one step's explanation.
+
 Rejected alternatives:
 
 - Make every default-branch commit immutable: conflicts with the confirmed

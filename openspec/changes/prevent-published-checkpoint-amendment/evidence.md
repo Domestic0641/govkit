@@ -155,3 +155,14 @@
 - **Originating Change Review:** bounded recheck `passed` at working delivery
   `5e6334d`; Feedback Item 3 is resolved and the corrected delivery is
   acceptance-ready.
+
+## Owner correction after Feedback Item 3
+
+- **Source:** Feedback Item 4 at reviewed checkpoint `4043998`.
+- **Correction:** Make the complete ordinary-Git procedure a sibling section of
+  the publication-evidence explanation while preserving the step-8 link.
+- **Invalidated evidence:** Automated Evidence 4 and Human Acceptance 1 are
+  reopened; behavioral evidence remains applicable.
+- **Bounded Plan Review:** `passed` at update checkpoint `d67977a`; the sibling
+  heading is the minimum sufficient correction and behavioral evidence remains
+  unchanged.

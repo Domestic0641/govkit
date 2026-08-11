@@ -18,6 +18,8 @@ for publication does not define sufficiently fresh evidence or race recovery.
 - Make the fresh publication-evidence check its own numbered action immediately
   before amendment. Do not perform a second publication recheck after commit;
   state the remaining concurrency limitation without claiming to close it.
+- Keep the complete numbered ordinary-Git procedure in its own section, as a
+  sibling of the detailed publication-evidence section rather than inside it.
 - Keep fast-forward-only pull behavior only as a concise defense-in-depth note
   in the canonical Operations mechanics; do not place internal amendment
   safety in onboarding or the Kit README.
