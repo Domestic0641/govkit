@@ -65,12 +65,17 @@ lifecycle gate.
 - **WHEN** an applicable roadmap exists but the owner has not received or accepted the material sequencing, dependency, overlap, divergence, and lifecycle consequences
 - **THEN** initiation stops before scaffold or artifact mutation and asks for the exact route decision
 
-### Requirement: Initiation considers only linked or clearly relevant improvement packets
+### Requirement: Initiation reuses linked or clearly relevant improvement support
 
 After settling its governing objective and before composing the plan, Change
 Initiate SHALL inspect active improvement packets only when the request links
 them or their ownership and subject are clearly relevant to the settled
-outcome. If the owner adopts a packet directly into an authorized standalone
+outcome. It SHALL also inspect a linked archived packet adopted by the selected
+roadmap item. It SHALL consume applicable inline or split evidence, research,
+brainstorming, background, alternatives, architecture, and phasing as planning
+input, revalidate current applicability, and avoid duplicate exploration. It
+SHALL NOT treat advisory packet content as approved requirements, design, or
+authority. If the owner adopts a packet directly into an authorized standalone
 change, initiation SHALL archive the intact packet with a disposition and
 change locator in the same planning workflow and SHALL link that archived
 support from the change. Roadmap-owned adoption SHALL route through Roadmap
@@ -83,3 +88,7 @@ Develop rather than silently altering strategy.
 #### Scenario: Packet is neither linked nor clearly relevant
 - **WHEN** an active improvement packet has no clear relationship to the settled change outcome
 - **THEN** initiation does not load or mutate it as routine planning overhead
+
+#### Scenario: Linked adopted packet prevents duplicate exploration
+- **WHEN** a roadmap-linked archived proposal contains relevant evidence, research, brainstorming, or architectural recommendations
+- **THEN** initiation reuses and revalidates that support while keeping the change artifacts authoritative for the resulting plan

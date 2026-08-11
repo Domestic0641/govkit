@@ -72,7 +72,9 @@ mutation, review records, consolidated correction batch, bounded recheck, and
 any permitted newly introduced-defect follow-up.
 
 The operations-and-handoffs standard SHALL exclusively own one instructional
-checkpoint decision table covering staging, working-commit creation, safe
+checkpoint decision table, placed before the numbered commit procedure so it
+visibly selects the action that procedure performs, covering staging,
+working-commit creation, safe
 amendment, publication/dependency checks, validation, finalization, and the
 manual record-only review exception. Each lifecycle workflow SHALL supply only
 its exact path set, evidence dependencies, prefix, message, handoff, stop
@@ -101,6 +103,11 @@ record-only review outside an active mutation/review run.
 This release SHALL strengthen instructions and structural regression checks
 only. It SHALL NOT add a checkpoint helper, Git wrapper, hook, controller, or
 claim that structural tests certify universal agent compliance.
+
+The table SHALL identify an immutable package-source commit whose package
+manifest depends on its hash as a concrete genuine-dependency example: preserve
+that source and use one consolidated successor for package evidence and review,
+rather than amend the source or create one successor per record.
 
 #### Scenario: Isolated Stage 1 returns findings
 - **WHEN** isolated Stage 1 returns one labeled advisory packet

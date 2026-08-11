@@ -36,15 +36,19 @@ automation or repeating accepted installation and upgrade proof.
   that changes governed product behavior, without creating a new phase or
   granting operational authority.
 - Add a thin agent-facing `osgk-improvement-capture` skill and one dated
-  improvement-proposal intake for defects, documentation, usability,
-  enhancements, and capabilities. Project packets remain project-owned; a
+  improvement-proposal route for defects, documentation, usability,
+  enhancements, and capabilities. Make it a proportional thinking and
+  recommendation process: concise for a small defect, exploratory for a
+  complex opportunity, and able to compose read-only OpenSpec Explore when
+  deeper investigation is useful. Project packets remain project-owned; a
   sanitized Kit packet may enter `Domestic0641/openspec-governance-kit` only
   through a separately authorized branch and draft PR. Preparation performs no
   telemetry, automatic submission, merge, unapproved source mutation, or scope
   promotion; exact approval may create the dated local packet.
 - Replace the complete Future Ideas infrastructure with active proposal folders
   and disposition archives. Migrate every useful legacy idea and support-brief
-  passage without loss; retain evidence, optional research briefs, and
+  passage without loss; default evidence into the proposal, split it only when
+  length or structure warrants, and retain optional open-ended briefs and
   sanitized references after adoption so roadmaps and changes can link them.
 - Keep the active roadmap-review record focused on current working context and
   move closed episodes into directly indexed durable history.
@@ -73,10 +77,13 @@ automation or repeating accepted installation and upgrade proof.
 
 ### New Capabilities
 
-- `improvement-reporting`: Provide a discoverable agent workflow and durable
-  dated packet structure that classify, sanitize, preserve, disposition, and
-  archive project or Governance Kit improvement evidence, including optional
-  support research and an authorized Kit draft-PR handoff.
+- `improvement-reporting`: Provide a discoverable proposal-development
+  workflow and durable dated packet structure that investigate, deduplicate,
+  recommend, classify, sanitize, preserve, disposition, and archive project or
+  Governance Kit opportunities, including optional split evidence,
+  open-ended support material, roadmap-fit advice, and an authorized Kit
+  draft-PR handoff. The internal capability path remains stable while all
+  owner-facing terminology uses “improvement proposal.”
 - `release-readiness`: Establish the source, specification, distribution,
   documentation, package-identity, installation-canary, and immutable-commit
   checks required for the first usable `0.3.0` release candidate.
@@ -87,10 +94,13 @@ automation or repeating accepted installation and upgrade proof.
   boundary, keep active roadmap-review context usable through directly
   locatable archived episodes, confirm the canonical protected-planning
   summary before strategy writes, and inspect/adopt only relevant active
-  improvement packets while preserving their archived support value.
+  improvement packets while preserving their archived support value, and
+  support owner-directed proposal-portfolio review and comparison before any
+  adoption decision.
 - `change-initiation`: Check a change outcome against its roadmap objective/item
   or legitimate standalone owner objective, inspect linked or clearly relevant
-  improvement packets, return the canonical change-framing summary before
+  improvement packets and their reusable research/support, return the
+  canonical change-framing summary before
   scaffold or artifact writes, minimize the complete plan against that outcome,
   and require an informed explicit bypass when an applicable roadmap is not used.
 - `change-execution`: For roadmap-linked delivery, advance only the selected
@@ -243,13 +253,19 @@ automation or repeating accepted installation and upgrade proof.
 
 #### Automated Evidence 5: Privacy-bounded improvement lifecycle
 
-- **Check:** Invoke the distributed `osgk-improvement-capture` skill with
-  representative private project and Kit evidence, then inspect its dated
-  packet preview/approval boundary, type/ownership gate, unresolved stop,
-  sanitization, optional support brief/references, disposition/archive route,
-  roadmap/change linkage, and conditional Kit draft-PR handoff.
-- **Expected result:** Useful fields remain, sensitive and unrelated details
-  are absent; local writes occur only after exact approval; adopted packets are
+- **Check:** Invoke the distributed `osgk-improvement-capture` skill with a
+  concise defect and a complex capability opportunity. Inspect proportional
+  diagnosis, ideas and recommendation, duplicate/related-packet handling,
+  active-roadmap fit, optional read-only Explore composition, inline versus
+  split evidence, open-ended support, the dated packet preview/approval
+  boundary, type/ownership gate, unresolved stop, sanitization,
+  disposition/archive route, roadmap/change linkage, and conditional Kit
+  draft-PR handoff.
+- **Expected result:** Each proposal contains proportional useful thinking and
+  a recommendation without forcing ceremony; duplicates enhance the existing
+  proposal when appropriate, roadmap fit produces advice rather than automatic
+  promotion, and sensitive and unrelated details are absent. Local writes
+  occur only after exact approval; adopted packets are
   archived intact and linked; the Kit handoff requires a separately authorized
   exact branch/draft-PR sequence; and no GitHub Issue, real remote write,
   merge, telemetry, or automatic scope promotion occurs.
@@ -298,8 +314,9 @@ automation or repeating accepted installation and upgrade proof.
 
 - **Check:** Install the verified package in a clean disposable Git project and
   run deterministic bootstrap, routing-structure, operation-classification,
-  distributed improvement-capture, exact-approved local packet creation,
-  support evidence, disposition/archive linkage, simulated Kit draft-PR
+  distributed improvement-capture, proportional recommendation, duplicate and
+  roadmap-fit handling, exact-approved local packet creation, inline/optional
+  split evidence, open-ended support, disposition/archive linkage, simulated Kit draft-PR
   effects, and cleanup fixtures without making owner decisions or using a real
   remote.
 - **Expected result:** Installation and deterministic fixtures pass, local
@@ -342,13 +359,18 @@ automation or repeating accepted installation and upgrade proof.
 
 #### Human Acceptance 3: Useful improvement packet and disposition
 
-- **Observation or decision:** The owner invokes the reviewed skill over
-  representative sanitized evidence, approves a local project packet with an
-  optional support brief, reviews its disposition/archive linkage, and—under a
+- **Observation or decision:** The owner uses the reviewed skill first for a
+  small defect and then for a more exploratory capability opportunity. The
+  owner assesses the proportional diagnosis, brainstorming, recommendation,
+  related-proposal and roadmap-fit handling, chooses inline or split evidence,
+  approves a local project packet with an optional open-ended support brief,
+  reviews its disposition/archive linkage, and—under a
   separate exact authorization for the destination and effects—submits one
   sanitized Kit packet through the reviewed branch/commit/push/draft-PR route.
-- **Expected result:** The packet is useful, correctly typed and owned, free of
-  private or unnecessary detail, remains available as linked support after
+- **Expected result:** One flexible template produces a useful concise or deep
+  proposal without duplicate intake, automatic lifecycle promotion, or
+  unnecessary ceremony. It is correctly typed and owned, free of private or
+  unnecessary detail, remains available as linked support after
   adoption, and produces one unmerged draft PR while clearly distinguishing
   local approval, branch/push/draft-PR authority, merge authority, and lifecycle
   authority.

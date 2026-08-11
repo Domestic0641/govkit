@@ -31,7 +31,14 @@ an active roadmap item.
 ### Requirement: Roadmap development considers and preserves relevant improvement packets
 
 Roadmap Develop SHALL inspect only active improvement packets whose ownership
-and content are relevant to the objective being authored or reviewed. Adoption
+and content are relevant to the objective being authored or reviewed. An
+explicit owner request to compare a named packet set or proposals matching one
+bounded outcome criterion SHALL make that set relevant. Roadmap Develop SHALL
+first compare concise proposal content by objective fit, user value, evidence,
+dependencies, risk, overlap, and minimum sufficiency; it SHALL load detailed
+evidence and support only for credible candidates, identify duplicates or
+reinforcing ideas, and propose adoption, combination, deferral, or rejection.
+Adoption
 SHALL remain an owner-controlled roadmap decision. In the same workflow that
 adopts a packet, Roadmap Develop SHALL move the intact packet to
 `improvements/archive/`, add its disposition and adopted roadmap locator, and
@@ -48,6 +55,10 @@ minimum-sufficient strategy.
 #### Scenario: Active packet is irrelevant to the objective
 - **WHEN** an active improvement packet does not materially inform the objective or candidate sequence
 - **THEN** Roadmap Develop neither loads nor mutates it merely because it exists
+
+#### Scenario: Owner requests bounded portfolio selection
+- **WHEN** the owner asks Roadmap Develop to identify the strongest proposals for one selected objective or bounded outcome criterion
+- **THEN** Roadmap Develop compares the in-scope proposals proportionally and presents recommended dispositions before requesting confirmation of any protected roadmap write
 
 ### Requirement: Active roadmap review context remains usable and history remains locatable
 

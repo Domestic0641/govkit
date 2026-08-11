@@ -626,3 +626,67 @@ source-ready test package.
 - **Review conclusion:** No material or nonblocking finding remains. The
   delivery is stable and ready for Human Acceptance 1–5; those checks remain
   pending and acceptance must not be inferred.
+
+## Qualified plan correction for flexible improvement proposals
+
+- **Source/authority:** Human Change Review Feedback Items 18–24 followed by
+  the owner's exact `approved` response to the canonical protected-meaning
+  summary and `Change Update -> Plan Review -> return` sequence.
+- **Admission:** OpenSpec `1.8.0` compatibility preflight passed with healthy
+  Doctor, repository-local `spec-driven` status, complete schema-reported
+  proposal/specs/design/tasks, and compatible Apply and Archive contracts.
+- **Starting checkpoint:** Stable reviewed delivery
+  `1b70629119ca90fedd0a8c112c7d329f334da2a0`, clean and unpublished. The
+  preceding package remains bound only to immutable source `c085279`; this plan
+  update does not relabel or reuse it as proof of the corrected delivery.
+- **Qualified effect:** Correct the complete plan for inline-by-default
+  evidence, optional split evidence, open-ended support, proportional ideation
+  and recommendation, read-only Explore composition, duplicate enhancement,
+  active-roadmap fit advice without promotion, bounded proposal-portfolio
+  review, Change Initiate support reuse, migrated-packet enrichment, and
+  checkpoint-table placement with an explicit package-dependency example.
+- **Roadmap classification:** `no roadmap change`. V1 item 11 remains Active;
+  objective, sequence, dependencies, boundaries, status, and acceptance remain
+  unchanged.
+- **Proof impact:** Improvement Capture, templates, migrated packets,
+  Roadmap/Initiate proposal use, checkpoint placement, focused fixtures,
+  package identity, disposable installation, documentation fresh-reader
+  evidence, and Human Acceptance 3 are invalidated for the corrected delivery.
+  Human Acceptance 1–5 remain pending. Unaffected accepted installation and
+  upgrade claims may be reused only after execution maps their unchanged
+  assumptions explicitly.
+- **External effects:** This correction authorizes planning and review records
+  only. It grants no implementation, GitHub write, acceptance, completion,
+  archive, tag, publication, deployment, or release authority.
+- **Update validation:** The corrected plan remains schema-complete with 56/64
+  tasks complete and eight new execution tasks pending. OpenSpec `show
+  --deltas-only` reports 25 operations (24 `ADDED`, one `MODIFIED`) and 76
+  scenarios. Direct archive-applicability comparison confirms the sole
+  `MODIFIED` governed-review requirement retains all five accepted scenarios
+  and adds four coherent clarification scenarios. Strict validation passes
+  15/15, the current focused regression suite passes 16/16, and `git diff
+  --check` passes.
+- **Correction packet:** Nine existing plan/review paths changed: proposal,
+  design, tasks, four delta specifications, findings, and evidence. The plan
+  preserves all other capabilities and proof obligations; it adds no new
+  artifact path and leaves `skip_specs` unset because behavior changes remain
+  specified by schema-reported deltas.
+- **Bounded Plan Review correction:** Focused challenge found that the guide
+  rename and multiple-roadmap-fit stop were implicit. The same safe Update run
+  now names `.openspec-kit/docs/improvement-proposals.md`, requires direct-link
+  correction, preserves the internal capability path, and stops ambiguous fit
+  for owner/Roadmap Develop selection without promotion. This adds no roadmap
+  or external effect and invalidates no additional proof class beyond those
+  already listed.
+- **Final Plan Review verification:** Automatic bounded, context-integrated
+  Focused review compared the roadmap/owner objective-to-change-outcome and
+  change-outcome-to-plan decisions with credible simpler complete alternatives.
+  It rejected template-only correction as incomplete and preserved the simpler
+  one-template, one-skill, no-automatic-promotion architecture. The plan is
+  Apply-ready with 56/64 tasks complete and eight correction tasks pending.
+  Delta inventory is 25 operations (24 `ADDED`, one `MODIFIED`) across 77
+  scenarios; direct comparison confirms the sole modified requirement retains
+  all five accepted scenarios. Strict OpenSpec validation passes 15/15, the
+  current focused suite passes 16/16, and `git diff --check` passes. Human
+  Acceptance 1–5 remain pending, with Human Acceptance 3 revised for the
+  flexible proposal experience. No execution or external authority exists.

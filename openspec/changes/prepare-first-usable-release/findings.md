@@ -511,3 +511,161 @@ infrastructure.
 - **Status/next authority:** Review is complete and the delivery is ready for
   Human Acceptance 1–5. Acceptance is not inferred; the owner must perform or
   decide those five checks before Change Complete can be considered.
+
+## Human Change Review feedback — flexible proposal development and reuse
+
+### Feedback Item 18: Make evidence inline by default and support open-ended
+briefs
+
+- **Concern/direction:** Requiring a separate evidence file makes a small
+  improvement packet unnecessarily fragmented. The optional brief is too
+  narrowly framed for detailed research, brainstorming, rationale,
+  architecture, suggested phasing, and external recommendations.
+- **Assessment:** Accepted. One flexible `improvement.md` should be complete by
+  default. Separate evidence and an open-ended support brief remain optional
+  only when their detail would obscure the proposal.
+- **Disposition/class:** `accept`; `plan correction`.
+
+### Feedback Item 19: Consolidate and enrich the migrated proposals
+
+- **Concern/direction:** Merge each migrated packet's short evidence into its
+  proposal and bring relevant preserved catalog/support content into the
+  proposal or a packet-local brief.
+- **Assessment:** Accepted. Ten proposals need independent usability while the
+  two migration references remain byte-preserved historical evidence. The five
+  proposals with substantial source research receive focused packet-local
+  briefs; shorter rationale stays inline.
+- **Disposition/class:** `accept`; `plan correction`.
+
+### Feedback Item 20: Make Improvement Capture a proportional thinking partner
+
+- **Concern/direction:** The skill should investigate, brainstorm, and propose
+  a solution proportionally instead of behaving like a bug-report preview.
+- **Assessment:** Accepted. Narrow defects may receive concise diagnoses and
+  recommendations; consequential or ambiguous opportunities may compose
+  read-only `openspec-explore`. That composition creates no OpenSpec artifact,
+  implementation, or lifecycle effect.
+- **Disposition/class:** `accept`; `plan correction`.
+
+### Feedback Item 21: Detect related proposals and assess roadmap fit
+
+- **Concern/direction:** Project proposal development should avoid duplicates,
+  enhance related ideas, and assess fit with the applicable active roadmap.
+- **Assessment:** Accepted with the existing nonpromotion boundary preserved.
+  A credible fit recommends Roadmap Develop or follows an exact
+  already-authorized handoff; it never adopts or promotes the proposal merely
+  from agent assessment.
+- **Disposition/class:** `accept`; `plan correction`; `no roadmap change`.
+
+### Feedback Item 22: Use proposals as Roadmap and Change planning input
+
+- **Concern/direction:** Roadmap Develop should support bounded portfolio
+  selection requests, and Change Initiate should reuse proposal evidence,
+  research, brainstorming, background, and architecture rather than repeat
+  exploration.
+- **Assessment:** Accepted. Roadmap Develop uses summary-first comparison and
+  owner-confirmed dispositions. Change Initiate consumes linked active or
+  adopted archived support, revalidates current applicability, and keeps the
+  change plan authoritative.
+- **Disposition/class:** `accept`; `plan correction`; `no roadmap change`.
+
+### Feedback Item 23: Keep one proposal concept and place templates canonically
+
+- **Concern/questions:** What distinguishes an improvement report from a
+  proposal, and should templates live inside the skill?
+- **Assessment:** There is no useful durable `report` artifact: reporting is
+  an input action and the preserved artifact is an improvement proposal.
+  Owner-facing terms and the human guide should use `proposal`. The canonical
+  templates remain under `.openspec-kit/docs/templates/` because humans,
+  Improvement Capture, Roadmap Develop, and Change Initiate share them; the
+  skill links them and stays concise. The existing OpenSpec capability path is
+  retained as an internal artifact identity during this update.
+- **Disposition/class:** terminology `accept` as `plan correction`; template
+  relocation `reject` as unnecessary coupling.
+
+### Feedback Item 24: Integrate checkpoint action selection visibly
+
+- **Concern/questions:** The checkpoint decision table appears after the
+  canonical 11-step procedure, and the package-evidence successor looks like
+  an extra correction commit.
+- **Assessment:** Accepted. The table is normatively part of the same procedure
+  but should precede it and be consumed by the relevant numbered steps. A
+  package manifest that embeds the source hash is a genuine dependency: the
+  source cannot be amended without invalidating the package, so one
+  consolidated evidence/review successor is required. It is not one commit per
+  correction.
+- **Disposition/class:** `accept`; `plan correction`.
+
+## Confirmed correction route for Feedback Items 18–24
+
+- **Owner confirmation:** The owner replied `approved` to the complete
+  protected-meaning summary. The authorized sequence is `Change Update -> Plan
+  Review -> return corrected-plan summary`; it grants no Change Execute
+  authority.
+- **Protected outcome:** One flexible dated improvement proposal supports
+  proportional diagnosis, brainstorming, recommendation, optional Explore,
+  duplicate/roadmap-fit assessment, and later planning reuse. Inline evidence
+  is the default; split evidence and an open-ended brief are optional.
+- **Preserved meaning:** Privacy, exact local/external write approval,
+  project/Kit ownership, unresolved stop, no GitHub Issues, no automatic
+  lifecycle promotion, no implementation or acceptance authority, and intact
+  archival support remain unchanged.
+- **Roadmap effect:** `no roadmap change`. V1 item 11 remains Active with the
+  same outcome, sequence, dependencies, status, and Human Acceptance boundary.
+- **Affected plan surfaces:** Proposal, improvement-reporting,
+  roadmap-development, change-initiation, and governed-review deltas; design;
+  tasks; findings/evidence; validation and replacement package-proof plan.
+- **Invalidated proof:** Current Improvement Capture/template/migration,
+  roadmap/initiation reuse, checkpoint-placement, package, and Human Acceptance
+  3 claims require corrected delivery and replacement proof. Unrelated proof
+  remains reliable unless execution changes its supporting assumptions.
+
+## Plan Review Finding 6: two execution decisions need exact expression
+
+- **Source/checkpoint:** Automatic bounded Plan Review of Update working commit
+  `450539e`; context-integrated Focused challenge.
+- **Finding:** The protected outcome requires consistent owner-facing proposal
+  terminology and safe roadmap-fit assessment, but the plan does not name the
+  exact human-guide rename or the stop when more than one roadmap objective is
+  a credible fit.
+- **Assessment/class:** Verified narrow ambiguity; `plan correction`. It does
+  not change the confirmed outcome, roadmap, permissions, or delivery
+  boundary.
+- **Disposition/route:** `accept`. Name
+  `.openspec-kit/docs/improvement-reporting.md` ->
+  `.openspec-kit/docs/improvement-proposals.md`, update all direct links while
+  preserving the internal OpenSpec capability path, and require Improvement
+  Capture to report multiple credible fits and stop for owner/Roadmap Develop
+  selection rather than choosing or promoting one.
+- **Status:** Implemented in the same safe Update run; bounded Plan Review
+  recheck passes.
+
+## Final bounded Plan Review return for Feedback Items 18–24
+
+- **Entry/provenance:** Automatic handoff from owner-authorized Change Update;
+  immutable run base `1b70629`, working commit `450539e` before safe amendment.
+- **Coverage/rigor/mode:** `bounded`; Focused challenge;
+  context-integrated Stage 1. The review covered every changed planning and
+  record path plus directly affected implementation, documentation, migration,
+  proof, acceptance, roadmap, and checkpoint consequences.
+- **Minimum sufficiency:** The objective-to-change-outcome relationship remains
+  V1 item 11's usable improvement-proposal route. The change-outcome-to-plan
+  relationship includes only the flexible proposal model, proportional
+  exploration/recommendation, duplicate and roadmap-fit assessment, planning
+  reuse, source-packet consolidation, exact terminology, checkpoint placement,
+  and necessary proof. A template-only correction is simpler but incomplete;
+  separate bug/idea/report workflows, automatic roadmap promotion, templates
+  hidden in the skill, and mandatory deep exploration add unnecessary
+  complexity or violate preserved boundaries.
+- **Roadmap alignment:** `no roadmap change`. Item 11 remains Active and its
+  objective, sequence, dependencies, item boundary, and Human Acceptance gate
+  remain accurate. Multiple credible fits stop rather than changing strategy.
+- **Plan result:** Complete and Apply-ready with 56/64 tasks complete and tasks
+  13.1–13.8 pending. Proposal, four applicable delta specifications, design,
+  tasks, proof, limitations, and acceptance are coherent. `skip_specs` remains
+  unset because behavioral deltas are required.
+- **Review result:** No unresolved critical issue, warning, suggestion, or
+  useful nonblocking opportunity remains. The corrected plan is stable.
+- **Execution authority:** None. Per the confirmed sequence, control returns
+  with the corrected-plan summary; Change Execute requires a separate exact
+  owner invocation.

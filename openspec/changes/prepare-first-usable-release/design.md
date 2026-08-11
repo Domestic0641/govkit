@@ -157,14 +157,34 @@ That preserves consumer-project ownership
 and prevents ordinary API calls, notifications, data changes, or output from
 being misclassified as kit development.
 
-### 5. Improvement capture uses one durable dated proposal route
+### 5. Improvement capture develops one durable dated proposal
 
 The smallest reliable product surface is the distributed
 `.agents/skills/osgk-improvement-capture/SKILL.md` entry point backed by
 canonical reusable guidance and packet templates under `.openspec-kit/docs/`.
-After preview and exact approval, capture writes
-`improvements/YYYY-MM-DD-<short-description>/` with required `improvement.md`
-and `evidence.md`, optional `support-brief.md`, and sanitized `references/`.
+The skill investigates and develops a recommendation proportionally: a small
+defect can receive a short diagnosis and likely fix, while an ambiguous or
+consequential opportunity can use read-only `openspec-explore` for grounded
+brainstorming, alternatives, architecture, phasing, and risks. Explore creates
+no OpenSpec artifact or lifecycle effect in this composition.
+
+Before drafting a new packet, the skill inspects active proposal metadata and
+only the likely related content, then recommends enhancing an existing packet
+when the new signal is duplicate or complementary. For a project-owned idea it
+also assesses fit with the applicable active roadmap objective. A fit produces
+a Roadmap Develop recommendation or an already-authorized exact handoff, never
+automatic adoption or scope promotion. When more than one objective is a
+credible fit, the skill reports the alternatives and stops for an owner or
+Roadmap Develop selection rather than choosing one.
+
+After one exact proposal-and-effects preview and owner approval, capture writes
+`improvements/YYYY-MM-DD-<short-description>/` with required `improvement.md`.
+That proposal normally contains its evidence. A separate `evidence.md` is
+optional when detailed observations or reproduction would obscure the main
+proposal. An optional open-ended `support-brief.md` may preserve research,
+brainstorming, rationale, external recommendations, architecture, suggested
+phasing, alternatives, rejected paths, sources, or reconsideration conditions;
+sanitized `references/` remain available.
 Type distinguishes defects, documentation, usability, enhancements, and new
 capabilities; ownership is project-owned, Kit-owned, or unresolved. The human
 guide stays a concise trigger/result/privacy orientation while the skill owns
@@ -180,8 +200,15 @@ promotes a packet into active roadmap/change scope.
 Disposition moves the intact packet to `improvements/archive/` and adds a
 disposition record. When Roadmap Develop or Change Initiate adopts a relevant
 packet, that same workflow performs the archive move and links the archived
-support from the roadmap item or change. Unrelated packets are not loaded as
-planning overhead, and deferred packets remain active.
+support from the roadmap item or change. Roadmap Develop can also answer an
+explicit portfolio request by scanning proposal summaries, shortlisting by the
+selected objective, user value, evidence, dependencies, risk, and minimum
+sufficiency, then loading detailed briefs only for credible candidates. Change
+Initiate consumes linked active or adopted archived packet evidence and support
+as planning input, revalidates current applicability, and avoids duplicate
+exploration without treating advisory material as approved meaning. Unrelated
+packets are not loaded as routine planning overhead, and deferred packets
+remain active.
 
 Guide-only preparation was rejected because the primary operator is an agent:
 without a skill trigger, an ordinary improvement-capture request does not
@@ -306,7 +333,7 @@ recognized-current upgrade. Human-facing OpenSpec guidance will explain the
 prerequisite and actionable stop; exact command/structured-contract mechanics
 remain in the maintainer integration reference.
 
-For improvement capture, the human guide owns only trigger, result, privacy,
+For improvement proposals, the human guide owns only trigger, result, privacy,
 and authorization boundaries; the skill owns qualification and procedure; the
 templates own packet shape. Project-owned learning remains with the project's
 current owner. Kit-owned learning can enter the maintenance repository only by
@@ -320,8 +347,10 @@ The current `roadmaps/future-ideas.md`, its support brief, the distributable
 Future Ideas template, and all current guidance/tests that present that route
 will be retired. Execution will first inventory every legacy idea and every
 support-brief section, map each useful unit into one or more dated improvement
-packets without losing provenance or support context, and verify the inventory
-before deleting active legacy surfaces. Historical archived records remain
+packets without losing provenance or support context, merge each current short
+evidence file into its proposal, create focused packet-local support briefs for
+the five proposals with substantial preserved research, and verify the
+inventory before deleting active legacy surfaces. Historical archived records remain
 untouched even when they mention the former system accurately.
 
 This is a bounded source migration for the Kit repository, not a generalized
@@ -331,14 +360,19 @@ repository's migrated maintenance packets.
 
 ### 12. Checkpoint consolidation remains an instructional contract
 
-The Operations standard will own one compact decision table for the commit
-created by a mutation and completed through its automatic review. Safe,
+The Operations standard will own one compact decision table placed before the
+numbered checkpoint procedure so it visibly selects the action that procedure
+performs for the commit created by a mutation and completed through its
+automatic review. Safe,
 unpublished `HEAD` remains a provisional working commit and is amended through
 review records and bounded corrections. Mentioning its hash in commentary or
 the review packet is not an actual Git dependency. A genuinely published,
 depended-on, or otherwise unsafe commit may have one consolidated successor;
 later work amends that successor or stops if it too becomes unsafe. Only a
-manual record-only review outside a mutation run may use `review:`.
+manual record-only review outside a mutation run may use `review:`. The table
+will name a package manifest that depends on its immutable source hash as the
+concrete reason that one source commit can require one consolidated successor
+for package evidence and review.
 
 Change Update, Plan Review, and Change Review will link to the table and state
 only their local consequence. For automatic delivery review, Change Review
@@ -407,14 +441,18 @@ policy, while the owner expressly excluded new enforcement machinery.
 
 ### Improvement capture and Future Ideas retirement
 
-- **Scope element:** Ownership/type classification, sanitization, dated packet
-  structure, optional support research, disposition/archive lifecycle, exact
+- **Scope element:** Proportional investigation and recommendation,
+  ownership/type classification, duplicate and roadmap-fit assessment,
+  sanitization, flexible dated proposal structure, inline or optional split
+  evidence, open-ended support research, disposition/archive lifecycle, exact
   maintenance draft-PR handoff, and lossless Future Ideas retirement.
 - **Audience and lasting need:** Installed project owners and agents need to
   preserve evidence-backed product learning safely after real use.
 - **Document and location:** ADD
   `.agents/skills/osgk-improvement-capture/SKILL.md`,
-  `.openspec-kit/docs/improvement-reporting.md`, and canonical packet templates
+  RENAME `.openspec-kit/docs/improvement-reporting.md` to
+  `.openspec-kit/docs/improvement-proposals.md`; UPDATE all direct links and
+  canonical packet templates
   under `.openspec-kit/docs/templates/`; UPDATE `.openspec-kit/README.md`,
   `docs/README.md`, Roadmap Develop, Change Initiate, and the distribution
   inventory; MIGRATE `roadmaps/future-ideas.md` and its support brief into
@@ -466,9 +504,10 @@ policy, while the owner expressly excluded new enforcement machinery.
 
 ### Governed-run checkpoint instructions
 
-- **Scope element:** One canonical commit-decision table, provisional versus
-  final identity, safe amendment, one consolidated unsafe successor, and the
-  manual record-only exception.
+- **Scope element:** One canonical commit-decision table placed before and
+  consumed by the numbered procedure, provisional versus final identity, safe
+  amendment, one consolidated unsafe successor, the package-source dependency
+  example, and the manual record-only exception.
 - **Audience and lasting need:** Mutation and review agents need to preserve a
   readable one-run/one-commit history without mistaking narration for a Git
   dependency or adding a commit at each automatic handoff.
@@ -521,6 +560,17 @@ surfaces to those stable labels.
   → Keep packet and sanitization rules canonical in the guide/templates; make
   local creation require an exact preview approval and every remote write a
   separately authorized exact draft-PR sequence.
+- **[A flexible proposal could become either empty or over-ceremonial]** → Use
+  one adaptable template, require a supported observation and proportional
+  recommendation, allow concise sections, and split evidence/support only when
+  doing so improves usability.
+- **[Roadmap-fit and duplicate checks could silently promote or merge scope]**
+  → Make both results advisory previews, require exact packet-write authority,
+  preserve Roadmap Develop's protected-meaning gate, and treat the change plan
+  rather than a proposal as authoritative after adoption.
+- **[Explore could mutate planning artifacts from proposal development]** →
+  Compose it read-only, prohibit OpenSpec artifact creation in this context,
+  and preserve only applicable reasoning in the proposal or support brief.
 - **[Future Ideas migration could lose useful rationale]** → Inventory every
   idea and support-brief section first, retain provenance in dated packets,
   compare coverage before deletion, and preserve historical archives.
