@@ -10,6 +10,30 @@ research, architecture, or suggested phasing. For deeper thinking, the agent
 may compose read-only OpenSpec Explore; that exploration creates no change
 artifact, project mutation, or lifecycle scope.
 
+After developing the proposal and before asking you to approve capture, the
+same agent makes a separate quality pass in the current conversation. A narrow,
+well-supported, reversible proposal receives concise verification. A proposal
+with consequential effects, uncertainty, weak evidence, privacy risk,
+dependencies, credible alternatives, or disproportionate cost receives a
+fuller challenge. The pass applies the Kit's shared material review assessment,
+including whether expected value and risk reduction justify introduced risk,
+implementation and routine-operation effort, maintenance burden, reversibility,
+and the simplest credible complete alternative.
+
+The pass checks the applicable evidence and assumptions, recommendation and
+likely value, alternatives, costs and risks, privacy and sanitization,
+ownership, related proposals, roadmap fit, boundaries, unresolved points, and
+intended supporting material. The agent corrects a supported in-scope defect
+and rechecks affected claims, but stops for your decision when a finding would
+change the intended result, files, effects, or authority. It does not expand
+the proposal for an incidental opportunity.
+
+This review is always context-integrated: Improvement Capture never dispatches
+an isolated reviewer or subagent, asks another context to review the proposal,
+or claims independent assurance. Read-only Explore can inform the proposal but
+cannot become its reviewer. The quality pass creates no review phase, artifact,
+lifecycle scope, or authority.
+
 The agent determines whether the likely owner is this project, the Governance
 Kit, or unresolved. It removes credentials, personal data, private project
 identity, proprietary content, and unrelated logs. If ownership or a claim
@@ -26,7 +50,12 @@ Before writing, the agent summarizes the intended durable content without
 reproducing complete proposed files. It identifies the owner, exact local path,
 intended files, create-or-enhance result, boundaries, and local effects, then
 asks you to approve capture. After approval it authors only that packet from
-the settled conversation and reports the written paths and result. Project
+the settled reviewed conversation, checks the written paths, files, content,
+boundaries, and effects against the approved result, and reports the result.
+If they materially differ, it reports the exact residual local state and stops
+all later and remote effects. It may repair only to the reviewed approved
+result when the existing approval covers that exact safe write; otherwise it
+asks for a new exact decision before writing again. Project
 packets remain in that project's `improvements/` folder. Kit packets may enter
 the Kit maintenance repository, `Domestic0641/openspec-governance-kit`, only
 through a separately previewed and authorized branch, commit, push, and draft

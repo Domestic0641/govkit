@@ -13,6 +13,10 @@ optional [detailed-evidence](../../../.openspec-kit/docs/templates/improvement-e
 and optional [support-brief](../../../.openspec-kit/docs/templates/improvement-support-brief.md)
 templates, plus the planning standard's shared
 [durable-content confirmation rule](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-intended-durable-content-before-writing).
+Also read the review standard's shared
+[material review assessment](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge)
+and the change-boundary standard's
+[minimum-sufficiency rule](../../../.openspec-kit/standards/change-boundaries.md#choose-the-minimum-sufficient-result).
 Gather only relevant read-only evidence.
 
 Classify type as `defect`, `documentation`, `usability`, `enhancement`, or
@@ -52,7 +56,7 @@ sequence. If several roadmap objectives credibly fit or the relationship is
 uncertain, stop for owner or Roadmap Develop selection. Never adopt the
 proposal, alter strategy, or promote scope from this assessment.
 
-## Discuss, confirm, and write locally
+## Review, confirm, write, and verify locally
 
 Sanitize credentials, personal data, private repository paths and identity,
 proprietary content, unrelated logs, and unnecessary detail. Distinguish direct
@@ -65,6 +69,39 @@ ordinary conversation. Explain the proposed evidence, desired outcome, ideas,
 alternatives, recommendation, likely value, roadmap relationship, boundaries,
 and unresolved points proportionally. Do not reproduce complete proposed file
 content before approval.
+
+Before asking for capture confirmation, make a distinct proportional review
+pass over the developed advisory result in this presiding context. Apply the
+shared material review assessment and its risk/reward comparison; do not copy
+it into this workflow. Inspect every applicable evidence and assumption,
+recommendation and likely value, credible alternative, cost and risk/reward,
+privacy and sanitization concern, ownership, related active proposal, roadmap
+fit, boundary, unresolved point, and intended packet or supporting material.
+
+Choose depth from consequence, uncertainty, evidence strength, privacy and
+transfer risk, reversibility, dependencies, credible alternatives, and the
+risk/reward judgment. Use concise verification for a narrow, directly
+supported, low-consequence, reversible result with no credible competitor.
+Use fuller challenge for a consequential, uncertain, weakly supported,
+privacy-sensitive, dependency-heavy, option-rich, or potentially
+disproportionate result. Use no fixed score, checklist quota, rigor tier, or
+mandatory review record.
+
+Incorporate a supported correction only when it stays within the proposal's
+intended result, boundaries, and current authority, then recheck every affected
+claim. Do not expand the proposal to pursue a nonblocking opportunity. If a
+material finding exposes more than one consequential option, changes the
+intended result, paths, files, effects, or authority, or cannot be resolved
+from available evidence and authority, present the exact owner decision and
+stop before confirmation or writing.
+
+Improvement Capture review is always context-integrated. Never dispatch an
+isolated reviewer or subagent, request review from a fresh or other context,
+or describe the result as independent assurance, regardless of proposal size,
+novelty, consequence, or review depth. Read-only Explore may deepen the earlier
+investigation, but its result is input to this same-context review and never a
+review dispatch. The review creates no phase, separate artifact, lifecycle
+scope, or authority.
 
 Apply the shared durable-content confirmation rule. Label the result advisory,
 identify the exact owner and
@@ -80,7 +117,19 @@ observations or reproduction would obscure the proposal. Add optional
 open-ended `support-brief.md` for extended research, brainstorming, rationale,
 external recommendations, architecture, suggested phasing, alternatives,
 sources, or reconsideration conditions. Report the written paths, whether the
-packet was created or enhanced, the result, and any limitation.
+packet was created or enhanced, the result, and any limitation. First verify
+that the written paths, files, content, boundaries, and effects match the
+reviewed and approved result.
+
+If that fidelity check finds a material mismatch, stop the draft-PR route and
+every other later effect. Identify the divergent paths, files, content,
+boundaries, or effects; report the exact residual local state; and do not call
+the packet the approved reviewed result. Reconcile only to that exact result
+when the existing approval still covers the safe write. A materially different
+result, path, file set, or effect requires a new exact owner decision before
+another material write. After an authorized reconciliation, repeat the
+fidelity check. Keep all later and remote effects stopped until that check
+confirms the packet matches the reviewed and approved result.
 
 The packet remains active until an authorized workflow moves it intact to
 `improvements/archive/` and adds `disposition.md` with date, authority,

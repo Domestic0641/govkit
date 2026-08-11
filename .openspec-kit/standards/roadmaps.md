@@ -62,7 +62,9 @@ A support brief:
 
 An unrelated but useful opportunity may be recorded under `improvements/`
 only through Improvement Capture's conversational durable-content confirmation
-and owner-approved exact local effects. It does not enter the active sequence.
+after its proportional same-context review and owner-approved exact local
+effects. That review is not independent and the packet does not enter the
+active sequence.
 Inspect only linked or clearly relevant active packets during roadmap work.
 When the owner adopts one, archive its intact folder with a disposition and
 link that archived support from the roadmap.

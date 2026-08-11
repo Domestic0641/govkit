@@ -89,13 +89,17 @@ Ask the agent to use
 [Improvement Capture](../.agents/skills/osgk-improvement-capture/SKILL.md) when
 project use reveals a defect or an opportunity to improve documentation,
 usability, features, or capability. It investigates proportionally, develops
-ideas and a recommendation conversationally, then proposes a **packet**: one
+ideas and a recommendation conversationally, and reviews the result
+proportionally in the same context before proposing a **packet**: one
 dated folder containing the durable proposal and any supporting files. It
 discloses the exact local effects—creating or enhancing those named files
 under `improvements/`—and requires an unambiguous instruction to capture them
 before writing. Interest, deferral, or agreement to revisit is not capture
 approval. Complete pre-write file content is not required, and capture never
-activates roadmap or change scope. Kit submission has a separate exact draft-PR
+activates roadmap or change scope. Improvement Capture never dispatches an
+isolated reviewer or claims independent assurance. After writing it verifies
+the packet against the reviewed approval and stops later effects on a material
+mismatch. Kit submission has a separate exact draft-PR
 gate. See [Develop and preserve an improvement
 proposal](docs/improvement-proposals.md).
 

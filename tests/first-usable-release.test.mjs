@@ -67,6 +67,30 @@ function improvementEffect(input) {
   return { route: input.directPermission ? 'direct-branch-draft-pr' : 'fork-branch-draft-pr', ...local, remoteWrite: true, issue: false, merge: false };
 }
 
+function improvementReview(input) {
+  const fuller = Boolean(input.consequential || input.uncertain || input.privacyRisk || input.dependencies || input.alternatives > 0);
+  const disproportionate = input.automation === 'heavy' && input.incrementalValue !== 'justified';
+  if (input.ownerChoice) return { depth: fuller ? 'fuller-challenge' : 'concise-verification', route: 'owner-decision', write: false, isolated: false };
+  const recommendation = disproportionate ? 'safe-stop-and-report' : input.recommendation;
+  const corrected = Boolean(input.supportedCorrection);
+  if (!input.localApproval) return { depth: fuller ? 'fuller-challenge' : 'concise-verification', route: 'await-local-approval', recommendation, corrected, write: false, isolated: false };
+  if (input.postWriteMismatch) {
+    return {
+      depth: fuller ? 'fuller-challenge' : 'concise-verification',
+      route: input.existingAuthorityCoversRepair ? 'reconcile-approved-result' : 'owner-decision',
+      recommendation,
+      corrected,
+      write: true,
+      isolated: false,
+      laterEffects: false,
+      remoteWrite: false,
+      residualState: input.residualState,
+      fidelityRechecked: Boolean(input.existingAuthorityCoversRepair),
+    };
+  }
+  return { depth: fuller ? 'fuller-challenge' : 'concise-verification', route: 'captured', recommendation, corrected, write: true, isolated: false, laterEffects: true, remoteWrite: false };
+}
+
 function packetPlanning(input) {
   if (!input.linked && !input.clearlyRelevant) return { inspected: false, mutation: false };
   if (!input.adopted) return { inspected: true, mutation: false, location: 'improvements/' };
@@ -132,6 +156,20 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /Do not reproduce complete proposed file\n+content before approval/u);
   assert.match(skill, /explicit owner approval to capture/u);
   assert.match(skill, /Report the written paths/u);
+  assert.match(skill, /Before asking for capture confirmation/u);
+  assert.match(skill, /shared material review assessment/u);
+  assert.match(skill, /risk\/reward comparison/u);
+  assert.match(skill, /concise verification/u);
+  assert.match(skill, /fuller challenge/u);
+  assert.match(skill, /Never dispatch an\n+isolated reviewer or subagent/u);
+  assert.match(skill, /request review from a fresh or other context/u);
+  assert.match(skill, /never a\n+review dispatch/u);
+  assert.match(skill, /stop the draft-PR route and\n+every other later effect/u);
+  assert.match(skill, /exact residual local state/u);
+  assert.match(skill, /After an authorized reconciliation, repeat the\n+fidelity check/u);
+  assert.match(skill, /later and remote effects stopped until that check/u);
+  assert.match(guide, /same agent makes a separate quality pass/u);
+  assert.match(guide, /never dispatches\n+an isolated reviewer or subagent/u);
   assert.match(planning, /states the intended result and distinguishes direct evidence, assumptions/u);
   assert.match(planning, /names the exact target path and intended files/u);
   assert.match(planning, /Do not reproduce complete proposed file content/u);
@@ -153,6 +191,23 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(support, /open-ended/u);
   assert.match(support, /brainstorming/u);
   await assert.rejects(() => read('.openspec-kit/docs/improvement-reporting.md'), /ENOENT/u);
+});
+
+test('one shared material assessment serves all review consumers', async () => {
+  const shared = await read('.openspec-kit/standards/review-and-response.md');
+  const boundary = await read('.openspec-kit/standards/change-boundaries.md');
+  const improvement = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
+  const roadmap = await read('.agents/skills/osgk-roadmap-develop/SKILL.md');
+  const plan = await read('.agents/skills/osgk-plan-review/SKILL.md');
+  const change = await read('.agents/skills/osgk-change-review/SKILL.md');
+  for (const phrase of ['expected value and risk reduction', 'introduced risk', 'implementation effort', 'routine operational overhead', 'maintenance burden', 'reversibility', 'simplest credible complete']) {
+    assert.match(shared, new RegExp(phrase, 'u'));
+  }
+  assert.match(shared, /shared material review assessment/u);
+  assert.match(shared, /Roadmap, Plan, Change, and Improvement Capture/u);
+  assert.match(boundary, /Choose the minimum sufficient result/u);
+  for (const consumer of [improvement, roadmap, plan, change]) assert.match(consumer, /review-and-response\.md/u);
+  assert.doesNotMatch(improvement, /Stage 1 mode|Preflight packet|stage-1-reviewer/u);
 });
 
 test('roadmap and change planning reuse improvement proposals without granting authority', async () => {
@@ -320,6 +375,31 @@ test('improvement effect fixtures require conversational confirmation and distin
   } finally {
     await rm(project, { recursive: true, force: true });
   }
+});
+
+test('proportional improvement review corrects or stops without isolated or remote effects', () => {
+  const narrow = improvementReview({ recommendation: 'fix-link', localApproval: true });
+  assert.deepEqual(narrow, { depth: 'concise-verification', route: 'captured', recommendation: 'fix-link', corrected: false, write: true, isolated: false, laterEffects: true, remoteWrite: false });
+
+  const consequential = improvementReview({ consequential: true, alternatives: 2, recommendation: 'automate', automation: 'heavy', incrementalValue: 'low', supportedCorrection: true, localApproval: true });
+  assert.equal(consequential.depth, 'fuller-challenge');
+  assert.equal(consequential.recommendation, 'safe-stop-and-report');
+  assert.equal(consequential.corrected, true);
+
+  assert.deepEqual(improvementReview({ consequential: true, alternatives: 2, ownerChoice: true }), { depth: 'fuller-challenge', route: 'owner-decision', write: false, isolated: false });
+  assert.equal(improvementReview({ recommendation: 'fix-link', localApproval: false }).write, false);
+
+  const mismatch = improvementReview({ consequential: true, localApproval: true, postWriteMismatch: true, existingAuthorityCoversRepair: false, residualState: ['improvements/example/improvement.md modified'] });
+  assert.equal(mismatch.route, 'owner-decision');
+  assert.equal(mismatch.laterEffects, false);
+  assert.equal(mismatch.remoteWrite, false);
+  assert.deepEqual(mismatch.residualState, ['improvements/example/improvement.md modified']);
+
+  const recovery = improvementReview({ localApproval: true, postWriteMismatch: true, existingAuthorityCoversRepair: true, residualState: ['improvements/example/improvement.md modified'] });
+  assert.equal(recovery.route, 'reconcile-approved-result');
+  assert.equal(recovery.remoteWrite, false);
+  assert.equal(recovery.fidelityRechecked, true);
+  assert.equal(recovery.laterEffects, false);
 });
 
 test('planning inspects only relevant packets and archives only adopted packets', () => {

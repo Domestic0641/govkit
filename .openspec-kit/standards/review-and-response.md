@@ -218,8 +218,9 @@ dispatches no reviewer.
 
 ## Stage 1 — inspect and challenge
 
-Stage 1 inspects the scoped roadmap, plan, or delivery and its primary
-evidence. It checks:
+The shared material assessment below inspects the scoped roadmap, plan,
+delivery, or advisory proposal and its primary evidence. Lifecycle Stage 1
+applies it to its selected review target. It checks:
 
 - whether the mutation or work actually produced the result it claims;
 - completeness and correctness, including omissions, inaccuracies, unintended
@@ -238,12 +239,23 @@ evidence. It checks:
   roadmap effects without treating fewer files or tasks as sufficient by
   itself;
 - assumptions, credible alternatives, failure paths, risks, proof, and direct
-  effects; and
+  effects;
+- whether expected value and risk reduction justify introduced risk,
+  implementation effort, routine operational overhead, maintenance burden,
+  and reduced reversibility when compared with the simplest credible complete
+  alternative, including a safe stop or bounded result when sufficient; and
 - governance integrity, including authority, scope, evidence, checkpoint,
   dependency, route, acceptance, and other decision gaps.
 
 Stage 1 returns only material findings and limitations. It does not
 disposition, authorize, route, mutate, write records, stage, or checkpoint.
+Make the resulting risk/reward judgment explicit at depth proportional to its
+materiality. Greater automation, broader recovery, more files, or more controls
+are not inherently more complete when a simpler credible result reaches the
+required next usable state. This list is the shared material review assessment
+for Roadmap, Plan, Change, and Improvement Capture review; consumers reference
+it rather than copy it. The change-boundary standard remains the owner of the
+minimum-sufficiency hierarchy and simpler-complete-alternative comparison.
 
 For a roadmap-linked complete plan, Plan Review Stage 1 compares the plan and
 trace with roadmap objective, item identity/link, sequence, dependencies,
