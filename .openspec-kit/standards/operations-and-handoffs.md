@@ -166,14 +166,10 @@ containment establishes only that the predecessor is not currently reachable
 from the declared freshly observed publishing refs; it cannot prove that the
 commit was never published historically or sent elsewhere.
 
-Immediately after amendment, recheck the already mapped remote-tracking refs
-against the captured predecessor without another network refresh. If they now
-contain it, report the predecessor, provisional amended commit, intended tree,
-ref relationship, and separately qualified recovery needed, then stop. Do not
-create a successor, move a ref, merge, reset, push, or rewrite automatically.
-A push from another clone can remain invisible until a later fetch; record that
-limitation. User-controlled fast-forward-only pull is defense in depth for
-that later discovery, not a replacement for these checks.
+Another process can publish after this check and before or during amendment;
+the procedure does not perform a second publication recheck after the commit or
+claim to close that interval. User-controlled fast-forward-only pull is defense
+in depth for later discovery, not a replacement for this check.
 
 After selecting the action, use these ordinary, inspectable Git commands:
 
@@ -198,21 +194,20 @@ After selecting the action, use these ordinary, inspectable Git commands:
    workflow does not choose review mode or a reviewer configuration. Stage 2
    writes records, routes corrections, and decides stability.
 8. Immediately before amendment, run
-   [Establish current publication evidence before amendment](#establish-current-publication-evidence-before-amendment),
-   then verify all of the following. Missing evidence fails closed:
+   [Establish current publication evidence before amendment](#establish-current-publication-evidence-before-amendment).
+   Stop unless that fresh check passes.
+9. Verify all of the following. Missing evidence fails closed:
    - expected working commit is unpublished `HEAD` with expected tree/parent;
    - the immediately preceding publication-evidence procedure passed and no
      dependent commit names it as parent;
    - staged, unstaged, untracked, and deleted paths are run-owned;
    - immutable base remains an ancestor and evidence dependencies are reliable;
    - focused validation and `git diff --check` pass.
-9. When the selected table action calls for amendment, amend only that safe
+10. When the selected table action calls for amendment, amend only that safe
    working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
-   Perform the immediate local post-amendment observation above before any
-   later mutation or handoff.
-10. A first-plan mutation, its Plan Review record, and successive Change Update
+11. A first-plan mutation, its Plan Review record, and successive Change Update
     corrections for that same unpublished plan are one governed correction
     run. While amendment remains safe, every Update return and bounded recheck
     amends the same working commit; do not finalize merely to cross between
@@ -222,7 +217,7 @@ After selecting the action, use these ordinary, inspectable Git commands:
     **Published, depended-on, or otherwise unsafe-to-amend working commit ->
     preserve it; create one explicitly linked consolidated successor for all
     remaining plan corrections; never create one commit per correction.**
-11. Report final commit, evidence, predecessor/successor links, limitations,
+12. Report final commit, evidence, predecessor/successor links, limitations,
     and remaining dirty paths.
 
 A governed skill invocation includes local checkpoint permission for its exact

@@ -134,6 +134,19 @@
 - **Evidence:** Automated Evidence 2–4 and Human Acceptance 1 are reopened;
   topology and Improvement Capture evidence remain applicable.
 - **Result:** stable and Apply-ready for the exact owner-authorized correction.
+
+### Originating Change Review after Feedback Item 3
+
+- **Coverage/mode:** bounded and context-integrated; no isolated reviewer.
+- **Delivery:** passed. Operations step 8 solely invokes the fresh linked
+  publication check, step 9 performs the remaining verification, and step 10
+  amends. The post-amendment remote-tracking observation and decision path are
+  absent.
+- **Evidence:** focused and complete suites, real remote fixtures, strict
+  validation, diff checks, and the restricted fresh-reader check passed.
+- **Limitations:** another client may publish after the fresh check; the text
+  states this interval and makes no race-closure claim.
+- **Result:** stable and acceptance-ready. Human Acceptance 1 remains pending.
 - **Result:** Step 8 now links to and requires the publication-evidence
   procedure before its fail-closed predicates. No plan, behavior, roadmap, or
   acceptance meaning changes.

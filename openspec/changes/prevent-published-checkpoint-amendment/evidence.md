@@ -14,17 +14,16 @@
 - **Limitation:** The fixtures cover the reviewed topology set but do not
   certify every Git configuration or historical publication destination.
 
-## Automated Evidence 2: Publication races stop without automatic recovery
+## Automated Evidence 2: Publication check occurs once before amendment
 
 - **Command:** `node --test tests/first-usable-release.test.mjs`.
-- **Observation:** A disposable repository and bare remote captured a
-  predecessor, amended locally, published the predecessor from that same
-  repository during the window, observed `origin/main` at the predecessor, and
-  retained the amended `HEAD`. The route was `stop-after-amend`; no successor,
-  merge, reset, push of the amended commit, or ref recovery occurred.
+- **Observation:** Structural proof requires step 8 to contain only the linked
+  fresh publication-evidence action, step 9 to perform final verification, and
+  step 10 to amend. It rejects any immediate post-amendment observation,
+  second no-refresh check, or `stop-after-amend` decision path.
 - **Result:** `passed`.
-- **Limitation:** A different clone's push remains invisible until fetch, as the
-  delivered guidance states.
+- **Limitation:** Another process can publish after the fresh check; the
+  procedure states this interval and does not claim to close it.
 
 ## Automated Evidence 3: One-commit convergence remains the normal path
 
@@ -74,7 +73,7 @@
 
 - **Result:** `pending`.
 - **Required decision:** After Change Review, the owner confirms that published
-  and race stops, qualified recovery, fast-forward-only guidance, safe
+  stops, the remaining concurrency limitation, fast-forward-only guidance, safe
   one-commit convergence, and local improvement checkpoints are understandable
   and keep remote and lifecycle effects separate.
 
@@ -138,3 +137,21 @@
   delta preserves the complete requirement and scenarios, makes the pre-check
   ordering explicit, removes the post-commit observation and its evidence
   promise, and leaves Automated Evidence 2–4 pending delivery recheck.
+
+### Delivery recheck after Feedback Item 3
+
+- **Automated Evidence 2:** `passed`. The focused suite proves the distinct
+  step-8 link, step-9 verification, step-10 amendment, and absence of any
+  post-amendment publication observation or decision branch.
+- **Automated Evidence 3:** `passed`. One-commit convergence and the shared
+  checkpoint owner remain unchanged.
+- **Automated Evidence 4:** `passed`. The focused 24-test suite, complete
+  68-test source suite, strict change and repository validation, and
+  `git diff --check` all pass. A restricted `fresh-reader` check reconstructed
+  the distinct step 8 check, step 9 verification, no post-commit recheck, the
+  concurrency interval, and fast-forward-only defense in depth with no material
+  ambiguity.
+- **Human Acceptance 1:** remains `pending`; no acceptance is inferred.
+- **Originating Change Review:** bounded recheck `passed` at working delivery
+  `5e6334d`; Feedback Item 3 is resolved and the corrected delivery is
+  acceptance-ready.
