@@ -26,6 +26,10 @@ for publication does not define sufficiently fresh evidence or race recovery.
   differing fetch/push endpoints, restricted refspecs, multiple remotes,
   ancestor containment, unavailable state, prior publication followed by ref
   movement, and publication during amendment.
+- Make every owner-approved new or enhanced improvement packet durable through
+  one local `improvement:` checkpoint after fidelity verification, while
+  keeping branch, push, draft-PR, promotion, and lifecycle effects separately
+  gated.
 
 ## Capabilities
 
@@ -43,12 +47,14 @@ None.
 
 This standalone change affects the shared checkpoint procedure in
 `.openspec-kit/standards/operations-and-handoffs.md`, direct lifecycle skill
-references only if clarification is necessary, user-facing Git safety guidance,
-the accepted `governed-review` contract, and focused tests. It introduces no
+references only if clarification is necessary, the Improvement Capture skill
+and human guide, user-facing Git safety guidance, the accepted
+`governed-review` contract, and focused tests. It introduces no
 checkpoint helper, hook, controller, hidden state, automatic Git configuration,
 history rewrite, push, publication, branch-protection change, or roadmap
-effect. The separately active `add-proportional-improvement-review` plan is
-unrelated and remains untouched.
+effect. The separately active `add-proportional-improvement-review` plan owns
+proposal-quality review; this plan owns the distinct post-approval local
+checkpoint and does not duplicate that review behavior.
 
 ## Protected Meaning and Authorized Sequence
 
@@ -61,6 +67,20 @@ the predecessor and selects the existing one-consolidated-successor exception.
 A cheap post-amendment observation must detect a same-repository publication
 race and stop without automatic ref recovery. Current refs cannot prove that a
 commit was never published historically, and the plan must say so explicitly.
+
+The owner additionally confirmed that a locally created or enhanced
+improvement packet is not durably captured until its settled, approved, and
+fidelity-verified packet paths are committed. Before approval, the capture
+confirmation must disclose the local commit effect and proposed
+`improvement: <short description>` message. Each approved capture operation
+creates one new local checkpoint; later enhancement never rewrites the earlier
+packet checkpoint. A mismatch, unavailable Git repository or identity, failed
+commit, or inseparable overlap stops with exact uncommitted state. This local
+commit grants no branch, push, draft-PR, merge, roadmap, change,
+implementation, or other external authority. When the separate proportional-
+review change is active, its reviewed result remains the settled content that
+this checkpoint preserves; this rule does not depend on that change being
+delivered first.
 
 There is no active roadmap. This is a legitimate standalone reliability
 correction following the observed Sync incident. It has no strategic sequence,
@@ -112,6 +132,18 @@ unauthorized.
   default-branch immutability rule, and no claim that the Kit automatically
   changes Git configuration or prevents all concurrent races.
 
+#### Automated Evidence 5: Approved improvement captures receive exact local checkpoints
+
+- **Check:** Exercise representative new-packet and enhancement captures,
+  including separable unrelated dirt, an unresolved fidelity mismatch, and a
+  later authorized enhancement, then inspect staged paths, commit messages,
+  history, and remote state.
+- **Expected result:** Each verified approved capture creates one new local
+  `improvement:` commit containing only its packet paths; unrelated paths stay
+  unstaged, a mismatch stops uncommitted, a later enhancement creates a new
+  commit rather than amending its predecessor, and no branch, push, draft PR,
+  merge, promotion, or lifecycle effect occurs.
+
 ### Human Acceptance
 
 #### Human Acceptance 1: Unsafe amendment failure is understandable and actionable
@@ -123,5 +155,6 @@ unauthorized.
   amendment was refused or stopped after a detected race, preserves the
   one-commit goal where safe, and identifies the qualified recovery and
   fast-forward-only Sync guidance without implying a push or configuration
-  change.
+  change. The owner also confirms that local improvement checkpoints are
+  visible and clearly separated from every remote or lifecycle effect.
 - **Timing:** After independent review and any authorized remediation.

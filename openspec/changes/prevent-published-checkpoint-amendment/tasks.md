@@ -19,27 +19,45 @@
   visible divergence stop, and state that the Kit neither changes Git
   configuration nor replaces amendment checks.
 
-## 3. Prove the safety behavior
+## 3. Checkpoint approved improvement captures
 
-- [ ] 3.1 Implement and run `Automated Evidence 1` with disposable repositories
+- [ ] 3.1 Update Operations and `osgk-improvement-capture` so each verified
+  owner-approved new or enhanced packet stages only its exact paths, validates
+  them, and creates one local `improvement: <short description>` commit before
+  reporting durable capture; require the pre-write confirmation to disclose
+  the local commit effect and proposed message.
+- [ ] 3.2 Preserve the post-write fidelity and overlap stops: leave unresolved
+  or inseparable state uncommitted and report it exactly; also stop on an
+  unavailable Git repository or identity or failed commit, and keep separable
+  unrelated dirt unstaged.
+- [ ] 3.3 Update improvement-proposal guidance to explain that each later
+  approved enhancement creates a new checkpoint and that local commit authority
+  grants no branch, push, draft-PR, promotion, or lifecycle effect.
+
+## 4. Prove the safety behavior
+
+- [ ] 4.1 Implement and run `Automated Evidence 1` with disposable repositories
   and bare remotes for local-only state, the supported common topology,
   already-published ancestor containment, differing fetch/push endpoints,
   restricted refspecs, multiple remotes, unavailable state, and a
   published-then-moved ref limitation.
-- [ ] 3.2 Implement and run `Automated Evidence 2` for publication during the
+- [ ] 4.2 Implement and run `Automated Evidence 2` for publication during the
   check/amendment window from the same repository, verifying detection and an
   exact stop report with no automatic successor, ref move, merge, or remote
   mutation.
-- [ ] 3.3 Implement and run `Automated Evidence 3` for ordinary unpublished
+- [ ] 4.3 Implement and run `Automated Evidence 3` for ordinary unpublished
   one-commit convergence and thin lifecycle consumers without a duplicate
   checkpoint ladder.
-- [ ] 3.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
+- [ ] 4.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
   strict OpenSpec validation, documentation link and structure checks, and
   `git diff --check`; record commands, results, and limitations in
   `evidence.md`.
-- [ ] 3.5 Run a documentation fresh-reader check over the unsafe-amendment and
+- [ ] 4.5 Run a documentation fresh-reader check over the unsafe-amendment and
   fast-forward-only guidance and record its configuration, findings,
   dispositions, result, and limitations under `Automated Evidence 4`.
-- [ ] 3.6 Prepare `Human Acceptance 1` as pending for the owner's post-review
+- [ ] 4.6 Implement and run `Automated Evidence 5` for new and enhanced packet
+  capture, exact-path staging with unrelated dirt, mismatch and overlap stops,
+  distinct enhancement commits, and absence of remote or lifecycle effects.
+- [ ] 4.7 Prepare `Human Acceptance 1` as pending for the owner's post-review
   confirmation that refusal and race stops are understandable, actionable, and
   preserve one-commit convergence when safe.

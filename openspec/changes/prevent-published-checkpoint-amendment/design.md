@@ -22,6 +22,8 @@ the `governed-review` delta for the accepted behavior.
 - Detect a same-repository publish-during-amendment race and stop without
   automatic ref recovery, merging, or history rewriting.
 - Give users an independent Sync fail-safe they control.
+- Make every verified owner-approved improvement create or enhancement durable
+  as one exact local checkpoint without promoting the packet.
 
 **Non-Goals:**
 
@@ -30,6 +32,8 @@ the `governed-review` delta for the accepted behavior.
 - Automatically changing repository or global Git configuration.
 - Preventing users from deliberately pushing an in-progress checkpoint.
 - Replacing ordinary Git commands with a checkpoint executable.
+- Folding improvement packets into unrelated lifecycle commits or granting
+  branch, remote, roadmap, change, or implementation authority.
 
 ## Decisions
 
@@ -100,6 +104,48 @@ explain its consequence: Sync fails visibly on divergence. The Kit will not run
 the configuration command automatically. This guard prevents the later merge;
 it neither proves a commit unpublished nor replaces the workflow checks.
 
+### Checkpoint each approved improvement capture locally
+
+Improvement Capture is advisory and has no lifecycle phase, but its approved
+local write still needs a durable ownership boundary. After authoring and
+successfully verifying fidelity to the settled and approved packet, the
+workflow will stage only the exact created or enhanced packet paths, inspect
+the staged names and diff, run its proportionate validation, and create one
+local `improvement: <short description>` commit. The pre-write confirmation
+must disclose that local commit effect and its proposed message so capture
+approval covers it explicitly. Separable unrelated dirt remains unstaged.
+Inseparable overlap, failed validation, an unavailable Git repository or
+identity, a failed commit, or an unresolved fidelity mismatch stops with the
+exact uncommitted state.
+
+Every later approved enhancement is a distinct capture operation and creates a
+new `improvement:` commit. It never amends the earlier packet checkpoint merely
+to reduce commit count. The ordinary amendment-safety procedure remains for
+the governed workflow runs it owns; improvement capture does not create an
+automatic review-record amendment cycle.
+
+Local checkpoint authority ends at the commit. For a sanitized Governance Kit
+packet, any branch creation, push, or draft pull request still requires the
+existing second exact preview and authorization. That preview may reference
+the already-created local packet commit, but capture approval never authorizes
+the remote effects.
+
+This order composes without depending on
+`add-proportional-improvement-review`: under the current contract, “settled”
+means the discussed and approved packet; after that change is delivered, it
+means the proportionally reviewed and approved packet. The checkpoint rule and
+its proof remain the same in either state.
+
+Rejected alternatives:
+
+- Leave approved packets as working-tree dirt: obscures ownership and allows
+  later governed commits to absorb them accidentally.
+- Fold a packet into the next roadmap or change commit: falsely couples
+  advisory intake to lifecycle authority and loses an independent capture
+  checkpoint.
+- Amend an earlier packet checkpoint for enhancements: rewrites durable intake
+  history and recreates the publication-safety problem this change addresses.
+
 ### Prove behavior with disposable remotes
 
 Focused tests will create temporary repositories and bare remotes to exercise
@@ -125,6 +171,14 @@ continue to delegate checkpoint mechanics to Operations.
   **Documents and locations:** only direct `.agents/skills/osgk-*` consumers
   whose current thin reference is insufficient. **Action:** UPDATE IF NEEDED.
   **Proof:** consumer inventory and no duplicate decision ladder.
+- **Scope element:** Local Improvement Capture checkpoint. **Audience and
+  lasting need:** Agents and owners need approved new and enhanced packets to
+  be durably attributable without implying promotion or remote submission.
+  **Documents and locations:** `.agents/skills/osgk-improvement-capture/SKILL.md`,
+  `.openspec-kit/docs/improvement-proposals.md`, and the owning Operations
+  checkpoint procedure. **Action:** UPDATE. **Proof:** exact-path new and
+  enhancement capture scenarios, mismatch and overlap stops, commit-history
+  inspection, and remote-state preservation.
 
 ## Risks / Trade-offs
 
@@ -141,11 +195,21 @@ continue to delegate checkpoint mechanics to Operations.
   successor after a pre-amendment publication finding.
 - **[Risk] User guidance implies automatic enforcement** → State explicitly
   that configuration is user-controlled and repository-local when chosen.
+- **[Risk] A local improvement commit implies promotion or remote authority** →
+  Label it an advisory packet checkpoint and preserve every later-effect gate.
+- **[Risk] Enhancement rewrites a published or depended-on packet commit** →
+  Always create a new `improvement:` commit for each approved enhancement.
+- **[Trade-off] More improvement operations create more commits** → Accept one
+  intentional commit per approved create or enhancement because it provides a
+  durable ownership boundary and prevents unrelated lifecycle commits from
+  absorbing proposal dirt.
 
 ## Migration Plan
 
 No data or repository-history migration is required. Existing commits remain
 unchanged. After delivery, new governed amendment decisions use the stronger
 evidence rule; users may independently opt into fast-forward-only pull.
-Rollback restores the previous instructions, guidance, tests, and accepted
-requirement without changing Git history or configuration.
+Existing improvement packets are not retroactively checkpointed or rewritten;
+the new rule applies to later approved creates and enhancements. Rollback
+restores the previous instructions, guidance, tests, and accepted requirement
+without changing Git history or configuration.
