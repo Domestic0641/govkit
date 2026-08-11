@@ -65,6 +65,10 @@ only after an exact packet preview and owner-approved local write. It does not
 enter the active sequence. Inspect only linked or clearly relevant active
 packets during roadmap work. When the owner adopts one, archive its intact
 folder with a disposition and link that archived support from the roadmap.
+An explicit owner request to compare a named proposal set or proposals matching
+one bounded outcome criterion makes that set relevant. Use summary-first
+comparison, identify duplicate and reinforcing ideas, and load detailed briefs
+only for credible candidates before proposing owner-controlled dispositions.
 
 ## Own and preserve roadmap files
 

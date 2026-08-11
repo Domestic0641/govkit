@@ -101,8 +101,15 @@ with exact values:
    sole canonical roadmap-layer state. Create a noncanonical support brief or
    maintained flowchart only when important reasoning or orientation would
    otherwise be lost or overload the roadmap.
-4. Inspect only linked or clearly relevant active improvement packets. Adoption
-   remains an owner decision. In the same authorized roadmap workflow, move an
+4. Inspect only linked or clearly relevant active improvement packets. An
+   owner request to compare a named packet set or proposals matching one
+   bounded outcome criterion makes that set relevant. For such a portfolio
+   request, scan titles, metadata, and concise proposal content first; compare
+   objective fit, user value, evidence, dependencies, risk, overlap, and
+   minimum sufficiency; identify duplicate or reinforcing ideas; then load
+   detailed evidence and briefs only for credible candidates. Propose adoption,
+   combination, deferral, or rejection before any protected roadmap write.
+   Adoption remains an owner decision. In the same authorized roadmap workflow, move an
    adopted intact packet to `improvements/archive/`, add its disposition and
    roadmap locator, and link that archived support. Leave deferred and
    unrelated packets unchanged.

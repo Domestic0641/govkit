@@ -1,7 +1,8 @@
-# Improvement evidence
+# Optional detailed improvement evidence
 
-This evidence supports an advisory packet; recording it grants no lifecycle or
-implementation authority.
+Use this file only when detailed evidence would make `improvement.md` hard to
+use. Otherwise keep evidence in the proposal. Recording evidence grants no
+lifecycle or implementation authority.
 
 ## Direct observations
 

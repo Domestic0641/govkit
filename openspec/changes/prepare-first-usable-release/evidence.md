@@ -690,3 +690,49 @@ source-ready test package.
   current focused suite passes 16/16, and `git diff --check` passes. Human
   Acceptance 1–5 remain pending, with Human Acceptance 3 revised for the
   flexible proposal experience. No execution or external authority exists.
+
+## Flexible improvement proposal execution — source-ready evidence
+
+- **Admission and scope:** Owner direction `execute` admitted the stable
+  Plan-Reviewed checkpoint `906aa7c9b6496eb95f97baae69171d2ab02ffeb8`
+  for tasks 13.1–13.8. OpenSpec `1.8.0` preflight and Doctor passed. The
+  delivery changed only the reviewed proposal, planning-reuse, migrated-packet,
+  checkpoint-guidance, documentation, and focused-test surfaces.
+- **Proposal experience:** The human guide is now
+  `.openspec-kit/docs/improvement-proposals.md`. One flexible proposal keeps
+  evidence inline by default, permits optional detailed evidence and an
+  open-ended support brief, and scales from concise defect diagnosis to deeper
+  research, brainstorming, architecture, and phasing. Improvement Capture may
+  compose read-only Explore, enhances likely duplicates, assesses active-roadmap
+  fit without promotion, and stops when several objectives credibly fit.
+- **Planning reuse:** Roadmap Develop supports owner-bounded portfolio
+  comparison before protected roadmap mutation. Change Initiate revalidates and
+  reuses linked active or adopted archived proposal support while treating it
+  as advisory rather than authority.
+- **Migration preservation:** All ten migrated proposals now contain their short
+  evidence directly. Five packet-local support briefs preserve the useful
+  extended material for evaluated writing quality, enhanced project exploration,
+  isolated workers, CLI assistance, and fast workflow. The two original
+  migration reference files remain byte-identical to source checkpoint
+  `cf52db0a91bf0d8cbaa0653a7123d67dbbff9af2`.
+- **Checkpoint rule:** Operations selects its canonical decision-table action
+  before the numbered procedure. The steps consume that selection, automatic
+  review remains in the safe mutation commit, and a package manifest embedding
+  its source hash is the explicit genuine dependency that permits one linked
+  evidence/review successor. No helper, wrapper, hook, controller, or executable
+  enforcement was added.
+- **Fresh reader:** One read-only fresh reader was requested as
+  `gpt-5.6-terra`, low reasoning; the harness did not expose a separate actual
+  configuration value. It correctly reconstructed all seven requested routes
+  and boundaries and found no material contradiction. Three nonblocking guide
+  edits—visible read-only Explore limits, “handoff sequence” wording, and paragraph
+  reflow—were incorporated before final validation.
+- **Validation:** Focused behavior coverage passes 17/17; all three changed
+  skills pass `quick_validate.py`; the complete source suite passes 89/89;
+  strict OpenSpec validation passes 15/15; fresh Apply preflight is healthy;
+  and `git diff --check` passes. Existing validator INFO notices about long
+  accepted requirement text are unchanged and nonblocking.
+- **Roadmap and external effects:** V1 item 11 remains Active with the existing
+  `change-review prepare-first-usable-release` pointer; no strategic roadmap
+  meaning changed. No GitHub write, Human Acceptance, completion, accepted-spec
+  sync, archive, tag, publication, deployment, or release effect occurred.

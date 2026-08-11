@@ -92,11 +92,16 @@ with these exact values:
 ## Procedure
 
 1. After read-only roadmap/outcome qualification, inspect only linked or
-   clearly relevant active improvement packets. Roadmap adoption routes through
-   Roadmap Develop. For an owner-authorized standalone adoption, preserve the
-   packet intact, then archive it with a disposition and change locator and
-   link that support from the plan. Leave unrelated and deferred packets
-   unchanged.
+   clearly relevant active improvement packets and any archived packet linked
+   as adopted support by the selected roadmap item. Read applicable inline or
+   split evidence, research, brainstorming, background, alternatives,
+   architecture, and phasing. Revalidate current claims and reuse useful work
+   instead of repeating exploration, but treat all proposal content as
+   advisory input rather than approved requirements, design, or authority.
+   Roadmap adoption routes through Roadmap Develop. For an owner-authorized
+   standalone adoption, preserve the packet intact, then archive it with a
+   disposition and change locator and link that support from the plan. Leave
+   unrelated and deferred packets unchanged.
 2. Before mutation admission, scaffolding, or a first-plan write, present the
    planning standard's complete protected-meaning summary. Preserve the exact
    summary, confirmation source, and authorized sequence in the proposal and
@@ -149,7 +154,7 @@ with these exact values:
    Preflight. Initiate does not classify coverage or rigor, choose Stage 1
    mode, launch a reviewer, disposition findings, edit after handoff, invite
    execution, or decide that the plan is stable.
-6. Shared Plan Review Stage 2 may add its record to the safe Initiation working
+8. Shared Plan Review Stage 2 may add its record to the safe Initiation working
    commit. Successive Change Update corrections for the same unpublished plan
    amend that working commit while safe; otherwise they use one linked
    consolidated successor under Operations.

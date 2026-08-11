@@ -118,7 +118,28 @@ or handed to another lifecycle workflow. Its initial mutation, review record,
 consolidated correction batch, bounded recheck in the presiding context, and at
 most one newly introduced-defect follow-up finalize as one durable commit.
 
-Use ordinary, inspectable Git commands:
+### Choose the checkpoint action
+
+Choose the action below before performing the numbered procedure. A hash
+mentioned in commentary or a review packet is provisional narration, not Git
+dependency evidence.
+
+| Observed state | Required action |
+| --- | --- |
+| No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
+| The expected unpublished working commit is dependency-free `HEAD`, its base and tree are reliable, and all dirt is run-owned | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
+| Commentary or a review packet names that safe working hash, but no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
+| The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. A package manifest that embeds the source commit is a genuine dependency: preserve that immutable source and put package evidence plus automatic review into the one successor. |
+| A safe consolidated successor already exists | Amend that successor through stability. |
+| The consolidated successor also fails amendment safety | Stop; do not create another correction commit. |
+| A human invokes review outside an active mutation/review run and only the review record changes | The manual record-only exception may create one `review:` commit. |
+
+Automatic review never creates a separate `review:` commit. Immediately before
+every amendment, repeat the safety checks in step 8 below. These instructions
+add no helper, wrapper, hook, controller, or executable enforcement, and
+structural tests of their ownership do not certify universal agent behavior.
+
+After selecting the action, use these ordinary, inspectable Git commands:
 
 1. Resolve the Git root and inspect branch, commit, staged, unstaged, deleted,
    and untracked state.
@@ -129,7 +150,8 @@ Use ordinary, inspectable Git commands:
 4. Review every owned file and relevant diff. Run focused validation and
    `git diff --check`.
 5. Stage only exact owned paths; inspect staged names and diff.
-6. Create one unpublished **working commit** with `roadmap:`, `initiate:`,
+6. Apply the selected table action. When it calls for the first commit, create
+   one unpublished **working commit** with `roadmap:`, `initiate:`,
    `update:`, or `execute:`. A manual record-only review may use `review:`;
    completion uses `complete:`.
 7. Give Review Preflight the factual mutation packet: immutable base, exact
@@ -147,7 +169,8 @@ Use ordinary, inspectable Git commands:
    - staged, unstaged, untracked, and deleted paths are run-owned;
    - immutable base remains an ancestor and evidence dependencies are reliable;
    - focused validation and `git diff --check` pass.
-9. Amend only that safe working commit and preserve its lifecycle prefix
+9. When the selected table action calls for amendment, amend only that safe
+   working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
 10. A first-plan mutation, its Plan Review record, and successive Change Update
@@ -169,27 +192,6 @@ recovery, history rewriting outside the safe working commit, or permission to
 include unrelated dirt. Do not commit failed validation, unsafe partial state,
 or inseparable overlap unless the owning lifecycle explicitly requires an
 evidence-only recovery record.
-
-### Choose the checkpoint action
-
-This table is the canonical instructional decision for a mutation and its
-automatic review. A hash mentioned in commentary or a review packet is
-provisional narration, not Git dependency evidence.
-
-| Observed state | Required action |
-| --- | --- |
-| No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
-| The expected unpublished working commit is dependency-free `HEAD`, its base and tree are reliable, and all dirt is run-owned | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
-| Commentary or a review packet names that safe working hash, but no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
-| The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. |
-| A safe consolidated successor already exists | Amend that successor through stability. |
-| The consolidated successor also fails amendment safety | Stop; do not create another correction commit. |
-| A human invokes review outside an active mutation/review run and only the review record changes | The manual record-only exception may create one `review:` commit. |
-
-Automatic review never creates a separate `review:` commit. Immediately before
-every amendment, repeat the safety checks in step 8 above. These instructions
-add no helper, wrapper, hook, controller, or executable enforcement, and
-structural tests of their ownership do not certify universal agent behavior.
 
 ## Hand off exact state
 

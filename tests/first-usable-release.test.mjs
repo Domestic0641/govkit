@@ -107,14 +107,21 @@ test('operation classification covers effects without granting authority', async
   assert.ok(kernel.indexOf('Before looking for a governed frame') < kernel.indexOf('Preserve the latest visible governed frame'));
 });
 
-test('improvement capture uses one dated preview and exact effect gates', async () => {
+test('improvement capture supports proportional thinking with exact effect gates', async () => {
   const skill = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
-  const guide = await read('.openspec-kit/docs/improvement-reporting.md');
+  const guide = await read('.openspec-kit/docs/improvement-proposals.md');
   const proposal = await read('.openspec-kit/docs/templates/improvement-proposal.md');
   const evidence = await read('.openspec-kit/docs/templates/improvement-evidence.md');
   const support = await read('.openspec-kit/docs/templates/improvement-support-brief.md');
   for (const text of [skill, guide]) assert.match(text, /Domestic0641\/openspec-governance-kit/u);
-  assert.match(skill, /minimum relevant read-only evidence/u);
+  assert.match(skill, /Gather only relevant read-only evidence/u);
+  assert.match(skill, /concise diagnosis and likely fix/u);
+  assert.match(skill, /brainstorm,[\s\S]*architecture or phasing/u);
+  assert.match(skill, /compose installed\n+`openspec-explore` as read-only exploration/u);
+  assert.match(skill, /must not create an OpenSpec change or artifact/u);
+  assert.match(skill, /preview an exact enhancement/u);
+  assert.match(skill, /If several roadmap objectives credibly fit[\s\S]*stop/u);
+  assert.match(skill, /Never adopt the\n+proposal, alter strategy, or promote scope/u);
   assert.match(skill, /Stop for exact local-write approval/u);
   assert.match(skill, /branch, commit message,[\s\S]*push target, and draft-PR/u);
   assert.match(skill, /Never create a GitHub Issue/u);
@@ -122,8 +129,30 @@ test('improvement capture uses one dated preview and exact effect gates', async 
   assert.match(skill, /`project`, `Governance Kit`, or\n+`unresolved`/u);
   assert.match(skill, /stop without a\n+packet write/u);
   for (const phrase of ['defect', 'documentation', 'usability', 'enhancement', 'capability']) assert.match(proposal, new RegExp(phrase, 'u'));
+  assert.match(proposal, /Keep evidence here by default/u);
+  assert.match(proposal, /Exploration, ideas, and options/u);
+  assert.match(proposal, /Recommendation and likely value/u);
+  assert.match(evidence, /Optional/u);
   assert.match(evidence, /Direct observations/u);
-  assert.match(support, /Research and sources/u);
+  assert.match(support, /open-ended/u);
+  assert.match(support, /brainstorming/u);
+  await assert.rejects(() => read('.openspec-kit/docs/improvement-reporting.md'), /ENOENT/u);
+});
+
+test('roadmap and change planning reuse improvement proposals without granting authority', async () => {
+  const roadmap = await read('.agents/skills/osgk-roadmap-develop/SKILL.md');
+  const initiate = await read('.agents/skills/osgk-change-initiate/SKILL.md');
+  const standard = await read('.openspec-kit/standards/roadmaps.md');
+  for (const text of [roadmap, standard]) {
+    assert.match(text, /bounded outcome criterion/u);
+    assert.match(text, /duplicate/u);
+  }
+  assert.match(roadmap, /objective fit/u);
+  assert.match(roadmap, /load\n+   detailed evidence and briefs only for credible candidates/u);
+  assert.match(initiate, /linked or\n+   clearly relevant active improvement packets and any archived packet linked\n+   as adopted support/u);
+  assert.match(initiate, /research, brainstorming, background, alternatives/u);
+  assert.match(initiate, /Revalidate current claims/u);
+  assert.match(initiate, /advisory input rather than approved requirements, design, or authority/u);
 });
 
 test('release identity and distributed skill inventory agree', async () => {
@@ -178,6 +207,9 @@ test('checkpoint decision table is canonical and automatic reviews remain in the
   }
   const changeReview = await read('.agents/skills/osgk-change-review/SKILL.md');
   assert.match(changeReview, /amends `findings\.md` and `evidence\.md` into the safe\n+  `execute:`/u);
+  assert.ok(operations.indexOf('### Choose the checkpoint action') < operations.indexOf('After selecting the action, use these ordinary'));
+  assert.match(operations, /Apply the selected table action/u);
+  assert.match(operations, /package manifest that embeds the source commit/u);
   assert.match(operations, /structural tests[\s\S]*do not certify universal agent behavior/u);
 });
 
@@ -192,9 +224,21 @@ test('Future Ideas migration preserves every source byte and maps each active id
   assert.equal((mapping.match(/^-/gmu) ?? []).length, 15); // five metadata/result bullets plus ten mapped ideas
   const active = (await readdir('improvements', { withFileTypes: true })).filter((entry) => entry.isDirectory() && !['archive', '2026-08-10-legacy-future-ideas-migration'].includes(entry.name));
   assert.equal(active.length, 10);
+  const briefNames = new Set([
+    '2026-08-10-cli-assistance',
+    '2026-08-10-enhanced-project-exploration',
+    '2026-08-10-evaluated-writing-quality',
+    '2026-08-10-fast-workflow',
+    '2026-08-10-isolated-workers',
+  ]);
   for (const entry of active) {
-    assert.match(await read(`improvements/${entry.name}/improvement.md`), /\*\*Likely owner:\*\* Governance Kit/u);
-    assert.match(await read(`improvements/${entry.name}/evidence.md`), /^# Evidence/mu);
+    const improvement = await read(`improvements/${entry.name}/improvement.md`);
+    assert.match(improvement, /\*\*Likely owner:\*\* Governance Kit/u);
+    assert.match(improvement, /## Current understanding and evidence/u);
+    assert.match(improvement, /## Recommendation/u);
+    await assert.rejects(() => read(`improvements/${entry.name}/evidence.md`), /ENOENT/u);
+    if (briefNames.has(entry.name)) assert.match(await read(`improvements/${entry.name}/support-brief.md`), /^# /u);
+    else await assert.rejects(() => read(`improvements/${entry.name}/support-brief.md`), /ENOENT/u);
   }
   await assert.rejects(() => read('.openspec-kit/templates/future-ideas.md'), /ENOENT/u);
   await assert.rejects(() => read('roadmaps/future-ideas.md'), /ENOENT/u);
