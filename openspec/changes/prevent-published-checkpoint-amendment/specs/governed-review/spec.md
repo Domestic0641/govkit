@@ -72,11 +72,13 @@ rather than create another correction commit. A separate `review:` commit
 SHALL be permitted only for a manual record-only review outside an active
 mutation/review run.
 
-The Kit SHALL recommend fast-forward-only pull behavior as a user-controlled
-defense so editor synchronization stops on divergence instead of automatically
-merging it. That recommendation SHALL state that the Kit does not change Git
-configuration, branch protection, remotes, or publication state automatically
-and that fast-forward-only pull does not replace amendment-safety checks.
+The canonical Operations mechanics MAY note fast-forward-only pull behavior as
+a user-controlled defense so editor synchronization stops on divergence
+instead of automatically merging it. Internal amendment safety SHALL NOT be
+added to installation/onboarding guidance or the Kit README. Any Operations
+note SHALL state that the Kit does not change Git configuration, branch
+protection, remotes, or publication state automatically and that fast-forward-
+only pull does not replace amendment-safety checks.
 
 This release SHALL strengthen instructions, user guidance, and representative
 regression checks only. It SHALL NOT add automatic publication-race recovery,
@@ -148,6 +150,12 @@ rather than amend the source or create one successor per record.
 ## ADDED Requirements
 
 ### Requirement: Approved improvement captures receive one local checkpoint
+
+The shared Operations checkpoint framework SHALL own local checkpoint
+selection, exact-path staging, validation, commit creation, and stop handling
+for both governed workflow runs and approved non-lifecycle local writes.
+Improvement Capture SHALL be a thin consumer of that framework and SHALL NOT
+define or invoke a parallel checkpoint procedure.
 
 Before asking the owner to approve a new or enhanced packet, Improvement
 Capture SHALL disclose that the local effects include one commit and SHALL name

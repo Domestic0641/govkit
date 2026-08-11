@@ -88,3 +88,15 @@
 - **Result:** `passed`; delivery is stable and acceptance-ready.
 - **Acceptance status:** `pending`; Human Acceptance 1 requires the owner's
   explicit post-review decision.
+
+## Owner correction after review
+
+- **Source:** Feedback Item 1, approved with “continue”.
+- **Invalidated evidence:** Automated Evidence 3–5 and Human Acceptance 1 are
+  pending recheck because checkpoint ownership and documentation placement are
+  changing. Automated Evidence 1–2 remain valid: publication topology and race
+  behavior are unaffected.
+- **Preserved behavior:** exact local packet commits, distinct enhancement
+  history, failure stops, publication safety, and remote/lifecycle boundaries.
+- **Bounded Plan Review:** `passed` at update checkpoint `c61ec4a`; no new
+  finding. Automated Evidence 3–5 remain pending delivery recheck.

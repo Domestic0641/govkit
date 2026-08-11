@@ -14,14 +14,15 @@
 
 ## 2. Add user-controlled Sync protection
 
-- [x] 2.1 Update the getting-started guidance and smallest necessary summary or
-  link to recommend repository-local fast-forward-only pull, explain the
-  visible divergence stop, and state that the Kit neither changes Git
-  configuration nor replaces amendment checks.
+- [ ] 2.1 Remove the delivered fast-forward-only amendment-safety material from
+  `.openspec-kit/docs/getting-started.md` and `.openspec-kit/README.md`; retain
+  only a concise defense-in-depth limitation in canonical Operations mechanics.
 
 ## 3. Checkpoint approved improvement captures
 
-- [x] 3.1 Update Operations and `osgk-improvement-capture` so each verified
+- [ ] 3.1 Fold approved improvement writes into the same shared Operations
+  checkpoint framework used by other workflows, and keep
+  `osgk-improvement-capture` a thin consumer so each verified
   owner-approved new or enhanced packet stages only its exact paths, validates
   them, and creates one local `improvement: <short description>` commit before
   reporting durable capture; require the pre-write confirmation to disclose
@@ -30,7 +31,7 @@
   or inseparable state uncommitted and report it exactly; also stop on an
   unavailable Git repository or identity or failed commit, and keep separable
   unrelated dirt unstaged.
-- [x] 3.3 Update improvement-proposal guidance to explain that each later
+- [ ] 3.3 Update improvement-proposal guidance to explain that each later
   approved enhancement creates a new checkpoint and that local commit authority
   grants no branch, push, draft-PR, promotion, or lifecycle effect.
 
@@ -45,17 +46,18 @@
   check/amendment window from the same repository, verifying detection and an
   exact stop report with no automatic successor, ref move, merge, or remote
   mutation.
-- [x] 4.3 Implement and run `Automated Evidence 3` for ordinary unpublished
+- [ ] 4.3 Implement and run `Automated Evidence 3` for ordinary unpublished
   one-commit convergence and thin lifecycle consumers without a duplicate
   checkpoint ladder.
-- [x] 4.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
+- [ ] 4.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
   strict OpenSpec validation, documentation link and structure checks, and
   `git diff --check`; record commands, results, and limitations in
   `evidence.md`.
-- [x] 4.5 Run a documentation fresh-reader check over the unsafe-amendment and
-  fast-forward-only guidance and record its configuration, findings,
-  dispositions, result, and limitations under `Automated Evidence 4`.
-- [x] 4.6 Implement and run `Automated Evidence 5` for new and enhanced packet
+- [ ] 4.5 Run a documentation fresh-reader check over canonical amendment
+  mechanics and the thin Improvement Capture consumer; confirm onboarding and
+  README no longer carry the internal feature. Record the result under
+  Automated Evidence 4.
+- [ ] 4.6 Implement and run `Automated Evidence 5` for new and enhanced packet
   capture, exact-path staging with unrelated dirt, mismatch and overlap stops,
   distinct enhancement commits, and absence of remote or lifecycle effects.
 - [x] 4.7 Prepare `Human Acceptance 1` as pending for the owner's post-review

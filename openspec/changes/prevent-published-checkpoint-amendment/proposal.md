@@ -19,17 +19,17 @@ for publication does not define sufficiently fresh evidence or race recovery.
   another process in the same repository publishes the predecessor between the
   pre-check and amendment; when detected, stop with the exact divergence and
   recovery boundary without moving refs, merging, or rewriting history.
-- Recommend fast-forward-only pull behavior as a user-side final guard so an
-  editor Sync stops on divergence instead of creating an automatic merge. The
-  Kit will not mutate Git configuration automatically.
+- Keep fast-forward-only pull behavior only as a concise defense-in-depth note
+  in the canonical Operations mechanics; do not place internal amendment
+  safety in onboarding or the Kit README.
 - Add representative temporary-remote proof for common unambiguous topology,
   differing fetch/push endpoints, restricted refspecs, multiple remotes,
   ancestor containment, unavailable state, prior publication followed by ref
   movement, and publication during amendment.
-- Make every owner-approved new or enhanced improvement packet durable through
-  one local `improvement:` checkpoint after fidelity verification, while
-  keeping branch, push, draft-PR, promotion, and lifecycle effects separately
-  gated.
+- Make every owner-approved new or enhanced improvement packet a thin consumer
+  of the shared checkpoint framework, creating one local `improvement:` commit
+  after fidelity verification while retaining its distinct new-commit rule and
+  every remote and lifecycle gate.
 
 ## Capabilities
 
@@ -47,8 +47,9 @@ None.
 
 This standalone change affects the shared checkpoint procedure in
 `.openspec-kit/standards/operations-and-handoffs.md`, direct lifecycle skill
-references only if clarification is necessary, the Improvement Capture skill
-and human guide, user-facing Git safety guidance, the accepted
+references only if clarification is necessary, and the Improvement Capture
+skill and human guide. It does not add internal amendment mechanics to
+installation/onboarding guidance or the Kit README. It affects the accepted
 `governed-review` contract, and focused tests. It introduces no
 checkpoint helper, hook, controller, hidden state, automatic Git configuration,
 history rewrite, push, publication, branch-protection change, or roadmap

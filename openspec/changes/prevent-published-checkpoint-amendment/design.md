@@ -97,17 +97,21 @@ Rejected alternatives:
 - Introduce a cross-process lock: editor and external Git clients would not
   reliably honor a Kit-owned lock.
 
-### Recommend fast-forward-only pull as defense in depth
+### Keep Sync defense with the canonical Operations mechanics
 
-User-facing guidance will show the repository-local `pull.ff=only` choice and
-explain its consequence: Sync fails visibly on divergence. The Kit will not run
-the configuration command automatically. This guard prevents the later merge;
-it neither proves a commit unpublished nor replaces the workflow checks.
+The canonical Operations mechanics may name repository-local `pull.ff=only` as
+defense in depth and explain its limitations. Installation/onboarding guidance
+and the Kit README will not carry this internal amendment-safety material. The
+Kit will not run the configuration command automatically. The guard prevents a
+later merge; it neither proves a commit unpublished nor replaces workflow
+checks.
 
 ### Checkpoint each approved improvement capture locally
 
 Improvement Capture is advisory and has no lifecycle phase, but its approved
-local write still needs a durable ownership boundary. After authoring and
+local write still needs a durable ownership boundary. It consumes the same
+Operations checkpoint framework as governed workflows rather than a separate
+Operations subsection or procedure. After authoring and
 successfully verifying fidelity to the settled and approved packet, the
 workflow will stage only the exact created or enhanced packet paths, inspect
 the staged names and diff, run its proportionate validation, and create one
@@ -161,11 +165,11 @@ continue to delegate checkpoint mechanics to Operations.
   `.openspec-kit/standards/operations-and-handoffs.md`. **Action:** UPDATE.
   **Proof:** structural ownership assertions and disposable-remote scenarios.
 - **Scope element:** Safe editor synchronization. **Audience and lasting need:**
-  Kit users need a visible defense against automatic divergence merges.
-  **Document and location:** `.openspec-kit/docs/getting-started.md` and the
-  smallest necessary README link or summary. **Action:** UPDATE. **Proof:**
-  link/structure checks and a fresh-reader interpretation of the setting,
-  limitation, and recovery boundary.
+  Agents applying amendment mechanics need the defense-in-depth limitation;
+  installation and onboarding readers do not. **Document and location:**
+  `.openspec-kit/standards/operations-and-handoffs.md`. **Action:** UPDATE the
+  canonical mechanics only; remove the delivered Getting Started and README
+  additions. **Proof:** focused structure and fresh-reader checks.
 - **Scope element:** Lifecycle skill consumers. **Audience and lasting need:**
   Agents must apply the owning Operations rule without duplicating it.
   **Documents and locations:** only direct `.agents/skills/osgk-*` consumers
@@ -175,8 +179,9 @@ continue to delegate checkpoint mechanics to Operations.
   lasting need:** Agents and owners need approved new and enhanced packets to
   be durably attributable without implying promotion or remote submission.
   **Documents and locations:** `.agents/skills/osgk-improvement-capture/SKILL.md`,
-  `.openspec-kit/docs/improvement-proposals.md`, and the owning Operations
-  checkpoint procedure. **Action:** UPDATE. **Proof:** exact-path new and
+  `.openspec-kit/docs/improvement-proposals.md`, and the shared Operations
+  checkpoint framework. **Action:** UPDATE with a thin consumer, not a separate
+  Operations subsection. **Proof:** exact-path new and
   enhancement capture scenarios, mismatch and overlap stops, commit-history
   inspection, and remote-state preservation.
 
