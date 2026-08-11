@@ -7,22 +7,25 @@ for publication does not define sufficiently fresh evidence or race recovery.
 
 ## What Changes
 
-- Preserve the one-durable-commit rule while a working commit is demonstrably
-  unpublished and otherwise safe to amend.
-- Require a fresh remote-aware publication check immediately before every
-  amendment and record the refs and observation used for the decision.
+- Preserve the one-durable-commit rule while a working commit is not currently
+  reachable from the one declared, freshly observed publishing remote and is
+  otherwise safe to amend.
+- Require one conservative publishing-remote classification and refresh
+  immediately before every amendment, and record the ref-containment
+  observation used for the decision.
 - Treat positive, unavailable, ambiguous, or stale publication evidence as
   unsafe to amend and use the existing stop-and-consolidated-successor route.
-- Add an immediate post-amendment check for the narrow race where another
-  process publishes the predecessor between the pre-check and amendment; when
-  detected, preserve the published commit and reconstruct the intended final
-  tree as its one linked successor without a merge or remote rewrite.
+- Add an immediate cheap post-amendment observation for the narrow race where
+  another process in the same repository publishes the predecessor between the
+  pre-check and amendment; when detected, stop with the exact divergence and
+  recovery boundary without moving refs, merging, or rewriting history.
 - Recommend fast-forward-only pull behavior as a user-side final guard so an
   editor Sync stops on divergence instead of creating an automatic merge. The
   Kit will not mutate Git configuration automatically.
-- Add representative temporary-remote proof for unpublished amendment,
-  already-published refusal, unavailable-state refusal, and the publish-during-
-  amendment recovery route.
+- Add representative temporary-remote proof for common unambiguous topology,
+  differing fetch/push endpoints, restricted refspecs, multiple remotes,
+  ancestor containment, unavailable state, prior publication followed by ref
+  movement, and publication during amendment.
 
 ## Capabilities
 
@@ -32,9 +35,9 @@ None.
 
 ### Modified Capabilities
 
-- `governed-review`: Define remote-aware unpublished proof and race recovery
-  while preserving one-commit convergence and the existing consolidated-
-  successor exception.
+- `governed-review`: Define conservative current-ref publication evidence and
+  fail-closed race handling while preserving one-commit convergence and the
+  existing consolidated-successor exception.
 
 ## Impact
 
@@ -50,13 +53,14 @@ unrelated and remains untouched.
 ## Protected Meaning and Authorized Sequence
 
 The owner confirmed that one governed workflow run should still converge into
-one durable commit whenever its working commit is provably unpublished. A
-default-branch commit is not immutable merely because it exists. Publication
-or unreliable publication evidence instead finalizes the predecessor and
-selects the existing one-consolidated-successor exception. A post-amendment
-race check must detect publication of the predecessor during the check/amend
-window and restore a fast-forwardable successor topology without merging or
-rewriting shared history.
+one durable commit when its working commit is not currently reachable from the
+one declared, freshly observed publishing remote. A default-branch commit is
+not immutable merely because it exists. Current publication, ambiguous or
+unavailable evidence, or another amendment-safety failure instead finalizes
+the predecessor and selects the existing one-consolidated-successor exception.
+A cheap post-amendment observation must detect a same-repository publication
+race and stop without automatic ref recovery. Current refs cannot prove that a
+commit was never published historically, and the plan must say so explicitly.
 
 There is no active roadmap. This is a legitimate standalone reliability
 correction following the observed Sync incident. It has no strategic sequence,
@@ -71,29 +75,34 @@ unauthorized.
 
 #### Automated Evidence 1: Unpublished proof is fresh and remote-aware
 
-- **Check:** Exercise the checkpoint decision against a disposable repository
-  and bare remote, covering a local-only working commit, a remotely reachable
-  working commit, and unavailable or ambiguous remote evidence.
-- **Expected result:** Only the demonstrably unpublished case may amend. Every
-  positive or unreliable case preserves the predecessor and returns the
-  consolidated-successor route with recorded evidence.
+- **Check:** Exercise the checkpoint decision against disposable repositories
+  and bare remotes, covering local-only state, one common publishing remote,
+  ancestor containment, differing fetch/push endpoints, restricted refspecs,
+  multiple remotes, unavailable state, and a formerly published commit whose
+  ref moved or was deleted.
+- **Expected result:** Only the local-only and unambiguous current-ref-safe
+  cases may amend. Positive or unreliable current evidence preserves the
+  predecessor and returns the consolidated-successor route. The formerly
+  published case records that current refs cannot establish historical
+  non-publication and makes no stronger claim.
 
-#### Automated Evidence 2: Publication races recover without a merge
+#### Automated Evidence 2: Publication races stop without automatic recovery
 
-- **Check:** In a disposable repository, publish the predecessor after the
-  pre-amendment observation but before the post-amendment observation, then
-  exercise the specified recovery.
-- **Expected result:** The final local branch is a fast-forward descendant of
-  the published predecessor, contains the intended final tree in one linked
-  successor, creates no merge commit, and rewrites no remote ref.
+- **Check:** In a disposable repository, publish the predecessor from the same
+  repository after the pre-amendment observation but before the post-amendment
+  observation.
+- **Expected result:** The post-check detects the local remote-tracking ref
+  change and stops with the predecessor, provisional amended commit, intended
+  tree, and qualified recovery route. It creates no successor, merge, ref move,
+  push, or rewrite automatically.
 
 #### Automated Evidence 3: One-commit convergence remains the normal path
 
 - **Check:** Run structural and representative tests over Operations and every
   direct lifecycle consumer, including automatic Plan and Change Review.
-- **Expected result:** A provably unpublished safe working commit still absorbs
-  same-run review and corrections by amendment; successor creation remains an
-  exception rather than one commit per correction.
+- **Expected result:** A current-ref-safe working commit still absorbs same-run
+  review and corrections by amendment; successor creation remains an exception
+  rather than one commit per correction.
 
 #### Automated Evidence 4: Source and guidance remain coherent
 
@@ -111,7 +120,8 @@ unauthorized.
   representative published and publication-race results and the user-facing
   guidance.
 - **Expected result:** The owner confirms that the output clearly explains why
-  amendment was refused or recovered, preserves the one-commit goal where
-  safe, and identifies the consolidated successor and fast-forward-only Sync
-  guidance without implying a push or configuration change.
+  amendment was refused or stopped after a detected race, preserves the
+  one-commit goal where safe, and identifies the qualified recovery and
+  fast-forward-only Sync guidance without implying a push or configuration
+  change.
 - **Timing:** After independent review and any authorized remediation.

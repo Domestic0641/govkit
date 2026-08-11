@@ -37,8 +37,8 @@ test-file contact is sequenceable and creates no current evidence overlap.
   multiple destinations, and publishing refs that contain rather than equal
   the predecessor. Automated Evidence 1 did not enumerate those topologies.
 - **Assessment:** valid blocking plan defect; protected outcome is unchanged.
-- **Disposition:** `accept`; bounded plan correction after the owner decision
-  below.
+- **Disposition:** `accept`; corrected through Change Update after the owner
+  selected the lean fail-closed design.
 - **Required correction:** Define a conservative inspectable publishing-
   endpoint/ref algorithm and exact ambiguity cases; extend Automated Evidence
   1 to differing fetch/push endpoints, excluded refspecs, multiple remotes, and
@@ -57,7 +57,8 @@ test-file contact is sequenceable and creates no current evidence overlap.
 - **Assessment:** valid protected-meaning gap. The owner must choose between a
   practical current-ref safety claim and an architecture that supplies durable
   never-published proof or avoids branch-visible provisional commits.
-- **Disposition:** `pending owner decision`.
+- **Disposition:** `accept`; owner selected the recommended practical current-
+  ref boundary and lean fail-closed design.
 - **Recommended decision:** Preserve one-commit convergence and define the
   claim honestly as “not currently reachable from every declared, freshly
   observed publishing ref,” add a published-then-ref-moved limitation and
@@ -65,6 +66,10 @@ test-file contact is sequenceable and creates no current evidence overlap.
 - **Alternative:** pursue a broader private/off-branch provisional-checkpoint
   architecture or eliminate amendment; either changes the confirmed checkpoint
   architecture and requires new protected meaning.
+- **Owner decision:** Preserve one-commit convergence using the narrow current-
+  ref claim, record that Git cannot prove historical non-publication, and avoid
+  automatic race recovery because its routine and implementation overhead is
+  disproportionate.
 - **Roadmap effect:** none.
 
 ### Review Finding 3: Race recovery lacks lifecycle ownership
@@ -79,13 +84,11 @@ test-file contact is sequenceable and creates no current evidence overlap.
   plan.
 - **Assessment:** valid blocking plan defect; the recovery remains within the
   same reliability outcome.
-- **Disposition:** `accept`; bounded plan correction after the owner decision.
-- **Required correction:** Add a publication-race table row defining the
-  finalized predecessor, successor run and lifecycle owner, preserved prefix
-  and message, pending-record authority, guarded local-ref move, durable link,
-  index/worktree postconditions, and repeated-change stop. Extend proof across
-  Plan Review record-only, Change Review record-only, and correction-bearing
-  races.
+- **Disposition:** `accept`; corrected by removing automatic successor recovery
+  and requiring an exact stop report for separately qualified recovery.
+- **Required correction:** Use one cheap post-amendment local observation,
+  preserve the predecessor, provisional amendment, intended tree, and ref
+  relationship, and stop without lifecycle transfer or ref mutation.
 - **Roadmap effect:** none.
 
 ## Delta applicability and plan status
@@ -95,7 +98,8 @@ Direct comparison preserves all nine accepted scenarios and adds four
 publication-specific scenarios. Strict validation passes. No `skip_specs`
 marker exists, which correctly matches the behavioral delta.
 
-The plan is not stable and grants no execution authority. After the owner
-resolves Review Finding 2, the accepted findings route through Change Update,
-then bounded Plan Review. No implementation, Git configuration change, push,
-publication, or roadmap effect is authorized.
+The owner resolved Review Finding 2 and approved the lean fail-closed
+correction. Change Update revises the proposal, requirement, design, tasks, and
+this record, then returns the complete plan to bounded Plan Review. No
+implementation, Git configuration change, push, publication, or roadmap effect
+is authorized.

@@ -15,10 +15,12 @@ the `governed-review` delta for the accepted behavior.
 
 **Goals:**
 
-- Make “unpublished” a fresh, observable, remote-aware safety claim.
-- Preserve amendment-based one-commit convergence when that claim is proven.
-- Detect and recover the narrow publish-during-amendment race without merging
-  or rewriting shared history.
+- Make current publishing-ref absence a fresh, observable, conservatively
+  bounded safety claim without calling it proof of never-publication.
+- Preserve amendment-based one-commit convergence when that current claim is
+  established.
+- Detect a same-repository publish-during-amendment race and stop without
+  automatic ref recovery, merging, or history rewriting.
 - Give users an independent Sync fail-safe they control.
 
 **Non-Goals:**
@@ -34,11 +36,21 @@ the `governed-review` delta for the accepted behavior.
 ### Keep publication state in the existing checkpoint decision
 
 Operations remains the sole owner. Immediately before amendment it records the
-current working hash, parent, and intended tree; discovers configured remotes;
-refreshes relevant publishing refs without pushing; and checks whether a
-publishing ref contains the working hash. No remote is a valid local-only
-case. A configured remote that cannot be refreshed makes status unreliable and
-therefore unsafe to amend.
+current working hash, parent, and intended tree and resolves one publishing
+remote in Git's precedence order: the branch's `pushRemote`, then
+`remote.pushDefault`, then the branch's configured remote. No configured remote
+is a valid local-only case. More than one plausible destination, a differing
+fetch and push endpoint, multiple URLs, a restricted or excluding fetch
+refspec, or absence of a full remote-head mapping makes the topology ambiguous
+and therefore unsafe to amend.
+
+For the supported common topology, one refresh of the selected named remote
+must succeed immediately before amendment. Publication is positive when the
+working commit is an ancestor of any freshly mapped remote-tracking branch,
+not only when it equals a tip. Absence establishes only that it is not currently
+reachable from those declared observed refs. It cannot prove that the commit
+was never published and later removed or that it was not manually sent to an
+undeclared destination.
 
 The exact ordinary Git command sequence may vary by supported environment, but
 the evidence must distinguish remote discovery, refresh result, ref-containment
@@ -49,33 +61,35 @@ Rejected alternatives:
 
 - Make every default-branch commit immutable: conflicts with the confirmed
   one-commit workflow and creates avoidable review commits.
-- Inspect only cached remote-tracking refs: misses publication from another
-  clone and can be stale.
+- Inspect only cached remote-tracking refs before amendment: misses publication
+  from another clone and can be stale.
 - Force-push the amended commit: rewrites shared history and requires remote
   authority the lifecycle workflow does not have.
 
-### Recheck the captured predecessor after amendment
+### Stop on a detected post-amendment race
 
 The pre-check cannot be atomic with another Git client. The workflow therefore
-retains the predecessor hash and intended tree and refreshes publication state
-immediately after amendment. When the predecessor became published during the
-window, the amended commit is treated as a provisional local object, not the
-branch result. Recovery constructs one successor with the intended tree and
-the published predecessor as parent, moves only the current local branch from
-the provisional amendment to that successor with an expected-old-value guard,
-and verifies tree identity, ancestry, clean state, and absence of a recovery
-merge. It never updates the remote.
+retains the predecessor hash and intended tree and, immediately after
+amendment, cheaply rechecks the already-mapped remote-tracking refs without a
+second network refresh. This detects the observed same-repository Sync pattern
+because Git updates its tracking ref after pushing. If the predecessor has
+become contained, the workflow reports the predecessor, provisional amended
+commit, intended tree, ref relationship, and exact qualified recovery needed,
+then stops. It does not move a branch, create a successor, merge, reset, push,
+or rewrite automatically.
 
-This is the existing consolidated-successor exception applied to a detected
-race, not a second correction batch. If the expected local or remote facts
-changed again, recovery stops instead of guessing.
+Publication from another clone after the pre-check may remain invisible until
+the next fetch. Fast-forward-only pull is the final guard that prevents that
+later discovery from becoming an automatic merge. Recovery then requires a
+separately qualified operation based on the exact observed topology.
 
 Rejected alternatives:
 
 - Merge the remote predecessor: can reintroduce obsolete artifacts, as the
   incident demonstrated.
-- Rebase or reset without preserving and verifying the intended tree: risks
-  loss or unintended content changes.
+- Automatically construct and install a successor: adds lifecycle ownership,
+  local-ref mutation, index/worktree recovery, and testing complexity for a
+  narrow race; explicit stop is safer and cheaper.
 - Introduce a cross-process lock: editor and external Git clients would not
   reliably honor a Kit-owned lock.
 
@@ -116,15 +130,15 @@ continue to delegate checkpoint mechanics to Operations.
 
 - **[Risk] Remote refresh adds latency or fails offline** → Treat failure as
   unsafe to amend and retain a clear successor/stop route; never guess.
-- **[Risk] The post-check still cannot eliminate every later race** → State the
-  limitation honestly, keep final ref checks close to the mutation, and use
-  fast-forward-only Sync as a separate guard.
-- **[Risk] Recovery changes the local branch after amendment** → Require exact
-  expected hashes, identical intended tree, clean-state verification, and no
-  remote mutation; stop on any mismatch.
+- **[Risk] Current refs cannot prove historical non-publication** → Name the
+  claim narrowly, include a published-then-moved scenario, and never call it
+  never-published proof.
+- **[Risk] The cheap post-check cannot observe another clone immediately** →
+  State the limitation and use fast-forward-only Sync to stop the later
+  divergence rather than merging it.
 - **[Risk] More safety creates more commits** → Preserve amendment whenever
-  unpublished status is proven and use only one consolidated successor after
-  publication.
+  current publication evidence is reliable and use only one consolidated
+  successor after a pre-amendment publication finding.
 - **[Risk] User guidance implies automatic enforcement** → State explicitly
   that configuration is user-controlled and repository-local when chosen.
 

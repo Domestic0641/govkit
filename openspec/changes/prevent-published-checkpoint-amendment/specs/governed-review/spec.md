@@ -13,9 +13,9 @@ any permitted newly introduced-defect follow-up.
 The operations-and-handoffs standard SHALL exclusively own one instructional
 checkpoint decision table, placed before the numbered commit procedure so it
 visibly selects the action that procedure performs, covering staging,
-working-commit creation, safe amendment, fresh remote-aware
+working-commit creation, safe amendment, conservative current-ref
 publication/dependency checks, validation, finalization, publication-race
-recovery, and the manual record-only review exception. Each lifecycle workflow
+stops, and the manual record-only review exception. Each lifecycle workflow
 SHALL supply only its exact path set, evidence dependencies, prefix, message,
 handoff, stop conditions, and thin reference to that table. Missing required
 operational evidence SHALL fail closed.
@@ -30,26 +30,36 @@ the default branch SHALL NOT by itself make the commit depended upon, final,
 or unsafe to amend. The final commit identity SHALL be reported only after the
 last amendment and stable return.
 
-Immediately before amendment, the workflow SHALL capture the predecessor
-commit and intended tree, inspect current remote configuration, refresh every
-relevant configured publishing remote, and determine whether any current
-publishing ref contains the predecessor. A repository with no publishing
-remote MAY establish local-only unpublished status. Positive publication
-evidence, a failed or unavailable required refresh, ambiguous remote or ref
-identity, or evidence that is no longer current SHALL make amendment unsafe.
-The workflow SHALL record the command class, observed ref relationship, result,
-and limitation without exposing credentials or unsafe raw remote values.
+Immediately before amendment, the workflow SHALL capture the predecessor commit
+and intended tree and resolve one publishing remote using the branch's
+`pushRemote`, then `remote.pushDefault`, then the branch's configured remote.
+A repository with no configured remote MAY establish local-only current status.
+More than one plausible publishing destination, differing fetch and push
+endpoints, multiple URLs, a restricted or excluding fetch refspec, or absence
+of a full remote-head mapping SHALL be ambiguous and unsafe to amend.
 
-Immediately after amendment, the workflow SHALL refresh and check publication
-again using the captured predecessor. If another process published that
-predecessor during the pre-check/amendment window, the workflow SHALL preserve
-the published predecessor, preserve the amended intended tree, and replace the
-divergent local amendment with one explicitly linked successor whose parent is
-the published predecessor and whose tree is the intended final tree. It SHALL
-verify that the local branch is a fast-forward descendant of the published
-predecessor, contains no merge commit introduced by recovery, and leaves the
-remote ref unchanged. If those facts cannot be established exactly, it SHALL
-stop without push, merge, history rewrite, or broader recovery.
+For the one supported common remote topology, the workflow SHALL perform one
+fresh refresh of the selected named remote immediately before amendment and
+determine whether the predecessor is an ancestor of any mapped remote-tracking
+branch. Positive containment, failed refresh, unavailable or ambiguous
+configuration, or evidence that is no longer current SHALL make amendment
+unsafe. Absence establishes only that the predecessor is not currently
+reachable from the declared freshly observed publishing refs; it SHALL NOT be
+reported as proof that the commit was never published historically or sent to
+an undeclared destination. The workflow SHALL record the command class,
+selected remote identity without unsafe raw values, observed ref relationship,
+result, and limitation.
+
+Immediately after amendment, the workflow SHALL cheaply recheck the already-
+mapped remote-tracking refs using the captured predecessor, without a second
+network refresh. If another process in the same repository published that
+predecessor during the pre-check/amendment window, the workflow SHALL report
+the predecessor, provisional amended commit, intended tree, ref relationship,
+and separately qualified recovery needed, then stop. It SHALL NOT automatically
+move a ref, create a successor, merge, reset, push, or rewrite history. A push
+from another clone may remain invisible until a later fetch; the workflow
+SHALL state that limitation and rely on fast-forward-only pull guidance to
+stop rather than merge when that divergence is later observed.
 
 A cross-owner mutation handoff or qualified stop SHALL finalize the current
 run. When a working commit is genuinely published, has an actual dependent
@@ -69,10 +79,10 @@ configuration, branch protection, remotes, or publication state automatically
 and that fast-forward-only pull does not replace amendment-safety checks.
 
 This release SHALL strengthen instructions, user guidance, and representative
-regression checks only. It SHALL NOT add a checkpoint helper, Git wrapper,
-hook, controller, hidden state, default kit-managed worktree, or claim that
-structural or disposable-remote tests certify universal agent or concurrent-
-process behavior.
+regression checks only. It SHALL NOT add automatic publication-race recovery,
+a checkpoint helper, Git wrapper, hook, controller, hidden state, default kit-
+managed worktree, or claim that structural or disposable-remote tests certify
+historical non-publication or universal agent or concurrent-process behavior.
 
 The table SHALL identify an immutable package-source commit whose package
 manifest depends on its hash as a concrete genuine-dependency example: preserve
@@ -84,7 +94,7 @@ rather than amend the source or create one successor per record.
 - **THEN** that invocation ends and Stage 2 dispositions and routes the result
 
 #### Scenario: Review record changes during an active run
-- **WHEN** the working commit is scope-clean, dependency-free `HEAD`, and fresh remote-aware evidence proves it remains unpublished
+- **WHEN** the working commit is scope-clean, dependency-free `HEAD`, and conservative fresh evidence establishes that it is not currently reachable from the declared publishing refs
 - **THEN** Stage 2 follows Operations to amend the review record into that commit rather than creating a record-only commit
 
 #### Scenario: Change Review enters automatically from Change Execute
@@ -96,16 +106,20 @@ rather than amend the source or create one successor per record.
 - **THEN** the mention does not justify a successor and the workflow amends the safe working commit
 
 #### Scenario: Published predecessor is detected before amendment
-- **WHEN** a fresh publication check finds that a publishing ref contains the working commit
+- **WHEN** a fresh publication check finds that the working commit is an ancestor of a declared publishing ref
 - **THEN** the workflow preserves that commit, refuses amendment, and returns the existing one-consolidated-successor route
 
 #### Scenario: Publication status cannot be established
-- **WHEN** a required remote refresh fails or remote or publishing-ref identity is unavailable, ambiguous, or stale
+- **WHEN** the selected publishing destination has differing fetch and push endpoints, multiple plausible remotes, restricted ref coverage, a failed refresh, or another unavailable, ambiguous, or stale fact
 - **THEN** the workflow fails closed without amendment and reports the exact missing evidence and safe successor or stop boundary
 
 #### Scenario: Another process publishes during amendment
-- **WHEN** the pre-check proves the predecessor unpublished but the immediate post-amendment check finds that another process published it during the check/amendment window
-- **THEN** recovery preserves the published predecessor and intended final tree in one fast-forward successor without a merge, remote rewrite, or additional correction commit
+- **WHEN** the pre-check finds no current containment but the immediate local post-amendment observation finds that another process in the same repository published the predecessor during the window
+- **THEN** the workflow reports the exact divergent state and stops without automatically creating a successor, moving a ref, merging, resetting, pushing, or rewriting history
+
+#### Scenario: Former publication is no longer visible
+- **WHEN** a commit was previously published but the observed publishing ref moved or was deleted before the current check
+- **THEN** the workflow reports only the bounded current-ref result and limitation and does not claim that Git proved the commit was never published
 
 #### Scenario: Working commit cannot be amended safely
 - **WHEN** the working commit is published, is not `HEAD`, has an actual dependent commit, contains unrelated paths, has an unreliable base, or lacks reliable current publication evidence

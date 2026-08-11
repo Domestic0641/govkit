@@ -1,16 +1,16 @@
 ## 1. Strengthen checkpoint ownership and evidence
 
 - [ ] 1.1 Update the Operations checkpoint decision and procedure so every
-  amendment captures the predecessor and intended tree, discovers and refreshes
-  relevant publishing remotes, records safe publication evidence, and fails
-  closed on positive, unavailable, ambiguous, or stale evidence.
-- [ ] 1.2 Add the immediate post-amendment predecessor check and exact local
-  recovery route that preserves a newly published predecessor and intended
-  final tree in one fast-forward successor without merging, rewriting a remote,
-  or creating one commit per correction.
+  amendment captures the predecessor and intended tree, resolves one publishing
+  remote by explicit precedence, permits only the unambiguous common topology,
+  performs one refresh, checks ancestor containment, records the bounded
+  current-ref claim, and fails closed on positive or unreliable evidence.
+- [ ] 1.2 Add the immediate cheap post-amendment predecessor observation and
+  exact stop report for a same-repository publication race, with no automatic
+  successor, ref move, merge, reset, push, or history rewrite.
 - [ ] 1.3 Reconcile only direct lifecycle skill consumers that need a thin
   clarification, preserving Operations as the sole decision owner and the
-  normal one-durable-commit behavior for provably unpublished work.
+  normal one-durable-commit behavior for current-ref-safe work.
 
 ## 2. Add user-controlled Sync protection
 
@@ -22,11 +22,14 @@
 ## 3. Prove the safety behavior
 
 - [ ] 3.1 Implement and run `Automated Evidence 1` with disposable repositories
-  and bare remotes for local-only unpublished, already-published, and
-  unavailable or ambiguous publication-state cases.
+  and bare remotes for local-only state, the supported common topology,
+  already-published ancestor containment, differing fetch/push endpoints,
+  restricted refspecs, multiple remotes, unavailable state, and a
+  published-then-moved ref limitation.
 - [ ] 3.2 Implement and run `Automated Evidence 2` for publication during the
-  check/amendment window, verifying identical intended tree, fast-forward
-  ancestry, one successor, no recovery merge, and unchanged remote ref.
+  check/amendment window from the same repository, verifying detection and an
+  exact stop report with no automatic successor, ref move, merge, or remote
+  mutation.
 - [ ] 3.3 Implement and run `Automated Evidence 3` for ordinary unpublished
   one-commit convergence and thin lifecycle consumers without a duplicate
   checkpoint ladder.
@@ -38,5 +41,5 @@
   fast-forward-only guidance and record its configuration, findings,
   dispositions, result, and limitations under `Automated Evidence 4`.
 - [ ] 3.6 Prepare `Human Acceptance 1` as pending for the owner's post-review
-  confirmation that refusal and race recovery are understandable, actionable,
-  and preserve one-commit convergence when safe.
+  confirmation that refusal and race stops are understandable, actionable, and
+  preserve one-commit convergence when safe.
