@@ -89,11 +89,14 @@
 
 ## Human Acceptance 1: The built-in review improves proposal quality without process excess
 
-- **Result:** `pending`.
+- **Result:** `passed`.
 - **Required observation:** After independent Change Review and any authorized
   remediation, the owner inspects the narrow and consequential evidence and
   decides whether the interaction remains proportional, makes costs and
   benefits visible, and preserves the approval and authority boundaries.
+- **Owner decision:** On 2026-08-11, after the final bounded correction passed
+  review, the owner directed `pass and complete`, explicitly accepting this
+  observation and authorizing Change Complete.
 
 ## Change Review
 
@@ -162,4 +165,32 @@
   of the shared owner and capture-specific consumer behavior without requiring
   replacement prose.
 - **Result:** `passed`.
-- **Acceptance status:** Human Acceptance 1 remains pending and is not inferred.
+- **Acceptance status:** `passed` by explicit owner decision after this bounded
+  correction passed review.
+
+## Final acceptance
+
+- **Human Acceptance 1:** `passed` by the owner's 2026-08-11 `pass and
+  complete` direction after the final bounded review.
+- **Completion authority:** exact for specification synchronization, archive,
+  completion evidence, validation, and the local `complete:` checkpoint; no
+  roadmap, push, publication, deployment, or successor effect is authorized.
+
+## Completion
+
+- **Archive command:** `openspec archive add-proportional-improvement-review
+  --json --yes` under OpenSpec 1.8.0.
+- **Transaction result:** `passed`; the accepted `improvement-reporting` spec
+  received one added and one modified requirement, with no removals, renames,
+  or warnings.
+- **Archive path:**
+  `openspec/changes/archive/2026-08-11-add-proportional-improvement-review/`.
+- **Active state:** no active copy remains.
+- **Roadmap effect:** `not applicable`; the change is standalone.
+- **Link effect:** `not applicable`; the archived change contains no Markdown
+  link or image destination requiring relocation.
+- **Validation:** all 24 focused tests passed; all 17 current OpenSpec items
+  passed strict validation; accepted-spec content and archive placement were
+  verified; `git diff --check` passed after normalizing the merged spec EOF.
+- **Limitations:** no push, publication, deployment, release, or successor
+  action was authorized or performed.
