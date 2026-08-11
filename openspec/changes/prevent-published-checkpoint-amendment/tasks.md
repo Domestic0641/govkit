@@ -11,7 +11,7 @@
 - [x] 1.3 Reconcile only direct lifecycle skill consumers that need a thin
   clarification, preserving Operations as the sole decision owner and the
   normal one-durable-commit behavior for current-ref-safe work.
-- [ ] 1.4 Place the complete numbered ordinary-Git procedure in its own sibling
+- [x] 1.4 Place the complete numbered ordinary-Git procedure in its own sibling
   section while retaining the step-8 link to publication-evidence detail.
 
 ## 2. Add user-controlled Sync protection
@@ -57,7 +57,7 @@
   mechanics and the thin Improvement Capture consumer; confirm onboarding and
   README no longer carry the internal feature. Record the result under
   Automated Evidence 4.
-- [ ] 4.8 Prove the publication-evidence and complete procedure headings are
+- [x] 4.8 Prove the publication-evidence and complete procedure headings are
   siblings and rerun focused, strict, and diff validation.
 - [x] 4.6 Implement and run `Automated Evidence 5` for new and enhanced packet
   capture, exact-path staging with unrelated dirt, mismatch and overlap stops,

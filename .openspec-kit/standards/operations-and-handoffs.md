@@ -171,6 +171,8 @@ the procedure does not perform a second publication recheck after the commit or
 claim to close that interval. User-controlled fast-forward-only pull is defense
 in depth for later discovery, not a replacement for this check.
 
+### Use the ordinary, inspectable Git procedure
+
 After selecting the action, use these ordinary, inspectable Git commands:
 
 1. Resolve the Git root and inspect branch, commit, staged, unstaged, deleted,

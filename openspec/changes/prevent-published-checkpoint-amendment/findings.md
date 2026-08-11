@@ -167,6 +167,16 @@
 - **Delta applicability:** passed under OpenSpec 1.8.0; the complete MODIFIED
   requirement and added structural scenario preserve all prior behavior.
 - **Result:** stable and Apply-ready for the exact structural correction.
+
+### Originating Change Review after Feedback Item 4
+
+- **Coverage/mode:** bounded and context-integrated; no isolated reviewer.
+- **Delivery:** passed. The publication-evidence explanation and complete
+  ordinary-Git procedure are sibling `###` sections; step 8 still links to the
+  detailed evidence section and all command ordering is unchanged.
+- **Evidence:** structural regression, focused and complete suites, strict
+  validation, and diff checks passed.
+- **Result:** stable and acceptance-ready. Human Acceptance 1 remains pending.
 - **Result:** Step 8 now links to and requires the publication-evidence
   procedure before its fail-closed predicates. No plan, behavior, roadmap, or
   acceptance meaning changes.

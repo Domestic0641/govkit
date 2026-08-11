@@ -296,6 +296,8 @@ test('checkpoint decision table is canonical and automatic reviews remain in the
   const changeReview = await read('.agents/skills/osgk-change-review/SKILL.md');
   assert.match(changeReview, /amends `findings\.md` and `evidence\.md` into the safe\n+  `execute:`/u);
   assert.ok(operations.indexOf('### Choose the checkpoint action') < operations.indexOf('After selecting the action, use these ordinary'));
+  assert.match(operations, /### Establish current publication evidence before amendment[\s\S]*### Use the ordinary, inspectable Git procedure\n\nAfter selecting the action/u);
+  assert.equal((operations.match(/^### (?:Establish current publication evidence before amendment|Use the ordinary, inspectable Git procedure)$/gmu) ?? []).length, 2);
   assert.match(operations, /8\. Immediately before amendment, run\n+   \[Establish current publication evidence before amendment\]\(#establish-current-publication-evidence-before-amendment\)\.\n+   Stop unless that fresh check passes\.\n9\. Verify/u);
   assert.doesNotMatch(operations, /Immediately after amendment|post-amendment observation|without another network refresh/u);
   assert.match(operations, /approved non-lifecycle local write/u);

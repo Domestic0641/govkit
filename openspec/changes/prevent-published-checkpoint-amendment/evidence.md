@@ -166,3 +166,15 @@
 - **Bounded Plan Review:** `passed` at update checkpoint `d67977a`; the sibling
   heading is the minimum sufficient correction and behavioral evidence remains
   unchanged.
+
+### Delivery recheck after Feedback Item 4
+
+- **Structure:** `passed`. Operations now has sibling `### Establish current
+  publication evidence before amendment` and `### Use the ordinary,
+  inspectable Git procedure` headings. Step 8 retains the link to the former.
+- **Validation:** `passed`. The focused 24-test suite, complete 73-test source
+  suite, strict change and repository validation, and `git diff --check` pass.
+- **Human Acceptance 1:** remains `pending`; no acceptance is inferred.
+- **Originating Change Review:** bounded recheck `passed` at working delivery
+  `ab30248`; Feedback Item 4 is resolved and the corrected delivery is
+  acceptance-ready.
