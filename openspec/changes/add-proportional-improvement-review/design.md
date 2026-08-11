@@ -7,11 +7,13 @@ proposal development from a quality review of the developed result. See
 `proposal.md` for the approved outcome and
 `specs/improvement-reporting/spec.md` for the behavior contract.
 
-The shared governed-review standard is designed for roadmap, plan, and delivery
-checkpoints and can dispatch isolated Stage 1 reviewers. Improvement packets
-are advisory intake, have no lifecycle phase, and do not justify importing
-that machinery. The new review therefore belongs inside Improvement Capture
-and always runs in its presiding conversational context.
+The shared review standard already owns the material Stage 1 inspection rules
+used by Roadmap, Plan, and Change Review, while the change-boundary standard
+owns minimum sufficiency and credible simpler-complete-alternative comparison.
+Improvement Capture should consume that assessment content so review quality
+does not drift. Its packets remain advisory intake with no lifecycle phase, so
+it must not import Preflight, Stage 1/Stage 2 routing, records, isolation, or
+independent-review semantics.
 
 ## Goals / Non-Goals
 
@@ -23,6 +25,8 @@ and always runs in its presiding conversational context.
   factors rather than document size or a fixed checklist quota.
 - Make every affected review surface visible enough to test while keeping the
   ordinary narrow flow lightweight.
+- Reuse one shared material review assessment across Roadmap, Plan, Change,
+  and Improvement Capture review and make risk/reward explicit there.
 - Resolve supported in-scope findings before confirmation and surface
   consequential choices to the owner.
 - Preserve a categorical no-isolation invariant for this workflow.
@@ -32,6 +36,8 @@ and always runs in its presiding conversational context.
 - Making improvement review independent or part of governed lifecycle review.
 - Adding Stage 1/Stage 2 records, a reviewer profile, a subagent route, a fresh-
   session handoff, or a separate review artifact.
+- Creating an Improvement Capture-specific copy of the shared assessment
+  checklist or changing existing lifecycle review routing.
 - Adding scores, numerical budgets, caches, context services, or intake
   automation.
 - Changing packet format, promotion rules, capture approval, or remote-write
@@ -44,7 +50,8 @@ and always runs in its presiding conversational context.
 The skill will use this order:
 
 1. qualify, investigate, relate, and develop the proposal;
-2. review the developed result at proportionate depth in the same context;
+2. apply the shared material review assessment to the developed result at
+   proportionate depth in the same context;
 3. incorporate supported in-scope corrections and recheck affected claims, or
    stop for a consequential owner decision;
 4. present the shared durable-content and exact-effects confirmation;
@@ -66,14 +73,43 @@ Rejected alternatives:
 - Reuse governed Roadmap or Plan Review directly: imports lifecycle records,
   independence semantics, and possible isolation into advisory intake.
 
+### Reuse the shared assessment without reusing lifecycle orchestration
+
+`review-and-response.md` will remain the single owner of the material review
+assessment. Its existing Stage 1 checklist already covers completeness,
+complexity, owner intent, assumptions, alternatives, failure paths, risk,
+proof, direct effects, and governance integrity. The implementation will make
+that assessment visibly reusable and add one missing factor: compare expected
+benefit and risk reduction with introduced risk, implementation effort,
+routine operational overhead, maintenance burden, reversibility, and the
+simplest credible complete alternative. `change-boundaries.md` remains the
+canonical owner of minimum sufficiency.
+
+Roadmap, Plan, and Change Review already reach these rules through the shared
+review standard. Improvement Capture will add a thin reference and apply the
+same assessment content before confirmation. It will not call the lifecycle
+review workflow, label its pass Stage 1 or Stage 2, create review records,
+select rigor tiers, or dispatch a reviewer.
+
+Rejected alternatives:
+
+- Copy the checklist into Improvement Capture: creates drift and would require
+  future review corrections in two owners.
+- Generalize all review routing around Improvement Capture: changes lifecycle
+  architecture to solve an assessment-reuse problem.
+- Add risk/reward only to Improvement Capture: would leave the observed
+  planning-review failure possible in Roadmap, Plan, and Change Review.
+
 ### Calibrate depth from material factors without fixed scores
 
 The workflow will consider consequence, uncertainty, evidence strength,
-privacy and transfer risk, reversibility, dependencies, and credible
-alternatives. Directly supported narrow work receives concise verification;
-material uncertainty or consequence expands the challenge only as far as the
-affected surfaces require. Every run still checks the applicable core surfaces
-named by the spec.
+privacy and transfer risk, reversibility, dependencies, credible alternatives,
+expected value, introduced and reduced risk, implementation effort, routine
+operational overhead, and maintenance burden. Directly supported narrow work
+receives concise verification; material uncertainty, consequence, or an
+unfavorable risk/reward relationship expands the challenge only as far as the
+affected surfaces require. Every run still checks the applicable shared
+assessment surfaces named by the spec.
 
 This matches the intent of proportional roadmap review without copying its
 four-tier lifecycle routing or isolated-review rules.
@@ -149,6 +185,16 @@ Rejected alternatives:
   standard consumer that describes the capture handoff. **Proof:** focused
   structural assertions, representative capture flows, link/structure checks,
   and the fresh-reader observation in the evidence plan.
+- **Scope element:** Shared material review assessment. **Audience and lasting
+  need:** Roadmap, Plan, Change, and Improvement Capture reviewers need one
+  canonical quality rule with an explicit risk/reward comparison. **Document
+  and location:** `.openspec-kit/standards/review-and-response.md`, retaining
+  `.openspec-kit/standards/change-boundaries.md` as the minimum-sufficiency
+  owner. **Action:** UPDATE the shared assessment and add only thin consumer
+  references where absent. **References to update:** Improvement Capture;
+  existing lifecycle review skills only if their current shared-standard links
+  become inaccurate. **Proof:** structural single-owner assertions and
+  representative review cases across all four consumers.
 - **Scope element:** Improvement packet format and separate remote draft-PR
   gate. **Audience and lasting need:** No enduring behavior changes. **Document
   and location:** proposal/evidence/support templates and remote-route guidance.
@@ -171,6 +217,12 @@ Rejected alternatives:
   assurance.
 - **[Risk] Findings expand proposal scope** → Correct only within the intended
   result and stop for material choices or effect changes.
+- **[Risk] Risk/reward becomes a ceremonial checklist** → Require a concrete
+  comparison only at depth justified by material cost, benefit, or risk, and
+  permit a concise finding when the balance is obvious.
+- **[Risk] Improvement Capture duplicates shared rules** → Keep the assessment
+  canonical in the shared review standard and use one thin reference from the
+  capture skill.
 - **[Risk] Reviewed content changes during authoring** → Run a post-write
   fidelity check; stop later and remote effects, report residual state, and
   limit repair to exact already-approved reconciliation or a new owner decision.

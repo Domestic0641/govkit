@@ -138,3 +138,72 @@ independent diagnostic of the actual model and reasoning.
   exposed beyond the requested selection.
 - **Result:** stable and Apply-ready. Change Execute requires a separate owner
   invocation and authority qualification.
+
+## Feedback Item 1: Improvement Capture must consume the shared review rules
+
+- **Source:** owner Direction after the prior stable result
+- **Target:** `add-proportional-improvement-review` at `1d9cbcd`
+- **Correction-run base:** `02a91a46cb508d148ea5abca28968ee3c0af3942`
+- **Observation:** The proportional Improvement Capture design described its
+  own material review surfaces even though Roadmap, Plan, and Change Review
+  already consume a shared assessment. The observed checkpoint plan also
+  showed that the shared assessment did not make risk/reward explicit enough.
+- **Assessment:** Valid within-change correction. It preserves the approved
+  proportional same-context review and removes duplication by reusing the
+  existing shared rules. Adding an explicit risk/reward factor strengthens the
+  same quality decision without changing review routing or authority.
+- **Disposition:** `accept`; the owner clarified that the rules already exist,
+  Improvement Capture must plug into them, and risk/reward must be added there.
+- **Correction:** Keep `review-and-response.md` as the shared material-
+  assessment owner and `change-boundaries.md` as the minimum-sufficiency owner;
+  add explicit cost/benefit and introduced/reduced-risk comparison; make
+  Improvement Capture a thin consumer without importing lifecycle machinery.
+- **Affected surfaces:** proposal, `improvement-reporting` delta, design,
+  tasks, Automated Evidence 1–3, Human Acceptance 1, shared-review ownership,
+  risk, alternatives, maintenance, documentation, and direct consumer claims.
+- **Roadmap effect:** none.
+
+This correction preserves all prior findings and their dispositions. It
+returns automatically to bounded Plan Review and authorizes no implementation,
+capture write, external effect, execution, acceptance, completion, archive,
+push, or publication.
+
+## Bounded recheck after Feedback Item 1
+
+- **Review baseline:** stable plan at `1d9cbcd`
+- **Coverage:** bounded to shared-assessment ownership, explicit risk/reward,
+  Improvement Capture consumption, and directly affected proof and guidance
+- **Rigor:** Focused challenge because the correction touches all review
+  consumers but preserves established routing, authority, and accepted review
+  semantics
+- **Stage 1 mode:** context-integrated under the bounded automatic-review rule;
+  no second isolated reviewer
+
+The corrected plan passes the minimum-sufficiency challenge. It uses the
+existing assessment owners, adds one missing explicit comparison there, and
+gives Improvement Capture one thin consumer reference. It does not create a
+second checklist, lifecycle wrapper, phase, record, rigor ladder, reviewer
+profile, or dispatch path. The credible broader alternative—generalizing all
+review orchestration around Improvement Capture—adds authority and routing
+complexity without improving the required assessment reuse.
+
+The existing accepted `governed-review` requirement already requires review of
+unnecessary complexity, maintainability, alternatives, risks, affected claims,
+and the smallest remedy. Making their benefit, burden, and risk relationship
+explicit in the owning standard clarifies that accepted assessment; it does
+not change review entry, stages, authority, routing, or another accepted
+scenario. A separate `governed-review` delta is therefore not required. If
+implementation would change any of those semantics rather than clarify them,
+execution must stop and route a new plan correction.
+
+OpenSpec 1.8.0 reports one complete `MODIFIED improvement-reporting`
+requirement preserving all six accepted scenarios and one distinct `ADDED`
+requirement with seven scenarios. `skip_specs` remains absent and correct.
+Strict validation passes. Automated Evidence 1–3 now cover the single owner,
+all four consumers, explicit risk/reward, a costly-automation versus safe-stop
+case, and preserved approval and authority boundaries. Automated Evidence 4
+and Human Acceptance 1 remain coherent and are not inferred.
+
+**Bounded recheck result:** `Stable`. The corrected plan is Apply-ready.
+Execution, capture writes, external effects, acceptance, completion, archive,
+push, and publication remain unauthorized.

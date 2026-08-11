@@ -75,17 +75,33 @@ merely to force a destination.
 ### Requirement: Improvement capture performs proportional context-integrated review
 
 Before local capture confirmation, Improvement Capture SHALL review the
-developed advisory result in the presiding context. It SHALL calibrate depth
-from the proposal's consequence, uncertainty, evidence strength, privacy and
-transfer risk, reversibility, dependencies, and credible alternatives. A
-narrow, directly supported result SHALL receive concise verification. A
-consequential, uncertain, or option-rich result SHALL receive a fuller
-challenge of the material proposal surface.
+developed advisory result in the presiding context by applying the same shared
+material review assessment used by Roadmap, Plan, and Change Review. The shared
+review standard SHALL remain the single owner of that assessment, and the
+minimum-sufficiency standard SHALL remain the owner of simpler-complete-
+alternative comparison. Improvement Capture SHALL reference and consume those
+rules rather than duplicate them.
+
+The shared assessment SHALL compare expected value and risk reduction with
+introduced risk, implementation effort, routine operational overhead,
+maintenance burden, reversibility, and the simplest credible complete
+alternative when one exists. It SHALL make the resulting risk/reward judgment
+explicit at depth proportional to its materiality. It SHALL NOT treat greater
+automation, broader recovery, more files, or more controls as inherently more
+complete when a simpler safe stop or bounded result reaches the required next
+usable state.
+
+Improvement Capture SHALL calibrate depth from the proposal's consequence,
+uncertainty, evidence strength, privacy and transfer risk, reversibility,
+dependencies, credible alternatives, and that risk/reward judgment. A narrow,
+directly supported result SHALL receive concise verification. A consequential,
+uncertain, option-rich, or potentially disproportionate result SHALL receive a
+fuller challenge of the material proposal surface.
 
 Every review SHALL inspect the applicable evidence and assumptions,
-recommendation and likely value, credible alternatives, privacy and
-sanitization, ownership, related active proposals, roadmap fit, boundaries,
-unresolved points, and intended packet and supporting material. The workflow
+recommendation and likely value, credible alternatives, costs and risk/reward,
+privacy and sanitization, ownership, related active proposals, roadmap fit,
+boundaries, unresolved points, and intended packet and supporting material. The workflow
 SHALL incorporate supported corrections that remain within the proposal being
 developed. It SHALL stop for the owner when a material finding exposes more
 than one consequential option, changes the intended result or effects, or
@@ -116,6 +132,10 @@ SHALL require a new exact owner decision before another material write.
 #### Scenario: Consequential proposal receives fuller challenge
 - **WHEN** consequence, uncertainty, weak evidence, privacy risk, dependencies, or credible alternatives make a concise verification insufficient
 - **THEN** the same presiding context challenges every applicable material surface at proportionate depth without dispatching another reviewer
+
+#### Scenario: Recommendation has disproportionate cost or risk
+- **WHEN** a proposed mechanism adds implementation effort, routine operational overhead, maintenance burden, or introduced risk that its incremental value and risk reduction do not justify
+- **THEN** the shared assessment rejects or narrows it in favor of the simplest credible complete alternative, including a safe stop/report result when sufficient
 
 #### Scenario: Supported finding is corrected before confirmation
 - **WHEN** review identifies a supported defect that remains within the proposal's intended result, boundaries, and authority
