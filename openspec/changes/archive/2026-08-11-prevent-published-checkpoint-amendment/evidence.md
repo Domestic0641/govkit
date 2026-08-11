@@ -71,7 +71,9 @@
 
 ## Human Acceptance 1: Unsafe amendment failure is understandable and actionable
 
-- **Result:** `pending`.
+- **Result:** `passed`.
+- **Owner decision:** `complete` after the final plain-language explanation of
+  the checkpoint decision table and numbered procedure relationship.
 - **Required decision:** After Change Review, the owner confirms that published
   stops, the remaining concurrency limitation, fast-forward-only guidance, safe
   one-commit convergence, and local improvement checkpoints are understandable
@@ -85,8 +87,8 @@
   improvement-stop proof. Both were accepted, corrected in one bounded Execute
   return, and passed context-integrated bounded recheck.
 - **Result:** `passed`; delivery is stable and acceptance-ready.
-- **Acceptance status:** `pending`; Human Acceptance 1 requires the owner's
-  explicit post-review decision.
+- **Acceptance status:** `passed`; the owner explicitly instructed `complete`
+  after the final bounded review and explanation.
 
 ## Owner correction after review
 
@@ -178,3 +180,23 @@
 - **Originating Change Review:** bounded recheck `passed` at working delivery
   `ab30248`; Feedback Item 4 is resolved and the corrected delivery is
   acceptance-ready.
+
+## Completion
+
+- **Human Acceptance:** `passed`; the owner instructed `complete` after the
+  final reviewed delivery and plain-language checkpoint-procedure explanation.
+- **Archive transaction:** `passed`; OpenSpec archived the change as
+  `2026-08-11-prevent-published-checkpoint-amendment`, adding one requirement
+  and modifying one requirement in `governed-review`, with no removal or rename.
+- **Accepted specification:** `passed`; the merged specification contains the
+  complete checkpoint requirement, sibling procedure scenario, and approved
+  Improvement Capture checkpoint requirement.
+- **Roadmap effect:** `not applicable`; this is a standalone change with no
+  active roadmap relationship or successor effect.
+- **Link effect:** `not applicable`; the active change contained no Markdown
+  link or image destinations requiring relocation rewrites.
+- **Validation:** strict repository OpenSpec validation and the focused 24-test
+  suite passed after archive; `git diff --check` passed after normalizing the
+  archive transaction's trailing blank line.
+- **Limitation:** completion creates only a local checkpoint; it grants no push,
+  publication, deployment, or release authority.
