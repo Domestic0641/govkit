@@ -89,3 +89,41 @@
 - **Result:** Stable and acceptance-ready. No unresolved Review Finding,
   planning contradiction, roadmap effect, or proof gap remains. Human
   Acceptance 1 remains pending and is not inferred.
+
+## Feedback Item 1: Risk/reward reporting and consumer composition
+
+- **Source and checkpoint:** owner Feedback followed by exact implementation
+  Direction after the delivery at `0287d5e`.
+- **Concern:** The shared standard required an explicit risk/reward statement
+  although every other assessment factor was reported only when material. The
+  Improvement Capture skill also repeated generic shared factors beside its
+  canonical reference.
+- **Assessment:** Valid blocking plan-and-delivery defect. The special output
+  rule is inconsistent, and the duplicated consumer wording undermines the
+  intended single owner without improving review coverage.
+- **Disposition:** `accept`; protected-plan correction followed by bounded
+  delivery remediation.
+- **Governing response:** Keep risk/reward in the shared assessment, apply the
+  existing material-findings-and-limitations output rule to it, remove the
+  illustrative minimum-sufficiency restatement, and retain only
+  Improvement Capture-specific application details in the skill.
+- **Authority and route:** Owner-authorized Change Update → bounded Plan Review
+  → Change Execute → this Change Review.
+- **Affected surfaces:** shared review standard, Improvement Capture skill,
+  focused structural proof, corrected planning artifacts, and review records.
+- **Roadmap effect:** none.
+- **Status:** corrected; passed bounded recheck.
+
+## Bounded recheck after Feedback Item 1
+
+- **Coverage and mode:** bounded and context-integrated; no isolated reviewer.
+- **Shared output rule:** passed. Risk/reward remains an assessment factor and
+  is reported only when it yields a material finding or limitation, matching
+  every other factor.
+- **Thin consumer:** passed. The skill references the shared assessment and
+  retains only capture-specific privacy, ownership, proposal relationship,
+  roadmap fit, packet, sequencing, routing, and no-isolation instructions.
+- **Validation:** all 25 focused tests and the complete source suite passed;
+  strict change and repository validation and `git diff --check` passed.
+- **Result:** stable and acceptance-ready. Human Acceptance 1 remains pending
+  and is not inferred.

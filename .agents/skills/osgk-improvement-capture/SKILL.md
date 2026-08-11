@@ -72,20 +72,14 @@ content before approval.
 
 Before asking for capture confirmation, make a distinct proportional review
 pass over the developed advisory result in this presiding context. Apply the
-shared material review assessment and its risk/reward comparison; do not copy
-it into this workflow. Inspect every applicable evidence and assumption,
-recommendation and likely value, credible alternative, cost and risk/reward,
-privacy and sanitization concern, ownership, related active proposal, roadmap
-fit, boundary, unresolved point, and intended packet or supporting material.
-
-Choose depth from consequence, uncertainty, evidence strength, privacy and
-transfer risk, reversibility, dependencies, credible alternatives, and the
-risk/reward judgment. Use concise verification for a narrow, directly
-supported, low-consequence, reversible result with no credible competitor.
-Use fuller challenge for a consequential, uncertain, weakly supported,
-privacy-sensitive, dependency-heavy, option-rich, or potentially
-disproportionate result. Use no fixed score, checklist quota, rigor tier, or
-mandatory review record.
+shared material review assessment proportionally; do not copy its factors into
+this workflow or add a factor-specific reporting rule. Report only material
+findings and limitations under that shared rule. In addition, inspect the
+Improvement Capture-specific privacy and sanitization concerns, ownership,
+related active proposals, roadmap fit, boundaries, unresolved points, and
+intended packet or supporting material. Use concise verification for a narrow
+result and fuller challenge where the shared assessment requires it. Use no
+fixed score, checklist quota, rigor tier, or mandatory review record.
 
 Incorporate a supported correction only when it stays within the proposal's
 intended result, boundaries, and current authority, then recheck every affected

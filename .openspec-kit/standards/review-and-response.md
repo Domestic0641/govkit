@@ -249,13 +249,12 @@ applies it to its selected review target. It checks:
 
 Stage 1 returns only material findings and limitations. It does not
 disposition, authorize, route, mutate, write records, stage, or checkpoint.
-Make the resulting risk/reward judgment explicit at depth proportional to its
-materiality. Greater automation, broader recovery, more files, or more controls
-are not inherently more complete when a simpler credible result reaches the
-required next usable state. This list is the shared material review assessment
-for Roadmap, Plan, Change, and Improvement Capture review; consumers reference
-it rather than copy it. The change-boundary standard remains the owner of the
-minimum-sufficiency hierarchy and simpler-complete-alternative comparison.
+Risk/reward follows that same output rule: report it when it produces a
+material finding or limitation, with no separate statement otherwise. This
+list is the shared material review assessment for Roadmap, Plan, Change, and
+Improvement Capture review; consumers reference it rather than copy it. The
+change-boundary standard remains the owner of the minimum-sufficiency hierarchy
+and simpler-complete-alternative comparison.
 
 For a roadmap-linked complete plan, Plan Review Stage 1 compares the plan and
 trace with roadmap objective, item identity/link, sequence, dependencies,

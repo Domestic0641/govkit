@@ -115,3 +115,30 @@
   direct anchor inspection passed, and `git diff --check` passed.
 - **Acceptance status:** `pending`. The delivery is ready for the owner's Human
   Acceptance 1 decision; review does not infer it.
+
+## Owner-directed correction: shared output rule and thin consumer
+
+- **Plan checkpoint:** `db7b7ca`; the corrected delta retains all existing
+  scenarios, keeps risk/reward in the shared assessment, and removes only its
+  factor-specific output exception and duplicated consumer factors.
+- **Implementation paths:**
+  `.openspec-kit/standards/review-and-response.md`,
+  `.agents/skills/osgk-improvement-capture/SKILL.md`, and
+  `tests/first-usable-release.test.mjs`.
+- **Preserved evidence:** review order, proportional depth, context-integrated
+  execution, correction/decision routing, capture approval, fidelity recovery,
+  privacy, non-promotion, and remote-effect boundaries are unchanged.
+- **Invalidated evidence:** the prior structural claim that the skill itself
+  names risk/reward and generic calibration factors is intentionally replaced
+  by proof that those factors have one shared owner.
+- **Commands:** `node --test tests/first-usable-release.test.mjs`,
+  `node --test tests/*.test.mjs`,
+  `openspec validate add-proportional-improvement-review --strict`,
+  `openspec validate --all --strict`, and `git diff --check`.
+- **Observation:** all 25 focused tests passed; the complete source suite
+  passed; strict change and repository validation passed; and the whitespace
+  check passed. Structural assertions now reject the removed special output
+  sentence, illustrative minimum-sufficiency restatement, and duplicated
+  generic consumer factors.
+- **Result:** `passed`.
+- **Acceptance status:** Human Acceptance 1 remains pending and is not inferred.

@@ -95,7 +95,6 @@ function amendmentDecision(input) {
   if (!input.remoteConfigured) return { route: 'amend', claim: 'local-only-current-state' };
   if (input.multipleRemotes || input.differentEndpoints || input.multipleUrls || input.restrictedRefspec || !input.fullHeadMapping || input.fetchFailed) return { route: 'stop', reason: 'unreliable-current-publication-evidence' };
   if (input.predecessorContained) return { route: 'consolidated-successor', claim: 'currently-reachable' };
-  if (input.postAmendContained) return { route: 'stop-after-amend', automaticRecovery: false, predecessor: input.predecessor, intendedTree: input.intendedTree };
   return { route: 'amend', claim: 'not-currently-reachable', historicalNonPublication: false };
 }
 
@@ -166,7 +165,9 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /Report the written paths/u);
   assert.match(skill, /Before asking for capture confirmation/u);
   assert.match(skill, /shared material review assessment/u);
-  assert.match(skill, /risk\/reward comparison/u);
+  assert.match(skill, /do not copy its factors/u);
+  assert.match(skill, /Report only material\n+findings and limitations/u);
+  assert.match(skill, /Improvement Capture-specific privacy and sanitization/u);
   assert.match(skill, /concise verification/u);
   assert.match(skill, /fuller challenge/u);
   assert.match(skill, /Never dispatch an\n+isolated reviewer or subagent/u);
@@ -212,10 +213,15 @@ test('one shared material assessment serves all review consumers', async () => {
     assert.match(shared, new RegExp(phrase, 'u'));
   }
   assert.match(shared, /shared material review assessment/u);
-  assert.match(shared, /Roadmap, Plan, Change, and Improvement Capture/u);
+  assert.match(shared, /Roadmap, Plan, Change, and\n+Improvement Capture/u);
+  assert.match(shared, /Risk\/reward follows that same output rule/u);
+  assert.match(shared, /with no separate statement otherwise/u);
+  assert.doesNotMatch(shared, /Make the resulting risk\/reward judgment explicit/u);
+  assert.doesNotMatch(shared, /Greater automation, broader recovery/u);
   assert.match(boundary, /Choose the minimum sufficient result/u);
   for (const consumer of [improvement, roadmap, plan, change]) assert.match(consumer, /review-and-response\.md/u);
   assert.doesNotMatch(improvement, /Stage 1 mode|Preflight packet|stage-1-reviewer/u);
+  assert.doesNotMatch(improvement, /Choose depth from|cost and risk\/reward/u);
 });
 
 test('roadmap and change planning reuse improvement proposals without granting authority', async () => {
@@ -290,7 +296,8 @@ test('checkpoint decision table is canonical and automatic reviews remain in the
   const changeReview = await read('.agents/skills/osgk-change-review/SKILL.md');
   assert.match(changeReview, /amends `findings\.md` and `evidence\.md` into the safe\n+  `execute:`/u);
   assert.ok(operations.indexOf('### Choose the checkpoint action') < operations.indexOf('After selecting the action, use these ordinary'));
-  assert.match(operations, /8\. Immediately before amendment, run\n+   \[Establish current publication evidence before amendment\]\(#establish-current-publication-evidence-before-amendment\)/u);
+  assert.match(operations, /8\. Immediately before amendment, run\n+   \[Establish current publication evidence before amendment\]\(#establish-current-publication-evidence-before-amendment\)\.\n+   Stop unless that fresh check passes\.\n9\. Verify/u);
+  assert.doesNotMatch(operations, /Immediately after amendment|post-amendment observation|without another network refresh/u);
   assert.match(operations, /approved non-lifecycle local write/u);
   assert.doesNotMatch(operations, /^## Checkpoint an approved improvement packet$/mu);
   assert.match(operations, /Apply the selected table action/u);
@@ -307,40 +314,11 @@ test('internal amendment mechanics stay out of onboarding and the Kit README', a
 
 test('checkpoint publication evidence fails closed and preserves bounded claims', async () => {
   const operations = await read('.openspec-kit/standards/operations-and-handoffs.md');
-  for (const phrase of ['branch.<name>.pushRemote', 'remote.pushDefault', 'branch.<name>.remote', 'refs/heads/*:refs/remotes/<remote>/*', 'not currently reachable', 'never published historically', 'without another network refresh']) assert.match(operations, new RegExp(phrase.replaceAll('*', '\\*'), 'u'));
+  for (const phrase of ['branch.<name>.pushRemote', 'remote.pushDefault', 'branch.<name>.remote', 'refs/heads/*:refs/remotes/<remote>/*', 'not currently reachable', 'never published historically', 'does not perform a second publication recheck']) assert.match(operations, new RegExp(phrase.replaceAll('*', '\\*'), 'u'));
   assert.deepEqual(amendmentDecision({ remoteConfigured: false }), { route: 'amend', claim: 'local-only-current-state' });
   for (const unsafe of ['multipleRemotes', 'differentEndpoints', 'multipleUrls', 'restrictedRefspec', 'fetchFailed']) assert.equal(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, [unsafe]: true }).route, 'stop');
   assert.equal(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, predecessorContained: true }).route, 'consolidated-successor');
-  assert.deepEqual(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, predecessor: 'before', intendedTree: 'tree', postAmendContained: true }), { route: 'stop-after-amend', automaticRecovery: false, predecessor: 'before', intendedTree: 'tree' });
   assert.deepEqual(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true }), { route: 'amend', claim: 'not-currently-reachable', historicalNonPublication: false });
-});
-
-test('same-repository publication during amendment is observable without automatic recovery', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-publication-race-'));
-  const bare = join(root, 'remote.git');
-  const work = join(root, 'work');
-  try {
-    execFileSync('git', ['init', '--bare', '-q', bare]);
-    execFileSync('git', ['init', '-q', work]);
-    execFileSync('git', ['config', 'user.name', 'Fixture'], { cwd: work });
-    execFileSync('git', ['config', 'user.email', 'fixture@example.invalid'], { cwd: work });
-    execFileSync('git', ['remote', 'add', 'origin', bare], { cwd: work });
-    await writeFile(join(work, 'result.txt'), 'before\n');
-    execFileSync('git', ['add', 'result.txt'], { cwd: work });
-    execFileSync('git', ['commit', '-qm', 'execute: fixture'], { cwd: work });
-    const predecessor = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim();
-    await writeFile(join(work, 'result.txt'), 'after\n');
-    execFileSync('git', ['commit', '-qam', 'execute: fixture', '--amend'], { cwd: work });
-    const amended = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim();
-    execFileSync('git', ['push', '-q', 'origin', `${predecessor}:refs/heads/main`], { cwd: work });
-    const tracked = execFileSync('git', ['rev-parse', 'refs/remotes/origin/main'], { cwd: work, encoding: 'utf8' }).trim();
-    assert.equal(tracked, predecessor);
-    assert.notEqual(amended, predecessor);
-    assert.deepEqual(amendmentDecision({ remoteConfigured: true, fullHeadMapping: true, predecessor, intendedTree: execFileSync('git', ['rev-parse', `${amended}^{tree}`], { cwd: work, encoding: 'utf8' }).trim(), postAmendContained: true }).route, 'stop-after-amend');
-    assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim(), amended);
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
 });
 
 test('real Git remotes expose supported and ambiguous publication topologies', async () => {
