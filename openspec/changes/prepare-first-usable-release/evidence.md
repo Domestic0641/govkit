@@ -736,3 +736,192 @@ source-ready test package.
   `change-review prepare-first-usable-release` pointer; no strategic roadmap
   meaning changed. No GitHub write, Human Acceptance, completion, accepted-spec
   sync, archive, tag, publication, deployment, or release effect occurred.
+- **Immutable source and package:** Source-ready commit
+  `6ec45aa403f64f4e07c199a744b966936227e97c` has tree
+  `6e7327a01f60aff31af5950f16d863b49c44de70`. The rebuilt
+  `@domestic0641/osgk@0.3.0` tarball is 4,063,403 bytes with SHA-256
+  `414019d2ca64b4e529dfc29244c0fe26a04018f73d4fce5fc61467d8ded6bc6e`;
+  its source bundle SHA-256 is
+  `4f2851c198593eff564825c8c5fb359a8995a408555a54e4136fcf42d60a4c25`.
+  The four-file package and manifest bind that immutable source commit/tree and
+  predecessor `a893484a8bb4a88b427b722dde9ab64fd0b5aa12`.
+- **Exact-package disposable proof:** The extracted package's exported bootstrap
+  engine received separate `approve` responses at the create-project and
+  apply-toolkit gates. The `create-and-install` route produced clean baseline
+  `24c93f156e819a620d3c6e083c3cb8765bd803cc` and clean installation checkpoint
+  `d73bfd38e582d072069701b884ef7683fce9ef02`, with no remote. Installed payload
+  inspection confirmed the renamed guide, read-only Explore boundary, inline
+  evidence default, handoff-sequence wording, and absence of the retired guide.
+  The package and proof roots were identity-scoped and moved to system trash;
+  their former paths are absent and recoverable until trash is emptied.
+- **Evidence disposition:** Prior package hashes, installed-payload proof, and
+  fresh-reader evidence invalidated by the correction are superseded by the
+  records above. Existing unrelated installer/upgrade tests, privacy and effect
+  gates, exact-version admission, and original migration-source bytes remain
+  applicable and were revalidated by the complete suite. Any later authorized
+  release must rebuild from the final accepted/taggable commit; this source-ready
+  package is proof only and was not published.
+
+## Final bounded Change Review — flexible improvement proposals
+
+- **Preflight and checkpoint safety:** Exact OpenSpec `1.8.0` Review preflight,
+  Doctor, Status, Apply instructions, and Archive instructions passed. Immutable
+  source `6ec45aa` remains preserved because its package manifest depends on it.
+  The unpublished dependency-free `HEAD` successor `16dc359` is scope-clean and
+  safe for this automatic review amendment; no publishing ref contains either
+  execution commit.
+- **Independent verification:** Apply reports 64/64 tasks complete. Strict
+  validation passes 15/15. The focused suite passes 17/17, all three changed
+  skills pass structural validation, the complete suite passes 89/89, and
+  `git diff --check` passes. The package hashes, clean disposable installation,
+  fresh-reader result, migration-byte preservation, and external-effect audit
+  remain reliable as recorded above.
+- **Archive applicability:** `show --deltas-only` reports 25 operations—24
+  `ADDED` and one `MODIFIED`—and 77 scenarios. Direct comparison of the sole
+  modified governed-review requirement confirms all five accepted scenarios
+  remain present; the additions express the reviewed checkpoint clarifications.
+- **Review conclusion:** Context-integrated bounded Verification found no
+  unresolved material or nonblocking item. Delivery is stable and ready only
+  for Human Acceptance 1–5. No Human Acceptance, completion, accepted-spec sync,
+  archive, GitHub write, tag, publication, deployment, or release occurred.
+
+## Human Acceptance 1 — passed
+
+- **Owner result:** The owner explicitly replied `pass` after reviewing the
+  completed Human Acceptance 1 walkthrough and the agent's evidence-based pass
+  recommendation. Acceptance was not inferred from automated proof.
+- **Reviewed identity:** Governance Kit package source
+  `6ec45aa403f64f4e07c199a744b966936227e97c`; accepted delivery/review
+  successor based on `81bb996`; disposable project rooted at
+  `/tmp/osgk-ha1.bokbh5/project` with no remote.
+- **Disposable checkpoints:** Baseline
+  `b6b5996e2ad8d1482963c0d29107ff9aef3635cb`; package installation
+  `c7666ae7a5671a2c0faf4edfe1d5286f597cf481`; stable roadmap
+  `0ac303fb53c82228afd0b3635dbea1710a227185`; stable consolidated
+  Initiate/Plan Review/Change Update result
+  `4a73a44d08ff205abd9ab536d0f4ce9e3f4c8324`.
+- **Observed result:** The overbroad household-finance request became one
+  minimum-sufficient three-item roadmap. Required dependency closure,
+  validation, documentation, transparency, and proof remained; unsupported
+  optional features did not self-promote. The owner confirmed protected roadmap
+  and change meaning separately, received and approved one informed standalone
+  bypass disclosure, and the Ready roadmap item received no activation, pointer,
+  completion, or successor effect.
+- **Review and correction behavior:** Isolated Plan Review returned one
+  consolidated three-warning batch. After the owner approved the exact protected
+  correction, Change Update and bounded recheck amended the same `initiate:`
+  checkpoint through stability. The final plan has five added requirements,
+  twelve scenarios, nine pending implementation tasks, strict validation success,
+  a clean worktree, and no implementation or remote effect.
+- **Limitations and cleanup:** This acceptance proves scope discipline and
+  decision usability for the exercised disposable workflow; it does not accept
+  product implementation or Human Acceptance 2–5. The project, failed
+  fail-closed source-copy attempt, exact package, and detached source worktree
+  remain under `/tmp/osgk-ha1.bokbh5` for owner inspection. Cleanup remains
+  separately owner-controlled and has not occurred.
+
+## Human Acceptance 2 — passed
+
+- **Owner result:** The owner explicitly replied `pass` after classifying and
+  discussing three representative requests. Acceptance was not inferred.
+- **Observed classifications:** Using an accepted CSV-summary command with an
+  authorized local file was correctly classified `OPERATE`. Extending the
+  accepted contract to OFX and direct bank synchronization was correctly
+  classified `BUILD/CHANGE`. Sending through an accepted notification
+  capability was clarified as `OPERATE`, followed by a stop because recipient
+  and sending authority were missing.
+- **Owner-visible result:** The walkthrough established the two independent
+  decisions: work classification determines whether governance applies, while
+  project authority and safety determine whether an operational action may
+  proceed. OPERATE creates no governed phase and grants no permission.
+- **Limitation:** The initial Case C answer choices compressed classification
+  and authority into one list, which made the combined result unnecessarily
+  ambiguous. The distinction was restated explicitly and the owner then passed
+  the acceptance check; no underlying documentation or behavior correction was
+  requested.
+- **Effects:** No API call, data mutation, notification, contract change,
+  implementation, roadmap mutation, or external effect occurred. Human
+  Acceptance 3–5 remain pending.
+
+## Human Acceptance 3 — passed
+
+- **Owner result:** The owner explicitly replied `pass` after exercising the
+  flexible Improvement Capture experience for project- and Governance
+  Kit-owned opportunities. Acceptance was not inferred from packet creation,
+  roadmap handling, GitHub state, or automated proof.
+- **Project-owned defect:** The disposable project captured a concise README
+  orientation defect as an active proposal after duplicate and roadmap-fit
+  assessment. It remains active and uncommitted at
+  `improvements/2026-08-11-project-readme-orientation/improvement.md` in the
+  retained no-remote project.
+- **Project-owned capability:** A deeper explainable-merchant-rules proposal
+  preserved open-ended research and design thinking in a support brief. After
+  separate exact roadmap authority, Roadmap Develop adopted the opportunity,
+  kept the packet intact under `improvements/archive/`, added its disposition,
+  refined roadmap item 2 without activating it, ran the automatic roadmap
+  review, and checkpointed the result at `551aa0d`.
+- **Governance Kit route:** The owner supplied and approved a post-launch
+  documentation-architecture handoff. Duplicate assessment distinguished it
+  from existing writing-quality, review-context, and capture-mechanics
+  proposals. The exact local packet was approved before writing; the proposal
+  explicitly prevents Fresh Reader from demanding duplicated definitions of
+  upstream-owned concepts when sufficient local orientation and a canonical
+  route exist. A second exact remote preview and authorization produced only
+  draft PR `Domestic0641/openspec-governance-kit#2` on branch
+  `agent/documentation-architecture-management` at packet-only commit
+  `0a6d67a12073d96231dd7e81c8ac9e1392985ae6`. The support brief matches the
+  approved handoff at SHA-256
+  `a42c6373ec84bc55a3a6f0e51bb32eab43a643df75713114a3756a09ed13686a`.
+- **Permission and cleanup:** Local write, roadmap adoption, branch, commit,
+  push, draft PR, and recoverable cleanup each followed their applicable exact
+  approval boundary. No GitHub Issue, default-branch push, merge, change
+  initiation, implementation, publication, deployment, or release occurred.
+  The untracked local Kit packet was moved to system trash only after separate
+  approval; draft PR 2 retains both files. Human Acceptance 4–5 remain pending.
+
+## Human Acceptance 4 — passed
+
+- **Owner result:** The owner explicitly replied `pass` after locating the
+  archived items and considering the current Human Acceptance 4 navigation
+  test. Acceptance was not inferred from the records or links.
+- **Observation:** The owner questioned whether a human would ordinarily read
+  a complete roadmap review record. The agent assessed that such records are
+  primarily durable agent context and optional human audit material, and
+  proposed—but did not apply—a more progressively disclosed agent-summary
+  version of the test.
+- **Disposition:** The owner chose to pass the existing acceptance check rather
+  than authorize a protected-meaning correction. The current acceptance
+  criterion and reviewed delivery therefore remain unchanged.
+- **Effects:** No documentation, roadmap, review record, archive, proposal,
+  remote, or lifecycle mutation resulted from the observation. Human
+  Acceptance 5 remains pending.
+
+## Human Acceptance 5 — waived
+
+- **Owner override:** On 2026-08-11 the Governance owner stated, `i will waive
+  teh final human acceptance . want to wrap up this change and coniser a future
+  change for streamlined packaging an install process.` This exact override
+  waives Human Acceptance 5 for `prepare-first-usable-release` so the reviewed
+  delivery may proceed to completion; it does not waive automated validation,
+  completion guards, or any release permission.
+- **Known limitation and risk:** No final human walkthrough confirms that a Kit
+  maintainer can follow the current release-readiness and Getting Started
+  package-build instructions against the reviewed identity. Automated package,
+  documentation, installation, and identity evidence remains available, but
+  it cannot establish that final owner-visible usability claim. This result is
+  `waived`, not `passed`.
+- **Future opportunity:** Streamlined single-command packaging and installation
+  remains possible future work. It is not part of this accepted change and has
+  no proposal, roadmap, planning, implementation, tag, publication, or release
+  authority from this waiver.
+
+## Explicit post-review acceptance
+
+- **Owner decision:** The same instruction to `wrap up this change`, after
+  Human Acceptance 1–4 passed and Human Acceptance 5 was explicitly waived,
+  accepts the reviewed delivery for Change Complete.
+- **Boundary:** Acceptance authorizes guarded specification synchronization,
+  change archive, exact roadmap lifecycle effects, completion evidence, and a
+  local completion checkpoint only. It does not authorize a successor change,
+  packaging automation, tag, push, GitHub Release, registry publication,
+  deployment, or release.
