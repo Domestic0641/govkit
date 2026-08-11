@@ -19,8 +19,8 @@ the `governed-review` delta for the accepted behavior.
   bounded safety claim without calling it proof of never-publication.
 - Preserve amendment-based one-commit convergence when that current claim is
   established.
-- Detect a same-repository publish-during-amendment race and stop without
-  automatic ref recovery, merging, or history rewriting.
+- Make the fresh remote-safety check a distinct numbered action immediately
+  before amendment and state its unavoidable concurrency limitation.
 - Give users an independent Sync fail-safe they control.
 - Make every verified owner-approved improvement create or enhancement durable
   as one exact local checkpoint without promoting the packet.
@@ -70,30 +70,22 @@ Rejected alternatives:
 - Force-push the amended commit: rewrites shared history and requires remote
   authority the lifecycle workflow does not have.
 
-### Stop on a detected post-amendment race
+### Keep one explicit pre-amendment observation
 
-The pre-check cannot be atomic with another Git client. The workflow therefore
-retains the predecessor hash and intended tree and, immediately after
-amendment, cheaply rechecks the already-mapped remote-tracking refs without a
-second network refresh. This detects the observed same-repository Sync pattern
-because Git updates its tracking ref after pushing. If the predecessor has
-become contained, the workflow reports the predecessor, provisional amended
-commit, intended tree, ref relationship, and exact qualified recovery needed,
-then stops. It does not move a branch, create a successor, merge, reset, push,
-or rewrite automatically.
-
-Publication from another clone after the pre-check may remain invisible until
-the next fetch. Fast-forward-only pull is the final guard that prevents that
-later discovery from becoming an automatic merge. Recovery then requires a
-separately qualified operation based on the exact observed topology.
+The pre-check cannot be atomic with another Git client. It is nevertheless the
+sole publication observation: the numbered procedure invokes it as its own
+action immediately before final verification and amendment, and performs no
+post-amendment recheck. Publication after that observation remains a stated
+time-of-check/time-of-use limitation. Fast-forward-only pull is defense in
+depth that can prevent later discovery from becoming an automatic merge.
 
 Rejected alternatives:
 
 - Merge the remote predecessor: can reintroduce obsolete artifacts, as the
   incident demonstrated.
-- Automatically construct and install a successor: adds lifecycle ownership,
-  local-ref mutation, index/worktree recovery, and testing complexity for a
-  narrow race; explicit stop is safer and cheaper.
+- Add a post-amendment remote-tracking-ref recheck: duplicates the remote-safety
+  decision after the commit and still cannot observe another clone without a
+  second fetch or close the concurrency interval.
 - Introduce a cross-process lock: editor and external Git clients would not
   reliably honor a Kit-owned lock.
 
@@ -192,8 +184,8 @@ continue to delegate checkpoint mechanics to Operations.
 - **[Risk] Current refs cannot prove historical non-publication** → Name the
   claim narrowly, include a published-then-moved scenario, and never call it
   never-published proof.
-- **[Risk] The cheap post-check cannot observe another clone immediately** →
-  State the limitation and use fast-forward-only Sync to stop the later
+- **[Risk] Another client may publish after the fresh pre-check** → State the
+  time-of-check limitation and use fast-forward-only Sync to stop the later
   divergence rather than merging it.
 - **[Risk] More safety creates more commits** → Preserve amendment whenever
   current publication evidence is reliable and use only one consolidated

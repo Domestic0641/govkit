@@ -124,3 +124,17 @@
   publication-evidence procedure immediately before amendment. Focused
   structural proof covers the link and ordering; Human Acceptance remains
   pending.
+
+## Owner correction after Feedback Item 2
+
+- **Source:** Feedback Item 3 at reviewed checkpoint `4f7638f`.
+- **Correction:** Remove the post-amendment publication recheck and make the
+  linked fresh publication-evidence procedure a standalone numbered action
+  immediately before final verification and amendment.
+- **Invalidated evidence:** Automated Evidence 2–4 and Human Acceptance 1 are
+  reopened. Automated Evidence 1 and 5 remain applicable because topology and
+  Improvement Capture behavior do not change.
+- **Bounded Plan Review:** `passed` at update checkpoint `cd17471`. The revised
+  delta preserves the complete requirement and scenarios, makes the pre-check
+  ordering explicit, removes the post-commit observation and its evidence
+  promise, and leaves Automated Evidence 2–4 pending delivery recheck.

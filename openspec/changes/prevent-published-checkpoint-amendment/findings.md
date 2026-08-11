@@ -108,6 +108,32 @@
   algorithm should remain separate for readability, but the numbered procedure
   must explicitly invoke it immediately before amendment.
 - **Disposition:** `accept`; local correction.
+
+## Feedback Item 3: Remove the post-commit publication recheck
+
+- **Source:** owner correction after reviewed delivery `4f7638f`.
+- **Concern:** The delivered procedure retained a post-amendment remote-tracking
+  ref observation and did not make the pre-amendment remote-safety check a
+  standalone numbered action.
+- **Assessment:** Valid protected-plan correction. One fresh check immediately
+  before amendment is the intended boundary; a second local observation neither
+  closes the race nor belongs after the commit.
+- **Disposition:** `accept`; Change Update followed by bounded Plan Review,
+  Execute, and originating Change Review.
+- **Roadmap effect:** none.
+
+### Bounded Plan Review after Feedback Item 3
+
+- **Coverage/mode:** bounded and context-integrated; no isolated reviewer.
+- **Minimum sufficiency:** passed. The correction removes only the unwanted
+  second observation, retains one fresh fail-closed check, and makes that check
+  independently visible in the numbered procedure.
+- **Delta applicability:** passed under OpenSpec 1.8.0. The complete MODIFIED
+  requirement and scenario set now state the concurrency limitation without a
+  post-amendment detection or recovery claim.
+- **Evidence:** Automated Evidence 2–4 and Human Acceptance 1 are reopened;
+  topology and Improvement Capture evidence remain applicable.
+- **Result:** stable and Apply-ready for the exact owner-authorized correction.
 - **Result:** Step 8 now links to and requires the publication-evidence
   procedure before its fail-closed predicates. No plan, behavior, roadmap, or
   acceptance meaning changes.

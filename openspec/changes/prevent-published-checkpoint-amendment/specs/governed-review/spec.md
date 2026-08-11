@@ -14,8 +14,8 @@ The operations-and-handoffs standard SHALL exclusively own one instructional
 checkpoint decision table, placed before the numbered commit procedure so it
 visibly selects the action that procedure performs, covering staging,
 working-commit creation, safe amendment, conservative current-ref
-publication/dependency checks, validation, finalization, publication-race
-stops, and the manual record-only review exception. Each lifecycle workflow
+publication/dependency checks, validation, finalization, and the manual
+record-only review exception. Each lifecycle workflow
 SHALL supply only its exact path set, evidence dependencies, prefix, message,
 handoff, stop conditions, and thin reference to that table. Missing required
 operational evidence SHALL fail closed.
@@ -50,16 +50,13 @@ an undeclared destination. The workflow SHALL record the command class,
 selected remote identity without unsafe raw values, observed ref relationship,
 result, and limitation.
 
-Immediately after amendment, the workflow SHALL cheaply recheck the already-
-mapped remote-tracking refs using the captured predecessor, without a second
-network refresh. If another process in the same repository published that
-predecessor during the pre-check/amendment window, the workflow SHALL report
-the predecessor, provisional amended commit, intended tree, ref relationship,
-and separately qualified recovery needed, then stop. It SHALL NOT automatically
-move a ref, create a successor, merge, reset, push, or rewrite history. A push
-from another clone may remain invisible until a later fetch; the workflow
-SHALL state that limitation and rely on fast-forward-only pull guidance to
-stop rather than merge when that divergence is later observed.
+The fresh publication-evidence check SHALL be a distinct numbered procedure
+action immediately before final safety verification and amendment. The
+workflow SHALL NOT perform a second publication recheck after amendment or
+claim to close the interval in which another process may publish. It SHALL
+state that concurrency limitation. Fast-forward-only pull guidance may stop
+rather than merge when later synchronization discovers divergence, but it does
+not replace the pre-amendment check.
 
 A cross-owner mutation handoff or qualified stop SHALL finalize the current
 run. When a working commit is genuinely published, has an actual dependent
@@ -81,7 +78,8 @@ protection, remotes, or publication state automatically and that fast-forward-
 only pull does not replace amendment-safety checks.
 
 This release SHALL strengthen instructions, user guidance, and representative
-regression checks only. It SHALL NOT add automatic publication-race recovery,
+regression checks only. It SHALL NOT add a post-amendment publication recheck,
+automatic publication-race recovery,
 a checkpoint helper, Git wrapper, hook, controller, hidden state, default kit-
 managed worktree, or claim that structural or disposable-remote tests certify
 historical non-publication or universal agent or concurrent-process behavior.
@@ -115,9 +113,9 @@ rather than amend the source or create one successor per record.
 - **WHEN** the selected publishing destination has differing fetch and push endpoints, multiple plausible remotes, restricted ref coverage, a failed refresh, or another unavailable, ambiguous, or stale fact
 - **THEN** the workflow fails closed without amendment and reports the exact missing evidence and safe successor or stop boundary
 
-#### Scenario: Another process publishes during amendment
-- **WHEN** the pre-check finds no current containment but the immediate local post-amendment observation finds that another process in the same repository published the predecessor during the window
-- **THEN** the workflow reports the exact divergent state and stops without automatically creating a successor, moving a ref, merging, resetting, pushing, or rewriting history
+#### Scenario: Another process publishes after the fresh check
+- **WHEN** another process publishes after the distinct pre-amendment publication-evidence action
+- **THEN** the workflow makes no post-amendment recheck or race-closure claim and reports this concurrency interval as a limitation
 
 #### Scenario: Former publication is no longer visible
 - **WHEN** a commit was previously published but the observed publishing ref moved or was deleted before the current check

@@ -5,9 +5,9 @@
   remote by explicit precedence, permits only the unambiguous common topology,
   performs one refresh, checks ancestor containment, records the bounded
   current-ref claim, and fails closed on positive or unreliable evidence.
-- [x] 1.2 Add the immediate cheap post-amendment predecessor observation and
-  exact stop report for a same-repository publication race, with no automatic
-  successor, ref move, merge, reset, push, or history rewrite.
+- [ ] 1.2 Make the fresh publication-evidence procedure its own numbered action
+  immediately before final safety verification and amendment; remove the
+  post-amendment publication recheck and retain the concurrency limitation.
 - [x] 1.3 Reconcile only direct lifecycle skill consumers that need a thin
   clarification, preserving Operations as the sole decision owner and the
   normal one-durable-commit behavior for current-ref-safe work.
@@ -42,24 +42,22 @@
   already-published ancestor containment, differing fetch/push endpoints,
   restricted refspecs, multiple remotes, unavailable state, and a
   published-then-moved ref limitation.
-- [x] 4.2 Implement and run `Automated Evidence 2` for publication during the
-  check/amendment window from the same repository, verifying detection and an
-  exact stop report with no automatic successor, ref move, merge, or remote
-  mutation.
-- [x] 4.3 Implement and run `Automated Evidence 3` for ordinary unpublished
+- [ ] 4.2 Implement and run `Automated Evidence 2`, proving one distinct
+  pre-amendment publication action and absence of a post-amendment recheck.
+- [ ] 4.3 Implement and run `Automated Evidence 3` for ordinary unpublished
   one-commit convergence and thin lifecycle consumers without a duplicate
   checkpoint ladder.
-- [x] 4.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
+- [ ] 4.4 Run `Automated Evidence 4`: focused tests, the supported source suite,
   strict OpenSpec validation, documentation link and structure checks, and
   `git diff --check`; record commands, results, and limitations in
   `evidence.md`.
-- [x] 4.5 Run a documentation fresh-reader check over canonical amendment
+- [ ] 4.5 Run a documentation fresh-reader check over canonical amendment
   mechanics and the thin Improvement Capture consumer; confirm onboarding and
   README no longer carry the internal feature. Record the result under
   Automated Evidence 4.
 - [x] 4.6 Implement and run `Automated Evidence 5` for new and enhanced packet
   capture, exact-path staging with unrelated dirt, mismatch and overlap stops,
   distinct enhancement commits, and absence of remote or lifecycle effects.
-- [x] 4.7 Prepare `Human Acceptance 1` as pending for the owner's post-review
-  confirmation that refusal and race stops are understandable, actionable, and
+- [ ] 4.7 Prepare `Human Acceptance 1` as pending for the owner's post-review
+  confirmation that refusal and the concurrency limitation are understandable, actionable, and
   preserve one-commit convergence when safe.

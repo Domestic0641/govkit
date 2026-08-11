@@ -15,17 +15,16 @@ for publication does not define sufficiently fresh evidence or race recovery.
   observation used for the decision.
 - Treat positive, unavailable, ambiguous, or stale publication evidence as
   unsafe to amend and use the existing stop-and-consolidated-successor route.
-- Add an immediate cheap post-amendment observation for the narrow race where
-  another process in the same repository publishes the predecessor between the
-  pre-check and amendment; when detected, stop with the exact divergence and
-  recovery boundary without moving refs, merging, or rewriting history.
+- Make the fresh publication-evidence check its own numbered action immediately
+  before amendment. Do not perform a second publication recheck after commit;
+  state the remaining concurrency limitation without claiming to close it.
 - Keep fast-forward-only pull behavior only as a concise defense-in-depth note
   in the canonical Operations mechanics; do not place internal amendment
   safety in onboarding or the Kit README.
 - Add representative temporary-remote proof for common unambiguous topology,
   differing fetch/push endpoints, restricted refspecs, multiple remotes,
   ancestor containment, unavailable state, prior publication followed by ref
-  movement, and publication during amendment.
+  movement, while preserving the bounded time-of-check limitation.
 - Make every owner-approved new or enhanced improvement packet a thin consumer
   of the shared checkpoint framework, creating one local `improvement:` commit
   after fidelity verification while retaining its distinct new-commit rule and
@@ -39,8 +38,8 @@ None.
 
 ### Modified Capabilities
 
-- `governed-review`: Define conservative current-ref publication evidence and
-  fail-closed race handling while preserving one-commit convergence and the
+- `governed-review`: Define conservative current-ref publication evidence as a
+  distinct pre-amendment action while preserving one-commit convergence and the
   existing consolidated-successor exception.
 
 ## Impact
@@ -65,9 +64,9 @@ one declared, freshly observed publishing remote. A default-branch commit is
 not immutable merely because it exists. Current publication, ambiguous or
 unavailable evidence, or another amendment-safety failure instead finalizes
 the predecessor and selects the existing one-consolidated-successor exception.
-A cheap post-amendment observation must detect a same-repository publication
-race and stop without automatic ref recovery. Current refs cannot prove that a
-commit was never published historically, and the plan must say so explicitly.
+There is no post-amendment publication recheck. The plan must state that another
+process can publish after the fresh check and that current refs cannot prove a
+commit was never published historically.
 
 The owner additionally confirmed that a locally created or enhanced
 improvement packet is not durably captured until its settled, approved, and
@@ -107,15 +106,12 @@ unauthorized.
   published case records that current refs cannot establish historical
   non-publication and makes no stronger claim.
 
-#### Automated Evidence 2: Publication races stop without automatic recovery
+#### Automated Evidence 2: The publication check occurs once before amendment
 
-- **Check:** In a disposable repository, publish the predecessor from the same
-  repository after the pre-amendment observation but before the post-amendment
-  observation.
-- **Expected result:** The post-check detects the local remote-tracking ref
-  change and stops with the predecessor, provisional amended commit, intended
-  tree, and qualified recovery route. It creates no successor, merge, ref move,
-  push, or rewrite automatically.
+- **Check:** Inspect the numbered procedure and representative amendment path.
+- **Expected result:** The fresh publication-evidence procedure is one distinct
+  numbered action immediately before final safety verification and amendment;
+  no post-amendment publication observation or recovery claim remains.
 
 #### Automated Evidence 3: One-commit convergence remains the normal path
 
@@ -150,10 +146,10 @@ unauthorized.
 #### Human Acceptance 1: Unsafe amendment failure is understandable and actionable
 
 - **Observation or decision:** After independent Change Review, inspect the
-  representative published and publication-race results and the user-facing
+  representative published results, the stated concurrency limitation, and the user-facing
   guidance.
 - **Expected result:** The owner confirms that the output clearly explains why
-  amendment was refused or stopped after a detected race, preserves the
+  amendment was refused when publication was observed, preserves the
   one-commit goal where safe, and identifies the qualified recovery and
   fast-forward-only Sync guidance without implying a push or configuration
   change. The owner also confirms that local improvement checkpoints are
