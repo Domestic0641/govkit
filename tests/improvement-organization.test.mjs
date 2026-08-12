@@ -10,7 +10,6 @@ const packets = new Map([
   ['features/cli-assistance', ['improvement.md', 'support-brief.md']],
   ['bugs/completion-representation-recovery', ['improvement.md']],
   ['features/enhanced-project-exploration', ['improvement.md', 'support-brief.md']],
-  ['features/evaluated-writing-quality', ['evidence.md', 'improvement.md', 'support-brief.md']],
   ['features/harness-experiments', ['improvement.md']],
   ['features/variant-upgrades', ['improvement.md']],
   ['features/evidence-led-development', ['improvement.md', 'support-brief.md']],
@@ -73,6 +72,7 @@ test('existing archive packet topology remains unchanged', async () => {
     '2026-08-10-isolated-workers': ['disposition.md', 'improvement.md', 'support-brief.md'],
     '2026-08-10-legacy-future-ideas-migration': ['disposition.md', 'evidence.md', 'improvement.md', 'references'],
     '2026-08-10-review-context-optimization': ['disposition.md', 'improvement.md'],
+    '2026-08-12-evaluated-writing-quality': ['evidence.md', 'improvement.md', 'support-brief.md'],
   };
   for (const [packet, files] of Object.entries(expected)) {
     assert.deepEqual((await readdir(path.join(improvements, 'archive', packet))).sort(), files);
@@ -83,6 +83,7 @@ test('migration-affected repository-relative Markdown targets resolve', async ()
   const files = [
     ...[...packets.keys()].map((packet) => path.join(improvements, packet, 'improvement.md')),
     path.join(improvements, 'archive/2026-08-10-isolated-workers/disposition.md'),
+    path.join(improvements, 'archive/2026-08-12-evaluated-writing-quality/improvement.md'),
   ];
 
   for (const file of files) {

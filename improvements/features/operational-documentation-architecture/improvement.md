@@ -143,7 +143,7 @@ representative present failures.
 ## Related proposals and roadmap fit
 
 This proposal is separate from and complementary to
-[evaluated writing quality](../evaluated-writing-quality/improvement.md).
+[evaluated writing quality](../../archive/2026-08-12-evaluated-writing-quality/improvement.md).
 That proposal evaluates editorial quality and conditional Fresh Reader use;
 this proposal concerns placement, canonical ownership, duplication, document
 relationships, and corpus structure. Fresh Reader redesign remains entirely
