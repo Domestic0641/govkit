@@ -192,3 +192,13 @@
 - **Requested observation:** Confirm that a human can choose the governed-change or standalone route and that an agent can evaluate in context, make an informed dispatch decision, run one isolated reader or record a skip, and disposition findings without duplicating the shared rule or changing governed meaning.
 - **Expected result:** The route and evaluation sequence are high-level, logically ordered, concise, and unambiguous.
 - **Negative result:** Ambiguous routing, duplicated ownership, a broad repository-navigation expectation, or a same-context substitute for independent evidence requires correction before acceptance.
+
+## Corrected Change Review
+
+- **Preflight:** Automatic entry from corrected delivery commit `280920f`; coverage `bounded` against the previously reviewed delivery and its recorded blocking finding. The owner-approved tasks 5.1–5.5 define the complete correction scope, all changed paths and direct effects are known, and no protected plan meaning changed during delivery.
+- **Scope factors:** Reversible documentation and workflow-language correction with meaningful routing and authority comprehension risk. The prior independent review established the baseline; this pass rechecked only the corrected behavior and invalidated evidence, so no new isolated Stage 1 was required.
+- **Delivery verification:** All 16 tasks are complete. The focused 14-test suite, complete 118-test suite, strict OpenSpec validation, and `git diff --check` passed at the delivery checkpoint.
+- **Specification and archive applicability:** OpenSpec Show reports the same three reviewed `MODIFIED` requirements. The corrected implementation preserves conditional dispatch, same-context-first evaluation, stable-packet timing, advisory authority, Terra/low profile mapping, and every unrelated accepted behavior while applying the owner-approved hierarchy, question, navigation, fallback, organization, and concision corrections.
+- **Writing evidence:** The execution-owned isolated Fresh Reader reconstructed the two routes, four ordered steps, bounded navigation scope, shared-rule ownership, consumer actions, and unavailable-reader skip without a material finding. The presiding review found that evidence complete and consistent with the delivered text.
+- **Stage 2 disposition:** No blocking, non-blocking, or owner-decision finding remains. The earlier ownership finding and the later owner-approved plan correction are resolved by `280920f`.
+- **Acceptance:** Ready for the pending Human Acceptance 1 observation. Acceptance is not inferred; completion and archive remain unauthorized until the owner explicitly accepts.
