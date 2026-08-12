@@ -18,13 +18,17 @@ You need Git, Node.js 22 or newer, and exact OpenSpec 1.8.0:
 ```sh
 git clone https://github.com/Domestic0641/openspec-governance-kit.git
 cd openspec-governance-kit
+git remote -v
+git checkout --detach v0.3.0
 git status --short
 node --version
 openspec --version
 ```
 
-Use a normal full clone with exactly the canonical remote and a clean committed
-checkout. Shallow or partial clones, missing predecessor objects, submodules,
+`v0.3.0` is the exact supported release selector. `main` is the moving
+development line and an arbitrary checkout of it is not the supported release.
+Use a normal full clone with exactly the canonical remote and a clean detached
+checkout at that tag. Shallow or partial clones, missing predecessor objects, submodules,
 Git callbacks, ambiguous remotes, and source/target nesting are refused. The
 utility never fetches, repairs, or changes the source checkout. If OpenSpec is
 missing or is not 1.8.0, install that machine-wide prerequisite separately:

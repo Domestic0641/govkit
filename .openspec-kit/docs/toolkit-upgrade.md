@@ -9,6 +9,13 @@ run the `osgk` command from the getting-started guide. This release does not
 migrate arbitrary historical, legacy,
 damaged, partial, Roadmap Kit, or locally modified installations.
 
+A later release is selected only by the exact supported tag named by its
+documentation. The selected tag resolves one incoming commit and tree; it is
+not a latest-version resolver and does not prove predecessor compatibility.
+The retained committed predecessor evidence and required object closure still
+control recognized-current upgrade. Selecting the same exact released source
+preserves the existing `already-current` no-op.
+
 For the exact command, begin with [the single-command three-path getting-started
 guide](getting-started.md).
 

@@ -28,6 +28,15 @@ test('direct source qualification accepts one canonical clean full clone without
   assert.equal(run(source, 'git', 'count-objects', '-v'), before); assert.equal(run(source, 'git', 'status', '--porcelain=v1'), ''); assert.equal(spawnSync('test', ['-e', target]).status, 1);
 });
 
+test('detached annotated tag remains fixed as main advances and qualification trusts commit and tree', async () => {
+  const tagged = await sourceClone('tagged-source'); const candidate = run(tagged, 'git', 'rev-parse', 'HEAD'); const tree = run(tagged, 'git', 'rev-parse', 'HEAD^{tree}');
+  run(tagged, 'git', '-c', 'user.name=Bootstrap Test', '-c', 'user.email=bootstrap@example.invalid', 'tag', '-a', 'v0.3.0', candidate, '-m', 'candidate annotation');
+  await writeFile(join(tagged, 'ADVANCE'), 'moving main\n'); commit(tagged, 'advance main'); run(tagged, 'git', 'checkout', '-q', '--detach', 'v0.3.0');
+  assert.equal(run(tagged, 'git', 'rev-parse', 'HEAD'), candidate); assert.equal(run(tagged, 'git', 'rev-parse', 'HEAD^{tree}'), tree); assert.equal(run(tagged, 'git', 'status', '--porcelain=v1'), '');
+  const qualified = await qualifySource(tagged, join(root, 'tagged-target')); assert.equal(qualified.manifest.sourceCommit, candidate); assert.equal(qualified.manifest.sourceTree, tree);
+  run(tagged, 'git', 'tag', '-f', 'orientation-only', candidate); assert.equal((await qualifySource(tagged, join(root, 'tagged-target-2'))).manifest.sourceCommit, candidate);
+});
+
 test('qualification rejects dirty, untracked, wrong and ambiguous identities', async () => {
   const dirty = await sourceClone('dirty-source'); await writeFile(join(dirty, 'DIRT'), 'x'); await assert.rejects(() => qualifySource(dirty, join(root, 'dirty-target')), /source-not-clean/); const targetSentinel = join(root, 'uninspectable-target'); await mkdir(targetSentinel); await writeFile(join(targetSentinel, 'SENTINEL'), 'product'); await assert.rejects(() => runBootstrap({ target: targetSentinel, sourceRoot: dirty, interaction: approving(), output(){} }), /source-not-clean/);
   const wrong = await sourceClone('wrong-source'); run(wrong, 'git', 'remote', 'set-url', 'origin', 'https://github.com/example/wrong.git'); await assert.rejects(() => qualifySource(wrong, join(root, 'wrong-target')), /source-identity-ambiguous/);

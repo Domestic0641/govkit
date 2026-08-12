@@ -18,6 +18,11 @@ command. The utility qualifies the containing source checkout directly.
 Owners use the root `osgk` command for ordinary setup; `osgk-toolkit-sync` is a
 maintainer diagnostic workflow, not a second setup entry point.
 
+Ordinary setup selects the documented supported tag `v0.3.0` in a normal full
+canonical clone before invoking `./osgk`. The detached tag checkout is accepted
+only when every independent commit, tree, history, object-closure, remote, and
+safety check below passes; the tag itself grants no trust or authority.
+
 ## What invoking the utility authorizes
 
 Invoking the root command and naming a target authorizes direct source

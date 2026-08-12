@@ -22,7 +22,7 @@ test('three pathways use one explicit clone-and-run command', () => {
 });
 
 test('source qualification and approval boundaries are explicit', () => {
-  for (const pattern of [/normal full clone/u, /shallow or partial clones/iu, /never fetches/u, /target is mandatory/iu, /type `approve`/u, /recomputes the plan\n+immediately before writing/u, /focused \[installation contract\]/u]) assert.match(guide, pattern);
+  for (const pattern of [/normal full clone/u, /git checkout --detach v0\.3\.0/u, /moving\n+development line/u, /shallow or partial clones/iu, /never fetches/u, /target is mandatory/iu, /type `approve`/u, /recomputes the plan\n+immediately before writing/u, /focused \[installation contract\]/u]) assert.match(guide, pattern);
 });
 
 test('entry points route to the single-command guide and retain focused detail', async () => {
@@ -35,4 +35,12 @@ test('entry points route to the single-command guide and retain focused detail',
   assert.match(guide, /git clone https:\/\/github\.com\/Domestic0641\/openspec-governance-kit\.git/u);
   for (const phrase of ['Create a local Git project', 'Install into an existing clean project', 'recognized current installation']) assert.match(guide, new RegExp(phrase, 'u'));
   assert.match(await readFile('docs/release-readiness.md', 'utf8'), /\.\/osgk '\/absolute\/path\/to\/authorized-disposable-project'/u);
+});
+
+test('release ownership and exact supported selector stay coherent', async () => {
+  const release = await readFile('docs/release-readiness.md', 'utf8');
+  for (const pattern of [/project-owned procedure/u, /annotated tag `v0\.3\.0`/u, /git push origin refs\/tags\/v0\.3\.0:refs\/tags\/v0\.3\.0/u, /Do not run it unless the owner separately approves/u, /Never\n+force, push a branch, create a GitHub Release, publish a package, or deploy/u, /later superseding release tag/u]) assert.match(release, pattern);
+  for (const path of ['README.md', '.openspec-kit/README.md', '.openspec-kit/docs/getting-started.md', '.openspec-kit/docs/toolkit-installation.md']) assert.match(await readFile(path, 'utf8'), /v0\.3\.0/u, `${path} lacks supported tag`);
+  const upgrade = await readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8'); assert.match(upgrade, /not a latest-version resolver/u); assert.match(upgrade, /predecessor evidence/u); assert.match(upgrade, /`already-current`/u);
+  assert.doesNotMatch(guide, /(?:npm pack|GitHub Release|package registry)/iu);
 });
