@@ -7,4 +7,4 @@
 ## 2. Regression coverage
 
 - [x] 2.1 Extend focused improvement-organization coverage to require the disposition closure contract and absence of the formerly active evaluated-writing-quality directory.
-- [ ] 2.2 Run the focused regression test, strict OpenSpec validation, and diff checks; record the observed result.
+- [x] 2.2 Run the focused regression test, strict OpenSpec validation, and diff checks; record the observed result.

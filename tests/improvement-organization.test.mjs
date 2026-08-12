@@ -49,9 +49,11 @@ test('active improvement packets use the reviewed two-class migration', async ()
 
 test('capture and disposition contracts define intent, collisions, and dating', async () => {
   const skill = await readFile(path.join(root, '.agents/skills/osgk-improvement-capture/SKILL.md'), 'utf8');
+  const roadmap = await readFile(path.join(root, '.agents/skills/osgk-roadmap-develop/SKILL.md'), 'utf8');
+  const initiation = await readFile(path.join(root, '.agents/skills/osgk-change-initiate/SKILL.md'), 'utf8');
   const guide = await readFile(path.join(root, '.openspec-kit/docs/improvement-proposals.md'), 'utf8');
   const template = await readFile(path.join(root, '.openspec-kit/docs/templates/improvement-proposal.md'), 'utf8');
-  const contract = `${skill}\n${guide}`;
+  const contract = `${skill}\n${roadmap}\n${initiation}\n${guide}`;
 
   assert.match(contract, /Documentation and usability[\s\S]*intent test/);
   assert.match(contract, /repository-wide unique/);
@@ -60,6 +62,9 @@ test('capture and disposition contracts define intent, collisions, and dating', 
   assert.match(contract, /improvements\/bugs\/<short-description>\//);
   assert.match(contract, /disposition date/);
   assert.match(contract, /archive\/YYYY-MM-DD-<short-description>\//);
+  assert.match(contract, /remove the exact now-empty selected(?: active)? source directory/i);
+  assert.match(contract, /verif(?:y|ies) that it no\s+longer exists/i);
+  assert.match(contract, /stop without claiming or checkpointing a completed\n+disposition/i);
   assert.match(template, /^- \*\*Classification:\*\* `<feature \| bug>`$/m);
   assert.doesNotMatch(template, /^- \*\*(?:Date|Type):\*\*/m);
   assert.doesNotMatch(contract, /`maintenance` class|improvements\/maintenance\//);
@@ -77,6 +82,10 @@ test('existing archive packet topology remains unchanged', async () => {
   for (const [packet, files] of Object.entries(expected)) {
     assert.deepEqual((await readdir(path.join(improvements, 'archive', packet))).sort(), files);
   }
+  await assert.rejects(
+    stat(path.join(improvements, 'features/evaluated-writing-quality')),
+    { code: 'ENOENT' },
+  );
 });
 
 test('migration-affected repository-relative Markdown targets resolve', async () => {

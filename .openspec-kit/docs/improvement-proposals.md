@@ -100,7 +100,11 @@ An authorized disposition moves the packet intact to
 disposition date, not an active capture identity. The workflow adds
 `disposition.md`. The selected source packet is expected to exist; disposition
 stops if the same slug also exists in the other active class or if the exact
-archive destination already exists.
+archive destination already exists. After the intact move and disposition
+record, the workflow removes the exact now-empty selected source directory and
+verifies that it no longer exists. A nonempty or undeletable source directory
+is residual state: report it and stop without claiming or checkpointing a
+completed disposition.
 Existing archived packets remain historical records.
 
 See the flexible [proposal template](templates/improvement-proposal.md), the

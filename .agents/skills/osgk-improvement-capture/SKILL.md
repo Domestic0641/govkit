@@ -146,7 +146,11 @@ date, and adds `disposition.md` with that date, authority, disposition, and
 destination link. Before capture, fail closed if the candidate slug exists in
 either active class. Before disposition, permit the one selected source packet
 but fail closed if the same slug exists in the other active class or the exact
-archive destination exists.
+archive destination exists. After the intact move and disposition record,
+remove the exact now-empty selected source directory and verify that it no
+longer exists. If that directory remains nonempty or cannot be removed, report
+the exact residual state and stop without claiming or checkpointing a completed
+disposition.
 Deferral alone leaves it active.
 
 ## Governance Kit draft-PR route

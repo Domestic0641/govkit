@@ -7,7 +7,7 @@ implementation, or other lifecycle authority.
 - **Likely owner:** Governance Kit
 - **Status:** adopted for planning
 - **Disposition:** Owner approved standalone adoption into OpenSpec change
-  [`make-fresh-reader-conditional`](../../../openspec/changes/make-fresh-reader-conditional/proposal.md)
+  [`make-fresh-reader-conditional`](../../../openspec/changes/archive/2026-08-12-make-fresh-reader-conditional/proposal.md)
   on 2026-08-12. The change plan is canonical for detailed scope; this packet
   remains preserved advisory support and creates no implementation authority.
 

@@ -111,8 +111,11 @@ with exact values:
    combination, deferral, or rejection before any protected roadmap write.
    Adoption remains an owner decision. In the same authorized roadmap workflow, move an
    adopted intact packet to `improvements/archive/`, add its disposition and
-   roadmap locator, and link that archived support. Leave deferred and
-   unrelated packets unchanged.
+   roadmap locator, and link that archived support. Then remove the exact
+   now-empty selected active source directory and verify that it no longer
+   exists; if it remains nonempty or cannot be removed, report the residual
+   state and stop without claiming or checkpointing a completed disposition.
+   Leave deferred and unrelated packets unchanged.
 5. Before the first roadmap/support write, present the planning standard's
    protected-planning confirmation. For roadmap strategy, emphasize the
    objective, sequencing rationale, dependencies, boundaries, and next usable

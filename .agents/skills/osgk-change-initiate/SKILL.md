@@ -101,8 +101,11 @@ with these exact values:
    advisory input rather than approved requirements, design, or authority.
    Roadmap adoption routes through Roadmap Develop. For an owner-authorized
    standalone adoption, preserve the packet intact, then archive it with a
-   disposition and change locator and link that support from the plan. Leave
-   unrelated and deferred packets unchanged.
+   disposition and change locator and link that support from the plan. Remove
+   the exact now-empty selected active source directory and verify that it no
+   longer exists; if it remains nonempty or cannot be removed, report the
+   residual state and stop without claiming or checkpointing a completed
+   disposition. Leave unrelated and deferred packets unchanged.
 2. Before mutation admission, scaffolding, or a first-plan write, present the
    planning standard's protected-planning confirmation. For initiation, emphasize the
    problem, explored direction, important design decisions, proposed outcome,
