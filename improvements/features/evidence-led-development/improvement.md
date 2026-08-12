@@ -1,7 +1,6 @@
 # Evidence-led development and evidence-rich governance records
 
-- **Date:** 2026-08-12
-- **Type:** capability
+- **Classification:** feature
 - **Likely owner:** Governance Kit
 - **Status:** active
 

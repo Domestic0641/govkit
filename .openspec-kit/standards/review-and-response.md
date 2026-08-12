@@ -276,7 +276,7 @@ Complete the material review pass before returning one consolidated response.
 A finding never creates implementation, change, roadmap, or external scope by
 itself. Reject a nonblocking opportunity when it is not useful. Defer it when
 it may be useful but is not part of this result; deferral creates no active
-scope. Preserve it as a dated improvement packet only through exact
+scope. Preserve it as an active improvement packet only through exact
 local-write authority, or adopt it later through separately authorized roadmap
 or change work. Deferral alone creates neither a packet nor active scope.
 

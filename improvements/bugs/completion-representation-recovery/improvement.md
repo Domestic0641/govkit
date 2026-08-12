@@ -1,7 +1,6 @@
 # Completion representation recovery
 
-- **Date:** 2026-08-10
-- **Type:** enhancement
+- **Classification:** bug
 - **Likely owner:** Governance Kit
 - **Status:** active
 

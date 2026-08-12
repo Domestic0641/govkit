@@ -4,8 +4,7 @@ This is an advisory preserved packet. Completing it grants no roadmap, change,
 implementation, or other lifecycle authority.
 
 - **Title:** `<short result or opportunity>`
-- **Date:** `YYYY-MM-DD`
-- **Type:** `<defect | documentation | usability | enhancement | capability>`
+- **Classification:** `<feature | bug>`
 - **Likely owner:** `<project | Governance Kit | unresolved>`
 - **Status:** `active`
 

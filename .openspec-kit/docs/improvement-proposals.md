@@ -40,6 +40,15 @@ identity, proprietary content, and unrelated logs. If ownership or a claim
 cannot be established safely, it returns the smallest next investigation and
 does not force a destination.
 
+Active proposals use exactly two classifications. `feature` means new or
+improved capability; `bug` means correction of faulty, broken, misleading, or
+regressed behavior. Documentation and usability observations follow that intent
+test rather than creating more classes. Feature packets live at
+`improvements/features/<short-description>/` and bug packets at
+`improvements/bugs/<short-description>/`. The slug is the
+`<short-description>` path segment. It must be unique across both active
+directories, and capture stops on any collision.
+
 The proposal normally includes its evidence directly. Detailed evidence may
 use a separate file when that makes the proposal easier to use. An optional
 open-ended support brief can hold extensive research, brainstorming, rationale,
@@ -69,7 +78,9 @@ through a separately previewed and authorized branch, commit, push, and draft
 pull request. Capture never creates a GitHub Issue, merges, or activates
 roadmap, change, implementation, acceptance, release, or deployment scope.
 
-Once fidelity and proportionate validation pass, the agent stages only the
+The capture summary discloses the selected classification, exact date-free
+path, complete intended file set, and checkpoint effect before approval. Once
+fidelity and proportionate validation pass, the agent stages only the
 approved packet paths and creates the disclosed local `improvement:` commit
 through the same shared Operations checkpoint framework used by other writes.
 Separable unrelated changes remain unstaged. A later approved enhancement gets
@@ -83,6 +94,14 @@ change workflow. When it fits an active roadmap objective, the agent recommends
 Roadmap Develop or follows an exact handoff sequence you already authorized. A
 fit recommendation alone never starts Roadmap Develop. When several objectives
 credibly fit, it stops for selection. It never promotes itself.
+
+An authorized disposition moves the packet intact to
+`improvements/archive/YYYY-MM-DD-<short-description>/`; that date is the
+disposition date, not an active capture identity. The workflow adds
+`disposition.md`. The selected source packet is expected to exist; disposition
+stops if the same slug also exists in the other active class or if the exact
+archive destination already exists.
+Existing archived packets remain historical records.
 
 See the flexible [proposal template](templates/improvement-proposal.md), the
 optional [detailed-evidence template](templates/improvement-evidence.md), and

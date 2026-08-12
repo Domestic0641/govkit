@@ -3,8 +3,7 @@
 This is an advisory preserved packet. Completing it grants no roadmap, change,
 implementation, or other lifecycle authority.
 
-- **Date:** 2026-08-10
-- **Type:** usability
+- **Classification:** feature
 - **Likely owner:** Governance Kit
 - **Status:** active
 

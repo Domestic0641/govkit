@@ -189,7 +189,9 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(guide, /credentials, personal data, private project\n+identity/u);
   assert.match(skill, /`project`, `Governance Kit`, or\n+`unresolved`/u);
   assert.match(skill, /stop without a\n+packet write/u);
-  for (const phrase of ['defect', 'documentation', 'usability', 'enhancement', 'capability']) assert.match(proposal, new RegExp(phrase, 'u'));
+  assert.match(proposal, /Classification/u);
+  assert.match(proposal, /feature \| bug/u);
+  assert.doesNotMatch(proposal, /\*\*(?:Date|Type):\*\*/u);
   assert.match(proposal, /Keep evidence here by default/u);
   assert.match(proposal, /Exploration, ideas, and options/u);
   assert.match(proposal, /Recommendation and likely value/u);

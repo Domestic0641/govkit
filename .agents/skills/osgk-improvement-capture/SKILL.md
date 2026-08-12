@@ -19,8 +19,10 @@ and the change-boundary standard's
 [minimum-sufficiency rule](../../../.openspec-kit/standards/change-boundaries.md#choose-the-minimum-sufficient-result).
 Gather only relevant read-only evidence.
 
-Classify type as `defect`, `documentation`, `usability`, `enhancement`, or
-`capability`. Classify likely ownership as `project`, `Governance Kit`, or
+Classify the intended result as `feature` when it adds or improves capability,
+or `bug` when it corrects faulty, broken, misleading, or regressed behavior.
+Documentation and usability are subjects, not separate classes: classify them
+by that same intent test. Classify likely ownership as `project`, `Governance Kit`, or
 `unresolved`. Project behavior, configuration, policy, and product opportunity
 stay with that project's owner. Installed Kit behavior, distributed guidance,
 or reusable Kit capability may support Governance Kit ownership. If evidence
@@ -42,8 +44,12 @@ inspect and reason but must not create an OpenSpec change or artifact, mutate
 the project, or activate lifecycle scope. Preserve useful results in the
 proposal or optional support brief.
 
-Before proposing a new project packet, inspect active proposal titles,
-metadata, and summaries. Load only likely related packets. When the observation
+Before proposing a new project packet, inspect both active class directories
+for proposal titles, metadata, summaries, and the candidate slug—the
+`<short-description>` path segment. Active slugs
+are repository-wide unique across `features/` and `bugs/`; stop on a collision
+rather than overwriting or creating the same slug in the other class. Load only
+likely related packets. When the observation
 duplicates or materially strengthens one, discuss and recommend enhancing that
 packet instead of creating a competitor. Otherwise explain why a separate
 proposal is useful.
@@ -98,7 +104,8 @@ scope, or authority.
 Apply the shared durable-write confirmation rule. For Improvement Capture,
 lead with the evidence, limitations, recommendation, value, ownership, roadmap
 fit, and advisory status. Identify the exact owner and
-`improvements/YYYY-MM-DD-<short-description>/` path, name the intended files,
+`improvements/<features|bugs>/<short-description>/` date-free path, name the
+selected classification and intended files,
 state whether the write creates or enhances a proposal, and disclose all local
 effects, including one local checkpoint and its proposed
 `improvement: <short description>` message. Also state that capture grants no roadmap, change, implementation, or
@@ -134,8 +141,13 @@ shared procedure grants no branch, push, draft pull request, merge, promotion,
 lifecycle scope, implementation, or external effect.
 
 The packet remains active until an authorized workflow moves it intact to
-`improvements/archive/` and adds `disposition.md` with date, authority,
-disposition, and destination link. Deferral alone leaves it active.
+`improvements/archive/YYYY-MM-DD-<short-description>/`, using the disposition
+date, and adds `disposition.md` with that date, authority, disposition, and
+destination link. Before capture, fail closed if the candidate slug exists in
+either active class. Before disposition, permit the one selected source packet
+but fail closed if the same slug exists in the other active class or the exact
+archive destination exists.
+Deferral alone leaves it active.
 
 ## Governance Kit draft-PR route
 

@@ -1,7 +1,6 @@
 # Harness experiments
 
-- **Date:** 2026-08-10
-- **Type:** enhancement
+- **Classification:** feature
 - **Likely owner:** Governance Kit
 - **Status:** active
 

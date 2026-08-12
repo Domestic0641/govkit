@@ -18,7 +18,7 @@ Apply the [minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimu
 to the objective and candidate sequence. Keep only independently valuable,
 dependency-closed outcomes required for the next usable state. Retain their
 necessary safety, documentation, and proof; preserve useful optional work only
-through a separately authorized dated improvement packet.
+through a separately authorized active improvement packet.
 
 Use the [change-boundary standard](change-boundaries.md) to propose the
 smallest sequence that can reach the objective. Each item must still fit one

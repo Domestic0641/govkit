@@ -1,7 +1,6 @@
 # Enhanced project exploration
 
-- **Date:** 2026-08-10
-- **Type:** capability
+- **Classification:** feature
 - **Likely owner:** Governance Kit
 - **Status:** active
 
