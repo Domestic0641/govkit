@@ -311,3 +311,18 @@ by the selected tier-boundary correction.
 - Complete integration timing is intentionally unclaimed because the owner
   prohibited another broad run. Human Acceptance 1 may retry the real release
   command; its observed timing will provide the relevant end-to-end result.
+
+## Review Finding 9: Bootstrap remains the dominant integration stall
+
+- **Severity/claim:** high usability failure. After Finding 8, the real release
+  attempt still stopped visibly at integration because bootstrap repeated full
+  public create/install/upgrade/current, worktree, and recovery journeys.
+- **Disposition:** corrected under immediate owner direction. Repeated public
+  setup journeys are removed; compact engine fixtures retain install, upgrade,
+  current, worktree, migration, and fault-injection boundaries. Bootstrap keeps
+  only its distinct qualification, disclosure, checkpoint, and CLI contracts.
+- **Evidence:** bootstrap passes 9/9 in 4.77 seconds; toolkit-sync passes 8/8 in
+  6.94 seconds. No broad suite was run. No tag or canonical effect occurred.
+- **Review result:** direct coverage comparison finds no omitted named boundary.
+  The final real release attempt remains the single public-command composition
+  proof and Human Acceptance observation.

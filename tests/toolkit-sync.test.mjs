@@ -5,9 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  INSTALL_EXECUTION_SCHEMA, RUNTIME_HELP, assertUniquePaths, canonicalize,
+  ALREADY_CURRENT_SCHEMA, INSTALL_EXECUTION_SCHEMA, RUNTIME_HELP, assertUniquePaths, canonicalize,
   classify, containedGitEnv, installApply, installAssess, makePlan,
-  normalizeRepoPath, parseGithubIdentity, upgradeAssess, withOwnedCanary,
+  normalizeRepoPath, parseGithubIdentity, upgradeApply, upgradeAssess,
+  verifyInstalledCheckpoint, withOwnedCanary,
 } from '../.openspec-kit/bin/toolkit-sync.mjs';
 
 const contract = JSON.parse(await readFile('.openspec-kit/config/toolkit-fingerprints.json', 'utf8'));
@@ -57,6 +58,14 @@ async function makeFixture(base, remote = null) {
   return { source, target, bin, worktree };
 }
 
+function checkpoint(root, result, message) {
+  for (const path of result.changedPaths) run(root, 'git', 'add', '-A', '--', path);
+  const parent = run(root, 'git', 'rev-parse', 'HEAD').trim();
+  const stateBlob = result.checkpointCandidates.find(({ path }) => path === '.openspec-kit/install-state.json').blob;
+  commitAll(root, message);
+  return verifyInstalledCheckpoint({ targetRoot: root, expectedParent: parent, expectedPaths: result.changedPaths, expectedStateBlob: stateBlob });
+}
+
 function input(fixture, extra = {}) { return { sourceRoot: fixture.source, targetRoot: fixture.target, assessedAt: '2026-08-09T00:00:00.000Z', canary, topology: { kind: 'direct' }, ...extra }; }
 
 async function withFakeOpenSpec(fixture, action) {
@@ -93,6 +102,37 @@ test('paths, canary cleanup, runtime help, and inherited Git containment fail cl
   try { await withOwnedCanary(parent, async (root) => mkdir(join(root, 'generated'))); await assert.rejects(() => withOwnedCanary(parent, async (root) => { await rm(root, { recursive: true }); await symlink(parent, root); }), /canary-identity-changed/); } finally { await rm(parent, { recursive: true, force: true }); }
   assert.equal(RUNTIME_HELP, 'npm install --global @fission-ai/openspec@1.8.0');
   const old = process.env.GIT_DIR; process.env.GIT_DIR = '/tmp/hostile'; try { assert.equal(containedGitEnv().GIT_DIR, undefined); } finally { old === undefined ? delete process.env.GIT_DIR : process.env.GIT_DIR = old; }
+});
+
+test('engine lifecycle covers install, upgrade, and already-current once', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-engine-lifecycle-'));
+  try {
+    const fixture = await makeFixture(base);
+    await withFakeOpenSpec(fixture, async () => {
+      const installPlan = await installAssess(input(fixture));
+      checkpoint(fixture.target, await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId }), 'install kit');
+      await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release two\n'); commitAll(fixture.source, 'release two');
+      const upgradePlan = await upgradeAssess(input(fixture, { assessedAt: '2026-08-10T00:00:00.000Z' }));
+      checkpoint(fixture.target, await upgradeApply({ ...input(fixture, { assessedAt: '2026-08-10T00:00:00.000Z' }), executionPlanId: upgradePlan.executionPlanId, publicPlanId: upgradePlan.publicPlanId }), 'upgrade kit');
+      const current = await upgradeAssess(input(fixture, { assessedAt: '2026-08-11T00:00:00.000Z' }));
+      assert.deepEqual({ schema: current.schema, status: current.status }, { schema: ALREADY_CURRENT_SCHEMA, status: 'already-current' });
+    });
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
+
+test('engine worktree boundary preserves the primary checkout', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-engine-worktree-'));
+  try {
+    const fixture = await makeFixture(base); const baseline = run(fixture.target, 'git', 'rev-parse', 'HEAD').trim();
+    const topology = { kind: 'worktree', root: fixture.worktree, branch: 'refs/heads/codex/toolkit-test' };
+    await withFakeOpenSpec(fixture, async () => {
+      const plan = await installAssess(input(fixture, { topology }));
+      const result = await installApply({ ...input(fixture, { topology }), executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId });
+      checkpoint(fixture.worktree, result, 'install in worktree');
+    });
+    assert.equal(run(fixture.target, 'git', 'rev-parse', 'HEAD').trim(), baseline);
+    assert.equal(run(fixture.target, 'git', 'status', '--porcelain=v1'), '');
+  } finally { await rm(base, { recursive: true, force: true }); }
 });
 
 test('v1 predecessor graph requires authoritative evidence, exact ancestry, and unchanged managed surfaces', async () => {

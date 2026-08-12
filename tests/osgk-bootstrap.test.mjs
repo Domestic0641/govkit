@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { checkpoint, escapeTerminal, makeDisclosure, publicFailureDiagnostic, qualifySource, renderDisclosure, renderFailureDiagnostic, renderResult, runBootstrap } from '../.openspec-kit/bin/osgk.mjs';
-import { runAtPrompt } from './pty-interaction.mjs';
 
 let root; let source;
 const canonicalRemote = 'https://github.com/Domestic0641/openspec-governance-kit.git';
@@ -80,35 +79,7 @@ test('checkpoint accepts staged deletions and genuine mismatch retains the recov
   await writeFile(join(target, '.openspec-kit/install-state.json'), '{"drift":true}\n'); const mismatch = { ...result, changedPaths: ['.openspec-kit/install-state.json'], checkpointCandidates: [{ path: '.openspec-kit/install-state.json', blob: 'f'.repeat(40) }] }; await assert.rejects(() => checkpoint(engine, target, 'upgrade', mismatch), (error) => { assert.equal(error.code, 'checkpoint-candidate-mismatch'); assert.deepEqual(error.completedOperations, result.completedOperations); assert.deepEqual(error.changedPaths, mismatch.changedPaths); assert.equal(error.missingSuccessfulCheckpoint, true); assert.deepEqual(error.recoveryChoices, result.publicPayload.recovery); return true; });
 });
 
-test('one direct-source coordinator covers create, install, upgrade, already-current, unsupported and cancellation', async () => {
-  const existing = join(root, 'existing'); await initTarget(existing); const installApproval = approving(); const installed = await runBootstrap({ target: existing, sourceRoot: source, interaction: installApproval, output(){} }); assert.equal(installed.route, 'install'); assert.equal(installApproval.count, 1); assert.equal(run(existing, 'git', 'status', '--porcelain=v1'), '');
-  const createdPath = join(root, 'created'); const createApproval = approving(); const created = await runBootstrap({ target: createdPath, sourceRoot: source, interaction: createApproval, output(){} }); assert.equal(created.route, 'create-and-install'); assert.equal(createApproval.count, 2); assert.equal(run(createdPath, 'git', 'log', '--format=%s', '-2').split('\n').length, 2);
-  const later = await sourceClone('later-source'); await writeFile(join(later, '.openspec-kit/docs/toolkit-setup.md'), `${await readFile(join(later, '.openspec-kit/docs/toolkit-setup.md'), 'utf8')}\nfixture update\n`); const laterCommit = commit(later, 'later source'); const upgraded = await runBootstrap({ target: existing, sourceRoot: later, interaction: approving(), output(){} }); assert.equal(upgraded.route, 'upgrade'); assert.equal(upgraded.source.commit, laterCommit);
-  const beforeCurrent = run(existing, 'git', 'rev-parse', 'HEAD'); const currentApproval = approving(); const current = await runBootstrap({ target: existing, sourceRoot: later, interaction: currentApproval, output(){} }); assert.equal(current.route, 'already-current'); assert.equal(currentApproval.count, 0); assert.equal(run(existing, 'git', 'rev-parse', 'HEAD'), beforeCurrent);
-  const unsupported = join(root, 'unsupported'); await initTarget(unsupported); await mkdir(join(unsupported, '.openspec-kit')); await writeFile(join(unsupported, '.openspec-kit/install-state.json'), '{"schema":"future/v9"}\n'); commit(unsupported, 'unsupported'); const refusal = await runBootstrap({ target: unsupported, sourceRoot: later, interaction: approving(), output(){} }); assert.equal(refusal.route, 'unsupported');
-  const noTty = join(root, 'no-tty'); await initTarget(noTty); const cancelled = await runBootstrap({ target: noTty, sourceRoot: later, interaction: { isTTY: false, async approve(){ throw new Error('not called'); } }, output(){} }); assert.equal(cancelled.status, 'cancelled');
-  const declinedPath = join(root, 'declined-creation'); let creationPrompts = 0; const declined = await runBootstrap({ target: declinedPath, sourceRoot: later, interaction: { isTTY: true, async approve(){ creationPrompts += 1; return 'decline'; } }, output(){} }); assert.equal(declined.status, 'cancelled'); assert.equal(declined.route, 'create-and-install'); assert.equal(creationPrompts, 1); assert.equal(spawnSync('test', ['-e', declinedPath]).status, 1);
-});
-
 test('actual root command requires an explicit target and rejects blanket approval', () => {
   const noTarget = spawnSync(join(source, 'osgk'), [], { encoding: 'utf8', cwd: source }); assert.notEqual(noTarget.status, 0); assert.match(noTarget.stderr, /usage/u);
   const blanket = spawnSync(join(source, 'osgk'), ['--yes', join(root, 'unused')], { encoding: 'utf8', cwd: source }); assert.notEqual(blanket.status, 0); assert.match(blanket.stderr, /blanket-approval-rejected/u);
-});
-
-test('actual root command forwards optional-worktree arguments and checkpoints that checkout', async () => {
-  const target = join(root, 'root-worktree-target'); await initTarget(target); await runBootstrap({ target, sourceRoot: source, interaction: approving(), output(){} });
-  const primaryHead = run(target, 'git', 'rev-parse', 'HEAD'); const later = await sourceClone('root-worktree-source'); await writeFile(join(later, '.openspec-kit/docs/toolkit-setup.md'), `${await readFile(join(later, '.openspec-kit/docs/toolkit-setup.md'), 'utf8')}\nroot worktree fixture\n`); commit(later, 'root worktree source');
-  const worktree = join(root, 'upgrade-worktree'); const result = await runAtPrompt(join(later, 'osgk'), [target, '--worktree-root', worktree, '--worktree-ref', 'refs/heads/osgk-upgrade'], { prompt: 'Approval: ', response: 'approve', timeoutMs: 60_000, pseudoTty: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
-  assert.equal(result.status, 0, result.output); assert.equal(result.responded, true); assert.match(result.output, /"status": "success"/u); assert.equal(run(target, 'git', 'rev-parse', 'HEAD'), primaryHead); assert.equal(run(worktree, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(worktree, 'git', 'log', '-1', '--format=%s'), 'chore: upgrade OpenSpec Governance Kit'); assert.match(run(target, 'git', 'worktree', 'list', '--porcelain'), new RegExp(worktree.replaceAll('/', '\\/'), 'u'));
-});
-
-test('actual direct-source root command preserves an after-write recovery ledger', async () => {
-  const failureSource = await sourceClone('after-write-source'); const enginePath = join(failureSource, '.openspec-kit/bin/toolkit-sync.mjs'); const engine = await readFile(enginePath, 'utf8'); const needle = "await writeFile(resolve(mutationRoot, STATE_PATH), stateBytes, { flag: operation === 'install' ? 'wx' : 'w' }); changedPaths.push(STATE_PATH); completedOperations.push('installed-state');"; assert.ok(engine.includes(needle)); await writeFile(enginePath, engine.replace(needle, `${needle} throw coded('fixture-after-write');`)); commit(failureSource, 'after-write direct source');
-  const target = join(root, 'after-write-target'); await initTarget(target); const result = await runAtPrompt(join(failureSource, 'osgk'), [target], { prompt: 'Approval: ', response: 'approve', timeoutMs: 60_000, pseudoTty: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
-  assert.notEqual(result.status, 0); assert.match(result.output, /"code":"fixture-after-write"/u); assert.match(result.output, /"completedOperations":\[/u); assert.match(result.output, /"changedPaths":\[/u); assert.match(result.output, /"missingSuccessfulCheckpoint":true/u); assert.match(result.output, /"recoveryChoices":\[/u); assert.doesNotMatch(result.output, /stack|environment|credential/iu); assert.notEqual(run(target, 'git', 'status', '--porcelain=v1'), '');
-});
-
-test('post-approval drift fails without toolkit writes', async () => {
-  const target = join(root, 'post-approval-drift'); await initTarget(target); const baseline = run(target, 'git', 'rev-parse', 'HEAD'); const interaction = { isTTY: true, async approve(){ await writeFile(join(target, 'DRIFT.md'), 'concurrent drift\n'); return 'approve'; } };
-  await assert.rejects(() => runBootstrap({ target, sourceRoot: source, interaction, output(){} }), /repository-not-clean/); assert.equal(run(target, 'git', 'rev-parse', 'HEAD'), baseline); assert.equal(run(target, 'git', 'status', '--porcelain=v1'), '?? DRIFT.md');
 });

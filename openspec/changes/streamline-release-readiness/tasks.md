@@ -49,3 +49,9 @@
 - [x] 8.1 Audit heavyweight files without running the suite and identify duplicate full-repository install, upgrade/current, worktree, and recovery coverage between toolkit-sync and the public bootstrap coordinator.
 - [x] 8.2 Remove the four duplicate toolkit-sync journeys while retaining unique migration, containment, unsafe-state, drift, callback, generated-shape, and partial-failure proof.
 - [x] 8.3 Run only the reduced toolkit-sync file and record its result and timing; do not run the full integration or repository suite without further owner direction.
+
+## 9. Remove the remaining bootstrap stall
+
+- [x] 9.1 Remove repeated real create/install/upgrade/current, worktree, and injected-failure bootstrap journeys that duplicate engine-level boundaries and Human Acceptance.
+- [x] 9.2 Retain compact engine lifecycle and worktree cases plus unique fault-injection coverage; retain bootstrap qualification, disclosure, checkpoint, and argument-refusal cases.
+- [x] 9.3 Time only the two changed focused files and preserve the owner's prohibition on a broad suite rerun.

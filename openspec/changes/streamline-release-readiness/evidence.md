@@ -267,6 +267,24 @@ Required after Automated Evidence 4 and before Change Complete.
 - No production behavior, publication authority, tag, or canonical state
   changed.
 
+### Bootstrap stall removal
+
+- The real remaining bottleneck was `osgk-bootstrap`, not toolkit-sync alone.
+  One case performed create, install, upgrade, already-current, unsupported,
+  and two cancellation journeys; two more spawned full public-command worktree
+  and injected after-write installations. These repeated full OpenSpec setup.
+- Removed those repeated public-command journeys. Bootstrap retains nine unique
+  source-qualification, containment, disclosure, checkpoint/recovery-contract,
+  and CLI-refusal cases and passes 9/9 in 4.77 seconds.
+- Added compact engine fixtures for install -> upgrade -> already-current and
+  optional worktree behavior. Together with unique migration and fault
+  injection, toolkit-sync passes 8/8 in 6.94 seconds.
+- Node runs the integration files concurrently, so the prior greater-than-three-
+  minute integration phase is expected to be bounded by the slowest reduced
+  file at about seven seconds on this environment, not the sum of file times.
+  No complete tier was run; the next real release attempt is the end-to-end
+  observation.
+
 ### Automatic version-selection execution
 
 - `./osgk-release` now accepts no positional tag, defaults to the minor policy,
