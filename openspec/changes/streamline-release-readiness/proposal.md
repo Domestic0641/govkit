@@ -10,8 +10,10 @@ full suite and interactive fixtures use fixed sleeps.
 - Add one project-owned root command, `./osgk-release <explicit-tag>`, as the
   executable entry point for release preparation and later approved
   publication/verification.
-- Run each required validation and test once, replace fixed-delay interaction
-  fixtures with event-driven synchronization, and report concise phase timing.
+- Separate a fast default repository suite from heavyweight integration and
+  release qualification, run each selected validation and test once, replace
+  fixed-delay interaction fixtures with event-driven synchronization, and
+  report concise phase timing.
 - Preserve full diagnostics on failure while keeping successful output brief.
 - Have the command prepare and verify an unpublished local annotated candidate,
   stop at independent review and exact owner publication authority, and resume
@@ -51,8 +53,10 @@ None.
 ### Automated Evidence 1: Unique checks remove measured friction
 
 - **Check:** Compare before/after phase timings and exact test-file inventory.
-- **Expected result:** Every required test remains exactly once and fixed sleeps
-  disappear; improvement comes from deduplication/events, not omitted proof.
+- **Expected result:** The default suite completes within 30 seconds on the
+  reference environment; heavyweight integration runs only in its explicit
+  tier; release qualification retains mapped complete risk coverage exactly
+  once; fixed sleeps disappear.
 - **Negative result:** Missing/repeated coverage or unexplained delay blocks.
 - **Timing/limitation:** Before review; timings are machine-specific.
 

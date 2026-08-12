@@ -183,3 +183,29 @@ Required after Automated Evidence 4 and before Change Complete.
   rerun 115/115 (or the then-current unique inventory), execute one disposable
   one-command tagged-clone preparation, confirm exact local tag identity and
   cleanup, and verify no canonical effect. All other proof is preserved.
+
+## Owner-directed suite tiering
+
+- Baseline: the monolithic 115-case suite took 214,623 ms on the reference
+  environment. Its cost was dominated by real clone/install/upgrade/worktree/
+  recovery journeys in `openspec-archive-transaction`, `osgk-bootstrap`, and
+  `toolkit-sync`.
+- Fast default: `./osgk-test` runs 12 deterministic contract,
+  documentation, policy, preflight, release-coordinator, and repository tests.
+  It passed 88/88 in 21.71 seconds, a 90% wall-clock reduction and below the
+  30-second reference target.
+- Heavy integration: `./osgk-test --integration` runs the three real
+  archive/bootstrap/sync files. It passed 27/27 in 193.45 seconds. This cost is
+  now explicit and is not paid for ordinary repository feedback.
+- `scripts/test-inventory.mjs` is the single tier map. Its validator and the
+  release-command inventory test prove both tiers are nonempty, disjoint, and
+  compose all 15 test files exactly once. `osgk-release` runs fast then
+  integration inside the disposable candidate clone before tag transfer.
+- Named coverage remains: OpenSpec transaction/rollback in archive integration;
+  full source qualification/install/upgrade/worktree/recovery in bootstrap;
+  toolkit mutation/containment/checkpoint behavior in sync; all remaining
+  deterministic contracts and release safety in the fast tier.
+- No heavyweight test was deleted or weakened. The implementation does not yet
+  share mutable target fixtures because isolation is part of their recovery
+  proof; further reduction of the 193-second release-only tier requires a
+  separately evidenced fixture refactor, not omission.

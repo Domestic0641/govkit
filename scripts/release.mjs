@@ -3,30 +3,16 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
+import { ALL_TEST_FILES, FAST_TEST_FILES, INTEGRATION_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
 
-export const REQUIRED_TEST_FILES = Object.freeze([
-  'tests/adaptive-confirmations.test.mjs',
-  'tests/codex-current-config.test.mjs',
-  'tests/distribution-boundary.test.mjs',
-  'tests/first-usable-release.test.mjs',
-  'tests/governed-review-selection.test.mjs',
-  'tests/guidance-evaluation-harness.test.mjs',
-  'tests/improvement-organization.test.mjs',
-  'tests/openspec-archive-transaction.test.mjs',
-  'tests/openspec-documentation.test.mjs',
-  'tests/openspec-feature-policy.test.mjs',
-  'tests/openspec-preflight.test.mjs',
-  'tests/osgk-bootstrap.test.mjs',
-  'tests/release-command.test.mjs',
-  'tests/toolkit-documentation.test.mjs',
-  'tests/toolkit-sync.test.mjs',
-]);
+export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
 
 export const RELEASE_CHECKS = Object.freeze([
   { name: 'OpenSpec version', command: 'openspec', args: ['--version'], expect: /^1\.8\.0\s*$/u },
   { name: 'accepted specifications', command: 'openspec', args: ['validate', '--specs', '--strict', '--json'] },
   { name: 'active changes', command: 'openspec', args: ['validate', '--changes', '--strict', '--json'] },
-  { name: 'project tests', command: process.execPath, args: ['--test', ...REQUIRED_TEST_FILES] },
+  { name: 'fast tests', command: process.execPath, args: ['--test', ...FAST_TEST_FILES] },
+  { name: 'integration tests', command: process.execPath, args: ['--test', ...INTEGRATION_TEST_FILES] },
   { name: 'diff integrity', command: 'git', args: ['diff', '--check'] },
 ]);
 
@@ -90,6 +76,7 @@ export async function inspectSource(cwd, tag, { remote = 'origin' } = {}) {
 }
 
 export async function runChecks(cwd, { checks = RELEASE_CHECKS, output = console.log } = {}) {
+  validateTestInventory();
   const seenTests = checks.flatMap((phase) => phase.command === process.execPath && phase.args[0] === '--test' ? phase.args.slice(1) : []);
   if (seenTests.length && (new Set(seenTests).size !== seenTests.length || seenTests.length !== REQUIRED_TEST_FILES.length || REQUIRED_TEST_FILES.some((file) => !seenTests.includes(file)))) throw releaseError('release-check-inventory-invalid');
   const timings = [];

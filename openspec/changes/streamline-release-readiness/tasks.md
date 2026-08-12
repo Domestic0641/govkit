@@ -28,3 +28,11 @@
 - [x] 5.2 Compare corrected timings with the recorded baseline, explain remaining cost by phase, and prove reduced delay comes from deduplication/event-driven coordination rather than omitted coverage.
 - [x] 5.3 Exercise one-command preparation for an explicit later unpublished annotated tag in an owned local release environment and record Automated Evidence 1–3 with exact refs, commit/tree, results, limitations, cleanup, and absence of canonical effects.
 - [x] 5.4 Preserve Human Acceptance 1 for one-command usability, Human Acceptance 2 for exact later tag publication, Automated Evidence 4 for fresh canonical verification, and Human Acceptance 3 before completion.
+
+## 6. Correct disproportionate suite latency
+
+- [x] 6.1 Measure per-file runtime and map every existing test file and named release risk to fast, integration, or final real-journey proof.
+- [x] 6.2 Add explicit default and integration test entry points; keep the default suite below 30 seconds on the reference environment and prevent tier overlap.
+- [x] 6.3 Separate repeated heavyweight setup journeys into the integration tier while preserving isolated mutation/recovery targets and every named failure mode.
+- [x] 6.4 Update the release command and documentation to run the fast tier once, integration once, and one final real candidate journey; add tests for tier coverage and uniqueness.
+- [x] 6.5 Record before/after timings, run both tiers, strict OpenSpec validation, and `git diff --check`; preserve the disposable preparation rerun plus later publication and Human Acceptance gates for bounded Change Review.

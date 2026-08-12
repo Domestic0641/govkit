@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, validateTag } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
+import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
 
 let root;
 function run(cwd, command, ...args) { return execFileSync(command, args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' } }).trim(); }
@@ -22,7 +23,7 @@ after(async () => { await rm(root, { recursive: true, force: true }); });
 
 test('inventory contains every test once and rejects duplicate scheduling', async () => {
   const scheduled = RELEASE_CHECKS.flatMap((phase) => phase.args[0] === '--test' ? phase.args.slice(1) : []);
-  assert.deepEqual(scheduled, REQUIRED_TEST_FILES); assert.equal(new Set(scheduled).size, scheduled.length);
+  assert.deepEqual(scheduled, [...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]); assert.deepEqual(scheduled, REQUIRED_TEST_FILES); assert.equal(new Set(scheduled).size, scheduled.length);
   await assert.rejects(() => runChecks(process.cwd(), { checks: [{ name: 'duplicate', command: process.execPath, args: ['--test', ...REQUIRED_TEST_FILES, REQUIRED_TEST_FILES[0]] }], output() {} }), /release-check-inventory-invalid/u);
 });
 

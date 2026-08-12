@@ -133,3 +133,19 @@ only; it grants no implementation, tag, push, publication, or acceptance.
   is coherent, complete, Apply-ready, and `stable`. Change Execute requires a
   separate explicit owner invocation; stability grants no implementation or
   publication authority.
+
+## Owner-directed performance correction
+
+- **Source:** During bounded delivery review, the owner rejected the roughly
+  3.5-minute repository-wide suite and directed that tiering be completed
+  inside this change.
+- **Protected meaning changed:** ordinary feedback becomes a fast default
+  suite targeting under 30 seconds; heavyweight setup journeys move to an
+  explicit integration tier; release qualification composes each tier once
+  plus one real candidate journey.
+- **Protected meaning preserved:** every named release risk remains proved;
+  immutable-tag, authority, contained-push, recovery, OpenSpec, distribution,
+  documentation, and acceptance controls remain intact.
+- **Class/route:** accepted plan correction with no roadmap effect. Change
+  Update returns to bounded Plan Review, then execution resumes under the
+  owner's current direction and returns to Change Review.

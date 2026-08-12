@@ -11,6 +11,12 @@ From a normal clean full clone with exact OpenSpec 1.8.0, run:
 ./osgk-release <explicit-tag>
 ```
 
+For ordinary development feedback, run `./osgk-test`; it excludes repeated
+clone/install/upgrade/worktree/recovery journeys and targets under 30 seconds
+on the reference environment. Run `./osgk-test --integration` when changing
+those heavyweight paths. Release preparation runs both tiers once before the
+candidate tag is transferred from its disposable qualification clone.
+
 The tag is mandatory and must look like `v1.2.3`; the command never discovers
 or increments a version. It validates complete source history and clean state,
 then runs these timed phases: OpenSpec version, strict accepted specifications,

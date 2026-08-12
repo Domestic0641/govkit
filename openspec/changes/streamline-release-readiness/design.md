@@ -62,6 +62,20 @@ is retained and emitted for a failing phase.
 This removes duplication without reducing coverage. Tests verify inventory
 uniqueness and prove every required file is present.
 
+### Separate fast feedback from release qualification
+
+The ordinary repository suite runs deterministic contract, documentation,
+policy, preflight, and release-coordinator tests and targets less than 30
+seconds on the reference environment. Heavyweight setup tests that repeatedly
+clone repositories, generate integrations, install, upgrade, create worktrees,
+or exercise recovery live in an explicit integration tier.
+
+Release qualification runs the fast tier once, then one focused integration
+inventory. Repeated setup journeys may share only immutable prepared source
+fixtures; each mutation or recovery risk retains an isolated target. One final
+real `osgk` candidate journey proves end-to-end composition. A checked mapping
+binds every test file and named release risk to exactly one tier.
+
 ### Replace PTY sleeps with output-triggered interaction
 
 Interactive root-command tests spawn the child process and wait for the actual
@@ -108,8 +122,9 @@ and requires fresh immediate confirmation for every mutation.
 ## Evidence and Acceptance
 
 - **Automated Evidence 1:** benchmark current and corrected release checks;
-  record phase timings, unique test inventory, and the removed fixed-delay
-  floor without promising a machine-independent absolute runtime.
+  record default, integration, and end-to-end timings, tier coverage, unique
+  inventory, and the removed fixed-delay floor. Require the default suite to
+  complete within 30 seconds on the reference environment.
 - **Automated Evidence 2:** exercise prepare success, phase failure, existing
   local/canonical tag refusal, dirty source, invalid tag, and no-authority stop
   in disposable repositories with no canonical writes.

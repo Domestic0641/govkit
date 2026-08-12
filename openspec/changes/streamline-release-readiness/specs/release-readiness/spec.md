@@ -41,10 +41,13 @@ fresh canonical-clone proof, or final Human Acceptance.
 Release-readiness automation SHALL use observable readiness or process events
 instead of fixed-duration sleeps for interactive test coordination wherever the
 system exposes such an event. The release command SHALL maintain one explicit
-nonduplicative test selection so focused confidence and the complete required
-coverage do not rerun the same test file merely because separate documented
-commands overlap. Any retained wait or repeated test SHALL have a documented
-risk-based reason and bounded timeout.
+nonduplicative tiered test selection: a fast default repository suite,
+heavyweight integration qualification, and one final real release journey.
+The default suite SHALL exclude repeated clone/install/upgrade/worktree/recovery
+journeys and target completion within 30 seconds on the reference environment.
+The release path SHALL retain mapped complete risk coverage without rerunning
+the same test file merely because tiers overlap. Any retained wait or repeated
+test SHALL have a documented risk-based reason and bounded timeout.
 
 #### Scenario: Interactive fixture becomes ready early
 - **WHEN** the child process exposes the expected approval prompt before its timeout
@@ -53,6 +56,14 @@ risk-based reason and bounded timeout.
 #### Scenario: Required test inventory overlaps
 - **WHEN** focused and broader release-check groups contain the same test file
 - **THEN** the release command schedules that file once while retaining the intended aggregate coverage
+
+#### Scenario: Maintainer requests ordinary repository feedback
+- **WHEN** a maintainer runs the documented default test command
+- **THEN** deterministic repository coverage runs without heavyweight setup journeys and completes within 30 seconds on the reference environment
+
+#### Scenario: Release qualification needs heavyweight proof
+- **WHEN** the release command qualifies a candidate
+- **THEN** it runs the fast tier once, the mapped integration tier once, and one real candidate journey while preserving every named release risk
 
 #### Scenario: Readiness never arrives
 - **WHEN** an interactive fixture does not expose the expected event within its bounded timeout
