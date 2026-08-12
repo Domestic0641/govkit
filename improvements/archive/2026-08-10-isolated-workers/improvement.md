@@ -37,6 +37,6 @@ before isolation is assumed necessary.
 ## Supporting material and boundaries
 
 See this packet's [support brief](support-brief.md), the preserved
-[catalog](../../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evidence-gated-isolated-planning-and-execution-workers),
-and the complete preserved [source brief](../../2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evidence-gated-isolated-planning-and-execution-workers).
+[catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evidence-gated-isolated-planning-and-execution-workers),
+and the complete preserved [source brief](../2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evidence-gated-isolated-planning-and-execution-workers).
 Zero non-review workers remains a valid outcome.

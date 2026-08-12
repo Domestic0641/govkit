@@ -35,4 +35,4 @@ fit.
 Stop for ambiguous, undecodable, or potentially semantic changes. Never use
 this route to repair deltas, plans, implementation, roadmap meaning, or archive
 content. See the preserved
-[catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#bounded-representation-recovery-during-change-completion).
+[catalog](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#bounded-representation-recovery-during-change-completion).

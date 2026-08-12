@@ -42,4 +42,4 @@ Do not promise parity, expand profile mappings, introduce non-review workers,
 or activate product work from an experiment alone. See the archived
 [isolated-worker proposal](../archive/2026-08-10-isolated-workers/improvement.md)
 and the preserved
-[catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#prime-agent-and-harness-experiments).
+[catalog](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#prime-agent-and-harness-experiments).

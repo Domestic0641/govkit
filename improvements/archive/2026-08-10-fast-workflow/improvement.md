@@ -35,5 +35,5 @@ cost without another lifecycle route.
 ## Supporting material and boundaries
 
 See this packet's [support brief](support-brief.md), the preserved
-[catalog](../../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#explicit-fast-workflow-for-small-changes),
-and the complete preserved [source brief](../../2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#explicit-fast-workflow-for-small-changes).
+[catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#explicit-fast-workflow-for-small-changes),
+and the complete preserved [source brief](../2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#explicit-fast-workflow-for-small-changes).

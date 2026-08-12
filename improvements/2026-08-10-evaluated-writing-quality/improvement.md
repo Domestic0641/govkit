@@ -87,8 +87,8 @@ this outcome.
 - Detailed evidence: [evidence.md](evidence.md)
 - Extended rationale, trade-offs, and phasing: [support-brief.md](support-brief.md)
 - Preserved source material:
-  [catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evaluated-writing-quality-for-codex-authored-governance-documentation)
-  and [source brief](../2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evaluated-writing-quality-for-codex-authored-governance-documentation)
+  [catalog](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evaluated-writing-quality-for-codex-authored-governance-documentation)
+  and [source brief](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evaluated-writing-quality-for-codex-authored-governance-documentation)
 
 ## Boundaries and limitations
 

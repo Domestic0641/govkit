@@ -36,6 +36,6 @@ in-context and upstream-composition route.
 ## Supporting material and boundaries
 
 See this packet's [support brief](support-brief.md), the preserved
-[catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#rebuild-enhanced-project-exploration-after-v01),
-and the complete preserved [source brief](../2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#rebuild-project-exploration-after-v01).
+[catalog](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#rebuild-enhanced-project-exploration-after-v01),
+and the complete preserved [source brief](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#rebuild-project-exploration-after-v01).
 Do not restore, repair, archive, complete, or execute the abandoned plan.

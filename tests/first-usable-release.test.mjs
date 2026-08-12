@@ -348,12 +348,20 @@ test('Future Ideas migration preserves every source byte and maps each active id
   const base = 'cf52db0a91bf0d8cbaa0653a7123d67dbbff9af2';
   for (const name of ['future-ideas.md', 'future-ideas-brief.md']) {
     const before = execFileSync('git', ['show', `${base}:roadmaps/${name}`], { encoding: 'utf8' });
-    const after = await read(`improvements/2026-08-10-legacy-future-ideas-migration/references/${name}`);
+    const after = await read(`improvements/archive/2026-08-10-legacy-future-ideas-migration/references/${name}`);
     assert.equal(after, before, name);
   }
-  const mapping = await read('improvements/2026-08-10-legacy-future-ideas-migration/improvement.md');
+  const mapping = await read('improvements/archive/2026-08-10-legacy-future-ideas-migration/improvement.md');
   assert.equal((mapping.match(/^-/gmu) ?? []).length, 15); // five metadata/result bullets plus ten mapped ideas
-  const active = (await readdir('improvements', { withFileTypes: true })).filter((entry) => entry.isDirectory() && !['archive', '2026-08-10-legacy-future-ideas-migration'].includes(entry.name));
+  const legacyActiveNames = new Set([
+    '2026-08-10-cli-assistance',
+    '2026-08-10-completion-representation-recovery',
+    '2026-08-10-enhanced-project-exploration',
+    '2026-08-10-evaluated-writing-quality',
+    '2026-08-10-harness-experiments',
+    '2026-08-10-variant-upgrades',
+  ]);
+  const active = (await readdir('improvements', { withFileTypes: true })).filter((entry) => entry.isDirectory() && legacyActiveNames.has(entry.name));
   assert.equal(active.length, 6);
   const briefNames = new Set([
     '2026-08-10-cli-assistance',
