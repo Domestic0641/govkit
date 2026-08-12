@@ -100,13 +100,16 @@ test('shared improvement procedure has one owner and thin exact-anchor consumers
 
   assert.match(standard, /^# Improvement proposals$/m);
   assert.match(standard, /^## Classify the proposal and likely owner$/m);
+  assert.match(standard, /^## Gather evidence and research proportionally$/m);
   assert.match(standard, /^## Adopt or disposition a packet intact$/m);
   assert.match(standard, /^### Close and verify the exact active source$/m);
   assert.match(standard, /^## Consumer responsibilities$/m);
   for (const skill of skills) {
     assert.match(skill, /standards\/improvement-proposals\.md#/);
   }
-  assert.match(skills[0], /review is always context-integrated/);
+  assert.match(skills[0], /^## 2\. Gather evidence and research$/m);
+  assert.match(skills[0], /research-and-decisions\.md#research-and-decisions/);
+  assert.match(skills[0], /This review is always context-integrated/);
   assert.match(skills[1], /adoption remains an owner decision/i);
   assert.match(skills[2], /Roadmap\s+adoption routes through Roadmap Develop/);
   assert.match(guide, /## What to ask for/);

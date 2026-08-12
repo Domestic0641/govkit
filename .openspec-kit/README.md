@@ -92,9 +92,11 @@ Ask the agent to use
 [Improvement Capture](../.agents/skills/osgk-improvement-capture/SKILL.md) when
 project use reveals a defect or an opportunity to improve documentation,
 usability, features, or capability. It investigates proportionally, develops
-ideas and a recommendation conversationally, and reviews the result
-proportionally in the same context before proposing a **packet**: one
-date-free active folder containing the durable proposal and any supporting files. It
+evidence, research, ideas, and a recommendation conversationally, removes
+sensitive information that does not belong in the packet, and reviews the
+result proportionally in the same context before proposing a **packet**: one
+date-free active folder containing the durable proposal and any supporting
+files. It
 discloses the exact local effects—creating or enhancing those named files
 under `improvements/`—and requires an unambiguous instruction to capture them
 before writing. Interest, deferral, or agreement to revisit is not capture

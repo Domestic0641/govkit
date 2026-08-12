@@ -19,6 +19,24 @@ project owner. Installed Kit behavior, distributed guidance, and reusable Kit
 capability may be Governance Kit-owned. When evidence supports neither, return
 the smallest safe investigation and stop without inventing a destination.
 
+## Gather evidence and research proportionally
+
+Apply the shared [research and decision rules](research-and-decisions.md#research-and-decisions)
+when evidence, ambiguity, risks, unfamiliar domains, or competing approaches
+can materially change the proposal. Apply the planning standard's
+[read-only Explore rules](planning-and-exploration.md#use-upstream-openspec-explore)
+when deeper exploration is useful.
+
+For Improvement Capture:
+
+- gather only evidence relevant to the problem, opportunity, likely value,
+  recommendation, ownership, boundaries, and roadmap relationship;
+- use a concise diagnosis for a narrow, well-supported observation and deeper
+  project inspection or external research only when it can change the result;
+- preserve useful evidence and limitations in the packet rather than treating
+  chat history as the durable source; and
+- grant no mutation or lifecycle authority from investigation or research.
+
 ## Use one active identity and topology
 
 An active packet has one date-free, repository-wide unique slug and lives at
@@ -33,7 +51,7 @@ class. Archived packets live at
 `improvements/archive/YYYY-MM-DD-<short-description>/`; the date is the
 disposition date, not part of active identity.
 
-## Keep packets proportional and privacy bounded
+## Protect sensitive information and keep packets proportional
 
 Use `improvement.md` for the durable proposal. Keep evidence inline by default.
 Add `evidence.md` only when detailed observations or reproduction would obscure
@@ -139,8 +157,9 @@ links, reviewed-to-written fidelity, and exact staged paths. For adoption or
 disposition, verify intact archived content, the disposition record and
 locator, related link updates, the absence of the exact active source, and no
 change to deferred or unrelated packets. Use focused repository checks and the
-shared Operations checkpoint procedure; validation does not grant a later
-lifecycle or external effect.
+shared Operations
+[checkpoint procedure](operations-and-handoffs.md#checkpoint-one-governed-workflow-run);
+validation does not grant a later lifecycle or external effect.
 
 ## Consumer responsibilities
 

@@ -152,30 +152,44 @@ test('improvement capture develops proposals conversationally with exact effect 
   const evidence = await read('.openspec-kit/docs/templates/improvement-evidence.md');
   const support = await read('.openspec-kit/docs/templates/improvement-support-brief.md');
   assert.match(skill, /Domestic0641\/openspec-governance-kit/u);
-  assert.match(skill, /Gather only relevant read-only evidence/u);
-  assert.match(skill, /concise diagnosis and likely fix/u);
-  assert.match(skill, /brainstorm,[\s\S]*architecture or phasing/u);
-  assert.match(skill, /compose installed\n+`openspec-explore` as read-only exploration/u);
-  assert.match(skill, /must not create an OpenSpec change or artifact/u);
+  for (const heading of [
+    '1. Qualify the request',
+    '2. Gather evidence and research',
+    '3. Classify the proposal and owner',
+    '4. Check related proposals and roadmap fit',
+    '5. Develop the recommendation',
+    '6. Review the proposal in context',
+    '7. Request exact capture approval',
+    '8. Write and verify the approved packet',
+    '9. Create the local checkpoint',
+    '10. Handle later packet state only when authorized',
+    '11. Use the separate Governance Kit draft-PR gate',
+  ]) assert.match(skill, new RegExp(`^## ${heading.replaceAll('.', '\\.')}$`, 'mu'));
+  assert.match(skill, /Gather only relevant read-only input/u);
+  assert.match(skill, /research-and-decisions\.md#research-and-decisions/u);
+  assert.match(skill, /improvement-proposals\.md#gather-evidence-and-research-proportionally/u);
+  assert.match(skill, /concise diagnosis and likely\s+fix/u);
+  assert.match(skill, /brainstorm,[\s\S]*architecture[\s\S]*phasing/u);
+  assert.match(skill, /compose installed[\s\S]*`openspec-explore`/u);
+  assert.match(skill, /planning-and-exploration\.md#use-upstream-openspec-explore/u);
   assert.match(standard, /duplicates or materially strengthens one[\s\S]*enhancement/u);
   assert.match(standard, /If several objectives credibly fit[\s\S]*stop/u);
   assert.match(standard, /packet never promotes itself/u);
   assert.match(skill, /#confirm-a-durable-write-before-writing/u);
-  assert.match(skill, /Do not reproduce complete proposed file\n+content before approval/u);
-  assert.match(skill, /explicit owner approval to capture/u);
-  assert.match(skill, /Report the written paths/u);
-  assert.match(skill, /Before asking for capture confirmation/u);
-  assert.match(skill, /shared material review assessment/u);
-  assert.match(skill, /Improvement Capture-specific privacy and sanitization/u);
+  assert.match(skill, /Do not reproduce complete proposed files before approval/u);
+  assert.match(skill, /explicit owner approval before writing/u);
+  assert.match(skill, /Report whether the packet was created or enhanced, its written paths/u);
+  assert.match(skill, /Before asking for capture approval/u);
+  assert.match(skill, /review-and-response\.md#stage-1--inspect-and-challenge/u);
+  assert.match(skill, /Capture-specific concerns/u);
   assert.match(skill, /concise verification/u);
   assert.match(skill, /fuller challenge/u);
-  assert.match(skill, /Never dispatch an\n+isolated reviewer or subagent/u);
-  assert.match(skill, /request review from a fresh or other context/u);
-  assert.match(skill, /never a\n+review dispatch/u);
-  assert.match(skill, /stop the draft-PR route and\n+every other later effect/u);
-  assert.match(skill, /exact residual local state/u);
-  assert.match(skill, /After an authorized reconciliation, repeat the\n+fidelity check/u);
-  assert.match(skill, /later and remote effects stopped until that check/u);
+  assert.match(skill, /never dispatch an isolated reviewer or subagent/u);
+  assert.match(skill, /never request review from a fresh or other context/u);
+  assert.match(skill, /not a review dispatch/u);
+  assert.match(skill, /stop every later and remote effect/u);
+  assert.match(skill, /exact\s+residual local state/u);
+  assert.match(skill, /otherwise obtain a new exact decision, then repeat fidelity validation/u);
   assert.match(guide, /separate same-context quality pass/u);
   assert.match(guide, /does not\n+dispatch an isolated reviewer/u);
   assert.match(planning, /state the intended result and distinguish direct evidence, assumptions/u);

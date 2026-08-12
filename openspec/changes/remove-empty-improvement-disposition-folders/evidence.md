@@ -131,3 +131,46 @@
   selected documentation tests; strict OpenSpec validation; diff checks; and a
   Fresh Reader rerun because the reader task and substantial skill passage
   change materially.
+
+## CR-2 corrected-delivery evidence
+
+- **Delivered result:** the Kit README and documentation index describe a broad
+  evidence-backed improvement capability and present sensitive-information
+  removal as safe handling, not proposal subject matter. Improvement Capture is
+  organized as eleven numbered steps with short bullets and exact shared-rule
+  links.
+- **Research ownership:** Step 2 links to the improvement standard for the
+  Capture trigger, `research-and-decisions.md` for project/external research,
+  and Planning and Exploration for read-only Explore boundaries.
+- **Automated evidence:** the focused confirmation, first-release, and
+  improvement-organization suite passed 33/33. The full repository suite passed
+  with exit status 0. Strict OpenSpec, target/anchor, and diff checks are
+  repeated after the Fresh Reader correction.
+- **Fresh Reader:** profile `fresh-reader`; producer Codex
+  `gpt-5.6-sol`/medium; selected and requested `gpt-5.6-terra`/low; actual
+  runtime configuration was not exposed. The reader confirmed broad feature
+  scope, explicit research ownership, complete ordered flow, authority gates,
+  safety stops, and scanability. It found one missing checkpoint link (CR-3),
+  which was added. Documentation's rerun rule does not repeat a reader for this
+  link-only correction.
+
+## CR-2/CR-3 Change Review
+
+- **Entry/checkpoint:** automatic bounded return from `0249cb1`; human finding
+  source remains CR-2.
+- **Requirement fit:** the correction preserves the accepted shared-owner and
+  cleanup requirements. It changes presentation and shared-rule navigation,
+  not proposal behavior or authority.
+- **Evidence result:** focused suite passed 33/33; full repository suite passed
+  with exit status 0; strict OpenSpec validation and diff integrity passed.
+  OpenSpec 1.8.0 still reports the same two additive requirements and four
+  scenarios, with no accepted requirement or scenario replaced.
+- **Documentation result:** completeness/correctness now exposes research;
+  writing/audience no longer suggests privacy-only scope; organization uses an
+  ordered, linked procedure. The Fresh Reader found only CR-3, now resolved by
+  exact links without a required rerun.
+- **Disposition:** CR-2 and CR-3 resolved; no new finding. Automated evidence is
+  complete. Existing Human Acceptance remains pending explicit owner
+  confirmation, so the change is acceptance-ready but not accepted or archived.
+- **Overlap:** concurrent `clarify-review-evidence-traces` files are separable,
+  remain unstaged, and were not assessed as part of this delivery.

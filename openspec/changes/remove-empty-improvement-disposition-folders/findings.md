@@ -34,3 +34,21 @@
   privacy safeguards, same-context review, exact approval, fidelity,
   checkpoint, non-promotion, disposition, and separate remote-effect gate.
 - **Route:** Change Execute → this Change Review. No roadmap or plan correction.
+
+## CR-3 — Fresh Reader could not locate the checkpoint procedure
+
+- **Source:** read-only Fresh Reader after CR-2 implementation.
+- **Evidence:** Step 9 and the improvement standard named Operations' shared
+  checkpoint procedure without an exact link.
+- **Disposition:** accepted; link-only implementation correction.
+- **Resolution:** both passages now link directly to Operations' canonical
+  checkpoint procedure. No Fresh Reader rerun is required for this immaterial
+  link correction.
+
+## CR-2/CR-3 bounded review result
+
+- **Checkpoint:** `0249cb1`.
+- **Result:** resolved with no newly introduced or exposed defect. The feature
+  scope is broad and unambiguous, evidence/research is a dedicated step with
+  canonical owners, the eleven-step procedure is scannable, and every shared
+  transition—including checkpointing—has an exact link.

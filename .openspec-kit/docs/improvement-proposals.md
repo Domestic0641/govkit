@@ -15,10 +15,12 @@ Governance Kit, or unresolved.
 
 ## What the agent does before writing
 
-The agent investigates proportionally, checks likely duplicates and relevant
-roadmaps, removes private or unnecessary material, and recommends whether to
-create a packet, enhance an existing one, investigate further, or defer. It
-then makes a separate same-context quality pass. Improvement Capture does not
+The agent gathers relevant project evidence and, when it could change the
+recommendation, performs deeper or external research. It checks likely
+duplicates and relevant roadmaps, removes private or unnecessary material, and
+recommends whether to create a packet, enhance an existing one, investigate
+further, or defer. It then makes a separate same-context quality pass.
+Improvement Capture does not
 dispatch an isolated reviewer or claim independent assurance.
 
 Before any write, the agent explains the reviewed recommendation and asks for
