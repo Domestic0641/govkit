@@ -159,10 +159,20 @@ Correction verification passed `node --test tests/osgk-bootstrap.test.mjs`
 `openspec validate simplify-toolkit-setup --strict --json`, and
 `git diff --check`.
 
-## Completion dependency
+## Completion result
 
-Change Complete must synchronize the delta specs, then verify that accepted
-specs no longer advertise package construction or execution. Active and
-archived records remain intentional historical evidence. Change Review and
-Human Acceptance are complete; explicit Change Complete authority remains
-required before synchronization and archive.
+**Result: passed.** Under the owner's explicit `complete` instruction,
+`openspec archive simplify-toolkit-setup --json --yes` completed once without
+warnings. It synchronized five modified requirements across
+`toolkit-installation` and `toolkit-upgrade`, with zero additions, removals, or
+renames, then moved the change transactionally to
+`openspec/changes/archive/2026-08-12-simplify-toolkit-setup`.
+
+Post-archive inspection confirmed that the active change path is absent, the
+archive is complete, and accepted specifications no longer advertise package
+construction or execution. Their remaining package, tarball, bundle, npm, and
+registry wording explicitly rejects those retired routes rather than offering
+them. The archived Markdown inventory requires no relocation rewrite. This
+standalone change has no roadmap or successor effect. `openspec validate --all
+--strict --json` passed; existing long-requirement notices remained
+informational and were not archive warnings.
