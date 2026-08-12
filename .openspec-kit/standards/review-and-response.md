@@ -437,6 +437,64 @@ surfaces, route, status, resolution evidence, validation, and limitation.
 Isolated Stage 1, Verify, Explore, and fresh readers never write repository
 records or launch reviewers. Stage 2 owns review records and checkpoint writes.
 
+### Reconstruct an evidence trace without creating another record format
+
+When a material result is hard to follow across its owning records, use the
+existing item label to reconstruct an illustrative trace. Include only facts
+that the records actually supply. A useful full trace can connect:
+
+- **Preflight:** the target, source checkpoint, review baseline, scope,
+  coverage inputs, evidence dependencies, and known limitations;
+- **Stage 1:** the advisory item label, inspected claim, affected surface,
+  primary evidence, detection source, confidence or limitation, and suggested
+  remedy;
+- **Stage 2:** the canonical expectation, verified observable failure and
+  consequence, assessment, disposition, authority, owner decision when needed,
+  affected surfaces, and route; and
+- **Correction and review return:** the paths and checkpoint actually changed,
+  invalidated and preserved proof, repeated validation, resolution evidence,
+  remaining limitations, and terminal review status.
+
+The source that detected a concern is separate from the lifecycle stage that
+assessed and dispositioned it. When the source is supplied human feedback,
+Fresh Reader evidence, a test, real use, or another external observation, name
+that source directly. Preserve its actual lifecycle entry: for example, human
+feedback enters Stage 2 without manufacturing a Stage 1 contribution.
+
+This trace is an example for relating facts, not a schema, registry, new item
+identifier, artifact, required causal field, review step, or completion
+condition. Keep the complete history in its owning records. A later correction
+or evidence entry references the original `Feedback Item <number>` or `Review
+Finding <number>` and adds only the new facts that surface owns.
+
+For a compact omission, one sentence may be enough: “`Review Finding 1`, found
+by Stage 1 at the reviewed checkpoint, showed that Human Acceptance samples
+omitted required decision content; Stage 2 verified the mismatch and accepted
+an implementation-only correction; the correction restored the samples,
+repeated the affected checks, and bounded review marked the item resolved.” An
+optional origin statement may identify the observed omission in the samples;
+its evidentiary strength is supported by direct comparison. Why earlier checks
+did not detect it is `unknown`. No private reasoning, attention, intent, or
+understanding is inferred.
+
+Use the fuller form for a cross-layer defect. For example, Stage 1 detected
+that a release-test fixture recreated the real candidate tag and invalidated
+the claimed post-candidate test proof. Stage 2 reproduced the collision,
+accepted `Review Finding 1`, preserved the release architecture and authority
+boundaries, invalidated the dependent proof, and routed a bounded
+implementation correction. Execution changed the fixture-only tag, repeated
+the focused and complete suites with the real candidate present, and returned
+evidence that bounded review accepted as resolved. The observed collision
+supports the fixture/tag interaction as a contributing origin; a deeper origin
+or explanation for the earlier detection gap remains `unknown`.
+
+The origin statement, its evidentiary strength, and an earlier-detection-gap
+explanation are distinct optional interpretations. Each may be `unknown`. A
+hypothesis is not evidence-supported merely because it is plausible. A pass
+records its claim, method, result, provenance, and limitation without inventing
+a defect genealogy; a preference, new requirement, or rejected alternative
+retains that classification.
+
 ## Limit repeated correction and review
 
 A review-record write reopens review only when it changes evidence or an
