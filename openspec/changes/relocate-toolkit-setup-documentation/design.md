@@ -5,8 +5,9 @@ The complete setup journey is currently owned by
 `.openspec-kit/docs/toolkit-setup.md`. Both are distributed into installed
 projects even though cloning the canonical source precedes installation and a
 future upgrade must begin from that source repository. Root entry points link
-into those distributable copies, and several kit documents and the Toolkit
-Sync skill link to them locally.
+into those distributable copies, several kit documents and the Toolkit Sync
+skill link to them locally, and `scripts/release.mjs` validates selector prose
+at those old owner paths.
 
 See `proposal.md` for the approved relocation outcome and behavior-preserving
 boundary.
@@ -40,21 +41,25 @@ boundary.
 The implementation will move the full text to `docs/getting-started.md` and
 `docs/toolkit-setup.md`. The existing `.openspec-kit/docs/` paths remain as
 short landing pages because installed READMEs, skills, and existing projects
-already use those stable local paths. Each landing page will explain that
-installation and upgrade begin from the canonical source repository and link
-to the corresponding GitHub `main` document.
+already use those stable local paths. Each landing page will preserve the
+stable-tag source-acquisition command and safe stop needed before navigation,
+then direct the reader to the corresponding guide inside that exact checked-
+out source release.
 
 Deleting the distributable paths was rejected because it would break stable
 installed links. Keeping complete synchronized copies was rejected because it
 would preserve the ownership and drift problem.
 
-### Use root-relative local links in source docs and canonical web links in installed docs
+### Use repository-relative links only where both documents coexist
 
 Root documentation will use repository-relative links so local and hosted
 source browsing work normally. Distributable pages cannot assume a neighboring
-source checkout, so their cross-repository destinations will use canonical
-GitHub links. Minimum local guidance will remain sufficient to tell readers
-why they are leaving the installed project and what task the destination owns.
+source checkout, so they will name the canonical repository, show how to clone
+it and resolve its highest stable annotated tag, and name the guide path to
+open in that checked-out release. Moving GitHub `main` links were rejected
+because they can expose unreleased guidance and contradict the stable-release
+contract. Minimum local guidance remains sufficient to stop safely when the
+canonical source is unavailable.
 
 ### Preserve content before editing organization
 
@@ -74,6 +79,9 @@ meaning disappears.
   canonical guide that owns the full procedure.
 - Documentation tests assert ownership and link relationships rather than
   duplicating release-specific prose.
+- `scripts/release.mjs` and its focused tests validate automatic stable-tag
+  selection at the two root canonical guide paths rather than treating the
+  thin distributable pages as complete owners.
 
 ## Documentation Plan
 
@@ -96,12 +104,18 @@ meaning disappears.
   `.openspec-kit/README.md`, the two thin landing pages, and directly affected
   references. **Action:** UPDATE links and local context. **Proof:** inbound
   link inventory plus Fresh Reader comprehension.
+- **Scope element:** release-selector documentation validation. **Audience:**
+  release maintainers. **Documents/code:** `scripts/release.mjs` and
+  `tests/release-command.test.mjs`. **Action:** UPDATE the asserted owner paths
+  to root guides without changing version-selection behavior. **Proof:**
+  focused positive and stale/missing-selector cases.
 
 ## Risks / Trade-offs
 
-- **Installed readers depend on network access for complete setup guidance** →
-  Retain the prerequisites, canonical repository identity, task description,
-  and safe stop locally; link to stable canonical GitHub paths.
+- **Installed readers need canonical source access for complete setup guidance**
+  → Retain the prerequisites, clone and stable-tag resolution command, guide
+  paths, task description, and safe stop locally; never route to moving
+  `main`.
 - **A move silently drops an operational rule** → Start from exact copies and
   compare headings, commands, and normative statements before editorial work.
 - **Relative links break when content moves two directory levels** → Inventory
@@ -116,8 +130,10 @@ meaning disappears.
 
 1. Copy both complete guides to their root `docs/` destinations and repair
    relative links.
-2. Reduce the distributable originals to thin installed-kit landing pages.
-3. Update direct consumers and focused structural tests.
+2. Reduce the distributable originals to thin installed-kit landing pages
+   that acquire the exact stable source and route to its local root guides.
+3. Update direct consumers, release-selector ownership validation, and focused
+   structural tests.
 4. Verify content preservation, links, distribution boundaries, strict
    OpenSpec state, diff integrity, and two Fresh Reader journeys.
 

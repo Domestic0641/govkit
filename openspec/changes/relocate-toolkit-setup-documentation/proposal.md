@@ -29,8 +29,13 @@ None.
 
 ### Modified Capabilities
 
-None. This is a behavior-preserving documentation relocation, so
-`skip_specs: true` is declared and no delta specification is created.
+- `toolkit-installation`: Move the complete command-first setup procedure to
+  root project documentation while requiring the distributable quickstart to
+  retain stable-release acquisition, safe local orientation, and a route to
+  that canonical procedure.
+- `release-readiness`: Make root project documentation the named owner of
+  release selection and setup guidance without weakening stable-tag selection
+  or the prohibition on treating moving `main` as supported.
 
 ## Impact
 
@@ -38,8 +43,9 @@ None. This is a behavior-preserving documentation relocation, so
   discoverability links.
 - Distributable `.openspec-kit` documentation and Toolkit Sync references
   become thin consumers of the canonical repository guides.
-- Documentation link and structure tests change; runtime code, accepted
-  specifications, setup behavior, and distribution membership do not.
+- Documentation link and structure tests and the release selector's
+  documentation-ownership assertions change. Setup runtime behavior and
+  distribution membership do not.
 
 ## Governance and confirmation
 
@@ -48,9 +54,9 @@ None. This is a behavior-preserving documentation relocation, so
   boundary, then directed Change Initiate and requested uninterrupted progress
   through routine gates.
 - **Protected meaning:** Root project docs own the complete install and upgrade
-  procedures; installed-kit docs keep only necessary local orientation and
-  link back to the canonical repository. No setup behavior or authority rule
-  changes.
+  procedures; installed-kit docs retain stable-tag source acquisition,
+  necessary local orientation, and a route to the checked-out canonical
+  guides. No setup runtime behavior or authority rule changes.
 - **Relationship:** Standalone change. No active roadmap applies. The broader
   operational-documentation-architecture improvement remains active advisory
   material and gains no lifecycle effect from this narrower relocation.
