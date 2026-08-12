@@ -17,7 +17,7 @@ the supported setup route less clear.
   public coordinator, preserving all qualification, approval, mutation,
   checkpoint, refusal, and recovery behavior.
 - Reconcile the managed agent block, distribution inventory expectations,
-  documentation, accepted contracts, and tests with an eight-skill custom
+  documentation, accepted contracts, and tests with a nine-skill custom
   workflow set.
 - Preserve archived change records as historical evidence.
 
@@ -69,7 +69,7 @@ None.
 
 - **Check:** Run focused distribution, documentation, link, and workflow
   inventory tests and inspect the namespace-filtered payload.
-- **Expected result:** Exactly eight canonical `osgk-*` skills remain; no live
+- **Expected result:** Exactly nine canonical `osgk-*` skills remain; no live
   source, template, installed documentation, or test presents
   `osgk-toolkit-sync` as callable.
 - **Negative result:** Any live direct-skill route, stale count, broken link, or

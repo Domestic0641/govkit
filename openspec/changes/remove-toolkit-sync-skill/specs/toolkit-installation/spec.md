@@ -114,7 +114,7 @@ default store.
 The installer SHALL treat `.openspec-kit/distribution.txt` as the exact
 human-written payload boundary and derive concrete payload files from tracked
 regular files in the clean source commit. It SHALL install only
-`.openspec-kit/`, the eight source-canonical `.agents/skills/osgk-*/` workflows
+`.openspec-kit/`, the nine source-canonical `.agents/skills/osgk-*/` workflows
 projected into approved qualified roots, the canonical managed `AGENTS.md`
 block, minimal installed state, and project-owned OpenSpec setup produced
 through the accepted supported integration contract.
@@ -146,7 +146,7 @@ supported through real repository-local discovery and public fresh-session
 trials. Changing the selected subset requires a separately governed source
 contract change before source-ready finalization; assessment SHALL NOT choose
 from `supportedTools`. Unknown, empty, global-only, or unqualified tools SHALL
-fail closed. The installer SHALL project all eight canonical `osgk-*` skills
+fail closed. The installer SHALL project all nine canonical `osgk-*` skills
 into each approved repository-local selected-tool root, deduplicate shared
 roots, compare every projected hash, and refuse any overwrite of an unrelated
 or project-owned path.

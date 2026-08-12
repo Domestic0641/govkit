@@ -57,7 +57,7 @@ privacy, mutation, checkpoint, and recovery constraint.
 
 Keep `.agents/skills/osgk-*/` as the include-only distribution rule. Deleting
 the canonical directory naturally removes it from future payloads and
-projections; contracts and tests change from nine skills to eight. No exclusion
+projections; contracts and tests change from ten skills to nine. No exclusion
 list or compatibility tombstone is added.
 
 ### Treat the completed prior delivery as a dependency, not mutable evidence
@@ -77,7 +77,7 @@ changes and does not reuse predecessor evidence as proof of the new result.
   live-reference inventory and managed-block synchronization tests.
 - **Scope element:** supported workflow inventory. **Audience:** source and
   installed-kit readers. **Documents:** current README/index surfaces only
-  where they enumerate or characterize skills. **Action:** UPDATE eight-skill
+  where they enumerate or characterize skills. **Action:** UPDATE nine-skill
   counts and remove direct-skill descriptions. **Proof:** documentation and
   link tests.
 - **Scope element:** historical rationale. **Audience:** maintainers auditing
@@ -100,8 +100,9 @@ changes and does not reuse predecessor evidence as proof of the new result.
 ## Migration Plan
 
 1. Remove live direct-skill routing and the canonical skill directory.
-2. Update the accepted contracts and every current count or inventory from
-   nine skills to eight.
+2. Update the accepted contracts and every current count or inventory from the
+   stale nine-skill contract to the actual nine-skill post-removal inventory,
+   explicitly including `osgk-improvement-capture`.
 3. Update focused fixtures and assertions so clean install and recognized
    upgrade remove or omit the former projected skill through normal managed
    distribution behavior.

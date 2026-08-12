@@ -75,8 +75,43 @@ amendment.
   existing engine is the simplest complete result; retaining a hidden callable
   skill would preserve ambiguity, while removing the engine would add an
   unnecessary runtime redesign.
-- **Acceptance preview:** Automated Evidence 1 proves eight-skill distribution
+- **Acceptance preview:** Automated Evidence 1 proves nine-skill distribution
   and absence of live direct-skill routing; Automated Evidence 2 proves the
   unchanged CLI/engine path; Human Acceptance 1 remains pending after delivery.
 - **Result:** stable and Apply-ready. The owner's confirmed sequence supplies
   execution authority for this exact corrected meaning.
+
+## Execution-admission finding and correction
+
+### Review Finding 3: The plan inherited a stale custom-skill count
+
+- **Source/evidence:** execution admission enumerated ten tracked canonical
+  `osgk-*` skills at `f1dcaad`. The accepted `improvement-reporting` capability
+  requires `osgk-improvement-capture`, but the older distribution-boundary
+  requirement omitted it while claiming nine total skills.
+- **Disposition:** accept as a within-outcome plan correction. Removing
+  `osgk-toolkit-sync` leaves nine canonical skills, not eight; the public CLI,
+  internal engine, removal boundary, and roadmap relationship do not change.
+- **Correction:** list `osgk-improvement-capture` in the complete modified
+  distribution requirement and change every planned post-removal count from
+  eight to nine. Update installation projection counts and evidence tasks to
+  match the tracked inventory.
+- **Authority and route:** the correction is required for truthful delivery of
+  the exact owner-approved removal and adds no interface or runtime behavior.
+  Change Update returns it to bounded Plan Review before execution resumes.
+
+## Second bounded Plan Review result
+
+- **Coverage and mode:** bounded, context-integrated Stage 1 over the inventory
+  count, complete distribution requirement, installation projection count,
+  and corresponding proposal/design/tasks language. No reviewer redispatch.
+- **Finding 3:** resolved. The plan now reconciles the accepted
+  `improvement-reporting` capability with the distribution inventory: ten
+  tracked skills before removal and nine after it, including
+  `osgk-improvement-capture` and excluding `osgk-toolkit-sync`.
+- **Archive applicability:** all scenarios in the modified distribution and
+  installation requirements remain present; only direct-skill routing and the
+  truthful canonical inventory change. Strict OpenSpec validation passes.
+- **Result:** stable and Apply-ready. Existing execution authority applies to
+  the corrected count because the approved removal outcome and effects are
+  unchanged.

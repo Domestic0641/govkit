@@ -5,13 +5,13 @@
 
 ## 2. Reconcile current contracts and orientation
 
-- [ ] 2.1 Update accepted `toolkit-installation`, `toolkit-upgrade`, and `distribution-boundary` specifications from the direct-skill/nine-skill contract to the root-command/eight-skill contract without changing CLI or engine behavior.
+- [ ] 2.1 Update accepted `toolkit-installation`, `toolkit-upgrade`, and `distribution-boundary` specifications from the direct-skill/stale-inventory contract to the root-command/nine-skill post-removal contract, explicitly including `osgk-improvement-capture`, without changing CLI or engine behavior.
 - [ ] 2.2 Inventory current non-archived documentation and configuration for `osgk-toolkit-sync`, direct Toolkit Sync invocation, and nine-skill claims; remove or rewrite every live interface reference while preserving accurate internal-engine terminology.
 - [ ] 2.3 Preserve archived changes and predecessor review, acceptance, completion, and archive records unchanged; distinguish immutable baseline `9257f27` from completed predecessor `fd9adbf` in delivery evidence.
 
 ## 3. Update focused proof
 
-- [ ] 3.1 Update distribution, documentation, managed-block, compatibility, release, and workflow-inventory fixtures or assertions for eight canonical custom skills and no direct sync skill.
+- [ ] 3.1 Update distribution, documentation, managed-block, compatibility, release, and workflow-inventory fixtures or assertions for nine canonical custom skills and no direct sync skill.
 - [ ] 3.2 Add or adjust upgrade coverage proving a recognized prior installation can remove the formerly managed projected skill through the unchanged CLI and internal engine path.
 - [ ] 3.3 Verify the root `osgk` coordinator still imports and delegates to `.openspec-kit/bin/toolkit-sync.mjs`, and that no public helper arguments become the documented quickstart.
 
