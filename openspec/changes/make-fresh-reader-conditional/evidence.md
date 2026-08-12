@@ -97,3 +97,35 @@
 - **Expected result:** The examples are unambiguous and proportionate.
 - **Negative result:** Ambiguous or over-broad routing requires correction before
   acceptance.
+
+## Change Review
+
+- **Preflight:** Automatic entry from delivery commit `0ba54af`; coverage `new`
+  because no prior independently reviewed delivery baseline exists. All nine
+  changed paths and direct effects were known, protected plan meaning remained
+  stable, and the review packet was complete. Automatic new-delivery review
+  selected isolated Stage 1.
+- **Scope factors:** Moderate, reversible documentation-workflow behavior with
+  bounded permissions but meaningful false-positive, false-negative, and
+  routing risks. Alternatives and protected meaning were settled by stable Plan
+  Review. Direct textual and scenario proof was available.
+- **Automated Evidence 1:** Independently passed the focused 11-test suite and
+  confirmed all 11 OpenSpec tasks complete.
+- **Automated Evidence 2:** Independently passed strict validation, `git
+  diff --check`, and the complete 119-test inventory available at the frozen
+  delivery base. The execution record's 91-test count remains an accurate
+  earlier observation but not the final inventory size after separable release
+  work advanced the immutable base.
+- **Archive applicability:** OpenSpec 1.8.0 Show reported the same two reviewed
+  `MODIFIED` requirements. Direct accepted-to-delta comparison preserved every
+  applicable accepted requirement and scenario, subject to the delivered
+  ownership contradiction in Review Finding 1.
+- **Stage 1:** One isolated read-only `stage-1-reviewer` found Review Finding 1.
+  Producer was Codex `gpt-5.6-sol`/low; selected and requested reviewer was Codex
+  `gpt-5.6-sol`/medium. Actual reviewer configuration was not independently
+  exposed. No override or fallback was used.
+- **Stage 2:** Accepted Review Finding 1 as a blocking within-plan
+  implementation correction with no protected-meaning or roadmap effect. Route:
+  Change Execute correction, then return to this Change Review.
+- **Acceptance:** Not ready while Review Finding 1 remains unresolved. Human
+  Acceptance 1 remains pending and is not presented for decision yet.
