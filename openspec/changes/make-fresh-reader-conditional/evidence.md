@@ -224,3 +224,12 @@
 - **Status:** Pending owner observation after the bounded Change Review return.
 - **Added observations:** Confirm that link text names what a supplied destination provides and that the destination fulfills the promise. Confirm that substantial Initiate and Update planning writes receive the in-context editorial step before handoff, cannot silently change protected meaning, retain existing confirmation and Plan Review routing, and do not automatically dispatch a Fresh Reader.
 - **Preserved observations:** The two human documentation routes, four ordered writing-evaluation steps, conditional trigger boundaries, targeted questions, unavailable-reader skip, shared-rule hierarchy, advisory disposition, and material-rerun behavior remain as previously reviewed.
+
+### Bounded Change Review of the pre-acceptance safeguards
+
+- **Preflight:** Automatic entry from delivery commit `ebed3a9`; `bounded` coverage against the stable plan at `1a2931c` and the previously reviewed delivery. All six changed paths and their direct effects are known.
+- **Rigor:** Context-integrated verification is proportionate because the two additions are exact, locally testable, and preserve the prior independently reviewed baseline. No new isolated lifecycle Stage 1 was required; the execution-owned Fresh Reader remains separate editorial evidence.
+- **Verification:** All 19 tasks are complete. The focused 20-test suite passed again during review; the execution checkpoint's complete 119-test suite, strict OpenSpec validation, and `git diff --check` remain valid. Review reran strict validation and `git diff --check` successfully.
+- **Plan fidelity:** The core rule states both link obligations. Initiate and Update link to that owner, state only their local before-handoff action, preserve confirmed or authorized protected meaning, route possible meaning changes through existing controls, and expressly avoid automatic Fresh Reader dispatch.
+- **Findings and disposition:** No blocking, non-blocking, or owner-decision finding remains. The reader's proportional-threshold and timing observations do not demonstrate a comprehension failure or violated rule and require no correction.
+- **Acceptance:** Ready for Human Acceptance 1 with the final packet above. Acceptance is not inferred; completion and archive remain unauthorized until explicit owner acceptance.
