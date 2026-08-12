@@ -57,6 +57,20 @@ omit required content, reduce first-pass success, and increase prompt or output
 size. This supports evaluating candidate instructions rather than assuming
 that more guidance improves agent behavior.
 
+A later artifact-first retrospective tested whether review findings,
+dispositions, corrections, validation, and final status are sufficiently
+traceable for future research. It sampled the ten most recent consecutive
+completed archived changes with review or correction records. All ten retained
+enough repository-local evidence to reconstruct their principal outcomes, and
+Git verification neither reversed a final disposition nor left a material fact
+unknowable. However, only three presented the complete correction chain
+compactly, seven required joins across owning review records, and Git was
+materially useful for exact ordering or checkpoint identity in six. This is
+moderate-high-confidence evidence of a presentation and navigation problem,
+not evidence that the current normative record contract is incomplete.
+The investigation started at checkpoint `6981e4f` and excluded unrelated
+working-tree state.
+
 Existing workflows provide partial foundations:
 
 - Improvement Capture may investigate read-only evidence and preserve an
@@ -73,11 +87,12 @@ Existing workflows provide partial foundations:
   dispositions, corrections, and limitations for substantive writing.
 
 The gap is not absence of evidence or review. It is the lack of one small,
-reusable investigation method and a consistent trace from evidence to
-development decision to later correction. Existing records also do not always
-make their review-treatment rationale easy to reconstruct or say explicitly
-when an important recommendation depends on evidence that is not yet
-available.
+reusable investigation method and inconsistent presentation of the existing
+trace from evidence to development decision to later correction. The current
+review contract already requires the material trace facts, but records do not
+always make their relationship or review-treatment rationale easy to
+reconstruct. Records also do not always say explicitly when an important
+recommendation depends on evidence that is not yet available.
 
 ## Exploration, ideas, and options
 
@@ -139,6 +154,22 @@ record. Confidence or polished prose must not substitute for evidence.
 
 ### Option 4: Improve review records for future research
 
+The retrospective supports a documentation-first correction before any new
+workflow obligation. Add one canonical proportional example showing how an
+item remains traceable across the existing owning artifacts:
+
+`source/checkpoint -> claim/evidence -> disposition/authority/route ->
+correction checkpoint -> invalidated/preserved proof -> repeated validation ->
+final status/limitation`
+
+The example should include a compact narrow-omission form and should tell later
+returns to reference the original item anchor and predecessor. It should not
+duplicate complete proof or alter the existing ownership of `plan-review.md`,
+`findings.md`, and `evidence.md`.
+
+Defer the normalization ideas below until prospective use shows that
+clarification is insufficient.
+
 Normalize existing Preflight parameters once per review run: provenance,
 target and baseline, scope, coverage and rationale, rigor and rationale, Stage
 1 mode, profile and actual/requested configuration, packet contents and
@@ -199,24 +230,38 @@ operation.
 
 ## Recommendation and likely value
 
-Begin with the saved prompt and improvement-first route. Use it for a
-retrospective of the two documentation cases and at least one unrelated project
-hypothesis. Preserve useful evidence in an improvement packet. When existing
-evidence cannot support a consequential recommendation, produce a bounded
-Evidence Plan instead of recommending implementation from assumption. Have
-Change Initiate revalidate whether the evidence is current and sufficient for
-the bounded change, then have Plan Review independently challenge that
-evidence-to-result relationship.
+Complete `make-fresh-reader-conditional` before implementing review-trace
+clarification. That change is already Plan-Reviewed and Apply-ready, changes
+Fresh Reader evidence and review guidance, and should remain independently
+provable rather than absorb broader traceability work. Its completed review
+records can serve as the final pre-clarification baseline.
 
-After several real uses, consider bounded implementation of the shared
-evidence-basis rule, thin workflow links, consistent existing-artifact review
-provenance, proportional finding genealogy, lightweight references to material
-human decisions, Evidence Plan guidance, and the conditional Fresh Reader
-relationship. Planning should decide whether enriching existing records and
-guiding deliberate generation of missing evidence are one independently
-provable change or two. Extract a dedicated research skill only if the prompt
-repeatedly proves valuable and manual invocation or evidence discovery remains
-a material burden.
+Next, make one behavior-preserving documentation correction: add the canonical
+trace example to the existing review guidance without adding a schema,
+registry, artifact, identifier system, score, or new lifecycle obligation.
+Then observe three to five representative reviews under both the completed
+conditional Fresh Reader contract and the clarified trace guidance. Include a
+clean first pass, an implementation-only correction, a plan-changing
+correction, an owner Feedback Item, and a case with invalidated evidence or
+Human Acceptance where available.
+
+Escalate to bounded workflow normalization only if at least two representative
+post-clarification cases omit a currently required material fact, lose the
+original finding or feedback anchor through correction, leave invalidated and
+repeated proof materially unclear, or require Git history to determine a
+material disposition, correction, or final status. Git being merely useful is
+not a failure. If clarification succeeds, retain the current contract and stop
+that branch of the proposal.
+
+Continue using the saved prompt and improvement-first route for other
+hypotheses. When existing evidence cannot support a consequential
+recommendation, produce a bounded Evidence Plan instead of recommending
+implementation from assumption. Have Change Initiate revalidate whether the
+evidence is current and sufficient for a bounded change, and have Plan Review
+independently challenge that evidence-to-result relationship. Consider the
+shared evidence-basis rule, thin workflow links, Evidence Plan guidance, or a
+dedicated research skill only after repeated use establishes their additional
+value and cost.
 
 This approach could improve all future development directions by making it
 easier to distinguish recurring product gaps from isolated incidents,

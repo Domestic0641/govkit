@@ -417,23 +417,84 @@ the final owner correction, use known-defect and known-good controls, repeat
 fresh trials, and measure defect detection, false positives, fidelity, and
 whether recommendations remove or add duplication.
 
+## Review-traceability retrospective
+
+A later read-only investigation tested this hypothesis:
+
+> Current review records do not consistently preserve a compact,
+> source-traceable chain from finding or feedback through disposition,
+> correction, repeated proof, and final status, making later research less
+> usable than the current record contract intends.
+
+The investigation started at checkpoint `6981e4f` and sampled the ten most
+recent consecutive completed archived changes containing review or correction
+records at that checkpoint. It excluded unrelated working-tree state. The
+sample covered Plan and Change Review, machine findings and owner Feedback
+Items, clean delivery, implementation-only and plan-changing corrections,
+narrow changes, repeated returns, and records with and without Fresh Reader
+evidence.
+
+The hypothesis was partially supported with moderate-high confidence:
+
+- all ten principal outcomes were reconstructable from repository-local
+  evidence;
+- no material fact remained unknowable after verification, and Git did not
+  reverse any final disposition;
+- three of ten changes presented complete correction chains compactly;
+- seven of ten required joins across `plan-review.md`, `findings.md`, and
+  `evidence.md`; and
+- Git was materially useful in six of ten for exact correction order or
+  checkpoint identity.
+
+The recurring problems were separated correction checkpoint identity,
+dispositions and proof invalidation living in different owning records,
+resolution several similarly titled returns after the original item, and long
+records without a compact predecessor-to-successor relationship. Stable item
+anchors, explicit disposition and route, changed and preserved meaning,
+implemented-finding lists, invalidated and preserved evidence, bounded recheck
+outcomes, and explicit Human Acceptance consistently aided reconstruction.
+
+The strongest counterevidence is that every case remained recoverable and no
+Git-assisted pass changed a material conclusion. Several older cases also
+predate the most explicit current contract wording. The evidence therefore
+supports clarification of how existing required fields connect, not new
+normative ownership or broader infrastructure.
+
+The minimum response is one canonical proportional example:
+
+`source/checkpoint -> claim/evidence -> disposition/authority/route ->
+correction checkpoint -> invalidated/preserved proof -> repeated validation ->
+final status/limitation`
+
+It should show a compact narrow-omission form, reference the original item and
+predecessor in later returns, preserve current artifact ownership, and avoid a
+parallel registry, schema, mandatory identifier, score, or duplicated proof.
+
 ## Suggested evidence-development sequence
 
-1. Run one artifact-first retrospective using the saved prompt.
-2. Challenge its conclusions for selection bias, historical rule changes,
-   counterexamples, overstrong causality, and simpler explanations.
+1. Execute, review, accept, and complete `make-fresh-reader-conditional` without
+   adding review traceability to its stable plan. Its review record is the final
+   pre-clarification baseline.
+2. Add the canonical trace example as a behavior-preserving documentation
+   clarification after that change is complete.
 3. Record three to five prospective sanitized observations during normal work
-   without requiring an evidence-card schema or preserving raw transcripts.
-4. Synthesize recurrence, consequence, counterevidence, and the smallest
-   candidate response.
-5. Run a controlled comparison only for a concrete candidate instruction,
-   packet, or workflow change.
-6. Add the minimum shared planning and review rules only when the evidence
-   shows they improve decision quality without excessive record cost. Planning
-   should decide whether existing-artifact enrichment and missing-observable
-   Evidence Plans are one independently provable change or two.
-7. Consider a research skill only if repeated use demonstrates stable inputs,
-   outputs, privacy boundaries, and a discovery or execution burden.
+   under both the conditional Fresh Reader contract and clarified trace
+   guidance, without an evidence-card schema or raw transcripts.
+4. Include, where available, one clean first-pass review, one
+   implementation-only correction, one plan-changing correction, one owner
+   Feedback Item, and one case with invalidated evidence or Human Acceptance.
+5. Reconstruct each chain from its intended owning records before consulting
+   Git. Record whether material facts are explicit or ordinarily recoverable,
+   whether anchors survive correction, whether invalidated and repeated proof
+   are clear, and whether unchanged facts were duplicated disproportionately.
+6. Escalate to bounded workflow normalization only if at least two
+   representative cases omit a currently required material fact, lose an
+   original item anchor, obscure invalidated and repeated proof, or require Git
+   to determine a material disposition, correction, or final status. Git being
+   helpful without changing a conclusion is not a failure.
+7. Add broader planning rules, Evidence Plan guidance, or a research skill only
+   when their own repeated evidence demonstrates additional value and
+   proportionate operating cost.
 
 ## Risks and safeguards
 
@@ -463,6 +524,13 @@ Narrow or stop the idea if ordinary Improvement Capture plus existing Explore
 already produces usable evidence, if planning review can recover sufficiency
 without new rules, or if failure traces add narration without improving later
 research.
+
+Stop the review-normalization branch after clarification if the prospective
+sample remains materially reconstructable from intended records, preserves
+anchors and evidence invalidation clearly, and does not cross the escalation
+threshold. Reconsider normalization when at least two representative cases
+cross that threshold; consider broader infrastructure only if a bounded
+workflow correction then proves insufficient.
 
 Consider a dedicated research skill only after repeated project and Kit
 investigations use the same method successfully and prompt discovery or
