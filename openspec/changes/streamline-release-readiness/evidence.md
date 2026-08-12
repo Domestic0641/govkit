@@ -249,3 +249,20 @@ Required after Automated Evidence 4 and before Change Complete.
   must re-prove deterministic calculation, visible pre-mutation disclosure,
   unsafe-state refusal, resume behavior, and the focused release cases.
 - No tag, publication, or canonical effect is authorized by this plan update.
+
+### Automatic version-selection execution
+
+- `./osgk-release` now accepts no positional tag, defaults to the minor policy,
+  and accepts one optional `--patch`, `--minor`, or `--major` flag. The release
+  coordinator reads the exact canonical endpoint, rejects missing/malformed
+  version state, calculates semantic-version arithmetic, and displays the
+  canonical base, policy, and candidate before source inspection or mutation.
+- Focused version-selection proof passes 1/1 in 1.20 seconds, covering default
+  `v0.3.0` -> `v0.4.0`, patch, major, missing canonical version, malformed
+  canonical version, invalid arithmetic input, and exact disclosure.
+- The complete release test file produced 8 passing release cases and one
+  inventory failure because unrelated concurrent work added the untracked
+  `tests/fresh-reader-conditional.test.mjs` without assigning it to a tier.
+  That dependency is outside this correction and was not edited or absorbed.
+- No repository-wide or integration suite was run. No tag or canonical effect
+  occurred.

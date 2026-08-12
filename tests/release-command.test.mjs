@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, validateTag } from '../scripts/release.mjs';
+import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateTag } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
 
@@ -35,6 +35,27 @@ test('inventory contains every test once and rejects duplicate scheduling', asyn
 test('tag input is mandatory in shape and never inferred', () => {
   assert.equal(validateTag('v1.2.3'), 'v1.2.3');
   for (const value of [undefined, '', 'latest', '1.2.3', 'v1', 'refs/tags/v1.2.3']) assert.throws(() => validateTag(value), /invalid-explicit-tag/u);
+});
+
+test('canonical version selection defaults to minor and supports explicit bump policies', async () => {
+  assert.equal(calculateVersion('v0.3.0'), 'v0.4.0');
+  assert.equal(calculateVersion('v0.3.0', 'patch'), 'v0.3.1');
+  assert.equal(calculateVersion('v0.3.0', 'major'), 'v1.0.0');
+  assert.throws(() => calculateVersion('latest'), /invalid-version-selection/u);
+  const fixture = await repo('version-selection');
+  run(fixture.path, 'git', 'tag', '-a', 'v0.3.0', '-m', 'published');
+  run(fixture.path, 'git', 'push', '-q', 'origin', 'refs/tags/v0.3.0:refs/tags/v0.3.0');
+  const output = [];
+  assert.deepEqual(await selectReleaseTag(fixture.path, { output: (line) => output.push(line) }), { base: 'v0.3.0', bump: 'minor', tag: 'v0.4.0' });
+  assert.match(output.join('\n'), /canonical v0\.3\.0[\s\S]*policy minor[\s\S]*candidate v0\.4\.0/u);
+  assert.equal((await selectReleaseTag(fixture.path, { bump: 'patch', output() {} })).tag, 'v0.3.1');
+  assert.equal((await selectReleaseTag(fixture.path, { bump: 'major', output() {} })).tag, 'v1.0.0');
+  const missing = await repo('version-missing');
+  await assert.rejects(() => selectReleaseTag(missing.path, { output() {} }), /canonical-version-missing/u);
+  const malformed = await repo('version-malformed');
+  run(malformed.path, 'git', 'tag', '-a', 'vnext', '-m', 'bad version');
+  run(malformed.path, 'git', 'push', '-q', 'origin', 'refs/tags/vnext:refs/tags/vnext');
+  await assert.rejects(() => selectReleaseTag(malformed.path, { output() {} }), /canonical-version-malformed/u);
 });
 
 test('preparation validates source, creates one annotated tag, and stops at review', async () => {

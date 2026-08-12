@@ -39,7 +39,7 @@
 
 ## 7. Automate release-version selection
 
-- [ ] 7.1 Discover and validate the latest unambiguous canonical stable semantic-version tag, default to the next minor version, and support mutually exclusive `--patch`, `--minor`, and `--major` policies without positional tag input.
-- [ ] 7.2 Display the canonical base, bump policy, and exact calculated candidate before mutation; preserve identical-invocation resume, exact publication confirmation, immutable-tag, and fail-closed authority behavior.
-- [ ] 7.3 Add focused coverage for default, patch, minor, major, malformed/ambiguous canonical state, conflicting candidates, invalid arguments, and repeat invocation.
-- [ ] 7.4 Update project release guidance and evidence for automatic selection, then run only the focused validation needed for this correction unless the owner authorizes broader tests.
+- [x] 7.1 Discover and validate the latest unambiguous canonical stable semantic-version tag, default to the next minor version, and support mutually exclusive `--patch`, `--minor`, and `--major` policies without positional tag input.
+- [x] 7.2 Display the canonical base, bump policy, and exact calculated candidate before mutation; preserve identical-invocation resume, exact publication confirmation, immutable-tag, and fail-closed authority behavior.
+- [x] 7.3 Add focused coverage for default, patch, minor, major, malformed/ambiguous canonical state, conflicting candidates, invalid arguments, and repeat invocation.
+- [x] 7.4 Update project release guidance and evidence for automatic selection, then run only the focused validation needed for this correction unless the owner authorizes broader tests.

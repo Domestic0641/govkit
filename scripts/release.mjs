@@ -49,6 +49,36 @@ export function validateTag(tag) {
   return tag;
 }
 
+export function calculateVersion(base, bump = 'minor') {
+  const match = /^v([0-9]+)\.([0-9]+)\.([0-9]+)$/u.exec(base ?? '');
+  if (!match || !['patch', 'minor', 'major'].includes(bump)) throw releaseError('invalid-version-selection');
+  let [, major, minor, patch] = match.map((value, index) => index ? Number(value) : value);
+  if (bump === 'major') { major += 1; minor = 0; patch = 0; }
+  else if (bump === 'minor') { minor += 1; patch = 0; }
+  else patch += 1;
+  return `v${major}.${minor}.${patch}`;
+}
+
+export async function selectReleaseTag(cwd, { bump = 'minor', remote = 'origin', output = console.log } = {}) {
+  if (!['patch', 'minor', 'major'].includes(bump)) throw releaseError('invalid-version-selection');
+  const fetchUrls = (await git(cwd, 'remote', 'get-url', '--all', remote)).split('\n').filter(Boolean);
+  const pushUrls = (await git(cwd, 'remote', 'get-url', '--all', '--push', remote)).split('\n').filter(Boolean);
+  if (fetchUrls.length !== 1 || pushUrls.length !== 1 || fetchUrls[0] !== pushUrls[0]) throw releaseError('canonical-endpoint-ambiguous');
+  const result = await runCommand('git', ['ls-remote', '--tags', '--refs', pushUrls[0]], { cwd });
+  if (result.status !== 0) throw releaseError('canonical-version-inspection-failed', result);
+  const names = result.stdout.split('\n').filter(Boolean).map((line) => line.split(/\s+/u)[1]?.replace('refs/tags/', '')).filter(Boolean);
+  if (names.some((name) => name.startsWith('v') && !/^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name))) throw releaseError('canonical-version-malformed');
+  const versions = names.filter((name) => /^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name));
+  if (!versions.length) throw releaseError('canonical-version-missing');
+  versions.sort((left, right) => {
+    const a = left.slice(1).split('.').map(Number); const b = right.slice(1).split('.').map(Number);
+    return b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
+  });
+  const base = versions[0]; const tag = calculateVersion(base, bump);
+  output(`Version selection\ncanonical ${base}\npolicy ${bump}\ncandidate ${tag}`);
+  return { base, bump, tag };
+}
+
 export async function inspectSource(cwd, tag, { remote = 'origin' } = {}) {
   validateTag(tag);
   if (await git(cwd, 'rev-parse', '--is-shallow-repository') !== 'false') throw releaseError('source-history-incomplete');
@@ -150,8 +180,10 @@ export async function publishCandidate(state, { confirm, output = console.log, v
   finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
-export async function runRelease({ cwd = process.cwd(), tag, checks = RELEASE_CHECKS, confirm, output = console.log, remote = 'origin', verify = true } = {}) {
-  let state = await inspectSource(resolve(cwd), tag, { remote });
+export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', checks = RELEASE_CHECKS, confirm, output = console.log, remote = 'origin', verify = true } = {}) {
+  const resolvedCwd = resolve(cwd);
+  const selectedTag = tag ?? (await selectReleaseTag(resolvedCwd, { bump, remote, output })).tag;
+  let state = await inspectSource(resolvedCwd, selectedTag, { remote });
   if (!state.localObject) return { phase: 'prepared', state: await prepareCandidate(state, { output, checks }) };
   if (!confirm) throw releaseError('publication-authority-required');
   return { phase: 'published', state, result: await publishCandidate(state, { confirm, output, verify }) };

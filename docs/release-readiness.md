@@ -2,13 +2,13 @@
 
 This project-owned procedure is for release maintainers and agents. It is not
 an installation guide and is not included in the distributed Governance Kit.
-Published tags, including `v0.3.0`, are immutable; every new release uses a
-later explicit tag.
+Published tags, including `v0.3.0`, are immutable; every new release uses an
+automatically calculated later tag that is displayed before mutation.
 
 From a normal clean full clone with exact OpenSpec 1.8.0, run:
 
 ```sh
-./osgk-release <explicit-tag>
+./osgk-release
 ```
 
 For ordinary development feedback, run `./osgk-test`; it excludes repeated
@@ -17,8 +17,12 @@ on the reference environment. Run `./osgk-test --integration` when changing
 those heavyweight paths. Release preparation runs both tiers once before the
 candidate tag is transferred from its disposable qualification clone.
 
-The tag is mandatory and must look like `v1.2.3`; the command never discovers
-or increments a version. It validates complete source history and clean state,
+The command discovers the latest canonical stable `vMAJOR.MINOR.PATCH` tag and
+defaults to the next minor version. For canonical `v0.3.0`, it proposes
+`v0.4.0`. Use exactly one of `--patch`, `--minor`, or `--major` to override the
+bump policy. It displays the canonical base, policy, and exact candidate before
+creating anything; malformed, missing, ambiguous, or conflicting version state
+fails closed. It validates complete source history and clean state,
 then runs these timed phases: OpenSpec version, strict accepted specifications,
 strict active changes, the complete project test inventory, and diff integrity.
 Each required test file is scheduled once. Successful phases produce concise
@@ -27,7 +31,7 @@ elapsed time and creates no canonical effect.
 
 ## First invocation: prepare the candidate
 
-When the explicit tag is absent locally and canonically, the command creates a
+When the calculated tag is absent locally and canonically, the command creates a
 candidate in a disposable normal full clone, detaches at the exact source,
 runs all checks there, and transfers the verified annotated tag object into the
 source only after green proof. It verifies and reports the tag object, commit,
@@ -51,11 +55,11 @@ non-force tag-only command, and permanent consequence should the maintainer run
 the identical command again:
 
 ```sh
-./osgk-release <the-same-explicit-tag>
+./osgk-release
 ```
 
 The command revalidates all identities, displays the exact publication facts,
-and requires the immediate response `publish <the-same-explicit-tag>` in a
+and requires the immediate response `publish <the-displayed-candidate>` in a
 terminal. Local candidate state is mechanical eligibility, never evidence of
 review or approval. Without both external authority facts, stop without
 entering the confirmation. A matching unpublished local candidate therefore

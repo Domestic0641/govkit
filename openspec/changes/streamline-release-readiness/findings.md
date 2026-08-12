@@ -241,3 +241,35 @@ by the selected tier-boundary correction.
 - **Route:** resume Change Execute under the owner-approved sequence, then
   return automatically to bounded Change Review. No tag or publication effect
   is authorized.
+
+### Finding 7 remediation return
+
+- Automatic canonical version discovery and minor-default calculation are
+  implemented in `osgk-release` and `scripts/release.mjs`; project guidance and
+  focused release coverage reflect the new interface.
+- Focused version selection passes 1/1. The broader focused file is 8/9 only
+  because its repository-derived inventory check detected a concurrent
+  untracked test outside this correction; all eight other release cases pass.
+- Changed execution paths are `osgk-release`, `scripts/release.mjs`,
+  `tests/release-command.test.mjs`, `docs/release-readiness.md`, tasks, evidence,
+  and this record. No roadmap, publication, or canonical state changed.
+- Return to bounded Change Review with the concurrent inventory dependency
+  explicit; do not run broader suites without new owner direction.
+
+### Bounded Change Review result for Finding 7
+
+- Finding 7 is verified corrected by direct implementation, CLI, guidance, and
+  focused-evidence inspection. Default, patch, minor, and major arithmetic is
+  deterministic; the canonical base, policy, and candidate are disclosed
+  before mutation; missing/malformed version state fails closed.
+- Existing exact-tag internals continue to protect candidate identity and keep
+  publication authority, immediate confirmation, contained push, immutable
+  recovery, and canonical verification separate from version calculation.
+- No new release-owned defect is identified. Strict selected-change validation
+  and diff integrity pass; focused version selection passes 1/1.
+- Human Acceptance cannot yet run successfully on the current shared tree:
+  concurrent uncommitted work introduced
+  `tests/fresh-reader-conditional.test.mjs` without a tier assignment, and the
+  repository-derived completeness safeguard correctly fails. The concurrent
+  owner must classify that test before release preparation resumes.
+- No tag, remote ref, publication, roadmap, or acceptance effect occurred.
