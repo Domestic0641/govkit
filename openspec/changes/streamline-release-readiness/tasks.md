@@ -1,30 +1,30 @@
 ## 1. Establish the release-check baseline
 
-- [ ] 1.0 Complete and archive `stabilize-release-architecture`, rebase this delta against its accepted release-readiness specification, and repeat direct scenario-by-scenario archive-applicability comparison before implementation.
-- [ ] 1.1 Record current per-phase and end-to-end timings, duplicate test-file execution, fixed-delay floors, command output volume, and retained limitations on the execution checkpoint.
-- [ ] 1.2 Define one ordered unique release-check inventory covering exact OpenSpec version, strict accepted specs, strict active changes, every required Node test file once, and diff integrity; add a test proving uniqueness and coverage.
+- [x] 1.0 Complete and archive `stabilize-release-architecture`, rebase this delta against its accepted release-readiness specification, and repeat direct scenario-by-scenario archive-applicability comparison before implementation.
+- [x] 1.1 Record current per-phase and end-to-end timings, duplicate test-file execution, fixed-delay floors, command output volume, and retained limitations on the execution checkpoint.
+- [x] 1.2 Define one ordered unique release-check inventory covering exact OpenSpec version, strict accepted specs, strict active changes, every required Node test file once, and diff integrity; add a test proving uniqueness and coverage.
 
 ## 2. Remove deterministic interaction delay
 
-- [ ] 2.1 Replace the fixed-sleep PTY interaction in root-command upgrade and failure tests with output-triggered prompt detection, immediate response, bounded timeout, and captured failure diagnostics.
-- [ ] 2.2 Add focused success, early-prompt, missing-prompt timeout, process-exit, and cleanup coverage without weakening interactive approval or recovery-ledger proof.
+- [x] 2.1 Replace the fixed-sleep PTY interaction in root-command upgrade and failure tests with output-triggered prompt detection, immediate response, bounded timeout, and captured failure diagnostics.
+- [x] 2.2 Add focused success, early-prompt, missing-prompt timeout, process-exit, and cleanup coverage without weakening interactive approval or recovery-ledger proof.
 
 ## 3. Implement the single release command
 
-- [ ] 3.1 Add project-owned root `osgk-release` with one mandatory explicit tag, strict tag/ref/source validation, concise phase/timing output, and raw actionable failure diagnostics.
-- [ ] 3.2 Implement nonduplicative check execution and local candidate preparation/verification, including tag object, commit/tree, clean full-clone qualification, canonical absence, cleanup, and no-authority stop.
-- [ ] 3.3 Implement fail-closed repeat invocation that treats state as mechanical eligibility only, displays exact publication facts, obtains immediate confirmation, and uses contained argv-based Git with `--no-follow-tags`, hooks disabled, exact endpoint validation, and canonical-ref comparison.
-- [ ] 3.4 Add disposable tests for invalid or inferred tags, dirty/incomplete source, phase failure, local/canonical conflicts, missing authority, `push.followTags=true`, an extra reachable tag, pre-push hook suppression, exact authorized publication, post-push verification failure, immutable-tag preservation, and cleanup.
+- [x] 3.1 Add project-owned root `osgk-release` with one mandatory explicit tag, strict tag/ref/source validation, concise phase/timing output, and raw actionable failure diagnostics.
+- [x] 3.2 Implement nonduplicative check execution and local candidate preparation/verification, including tag object, commit/tree, clean full-clone qualification, canonical absence, cleanup, and no-authority stop.
+- [x] 3.3 Implement fail-closed repeat invocation that treats state as mechanical eligibility only, displays exact publication facts, obtains immediate confirmation, and uses contained argv-based Git with `--no-follow-tags`, hooks disabled, exact endpoint validation, and canonical-ref comparison.
+- [x] 3.4 Add disposable tests for invalid or inferred tags, dirty/incomplete source, phase failure, local/canonical conflicts, missing authority, `push.followTags=true`, an extra reachable tag, pre-push hook suppression, exact authorized publication, post-push verification failure, immutable-tag preservation, and cleanup.
 
 ## 4. Replace the manual procedure
 
-- [ ] 4.1 Rewrite `docs/release-readiness.md` around `./osgk-release <explicit-tag>`, its phase/timing output, evidence, retained review/publication/acceptance gates, failure stops, and superseding-release recovery; remove the pasted multi-command workflow.
-- [ ] 4.2 Verify `AGENTS.md` -> `docs/README.md` -> release readiness routes maintainers to the command, while distributable documentation contains no release-creation command or procedure.
-- [ ] 4.3 Run the required documentation fresh-reader check and apply only within-plan editorial corrections.
+- [x] 4.1 Rewrite `docs/release-readiness.md` around `./osgk-release <explicit-tag>`, its phase/timing output, evidence, retained review/publication/acceptance gates, failure stops, and superseding-release recovery; remove the pasted multi-command workflow.
+- [x] 4.2 Verify `AGENTS.md` -> `docs/README.md` -> release readiness routes maintainers to the command, while distributable documentation contains no release-creation command or procedure.
+- [x] 4.3 Run the required documentation fresh-reader check and apply only within-plan editorial corrections.
 
 ## 5. Validate and prepare the later release
 
-- [ ] 5.1 Run strict accepted-spec and all-change validation, direct delta archive-applicability comparison, focused release-command and documentation tests, the unique complete suite, and `git diff --check`.
-- [ ] 5.2 Compare corrected timings with the recorded baseline, explain remaining cost by phase, and prove reduced delay comes from deduplication/event-driven coordination rather than omitted coverage.
-- [ ] 5.3 Exercise one-command preparation for an explicit later unpublished annotated tag in an owned local release environment and record Automated Evidence 1–3 with exact refs, commit/tree, results, limitations, cleanup, and absence of canonical effects.
-- [ ] 5.4 Preserve Human Acceptance 1 for one-command usability, Human Acceptance 2 for exact later tag publication, Automated Evidence 4 for fresh canonical verification, and Human Acceptance 3 before completion.
+- [x] 5.1 Run strict accepted-spec and all-change validation, direct delta archive-applicability comparison, focused release-command and documentation tests, the unique complete suite, and `git diff --check`.
+- [x] 5.2 Compare corrected timings with the recorded baseline, explain remaining cost by phase, and prove reduced delay comes from deduplication/event-driven coordination rather than omitted coverage.
+- [x] 5.3 Exercise one-command preparation for an explicit later unpublished annotated tag in an owned local release environment and record Automated Evidence 1–3 with exact refs, commit/tree, results, limitations, cleanup, and absence of canonical effects.
+- [x] 5.4 Preserve Human Acceptance 1 for one-command usability, Human Acceptance 2 for exact later tag publication, Automated Evidence 4 for fresh canonical verification, and Human Acceptance 3 before completion.

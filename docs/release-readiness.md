@@ -1,87 +1,79 @@
 # Prepare and verify a supported source release
 
-This is the project-owned procedure for a release maintainer or agent. It is
-not an installation guide and is not part of the distributed Governance Kit.
-The first supported source release is the annotated tag `v0.3.0`; V0.1 is the
-product-state label, not another version.
+This project-owned procedure is for release maintainers and agents. It is not
+an installation guide and is not included in the distributed Governance Kit.
+Published tags, including `v0.3.0`, are immutable; every new release uses a
+later explicit tag.
 
-Run these checks from a normal clean full clone with exact OpenSpec 1.8.0.
-During Change Execute, these steps may create only the absent unpublished local
-candidate tag. If later review invalidates it, delete that local tag before
-creating its replacement. They do not push, publish, deploy, build a package,
-or create another source identity.
-
-## Verify OpenSpec, source behavior, and documentation
+From a normal clean full clone with exact OpenSpec 1.8.0, run:
 
 ```sh
-openspec --version
-openspec validate --specs --strict --json
-openspec validate --changes --strict --json
-node --test tests/osgk-bootstrap.test.mjs tests/toolkit-sync.test.mjs
-node --test tests/openspec-documentation.test.mjs tests/toolkit-documentation.test.mjs tests/distribution-boundary.test.mjs tests/first-usable-release.test.mjs
-node --test tests/*.test.mjs
-git diff --check
+./osgk-release <explicit-tag>
 ```
 
-These checks cover links, the distribution boundary, direct-source
-qualification, the retained target engine, and the root command. A known
-unexplained failure blocks the checkpoint.
+The tag is mandatory and must look like `v1.2.3`; the command never discovers
+or increments a version. It validates complete source history and clean state,
+then runs these timed phases: OpenSpec version, strict accepted specifications,
+strict active changes, the complete project test inventory, and diff integrity.
+Each required test file is scheduled once. Successful phases produce concise
+progress and elapsed time; a failure prints the phase, command diagnostics, and
+elapsed time and creates no canonical effect.
 
-## Prepare the local candidate
+## First invocation: prepare the candidate
 
-After the checks are green, create the already-authorized clean local Change
-Execute checkpoint, whose commit subject starts with `execute:`.
-Record its exact commit and tree and confirm the canonical remote and full
-non-promisor history. Verify that `v0.3.0` is absent locally and from the
-canonical remote, then create an annotated local candidate at that exact
-commit and detach a normal full canonical-shaped clone at the tag:
+When the explicit tag is absent locally and canonically, the command creates a
+candidate in a disposable normal full clone, detaches at the exact source,
+runs all checks there, and transfers the verified annotated tag object into the
+source only after green proof. It verifies and reports the tag object, commit,
+tree, and cleanup, then stops for independent Change Review. Preparation does
+not push, publish, deploy, create a package or GitHub Release, or grant
+publication authority.
+
+The source must remain a clean normal full clone. Dirty, shallow, partial,
+ambiguous, mismatched, already-published, and conflicting-tag states fail
+closed. If review changes the source or invalidates evidence, remove only the
+unpublished local candidate and repeat preparation at the reviewed replacement
+checkpoint, after confirming that exact tag is still absent from the canonical
+endpoint. The canonical endpoint is the configured authoritative remote's one
+exact fetch-and-push repository URL.
+
+## Repeat invocation: retain the publication gate
+
+Only after Change Review reports the exact candidate stable and the owner
+separately approves the named tag object, commit, tree, canonical endpoint,
+non-force tag-only command, and permanent consequence should the maintainer run
+the identical command again:
 
 ```sh
-if git show-ref --verify --quiet refs/tags/v0.3.0; then echo 'local tag already exists; stop'; exit 1; fi
-if git ls-remote --exit-code --tags origin refs/tags/v0.3.0; then echo 'canonical tag already exists; stop'; exit 1; fi
-git tag -a v0.3.0 <exact-execute-commit> -m 'OpenSpec Governance Kit v0.3.0'
-git clone --no-local . /absolute/path/to/disposable-release-clone
-git -C /absolute/path/to/disposable-release-clone remote set-url origin https://github.com/Domestic0641/openspec-governance-kit.git
-git -C /absolute/path/to/disposable-release-clone checkout --detach v0.3.0
+./osgk-release <the-same-explicit-tag>
 ```
 
-The conditionals treat a found ref as the stop condition and allow an absent
-ref to continue safely even in a fail-fast shell. The tag name, annotation, or
-signature never replaces exact commit, tree, history, predecessor, or
-compatibility qualification. If review later
-changes payload, behavior, release documentation, or a proof assumption, delete
-only the unpublished local candidate, create it at the replacement source, and
-repeat every invalidated check.
+The command revalidates all identities, displays the exact publication facts,
+and requires the immediate response `publish <the-same-explicit-tag>` in a
+terminal. Local candidate state is mechanical eligibility, never evidence of
+review or approval. Without both external authority facts, stop without
+entering the confirmation. A matching unpublished local candidate therefore
+selects this repeat-invocation path; the command never recreates it.
 
-From the detached candidate clone, invoke the real command against authorized
-disposable projects and record installation, `already-current`, supported
-predecessor upgrade, unsupported predecessor refusal, cleanup, and clean state:
+The contained Git operation disables hooks and ambient configuration, uses
+`--no-follow-tags`, and pushes only the exact tag ref. It compares canonical
+refs after every push attempt—even when Git reports failure—so a possibly
+accepted immutable effect is never reported as an ordinary no-effect failure.
+It then verifies commit, tree, complete history, and clean
+state from a fresh normal canonical clone and repeats the complete release
+check inventory, including the tested installation, upgrade, and
+`already-current` setup behavior. It never force-pushes, pushes a branch,
+follows another tag, creates a GitHub Release, publishes a package, or deploys.
+Final Human Acceptance remains required after canonical verification.
 
-```sh
-git status --short
-git rev-parse HEAD HEAD^{tree}
-git rev-parse --is-shallow-repository
-./osgk '/absolute/path/to/authorized-disposable-project'
-```
+## Failures and recovery
 
-## Preview and perform the separately approved release operation
+Before a successful push, any failure leaves the canonical tag unchanged and
+reports actionable diagnostics. Inspect the stated phase, correct the source
+through its governed workflow, and prepare a replacement unpublished candidate
+when necessary.
 
-Change Review must first report the exact source stable. With the canonical
-tag still absent, present the owner with the tag name, source commit and tree,
-canonical remote, this exact command, the local evidence and limitations, and
-the permanent never-move/delete consequence:
-
-```sh
-git push origin refs/tags/v0.3.0:refs/tags/v0.3.0
-```
-
-Do not run it unless the owner separately approves those exact facts. Never
-force, push a branch, create a GitHub Release, publish a package, or deploy.
-After an approved push, make a fresh normal full clone from the canonical URL,
-resolve `v0.3.0` to the recorded commit and tree, repeat the required release
-journey, and preserve the result for final Human Acceptance.
-
-If the push fails or the remote tag conflicts, stop without moving or deleting
-the remote ref. A published supported tag is immutable by policy. A defect
-requires a later superseding release tag; it is never repaired by rewriting or
-deleting `v0.3.0`.
+If the exact push succeeds but fresh canonical verification fails, the command
+reports the successful canonical effect and failing phase. Never move or
+delete the published tag. Preserve its identity and diagnostics, stop before
+final acceptance, and govern a later superseding release tag.

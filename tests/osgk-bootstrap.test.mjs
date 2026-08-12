@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { checkpoint, escapeTerminal, makeDisclosure, publicFailureDiagnostic, qualifySource, renderDisclosure, renderFailureDiagnostic, renderResult, runBootstrap } from '../.openspec-kit/bin/osgk.mjs';
+import { runAtPrompt } from './pty-interaction.mjs';
 
 let root; let source;
 const canonicalRemote = 'https://github.com/Domestic0641/openspec-governance-kit.git';
@@ -97,14 +98,14 @@ test('actual root command requires an explicit target and rejects blanket approv
 test('actual root command forwards optional-worktree arguments and checkpoints that checkout', async () => {
   const target = join(root, 'root-worktree-target'); await initTarget(target); await runBootstrap({ target, sourceRoot: source, interaction: approving(), output(){} });
   const primaryHead = run(target, 'git', 'rev-parse', 'HEAD'); const later = await sourceClone('root-worktree-source'); await writeFile(join(later, '.openspec-kit/docs/toolkit-setup.md'), `${await readFile(join(later, '.openspec-kit/docs/toolkit-setup.md'), 'utf8')}\nroot worktree fixture\n`); commit(later, 'root worktree source');
-  const worktree = join(root, 'upgrade-worktree'); const command = `'${join(later, 'osgk')}' '${target}' --worktree-root '${worktree}' --worktree-ref refs/heads/osgk-upgrade`; const result = spawnSync('sh', ['-c', `(sleep 15; printf 'approve\\n'; sleep 5) | script -qfec "${command}" /dev/null`], { encoding: 'utf8', env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
-  assert.equal(result.status, 0, result.stdout + result.stderr); assert.match(result.stdout, /"status": "success"/u); assert.equal(run(target, 'git', 'rev-parse', 'HEAD'), primaryHead); assert.equal(run(worktree, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(worktree, 'git', 'log', '-1', '--format=%s'), 'chore: upgrade OpenSpec Governance Kit'); assert.match(run(target, 'git', 'worktree', 'list', '--porcelain'), new RegExp(worktree.replaceAll('/', '\\/'), 'u'));
+  const worktree = join(root, 'upgrade-worktree'); const result = await runAtPrompt(join(later, 'osgk'), [target, '--worktree-root', worktree, '--worktree-ref', 'refs/heads/osgk-upgrade'], { prompt: 'Approval: ', response: 'approve', timeoutMs: 60_000, pseudoTty: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+  assert.equal(result.status, 0, result.output); assert.equal(result.responded, true); assert.match(result.output, /"status": "success"/u); assert.equal(run(target, 'git', 'rev-parse', 'HEAD'), primaryHead); assert.equal(run(worktree, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(worktree, 'git', 'log', '-1', '--format=%s'), 'chore: upgrade OpenSpec Governance Kit'); assert.match(run(target, 'git', 'worktree', 'list', '--porcelain'), new RegExp(worktree.replaceAll('/', '\\/'), 'u'));
 });
 
 test('actual direct-source root command preserves an after-write recovery ledger', async () => {
   const failureSource = await sourceClone('after-write-source'); const enginePath = join(failureSource, '.openspec-kit/bin/toolkit-sync.mjs'); const engine = await readFile(enginePath, 'utf8'); const needle = "await writeFile(resolve(mutationRoot, STATE_PATH), stateBytes, { flag: operation === 'install' ? 'wx' : 'w' }); changedPaths.push(STATE_PATH); completedOperations.push('installed-state');"; assert.ok(engine.includes(needle)); await writeFile(enginePath, engine.replace(needle, `${needle} throw coded('fixture-after-write');`)); commit(failureSource, 'after-write direct source');
-  const target = join(root, 'after-write-target'); await initTarget(target); const command = `'${join(failureSource, 'osgk')}' '${target}'`; const result = spawnSync('sh', ['-c', `(sleep 15; printf 'approve\\n'; sleep 5) | script -qfec "${command}" /dev/null`], { encoding: 'utf8', env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
-  assert.notEqual(result.status, 0); assert.match(result.stdout, /"code":"fixture-after-write"/u); assert.match(result.stdout, /"completedOperations":\[/u); assert.match(result.stdout, /"changedPaths":\[/u); assert.match(result.stdout, /"missingSuccessfulCheckpoint":true/u); assert.match(result.stdout, /"recoveryChoices":\[/u); assert.doesNotMatch(result.stdout, /stack|environment|credential/iu); assert.notEqual(run(target, 'git', 'status', '--porcelain=v1'), '');
+  const target = join(root, 'after-write-target'); await initTarget(target); const result = await runAtPrompt(join(failureSource, 'osgk'), [target], { prompt: 'Approval: ', response: 'approve', timeoutMs: 60_000, pseudoTty: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+  assert.notEqual(result.status, 0); assert.match(result.output, /"code":"fixture-after-write"/u); assert.match(result.output, /"completedOperations":\[/u); assert.match(result.output, /"changedPaths":\[/u); assert.match(result.output, /"missingSuccessfulCheckpoint":true/u); assert.match(result.output, /"recoveryChoices":\[/u); assert.doesNotMatch(result.output, /stack|environment|credential/iu); assert.notEqual(run(target, 'git', 'status', '--porcelain=v1'), '');
 });
 
 test('post-approval drift fails without toolkit writes', async () => {

@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+import { runRelease, terminalConfirmation } from './scripts/release.mjs';
+
+const tag = process.argv[2];
+if (process.argv.length !== 3) { process.stderr.write('usage: ./osgk-release <explicit-tag>\n'); process.exitCode = 2; }
+else {
+  try { await runRelease({ tag, confirm: terminalConfirmation }); }
+  catch (error) {
+    process.stderr.write(`release failed: ${error.code ?? error.message}\n`);
+    if (error.details?.phase) process.stderr.write(`phase: ${error.details.phase}\n`);
+    if (error.details?.stdout) process.stderr.write(error.details.stdout);
+    if (error.details?.stderr) process.stderr.write(error.details.stderr);
+    if (error.details?.published) process.stderr.write(`canonical effect preserved: immutable tag ${error.details.immutableTag}\n`);
+    process.exitCode = 1;
+  }
+}

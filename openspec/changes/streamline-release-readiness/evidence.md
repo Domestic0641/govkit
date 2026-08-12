@@ -1,0 +1,151 @@
+# Delivery evidence: streamline release readiness
+
+## Execution boundary
+
+- Immutable reviewed-plan base: `02dfcb3`.
+- Predecessor `stabilize-release-architecture` was accepted and archived at
+  `80384b3`; its release-readiness requirements are present in the accepted
+  specification.
+- OpenSpec 1.8.0 Show reports two additive requirements and eight scenarios.
+  Direct comparison preserves every applicable accepted release identity,
+  local-candidate, independent-review, publication-authority, immutable-tag,
+  canonical-verification, source-qualification, and setup scenario.
+- No roadmap applies. No real canonical tag, push, publication, deployment,
+  acceptance, or accepted-spec mutation is in this execution scope.
+
+## Automated Evidence 1: Unique checks remove measured friction — passed
+
+- Baseline observations at `02dfcb3`: OpenSpec version 0.39 s/6 bytes, strict
+  accepted specs 0.71 s/30,738 bytes, and strict active changes 0.56 s/488
+  bytes. The documented sequence scheduled `osgk-bootstrap` and
+  `toolkit-sync` once in a focused command and again through `tests/*.test.mjs`;
+  four documentation files were likewise repeated. Two PTY cases each imposed
+  a fixed 15-second pre-response plus 5-second post-response wait, a 40-second
+  deterministic floor across those cases before real work.
+- Corrected inventory: `scripts/release.mjs` contains one ordered list of 15
+  test files. `tests/release-command.test.mjs` proves exact coverage and
+  uniqueness. Successful validation JSON is captured by the coordinator and
+  summarized; raw output is emitted only on failure.
+- Corrected event evidence: `tests/pty-interaction.mjs` responds when the
+  observable prompt appears and uses a bounded process-group timeout with
+  captured output. Focused prompt success, missing prompt, early exit, and
+  cleanup checks pass in about 90 ms, removing the fixed 40-second floor.
+- Remaining cost is real OpenSpec validation, source qualification, and the
+  project tests themselves. Timings remain machine-specific; removal claims
+  concern scheduled duplication and deterministic waits, not an absolute
+  runtime promise.
+
+## Automated Evidence 2: One command prepares and resumes safely — passed
+
+- Focused command: `node --test tests/release-command.test.mjs`.
+- Seven cases pass for inventory, mandatory explicit tag, local preparation,
+  dirty/local/canonical/failing states, authority/confirmation, contained
+  publication, post-push failure, and event-driven interaction.
+- Disposable preparation creates only an annotated local `v1.2.3`, records its
+  tag object/commit/tree, reports the independent-review gate, and leaves the
+  bare canonical fixture without a tag.
+- Real one-command exercise: in owned local environment
+  `/tmp/osgk-release-execute-UFINuX`, `./osgk-release v0.4.0` passed OpenSpec
+  version (364 ms), accepted specs (568 ms), active changes (531 ms), the
+  complete 114-case project suite (207,193 ms), and diff integrity (6 ms).
+  It prepared annotated local tag object
+  `5991564e23a96bcb384a02bbfe652df47a4e0ce7` at commit
+  `73fd56dcacfd76365ca528c690de16ca68c663cb`, tree
+  `267ed671d3b74f2e7cf10f09fbc2ad349d045cf3`, and stopped at independent
+  review/exact publication authority. The disposable canonical bare remote
+  contained no tag and received no publication effect.
+- The repeat path requires the exact immediate response `publish <tag>`; a
+  generic `approve` is refused. The root command provides no option that treats
+  repository state as review or owner authority.
+- Limitation: source preparation at the final working commit is exercised in a
+  disposable owned clone so this execution does not create a real release tag.
+
+## Automated Evidence 3: Contained publication changes one ref — passed
+
+- In a disposable bare remote, the fixture enables `push.followTags=true`,
+  creates another reachable annotated tag, and installs a failing pre-push
+  hook. Exact confirmation publishes only `refs/tags/v2.0.0`.
+- Before/after canonical comparison reports that one ref; the extra tag remains
+  local and the hook marker is absent. The command uses argv-based Git with a
+  neutral global/system configuration, `core.hooksPath=/dev/null`,
+  `--no-follow-tags`, one exact endpoint, and one exact refspec.
+- A separate fixture forces post-push verification mismatch. Evidence reports
+  `published: true` and the immutable tag, and the canonical fixture retains
+  `v3.0.0`; no deletion or movement occurs.
+- Hosted permissions and real-network behavior are intentionally unproved.
+
+## Documentation fresh-reader check — passed with editorial corrections
+
+- Profile: `fresh-reader`; producer requested Codex `gpt-5.6-sol` at the
+  current session setting; selected/requested reader `gpt-5.6-terra` low,
+  read-only, fresh context.
+- Actual model/reasoning were not exposed to the reader; no fallback was used.
+- Restricted packet: `AGENTS.md`, `docs/README.md`,
+  `docs/release-readiness.md`, change design, and delta specification.
+- The reader found the one-command preparation journey, separate exact
+  publication authority, immediate `publish <tag>` boundary, immutable
+  post-push recovery, and two-hop documentation route understandable.
+- Applied editorial dispositions: define the canonical endpoint; clarify the
+  local-candidate repeat path and safe local replacement boundary; name the
+  complete fresh-clone release/setup checks. No protected meaning changed.
+
+## Validation summary
+
+- Exact OpenSpec compatibility preflight: healthy 1.8.0.
+- Strict selected-change validation: passed.
+- Strict accepted-spec and all-change validation: passed before final
+  checkpoint validation.
+- Focused release, distribution, and release-documentation cases: passed.
+- `git diff --check`: passed.
+- The complete 114-case project suite passed in 208,794 ms after correcting its stale
+  release-route assertion and two malformed line-break expressions in the
+  project-owned documentation test.
+
+## Human Acceptance 1: One-command preparation is usable — pending
+
+Required after stable Change Review. The maintainer must judge concise phase
+timing, failure diagnostics, candidate facts, resume behavior, and the next
+gate.
+
+## Human Acceptance 2: Exact later publication is approved — pending
+
+Requires separate owner approval after stable review for the exact later tag,
+tag object, commit/tree, canonical endpoint, contained command, and immutable
+consequence. This execution grants none of that authority.
+
+## Automated Evidence 4: Canonical verification succeeds — pending
+
+Runs only after exact publication authority and a successful real tag push.
+It must use a fresh normal full canonical clone, repeat the release-check and
+setup journey, and record exact identity and limitations.
+
+## Human Acceptance 3: Canonical release is satisfactory — pending
+
+Required after Automated Evidence 4 and before Change Complete.
+
+## Change Review Stage 1 — corrections required
+
+- Automatic first-delivery review used `new` coverage and one isolated
+  read-only Stage 1 reviewer. Producer was verified as Codex `gpt-5.6-sol`
+  low; selected/requested reviewer was `gpt-5.6-sol` medium. Actual reviewer
+  configuration was not exposed.
+- Review Findings 1–4 are accepted in `findings.md`: post-confirmation identity
+  drift, ambiguous push outcome, missing tagged-clone preparation proof, and
+  overstated incomplete-source/cleanup evidence.
+- Acceptance readiness is blocked pending the authorized consolidated local
+  correction and bounded Change Review return.
+
+## Change Review remediation evidence
+
+- Focused command after remediation:
+  `node --test tests/release-command.test.mjs tests/toolkit-documentation.test.mjs tests/distribution-boundary.test.mjs`.
+  Fourteen cases pass, including post-confirmation retag refusal, exact
+  object-ID push, nonzero-result reconciliation after an accepted disposable
+  push, tagged-clone preparation, shallow/promisor rejection, immutable
+  post-push failure, and observed timeout process-group exit.
+- Strict accepted-spec and all-change validation pass. `git diff --check`
+  passes.
+- The complete project suite passes: 115/115 cases in 210,856 ms.
+- Review Findings 1–4 are implemented without a real canonical effect. The
+  earlier one-command timing remains evidence for the unchanged unique full
+  inventory; final complete-suite timing is repeated for bounded review.

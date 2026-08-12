@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, test } from 'node:test';
+import { inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, validateTag } from '../scripts/release.mjs';
+import { runAtPrompt } from './pty-interaction.mjs';
+
+let root;
+function run(cwd, command, ...args) { return execFileSync(command, args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' } }).trim(); }
+async function repo(name) {
+  const path = join(root, name); await mkdir(path); run(path, 'git', 'init', '-q', '--initial-branch=main'); await writeFile(join(path, 'README.md'), 'fixture\n');
+  run(path, 'git', 'config', 'user.name', 'Release Test'); run(path, 'git', 'config', 'user.email', 'release@example.invalid');
+  run(path, 'git', 'add', '.'); run(path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'fixture');
+  const remote = join(root, `${name}.git`); run(root, 'git', 'init', '-q', '--bare', remote); run(path, 'git', 'remote', 'add', 'origin', remote); run(path, 'git', 'push', '-q', '-u', 'origin', 'main'); run(root, 'git', '--git-dir', remote, 'symbolic-ref', 'HEAD', 'refs/heads/main'); return { path, remote };
+}
+const fastChecks = [{ name: 'fixture', command: process.execPath, args: ['-e', 'process.stdout.write("ok")'] }];
+
+before(async () => { root = await mkdtemp(join(tmpdir(), 'osgk-release-test-')); });
+after(async () => { await rm(root, { recursive: true, force: true }); });
+
+test('inventory contains every test once and rejects duplicate scheduling', async () => {
+  const scheduled = RELEASE_CHECKS.flatMap((phase) => phase.args[0] === '--test' ? phase.args.slice(1) : []);
+  assert.deepEqual(scheduled, REQUIRED_TEST_FILES); assert.equal(new Set(scheduled).size, scheduled.length);
+  await assert.rejects(() => runChecks(process.cwd(), { checks: [{ name: 'duplicate', command: process.execPath, args: ['--test', ...REQUIRED_TEST_FILES, REQUIRED_TEST_FILES[0]] }], output() {} }), /release-check-inventory-invalid/u);
+});
+
+test('tag input is mandatory in shape and never inferred', () => {
+  assert.equal(validateTag('v1.2.3'), 'v1.2.3');
+  for (const value of [undefined, '', 'latest', '1.2.3', 'v1', 'refs/tags/v1.2.3']) assert.throws(() => validateTag(value), /invalid-explicit-tag/u);
+});
+
+test('preparation validates source, creates one annotated tag, and stops at review', async () => {
+  const fixture = await repo('prepare'); const output = [];
+  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', checks: fastChecks, output: (line) => output.push(line) });
+  assert.equal(result.phase, 'prepared'); assert.equal(run(fixture.path, 'git', 'cat-file', '-t', 'refs/tags/v1.2.3'), 'tag'); assert.match(output.join('\n'), /Candidate clone cleanup: removed/u); assert.match(output.join('\n'), /Next gate: independent Change Review/u);
+  assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
+});
+
+test('dirty, local-conflicting, canonical-conflicting, and failed-phase states fail closed', async () => {
+  const dirty = await repo('dirty'); await writeFile(join(dirty.path, 'DIRT'), 'x'); await assert.rejects(() => inspectSource(dirty.path, 'v1.0.0'), /source-not-clean/u);
+  const local = await repo('local-conflict'); run(local.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'old'); await writeFile(join(local.path, 'NEXT'), 'x'); run(local.path, 'git', 'add', '.'); run(local.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next'); await assert.rejects(() => inspectSource(local.path, 'v1.0.0'), /local-tag-source-conflict/u);
+  const canonical = await repo('canonical-conflict'); run(canonical.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'published'); run(canonical.path, 'git', 'push', '-q', 'origin', 'refs/tags/v1.0.0:refs/tags/v1.0.0'); const state = await inspectSource(canonical.path, 'v1.0.0'); await assert.rejects(() => publishCandidate(state, { confirm: async () => 'publish v1.0.0' }), /publication-state-ineligible/u);
+  const failed = await repo('failed-check'); await assert.rejects(() => runRelease({ cwd: failed.path, tag: 'v1.0.0', checks: [{ name: 'intentional', command: process.execPath, args: ['-e', 'process.stderr.write("actionable");process.exit(7)'] }], output() {} }), (error) => error.code === 'release-check-inventory-invalid' || error.details?.stderr === 'actionable'); assert.equal(run(failed.path, 'git', 'tag', '--list'), '');
+  const shallow = join(root, 'shallow'); run(root, 'git', 'clone', '-q', '--depth=1', `file://${canonical.remote}`, shallow); await assert.rejects(() => inspectSource(shallow, 'v1.0.1'), /source-history-incomplete/u);
+  const partial = await repo('partial'); run(partial.path, 'git', 'config', 'remote.origin.promisor', 'true'); run(partial.path, 'git', 'config', 'remote.origin.partialCloneFilter', 'blob:none'); await assert.rejects(() => inspectSource(partial.path, 'v1.0.1'), /source-partial-clone-rejected/u);
+});
+
+test('publication requires exact confirmation, contains Git effects, suppresses hooks and follow-tags', async () => {
+  const fixture = await repo('publish'); let state = await inspectSource(fixture.path, 'v2.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
+  run(fixture.path, 'git', 'tag', '-a', 'v9.9.9', '-m', 'extra'); run(fixture.path, 'git', 'config', 'push.followTags', 'true');
+  const hook = join(fixture.path, '.git', 'hooks', 'pre-push'); const marker = join(root, 'hook-ran'); await writeFile(hook, `#!/bin/sh\nprintf ran > '${marker}'\nexit 91\n`, { mode: 0o755 });
+  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'approve', verify: false, output() {} }), /publication-not-confirmed/u);
+  await assert.rejects(() => publishCandidate(state, { confirm: async () => { run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); run(fixture.path, 'git', 'tag', '-a', 'v2.0.0', '-m', 'drifted'); return 'publish v2.0.0'; }, verify: false, output() {} }), /publication-identity-drift/u); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
+  run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); state = await prepareCandidate(await inspectSource(fixture.path, 'v2.0.0'), { checks: fastChecks, output() {} });
+  const result = await publishCandidate(state, { confirm: async () => 'publish v2.0.0', verify: false, output() {} }); assert.deepEqual(result.changed, ['refs/tags/v2.0.0']);
+  assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v2.0.0'); await assert.rejects(() => readFile(marker), /ENOENT/u);
+});
+
+test('post-push verification failure reports immutable partial success', async () => {
+  const fixture = await repo('post-push'); let state = await inspectSource(fixture.path, 'v3.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
+  const failingVerification = [{ name: 'post-push fixture', command: process.execPath, args: ['-e', 'process.exit(9)'] }];
+  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'publish v3.0.0', verify: true, checks: failingVerification, output() {} }), (error) => error.code === 'release-check-failed' && error.details.published === true && error.details.immutableTag === 'v3.0.0');
+  assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v3.0.0');
+});
+
+test('nonzero push result reconciles an accepted immutable remote effect', async () => {
+  const fixture = await repo('ambiguous-push'); let state = await inspectSource(fixture.path, 'v4.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
+  const ambiguousPush = async (...args) => { const accepted = await runCommand(...args); assert.equal(accepted.status, 0); return { ...accepted, status: 73, stderr: 'transport result lost' }; };
+  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'publish v4.0.0', verify: false, runPush: ambiguousPush, output() {} }), (error) => error.code === 'publication-result-ambiguous' && error.details.published === true && error.details.actualObject === state.localObject);
+  assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v4.0.0');
+});
+
+test('prompt harness responds immediately and exposes timeout, exit, and cleanup diagnostics', async () => {
+  const prompt = await runAtPrompt(process.execPath, ['-e', 'process.stdout.write("Ready: ");process.stdin.once("data",()=>process.exit(0))'], { prompt: 'Ready: ', response: 'yes', timeoutMs: 1000 }); assert.equal(prompt.status, 0); assert.equal(prompt.responded, true);
+  await assert.rejects(() => runAtPrompt(process.execPath, ['-e', 'process.stdout.write("waiting");setInterval(()=>{},1000)'], { prompt: 'Never: ', response: 'yes', timeoutMs: 30 }), (error) => error.message === 'prompt-timeout' && error.output === 'waiting' && error.cleanup === 'process-group-exited');
+  const exited = await runAtPrompt(process.execPath, ['-e', 'process.exit(4)'], { prompt: 'Never: ', response: 'yes', timeoutMs: 1000 }); assert.equal(exited.status, 4); assert.equal(exited.responded, false);
+});
