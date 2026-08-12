@@ -221,9 +221,10 @@
 
 ### Final Human Acceptance 1 packet
 
-- **Status:** Pending owner observation after the bounded Change Review return.
+- **Status:** Passed by explicit owner instruction “pass and complete.”
 - **Added observations:** Confirm that link text names what a supplied destination provides and that the destination fulfills the promise. Confirm that substantial Initiate and Update planning writes receive the in-context editorial step before handoff, cannot silently change protected meaning, retain existing confirmation and Plan Review routing, and do not automatically dispatch a Fresh Reader.
 - **Preserved observations:** The two human documentation routes, four ordered writing-evaluation steps, conditional trigger boundaries, targeted questions, unavailable-reader skip, shared-rule hierarchy, advisory disposition, and material-rerun behavior remain as previously reviewed.
+- **Owner result:** The owner reviewed the delivered workflow, requested and received end-to-end and blinded measurable-quality evidence over the historically observed failure modes, then explicitly passed Human Acceptance 1 and requested completion.
 
 ### Bounded Change Review of the pre-acceptance safeguards
 
@@ -279,3 +280,13 @@
 - **Supported:** Within this proxy sample, the delivered revisions measurably improve writing quality, ownership and routing comprehension, concise consumer guidance, protected-meaning safeguards, and link-defect recall without an observed false-positive increase.
 - **Not supported:** The comparison does not establish causal attribution to the new workflow. It uses one evaluator, some revisions bundle multiple edits, the original pilot packets are unavailable, and runtime latency, tokens, cost, repeat-agent reliability, and unavailable-reader behavior were not measured.
 - **Acceptance effect:** This directly addresses whether writing improved in representative observed failure modes. It strengthens but does not satisfy Human Acceptance 1 without the owner's explicit decision.
+
+## Completion
+
+- **Human Acceptance 1:** Passed by the owner's explicit instruction “pass and complete” after review of the delivery and supplemental end-to-end and blinded writing-quality evidence.
+- **Archive transaction:** `openspec archive make-fresh-reader-conditional --json --yes` succeeded once and archived the change as `2026-08-12-make-fresh-reader-conditional` with three modified requirements synchronized to `openspec/specs/documentation-management/spec.md`.
+- **Archive applicability:** Every previously accepted scenario remained present before synchronization: 12 of 12 for focused standalone action, 7 of 7 for effective documentation system, and 11 of 11 for the shared profile interface.
+- **Roadmap effect:** Not applicable; this is a standalone change with no roadmap owner or successor effect.
+- **Link result:** The one repository-relative adopted-support link was rewritten for the deeper archive location and resolves to the preserved improvement packet. No other internal link or image destination required mutation.
+- **Validation:** All 16 accepted specifications passed strict validation; the focused completion suite passed all 20 tests; `git diff --check` passed after removing the archive transaction's trailing blank line from the synchronized specification.
+- **Limitations:** Completion performs no push, publication, deployment, successor initiation, or unrelated release-work mutation.
