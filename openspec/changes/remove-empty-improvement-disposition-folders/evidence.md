@@ -117,3 +117,17 @@
   Human Acceptance 1–3 remain pending explicit owner confirmation. The change
   is acceptance-ready but is not accepted, completed, or archived by this
   review.
+
+## Owner review after corrected delivery
+
+- **Finding CR-2:** accepted. The current wording obscures that privacy is a
+  handling constraint, while the long prose obscures the existing evidence and
+  research step.
+- **Correction class:** implementation-only writing and organization change
+  within the reviewed standard/guide/consumer split. No accepted behavior,
+  plan task, delta applicability, roadmap relationship, or external effect
+  changes.
+- **Evidence to repeat:** focused ownership/anchor and capture behavior tests;
+  selected documentation tests; strict OpenSpec validation; diff checks; and a
+  Fresh Reader rerun because the reader task and substantial skill passage
+  change materially.

@@ -17,3 +17,20 @@
 - **Resolution:** implemented and verified at corrected delivery checkpoint
   `fcccaf8`. No newly introduced or exposed defect was found in bounded,
   context-integrated review.
+
+## CR-2 — Capture purpose and procedure are not sufficiently scannable
+
+- **Source:** owner review after corrected delivery.
+- **Evidence:** “privacy-bounded” in the Kit README and skill description can
+  read as though Improvement Capture is limited to privacy-related issues. The
+  skill includes evidence gathering, investigation, research, and optional
+  read-only Explore, but those actions are buried in paragraph-heavy sections.
+- **Disposition:** accepted; implementation-only documentation correction.
+- **Correction:** describe privacy as safe information handling rather than
+  proposal scope; reorganize Improvement Capture as a numbered, step-by-step
+  procedure with short headings and bullets; add an explicit evidence/research
+  step; and link each shared concern to its exact standard anchor.
+- **Preserved meaning:** supported proposal subjects, proportional depth,
+  privacy safeguards, same-context review, exact approval, fidelity,
+  checkpoint, non-promotion, disposition, and separate remote-effect gate.
+- **Route:** Change Execute → this Change Review. No roadmap or plan correction.
