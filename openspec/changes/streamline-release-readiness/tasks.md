@@ -1,5 +1,6 @@
 ## 1. Establish the release-check baseline
 
+- [ ] 1.0 Complete and archive `stabilize-release-architecture`, rebase this delta against its accepted release-readiness specification, and repeat direct scenario-by-scenario archive-applicability comparison before implementation.
 - [ ] 1.1 Record current per-phase and end-to-end timings, duplicate test-file execution, fixed-delay floors, command output volume, and retained limitations on the execution checkpoint.
 - [ ] 1.2 Define one ordered unique release-check inventory covering exact OpenSpec version, strict accepted specs, strict active changes, every required Node test file once, and diff integrity; add a test proving uniqueness and coverage.
 
@@ -12,8 +13,8 @@
 
 - [ ] 3.1 Add project-owned root `osgk-release` with one mandatory explicit tag, strict tag/ref/source validation, concise phase/timing output, and raw actionable failure diagnostics.
 - [ ] 3.2 Implement nonduplicative check execution and local candidate preparation/verification, including tag object, commit/tree, clean full-clone qualification, canonical absence, cleanup, and no-authority stop.
-- [ ] 3.3 Implement fail-closed resume for durable stable-review and exact-publication approval facts; permit only the exact non-force tag push and fresh canonical-clone verification, never branch/package/GitHub Release/deployment effects.
-- [ ] 3.4 Add disposable tests for invalid or inferred tags, dirty/incomplete source, phase failure, local/canonical conflicts, missing authority, exact authorized publication against a fixture remote, canonical verification, immutable-tag refusal, and cleanup.
+- [ ] 3.3 Implement fail-closed repeat invocation that treats state as mechanical eligibility only, displays exact publication facts, obtains immediate confirmation, and uses contained argv-based Git with `--no-follow-tags`, hooks disabled, exact endpoint validation, and canonical-ref comparison.
+- [ ] 3.4 Add disposable tests for invalid or inferred tags, dirty/incomplete source, phase failure, local/canonical conflicts, missing authority, `push.followTags=true`, an extra reachable tag, pre-push hook suppression, exact authorized publication, post-push verification failure, immutable-tag preservation, and cleanup.
 
 ## 4. Replace the manual procedure
 

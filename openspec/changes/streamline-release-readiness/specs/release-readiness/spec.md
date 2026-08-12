@@ -2,13 +2,16 @@
 
 ### Requirement: One project-owned command prepares and verifies a release
 
-Release maintainers and agents SHALL use one project-owned root command with
+After the preceding Git-native release architecture is accepted and archived,
+release maintainers and agents SHALL use one project-owned root command with
 one explicit candidate tag to perform the supported release-readiness journey.
 The command SHALL validate the explicit tag and source, execute every required
 OpenSpec and project check without deliberately repeating the same test file,
 report concise phase progress and elapsed timing, preserve actionable failure
-diagnostics, prepare or verify the unpublished annotated local candidate, and
-produce exact commit/tree and evidence output. It SHALL NOT infer a latest
+diagnostics, prepare or verify the unpublished annotated local candidate, stop
+for independent review, and on a later identical invocation propose only the
+next mechanically eligible step with fresh confirmation before mutation. It
+SHALL produce exact commit/tree and evidence output and SHALL NOT infer a latest
 version, modify a published tag, push a branch, publish a package or GitHub
 Release, deploy, or bypass independent review, exact publication authority,
 fresh canonical-clone proof, or final Human Acceptance.
@@ -27,7 +30,11 @@ fresh canonical-clone proof, or final Human Acceptance.
 
 #### Scenario: Exact publication and canonical verification are authorized
 - **WHEN** stable independent review exists and the owner separately authorizes the exact non-force tag-only publication operation for the prepared candidate
-- **THEN** the command may push only that tag, verify it from a fresh normal full canonical clone, record exact identity and supported setup results, and stop for final Human Acceptance
+- **THEN** a later identical invocation revalidates all identities, displays and obtains immediate confirmation for a contained argv-based push with `--no-follow-tags`, hooks disabled, and exact endpoint/ref comparison, pushes only that tag, verifies it from a fresh normal full canonical clone, records exact identity and supported setup results, and stops for final Human Acceptance
+
+#### Scenario: Canonical verification fails after a successful push
+- **WHEN** the exact approved tag push succeeds but fresh-clone identity, qualification, setup behavior, or cleanup verification fails
+- **THEN** the command reports the exact successful canonical effect and failing phase, preserves the immutable published tag without moving or deleting it, retains diagnostics and cleanup state, stops before final acceptance, and requires a separately governed superseding release
 
 ### Requirement: Release checks avoid fixed-delay and duplicate-suite friction
 

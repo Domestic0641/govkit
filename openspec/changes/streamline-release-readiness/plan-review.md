@@ -86,3 +86,50 @@ corrections. Findings 3 and 6 leave one owner decision: approve the recommended
 explicit publication mode or require a more complex durable machine-verifiable
 approval record. Confirmation authorizes Change Update -> bounded Plan Review
 only; it grants no implementation, tag, push, publication, or acceptance.
+
+## Owner decision and Change Update
+
+- **Decision:** The owner approved one resumable
+  `./osgk-release <explicit-tag>` command. The first invocation prepares and
+  stops; after independent review and external exact approval, the identical
+  command is invoked again, revalidates, displays the exact effect, and asks
+  for immediate confirmation. No `--publish` mode or machine approval record
+  is used.
+- **Implemented corrections:** Findings 1–6. The plan now declares its
+  predecessor dependency, contained push controls, external authority
+  boundary, immutable post-push failure handling, complete evidence/acceptance
+  labels, and simpler-alternative comparison.
+- **Return route:** automatic bounded Plan Review.
+
+## Bounded Plan Review recheck
+
+- **Coverage/mode:** bounded, context-integrated Stage 1; no reviewer
+  redispatch. The owner outcome and command identity remain stable.
+- **Findings 2–6:** resolved coherently. The plan now uses one resumable command
+  with external authority and immediate confirmation, contains Git ref effects,
+  defines immutable partial-success recovery, supplies complete evidence and
+  acceptance labels, and records the simpler-alternative comparison.
+- **Finding 1:** dependency is now explicit but not yet satisfied.
+  `stabilize-release-architecture` remains active and unarchived, so this delta
+  cannot yet be compared against its intended accepted base. Current strict
+  validation passes, but archive applicability remains blocked rather than
+  falsely reported as passing.
+- **Current result:** corrected plan is coherent but not stable/Apply-ready
+  until the predecessor is accepted, completed, and archived and this delta is
+  rebased and re-reviewed. No implementation authority is requested or implied.
+
+### Dependency resolution and stable result
+
+- Concurrent Change Complete archived `stabilize-release-architecture` at
+  `80384b3`, synchronized its Git-native release requirements into the accepted
+  `release-readiness` specification, and removed the active predecessor.
+- Direct comparison now finds both new requirements additive against that
+  accepted base: they preserve local-candidate, independent-review, exact
+  authority, immutable-tag, canonical verification, source identity, and setup
+  scenarios while adding the single-command and performance contract.
+- OpenSpec 1.8.0 reports two ADDED requirements with eight scenarios. Strict
+  accepted-spec and all-change validation pass. Archive applicability passes.
+- All six findings are resolved, no new material finding remains, and the plan
+  is coherent, complete, Apply-ready, and `stable`. Change Execute requires a
+  separate explicit owner invocation; stability grants no implementation or
+  publication authority.

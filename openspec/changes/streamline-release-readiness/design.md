@@ -7,8 +7,12 @@ interactive fixtures through fixed 15-second plus 5-second sleeps. Strict
 OpenSpec validation itself measures under a second per command here; repeated
 and deliberately delayed tests dominate the perceived wait.
 
-`v0.3.0` is already canonical and immutable. This change can improve only a
-later explicitly named release and must not move or delete the published tag.
+`v0.3.0` is already canonical and immutable. Its owning
+`stabilize-release-architecture` change must be accepted and archived before
+this change executes and rebases its delta against the resulting accepted
+specification. This work improves only a later explicit release. The owner's
+later direction supersedes the earlier plan's no-release-CLI boundary only for
+this project-owned successor.
 
 ## Goals / Non-Goals
 
@@ -33,13 +37,15 @@ later explicitly named release and must not move or delete the published tag.
 
 ## Decisions
 
-### Use one thin root command with explicit modes derived from durable state
+### Use one thin resumable root command
 
 `osgk-release` accepts exactly one explicit tag. It inspects local/canonical ref
-state, the clean source checkpoint, and durable change evidence to determine
-whether it may prepare a local candidate, must stop for review/approval, or may
-perform an exactly authorized publication and canonical verification. It never
-uses a floating or inferred version.
+state and the clean source checkpoint to determine only the mechanically
+eligible step. State never grants authority. The first invocation prepares and
+stops at independent review. After review and exact external owner approval,
+the operator invokes the identical command again; it revalidates identities,
+displays the exact effect, and asks for immediate confirmation. It never infers
+approval from Markdown or uses a floating version.
 
 The command remains a small coordinator. Existing OpenSpec, Node test, Git, and
 `osgk` behavior stay authoritative. It reports stable phase names, elapsed
@@ -73,10 +79,22 @@ commit/tree, remote absence, timings, and limitations, then stops. Independent
 Change Review and exact owner approval remain external authority facts.
 
 Only when the exact tag, commit/tree, canonical remote, non-force push command,
-and immutable consequence have durable approval may the command push
-`refs/tags/<tag>:refs/tags/<tag>`. It then uses a fresh normal canonical clone
+and immutable consequence have external governance approval may the command
+offer publication confirmation. Contained argv-based Git validates the exact
+endpoint, disables hooks and ambient configuration, uses `--no-follow-tags`,
+and pushes only `refs/tags/<tag>:refs/tags/<tag>`. It compares canonical refs
+before and after, then uses a fresh normal canonical clone
 for identity, source qualification, installation, upgrade, and
-`already-current` proof. Final Human Acceptance remains outside automation.
+`already-current` proof. Post-push failure preserves the immutable tag, reports
+the exact partial success and diagnostics, and stops for a superseding release.
+Final Human Acceptance remains outside automation.
+
+### Prefer one resumable command over alternatives
+
+A preparation-only command leaves publication as manual shell work. A separate
+`--publish` mode creates a second interface. The single resumable command is
+simpler while keeping authority external: it proposes only the eligible step
+and requires fresh immediate confirmation for every mutation.
 
 ## Documentation Plan
 

@@ -46,6 +46,66 @@ None.
 - No package, registry, GitHub Release, stable branch, automatic version
   discovery, force push, deployment, or mutation of published `v0.3.0`.
 
+## Evidence and Acceptance Plan
+
+### Automated Evidence 1: Unique checks remove measured friction
+
+- **Check:** Compare before/after phase timings and exact test-file inventory.
+- **Expected result:** Every required test remains exactly once and fixed sleeps
+  disappear; improvement comes from deduplication/events, not omitted proof.
+- **Negative result:** Missing/repeated coverage or unexplained delay blocks.
+- **Timing/limitation:** Before review; timings are machine-specific.
+
+### Automated Evidence 2: One command prepares and resumes safely
+
+- **Check:** Exercise preparation, repeat invocation, invalid/dirty/conflicting
+  states, phase failure, missing authority, and confirmation disclosures.
+- **Expected result:** Only the eligible mechanical step is proposed; every
+  mutation requires immediate confirmation and state never grants authority.
+- **Negative result:** Ambiguity or stale identity fails closed with diagnostics.
+- **Timing/limitation:** Before review using disposable repositories.
+
+### Automated Evidence 3: Contained publication changes one ref
+
+- **Check:** In a fixture remote enable `push.followTags`, add another reachable
+  tag and pre-push hook, publish the approved tag, and compare refs.
+- **Expected result:** Only the approved tag changes; the hook does not run.
+- **Negative result:** Any extra ref, hook, endpoint ambiguity, or force blocks.
+- **Timing/limitation:** Before review; hosted permissions remain unproved.
+
+### Human Acceptance 1: One-command preparation is usable
+
+- **Observation:** Maintainer observes timing, concise success, actionable
+  failure, resume behavior, and the next gate.
+- **Expected result:** No command pasting and remaining cost is understandable.
+- **Negative result:** Correct usability before publication consideration.
+- **Timing:** After stable Change Review, before publication permission.
+
+### Human Acceptance 2: Exact later publication is approved
+
+- **Observation:** Owner reviews tag, commit/tree, endpoint, contained push,
+  evidence, and immutable consequence, then approves or rejects it.
+- **Expected result:** Only explicit approval permits publication confirmation.
+- **Negative result:** Rejection or ambiguity leaves the remote unchanged.
+- **Timing:** After stable review and Human Acceptance 1.
+
+### Automated Evidence 4: Canonical verification succeeds
+
+- **Check:** After approval, rerun the same command and verify the tag through a
+  fresh full canonical clone, qualification, and supported setup behavior.
+- **Expected result:** Canonical identity and behavior match the candidate.
+- **Negative result:** Preserve any published immutable tag, report partial
+  success, stop acceptance, and require a governed superseding release.
+- **Timing/limitation:** After push; hosting remains an external dependency.
+
+### Human Acceptance 3: Canonical release is satisfactory
+
+- **Observation:** Owner judges the fresh canonical journey and final evidence.
+- **Expected result:** Command, identity, behavior, and failure boundaries are
+  satisfactory.
+- **Negative result:** Do not complete; govern a superseding release.
+- **Timing:** After Automated Evidence 4, before Change Complete.
+
 ## Governance and confirmation
 
 - **Owner direction:** The owner reported unusual release-preparation latency,
@@ -53,7 +113,9 @@ None.
   `./osgk-release <explicit-tag>` design, and invoked Change Initiate.
 - **Mode and relationship:** standalone change-driven correction; no active
   roadmap applies and the concurrent improvement-organization change is
-  independent.
+  independent. Execution depends on acceptance and archive of
+  `stabilize-release-architecture`, whose accepted spec becomes this delta's
+  base.
 - **Preserved meaning:** exact commit/tree trust, complete history and
   predecessor evidence, local candidate proof, independent review, separate
   exact publication authority, non-force tag-only push, fresh canonical-clone
