@@ -257,3 +257,25 @@
 - **Established:** At the delivered text-contract level, the workflow is coherent end to end across route selection, approval boundaries, ordered in-context evaluation, conditional dispatch, restricted packets, unavailable-reader handling, advisory disposition, reruns, link checks, and protected-plan safeguards.
 - **Not established:** Text walkthroughs do not prove future-agent compliance, genuine runtime isolation, read-only or one-reader enforcement, requested or actual model configuration, complete persistence of evidence fields, or the unavailable-reader branch under a deliberately disabled subagent facility.
 - **Acceptance effect:** This strengthens the Human Acceptance 1 evidence packet but does not infer owner satisfaction. The remaining decision is explicit acceptance or a named correction/evidence request.
+
+## Blinded before-and-after writing-quality evaluation
+
+- **Source and method:** At the owner's request, one isolated `gpt-5.6-terra` low-reasoning subagent evaluated eight blinded repository-derived A/B comparisons without reading change or improvement records or learning which revision was newer. Seven comparisons used 29 fixed comprehension questions; the eighth used two known-good controls. Scoring recorded comprehension, material errors, omissions or missed defects, false positives, unnecessary expansion, structural usability, and relevant-section word counts.
+- **Historical failure coverage:** The packets exercised weak information hierarchy; dense or overlong agent-facing prose; conflicting or duplicated ownership; compressed or ambiguous route language; missed link defects under restricted criteria; possible silent protected-meaning changes; unsupported expansion; and needless repeat-review pressure. These are the failure classes recorded during planning and in the adopted improvement packet.
+- **Provenance limitation:** The preserved improvement evidence does not contain the original four pilot packet texts. This is therefore a blinded comparison of real repository revisions and current known-good controls, not an exact replication of the earlier pilot.
+
+### Results
+
+- **Pair outcomes:** Six of eight comparisons showed measurable improvement, two tied, none regressed, and none were inconclusive. A pair counted as improved only when at least one metric improved without worse comprehension, authority fidelity, material errors, or required safeguards.
+- **Comprehension:** Randomized Packet A versions scored 24/29 and Packet B versions scored 19/29. Selecting the better version independently in each pair yielded 29/29, with zero non-overlapping incorrect answers.
+- **Errors and omissions:** Packet A accumulated zero material errors and five omissions; Packet B accumulated two material errors and nine omissions. The better versions had zero material errors and zero omissions. Error and omission classifications may overlap and were not added together as unique failures.
+- **Defect recall:** The version containing the core link-usability rule found both seeded defects—a vague link label and a supplied destination that did not contain the promised recovery procedure. The comparison version found neither. This improved recall from 0/2 to 2/2 for that case.
+- **False positives and expansion:** Both arms, including both known-good controls, produced zero unsupported material findings and zero unnecessary-expansion recommendations. Both controls remained READY.
+- **Structure and concision:** All bounded packets remained structurally usable. The human-route pair tied on comprehension and safeguards; its shorter version reduced the evaluated introduction from 473 to 244 words, but concision alone was not counted as improvement. The concise Change Execute consumer improved comprehension from 2/3 to 3/3 while reducing its local instruction from 68 to 27 words and removing duplicated generic policy.
+- **Specific gains:** The ordered evaluation procedure improved from 6/8 to 8/8; the ownership map from 2/4 to 4/4; Change Execute from 2/3 to 3/3; link recall from 0/2 to 2/2; and the new Initiate and Update safeguards from 0/4 to 4/4 each.
+
+### Interpretation
+
+- **Supported:** Within this proxy sample, the delivered revisions measurably improve writing quality, ownership and routing comprehension, concise consumer guidance, protected-meaning safeguards, and link-defect recall without an observed false-positive increase.
+- **Not supported:** The comparison does not establish causal attribution to the new workflow. It uses one evaluator, some revisions bundle multiple edits, the original pilot packets are unavailable, and runtime latency, tokens, cost, repeat-agent reliability, and unavailable-reader behavior were not measured.
+- **Acceptance effect:** This directly addresses whether writing improved in representative observed failure modes. It strengthens but does not satisfy Human Acceptance 1 without the owner's explicit decision.
