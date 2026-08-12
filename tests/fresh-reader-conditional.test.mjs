@@ -12,7 +12,7 @@ const fixtures = JSON.parse(await readFile('tests/fresh-reader-conditional-fixtu
 
 test('each dispatch trigger has one positive and adjacent-negative case', () => {
   assert.deepEqual(fixtures.dispatch.map(({ trigger }) => trigger), [
-    'owner-guidance', 'routing-permissions', 'cross-document-navigation', 'unresolved-high-risk-density'
+    'owner-guidance', 'routing-permissions', 'bounded-supplied-journey', 'unresolved-high-risk-density'
   ]);
   for (const item of fixtures.dispatch) {
     assert.ok(item.positive.length > 20, `${item.trigger} lacks a positive case`);
@@ -21,44 +21,63 @@ test('each dispatch trigger has one positive and adjacent-negative case', () => 
   for (const phrase of [
     'materially new or rewritten owner guidance',
     'route- or permission-heavy agent instructions',
-    'cross-document navigation',
+    'bounded journey through supplied passages and links',
     'unresolved high-risk density'
   ]) assert.match(standard, new RegExp(phrase));
-  assert.match(standard, /does not trigger a reader by that fact alone/);
+  assert.match(standard, /do not trigger independent reading by\s+themselves/);
 });
 
 test('dispatch waits for stability and reruns only after material change', () => {
   assert.equal(fixtures.timing.dispatch, 'after-stable-packet');
-  assert.match(standard, /only after the packet is stable/);
-  for (const surface of [manage, execute]) {
-    assert.match(surface, /same-context editorial\s+pass/);
-    assert.match(surface, /dispatch or no-dispatch\s+decision/);
-    assert.match(surface, /stable/);
-    assert.match(surface, /material change/);
-  }
+  assert.match(standard, /When selected, wait until[\s\S]*scope constraints are stable/);
+  for (const surface of [manage, execute]) assert.match(surface, /writing-evaluation procedure/);
   assert.match(fixtures.rerun.material, /requires a rerun/);
   assert.match(fixtures.rerun.immaterial, /no rerun/);
-  assert.match(standard, /Formatting, typo, link-label, or other immaterial corrections/);
+  assert.match(standard, /formatting,\s+typo, link-label, or other immaterial corrections/);
 });
 
-test('reader evidence remains advisory and profile-neutral', () => {
-  assert.match(standard, /observable comprehension failure/);
-  assert.match(standard, /overlap with other review/);
-  assert.match(standard, /accepted and\s+rejected recommendations/);
-  assert.match(standard, /governing agent remains\s+responsible/);
-  assert.match(review, /conditional fresh-reader decision/);
-  assert.match(guide, /canonical decision rule/);
+test('reader packet is targeted, advisory, and profile-neutral', () => {
+  assert.match(standard, /observable comprehension\s+failure/);
+  assert.match(standard, /findings and dispositions, overlap, resulting action/);
+  assert.match(standard, /findings and dispositions/);
+  assert.match(standard, /governed meaning remain with the governing agent/);
+  assert.match(standard, /risk-specific comprehension questions/);
+  assert.equal(fixtures.questions.length, 2);
+  assert.match(review, /conditional Fresh Reader decision/);
+  assert.match(guide, /writing-evaluation procedure/);
   assert.match(profile, /always\s+requests `gpt-5\.6-terra` with low reasoning for a fresh reader/);
   assert.equal(fixtures.profile.model, 'gpt-5.6-terra');
   assert.equal(fixtures.profile.reasoning, 'low');
 });
 
-test('generic policy and workflow-specific reader ownership stay distinct', () => {
-  for (const surface of [guide, review]) {
-    assert.match(surface, /materiality and\s+rerun criteria/);
-    assert.match(surface, /generic evidence\s+fields/);
-    assert.match(surface, /Standalone\s+assessment and execution own exact stable-packet timing/);
-    assert.match(surface, /comment disposition,\s+correction handling, and evidence location/);
-  }
-  assert.doesNotMatch(guide, /defines the four triggers, stable-packet timing/);
+test('generic policy has one owner and consumers remain concise', () => {
+  assert.match(review, /materiality and\s+rerun criteria/);
+  assert.match(review, /generic evidence\s+fields/);
+  assert.match(review, /Standalone\s+assessment and execution own exact stable-packet timing/);
+  assert.match(review, /comment disposition,\s+correction handling, and evidence location/);
+  assert.match(guide, /writing-evaluation procedure/);
+  assert.doesNotMatch(guide, /materiality and\s+rerun criteria|generic evidence\s+fields/);
+});
+
+test('writing evaluation is ordered and does not simulate independence', () => {
+  for (const heading of [
+    '#### Step 1: Evaluate and correct in context',
+    '#### Step 2: Decide whether independent reading is necessary',
+    '#### Step 3: Run the Fresh Reader or record the skip',
+    '#### Step 4: Disposition findings through the governing workflow'
+  ]) assert.ok(standard.includes(heading), `missing ${heading}`);
+  assert.match(standard, /instructions in the order readers need them/);
+  assert.match(standard, /reusable rule complete with one clear owner/);
+  assert.match(standard, /record the skipped independent check\s+and limitation/);
+  assert.doesNotMatch(standard, /simulated-reader/);
+  assert.doesNotMatch(profile, /simulated-reader/);
+});
+
+test('human guide presents two routes and execute stays concise', () => {
+  assert.deepEqual(fixtures.routes, ['governed-change', 'standalone-documentation']);
+  assert.match(guide, /## Manage documentation during an OpenSpec change/);
+  assert.match(guide, /## Manage documentation as standalone work/);
+  const executeStep = execute.match(/5\. For substantive writing,[\s\S]*?(?=\n6\.)/)?.[0] ?? '';
+  assert.match(executeStep, /writing-evaluation procedure/);
+  assert.doesNotMatch(executeStep, /same-context|Fresh Reader|trigger|stable packet/);
 });

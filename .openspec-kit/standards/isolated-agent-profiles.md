@@ -83,15 +83,15 @@ limitations. For an owner-selected Producer fallback, record the helper
 failure separately and mark the supplied Producer row owner-provided,
 selected-only, and non-actual before recording the mapped reviewer as selected
 and requested. If the isolated reviewer selector is unavailable, use only the
-manual reviewer packet path. A fresh reader may use Documentation's labeled
-simulated-reader fallback. Never claim a requested configuration ran when the
-host does not expose or honor it. Profile selection grants no mutation
-authority.
+manual reviewer packet path. If no suitable isolated Fresh Reader is available,
+Documentation records a skipped independent check and limitation. Never claim
+a requested configuration ran when the host does not expose or honor it.
+Profile selection grants no mutation authority.
 
 ## Keep role-specific behavior with its owner
 
 The review standard owns Stage 1 triggers, scope packets, finding labels, and
-the advisory return. Documentation owns the fresh-reader rubric, restricted
-packet, trigger, comment handling, and simulated-reader fallback. This standard
+the advisory return. Documentation owns the writing criteria, restricted
+packet, trigger, comment handling, and unavailable-reader skip. This standard
 does not create a generic worker framework, runtime broker, or lifecycle
 controller.

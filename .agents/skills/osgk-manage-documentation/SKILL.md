@@ -44,13 +44,13 @@ not load it merely because it is listed.
 
 - The documentation standard's [three assessment lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
   [writing rules](../../../.openspec-kit/standards/documentation.md#write-clearly-and-effectively),
-  and [Fresh Reader decision](../../../.openspec-kit/standards/documentation.md#decide-when-to-check-the-writing-as-a-new-reader):
-  rubric, packet, timing, and comment disposition.
+  and [writing-evaluation procedure](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing):
+  criteria, packet, dispatch, skip, and disposition.
 - The documentation map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation)
   and [local-map criteria](../../../.openspec-kit/standards/documentation-map.md#when-a-project-needs-its-own-map).
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
-  `fresh-reader` validation and fallback outside lifecycle review.
+  `fresh-reader` validation and unavailable-reader handling outside lifecycle review.
 - The review standard's [automatic owners](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [correction routes](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections):
   active-change ownership without a standalone review entry.
@@ -116,13 +116,14 @@ with these exact values:
    evidence-backed Fresh Reader dispatch or no-dispatch decision before the
    report. Apply the standard's canonical triggers to the stable packet. When
    dispatch is required, select the shared `fresh-reader` profile, which owns
-   exact harness selection and fallback independently of producer or passage
-   complexity. Use one context-isolated read-only subagent. Only when isolation
-   is unavailable, label the simulated-reader fallback and its limitation.
-   Record the standard's
-   evidence fields, including timing, reason, dispositions, overlap, and
-   limitations. Evaluate and disposition every comment against scope, facts,
-   standards, and governed intent.
+   exact harness selection independently of producer or passage
+   complexity. Use one context-isolated read-only subagent with the governing
+   agent's risk-specific comprehension questions. When no suitable isolated
+   reader is available, record the skipped check and limitation; do not
+   substitute another same-context reread. Record the standard's evidence
+   fields, including timing, reason, dispositions, overlap, and limitations.
+   Evaluate and disposition every comment against scope, facts, standards, and
+   governed intent.
 6. Present one report with scope, lenses, project reality, coverage, reader
    contribution, assessment-only targets, deficiencies, exact improvement
    batches, dependencies, sequence, proof, exclusions, and one pathway per

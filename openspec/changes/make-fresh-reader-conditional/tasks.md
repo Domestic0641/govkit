@@ -23,8 +23,8 @@
 
 ## 5. Apply the owner-approved writing-evaluation correction
 
-- [ ] 5.1 Restructure the canonical section as “Evaluating and correcting writing” with explicit same-context evaluation, informed dispatch decision, Fresh Reader-or-skip, governing disposition, and concise criteria subsections.
-- [ ] 5.2 Add concise core writing rules for logical sequence/grouping and shared-rule owner/reference quality; make the writing check reference those rules instead of duplicating the rubric.
-- [ ] 5.3 Narrow cross-document dispatch to a bounded supplied reader journey, require governing-agent risk-specific comprehension questions, and replace simulated-reader fallback with a recorded skip and limitation across the documentation and shared profile guidance.
-- [ ] 5.4 Simplify the human documentation-management guide into two high-level paths with clean governed-change and standalone sections, and reduce Change Execute to a brief reference to the shared procedure.
-- [ ] 5.5 Update focused fixtures and tests for the corrected hierarchy, questions, navigation boundary, skip behavior, organization, and concise consumer references; rerun planned evidence and prepare the revised Human Acceptance packet.
+- [x] 5.1 Restructure the canonical section as “Evaluating and correcting writing” with explicit same-context evaluation, informed dispatch decision, Fresh Reader-or-skip, governing disposition, and concise criteria subsections.
+- [x] 5.2 Add concise core writing rules for logical sequence/grouping and shared-rule owner/reference quality; make the writing check reference those rules instead of duplicating the rubric.
+- [x] 5.3 Narrow cross-document dispatch to a bounded supplied reader journey, require governing-agent risk-specific comprehension questions, and replace simulated-reader fallback with a recorded skip and limitation across the documentation and shared profile guidance.
+- [x] 5.4 Simplify the human documentation-management guide into two high-level paths with clean governed-change and standalone sections, and reduce Change Execute to a brief reference to the shared procedure.
+- [x] 5.5 Update focused fixtures and tests for the corrected hierarchy, questions, navigation boundary, skip behavior, organization, and concise consumer references; rerun planned evidence and prepare the revised Human Acceptance packet.

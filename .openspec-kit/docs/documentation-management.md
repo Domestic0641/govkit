@@ -1,44 +1,11 @@
 # Manage documentation
 
-Documentation management improves the completeness, accuracy, organization,
-and effectiveness of project documentation. It works in two ways:
+The kit manages documentation in two ways. Documentation required by a product
+or workflow change is planned and delivered inside that governed OpenSpec
+change. Documentation-only work can use the standalone documentation-
+management skill. Choose the path that matches what else must change.
 
-- During an approved, tracked OpenSpec change, documentation is planned,
-  delivered, edited in context, conditionally checked by a fresh reader after
-  the packet is stable, and independently reviewed with the approved work.
-- When no project behavior or recorded OpenSpec or roadmap decision needs to
-  change, the standalone action can improve one document, one topic across
-  related documents, one named documentation area such as operations or
-  contributor guidance, or assess the whole repository without editing. A
-  substantial assessment makes an evidence-backed reader dispatch decision
-  before producing recommendations.
-
-Ask the agent to use `osgk-manage-documentation` and name the document, topic,
-area, or whole repository you want assessed. Every request starts read-only and
-returns findings, recommendations, and an implementation pathway. If you ask
-for implementation, the agent still waits for approval of the exact
-prompt-driven edit set before changing files.
-
-For a whole-repository assessment, the agent states the complete target and
-exclusions before inspecting content. In this Governance Kit source
-repository, that target automatically includes the root README, the
-content above the `<!-- BEGIN OPENSPEC GOVERNANCE KIT -->` marker in root
-`AGENTS.md`, `docs/`, `.openspec-kit/`, and the skill directories under
-`.agents/skills/osgk-*/` named in `.openspec-kit/README.md`. It excludes
-generated `.agents/skills/openspec-*/`, OpenSpec specifications, change
-records, evidence, and roadmaps unless you explicitly ask to assess them. The agent may consult the
-minimum current record needed to check a documentation fact without treating
-that record as part of the documentation sweep. The included kit-source
-surfaces are assessment targets only in this standalone action; correcting
-`.openspec-kit/` or a named kit-delivered skill goes to the current lifecycle
-owner without automatic invocation: Change Initiate before a complete plan,
-Change Update for an existing complete-plan correction, or the active
-lifecycle workflow when work is underway.
-
-Most projects use the default [documentation
-map](../standards/documentation-map.md) without extra configuration.
-
-## What happens during an OpenSpec change
+## Manage documentation during an OpenSpec change
 
 Documentation uses the same change workflow and delivery task list as
 implementation:
@@ -48,9 +15,8 @@ implementation:
    documented, and how the result will be checked. Each documentation action
    becomes a delivery task.
 2. [osgk-change-execute](../../.agents/skills/osgk-change-execute/SKILL.md) completes
-   those tasks alongside implementation, performs the same-context editorial
-   pass, and applies the documentation standard's conditional Fresh Reader
-   rule after the writing packet is stable.
+   those tasks alongside implementation and applies the shared writing-
+   evaluation procedure.
 3. [osgk-change-review](../../.agents/skills/osgk-change-review/SKILL.md) checks the
    delivered documents, links, writing, and execution evidence independently
    without delegating another reader.
@@ -67,7 +33,13 @@ completeness and accuracy, placement, progressive disclosure, document
 relationships, writing quality, repetition control, plan fields, and reader
 check.
 
-## What the standalone action can accomplish
+## Manage documentation as standalone work
+
+Ask the agent to use `osgk-manage-documentation` and name the document, topic,
+area, or whole repository you want assessed. Every request starts read-only and
+returns findings, recommendations, and an implementation pathway. If you ask
+for implementation, the agent still waits for approval of the exact
+documentation-only edit set before changing files.
 
 Use [osgk-manage-documentation](../../.agents/skills/osgk-manage-documentation/SKILL.md)
 when you want to:
@@ -78,35 +50,27 @@ when you want to:
   examples, terminology, or audience fit;
 - improve organization through document structure, a curated index, a local
   map, entry points, or links; or
-- inspect relevant project-owned agent skills and their linked instructions; or
+- inspect relevant project-owned agent skills and their linked instructions;
 - receive a read-only assessment and implementation recommendation.
 
-The skill discovers the relevant surfaces, assesses them, recommends specific
-improvements, and groups them into coherent batches with one pathway each.
-For a substantial assessment, including a whole-repository sweep, it first
-records passage-specific observations and performs a same-context editorial
-pass. It then records whether the stable packet meets the documentation
-standard's Fresh Reader triggers. When selected, it runs one context-isolated
-read-only agent through the shared `fresh-reader` profile. The
-isolated-agent profile standard owns exact harness selection and fallback;
-documentation does not vary it with the producer or passage complexity. A
-consequential concern that exceeds the reader role is routed to its governed
-owner. The governing agent evaluates every comment and incorporates
-useful comments into the applicable recommendations. The report records the
-dispatch reason, profile, harness, requested and actual settings when known,
-elapsed effort when available, accepted and rejected comments, overlap,
-resulting action, rerun decision, fallback, and limitations. If isolation is
-unavailable, it uses the documentation standard's labeled simulated-reader
-self-check and never claims fresh or independent observation.
+The skill discovers the relevant surfaces, evaluates them through the three
+documentation lenses, applies the shared
+[writing-evaluation procedure](../standards/documentation.md#evaluating-and-correcting-writing),
+and groups recommended improvements into coherent batches. It may request an
+independent Fresh Reader when the shared rule calls for one, but the governing
+agent retains responsibility for decisions and scope.
 
-The [documentation standard's canonical decision rule](../standards/documentation.md#decide-when-to-check-the-writing-as-a-new-reader)
-defines the four triggers, stable-packet prerequisite, material finding threshold,
-and rerun conditions. The [isolated-agent profile standard](../standards/isolated-agent-profiles.md)
-defines profile selection and harness mapping. The documentation standard
-continues to own the reader packet, editorial rubric, triggers, materiality and
-rerun criteria, advisory boundary, fallback, limitations, and generic evidence
-fields. Standalone assessment and execution own exact stable-packet timing,
-comment disposition, correction handling, and evidence location.
+For a whole-repository assessment, the agent states the complete target and
+exclusions first. In this source repository, the default target includes the
+root README, the project-owned part of `AGENTS.md`, `docs/`, `.openspec-kit/`,
+and distributable `osgk-*` skills. It excludes generated `openspec-*` skills,
+OpenSpec records, evidence, and roadmaps unless explicitly named. Corrections
+to kit behavior still route to their governed lifecycle owner.
+
+Most projects use the default [documentation map](../standards/documentation-map.md)
+without extra configuration. The [isolated-agent profile
+standard](../standards/isolated-agent-profiles.md) defines Fresh Reader profile
+selection when independent reading is needed.
 
 The recommendation report is the complete proposed change set. You may select
 one independent batch, several batches, all batches, or none; the agent does

@@ -133,6 +133,6 @@ test('records distinguish selected, requested, and actual configuration and fres
   assert.match(standard, /always\s+requests `gpt-5\.6-terra` with low reasoning for a fresh reader/);
   const documentation = await readFile('.openspec-kit/standards/documentation.md', 'utf8');
   assert.doesNotMatch(documentation, /gpt-5\.6-terra/);
-  assert.match(documentation, /does not restate or\s+escalate that mapping/);
-  assert.match(documentation, /route the\s+concern to its governed owner rather than escalating the reader/);
+  assert.match(documentation, /does not restate or escalate that\s+mapping/);
+  assert.match(documentation, /route\s+the concern to its governed owner rather than escalating the reader/);
 });

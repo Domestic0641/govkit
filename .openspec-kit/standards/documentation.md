@@ -234,6 +234,8 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
 - Avoid compressed policy phrases, newly coined compound adjectives, and long
   chains of abstract nouns.
 - Use headings that name a practical question or action.
+- Organize instructions in the order readers need them. Keep each decision
+  with its criteria, action, and outcome.
 - Prefer headings and lists to Markdown tables. Use a table only when readers
   need to compare the same small set of short values across several items and
   a grid materially improves that comparison. Do not use tables for
@@ -241,6 +243,10 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
   whose entries will be revised independently.
 - Distinguish facts, assumptions, recommendations, decisions, rejected paths,
   and unresolved items.
+- Keep each reusable rule complete with one clear owner. In other documents,
+  state the local action and link to that owner. Repeat only a pre-action
+  safety, permission, prerequisite, scope, or stop constraint that the reader
+  must know before following the link.
 
 For example:
 
@@ -278,114 +284,88 @@ state or route, permit, reject, or stop work uses the ordinary writing rubric
 without gaining procedural machinery. Do not require a fixed template, table,
 diagram, formal state machine, or copied domain-specific field list.
 
-### Decide when to check the writing as a new reader
+### Evaluating and correcting writing
 
-For substantial documentation work, first perform a **same-context editorial
-pass** while the governing context is available. Correct observable clarity,
-organization, terminology, audience-fit, and relationship problems without
-changing approved meaning. Use the compact rubric below for that pass.
+Use this procedure for substantial documentation writing or assessment.
 
-After the editorial pass, make and record a Fresh Reader dispatch decision.
-Dispatch one context-isolated Fresh Reader only when the stable documentation
-packet contains at least one of these conditions:
+#### Step 1: Evaluate and correct in context
 
-- materially new or rewritten owner guidance whose intended meaning must be
-  usable without the authoring context;
+Apply [Write clearly and effectively](#write-clearly-and-effectively), the
+applicable audience rules, and the related-document method while the governing
+context is available. Correct observable writing and organization problems
+without changing approved meaning. Check especially that instructions follow a
+logical order and that shared rules have one clear owner with useful local
+references.
+
+#### Step 2: Decide whether independent reading is necessary
+
+Use the result of Step 1. Dispatch one context-isolated Fresh Reader only when
+the stable packet still contains at least one of these conditions:
+
+- materially new or rewritten owner guidance whose meaning must be usable
+  without the authoring context;
 - route- or permission-heavy agent instructions where misunderstanding could
   select the wrong action, authority, or stop;
-- cross-document navigation whose links and relationships must lead a reader
-  through more than one surface; or
-- unresolved high-risk density, meaning that consequential safety, permission,
-  prerequisite, scope, or stop rules remain concentrated enough that the
-  governing agent cannot establish reader usability confidently from the
-  editorial pass.
+- a bounded journey through supplied passages and links where following that
+  journey is itself the comprehension risk; or
+- unresolved high-risk density: consequential safety, permission,
+  prerequisite, scope, or stop rules remain concentrated enough that usability
+  is still uncertain after the in-context correction.
 
-An adjacent passage that is merely new, contains ordinary procedural steps,
-links only for optional detail, or is dense but has no unresolved consequential
-risk does not trigger a reader by that fact alone. Record the dispatch or
-no-dispatch reason before recommendations or execution evidence are finalized.
+New text, ordinary procedural steps, optional links, or density without
+unresolved consequential risk do not trigger independent reading by
+themselves. Record the dispatch or skip reason.
 
-When dispatched, run the reader only after the packet is stable: the intended
-passages, task, directly necessary links, and governing constraints are no
-longer expected to change during the current writing pass. Repeat the check
-only when a later edit materially changes the reader task, routing or
-authority, safety or stops, document relationships, or a substantial passage.
-Formatting, typo, link-label, or other immaterial corrections preserve the
-earlier observation and require a recorded no-rerun reason rather than another
-reader call.
+#### Step 3: Run the Fresh Reader or record the skip
 
-Both the governing editorial pass and any dispatched reader apply this
-compact rubric. The isolated use is the **fresh-reader check**:
+When selected, wait until the intended passages, task, necessary links, and
+scope constraints are stable. Give the reader:
 
-- The reader can identify the purpose, actor, action, object, and next step.
-- Approval, permission, safety, prerequisite, scope, and stop boundaries are
-  explicit where the reader needs them.
-- Necessary technical terms are defined before use. The passage avoids
-  unexplained jargon, unnecessary technical terms, coined compound words,
-  compressed labels, long noun chains, and ambiguous references.
-- Headings name practical questions or actions, and examples clarify rules
-  that a reader could reasonably misread.
-- Detail and tone fit the intended audience.
-- Purpose and essential constraints appear before supporting detail.
-- Required actions and safety, permission, prerequisite, scope, or stop rules
-  are not hidden behind a link.
-- Link text states what the destination provides. When a destination is
-  included in the reader packet, it contains the promised information.
-- For an agent-facing procedure with routing risk, the reader can reconstruct
-  the decision state and correctly classify representative compatible and
-  incompatible requests, including the resulting route or stop.
+- the intended audience and reader task;
+- risk-specific comprehension questions prepared by the governing agent;
+- the actual passages and only directly necessary links;
+- explicit scope constraints; and
+- references to the applicable writing rules plus any reader-specific test.
 
-Provide only the intended audience, reader task, actual passage and directly
-necessary links, explicit owner scope constraints, and this rubric. Exclude
-planning and implementation rationale, evidence, and unrelated repository
-context. Ask the reader to report comprehension, editorial findings, specific
-recommendations, and limitations without editing.
+For route-heavy instructions, include representative compatible and
+incompatible requests and ask for the reconstructed state, criterion, route,
+or stop. For shared rules, ask whether the reader can identify the canonical
+owner and the action required at each consumer.
 
-For an agent-facing procedure with routing risk, include one representative
-compatible request and one incompatible request in the restricted packet. Ask
-the reader to report the state it reconstructed, any missing or stale value,
-the criterion it applied, and the resulting route or stop.
+Exclude planning rationale, implementation rationale, evidence, and unrelated
+repository context. Select `fresh-reader` through the
+[isolated-agent profile interface](isolated-agent-profiles.md) and use one
+read-only subagent with no inherited conversation. The profile standard owns
+the exact harness selection; this standard does not restate or escalate that
+mapping. If the reader cannot reliably assess a consequential concern, route
+the concern to its governed owner rather than escalating the reader. If no
+suitable isolated reader is available, record the skipped independent check
+and limitation. Do not substitute another same-context reread as Fresh Reader
+evidence.
 
-When an owning skill requires a reader observation, select the semantic
-`fresh-reader` profile through the shared
-[isolated-agent profile interface](isolated-agent-profiles.md).
-Use one read-only subagent with no inherited conversation. The shared profile
-owns exact harness selection and fallback; this standard does not restate or
-escalate that mapping based on the producer or passage complexity. If the
-selected reader cannot assess a consequential concern reliably, route the
-concern to its governed owner rather than escalating the reader. This standard
-retains the reader rubric, restricted packet, trigger, advisory boundary, and
-comment handling.
+A Fresh Reader can judge only the supplied surface. Repository-wide
+discoverability, missing inbound links, canonical architecture and hierarchy,
+facts outside the packet, and governed meaning remain with the governing agent.
 
-If an isolated reader is unavailable, the governing agent may reread only the
-supplied packet from the intended reader's perspective. Label that result a
-simulated-reader self-check, record the requested and actual configuration
-when known plus the fallback and limitation, and do not claim that it is fresh
-or independent.
+#### Step 4: Disposition findings through the governing workflow
 
-A fresh reader can judge only the supplied surface. The governing agent remains
-responsible for repository-wide discoverability, missing inbound links,
-canonical ownership, complete hierarchy, factual accuracy outside the packet,
-and contradictions that require broader context.
+A finding is material only when it demonstrates an observable comprehension
+failure or violation of an applicable writing rule. Accept a recommendation
+only when it preserves approved intent, requirements, behavior, permissions,
+architecture, workflow, and other governed boundaries. Reject it or route it
+through the owning correction and approval workflow otherwise.
 
-The reader is advisory. A reader finding is material only when it identifies
-an observable comprehension failure in the supplied passage or a violation of
-this writing standard. The governing agent may apply a comment only when it
-preserves the approved intent, requirements, behavior, permissions,
-architecture, workflow, and other governed boundaries. Reject a comment that
-does not, or route it through the correction and approval workflow that owns
-the proposed change. Never change governed intent merely because the reader
-recommended it.
+Repeat independent reading only after a material change to the reader task,
+routing or authority, safety or stops, document relationships, or a substantial
+passage. Preserve the earlier observation and record no rerun for formatting,
+typo, link-label, or other immaterial corrections.
 
-Record the passage, intended reader, editorial-pass result, dispatch or
-no-dispatch reason, stable-packet basis, semantic profile and harness when
-dispatched, requested and actual model and reasoning when known, elapsed effort
-when available, escalation or override, fallback, findings, accepted and
-rejected recommendations, overlap with other review, resulting action, any
-rerun or no-rerun reason, final result, and limitations in the location
-required by the owning skill.
-Automated spelling or style tools may find mechanical issues, but they do not
-replace reader judgment.
+Record the passage and audience, in-context result, dispatch or skip reason,
+stable-packet basis, risk-specific questions, profile and harness when used,
+requested and actual settings when known, elapsed effort when available,
+findings and dispositions, overlap, resulting action, rerun decision, final
+result, and limitations. Automated tools may find mechanical issues but do not
+replace writing judgment.
 
 ## Avoid unnecessary repetition and conflicting guidance
 

@@ -165,3 +165,30 @@
 - **Archive applicability:** The three modified requirements preserve all 12, 7, and 11 applicable accepted scenarios respectively; added scenarios express only the owner-approved correction.
 - **Progress:** 11 of 16 delivery tasks are complete. Tasks 5.1–5.5 are pending and replace invalidated first-delivery behavior and evidence.
 - **Authority:** The update direction authorized plan correction and Plan Review, not corrected implementation, acceptance, completion, push, or publication.
+
+## Corrected delivery evidence
+
+- **Result:** All corrected delivery tasks are complete.
+- **Focused proof:** `node --test tests/fresh-reader-conditional.test.mjs tests/governed-review-selection.test.mjs tests/distribution-boundary.test.mjs` passed all 14 tests. The cases cover the bounded supplied journey, risk-specific questions, unavailable-reader skip, four-step organization, shared-rule ownership, the two human routes, and concise Change Execute reference.
+- **Complete proof:** `node --test tests/*.test.mjs` passed all 118 tests. `openspec validate make-fresh-reader-conditional --strict` reported the change valid, and `git diff --check` passed.
+- **Consistency search:** Focused searches found no active simulated-reader fallback, broad cross-document-navigation trigger, or old writing-check heading in the corrected standard, profile, guide, or consuming skills.
+- **Scope isolation:** Concurrent release-readiness edits remain outside this change and are excluded from its delivery checkpoint.
+
+### Corrected Fresh Reader evidence
+
+- **Passage and audience:** The stable writing rules and evaluation procedure, the two-route human guide, and the concise local actions in Change Execute, Manage Documentation, the profile standard, and review guidance; intended for kit users and applying agents.
+- **Dispatch reason:** The corrected packet contains route-heavy shared guidance and a bounded journey through supplied owner and consumer passages.
+- **Questions:** The governing agent asked the reader to reconstruct the two routes and four steps; identify the canonical owner and each consumer's local action; distinguish bounded packet navigation from repository-wide discoverability; explain unavailable-reader behavior; and identify logical-order, heading, length, ambiguity, or hierarchy failures.
+- **Profile and harness:** `fresh-reader`; one context-isolated read-only subagent; selected and requested `gpt-5.6-terra` with low reasoning. Actual configuration and elapsed effort were not independently exposed. No override or fallback was used.
+- **Findings:** The reader correctly reconstructed both documentation routes, all four evaluation steps, the bounded navigation limit, and the recorded-skip behavior. It found one clear generic owner, purposeful consumer references, no missing local action, and no material comprehension failure or writing-rule violation.
+- **Disposition:** No correction was required. The optional suggestion to add an example for the “substantial” threshold was not applied because the supplied passages showed no ambiguity and the approved correction prioritizes concision.
+- **Overlap and rerun:** The check evaluated writing usability, not lifecycle delivery correctness. No material post-check edit occurred, so no rerun was needed.
+- **Limitations:** The reader assessed only the supplied stable passages and links, not repository-wide discoverability or facts outside the packet.
+
+### Revised Human Acceptance 1 packet
+
+- **Status:** Pending owner observation after corrected Change Review.
+- **Packet:** The two-route human introduction; the four ordered writing-evaluation steps; positive and adjacent-negative cases for owner guidance, routing and permissions, bounded supplied journeys, and unresolved high-risk density; risk-specific questions; unavailable-reader skip; and concise shared-rule consumers.
+- **Requested observation:** Confirm that a human can choose the governed-change or standalone route and that an agent can evaluate in context, make an informed dispatch decision, run one isolated reader or record a skip, and disposition findings without duplicating the shared rule or changing governed meaning.
+- **Expected result:** The route and evaluation sequence are high-level, logically ordered, concise, and unambiguous.
+- **Negative result:** Ambiguous routing, duplicated ownership, a broad repository-navigation expectation, or a same-context substitute for independent evidence requires correction before acceptance.
