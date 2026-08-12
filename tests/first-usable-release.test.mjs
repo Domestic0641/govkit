@@ -146,19 +146,20 @@ test('operation classification covers effects without granting authority', async
 test('improvement capture develops proposals conversationally with exact effect gates', async () => {
   const skill = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
   const guide = await read('.openspec-kit/docs/improvement-proposals.md');
+  const standard = await read('.openspec-kit/standards/improvement-proposals.md');
   const planning = await read('.openspec-kit/standards/planning-and-exploration.md');
   const proposal = await read('.openspec-kit/docs/templates/improvement-proposal.md');
   const evidence = await read('.openspec-kit/docs/templates/improvement-evidence.md');
   const support = await read('.openspec-kit/docs/templates/improvement-support-brief.md');
-  for (const text of [skill, guide]) assert.match(text, /Domestic0641\/openspec-governance-kit/u);
+  assert.match(skill, /Domestic0641\/openspec-governance-kit/u);
   assert.match(skill, /Gather only relevant read-only evidence/u);
   assert.match(skill, /concise diagnosis and likely fix/u);
   assert.match(skill, /brainstorm,[\s\S]*architecture or phasing/u);
   assert.match(skill, /compose installed\n+`openspec-explore` as read-only exploration/u);
   assert.match(skill, /must not create an OpenSpec change or artifact/u);
-  assert.match(skill, /discuss and recommend enhancing/u);
-  assert.match(skill, /If several roadmap objectives credibly fit[\s\S]*stop/u);
-  assert.match(skill, /Never adopt the\n+proposal, alter strategy, or promote scope/u);
+  assert.match(standard, /duplicates or materially strengthens one[\s\S]*enhancement/u);
+  assert.match(standard, /If several objectives credibly fit[\s\S]*stop/u);
+  assert.match(standard, /packet never promotes itself/u);
   assert.match(skill, /#confirm-a-durable-write-before-writing/u);
   assert.match(skill, /Do not reproduce complete proposed file\n+content before approval/u);
   assert.match(skill, /explicit owner approval to capture/u);
@@ -175,8 +176,8 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /exact residual local state/u);
   assert.match(skill, /After an authorized reconciliation, repeat the\n+fidelity check/u);
   assert.match(skill, /later and remote effects stopped until that check/u);
-  assert.match(guide, /same agent makes a separate quality pass/u);
-  assert.match(guide, /never dispatches\n+an isolated reviewer or subagent/u);
+  assert.match(guide, /separate same-context quality pass/u);
+  assert.match(guide, /does not\n+dispatch an isolated reviewer/u);
   assert.match(planning, /state the intended result and distinguish direct evidence, assumptions/u);
   assert.match(planning, /name the exact target path and intended files/u);
   assert.match(planning, /Do not reproduce complete proposed file content/u);
@@ -186,9 +187,9 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(planning, /grants no\n+implementation/u);
   assert.match(skill, /branch, commit message,[\s\S]*push target, and draft-PR/u);
   assert.match(skill, /Never create a GitHub Issue/u);
-  assert.match(guide, /credentials, personal data, private project\n+identity/u);
-  assert.match(skill, /`project`, `Governance Kit`, or\n+`unresolved`/u);
-  assert.match(skill, /stop without a\n+packet write/u);
+  assert.match(standard, /credentials, personal data, private repository paths and identity/u);
+  assert.match(standard, /`project`, `Governance Kit`, or `unresolved`/u);
+  assert.match(standard, /stop without inventing a destination/u);
   assert.match(proposal, /Classification/u);
   assert.match(proposal, /feature \| bug/u);
   assert.doesNotMatch(proposal, /\*\*(?:Date|Type):\*\*/u);
@@ -223,17 +224,16 @@ test('one shared material assessment serves all review consumers', async () => {
 test('roadmap and change planning reuse improvement proposals without granting authority', async () => {
   const roadmap = await read('.agents/skills/osgk-roadmap-develop/SKILL.md');
   const initiate = await read('.agents/skills/osgk-change-initiate/SKILL.md');
-  const standard = await read('.openspec-kit/standards/roadmaps.md');
-  for (const text of [roadmap, standard]) {
-    assert.match(text, /bounded outcome criterion/u);
-    assert.match(text, /duplicate/u);
-  }
-  assert.match(roadmap, /objective fit/u);
-  assert.match(roadmap, /load\n+   detailed evidence and briefs only for credible candidates/u);
-  assert.match(initiate, /linked or\n+   clearly relevant active improvement packets and any archived packet linked\n+   as adopted support/u);
-  assert.match(initiate, /research, brainstorming, background, alternatives/u);
-  assert.match(initiate, /Revalidate current claims/u);
-  assert.match(initiate, /advisory input rather than approved requirements, design, or authority/u);
+  const standard = await read('.openspec-kit/standards/improvement-proposals.md');
+  assert.match(standard, /bounded portfolio request/u);
+  assert.match(standard, /duplicates or materially strengthens/u);
+  assert.match(standard, /objective, audience, next usable state/u);
+  assert.match(standard, /load detailed support only for credible/u);
+  assert.match(roadmap, /standards\/improvement-proposals\.md#inspect-relevant-proposals-and-roadmaps/u);
+  assert.match(roadmap, /adoption remains an owner decision/u);
+  assert.match(initiate, /linked or\n+   clearly relevant improvement support/u);
+  assert.match(initiate, /Revalidate\n+   current claims/u);
+  assert.match(initiate, /keep every packet advisory/u);
 });
 
 test('root setup entry point and distributed skill inventory agree', async () => {

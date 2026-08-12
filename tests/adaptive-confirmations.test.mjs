@@ -45,10 +45,12 @@ test('the five-field footer is ordered and pre-approval authority stays requeste
 test('Improvement Capture is evidence-led and keeps its footer brief', async () => {
   const skill = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
   const guide = await read('.openspec-kit/docs/improvement-proposals.md');
+  const standard = await read('.openspec-kit/standards/improvement-proposals.md');
   for (const phrase of ['evidence, limitations, recommendation', 'value, ownership, roadmap', 'advisory status']) {
     assert.match(skill, new RegExp(phrase, 'u'));
   }
-  assert.match(guide, /That summary supports the\nexplanation; it does not replace material proposal meaning or grant authority/u);
+  assert.match(guide, /The summary names the scope, owner, classification/u);
+  assert.match(standard, /authorization summary[\s\S]*authority not granted/u);
   assert.equal(fixtures.improvement.footer.length, 5);
   assert.ok(fixtures.improvement.meaning.includes('advisory-status'));
 });

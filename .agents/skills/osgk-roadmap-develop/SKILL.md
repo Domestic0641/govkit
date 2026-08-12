@@ -53,6 +53,9 @@ not load it merely because it is listed.
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
   records, working commit, finalization, and return.
+- The improvement-proposal standard's [relevance and portfolio](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
+  and [adoption and disposition](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
+  rules: shared packet assessment, topology, records, and cleanup.
 
 ## Modes and authority
 
@@ -101,21 +104,14 @@ with exact values:
    sole canonical roadmap-layer state. Create a noncanonical support brief or
    maintained flowchart only when important reasoning or orientation would
    otherwise be lost or overload the roadmap.
-4. Inspect only linked or clearly relevant active improvement packets. An
-   owner request to compare a named packet set or proposals matching one
-   bounded outcome criterion makes that set relevant. For such a portfolio
-   request, scan titles, metadata, and concise proposal content first; compare
-   objective fit, user value, evidence, dependencies, risk, overlap, and
-   minimum sufficiency; identify duplicate or reinforcing ideas; then load
-   detailed evidence and briefs only for credible candidates. Propose adoption,
-   combination, deferral, or rejection before any protected roadmap write.
-   Adoption remains an owner decision. In the same authorized roadmap workflow, move an
-   adopted intact packet to `improvements/archive/`, add its disposition and
-   roadmap locator, and link that archived support. Then remove the exact
-   now-empty selected active source directory and verify that it no longer
-   exists; if it remains nonempty or cannot be removed, report the residual
-   state and stop without claiming or checkpointing a completed disposition.
-   Leave deferred and unrelated packets unchanged.
+4. Inspect and compare only linked or clearly relevant packets under the
+   improvement standard's bounded relevance and portfolio rules. Propose
+   adoption, combination, deferral, or rejection before a protected roadmap
+   write; adoption remains an owner decision. In the same authorized roadmap
+   workflow, apply the standard's intact adoption, disposition record, roadmap
+   locator, exact-source closure, and validation rules. Leave deferred and
+   unrelated packets unchanged. The roadmap remains canonical strategy; an
+   archived packet remains advisory support.
 5. Before the first roadmap/support write, present the planning standard's
    protected-planning confirmation. For roadmap strategy, emphasize the
    objective, sequencing rationale, dependencies, boundaries, and next usable

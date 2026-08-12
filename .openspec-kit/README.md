@@ -94,7 +94,7 @@ project use reveals a defect or an opportunity to improve documentation,
 usability, features, or capability. It investigates proportionally, develops
 ideas and a recommendation conversationally, and reviews the result
 proportionally in the same context before proposing a **packet**: one
-dated folder containing the durable proposal and any supporting files. It
+date-free active folder containing the durable proposal and any supporting files. It
 discloses the exact local effects—creating or enhancing those named files
 under `improvements/`—and requires an unambiguous instruction to capture them
 before writing. Interest, deferral, or agreement to revisit is not capture
@@ -105,6 +105,11 @@ the packet against the reviewed approval and stops later effects on a material
 mismatch. Kit submission has a separate exact draft-PR
 gate. See [Develop and preserve an improvement
 proposal](docs/improvement-proposals.md).
+
+The owner guide explains the end-to-end human journey. The canonical shared
+agent rules for classification, topology, privacy, capture, adoption,
+disposition, cleanup, and validation live in the
+[improvement-proposal standard](standards/improvement-proposals.md).
 
 ## Use focused reference material
 
@@ -118,6 +123,8 @@ proposal](docs/improvement-proposals.md).
   effects, and strategy corrections.
 - [Operations and handoffs](standards/operations-and-handoffs.md) — overlap,
   checkpoints, records, and exact workflow handoffs.
+- [Improvement proposals](standards/improvement-proposals.md) — shared packet
+  classification, topology, capture, adoption, disposition, and validation.
 - [OpenSpec integration](docs/openspec-integration.md) — exact runtime,
   generated versus governed workflows, structured diagnostics, and archive.
 - [Documentation](standards/documentation.md) and [documentation

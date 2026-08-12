@@ -20,12 +20,47 @@
   errors, the empty residual directory is gone, and the repaired locator names
   the archived OpenSpec change.
 
-## Limitation
+## Automated Evidence 3: Shared ownership and preserved behavior
 
-The whole `improvement-organization.test.mjs` file currently fails on
-concurrently moved `evidence-led-development` paths outside this change. The
-selected tests cover this change's contract and archive topology; the unrelated
-fixture drift was not modified here.
+- **Commands:** `node --test tests/improvement-organization.test.mjs`; selected
+  documentation, confirmation, first-release, and toolkit-documentation tests;
+  then `node --test tests/*.test.mjs`.
+- **Result:** focused test passed 5/5; selected suite passed 44/44; full suite
+  passed 99/99.
+- **Observed behavior:** one standard owns shared procedure; all three consumers
+  resolve exact anchors; guide/standard audience separation, distribution and
+  index visibility, active/archive topology, classification, ownership,
+  collision, enhancement, privacy, authorization, non-promotion, fidelity,
+  adoption, disposition, and exact-source cleanup assertions pass. The prior
+  `evidence-led-development` fixture drift was reconciled to its current archive
+  topology, removing the earlier limitation.
+
+## Automated Evidence 4: Plan, links, and diff integrity
+
+- **Commands:** `openspec validate
+  remove-empty-improvement-disposition-folders --strict`; focused Markdown
+  target-and-anchor assertions; `git diff --check`.
+- **Result:** passed.
+- **Observed behavior:** OpenSpec reports a valid change; every link in the
+  standard, guide, and three consumers resolves to an existing file and heading;
+  no whitespace defect remains.
+
+## Documentation evaluation
+
+- **Completeness/correctness:** the standard covers the agreed shared rule set
+  and retains capture, adoption, disposition, and residual-source safety.
+- **Writing/audience:** the guide answers the owner's sequence in task order;
+  internal recovery and checkpoint mechanics remain in the standard and skills.
+- **Organization/relationships:** the accepted spec owns behavior, the standard
+  owns reusable procedure, the guide owns human orientation, and each skill owns
+  its local authority and handoff. Index and map links expose that split.
+- **Fresh Reader:** dispatched because the owner route is permission-heavy and
+  materially rewritten. Profile `fresh-reader`; producer Codex
+  `gpt-5.6-sol`/medium from `codex-current-config.mjs`; selected and requested
+  `gpt-5.6-terra`/low; actual runtime configuration was not exposed. The
+  read-only reader reconstructed the canonical owner, all requested owner-guide
+  answers, duplicate/roadmap/standalone/collision/residual/push routes, and all
+  consumer responsibilities with no material finding.
 
 ## Change Review
 
@@ -42,5 +77,43 @@ fixture drift was not modified here.
   fail-closed residual handling; the scoped tests and strict validation pass.
 - **Automated Evidence:** passed.
 - **Human Acceptance 1:** pending owner confirmation that the reviewed result
-  meets the requested archive-cleanup outcome. The full test-file limitation
-  above remains unrelated and does not alter the scoped evidence.
+  meets the requested archive-cleanup outcome.
+
+## Corrected-delivery acceptance preview
+
+- **Human Acceptance 2:** from the owner guide alone, confirm that an owner can
+  identify what to request, what the agent does, packet files and location, the
+  exact approval, authority not granted, and enhancement, deferral, adoption,
+  and disposition outcomes.
+- **Human Acceptance 3:** confirm that maintainers can identify one shared
+  procedural owner, that Capture/Roadmap/Initiate remain thin consumers with
+  retained safety invariants, and that the operational-documentation-
+  architecture packet was not changed by this refactor.
+
+## Corrected-delivery Change Review
+
+- **Entry/checkpoint:** automatic from execution checkpoint `fcccaf8`;
+  corrected-plan checkpoint `da24dc3`.
+- **Coverage/rigor/mode:** `bounded`; Focused; context-integrated. Review covered
+  the one new standard, owner guide, three consumer skills, indexes/map, tests,
+  task ledger, evidence, and the explicit non-change to the operational-
+  documentation-architecture packet.
+- **Requirement fit:** the standard is the sole complete reusable procedure;
+  the guide provides the human journey; each consumer resolves exact shared
+  anchors and retains its unique authority, safety, checkpoint, and handoff.
+  Exact-source cleanup remains fail closed.
+- **Delta applicability:** OpenSpec 1.8.0 reports two `ADDED` requirements and
+  four scenarios. Direct accepted-spec comparison finds no counterpart to
+  modify and no accepted requirement or scenario omitted.
+- **Evidence result:** focused 5/5, selected 44/44, full 99/99, strict OpenSpec,
+  Markdown target/anchor, and diff checks passed. The Fresh Reader returned no
+  material finding. The three documentation lenses found no contradiction,
+  audience defect, or ownership ambiguity.
+- **Boundary result:** `git diff da24dc3..fcccaf8 --
+  improvements/features/operational-documentation-architecture` is empty. The
+  advisory packet remains restored. Concurrent edits under
+  `remove-toolkit-sync-skill` are separable, unstaged, and outside this review.
+- **Disposition:** CR-1 resolved; no new finding. Automated evidence is complete.
+  Human Acceptance 1–3 remain pending explicit owner confirmation. The change
+  is acceptance-ready but is not accepted, completed, or archived by this
+  review.

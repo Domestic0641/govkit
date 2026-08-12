@@ -33,6 +33,10 @@ not load it merely because it is listed.
   [roadmap-to-change route](../../../.openspec-kit/standards/roadmaps.md#move-from-an-item-to-a-change),
   and [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design):
   coherent outcome, roadmap trace, dependencies, and design boundary.
+- The improvement-proposal standard's [relevance](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps),
+  [advisory-state](../../../.openspec-kit/standards/improvement-proposals.md#preserve-advisory-state-and-non-promotion),
+  and [adoption](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
+  rules: shared support inspection and standalone packet disposition.
 - The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)
   and [in-context writing step](../../../.openspec-kit/standards/documentation.md#step-1-evaluate-and-correct-in-context),
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
@@ -93,19 +97,13 @@ with these exact values:
 ## Procedure
 
 1. After read-only roadmap/outcome qualification, inspect only linked or
-   clearly relevant active improvement packets and any archived packet linked
-   as adopted support by the selected roadmap item. Read applicable inline or
-   split evidence, research, brainstorming, background, alternatives,
-   architecture, and phasing. Revalidate current claims and reuse useful work
-   instead of repeating exploration, but treat all proposal content as
-   advisory input rather than approved requirements, design, or authority.
-   Roadmap adoption routes through Roadmap Develop. For an owner-authorized
-   standalone adoption, preserve the packet intact, then archive it with a
-   disposition and change locator and link that support from the plan. Remove
-   the exact now-empty selected active source directory and verify that it no
-   longer exists; if it remains nonempty or cannot be removed, report the
-   residual state and stop without claiming or checkpointing a completed
-   disposition. Leave unrelated and deferred packets unchanged.
+   clearly relevant improvement support under the shared standard. Revalidate
+   current claims and reuse useful work, but keep every packet advisory rather
+   than treating it as approved requirements, design, or authority. Roadmap
+   adoption routes through Roadmap Develop. For an owner-authorized standalone
+   adoption, apply the standard's intact archive, disposition record, change
+   locator, plan link, exact-source closure, and validation rules. Leave
+   unrelated and deferred packets unchanged.
 2. Before mutation admission, scaffolding, or a first-plan write, present the
    planning standard's protected-planning confirmation. For initiation, emphasize the
    problem, explored direction, important design decisions, proposed outcome,

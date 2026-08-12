@@ -7,8 +7,9 @@ description: Investigate, brainstorm, recommend, and after exact approval preser
 
 ## Qualify and inspect
 
-Read the canonical [human guide](../../../.openspec-kit/docs/improvement-proposals.md)
-and packet [proposal](../../../.openspec-kit/docs/templates/improvement-proposal.md),
+Read the shared [improvement-proposal standard](../../../.openspec-kit/standards/improvement-proposals.md),
+the [human guide](../../../.openspec-kit/docs/improvement-proposals.md), and
+packet [proposal](../../../.openspec-kit/docs/templates/improvement-proposal.md),
 optional [detailed-evidence](../../../.openspec-kit/docs/templates/improvement-evidence.md),
 and optional [support-brief](../../../.openspec-kit/docs/templates/improvement-support-brief.md)
 templates, plus the planning standard's shared
@@ -17,17 +18,10 @@ Also read the review standard's shared
 [material review assessment](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge)
 and the change-boundary standard's
 [minimum-sufficiency rule](../../../.openspec-kit/standards/change-boundaries.md#choose-the-minimum-sufficient-result).
-Gather only relevant read-only evidence.
-
-Classify the intended result as `feature` when it adds or improves capability,
-or `bug` when it corrects faulty, broken, misleading, or regressed behavior.
-Documentation and usability are subjects, not separate classes: classify them
-by that same intent test. Classify likely ownership as `project`, `Governance Kit`, or
-`unresolved`. Project behavior, configuration, policy, and product opportunity
-stay with that project's owner. Installed Kit behavior, distributed guidance,
-or reusable Kit capability may support Governance Kit ownership. If evidence
-supports neither, return the minimum safe investigation and stop without a
-packet write or invented destination.
+Gather only relevant read-only evidence. Apply the standard's
+[classification and ownership](../../../.openspec-kit/standards/improvement-proposals.md#classify-the-proposal-and-likely-owner)
+and [identity and topology](../../../.openspec-kit/standards/improvement-proposals.md#use-one-active-identity-and-topology)
+rules before proposing a destination.
 
 ## Investigate, relate, and recommend proportionally
 
@@ -44,31 +38,15 @@ inspect and reason but must not create an OpenSpec change or artifact, mutate
 the project, or activate lifecycle scope. Preserve useful results in the
 proposal or optional support brief.
 
-Before proposing a new project packet, inspect both active class directories
-for proposal titles, metadata, summaries, and the candidate slug—the
-`<short-description>` path segment. Active slugs
-are repository-wide unique across `features/` and `bugs/`; stop on a collision
-rather than overwriting or creating the same slug in the other class. Load only
-likely related packets. When the observation
-duplicates or materially strengthens one, discuss and recommend enhancing that
-packet instead of creating a competitor. Otherwise explain why a separate
-proposal is useful.
-
-For a project-owned proposal, inspect the active roadmaps that could materially
-apply and assess objective, audience, next usable state, boundaries,
-dependencies, and overlap. Report a credible fit and recommend Roadmap Develop,
-or follow that handoff only when the owner already authorized the exact
-sequence. If several roadmap objectives credibly fit or the relationship is
-uncertain, stop for owner or Roadmap Develop selection. Never adopt the
-proposal, alter strategy, or promote scope from this assessment.
+Apply the standard's [related proposal and roadmap inspection](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
+and [advisory non-promotion](../../../.openspec-kit/standards/improvement-proposals.md#preserve-advisory-state-and-non-promotion)
+rules. Improvement Capture may recommend enhancement or Roadmap Develop, but
+may follow a handoff only when the owner already authorized the exact sequence.
 
 ## Review, confirm, write, and verify locally
 
-Sanitize credentials, personal data, private repository paths and identity,
-proprietary content, unrelated logs, and unnecessary detail. Distinguish direct
-evidence, assumptions, desired outcome, ideas, likely value, alternatives, and
-recommendations. Preserve unshareable-evidence limitations instead of claiming
-reproducibility.
+Apply the standard's [proportional packet and privacy](../../../.openspec-kit/standards/improvement-proposals.md#keep-packets-proportional-and-privacy-bounded)
+rules throughout investigation and writing.
 
 Develop the intended `improvement.md` and optional supporting substance in
 ordinary conversation. Explain the proposed evidence, desired outcome, ideas,
@@ -101,7 +79,8 @@ investigation, but its result is input to this same-context review and never a
 review dispatch. The review creates no phase, separate artifact, lifecycle
 scope, or authority.
 
-Apply the shared durable-write confirmation rule. For Improvement Capture,
+Apply the standard's [capture confirmation](../../../.openspec-kit/standards/improvement-proposals.md#confirm-and-checkpoint-a-capture)
+and the shared durable-write confirmation rule. For Improvement Capture,
 lead with the evidence, limitations, recommendation, value, ownership, roadmap
 fit, and advisory status. Identify the exact owner and
 `improvements/<features|bugs>/<short-description>/` date-free path, name the
@@ -111,16 +90,11 @@ effects, including one local checkpoint and its proposed
 `improvement: <short description>` message. Also state that capture grants no roadmap, change, implementation, or
 external authority. Stop for explicit owner approval to capture that result.
 
-After approval, author only the agreed packet from the settled conversation.
-Use one flexible `improvement.md` with as much depth as the opportunity needs.
-Keep evidence inline by default. Add optional `evidence.md` only when detailed
-observations or reproduction would obscure the proposal. Add optional
-open-ended `support-brief.md` for extended research, brainstorming, rationale,
-external recommendations, architecture, suggested phasing, alternatives,
-sources, or reconsideration conditions. Report the written paths, whether the
-packet was created or enhanced, the result, and any limitation. First verify
-that the written paths, files, content, boundaries, and effects match the
-reviewed and approved result.
+After approval, author only the agreed packet from the settled conversation
+under the standard's packet-content rules. Report the written paths, whether
+the packet was created or enhanced, the result, and any limitation. Apply the
+standard's [fidelity and external-effect containment](../../../.openspec-kit/standards/improvement-proposals.md#verify-fidelity-and-contain-external-effects)
+before any later effect.
 
 If that fidelity check finds a material mismatch, stop the draft-PR route and
 every other later effect. Identify the divergent paths, files, content,
@@ -140,18 +114,10 @@ new write and commit, not an amendment of the earlier packet checkpoint. The
 shared procedure grants no branch, push, draft pull request, merge, promotion,
 lifecycle scope, implementation, or external effect.
 
-The packet remains active until an authorized workflow moves it intact to
-`improvements/archive/YYYY-MM-DD-<short-description>/`, using the disposition
-date, and adds `disposition.md` with that date, authority, disposition, and
-destination link. Before capture, fail closed if the candidate slug exists in
-either active class. Before disposition, permit the one selected source packet
-but fail closed if the same slug exists in the other active class or the exact
-archive destination exists. After the intact move and disposition record,
-remove the exact now-empty selected source directory and verify that it no
-longer exists. If that directory remains nonempty or cannot be removed, report
-the exact residual state and stop without claiming or checkpointing a completed
-disposition.
-Deferral alone leaves it active.
+For later packet state, apply the standard's [adoption and disposition](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
+and [exact-source closure](../../../.openspec-kit/standards/improvement-proposals.md#close-and-verify-the-exact-active-source)
+rules. Improvement Capture itself does not adopt or promote a packet; deferral
+leaves it active.
 
 ## Governance Kit draft-PR route
 
