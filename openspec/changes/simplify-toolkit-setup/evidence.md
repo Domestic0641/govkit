@@ -100,14 +100,14 @@ supplied passages; automated checks own links and CLI behavior.
 
 ## Human Acceptance 1: The clone-and-run workflow is usable and safe
 
-**Status: pending after Change Review.** From a separately authorized normal
-clean clone, the owner should run the root command against one absent
-disposable project and one recognized-current disposable project, observe one
-representative cancellation and one representative safe failure, confirm the
-displayed plans and recovery choices are understandable, and confirm cleanup
-ownership. Automation and the fresh-reader result do not imply acceptance.
-No external project or Finance repository was inspected or changed during
-execution.
+**Status: passed by explicit owner decision.** The owner exercised an absent
+disposable project, a recognized-current disposable project, cancellation,
+and safe unsupported-target refusal; the earlier failed upgrade also exposed
+and proved the retained recovery path. After the readability correction, the
+owner observed the operator-first upgrade plan and explicitly returned
+`pass`. The acceptance target remained clean and unchanged after the
+observation. Automation and the fresh-reader result did not substitute for
+this owner decision.
 
 ### Acceptance observation 1
 
@@ -142,7 +142,17 @@ partial-failure recovery, cleanup ownership, and next step. Its recommendations
 to define kit-managed paths, describe the checkpoint as a target-repository
 commit, distinguish retained temporary paths, and tighten the approval prompt
 were applied. Limitation: the reader assessed only supplied terminal passages;
-Human Acceptance remains pending on the corrected presentation.
+the owner separately judged the corrected presentation.
+
+### Acceptance decision
+
+The owner explicitly passed Human Acceptance 1 after observing the corrected
+plain-language upgrade summary from source
+`b03b6f57f26cd87a7f2db800d58c9fda678b55d0`, which contains readability
+correction `c15d8c8b397f3bbac42fde59062f415f3a5edb95`. The installer process
+exited, and `/home/ubuntu/Dev/osgk-acceptance-new-project` remained clean at
+`662da72849b81c670feffb9fe787ee15a7d1afdf`. This completes Human Acceptance
+without inferring acceptance from automated evidence.
 
 Correction verification passed `node --test tests/osgk-bootstrap.test.mjs`
 (12/12), `node --test tests/*.test.mjs` (97/97),
@@ -153,5 +163,6 @@ Correction verification passed `node --test tests/osgk-bootstrap.test.mjs`
 
 Change Complete must synchronize the delta specs, then verify that accepted
 specs no longer advertise package construction or execution. Active and
-archived records remain intentional historical evidence. Bounded Change Review
-of Feedback Item 2 and renewed Human Acceptance remain pending.
+archived records remain intentional historical evidence. Change Review and
+Human Acceptance are complete; explicit Change Complete authority remains
+required before synchronization and archive.
