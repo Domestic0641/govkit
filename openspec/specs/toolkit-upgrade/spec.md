@@ -7,7 +7,7 @@ Governance Kit installation to one exact incoming source release.
 ### Requirement: Toolkit Sync invocation authorizes read-only upgrade assessment
 Upgrade SHALL run from a full, clean, committed canonical source checkout whose
 sanitized identity is exactly `Domestic0641/openspec-governance-kit`, never
-from the target's installed helper. The public repository-root bootstrap
+from target-installed implementation. The public repository-root bootstrap
 utility SHALL qualify its containing checkout directly and bind its exact
 incoming source commit/tree. It SHALL require every source and predecessor
 object named by the supported release-evidence graph plus fresh exact OpenSpec
@@ -18,7 +18,7 @@ weaken recognized-current validation. It SHALL reject partial/promisor state
 before predecessor or tree traversal, prevent lazy object acquisition, make no
 remote contact, and leave the source object database unchanged.
 
-When the owner invokes the bootstrap utility or Toolkit Sync and identifies
+When the owner invokes the repository-root utility and identifies
 one distinct target Git repository, that invocation SHALL authorize source
 qualification, the contained generation canary, and one versioned
 `recognized-current-assessment/v1` manifest. The manifest SHALL be derived
@@ -48,16 +48,16 @@ remote change, global package installation, unrelated package mutation, push,
 publication, or product work.
 
 #### Scenario: Named target is assessed
-- **WHEN** the owner invokes Toolkit Sync from the trusted source and names a distinct target repository
+- **WHEN** the owner invokes the repository-root utility from the trusted source and names a distinct target repository
 - **THEN** the workflow performs the necessary read-only assessment and produces a result without another read approval or either repository being changed
 
 #### Scenario: Installed helper differs from incoming source
-- **WHEN** the valid target contains an older Toolkit Sync helper than the incoming source
-- **THEN** the exact incoming source helper remains authoritative and the installed copy receives no execution trust
+- **WHEN** the valid target contains an older managed distribution than the incoming source
+- **THEN** the exact incoming source engine remains authoritative and target-installed implementation receives no execution trust
 
 #### Scenario: Bootstrap obtains the incoming source
 - **WHEN** the owner invokes the repository-root utility from a full clean canonical clone
-- **THEN** it verifies the exact source commit/tree, required predecessor objects, distribution and release-evidence contracts, and callback-neutral Git state before executing only that incoming helper
+- **THEN** it verifies the exact source commit/tree, required predecessor objects, distribution and release-evidence contracts, and callback-neutral Git state before executing only that incoming engine
 
 #### Scenario: Required source history is unavailable
 - **WHEN** the checkout lacks an incoming or predecessor object required by the supported release-evidence graph

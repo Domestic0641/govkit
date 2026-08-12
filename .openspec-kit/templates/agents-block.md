@@ -55,9 +55,8 @@ these triggers or when unsure this kernel permits an action.
   acceptance.
 - Before governed OpenSpec mutation, use the installed exact-version preflight.
   Generated `openspec-*` workflows are project-owned upstream integration;
-  custom `osgk-*` workflows are kit-owned. Use `osgk-toolkit-sync` for a
-  read-only-first clean installation assessment; assessment grants no package,
-  target, product, checkpoint, push, or publication authority.
+  custom `osgk-*` workflows are kit-owned. Installation and upgrade use the
+  repository-root `osgk` command from a qualified canonical source checkout.
 - Before mutation, emit the complete state declaration established for the
   frame, including lifecycle position and exact approved scope. If that
   declaration or its authority is not reliable, read Governance first. Change

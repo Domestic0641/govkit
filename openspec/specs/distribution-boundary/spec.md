@@ -35,13 +35,15 @@ The canonical repository-scoped custom skills SHALL exist only under
 `.agents/skills/` with the `osgk-` namespace. The delivered skill set SHALL
 contain `osgk-roadmap-develop`, `osgk-change-initiate`,
 `osgk-change-update`, `osgk-change-execute`, `osgk-change-review`,
-`osgk-change-complete`, `osgk-plan-review`,
-`osgk-manage-documentation`, and `osgk-toolkit-sync` without unprefixed aliases
+`osgk-change-complete`, `osgk-plan-review`, `osgk-manage-documentation`, and
+`osgk-improvement-capture` without unprefixed aliases
 or duplicate permanent custom skill trees. Human orientation SHALL distinguish
 the six phase-entering governed roadmap and lifecycle skills from supporting
-`osgk-plan-review`, the read-only-first `osgk-manage-documentation`, and the
-read-only-first installation assessment in `osgk-toolkit-sync`, and SHALL
+`osgk-plan-review` and the read-only-first `osgk-manage-documentation` and
+`osgk-improvement-capture`, and SHALL
 distinguish all custom skills from generated `openspec-*` workflows.
+Installation and upgrade SHALL be presented through the repository-root `osgk`
+command rather than a custom skill.
 Installer-owned copies in selected tool-specific repository roots SHALL be
 verified managed projections of this one canonical namespace, not additional
 source trees, and shared qualified roots SHALL be deduplicated.
@@ -59,7 +61,7 @@ source trees, and shared qualified roots SHALL be deduplicated.
 - **THEN** the installer treats it as one managed projection without creating duplicate canonical skill trees
 
 #### Scenario: Codex discovers the custom skills
-- **WHEN** Codex starts in the repository after direct Plan Review, documentation management, and toolkit installation support exist
+- **WHEN** Codex starts in the repository after direct Plan Review and documentation management support exist
 - **THEN** all nine delivered custom skills are discoverable from their canonical `.agents/skills/osgk-<name>/SKILL.md` paths without duplicate permanent copies
 
 #### Scenario: Custom skill is distributed

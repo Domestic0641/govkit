@@ -4,9 +4,9 @@
 Define a safe, approval-bound way to install one exact Governance Kit release and its supported OpenSpec integration into a demonstrably clean Git project.
 ## Requirements
 ### Requirement: Installation begins with an exact trusted source and read-only target assessment
-The kit SHALL provide one repository-root interactive bootstrap utility,
-documented command-first quickstart paths, and an `osgk-toolkit-sync`
-supporting skill. Assessment SHALL run from a full, clean, committed source
+The kit SHALL provide one repository-root interactive bootstrap utility and
+documented command-first quickstart paths. Assessment SHALL run from a full,
+clean, committed source
 checkout whose sanitized canonical repository identity is exactly
 `Domestic0641/openspec-governance-kit`, bind its commit and tree, require every
 predecessor object named by the supported release-evidence graph, and inspect
@@ -20,7 +20,7 @@ recognized-current validation. It SHALL detect partial/promisor configuration
 before predecessor or tree traversal, prevent lazy object acquisition, make no
 remote contact, and leave the source object database unchanged.
 
-Invoking Toolkit Sync and naming the target SHALL authorize the read-only Git
+Invoking the repository-root utility and naming the target SHALL authorize the read-only Git
 metadata and allowlisted repository-content inspection necessary to classify
 the target and produce the installation assessment/plan. It SHALL require no
 second target-read approval and SHALL authorize no target mutation.
@@ -35,19 +35,19 @@ identified publicly by a non-secret local-only marker plus Git object facts;
 raw local roots SHALL remain execution-private. Missing target remote state
 SHALL NOT be ambiguous by itself. Credentialed, unsupported, multiple, or
 conflicting target remotes SHALL fail closed, and safe target identity
-disclosure SHALL require owner confirmation. Toolkit Sync SHALL NOT add,
+disclosure SHALL require owner confirmation. The utility SHALL NOT add,
 remove, or change a target remote.
 
-The skill SHALL remain prompt-driven with `Phase: None`. Selection,
-assessment, repository state, and invocation SHALL NOT grant global package
-installation, target installation, OpenSpec setup, staging, checkpoint,
-recovery, upgrade, push, or publication authority. Before assessment uses a
+Selection, assessment, repository state, and invocation SHALL NOT grant global
+package installation, target installation, OpenSpec setup, staging,
+checkpoint, recovery, upgrade, push, publication, or product-work authority.
+Before assessment uses a
 supported-generation canary, the utility SHALL disclose the owned temporary
 root class, isolated OpenSpec and agent homes, selected contract, no-update and
 telemetry environment, expected generated paths, validation, cleanup identity,
 and failure behavior. Invoking the utility SHALL authorize that bounded
 temporary canary without a second prompt; it writes only its owned temporary
-root and neither source nor target. The helper SHALL create the root atomically
+root and neither source nor target. The engine SHALL create the root atomically
 with an unpredictable name, record its filesystem identity, avoid
 link-following cleanup, remove only a completely reverified unchanged owned
 tree, and refuse cleanup on root or descendant identity/type/device
@@ -78,8 +78,8 @@ uncertainty.
 - **THEN** assessment fails closed without displaying, hashing, or persisting the sensitive transport or local root and without planning target writes
 
 #### Scenario: Project adds a remote later
-- **WHEN** a local-only project later adds a Git remote outside Toolkit Sync
-- **THEN** the next installation or upgrade assessment treats that as fresh target identity and Toolkit Sync does not rewrite it automatically
+- **WHEN** a local-only project later adds a Git remote outside the setup utility
+- **THEN** the next installation or upgrade assessment treats that as fresh target identity and the utility does not rewrite it automatically
 
 ### Requirement: One versioned classifier contract authorizes clean installation
 Assessment SHALL consume one repository-owned `governance-fingerprint/v1`
@@ -199,13 +199,13 @@ incompatible runtime state SHALL stop before governed OpenSpec mutation and
 report all known executable, detected-version, required-version, failed-
 contract, and rerun facts.
 
-When the exact prerequisite is unavailable, the supporting workflow SHALL
+When the exact prerequisite is unavailable, the setup utility SHALL
 report one official rerunnable command to install exact
 `@fission-ai/openspec@1.8.0` globally plus every known path, version, contract,
 and rerun fact, then return control without invoking npm, contacting a registry,
 or changing package, network, credential/proxy, cache, prefix, executable, or
 other user-global state. The owner SHALL establish that prerequisite through
-separately governed environment administration. A later Toolkit Sync invocation
+separately governed environment administration. A later repository-root utility invocation
 SHALL rerun complete preflight; external package-manager success SHALL NOT
 substitute for runtime admission or enter either target plan identity. The
 installer SHALL NOT use OpenSpec self-update, add a private launcher or bundled
@@ -294,7 +294,7 @@ outside a canonical root. It SHALL NOT copy source `openspec/`, roadmaps, root
 source documentation, generated source `.agents/skills/openspec-*`, tests,
 maintenance records, or product-package content.
 
-After the separate contained canary effect is approved, the helper MAY run
+After the separate contained canary effect is approved, the engine MAY run
 supported OpenSpec setup in the exact owned temporary root solely to validate
 the contract-selected roots, generated shape, preservation behavior, and
 operation plan. It SHALL use isolated OpenSpec and agent homes, disable update

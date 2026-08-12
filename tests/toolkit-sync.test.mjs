@@ -108,12 +108,16 @@ test('engine lifecycle covers install, upgrade, and already-current once', async
   const base = await mkdtemp(join(tmpdir(), 'osgk-engine-lifecycle-'));
   try {
     const fixture = await makeFixture(base);
+    const removedSkill = join(fixture.source, '.agents/skills/osgk-toolkit-sync/SKILL.md');
+    await mkdir(join(removedSkill, '..'), { recursive: true }); await writeFile(removedSkill, 'legacy direct sync skill\n'); commitAll(fixture.source, 'source with legacy direct sync skill');
     await withFakeOpenSpec(fixture, async () => {
       const installPlan = await installAssess(input(fixture));
       checkpoint(fixture.target, await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId }), 'install kit');
-      await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release two\n'); commitAll(fixture.source, 'release two');
+      assert.equal(await readFile(join(fixture.target, '.agents/skills/osgk-toolkit-sync/SKILL.md'), 'utf8'), 'legacy direct sync skill\n');
+      await rm(join(fixture.source, '.agents/skills/osgk-toolkit-sync'), { recursive: true }); await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release two\n'); commitAll(fixture.source, 'release two without direct sync skill');
       const upgradePlan = await upgradeAssess(input(fixture, { assessedAt: '2026-08-10T00:00:00.000Z' }));
       checkpoint(fixture.target, await upgradeApply({ ...input(fixture, { assessedAt: '2026-08-10T00:00:00.000Z' }), executionPlanId: upgradePlan.executionPlanId, publicPlanId: upgradePlan.publicPlanId }), 'upgrade kit');
+      await assert.rejects(() => readFile(join(fixture.target, '.agents/skills/osgk-toolkit-sync/SKILL.md'), 'utf8'), /ENOENT/u);
       const current = await upgradeAssess(input(fixture, { assessedAt: '2026-08-11T00:00:00.000Z' }));
       assert.deepEqual({ schema: current.schema, status: current.status }, { schema: ALREADY_CURRENT_SCHEMA, status: 'already-current' });
     });

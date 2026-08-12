@@ -15,7 +15,18 @@ test('custom namespace contains every kit skill once and no aliases', async () =
   const custom = names.filter((name) => name.startsWith('osgk-')).sort();
   const generated = names.filter((name) => name.startsWith('openspec-'));
 
-  assert.ok(custom.length > 0, 'distribution glob should select kit skills');
+  assert.deepEqual(custom, [
+    'osgk-change-complete',
+    'osgk-change-execute',
+    'osgk-change-initiate',
+    'osgk-change-review',
+    'osgk-change-update',
+    'osgk-improvement-capture',
+    'osgk-manage-documentation',
+    'osgk-plan-review',
+    'osgk-roadmap-develop',
+  ]);
+  assert.ok(!custom.includes('osgk-toolkit-sync'));
   assert.ok(generated.length > 0, 'source should contain generated OpenSpec skills');
   assert.ok(generated.every((name) => !custom.includes(name)));
 
