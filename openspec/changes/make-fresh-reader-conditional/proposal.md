@@ -32,8 +32,8 @@ None.
 
 ### Automated Evidence 1: Conditional dispatch is complete and consistent
 
-- **Check:** Run focused searches and repository tests over every Fresh Reader trigger, timing, rerun, materiality, evidence, and profile reference.
-- **Expected result:** All governed surfaces use the same editorial-first conditional contract, and no stale unconditional dispatch or rerun rule remains.
+- **Check:** Run at least one positive and one adjacent-negative case for each of the four Fresh Reader triggers, plus focused searches and repository tests over timing, rerun, materiality, evidence, and profile references.
+- **Expected result:** Every trigger boundary is distinguishable, all governed surfaces use the same editorial-first conditional contract, and no stale unconditional dispatch or rerun rule remains.
 - **Negative result:** A contradictory trigger, missing required surface, or changed model profile blocks completion.
 - **Timing/limitation:** During execution before independent review; text checks prove consistency, not reader effectiveness.
 
@@ -46,7 +46,7 @@ None.
 
 ### Human Acceptance 1: The conditional workflow is usable and faithful
 
-- **Observation:** The owner reviews representative dispatch, no-dispatch, and rerun examples together with recorded execution evidence.
+- **Observation:** The owner reviews the positive and adjacent-negative example for each trigger plus material and immaterial rerun examples together with recorded execution evidence.
 - **Expected result:** An agent can decide when to edit in context, when to dispatch one Fresh Reader, when to rerun it, and how to disposition its advice without changing governed meaning.
 - **Negative result:** Ambiguous or over-broad routing requires correction before acceptance.
 - **Timing:** After stable Change Review and before Change Complete.

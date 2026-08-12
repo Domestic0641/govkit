@@ -23,7 +23,7 @@ The linked improvement evidence found value in isolated comprehension checks but
 
 ### Put dispatch policy in the documentation standard
 
-The documentation standard will own the editorial-first sequence, four dispatch triggers, stable-packet timing, material rerun conditions, material-finding threshold, and generic evidence fields. Consuming skills and execution workflows will link to that rule and retain their own disposition and evidence locations.
+The documentation standard will own the editorial-first sequence, four dispatch triggers, material rerun criteria, material-finding threshold, and generic evidence fields. Consuming standalone and execution workflows will link to that rule and retain exact stable-packet timing, disposition, correction handling, and evidence locations, preserving the existing profile requirement's ownership boundary.
 
 This keeps one canonical contract. Duplicating trigger lists in every lifecycle skill would invite drift; leaving policy only in `manage-documentation` would not govern execution writing.
 
@@ -49,7 +49,7 @@ Changing the model in the same change would confound workflow evaluation. A late
 
 | Scope element | Audience and lasting need | Document and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
-| Shared editorial-first dispatch and rerun contract | Agents authoring or assessing durable guidance need one canonical decision rule | `.openspec-kit/standards/documentation.md`, writing-quality/Fresh Reader section | UPDATE | Documentation-management skill and guide; related review/profile links | Focused search shows one complete canonical rule and no contradictory unconditional trigger |
+| Shared editorial-first dispatch and rerun contract | Agents authoring or assessing durable guidance need one canonical decision rule | `.openspec-kit/standards/documentation.md`, writing-quality/Fresh Reader section | UPDATE | Documentation-management skill and guide; related review/profile links | Focused search shows one complete canonical trigger/rerun rule, workflow-owned exact timing, and no contradictory unconditional trigger |
 | Standalone documentation assessment behavior | Users and agents need predictable assessment, recommendation, and reader behavior | `.agents/skills/osgk-manage-documentation/SKILL.md` and distributable counterpart if distinct | UPDATE | `.openspec-kit/docs/documentation-management.md` | Scenario-based inspection covers dispatch, no-dispatch, material rerun, and fallback |
 | Execution documentation evidence | Change agents and reviewers need to know when reading is required and what to record | Relevant `osgk-change-execute` instructions and testing/evidence links | UPDATE | Review guidance only where it currently describes reader evidence | Focused workflow tests and link checks preserve lifecycle ownership |
 | Prospective evidence fields | Executors and reviewers need comparable lightweight observations | Existing change `evidence.md` conventions and owning workflow instructions | UPDATE | No new permanent telemetry document | A representative evidence record contains reason, effort if available, dispositions, overlap, rerun reason, and limitations |

@@ -11,12 +11,12 @@
 
 ## 3. Verify behavior and distribution
 
-- [ ] 3.1 Add or update focused tests and fixtures covering qualifying dispatch, justified no-dispatch, stable-packet timing, material rerun, immaterial no-rerun, advisory disposition, and unchanged Terra/low selection.
+- [ ] 3.1 Add or update focused tests and fixtures with at least one positive and one adjacent-negative case for each trigger—materially new or rewritten owner guidance, route- or permission-heavy agent instructions, cross-document navigation, and unresolved high-risk density—plus stable-packet timing, material rerun, immaterial no-rerun, advisory disposition, and unchanged Terra/low selection.
 - [ ] 3.2 Run focused searches over every Fresh Reader reference and correct stale unconditional wording or conflicting mirrors within the planned surfaces.
 - [ ] 3.3 Run distribution synchronization checks, focused test suites, strict OpenSpec validation, and `git diff --check`; record commands, observable results, paths, and limitations under Automated Evidence 1 and 2.
 
 ## 4. Collect delivery evidence
 
-- [ ] 4.1 Exercise representative dispatch and no-dispatch examples and record reason, elapsed effort when available, accepted and rejected findings, overlap with other review, resulting action, and limitations.
+- [ ] 4.1 Exercise the positive and adjacent-negative case for every dispatch trigger and record reason, elapsed effort when available, accepted and rejected findings, overlap with other review, resulting action, and limitations.
 - [ ] 4.2 Exercise material and immaterial post-check edits and record whether the workflow reruns or preserves the earlier observation, including the exact decision reason.
 - [ ] 4.3 Prepare the Human Acceptance 1 packet with representative routing examples and stable review evidence; leave formal owner satisfaction until after Change Review.

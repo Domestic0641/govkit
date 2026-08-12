@@ -25,6 +25,11 @@ standard SHALL link each lens to its owning guidance. A narrowed assessment
 SHALL still report a material safety, permission, or factual defect as outside
 scope.
 
+Stopping after assessment and recommendation SHALL remain the normal read-only
+outcome, not a separate mode. The assessment SHALL retain passage-specific
+observations for every document or skill claimed as deeply reviewed and SHALL
+NOT substitute generic writing qualities for observations on actual passages.
+
 For every document or skill claimed as deeply reviewed, the assessment SHALL
 record either an actionable writing finding or a concise passage-specific pass
 observation naming the intended reader, purpose, actor, action, next step,
@@ -52,11 +57,19 @@ The recommendation report SHALL identify each deficiency's evidence,
 applicable standard, consequence, exact improvement, affected relationships,
 and proof; group work into the smallest coherent batches; and identify exact
 scope, dependencies, safe sequence, and one implementation pathway. It SHALL
-be presented once for owner selection. Bounded behavior-preserving
+remain the complete proposed change set, preserve deficiency proof, and need
+not expose execution-facing validation. It SHALL be presented once for owner
+selection. The owner may select any independent batch or none. Bounded behavior-preserving
 documentation may proceed prompt-driven; behavior, workflow, permission,
 architecture, accepted-decision, taxonomy, or migration changes SHALL route to
 their lifecycle owner. Without approval, no mutation or checkpoint is allowed
 unless the owner separately approves a durable report.
+
+A selected prompt-driven batch SHALL declare `Phase: None`, change only its
+approved scope, and use explicit-path checkpointing. A governed batch SHALL be
+handed to its lifecycle owner with recorded scope and dependencies unchanged;
+independent prompt-driven batches remain independently selectable, and Change
+Update SHALL NOT become a general documentation implementation route.
 
 Before approved prompt-driven writing, focused checks SHALL be derived from
 the deficiency proof, standards, project checks, and evidence dependencies.
@@ -72,7 +85,10 @@ leave installed kit-owned skills unchanged in consumer projects, and route
 substantive workflow or governance changes to their owner. It SHALL NOT become
 a lifecycle router; edit implementation, accepted specifications, OpenSpec
 changes, evidence, or roadmaps; or perform a project-wide redesign outside the
-qualified lifecycle route.
+qualified lifecycle route. No assessment scope grants edit authority. A
+whole-repository assessment differs only in declared targets, exclusions,
+depth, limitations, and passage-specific coverage; it SHALL NOT silently
+become a redesign or wholesale migration.
 
 #### Scenario: Owner requests a project map
 - **WHEN** discovery finds that a project's real locations or publication rules warrant a local map
@@ -148,6 +164,12 @@ ambiguous prose, provide examples where rules can be misread, and state
 approval, permission, prerequisite, safety, scope, and stop boundaries at the
 point of action.
 
+Documentation SHALL name the actor, action, object, and next step directly;
+avoid unexplained jargon, unnecessary technical terms, coined compounds, long
+noun chains, and ambiguous references; put purpose and essential constraints
+before support detail; and use headings and examples that help the intended
+audience act safely.
+
 Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
 the needed local instruction and link to it. Every substantial documentation
 assessment and every execution that adds or materially rewrites documentation
@@ -163,20 +185,32 @@ method. Documentation SHALL split and link by distinct audience, task,
 responsibility, independently useful detail, or lost cohesion rather than a
 universal size quota.
 
+Progressive discovery SHALL help people find knowledge efficiently and agents
+load the smallest relevant set. Progressive disclosure SHALL orient first and
+defer focused detail without hiding required action, safety, permission,
+prerequisite, scope, or stop rules. The related-document method SHALL cover the
+complete explanation, human and agent entry points, guides, references, inbound
+and outbound links, and intentional summaries or synchronized copies.
+
 A selected Fresh Reader SHALL receive the intended audience, reader task,
 stable actual passage and necessary links, explicit scope constraints, and the
 shared editorial rubric, excluding planning and implementation rationale,
 evidence, and unrelated context. Its observations are limited to visible
-signals. Repository discoverability, inbound links, canonical ownership,
+signals: orientation and constraints before detail, required rules not hidden
+behind links, descriptive link text, and supplied destinations containing what
+their links promise. Repository discoverability, inbound links, canonical ownership,
 hierarchy, facts outside the packet, and governed meaning remain the governing
 agent's responsibility.
 
 The documentation standard SHALL own the rubric, packet, dispatch triggers,
-stable-packet timing, material rerun conditions, advisory boundary, fallback,
-limitations, and generic evidence fields. It SHALL NOT prescribe a model.
-Standalone assessment and execution SHALL own comment disposition, correction
+material rerun criteria, advisory boundary, fallback, limitations, and generic
+evidence fields. It SHALL NOT prescribe a model. Standalone assessment and
+execution SHALL own exact stable-packet timing, comment disposition, correction
 handling, and evidence location. The shared profile interface SHALL continue
-to select the configured Fresh Reader when dispatch occurs.
+to select the configured Fresh Reader when dispatch occurs, preferring the
+fastest, lowest-cost suitable profile under its own mapping and routing
+consequential uncertainty rather than escalating the reader into lifecycle
+review.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** guidance describes internal artifacts or phases before the reader's outcome
