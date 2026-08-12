@@ -6,13 +6,13 @@ import { createInterface } from 'node:readline/promises';
 import { ALL_TEST_FILES, FAST_TEST_FILES, INTEGRATION_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
 
 export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
-const SUPPORTED_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
-  { path: 'README.md', text: (tag) => `select supported tag \`${tag}\`` },
-  { path: '.openspec-kit/README.md', text: (tag) => `selected by annotated tag \`${tag}\`` },
-  { path: '.openspec-kit/docs/getting-started.md', text: (tag) => `git checkout --detach ${tag}` },
-  { path: '.openspec-kit/docs/toolkit-setup.md', text: (tag) => `currently \`${tag}\`` },
+const AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
+  { path: 'README.md', texts: ['select the newest canonical stable annotated tag automatically'] },
+  { path: '.openspec-kit/README.md', texts: ['newest canonical stable annotated tag, selected automatically'] },
+  { path: '.openspec-kit/docs/getting-started.md', texts: ['git for-each-ref --sort=-version:refname', 'git checkout --detach "$OSGK_TAG"'] },
+  { path: '.openspec-kit/docs/toolkit-setup.md', texts: ['resolve the highest stable annotated version automatically'] },
 ]);
-export const SUPPORTED_RELEASE_SELECTOR_FILES = Object.freeze(SUPPORTED_RELEASE_SELECTOR_EXPECTATIONS.map(({ path }) => path));
+export const AUTOMATIC_RELEASE_SELECTOR_FILES = Object.freeze(AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS.map(({ path }) => path));
 
 export const RELEASE_CHECKS = Object.freeze([
   { name: 'OpenSpec version', command: 'openspec', args: ['--version'], expect: /^1\.8\.0\s*$/u },
@@ -56,14 +56,13 @@ export function validateTag(tag) {
   return tag;
 }
 
-export async function validateSupportedReleaseSelector(cwd, tag) {
-  validateTag(tag);
+export async function validateAutomaticReleaseSelector(cwd) {
   const missing = [];
-  for (const { path, text } of SUPPORTED_RELEASE_SELECTOR_EXPECTATIONS) {
+  for (const { path, texts } of AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS) {
     const content = await readFile(join(cwd, path), 'utf8');
-    if (!content.includes(text(tag))) missing.push(path);
+    if (texts.some((text) => !content.includes(text)) || /v[0-9]+\.[0-9]+\.[0-9]+/u.test(content)) missing.push(path);
   }
-  if (missing.length) throw releaseError('supported-release-selector-mismatch', { tag, missing });
+  if (missing.length) throw releaseError('automatic-release-selector-missing', { missing });
   return true;
 }
 

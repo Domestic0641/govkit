@@ -366,6 +366,24 @@ Required after Automated Evidence 4 and before Change Complete.
 - Focused selector invariant passes 1/1 in 86 ms. Focused documentation passes
   4/4 in 90 ms. No broad suite or canonical publication was run.
 
+### Automatic-selector correction
+
+- The first correction still embedded `v0.4.1`, so choosing the advertised
+  minor release `v0.5.0` failed immediately with
+  `supported-release-selector-mismatch`. That proved version stamping itself,
+  rather than only the stale value, was the remaining defect.
+- The four source-facing setup entry points now contain no concrete release
+  tag. Getting Started resolves the highest stable SemVer annotated tag from
+  the canonical full clone and checks out that exact result.
+- Release preflight now verifies the automatic-selection contract and rejects
+  a concrete release tag, independent of whether patch, minor, or major was
+  selected. It does not edit documentation or create a version-preparation
+  commit.
+- Focused automatic-selection cases pass 2/2 in 159 ms, including exclusion of
+  a higher lightweight tag and an annotated prerelease. Documentation passes
+  4/4 in 87 ms; distribution boundary passes 2/2 in 184 ms; strict change
+  validation and diff integrity pass. No broad suite or publication was run.
+
 ### Automatic version-selection execution
 
 - `./osgk-release` now accepts no positional tag, defaults to the minor policy,

@@ -22,7 +22,7 @@ test('three pathways use one explicit clone-and-run command', () => {
 });
 
 test('concise source selection and approval route are explicit', () => {
-  for (const pattern of [/normal full clone/u, /git checkout --detach v0\.4\.1/u, /moving\n+development line/u, /target is mandatory/iu, /type `approve`/u, /consolidated \[setup reference\]/u]) assert.match(guide, pattern);
+  for (const pattern of [/canonical Governance Kit repository normally/u, /git for-each-ref --sort=-version:refname/u, /git checkout --detach "\$OSGK_TAG"/u, /moving development line/u, /target is mandatory/iu, /type `approve`/u, /consolidated \[setup reference\]/u]) assert.match(guide, pattern);
   assert.doesNotMatch(guide, /source-partial-clone-rejected|predecessor-object-missing|contained generation canary/u);
 });
 
@@ -37,10 +37,10 @@ test('entry points route to the single-command guide and retain focused detail',
   assert.match(await readFile('docs/release-readiness.md', 'utf8'), /\.\/osgk-release\n/u);
 });
 
-test('release ownership and exact supported selector stay coherent', async () => {
+test('release ownership and automatic supported selector stay coherent', async () => {
   const release = await readFile('docs/release-readiness.md', 'utf8');
   for (const pattern of [/project-owned procedure/u, /\.\/osgk-release\n/u, /defaults to minor/u, /patch `v0\.3\.1`, minor `v0\.4\.0`, and major `v1\.0\.0`/u, /Each required test file is scheduled once/u, /external authority facts/u, /Publish now\? \[yes\/no\]/u, /never force-pushes, pushes a branch,\nfollows another tag/u, /later superseding release tag/u]) assert.match(release, pattern);
-  for (const path of ['README.md', '.openspec-kit/README.md', '.openspec-kit/docs/getting-started.md', '.openspec-kit/docs/toolkit-setup.md']) assert.match(await readFile(path, 'utf8'), /v0\.4\.1/u, `${path} lacks supported tag`);
+  for (const path of ['README.md', '.openspec-kit/README.md', '.openspec-kit/docs/getting-started.md', '.openspec-kit/docs/toolkit-setup.md']) assert.doesNotMatch(await readFile(path, 'utf8'), /v[0-9]+\.[0-9]+\.[0-9]+/u, `${path} hard-codes a release tag`);
   const setup = await readFile('.openspec-kit/docs/toolkit-setup.md', 'utf8'); assert.match(setup, /not a latest-version resolver/u); assert.match(setup, /predecessor evidence/u); assert.match(setup, /`already-current`/u); assert.match(setup, /specifications remain the normative/u);
   await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-installation.md', 'utf8'), /ENOENT/u); await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8'), /ENOENT/u);
   assert.doesNotMatch(guide, /(?:npm pack|GitHub Release|package registry)/iu);

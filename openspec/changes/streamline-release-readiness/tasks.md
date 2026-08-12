@@ -78,3 +78,9 @@
 - [x] 13.1 Replace stale `v0.3.0` supported selectors with corrective release `v0.4.1` across the root README, Kit README, Getting Started, and Toolkit Setup.
 - [x] 13.2 Make the root release command fail before expensive qualification when any source-facing setup document does not name the selected candidate.
 - [x] 13.3 Replace stale hard-coded test expectations and run focused selector and documentation proof only.
+
+## 14. Remove release-version stamping from setup documentation
+
+- [x] 14.1 Replace all fixed release tags in source-facing setup entry points with one command that resolves the highest stable annotated tag automatically.
+- [x] 14.2 Keep release preflight independent of the selected patch, minor, or major version while rejecting missing automatic-selection behavior and fixed release tags.
+- [x] 14.3 Prove the documented selector ignores lightweight and prerelease tags, selects the highest stable annotated tag, and requires no documentation edit for a new release.

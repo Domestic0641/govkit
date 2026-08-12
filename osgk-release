@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { discoverCanonicalVersion, runRelease, terminalConfirmation, terminalVersionSelection, validateSupportedReleaseSelector, versionChoices } from './scripts/release.mjs';
+import { discoverCanonicalVersion, runRelease, terminalConfirmation, terminalVersionSelection, validateAutomaticReleaseSelector, versionChoices } from './scripts/release.mjs';
 
 const args = process.argv.slice(2);
 const allowed = new Set(['--patch', '--minor', '--major']);
@@ -13,7 +13,7 @@ else {
     const bump = bumpArgs[0]?.slice(2) ?? await terminalVersionSelection();
     if (!bump || !['patch', 'minor', 'major'].includes(bump)) throw Object.assign(new Error('invalid-version-selection'), { code: 'invalid-version-selection' });
     process.stdout.write(`Selected ${bump}: ${choices[bump]}\n`);
-    await validateSupportedReleaseSelector(process.cwd(), choices[bump]);
+    await validateAutomaticReleaseSelector(process.cwd());
     await runRelease({ tag: choices[bump], bump, publish: true, confirm: terminalConfirmation });
   }
   catch (error) {

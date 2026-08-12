@@ -7,10 +7,10 @@ behavior contracts; this guide explains the supported setup paths.
 
 ## Select and qualify the source
 
-Use a normal full clone of the canonical repository, detach at the exact
-supported tag named by Getting Started—currently `v0.4.1`—and invoke `./osgk`
-with one absolute target path. `main` is moving development, not a supported
-release selector.
+Use a normal full clone of the canonical repository, let Getting Started
+resolve the highest stable annotated version automatically, detach at that
+exact tag, and invoke `./osgk` with one absolute target path. `main` is moving
+development, not a supported release selector.
 
 ```sh
 ./osgk '/absolute/path/to/project'

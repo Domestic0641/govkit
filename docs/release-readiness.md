@@ -23,8 +23,9 @@ patch `v0.3.1`, minor `v0.4.0`, and major `v1.0.0`. A bump flag may preselect
 the answer for automation. It displays the selected exact candidate before
 creating anything; malformed, missing, ambiguous, or conflicting version state
 fails closed. Before expensive qualification, it requires the root README, Kit
-README, Getting Started, and Toolkit Setup to name that exact candidate as the
-supported release selector. It validates complete source history and clean state,
+README, Getting Started, and Toolkit Setup to retain automatic highest-stable-
+tag selection, so a release never requires version stamping in documentation.
+It validates complete source history and clean state,
 then runs these timed phases: OpenSpec version, strict accepted specifications,
 strict active changes, the complete project test inventory, and diff integrity.
 Each required test file is scheduled once. Successful phases produce concise

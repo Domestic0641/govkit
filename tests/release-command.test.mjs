@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateSupportedReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
+import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
 
@@ -59,21 +59,29 @@ test('canonical version selection defaults to minor and supports explicit bump p
   await assert.rejects(() => selectReleaseTag(malformed.path, { output() {} }), /canonical-version-malformed/u);
 });
 
-test('candidate selector must be present in every source-facing setup document', async () => {
-  await validateSupportedReleaseSelector(process.cwd(), 'v0.4.1');
-  const fixture = join(root, 'selector-mismatch');
+test('source-facing setup documents retain automatic release selection', async () => {
+  await validateAutomaticReleaseSelector(process.cwd());
+  const fixture = join(root, 'selector-missing');
   const selectors = new Map([
-    ['README.md', 'select supported tag `v1.2.3`\n'],
-    ['.openspec-kit/README.md', 'selected by annotated tag `v1.2.3`\n'],
-    ['.openspec-kit/docs/getting-started.md', 'git checkout --detach v1.2.3\n'],
-    ['.openspec-kit/docs/toolkit-setup.md', 'currently `v1.2.3`\n'],
+    ['README.md', 'select the newest canonical stable annotated tag automatically\n'],
+    ['.openspec-kit/README.md', 'newest canonical stable annotated tag, selected automatically\n'],
+    ['.openspec-kit/docs/getting-started.md', 'git for-each-ref --sort=-version:refname\ngit checkout --detach "$OSGK_TAG"\n'],
+    ['.openspec-kit/docs/toolkit-setup.md', 'resolve the highest stable annotated version automatically\n'],
   ]);
   for (const [path, content] of selectors) {
     await mkdir(join(fixture, path, '..'), { recursive: true }); await writeFile(join(fixture, path), content);
   }
-  await validateSupportedReleaseSelector(fixture, 'v1.2.3');
-  for (const path of [...selectors.keys()].slice(1)) await writeFile(join(fixture, path), selectors.get(path).replace('v1.2.3', 'v1.2.2'));
-  await assert.rejects(() => validateSupportedReleaseSelector(fixture, 'v1.2.3'), (error) => error.code === 'supported-release-selector-mismatch' && error.details.missing.length === 3);
+  await validateAutomaticReleaseSelector(fixture);
+  await writeFile(join(fixture, '.openspec-kit/docs/getting-started.md'), 'git checkout --detach v1.2.3\n');
+  await assert.rejects(() => validateAutomaticReleaseSelector(fixture), (error) => error.code === 'automatic-release-selector-missing' && error.details.missing[0] === '.openspec-kit/docs/getting-started.md');
+});
+
+test('documented selector chooses the highest stable annotated tag automatically', async () => {
+  const fixture = await repo('selector-resolution');
+  for (const tag of ['v0.4.0', 'v0.5.0', 'v2.0.0-rc.1']) run(fixture.path, 'git', 'tag', '-a', tag, '-m', tag);
+  run(fixture.path, 'git', 'tag', 'v9.0.0');
+  const selected = run(fixture.path, 'sh', '-c', `git for-each-ref --sort=-version:refname --format='%(refname:short) %(objecttype)' refs/tags | awk '$2 == "tag" && $1 ~ /^v[0-9]+\\.[0-9]+\\.[0-9]+$/ { print $1; exit }'`);
+  assert.equal(selected, 'v0.5.0');
 });
 
 test('preparation validates source without creating a tag and stops at review', async () => {

@@ -427,3 +427,21 @@ by the selected tier-boundary correction.
   the slow tests stop.
 - `v0.4.0` remains immutable and defective. The retained next gate is a patch
   publication followed by a fresh `v0.4.1` installation for Human Acceptance.
+
+## Review Finding 14: Fixed selector stamping breaks advertised version choices
+
+- **Severity/claim:** high release usability defect. The first Finding 13
+  correction embedded `v0.4.1`; selecting the command's advertised minor
+  `v0.5.0` therefore failed before qualification. The release UI and selector
+  guard contradicted one another.
+- **Disposition:** corrected under owner direction. Setup documentation now
+  resolves the highest stable annotated tag automatically and contains no
+  concrete release tag. Release preflight verifies that stable automatic
+  contract rather than comparing documentation with the selected candidate.
+- **Evidence/review:** focused behavior passes 2/2 and proves the resolver
+  chooses `v0.5.0` over stable `v0.4.0`, annotated prerelease `v2.0.0-rc.1`,
+  and lightweight `v9.0.0`. Documentation passes 4/4, distribution boundary
+  passes 2/2, and strict change validation and diff integrity pass.
+- **Result:** stable. Patch, minor, and major choices no longer require source
+  edits or a release-preparation commit. The owner's selected next candidate
+  remains minor `v0.5.0`; publication and fresh-install acceptance are retained.

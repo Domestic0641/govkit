@@ -19,16 +19,20 @@ You need Git, Node.js 22 or newer, and exact OpenSpec 1.8.0:
 git clone https://github.com/Domestic0641/openspec-governance-kit.git
 cd openspec-governance-kit
 git remote -v
-git checkout --detach v0.4.1
+OSGK_TAG="$(git for-each-ref --sort=-version:refname --format='%(refname:short) %(objecttype)' refs/tags | awk '$2 == "tag" && $1 ~ /^v[0-9]+\.[0-9]+\.[0-9]+$/ { print $1; exit }')"
+test -n "$OSGK_TAG"
+git checkout --detach "$OSGK_TAG"
 git status --short
 node --version
 openspec --version
 ```
 
-`v0.4.1` is the exact supported release selector. `main` is the moving
-development line and an arbitrary checkout of it is not the supported release.
-Use a normal full clone with exactly the canonical remote and a clean detached
-checkout at that tag. If OpenSpec is missing or is not 1.8.0, install that
+`OSGK_TAG` resolves the highest stable SemVer annotated tag in the canonical
+full clone. This keeps installation exact without embedding a version that
+must be manually updated. `main` is the moving development line and an
+arbitrary checkout of it is not the supported release. Use exactly the
+canonical remote and a clean detached checkout at the resolved tag. If OpenSpec
+is missing or is not 1.8.0, install that
 machine-wide prerequisite separately:
 
 ```sh
