@@ -78,6 +78,30 @@ corrected delivery.
   final judgment that the canonical released journey and documented
   two-document setup architecture are satisfactory.
 
+## Human Acceptance 2
+
+- **Owner observation:** On 2026-08-12 the owner supplied a transcript from a
+  fresh canonical clone, detached at published `v0.3.0`, with Node 22.22.2 and
+  OpenSpec 1.8.0. The clone resolved source commit
+  `e91fd322836160efe0289f0bc6161e911a910ea3` and tree
+  `69504ec064c46c0c465122b2f594c13056cb9a3a`.
+- **Representative journey:** `./osgk` classified an existing clean repository
+  as `install`, disclosed the exact 60-path plan and source identity, received
+  explicit `approve`, and created verified target checkpoint
+  `8e1da06a9202f2ddf337745666bdcfb6c2b1fce6`. The installed payload included
+  the consolidated `.openspec-kit/docs/toolkit-setup.md`.
+- **Owner decision:** `looks good to me`; Human Acceptance 2 passes.
+- **Packaging:** The owner noted that no package was produced. This is expected:
+  the accepted Git-native release architecture requires a canonical full clone,
+  supported annotated tag, and root `osgk` command, with no package, registry,
+  or GitHub Release artifact.
+- **Limitation:** This human observation directly covered installation into an
+  existing repository. Automated Evidence 4 covers the fresh-clone source,
+  upgrade, `already-current`, refusal, checkpoint, cleanup, and documentation
+  claims not repeated manually.
+- **Acceptance status:** Human Acceptance 1 and 2 pass. The delivery is
+  acceptance-ready; Change Complete and archive remain separately gated.
+
 ## Release identity and source-checkpoint rule
 
 - **Automated Evidence 1 — release identity and fixed local candidate:** The
