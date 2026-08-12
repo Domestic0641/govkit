@@ -207,3 +207,37 @@ by the selected tier-boundary correction.
 - No new defect, plan change, roadmap effect, publication authority, or
   canonical effect is identified. Human Acceptance 1 is ready; publication
   and final acceptance gates remain pending.
+
+## Human Acceptance usability correction
+
+- **Finding 7:** manual version selection is unnecessary operator friction.
+- **Disposition:** accepted plan correction. Discover the latest canonical
+  stable semantic version, default to the next minor version, allow mutually
+  exclusive patch/minor/major overrides, and disclose the exact candidate
+  before mutation.
+- **Authority:** owner approved the proposed automatic-minor-default policy.
+- **Route:** Change Update to bounded Plan Review; if stable, Change Execute
+  returns to this Change Review. No release or publication authority is added.
+
+### Bounded Plan Review result for Finding 7
+
+- **Coverage/rigor:** automatic bounded Verification, context-integrated. The
+  reviewed surface is the seven corrected plan/record paths at `b10718e`.
+- **Result:** stable. Canonical version discovery, deterministic semantic
+  arithmetic, a minor default, mutually exclusive overrides, pre-mutation
+  disclosure, and unsafe-state refusal form one coherent contract. They remove
+  manual lookup without treating repository state as release authority.
+- **Preserved controls:** exact candidate validation, independent Change
+  Review, separate publication authority and immediate confirmation, contained
+  tag-only push, immutable recovery, canonical verification, and Human
+  Acceptance remain intact.
+- **Plan completeness:** OpenSpec strict validation passes; the delta remains
+  behavior-changing and archive-applicable. Tasks 7.1–7.4 accurately represent
+  the remaining implementation, focused proof, documentation, and evidence.
+- **Evidence preview:** prior positional-interface usability is invalidated;
+  tier timing and publication safety remain preserved. Execution must run
+  focused version-selection/release tests only unless the owner later
+  authorizes broader suites.
+- **Route:** resume Change Execute under the owner-approved sequence, then
+  return automatically to bounded Change Review. No tag or publication effect
+  is authorized.

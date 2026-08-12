@@ -3,22 +3,34 @@
 ### Requirement: One project-owned command prepares and verifies a release
 
 After the preceding Git-native release architecture is accepted and archived,
-release maintainers and agents SHALL use one project-owned root command with
-one explicit candidate tag to perform the supported release-readiness journey.
-The command SHALL validate the explicit tag and source, execute every required
+release maintainers and agents SHALL use one project-owned root command to
+perform the supported release-readiness journey. The command SHALL discover
+the latest unambiguous canonical stable semantic-version tag, calculate and
+display the next minor candidate by default, and accept mutually exclusive
+`--patch`, `--minor`, or `--major` overrides. It SHALL validate the calculated
+tag and source, execute every required
 OpenSpec and project check without deliberately repeating the same test file,
 report concise phase progress and elapsed timing, preserve actionable failure
 diagnostics, prepare or verify the unpublished annotated local candidate, stop
 for independent review, and on a later identical invocation propose only the
 next mechanically eligible step with fresh confirmation before mutation. It
-SHALL produce exact commit/tree and evidence output and SHALL NOT infer a latest
-version, modify a published tag, push a branch, publish a package or GitHub
+SHALL produce exact commit/tree and evidence output and SHALL NOT infer a bump
+class from changelogs or commits, silently select or mutate a candidate, modify
+a published tag, push a branch, publish a package or GitHub
 Release, deploy, or bypass independent review, exact publication authority,
 fresh canonical-clone proof, or final Human Acceptance.
 
-#### Scenario: Maintainer prepares a later candidate with one command
-- **WHEN** a maintainer invokes the root release command with an explicit unused human-readable tag from a clean qualified source
-- **THEN** the command runs each required check once, reports phase timings, creates or verifies only the matching unpublished local annotated candidate, and stops with exact evidence before canonical publication
+#### Scenario: Maintainer prepares the default later candidate with one command
+- **WHEN** the latest canonical stable tag is `v0.3.0` and a maintainer invokes the root release command without a bump flag from a clean qualified source
+- **THEN** the command displays the canonical base, minor policy, and exact `v0.4.0` candidate, runs each required check once, creates or verifies only that unpublished local annotated candidate, and stops with exact evidence before canonical publication
+
+#### Scenario: Maintainer selects another bump policy
+- **WHEN** a maintainer invokes the command with exactly one of `--patch`, `--minor`, or `--major`
+- **THEN** the command deterministically calculates and displays that next version from the latest canonical stable tag and uses the same candidate on the later identical invocation
+
+#### Scenario: Version selection is unsafe
+- **WHEN** canonical version state is missing, malformed, ambiguous, or the selected calculated candidate conflicts locally or canonically
+- **THEN** the command exits nonzero with exact version diagnostics and performs no candidate or publication mutation
 
 #### Scenario: A validation or test phase fails
 - **WHEN** any required release-readiness phase returns a failure or produces an unexplained inconsistent result

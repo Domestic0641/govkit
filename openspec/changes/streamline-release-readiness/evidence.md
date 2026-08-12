@@ -240,3 +240,12 @@ Required after Automated Evidence 4 and before Change Complete.
   run; the earlier 27/27 result remains historical evidence for the unchanged
   heavyweight files, while the moved release file is covered by the focused
   8/8 result above.
+
+## Automatic version-selection correction — planned
+
+- Owner approved canonical latest-version discovery, a next-minor default, and
+  explicit `--patch`, `--minor`, and `--major` overrides.
+- Existing positional-tag usability evidence is invalidated. Implementation
+  must re-prove deterministic calculation, visible pre-mutation disclosure,
+  unsafe-state refusal, resume behavior, and the focused release cases.
+- No tag, publication, or canonical effect is authorized by this plan update.

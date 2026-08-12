@@ -149,3 +149,25 @@ only; it grants no implementation, tag, push, publication, or acceptance.
 - **Class/route:** accepted plan correction with no roadmap effect. Change
   Update returns to bounded Plan Review, then execution resumes under the
   owner's current direction and returns to Change Review.
+
+## Owner-approved automatic version correction
+
+- **Source:** During Human Acceptance walkthrough, the owner rejected manual
+  release-version selection and approved the automatic-minor-default policy.
+- **Changed protected meaning:** `./osgk-release` discovers the latest
+  unambiguous canonical stable semantic-version tag and calculates the next
+  minor candidate by default. Mutually exclusive `--patch`, `--minor`, and
+  `--major` flags select another deterministic bump; positional tags are
+  removed.
+- **Preserved protected meaning:** the exact candidate is displayed before
+  mutation; unsafe version state fails closed; independent review, separate
+  exact publication authority and confirmation, immutable tags, canonical
+  verification, and final acceptance remain unchanged.
+- **Affected plan paths:** proposal, design, delta specification, tasks, this
+  review record, and directly dependent evidence/findings. The delta remains
+  behavior-changing (`skip_specs` is false); no roadmap applies.
+- **Invalidated evidence:** the positional-tag interface and usability proof.
+  Test-tier timing, contained publication, and immutable recovery evidence are
+  preserved except where argument selection directly changes focused cases.
+- **Return route:** bounded Plan Review, then Change Execute and originating
+  Change Review under the owner's approved sequence if stable.

@@ -36,3 +36,10 @@
 - [x] 6.3 Separate repeated heavyweight setup journeys into the integration tier while preserving isolated mutation/recovery targets and every named failure mode.
 - [x] 6.4 Update the release command and documentation to run the fast tier once, integration once, and one final real candidate journey; add tests for tier coverage and uniqueness.
 - [x] 6.5 Record before/after timings, run both tiers, strict OpenSpec validation, and `git diff --check`; preserve the disposable preparation rerun plus later publication and Human Acceptance gates for bounded Change Review.
+
+## 7. Automate release-version selection
+
+- [ ] 7.1 Discover and validate the latest unambiguous canonical stable semantic-version tag, default to the next minor version, and support mutually exclusive `--patch`, `--minor`, and `--major` policies without positional tag input.
+- [ ] 7.2 Display the canonical base, bump policy, and exact calculated candidate before mutation; preserve identical-invocation resume, exact publication confirmation, immutable-tag, and fail-closed authority behavior.
+- [ ] 7.3 Add focused coverage for default, patch, minor, major, malformed/ambiguous canonical state, conflicting candidates, invalid arguments, and repeat invocation.
+- [ ] 7.4 Update project release guidance and evidence for automatic selection, then run only the focused validation needed for this correction unless the owner authorizes broader tests.

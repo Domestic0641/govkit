@@ -18,7 +18,8 @@ this project-owned successor.
 
 **Goals:**
 
-- Give maintainers one root `./osgk-release <explicit-tag>` entry point.
+- Give maintainers one root `./osgk-release` entry point with automatic
+  canonical version discovery and a visible, overridable bump policy.
 - Run required proof once with visible phase timings and concise success output.
 - Preserve complete actionable diagnostics on failure.
 - Replace fixed PTY sleeps with prompt/event-driven coordination and bounded
@@ -29,9 +30,8 @@ this project-owned successor.
 
 **Non-goals:**
 
-- Latest-version discovery, automatic version increments, changelog or GitHub
-  Release generation, package publication, stable branches, deployment, or
-  modification of `v0.3.0`.
+- Changelog-derived bump inference, GitHub Release generation, package
+  publication, stable branches, deployment, or modification of `v0.3.0`.
 - A distributed release command. Release creation remains project-owned.
 - Replacing OpenSpec or test-runner behavior with another orchestration system.
 
@@ -39,13 +39,22 @@ this project-owned successor.
 
 ### Use one thin resumable root command
 
-`osgk-release` accepts exactly one explicit tag. It inspects local/canonical ref
-state and the clean source checkpoint to determine only the mechanically
-eligible step. State never grants authority. The first invocation prepares and
-stops at independent review. After review and exact external owner approval,
-the operator invokes the identical command again; it revalidates identities,
-displays the exact effect, and asks for immediate confirmation. It never infers
-approval from Markdown or uses a floating version.
+`osgk-release` accepts no positional tag. It reads canonical tags matching the
+stable `vMAJOR.MINOR.PATCH` form, rejects ambiguous or malformed version state,
+and calculates the next minor version by default. `--patch`, `--minor`, and
+`--major` select the other explicit bump policies; the flags are mutually
+exclusive. The command displays the latest canonical version, selected policy,
+and exact candidate before creating anything. For `v0.3.0`, the default is
+`v0.4.0`; patch is `v0.3.1`, and major is `v1.0.0`.
+
+It then inspects local/canonical ref state and the clean source checkpoint to
+determine only the mechanically eligible step. State never grants authority.
+The first invocation prepares and stops at independent review. After review
+and exact external owner approval, the operator invokes the identical command
+with the same bump policy; it revalidates identities, displays the exact
+effect, and asks for immediate confirmation. It never infers approval from
+Markdown, changelog contents, or commit messages and never uses a floating
+version.
 
 The command remains a small coordinator. Existing OpenSpec, Node test, Git, and
 `osgk` behavior stay authoritative. It reports stable phase names, elapsed
@@ -113,7 +122,8 @@ and requires fresh immediate confirmation for every mutation.
 ## Documentation Plan
 
 - Replace command transcripts in project-owned `docs/release-readiness.md` with
-  `./osgk-release <explicit-tag>`, its phases, output, stops, and resume gates.
+  `./osgk-release [--patch|--minor|--major]`, its automatic selection policy,
+  phases, output, stops, and resume gates.
 - Mention the command from `docs/README.md` only if its existing release route
   needs a clearer label.
 - Do not add the command or release-creation procedure to distributable

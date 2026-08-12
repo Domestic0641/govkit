@@ -7,9 +7,11 @@ full suite and interactive fixtures use fixed sleeps.
 
 ## What Changes
 
-- Add one project-owned root command, `./osgk-release <explicit-tag>`, as the
+- Add one project-owned root command, `./osgk-release`, as the
   executable entry point for release preparation and later approved
-  publication/verification.
+  publication/verification. It discovers the latest canonical semantic-version
+  tag, proposes the next minor version by default, and supports explicit
+  `--patch`, `--minor`, or `--major` bump selection.
 - Separate a fast default repository suite from heavyweight integration and
   release qualification, run each selected validation and test once, replace
   fixed-delay interaction fixtures with event-driven synchronization, and
@@ -22,7 +24,7 @@ full suite and interactive fixtures use fixed sleeps.
 - Replace pasted command sequences in `docs/release-readiness.md` with the
   single command and its gates.
 - Preserve immutable published tags: `v0.3.0` is not changed; this work targets
-  a later explicit release tag.
+  a later automatically calculated and visibly confirmed release tag.
 
 ## Capabilities
 
@@ -45,8 +47,8 @@ None.
   pasteable shell transcript.
 - Release, bootstrap, documentation, and timing-focused tests change; fixed
   PTY sleeps are removed where event-driven interaction can observe readiness.
-- No package, registry, GitHub Release, stable branch, automatic version
-  discovery, force push, deployment, or mutation of published `v0.3.0`.
+- No package, registry, GitHub Release, stable branch, changelog inference,
+  force push, deployment, or mutation of published `v0.3.0`.
 
 ## Evidence and Acceptance Plan
 
