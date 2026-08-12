@@ -5,15 +5,16 @@
 After the preceding Git-native release architecture is accepted and archived,
 release maintainers and agents SHALL use one project-owned root command to
 perform the supported release-readiness journey. The command SHALL discover
-the latest unambiguous canonical stable semantic-version tag, calculate and
-display the next minor candidate by default, and accept mutually exclusive
-`--patch`, `--minor`, or `--major` overrides. It SHALL validate the calculated
+the latest unambiguous canonical stable semantic-version tag, display the exact
+patch, minor, and major candidates, ask the operator to select one with minor
+as the default, and accept mutually exclusive `--patch`, `--minor`, or
+`--major` preselection overrides. It SHALL validate the calculated
 tag and source, execute every required
 OpenSpec and project check without deliberately repeating the same test file,
 report concise phase progress and elapsed timing, preserve actionable failure
-diagnostics, qualify and report the candidate without creating a tag, stop for
-independent review, and only on a later explicit `--publish` invocation create
-the annotated tag and propose publication with fresh confirmation. It
+diagnostics, qualify and report the candidate while keeping its tag disposable,
+and in the same invocation ask whether to publish it. Only exact publication
+confirmation SHALL transfer the annotated tag locally and push it. It
 SHALL produce exact commit/tree and evidence output and SHALL NOT infer a bump
 class from changelogs or commits, silently select or mutate a candidate, modify
 a published tag, push a branch, publish a package or GitHub
@@ -22,11 +23,11 @@ fresh canonical-clone proof, or final Human Acceptance.
 
 #### Scenario: Maintainer prepares the default later candidate with one command
 - **WHEN** the latest canonical stable tag is `v0.3.0` and a maintainer invokes the root release command without a bump flag from a clean qualified source
-- **THEN** the command displays the canonical base, minor policy, and exact `v0.4.0` candidate, runs each required check once, creates no tag or canonical effect, and stops with exact evidence before publication
+- **THEN** the command displays patch `v0.3.1`, minor `v0.4.0`, and major `v1.0.0`, asks for a selection with minor as default, runs each required check once, and asks whether to publish the exact selected candidate
 
 #### Scenario: Maintainer selects another bump policy
 - **WHEN** a maintainer invokes the command with exactly one of `--patch`, `--minor`, or `--major`
-- **THEN** the command deterministically calculates and displays that next version from the latest canonical stable tag and uses the same policy on the later explicit `--publish` invocation
+- **THEN** the command deterministically calculates and displays all three next versions, clearly marks the selected candidate, and uses it for the same invocation's publication decision
 
 #### Scenario: Version selection is unsafe
 - **WHEN** canonical version state is missing, malformed, ambiguous, or the selected calculated candidate conflicts locally or canonically
@@ -42,7 +43,7 @@ fresh canonical-clone proof, or final Human Acceptance.
 
 #### Scenario: Exact publication and canonical verification are authorized
 - **WHEN** stable independent review exists and the owner separately authorizes the exact non-force tag-only publication operation for the prepared candidate
-- **THEN** a later invocation with the same bump policy and `--publish` revalidates all identities, creates the annotated tag, displays and obtains immediate confirmation for a contained argv-based push with `--no-follow-tags`, hooks disabled, and exact endpoint/ref comparison, pushes only that tag, verifies it from a fresh normal full canonical clone, records exact identity and supported setup results, and stops for final Human Acceptance
+- **THEN** the same invocation displays and obtains immediate confirmation for the exact disposable annotated tag and a contained argv-based push with `--no-follow-tags`, hooks disabled, and exact endpoint/ref comparison, transfers and pushes only that tag after confirmation, verifies it from a fresh normal full canonical clone, records exact identity and supported setup results, and stops for final Human Acceptance
 
 #### Scenario: Canonical verification fails after a successful push
 - **WHEN** the exact approved tag push succeeds but fresh-clone identity, qualification, setup behavior, or cleanup verification fails

@@ -17,10 +17,10 @@ full suite and interactive fixtures use fixed sleeps.
   fixed-delay interaction fixtures with event-driven synchronization, and
   report concise phase timing.
 - Preserve full diagnostics on failure while keeping successful output brief.
-- Have the default command qualify and report a candidate without creating a
-  tag, stop at independent review and exact owner publication authority, and
-  require explicit `--publish` mode to create the annotated tag, confirm the
-  non-force tag-only push, and perform fresh canonical-clone verification.
+- Have one interactive command show exact patch/minor/major choices, qualify
+  the selected candidate with its tag confined to a disposable clone, and ask
+  whether to publish. Exact confirmation transfers and pushes the tag, then
+  performs fresh canonical-clone verification; decline leaves no new tag.
 - Replace pasted command sequences in `docs/release-readiness.md` with the
   single command and its gates.
 - Preserve immutable published tags: `v0.3.0` is not changed; this work targets

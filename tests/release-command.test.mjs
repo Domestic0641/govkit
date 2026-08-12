@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateTag } from '../scripts/release.mjs';
+import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateTag, versionChoices } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
 
@@ -41,6 +41,7 @@ test('canonical version selection defaults to minor and supports explicit bump p
   assert.equal(calculateVersion('v0.3.0'), 'v0.4.0');
   assert.equal(calculateVersion('v0.3.0', 'patch'), 'v0.3.1');
   assert.equal(calculateVersion('v0.3.0', 'major'), 'v1.0.0');
+  assert.deepEqual(versionChoices('v0.3.0'), { patch: 'v0.3.1', minor: 'v0.4.0', major: 'v1.0.0' });
   assert.throws(() => calculateVersion('latest'), /invalid-version-selection/u);
   const fixture = await repo('version-selection');
   run(fixture.path, 'git', 'tag', '-a', 'v0.3.0', '-m', 'published');
@@ -63,6 +64,22 @@ test('preparation validates source without creating a tag and stops at review', 
   const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', checks: fastChecks, output: (line) => output.push(line) });
   assert.equal(result.phase, 'qualified'); assert.equal(run(fixture.path, 'git', 'tag', '--list'), ''); assert.match(output.join('\n'), /No tag created/u); assert.match(output.join('\n'), /Next gate: independent Change Review/u);
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
+});
+
+test('single-command publication choice leaves stale local candidate untouched when declined', async () => {
+  const fixture = await repo('single-command-decline');
+  run(fixture.path, 'git', 'tag', '-a', 'v1.2.3', '-m', 'stale'); const stale = run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3');
+  await writeFile(join(fixture.path, 'NEXT'), 'next\n'); run(fixture.path, 'git', 'add', '.'); run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next');
+  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, checks: fastChecks, confirm: async () => 'no', output() {} });
+  assert.equal(result.phase, 'qualified'); assert.equal(result.state.declined, true); assert.equal(run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3'), stale); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
+});
+
+test('single-command exact confirmation replaces a stale local candidate and publishes once', async () => {
+  const fixture = await repo('single-command-publish');
+  run(fixture.path, 'git', 'tag', '-a', 'v1.2.3', '-m', 'stale');
+  await writeFile(join(fixture.path, 'NEXT'), 'next\n'); run(fixture.path, 'git', 'add', '.'); run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next');
+  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, verify: false, checks: fastChecks, confirm: async () => 'publish v1.2.3', output() {} });
+  assert.equal(result.phase, 'published'); assert.equal(run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3^{commit}'), run(fixture.path, 'git', 'rev-parse', 'HEAD')); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v1.2.3');
 });
 
 test('dirty, local-conflicting, canonical-conflicting, and failed-phase states fail closed', async () => {

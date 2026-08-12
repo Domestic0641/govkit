@@ -5,7 +5,7 @@ an installation guide and is not included in the distributed Governance Kit.
 Published tags, including `v0.3.0`, are immutable; every new release uses an
 automatically calculated later tag that is displayed before mutation.
 
-From a normal clean full clone with exact OpenSpec 1.8.0, run:
+From a normal clean full clone with exact OpenSpec 1.8.0, run one command:
 
 ```sh
 ./osgk-release
@@ -17,10 +17,10 @@ on the reference environment. Run `./osgk-test --integration` when changing
 those heavyweight paths. Release preparation runs both tiers once before the
 candidate tag is transferred from its disposable qualification clone.
 
-The command discovers the latest canonical stable `vMAJOR.MINOR.PATCH` tag and
-defaults to the next minor version. For canonical `v0.3.0`, it proposes
-`v0.4.0`. Use exactly one of `--patch`, `--minor`, or `--major` to override the
-bump policy. It displays the canonical base, policy, and exact candidate before
+The command first displays the exact patch, minor, and major outcomes, then
+asks which to use and defaults to minor. For canonical `v0.3.0`, it shows
+patch `v0.3.1`, minor `v0.4.0`, and major `v1.0.0`. A bump flag may preselect
+the answer for automation. It displays the selected exact candidate before
 creating anything; malformed, missing, ambiguous, or conflicting version state
 fails closed. It validates complete source history and clean state,
 then runs these timed phases: OpenSpec version, strict accepted specifications,
@@ -29,43 +29,36 @@ Each required test file is scheduled once. Successful phases produce concise
 progress and elapsed time; a failure prints the phase, command diagnostics, and
 elapsed time and creates no canonical effect.
 
-## First invocation: prepare the candidate
+## Qualify the candidate
 
 When the calculated tag is absent locally and canonically, the command creates a
 disposable normal full clone, detaches at the exact source, and runs all checks
-there. It reports the intended tag, commit, tree, endpoint, and cleanup, then
-stops for independent Change Review without creating a tag. Preparation does
-not push, publish, deploy, create a package or GitHub Release, or grant
+there. It reports the intended tag, commit, tree, endpoint, and cleanup before
+the publication decision. Qualification does not push, publish, deploy, create
+a package or GitHub Release, or grant
 publication authority.
 
 The source must remain a clean normal full clone. Dirty, shallow, partial,
 ambiguous, mismatched, already-published, and conflicting-tag states fail
-closed. If review changes the source or invalidates evidence, remove only the
-repeat preparation at the reviewed replacement checkpoint, after confirming
-that exact tag is still absent from the canonical endpoint. The canonical
-endpoint is the configured authoritative remote's one
+closed. If review changes the source or invalidates evidence, decline
+publication and rerun the command at the reviewed replacement checkpoint. The
+canonical endpoint is the configured authoritative remote's one
 exact fetch-and-push repository URL.
 
-## Repeat invocation: retain the publication gate
+## Publication decision in the same invocation
 
-Only after Change Review reports the exact candidate stable and the owner
-separately approves the named tag object, commit, tree, canonical endpoint,
-non-force tag-only command, and permanent consequence should the maintainer run
-the identical command again:
-
-```sh
-./osgk-release --publish
-```
-
-Use the same bump flag on both invocations when overriding the minor default,
-for example `./osgk-release --patch --publish`. Publication mode revalidates
-all identities, creates the annotated local tag only at this publication-ready
-boundary, displays the exact publication facts,
+After checks, the same invocation displays the exact tag object, commit, tree,
+canonical endpoint, non-force tag-only command, and permanent consequence. It
+asks whether to publish. The tag exists only in the disposable qualification
+clone at this point. Typing the exact `publish <tag>` phrase transfers the tag
+locally and publishes it; any other response removes the clone and leaves local
+and canonical tags unchanged. The command revalidates all identities,
 and requires the immediate response `publish <the-displayed-candidate>` in a
 terminal. Local candidate state is mechanical eligibility, never evidence of
 review or approval. Without both external authority facts, stop without
-entering the confirmation. The mode is explicit; local repository state never
-selects publication.
+entering the confirmation. A stale unpublished local candidate is disclosed
+and replaced only after exact publication confirmation; local repository state
+never selects publication.
 
 The contained Git operation disables hooks and ambient configuration, uses
 `--no-follow-tags`, and pushes only the exact tag ref. It compares canonical

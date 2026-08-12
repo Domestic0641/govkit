@@ -171,3 +171,21 @@ only; it grants no implementation, tag, push, publication, or acceptance.
   preserved except where argument selection directly changes focused cases.
 - **Return route:** bounded Plan Review, then Change Execute and originating
   Change Review under the owner's approved sequence if stable.
+
+## Owner-approved final one-command correction
+
+- **Source:** The owner rejected both manual version selection and a second
+  publication invocation, then required one command that shows the concrete
+  patch/minor/major versions, asks for the selection, and asks whether to
+  publish.
+- **Changed meaning:** one interactive process owns selection, qualification,
+  and the final publication decision. The tag remains confined to a disposable
+  clone until exact publication confirmation; declining creates no new state.
+- **Preserved meaning:** complete checks, exact identity and endpoint,
+  independent review/authority warning, immediate exact confirmation,
+  contained tag-only push, reconciliation, immutable recovery, fresh canonical
+  verification, and final Human Acceptance.
+- **Bounded Plan Review:** stable. The single process removes hidden lifecycle
+  mechanics without merging qualification evidence with publication authority.
+  Focused execution and bounded Change Review are authorized; no publication
+  authority is granted by this correction.

@@ -298,6 +298,24 @@ Required after Automated Evidence 4 and before Change Complete.
 - The preexisting stale local `v0.4.0` is not removed automatically. It remains
   an explicit local cleanup decision and cannot trigger publication.
 
+## Final one-command interaction
+
+- `./osgk-release` now discovers the canonical base and displays all three
+  concrete choices before prompting: from `v0.3.0`, patch is `v0.3.1`, minor is
+  `v0.4.0`, and major is `v1.0.0`. Minor is the prompt default; an optional bump
+  flag only preselects that answer.
+- The selected annotated tag is constructed inside the disposable qualification
+  clone. The same invocation shows its exact object, commit/tree, endpoint,
+  stale-local replacement if applicable, and contained push before asking for
+  `publish <tag>`. Decline cleans the clone and changes nothing; confirmation
+  transfers and publishes exactly the verified tag.
+- Focused one-command proof passes 3/3 in 788 ms: concrete version choices,
+  decline with a stale local candidate and no effects, and exact confirmation
+  replacing that stale local candidate while publishing one disposable remote
+  tag. Documentation proof passes 4/4 after final wording correction.
+- The earlier explicit `--publish` interface and manual stale-tag cleanup are
+  superseded. No real canonical effect occurred.
+
 ### Automatic version-selection execution
 
 - `./osgk-release` now accepts no positional tag, defaults to the minor policy,

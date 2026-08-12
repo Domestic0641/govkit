@@ -59,5 +59,11 @@
 ## 10. Make preparation read-only
 
 - [x] 10.1 Change default release preparation to qualify and report the intended tag, commit, tree, endpoint, checks, and cleanup without creating a local tag.
-- [x] 10.2 Add explicit `--publish` mode that repeats qualification, creates the annotated tag only at the publication-ready boundary, and preserves exact confirmation and immutable recovery.
+- [x] 10.2 Keep annotated tag creation confined to the publication-ready boundary and preserve exact confirmation and immutable recovery.
 - [x] 10.3 Update focused tests, guidance, and evidence; run only focused release and documentation checks.
+
+## 11. Complete one-command interaction
+
+- [x] 11.1 Display exact patch, minor, and major candidate versions before asking the operator to select one, with minor as the default.
+- [x] 11.2 Keep the verified tag disposable until the same invocation's exact publication prompt; decline leaves local and canonical state unchanged.
+- [x] 11.3 Update focused tests, guidance, evidence, and review for the final one-command interaction.

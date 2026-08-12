@@ -49,12 +49,11 @@ and exact candidate before creating anything. For `v0.3.0`, the default is
 
 It then inspects local/canonical ref state and the clean source checkpoint to
 determine only the mechanically eligible step. State never grants authority.
-The default invocation qualifies the candidate commit/tree and stops at
-independent review without creating a tag. After review and exact external
-owner approval, the operator invokes the command with the same bump policy and
-`--publish`; it revalidates identities, creates the annotated tag only at that
-publication-ready boundary, displays the exact effect, and asks for immediate
-confirmation. It never infers approval from
+The invocation asks for the bump policy, qualifies the candidate commit/tree,
+and creates the annotated tag only inside its disposable clone. It displays the
+exact tag object and publication effect and waits for immediate confirmation.
+Declining cleans the clone and leaves no new local state; confirming transfers
+the tag and publishes it in the same invocation. It never infers approval from
 Markdown, changelog contents, or commit messages and never uses a floating
 version.
 
@@ -105,10 +104,10 @@ bounded fallback rather than hiding a fixed delay.
 
 ### Keep release gates explicit and resumable
 
-Candidate preparation is read-only and records the intended tag, commit/tree,
-remote absence, timings, and limitations, then stops. Independent Change Review
-and exact owner approval remain external authority facts. Explicit `--publish`
-repeats qualification before creating the absent annotated tag.
+Candidate preparation records the intended tag, commit/tree, remote absence,
+timings, and limitations. Tag construction remains disposable until the exact
+publication prompt. Independent Change Review and exact owner approval remain
+external authority facts that the operator must possess before confirming.
 
 Only when the exact tag, commit/tree, canonical remote, non-force push command,
 and immutable consequence have external governance approval may the command
@@ -123,9 +122,9 @@ Final Human Acceptance remains outside automation.
 
 ### Prefer one resumable command over alternatives
 
-A separate `--publish` mode is preferable to hidden local-tag state: it keeps
-preparation read-only, makes the consequential transition visible, and still
-uses one root command with fresh immediate confirmation for publication.
+One interactive command is preferable to hidden local-tag state or a second
+invocation: it asks for version policy, performs qualification, and makes the
+consequential publication transition visible in one exact final prompt.
 
 ## Documentation Plan
 

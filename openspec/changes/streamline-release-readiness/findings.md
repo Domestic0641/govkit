@@ -351,3 +351,19 @@ by the selected tier-boundary correction.
   controls remain.
 - No new defect or external effect is identified. Human Acceptance 1 must be
   repeated after intentionally removing the old unpublished local candidate.
+
+## Review Finding 11: The corrected flow still requires two commands
+
+- **Severity/claim:** high usability defect. Separating qualification and
+  `--publish` still exposed lifecycle mechanics instead of providing the one
+  command requested by the owner.
+- **Disposition:** corrected under exact owner direction. One invocation shows
+  concrete patch/minor/major versions, asks for the selection, qualifies the
+  exact disposable tag, then asks whether to publish it.
+- **Evidence/review:** focused one-command cases pass 3/3 and documentation
+  cases pass 4/4. Decline preserves a stale local candidate and has no canonical
+  effect; exact confirmation replaces it only after disclosure and publishes
+  one verified tag in a disposable remote. Direct review finds exact identity,
+  confirmation, contained push, reconciliation, and immutable recovery intact.
+- **Result:** stable for Human Acceptance. The prior two-command interface and
+  manual local-tag cleanup instruction are superseded.
