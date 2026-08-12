@@ -5,97 +5,118 @@ Define the green, immutable, and internally consistent evidence gate for the Gov
 ## Requirements
 ### Requirement: A release candidate starts from one green supported source state
 
-The first usable release candidate SHALL use package version `0.3.0` and SHALL
-be prepared only from a clean immutable source commit. Every accepted
-specification and every supported active change SHALL pass strict OpenSpec
-validation; the obsolete `strengthen-project-exploration` plan SHALL be absent;
-every required source, distribution, link, documentation, and package check
-SHALL pass; and no known product inconsistency SHALL remain across supported
-release surfaces. A known unexplained failure SHALL block candidate readiness.
+A supported release candidate SHALL be prepared only from a clean immutable
+source commit whose release identity is derived from accepted durable history.
+Every accepted specification and every supported active change SHALL pass
+strict OpenSpec validation; every required source, distribution, link,
+documentation, installation, upgrade, and release-selection check SHALL pass;
+and no known product inconsistency SHALL remain across supported release
+surfaces. A known unexplained failure or conflicting version identity SHALL
+block candidate readiness. The product-state label V0.1 SHALL NOT imply a
+second release version or tag.
 
 #### Scenario: Supported baseline is green
-- **WHEN** all accepted specifications, supported active changes, source checks, distribution checks, documentation checks, and package checks pass at one clean commit and the obsolete plan is absent
-- **THEN** that commit may be identified as the `0.3.0` release candidate baseline
+- **WHEN** all accepted specifications, supported active changes, source checks, distribution checks, documentation checks, installation checks, upgrade checks, and release-selection checks pass at one clean commit
+- **THEN** that commit may become the exact source candidate for the one release identity derived from accepted durable history
 
 #### Scenario: One supported check fails
-- **WHEN** any required supported check fails or a known product inconsistency remains unexplained
+- **WHEN** any required supported check fails, a release identity conflicts, or a known product inconsistency remains unexplained
 - **THEN** candidate readiness fails and identifies the failing claim without treating a partial pass as release evidence
-
-### Requirement: Package evidence binds identity to the immutable source commit
-
-The supported package build SHALL record package name and version, immutable
-source commit and tree identity, compatibility revision, payload inventory,
-and integrity evidence. Product-facing documentation, package metadata,
-distribution inventory, release evidence, and getting-started commands SHALL
-agree on the `0.3.0` identity and supported use. V0.1 SHALL describe the first
-usable product state and SHALL NOT imply a separate `0.1.0` package or tag.
-
-#### Scenario: Package is built from the candidate
-- **WHEN** the supported package is built from the clean candidate commit
-- **THEN** its manifest and integrity evidence bind the `0.3.0` package and payload to that exact source commit and tree
-
-#### Scenario: Identity conflicts across release surfaces
-- **WHEN** package metadata, documentation, distribution evidence, or build output names a conflicting version or source identity
-- **THEN** release readiness fails until the surfaces agree
 
 ### Requirement: Disposable installation and representative use prove the candidate
 
-Release evidence SHALL build and verify the supported local package, install it
-into a clean disposable Git project, and deterministically prove bootstrap,
-routing structure, operation classification, invocation of the distributed
-improvement-capture workflow, local dated-packet creation after exact approval,
-optional support evidence, disposition/archive preservation, and a simulated
-authorized Kit branch/draft-PR handoff without external GitHub access,
-checkpoint identity, and cleanup without making an owner decision. After
-independent Change Review and before acceptance, the owner SHALL separately
-exercise the roadmap's primary human scenario under confirmed authority: one
-roadmap-related overbroad proposal passes through roadmap minimization, change
-outcome-versus-plan minimization, Plan Review's simpler-alternative challenge,
-an informed standalone-bypass decision, and one consolidated finding return
-without recursive scope growth; and one sanitized Kit proposal uses an exact
-separately authorized branch, commit, push, and draft PR without merge or scope
-activation. No deterministic fixture SHALL create a GitHub Issue, write a real
-remote, merge a branch, or promote the proposal into roadmap/change scope as a
-side effect.
+Before a candidate tag is pushed or documented as supported, release evidence
+SHALL exercise a local unpublished annotated tag in a disposable normal full
+canonical-shaped clone and SHALL prove source qualification, clean checkout,
+installation into a clean disposable Git project, exact-release
+`already-current`, recognized-current upgrade from every retained supported
+predecessor class required by the release, target safety, checkpoint identity,
+and cleanup. After independent Change Review reports the release source stable,
+the owner SHALL review the exact tag name, source commit/tree, canonical remote,
+push command, irreversibility, and prepublication evidence before separately
+authorizing tag publication. After publication, release evidence SHALL verify
+the same tag and source identity from a fresh normal full canonical clone before
+final release acceptance.
 
-The release evidence SHALL reuse accepted Finance installation and
-recognized-current upgrade evidence whenever this change does not alter a
-claim, assumption, or product surface on which that evidence depends. It SHALL
-repeat only invalidated proof and SHALL state every retained limitation.
+The evidence SHALL reuse accepted installation and recognized-current upgrade
+evidence whenever the release does not alter a claim, assumption, or product
+surface on which that evidence depends. It SHALL repeat every invalidated claim
+and SHALL state retained limitations. No deterministic fixture SHALL write the
+canonical remote.
 
 #### Scenario: Disposable release-candidate proof and later owner observation succeed
-- **WHEN** deterministic package proof passes and the owner later performs the authorized human scenario after independent Change Review
-- **THEN** release evidence records the exact candidate and reviewed delivery identities, deterministic results, owner observations, checkpoints, safe alternatives, cleanup, and limitations without conflating automation with acceptance
+- **WHEN** the unpublished local candidate passes deterministic proof, independent review reports the exact source stable, the owner separately authorizes the exact tag push, and a fresh canonical clone resolves the published tag to the same commit/tree
+- **THEN** release evidence records the local and canonical results, reviewed source identity, authorization, remote effect, installation and upgrade outcomes, checkpoints, cleanup, and limitations before final acceptance
 
 #### Scenario: Accepted predecessor evidence remains valid
-- **WHEN** a prior Finance installation or upgrade claim depends only on unchanged behavior and evidence assumptions
+- **WHEN** a prior installation or upgrade claim depends only on unchanged behavior and evidence assumptions
 - **THEN** the release packet cites that accepted evidence and states why the claim remains reliable instead of repeating real-target proof
 
-### Requirement: Maintainer setup guidance explains acquisition and agent-assisted installation
-
-Getting Started SHALL tell a kit maintainer how to obtain an existing package
-artifact and how to build the tarball from a clean source checkout when no
-artifact is available. It SHALL provide copyable agent prompts for installing
-the exact package into a brand-new project, installing into an existing clean
-Git project, and upgrading a recognized-current installation. Detailed runtime
-and structured-diagnostic mechanics SHALL remain in the OpenSpec integration
-or maintainer reference rather than obstruct the human setup path.
-
-#### Scenario: Maintainer has no package artifact
-- **WHEN** a maintainer follows Getting Started from a clean kit checkout without an existing tarball
-- **THEN** the guide gives the supported build command, resulting artifact location, verification step, and a copyable new-project installation prompt
-
-#### Scenario: Human needs OpenSpec troubleshooting detail
-- **WHEN** setup fails because the exact runtime or structured contract is incompatible
-- **THEN** the human-facing guide explains the actionable stop and links the detailed maintainer contract without requiring the reader to parse internal admission sequencing
+#### Scenario: Candidate changes before publication
+- **WHEN** review or validation requires a source correction before the candidate tag is pushed or documented as supported
+- **THEN** the unpublished local candidate tag may be discarded and recreated against the replacement source, and every invalidated check repeats before publication authority is requested
 
 ### Requirement: Candidate preparation has no release-publication authority
 
-Preparing and validating the candidate SHALL NOT create a Git tag, push a
-ref, publish a package or release, deploy content, or add release automation.
-Those effects SHALL remain separate owner-authorized actions after the final
-accepted immutable commit exists.
+Preparing and validating a local candidate SHALL NOT by itself create or push a
+Git tag, publish a GitHub Release or package, deploy content, or grant release
+authority. After the exact source is independently reviewed as stable, release
+publication SHALL require explicit owner authorization naming the annotated tag,
+exact source commit/tree, canonical remote, exact non-force push, and permanent
+never-move/delete consequence. A supported published tag SHALL never be moved
+or deleted. Tag signing SHALL NOT be required as a source trust or compatibility
+prerequisite.
 
 #### Scenario: Candidate passes its evidence gate
-- **WHEN** all release-readiness evidence passes
-- **THEN** the workflow reports the immutable candidate and stops before tagging, push, publication, or deployment
+- **WHEN** all local candidate evidence passes but exact publication authority is absent
+- **THEN** the workflow reports the immutable candidate and stops before tag creation on the canonical remote, push, package publication, GitHub Release creation, or deployment
+
+#### Scenario: Exact tag publication is authorized
+- **WHEN** independent review reports the source stable and the owner explicitly approves one tag, exact commit/tree, canonical remote, non-force push, and immutable consequence
+- **THEN** the agent may create or verify the matching annotated tag locally, push only that tag, and proceed to fresh canonical-clone verification without gaining authority for any branch, package, GitHub Release, or deployment effect
+
+#### Scenario: Published supported tag would change
+- **WHEN** an operation proposes to move, force-update, or delete a tag already published and documented as supported
+- **THEN** the operation stops because the immutable release contract forbids that effect
+
+### Requirement: Source release evidence binds identity to the immutable commit
+
+The supported source release evidence SHALL record the human-readable annotated
+Git tag, immutable source commit and tree identity, compatibility revision,
+distribution inventory, and focused integrity evidence. Product-facing
+documentation, distribution inventory, release evidence, and getting-started
+commands SHALL agree on that one identity and supported use. The tag SHALL be
+an orientation and selection primitive; the resolved commit and tree SHALL
+remain authoritative for source qualification, installation,
+already-current recognition, upgrade, evidence, and compatibility. A package
+name, package manifest, tarball, registry artifact, or duplicate source
+identity SHALL NOT be required.
+
+#### Scenario: Release is selected from its tag
+- **WHEN** the supported annotated tag is resolved in a normal full canonical clone
+- **THEN** release evidence binds the documented selector and distribution to that exact source commit and tree
+
+#### Scenario: Identity conflicts across release surfaces
+- **WHEN** documentation, distribution evidence, Git tag resolution, or source qualification names a conflicting release or source identity
+- **THEN** release readiness fails until the surfaces agree
+
+### Requirement: Owner guidance explains release selection and agent-assisted setup
+
+Getting Started SHALL tell an ordinary owner how to make a normal full clone of
+the canonical source repository, select the exact documented supported release
+tag, verify the clean checkout, and invoke the root `osgk` command for a new
+project, an existing clean project, or a recognized-current installation. It
+SHALL explain that `main` is the moving development line and SHALL NOT imply
+that arbitrary current `main` is the supported release. Detailed runtime,
+qualification, installation, upgrade, already-current, refusal, recovery, and
+structured-diagnostic mechanics SHALL remain in one consolidated focused setup
+guide rather than obstructing the human entry path. Accepted OpenSpec
+specifications SHALL remain the normative behavior contracts.
+
+#### Scenario: Owner starts without a prepared source checkout
+- **WHEN** an owner follows Getting Started from the canonical repository
+- **THEN** the guide provides the normal clone, exact supported-tag selection, verification, and `./osgk` command without requiring a package artifact
+
+#### Scenario: Human needs setup troubleshooting detail
+- **WHEN** setup fails because source, runtime, installation, or upgrade qualification is incompatible
+- **THEN** the human-facing guide explains the actionable stop and links the consolidated focused setup reference without requiring the reader to parse internal admission sequencing

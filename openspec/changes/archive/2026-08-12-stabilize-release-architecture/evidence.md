@@ -237,3 +237,30 @@ corrected delivery.
   authority boundaries. Stage 2 accepts the resolution with no new finding.
   Automated Evidence 1–3 are stable. Automated Evidence 4 and Human Acceptance
   1–2 remain pending.
+
+## Completion
+
+- **Authority:** The owner invoked `osgk-change-complete for
+  stabilize-release-architecture` after Human Acceptance 1 and 2 passed, then
+  retried completion after concurrent runtime contention cleared.
+- **Archive transaction:** Exact OpenSpec 1.8.0 command `openspec archive
+  stabilize-release-architecture --json --yes` succeeded without warnings. It
+  added four requirements, modified three, removed two, and renamed none.
+- **Synchronized accepted capabilities:** `release-readiness`,
+  `toolkit-installation`, and `toolkit-upgrade`. Direct post-archive inspection
+  confirms the Git-native source/tag requirements, consolidated setup guidance,
+  supported-tag installation, and recognized-current tagged upgrade contracts;
+  obsolete package requirements are absent.
+- **Archive:** The active change is absent and the complete record exists only
+  at `openspec/changes/archive/2026-08-12-stabilize-release-architecture/`.
+- **Roadmap and links:** The change is standalone, so no roadmap effect applies.
+  Its Markdown inventory required no archived-location rewrite. Active product
+  documentation links only the consolidated `toolkit-setup.md` reference.
+- **Validation:** Strict accepted-spec and all-item OpenSpec validation pass.
+  `git diff --check` passes after removing transaction-added trailing blank
+  lines from the three synchronized specs.
+- **Limitations:** Published tag `v0.3.0` remains immutable at source commit
+  `e91fd322836160efe0289f0bc6161e911a910ea3`. The separately planned
+  `streamline-release-readiness` successor is not initiated, executed, or
+  otherwise advanced by completion. Unrelated `simplify-improvement-
+  organization` archive work remains outside this completion checkpoint.
