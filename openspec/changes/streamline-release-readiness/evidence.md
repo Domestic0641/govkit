@@ -266,3 +266,11 @@ Required after Automated Evidence 4 and before Change Complete.
   That dependency is outside this correction and was not edited or absorbed.
 - No repository-wide or integration suite was run. No tag or canonical effect
   occurred.
+- A maintainer's real `./osgk-release` preparation reached the fast suite and
+  exposed two stale documentation assertions that still required positional
+  `<explicit-tag>` syntax. Both assertions were corrected to require the
+  automatic command, minor default, and supported bump overrides. The focused
+  documentation file then passed 4/4 in 373 ms.
+- Concurrent change `0ba54af` committed its deterministic fresh-reader
+  contract test without a tier entry. It is now assigned to the fast tier;
+  the repository-derived inventory assertion passes 1/1 in 351 ms.

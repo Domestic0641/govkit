@@ -273,3 +273,15 @@ by the selected tier-boundary correction.
   repository-derived completeness safeguard correctly fails. The concurrent
   owner must classify that test before release preparation resumes.
 - No tag, remote ref, publication, roadmap, or acceptance effect occurred.
+
+### Finding 7 external-journey correction
+
+- The owner-supplied preparation transcript verified that automatic selection
+  entered release checks, then failed only because two project documentation
+  assertions retained the superseded positional-tag syntax.
+- `tests/toolkit-documentation.test.mjs` now checks `./osgk-release`, the next
+  minor default, and patch/minor/major overrides. Focused proof passes 4/4.
+- The failed preparation created no canonical effect. A fresh preparation run
+  is still required for Human Acceptance 1. The concurrent inventory dependency
+  is resolved by assigning its deterministic fresh-reader test to the fast
+  tier; focused repository-derived inventory proof passes 1/1.

@@ -3,6 +3,7 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/codex-current-config.test.mjs',
   'tests/distribution-boundary.test.mjs',
   'tests/first-usable-release.test.mjs',
+  'tests/fresh-reader-conditional.test.mjs',
   'tests/governed-review-selection.test.mjs',
   'tests/guidance-evaluation-harness.test.mjs',
   'tests/improvement-organization.test.mjs',
