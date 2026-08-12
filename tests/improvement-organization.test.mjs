@@ -78,3 +78,25 @@ test('existing archive packet topology remains unchanged', async () => {
     assert.deepEqual((await readdir(path.join(improvements, 'archive', packet))).sort(), files);
   }
 });
+
+test('migration-affected repository-relative Markdown targets resolve', async () => {
+  const files = [
+    ...[...packets.keys()].map((packet) => path.join(improvements, packet, 'improvement.md')),
+    path.join(improvements, 'archive/2026-08-10-isolated-workers/disposition.md'),
+  ];
+
+  for (const file of files) {
+    const source = await readFile(file, 'utf8');
+    for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+      const target = match[1].split('#')[0];
+      if (!target || /^[a-z]+:/i.test(target)) continue;
+      await stat(path.resolve(path.dirname(file), decodeURIComponent(target)));
+    }
+  }
+
+  const legacyMap = await readFile(
+    path.join(improvements, 'archive/2026-08-10-legacy-future-ideas-migration/improvement.md'),
+    'utf8',
+  );
+  for (const oldDirectory of oldDirectories) assert.doesNotMatch(legacyMap, new RegExp(oldDirectory));
+});

@@ -77,8 +77,8 @@ proposal.
 ## Supporting material and boundaries
 
 See this packet's [support brief](support-brief.md), the preserved
-[catalog](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evidence-led-cli-assistance-for-governed-workflows),
-and the complete preserved [source brief](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evidence-led-cli-assistance-for-governed-workflows).
+[catalog](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evidence-led-cli-assistance-for-governed-workflows),
+and the complete preserved [source brief](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evidence-led-cli-assistance-for-governed-workflows).
 
 The recommended retrospective evaluates observable workflow evidence, not an
 agent's hidden reasoning or general ability to improve itself. A dedicated

@@ -43,3 +43,38 @@ The unrelated untracked `openspec/changes/streamline-release-readiness/` directo
   Existing execution authority covers the exact within-plan remediation, which
   must return automatically to the originating Change Review. Human Acceptance
   1-2 remain pending.
+
+## Change Execute remediation return
+
+- **Review Finding 1:** Implemented. All 12 reported migrated-packet targets
+  resolve, and the focused fixture now resolves migration-affected Markdown
+  links rather than inferring integrity from topology.
+- **Review Finding 2:** Implemented to the stable corrected plan. Only one
+  archived disposition Destination and seven legacy packet-map targets changed;
+  archive identity, dates, disposition meaning, file sets, and non-link content
+  are preserved.
+- **Return:** Corrected delivery returns automatically to the originating
+  Change Review as a bounded remediation. No roadmap, accepted-spec, external,
+  acceptance, completion, archive, push, or publication effect occurred.
+
+## Originating Change Review bounded recheck
+
+- **Preflight:** Automatic remediation return from `b80db1b`; bounded,
+  context-integrated Verification against corrected-plan checkpoint `a3dfef3`
+  and original delivery review Findings 1-2.
+- **Review Finding 1:** Resolved. All 12 reported migrated-packet targets now
+  resolve. The new focused resolver covers every relative Markdown target in
+  the eight migrated proposals and the affected archived disposition, and the
+  archived packet map contains no removed dated active identity.
+- **Review Finding 2:** Resolved. The only archive changes are one Destination
+  target and seven packet-map targets necessitated by the reviewed moves.
+  Archive paths, dates, authority, dispositions, file sets, and non-link
+  historical content remain unchanged.
+- **Independent proof:** OpenSpec 1.8.0 preflight and Doctor, strict validation,
+  focused 27/27 tests, the full Node suite, stale-path inspection, and
+  `git diff --check` pass. The unchanged delta operations retain the prior
+  direct accepted-scenario applicability result.
+- **Stage 2 result:** Stable and acceptance-ready. No material finding remains,
+  no newly introduced defect batch exists, and there is no roadmap effect.
+  Human Acceptance 1-2 remain the exact outstanding owner decisions; no
+  acceptance, completion, archive, push, or publication is inferred.

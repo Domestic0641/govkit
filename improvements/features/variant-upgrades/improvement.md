@@ -36,4 +36,4 @@ and recognized-current upgrade contracts.
 
 Do not infer read, write, recovery, compatibility, remote, or disclosure
 authority from an unsupported state or this proposal. See the preserved
-[catalog](../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#messy-and-variant-governance-kit-upgrades).
+[catalog](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#messy-and-variant-governance-kit-upgrades).
