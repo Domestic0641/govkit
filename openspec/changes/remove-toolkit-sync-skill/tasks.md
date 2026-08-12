@@ -7,7 +7,7 @@
 
 - [ ] 2.1 Update accepted `toolkit-installation`, `toolkit-upgrade`, and `distribution-boundary` specifications from the direct-skill/nine-skill contract to the root-command/eight-skill contract without changing CLI or engine behavior.
 - [ ] 2.2 Inventory current non-archived documentation and configuration for `osgk-toolkit-sync`, direct Toolkit Sync invocation, and nine-skill claims; remove or rewrite every live interface reference while preserving accurate internal-engine terminology.
-- [ ] 2.3 Preserve archived changes and predecessor review/acceptance records unchanged, and record `9257f27` as the delivery dependency rather than treating this change as acceptance of the predecessor.
+- [ ] 2.3 Preserve archived changes and predecessor review, acceptance, completion, and archive records unchanged; distinguish immutable baseline `9257f27` from completed predecessor `fd9adbf` in delivery evidence.
 
 ## 3. Update focused proof
 

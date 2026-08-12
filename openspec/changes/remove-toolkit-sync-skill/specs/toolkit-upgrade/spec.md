@@ -1,6 +1,6 @@
 ## MODIFIED Requirements
 
-### Requirement: Repository-root invocation authorizes read-only upgrade assessment
+### Requirement: Toolkit Sync invocation authorizes read-only upgrade assessment
 Upgrade SHALL run from a full, clean, committed canonical source checkout whose
 sanitized identity is exactly `Domestic0641/openspec-governance-kit`, never
 from target-installed implementation. The public repository-root bootstrap
@@ -48,7 +48,7 @@ publication, or product work.
 - **WHEN** the owner invokes the repository-root utility from the trusted source and names a distinct target repository
 - **THEN** the workflow performs the necessary read-only assessment and produces a result without another read approval or either repository being changed
 
-#### Scenario: Target contains an older installed distribution
+#### Scenario: Installed helper differs from incoming source
 - **WHEN** the valid target contains an older managed distribution than the incoming source
 - **THEN** the exact incoming source engine remains authoritative and target-installed implementation receives no execution trust
 

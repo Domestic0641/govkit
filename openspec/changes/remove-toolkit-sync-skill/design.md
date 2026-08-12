@@ -60,12 +60,13 @@ the canonical directory naturally removes it from future payloads and
 projections; contracts and tests change from nine skills to eight. No exclusion
 list or compatibility tombstone is added.
 
-### Treat prior delivery as a dependency, not mutable evidence
+### Treat the completed prior delivery as a dependency, not mutable evidence
 
-The change starts from reviewed predecessor checkpoint `9257f27`. Its planning
-records and pending Human Acceptance remain unchanged. This change supplies
-new proof for every live surface it changes and does not claim acceptance or
-completion of the predecessor.
+The immutable implementation baseline is `9257f27`; the predecessor then passed
+Human Acceptance and completed/archive-applied at `fd9adbf` before this plan was
+committed. Its planning, review, acceptance, completion, and archive records
+remain unchanged. This change supplies new proof for every live surface it
+changes and does not reuse predecessor evidence as proof of the new result.
 
 ## Documentation Plan
 
@@ -92,9 +93,9 @@ completion of the predecessor.
 - **Installed upgrades see one fewer managed skill** → Let the existing
   distribution diff plan and checkpoint machinery remove the formerly managed
   path; prove the deletion through upgrade fixtures.
-- **Prior documentation evidence is conflated with this delivery** → Bind this
-  plan to `9257f27` as a dependency and record fresh evidence without modifying
-  the predecessor's review or acceptance state.
+- **Prior documentation evidence is conflated with this delivery** → Distinguish
+  immutable baseline `9257f27` from completed predecessor `fd9adbf` and record
+  fresh evidence without modifying its archived records.
 
 ## Migration Plan
 

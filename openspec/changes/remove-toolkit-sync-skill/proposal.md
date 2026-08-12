@@ -46,9 +46,9 @@ None.
   current inventories that require the skill.
 - Does not remove or rename `osgk`, `.openspec-kit/bin/toolkit-sync.mjs`, its
   programmatic API, installed-state formats, or supported runtime behavior.
-- Builds on the reviewed `relocate-toolkit-setup-documentation` delivery at
-  `9257f27`; that change's pending human acceptance remains separate and is
-  not inferred by this work.
+- Uses `9257f27` as its immutable implementation baseline and depends on the
+  accepted and archived `relocate-toolkit-setup-documentation` result completed
+  at `fd9adbf`; that predecessor's records remain unchanged.
 
 ## Governance and confirmation
 
