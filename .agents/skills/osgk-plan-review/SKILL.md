@@ -39,6 +39,9 @@ not load it merely because it is listed.
   [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
   and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):
   response classes, preview, and convergence.
+- The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
+  canonical confirmation content when Stage 2's completed assessment triggers
+  that rule.
 - The planning standard's [read-only Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)
   and installed `openspec-explore`: Deep and Adversarial Stage 1.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
@@ -122,11 +125,9 @@ with these exact values:
   inspects only the affected plan and primary evidence.
   Record recommendation, disposition, correction class, affected surfaces,
   authority, and route separately from reviewer advice.
-- When a response could change protected planning meaning, own the shared
-  adaptive correction preview before routing mutation. Explain each correction
-  concretely, including changed and preserved meaning, affected surfaces and
-  consequences, and the exact Update-to-Plan-Review sequence; do not delegate
-  that decision briefing to Change Update.
+- When the completed assessment selects a protected-plan correction, apply the
+  shared Stage 2 confirmation route before Change Update. Plan Review's
+  lifecycle-specific return route is Change Update -> Plan Review.
 - Apply the shared standard's complete Stage 2 impact, roadmap disposition,
   owner-choice, and routing procedure. Do not require detailed plan wording to
   be mirrored into the roadmap.

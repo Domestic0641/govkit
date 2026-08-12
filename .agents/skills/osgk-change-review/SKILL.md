@@ -43,6 +43,9 @@ not load it merely because it is listed.
   [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
   and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):
   response classes, proof, readiness, and convergence.
+- The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
+  canonical confirmation content when Stage 2's completed assessment triggers
+  that rule.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   isolated Stage 1 validation and fallback.
@@ -124,11 +127,10 @@ with these exact values:
 - Apply the full shared impact assessment and disposition to every item. If no
   item requires disposition or correction, record supplied nonblocking items,
   run scoped validation/evidence checks, and continue to acceptance readiness.
-- When a response could change protected planning meaning, own the shared
-  adaptive correction preview before routing mutation. Explain each correction
-  concretely, including changed and preserved meaning, affected surfaces and
-  consequences, and the exact Update-to-Plan-Review sequence; do not delegate
-  that decision briefing to Change Update.
+- When the completed assessment selects a protected-plan correction, apply the
+  shared Stage 2 confirmation route before Change Update. Change Review's
+  lifecycle-specific return route is Change Update -> Plan Review -> Change
+  Execute -> the originating Change Review, subject to execution authority.
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new
   delivery and to changed surfaces plus dependent proof for bounded returns.
 - For every material accepted response that could change plan or roadmap

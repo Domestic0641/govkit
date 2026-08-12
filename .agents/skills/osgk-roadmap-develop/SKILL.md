@@ -114,9 +114,9 @@ with exact values:
    roadmap locator, and link that archived support. Leave deferred and
    unrelated packets unchanged.
 5. Before the first roadmap/support write, present the planning standard's
-   adaptive protected-meaning explanation. Emphasize the objective, sequencing
-   rationale, dependencies, boundaries, and next usable states instead of
-   mirroring roadmap fields or fixed confirmation headings. Preserve the exact explanation,
+   protected-planning confirmation. For roadmap strategy, emphasize the
+   objective, sequencing rationale, dependencies, boundaries, and next usable
+   states. Preserve the exact explanation,
    confirmation source, and authorized sequence in the existing roadmap review
    record and frozen scope packet. Reuse prior approval only when it covers the
    exact explanation and sequence; confirmation grants no implementation authority.

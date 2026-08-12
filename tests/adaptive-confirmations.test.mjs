@@ -14,11 +14,11 @@ function routeUpdate({ packet, presenter }) {
 test('the canonical contract requires complete meaning with adaptive presentation', async () => {
   const planning = await read('.openspec-kit/standards/planning-and-exploration.md');
   for (const phrase of [
-    'Adapt the structure, order, headings, and length',
-    'complexity,\\s+novelty, uncertainty, risk, and consequence',
-    'A simple\\s+case should be concise',
-    'a complex case must not use brevity to omit material',
-    'Do not copy an artifact template or use a fixed',
+    'adapt its structure, order, headings, and length',
+    'complexity, novelty, risk, and consequence',
+    'stay concise for a simple case',
+    'without omitting material meaning from a',
+    'copying an artifact template or fixed field report',
     'The authorization summary supplements the explanation',
   ]) assert.match(planning, new RegExp(phrase, 'u'));
 
@@ -45,7 +45,7 @@ test('the five-field footer is ordered and pre-approval authority stays requeste
 test('Improvement Capture is evidence-led and keeps its footer brief', async () => {
   const skill = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
   const guide = await read('.openspec-kit/docs/improvement-proposals.md');
-  for (const phrase of ['evidence and limitations', 'recommendation', 'instead of mirroring the packet template', 'brief authorization summary']) {
+  for (const phrase of ['evidence, limitations, recommendation', 'value, ownership, roadmap', 'advisory status']) {
     assert.match(skill, new RegExp(phrase, 'u'));
   }
   assert.match(guide, /That summary supports the\nexplanation; it does not replace material proposal meaning or grant authority/u);
@@ -58,11 +58,16 @@ test('Review owns correction previews and Update does not repeat or reconstruct 
   const planReview = await read('.agents/skills/osgk-plan-review/SKILL.md');
   const changeReview = await read('.agents/skills/osgk-change-review/SKILL.md');
   const update = await read('.agents/skills/osgk-change-update/SKILL.md');
-  assert.match(shared, /Stage 2 owns the user's decision boundary/u);
-  for (const review of [planReview, changeReview]) assert.match(review, /own the shared\n\s+adaptive correction preview/u);
+  assert.ok(shared.indexOf('Stage 2 receives supplied human input directly') < shared.indexOf('Stage 2 owns the\nowner briefing'));
+  assert.match(shared, /After that assessment, when the selected response would change protected/u);
+  for (const review of [planReview, changeReview]) {
+    assert.match(review, /#confirm-protected-planning-meaning-before-writing/u);
+    assert.match(review, /shared Stage 2 confirmation route/u);
+    assert.doesNotMatch(review, /Explain each correction\n\s+concretely/u);
+  }
   assert.match(update, /without reconstructing or presenting an Update-owned\n\s+briefing/u);
   assert.match(update, /without repeating the briefing/u);
-  assert.match(update, /exact direct Governance route explicitly designates Change Update/u);
+  assert.match(update, /exact direct Governance route explicitly\n\s+designates Change Update/u);
 
   for (const fixture of fixtures.reviewUpdate) {
     const actual = routeUpdate(fixture);

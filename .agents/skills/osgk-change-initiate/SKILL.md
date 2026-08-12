@@ -103,10 +103,9 @@ with these exact values:
    disposition and change locator and link that support from the plan. Leave
    unrelated and deferred packets unchanged.
 2. Before mutation admission, scaffolding, or a first-plan write, present the
-   planning standard's adaptive protected-meaning explanation. Emphasize the
+   planning standard's protected-planning confirmation. For initiation, emphasize the
    problem, explored direction, important design decisions, proposed outcome,
-   boundaries, and acceptance approach at the depth the owner needs; do not
-   mimic the proposal artifact or impose fixed confirmation headings. Preserve
+   boundaries, and acceptance approach. Preserve
    the exact explanation, confirmation source, and authorized sequence in the proposal and
    frozen scope packet. Reuse an earlier Direction only when it covers the
    exact explanation and sequence. Planning confirmation grants no implementation

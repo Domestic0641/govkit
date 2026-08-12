@@ -32,36 +32,27 @@ Explore does not disposition, route, authorize, write a review record, or
 checkpoint. Stage 2 owns those actions. This narrow composition
 does not expand ordinary Explore.
 
-## Confirm intended durable content before writing
+## Confirm a durable write before writing
 
+A durable write preserves content in a project artifact. It may be advisory,
+as with an improvement proposal, or may establish protected planning meaning.
 A workflow that explicitly consumes this rule first develops the intended
-durable result in ordinary conversation. Before its first write, explain that
-result naturally at the depth the owner needs to understand and confidently
-confirm or correct it. Adapt the structure, order, headings, and length to the
-owner's apparent familiarity and expectations and to the result's complexity,
-novelty, uncertainty, risk, and consequence. Use prose, sections, lists,
-comparisons, or a combination when they make the decision clearer. A simple
-case should be concise; a complex case must not use brevity to omit material
-meaning.
-
-The explanation must:
+result in ordinary conversation. Before its first write, explain the result so
+the owner can understand and confidently confirm or correct it. The explanation
+must:
 
 - state the intended result and distinguish direct evidence, assumptions,
   recommendations, and unresolved points when they apply;
 - identify the result's owner, boundaries, and effects;
 - name the exact target path and intended files; and
-- state what the write creates or changes and which later effects it does not
-  authorize.
-
-In other words, it states the intended result and distinguishes direct
-evidence, assumptions, recommendations, and unresolved points whenever they
-affect the decision. It names the exact target path and intended files without
-turning the explanation into a file manifest.
-
-Include evidence, alternatives, boundaries, consequences, uncertainty, and
-limitations in the explanation whenever compressing them would make the
-decision harder to understand. Do not copy an artifact template or use a fixed
-field report merely because the durable result will later use that structure.
+- state what the write creates or changes, which later effects it does not
+  authorize, and any material alternatives, consequences, uncertainty, or
+  limitations;
+- adapt its structure, order, headings, and length to the owner and to the
+  result's complexity, novelty, risk, and consequence, using prose, sections,
+  lists, comparisons, or a combination when useful; and
+- stay concise for a simple case without omitting material meaning from a
+  complex case or copying an artifact template or fixed field report.
 
 End the explanation with this brief authorization summary, in this consistent
 order:
@@ -99,7 +90,7 @@ effect.
 Roadmap Develop, Change Initiate, and Change Update use one pre-write rule
 when they would establish or change protected roadmap or plan meaning. After
 read-only qualification, apply
-[Confirm intended durable content before writing](#confirm-intended-durable-content-before-writing).
+[Confirm a durable write before writing](#confirm-a-durable-write-before-writing).
 Before mutation admission, scaffolding, or the first protected write, extend
 that adaptive explanation with:
 

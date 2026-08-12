@@ -159,7 +159,7 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /discuss and recommend enhancing/u);
   assert.match(skill, /If several roadmap objectives credibly fit[\s\S]*stop/u);
   assert.match(skill, /Never adopt the\n+proposal, alter strategy, or promote scope/u);
-  assert.match(skill, /#confirm-intended-durable-content-before-writing/u);
+  assert.match(skill, /#confirm-a-durable-write-before-writing/u);
   assert.match(skill, /Do not reproduce complete proposed file\n+content before approval/u);
   assert.match(skill, /explicit owner approval to capture/u);
   assert.match(skill, /Report the written paths/u);
@@ -177,8 +177,8 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /later and remote effects stopped until that check/u);
   assert.match(guide, /same agent makes a separate quality pass/u);
   assert.match(guide, /never dispatches\n+an isolated reviewer or subagent/u);
-  assert.match(planning, /states the intended result and distinguishes direct\s+evidence, assumptions/u);
-  assert.match(planning, /names the exact target path and intended files/u);
+  assert.match(planning, /state the intended result and distinguish direct evidence, assumptions/u);
+  assert.match(planning, /name the exact target path and intended files/u);
   assert.match(planning, /Do not reproduce complete proposed file content/u);
   assert.match(planning, /report the written paths, result, and any\n+limitation/u);
   assert.match(planning, /proposed protected meaning and intended outcome/u);

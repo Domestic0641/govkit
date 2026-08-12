@@ -280,16 +280,6 @@ scope. Preserve it as a dated improvement packet only through exact
 local-write authority, or adopt it later through separately authorized roadmap
 or change work. Deferral alone creates neither a packet nor active scope.
 
-When Feedback or agent interpretation could change protected planning
-meaning, Stage 2 owns the user's decision boundary. Before routing Roadmap
-Develop or Change Update, present the canonical adaptive [pre-write
-explanation](planning-and-exploration.md#confirm-protected-planning-meaning-before-writing).
-Preview every proposed correction concretely: what changes, the affected
-requirements and other surfaces, direct consequences, what protected meaning
-remains stable, and the exact correction-and-review route being requested.
-Preserve the owner's exact confirmation and sequence; general feedback does not approve
-the interpreted protected result.
-
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:
 
@@ -326,6 +316,17 @@ If neither supplied input nor Stage 1 produces an item needing disposition or
 correction, record any supplied nonblocking input, skip the item loop, run
 scoped validation and the applicable evidence or acceptance-readiness check,
 and return the stable result.
+
+After that assessment, when the selected response would change protected
+planning meaning and exact prior authority does not cover it, Stage 2 owns the
+owner briefing. Apply the canonical [protected-planning confirmation
+rule](planning-and-exploration.md#confirm-protected-planning-meaning-before-writing)
+before routing Roadmap Develop or Change Update. Use the assessment result to
+preview the proposed correction concretely, including what changes, affected
+surfaces and consequences, protected meaning that remains stable, and the
+requested correction-and-review route. Preserve the owner's exact confirmation
+and sequence in the correction packet; general feedback does not approve the
+interpreted protected result.
 
 ## Decide authority and route corrections
 

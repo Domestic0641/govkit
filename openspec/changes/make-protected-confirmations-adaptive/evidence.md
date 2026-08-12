@@ -160,3 +160,46 @@ informative; automated evidence does not record acceptance.
 ### Stage 2 result
 
 The delivery matches both modified requirements and every planned task. Direct archive-applicability comparison confirms that the `governed-review` delta preserves all four accepted scenarios and the `improvement-reporting` delta preserves all six accepted scenarios while adding the planned adaptive cases. Automated evidence is complete and coherent. No roadmap effect exists. Human Acceptance 1 and 2 remain explicitly pending and are the only acceptance-readiness conditions; no acceptance is inferred.
+
+## Owner feedback correction: canonical ownership and thin consumers
+
+### Feedback Item 1: Review invoked confirmation before completing assessment
+
+- **Source and concern:** The owner observed that `review-and-response.md` referenced protected-meaning confirmation before the item assessment that determines whether protected meaning changes.
+- **Assessment and disposition:** Accepted. Stage 2 must first assess, classify, disposition, determine authority, affected surfaces, and route. Only a selected protected-meaning correction lacking exact prior authority triggers confirmation.
+- **Correction:** Moved the conditional confirmation step after the assessment procedure and made its trigger explicit. No-change results now return without confirmation or Change Update.
+
+### Feedback Item 2: Durable-content terminology and repetitive canonical prose
+
+- **Source and concern:** The owner questioned why the base rule used “intended durable content” rather than “intended protected meaning” and found the explanation requirements repetitive.
+- **Assessment and disposition:** Accepted in part. Durable writes and protected planning meaning are related but distinct: an advisory improvement proposal is durable without becoming protected meaning. The distinction was unclear, while collapsing the concepts would incorrectly promote advisory content.
+- **Correction:** Renamed the base rule to `Confirm a durable write before writing`, defined it as the general contract, retained protected planning meaning as its stricter planning extension, and consolidated presentation and semantic obligations into one requirements list.
+
+### Feedback Item 3: Wrapper skills repeated the shared contract
+
+- **Source and concern:** The owner asked that Plan Review and the other wrappers reference the canonical planning rule and shared Stage 2 application rather than repeat generic content.
+- **Assessment and disposition:** Accepted. The complete content contract belongs in the planning standard; assessment-triggered Review behavior belongs in shared Stage 2; wrappers should state only phase-specific emphasis, record location, admission behavior, or lifecycle route.
+- **Correction:** Plan Review and Change Review now reference both shared owners and state only their distinct return routes. Change Initiate, Roadmap Develop, and Improvement Capture retain only phase-specific emphasis and effects. Change Update retains its complete/incomplete/direct-route admission behavior while referring to the shared content rule instead of restating it.
+
+### Bounded validation and fresh-reader result
+
+- **Focused checks:** `node --test tests/adaptive-confirmations.test.mjs tests/first-usable-release.test.mjs tests/openspec-documentation.test.mjs tests/distribution-boundary.test.mjs` passed 33/33; strict OpenSpec validation and `git diff --check` passed.
+- **Full check:** `node --test tests/*.test.mjs` passed 103/103.
+- **Fresh-reader profile:** Codex internal subagent; requested `gpt-5.6-terra`, low reasoning; the host returned no separate runtime identity report; no fallback or escalation.
+- **Fresh-reader finding:** No material defect. The reader distinguished durable writes from protected meaning, found the canonical contract nonrepetitive, reconstructed assessment-before-confirmation, verified both review wrappers' distinct routes, and confirmed Update fails closed without rebriefing.
+- **Limitations:** Contract and reader evidence do not prove every future generated message will be natural. The fresh reader inspected only the changed standards and direct wrapper references.
+
+### Review return
+
+This is a bounded, within-plan documentation correction that preserves the accepted requirements, lifecycle authority, mutation admission, declaration/footer controls, and Human Acceptance samples. The prior delivery checkpoint has dependent commits, so Operations requires one explicitly linked successor rather than amendment. Human Acceptance 1 and 2 remain pending; no acceptance is inferred.
+
+### Bounded Change Review result
+
+Change Review inspected every path in successor `4fade2d` and repeated the
+proof affected by terminology, anchors, Stage 2 ordering, wrapper ownership,
+and tests. The shared rule remains complete; Review assessment now precedes
+confirmation; wrapper skills are thin consumers; and Change Update retains its
+fail-closed admission behavior. The fresh reader found no material defect, the
+focused suite passed 33/33, the full suite passed 103/103, strict OpenSpec
+validation passed, and `git diff --check` passed. The correction is stable and
+introduces no new finding. Human Acceptance 1 and 2 remain pending.

@@ -85,11 +85,10 @@ with these exact values:
    requalification without reconstructing or presenting an Update-owned
    briefing.
 2. Consume the exact inherited correction explanation, confirmation source,
-   and authorized sequence without repeating the briefing. Present the shared
-   adaptive protected-meaning explanation and stop for confirmation only when
-   an exact direct Governance route explicitly designates Change Update as the
-   presenter. Confirmation grants no implementation authority and creates no
-   separate artifact.
+   and authorized sequence without repeating the briefing. Apply the shared
+   confirmation rule only when an exact direct Governance route explicitly
+   designates Change Update as the presenter. Confirmation grants no
+   implementation authority and creates no separate artifact.
 3. Invoke `openspec-update-change`, follow its artifact discovery and revision
    instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,
