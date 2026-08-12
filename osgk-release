@@ -3,9 +3,11 @@ import { runRelease, terminalConfirmation } from './scripts/release.mjs';
 
 const args = process.argv.slice(2);
 const allowed = new Set(['--patch', '--minor', '--major']);
-if (args.length > 1 || (args[0] && !allowed.has(args[0]))) { process.stderr.write('usage: ./osgk-release [--patch|--minor|--major]\n'); process.exitCode = 2; }
+const bumpArgs = args.filter((arg) => allowed.has(arg));
+const publish = args.includes('--publish');
+if (args.some((arg) => !allowed.has(arg) && arg !== '--publish') || bumpArgs.length > 1 || args.filter((arg) => arg === '--publish').length > 1) { process.stderr.write('usage: ./osgk-release [--patch|--minor|--major] [--publish]\n'); process.exitCode = 2; }
 else {
-  try { await runRelease({ bump: args[0]?.slice(2) ?? 'minor', confirm: terminalConfirmation }); }
+  try { await runRelease({ bump: bumpArgs[0]?.slice(2) ?? 'minor', publish, confirm: terminalConfirmation }); }
   catch (error) {
     process.stderr.write(`release failed: ${error.code ?? error.message}\n`);
     if (error.details?.phase) process.stderr.write(`phase: ${error.details.phase}\n`);

@@ -285,6 +285,19 @@ Required after Automated Evidence 4 and before Change Complete.
   No complete tier was run; the next real release attempt is the end-to-end
   observation.
 
+## Read-only preparation correction
+
+- Default `./osgk-release [bump]` now qualifies the exact candidate in a
+  disposable clone, reports tag/commit/tree/endpoint and cleanup, and creates
+  no local or canonical tag. `--publish` is the only publication mode; it
+  repeats qualification, creates the annotated local tag, discloses the exact
+  contained push, and retains immediate confirmation and reconciliation.
+- Focused read-only preparation passes 1/1 in 249 ms and proves the source has
+  no tag afterward. Focused documentation passes 4/4 in 86 ms. No broad suite
+  was run and no external effect occurred.
+- The preexisting stale local `v0.4.0` is not removed automatically. It remains
+  an explicit local cleanup decision and cannot trigger publication.
+
 ### Automatic version-selection execution
 
 - `./osgk-release` now accepts no positional tag, defaults to the minor policy,

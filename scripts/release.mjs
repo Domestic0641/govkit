@@ -147,6 +147,20 @@ export async function prepareCandidate(state, { output = console.log, checks = R
   } finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
+export async function qualifyCandidate(state, { output = console.log, checks = RELEASE_CHECKS } = {}) {
+  if (state.localObject || state.remoteLines.length) throw releaseError('candidate-not-absent');
+  const cloneRoot = await mkdtemp(join(tmpdir(), 'osgk-release-qualify-'));
+  try {
+    const clone = join(cloneRoot, 'source');
+    await checked('git', ['clone', '--quiet', '--no-local', state.cwd, clone], { cwd: cloneRoot });
+    await git(clone, 'checkout', '--quiet', '--detach', state.commit);
+    if (await git(clone, 'rev-parse', 'HEAD') !== state.commit || await git(clone, 'rev-parse', 'HEAD^{tree}') !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('candidate-clone-qualification-failed');
+    const timings = await runChecks(clone, { output, checks });
+    output(`Qualified ${state.tag}\ncommit ${state.commit}\ntree ${state.tree}\nendpoint ${state.remoteUrl}\nCandidate clone cleanup: removed\nNo tag created. Next gate: independent Change Review and exact owner publication authority.`);
+    return { ...state, timings };
+  } finally { await rm(cloneRoot, { recursive: true, force: true }); }
+}
+
 export async function publishCandidate(state, { confirm, output = console.log, verify = true, checks = RELEASE_CHECKS, runPush = runCommand } = {}) {
   if (!state.localObject || state.remoteLines.length) throw releaseError('publication-state-ineligible');
   const before = await canonicalRefs(state.cwd, state.remoteUrl);
@@ -180,11 +194,12 @@ export async function publishCandidate(state, { confirm, output = console.log, v
   finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
-export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', checks = RELEASE_CHECKS, confirm, output = console.log, remote = 'origin', verify = true } = {}) {
+export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', publish = false, checks = RELEASE_CHECKS, confirm, output = console.log, remote = 'origin', verify = true } = {}) {
   const resolvedCwd = resolve(cwd);
   const selectedTag = tag ?? (await selectReleaseTag(resolvedCwd, { bump, remote, output })).tag;
   let state = await inspectSource(resolvedCwd, selectedTag, { remote });
-  if (!state.localObject) return { phase: 'prepared', state: await prepareCandidate(state, { output, checks }) };
+  if (!publish) return { phase: 'qualified', state: await qualifyCandidate(state, { output, checks }) };
+  if (!state.localObject) state = await prepareCandidate(state, { output, checks });
   if (!confirm) throw releaseError('publication-authority-required');
   return { phase: 'published', state, result: await publishCandidate(state, { confirm, output, verify }) };
 }

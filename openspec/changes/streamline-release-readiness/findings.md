@@ -326,3 +326,28 @@ by the selected tier-boundary correction.
 - **Review result:** direct coverage comparison finds no omitted named boundary.
   The final real release attempt remains the single public-command composition
   proof and Human Acceptance observation.
+
+## Review Finding 10: Preparation creates the tag too early
+
+- **Severity/claim:** high usability defect. Read-only review was represented
+  by a local annotated tag, so ordinary later release-bound commits produced a
+  confusing conflict with the still-unpublished version name.
+- **Disposition:** accepted under owner direction. Default preparation becomes
+  read-only; explicit `--publish` owns tag creation after stable review and
+  exact approval.
+- **Bounded Plan Review:** stable. The correction removes hidden state while
+  preserving candidate identity, repeated qualification, exact confirmation,
+  contained push, immutable recovery, and canonical verification. No roadmap
+  or publication authority is added.
+- **Route:** Change Execute then bounded Change Review; focused checks only.
+
+### Finding 10 remediation and bounded review
+
+- Corrected. Default preparation is read-only, while explicit `--publish`
+  creates the annotated tag only after repeated qualification.
+- Focused preparation passes 1/1 and documentation passes 4/4. Direct review
+  confirms publication can no longer be inferred from local tag state and all
+  exact confirmation, contained-push, reconciliation, and immutable-recovery
+  controls remain.
+- No new defect or external effect is identified. Human Acceptance 1 must be
+  repeated after intentionally removing the old unpublished local candidate.

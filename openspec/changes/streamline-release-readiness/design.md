@@ -49,10 +49,12 @@ and exact candidate before creating anything. For `v0.3.0`, the default is
 
 It then inspects local/canonical ref state and the clean source checkpoint to
 determine only the mechanically eligible step. State never grants authority.
-The first invocation prepares and stops at independent review. After review
-and exact external owner approval, the operator invokes the identical command
-with the same bump policy; it revalidates identities, displays the exact
-effect, and asks for immediate confirmation. It never infers approval from
+The default invocation qualifies the candidate commit/tree and stops at
+independent review without creating a tag. After review and exact external
+owner approval, the operator invokes the command with the same bump policy and
+`--publish`; it revalidates identities, creates the annotated tag only at that
+publication-ready boundary, displays the exact effect, and asks for immediate
+confirmation. It never infers approval from
 Markdown, changelog contents, or commit messages and never uses a floating
 version.
 
@@ -103,10 +105,10 @@ bounded fallback rather than hiding a fixed delay.
 
 ### Keep release gates explicit and resumable
 
-Candidate preparation may create only an absent unpublished annotated tag after
-green proof and a clean source checkpoint. The command records tag object,
-commit/tree, remote absence, timings, and limitations, then stops. Independent
-Change Review and exact owner approval remain external authority facts.
+Candidate preparation is read-only and records the intended tag, commit/tree,
+remote absence, timings, and limitations, then stops. Independent Change Review
+and exact owner approval remain external authority facts. Explicit `--publish`
+repeats qualification before creating the absent annotated tag.
 
 Only when the exact tag, commit/tree, canonical remote, non-force push command,
 and immutable consequence have external governance approval may the command
@@ -121,10 +123,9 @@ Final Human Acceptance remains outside automation.
 
 ### Prefer one resumable command over alternatives
 
-A preparation-only command leaves publication as manual shell work. A separate
-`--publish` mode creates a second interface. The single resumable command is
-simpler while keeping authority external: it proposes only the eligible step
-and requires fresh immediate confirmation for every mutation.
+A separate `--publish` mode is preferable to hidden local-tag state: it keeps
+preparation read-only, makes the consequential transition visible, and still
+uses one root command with fresh immediate confirmation for publication.
 
 ## Documentation Plan
 

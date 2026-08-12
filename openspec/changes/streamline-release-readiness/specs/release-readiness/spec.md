@@ -11,9 +11,9 @@ display the next minor candidate by default, and accept mutually exclusive
 tag and source, execute every required
 OpenSpec and project check without deliberately repeating the same test file,
 report concise phase progress and elapsed timing, preserve actionable failure
-diagnostics, prepare or verify the unpublished annotated local candidate, stop
-for independent review, and on a later identical invocation propose only the
-next mechanically eligible step with fresh confirmation before mutation. It
+diagnostics, qualify and report the candidate without creating a tag, stop for
+independent review, and only on a later explicit `--publish` invocation create
+the annotated tag and propose publication with fresh confirmation. It
 SHALL produce exact commit/tree and evidence output and SHALL NOT infer a bump
 class from changelogs or commits, silently select or mutate a candidate, modify
 a published tag, push a branch, publish a package or GitHub
@@ -22,11 +22,11 @@ fresh canonical-clone proof, or final Human Acceptance.
 
 #### Scenario: Maintainer prepares the default later candidate with one command
 - **WHEN** the latest canonical stable tag is `v0.3.0` and a maintainer invokes the root release command without a bump flag from a clean qualified source
-- **THEN** the command displays the canonical base, minor policy, and exact `v0.4.0` candidate, runs each required check once, creates or verifies only that unpublished local annotated candidate, and stops with exact evidence before canonical publication
+- **THEN** the command displays the canonical base, minor policy, and exact `v0.4.0` candidate, runs each required check once, creates no tag or canonical effect, and stops with exact evidence before publication
 
 #### Scenario: Maintainer selects another bump policy
 - **WHEN** a maintainer invokes the command with exactly one of `--patch`, `--minor`, or `--major`
-- **THEN** the command deterministically calculates and displays that next version from the latest canonical stable tag and uses the same candidate on the later identical invocation
+- **THEN** the command deterministically calculates and displays that next version from the latest canonical stable tag and uses the same policy on the later explicit `--publish` invocation
 
 #### Scenario: Version selection is unsafe
 - **WHEN** canonical version state is missing, malformed, ambiguous, or the selected calculated candidate conflicts locally or canonically
@@ -37,12 +37,12 @@ fresh canonical-clone proof, or final Human Acceptance.
 - **THEN** the command exits nonzero, identifies the failing phase, preserves its actionable diagnostics and elapsed time, and performs no canonical publication effect
 
 #### Scenario: Publication authority is absent
-- **WHEN** local candidate preparation succeeds but stable independent review and exact owner approval for the named tag, commit/tree, remote, command, and immutable consequence are not both present
+- **WHEN** read-only candidate qualification succeeds but stable independent review and exact owner approval for the named tag, commit/tree, remote, command, and immutable consequence are not both present
 - **THEN** the command stops before push and reports the remaining gate without inferring authority from successful checks
 
 #### Scenario: Exact publication and canonical verification are authorized
 - **WHEN** stable independent review exists and the owner separately authorizes the exact non-force tag-only publication operation for the prepared candidate
-- **THEN** a later identical invocation revalidates all identities, displays and obtains immediate confirmation for a contained argv-based push with `--no-follow-tags`, hooks disabled, and exact endpoint/ref comparison, pushes only that tag, verifies it from a fresh normal full canonical clone, records exact identity and supported setup results, and stops for final Human Acceptance
+- **THEN** a later invocation with the same bump policy and `--publish` revalidates all identities, creates the annotated tag, displays and obtains immediate confirmation for a contained argv-based push with `--no-follow-tags`, hooks disabled, and exact endpoint/ref comparison, pushes only that tag, verifies it from a fresh normal full canonical clone, records exact identity and supported setup results, and stops for final Human Acceptance
 
 #### Scenario: Canonical verification fails after a successful push
 - **WHEN** the exact approved tag push succeeds but fresh-clone identity, qualification, setup behavior, or cleanup verification fails

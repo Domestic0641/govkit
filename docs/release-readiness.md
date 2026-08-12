@@ -32,19 +32,18 @@ elapsed time and creates no canonical effect.
 ## First invocation: prepare the candidate
 
 When the calculated tag is absent locally and canonically, the command creates a
-candidate in a disposable normal full clone, detaches at the exact source,
-runs all checks there, and transfers the verified annotated tag object into the
-source only after green proof. It verifies and reports the tag object, commit,
-tree, and cleanup, then stops for independent Change Review. Preparation does
+disposable normal full clone, detaches at the exact source, and runs all checks
+there. It reports the intended tag, commit, tree, endpoint, and cleanup, then
+stops for independent Change Review without creating a tag. Preparation does
 not push, publish, deploy, create a package or GitHub Release, or grant
 publication authority.
 
 The source must remain a clean normal full clone. Dirty, shallow, partial,
 ambiguous, mismatched, already-published, and conflicting-tag states fail
 closed. If review changes the source or invalidates evidence, remove only the
-unpublished local candidate and repeat preparation at the reviewed replacement
-checkpoint, after confirming that exact tag is still absent from the canonical
-endpoint. The canonical endpoint is the configured authoritative remote's one
+repeat preparation at the reviewed replacement checkpoint, after confirming
+that exact tag is still absent from the canonical endpoint. The canonical
+endpoint is the configured authoritative remote's one
 exact fetch-and-push repository URL.
 
 ## Repeat invocation: retain the publication gate
@@ -55,15 +54,18 @@ non-force tag-only command, and permanent consequence should the maintainer run
 the identical command again:
 
 ```sh
-./osgk-release
+./osgk-release --publish
 ```
 
-The command revalidates all identities, displays the exact publication facts,
+Use the same bump flag on both invocations when overriding the minor default,
+for example `./osgk-release --patch --publish`. Publication mode revalidates
+all identities, creates the annotated local tag only at this publication-ready
+boundary, displays the exact publication facts,
 and requires the immediate response `publish <the-displayed-candidate>` in a
 terminal. Local candidate state is mechanical eligibility, never evidence of
 review or approval. Without both external authority facts, stop without
-entering the confirmation. A matching unpublished local candidate therefore
-selects this repeat-invocation path; the command never recreates it.
+entering the confirmation. The mode is explicit; local repository state never
+selects publication.
 
 The contained Git operation disables hooks and ambient configuration, uses
 `--no-follow-tags`, and pushes only the exact tag ref. It compares canonical

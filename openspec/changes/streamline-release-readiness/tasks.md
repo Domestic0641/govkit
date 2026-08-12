@@ -55,3 +55,9 @@
 - [x] 9.1 Remove repeated real create/install/upgrade/current, worktree, and injected-failure bootstrap journeys that duplicate engine-level boundaries and Human Acceptance.
 - [x] 9.2 Retain compact engine lifecycle and worktree cases plus unique fault-injection coverage; retain bootstrap qualification, disclosure, checkpoint, and argument-refusal cases.
 - [x] 9.3 Time only the two changed focused files and preserve the owner's prohibition on a broad suite rerun.
+
+## 10. Make preparation read-only
+
+- [x] 10.1 Change default release preparation to qualify and report the intended tag, commit, tree, endpoint, checks, and cleanup without creating a local tag.
+- [x] 10.2 Add explicit `--publish` mode that repeats qualification, creates the annotated tag only at the publication-ready boundary, and preserves exact confirmation and immutable recovery.
+- [x] 10.3 Update focused tests, guidance, and evidence; run only focused release and documentation checks.

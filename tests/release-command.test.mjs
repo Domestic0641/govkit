@@ -58,10 +58,10 @@ test('canonical version selection defaults to minor and supports explicit bump p
   await assert.rejects(() => selectReleaseTag(malformed.path, { output() {} }), /canonical-version-malformed/u);
 });
 
-test('preparation validates source, creates one annotated tag, and stops at review', async () => {
+test('preparation validates source without creating a tag and stops at review', async () => {
   const fixture = await repo('prepare'); const output = [];
   const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', checks: fastChecks, output: (line) => output.push(line) });
-  assert.equal(result.phase, 'prepared'); assert.equal(run(fixture.path, 'git', 'cat-file', '-t', 'refs/tags/v1.2.3'), 'tag'); assert.match(output.join('\n'), /Candidate clone cleanup: removed/u); assert.match(output.join('\n'), /Next gate: independent Change Review/u);
+  assert.equal(result.phase, 'qualified'); assert.equal(run(fixture.path, 'git', 'tag', '--list'), ''); assert.match(output.join('\n'), /No tag created/u); assert.match(output.join('\n'), /Next gate: independent Change Review/u);
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
 });
 
