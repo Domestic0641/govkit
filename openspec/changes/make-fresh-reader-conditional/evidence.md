@@ -150,3 +150,18 @@
 - **Limitations:** The correction readers inspected only the changed ownership
   passages and focused test. Independent Change Review must perform the bounded
   delivery recheck before acceptance readiness.
+
+## Owner-approved plan correction
+
+- **Decision:** The owner accepted the structural and behavioral correction recorded in `plan-review.md`, including the refined heading “Evaluating and correcting writing,” and directed the agent to commit and update the change.
+- **Invalidated evidence:** The first delivery's four-trigger fixture, simulated-reader behavior, duplicated rubric assertions, guide organization, and concise-consumer claim require replacement or bounded recheck.
+- **Preserved evidence:** Conditional dispatch, same-context-first behavior, stable-packet timing, material reruns, advisory authority, governing-context ownership, Terra/low profile selection, strict OpenSpec validity, and unrelated distribution/governance checks remain applicable.
+- **Acceptance:** Human Acceptance 1 remains pending and must use the corrected examples after new delivery and Change Review.
+
+### Corrected Plan Review evidence
+
+- **Result:** Stable and Apply-ready after one bounded correction.
+- **Validation:** OpenSpec 1.8.0 strict validation, Status planning completeness, Show inventory of three modified requirements, direct accepted-scenario comparison, and `git diff --check` pass.
+- **Archive applicability:** The three modified requirements preserve all 12, 7, and 11 applicable accepted scenarios respectively; added scenarios express only the owner-approved correction.
+- **Progress:** 11 of 16 delivery tasks are complete. Tasks 5.1–5.5 are pending and replace invalidated first-delivery behavior and evidence.
+- **Authority:** The update direction authorized plan correction and Plan Review, not corrected implementation, acceptance, completion, push, or publication.

@@ -4,10 +4,12 @@ Fresh Reader checks have produced durable comprehension improvements, but the cu
 
 ## What Changes
 
-- Require the governing agent to perform a same-context editorial pass before considering a separate Fresh Reader.
-- Make Fresh Reader dispatch conditional on materially new or rewritten owner guidance, route- or permission-heavy agent instructions, cross-document navigation, or unresolved high-risk density.
+- Organize one shared “Evaluating and correcting writing” procedure as a same-context pass, a decision informed by that pass, a selected Fresh Reader or recorded skip, and governing-agent disposition.
+- Make Fresh Reader dispatch conditional on materially new or rewritten owner guidance, route- or permission-heavy agent instructions, a bounded supplied reader journey whose navigation is itself the comprehension risk, or unresolved high-risk density.
 - Run a selected Fresh Reader only after the documentation packet is stable and repeat it only after a material change to the reader task, routing or authority, safety or stops, document relationships, or a substantial passage.
 - Treat reader feedback as material only when it identifies an observable comprehension failure or a violated writing rule; preserve canonical decisions with the governing context.
+- Give a selected reader risk-specific comprehension questions prepared by the governing agent. If isolation is unavailable, record the skipped check and limitation instead of substituting another same-context reread.
+- Keep the writing review concise by referencing the core writing rules, adding only logical sequence/grouping and shared-rule owner/reference quality where those controls are missing.
 - Record lightweight evidence about dispatch and rerun reasons, elapsed effort when available, accepted and rejected findings, and overlap with other review.
 - Preserve the existing `gpt-5.6-terra` low-reasoning Fresh Reader profile.
 
@@ -23,17 +25,17 @@ None.
 
 ## Impact
 
-- The documentation standard, documentation-management guidance and skill, review guidance, and any directly dependent distributable copies or tests will change.
-- Accepted `documentation-management` behavior receives a matching delta specification; governed-review profile behavior remains unchanged.
+- The documentation standard, documentation-management guidance and skill, review guidance, and any directly dependent distributable copies or tests will change. Human guidance will present two high-level routes: documentation delivered within a governed change and standalone documentation management.
+- Accepted `documentation-management` behavior receives matching deltas. The shared profile's Terra/low selection remains unchanged, while its unavailable-reader guidance adopts the recorded-skip rule.
 - The current Fresh Reader model profile remains unchanged.
-- No benchmark product, broader neighborhood packet, prose linter, reusable writing skill, general model comparison, or generalized writing standard is introduced.
+- No benchmark product, broader neighborhood packet, prose linter, reusable writing skill, general model comparison, or separate generalized writing standard is introduced.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence 1: Conditional dispatch is complete and consistent
 
-- **Check:** Run at least one positive and one adjacent-negative case for each of the four Fresh Reader triggers, plus focused searches and repository tests over timing, rerun, materiality, evidence, and profile references.
-- **Expected result:** Every trigger boundary is distinguishable, all governed surfaces use the same editorial-first conditional contract, and no stale unconditional dispatch or rerun rule remains.
+- **Check:** Run at least one positive and one adjacent-negative case for each of the four Fresh Reader triggers, plus focused scenarios for risk-specific questions, bounded supplied-link navigation, unavailable-reader skip behavior, logical sequence, shared-rule ownership/references, human route selection, concise workflow consumption, timing, rerun, materiality, evidence, and profile references.
+- **Expected result:** Every trigger boundary is distinguishable, the governing agent can prepare a targeted reader packet or record a skip, all governed surfaces use the same ordered conditional contract, and no stale unconditional, simulated-reader, duplicated-rubric, or conflicting ownership rule remains.
 - **Negative result:** A contradictory trigger, missing required surface, or changed model profile blocks completion.
 - **Timing/limitation:** During execution before independent review; text checks prove consistency, not reader effectiveness.
 
@@ -46,16 +48,16 @@ None.
 
 ### Human Acceptance 1: The conditional workflow is usable and faithful
 
-- **Observation:** The owner reviews the positive and adjacent-negative example for each trigger plus material and immaterial rerun examples together with recorded execution evidence.
-- **Expected result:** An agent can decide when to edit in context, when to dispatch one Fresh Reader, when to rerun it, and how to disposition its advice without changing governed meaning.
+- **Observation:** The owner reviews the positive and adjacent-negative example for each trigger, a targeted comprehension-question packet, unavailable-reader skip, shared-rule owner/reference example, two human route examples, and material and immaterial rerun examples together with recorded execution evidence.
+- **Expected result:** A human can choose governed-change or standalone documentation management, and an agent can evaluate and correct writing in order, decide whether to dispatch one Fresh Reader, prepare risk-specific questions, record a skip, rerun only when material, and disposition advice without changing governed meaning.
 - **Negative result:** Ambiguous or over-broad routing requires correction before acceptance.
 - **Timing:** After stable Change Review and before Change Complete.
 
 ## Governance and confirmation
 
-- **Owner direction:** The owner invoked Change Initiate from the evaluated-writing-quality packet and then approved the presented protected meaning, standalone adoption, boundaries, and planning-to-Plan-Review sequence on 2026-08-12.
+- **Owner direction:** The owner invoked Change Initiate from the evaluated-writing-quality packet and then approved the presented protected meaning, standalone adoption, boundaries, and planning-to-Plan-Review sequence on 2026-08-12. After reviewing the first delivery, the owner approved the writing-evaluation correction recorded in `plan-review.md` and directed the agent to commit the current correction and update this change.
 - **Mode and relationship:** Standalone change-driven outcome. No active roadmap owns it, so it creates no roadmap lifecycle effect.
 - **Preserved meaning:** Fresh Reader remains an advisory, context-isolated comprehension check; canonical architecture, ownership, hierarchy, routing, permissions, and governed meaning remain with the governing context. The current Terra-low profile remains fixed for this change.
 - **Boundaries:** No benchmark product, neighborhood packet, linter, reusable writing skill, model migration, or generalized writing system.
-- **Authorized sequence:** Create and review the complete plan only. Implementation, acceptance, completion, push, and publication are not authorized.
+- **Authorized sequence:** Apply this qualified plan correction and return it to Plan Review. Corrected implementation, acceptance, completion, push, and publication are not authorized by the update direction.
 - **Adopted support:** The preserved [evaluated-writing-quality improvement packet](../../../improvements/archive/2026-08-12-evaluated-writing-quality/improvement.md), evidence, and support brief supply advisory evidence and are archived with a disposition and this change locator.

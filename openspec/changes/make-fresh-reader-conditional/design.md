@@ -1,6 +1,6 @@
 ## Context
 
-The shared documentation standard currently defines the Fresh Reader rubric and packet, while `manage-documentation` and governed execution require reader use. The accepted requirements make that use effectively unconditional for substantial assessment and substantive writing. Existing profile selection already fixes Codex Fresh Reader dispatch at Terra/low and should remain unchanged.
+The shared documentation standard currently defines writing and Fresh Reader criteria and the reader packet, while `manage-documentation` and governed execution require reader use. The accepted requirements make that use effectively unconditional for substantial assessment and substantive writing. Existing profile selection already fixes Codex Fresh Reader dispatch at Terra/low and should remain unchanged.
 
 The linked improvement evidence found value in isolated comprehension checks but also substantial false positives, missed defects under restricted context, and repeated-check cost. See `proposal.md` for the authorized outcome and boundaries.
 
@@ -27,11 +27,13 @@ The documentation standard will own the editorial-first sequence, four dispatch 
 
 This keeps one canonical contract. Duplicating trigger lists in every lifecycle skill would invite drift; leaving policy only in `manage-documentation` would not govern execution writing.
 
-### Use a two-step decision: edit in context, then test comprehension when warranted
+### Use one ordered writing-evaluation procedure
 
-The governing agent first edits with access to canonical meaning and relationships. It then assesses whether the stable packet meets a trigger or retains unresolved high-risk density. A selected reader tests comprehension without deciding the canonical correction.
+The governing agent first evaluates and corrects writing with access to canonical meaning and relationships. It then uses that result to decide whether an independent comprehension check is proportionate, runs one selected reader or records a skip, and finally dispositions findings through the governing workflow. The review criteria reference the core writing rules instead of copying them. The core rules gain only two missing controls: logical sequence/grouping, and clear canonical ownership with proportionate local references and pre-action safeguards.
 
-Removing Fresh Reader entirely would discard demonstrated useful findings. Keeping unconditional dispatch would retain avoidable cost. Expanding the packet is rejected because the pilot improved recall at the cost of false failures on controls.
+Removing Fresh Reader entirely would discard demonstrated useful findings. Keeping unconditional dispatch would retain avoidable cost. Expanding the packet with general repository context is rejected because the pilot improved recall at the cost of false failures on controls. A selected reader instead receives risk-specific comprehension questions from the governing agent. The cross-document trigger is limited to a bounded journey through supplied passages and links; repository-wide navigation and discoverability remain outside the reader's role.
+
+If isolation is unavailable, the governing agent records a skipped check and its limitation. Repeating the same-context pass under a simulated-reader label would not provide independent evidence.
 
 ### Treat triggers and reruns as evidence-backed decisions
 
@@ -49,11 +51,11 @@ Changing the model in the same change would confound workflow evaluation. A late
 
 | Scope element | Audience and lasting need | Document and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
-| Shared editorial-first dispatch and rerun contract | Agents authoring or assessing durable guidance need one canonical decision rule | `.openspec-kit/standards/documentation.md`, writing-quality/Fresh Reader section | UPDATE | Documentation-management skill and guide; related review/profile links | Focused search shows one complete canonical trigger/rerun rule, workflow-owned exact timing, and no contradictory unconditional trigger |
-| Standalone documentation assessment behavior | Users and agents need predictable assessment, recommendation, and reader behavior | `.agents/skills/osgk-manage-documentation/SKILL.md` and distributable counterpart if distinct | UPDATE | `.openspec-kit/docs/documentation-management.md` | Scenario-based inspection covers dispatch, no-dispatch, material rerun, and fallback |
+| Shared writing evaluation, dispatch, and rerun contract | Agents authoring or assessing durable guidance need one concise ordered decision rule | `.openspec-kit/standards/documentation.md`, “Evaluating and correcting writing” section and core writing rules | UPDATE | Documentation-management skill and guide; related review/profile links | Focused search shows one canonical procedure, the two added core criteria, workflow-owned exact timing, and no contradictory unconditional trigger |
+| Standalone documentation assessment behavior | Users and agents need predictable assessment, recommendation, and reader behavior | `.agents/skills/osgk-manage-documentation/SKILL.md` and distributable counterpart if distinct | UPDATE | `.openspec-kit/docs/documentation-management.md` | Scenario-based inspection covers dispatch, no-dispatch, unavailable-reader skip, and material rerun |
 | Execution documentation evidence | Change agents and reviewers need to know when reading is required and what to record | Relevant `osgk-change-execute` instructions and testing/evidence links | UPDATE | Review guidance only where it currently describes reader evidence | Focused workflow tests and link checks preserve lifecycle ownership |
 | Prospective evidence fields | Executors and reviewers need comparable lightweight observations | Existing change `evidence.md` conventions and owning workflow instructions | UPDATE | No new permanent telemetry document | A representative evidence record contains reason, effort if available, dispositions, overlap, rerun reason, and limitations |
-| Public orientation | General kit users do not need a new concept or entry point | `README.md` and `docs/README.md` | NONE | Existing documentation-management route remains sufficient | Review confirms no new public entry point is needed |
+| Human documentation-management orientation | Users need to choose the correct path without reading agent mechanics | `.openspec-kit/docs/documentation-management.md` | UPDATE | Existing documentation-management entry points remain sufficient | Guide opens with two high-level routes and gives each one a clean section |
 
 ## Evidence and Acceptance
 

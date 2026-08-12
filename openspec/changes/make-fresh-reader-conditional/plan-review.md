@@ -80,3 +80,35 @@
 ## Result
 
 The complete plan is stable and Apply-ready. Both findings are resolved, no roadmap consequence exists, and no owner decision remains. Change Execute requires a separate qualified owner invocation; this review grants no implementation authority.
+
+## Owner correction after delivery review
+
+- **Source:** Owner review feedback after the first delivery and Review Finding 1 correction.
+- **Changed protected meaning:** Rename and reorganize the shared procedure as “Evaluating and correcting writing”; use the same-context result before deciding on isolation; narrow cross-document dispatch to bounded supplied reader journeys; require risk-specific comprehension questions; record a skip rather than simulate freshness when isolation is unavailable; reference core writing rules and add only missing sequence/grouping and shared-rule owner/reference criteria; simplify human guidance into two routes; and keep Change Execute's reference brief.
+- **Preserved meaning:** Conditional isolated evidence, stable-packet timing, material reruns, observable materiality, advisory authority, governing-context ownership, Terra/low selection, and every stated non-goal.
+- **Classification:** Qualified plan correction with no roadmap effect. The owner confirmed the complete correction set and directed “commit and update the change.”
+- **Affected paths:** Proposal, documentation-management delta, design, tasks, this Plan Review record, and existing findings/evidence records.
+- **Evidence dependencies:** Owner feedback, first-delivery review and reader findings, accepted documentation-management requirements, OpenSpec 1.8.0 archive applicability, focused scenario tests, and unchanged profile mapping.
+- **Route:** Change Update → Plan Review → Change Execute → originating Change Review. Implementation does not resume until the corrected plan is stable.
+
+### Bounded review finding: Fallback requirement was not modified
+
+- **Claim:** The owner-approved removal of simulated-reader fallback also changes the accepted “Fresh readers use the shared isolated-agent profile interface” requirement, but the first correction revised only the other two modified requirements.
+- **Evidence:** The accepted requirement owns the labeled simulated-reader path and two fallback scenarios. Omitting it would preserve behavior that contradicts the corrected proposal and design.
+- **Disposition:** Accepted as a blocking archive-applicability plan defect covered by the owner's exact correction authority. Add one complete `MODIFIED` requirement, preserve every scenario identity, and change only simulated-reader behavior to suitable isolated fallback or a recorded skipped independent check.
+- **Route:** Change Update correction returns to this bounded Plan Review. No roadmap or implementation effect occurs here.
+
+### Bounded recheck of the owner correction
+
+- **Entry and coverage:** Automatic return from Change Update. Coverage is `bounded`: the owner identified the changed meaning exactly, every affected planning surface is known, the standalone relationship and non-goals remain fixed, and prior proof is invalidated only where named in `evidence.md`.
+- **Rigor and mode:** Focused, context-integrated Verification. The correction changes several reader boundaries but has one owner-selected design and directly comparable requirements; no isolated Stage 1 or Explore is warranted for bounded automatic correction.
+- **Fallback finding result:** Resolved. A third complete `MODIFIED` requirement now preserves all 11 accepted profile-interface scenarios while replacing simulated-reader behavior with suitable isolated fallback or a recorded skipped independent check.
+- **Plan coherence:** Proposal, design, three modified requirements, five pending tasks, documentation plan, evidence plan, acceptance preview, and owner authority agree on the ordered procedure, targeted questions, bounded supplied journey, unavailable-reader skip, core criteria, human guide, and concise Execute consumer.
+- **Specification classification:** `skip_specs` remains false. The correction changes accepted behavior and OpenSpec Show reports three intended `MODIFIED` requirements.
+- **Archive applicability:** Direct OpenSpec 1.8.0 comparison found no missing accepted scenario: focused standalone action preserves 12 accepted scenarios and carries 17 total; effective documentation system preserves 7 and carries 8; shared profile interface preserves all 11. Strict validation passes.
+- **Evidence preview:** Automated Evidence 1 now covers every corrected behavior and hierarchy; Automated Evidence 2 remains proportional. Human Acceptance 1 presents both human routes and representative agent decisions without inferring satisfaction.
+- **Limitations:** No implementation or temporary archive was performed. Five delivery tasks remain pending, and first-delivery evidence is preserved only where its assumptions remain valid.
+
+## Corrected Plan Review result
+
+The owner-corrected plan is stable and Apply-ready at the reviewed update checkpoint. No finding, roadmap consequence, or owner planning decision remains. Corrected implementation requires a separate Change Execute instruction and must return to the originating Change Review.

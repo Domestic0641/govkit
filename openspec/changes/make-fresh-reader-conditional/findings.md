@@ -61,3 +61,10 @@
   reviewer was `stage-1-reviewer`, Codex `gpt-5.6-sol`/medium; actual reviewer
   configuration was not independently exposed by the harness. No override or
   fallback was used.
+
+## Owner Feedback Item 1: Writing evaluation needs clearer structure and scope
+
+- **Source:** Owner feedback after first-delivery review.
+- **Assessment:** Accepted as a plan correction. The feedback changes the approved trigger boundary, reader packet, unavailable-reader behavior, core writing criteria, and documentation structure while preserving the change's conditional-reader outcome and non-goals.
+- **Decision:** Use the exact correction recorded in `plan-review.md` under “Owner correction after delivery review.” No roadmap effect applies.
+- **Authority and route:** The owner confirmed the recommendation and directed the change update. Route through Change Update and return to Plan Review.

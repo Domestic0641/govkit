@@ -7,13 +7,17 @@ lifecycle. It SHALL support one document, one topic or feature across related
 documents, one bounded documentation area, or a named whole-repository
 assessment. Every invocation SHALL begin with read-only discovery, assessment,
 and recommendation. For every substantial assessment, including a
-whole-repository sweep, the governing agent SHALL first apply the three lenses
-and a same-context editorial pass. It SHALL dispatch one context-isolated
-Fresh Reader only when the stable documentation packet contains materially new
-or rewritten owner guidance, route- or permission-heavy agent instructions,
-cross-document navigation, or unresolved high-risk density. When selected, the
-reader SHALL run after the packet is stable and before the recommendation
-report. Comment disposition, recommendation and pathway, and exact owner
+whole-repository sweep, the governing agent SHALL use one ordered “Evaluating
+and correcting writing” procedure: apply the three lenses and a same-context
+pass; use that result to decide whether independent reading is necessary; run
+one selected Fresh Reader or record a skip; and disposition findings through
+the governing workflow. It SHALL dispatch one context-isolated Fresh Reader
+only when the stable documentation packet contains materially new or rewritten
+owner guidance, route- or permission-heavy agent instructions, a bounded
+journey through supplied passages and links whose navigation is itself the
+comprehension risk, or unresolved high-risk density. When selected, the reader
+SHALL run after the packet is stable and before the recommendation report.
+Comment disposition, recommendation and pathway, and exact owner
 approval when implementation is selected SHALL follow. Approved prompt-driven
 implementation then proceeds through validation and checkpoint without a
 second reader call unless a material-change rerun condition is met.
@@ -39,13 +43,16 @@ editorial pass SHALL address observable clarity and organization defects using
 the governing context before isolated reading is considered.
 
 When a Fresh Reader is selected, its restricted packet SHALL contain only the
-intended audience and task, actual stable passages and directly necessary
-links, explicit scope constraints, and the editorial rubric. The governing
+intended audience and task, risk-specific comprehension questions prepared by
+the governing agent, actual stable passages and directly necessary links,
+explicit scope constraints, and references to applicable writing rules plus
+any reader-specific criteria. The governing
 agent SHALL evaluate every comment against the passages, standards, project
 facts, and owner scope. A finding is material only when it identifies an
 observable comprehension failure or violated writing rule. If an isolated
-reader is unavailable, the governing agent MAY use the labeled simulated-reader
-fallback and SHALL record its limitation.
+reader is unavailable, the governing agent SHALL record that the independent
+check was skipped and state the limitation; it SHALL NOT substitute another
+same-context reread as Fresh Reader evidence.
 
 The reader SHALL remain advisory. The governing agent SHALL reject or properly
 route any recommendation that would change approved intent, requirements,
@@ -116,7 +123,7 @@ become a redesign or wholesale migration.
 
 #### Scenario: Conditional standalone reader dispatches
 - **WHEN** a stable substantial-assessment packet contains a qualifying trigger after the editorial pass
-- **THEN** one context-isolated read-only Fresh Reader examines the restricted packet before recommendations and its material comments are dispositioned
+- **THEN** one context-isolated read-only Fresh Reader answers the governing agent's risk-specific comprehension questions against the restricted packet before recommendations and its material comments are dispositioned
 
 #### Scenario: Substantial standalone assessment needs an independent reader
 - **WHEN** `manage-documentation` substantially assesses one or more documents and the stable packet meets a qualifying Fresh Reader trigger after the same-context editorial pass
@@ -125,6 +132,10 @@ become a redesign or wholesale migration.
 #### Scenario: Conditional standalone reader does not dispatch
 - **WHEN** the editorial pass resolves ordinary writing defects and no qualifying trigger or unresolved high-risk density remains
 - **THEN** the assessment records the no-dispatch rationale and proceeds without a Fresh Reader
+
+#### Scenario: Selected independent reader is unavailable
+- **WHEN** a qualifying trigger remains but the selected isolated reader cannot run
+- **THEN** the governing agent records the skipped independent check and limitation without substituting another same-context reread as fresh evidence
 
 #### Scenario: Material change requires one rerun
 - **WHEN** a completed reader check is followed by a material change to the reader task, authority or routing, safety or stops, document relationships, or a substantial passage
@@ -171,12 +182,19 @@ before support detail; and use headings and examples that help the intended
 audience act safely.
 
 Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
-the needed local instruction and link to it. Every substantial documentation
+the needed local instruction and link to it, while repeating any pre-action
+safety, permission, prerequisite, scope, or stop constraint needed at that
+surface. Writing review SHALL check whether the owner is clear, complete rules
+are unnecessarily duplicated, summaries conflict, or references omit the local
+action or constraint. Documentation SHALL organize instructions in the order
+readers need them and keep each decision with its criteria, action, and outcome.
+Every substantial documentation
 assessment and every execution that adds or materially rewrites documentation
 SHALL receive a same-context editorial pass. A separate Fresh Reader SHALL be
 conditional on materially new or rewritten owner guidance, route- or
-permission-heavy agent instructions, cross-document navigation, or unresolved
-high-risk density. Independent review SHALL verify delivered writing and its
+permission-heavy agent instructions, a bounded journey through supplied
+passages and links whose navigation is itself the comprehension risk, or
+unresolved high-risk density. Independent review SHALL verify delivered writing and its
 evidence without delegating another reader. Automated scores SHALL NOT replace
 reader judgment.
 
@@ -193,8 +211,9 @@ complete explanation, human and agent entry points, guides, references, inbound
 and outbound links, and intentional summaries or synchronized copies.
 
 A selected Fresh Reader SHALL receive the intended audience, reader task,
-stable actual passage and necessary links, explicit scope constraints, and the
-shared editorial rubric, excluding planning and implementation rationale,
+risk-specific comprehension questions, stable actual passage and necessary
+links, explicit scope constraints, and references to applicable writing rules
+plus reader-specific criteria, excluding planning and implementation rationale,
 evidence, and unrelated context. Its observations are limited to visible
 signals: orientation and constraints before detail, required rules not hidden
 behind links, descriptive link text, and supplied destinations containing what
@@ -202,8 +221,9 @@ their links promise. Repository discoverability, inbound links, canonical owners
 hierarchy, facts outside the packet, and governed meaning remain the governing
 agent's responsibility.
 
-The documentation standard SHALL own the rubric, packet, dispatch triggers,
-material rerun criteria, advisory boundary, fallback, limitations, and generic
+The documentation standard SHALL own the writing-evaluation sequence, packet,
+dispatch triggers, material rerun criteria, advisory boundary, skip behavior,
+limitations, and generic
 evidence fields. It SHALL NOT prescribe a model. Standalone assessment and
 execution SHALL own exact stable-packet timing, comment disposition, correction
 handling, and evidence location. The shared profile interface SHALL continue
@@ -220,9 +240,13 @@ review.
 - **WHEN** guidance must distinguish a kit consumer from kit source maintenance
 - **THEN** it explains the distinction in ordinary language at first use and links to the full rule
 
+#### Scenario: Shared rule is referenced from a consumer
+- **WHEN** more than one surface needs the same rule
+- **THEN** writing review identifies one complete canonical owner, keeps only the local action and reference in consumers, and repeats any constraint needed before action
+
 #### Scenario: Writing quality is reviewed
 - **WHEN** execution adds or materially rewrites documentation instructions
-- **THEN** it performs a same-context editorial pass and dispatches one Fresh Reader after stabilization only if a qualifying trigger remains
+- **THEN** it evaluates and corrects the writing in context, uses that result to decide whether a qualifying trigger remains, and dispatches only with risk-specific comprehension questions after stabilization
 
 #### Scenario: Standalone assessment reader comments on documentation
 - **WHEN** a conditionally dispatched Fresh Reader reports a comprehension or editorial problem during a substantial `manage-documentation` assessment
@@ -239,3 +263,97 @@ review.
 #### Scenario: One document has lost cohesion
 - **WHEN** distinct audiences and tasks make one combined document difficult to navigate
 - **THEN** documentation work splits and links it by reader need rather than line count
+
+### Requirement: Fresh readers use the shared isolated-agent profile interface
+
+Every documentation fresh-reader observation SHALL select the semantic
+`fresh-reader` profile through the shared isolated-agent configuration
+interface. The documentation standard SHALL retain ownership of the writing-
+evaluation sequence, restricted packet, trigger, timing-neutral reader
+suitability, advisory boundary, comment fields, limitations, and skip behavior.
+The owning execution or standalone documentation workflow SHALL retain timing,
+comment disposition, correction handling, and evidence placement.
+
+A fresh-reader observation SHALL remain a documentation
+copy-and-comprehension check outside Roadmap, Plan, and Change Review. It SHALL
+NOT be described as lifecycle Stage 1 or share lifecycle review findings,
+records, routing, or acceptance ownership merely because it uses the neutral
+profile interface.
+
+The shared profile standard, not the documentation standard or consuming
+skill, SHALL map a harness to requested model and reasoning settings. For
+Codex, the selected fresh reader SHALL be `gpt-5.6-terra` with low reasoning
+for every producer row. The selector SHALL NOT compute a producer-relative
+downgrade, infer a different model from document complexity, or escalate
+reasoning automatically. If a passage cannot be assessed reliably at that
+profile, the governing workflow SHALL route the consequential concern to its
+proper review owner rather than turn fresh reading into lifecycle review.
+
+The governing workflow SHALL record profile, harness, selected, requested,
+and actual model and reasoning when known, configuration gaps, findings, and
+limitations. If the host cannot honor the requested selector, it SHALL use the
+best suitable context-isolated configured fallback. If no suitable isolated
+reader is available, it SHALL record the skipped independent check and
+limitation and SHALL NOT substitute a same-context reread as fresh evidence.
+
+The configuration schema SHALL permit a future Pi Agent or other harness
+mapping to implement the same `fresh-reader` profile without changing the
+reader packet, writing criteria, workflow authority, or comment disposition.
+This change SHALL deliver and claim support only for Codex. A harness without
+an authoritative reader mapping SHALL report the configuration gap rather than
+infer a selector.
+
+#### Scenario: Producer uses Sol xhigh
+
+- **WHEN** documentation produced by `Sol xhigh` is sent to a Codex fresh reader
+- **THEN** the selected reader is `Terra low`
+
+#### Scenario: Producer uses Luna low
+
+- **WHEN** documentation produced by `Luna low` is sent to a Codex fresh reader
+- **THEN** the selected reader is still `Terra low`
+
+#### Scenario: Harness reports a different actual reader
+
+- **WHEN** the requested fresh reader is `Terra low` but the harness reports a different actual configuration
+- **THEN** the evidence preserves selected, requested, and actual values
+
+#### Scenario: No separate reader is available
+
+- **WHEN** no suitable isolated reader can perform a selected documentation check
+- **THEN** the workflow records the skipped independent check and limitation without claiming simulated or fresh-reader evidence
+
+#### Scenario: Ordinary passage uses the Codex reader default
+
+- **WHEN** ordinary documentation is sent to a separate Codex fresh reader
+- **THEN** the requested reader is Terra/low
+
+#### Scenario: Agent-facing procedure needs more reasoning
+
+- **WHEN** agent-facing procedure is complex or judgment-heavy
+- **THEN** fresh-reader selection remains Terra/low and any need for stronger review is routed as governed review rather than reader escalation
+
+#### Scenario: Requested reader selector is unavailable
+
+- **WHEN** Codex cannot satisfy the Terra/low reader request
+- **THEN** the workflow records the gap, uses a suitable context-isolated configured fallback when available, or records a skipped independent check when none is available
+
+#### Scenario: Reader recommends a governed change
+
+- **WHEN** a fresh reader identifies a correction outside documentation authority
+- **THEN** it records the recommendation without mutating governed product or lifecycle state
+
+#### Scenario: Fresh reader runs during delivery
+
+- **WHEN** the documentation fresh-reader check runs during delivery
+- **THEN** its evidence records selected, requested, and actual configuration; the task remains execution/documentation evidence and is not Change Review Stage 1
+
+#### Scenario: Future harness mapping is added
+
+- **WHEN** a future harness defines a complete authoritative reader mapping
+- **THEN** documentation management consumes it through the shared profile interface
+
+#### Scenario: No future harness mapping exists
+
+- **WHEN** a future harness has no authoritative reader mapping
+- **THEN** the workflow reports the configuration gap rather than inferring a model
