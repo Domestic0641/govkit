@@ -462,13 +462,26 @@ normative ownership or broader infrastructure.
 
 The minimum response is one canonical proportional example:
 
-`source/checkpoint -> claim/evidence -> disposition/authority/route ->
-correction checkpoint -> invalidated/preserved proof -> repeated validation ->
-final status/limitation`
+```text
+source/checkpoint
+-> claim/evidence
+-> Stage 2 defect assessment:
+   canonical expectation -> observable failure point -> resulting defect;
+   detection source; earlier detection gap; causal confidence
+-> disposition/authority/route
+-> correction checkpoint
+-> invalidated/preserved proof
+-> repeated validation
+-> final status/limitation
+```
 
 It should show a compact narrow-omission form, reference the original item and
 predecessor in later returns, preserve current artifact ownership, and avoid a
 parallel registry, schema, mandatory identifier, score, or duplicated proof.
+The Stage 2 assessment applies only to accepted genuine defects. It records a
+verified immediate cause, supported contributing factor, hypothesis, or
+`unknown` according to the evidence and never infers private reasoning,
+attention, intention, or understanding.
 
 ## Suggested evidence-development sequence
 
@@ -485,13 +498,17 @@ parallel registry, schema, mandatory identifier, score, or duplicated proof.
    Feedback Item, and one case with invalidated evidence or Human Acceptance.
 5. Reconstruct each chain from its intended owning records before consulting
    Git. Record whether material facts are explicit or ordinarily recoverable,
-   whether anchors survive correction, whether invalidated and repeated proof
-   are clear, and whether unchanged facts were duplicated disproportionately.
+   whether anchors survive correction, whether accepted genuine defects retain
+   an evidence-bounded failure chain and causal confidence, whether invalidated
+   and repeated proof are clear, and whether unchanged facts were duplicated
+   disproportionately.
 6. Escalate to bounded workflow normalization only if at least two
    representative cases omit a currently required material fact, lose an
-   original item anchor, obscure invalidated and repeated proof, or require Git
-   to determine a material disposition, correction, or final status. Git being
-   helpful without changing a conclusion is not a failure.
+   original item anchor, omit the evidence-bounded genealogy for an accepted
+   material defect, obscure invalidated and repeated proof, or require Git to
+   determine a material disposition, correction, or final status. An explicit
+   `unknown` is sufficient when no stronger causal conclusion is supported.
+   Git being helpful without changing a conclusion is not a failure.
 7. Add broader planning rules, Evidence Plan guidance, or a research skill only
    when their own repeated evidence demonstrates additional value and
    proportionate operating cost.
@@ -527,10 +544,10 @@ research.
 
 Stop the review-normalization branch after clarification if the prospective
 sample remains materially reconstructable from intended records, preserves
-anchors and evidence invalidation clearly, and does not cross the escalation
-threshold. Reconsider normalization when at least two representative cases
-cross that threshold; consider broader infrastructure only if a bounded
-workflow correction then proves insufficient.
+anchors, evidence-bounded defect genealogy, and evidence invalidation clearly,
+and does not cross the escalation threshold. Reconsider normalization when at
+least two representative cases cross that threshold; consider broader
+infrastructure only if a bounded workflow correction then proves insufficient.
 
 Consider a dedicated research skill only after repeated project and Kit
 investigations use the same method successfully and prompt discovery or

@@ -158,9 +158,18 @@ The retrospective supports a documentation-first correction before any new
 workflow obligation. Add one canonical proportional example showing how an
 item remains traceable across the existing owning artifacts:
 
-`source/checkpoint -> claim/evidence -> disposition/authority/route ->
-correction checkpoint -> invalidated/preserved proof -> repeated validation ->
-final status/limitation`
+```text
+source/checkpoint
+-> claim/evidence
+-> Stage 2 defect assessment:
+   canonical expectation -> observable failure point -> resulting defect;
+   detection source; earlier detection gap; causal confidence
+-> disposition/authority/route
+-> correction checkpoint
+-> invalidated/preserved proof
+-> repeated validation
+-> final status/limitation
+```
 
 The example should include a compact narrow-omission form and should tell later
 returns to reference the original item anchor and predecessor. It should not
@@ -176,8 +185,9 @@ target and baseline, scope, coverage and rationale, rigor and rationale, Stage
 exclusions, evidence dependencies, and limitations. Most of these fields
 already exist; the opportunity is consistent recording, not a larger log.
 
-For each material accepted defect from machine review or human feedback, Stage
-2 could add one compact and proportional finding genealogy:
+For each material accepted genuine defect from machine review or human
+feedback, the canonical example should show Stage 2 adding one compact and
+proportional finding genealogy:
 
 `canonical expectation -> observable failure point -> resulting defect;
 detection source; earlier detection gap; confidence`
@@ -243,15 +253,19 @@ Then observe three to five representative reviews under both the completed
 conditional Fresh Reader contract and the clarified trace guidance. Include a
 clean first pass, an implementation-only correction, a plan-changing
 correction, an owner Feedback Item, and a case with invalidated evidence or
-Human Acceptance where available.
+Human Acceptance where available. For every accepted genuine defect, check
+whether Stage 2 records the supported failure chain, earlier detection gap,
+and causal confidence without inventing an unsupported root cause.
 
 Escalate to bounded workflow normalization only if at least two representative
 post-clarification cases omit a currently required material fact, lose the
 original finding or feedback anchor through correction, leave invalidated and
-repeated proof materially unclear, or require Git history to determine a
-material disposition, correction, or final status. Git being merely useful is
-not a failure. If clarification succeeds, retain the current contract and stop
-that branch of the proposal.
+repeated proof materially unclear, omit the evidence-bounded defect genealogy
+for an accepted material defect, or require Git history to determine a material
+disposition, correction, or final status. Git being merely useful is not a
+failure. An explicit `unknown` cause or earlier detection gap is complete when
+the evidence supports nothing stronger. If clarification succeeds, retain the
+current contract and stop that branch of the proposal.
 
 Continue using the saved prompt and improvement-first route for other
 hypotheses. When existing evidence cannot support a consequential
