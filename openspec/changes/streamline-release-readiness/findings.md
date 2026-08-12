@@ -110,3 +110,66 @@ to Change Execute, then return automatically for bounded Change Review.
   the release correction and return control without changing the concurrent
   change. Resume bounded Change Review after its owner restores the complete
   suite, repeating only the full-suite and one-command preparation evidence.
+
+## Human-invoked tiered-suite review
+
+### Preflight
+
+- **Entry:** owner request, `change review`; context-integrated Stage 1.
+- **Target:** tiered-suite delivery `aaa7ccd`, tree `53b753d`, with later
+  unrelated improvement-only commit `d80122b` excluded from delivery scope.
+- **Coverage:** bounded. Review covers the owner-directed test-tier correction,
+  its plan update, two entry points, shared inventory, release composition,
+  documentation, timing, and dependent evidence.
+- **Validation:** OpenSpec 1.8.0 preflight healthy; Apply reports 21/21 tasks;
+  strict accepted-spec and all-change validation pass; delta Show reports the
+  intended two additive requirements and ten scenarios; `git diff --check`
+  passes. Recorded runs are fast 88/88 in 21.71 seconds and integration 27/27
+  in 193.45 seconds.
+
+### Review Finding 5: Fast tier contradicts its clone-exclusion contract
+
+- **Severity/claim:** medium. The fast tier includes
+  `tests/release-command.test.mjs`, whose eight cases create repeated working
+  and bare repositories and clones. The default still meets its measured
+  30-second target, but the delta and design categorically say it excludes
+  repeated clone journeys.
+- **Evidence:** `scripts/test-inventory.mjs` places `release-command` in
+  `FAST_TEST_FILES`; its fixture helper creates a Git repository and bare
+  remote per case, while preparation tests add normal full clones.
+- **Stage 2 assessment:** verified. The latency objective succeeds, but the
+  delivered tier boundary and documented claim are inaccurate.
+- **Disposition:** accept; local correction. Either move the clone-heavy
+  release-command file to integration and re-prove the fast threshold, or
+  narrow the plan/spec wording to exclude repeated heavyweight setup journeys
+  rather than every clone. Preserve complete release coverage and the 30-second
+  target.
+- **Roadmap effect:** none.
+
+### Review Finding 6: Tier completeness is not repository-derived
+
+- **Severity/claim:** high. Inventory validation proves only that two manually
+  maintained arrays are nonempty and disjoint. A new `tests/*.test.mjs` file
+  omitted from both arrays would not fail validation, so the claimed mapping
+  of every test file and complete release coverage can silently drift.
+- **Evidence:** `validateTestInventory()` never reads or receives the actual
+  test-file set; `release-command.test.mjs` compares only the release phases
+  with those same arrays.
+- **Stage 2 assessment:** verified. This invalidates the durable completeness
+  safeguard while leaving current 15-file coverage factually complete.
+- **Disposition:** accept; local correction. Add a repository-derived
+  inventory check that compares sorted `tests/*.test.mjs` paths with the union
+  of both tiers and rejects missing, extra, or overlapping paths. Keep runtime
+  production code simple; the filesystem completeness assertion may remain in
+  the focused test.
+- **Roadmap effect:** none.
+
+### Stage 2 route
+
+Both findings preserve the approved tier architecture and release-safety
+meaning, affect only `scripts/test-inventory.mjs`,
+`tests/release-command.test.mjs`, and directly dependent documentation/evidence,
+and add no external effect. Review has no implementation authority. Recommend
+one bounded Change Execute correction, then automatic bounded Change Review;
+repeat the fast timing, focused inventory checks, and only evidence invalidated
+by the selected tier-boundary correction.

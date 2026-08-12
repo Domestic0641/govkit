@@ -209,3 +209,15 @@ Required after Automated Evidence 4 and before Change Complete.
   share mutable target fixtures because isolation is part of their recovery
   proof; further reduction of the 193-second release-only tier requires a
   separately evidenced fixture refactor, not omission.
+
+## Tiered-suite Change Review — corrections required
+
+- Human-invoked context-integrated review verified the 21.71-second fast result,
+  193.45-second integration result, current 15-file partition, OpenSpec
+  validity, documentation route, and nonduplicative release composition.
+- Review Finding 5 records that clone-heavy release-command fixtures remain in
+  the fast tier despite categorical clone-exclusion wording.
+- Review Finding 6 records that completeness is checked against the tier arrays
+  rather than the repository's actual `tests/*.test.mjs` set.
+- Human Acceptance remains pending. The correction route is one bounded Change
+  Execute invocation followed by automatic bounded Change Review.
