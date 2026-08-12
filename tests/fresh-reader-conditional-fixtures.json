@@ -1,0 +1,16 @@
+{
+  "dispatch": [
+    {"trigger": "owner-guidance", "positive": "A rewritten approval guide changes how owners authorize publication.", "negative": "A new glossary note defines an already-used term without changing guidance."},
+    {"trigger": "routing-permissions", "positive": "An agent procedure chooses between mutation authority and a required stop.", "negative": "A procedure lists ordinary read-only inspection steps with no routing or permission decision."},
+    {"trigger": "cross-document-navigation", "positive": "A setup path requires the reader to move through an index, guide, and recovery reference.", "negative": "A page links to optional background that is unnecessary to complete its task."},
+    {"trigger": "unresolved-high-risk-density", "positive": "Several safety, permission, and stop rules remain concentrated after editing and reader usability is uncertain.", "negative": "A dense reference is fully resolved by the editorial pass and contains no consequential boundary."}
+  ],
+  "timing": {"dispatch": "after-stable-packet"},
+  "rerun": {
+    "material": "A later edit changes routing authority and requires a rerun.",
+    "immaterial": "A typo correction preserves the earlier observation and records no rerun."
+  },
+  "materialFinding": "An observable comprehension failure or violated writing rule.",
+  "advisory": "The governing context retains canonical decisions.",
+  "profile": {"model": "gpt-5.6-terra", "reasoning": "low"}
+}

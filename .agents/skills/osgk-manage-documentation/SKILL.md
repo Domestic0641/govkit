@@ -44,7 +44,7 @@ not load it merely because it is listed.
 
 - The documentation standard's [three assessment lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
   [writing rules](../../../.openspec-kit/standards/documentation.md#write-clearly-and-effectively),
-  and [fresh-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader):
+  and [Fresh Reader decision](../../../.openspec-kit/standards/documentation.md#decide-when-to-check-the-writing-as-a-new-reader):
   rubric, packet, timing, and comment disposition.
 - The documentation map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation)
   and [local-map criteria](../../../.openspec-kit/standards/documentation-map.md#when-a-project-needs-its-own-map).
@@ -112,14 +112,17 @@ with these exact values:
    pass observation for every document or skill claimed as deeply reviewed,
    including intended reader and task, purpose, actor, action, next step,
    terminology, relationship, result, and limitation.
-5. Run the standard's fresh-reader procedure before the report. Select the
-   shared `fresh-reader` profile, which owns exact harness selection and
-   fallback independently of producer or passage complexity. Prefer one
-   context-isolated read-only subagent; otherwise label the simulated-reader
-   fallback and its limitation. Record profile, harness, requested and actual
-   settings when known, escalation, fallback, findings, and limitations.
-   Evaluate and disposition every comment against scope, facts, standards, and
-   governed intent.
+5. Perform the standard's same-context editorial pass, then record an
+   evidence-backed Fresh Reader dispatch or no-dispatch decision before the
+   report. Apply the standard's canonical triggers to the stable packet. When
+   dispatch is required, select the shared `fresh-reader` profile, which owns
+   exact harness selection and fallback independently of producer or passage
+   complexity. Use one context-isolated read-only subagent. Only when isolation
+   is unavailable, label the simulated-reader fallback and its limitation.
+   Record the standard's
+   evidence fields, including timing, reason, dispositions, overlap, and
+   limitations. Evaluate and disposition every comment against scope, facts,
+   standards, and governed intent.
 6. Present one report with scope, lenses, project reality, coverage, reader
    contribution, assessment-only targets, deficiencies, exact improvement
    batches, dependencies, sequence, proof, exclusions, and one pathway per
@@ -130,7 +133,9 @@ with these exact values:
    lifecycle owner, including Change Initiate before a complete plan exists or
    Change Update for a complete-plan correction.
 8. Re-read approved edits against their recommendations and reader
-   contribution before validation. Do not run a second reader by default.
+   contribution before validation. Repeat a reader only for one of the
+   standard's named material change conditions; otherwise preserve the earlier
+   observation and record the no-rerun reason.
 
 ## Permitted writes
 

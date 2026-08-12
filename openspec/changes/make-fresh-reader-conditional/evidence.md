@@ -1,0 +1,99 @@
+# Delivery Evidence
+
+## Automated Evidence 1: Conditional dispatch is complete and consistent
+
+- **Result:** Passed.
+- **Command:** `node --test tests/fresh-reader-conditional.test.mjs tests/governed-review-selection.test.mjs tests/distribution-boundary.test.mjs`
+- **Observed:** 11 tests passed. The focused fixture and test exercise one
+  positive and one adjacent-negative case for each dispatch trigger, stable-
+  packet timing, material and immaterial rerun decisions, advisory authority,
+  and the unchanged Terra/low profile.
+- **Consistency search:** A focused `rg` search over `.openspec-kit/`, custom
+  skills, and tests found no stale wording that requires a Fresh Reader for
+  every substantive passage or substantial assessment.
+- **Paths:** `tests/fresh-reader-conditional-fixtures.json`,
+  `tests/fresh-reader-conditional.test.mjs`, the canonical documentation
+  standard, both consuming skills, the documentation-management guide, and
+  directly linked review guidance.
+- **Limitation:** Text fixtures establish distinguishable policy boundaries;
+  they do not prove general reader effectiveness.
+
+### Dispatch boundary observations
+
+- **Materially new or rewritten owner guidance:** Rewritten publication-
+  approval guidance dispatches because it must be usable without authoring
+  context. A new glossary definition does not dispatch merely because it is
+  new.
+- **Route- or permission-heavy agent instructions:** A procedure choosing
+  mutation authority or a stop dispatches. Ordinary read-only inspection steps
+  do not dispatch without a routing or permission decision.
+- **Cross-document navigation:** A task spanning an index, guide, and recovery
+  reference dispatches. An optional background link does not.
+- **Unresolved high-risk density:** Concentrated unresolved safety, permission,
+  and stop rules dispatch. Dense text fully resolved by the editorial pass and
+  containing no consequential boundary does not.
+- **Resulting action:** Each positive case selects one stable-packet reader;
+  each adjacent-negative case records no dispatch and continues with the
+  same-context editorial result.
+
+## Automated Evidence 2: Existing governance and distribution checks remain green
+
+- **Result:** Passed for the change-owned surfaces.
+- **Commands:** `node --test tests/*.test.mjs` and
+  `openspec validate make-fresh-reader-conditional --strict`.
+- **Observed:** The complete 91-test project inventory passed; strict OpenSpec
+  validation reported the change valid. `git diff --check` passed.
+- **Distribution:** `.openspec-kit/distribution.txt` defines `.openspec-kit/`
+  and `.agents/skills/osgk-*/` as the payload, so the changed canonical files
+  and custom skills are the distributable sources. Distribution-boundary tests
+  passed and no separate synchronized skill copy exists.
+- **Limitation:** During validation, separate release-command work appeared in
+  `docs/release-readiness.md`, `osgk-release`, `scripts/release.mjs`, and
+  `tests/release-command.test.mjs`. Those paths are excluded from this delivery
+  and checkpoint. The focused evidence does not depend on their content.
+
+## Fresh Reader evidence
+
+- **Passage and audience:** The conditional decision section and its standalone
+  documentation, execution, guide, and review consumers; agents and kit users
+  deciding whether and when to dispatch a reader.
+- **Editorial pass:** The governing-context pass kept one canonical trigger and
+  rerun contract, replaced unconditional consumer wording with links and short
+  local consequences, and preserved ownership and profile boundaries.
+- **Dispatch reason:** Required because the stable packet contains route- and
+  permission-heavy agent instructions and cross-document navigation.
+- **Stable-packet basis:** The canonical policy, both consumer skills, guide,
+  review link, and focused fixtures were complete and passing before dispatch.
+- **Profile and harness:** `fresh-reader`; Codex internal subagent; selected and
+  requested `gpt-5.6-terra` with low reasoning. Actual model and reasoning were
+  not independently exposed by the harness. No override or fallback was used.
+- **Elapsed effort:** Not exposed by the harness.
+- **Accepted finding:** The first reader found that “Prefer one context-isolated
+  read-only subagent” weakened the isolation requirement and could allow the
+  simulated fallback without establishing unavailability. The wording now
+  requires isolation and permits the labeled fallback only when unavailable.
+- **Rejected findings:** None.
+- **Overlap with other review:** The finding concerns reader dispatch semantics,
+  not lifecycle Change Review. The later independent Change Review remains
+  pending and owns delivery verification.
+- **Resulting action:** One within-plan wording correction was applied.
+- **Rerun reason and result:** The correction materially changed the fallback
+  permission, so a second restricted reader pass ran after stabilization. It
+  found no material comprehension failure or writing-rule violation and
+  confirmed the intended isolation/fallback boundary and advisory status.
+- **Limitations:** Both passes were restricted text-only observations. They did
+  not test a consumer project's actual dispatch harness or factual completeness
+  outside the supplied packet.
+
+## Human Acceptance 1: The conditional workflow is usable and faithful
+
+- **Status:** Pending owner observation after stable Change Review.
+- **Packet:** The four positive and adjacent-negative trigger pairs above, the
+  material fallback-permission rerun, and the fixture's immaterial typo no-rerun
+  case.
+- **Requested observation:** Confirm an agent can decide when to edit in
+  context, dispatch one reader, preserve a prior observation, rerun after a
+  material change, and disposition advice without changing governed meaning.
+- **Expected result:** The examples are unambiguous and proportionate.
+- **Negative result:** Ambiguous or over-broad routing requires correction before
+  acceptance.

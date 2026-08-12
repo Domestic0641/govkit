@@ -278,11 +278,44 @@ state or route, permit, reject, or stop work uses the ordinary writing rubric
 without gaining procedural machinery. Do not require a fixed template, table,
 diagram, formal state machine, or copied domain-specific field list.
 
-### Check the writing as a new reader
+### Decide when to check the writing as a new reader
 
-For every new or materially rewritten documentation passage, read the actual
-passage without relying on its planning artifacts. Apply this compact
-editorial rubric. Call this the **fresh-reader check**:
+For substantial documentation work, first perform a **same-context editorial
+pass** while the governing context is available. Correct observable clarity,
+organization, terminology, audience-fit, and relationship problems without
+changing approved meaning. Use the compact rubric below for that pass.
+
+After the editorial pass, make and record a Fresh Reader dispatch decision.
+Dispatch one context-isolated Fresh Reader only when the stable documentation
+packet contains at least one of these conditions:
+
+- materially new or rewritten owner guidance whose intended meaning must be
+  usable without the authoring context;
+- route- or permission-heavy agent instructions where misunderstanding could
+  select the wrong action, authority, or stop;
+- cross-document navigation whose links and relationships must lead a reader
+  through more than one surface; or
+- unresolved high-risk density, meaning that consequential safety, permission,
+  prerequisite, scope, or stop rules remain concentrated enough that the
+  governing agent cannot establish reader usability confidently from the
+  editorial pass.
+
+An adjacent passage that is merely new, contains ordinary procedural steps,
+links only for optional detail, or is dense but has no unresolved consequential
+risk does not trigger a reader by that fact alone. Record the dispatch or
+no-dispatch reason before recommendations or execution evidence are finalized.
+
+When dispatched, run the reader only after the packet is stable: the intended
+passages, task, directly necessary links, and governing constraints are no
+longer expected to change during the current writing pass. Repeat the check
+only when a later edit materially changes the reader task, routing or
+authority, safety or stops, document relationships, or a substantial passage.
+Formatting, typo, link-label, or other immaterial corrections preserve the
+earlier observation and require a recorded no-rerun reason rather than another
+reader call.
+
+Both the governing editorial pass and any dispatched reader apply this
+compact rubric. The isolated use is the **fresh-reader check**:
 
 - The reader can identify the purpose, actor, action, object, and next step.
 - Approval, permission, safety, prerequisite, scope, and stop boundaries are
@@ -335,18 +368,22 @@ responsible for repository-wide discoverability, missing inbound links,
 canonical ownership, complete hierarchy, factual accuracy outside the packet,
 and contradictions that require broader context.
 
-The reader is advisory. The governing agent may apply a comment only when it
+The reader is advisory. A reader finding is material only when it identifies
+an observable comprehension failure in the supplied passage or a violation of
+this writing standard. The governing agent may apply a comment only when it
 preserves the approved intent, requirements, behavior, permissions,
 architecture, workflow, and other governed boundaries. Reject a comment that
 does not, or route it through the correction and approval workflow that owns
 the proposed change. Never change governed intent merely because the reader
 recommended it.
 
-Record the passage, intended reader, semantic profile, harness, requested and
-actual model and reasoning when known, escalation or override, fallback,
-findings, accepted and rejected recommendations, resulting action when
-applicable, final result, and limitations in the location required by the
-owning skill.
+Record the passage, intended reader, editorial-pass result, dispatch or
+no-dispatch reason, stable-packet basis, semantic profile and harness when
+dispatched, requested and actual model and reasoning when known, elapsed effort
+when available, escalation or override, fallback, findings, accepted and
+rejected recommendations, overlap with other review, resulting action, any
+rerun or no-rerun reason, final result, and limitations in the location
+required by the owning skill.
 Automated spelling or style tools may find mechanical issues, but they do not
 replace reader judgment.
 

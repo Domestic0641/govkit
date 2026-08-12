@@ -4,13 +4,14 @@ Documentation management improves the completeness, accuracy, organization,
 and effectiveness of project documentation. It works in two ways:
 
 - During an approved, tracked OpenSpec change, documentation is planned,
-  delivered, checked by a fresh reader after substantive writing and before
-  validation, and independently reviewed with the rest of the approved work.
+  delivered, edited in context, conditionally checked by a fresh reader after
+  the packet is stable, and independently reviewed with the approved work.
 - When no project behavior or recorded OpenSpec or roadmap decision needs to
   change, the standalone action can improve one document, one topic across
   related documents, one named documentation area such as operations or
   contributor guidance, or assess the whole repository without editing. A
-  substantial assessment uses a fresh reader before producing recommendations.
+  substantial assessment makes an evidence-backed reader dispatch decision
+  before producing recommendations.
 
 Ask the agent to use `osgk-manage-documentation` and name the document, topic,
 area, or whole repository you want assessed. Every request starts read-only and
@@ -47,9 +48,9 @@ implementation:
    documented, and how the result will be checked. Each documentation action
    becomes a delivery task.
 2. [osgk-change-execute](../../.agents/skills/osgk-change-execute/SKILL.md) completes
-   those tasks alongside implementation and obtains a fresh-reader check for
-   every substantively new or rewritten documentation surface before
-   validation.
+   those tasks alongside implementation, performs the same-context editorial
+   pass, and applies the documentation standard's conditional Fresh Reader
+   rule after the writing packet is stable.
 3. [osgk-change-review](../../.agents/skills/osgk-change-review/SKILL.md) checks the
    delivered documents, links, writing, and execution evidence independently
    without delegating another reader.
@@ -83,19 +84,24 @@ when you want to:
 The skill discovers the relevant surfaces, assesses them, recommends specific
 improvements, and groups them into coherent batches with one pathway each.
 For a substantial assessment, including a whole-repository sweep, it first
-records passage-specific observations, then runs one context-isolated
-read-only agent selected through the shared `fresh-reader` profile. The
+records passage-specific observations and performs a same-context editorial
+pass. It then records whether the stable packet meets the documentation
+standard's Fresh Reader triggers. When selected, it runs one context-isolated
+read-only agent through the shared `fresh-reader` profile. The
 isolated-agent profile standard owns exact harness selection and fallback;
 documentation does not vary it with the producer or passage complexity. A
 consequential concern that exceeds the reader role is routed to its governed
 owner. The governing agent evaluates every comment and incorporates
 useful comments into the applicable recommendations. The report records the
-profile, harness, requested and actual settings when known, escalation or
-fallback, rejected comments with reasons, and limitations. If isolation is
+dispatch reason, profile, harness, requested and actual settings when known,
+elapsed effort when available, accepted and rejected comments, overlap,
+resulting action, rerun decision, fallback, and limitations. If isolation is
 unavailable, it uses the documentation standard's labeled simulated-reader
 self-check and never claims fresh or independent observation.
 
-The [isolated-agent profile standard](../standards/isolated-agent-profiles.md)
+The [documentation standard's canonical decision rule](../standards/documentation.md#decide-when-to-check-the-writing-as-a-new-reader)
+defines the four triggers, stable-packet timing, material finding threshold,
+and rerun conditions. The [isolated-agent profile standard](../standards/isolated-agent-profiles.md)
 defines profile selection and harness mapping. The documentation standard
 continues to own the reader packet, editorial rubric, trigger, advisory
 boundary, and comment disposition.

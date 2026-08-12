@@ -38,7 +38,7 @@ not load it merely because it is listed.
   and [evidence record](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   checks and stable labels.
 - The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)
-  and [fresh-reader check](../../../.openspec-kit/standards/documentation.md#check-the-writing-as-a-new-reader),
+  and [Fresh Reader decision](../../../.openspec-kit/standards/documentation.md#decide-when-to-check-the-writing-as-a-new-reader),
   plus the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
   writing, placement, and execution-owned reader evidence.
 - The profile standard's [truthful configuration record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
@@ -94,10 +94,12 @@ with these exact values:
    `skip_specs` classification. If delivery changes an accepted behavior while
    `skip_specs: true` remains, stop and route the contradiction through Change
    Update and stable Plan Review; do not create a delta during execution.
-5. Run the documentation fresh-reader check for substantive writing, selecting
-   `fresh-reader` through the neutral profile standard. Preserve the
-   documentation-owned packet/rubric and record requested/actual settings,
-   findings, dispositions, fallback, and limitations.
+5. For substantive writing, perform Documentation's same-context editorial
+   pass and record an evidence-backed Fresh Reader dispatch or no-dispatch
+   decision. Apply its canonical triggers only after the documentation packet
+   is stable. When selected, use `fresh-reader` through the neutral profile
+   standard and preserve the documentation-owned packet/rubric. Record the
+   canonical evidence fields, and rerun only for a named material change.
 6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
 7. Mark tasks complete only after implementation and required proof exist.
