@@ -77,7 +77,7 @@ evidence shows are repeated and suitable for those mechanisms.
 ## Related proposals and roadmap fit
 
 This is a post-V0.1 Governance Kit quality opportunity. It complements the
-[review-context optimization](../2026-08-10-review-context-optimization/improvement.md)
+[archived review-context optimization](../archive/2026-08-10-review-context-optimization/improvement.md)
 proposal: conditional dispatch and fewer redundant reruns can reduce review
 cost while preserving targeted fresh-reader evidence. No active roadmap owns
 this outcome.

@@ -34,4 +34,4 @@ scope.
 
 Do not add telemetry, automatic issue creation, kit mutation, merge, roadmap
 promotion, or change initiation by default. See the preserved
-[catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#fuller-governance-kit-improvement-capture).
+[catalog](../../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#fuller-governance-kit-improvement-capture).

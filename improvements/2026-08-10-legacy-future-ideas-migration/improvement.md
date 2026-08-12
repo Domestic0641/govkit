@@ -23,11 +23,11 @@ proposal.
 
 - evaluated writing quality -> `../2026-08-10-evaluated-writing-quality/`
 - enhanced project exploration -> `../2026-08-10-enhanced-project-exploration/`
-- isolated planning and execution workers -> `../2026-08-10-isolated-workers/`
+- isolated planning and execution workers -> `../archive/2026-08-10-isolated-workers/` (superseded by `../2026-08-10-harness-experiments/`)
 - CLI assistance -> `../2026-08-10-cli-assistance/`
-- fuller improvement capture -> `../2026-08-10-fuller-improvement-capture/`
-- review/context optimization -> `../2026-08-10-review-context-optimization/`
+- fuller improvement capture -> `../archive/2026-08-10-fuller-improvement-capture/`
+- review/context optimization -> `../archive/2026-08-10-review-context-optimization/`
 - harness experiments -> `../2026-08-10-harness-experiments/`
-- fast workflow -> `../2026-08-10-fast-workflow/`
+- fast workflow -> `../archive/2026-08-10-fast-workflow/`
 - completion representation recovery -> `../2026-08-10-completion-representation-recovery/`
 - messy/variant upgrades -> `../2026-08-10-variant-upgrades/`

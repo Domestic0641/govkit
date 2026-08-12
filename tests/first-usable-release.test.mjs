@@ -354,20 +354,20 @@ test('Future Ideas migration preserves every source byte and maps each active id
   const mapping = await read('improvements/2026-08-10-legacy-future-ideas-migration/improvement.md');
   assert.equal((mapping.match(/^-/gmu) ?? []).length, 15); // five metadata/result bullets plus ten mapped ideas
   const active = (await readdir('improvements', { withFileTypes: true })).filter((entry) => entry.isDirectory() && !['archive', '2026-08-10-legacy-future-ideas-migration'].includes(entry.name));
-  assert.equal(active.length, 10);
+  assert.equal(active.length, 6);
   const briefNames = new Set([
     '2026-08-10-cli-assistance',
     '2026-08-10-enhanced-project-exploration',
     '2026-08-10-evaluated-writing-quality',
-    '2026-08-10-fast-workflow',
-    '2026-08-10-isolated-workers',
   ]);
+  const evidenceNames = new Set(['2026-08-10-evaluated-writing-quality']);
   for (const entry of active) {
     const improvement = await read(`improvements/${entry.name}/improvement.md`);
     assert.match(improvement, /\*\*Likely owner:\*\* Governance Kit/u);
     assert.match(improvement, /## Current understanding and evidence/u);
     assert.match(improvement, /## Recommendation/u);
-    await assert.rejects(() => read(`improvements/${entry.name}/evidence.md`), /ENOENT/u);
+    if (evidenceNames.has(entry.name)) assert.match(await read(`improvements/${entry.name}/evidence.md`), /^# /u);
+    else await assert.rejects(() => read(`improvements/${entry.name}/evidence.md`), /ENOENT/u);
     if (briefNames.has(entry.name)) assert.match(await read(`improvements/${entry.name}/support-brief.md`), /^# /u);
     else await assert.rejects(() => read(`improvements/${entry.name}/support-brief.md`), /ENOENT/u);
   }

@@ -34,4 +34,4 @@ address context-heavy work. Evaluate these as alternatives, not assumptions.
 
 Do not introduce a review cache, hidden context service, numerical context
 budget, or reviewer architecture without production evidence. See the
-preserved [catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#review-and-context-optimization).
+preserved [catalog](../../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#review-and-context-optimization).
