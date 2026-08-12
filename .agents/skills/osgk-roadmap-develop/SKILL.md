@@ -114,10 +114,12 @@ with exact values:
    roadmap locator, and link that archived support. Leave deferred and
    unrelated packets unchanged.
 5. Before the first roadmap/support write, present the planning standard's
-   complete protected-meaning summary. Preserve the exact summary,
+   adaptive protected-meaning explanation. Emphasize the objective, sequencing
+   rationale, dependencies, boundaries, and next usable states instead of
+   mirroring roadmap fields or fixed confirmation headings. Preserve the exact explanation,
    confirmation source, and authorized sequence in the existing roadmap review
    record and frozen scope packet. Reuse prior approval only when it covers the
-   exact summary and sequence; confirmation grants no implementation authority.
+   exact explanation and sequence; confirmation grants no implementation authority.
 6. Apply only authorized mutations, validate them, and create the working
    `roadmap:` commit through Operations.
 7. Hand the exact scope packet automatically to Review Preflight.

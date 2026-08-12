@@ -281,11 +281,14 @@ local-write authority, or adopt it later through separately authorized roadmap
 or change work. Deferral alone creates neither a packet nor active scope.
 
 When Feedback or agent interpretation could change protected planning
-meaning, assemble the canonical [pre-write
-summary](planning-and-exploration.md#confirm-protected-planning-meaning-before-writing)
-before routing Roadmap Develop or Change Update. Preserve the owner's exact
-confirmation and sequence; general feedback does not approve the interpreted
-protected result.
+meaning, Stage 2 owns the user's decision boundary. Before routing Roadmap
+Develop or Change Update, present the canonical adaptive [pre-write
+explanation](planning-and-exploration.md#confirm-protected-planning-meaning-before-writing).
+Preview every proposed correction concretely: what changes, the affected
+requirements and other surfaces, direct consequences, what protected meaning
+remains stable, and the exact correction-and-review route being requested.
+Preserve the owner's exact confirmation and sequence; general feedback does not approve
+the interpreted protected result.
 
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:
@@ -332,6 +335,15 @@ already-qualified scope, paths, permissions, effects, risk, and acceptance,
 leaves no consequential choice, and returns for review. Otherwise stop for the
 exact authority, decision, strategic route, separate outcome, or
 requalification.
+
+An exact confirmed correction packet sent to Change Update must contain the
+target, changed and preserved protected meaning, authority, affected paths and
+consequences, validation and evidence dependencies, and the Update-to-Plan-
+Review sequence. Change Update consumes that inherited explanation and
+authority without briefing the owner again. An incomplete review-origin packet
+returns to its presiding Review Stage 2 or Governance requalification without
+an Update-owned briefing. Only an exact direct Governance route may designate
+Change Update itself as the confirmation presenter.
 
 - Roadmap correction -> Roadmap Develop Authoring -> Roadmap Develop Review.
 - Complete-plan correction -> Change Update -> Plan Review.

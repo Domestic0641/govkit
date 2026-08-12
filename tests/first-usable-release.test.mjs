@@ -177,7 +177,7 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /later and remote effects stopped until that check/u);
   assert.match(guide, /same agent makes a separate quality pass/u);
   assert.match(guide, /never dispatches\n+an isolated reviewer or subagent/u);
-  assert.match(planning, /states the intended result and distinguishes direct evidence, assumptions/u);
+  assert.match(planning, /states the intended result and distinguishes direct\s+evidence, assumptions/u);
   assert.match(planning, /names the exact target path and intended files/u);
   assert.match(planning, /Do not reproduce complete proposed file content/u);
   assert.match(planning, /report the written paths, result, and any\n+limitation/u);

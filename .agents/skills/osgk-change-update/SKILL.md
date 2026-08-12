@@ -42,7 +42,7 @@ not load it merely because it is listed.
   and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
   exact correction packet and Plan Review return.
 - The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
-  the shared pre-write summary and exact-prior-approval test.
+  the shared adaptive pre-write explanation and exact-prior-approval test.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
@@ -77,13 +77,19 @@ with these exact values:
 ## Procedure
 
 1. Verify the qualified correction packet and that no unresolved strategic
-   choice, independent outcome, path, effect, or risk remains.
-2. Before a correction write, verify that the existing record preserves the
-   complete canonical protected-meaning summary, confirmation source, and
-   authorized sequence. If exact prior approval does not cover all fields and
-   this Update/Review sequence, present the summary and stop for confirmation.
-   Confirmation grants no implementation authority and creates no separate
-   artifact.
+   choice, independent outcome, path, effect, or risk remains. A review-origin
+   packet must contain the complete confirmed changed and preserved protected
+   meaning, affected paths and consequences, authority, validation and evidence
+   dependencies, and Update-to-Plan-Review sequence. If any part is missing,
+   fail admission and return it to the presiding Review Stage 2 or Governance
+   requalification without reconstructing or presenting an Update-owned
+   briefing.
+2. Consume the exact inherited correction explanation, confirmation source,
+   and authorized sequence without repeating the briefing. Present the shared
+   adaptive protected-meaning explanation and stop for confirmation only when
+   an exact direct Governance route explicitly designates Change Update as the
+   presenter. Confirmation grants no implementation authority and creates no
+   separate artifact.
 3. Invoke `openspec-update-change`, follow its artifact discovery and revision
    instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,

@@ -46,11 +46,17 @@ open-ended support brief can hold extensive research, brainstorming, rationale,
 external recommendations, architecture, phasing, alternatives, sources, or
 reconsideration conditions.
 
-Before writing, the agent summarizes the intended durable content without
-reproducing complete proposed files. It identifies the owner, exact local path,
-intended files, create-or-enhance result, boundaries, and local effects, then
-names the proposed `improvement: <short description>` local commit and asks you
-to approve capture. After approval it authors only that packet from
+Before writing, the agent explains the reviewed advisory result naturally at
+the depth you need to decide. A narrow proposal can use a concise diagnosis and
+recommendation; a consequential proposal explains material evidence,
+assumptions, options, limitations, ownership, roadmap fit, boundaries, and
+unresolved points without reproducing complete proposed files or copying the
+packet template. A short authorization summary then identifies, in order, the
+scope, requested authority, intended files and exact local path, authority not
+granted, and requested local capture/checkpoint sequence, including the
+proposed `improvement: <short description>` commit. That summary supports the
+explanation; it does not replace material proposal meaning or grant authority.
+The agent then asks you to approve capture. After approval it authors only that packet from
 the settled reviewed conversation, checks the written paths, files, content,
 boundaries, and effects against the approved result, and reports the result.
 If they materially differ, it reports the exact residual local state and stops

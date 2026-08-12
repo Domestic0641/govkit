@@ -103,10 +103,13 @@ with these exact values:
    disposition and change locator and link that support from the plan. Leave
    unrelated and deferred packets unchanged.
 2. Before mutation admission, scaffolding, or a first-plan write, present the
-   planning standard's complete protected-meaning summary. Preserve the exact
-   summary, confirmation source, and authorized sequence in the proposal and
+   planning standard's adaptive protected-meaning explanation. Emphasize the
+   problem, explored direction, important design decisions, proposed outcome,
+   boundaries, and acceptance approach at the depth the owner needs; do not
+   mimic the proposal artifact or impose fixed confirmation headings. Preserve
+   the exact explanation, confirmation source, and authorized sequence in the proposal and
    frozen scope packet. Reuse an earlier Direction only when it covers the
-   exact summary and sequence. Planning confirmation grants no implementation
+   exact explanation and sequence. Planning confirmation grants no implementation
    authority.
 3. For a new target, run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap

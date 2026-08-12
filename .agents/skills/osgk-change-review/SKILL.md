@@ -124,6 +124,11 @@ with these exact values:
 - Apply the full shared impact assessment and disposition to every item. If no
   item requires disposition or correction, record supplied nonblocking items,
   run scoped validation/evidence checks, and continue to acceptance readiness.
+- When a response could change protected planning meaning, own the shared
+  adaptive correction preview before routing mutation. Explain each correction
+  concretely, including changed and preserved meaning, affected surfaces and
+  consequences, and the exact Update-to-Plan-Review sequence; do not delegate
+  that decision briefing to Change Update.
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new
   delivery and to changed surfaces plus dependent proof for bounded returns.
 - For every material accepted response that could change plan or roadmap

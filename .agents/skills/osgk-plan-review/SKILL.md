@@ -122,6 +122,11 @@ with these exact values:
   inspects only the affected plan and primary evidence.
   Record recommendation, disposition, correction class, affected surfaces,
   authority, and route separately from reviewer advice.
+- When a response could change protected planning meaning, own the shared
+  adaptive correction preview before routing mutation. Explain each correction
+  concretely, including changed and preserved meaning, affected surfaces and
+  consequences, and the exact Update-to-Plan-Review sequence; do not delegate
+  that decision briefing to Change Update.
 - Apply the shared standard's complete Stage 2 impact, roadmap disposition,
   owner-choice, and routing procedure. Do not require detailed plan wording to
   be mirrored into the roadmap.

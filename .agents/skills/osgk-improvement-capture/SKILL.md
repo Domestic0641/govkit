@@ -95,13 +95,21 @@ investigation, but its result is input to this same-context review and never a
 review dispatch. The review creates no phase, separate artifact, lifecycle
 scope, or authority.
 
-Apply the shared durable-content confirmation rule. Label the result advisory,
-identify the exact owner and
+Apply the shared adaptive durable-content confirmation rule as a thin
+consumer. Explain the reviewed result naturally with evidence and limitations
+leading to the recommendation; adapt the depth and structure to the owner and
+proposal instead of mirroring the packet template or fixed confirmation prose.
+Label the result advisory, identify the exact owner and
 `improvements/YYYY-MM-DD-<short-description>/` path, name the intended files,
 state whether the write creates or enhances a proposal, and disclose all local
 effects, including one local checkpoint and its proposed
 `improvement: <short description>` message. Also state that capture grants no roadmap, change, implementation, or
-external authority. Stop for explicit owner approval to capture that result.
+external authority. End with the shared brief authorization summary covering
+scope, authority, intended mutation surfaces, excluded authority, and the
+requested local capture/checkpoint sequence. Keep material evidence,
+recommendations, alternatives, ownership, roadmap fit, privacy limitations,
+and unresolved points in the explanation rather than hiding them in that
+summary. Stop for explicit owner approval to capture that result.
 
 After approval, author only the agreed packet from the settled conversation.
 Use one flexible `improvement.md` with as much depth as the opportunity needs.
