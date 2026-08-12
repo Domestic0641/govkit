@@ -31,3 +31,23 @@ this delivery.
   meaning. Focused proof remains valid and no roadmap effect applies.
 - The delivery is stable. Human Acceptance 1 is the only remaining gate before
   Change Complete eligibility.
+
+## Feedback Item 1: Installed toolkit should not repeat setup guidance
+
+- **Source:** owner direction after first delivery.
+- **Concern:** two distributable landing pages and repeated clone/tag commands
+  are unnecessary; installed guidance should focus on install/upgrade and
+  refer to the canonical GitHub repository.
+- **Disposition:** accepted as a plan correction with no roadmap effect.
+- **Result:** one concise installed install/upgrade page remains, the separate
+  installed Toolkit Setup page is removed, consumers are redirected, focused
+  proof passes, and the materially changed Fresh Reader reports no finding.
+
+## Bounded correction review result
+
+- Automatic Preflight classified checkpoint `cac059c` as bounded coverage, so
+  Stage 1 remained context-integrated.
+- No new finding was identified. Feedback Item 1 is resolved, both deltas are
+  archive-applicable, and focused evidence remains green.
+- The corrected delivery is stable. Human Acceptance 1 is the only remaining
+  gate before Change Complete eligibility.

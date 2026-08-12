@@ -120,3 +120,67 @@
 After stable Change Review, the owner must judge the source-repository and
 installed-project journeys and confirm that one canonical procedure is easy to
 find without losing necessary local context.
+
+## Owner-directed installed-document simplification
+
+- The owner rejected two distributable landing pages and repeated clone/tag
+  instructions. The corrected delivery keeps only
+  `.openspec-kit/docs/getting-started.md`, a short install/upgrade page linking
+  to `https://github.com/Domestic0641/openspec-governance-kit`, and removes
+  `.openspec-kit/docs/toolkit-setup.md`.
+- The remaining installed page contains no `git clone`, `git checkout`,
+  `for-each-ref`, pathway, qualification, or recovery procedure. Kit README,
+  OpenSpec integration, and Toolkit Sync route through that one page; direct
+  search finds no consumer of the removed path.
+- Focused documentation/OpenSpec/distribution command passes 9/9 in 212 ms;
+  focused release-selector command passes 2/2 in 161 ms; Toolkit Sync passes
+  8/8 in 6.73 seconds. Strict selected-change validation and diff integrity
+  pass.
+- The root guides are unchanged by this correction, so their previously proven
+  15 headings and 7 shell blocks remain valid.
+
+### Repeated Fresh Reader
+
+- **Reason:** the installed journey and restricted packet changed materially,
+  requiring a repeat under the documentation standard.
+- **Packet:** `README.md`, `docs/README.md`, `docs/getting-started.md`,
+  `docs/toolkit-setup.md`, `.openspec-kit/README.md`, and
+  `.openspec-kit/docs/getting-started.md`; the removed installed Toolkit Setup
+  path was explicitly disclosed as absent.
+- **Questions:** can source readers find both complete root guides; do installed
+  readers see exactly one focused page and understand that the canonical
+  GitHub repository owns current instructions; is any procedure duplicated or
+  local second reference implied?
+- **Profile:** producer Codex `gpt-5.6-sol` low; selected/requested reader
+  `gpt-5.6-terra` low through the Codex internal subagent harness; actual
+  configuration was not exposed; no fallback or override.
+- **Result/disposition:** no material findings. The reader followed root README
+  to complete setup and troubleshooting, found exactly one installed pointer,
+  and confirmed it contains no duplicated commands or second local reference.
+  No edit resulted.
+- **Overlap/rerun:** read-only restricted packet did not overlap concurrent
+  work. No rerun is needed unless these six passages or their journey changes
+  again.
+- **Limitation:** the reader did not validate the external GitHub destination
+  or inspect other linked documents; deterministic tests and direct inspection
+  cover the local repository relationships.
+
+## Bounded correction Change Review
+
+- **Preflight:** automatic return from Execute checkpoint `cac059c`; bounded
+  coverage of the installed install/upgrade page, its direct consumers, the
+  removed second page, focused documentation proof, and delivery records.
+- **Automated Evidence:** documentation, OpenSpec-integration, and distribution
+  checks pass 9/9 in 220 ms; root release-selector checks pass 2/2 in 171 ms;
+  Toolkit Sync checks pass 8/8 in 6.84 seconds. Strict selected-change
+  validation, direct removed-link search, and diff integrity pass.
+- **Archive applicability:** both modified delta requirements preserve their
+  full runtime scenarios and change only the installed-reader topology. The
+  delivery exactly implements the new single-page/no-duplication scenarios;
+  no accepted scenario is lost or weakened.
+- **Stage 1 and Stage 2:** context-integrated inspection found no delivery,
+  scope, evidence, specification, or roadmap defect. Feedback Item 1 is fully
+  resolved. The correction is stable and Human Acceptance 1 remains pending.
+- **Limitations:** hosted GitHub rendering and external network availability
+  were not exercised. The canonical link is asserted exactly and the repeated
+  Fresh Reader independently found no local navigation ambiguity.

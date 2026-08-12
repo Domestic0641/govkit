@@ -74,9 +74,9 @@ The current `osgk` install and recognized-current upgrade paths project the
 canonical `osgk-*` skills into qualified selected-tool roots. They deduplicate
 shared roots, verify projection hashes, and remove only a verified managed
 projection. They do not mutate global tool configuration. Use the installed
-[setup troubleshooting orientation](toolkit-setup.md) to obtain the stable
-canonical source and open its complete target qualification, approval,
-checkpoint, and recovery reference.
+[install and upgrade page](getting-started.md) to reach the canonical
+repository's complete target qualification, approval, checkpoint, and recovery
+instructions.
 
 ## Preserve the generated workflow profile
 
