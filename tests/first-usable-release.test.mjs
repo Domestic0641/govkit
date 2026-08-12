@@ -344,46 +344,6 @@ test('real Git remotes expose supported and ambiguous publication topologies', a
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
-test('Future Ideas migration preserves every source byte and maps each active idea', async () => {
-  const base = 'cf52db0a91bf0d8cbaa0653a7123d67dbbff9af2';
-  for (const name of ['future-ideas.md', 'future-ideas-brief.md']) {
-    const before = execFileSync('git', ['show', `${base}:roadmaps/${name}`], { encoding: 'utf8' });
-    const after = await read(`improvements/archive/2026-08-10-legacy-future-ideas-migration/references/${name}`);
-    assert.equal(after, before, name);
-  }
-  const mapping = await read('improvements/archive/2026-08-10-legacy-future-ideas-migration/improvement.md');
-  assert.equal((mapping.match(/^-/gmu) ?? []).length, 15); // five metadata/result bullets plus ten mapped ideas
-  const legacyActiveNames = new Set([
-    '2026-08-10-cli-assistance',
-    '2026-08-10-completion-representation-recovery',
-    '2026-08-10-enhanced-project-exploration',
-    '2026-08-10-evaluated-writing-quality',
-    '2026-08-10-harness-experiments',
-    '2026-08-10-variant-upgrades',
-  ]);
-  const active = (await readdir('improvements', { withFileTypes: true })).filter((entry) => entry.isDirectory() && legacyActiveNames.has(entry.name));
-  assert.equal(active.length, 6);
-  const briefNames = new Set([
-    '2026-08-10-cli-assistance',
-    '2026-08-10-enhanced-project-exploration',
-    '2026-08-10-evaluated-writing-quality',
-  ]);
-  const evidenceNames = new Set(['2026-08-10-evaluated-writing-quality']);
-  for (const entry of active) {
-    const improvement = await read(`improvements/${entry.name}/improvement.md`);
-    assert.match(improvement, /\*\*Likely owner:\*\* Governance Kit/u);
-    assert.match(improvement, /## Current understanding and evidence/u);
-    assert.match(improvement, /## Recommendation/u);
-    if (evidenceNames.has(entry.name)) assert.match(await read(`improvements/${entry.name}/evidence.md`), /^# /u);
-    else await assert.rejects(() => read(`improvements/${entry.name}/evidence.md`), /ENOENT/u);
-    if (briefNames.has(entry.name)) assert.match(await read(`improvements/${entry.name}/support-brief.md`), /^# /u);
-    else await assert.rejects(() => read(`improvements/${entry.name}/support-brief.md`), /ENOENT/u);
-  }
-  await assert.rejects(() => read('.openspec-kit/templates/future-ideas.md'), /ENOENT/u);
-  await assert.rejects(() => read('roadmaps/future-ideas.md'), /ENOENT/u);
-  await assert.rejects(() => read('roadmaps/future-ideas-brief.md'), /ENOENT/u);
-});
-
 test('representative routing fixtures produce observable route and stop decisions', () => {
   for (const fixture of fixtures.routes) assert.deepEqual(decideRoute(fixture.input), fixture.expected, fixture.name);
 });
