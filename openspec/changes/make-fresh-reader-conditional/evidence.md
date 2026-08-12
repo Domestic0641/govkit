@@ -202,3 +202,10 @@
 - **Writing evidence:** The execution-owned isolated Fresh Reader reconstructed the two routes, four ordered steps, bounded navigation scope, shared-rule ownership, consumer actions, and unavailable-reader skip without a material finding. The presiding review found that evidence complete and consistent with the delivered text.
 - **Stage 2 disposition:** No blocking, non-blocking, or owner-decision finding remains. The earlier ownership finding and the later owner-approved plan correction are resolved by `280920f`.
 - **Acceptance:** Ready for the pending Human Acceptance 1 observation. Acceptance is not inferred; completion and archive remain unauthorized until the owner explicitly accepts.
+
+## Pre-acceptance correction
+
+- **Owner decision:** Add the omitted link-usability criterion and apply the same-context editorial step to substantial Change Initiate and Change Update planning-artifact writing with protected meaning preserved.
+- **Invalidated evidence:** Core-rule completeness, consumer coverage, focused test count, complete-suite count, final Change Review disposition, and Human Acceptance 1 packet require bounded replacement or recheck.
+- **Preserved evidence:** Conditional Fresh Reader triggers and packet, bounded navigation, risk-specific questions, unavailable-reader skip, profile mapping, two human documentation routes, shared-rule hierarchy, and prior reader observations remain applicable.
+- **Acceptance:** Human Acceptance 1 remains pending until corrected delivery and Change Review are complete.

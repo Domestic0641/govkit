@@ -112,3 +112,22 @@ The complete plan is stable and Apply-ready. Both findings are resolved, no road
 ## Corrected Plan Review result
 
 The owner-corrected plan is stable and Apply-ready at the reviewed update checkpoint. No finding, roadmap consequence, or owner planning decision remains. Corrected implementation requires a separate Change Execute instruction and must return to the originating Change Review.
+
+## Pre-acceptance owner correction
+
+- **Source and authority:** After corrected Change Review, the owner agreed that link usability was omitted from the core writing rules and that substantial Change Initiate and Change Update artifact writing should receive the same-context editorial step.
+- **Changed protected meaning:** Add link text/destination fulfillment to the canonical writing rules; require the in-context step for substantial Initiate and Update planning writes while preserving protected meaning and routing any possible meaning change through existing confirmation and Plan Review controls. This does not extend Fresh Reader dispatch to planning.
+- **Preserved meaning:** The ordered documentation procedure, conditional dispatch triggers, bounded reader packet, unavailable-reader skip, profile mapping, lifecycle authority, confirmation gates, independent Plan Review, and every existing non-goal remain unchanged.
+- **Affected paths:** Existing proposal, documentation-management delta, design, tasks, this Plan Review record, and evidence record. Implementation effects are limited to the documentation standard, Change Initiate, Change Update, and focused tests or references.
+- **Evidence dependencies:** Core-rule assertions, workflow assertions that distinguish the same-context step from Fresh Reader dispatch, strict OpenSpec validation, archive-applicability comparison, complete tests, and revised Human Acceptance 1.
+- **Route:** Change Update → Plan Review → Change Execute → originating Change Review → Human Acceptance 1. No roadmap effect exists.
+
+### Bounded recheck of the pre-acceptance correction
+
+- **Entry and coverage:** Automatic return from Change Update; `bounded` coverage over the two owner-approved safeguards and their direct evidence and acceptance effects.
+- **Correction during review:** The first pass found that Human Acceptance 1 still named only the earlier safeguards. The accepted within-scope correction now adds link usability and the protected-plan editorial behavior to Automated Evidence 1 and Human Acceptance 1.
+- **Plan coherence:** Proposal, design, delta, tasks, evidence, and acceptance now agree on the two additions. Initiate and Update gain only the same-context step; they do not gain Fresh Reader dispatch or new authority.
+- **Specification classification:** `skip_specs` remains false because the correction adds accepted workflow behavior and the schema reports three `MODIFIED` requirements.
+- **Archive applicability:** Every accepted scenario identity remains present: 12 of 12 for focused standalone action, 7 of 7 for effective documentation system, and 11 of 11 for the profile interface. The effective-documentation delta adds the two approved scenarios and now contains 10 scenarios.
+- **Validation:** Strict OpenSpec validation and `git diff --check` pass.
+- **Result:** Stable and Apply-ready after the bounded correction. Tasks 6.1–6.3 are the only pending delivery work and must return through Change Execute to the originating Change Review.

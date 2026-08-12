@@ -188,6 +188,9 @@ surface. Writing review SHALL check whether the owner is clear, complete rules
 are unnecessarily duplicated, summaries conflict, or references omit the local
 action or constraint. Documentation SHALL organize instructions in the order
 readers need them and keep each decision with its criteria, action, and outcome.
+Link text SHALL state what its destination provides. When the destination is
+part of the evaluated packet, it SHALL contain the information the link
+promises.
 Every substantial documentation
 assessment and every execution that adds or materially rewrites documentation
 SHALL receive a same-context editorial pass. A separate Fresh Reader SHALL be
@@ -197,6 +200,13 @@ passages and links whose navigation is itself the comprehension risk, or
 unresolved high-risk density. Independent review SHALL verify delivered writing and its
 evidence without delegating another reader. Automated scores SHALL NOT replace
 reader judgment.
+
+Change Initiate and Change Update SHALL apply the same-context editorial step
+when substantially writing or revising planning artifacts. They SHALL correct
+wording and organization only while protected meaning remains unchanged. Any
+possible change to protected meaning SHALL remain explicit and follow the
+existing confirmation, correction, and Plan Review route. Applying this step
+SHALL NOT by itself require or authorize Fresh Reader dispatch.
 
 Planning, assessment, execution, and review SHALL use the related-document
 method. Documentation SHALL split and link by distinct audience, task,
@@ -243,6 +253,14 @@ review.
 #### Scenario: Shared rule is referenced from a consumer
 - **WHEN** more than one surface needs the same rule
 - **THEN** writing review identifies one complete canonical owner, keeps only the local action and reference in consumers, and repeats any constraint needed before action
+
+#### Scenario: Link promises focused guidance
+- **WHEN** an evaluated passage links to a supplied destination
+- **THEN** the link states what the destination provides and the destination contains the promised information
+
+#### Scenario: Protected planning artifacts receive editorial correction
+- **WHEN** Change Initiate or Change Update substantially writes or revises planning artifacts
+- **THEN** it applies the same-context editorial step, preserves protected meaning, and routes any possible meaning change through existing confirmation and Plan Review controls without automatically dispatching a Fresh Reader
 
 #### Scenario: Writing quality is reviewed
 - **WHEN** execution adds or materially rewrites documentation instructions

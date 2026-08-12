@@ -9,6 +9,8 @@ The linked improvement evidence found value in isolated comprehension checks but
 **Goals:**
 
 - Make one same-context editorial pass the routine first writing-quality control.
+- Apply that pass to substantial protected-plan artifact writing without
+  weakening confirmation, authority, or Plan Review controls.
 - Give assessment and execution one shared, observable dispatch and rerun decision.
 - Keep selected reading late, isolated, advisory, and profile-neutral.
 - Produce lightweight prospective evidence that can support later evaluation.
@@ -29,7 +31,15 @@ This keeps one canonical contract. Duplicating trigger lists in every lifecycle 
 
 ### Use one ordered writing-evaluation procedure
 
-The governing agent first evaluates and corrects writing with access to canonical meaning and relationships. It then uses that result to decide whether an independent comprehension check is proportionate, runs one selected reader or records a skip, and finally dispositions findings through the governing workflow. The review criteria reference the core writing rules instead of copying them. The core rules gain only two missing controls: logical sequence/grouping, and clear canonical ownership with proportionate local references and pre-action safeguards.
+The governing agent first evaluates and corrects writing with access to canonical meaning and relationships. It then uses that result to decide whether an independent comprehension check is proportionate, runs one selected reader or records a skip, and finally dispositions findings through the governing workflow. The review criteria reference the core writing rules instead of copying them. The core rules gain three missing controls: logical sequence/grouping, clear canonical ownership with proportionate local references and pre-action safeguards, and link text and destinations that fulfill their stated purpose.
+
+Change Initiate and Change Update apply the same-context step when they
+substantially write planning artifacts. This is an editorial safeguard, not a
+new permission: it may clarify language and structure only while protected
+meaning remains unchanged. A possible meaning change stays explicit and must
+follow the existing confirmation, correction, and Plan Review controls. These
+planning workflows do not inherit the documentation Fresh Reader dispatch
+procedure merely by applying the in-context step.
 
 Removing Fresh Reader entirely would discard demonstrated useful findings. Keeping unconditional dispatch would retain avoidable cost. Expanding the packet with general repository context is rejected because the pilot improved recall at the cost of false failures on controls. A selected reader instead receives risk-specific comprehension questions from the governing agent. The cross-document trigger is limited to a bounded journey through supplied passages and links; repository-wide navigation and discoverability remain outside the reader's role.
 
@@ -51,7 +61,8 @@ Changing the model in the same change would confound workflow evaluation. A late
 
 | Scope element | Audience and lasting need | Document and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
-| Shared writing evaluation, dispatch, and rerun contract | Agents authoring or assessing durable guidance need one concise ordered decision rule | `.openspec-kit/standards/documentation.md`, “Evaluating and correcting writing” section and core writing rules | UPDATE | Documentation-management skill and guide; related review/profile links | Focused search shows one canonical procedure, the two added core criteria, workflow-owned exact timing, and no contradictory unconditional trigger |
+| Shared writing evaluation, dispatch, and rerun contract | Agents authoring or assessing durable guidance need one concise ordered decision rule | `.openspec-kit/standards/documentation.md`, “Evaluating and correcting writing” section and core writing rules | UPDATE | Documentation-management skill and guide; related review/profile links | Focused search shows one canonical procedure, the three added core criteria, workflow-owned exact timing, and no contradictory unconditional trigger |
+| Protected-plan artifact editing | Planning agents need an editorial safeguard without authority drift | `.agents/skills/osgk-change-initiate/SKILL.md` and `.agents/skills/osgk-change-update/SKILL.md` | UPDATE | Documentation writing rules and existing protected-planning confirmation | Focused tests show both workflows require the in-context step, preserve protected meaning, and do not acquire Fresh Reader dispatch |
 | Standalone documentation assessment behavior | Users and agents need predictable assessment, recommendation, and reader behavior | `.agents/skills/osgk-manage-documentation/SKILL.md` and distributable counterpart if distinct | UPDATE | `.openspec-kit/docs/documentation-management.md` | Scenario-based inspection covers dispatch, no-dispatch, unavailable-reader skip, and material rerun |
 | Execution documentation evidence | Change agents and reviewers need to know when reading is required and what to record | Relevant `osgk-change-execute` instructions and testing/evidence links | UPDATE | Review guidance only where it currently describes reader evidence | Focused workflow tests and link checks preserve lifecycle ownership |
 | Prospective evidence fields | Executors and reviewers need comparable lightweight observations | Existing change `evidence.md` conventions and owning workflow instructions | UPDATE | No new permanent telemetry document | A representative evidence record contains reason, effort if available, dispositions, overlap, rerun reason, and limitations |

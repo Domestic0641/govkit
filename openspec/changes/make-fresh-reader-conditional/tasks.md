@@ -28,3 +28,9 @@
 - [x] 5.3 Narrow cross-document dispatch to a bounded supplied reader journey, require governing-agent risk-specific comprehension questions, and replace simulated-reader fallback with a recorded skip and limitation across the documentation and shared profile guidance.
 - [x] 5.4 Simplify the human documentation-management guide into two high-level paths with clean governed-change and standalone sections, and reduce Change Execute to a brief reference to the shared procedure.
 - [x] 5.5 Update focused fixtures and tests for the corrected hierarchy, questions, navigation boundary, skip behavior, organization, and concise consumer references; rerun planned evidence and prepare the revised Human Acceptance packet.
+
+## 6. Complete the pre-acceptance writing safeguards
+
+- [ ] 6.1 Add link usability to the canonical core writing rules and focused proof.
+- [ ] 6.2 Apply the same-context editorial step to substantial Change Initiate and Change Update artifact writing, explicitly preserving protected meaning and existing confirmation and Plan Review controls without adding Fresh Reader dispatch.
+- [ ] 6.3 Reconcile consumer references and focused tests, rerun planned evidence, and revise the Human Acceptance packet for both safeguards.
