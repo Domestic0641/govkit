@@ -178,12 +178,23 @@ async function createProject(target, interaction, output) {
 function planFacts(route, targetRoot, plan) {
   return { route, target: targetRoot, source: { identity: SOURCE_IDENTITY, commit: plan.executionPayload.source.commit, tree: plan.executionPayload.source.tree }, predecessor: plan.publicPayload.predecessor ?? null, executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId, operations: plan.executionPayload.operations.map(({ id, paths }) => ({ id, paths })), topology: plan.publicPayload.topology, validation: plan.publicPayload.validation, checkpoint: { message: route === 'install' ? 'chore: install OpenSpec Governance Kit' : 'chore: upgrade OpenSpec Governance Kit', identity: `${CHECKPOINT_NAME} <${CHECKPOINT_EMAIL}>` }, failure: 'retain exact changed state for inspection', recovery: plan.publicPayload.recovery };
 }
-async function checkpoint(engine, targetRoot, route, result) {
-  for (const path of result.changedPaths) git(targetRoot, ['add', '-A', '--', path]);
-  for (const candidate of result.checkpointCandidates) { const line = git(targetRoot, ['ls-files', '--stage', '--', candidate.path]).trim(); if ((line.split(/\s+/u)[1] ?? '') !== candidate.blob) throw coded('checkpoint-candidate-mismatch'); }
-  const parent = git(targetRoot, ['rev-parse', 'HEAD']).trim(); const state = result.checkpointCandidates.find(({ path }) => path === '.openspec-kit/install-state.json'); if (!state) throw coded('checkpoint-state-missing');
-  git(targetRoot, ['-c', `user.name=${CHECKPOINT_NAME}`, '-c', `user.email=${CHECKPOINT_EMAIL}`, 'commit', '-m', route === 'install' ? 'chore: install OpenSpec Governance Kit' : 'chore: upgrade OpenSpec Governance Kit', '--', ...result.changedPaths]);
-  return engine.verifyInstalledCheckpoint({ targetRoot, expectedParent: parent, expectedPaths: result.changedPaths, expectedStateBlob: state.blob });
+export async function checkpoint(engine, targetRoot, route, result) {
+  try {
+    for (const path of result.changedPaths) git(targetRoot, ['add', '-A', '--', path]);
+    for (const candidate of result.checkpointCandidates) {
+      const line = git(targetRoot, ['ls-files', '--stage', '--', candidate.path]).trim(); const stagedBlob = line ? line.split(/\s+/u)[1] : null;
+      if (stagedBlob !== candidate.blob) throw coded('checkpoint-candidate-mismatch');
+    }
+    const parent = git(targetRoot, ['rev-parse', 'HEAD']).trim(); const state = result.checkpointCandidates.find(({ path }) => path === '.openspec-kit/install-state.json'); if (!state) throw coded('checkpoint-state-missing');
+    git(targetRoot, ['-c', `user.name=${CHECKPOINT_NAME}`, '-c', `user.email=${CHECKPOINT_EMAIL}`, 'commit', '-m', route === 'install' ? 'chore: install OpenSpec Governance Kit' : 'chore: upgrade OpenSpec Governance Kit', '--', ...result.changedPaths]);
+    return engine.verifyInstalledCheckpoint({ targetRoot, expectedParent: parent, expectedPaths: result.changedPaths, expectedStateBlob: state.blob });
+  } catch (error) {
+    error.completedOperations ??= result.completedOperations ?? [];
+    error.changedPaths ??= result.changedPaths ?? [];
+    error.missingSuccessfulCheckpoint = true;
+    error.recoveryChoices ??= result.publicPayload?.recovery ?? ['retain-and-inspect', 'approved-exact-revert'];
+    throw error;
+  }
 }
 
 export async function runBootstrap({ target: requestedTarget, sourceRoot, topology = { kind: 'direct' }, interaction, output = (line) => process.stdout.write(`${line}\n`) }) {

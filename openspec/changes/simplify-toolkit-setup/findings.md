@@ -47,3 +47,12 @@ The reviewer was one-shot and read-only, inspected the frozen first delivery and
 ## Bounded return
 
 All four accepted findings preserve protected plan meaning, create no roadmap effect, and are resolved in the exact implementation/test/evidence surfaces above. Bounded Change Review repeats only invalidated source-qualification, bootstrap, evidence, strict-validation, and diff-hygiene proof. No second isolated reviewer is permitted or needed.
+
+## Feedback Item 1: Acceptance upgrade fails on a deleted checkpoint candidate
+
+- **Source/checkpoint:** Owner-supplied Human Acceptance transcript from source `7da0d2d9c9216a7b8a33d47797537c104d326644`; target `/home/ubuntu/Dev/osgk-acceptance-new-project` at unchanged `3f76434c2439006a02cac3cbf3c38d56a26935bb`.
+- **Feedback:** The recognized-current upgrade completed payload writes but returned `checkpoint-candidate-mismatch`; its public diagnostic omitted the required recovery ledger.
+- **Assessment:** Verified implementation defect. Toolkit Sync correctly represented managed deletions with `blob: null`, while the coordinator converted a missing staged index entry to `undefined` and rejected it. The coordinator-created checkpoint error also lacked the engine result's completed operations, changed paths, missing-checkpoint truth, and recovery choices.
+- **Disposition/class/route:** `accept`; exact `local correction`, explicitly authorized by the owner together with exact target recovery and automatic bounded Change Review. No plan or roadmap meaning changes.
+- **Recovery:** Before source mutation, the failed target was verified at `3f76434` with only staged paths from the disclosed upgrade and no unstaged or untracked overlap. Exact `git restore --source=3f76434 --staged --worktree -- .` restored the index and worktree; `HEAD` remained `3f76434`, tree `bace53fcf4e0a25ee935475913b8a1b734eebff8`, and status became clean.
+- **Resolution:** The checkpoint boundary now normalizes an absent staged entry to `null`, accepts expected deletions, and enriches every checkpoint-phase error with the retained recovery ledger. A focused real-Git test proves a deletion checkpoint succeeds and a genuine mismatch preserves the complete public ledger inputs.

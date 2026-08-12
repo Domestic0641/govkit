@@ -4,7 +4,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { escapeTerminal, makeDisclosure, publicFailureDiagnostic, qualifySource, runBootstrap } from '../.openspec-kit/bin/osgk.mjs';
+import { checkpoint, escapeTerminal, makeDisclosure, publicFailureDiagnostic, qualifySource, runBootstrap } from '../.openspec-kit/bin/osgk.mjs';
 
 let root; let source;
 const canonicalRemote = 'https://github.com/Domestic0641/openspec-governance-kit.git';
@@ -51,6 +51,13 @@ test('public output escapes terminals and preserves only allowlisted recovery da
   const diagnostic = publicFailureDiagnostic({ code: 'fixture-failed', completedOperations: ['managed-block'], changedPaths: ['AGENTS.md'], missingSuccessfulCheckpoint: true, recoveryChoices: ['inspect'], retainedPath: 'file:///tmp/fixture', stack: 'secret' });
   assert.deepEqual(diagnostic, { ok: false, code: 'fixture-failed', completedOperations: ['managed-block'], changedPaths: ['AGENTS.md'], recoveryChoices: ['inspect'], missingSuccessfulCheckpoint: true, retainedPath: 'file:///tmp/fixture' });
   assert.deepEqual(publicFailureDiagnostic({ code: 'fixture-failed', changedPaths: ['AGENTS.md'] }), { ok: false, code: 'invalid-failure-ledger' });
+});
+
+test('checkpoint accepts staged deletions and genuine mismatch retains the recovery ledger', async () => {
+  const target = join(root, 'checkpoint-deletion'); await initTarget(target); await mkdir(join(target, '.openspec-kit')); await writeFile(join(target, '.openspec-kit/install-state.json'), '{}\n'); await writeFile(join(target, 'retired'), 'retire me\n'); commit(target, 'installed baseline'); const parent = run(target, 'git', 'rev-parse', 'HEAD'); await rm(join(target, 'retired')); await writeFile(join(target, '.openspec-kit/install-state.json'), '{"updated":true}\n'); const stateBlob = run(target, 'git', 'hash-object', '.openspec-kit/install-state.json');
+  const engine = { verifyInstalledCheckpoint(input) { assert.equal(input.expectedParent, parent); assert.equal(input.expectedStateBlob, stateBlob); return { ok: true }; } }; const result = { changedPaths: ['.openspec-kit/install-state.json', 'retired'], checkpointCandidates: [{ path: '.openspec-kit/install-state.json', blob: stateBlob }, { path: 'retired', blob: null }], completedOperations: ['payload-update', 'installed-state'], publicPayload: { recovery: ['retain-and-inspect', 'approved-exact-revert'] } };
+  assert.deepEqual(await checkpoint(engine, target, 'upgrade', result), { ok: true }); assert.equal(run(target, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(target, 'git', 'log', '-1', '--format=%s'), 'chore: upgrade OpenSpec Governance Kit');
+  await writeFile(join(target, '.openspec-kit/install-state.json'), '{"drift":true}\n'); const mismatch = { ...result, changedPaths: ['.openspec-kit/install-state.json'], checkpointCandidates: [{ path: '.openspec-kit/install-state.json', blob: 'f'.repeat(40) }] }; await assert.rejects(() => checkpoint(engine, target, 'upgrade', mismatch), (error) => { assert.equal(error.code, 'checkpoint-candidate-mismatch'); assert.deepEqual(error.completedOperations, result.completedOperations); assert.deepEqual(error.changedPaths, mismatch.changedPaths); assert.equal(error.missingSuccessfulCheckpoint, true); assert.deepEqual(error.recoveryChoices, result.publicPayload.recovery); return true; });
 });
 
 test('one direct-source coordinator covers create, install, upgrade, already-current, unsupported and cancellation', async () => {

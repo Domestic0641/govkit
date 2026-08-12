@@ -87,10 +87,10 @@ supplied passages; automated checks own links and CLI behavior.
 
 ## Validation record
 
-- `node --test tests/osgk-bootstrap.test.mjs`: 10/10 passed in the final clean-checkpoint run after bounded review correction.
+- `node --test tests/osgk-bootstrap.test.mjs`: 11/11 passed after Feedback Item 1 correction, including deletion checkpoint and genuine-mismatch ledger coverage.
 - `node --test tests/toolkit-sync.test.mjs`: 10/10 passed.
 - `node --test tests/toolkit-documentation.test.mjs tests/first-usable-release.test.mjs tests/distribution-boundary.test.mjs`: 29/29 passed.
-- `node --test tests/*.test.mjs`: 95/95 passed in 247.8 seconds from clean amended checkpoint `efa84d21242b32baf7eab805d433de2ed021bab3`.
+- `node --test tests/*.test.mjs`: 96/96 passed in 239.9 seconds after Feedback Item 1 correction; the prior 95/95 result remains evidence for the preceding reviewed checkpoint.
 - `openspec validate --specs --strict --json`: passed; pre-existing informational long-requirement notices only.
 - `openspec validate --changes --strict --json`: passed.
 - `openspec validate simplify-toolkit-setup --strict --json`: passed.
@@ -108,6 +108,21 @@ displayed plans and recovery choices are understandable, and confirm cleanup
 ownership. Automation and the fresh-reader result do not imply acceptance.
 No external project or Finance repository was inspected or changed during
 execution.
+
+### Acceptance observation 1
+
+The owner invoked source `7da0d2d9c9216a7b8a33d47797537c104d326644`
+against recognized-current disposable target
+`/home/ubuntu/Dev/osgk-acceptance-new-project`, reviewed and approved plan
+`550b22d5edeb92df9c26414c4b5cc224f1ac737e58be1d7569340a928923c74d`,
+and observed `checkpoint-candidate-mismatch`. This observation is a failed
+upgrade and does not count as acceptance. It exposed Feedback Item 1 in
+`findings.md` and invalidated successful-upgrade and recovery-ledger claims.
+
+After exact owner authorization, the target was restored cleanly to unchanged
+checkpoint `3f76434c2439006a02cac3cbf3c38d56a26935bb`, tree
+`bace53fcf4e0a25ee935475913b8a1b734eebff8`. No recovery commit was created.
+The corrected upgrade observation remains pending after bounded Change Review.
 
 ## Completion dependency
 
