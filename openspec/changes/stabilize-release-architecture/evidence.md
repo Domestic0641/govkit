@@ -18,11 +18,24 @@
 - Commands: `git tag --list`, `git ls-remote --tags origin`, `git rev-parse
   HEAD^{tree}`, and the focused detached-tag test in
   `tests/osgk-bootstrap.test.mjs`.
+- **Superseded local candidate:** annotated tag object
+  `320e8bd6c9455111bc11ccaf0c0f05a37a0a1618`, subject `OpenSpec Governance
+  Kit v0.3.0`, resolves to source commit
+  `2e2180e1ac03f5b920102159e34e30f68548b35f` and tree
+  `87179c8ce6aed6567a856275531e6b6afd7f6dff`. The source worktree and disposable
+  clone were clean; the clone was full (`false` from
+  `rev-parse --is-shallow-repository`) and detached at the candidate.
+  Change Review Finding 1 invalidated its test-proof assumption, so execution
+  deleted only this unpublished local ref before correcting the fixture. It was
+  never canonical or supported.
 
 ## Automated Evidence 2 — exact-source behavior
 
 - Current `osgk` source qualification already accepts a clean detached
   annotated-tag checkout. No CLI implementation correction was necessary.
+- Direct qualification in the disposable candidate clone returned exactly
+  commit `2e2180e1ac03f5b920102159e34e30f68548b35f` and tree
+  `87179c8ce6aed6567a856275531e6b6afd7f6dff`.
 - Focused coverage creates an annotated `v0.3.0`, advances `main`, detaches at
   the tag, proves the candidate commit/tree remain fixed, and verifies that an
   additional tag name does not change qualification. Existing focused coverage
@@ -59,8 +72,11 @@
 
 ## Effects and limitations
 
-- No canonical tag, branch, package, GitHub Release, or deployment effect
-  occurred. Execution authority covers only the unpublished local candidate.
+- Immediately before local creation, `git show-ref --verify --quiet
+  refs/tags/v0.3.0` reported no local ref and `git ls-remote --exit-code --tags
+  origin refs/tags/v0.3.0` reported no canonical ref. No canonical tag, branch,
+  package, GitHub Release, or deployment effect occurred. Execution authority
+  covers only the unpublished local candidate.
 - The canonical remote was observed through its configured credential-free
   HTTPS identity. Network observation cannot prove a tag was never published
   historically, only that no matching canonical ref was visible at the stated
@@ -68,3 +84,36 @@
 - Automated Evidence 4 remains pending until stable Change Review and separate
   exact owner authorization permit the non-force tag-only push. Human
   Acceptance 1 and 2 remain pending under their owning gates.
+
+## Change Review
+
+- **Preflight:** automatic provenance; first delivery with `new` coverage.
+  Scope spans all ten delivered paths, exact source/tag effects, evidence, and
+  acceptance boundaries. Risk is moderate, cross-surface complexity is
+  bounded, the local tag is replaceable, canonical publication is irreversible
+  and remains gated, and the claims are directly inspectable.
+- **Isolated profile:** `stage-1-reviewer`, read-only, Codex internal subagent.
+  Producer `gpt-5.6-sol` low was recovered unambiguously by the current-config
+  helper. Requested and actual reviewer: `gpt-5.6-sol` medium. No override,
+  fallback, redispatch, or follow-up.
+- **Stage 1 result:** Review Finding 1 invalidated the post-candidate focused
+  and complete-suite claims because the disposable fixture inherited the real
+  `v0.3.0` tag and attempted to recreate it. Strict OpenSpec validation,
+  archive applicability, tag object/commit/tree identity, and canonical tag
+  absence remained reliable.
+- **Stage 2 disposition:** accepted as one bounded implementation-only
+  correction with no protected-meaning or roadmap effect. Automated Evidence
+  2–3 and Tasks 4.1–4.3 are pending repeat proof until the correction returns.
+
+## Bounded remediation of Review Finding 1
+
+- The detached-candidate test now uses fixture-only tag
+  `fixture-candidate-v0.3.0`, so a real inherited release tag cannot collide
+  with deterministic setup. The fixture still proves annotated-tag resolution,
+  fixed commit/tree identity while `main` advances, detached qualification, and
+  tag-name independence.
+- Focused source/documentation and Toolkit Sync tests pass. Strict accepted-
+  spec, all-change, and selected-change validation pass. The complete
+  `node --test tests/*.test.mjs` suite passes, as does `git diff --check`.
+- The replacement candidate and its exact object facts are recorded below
+  after the corrected source checkpoint is frozen.

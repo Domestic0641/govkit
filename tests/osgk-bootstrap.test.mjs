@@ -29,9 +29,9 @@ test('direct source qualification accepts one canonical clean full clone without
 });
 
 test('detached annotated tag remains fixed as main advances and qualification trusts commit and tree', async () => {
-  const tagged = await sourceClone('tagged-source'); const candidate = run(tagged, 'git', 'rev-parse', 'HEAD'); const tree = run(tagged, 'git', 'rev-parse', 'HEAD^{tree}');
-  run(tagged, 'git', '-c', 'user.name=Bootstrap Test', '-c', 'user.email=bootstrap@example.invalid', 'tag', '-a', 'v0.3.0', candidate, '-m', 'candidate annotation');
-  await writeFile(join(tagged, 'ADVANCE'), 'moving main\n'); commit(tagged, 'advance main'); run(tagged, 'git', 'checkout', '-q', '--detach', 'v0.3.0');
+  const tagged = await sourceClone('tagged-source'); const fixtureTag = 'fixture-candidate-v0.3.0'; const candidate = run(tagged, 'git', 'rev-parse', 'HEAD'); const tree = run(tagged, 'git', 'rev-parse', 'HEAD^{tree}');
+  run(tagged, 'git', '-c', 'user.name=Bootstrap Test', '-c', 'user.email=bootstrap@example.invalid', 'tag', '-a', fixtureTag, candidate, '-m', 'candidate annotation');
+  await writeFile(join(tagged, 'ADVANCE'), 'moving main\n'); commit(tagged, 'advance main'); run(tagged, 'git', 'checkout', '-q', '--detach', fixtureTag);
   assert.equal(run(tagged, 'git', 'rev-parse', 'HEAD'), candidate); assert.equal(run(tagged, 'git', 'rev-parse', 'HEAD^{tree}'), tree); assert.equal(run(tagged, 'git', 'status', '--porcelain=v1'), '');
   const qualified = await qualifySource(tagged, join(root, 'tagged-target')); assert.equal(qualified.manifest.sourceCommit, candidate); assert.equal(qualified.manifest.sourceTree, tree);
   run(tagged, 'git', 'tag', '-f', 'orientation-only', candidate); assert.equal((await qualifySource(tagged, join(root, 'tagged-target-2'))).manifest.sourceCommit, candidate);
