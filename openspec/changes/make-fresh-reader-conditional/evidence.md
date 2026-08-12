@@ -233,3 +233,27 @@
 - **Plan fidelity:** The core rule states both link obligations. Initiate and Update link to that owner, state only their local before-handoff action, preserve confirmed or authorized protected meaning, route possible meaning changes through existing controls, and expressly avoid automatic Fresh Reader dispatch.
 - **Findings and disposition:** No blocking, non-blocking, or owner-decision finding remains. The reader's proportional-threshold and timing observations do not demonstrate a comprehension failure or violated rule and require no correction.
 - **Acceptance:** Ready for Human Acceptance 1 with the final packet above. Acceptance is not inferred; completion and archive remain unauthorized until explicit owner acceptance.
+
+## Supplemental end-to-end workflow evaluation
+
+- **Source:** Owner-requested read-only evaluation by one isolated subagent after Change Review. The evaluator used only delivered standards, guides, skills, and focused tests as implementation authority; it did not use this change's planning or evidence claims to determine behavior.
+- **Method:** Nine concrete request-to-outcome walkthroughs. Each test required an input, ordered decisions, observable record or result, implementation references, pass/fail disposition, and limitation. The evaluator also ran the seven existing static tests relevant to the supplied packet.
+- **Result:** All 9 walkthroughs and all 7 static tests passed. No material contradiction was found.
+
+### Evaluated scenarios
+
+1. **Human route selection:** Product-change documentation entered the governed OpenSpec route; a behavior-preserving clarity correction entered standalone assessment and retained exact approval before editing.
+2. **Ordinary standalone assessment:** Awkward prose and an optional background link received the in-context pass, a recorded no-dispatch reason, and recommendation-before-approval behavior.
+3. **Route-heavy standalone assessment:** A mutation-authority-or-stop guide used the in-context pass first, then a stable restricted packet, risk-specific questions, one isolated reader, and governing-agent disposition.
+4. **Navigation boundary:** A supplied setup-and-recovery journey could trigger bounded reading; repository-wide inbound-link discovery remained with the governing agent.
+5. **Unavailable reader:** A qualifying packet with no suitable isolated reader produced a skipped independent check and limitation without simulated fresh evidence.
+6. **Rerun boundary:** A changed permission or stop required restabilization and rerun; a typo or link-label correction preserved the earlier observation with a no-rerun reason.
+7. **Link usability:** A vague “Details” link and a supplied destination missing its promised recovery procedure produced separate descriptive-text and fulfillment failures without assigning repository-wide discovery to the reader.
+8. **Change Initiate protected writing:** Reorganization preserving confirmed meaning was editorially eligible; a possible non-goal change returned to protected-planning confirmation; neither case automatically dispatched a Fresh Reader.
+9. **Change Update protected writing:** Clarity preserving authorized meaning was editorially eligible; permission expansion returned to confirmation and Plan Review controls; the in-context step added no reader dispatch.
+
+### Evidence assessment and limitations
+
+- **Established:** At the delivered text-contract level, the workflow is coherent end to end across route selection, approval boundaries, ordered in-context evaluation, conditional dispatch, restricted packets, unavailable-reader handling, advisory disposition, reruns, link checks, and protected-plan safeguards.
+- **Not established:** Text walkthroughs do not prove future-agent compliance, genuine runtime isolation, read-only or one-reader enforcement, requested or actual model configuration, complete persistence of evidence fields, or the unavailable-reader branch under a deliberately disabled subagent facility.
+- **Acceptance effect:** This strengthens the Human Acceptance 1 evidence packet but does not infer owner satisfaction. The remaining decision is explicit acceptance or a named correction/evidence request.
