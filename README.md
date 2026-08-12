@@ -36,7 +36,7 @@ project, or upgrade a recognized current installation, clone the canonical
 repository, select the newest canonical stable annotated tag automatically
 rather than moving `main`, and use
 the single root `osgk` command in [Get started with the
-Governance Kit](.openspec-kit/docs/getting-started.md). For broader installed-kit guidance,
+Governance Kit](docs/getting-started.md). For broader installed-kit guidance,
 start with the [kit README](.openspec-kit/README.md). To maintain this repository, read
 [`AGENTS.md`](AGENTS.md) and the project
 [documentation index](docs/README.md). The index links the local placement

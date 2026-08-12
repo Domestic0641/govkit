@@ -5,10 +5,12 @@ description: Assess and, after exact approval, install or upgrade one trusted Go
 
 # Toolkit Sync
 
-The primary owner route is the single `osgk` package command in the
-[getting-started guide](../../../.openspec-kit/docs/getting-started.md). It
-obtains and verifies the incoming source, selects the route, and delegates to
-the helper contract below. Use this skill directly only as a maintainer
+The primary owner route is the single `osgk` package command reached through
+the installed [source-acquisition
+orientation](../../../.openspec-kit/docs/getting-started.md). That page obtains
+the exact stable canonical source and routes to its complete root guide. The
+command verifies the incoming source, selects the route, and delegates to the
+helper contract below. Use this skill directly only as a maintainer
 diagnostic with an already prepared trusted source checkout; do not present its
 internal helper arguments as the ordinary install or upgrade quickstart.
 
@@ -18,9 +20,10 @@ skill; that invocation authorizes the bounded read-only assessment below. It
 does not authorize a target write, staging, checkpoint, recovery, remote
 change, package administration, product work, push, or publication.
 
-Read root `AGENTS.md`, Governance, the [getting-started
-guide](../../../.openspec-kit/docs/getting-started.md), the applicable install
-or upgrade guide, `.openspec-kit/distribution.txt`, the compatibility contract,
+Read root `AGENTS.md`, Governance, the installed [source-acquisition
+orientation](../../../.openspec-kit/docs/getting-started.md), the complete root
+guide in the qualified stable source checkout, the applicable install or
+upgrade guide, `.openspec-kit/distribution.txt`, the compatibility contract,
 the fingerprint contract, and the release-evidence contract before acting.
 
 ## Qualify the source, target, and route

@@ -9,8 +9,8 @@ export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
 const AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
   { path: 'README.md', texts: ['select the newest canonical stable annotated tag automatically'] },
   { path: '.openspec-kit/README.md', texts: ['newest canonical stable annotated tag, selected automatically'] },
-  { path: '.openspec-kit/docs/getting-started.md', texts: ['git for-each-ref --sort=-version:refname', 'git checkout --detach "$OSGK_TAG"'] },
-  { path: '.openspec-kit/docs/toolkit-setup.md', texts: ['resolve the highest stable annotated version automatically'] },
+  { path: 'docs/getting-started.md', texts: ['git for-each-ref --sort=-version:refname', 'git checkout --detach "$OSGK_TAG"'] },
+  { path: 'docs/toolkit-setup.md', texts: ['resolve the highest stable annotated version automatically'] },
 ]);
 export const AUTOMATIC_RELEASE_SELECTOR_FILES = Object.freeze(AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS.map(({ path }) => path));
 

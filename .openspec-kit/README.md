@@ -14,8 +14,10 @@ registry identity is required.
 
 ## Install or upgrade
 
-Start with [Get started with the Governance Kit](docs/getting-started.md). It
-covers three supported journeys using one clone-and-run command:
+Start with the installed [source-acquisition
+orientation](docs/getting-started.md). It shows how to obtain the exact stable
+canonical source and open the complete root Getting Started guide, which owns
+three supported journeys using one clone-and-run command:
 
 1. create a local Git project and install;
 2. install into an existing clean Git project; or
@@ -23,9 +25,10 @@ covers three supported journeys using one clone-and-run command:
 
 The package is not published to an npm registry. Installation and upgrade are
 read-only until the utility displays an exact plan and asks you to type
-`approve`. For detailed qualification, installation, upgrade,
-`already-current`, refusal, recovery, and predecessor evidence, use the
-consolidated [setup reference](docs/toolkit-setup.md).
+`approve`. The installed [setup troubleshooting
+orientation](docs/toolkit-setup.md) routes to the complete root reference for
+qualification, installation, upgrade, `already-current`, refusal, recovery,
+and predecessor evidence.
 
 ## How the agent activates the kit
 

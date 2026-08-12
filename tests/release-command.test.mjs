@@ -65,15 +65,15 @@ test('source-facing setup documents retain automatic release selection', async (
   const selectors = new Map([
     ['README.md', 'select the newest canonical stable annotated tag automatically\n'],
     ['.openspec-kit/README.md', 'newest canonical stable annotated tag, selected automatically\n'],
-    ['.openspec-kit/docs/getting-started.md', 'git for-each-ref --sort=-version:refname\ngit checkout --detach "$OSGK_TAG"\n'],
-    ['.openspec-kit/docs/toolkit-setup.md', 'resolve the highest stable annotated version automatically\n'],
+    ['docs/getting-started.md', 'git for-each-ref --sort=-version:refname\ngit checkout --detach "$OSGK_TAG"\n'],
+    ['docs/toolkit-setup.md', 'resolve the highest stable annotated version automatically\n'],
   ]);
   for (const [path, content] of selectors) {
     await mkdir(join(fixture, path, '..'), { recursive: true }); await writeFile(join(fixture, path), content);
   }
   await validateAutomaticReleaseSelector(fixture);
-  await writeFile(join(fixture, '.openspec-kit/docs/getting-started.md'), 'git checkout --detach v1.2.3\n');
-  await assert.rejects(() => validateAutomaticReleaseSelector(fixture), (error) => error.code === 'automatic-release-selector-missing' && error.details.missing[0] === '.openspec-kit/docs/getting-started.md');
+  await writeFile(join(fixture, 'docs/getting-started.md'), 'git checkout --detach v1.2.3\n');
+  await assert.rejects(() => validateAutomaticReleaseSelector(fixture), (error) => error.code === 'automatic-release-selector-missing' && error.details.missing[0] === 'docs/getting-started.md');
 });
 
 test('documented selector chooses the highest stable annotated tag automatically', async () => {
