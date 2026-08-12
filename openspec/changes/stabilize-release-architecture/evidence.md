@@ -54,6 +54,30 @@ corrected delivery.
   candidate resolves to the exact corrected source. Canonical publication and
   Human Acceptance remain unperformed and separately gated.
 
+## Human Acceptance 1 and Automated Evidence 4
+
+- **Human Acceptance 1:** On 2026-08-12 the owner replied `approve` to the exact
+  preview naming annotated tag `v0.3.0`, tag object
+  `89420df806ef4b7a5325b4ca09c87f92ecfb7267`, source commit
+  `e91fd322836160efe0289f0bc6161e911a910ea3`, source tree
+  `69504ec064c46c0c465122b2f594c13056cb9a3a`, canonical HTTPS remote, exact
+  non-force tag-only push, and permanent never-move/delete consequence.
+- **Canonical effect:** `git push origin
+  refs/tags/v0.3.0:refs/tags/v0.3.0` created exactly the new canonical tag. No
+  branch, package, GitHub Release, or deployment effect occurred.
+- **Automated Evidence 4:** A new normal full clone from the canonical HTTPS URL
+  discovered `v0.3.0`, detached cleanly, reported non-shallow and non-promisor
+  history, and resolved the same tag object, commit, and tree. Direct source
+  qualification returned the same exact commit/tree. Focused source,
+  installation, upgrade, `already-current`, refusal, checkpoint, cleanup, and
+  documentation tests passed from that fresh canonical clone.
+- **Limitation:** Git policy, not the ref database, supplies immutability. The
+  published supported tag must never be moved or deleted. A defect requires a
+  separately governed superseding release.
+- **Acceptance remaining:** Human Acceptance 2 remains pending for the owner's
+  final judgment that the canonical released journey and documented
+  two-document setup architecture are satisfactory.
+
 ## Release identity and source-checkpoint rule
 
 - **Automated Evidence 1 — release identity and fixed local candidate:** The
