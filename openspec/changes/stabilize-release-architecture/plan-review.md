@@ -322,3 +322,46 @@ the standalone owner objective, and proportionate. Findings 1–2 are resolved,
 no new material finding remains, and Plan Review records the plan `stable`.
 Change Execute requires a new explicit owner invocation. The future canonical
 tag push retains its separate exact Human Acceptance authority gate.
+
+## Owner-directed documentation consolidation correction
+
+- **Source:** During stable Change Review, the owner clarified that the desired
+  distributable architecture has only concise `getting-started.md` plus one
+  detailed `toolkit-setup.md`, not separate installation and upgrade guides.
+- **Changed protected meaning:** Consolidate the two focused guides and retire
+  their paths. The new guide explains source qualification, target
+  classification, installation, recognized-current upgrade, already-current,
+  approval/replay, refusal/recovery, and exact commit/tree/predecessor evidence.
+- **Preserved protected meaning:** Release creation remains project-owned in
+  `docs/release-readiness.md`; Getting Started remains concise; accepted
+  OpenSpec specs remain normative; source/tag trust, safety, authority,
+  publication, acceptance, and recovery contracts do not change.
+- **Direct consequences:** proposal, release-readiness delta, design, tasks,
+  documentation paths, link tests, distribution evidence, local candidate, and
+  Automated Evidence 3 require correction. Installation and upgrade delta
+  behavior remains unchanged.
+- **Authority and route:** the owner's exact direction authorizes this plan
+  correction and its implementation. Change Update returns to Plan Review;
+  stable review resumes Change Execute, replaces the invalidated unpublished
+  candidate after delivery proof, and returns to the originating Change Review.
+
+### Bounded Plan Review recheck
+
+- **Preflight:** automatic return from Change Update checkpoint `8f5cb25`;
+  bounded coverage because the correction changes only documentation topology,
+  links, tests, and dependent evidence while preserving all normative behavior.
+  Stage 1 is context-integrated and dispatches no reviewer.
+- **Finding:** The initial correction reopened documentation Tasks 3.5–3.6 but
+  left Tasks 4.1–4.4 complete even though validation, candidate identity,
+  evidence, and neighborhood consistency were explicitly invalidated.
+- **Disposition:** accepted and corrected within the same Update run by
+  reopening Tasks 4.1–4.4. No other plan inconsistency or new material effect
+  remains.
+- **Archive applicability:** the release-readiness wording changes only the
+  explanatory-document topology inside an existing MODIFIED requirement. All
+  applicable accepted scenarios remain; the installation and upgrade deltas
+  are unchanged. Direct comparison and strict validation pass.
+- **Stable result:** the corrected plan is complete, coherent, Apply-ready,
+  archive-applicable, and authorized for implementation. Execution returns to
+  the originating Change Review after replacing invalidated proof and the
+  unpublished local candidate. Canonical publication remains separately gated.

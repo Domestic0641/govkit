@@ -24,8 +24,9 @@ conflict with the current clone-and-run product.
 - Put the exact release operation in project-owned
   `docs/release-readiness.md` for source maintainers and agents; add no skill or
   release CLI and distribute no release-creation machinery.
-- Retain the existing distributable Getting Started, installation, and upgrade
-  documents. Update only their directly affected source-selection language.
+- Keep distributable Getting Started concise and consolidate the detailed
+  installation, upgrade, already-current, refusal, and recovery reference in
+  `.openspec-kit/docs/toolkit-setup.md`.
 - Define a non-circular initial release sequence: prove an unpublished local
   candidate tag, independently review the exact source, obtain explicit owner
   approval for one irreversible tag push, verify it from a fresh canonical
@@ -63,8 +64,8 @@ None.
 - Project-owned maintainer and agent procedure in `docs/release-readiness.md`,
   routed from root `AGENTS.md` through `docs/README.md`; no new skill or CLI.
 - Direct release-selection updates in `.openspec-kit/docs/getting-started.md`,
-  `.openspec-kit/README.md`, root `README.md`, and the existing focused
-  installation and upgrade guides only where their contracts require it.
+  `.openspec-kit/README.md`, root `README.md`, and one consolidated focused
+  setup guide whose explanations defer to accepted normative specifications.
 - Focused documentation, Git-ref, source-qualification, installation, and
   upgrade tests. The `osgk` implementation changes only if current exact source
   qualification cannot accept a detached supported-tag checkout unchanged.

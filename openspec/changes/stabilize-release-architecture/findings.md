@@ -1,5 +1,18 @@
 # Findings: stabilize release architecture
 
+## Feedback Item 1: Consolidate the distributable setup reference
+
+- **Source:** owner Direction during stable Change Review.
+- **Request:** keep concise `getting-started.md`, replace separate installation
+  and upgrade guides with one `toolkit-setup.md`, and keep accepted OpenSpec
+  specs normative.
+- **Stage 2 assessment:** accepted as a plan correction. It changes the reviewed
+  documentation architecture and delivery paths but preserves release,
+  behavior, trust, safety, authority, and roadmap meaning.
+- **Route:** Change Update -> Plan Review -> Change Execute -> originating
+  Change Review. The unpublished local candidate is invalidated because the
+  distributed payload and release documentation will change.
+
 ## Review Finding 1: Candidate tag makes the release test suite fail
 
 - **Source and severity:** isolated Change Review Stage 1; high confidence,

@@ -107,9 +107,10 @@ tag, verify the clean checkout, and invoke the root `osgk` command for a new
 project, an existing clean project, or a recognized-current installation. It
 SHALL explain that `main` is the moving development line and SHALL NOT imply
 that arbitrary current `main` is the supported release. Detailed runtime,
-qualification, installation, upgrade, and structured-diagnostic mechanics
-SHALL remain in the existing focused setup guides rather than obstructing the
-human entry path.
+qualification, installation, upgrade, already-current, refusal, recovery, and
+structured-diagnostic mechanics SHALL remain in one consolidated focused setup
+guide rather than obstructing the human entry path. Accepted OpenSpec
+specifications SHALL remain the normative behavior contracts.
 
 #### Scenario: Owner starts without a prepared source checkout
 - **WHEN** an owner follows Getting Started from the canonical repository
@@ -117,7 +118,7 @@ human entry path.
 
 #### Scenario: Human needs setup troubleshooting detail
 - **WHEN** setup fails because source, runtime, installation, or upgrade qualification is incompatible
-- **THEN** the human-facing guide explains the actionable stop and links the existing focused contract without requiring the reader to parse internal admission sequencing
+- **THEN** the human-facing guide explains the actionable stop and links the consolidated focused setup reference without requiring the reader to parse internal admission sequencing
 
 ## REMOVED Requirements
 
@@ -140,4 +141,4 @@ clone, exact-tag selection, and root `osgk` setup path.
 **Migration:** Use “Owner guidance explains release selection and agent-assisted
 setup.” Project-owned release maintainers follow
 `docs/release-readiness.md`; ordinary owners follow distributable Getting
-Started and the existing focused installation and upgrade guides.
+Started and the consolidated focused setup guide.

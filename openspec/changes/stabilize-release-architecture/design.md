@@ -113,10 +113,11 @@ It is written as executable guidance for both maintainers and agents; a new
 skill would duplicate a single-repository procedure.
 
 Distributable `.openspec-kit/docs/getting-started.md` tells an ordinary user how
-to clone, select the supported tag, and run `./osgk`. The existing focused
-installation and upgrade guides keep detailed qualification, refusal, recovery,
-and predecessor behavior. This change updates only directly affected language
-and does not merge those documents.
+to clone, select the supported tag, and run `./osgk`. One focused
+`.openspec-kit/docs/toolkit-setup.md` guide explains detailed qualification,
+target classification, installation, recognized-current upgrade,
+already-current, approval/replay, refusal/recovery, and exact source/predecessor
+evidence. Accepted OpenSpec specifications remain the normative contracts.
 
 ### Replace obsolete package-era release requirements
 
@@ -132,13 +133,11 @@ mandatory proof path.
 | --- | --- | --- | --- | --- | --- |
 | Release preparation, local candidate, review gate, exact tag push, canonical verification, and failure stops | OSGK source maintainers and agents releasing this repository | `docs/release-readiness.md` | UPDATE | Root `AGENTS.md` only if its existing docs-index route is insufficient; `docs/README.md` | Executable command inspection, local candidate evidence, canonical proof, and Human Acceptance 1 |
 | Supported source selection and development distinction | Ordinary installing/upgrading owners | `.openspec-kit/docs/getting-started.md` | UPDATE | `.openspec-kit/README.md`, root `README.md` | Documentation tests and Human Acceptance 2 |
-| Tag/commit/tree relationship in setup | Owners diagnosing source or installation qualification | `.openspec-kit/docs/toolkit-installation.md` | UPDATE | Getting Started links | Focused contract inspection and detached-checkout tests |
-| Exact incoming tag and predecessor relationship | Owners diagnosing upgrade | `.openspec-kit/docs/toolkit-upgrade.md` | UPDATE | Getting Started links | Tagged already-current and upgrade tests |
+| Detailed setup, tag/commit/tree, target classification, installation, upgrade, already-current, refusal, recovery, and predecessor evidence | Owners diagnosing setup | `.openspec-kit/docs/toolkit-setup.md` | CREATE by consolidating and retiring the two existing guides | Getting Started and kit/source indexes link | Focused contract inspection, link checks, detached-checkout, already-current, and upgrade tests |
 | Accepted behavior | Implementers and reviewers | Accepted `release-readiness`, `toolkit-installation`, and `toolkit-upgrade` specs after completion | UPDATE | Change delta specs | Strict validation and direct archive applicability |
 
-No new distributable release guide and no documentation consolidation are
-planned. Existing entry points receive only the minimum directly affected
-release-selection correction.
+No distributable release-creation guide is added. The consolidated setup guide
+is explanatory rather than a second normative behavior contract.
 
 ## Evidence Architecture
 

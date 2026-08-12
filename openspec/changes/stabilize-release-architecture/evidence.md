@@ -1,5 +1,15 @@
 # Evidence: stabilize release architecture
 
+## Evidence invalidation from owner-directed consolidation
+
+The owner-directed replacement of two focused setup guides with one
+`toolkit-setup.md` invalidates the current distributed payload/tree, local
+candidate, documentation fresh-reader observation, documentation/link tests,
+Automated Evidence 3, and any proof dependent on those paths. Exact-source CLI
+behavior and the accepted installation/upgrade behavior contracts remain
+preserved. Repeat only the invalidated evidence after stable Plan Review and
+corrected delivery.
+
 ## Release identity and source-checkpoint rule
 
 - **Automated Evidence 1 — release identity and fixed local candidate:** The
