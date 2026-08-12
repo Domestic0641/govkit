@@ -101,27 +101,25 @@
   release-route assertion and two malformed line-break expressions in the
   project-owned documentation test.
 
-## Human Acceptance 1: One-command preparation is usable — pending
+## Human Acceptance 1: One-command preparation is usable — passed
 
-Required after stable Change Review. The maintainer must judge concise phase
-timing, failure diagnostics, candidate facts, resume behavior, and the next
-gate.
+Final result and observation are recorded under Final v0.5.0 release
+acceptance.
 
-## Human Acceptance 2: Exact later publication is approved — pending
+## Human Acceptance 2: Exact later publication is approved — passed
 
-Requires separate owner approval after stable review for the exact later tag,
-tag object, commit/tree, canonical endpoint, contained command, and immutable
-consequence. This execution grants none of that authority.
+Final authority and exact immutable identity are recorded under Final v0.5.0
+release acceptance.
 
-## Automated Evidence 4: Canonical verification succeeds — pending
+## Automated Evidence 4: Canonical verification succeeds — passed
 
-Runs only after exact publication authority and a successful real tag push.
-It must use a fresh normal full canonical clone, repeat the release-check and
-setup journey, and record exact identity and limitations.
+The fresh canonical-clone and installation result is recorded under Final
+v0.5.0 release acceptance.
 
-## Human Acceptance 3: Canonical release is satisfactory — pending
+## Human Acceptance 3: Canonical release is satisfactory — passed
 
-Required after Automated Evidence 4 and before Change Complete.
+The owner's explicit verdict is recorded under Final v0.5.0 release
+acceptance.
 
 ## Published v0.4.0 release evidence
 
@@ -383,6 +381,41 @@ Required after Automated Evidence 4 and before Change Complete.
   a higher lightweight tag and an annotated prerelease. Documentation passes
   4/4 in 87 ms; distribution boundary passes 2/2 in 184 ms; strict change
   validation and diff integrity pass. No broad suite or publication was run.
+
+## Final v0.5.0 release acceptance
+
+- **Human Acceptance 1: One-command preparation is usable — passed.** The
+  owner selected minor from the displayed concrete choices and completed the
+  single interactive release journey without manual tag entry.
+- **Human Acceptance 2: Exact later publication is approved — passed.** The
+  owner answered `yes` after the command's exact publication disclosure.
+  Canonical annotated tag `v0.5.0` is tag object
+  `a2dc19eb0426998b1b298b39d57b9ded644a56b0`, which peels to commit
+  `37e9a8071fcc63dc34c478cf13bd8de9f6dd96fc` and tree
+  `38ce1a781528ad66a8c11a00bb28637fbe4a9cfa`.
+- **Automated Evidence 4: Canonical verification succeeds — passed.** A fresh
+  normal canonical clone automatically resolved `v0.5.0`, detached at commit
+  `37e9a80`, reported Node 22.22.2 and OpenSpec 1.8.0, then completed the real
+  create-and-install journey. The installed target received verified
+  checkpoint `2d7ceeea151e398792eed7f6af7d0e4fc2c0dc18` from the exact recorded
+  source commit/tree.
+- **Human Acceptance 3: Canonical release is satisfactory — passed.** The
+  owner supplied the complete fresh-install transcript and explicitly judged
+  it `pass` on 2026-08-12.
+- Limitation: the transcript proves the new-project installation path; the
+  retained focused and integration evidence covers the unchanged existing-
+  project, upgrade, refusal, recovery, and release-containment boundaries.
+
+## Completion result
+
+- OpenSpec 1.8.0 archived the accepted change transactionally as
+  `2026-08-12-streamline-release-readiness` on 2026-08-12.
+- The transaction added two reviewed requirements to the accepted
+  `release-readiness` specification, removed the active working copy, and
+  reported no warnings. No roadmap or archive-link mutation applied.
+- Strict selected-change validation passed immediately before archive. Strict
+  accepted-spec and all-change validation passed after archive; archive-path
+  inspection and diff integrity passed.
 
 ### Automatic version-selection execution
 
