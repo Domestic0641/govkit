@@ -535,7 +535,7 @@ export function verifyInstalledCheckpoint({ targetRoot, expectedParent, expected
   return { ok: true, checkpoint: head, parent, paths, stateBlob };
 }
 
-async function distributionPaths(sourceRoot, commit = 'HEAD') {
+export async function distributionPaths(sourceRoot, commit = 'HEAD') {
   const manifest = await gitText(sourceRoot, commit, '.openspec-kit/distribution.txt'); const tracked = git(sourceRoot, ['ls-tree', '-r', '--name-only', commit]).trim().split(/\r?\n/u).filter(Boolean);
   const entries = manifest.split(/\r?\n/u).filter(Boolean); if (canonicalize(entries) !== canonicalize(['.openspec-kit/', '.agents/skills/osgk-*/'])) throw coded('unsupported-distribution-manifest');
   return assertUniquePaths(tracked.filter((path) => path.startsWith('.openspec-kit/') || /^\.agents\/skills\/osgk-[^/]+\//u.test(path)).filter((path) => path !== STATE_PATH && path !== PUBLIC_PLAN_PATH));

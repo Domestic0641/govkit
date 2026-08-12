@@ -6,13 +6,13 @@ and remaining decisions. The owner normally asks for an outcome; the kit
 selects and continues the applicable lifecycle while stopping whenever human
 authority, judgment, or acceptance is required.
 
-The first usable product state is V0.1. Its package identity is
-`@domestic0641/osgk@0.3.0`; V0.1 does not imply a `0.1.0` package or tag.
+The first usable product state is V0.1. Setup uses a canonical clean full clone
+and the repository-root `osgk` command; no package or tag identity is implied.
 
 ## Install or upgrade
 
 Start with [Get started with the Governance Kit](docs/getting-started.md). It
-covers three supported journeys using one verified local package command:
+covers three supported journeys using one clone-and-run command:
 
 1. create a local Git project and install;
 2. install into an existing clean Git project; or

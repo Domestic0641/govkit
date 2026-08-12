@@ -13,7 +13,7 @@ worktree.
 | Understand the repository and distributable payload | [Root README](../README.md) |
 | Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.agents/skills/openspec-*/`](../README.md#generated-openspec-integration) |
 | Maintain the exact OpenSpec runtime, generation, and compatibility contract | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
-| Verify the first usable release candidate | [Release-readiness commands](release-readiness.md) |
+| Verify the exact source-ready setup checkpoint | [Release-readiness commands](release-readiness.md) |
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Review the completed V1 strategy | [Archived OpenSpec Governance Kit v1 roadmap](../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md) |

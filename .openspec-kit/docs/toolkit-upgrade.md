@@ -1,8 +1,8 @@
 # Upgrade a recognized current Governance Kit installation
 
-Use the verified local `osgk` package command to move one valid current
-installation to one exact incoming source release. The `osgk` CLI verifies and
-temporarily checks out its packaged source, then invokes the Toolkit Sync
+Use the canonical source checkout's root `osgk` command to move one valid current
+installation to one exact incoming source commit. The `osgk` CLI qualifies
+that clean full checkout, then invokes the Toolkit Sync
 workflow internally for assessment and apply. `osgk-toolkit-sync` is the
 agent-facing workflow name used for maintainer diagnostics; owners normally
 run the `osgk` command from the getting-started guide. This release does not
@@ -30,7 +30,7 @@ them and either recommends a route or stops safely.
   one result checkpoint in target ancestry.
 
 When complete v2 recognition succeeds and its recorded source commit and tree
-equal the incoming package, `osgk` reports `already-current` and exits
+equal the incoming source, `osgk` reports `already-current` and exits
 successfully without a mutation plan, approval prompt, write, or checkpoint.
 Matching source fields never bypass the rest of v2 recognition.
 
@@ -69,7 +69,10 @@ If assessment needs anything else, it stops unsupported instead of widening
 its reads.
 
 Assessment authorizes no write, staging, checkpoint, recovery, remote change,
-package administration, push, publication, or product work.
+package administration, push, publication, or product work. Direct-source
+qualification provides no portable artifact, tarball digest, registry
+identity, or offline bundle: trust is bound to the exact canonical clean
+checkout and its complete local object graph.
 
 ## What the upgrade plan contains
 

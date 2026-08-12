@@ -234,10 +234,10 @@ test('roadmap and change planning reuse improvement proposals without granting a
   assert.match(initiate, /advisory input rather than approved requirements, design, or authority/u);
 });
 
-test('release identity and distributed skill inventory agree', async () => {
-  const metadata = JSON.parse(await read('.openspec-kit/package/package.json'));
-  assert.equal(metadata.name, '@domestic0641/osgk');
-  assert.equal(metadata.version, '0.3.0');
+test('root setup entry point and distributed skill inventory agree', async () => {
+  assert.match(await read('osgk'), /\.openspec-kit\/bin\/osgk\.mjs/u);
+  await assert.rejects(() => read('.openspec-kit/package/package.json'), /ENOENT/u);
+  await assert.rejects(() => read('.openspec-kit/bin/pack-osgk.mjs'), /ENOENT/u);
   const skills = (await readdir('.agents/skills')).filter((name) => name.startsWith('osgk-'));
   assert.ok(skills.includes('osgk-improvement-capture'));
   for (const path of ['README.md', '.openspec-kit/README.md', '.agents/skills/osgk-manage-documentation/SKILL.md']) {

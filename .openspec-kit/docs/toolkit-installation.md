@@ -13,14 +13,15 @@ which never creates or changes a target remote.
 
 For exact commands, start with [Get started with the Governance
 Kit](getting-started.md). That guide covers a new local repository, an existing
-clean repository, and a recognized-current upgrade with one verified local
-tarball command. The utility obtains its immutable source from the packaged Git
-bundle in an owned operating-system temporary directory outside the target.
+clean repository, and a recognized-current upgrade with one clone-and-run
+command. The utility qualifies the containing source checkout directly.
+Owners use the root `osgk` command for ordinary setup; `osgk-toolkit-sync` is a
+maintainer diagnostic workflow, not a second setup entry point.
 
 ## What invoking the utility authorizes
 
-Invoking the verified local package and naming a target authorizes temporary
-source acquisition, its contained generation canary, and the bounded read-only
+Invoking the root command and naming a target authorizes direct source
+qualification, its contained generation canary, and the bounded read-only
 classifier assessment. It requires no second target-read approval. It does not
 authorize target mutation, recovery, global package administration, remote
 effects, product work, push, or publication. The utility stops at an exact
@@ -65,8 +66,15 @@ This is help, not an action. Toolkit Sync never invokes npm or changes package,
 network, cache, prefix, executable, proxy, credential, normal OpenSpec, or
 agent state. A later invocation reruns full preflight.
 
+Before object traversal, source qualification requires one canonical remote,
+an exact clean commit and tree, a full non-promisor history, required release
+evidence and predecessor objects, and no submodule or callback-capable Git
+mechanism. It rejects source/target equality or nesting. Refusal is read-only:
+the utility does not fetch, contact a registry, repair the clone, or inspect the
+target to compensate for incomplete source history.
+
 Before assessment relies on generated integration, invocation authorizes one
-contained canary under the utility's owned temporary root. It uses isolated
+contained canary under an identity-bound temporary root. It uses isolated
 OpenSpec and agent homes, no-update and telemetry settings, the selected tools,
 exact generated paths, and identity-bound no-follow cleanup. The canary writes
 neither Git repository. If any cleanup identity or type changes, cleanup stops

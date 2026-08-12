@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+exec node "$script_dir/.openspec-kit/bin/osgk.mjs" "$@"

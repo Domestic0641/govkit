@@ -1,0 +1,117 @@
+# Delivery evidence — simplify-toolkit-setup
+
+## Execution context
+
+- **Immutable reviewed-plan base:** `be7edc71396b6fc5c78f2abe48322049a3fa9a6e`.
+- **Runtime admission:** `node .openspec-kit/bin/openspec-preflight.mjs --change simplify-toolkit-setup` returned `ok: true`, OpenSpec 1.8.0, healthy Doctor, package-owned `spec-driven` schema/templates, and passing Status/Apply/Archive probes.
+- **Implementation boundary:** repository-root `osgk`, direct-source coordinator, package retirement, current user and maintainer documentation, focused tests, this evidence, and the task ledger. Accepted specs, archived records, external targets, release effects, and Human Acceptance were not mutated.
+- **Roadmap:** none; the change is standalone.
+
+## Automated Evidence 1: Direct source qualification is exact and read-only
+
+**Result: passed.** `node --test tests/osgk-bootstrap.test.mjs` exercised a
+canonical clean full clone and refusals for dirty/untracked state, wrong and
+ambiguous remote identity, shallow history, partial/promisor configuration,
+missing predecessor objects, callback-capable configuration, submodule safety,
+source/target equality, and nesting. Qualification sets `GIT_NO_LAZY_FETCH=1`
+and rejects promisor state before commit/tree/predecessor traversal.
+
+The tests compare source object counts and clean status before and after
+qualification and verify target absence. No fetch, registry command, source
+copy, source object growth, or compensating target inspection occurs. The
+fixture uses a committed direct source with the canonical remote; it is
+disposable and does not claim live-network coverage.
+
+Bounded Change Review correction added source-first coordinator ordering and a
+recording promisor upload-pack. A dirty source paired with an existing non-Git
+sentinel target returns `source-not-clean` before target Git inspection, and
+the promisor marker remains absent while source object counts remain stable.
+
+## Automated Evidence 2: The root command produces every supported outcome
+
+**Result: passed.** The focused bootstrap suite exercised create-and-install,
+clean existing-project install, v2 recognized-current upgrade,
+`already-current`, unsupported state, noninteractive cancellation, and the
+actual repository-root command. It verified clean targets, expected commit
+counts, no invented remote, exact source commit/tree, approval counts, and
+unchanged `HEAD` for `already-current`.
+
+The actual root optional-worktree scenario forwarded `--worktree-root` and
+`--worktree-ref`, preserved the primary checkout at its original `HEAD`, kept
+the registration, left the selected checkout clean, and created
+`chore: upgrade OpenSpec Governance Kit` at that checkout's `HEAD`. The shared
+Toolkit Sync suite separately verified replay, installed-state blobs, exact
+path sets, parents/trees, v1 and v2 recognition, and cleanup ownership.
+
+## Automated Evidence 3: Retained approval and failure safeguards still hold
+
+**Result: passed.** Bootstrap and Toolkit Sync tests covered blanket-approval
+refusal, missing explicit target, noninteractive refusal, both mutation gates,
+unsupported classification, source/target drift, unsafe remotes and callbacks,
+runtime preflight, terminal escaping, allowlisted failure ledgers,
+after-write partial failure, missing successful checkpoint, and
+non-destructive recovery choices. Product sentinel coverage proves bounded
+target reads. The public failure projection excludes stack, environment,
+credential, raw remote, and arbitrary error fields.
+
+After Review Finding 4, a committed direct-source root-command fixture now
+injects the representative failure immediately after installed-state write.
+It observes a dirty target plus allowlisted completed operations, changed
+paths, missing successful checkpoint, recovery choices, and no arbitrary
+private fields. Project-creation cancellation and the recording no-contact
+promisor case are also explicit coordinator tests.
+
+## Automated Evidence 4: Package retirement and documentation are coherent
+
+**Result: passed.** `.openspec-kit/bin/pack-osgk.mjs` and
+`.openspec-kit/package/package.json` are absent. Current implementation,
+configuration, tests, and user documentation contain no supported package,
+bundle, tarball, or `npm exec` setup route. Explicit retirement wording and
+negative assertions remain intentional; accepted specs and active/archived
+OpenSpec records remain lifecycle/history exceptions until Change Complete
+synchronizes the deltas.
+
+The restricted documentation packet comprised `.openspec-kit/docs/getting-started.md`,
+the installation and upgrade guides, and `docs/release-readiness.md`. Semantic
+profile `fresh-reader` selected and requested `gpt-5.6-terra` with low
+reasoning in a fresh read-only context; the host did not expose an independent
+actual model/reasoning value. The reader correctly reconstructed prerequisites,
+the explicit-target command, three routes plus `already-current`, approval and
+source-refusal boundaries, checkpoint/recovery guarantees, and next steps.
+Five bounded editorial recommendations were applied: outcome summary,
+recognized-state definition, earlier refusal stop, owner/maintainer routing,
+and release-checklist audience label. One recommendation to further hide
+maintainer terminology was dispositioned as already satisfied by the focused
+getting-started entry path. Limitation: this editorial check assessed only the
+supplied passages; automated checks own links and CLI behavior.
+
+## Validation record
+
+- `node --test tests/osgk-bootstrap.test.mjs`: 10/10 passed in the final clean-checkpoint run after bounded review correction.
+- `node --test tests/toolkit-sync.test.mjs`: 10/10 passed.
+- `node --test tests/toolkit-documentation.test.mjs tests/first-usable-release.test.mjs tests/distribution-boundary.test.mjs`: 29/29 passed.
+- `node --test tests/*.test.mjs`: 95/95 passed in 247.8 seconds from clean amended checkpoint `efa84d21242b32baf7eab805d433de2ed021bab3`.
+- `openspec validate --specs --strict --json`: passed; pre-existing informational long-requirement notices only.
+- `openspec validate --changes --strict --json`: passed.
+- `openspec validate simplify-toolkit-setup --strict --json`: passed.
+- `openspec show simplify-toolkit-setup --json --deltas-only`: five `MODIFIED` requirements present. Direct comparison remains the stable Plan Review result: installation scenario counts 6→7, 6→6, and 10→10; upgrade counts 4→5 and 2→2, with no accepted scenario loss.
+- `git diff --check`: passed.
+- `skip_specs`: absent, correctly matching changed accepted behavior and required completion sync.
+
+## Human Acceptance 1: The clone-and-run workflow is usable and safe
+
+**Status: pending after Change Review.** From a separately authorized normal
+clean clone, the owner should run the root command against one absent
+disposable project and one recognized-current disposable project, observe one
+representative cancellation and one representative safe failure, confirm the
+displayed plans and recovery choices are understandable, and confirm cleanup
+ownership. Automation and the fresh-reader result do not imply acceptance.
+No external project or Finance repository was inspected or changed during
+execution.
+
+## Completion dependency
+
+Change Complete must synchronize the delta specs, then verify that accepted
+specs no longer advertise package construction or execution. Active and
+archived records remain intentional historical evidence. Independent Change
+Review and Human Acceptance remain pending.

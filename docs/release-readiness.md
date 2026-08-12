@@ -1,47 +1,44 @@
-# Verify the first usable release candidate
+# Verify a source-ready setup checkpoint
 
-Run these checks from a clean source checkout with exact OpenSpec 1.8.0. They
-prepare evidence only within an already qualified Change Execute run. This
-checklist is not a lifecycle entry point or authority grant, and it does not
-tag, push, publish, or deploy.
+This is not an installation guide. It is release-maintainer verification after
+Change Execute has qualified the source change and evidence scope.
 
-## Verify OpenSpec and source behavior
+Run these checks from a normal clean full clone with exact OpenSpec 1.8.0.
+They prepare evidence only within an already qualified Change Execute run and
+do not tag, push, publish, deploy, build a package, or create a second package
+checkpoint.
+
+## Verify OpenSpec, source behavior, and documentation
 
 ```sh
 openspec --version
 openspec validate --specs --strict --json
 openspec validate --changes --strict --json
-test ! -e openspec/changes/strengthen-project-exploration
+node --test tests/osgk-bootstrap.test.mjs tests/toolkit-sync.test.mjs
+node --test tests/openspec-documentation.test.mjs tests/toolkit-documentation.test.mjs tests/distribution-boundary.test.mjs tests/first-usable-release.test.mjs
 node --test tests/*.test.mjs
 git diff --check
 ```
 
-The accepted specifications and every supported active change must pass. A
-known unexplained failure blocks the candidate.
+These checks cover links, the distribution boundary, direct-source
+qualification, the retained target engine, and the root command. A known
+unexplained failure blocks the checkpoint.
 
-## Verify documentation and distribution
+## Verify the immutable source checkpoint
 
-```sh
-node --test tests/openspec-documentation.test.mjs tests/toolkit-documentation.test.mjs tests/distribution-boundary.test.mjs tests/first-usable-release.test.mjs
-```
-
-These checks cover links, supported guidance, payload inventory, delivered
-skills, and the single `@domestic0641/osgk@0.3.0` identity.
-
-## Build the immutable local package
-
-After the source checks are green, create one clean `execute:` source-ready
-commit. From that immutable commit run:
+After the checks are green, create one clean `execute:` source-ready commit.
+Record its exact commit and tree, confirm the canonical remote and full
+non-promisor history, then invoke the real root command against authorized
+disposable projects:
 
 ```sh
-mkdir -p /absolute/path/to/package-output
-node .openspec-kit/bin/pack-osgk.mjs . /absolute/path/to/package-output
+git status --short
+git rev-parse HEAD HEAD^{tree}
+git rev-parse --is-shallow-repository
+./osgk '/absolute/path/to/authorized-disposable-project'
 ```
 
-Record the package name and version, source commit and tree, compatibility
-revision, inventory, bundle refs, hashes, and modes from the command result.
-Use the disposable installation procedure in
-[getting started](../.openspec-kit/docs/getting-started.md) against that exact
-tarball. The test package is bound to the source-ready commit and is not a
-publishable substitute for a package rebuilt and revalidated from the later
-final accepted/taggable commit.
+Record create/install/upgrade or `already-current`, approvals, changed paths,
+checkpoint parents and trees, installed-state blob, final clean statuses, and
+cleanup ownership. Human usability and representative cancellation/failure
+observation remain separate Human Acceptance after Change Review.
