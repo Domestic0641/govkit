@@ -32,6 +32,22 @@
   correction within the stable plan. Finish this review checkpoint, then route
   Change Execute correction back to this Change Review.
 
+### Correction delivery
+
+- **Implemented:** Both consumer surfaces now assign the documentation
+  standard only generic triggers, rubric, packet, materiality/rerun criteria,
+  advisory boundary, fallback, limitations, and evidence fields. They assign
+  exact stable-packet timing, comment disposition, correction handling, and
+  evidence location to standalone assessment and execution.
+- **Additional reader finding:** A restricted correction reader found that the
+  guide's earlier phrase “stable-packet timing” still competed with exact
+  workflow ownership. It was narrowed to “stable-packet prerequisite.”
+- **Bounded recheck:** The focused ownership assertion now covers both surfaces
+  and rejects the stale guide phrase. Twelve focused tests, strict validation,
+  and diff integrity pass. The material reader rerun found no remaining
+  comprehension failure or writing-rule violation.
+- **Status:** Review Finding 1 resolved; return to Change Review Preflight.
+
 ## Stage 1 limitations
 
 - Review was read-only against all nine delivered paths. No temporary archive

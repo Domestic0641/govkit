@@ -52,3 +52,13 @@ test('reader evidence remains advisory and profile-neutral', () => {
   assert.equal(fixtures.profile.model, 'gpt-5.6-terra');
   assert.equal(fixtures.profile.reasoning, 'low');
 });
+
+test('generic policy and workflow-specific reader ownership stay distinct', () => {
+  for (const surface of [guide, review]) {
+    assert.match(surface, /materiality and\s+rerun criteria/);
+    assert.match(surface, /generic evidence\s+fields/);
+    assert.match(surface, /Standalone\s+assessment and execution own exact stable-packet timing/);
+    assert.match(surface, /comment disposition,\s+correction handling, and evidence location/);
+  }
+  assert.doesNotMatch(guide, /defines the four triggers, stable-packet timing/);
+});

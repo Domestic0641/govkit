@@ -129,3 +129,24 @@
   Change Execute correction, then return to this Change Review.
 - **Acceptance:** Not ready while Review Finding 1 remains unresolved. Human
   Acceptance 1 remains pending and is not presented for decision yet.
+
+### Review Finding 1 correction evidence
+
+- **Changed paths:** `.openspec-kit/standards/review-and-response.md`,
+  `.openspec-kit/docs/documentation-management.md`, and
+  `tests/fresh-reader-conditional.test.mjs`.
+- **Focused check:** Twelve tests pass, including the new generic-policy versus
+  workflow-specific ownership assertion and a rejection of the stale guide
+  phrase.
+- **Validation:** Strict OpenSpec validation and `git diff --check` pass.
+- **Reader dispatch:** Required because the correction changes route ownership.
+  The `fresh-reader` profile selected and requested Codex `gpt-5.6-terra`/low;
+  actual configuration and elapsed effort were not exposed. No override or
+  fallback was used.
+- **Reader disposition:** The first correction reader accepted the review
+  standard but found the guide's generic “stable-packet timing” phrase
+  ambiguous. The phrase now says “stable-packet prerequisite.” A material
+  rerun found no remaining comprehension failure or writing-rule violation.
+- **Limitations:** The correction readers inspected only the changed ownership
+  passages and focused test. Independent Change Review must perform the bounded
+  delivery recheck before acceptance readiness.

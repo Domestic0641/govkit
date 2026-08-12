@@ -100,11 +100,13 @@ unavailable, it uses the documentation standard's labeled simulated-reader
 self-check and never claims fresh or independent observation.
 
 The [documentation standard's canonical decision rule](../standards/documentation.md#decide-when-to-check-the-writing-as-a-new-reader)
-defines the four triggers, stable-packet timing, material finding threshold,
+defines the four triggers, stable-packet prerequisite, material finding threshold,
 and rerun conditions. The [isolated-agent profile standard](../standards/isolated-agent-profiles.md)
 defines profile selection and harness mapping. The documentation standard
-continues to own the reader packet, editorial rubric, trigger, advisory
-boundary, and comment disposition.
+continues to own the reader packet, editorial rubric, triggers, materiality and
+rerun criteria, advisory boundary, fallback, limitations, and generic evidence
+fields. Standalone assessment and execution own exact stable-packet timing,
+comment disposition, correction handling, and evidence location.
 
 The recommendation report is the complete proposed change set. You may select
 one independent batch, several batches, all batches, or none; the agent does

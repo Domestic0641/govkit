@@ -399,10 +399,12 @@ relevant evidence, requested observation or decision, expected result, and
 safe alternatives. It never infers acceptance.
 
 The documentation editorial pass and conditional fresh-reader decision are
-separate editorial evidence. Their triggers, rubric, packet, timing, rerun
-conditions, evidence fields, and comment disposition remain with the
-[documentation standard](documentation.md); it is never Roadmap, Plan, or
-Change Review Stage 1.
+separate editorial evidence. Their triggers, rubric, packet, materiality and
+rerun criteria, advisory boundary, fallback, limitations, and generic evidence
+fields remain with the [documentation standard](documentation.md). Standalone
+assessment and execution own exact stable-packet timing, comment disposition,
+correction handling, and evidence location. This evidence is never Roadmap,
+Plan, or Change Review Stage 1.
 
 ## Preserve workflow history
 
