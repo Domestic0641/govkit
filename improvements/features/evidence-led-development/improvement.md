@@ -71,6 +71,51 @@ not evidence that the current normative record contract is incomplete.
 The investigation started at checkpoint `6981e4f` and excluded unrelated
 working-tree state.
 
+The completed `make-fresh-reader-conditional` change now supplies the planned
+final pre-clarification baseline. Its first restricted Fresh Reader caught an
+ambiguous isolation and fallback permission and a required rerun confirmed the
+correction. The later lifecycle review independently found a contradictory
+generic-policy owner, and owner feedback subsequently added omitted link-
+usability and protected-planning safeguards. These are complementary detection
+results: the reader, lifecycle review, and owner observation each found a
+different problem, so no one evidence source established completeness.
+
+The completed change also provides stronger outcome evidence than the earlier
+pilot. An implementation-authority-blind evaluation passed nine of nine
+request-to-outcome walkthroughs and seven of seven relevant static tests. A
+blinded repository-derived comparison found measurable improvement in six of
+eight pairs, two ties, no regressions, improved the selected best versions to
+29 of 29 comprehension answers, and improved seeded link-defect recall from
+zero of two to two of two without observed false-positive or unnecessary-
+expansion increases. This supports measured comparison of guidance revisions.
+It does not establish causal attribution to the workflow: one evaluator was
+used, some revisions bundled several edits, the original pilot packets were
+unavailable, and runtime cost, repeated-agent reliability, actual model
+configuration, and unavailable-reader behavior were not measured.
+
+Other recent completed changes reinforce the same evidence discipline:
+
+- `make-protected-confirmations-adaptive` passed automated checks and
+  independent review before owner feedback still exposed assessment-order,
+  terminology, and duplicated-ownership defects. Its record demonstrates why
+  a clean pass and a later correction must remain distinguishable rather than
+  being compressed into one success claim.
+- `stabilize-release-architecture` found during Change Review that a
+  disposable fixture inherited a real release tag, invalidating focused and
+  complete-suite claims until the fixture and dependent evidence were
+  replaced. This is direct evidence that proof depends on the correctness of
+  its represented environment.
+- `streamline-release-readiness` observed a 115-test repository suite taking
+  approximately 207–215 seconds while integration fixtures dominated the
+  cost. That evidence supports the related proportional-test investigation,
+  not a conclusion that every expensive test is unjustified.
+
+Together, these records strengthen the presentation diagnosis without proving
+a missing normative review contract. They show why evidence records should
+identify what each check could observe, which claim a later finding
+invalidated, what proof remained applicable, and why a stronger causal
+explanation is or is not supported.
+
 Existing workflows provide partial foundations:
 
 - Improvement Capture may investigate read-only evidence and preserve an
@@ -240,22 +285,24 @@ operation.
 
 ## Recommendation and likely value
 
-Complete `make-fresh-reader-conditional` before implementing review-trace
-clarification. That change is already Plan-Reviewed and Apply-ready, changes
-Fresh Reader evidence and review guidance, and should remain independently
-provable rather than absorb broader traceability work. Its completed review
-records can serve as the final pre-clarification baseline.
-
-Next, make one behavior-preserving documentation correction: add the canonical
+Initiate one narrow standalone change that adds the canonical proportional
 trace example to the existing review guidance without adding a schema,
 registry, artifact, identifier system, score, or new lifecycle obligation.
-Then observe three to five representative reviews under both the completed
-conditional Fresh Reader contract and the clarified trace guidance. Include a
-clean first pass, an implementation-only correction, a plan-changing
-correction, an owner Feedback Item, and a case with invalidated evidence or
-Human Acceptance where available. For every accepted genuine defect, check
-whether Stage 2 records the supported failure chain, earlier detection gap,
-and causal confidence without inventing an unsupported root cause.
+Keep the result distinct from `operational-documentation-architecture`, which
+owns canonical placement and consumer relationships, and from
+`proportional-test-evidence-architecture`, which owns the cost and design of
+proof infrastructure. The trace clarification should change neither review
+authority nor the existing ownership of `plan-review.md`, `findings.md`, and
+`evidence.md`.
+
+After that clarification is reviewed and accepted, observe three to five
+representative reviews under both the completed conditional Fresh Reader
+contract and the clarified trace guidance. Include a clean first pass, an
+implementation-only correction, a plan-changing correction, an owner Feedback
+Item, and a case with invalidated evidence or Human Acceptance where
+available. For every accepted genuine defect, check whether Stage 2 records
+the supported failure chain, earlier detection gap, and causal confidence
+without inventing an unsupported root cause.
 
 Escalate to bounded workflow normalization only if at least two representative
 post-clarification cases omit a currently required material fact, lose the
