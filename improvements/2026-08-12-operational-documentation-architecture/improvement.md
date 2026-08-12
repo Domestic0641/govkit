@@ -63,6 +63,27 @@ prove the frequency or cost of every alleged corpus problem. A future plan
 should verify representative current examples before selecting exact workflow
 or test changes.
 
+The completed `make-protected-confirmations-adaptive` change supplies one
+bounded representative case. Its initial delivery checkpoint `85b4461`
+changed 14 files with 423 insertions and 53 deletions, yet later owner feedback
+was still needed to:
+
+- move protected-meaning confirmation after the assessment that determines
+  whether such confirmation is required;
+- distinguish durable writes from protected meaning and consolidate repetitive
+  canonical requirements; and
+- keep Plan Review, Change Review, and other phase wrappers as thin consumers
+  of shared rules while retaining only their unique lifecycle behavior.
+
+The corrective checkpoint `e03da21` changed 12 files with 114 insertions and
+80 deletions. Focused checks passed 33/33, the full suite passed 103/103,
+strict OpenSpec validation and `git diff --check` passed, and a fresh-reader
+check found no material defect. This demonstrates that ordinary local review
+and passing automation can coexist with avoidable rule-ownership, ordering,
+and consumer-duplication defects that owner feedback must later unwind. It is
+one repository case, not a frequency or cost estimate, and it does not prove
+that automation, a new artifact, or mandatory full-corpus review is needed.
+
 ## Exploration, ideas, and options
 
 The smallest credible approach is to strengthen the existing documentation
@@ -99,7 +120,9 @@ Initiate one bounded future change that operationalizes the existing
 documentation architecture rather than replacing it. The plan should:
 
 1. require an explicit canonical-owner and directly affected consumer decision
-   for materially changed shared concepts;
+   for materially changed shared concepts during planning and governing review,
+   before confirmation wording or repeated consumer prose spreads across the
+   documentation neighborhood;
 2. require proportional consideration of deletion, reduction, or consolidation
    alongside additions and updates;
 3. define the boundary between a necessary local invariant and a linked
