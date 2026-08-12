@@ -173,3 +173,37 @@ and add no external effect. Review has no implementation authority. Recommend
 one bounded Change Execute correction, then automatic bounded Change Review;
 repeat the fast timing, focused inventory checks, and only evidence invalidated
 by the selected tier-boundary correction.
+
+### Consolidated tier-completeness remediation return
+
+- **Review Finding 5:** corrected. The clone-heavy release-command test file
+  now belongs to integration; the fast tier passes 80/80 in 18.78 seconds.
+- **Review Finding 6:** corrected. The focused inventory test reads the actual
+  repository `tests/*.test.mjs` set and requires exact equality with the
+  disjoint tier union and release schedule.
+- **Changed paths:** `scripts/test-inventory.mjs`,
+  `tests/release-command.test.mjs`, this findings record, and `evidence.md`.
+  Protected plan meaning and roadmap state remain unchanged.
+- **Evidence:** focused release tests pass 8/8 in 3.09 seconds; default tests
+  pass 80/80 in 18.78 seconds. The owner stopped the integration rerun before
+  completion, so bounded review must not claim a new complete integration
+  result.
+- **Return:** automatic bounded Change Review, limited to the corrected tier
+  boundary, repository-derived completeness assertion, and available evidence.
+
+### Bounded tier-completeness review result
+
+- Review Findings 5–6 are verified corrected by direct inspection and the
+  completed focused/default evidence. The 15 repository test files are mapped
+  exactly once; clone-heavy release cases are integration-only; release
+  composition remains fast then integration with no omission or overlap.
+- The corrected default feedback loop is stable at 80/80 in 18.78 seconds.
+  The separately executed release-command file passes 8/8 in 3.09 seconds.
+- Owner direction stopped the integration rerun, so review preserves rather
+  than replaces the earlier integration evidence. This limitation does not
+  reopen either corrected defect, but a later release checkpoint must still
+  run the integration tier and disposable candidate journey before any
+  publication decision.
+- No new defect, plan change, roadmap effect, publication authority, or
+  canonical effect is identified. Human Acceptance 1 is ready; publication
+  and final acceptance gates remain pending.

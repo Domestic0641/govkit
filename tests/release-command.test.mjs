@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
@@ -24,6 +24,11 @@ after(async () => { await rm(root, { recursive: true, force: true }); });
 test('inventory contains every test once and rejects duplicate scheduling', async () => {
   const scheduled = RELEASE_CHECKS.flatMap((phase) => phase.args[0] === '--test' ? phase.args.slice(1) : []);
   assert.deepEqual(scheduled, [...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]); assert.deepEqual(scheduled, REQUIRED_TEST_FILES); assert.equal(new Set(scheduled).size, scheduled.length);
+  const repositoryTests = (await readdir(join(process.cwd(), 'tests')))
+    .filter((name) => name.endsWith('.test.mjs'))
+    .map((name) => `tests/${name}`)
+    .sort();
+  assert.deepEqual([...scheduled].sort(), repositoryTests);
   await assert.rejects(() => runChecks(process.cwd(), { checks: [{ name: 'duplicate', command: process.execPath, args: ['--test', ...REQUIRED_TEST_FILES, REQUIRED_TEST_FILES[0]] }], output() {} }), /release-check-inventory-invalid/u);
 });
 

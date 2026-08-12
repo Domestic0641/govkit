@@ -221,3 +221,22 @@ Required after Automated Evidence 4 and before Change Complete.
   rather than the repository's actual `tests/*.test.mjs` set.
 - Human Acceptance remains pending. The correction route is one bounded Change
   Execute invocation followed by automatic bounded Change Review.
+
+## Tier-completeness remediation
+
+- Review Finding 5 is corrected by moving
+  `tests/release-command.test.mjs`, whose fixtures repeatedly create and clone
+  repositories, from the fast tier to integration. No test was removed, and
+  the release workflow still composes both tiers exactly once.
+- Review Finding 6 is corrected by deriving the repository test set from
+  `tests/*.test.mjs` in the focused inventory case and requiring exact sorted
+  equality with the two-tier union, in addition to the existing overlap and
+  release-composition checks.
+- Focused release tests pass 8/8 in 3.09 seconds. The corrected default suite
+  passes 80/80 in 18.78 seconds, improving on 21.71 seconds and remaining below
+  the 30-second reference target.
+- The integration rerun was stopped on explicit owner direction before its
+  final TAP summary. No integration result is claimed from that interrupted
+  run; the earlier 27/27 result remains historical evidence for the unchanged
+  heavyweight files, while the moved release file is covered by the focused
+  8/8 result above.
