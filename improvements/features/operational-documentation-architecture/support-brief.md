@@ -123,6 +123,176 @@ and local invariants rather than leaving both complete explanations.
 A consumer keeps the one constraint needed before it can safely follow a
 canonical procedure. The full procedure remains with its owner.
 
+## Representative improvement-proposal consolidation
+
+The improvement-proposal documents provide a bounded case for applying the
+candidate operating model. Their intended ownership split is:
+
+| Knowledge | Complete owner | Consumer treatment |
+| --- | --- | --- |
+| Accepted improvement behavior | `improvement-reporting` specification | Standards and skills implement it; owner documentation does not restate it as procedure. |
+| Shared packet and lifecycle procedure | A focused improvement-proposal standard | Capture, Roadmap Develop, Change Initiate, and the documentation map link the exact relevant anchors. |
+| Owner journey and decisions | Owner-facing improvement-proposal guide | README and documentation index route people here. |
+| Proposal content shape | Proposal, evidence, and support-brief templates | Guide and Capture link rather than reproduce their full contents. |
+| Investigation, review, capture, fidelity, and optional Kit submission | Improvement Capture | The shared standard supplies common packet rules; Capture keeps only its action-specific sequence. |
+| Portfolio comparison and strategic adoption | Roadmap Develop | Retains only roadmap-specific selection, decision, locator, and strategy effects. |
+| Evidence reuse and standalone change adoption | Change Initiate | Retains only planning-specific relevance, revalidation, locator, and plan effects. |
+| Confirmation, review, minimum sufficiency, documentation, and checkpoints | Existing shared standards | The improvement standard and skills link them instead of creating improvement-specific copies. |
+
+The shared standard should be organized for agent use in this order:
+
+1. purpose and advisory authority boundary;
+2. classification and likely ownership;
+3. packet identity, topology, content, and privacy;
+4. relevance, duplicates, and relationship inspection;
+5. active, enhanced, deferred, adopted, and terminal states;
+6. the complete disposition transition and failure recovery;
+7. workflow-specific consumer responsibilities; and
+8. validation, evidence, and links to shared Operations and documentation
+   rules.
+
+The owner guide should instead use progressive disclosure:
+
+1. when and why to request Improvement Capture;
+2. the conversational investigation and recommendation;
+3. what the packet contains and where it lives;
+4. the exact owner approval and authority boundary;
+5. what happens after capture, including enhancement and deferral; and
+6. adoption, rejection, resolution, duplication, supersession, and archival,
+   followed by templates and the deeper agent reference.
+
+Safety, permission, prerequisite, scope, or stop information required before a
+consumer can act remains as a short local invariant. Internal filesystem order,
+fidelity recovery, checkpoint mechanics, and the full disposition procedure do
+not belong in the owner journey merely because owners need to know the outcome.
+
+## Candidate acceptance plan
+
+The future OpenSpec plan should turn these into stable evidence and acceptance
+labels. Exact commands and fixtures remain planning decisions.
+
+### Automated Evidence 1: Canonical ownership and thin consumers
+
+Inspect the standard, guide, templates, documentation map, and three consuming
+skills. Structural checks should establish that:
+
+- one shared standard contains the complete classification, topology, state,
+  relevance, adoption, disposition, cleanup, and improvement-specific
+  validation rules;
+- each consumer links the exact anchor it uses and retains its unique local
+  responsibility and any prerequisite needed before following that link;
+- the owner guide links the standard for deeper agent detail but does not carry
+  complete mutation, recovery, or checkpoint procedure; and
+- no second document presents itself as the complete owner of the same rule.
+
+The expected result is one canonical owner per shared concept with no broken
+links, no missing local safety invariant, and a demonstrable reduction in
+duplicated normative procedure. Tests should protect relationships and
+behavior rather than freeze incidental English prose or impose a line-count
+quota.
+
+### Automated Evidence 2: Improvement Capture behavior
+
+Use controlled representative packets or agent walkthroughs to verify that the
+refactored Capture route still:
+
+- classifies feature, bug, documentation, and usability observations by
+  intended result;
+- resolves project, Governance Kit, or unresolved ownership without forcing a
+  destination;
+- detects cross-class slug collisions and recommends enhancement for a
+  duplicate or reinforcing observation;
+- inspects only relevant proposals and credible roadmap relationships;
+- sanitizes sensitive evidence and states reproducibility limitations;
+- performs proportional context-integrated review without dispatching an
+  isolated reviewer;
+- requests exact capture approval before writing and grants no later lifecycle
+  authority;
+- writes the agreed packet and optional support only, verifies fidelity, and
+  stops later effects on mismatch; and
+- preserves the separately authorized Kit draft-PR gate.
+
+Every scenario should assert the observable outcome and prohibited effects,
+not merely that a skill contains a phrase.
+
+### Automated Evidence 3: Roadmap and change adoption behavior
+
+Exercise the two consumers that adopt proposals:
+
+- Roadmap Develop compares only the named or criterion-bounded relevant set,
+  proposes rather than infers adoption, archives an adopted intact packet with
+  its roadmap locator, and leaves deferred or unrelated packets active.
+- Change Initiate revalidates advisory evidence, treats the change plan as
+  canonical detailed meaning, archives an authorized standalone adoption with
+  its change locator, and does not treat the packet as an approved plan.
+
+For both routes, verify cross-class and archive-destination collision stops,
+complete disposition records, directly affected links, removal and absence of
+the exact active source directory, safe failure on nonempty or undeletable
+residual state, and no false success or checkpoint.
+
+### Automated Evidence 4: Contract and repository integrity
+
+- Run strict OpenSpec validation and directly compare any delta with every
+  affected accepted requirement and scenario.
+- Run focused improvement-organization, distribution-boundary, documentation-
+  link, and Markdown-structure checks.
+- Verify the new standard is included in the distributable payload and linked
+  from the documentation map, owner guide, and relevant indexes.
+- Confirm templates and existing active and archived packet topology remain
+  compatible unless the approved plan explicitly changes them.
+- Run `git diff --check` and the proportionate broader suite selected from the
+  actual affected consumers.
+
+### Documentation Evidence 1: Three-lens architecture review
+
+Review the stable documentation neighborhood through completeness and
+correctness, writing quality and audience effectiveness, and organization and
+document relationships. The expected result is:
+
+- the shared standard is complete enough for an agent to execute the common
+  contract;
+- the owner guide is understandable without exposing unnecessary internal
+  machinery;
+- each skill can reconstruct its route from local context plus the linked
+  standard; and
+- terminology, links, templates, specs, and consumer responsibilities remain
+  coherent without conflicting owners.
+
+Because these are route- and permission-heavy agent instructions, apply the
+documentation standard's conditional Fresh Reader decision after the packet is
+stable. Give the reader representative compatible and incompatible Capture,
+Roadmap adoption, Change adoption, deferral, collision, and failed-disposition
+requests. Require it to identify the owner, prerequisite, permitted effect,
+route, and stop. Treat the reader as comprehension evidence, not architectural
+authority.
+
+### Human Acceptance 1: Owner journey remains usable
+
+From the owner-facing guide alone, an owner should be able to explain:
+
+1. when to request an improvement proposal;
+2. what the agent will investigate and recommend;
+3. what files may be captured and where;
+4. what exact approval is requested;
+5. what capture does not authorize;
+6. how enhancement and deferral differ from disposition; and
+7. how later roadmap adoption, change adoption, rejection, resolution,
+   duplication, supersession, and archival affect the packet.
+
+Acceptance passes only when the journey is easy to find and answer without
+reading agent skills or the complete shared standard. Links to templates and
+deeper procedural reference must still work.
+
+### Human Acceptance 2: Maintainer confidence in the refactor
+
+After reviewing the structural, scenario, and Fresh Reader evidence, the owner
+confirms that shared rules have one clear owner, the three skills retain their
+distinct responsibilities, no safety-critical local invariant was removed,
+the owner guide serves its human audience, and the Improvement Capture workflow
+still produces and preserves a correct advisory packet without accidental
+lifecycle authority.
+
 ## Options and trade-offs
 
 - **Rely on current principles and periodic cleanup.** This adds no workflow

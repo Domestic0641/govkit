@@ -83,6 +83,28 @@ and consumer-duplication defects that owner feedback must later unwind. It is
 one repository case, not a frequency or cost estimate, and it does not prove
 that automation, a new artifact, or mandatory full-corpus review is needed.
 
+The current improvement-proposal corpus supplies a second representative case.
+Direct inspection found the complete packet lifecycle spread across the
+owner-facing improvement guide, Improvement Capture, Roadmap Develop, Change
+Initiate, the documentation map, shared standards, and the accepted
+`improvement-reporting` specification. The owner guide repeats agent-facing
+review, fidelity, checkpoint, collision, disposition, cleanup, and submission
+procedure. Capture repeats much of that material, while Roadmap Develop and
+Change Initiate each repeat packet selection, adoption, archive, cleanup, and
+failure behavior. The recent empty-source-directory correction made this
+especially visible by adding the same closure sequence to all three skills and
+the human guide.
+
+This is an ownership and audience problem, not evidence that any one current
+rule is unnecessary. The accepted specification should remain the behavioral
+contract, but it is not the best runtime procedural owner. Improvement Capture
+should retain capture-specific investigation and authoring, but another action
+skill should not be the shared owner used by Roadmap Develop and Change
+Initiate. The human guide should explain the owner's end-to-end journey and
+decisions without carrying internal mutation and checkpoint procedure. A
+focused shared improvement-proposal standard is therefore the strongest
+candidate owner for the common agent contract.
+
 ## Exploration, ideas, and options
 
 The smallest credible approach is to strengthen the existing documentation
@@ -110,6 +132,27 @@ Deterministic phrase assertions remain useful when exact wording is itself a
 contract. Structural facts should be derived from manifests, patterns,
 configuration, or canonical sources where practical.
 
+For the improvement-proposal case, the candidate shared standard would own:
+
+- advisory authority and non-promotion boundaries;
+- classification, likely ownership, packet identity, topology, and privacy;
+- relevance, duplicate, active/deferred/disposition, and adoption rules;
+- the complete archive transition, including collision, intact-move, link,
+  disposition-record, source-removal, residual-state, and success conditions;
+  and
+- improvement-specific validation expectations and the responsibilities of
+  each consuming workflow.
+
+The owner-facing guide would keep the human journey: when to request Capture,
+what the agent investigates, what the owner approves, what the packet contains,
+what capture does not authorize, and what later dispositions mean. Improvement
+Capture would retain investigation, proportional same-context review, capture
+confirmation, authoring, fidelity, and the optional Kit draft-PR route.
+Roadmap Develop would retain portfolio comparison and strategic adoption;
+Change Initiate would retain evidence reuse and standalone change adoption.
+Each consumer would state only the local invariant needed before following the
+shared standard.
+
 See the [support brief](support-brief.md) for scenarios, trade-offs, possible
 phasing, and the deferred consolidation boundary.
 
@@ -130,7 +173,12 @@ documentation architecture rather than replacing it. The plan should:
    Manage Documentation profile without creating another lifecycle phase; and
 5. establish testing guidance that protects canonical ownership, consumer
    relationships, derivable structural facts, and behavior without banning
-   justified exact-prose assertions.
+   justified exact-prose assertions; and
+6. use the improvement-proposal corpus as a bounded representative
+   consolidation: evaluate a shared improvement-proposal standard as the
+   complete agent owner, reorganize the owner-facing guide around the owner
+   journey, and make Capture, Roadmap Develop, and Change Initiate thin
+   workflow-specific consumers.
 
 This should reduce coordinated restatement, stale copies, and maintenance cost
 while preserving safety-critical local context and discoverability. The
@@ -139,6 +187,14 @@ perform occasional manual cleanups. That avoids workflow change but does not
 make consumer disposition or release-level architecture assessment routine,
 so the bounded operational enhancement is preferable if planning confirms
 representative present failures.
+
+Acceptance must prove both documentation quality and retained workflow
+behavior. Structural checks alone are insufficient. The future plan should
+combine canonical-owner and link assertions, controlled scenario walkthroughs
+for Capture and both adoption routes, strict OpenSpec and repository-link
+validation, proportional documentation-neighborhood review, and human
+acceptance of the owner journey. The support brief defines candidate tests and
+their expected results.
 
 ## Related proposals and roadmap fit
 
@@ -176,3 +232,8 @@ not automatic implementation scope. Exact labels, workflow fields, tests,
 compatibility effects, and sweep triggers remain planning decisions. Claims of
 current duplication or audience leakage require bounded verification before
 they become accepted plan premises.
+
+The proposed improvement standard is a candidate planning result, not a new
+authority layer, lifecycle owner, or substitute for accepted specifications.
+The acceptance scenarios are advisory planning input and do not mark a future
+delivery accepted in advance.
