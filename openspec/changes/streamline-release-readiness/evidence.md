@@ -149,3 +149,37 @@ Required after Automated Evidence 4 and before Change Complete.
 - Review Findings 1–4 are implemented without a real canonical effect. The
   earlier one-command timing remains evidence for the unchanged unique full
   inventory; final complete-suite timing is repeated for bounded review.
+
+### Concurrent-overlap limitation
+
+- After working checkpoint `5824e85`, concurrent commits `6981e4f` and
+  `5efa8f2` became dependent commits and moved
+  `improvements/features/evaluated-writing-quality/` into the archive without
+  updating `tests/improvement-organization.test.mjs`.
+- A fresh repository-wide diagnostic on the new `HEAD` is 113/115: only
+  “active improvement packets use the reviewed two-class migration” and
+  “migration-affected repository-relative Markdown targets resolve” fail for
+  that absent old path. This change does not own those files or claims.
+- The last full suite at the release working checkpoint passed 115/115. The
+  remaining release-owned timeout stabilization changes only the bounded wait
+  from 30 ms to 1,000 ms so heavily parallel runs observe the child output
+  before termination; it retains event-triggered immediate response and a
+  bounded missing-prompt timeout.
+- Release-focused, documentation, strict OpenSpec, and diff-integrity evidence
+  remain separable. The dependent commits prevent amendment, so Operations
+  requires one consolidated successor for this final correction/evidence.
+
+## Bounded Change Review — blocked by concurrent evidence dependency
+
+- Working delivery: `5824e85`; consolidated successor: `30e1a42`.
+- Focused release, release-documentation, and distribution checks pass 14/14.
+  Strict accepted specs and all changes pass. `git diff --check` passes.
+- Review Findings 1–4 are corrected and no new release-owned defect remains.
+- Human Acceptance is not presented because the current complete-suite phase
+  is red from the two precisely attributed concurrent improvement tests. A
+  real current-HEAD `./osgk-release <tag>` must and does stop before local tag
+  transfer on that failure.
+- Required resume evidence after the concurrent owner restores coherence:
+  rerun 115/115 (or the then-current unique inventory), execute one disposable
+  one-command tagged-clone preparation, confirm exact local tag identity and
+  cleanup, and verify no canonical effect. All other proof is preserved.

@@ -74,6 +74,6 @@ test('nonzero push result reconciles an accepted immutable remote effect', async
 
 test('prompt harness responds immediately and exposes timeout, exit, and cleanup diagnostics', async () => {
   const prompt = await runAtPrompt(process.execPath, ['-e', 'process.stdout.write("Ready: ");process.stdin.once("data",()=>process.exit(0))'], { prompt: 'Ready: ', response: 'yes', timeoutMs: 1000 }); assert.equal(prompt.status, 0); assert.equal(prompt.responded, true);
-  await assert.rejects(() => runAtPrompt(process.execPath, ['-e', 'process.stdout.write("waiting");setInterval(()=>{},1000)'], { prompt: 'Never: ', response: 'yes', timeoutMs: 30 }), (error) => error.message === 'prompt-timeout' && error.output === 'waiting' && error.cleanup === 'process-group-exited');
+  await assert.rejects(() => runAtPrompt(process.execPath, ['-e', 'process.stdout.write("waiting");setInterval(()=>{},1000)'], { prompt: 'Never: ', response: 'yes', timeoutMs: 1000 }), (error) => error.message === 'prompt-timeout' && error.output === 'waiting' && error.cleanup === 'process-group-exited');
   const exited = await runAtPrompt(process.execPath, ['-e', 'process.exit(4)'], { prompt: 'Never: ', response: 'yes', timeoutMs: 1000 }); assert.equal(exited.status, 4); assert.equal(exited.responded, false);
 });
