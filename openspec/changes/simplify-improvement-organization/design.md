@@ -3,7 +3,9 @@
 See `proposal.md` for motivation. Active proposals currently occupy eight dated
 top-level folders under `improvements/`; capture guidance, templates, standards,
 skills, and tests encode that convention. Archived packets already use dated
-folders and must remain stable.
+folders and must retain their identity, dates, disposition meaning, and
+non-link historical content. Archive-held link targets may be repaired only
+when an active packet move would otherwise break navigation.
 
 ## Goals / Non-Goals
 
@@ -19,7 +21,7 @@ folders and must remain stable.
 
 - Adding a generic taxonomy or configurable class registry.
 - Introducing `maintenance`, `documentation`, or `usability` folders.
-- Reorganizing existing archive history.
+- Reorganizing existing archive history or rewriting its non-link content.
 - Adopting any migrated packet into a roadmap or change.
 
 ## Decisions
@@ -50,8 +52,9 @@ owner and status remain unchanged.
 The adopting or dispositioning workflow moves an intact active packet to the
 existing flat archive using the disposition date. It preserves classification
 in the packet and records date, authority, disposition, and destination in
-`disposition.md`. Existing archives are historical records and remain
-untouched.
+`disposition.md`. Existing archives retain their identity, dates, disposition
+meaning, and non-link historical content; only link targets broken by the
+active migration may be repaired.
 
 ### Migrate the current active set explicitly
 
@@ -94,7 +97,8 @@ invent local variants.
   collision.
 - **Move loses content or breaks links** -> Inventory sources, destinations,
   file hashes or equivalent lossless evidence, and inbound/outbound links
-  before the move; verify them afterward and stop on any mismatch.
+  before the move; resolve every repository-relative Markdown target after the
+  move, including links held in archived packets, and stop on any mismatch.
 - **Date provenance becomes unclear** -> Use the disposition date in both the
   archive path and disposition record; do not preserve capture date as active
   identity.
@@ -110,7 +114,8 @@ invent local variants.
 2. Update canonical capture, template, guide, map, and disposition contracts,
    then their thin workflow consumers.
 3. Move the eight packets according to the reviewed mapping, update metadata
-   and links, and verify losslessness and absence of stale active paths.
+   and links, repair only archive-held targets broken by those moves, and
+   verify losslessness and absence of stale live active paths.
 4. Update focused structural and documentation tests; run strict OpenSpec,
    link, distribution, full Node, and diff checks.
 5. Roll back the complete in-scope change if collision, content mismatch, or
@@ -132,8 +137,9 @@ old active paths are absent.
 Run focused Improvement Capture, documentation, roadmap-consumer, distribution,
 and link checks. They must prove that capture discloses the selected class and
 date-free path, documentation/usability use the intent test, archival adds the
-disposition date, existing archives remain unchanged, and no stale active-path
-contract or broken repository-relative link remains.
+disposition date, existing archive identity, dates, disposition meaning, and
+non-link content remain unchanged, and no stale live active-path contract or
+broken repository-relative link remains.
 
 ### Automated Evidence 3: OpenSpec and repository validation pass
 

@@ -143,3 +143,18 @@ returns automatically to Plan Review and grants no implementation authority.
 
 The plan is stable and Apply-ready. Review authorizes no execution, migration,
 accepted-spec synchronization, archive, push, publication, or external effect.
+
+### Change Review correction return
+
+Completed-delivery Change Review at execution checkpoint `5a4e164` accepted
+Review Finding 1 (broken links inside migrated packets) and Review Finding 2
+(the contradiction between unconditional archive preservation and link
+integrity). Owner approval authorized the exact correction sequence. Change
+Update now permits only archive-held link-target repairs required by the eight
+reviewed moves while preserving archive identity, dates, disposition meaning,
+and all non-link historical content. It also makes repository-relative
+Markdown target resolution an explicit task and proof obligation. There is no
+roadmap effect, accepted-spec change, new classification, or broader archive
+rewrite. Tasks 2.3, 3.2, 4.1, and 4.2 return to pending until corrected delivery
+and proof exist. This packet returns automatically to Plan Review and grants no
+implementation, acceptance, completion, archive, push, or publication effect.

@@ -19,3 +19,27 @@
 Both findings are accepted as one dependency-closed correction batch. Delivery is not acceptance-ready. Human Acceptance 1 and 2 remain pending and were not presented because the blocking link and plan defects must be corrected first. The isolated reviewer was selected and requested as Codex `gpt-5.6-sol` medium from a producer resolved as `gpt-5.6-sol` low; the actual agent reported the requested model and reasoning. Its review was read-only and covered the frozen delivery commit.
 
 The unrelated untracked `openspec/changes/streamline-release-readiness/` directory appeared after the delivery checkpoint. It does not invalidate the commit-anchored review result, but Operations forbids amending the `execute:` checkpoint while unrelated dirt exists. These review records therefore remain uncommitted, and the current run stops before Change Update until the overlap is removed or separately checkpointed by its owner.
+
+## Bounded Plan Review after Findings 1-2
+
+- **Preflight:** Automatic return from Change Update checkpoint `f019384`;
+  bounded, context-integrated Verification against stable plan baseline
+  `acce472` and the accepted correction packet above.
+- **Finding 1 plan coverage:** Resolved. Tasks 2.3, 3.2, 4.1, and 4.2 are
+  pending and now require repaired active-packet targets plus a focused
+  repository-relative Markdown resolver before completion claims can return.
+- **Finding 2 plan coverage:** Resolved. Proposal and design authorize only
+  archive-held link-target repairs necessitated by the reviewed active moves,
+  while preserving archive identity, dates, disposition meaning, and non-link
+  historical content. This is the smallest complete reconciliation and grants
+  no broader archive rewrite.
+- **Behavior and roadmap:** Delta specifications are unchanged; the earlier
+  direct accepted-scenario comparison remains applicable. The correction adds
+  no accepted behavior, class, external effect, or roadmap consequence. The
+  standalone relationship remains exact.
+- **Validation and result:** OpenSpec 1.8.0 compatibility preflight, Status,
+  strict validation, schema-reported nested paths, and `git diff --check`
+  pass. The corrected plan is stable and Apply-ready with 8/12 tasks complete.
+  Existing execution authority covers the exact within-plan remediation, which
+  must return automatically to the originating Change Review. Human Acceptance
+  1-2 remain pending.

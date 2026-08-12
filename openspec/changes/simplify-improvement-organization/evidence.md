@@ -26,3 +26,17 @@
 
 - **Status:** Pending post-review owner observation.
 - **Prepared observation:** Preview moving one selected active packet intact to `archive/2026-08-12-<short-description>/` and adding `disposition.md`. Compare the 14-file migrated inventory and repaired roadmap link with Automated Evidence 1, and inspect that the five pre-existing archive packets have no diff. The preview date represents disposition time; automation and this preparation do not constitute acceptance.
+
+## Change Update after Review Findings 1-2
+
+- **Status:** Corrected plan pending Plan Review. The correction authorizes only
+  link-target repairs necessitated by the active moves, including archive-held
+  links, while preserving archive identities, dates, disposition meaning, and
+  non-link historical content. It adds an explicit Markdown target resolver and
+  returns Tasks 2.3, 3.2, 4.1, and 4.2 to pending. Prior migration topology,
+  metadata, fresh-reader, delta-applicability, and accepted-spec results remain
+  preserved; link-integrity and final validation claims remain invalidated.
+
+- **Plan Review result:** Passed bounded context-integrated Verification at
+  `f019384`. The corrected plan is stable and Apply-ready; the four remediation
+  tasks remain pending and no invalidated evidence has been reinstated.

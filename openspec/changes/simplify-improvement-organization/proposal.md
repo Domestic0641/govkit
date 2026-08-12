@@ -17,7 +17,9 @@ when a packet becomes historical.
 - Date packets only when an authorized disposition moves them intact to
   `improvements/archive/YYYY-MM-DD-<short-description>/`.
 - Migrate the eight current active packets losslessly, update their direct
-  links and orientation, and leave existing archived packets unchanged.
+  links and orientation, and leave existing archived packet identity, dates,
+  disposition meaning, and non-link historical content unchanged. Repair only
+  archive-held link targets that would otherwise break after the migration.
 - Update Improvement Capture, the human guide, proposal template,
   documentation map, dependent roadmap consumers, and risk-justified
   structural tests to use the same organization and naming contract.
