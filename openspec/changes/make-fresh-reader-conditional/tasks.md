@@ -31,6 +31,6 @@
 
 ## 6. Complete the pre-acceptance writing safeguards
 
-- [ ] 6.1 Add link usability to the canonical core writing rules and focused proof.
-- [ ] 6.2 Apply the same-context editorial step to substantial Change Initiate and Change Update artifact writing, explicitly preserving protected meaning and existing confirmation and Plan Review controls without adding Fresh Reader dispatch.
-- [ ] 6.3 Reconcile consumer references and focused tests, rerun planned evidence, and revise the Human Acceptance packet for both safeguards.
+- [x] 6.1 Add link usability to the canonical core writing rules and focused proof.
+- [x] 6.2 Apply the same-context editorial step to substantial Change Initiate and Change Update artifact writing, explicitly preserving protected meaning and existing confirmation and Plan Review controls without adding Fresh Reader dispatch.
+- [x] 6.3 Reconcile consumer references and focused tests, rerun planned evidence, and revise the Human Acceptance packet for both safeguards.

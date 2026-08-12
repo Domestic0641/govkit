@@ -247,6 +247,9 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
   state the local action and link to that owner. Repeat only a pre-action
   safety, permission, prerequisite, scope, or stop constraint that the reader
   must know before following the link.
+- Make link text state what the destination provides. When evaluating a
+  supplied destination, verify that it contains the information the link
+  promises.
 
 For example:
 

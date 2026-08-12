@@ -209,3 +209,18 @@
 - **Invalidated evidence:** Core-rule completeness, consumer coverage, focused test count, complete-suite count, final Change Review disposition, and Human Acceptance 1 packet require bounded replacement or recheck.
 - **Preserved evidence:** Conditional Fresh Reader triggers and packet, bounded navigation, risk-specific questions, unavailable-reader skip, profile mapping, two human documentation routes, shared-rule hierarchy, and prior reader observations remain applicable.
 - **Acceptance:** Human Acceptance 1 remains pending until corrected delivery and Change Review are complete.
+
+### Pre-acceptance correction delivery
+
+- **Result:** Tasks 6.1–6.3 are complete. The core rules now require descriptive link text and supplied-destination fulfillment. Change Initiate and Change Update link to the canonical in-context step, apply it before handoff for substantial planning-artifact writing, preserve confirmed or authorized protected meaning, and retain their existing confirmation and Plan Review routes without acquiring Fresh Reader dispatch.
+- **Focused proof:** `node --test tests/fresh-reader-conditional.test.mjs tests/adaptive-confirmations.test.mjs tests/governed-review-selection.test.mjs tests/distribution-boundary.test.mjs` passed all 20 tests.
+- **Complete proof:** `node --test tests/*.test.mjs` passed all 119 tests. Strict OpenSpec validation and `git diff --check` passed.
+- **Fresh Reader:** The stable route-heavy packet selected one `fresh-reader` using requested `gpt-5.6-terra` with low reasoning. Actual configuration and elapsed effort were not independently exposed. The reader reconstructed both local actions, the protected-meaning routes, the no-dispatch boundary, canonical ownership, and the link-usability rule without a material comprehension failure.
+- **Reader disposition:** The reader noted that “substantial” retains judgment and that “before handoff” is a deadline rather than a pre-write gate. No change was applied: “substantial” is the approved proportional threshold already used by the canonical procedure, and post-writing correction before handoff is the intended editorial sequence. No material post-reader edit occurred, so no rerun was needed.
+- **Limitations:** The reader inspected only the supplied owner and consumer passages. It did not assess repository-wide discoverability, protected meaning itself, or an external destination.
+
+### Final Human Acceptance 1 packet
+
+- **Status:** Pending owner observation after the bounded Change Review return.
+- **Added observations:** Confirm that link text names what a supplied destination provides and that the destination fulfills the promise. Confirm that substantial Initiate and Update planning writes receive the in-context editorial step before handoff, cannot silently change protected meaning, retain existing confirmation and Plan Review routing, and do not automatically dispatch a Fresh Reader.
+- **Preserved observations:** The two human documentation routes, four ordered writing-evaluation steps, conditional trigger boundaries, targeted questions, unavailable-reader skip, shared-rule hierarchy, advisory disposition, and material-rerun behavior remain as previously reviewed.

@@ -33,7 +33,8 @@ not load it merely because it is listed.
   [roadmap-to-change route](../../../.openspec-kit/standards/roadmaps.md#move-from-an-item-to-a-change),
   and [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design):
   coherent outcome, roadmap trace, dependencies, and design boundary.
-- The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
+- The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)
+  and [in-context writing step](../../../.openspec-kit/standards/documentation.md#step-1-evaluate-and-correct-in-context),
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
   and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   documentation plan and stable evidence/acceptance obligations.
@@ -150,6 +151,11 @@ with these exact values:
    files. When behavior changes or remains uncertain, omit the marker and
    create the schema-reported delta artifacts. Supply the classification and
    evidence to Plan Review; metadata alone is not proof.
+   For substantial planning-artifact writing, apply Documentation's in-context
+   writing step before handoff. Correct wording and organization only while
+   the confirmed protected meaning remains unchanged. Re-enter the existing
+   confirmation route for any possible meaning change. This step alone does
+   not dispatch a Fresh Reader.
 6. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
 7. Hand the frozen first-plan scope packet automatically to Plan Review

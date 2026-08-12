@@ -45,6 +45,7 @@ not load it merely because it is listed.
   the shared adaptive pre-write explanation and exact-prior-approval test.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
+  [in-context writing step](../../../.openspec-kit/standards/documentation.md#step-1-evaluate-and-correct-in-context),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   coherent plan, documentation, proof, and risk.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
@@ -100,6 +101,11 @@ with these exact values:
    standard. Update does not assess or disposition roadmap consequences.
 4. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
+   For substantial planning-artifact writing, apply Documentation's in-context
+   writing step before handoff. Correct wording and organization only while
+   the authorized protected meaning remains unchanged. Route any possible
+   meaning change through the existing confirmation and Plan Review controls.
+   This step alone does not dispatch a Fresh Reader.
 5. Reassess `skip_specs` after every complete-plan correction. Preserve the
    marker only when the corrected outcome still changes no accepted behavior
    contract and no schema-reported delta artifact exists. Add it and remove

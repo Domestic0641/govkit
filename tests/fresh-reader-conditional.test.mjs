@@ -8,6 +8,8 @@ const execute = await readFile('.agents/skills/osgk-change-execute/SKILL.md', 'u
 const guide = await readFile('.openspec-kit/docs/documentation-management.md', 'utf8');
 const review = await readFile('.openspec-kit/standards/review-and-response.md', 'utf8');
 const profile = await readFile('.openspec-kit/standards/isolated-agent-profiles.md', 'utf8');
+const initiate = await readFile('.agents/skills/osgk-change-initiate/SKILL.md', 'utf8');
+const update = await readFile('.agents/skills/osgk-change-update/SKILL.md', 'utf8');
 const fixtures = JSON.parse(await readFile('tests/fresh-reader-conditional-fixtures.json', 'utf8'));
 
 test('each dispatch trigger has one positive and adjacent-negative case', () => {
@@ -71,6 +73,19 @@ test('writing evaluation is ordered and does not simulate independence', () => {
   assert.match(standard, /record the skipped independent check\s+and limitation/);
   assert.doesNotMatch(standard, /simulated-reader/);
   assert.doesNotMatch(profile, /simulated-reader/);
+});
+
+test('core rules cover usable links and protected planning gets only the in-context step', () => {
+  assert.match(standard, /Make link text state what the destination provides/);
+  assert.match(standard, /contains the information the link\s+promises/);
+  for (const workflow of [initiate, update]) {
+    assert.match(workflow, /in-context writing step/);
+    assert.match(workflow, /protected meaning remains unchanged/);
+    assert.match(workflow, /does\s+not dispatch a Fresh Reader/);
+    assert.doesNotMatch(workflow, /writing-evaluation procedure/);
+  }
+  assert.match(initiate, /Re-enter the existing\s+confirmation route for any possible meaning change/);
+  assert.match(update, /Route any possible\s+meaning change through the existing confirmation and Plan Review controls/);
 });
 
 test('human guide presents two routes and execute stays concise', () => {
