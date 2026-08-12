@@ -389,3 +389,13 @@ by the selected tier-boundary correction.
   failure handling remain intact.
 - No new defect or external effect is identified. Human Acceptance may resume
   with the single interactive command.
+
+## Canonical publication result
+
+- The owner selected minor and answered `yes` after complete disclosure.
+  Canonical `v0.4.0` now exists immutably at tag object
+  `2a4b91e5ffe0901b72b454bda272233d5811af6f`, commit
+  `aff16e647c0a0c5af7165a9cd8add653d253a820`, and tree
+  `9b3532530f2c0bb4423f89cb4210f31b0a820e2c`.
+- Fresh canonical verification passed all phases. Human Acceptance 3 is the
+  only remaining acceptance decision before Change Complete eligibility.

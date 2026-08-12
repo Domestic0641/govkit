@@ -123,6 +123,27 @@ setup journey, and record exact identity and limitations.
 
 Required after Automated Evidence 4 and before Change Complete.
 
+## Published v0.4.0 release evidence
+
+- **Human Acceptance 1:** accepted by use. The owner completed the final
+  one-command interaction after directing its version-choice, latency, stale
+  candidate, and yes/no confirmation corrections.
+- **Human Acceptance 2:** approved through the final `yes` response after the
+  command disclosed tag `v0.4.0`, tag object
+  `2a4b91e5ffe0901b72b454bda272233d5811af6f`, commit
+  `aff16e647c0a0c5af7165a9cd8add653d253a820`, tree
+  `9b3532530f2c0bb4423f89cb4210f31b0a820e2c`, canonical endpoint, stale local
+  replacement, contained push, and immutable consequence.
+- **Automated Evidence 4:** passed. Post-push fresh canonical verification ran
+  OpenSpec version (379 ms), accepted specifications (619 ms), active changes
+  (634 ms), fast tests (18,534 ms), integration tests (20,327 ms), and diff
+  integrity (7 ms). The command reported canonical verification passed for the
+  exact commit/tree above.
+- Independent readback confirms canonical `refs/tags/v0.4.0` resolves to the
+  recorded tag object and peels to the recorded commit; the commit tree matches.
+- **Human Acceptance 3:** pending explicit owner verdict. Concurrent edits made
+  after publication are outside the immutable `v0.4.0` tree.
+
 ## Change Review Stage 1 — corrections required
 
 - Automatic first-delivery review used `new` coverage and one isolated
