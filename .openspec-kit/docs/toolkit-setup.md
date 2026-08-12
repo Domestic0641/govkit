@@ -1,0 +1,132 @@
+# Set up or update the Governance Kit
+
+This guide is the detailed reference for the repository-root `osgk` command.
+For the short journey, start with [Get started with the Governance
+Kit](getting-started.md). Accepted OpenSpec specifications remain the normative
+behavior contracts; this guide explains the supported setup paths.
+
+## Select and qualify the source
+
+Use a normal full clone of the canonical repository, detach at the exact
+supported tag named by Getting Started—currently `v0.3.0`—and invoke `./osgk`
+with one absolute target path. `main` is moving development, not a supported
+release selector.
+
+```sh
+./osgk '/absolute/path/to/project'
+```
+
+The tag helps a person select the release. It does not establish trust,
+compatibility, or authority. Source qualification independently requires one
+safe canonical remote, a clean exact commit and tree, full non-promisor history
+and predecessor objects, no submodule or callback-capable Git mechanism, and no
+source/target equality or nesting. Shallow, partial, dirty, ambiguous, unsafe,
+or incomplete sources are refused. The command does not fetch or repair them.
+
+The exact runtime prerequisite is `@fission-ai/openspec@1.8.0`. A contained
+generation canary verifies OpenSpec and selected-agent integration without
+writing source or target. Runtime failure reports the requirement; the utility
+does not install global packages.
+
+## Understand target classification
+
+Read-only assessment classifies one named target:
+
+- an absent path may use create-and-install;
+- a clean Git project without Governance Kit state may use install;
+- a valid recognized-current installation may use upgrade or
+  `already-current`; and
+- legacy, damaged, partial, ambiguous, divergent, or unsupported state stops.
+
+The `governance-fingerprint/v1` classifier reads only allowlisted governance
+paths and callback-neutral Git metadata. It does not search product files,
+infer ownership, merge wrappers, or devise cleanup. Invocation authorizes
+qualification, the canary, and assessment, but no target write, recovery,
+remote effect, package administration, push, publication, or product work. No
+second target-read approval is required for this bounded assessment.
+
+## Create or install into a clean project
+
+For an absent target, the command asks before creating the local Git project
+and again before installing. Success leaves two clean local commits and no
+remote. Failure before creation completes leaves the target absent.
+
+For an existing clean Git project, the target must be its root, be on a branch
+with a commit, and contain no Governance Kit or OpenSpec state. It may have one
+safe GitHub identity or no remote; the utility never creates or changes one.
+Successful installation creates one verified local commit.
+
+The payload is the tracked `.openspec-kit/` distribution, managed `AGENTS.md`
+block, generated `openspec-*` integration, and projected `osgk-*` workflows.
+Source roadmaps, active changes, tests, source documentation, packages, and
+product data are excluded.
+
+## Upgrade or report already-current
+
+Recognized-current setup accepts only verified predecessor state:
+
+- A valid v1 record identifies its original public plan, source release,
+  baseline, result checkpoint and tree, committed state blob and managed paths,
+  with required predecessor source objects present.
+- A valid v2 record binds its committed public plan, applied-from baseline,
+  operation paths, state blob, and managed identities to exactly one result
+  checkpoint in target ancestry.
+
+The v1 and v2 labels name tool-owned record formats. Owners do not select, edit,
+or repair them. A later supported tag selects one exact incoming commit and
+tree. It is not a latest-version resolver and does not prove predecessor
+compatibility. Upgrade still requires committed predecessor evidence and
+object closure.
+
+If complete v2 recognition records the same incoming commit and tree, setup
+returns `already-current` without a mutation plan, approval, write, or
+checkpoint. Malformed or future records, missing or uncommitted state, absent
+objects, ambiguous checkpoints, non-ancestry, managed drift, legacy markers,
+or partial installation stop unsupported. Matching a tag never bypasses this.
+
+## Review and approve the exact plan
+
+Install and upgrade assessment creates deterministic private and public plans
+with SHA-256 identities. The private plan binds local roots, branch or optional
+worktree facts, and replay inputs. The public plan contains only safe portable
+source, target, operation, runtime, topology, validation, checkpoint, and
+recovery facts; it omits raw remotes, paths, credentials, arbitrary refs,
+product content, and temporary values.
+
+Before mutation, the command displays the exact plan and asks the owner to type
+`approve`. Apply recomputes every bound fact and refuses drift before writes.
+Replay means this recomputation: apply proceeds only when the newly observed
+facts reproduce the approved plan exactly; it never reuses stale approval.
+Direct operation on the clean current branch is normal. Optional linked
+worktree isolation must be explicitly requested and binds the common Git
+directory, all checkouts and registrations, one absent root, and one new ref.
+
+## Apply and verify the checkpoint
+
+Apply writes only disclosed paths, updates the managed block, runs supported
+OpenSpec generation under isolated settings, verifies workflows, and writes
+the public plan and installed state last. Contained Git disables callbacks,
+hooks, signing, pagers, editors, maintenance, replacement objects, and unsafe
+configuration or transforms.
+
+The helper reports checkpoint candidates but does not stage or commit. The
+governing agent stages approved paths, verifies index bytes, creates one local
+checkpoint, and verifies its parent, tree, changed paths, state blob, clean
+status, and position at target `HEAD`. Installed state is valid only when its
+exact blob is committed in that verified checkpoint.
+
+## Stop and recover safely
+
+Assessment failure changes nothing. Failure after writes reports completed
+operations, changed paths, the missing successful checkpoint, and two choices:
+retain and inspect, or request separate exact recovery authority. It never
+automatically resets, checks out, cleans, retries, removes a worktree or ref,
+pushes, or publishes.
+
+Do not delete governance files merely to make an unsupported target pass. A
+manual cleanup is a separate governed project change, followed by a clean
+checkpoint and a fresh setup invocation.
+
+For runtime and generated-workflow ownership, read [Use OpenSpec with the
+Governance Kit](openspec-integration.md). For permission and lifecycle
+boundaries, read [Governance](../GOVERNANCE.md).

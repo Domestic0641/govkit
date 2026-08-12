@@ -22,9 +22,9 @@ covers three supported journeys using one clone-and-run command:
 
 The package is not published to an npm registry. Installation and upgrade are
 read-only until the utility displays an exact plan and asks you to type
-`approve`. For the full qualification, recovery, and predecessor contracts,
-use the focused [installation](docs/toolkit-installation.md) and
-[upgrade](docs/toolkit-upgrade.md) guides.
+`approve`. For detailed qualification, installation, upgrade,
+`already-current`, refusal, recovery, and predecessor evidence, use the
+consolidated [setup reference](docs/toolkit-setup.md).
 
 ## How the agent activates the kit
 

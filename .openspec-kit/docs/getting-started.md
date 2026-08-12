@@ -28,10 +28,8 @@ openspec --version
 `v0.3.0` is the exact supported release selector. `main` is the moving
 development line and an arbitrary checkout of it is not the supported release.
 Use a normal full clone with exactly the canonical remote and a clean detached
-checkout at that tag. Shallow or partial clones, missing predecessor objects, submodules,
-Git callbacks, ambiguous remotes, and source/target nesting are refused. The
-utility never fetches, repairs, or changes the source checkout. If OpenSpec is
-missing or is not 1.8.0, install that machine-wide prerequisite separately:
+checkout at that tag. If OpenSpec is missing or is not 1.8.0, install that
+machine-wide prerequisite separately:
 
 ```sh
 npm install --global @fission-ai/openspec@1.8.0
@@ -45,15 +43,9 @@ Every supported path uses this command shape:
 ./osgk '/absolute/path/to/project'
 ```
 
-The target is mandatory; there is no current-directory default or blanket
-approval flag. Source qualification, the contained generation canary, and
-target assessment are read-only. Before a repository mutation, the utility
-shows the exact plan and asks you to type `approve`. It recomputes the plan
-immediately before writing. Cancellation or unsupported state leaves the plan
-unapplied.
-
-If `osgk` refuses the source, stop and make a normal fresh full clone. Do not
-fetch into or repair the refused checkout.
+The target is mandatory. Assessment is read-only. Before a repository
+mutation, the utility shows the exact plan and asks you to type `approve`.
+Cancellation, refusal, or unsupported state leaves that plan unapplied.
 
 ## Path 1: Create a local Git project and install
 
@@ -100,13 +92,6 @@ writes nothing.
 
 ## If the utility stops
 
-For `source-identity-ambiguous`, `source-history-incomplete`,
-`source-partial-clone-rejected`, or `predecessor-object-missing`, use a normal
-fresh full clone; do not fetch into or repair the refused checkout. For target
-refusal, do not delete governance files merely to make setup continue.
-
-Read the focused [installation contract](toolkit-installation.md) for target
-qualification, approval, checkpoint, cleanup, and recovery, or the [upgrade
-contract](toolkit-upgrade.md) for recognized predecessors and replay.
-Maintainers can verify an immutable source-ready checkout with [the release
-readiness checklist](../../docs/release-readiness.md).
+Read the consolidated [setup reference](toolkit-setup.md) for source and target
+qualification, installation, recognized-current upgrade, `already-current`,
+approval and replay, refusal, checkpointing, cleanup, and recovery.

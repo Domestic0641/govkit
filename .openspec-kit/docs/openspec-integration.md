@@ -73,8 +73,8 @@ generated commands. The kit's custom workflows are the separately owned
 The current `osgk` install and recognized-current upgrade paths project the
 canonical `osgk-*` skills into qualified selected-tool roots. They deduplicate
 shared roots, verify projection hashes, and remove only a verified managed
-projection. They do not mutate global tool configuration. Read [installation](toolkit-installation.md)
-and [upgrade](toolkit-upgrade.md) for the target qualification, approval,
+projection. They do not mutate global tool configuration. Read the [setup
+reference](toolkit-setup.md) for target qualification, approval,
 checkpoint, and recovery contracts.
 
 ## Preserve the generated workflow profile

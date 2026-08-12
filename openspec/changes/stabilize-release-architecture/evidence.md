@@ -10,6 +10,26 @@ behavior and the accepted installation/upgrade behavior contracts remain
 preserved. Repeat only the invalidated evidence after stable Plan Review and
 corrected delivery.
 
+### Consolidated documentation delivery
+
+- The distributed structure is now concise `getting-started.md` plus one
+  detailed `toolkit-setup.md`. The superseded installation and upgrade guides
+  are absent, and repository-wide active link inspection finds no stale
+  consumer link to them.
+- The setup reference covers source qualification, target classification,
+  create/install, recognized-current upgrade, `already-current`, approval and
+  replay, refusal/recovery, checkpointing, and exact source/predecessor
+  evidence. It explicitly defers normative behavior to accepted OpenSpec specs.
+- Fresh-reader profile `fresh-reader`, Codex internal subagent, requested and
+  actual `gpt-5.6-terra` low, correctly reconstructed the two-document
+  architecture. Its material findings—excess detail and a project-only link in
+  Getting Started—were applied, along with explicit command and replay wording.
+  Limitation: documentation-only review did not independently verify specs or
+  implementation.
+- Focused documentation/source/setup tests and the complete test suite pass.
+  Strict accepted-spec, all-change, and selected-change validation pass, and
+  `git diff --check` passes.
+
 ## Release identity and source-checkpoint rule
 
 - **Automated Evidence 1 — release identity and fixed local candidate:** The
