@@ -85,6 +85,12 @@ fixtures; each mutation or recovery risk retains an isolated target. One final
 real `osgk` candidate journey proves end-to-end composition. A checked mapping
 binds every test file and named release risk to exactly one tier.
 
+End-to-end ownership is also unique across files: public `osgk-bootstrap`
+journeys own install, upgrade/already-current, optional-worktree, and recovery
+boundaries. Toolkit-sync does not repeat those complete repositories; it keeps
+only engine-specific migration, containment, validation, drift, callback,
+generated-shape, and injected partial-failure proof.
+
 ### Replace PTY sleeps with output-triggered interaction
 
 Interactive root-command tests spawn the child process and wait for the actual

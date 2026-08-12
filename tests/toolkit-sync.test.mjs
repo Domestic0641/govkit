@@ -5,11 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  ALREADY_CURRENT_SCHEMA, ASSESSMENT_SCHEMA, INSTALL_EXECUTION_SCHEMA, PUBLIC_PLAN_PATH, RUNTIME_HELP,
-  STATE_SCHEMA, UPGRADE_EXECUTION_SCHEMA, assertUniquePaths, canonicalize,
+  INSTALL_EXECUTION_SCHEMA, RUNTIME_HELP, assertUniquePaths, canonicalize,
   classify, containedGitEnv, installApply, installAssess, makePlan,
-  normalizeRepoPath, parseGithubIdentity, upgradeApply, upgradeAssess,
-  verifyInstalledCheckpoint, withOwnedCanary,
+  normalizeRepoPath, parseGithubIdentity, upgradeAssess, withOwnedCanary,
 } from '../.openspec-kit/bin/toolkit-sync.mjs';
 
 const contract = JSON.parse(await readFile('.openspec-kit/config/toolkit-fingerprints.json', 'utf8'));
@@ -67,16 +65,6 @@ async function withFakeOpenSpec(fixture, action) {
   try { return await action(); } finally { process.env.PATH = previous.PATH; if (previous.FAKE_SKILL_SOURCE === undefined) delete process.env.FAKE_SKILL_SOURCE; else process.env.FAKE_SKILL_SOURCE = previous.FAKE_SKILL_SOURCE; }
 }
 
-function checkpoint(root, result, message) {
-  for (const path of result.changedPaths) run(root, 'git', 'add', '-A', '--', path);
-  for (const { path, blob } of result.checkpointCandidates) assert.equal(run(root, 'git', 'ls-files', '--stage', '--', path).split(/\s+/u)[1] ?? null, blob);
-  const parent = run(root, 'git', 'rev-parse', 'HEAD').trim(); const expectedStateBlob = result.checkpointCandidates.find(({ path }) => path === '.openspec-kit/install-state.json').blob;
-  commitAll(root, message);
-  const verified = verifyInstalledCheckpoint({ targetRoot: root, expectedParent: parent, expectedPaths: result.changedPaths, expectedStateBlob });
-  assert.throws(() => verifyInstalledCheckpoint({ targetRoot: root, expectedParent: '0'.repeat(40), expectedPaths: result.changedPaths, expectedStateBlob }), /checkpoint-verification-failed/);
-  return verified;
-}
-
 test('canonical GitHub identity accepts only credential-free literal transports', () => {
   for (const remote of ['https://github.com/a/b.git', 'git@github.com:a/b.git', 'ssh://git@github.com/a/b.git']) assert.equal(parseGithubIdentity(remote), 'a/b');
   for (const remote of ['https://token@github.com/a/b.git', 'ssh://root@github.com/a/b', 'ssh://git@github.com:222/a/b', '/private/repo', 'https://github.com/a/b?token=x']) assert.throws(() => parseGithubIdentity(remote), /unsafe-repository-identity/);
@@ -105,73 +93,6 @@ test('paths, canary cleanup, runtime help, and inherited Git containment fail cl
   try { await withOwnedCanary(parent, async (root) => mkdir(join(root, 'generated'))); await assert.rejects(() => withOwnedCanary(parent, async (root) => { await rm(root, { recursive: true }); await symlink(parent, root); }), /canary-identity-changed/); } finally { await rm(parent, { recursive: true, force: true }); }
   assert.equal(RUNTIME_HELP, 'npm install --global @fission-ai/openspec@1.8.0');
   const old = process.env.GIT_DIR; process.env.GIT_DIR = '/tmp/hostile'; try { assert.equal(containedGitEnv().GIT_DIR, undefined); } finally { old === undefined ? delete process.env.GIT_DIR : process.env.GIT_DIR = old; }
-});
-
-test('new local-only and existing GitHub targets assess and install directly without remote mutation', async () => {
-  for (const remote of [null, 'https://github.com/example/project.git']) {
-    const base = await mkdtemp(join(tmpdir(), 'osgk-install-'));
-    try {
-      const fixture = await makeFixture(base, remote); const beforeRemotes = run(fixture.target, 'git', 'remote', '-v');
-      await withFakeOpenSpec(fixture, async () => {
-        const plan = await installAssess(input(fixture)); assert.equal(plan.executionPayload.target.identityClass, remote ? 'github' : 'local-only'); assert.equal(plan.executionPayload.topology.kind, 'direct');
-        const result = await installApply({ ...input(fixture), executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId });
-        assert.equal(result.installedState.schema, STATE_SCHEMA); assert.equal(result.checkpointRequired, true); assert.ok(result.changedPaths.includes(PUBLIC_PLAN_PATH)); checkpoint(fixture.target, result, 'install kit');
-      });
-      assert.equal(run(fixture.target, 'git', 'remote', '-v'), beforeRemotes);
-    } finally { await rm(base, { recursive: true, force: true }); }
-  }
-});
-
-test('optional worktree topology is explicit and preserves the original checkout', async () => {
-  const base = await mkdtemp(join(tmpdir(), 'osgk-worktree-'));
-  try {
-    const fixture = await makeFixture(base); const baseline = run(fixture.target, 'git', 'rev-parse', 'HEAD').trim(); const topology = { kind: 'worktree', root: fixture.worktree, branch: 'refs/heads/codex/toolkit-test' };
-    await withFakeOpenSpec(fixture, async () => {
-      const plan = await installAssess(input(fixture, { topology })); assert.equal(plan.publicPayload.topology.kind, 'worktree'); assert.equal(plan.publicPayload.topology.privateRef, undefined);
-      const result = await installApply({ ...input(fixture, { topology }), executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }); assert.ok(result.completedOperations.includes('worktree-create')); checkpoint(fixture.worktree, result, 'install in worktree');
-    });
-    assert.equal(run(fixture.target, 'git', 'rev-parse', 'HEAD').trim(), baseline); assert.equal(run(fixture.target, 'git', 'status', '--porcelain=v1'), '');
-  } finally { await rm(base, { recursive: true, force: true }); }
-});
-
-test('v2 recognized-current upgrade uses a bounded manifest, leaves product sentinel unread, replays, and permits later project commits', async () => {
-  const base = await mkdtemp(join(tmpdir(), 'osgk-upgrade-v2-'));
-  try {
-    const fixture = await makeFixture(base); await writeFile(join(fixture.target, '.gitignore'), 'sentinel.bin\n'); commitAll(fixture.target, 'ignore product sentinel'); await writeFile(join(fixture.target, 'sentinel.bin'), 'must not open\n');
-    await withFakeOpenSpec(fixture, async () => {
-      const installPlan = await installAssess(input(fixture)); const installed = await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId }); checkpoint(fixture.target, installed, 'install kit');
-      await chmod(join(fixture.target, 'sentinel.bin'), 0o000);
-      await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release two\n'); commitAll(fixture.source, 'source release two');
-      const upgradePlan = await upgradeAssess(input(fixture, { assessedAt: '2026-08-10T00:00:00.000Z' }));
-      assert.equal(upgradePlan.executionPayload.schema, UPGRADE_EXECUTION_SCHEMA); assert.equal(upgradePlan.executionPayload.assessmentManifest.schema, ASSESSMENT_SCHEMA); assert.ok(!upgradePlan.executionPayload.assessmentManifest.content.some(({ path }) => path === 'sentinel.bin'));
-      const result = await upgradeApply({ ...input(fixture, { assessedAt: '2026-08-10T00:00:00.000Z' }), executionPlanId: upgradePlan.executionPlanId, publicPlanId: upgradePlan.publicPlanId }); checkpoint(fixture.target, result, 'upgrade kit');
-      await chmod(join(fixture.target, 'sentinel.bin'), 0o644); await writeFile(join(fixture.target, 'PROJECT.md'), 'later project work\n'); commitAll(fixture.target, 'later project commit');
-      await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release three\n'); commitAll(fixture.source, 'source release three');
-      const later = await upgradeAssess(input(fixture, { assessedAt: '2026-08-11T00:00:00.000Z' })); assert.equal(later.executionPayload.predecessor.stateSchema, STATE_SCHEMA);
-      await writeFile(join(fixture.target, '.openspec-kit/GOVERNANCE.md'), 'local divergence\n'); commitAll(fixture.target, 'diverge managed state'); await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release four\n'); commitAll(fixture.source, 'source release four');
-      await assert.rejects(() => upgradeAssess(input(fixture, { assessedAt: '2026-08-12T00:00:00.000Z' })), /managed-surface-drift/);
-    });
-  } finally { await chmod(join(base, 'target/sentinel.bin'), 0o644).catch(() => {}); await rm(base, { recursive: true, force: true }); }
-});
-
-test('a fully recognized exact-source v2 installation is already current and invalid source-tree state stays unsupported', async () => {
-  const base = await mkdtemp(join(tmpdir(), 'osgk-already-current-'));
-  try {
-    const fixture = await makeFixture(base);
-    await withFakeOpenSpec(fixture, async () => {
-      const installPlan = await installAssess(input(fixture));
-      const installed = await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId });
-      checkpoint(fixture.target, installed, 'install kit');
-      const before = { head: run(fixture.target, 'git', 'rev-parse', 'HEAD').trim(), status: run(fixture.target, 'git', 'status', '--porcelain=v1'), tree: run(fixture.target, 'git', 'rev-parse', 'HEAD^{tree}').trim() };
-      const current = await upgradeAssess(input(fixture));
-      assert.deepEqual({ schema: current.schema, status: current.status }, { schema: ALREADY_CURRENT_SCHEMA, status: 'already-current' });
-      assert.equal(current.executionPlanId, undefined); assert.equal(current.publicPlanId, undefined); assert.equal(current.source.commit, run(fixture.source, 'git', 'rev-parse', 'HEAD').trim());
-      assert.deepEqual({ head: run(fixture.target, 'git', 'rev-parse', 'HEAD').trim(), status: run(fixture.target, 'git', 'status', '--porcelain=v1'), tree: run(fixture.target, 'git', 'rev-parse', 'HEAD^{tree}').trim() }, before);
-
-      const statePath = join(fixture.target, '.openspec-kit/install-state.json'); const state = JSON.parse(await readFile(statePath, 'utf8')); state.source.tree = '0'.repeat(40); await writeFile(statePath, `${JSON.stringify(state, null, 2)}\n`); run(fixture.target, 'git', 'add', statePath); run(fixture.target, 'git', 'commit', '-q', '--amend', '--no-edit');
-      await assert.rejects(() => upgradeAssess(input(fixture)), /public-plan-state-mismatch/);
-    });
-  } finally { await rm(base, { recursive: true, force: true }); }
 });
 
 test('v1 predecessor graph requires authoritative evidence, exact ancestry, and unchanged managed surfaces', async () => {

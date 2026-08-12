@@ -43,3 +43,9 @@
 - [x] 7.2 Display the canonical base, bump policy, and exact calculated candidate before mutation; preserve identical-invocation resume, exact publication confirmation, immutable-tag, and fail-closed authority behavior.
 - [x] 7.3 Add focused coverage for default, patch, minor, major, malformed/ambiguous canonical state, conflicting candidates, invalid arguments, and repeat invocation.
 - [x] 7.4 Update project release guidance and evidence for automatic selection, then run only the focused validation needed for this correction unless the owner authorizes broader tests.
+
+## 8. Remove duplicate heavyweight journeys
+
+- [x] 8.1 Audit heavyweight files without running the suite and identify duplicate full-repository install, upgrade/current, worktree, and recovery coverage between toolkit-sync and the public bootstrap coordinator.
+- [x] 8.2 Remove the four duplicate toolkit-sync journeys while retaining unique migration, containment, unsafe-state, drift, callback, generated-shape, and partial-failure proof.
+- [x] 8.3 Run only the reduced toolkit-sync file and record its result and timing; do not run the full integration or repository suite without further owner direction.

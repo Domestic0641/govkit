@@ -285,3 +285,29 @@ by the selected tier-boundary correction.
   is still required for Human Acceptance 1. The concurrent inventory dependency
   is resolved by assigning its deterministic fresh-reader test to the fast
   tier; focused repository-derived inventory proof passes 1/1.
+
+## Review Finding 8: Heavyweight integration proof is duplicated
+
+- **Severity/claim:** high usability cost. Toolkit-sync repeated four complete
+  repository journeys already covered through the public bootstrap coordinator,
+  keeping release preparation above three minutes without a distinct safety
+  boundary.
+- **Disposition:** corrected under exact owner direction. Duplicate direct
+  install, worktree install, multi-stage v2 upgrade/current, and already-current
+  engine journeys are removed; their public coordinator coverage remains.
+- **Preserved proof:** unique v1 migration, canonical planning, containment,
+  unsafe state, drift, callbacks, generated-shape mismatch, and after-write
+  partial failure remain in toolkit-sync.
+- **Evidence:** reduced toolkit-sync passes 6/6 in 3.51 seconds. No broad suite
+  was run and no external effect occurred.
+
+### Bounded Change Review result for Finding 8
+
+- Finding 8 is verified corrected. Direct comparison confirms each removed
+  full-repository boundary remains exercised by `osgk-bootstrap`; the retained
+  toolkit-sync cases cover distinct engine contracts and injected failures.
+- Focused toolkit-sync proof passes 6/6 in 3.51 seconds. Strict selected-change
+  validation and diff integrity pass. No new delivery defect is identified.
+- Complete integration timing is intentionally unclaimed because the owner
+  prohibited another broad run. Human Acceptance 1 may retry the real release
+  command; its observed timing will provide the relevant end-to-end result.

@@ -250,6 +250,23 @@ Required after Automated Evidence 4 and before Change Complete.
   unsafe-state refusal, resume behavior, and the focused release cases.
 - No tag, publication, or canonical effect is authorized by this plan update.
 
+## Heavyweight-journey minimization
+
+- Static audit identified `tests/toolkit-sync.test.mjs` as the dominant
+  integration bottleneck: its ten top-level cases contained repeated complete
+  install, worktree, multi-release upgrade, and already-current repositories
+  that duplicate the public coordinator journeys in `osgk-bootstrap`.
+- Removed those four duplicate engine-level journeys. Public bootstrap coverage
+  still owns install, upgrade/already-current, optional-worktree, and recovery
+  boundaries. Toolkit-sync retains six unique contract, migration, containment,
+  unsafe-state, drift, callback, generated-shape, and partial-failure cases.
+- The reduced toolkit-sync file passes 6/6 in 3.51 seconds. The earlier complete
+  integration tier was 193.45 seconds and was observed still executing
+  toolkit-sync after the preceding files completed; no full-tier rerun was made
+  under the owner's instruction to avoid broad suites.
+- No production behavior, publication authority, tag, or canonical state
+  changed.
+
 ### Automatic version-selection execution
 
 - `./osgk-release` now accepts no positional tag, defaults to the minor policy,
