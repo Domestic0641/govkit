@@ -182,6 +182,51 @@ that contradiction.
 
 ## Current result
 
-The plan is not stable. Review accepts two blocking findings. One exact owner
-decision on the release-operation boundary remains before Change Update can
-apply a coherent correction and return the plan to automatic Preflight.
+The initial plan was not stable. Review accepted two blocking findings and
+stopped for one exact owner decision on the release-operation boundary.
+
+## Owner decision and Change Update route
+
+- **Decision source:** The owner asked where agent release instructions belong,
+  whether release machinery is distributed, and why setup guidance is split;
+  after receiving the recommended boundary, the owner replied `approve` on
+  2026-08-12.
+- **Confirmed protected meaning:** Keep release creation as a project-owned,
+  non-distributable maintainer/agent procedure in
+  `docs/release-readiness.md`, routed through the existing root `AGENTS.md` and
+  docs index; add no skill or CLI; retain the existing distributable Getting
+  Started, installation, and upgrade document split with only directly affected
+  edits; replace conflicting package-era requirements; use an unpublished
+  local candidate tag before review; require stable independent review and
+  separate exact owner authority before one non-force canonical tag push; then
+  prove discovery from a fresh canonical clone and obtain final acceptance.
+- **Preserved meaning:** Exact commit/tree trust, complete source history and
+  predecessor closure, source/target safety, recognized-current and
+  already-current behavior, approval, privacy, checkpoint, distribution, and
+  no package/registry/service architecture remain unchanged.
+- **Direct consequences:** The proposal, release-readiness delta, design, tasks,
+  documentation plan, evidence/acceptance plan, external-effect boundary,
+  rollback, and release lifecycle sequence require correction. Toolkit
+  installation and upgrade deltas retain their exact-source meaning.
+- **Authority:** Exact planning correction only. It grants no implementation,
+  local tag creation, canonical push, publication, acceptance, completion, or
+  other external effect. Human Acceptance 1 retains the future exact release-
+  operation gate.
+- **Route:** Change Update applies one coherent correction batch and returns it
+  automatically to Plan Review Preflight. The original isolated reviewer is
+  not resumed or redispatched.
+- **Implemented findings:** `Review Finding 1`, `Review Finding 2`.
+- **Correction status:** applied to existing plan artifacts; pending automatic
+  Plan Review recheck, validation, and checkpoint amendment.
+
+### Correction checkpoint note
+
+Concurrent unrelated work changed governance skills, the adaptive protected-
+meaning explanation, shared review routing, improvement guidance, and tests
+while this correction was in progress. Those paths remain unstaged and outside
+this run. The changed planning/review rules were re-read and are compatible
+with the inherited complete Stage 2 correction packet, confirmation, and
+Update-to-Plan-Review sequence. Because unrelated worktree-state invariants make
+amendment of `2475d09` unsafe, Operations requires one linked consolidated
+`update:` successor for this correction rather than rewriting the reviewed
+predecessor.

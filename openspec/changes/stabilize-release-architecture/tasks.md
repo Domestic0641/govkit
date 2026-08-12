@@ -1,27 +1,28 @@
 ## 1. Resolve the supported selector from durable evidence
 
-- [ ] 1.1 Reconcile the archived V1 roadmap, accepted first-release change, current accepted specifications, current documentation, and Git refs; record the one existing release identity that can supply the first supported annotated-tag name without inventing another version.
-- [ ] 1.2 Verify that the proposed tag name is human-readable, absent or resolves without conflict, and compatible with the never-move/delete policy; stop for Change Update if durable evidence supports multiple materially credible identities.
-- [ ] 1.3 Record the exact accepted source checkpoint that a later separately authorized release operation would tag, while creating no tag, remote ref, GitHub Release, package publication, or deployment in this execution.
+- [ ] 1.1 Reconcile archived release history, accepted specifications, current documentation, and local/canonical refs; record the one existing release identity that supplies the first supported annotated-tag name without inventing another version.
+- [ ] 1.2 Verify that the proposed tag name is human-readable and has no conflicting local or canonical ref; stop for Change Update if durable evidence supports multiple materially credible identities.
+- [ ] 1.3 Define the exact candidate source-checkpoint rule and record why later review/evidence-only successors preserve or invalidate it; no canonical tag or remote mutation occurs in this task group.
 
-## 2. Prove and preserve the existing exact-source architecture
+## 2. Preserve exact-source behavior and prove a local candidate
 
-- [ ] 2.1 In disposable local repositories, exercise the current root `osgk` from a clean normal full canonical-shaped clone detached at a representative annotated tag and record whether source qualification already accepts the branch-neutral tagged checkout.
-- [ ] 2.2 If and only if Task 2.1 exposes a contradiction with the accepted exact commit/tree contract, make the smallest CLI qualification correction needed for a detached tagged checkout while preserving remote, history, object-closure, callback, nesting, target, approval, replay, staging, checkpoint, privacy, and cleanup safeguards.
-- [ ] 2.3 Add focused regression coverage proving tag resolution remains fixed as `main` advances and that tag names never replace commit/tree qualification or compatibility proof.
-- [ ] 2.4 Extend focused installation and upgrade coverage to prove supported-tag selection, exact-release `already-current`, recognized-current movement from a supported predecessor to a later exact source, and unsupported refusal when predecessor evidence or object closure is absent.
+- [ ] 2.1 In disposable normal full canonical-shaped clones, exercise current `osgk` from a clean checkout detached at an unpublished annotated candidate tag and record whether source qualification already accepts it.
+- [ ] 2.2 If and only if Task 2.1 exposes a contradiction with accepted exact commit/tree behavior, make the smallest CLI correction needed for detached tagged checkout while preserving every existing remote, history, object-closure, callback, nesting, target, approval, replay, staging, checkpoint, privacy, and cleanup safeguard.
+- [ ] 2.3 Add focused coverage proving local candidate resolution remains fixed as `main` advances and that tag name, annotation, and signature never replace commit/tree qualification or compatibility proof.
+- [ ] 2.4 Extend focused installation and upgrade coverage for supported-tag selection, exact-release `already-current`, recognized-current movement from a retained supported predecessor, and unsupported refusal when predecessor evidence or object closure is absent.
 
-## 3. Correct owner and maintainer documentation
+## 3. Correct contracts and documentation ownership
 
-- [ ] 3.1 Update `.openspec-kit/docs/getting-started.md` with copyable normal full-clone and exact supported-tag selection steps before `./osgk`, and clearly distinguish moving `main` from the supported release.
-- [ ] 3.2 Update `.openspec-kit/README.md`, root `README.md`, and the minimum necessary documentation index links or summaries so every entry point uses the same released-source versus development terminology.
-- [ ] 3.3 Update `.openspec-kit/docs/toolkit-upgrade.md` and, only where its focused contract needs the relationship, `.openspec-kit/docs/toolkit-installation.md` to explain that tags select exact incoming source while commit/tree and predecessor evidence remain authoritative.
-- [ ] 3.4 Update `docs/release-readiness.md` with the annotated-tag immutability rule, the exact checkpoint relationship, the later-release repetition model, and the boundary separating readiness from tag creation, push, publication, and deployment.
-- [ ] 3.5 Add or revise focused documentation checks for clone, supported-tag selection, detached checkout, moving-development warning, later-release upgrade, and the absence of package/registry requirements without relying on brittle exact prose.
+- [ ] 3.1 Implement the release-readiness delta that replaces package/manifest/tarball obligations with exact source/tag evidence, preserves green-source and authority gates, and defines local candidate, stable-review, exact push, canonical verification, and immutable-tag behavior.
+- [ ] 3.2 Update project-owned `docs/release-readiness.md` as the executable maintainer/agent procedure for candidate preparation, validation, local tag handling, exact approval preview, non-force tag-only push, fresh canonical-clone verification, failure stops, and superseding-release recovery.
+- [ ] 3.3 Verify root `AGENTS.md` → `docs/README.md` → `docs/release-readiness.md` gives agents a clear route; update only a missing or inaccurate link rather than adding a release skill or CLI.
+- [ ] 3.4 Update `.openspec-kit/docs/getting-started.md` with normal full clone and exact supported-tag selection before `./osgk`, clearly distinguishing moving `main` from released source.
+- [ ] 3.5 Update `.openspec-kit/README.md`, root `README.md`, `.openspec-kit/docs/toolkit-installation.md`, and `.openspec-kit/docs/toolkit-upgrade.md` only where directly required for consistent selector, exact identity, and later-upgrade language; retain the existing document split.
+- [ ] 3.6 Add or revise focused documentation checks for maintainer/user ownership, supported-tag selection, detached checkout, moving-development warning, later-release upgrade, and absence of package/registry/release-service requirements.
 
-## 4. Validate and record evidence
+## 4. Validate the source and collect prepublication evidence
 
-- [ ] 4.1 Run strict validation for all accepted specifications and `stabilize-release-architecture`, then run focused release, documentation, source-qualification, installation, already-current, and upgrade tests plus `git diff --check`.
-- [ ] 4.2 Record Automated Evidence 1–3 in `evidence.md` with commands, exact inputs and commits/trees, results, limitations, and an explicit statement that no real tag or remote release effect occurred.
-- [ ] 4.3 Perform a fresh documentation-neighborhood and source/spec consistency inspection proving arbitrary current `main` is never described as the stable release and no duplicate source identity or package/registry infrastructure was introduced.
-- [ ] 4.4 After independent Change Review reports stable delivery, present Human Acceptance 1–2 against the exact reviewed checkpoint; do not create or push a release tag as part of acceptance.
+- [ ] 4.1 Run strict validation for all accepted specifications and `stabilize-release-architecture`, direct delta archive-applicability comparison, focused release/documentation/source/install/upgrade tests, and `git diff --check`.
+- [ ] 4.2 Create or verify the exact annotated candidate tag only in the owned local release environment; record its tag object, commit/tree, annotation, cleanliness, and absence from the canonical remote.
+- [ ] 4.3 Record Automated Evidence 1–3 in `evidence.md` with exact commands, refs, commits/trees, results, limitations, and proof that no canonical tag, branch, package, GitHub Release, or deployment effect occurred.
+- [ ] 4.4 Perform the documentation-neighborhood and source/spec consistency inspection proving arbitrary `main` is never described as stable, release creation is not distributed, and no duplicate identity or package infrastructure remains.
