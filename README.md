@@ -33,7 +33,7 @@ preflight and source-generation boundaries are mandatory.
 
 To create a local Git project and install, install into an existing clean
 project, or upgrade a recognized current installation, clone the canonical
-repository, select supported tag `v0.3.0` rather than moving `main`, and use
+repository, select supported tag `v0.4.1` rather than moving `main`, and use
 the single root `osgk` command in [Get started with the
 Governance Kit](.openspec-kit/docs/getting-started.md). For broader installed-kit guidance,
 start with the [kit README](.openspec-kit/README.md). To maintain this repository, read

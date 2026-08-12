@@ -72,3 +72,9 @@
 
 - [x] 12.1 Replace phrase retyping with `Publish now? [yes/no]:`; accept only normalized `yes` and treat every other response as a safe decline.
 - [x] 12.2 Update focused proof, guidance, evidence, and bounded review without running broad suites.
+
+## 13. Correct the published setup selector defect
+
+- [x] 13.1 Replace stale `v0.3.0` supported selectors with corrective release `v0.4.1` across the root README, Kit README, Getting Started, and Toolkit Setup.
+- [x] 13.2 Make the root release command fail before expensive qualification when any source-facing setup document does not name the selected candidate.
+- [x] 13.3 Replace stale hard-coded test expectations and run focused selector and documentation proof only.

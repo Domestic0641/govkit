@@ -399,3 +399,31 @@ by the selected tier-boundary correction.
   `9b3532530f2c0bb4423f89cb4210f31b0a820e2c`.
 - Fresh canonical verification passed all phases. Human Acceptance 3 is the
   only remaining acceptance decision before Change Complete eligibility.
+
+## Review Finding 13: v0.4.0 installs v0.3.0
+
+- **Severity/claim:** critical release defect. The immutable `v0.4.0` payload's
+  source-facing installation documents still selected `v0.3.0`, and the
+  documentation test explicitly required that stale value. A successful fresh
+  installation therefore proved the old release, not `v0.4.0`.
+- **Disposition:** verified and corrected under owner direction. Published
+  `v0.4.0` remains immutable and fails Human Acceptance 3. Source-facing
+  selectors now target corrective patch `v0.4.1`.
+- **Preventive control:** release entry validates the candidate tag is present
+  in root README, Kit README, Getting Started, and Toolkit Setup before running
+  qualification. Focused mismatch and documentation tests pass.
+- **Route/result:** bounded correction is stable with no roadmap effect. A new
+  one-command patch publication and fresh canonical installation are required;
+  no authority moves or deletes `v0.4.0`.
+
+### Bounded Change Review result for Finding 13
+
+- Verified corrected. All four source-facing setup documents select `v0.4.1`;
+  the release entry rejects a candidate whose exact supported-selector wording
+  is stale before starting expensive qualification.
+- Focused selector, documentation, distribution-boundary, strict change
+  validation, and diff-integrity checks pass. The broad suite was intentionally
+  not repeated because the correction is bounded and the owner directed that
+  the slow tests stop.
+- `v0.4.0` remains immutable and defective. The retained next gate is a patch
+  publication followed by a fresh `v0.4.1` installation for Human Acceptance.

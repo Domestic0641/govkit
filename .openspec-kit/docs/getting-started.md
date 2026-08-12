@@ -19,13 +19,13 @@ You need Git, Node.js 22 or newer, and exact OpenSpec 1.8.0:
 git clone https://github.com/Domestic0641/openspec-governance-kit.git
 cd openspec-governance-kit
 git remote -v
-git checkout --detach v0.3.0
+git checkout --detach v0.4.1
 git status --short
 node --version
 openspec --version
 ```
 
-`v0.3.0` is the exact supported release selector. `main` is the moving
+`v0.4.1` is the exact supported release selector. `main` is the moving
 development line and an arbitrary checkout of it is not the supported release.
 Use a normal full clone with exactly the canonical remote and a clean detached
 checkout at that tag. If OpenSpec is missing or is not 1.8.0, install that

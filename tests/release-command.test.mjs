@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateTag, versionChoices } from '../scripts/release.mjs';
+import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateSupportedReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
 
@@ -57,6 +57,23 @@ test('canonical version selection defaults to minor and supports explicit bump p
   run(malformed.path, 'git', 'tag', '-a', 'vnext', '-m', 'bad version');
   run(malformed.path, 'git', 'push', '-q', 'origin', 'refs/tags/vnext:refs/tags/vnext');
   await assert.rejects(() => selectReleaseTag(malformed.path, { output() {} }), /canonical-version-malformed/u);
+});
+
+test('candidate selector must be present in every source-facing setup document', async () => {
+  await validateSupportedReleaseSelector(process.cwd(), 'v0.4.1');
+  const fixture = join(root, 'selector-mismatch');
+  const selectors = new Map([
+    ['README.md', 'select supported tag `v1.2.3`\n'],
+    ['.openspec-kit/README.md', 'selected by annotated tag `v1.2.3`\n'],
+    ['.openspec-kit/docs/getting-started.md', 'git checkout --detach v1.2.3\n'],
+    ['.openspec-kit/docs/toolkit-setup.md', 'currently `v1.2.3`\n'],
+  ]);
+  for (const [path, content] of selectors) {
+    await mkdir(join(fixture, path, '..'), { recursive: true }); await writeFile(join(fixture, path), content);
+  }
+  await validateSupportedReleaseSelector(fixture, 'v1.2.3');
+  for (const path of [...selectors.keys()].slice(1)) await writeFile(join(fixture, path), selectors.get(path).replace('v1.2.3', 'v1.2.2'));
+  await assert.rejects(() => validateSupportedReleaseSelector(fixture, 'v1.2.3'), (error) => error.code === 'supported-release-selector-mismatch' && error.details.missing.length === 3);
 });
 
 test('preparation validates source without creating a tag and stops at review', async () => {

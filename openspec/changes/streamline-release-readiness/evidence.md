@@ -349,6 +349,23 @@ Required after Automated Evidence 4 and before Change Complete.
   Documentation passes 4/4 in 82 ms; strict OpenSpec validation and diff
   integrity pass. No broad suite or real canonical publication was run.
 
+## v0.4.0 supported-selector defect and correction
+
+- External installation evidence revealed that immutable `v0.4.0` still told
+  users to check out `v0.3.0`. Direct inspection confirmed the stale selector
+  in root README, Kit README, Getting Started, and Toolkit Setup. The focused
+  documentation test also hard-coded `v0.3.0`, so it enforced rather than
+  detected the defect.
+- **Human Acceptance 3 for v0.4.0:** failed. The tag remains immutable and is
+  not moved or deleted. Corrective publication target is patch release
+  `v0.4.1`.
+- All four source-facing documents now name `v0.4.1`. The root release command
+  validates that every one names the selected candidate before expensive tests
+  or publication disclosure; mismatch reports
+  `supported-release-selector-mismatch` with exact missing paths.
+- Focused selector invariant passes 1/1 in 86 ms. Focused documentation passes
+  4/4 in 90 ms. No broad suite or canonical publication was run.
+
 ### Automatic version-selection execution
 
 - `./osgk-release` now accepts no positional tag, defaults to the minor policy,

@@ -1,11 +1,18 @@
 import { spawn } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { ALL_TEST_FILES, FAST_TEST_FILES, INTEGRATION_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
 
 export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
+const SUPPORTED_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
+  { path: 'README.md', text: (tag) => `select supported tag \`${tag}\`` },
+  { path: '.openspec-kit/README.md', text: (tag) => `selected by annotated tag \`${tag}\`` },
+  { path: '.openspec-kit/docs/getting-started.md', text: (tag) => `git checkout --detach ${tag}` },
+  { path: '.openspec-kit/docs/toolkit-setup.md', text: (tag) => `currently \`${tag}\`` },
+]);
+export const SUPPORTED_RELEASE_SELECTOR_FILES = Object.freeze(SUPPORTED_RELEASE_SELECTOR_EXPECTATIONS.map(({ path }) => path));
 
 export const RELEASE_CHECKS = Object.freeze([
   { name: 'OpenSpec version', command: 'openspec', args: ['--version'], expect: /^1\.8\.0\s*$/u },
@@ -47,6 +54,17 @@ async function ref(cwd, name) {
 export function validateTag(tag) {
   if (typeof tag !== 'string' || !/^v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/u.test(tag)) throw releaseError('invalid-explicit-tag');
   return tag;
+}
+
+export async function validateSupportedReleaseSelector(cwd, tag) {
+  validateTag(tag);
+  const missing = [];
+  for (const { path, text } of SUPPORTED_RELEASE_SELECTOR_EXPECTATIONS) {
+    const content = await readFile(join(cwd, path), 'utf8');
+    if (!content.includes(text(tag))) missing.push(path);
+  }
+  if (missing.length) throw releaseError('supported-release-selector-mismatch', { tag, missing });
+  return true;
 }
 
 export function calculateVersion(base, bump = 'minor') {

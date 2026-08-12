@@ -7,7 +7,7 @@ selects and continues the applicable lifecycle while stopping whenever human
 authority, judgment, or acceptance is required.
 
 The first usable product state is V0.1 and its supported source release is
-selected by annotated tag `v0.3.0`. Setup uses a canonical clean full clone,
+selected by annotated tag `v0.4.1`. Setup uses a canonical clean full clone,
 an exact checkout of that tag, and the repository-root `osgk` command. V0.1 is
 not a second version, and no package or registry identity is required.
 
