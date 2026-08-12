@@ -59,10 +59,12 @@ The example will distinguish these origins:
   primary evidence, confidence or limitation, and suggested remedy. Stage 1
   does not decide authority, disposition, route, or correction.
 - **Stage 2:** verification of the concern, canonical expectation, observable
-  failure and consequence, response-impact assessment, classification of any
-  evidence-supported error origin or contributing factor, earlier detection
-  gap and confidence, disposition, authority, owner decision, affected
-  surfaces, and route. Stage 2 owns the durable review record.
+  failure and consequence, response-impact assessment, disposition, authority,
+  owner decision, affected surfaces, and route. For a useful accepted-defect
+  example, Stage 2 may also interpret an origin statement, its evidentiary
+  strength, and an earlier-detection-gap explanation. Those interpretations
+  are illustrative rather than required review steps or record fields. Stage 2
+  owns the durable review record.
 - **Correction owner and review return:** actual changed paths and checkpoint,
   invalidated and preserved proof, repeated validation, resolution evidence,
   remaining limitations, and terminal review status. These are later observed
@@ -74,10 +76,20 @@ while retaining the lifecycle stage that assessed and dispositioned it.
 
 ### Treat error origin as evidence-bounded classification
 
-For an accepted genuine defect, Stage 2 may classify the earliest observable
-origin as a confirmed immediate cause, supported contributing factor,
-hypothesis, or `unknown`. The trace stops where evidence stops. It never infers
-private reasoning, attention, intent, or understanding.
+For an accepted genuine defect, keep three meanings separate in prose:
+
+- the **origin statement** describes an observed candidate point where the
+  error arose, or states `unknown`;
+- the **evidentiary strength** says whether that statement is confirmed,
+  supported as a contributing factor, remains a hypothesis, or is `unknown`;
+  and
+- the **earlier-detection-gap explanation** states why an earlier check did not
+  detect the defect, or states `unknown`.
+
+A hypothesis is not presented as an evidence-supported origin. The trace stops
+where evidence stops and never infers private reasoning, attention, intent, or
+understanding. These meanings help one example express uncertainty honestly;
+they are not mandatory fields, review actions, or completion criteria.
 
 This distinguishes three commonly conflated sources:
 
@@ -129,13 +141,16 @@ that links this change. That lifecycle record is not installed guidance.
 
 ## Risks / Trade-offs
 
-- **The example becomes a de facto mandatory schema** → Label it illustrative,
-  preserve proportional prose, and test the absence of mandatory identifiers,
-  fields, or new artifacts.
+- **The example becomes a de facto mandatory schema or Stage 2 obligation** →
+  Label causal interpretation optional and illustrative, preserve proportional
+  prose, compare final normative sentences with accepted behavior, and test
+  the absence of mandatory identifiers, fields, steps, conditions, or new
+  artifacts.
 - **Stage provenance is flattened** → Name Preflight, Stage 1, Stage 2, and
   later correction/evidence ownership explicitly for every segment.
-- **Causal language overstates the evidence** → Require an evidence-strength
-  classification and allow `unknown` as a complete result.
+- **Causal language overstates the evidence** → When an example interprets an
+  origin, state its evidentiary strength and allow `unknown` as a complete
+  result.
 - **The standard becomes longer without improving use** → Keep one compact
   chain and two short examples; reject duplicated consumer explanations.
 - **The change overlaps related proposals** → Exclude document-placement,

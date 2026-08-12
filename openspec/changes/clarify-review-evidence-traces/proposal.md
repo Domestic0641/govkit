@@ -21,8 +21,11 @@ obligation.
   effects, and the durable review record; later correction and evidence
   surfaces supply observed remediation and repeated proof.
 - Include a compact narrow-omission form and a fuller cross-layer form. Permit
-  `unknown` when evidence cannot establish an error origin or earlier detection
-  gap, and prohibit inferred private reasoning, attention, or intent.
+  `unknown` when evidence cannot establish an origin statement, its evidentiary
+  strength, or an earlier-detection-gap explanation, and prohibit inferred
+  private reasoning, attention, or intent. These are optional illustrative
+  interpretations for useful cases, not required fields, review steps, or
+  completion conditions for future records.
 - Preserve natural item anchors and the existing ownership of roadmap review
   records, `plan-review.md`, `findings.md`, and `evidence.md`; later surfaces
   reference the original item instead of duplicating its complete history.
@@ -55,13 +58,13 @@ specification is created.
 
 ### Automated Evidence 1: The trace example is complete, proportional, and source-attributed
 
-- **Check:** Inspect the canonical example and focused tests for the complete
-  source-to-terminal chain, explicit Preflight/Stage 1/Stage 2/correction
-  provenance, compact and fuller forms, natural anchors, evidence-bounded
-  causality, and the `unknown` option.
-- **Expected result:** A reader can identify where every material trace fact
-  originates without treating the example as a schema or requiring speculative
-  root cause.
+- **Check:** Inspect the canonical example and focused tests for the available
+  source-to-terminal relationships, explicit Preflight/Stage 1/Stage
+  2/correction provenance, compact and fuller forms, natural anchors,
+  evidence-bounded causal language, and the `unknown` option.
+- **Expected result:** The guidance attributes each illustrated fact to its
+  owning source, distinguishes the three optional causal meanings, and creates
+  no schema, required field, review step, or completion condition.
 - **Negative result:** Missing provenance, duplicated record ownership, a
   mandatory new field system, or unsupported causal language blocks completion.
 - **Timing/limitation:** During execution before Change Review; structural
@@ -69,9 +72,11 @@ specification is created.
 
 ### Automated Evidence 2: Existing review behavior and distribution remain unchanged
 
-- **Check:** Run focused review/documentation tests, distribution checks,
-  strict OpenSpec validation, the proportionate project suite selected during
-  execution, and `git diff --check`.
+- **Check:** Compare the final normative sentences directly with the accepted
+  Stage 2 and review-record requirements, then run focused
+  review/documentation tests, distribution checks, strict OpenSpec validation,
+  the proportionate project suite selected during execution, and `git diff
+  --check`.
 - **Expected result:** The clarification remains consistent with existing
   review requirements, installed guidance, and the `skip_specs` classification.
 - **Negative result:** A changed accepted behavior, conflicting owner, broken
@@ -81,12 +86,16 @@ specification is created.
 
 ### Human Acceptance 1: A future reader can reconstruct representative correction chains
 
-- **Observation:** Using one narrow omission and one recent cross-layer case, a
-  human identifies the original item, sources of Preflight, Stage 1, and Stage
-  2 information, evidence-supported error origin, disposition, correction,
+- **Observation:** Using the canonical example and owning records—but not a
+  completed mapping—a human reconstructs `Review Finding 1` from
+  `make-protected-confirmations-adaptive` as the narrow direct-omission case
+  and Review Finding 1 plus its bounded remediation from
+  `stabilize-release-architecture` as the cross-layer case. Before consulting
+  Git, the human states the original item, sources of Preflight, Stage 1, and
+  Stage 2 information, any supported origin statement and its evidentiary
+  strength, earlier-detection-gap explanation, disposition, correction,
   invalidated and preserved proof, repeated validation, final status, and
-  limitation without inventing causation or relying on Git for the material
-  disposition.
+  limitation from the repository records.
 - **Expected result:** The example is concise enough for routine use and
   complete enough to reconstruct both cases accurately.
 - **Negative result:** The reader cannot identify provenance, must infer a
