@@ -194,3 +194,39 @@
 - **Owner decision requested:** Authorize this one exact additional planning
   correction and bounded Plan Review return, or decline it and leave the plan
   unstable. Neither option authorizes implementation.
+
+## Renewed human review against later repository evidence
+
+- **Entry and scope:** Human review requested by the owner on 2026-08-12.
+  Coverage is `bounded` against the final reviewed plan and Review Finding 5;
+  context-integrated Verification is proportionate because the plan meaning,
+  artifacts, accepted behavior, and execution scope are unchanged. The only
+  invalidated dependency is the earlier result of the focused improvement-
+  organization test.
+- **Later evidence:** The completed `simplify-improvement-organization` change,
+  including execution commit `2c7339f`, updated
+  `tests/improvement-organization.test.mjs` to recognize current active and
+  archived packet topology and to verify migration-affected links. Its durable
+  evidence records passing focused and repository-wide checks after that
+  correction. At current commit `9312be4`, a fresh run of
+  `node --test tests/improvement-organization.test.mjs` passes all five tests,
+  including archive topology and repository-relative Markdown targets.
+- **Stage 1 result:** No new material plan defect. The later change corrected
+  the shared test dependency without changing this plan's trace example,
+  feature classification, documentation scope, or acceptance obligations.
+  Adding the task previously proposed by Review Finding 5 would now duplicate
+  completed work and is not the simplest complete response.
+- **Stage 2 disposition:** Review Finding 5 is `resolved`; `no change`. Its
+  observed failure and assessment remain historically accurate, but its
+  pending correction and owner-decision route are superseded by the later
+  repository evidence. Review Findings 1–4 remain resolved.
+- **Feature policy and validation:** OpenSpec 1.8.0 compatibility preflight is
+  healthy; Status reports a complete plan with `specs` skipped; strict change
+  validation passes with the expected `skip_specs: true` informational notice.
+  Direct inspection still shows a behavior-preserving illustrative guidance
+  change with no accepted-spec delta.
+- **Stability and authority:** The plan is stable and Apply-ready. Automated
+  Evidence 1–2 and Human Acceptance 1 remain correctly previewed; no acceptance
+  is inferred. This review does not itself authorize implementation, but the
+  owner's same instruction separately authorizes Change Execute if this review
+  passes.
