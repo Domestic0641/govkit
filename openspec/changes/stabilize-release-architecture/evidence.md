@@ -117,3 +117,21 @@
   `node --test tests/*.test.mjs` suite passes, as does `git diff --check`.
 - The replacement candidate and its exact object facts are recorded below
   after the corrected source checkpoint is frozen.
+- **Replacement candidate:** annotated tag object
+  `7b6955011cd3d5cd53431521784db89ff92e904e`, subject `OpenSpec Governance Kit
+  v0.3.0`, resolves to corrected source commit
+  `ad41367f8d2a18422decaf0439f82d7c95c4a161` and tree
+  `f143ea425e26c0fea9fd086ee4ad5d4c64b6d63e`. A disposable full clone was
+  clean and detached at this tag; direct source qualification returned the same
+  commit/tree. The canonical ref remained absent immediately before and after
+  local creation.
+- Focused and complete suites were rerun with the real replacement candidate
+  present and passed. Review Finding 1 is resolved; no other changed claim or
+  evidence dependency was exposed.
+- **Bounded Change Review return:** coverage is `bounded` to the fixture tag,
+  invalidated test claims, replacement local candidate, and dependent evidence.
+  Context-integrated Stage 1 verified the collision-free fixture, exact tag
+  resolution, post-tag focused/full-suite pass, clean worktree, and unchanged
+  authority boundaries. Stage 2 accepts the resolution with no new finding.
+  Automated Evidence 1–3 are stable. Automated Evidence 4 and Human Acceptance
+  1–2 remain pending.
