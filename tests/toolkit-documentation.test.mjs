@@ -39,7 +39,7 @@ test('entry points route to the single-command guide and retain focused detail',
 
 test('release ownership and exact supported selector stay coherent', async () => {
   const release = await readFile('docs/release-readiness.md', 'utf8');
-  for (const pattern of [/project-owned procedure/u, /\.\/osgk-release\n/u, /defaults to minor/u, /patch `v0\.3\.1`, minor `v0\.4\.0`, and major `v1\.0\.0`/u, /Each required test file is scheduled once/u, /external authority facts/u, /immediate response `publish/u, /never force-pushes, pushes a branch,\nfollows another tag/u, /later superseding release tag/u]) assert.match(release, pattern);
+  for (const pattern of [/project-owned procedure/u, /\.\/osgk-release\n/u, /defaults to minor/u, /patch `v0\.3\.1`, minor `v0\.4\.0`, and major `v1\.0\.0`/u, /Each required test file is scheduled once/u, /external authority facts/u, /Publish now\? \[yes\/no\]/u, /never force-pushes, pushes a branch,\nfollows another tag/u, /later superseding release tag/u]) assert.match(release, pattern);
   for (const path of ['README.md', '.openspec-kit/README.md', '.openspec-kit/docs/getting-started.md', '.openspec-kit/docs/toolkit-setup.md']) assert.match(await readFile(path, 'utf8'), /v0\.3\.0/u, `${path} lacks supported tag`);
   const setup = await readFile('.openspec-kit/docs/toolkit-setup.md', 'utf8'); assert.match(setup, /not a latest-version resolver/u); assert.match(setup, /predecessor evidence/u); assert.match(setup, /`already-current`/u); assert.match(setup, /specifications remain the normative/u);
   await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-installation.md', 'utf8'), /ENOENT/u); await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8'), /ENOENT/u);

@@ -179,7 +179,7 @@ export async function publishCandidate(state, { confirm, confirmed = false, outp
   const disclosure = [`Publish exactly ${state.tag}`, `tag-object ${state.localObject}`, `commit ${state.commit}`, `tree ${state.tree}`, `endpoint ${state.remoteUrl}`, `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${state.remoteUrl} ${state.tagRef}:${state.tagRef}`, 'This creates an immutable canonical tag. Confirm only if stable review and exact owner authority exist.'].join('\n');
   if (!confirmed) {
     output(disclosure);
-    if (await confirm(disclosure) !== `publish ${state.tag}`) throw releaseError('publication-not-confirmed');
+    if (await confirm(disclosure) !== 'yes') throw releaseError('publication-not-confirmed');
   }
   const verified = await inspectSource(state.cwd, state.tag, { remote: state.remote });
   for (const key of ['tag', 'tagRef', 'commit', 'tree', 'localObject', 'remoteUrl']) if (verified[key] !== state[key]) throw releaseError('publication-identity-drift', { field: key });
@@ -215,9 +215,9 @@ export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', pub
   if (!publish) return { phase: 'qualified', state: await qualifyCandidate(state, { output, checks }) };
   if (!confirm) throw releaseError('publication-authority-required');
   state = await prepareCandidate(state, { output, checks, beforeTransfer: async (candidate) => {
-    const disclosure = [`Publish exactly ${candidate.tag}`, `tag-object ${candidate.localObject}`, `commit ${candidate.commit}`, `tree ${candidate.tree}`, `endpoint ${candidate.remoteUrl}`, state.localObject ? `replace stale unpublished local tag-object ${state.localObject}` : 'create local annotated tag', `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${candidate.remoteUrl} ${candidate.tagRef}:${candidate.tagRef}`, 'This creates an immutable canonical tag. Type the exact publication phrase only if review and authority are complete.'].join('\n');
+    const disclosure = [`Publish exactly ${candidate.tag}`, `tag-object ${candidate.localObject}`, `commit ${candidate.commit}`, `tree ${candidate.tree}`, `endpoint ${candidate.remoteUrl}`, state.localObject ? `replace stale unpublished local tag-object ${state.localObject}` : 'create local annotated tag', `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${candidate.remoteUrl} ${candidate.tagRef}:${candidate.tagRef}`, 'This creates an immutable canonical tag. Answer yes only if review and authority are complete.'].join('\n');
     output(disclosure);
-    return await confirm(disclosure) === `publish ${candidate.tag}`;
+    return await confirm(disclosure) === 'yes';
   } });
   if (state.declined) return { phase: 'qualified', state };
   return { phase: 'published', state, result: await publishCandidate(state, { confirmed: true, output, verify }) };
@@ -232,5 +232,5 @@ export async function terminalVersionSelection() {
 export async function terminalConfirmation() {
   if (!process.stdin.isTTY || !process.stdout.isTTY) return null;
   const reader = createInterface({ input: process.stdin, output: process.stdout });
-  try { return (await reader.question('Publication confirmation: ')).trim(); } finally { reader.close(); }
+  try { return (await reader.question('Publish now? [yes/no]: ')).trim().toLowerCase(); } finally { reader.close(); }
 }

@@ -21,6 +21,10 @@ a published tag, push a branch, publish a package or GitHub
 Release, deploy, or bypass independent review, exact publication authority,
 fresh canonical-clone proof, or final Human Acceptance.
 
+The final prompt SHALL ask `Publish now? [yes/no]:`; only `yes` authorizes the
+disclosed publication, while `no`, blank input, or any other response cancels
+without transferring or publishing the disposable tag.
+
 #### Scenario: Maintainer prepares the default later candidate with one command
 - **WHEN** the latest canonical stable tag is `v0.3.0` and a maintainer invokes the root release command without a bump flag from a clean qualified source
 - **THEN** the command displays patch `v0.3.1`, minor `v0.4.0`, and major `v1.0.0`, asks for a selection with minor as default, runs each required check once, and asks whether to publish the exact selected candidate

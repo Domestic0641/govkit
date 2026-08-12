@@ -67,3 +67,8 @@
 - [x] 11.1 Display exact patch, minor, and major candidate versions before asking the operator to select one, with minor as the default.
 - [x] 11.2 Keep the verified tag disposable until the same invocation's exact publication prompt; decline leaves local and canonical state unchanged.
 - [x] 11.3 Update focused tests, guidance, evidence, and review for the final one-command interaction.
+
+## 12. Simplify final publication confirmation
+
+- [x] 12.1 Replace phrase retyping with `Publish now? [yes/no]:`; accept only normalized `yes` and treat every other response as a safe decline.
+- [x] 12.2 Update focused proof, guidance, evidence, and bounded review without running broad suites.

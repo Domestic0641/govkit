@@ -78,14 +78,14 @@ test('single-command exact confirmation replaces a stale local candidate and pub
   const fixture = await repo('single-command-publish');
   run(fixture.path, 'git', 'tag', '-a', 'v1.2.3', '-m', 'stale');
   await writeFile(join(fixture.path, 'NEXT'), 'next\n'); run(fixture.path, 'git', 'add', '.'); run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next');
-  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, verify: false, checks: fastChecks, confirm: async () => 'publish v1.2.3', output() {} });
+  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, verify: false, checks: fastChecks, confirm: async () => 'yes', output() {} });
   assert.equal(result.phase, 'published'); assert.equal(run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3^{commit}'), run(fixture.path, 'git', 'rev-parse', 'HEAD')); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v1.2.3');
 });
 
 test('dirty, local-conflicting, canonical-conflicting, and failed-phase states fail closed', async () => {
   const dirty = await repo('dirty'); await writeFile(join(dirty.path, 'DIRT'), 'x'); await assert.rejects(() => inspectSource(dirty.path, 'v1.0.0'), /source-not-clean/u);
   const local = await repo('local-conflict'); run(local.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'old'); await writeFile(join(local.path, 'NEXT'), 'x'); run(local.path, 'git', 'add', '.'); run(local.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next'); await assert.rejects(() => inspectSource(local.path, 'v1.0.0'), /local-tag-source-conflict/u);
-  const canonical = await repo('canonical-conflict'); run(canonical.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'published'); run(canonical.path, 'git', 'push', '-q', 'origin', 'refs/tags/v1.0.0:refs/tags/v1.0.0'); const state = await inspectSource(canonical.path, 'v1.0.0'); await assert.rejects(() => publishCandidate(state, { confirm: async () => 'publish v1.0.0' }), /publication-state-ineligible/u);
+  const canonical = await repo('canonical-conflict'); run(canonical.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'published'); run(canonical.path, 'git', 'push', '-q', 'origin', 'refs/tags/v1.0.0:refs/tags/v1.0.0'); const state = await inspectSource(canonical.path, 'v1.0.0'); await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes' }), /publication-state-ineligible/u);
   const failed = await repo('failed-check'); await assert.rejects(() => runRelease({ cwd: failed.path, tag: 'v1.0.0', checks: [{ name: 'intentional', command: process.execPath, args: ['-e', 'process.stderr.write("actionable");process.exit(7)'] }], output() {} }), (error) => error.code === 'release-check-inventory-invalid' || error.details?.stderr === 'actionable'); assert.equal(run(failed.path, 'git', 'tag', '--list'), '');
   const shallow = join(root, 'shallow'); run(root, 'git', 'clone', '-q', '--depth=1', `file://${canonical.remote}`, shallow); await assert.rejects(() => inspectSource(shallow, 'v1.0.1'), /source-history-incomplete/u);
   const partial = await repo('partial'); run(partial.path, 'git', 'config', 'remote.origin.promisor', 'true'); run(partial.path, 'git', 'config', 'remote.origin.partialCloneFilter', 'blob:none'); await assert.rejects(() => inspectSource(partial.path, 'v1.0.1'), /source-partial-clone-rejected/u);
@@ -96,23 +96,23 @@ test('publication requires exact confirmation, contains Git effects, suppresses 
   run(fixture.path, 'git', 'tag', '-a', 'v9.9.9', '-m', 'extra'); run(fixture.path, 'git', 'config', 'push.followTags', 'true');
   const hook = join(fixture.path, '.git', 'hooks', 'pre-push'); const marker = join(root, 'hook-ran'); await writeFile(hook, `#!/bin/sh\nprintf ran > '${marker}'\nexit 91\n`, { mode: 0o755 });
   await assert.rejects(() => publishCandidate(state, { confirm: async () => 'approve', verify: false, output() {} }), /publication-not-confirmed/u);
-  await assert.rejects(() => publishCandidate(state, { confirm: async () => { run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); run(fixture.path, 'git', 'tag', '-a', 'v2.0.0', '-m', 'drifted'); return 'publish v2.0.0'; }, verify: false, output() {} }), /publication-identity-drift/u); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
+  await assert.rejects(() => publishCandidate(state, { confirm: async () => { run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); run(fixture.path, 'git', 'tag', '-a', 'v2.0.0', '-m', 'drifted'); return 'yes'; }, verify: false, output() {} }), /publication-identity-drift/u); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
   run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); state = await prepareCandidate(await inspectSource(fixture.path, 'v2.0.0'), { checks: fastChecks, output() {} });
-  const result = await publishCandidate(state, { confirm: async () => 'publish v2.0.0', verify: false, output() {} }); assert.deepEqual(result.changed, ['refs/tags/v2.0.0']);
+  const result = await publishCandidate(state, { confirm: async () => 'yes', verify: false, output() {} }); assert.deepEqual(result.changed, ['refs/tags/v2.0.0']);
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v2.0.0'); await assert.rejects(() => readFile(marker), /ENOENT/u);
 });
 
 test('post-push verification failure reports immutable partial success', async () => {
   const fixture = await repo('post-push'); let state = await inspectSource(fixture.path, 'v3.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
   const failingVerification = [{ name: 'post-push fixture', command: process.execPath, args: ['-e', 'process.exit(9)'] }];
-  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'publish v3.0.0', verify: true, checks: failingVerification, output() {} }), (error) => error.code === 'release-check-failed' && error.details.published === true && error.details.immutableTag === 'v3.0.0');
+  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes', verify: true, checks: failingVerification, output() {} }), (error) => error.code === 'release-check-failed' && error.details.published === true && error.details.immutableTag === 'v3.0.0');
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v3.0.0');
 });
 
 test('nonzero push result reconciles an accepted immutable remote effect', async () => {
   const fixture = await repo('ambiguous-push'); let state = await inspectSource(fixture.path, 'v4.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
   const ambiguousPush = async (...args) => { const accepted = await runCommand(...args); assert.equal(accepted.status, 0); return { ...accepted, status: 73, stderr: 'transport result lost' }; };
-  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'publish v4.0.0', verify: false, runPush: ambiguousPush, output() {} }), (error) => error.code === 'publication-result-ambiguous' && error.details.published === true && error.details.actualObject === state.localObject);
+  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes', verify: false, runPush: ambiguousPush, output() {} }), (error) => error.code === 'publication-result-ambiguous' && error.details.published === true && error.details.actualObject === state.localObject);
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v4.0.0');
 });
 

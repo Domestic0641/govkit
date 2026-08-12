@@ -57,6 +57,11 @@ the tag and publishes it in the same invocation. It never infers approval from
 Markdown, changelog contents, or commit messages and never uses a floating
 version.
 
+The final interaction is strict yes/no: after the complete disclosure it asks
+`Publish now? [yes/no]:`. Only normalized `yes` proceeds; every other response
+is a safe decline. Exactness comes from the immediately preceding immutable
+facts, not from making the operator retype the version.
+
 The command remains a small coordinator. Existing OpenSpec, Node test, Git, and
 `osgk` behavior stay authoritative. It reports stable phase names, elapsed
 duration, pass/fail, exact candidate facts, and the next retained gate.

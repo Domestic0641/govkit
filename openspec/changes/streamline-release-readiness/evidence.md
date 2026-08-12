@@ -316,6 +316,18 @@ Required after Automated Evidence 4 and before Change Complete.
 - The earlier explicit `--publish` interface and manual stale-tag cleanup are
   superseded. No real canonical effect occurred.
 
+## Yes/no publication confirmation
+
+- The final prompt now reads `Publish now? [yes/no]:`. Only normalized `yes`
+  proceeds after the complete tag-object, commit/tree, endpoint, local
+  replacement, and contained-push disclosure. Every other response declines
+  without transferring the disposable tag.
+- Focused publication interaction passes 3/3 in 1.11 seconds, including safe
+  decline with a stale local candidate, confirmed one-tag publication, identity
+  drift refusal, hook suppression, and `--no-follow-tags` containment.
+  Documentation passes 4/4 in 82 ms; strict OpenSpec validation and diff
+  integrity pass. No broad suite or real canonical publication was run.
+
 ### Automatic version-selection execution
 
 - `./osgk-release` now accepts no positional tag, defaults to the minor policy,

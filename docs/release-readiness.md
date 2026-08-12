@@ -50,11 +50,11 @@ exact fetch-and-push repository URL.
 After checks, the same invocation displays the exact tag object, commit, tree,
 canonical endpoint, non-force tag-only command, and permanent consequence. It
 asks whether to publish. The tag exists only in the disposable qualification
-clone at this point. Typing the exact `publish <tag>` phrase transfers the tag
-locally and publishes it; any other response removes the clone and leaves local
+clone at this point. Answering `yes` transfers the tag locally and publishes
+it; `no`, blank input, or any other response removes the clone and leaves local
 and canonical tags unchanged. The command revalidates all identities,
-and requires the immediate response `publish <the-displayed-candidate>` in a
-terminal. Local candidate state is mechanical eligibility, never evidence of
+and asks `Publish now? [yes/no]:` in a terminal. Local candidate state is
+mechanical eligibility, never evidence of
 review or approval. Without both external authority facts, stop without
 entering the confirmation. A stale unpublished local candidate is disclosed
 and replaced only after exact publication confirmation; local repository state

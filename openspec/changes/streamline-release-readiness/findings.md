@@ -367,3 +367,25 @@ by the selected tier-boundary correction.
   confirmation, contained push, reconciliation, and immutable recovery intact.
 - **Result:** stable for Human Acceptance. The prior two-command interface and
   manual local-tag cleanup instruction are superseded.
+
+## Review Finding 12: Exact phrase retyping is unnecessary friction
+
+- **Severity/claim:** medium usability defect. Requiring `publish <tag>` after
+  already displaying every immutable publication fact adds typing friction
+  without improving the verified identity boundary.
+- **Disposition:** corrected under owner direction. The final prompt is strict
+  yes/no; only normalized `yes` proceeds and every other response safely
+  declines.
+- **Review focus:** preserve complete disclosure, confirmation immediacy,
+  no-effect decline, exact ref containment, and post-attempt reconciliation.
+
+### Bounded Change Review result for Finding 12
+
+- Verified corrected. Focused interaction passes 3/3 and documentation passes
+  4/4; strict selected-change validation and diff integrity pass.
+- Only `yes` proceeds. Decline preserves the stale local candidate and remote
+  absence; confirmation replaces it only after disclosure and publishes one
+  exact tag. Identity drift, hooks, follow-tags, reconciliation, and immutable
+  failure handling remain intact.
+- No new defect or external effect is identified. Human Acceptance may resume
+  with the single interactive command.
