@@ -12,9 +12,9 @@ task.
   project documentation under `docs/`.
 - Make the root README and documentation index the canonical entry points for
   cloning, installation, upgrade, qualification, approval, and recovery.
-- Replace the distributable setup guides with concise installed-kit
-  orientation that links to the canonical repository documentation for future
-  installation or upgrade work.
+- Keep one concise distributable install/upgrade page that links to the
+  canonical GitHub repository for complete current instructions, and remove
+  the separate distributable Toolkit Setup page.
 - Update every directly affected source and distributable link while
   preserving the minimum local prerequisites and stop rules a reader needs
   before following the canonical procedure.
@@ -30,9 +30,8 @@ None.
 ### Modified Capabilities
 
 - `toolkit-installation`: Move the complete command-first setup procedure to
-  root project documentation while requiring the distributable quickstart to
-  retain stable-release acquisition, safe local orientation, and a route to
-  that canonical procedure.
+  root project documentation while requiring one concise distributable page
+  to route install and upgrade readers to the canonical GitHub repository.
 - `release-readiness`: Make root project documentation the named owner of
   release selection and setup guidance without weakening stable-tag selection
   or the prohibition on treating moving `main` as supported.
@@ -41,8 +40,9 @@ None.
 
 - Root project documentation gains the canonical setup guides and their
   discoverability links.
-- Distributable `.openspec-kit` documentation and Toolkit Sync references
-  become thin consumers of the canonical repository guides.
+- Distributable `.openspec-kit` documentation and Toolkit Sync references use
+  one concise install/upgrade page; the separate distributable Toolkit Setup
+  page is removed.
 - Documentation link and structure tests and the release selector's
   documentation-ownership assertions change. Setup runtime behavior and
   distribution membership do not.
@@ -54,9 +54,9 @@ None.
   boundary, then directed Change Initiate and requested uninterrupted progress
   through routine gates.
 - **Protected meaning:** Root project docs own the complete install and upgrade
-  procedures; installed-kit docs retain stable-tag source acquisition,
-  necessary local orientation, and a route to the checked-out canonical
-  guides. No setup runtime behavior or authority rule changes.
+  procedures; the installed kit contains one focused install/upgrade page that
+  refers readers to the canonical GitHub repository without repeating those
+  procedures. No setup runtime behavior or authority rule changes.
 - **Relationship:** Standalone change. No active roadmap applies. The broader
   operational-documentation-architecture improvement remains active advisory
   material and gains no lifecycle effect from this narrower relocation.

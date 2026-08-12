@@ -4,13 +4,13 @@
 The source repository SHALL provide `docs/getting-started.md` as the complete
 command-first setup procedure, linked from the source README and source
 documentation index. The distributable kit SHALL retain
-`.openspec-kit/docs/getting-started.md` as a concise installed-kit entry point
-that identifies the canonical source repository, instructs the maintainer to
-make a normal full clone and automatically select its highest stable annotated
-semantic-version tag, warns that moving `main` is not supported, names the
-root Getting Started path in that checked-out release, and provides enough
-local prerequisite and stop information to fail safely when the source or
-guide is unavailable.
+`.openspec-kit/docs/getting-started.md` as the single concise installed-kit
+install and upgrade entry point. It SHALL link to the canonical GitHub
+repository root, state that repository instructions own current source
+selection and the complete setup procedures, and SHALL NOT repeat clone,
+version-selection, pathway, qualification, or recovery instructions. The
+distributable kit SHALL NOT include a separate
+`.openspec-kit/docs/toolkit-setup.md` page.
 
 The complete root guide SHALL instruct the maintainer to use one copyable
 `./osgk /absolute/path/to/project` command, with documented target-selection
@@ -62,7 +62,7 @@ coordinator and Toolkit Sync engine.
 
 #### Scenario: Installed owner needs setup or upgrade guidance
 - **WHEN** an installed-kit reader needs to install elsewhere, upgrade, or diagnose setup but does not have a qualified source checkout
-- **THEN** the local entry point provides canonical clone and stable-tag selection, rejects moving `main` as normative, and directs the reader to the complete root guide in that exact checkout
+- **THEN** the single local install and upgrade page links to the canonical GitHub repository for current complete instructions without repeating the procedure or offering a second installed setup reference
 
 #### Scenario: Documented commands are tested
 - **WHEN** automated documentation evidence invokes the copyable root command in disposable repositories

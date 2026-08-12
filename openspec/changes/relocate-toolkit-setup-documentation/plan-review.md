@@ -88,3 +88,37 @@ unadopted.
 - Human Acceptance 1 remains an explicit post-delivery decision after the
   Fresh Reader exercises both source and installed-kit journeys.
 - **Result:** stable and Apply-ready. Execution authority remains separate.
+
+## Owner correction after first delivery
+
+- **Direction:** the owner rejected separate distributable Getting Started and
+  Toolkit Setup pages and rejected repeated setup instructions. They directed
+  one focused install/upgrade page that refers to the canonical GitHub
+  repository for instructions.
+- **Stage 2 disposition:** accept as a plan correction within the same
+  relocation outcome. Root ownership, setup behavior, authority, and
+  no-roadmap result remain stable; installed topology and its accepted path
+  contract change materially.
+- **Correction:** retain one concise
+  `.openspec-kit/docs/getting-started.md` GitHub repository pointer, remove
+  `.openspec-kit/docs/toolkit-setup.md`, redirect consumers, prohibit repeated
+  setup procedures in the installed page, update both deltas and focused
+  tests, repeat the materially changed Fresh Reader journey, then return
+  through bounded Plan Review and Change Execute to this Change Review.
+
+## Owner-correction Plan Review result
+
+- **Coverage:** bounded, context-integrated. The correction changes only the
+  installed-document topology and directly dependent links, deltas, tests,
+  evidence, and acceptance journey; root guide ownership and runtime contracts
+  remain unchanged.
+- Both `MODIFIED` requirements remain complete. Direct comparison preserves all
+  prior runtime/pathway scenarios and replaces only the installed-reader
+  routing result with the owner-selected one-page GitHub-repository pointer.
+- The simpler alternative is now selected: one short installed page instead of
+  two landing pages or duplicated acquisition instructions.
+- Strict OpenSpec validation and diff integrity pass. No unresolved choice,
+  roadmap effect, permission expansion, external write, or recovery change
+  remains.
+- **Result:** corrected plan is stable. The owner's correction authorizes the
+  bounded execution and return to the originating Change Review.
