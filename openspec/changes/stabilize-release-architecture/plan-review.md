@@ -230,3 +230,95 @@ Update-to-Plan-Review sequence. Because unrelated worktree-state invariants make
 amendment of `2475d09` unsafe, Operations requires one linked consolidated
 `update:` successor for this correction rather than rewriting the reviewed
 predecessor.
+
+## Bounded Plan Review recheck
+
+### Preflight
+
+- **Entry provenance:** `automatic`, from owner-authorized Change Update
+  checkpoint `aa2157c5d1fceb0524f5f21ad17505ffc78960a1`.
+- **Predecessor links:** initial reviewed plan `2475d09`; intervening unrelated
+  adaptive-confirmation checkpoint `c854128`; consolidated plan-correction
+  successor `aa2157c`.
+- **Corrected tree:** `accecb8567820467b70f9aeb81bfde49dd8f7103`.
+- **Changed plan paths:** existing `proposal.md`, `design.md`, `tasks.md`,
+  `specs/release-readiness/spec.md`, and this `plan-review.md`.
+- **Implemented findings:** `Review Finding 1`, `Review Finding 2`.
+- **Coverage:** `bounded`. The owner objective and selected annotated-tag
+  architecture remain; the correction changes only the two identified
+  package-contract and release-sequence defects plus their directly affected
+  proof, permissions, rollback, documentation, and task surfaces.
+- **Rigor:** `Focused challenge`. The correction has an irreversible future
+  external effect but keeps it behind stable delivery review and a separate
+  exact owner gate.
+- **Stage 1 mode:** context-integrated, required for a bounded automatic Plan
+  Review return. The original isolated reviewer was not resumed or
+  redispatched.
+- **Overlap:** concurrent adaptive-confirmation work remains outside this
+  change. Its current planning and review rules were re-read and do not
+  invalidate the confirmed correction packet or plan meaning.
+
+### Stage 1 recheck
+
+- **Finding 1 — resolved:** The release-readiness delta now completely modifies
+  the green-candidate, disposable-proof, and no-publication-authority
+  requirements; explicitly removes the package-evidence and package-acquisition
+  requirements with migrations; and adds exact source/tag evidence plus owner
+  release-selection guidance. Proposal, design, tasks, documentation plan, and
+  Automated Evidence 3 consistently require no package infrastructure.
+- **Finding 2 — resolved:** Execution proves only an unpublished local candidate
+  tag. Independent Change Review must report the exact source stable before
+  Human Acceptance 1 presents the tag, commit/tree, canonical remote, non-force
+  tag-only push, irreversibility, evidence, and alternatives. Only separate
+  exact approval permits that operation. A fresh canonical clone then supplies
+  Automated Evidence 4 before Human Acceptance 2 and any completion request.
+- **Simpler-complete alternative:** A lightweight tag saves one Git object but
+  loses native release annotation; raw commit remains hard to discover; GitHub
+  Release and a stable branch add unnecessary hosting or mutable identity.
+  One annotated tag, ordinary Git, one project-owned procedure, and existing
+  user documents remain the smallest complete result.
+- **Task boundary:** Execution tasks end with implementation, documentation,
+  local candidate proof, and Automated Evidence 1–3. Review, canonical push,
+  Automated Evidence 4, Human Acceptance, and completion remain outside the
+  execution task ledger under their owning gates.
+- **Governance integrity:** Planning approval grants no implementation or remote
+  effect. Change Review has no inferred push authority; the exact future
+  publication operation must be separately qualified before it occurs.
+- **New material findings:** none.
+
+### Delta archive applicability recheck
+
+OpenSpec 1.8.0 reports nine deltas: two ADDED, three MODIFIED, and two REMOVED
+requirements for `release-readiness`, plus one ADDED requirement each for
+`toolkit-installation` and `toolkit-upgrade`. Every MODIFIED requirement retains
+the accepted scenario names that remain applicable; each removal includes its
+reason and migration; the additions use existing full capability paths. Direct
+comparison and strict validation pass. Archive would replace, remove, and add
+the intended behavior without silently preserving package obligations or
+dropping still-valid source, failure, predecessor, or authority scenarios.
+
+### Evidence and acceptance preview
+
+- **Automated Evidence 1:** feasible and proportionate local Git proof of fixed
+  candidate selection while `main` advances.
+- **Automated Evidence 2:** preserves the exact source, target, already-current,
+  and predecessor safety claims in disposable repositories.
+- **Automated Evidence 3:** covers contract/documentation coherence,
+  maintainer/user ownership, and package/service exclusions before review.
+- **Automated Evidence 4:** correctly depends on stable independent review and
+  a separately authorized canonical tag push; it proves the canonical-clone
+  claim unavailable to local fixtures.
+- **Human Acceptance 1:** exact consequential release-operation decision with
+  safe refusal and no inferred authority.
+- **Human Acceptance 2:** final owner-visible canonical release journey and
+  satisfaction decision before completion.
+- **Acceptance status:** previewed only; no evidence or acceptance result is
+  inferred during Plan Review.
+
+### Stable result
+
+The corrected plan is coherent, Apply-ready, archive-applicable, aligned with
+the standalone owner objective, and proportionate. Findings 1–2 are resolved,
+no new material finding remains, and Plan Review records the plan `stable`.
+Change Execute requires a new explicit owner invocation. The future canonical
+tag push retains its separate exact Human Acceptance authority gate.
