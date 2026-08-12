@@ -122,11 +122,36 @@ upgrade and does not count as acceptance. It exposed Feedback Item 1 in
 After exact owner authorization, the target was restored cleanly to unchanged
 checkpoint `3f76434c2439006a02cac3cbf3c38d56a26935bb`, tree
 `bace53fcf4e0a25ee935475913b8a1b734eebff8`. No recovery commit was created.
-The corrected upgrade observation remains pending after bounded Change Review.
+The owner then reran the corrected source `992368cb651b7edeabe07b96091ba0a369ce5df3`.
+The upgrade succeeded with checkpoint
+`662da72849b81c670feffb9fe787ee15a7d1afdf` and exact parent `3f76434`; the
+source and target were clean when inspected afterward.
+
+### Acceptance observation 2
+
+The owner exercised create, install, upgrade, cancellation, and unsupported-target
+routes from corrected source `992368cb651b7edeabe07b96091ba0a369ce5df3`.
+The operations were usable, but the owner could not understand the JSON-first
+plans or cleanup ownership, so Human Acceptance 1 was not accepted. Feedback
+Item 2 adds operator-first explanations while retaining canonical JSON as
+secondary technical detail. A restricted `fresh-reader` check requested
+`gpt-5.6-terra` with low reasoning in a fresh read-only context; the host did
+not expose the actual model/reasoning. The reader found the passages
+approval-ready and correctly reconstructed action, scope, cancellation,
+partial-failure recovery, cleanup ownership, and next step. Its recommendations
+to define kit-managed paths, describe the checkpoint as a target-repository
+commit, distinguish retained temporary paths, and tighten the approval prompt
+were applied. Limitation: the reader assessed only supplied terminal passages;
+Human Acceptance remains pending on the corrected presentation.
+
+Correction verification passed `node --test tests/osgk-bootstrap.test.mjs`
+(12/12), `node --test tests/*.test.mjs` (97/97),
+`openspec validate simplify-toolkit-setup --strict --json`, and
+`git diff --check`.
 
 ## Completion dependency
 
 Change Complete must synchronize the delta specs, then verify that accepted
 specs no longer advertise package construction or execution. Active and
-archived records remain intentional historical evidence. Independent Change
-Review and Human Acceptance remain pending.
+archived records remain intentional historical evidence. Bounded Change Review
+of Feedback Item 2 and renewed Human Acceptance remain pending.

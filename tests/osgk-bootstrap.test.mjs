@@ -4,7 +4,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { checkpoint, escapeTerminal, makeDisclosure, publicFailureDiagnostic, qualifySource, runBootstrap } from '../.openspec-kit/bin/osgk.mjs';
+import { checkpoint, escapeTerminal, makeDisclosure, publicFailureDiagnostic, qualifySource, renderDisclosure, renderFailureDiagnostic, renderResult, runBootstrap } from '../.openspec-kit/bin/osgk.mjs';
 
 let root; let source;
 const canonicalRemote = 'https://github.com/Domestic0641/openspec-governance-kit.git';
@@ -51,6 +51,16 @@ test('public output escapes terminals and preserves only allowlisted recovery da
   const diagnostic = publicFailureDiagnostic({ code: 'fixture-failed', completedOperations: ['managed-block'], changedPaths: ['AGENTS.md'], missingSuccessfulCheckpoint: true, recoveryChoices: ['inspect'], retainedPath: 'file:///tmp/fixture', stack: 'secret' });
   assert.deepEqual(diagnostic, { ok: false, code: 'fixture-failed', completedOperations: ['managed-block'], changedPaths: ['AGENTS.md'], recoveryChoices: ['inspect'], missingSuccessfulCheckpoint: true, retainedPath: 'file:///tmp/fixture' });
   assert.deepEqual(publicFailureDiagnostic({ code: 'fixture-failed', changedPaths: ['AGENTS.md'] }), { ok: false, code: 'invalid-failure-ledger' });
+});
+
+test('operator output explains plans, outcomes, recovery, and cleanup before JSON', () => {
+  const create = makeDisclosure('create-project', { target: '/tmp/new', stagingPath: '/tmp/.stage', branch: 'main', files: ['README.md'], commit: 'chore: initialize local project', commitIdentity: 'Kit <kit@example.invalid>', remote: 'none', finalOperation: 'atomic rename' });
+  const createOutput = renderDisclosure(create); assert.match(createOutput, /What will happen: create a new Git project/u); assert.match(createOutput, /If you cancel: the target is not created/u); assert.ok(createOutput.indexOf('Cleanup ownership:') < createOutput.indexOf('Technical details (JSON):'));
+  const apply = makeDisclosure('apply-toolkit', { route: 'upgrade', target: '/tmp/project', source: { identity: 'source', commit: 'a', tree: 'b' }, predecessor: {}, executionPlanId: 'e', publicPlanId: 'p', operations: [{ id: 'payload', paths: ['AGENTS.md', '.openspec-kit/GOVERNANCE.md'] }], topology: { kind: 'direct' }, validation: [], checkpoint: { message: 'chore: upgrade OpenSpec Governance Kit', identity: 'Kit' }, failure: 'retain exact changed state for inspection', recovery: ['retain-and-inspect', 'approved-exact-revert'] });
+  const applyOutput = renderDisclosure(apply); assert.match(applyOutput, /changing 2 disclosed kit-managed paths/u); assert.match(applyOutput, /product files outside the disclosed kit-managed paths are not changed/u); assert.match(applyOutput, /do not rerun over it/u); assert.match(applyOutput, /perform only the changes described above/u);
+  assert.match(renderResult({ status: 'cancelled' }), /no changes/u); assert.match(renderResult({ status: 'unsupported', reason: 'fixture' }), /before toolkit changes/u);
+  const failure = renderFailureDiagnostic({ ok: false, code: 'fixture', completedOperations: ['payload'], changedPaths: ['AGENTS.md'], recoveryChoices: ['retain-and-inspect', 'approved-exact-revert'], missingSuccessfulCheckpoint: true, retainedPath: 'file:///tmp/retained' });
+  assert.match(failure, /No successful checkpoint was created/u); assert.match(failure, /exact revert/u); assert.match(failure, /Cleanup ownership: inspect/u);
 });
 
 test('checkpoint accepts staged deletions and genuine mismatch retains the recovery ledger', async () => {

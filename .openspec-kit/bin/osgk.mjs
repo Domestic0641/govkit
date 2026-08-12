@@ -43,8 +43,29 @@ export function makeDisclosure(kind, facts) {
   const payload = { schema: DISCLOSURE_SCHEMA, kind, facts: terminalSafe(facts) };
   return { ...payload, planId: hash(Buffer.from(canonicalize(payload), 'utf8')) };
 }
+function disclosureSummary(disclosure) {
+  const facts = disclosure.facts;
+  if (disclosure.kind === 'create-project') return [
+    `Target: ${facts.target}`,
+    `What will happen: create a new Git project on branch ${facts.branch}, add ${facts.files.join(', ')}, and commit "${facts.commit}".`,
+    'What stays untouched: no existing project is changed; the new project appears at the target only after creation succeeds.',
+    'If you cancel: the target is not created.',
+    `Cleanup ownership: temporary files are removed automatically when safe. If cleanup cannot be proven safe, the command stops and reports the retained path for you to inspect and remove.`,
+  ];
+  const pathCount = new Set(facts.operations.flatMap((operation) => operation.paths)).size;
+  const checkpointRoot = facts.topology?.kind === 'worktree' ? facts.topology.root : facts.target;
+  return [
+    `Target: ${facts.target}`,
+    `What will happen: ${facts.route === 'upgrade' ? 'upgrade' : 'install'} the Governance Kit by changing ${pathCount} disclosed kit-managed paths.`,
+    `Checkpoint: create commit "${facts.checkpoint.message}" in the selected target repository at ${checkpointRoot}.`,
+    'What stays untouched: product files outside the disclosed kit-managed paths are not changed.',
+    'If you cancel: no toolkit changes are made.',
+    'If the operation fails after writing: the exact changed state is kept for inspection; do not rerun over it. Choose retain-and-inspect, or authorize an exact revert to the previous checkpoint.',
+    'Cleanup ownership: temporary validation files are removed automatically when safe. If a retained temporary path is reported, you must inspect it and decide when to remove it.',
+  ];
+}
 export function renderDisclosure(disclosure) {
-  return [`\n${disclosure.kind === 'create-project' ? 'Create local project' : 'Apply Governance Kit'}`, `Plan: ${disclosure.planId}`, JSON.stringify(disclosure.facts, null, 2), `Type "approve" to perform only these changes.`].join('\n');
+  return [`\n${disclosure.kind === 'create-project' ? 'Create local project' : 'Apply Governance Kit'}`, ...disclosureSummary(disclosure), '', `Plan: ${disclosure.planId}`, 'Technical details (JSON):', JSON.stringify(disclosure.facts, null, 2), '', `Type "approve" to perform only the changes described above.`].join('\n');
 }
 function containedEnv(extra = {}) {
   const inherited = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
@@ -234,7 +255,7 @@ async function main() {
   const args = parseCli(process.argv.slice(2)); const interaction = await cliInteraction();
   try {
     const sourceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..'); const topology = args['worktree-root'] ? { kind: 'worktree', root: resolve(args['worktree-root']), branch: args['worktree-ref'] } : { kind: 'direct' };
-    const result = await runBootstrap({ target: args.positionals[0], sourceRoot, topology, interaction }); process.stdout.write(`${JSON.stringify(terminalSafe(result), null, 2)}\n`); if (!['success', 'already-current'].includes(result.status)) process.exitCode = result.status === 'cancelled' ? 2 : 1;
+    const result = await runBootstrap({ target: args.positionals[0], sourceRoot, topology, interaction }); const safe = terminalSafe(result); process.stdout.write(`${renderResult(safe)}\nTechnical details (JSON):\n${JSON.stringify(safe, null, 2)}\n`); if (!['success', 'already-current'].includes(result.status)) process.exitCode = result.status === 'cancelled' ? 2 : 1;
   } finally { interaction.close(); }
 }
 async function invokedAsMain() { try { return process.argv[1] && await realpath(process.argv[1]) === await realpath(fileURLToPath(import.meta.url)); } catch { return false; } }
@@ -254,4 +275,22 @@ export function publicFailureDiagnostic(error) {
   }
   return base;
 }
-if (await invokedAsMain()) main().catch((error) => { process.stderr.write(`${JSON.stringify(publicFailureDiagnostic(error))}\n`); process.exitCode = 1; });
+export function renderResult(result) {
+  if (result.status === 'success') return `Completed: ${result.route}. A verified checkpoint was created at ${result.checkpoint?.checkpoint ?? 'the selected checkout'}.`;
+  if (result.status === 'already-current') return 'No changes needed: the target already has this exact Governance Kit version.';
+  if (result.status === 'cancelled') return 'Cancelled: no changes from the cancelled approval step were made.';
+  if (result.status === 'unsupported') return `Stopped safely before toolkit changes: this target is unsupported (${result.reason}).`;
+  return `Stopped with status: ${result.status ?? 'unknown'}.`;
+}
+export function renderFailureDiagnostic(diagnostic) {
+  const lines = [`Failed safely: ${diagnostic.code}.`];
+  if (diagnostic.missingSuccessfulCheckpoint) {
+    lines.push('No successful checkpoint was created. The changed target state was retained for inspection; do not rerun over it.');
+    if (diagnostic.changedPaths?.length) lines.push(`Changed paths: ${diagnostic.changedPaths.join(', ')}`);
+    lines.push('Recovery choices: retain-and-inspect, or obtain approval for an exact revert to the previous checkpoint.');
+  } else lines.push('No retained toolkit changes were reported.');
+  if (diagnostic.retainedPath) lines.push(`Cleanup ownership: inspect this retained temporary path and remove it only when safe: ${diagnostic.retainedPath}`);
+  else lines.push('Cleanup ownership: the command retained no temporary path requiring your cleanup.');
+  return lines.join('\n');
+}
+if (await invokedAsMain()) main().catch((error) => { const diagnostic = publicFailureDiagnostic(error); process.stderr.write(`${renderFailureDiagnostic(diagnostic)}\nTechnical details (JSON):\n${JSON.stringify(diagnostic)}\n`); process.exitCode = 1; });

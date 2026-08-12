@@ -56,3 +56,18 @@ All four accepted findings preserve protected plan meaning, create no roadmap ef
 - **Disposition/class/route:** `accept`; exact `local correction`, explicitly authorized by the owner together with exact target recovery and automatic bounded Change Review. No plan or roadmap meaning changes.
 - **Recovery:** Before source mutation, the failed target was verified at `3f76434` with only staged paths from the disclosed upgrade and no unstaged or untracked overlap. Exact `git restore --source=3f76434 --staged --worktree -- .` restored the index and worktree; `HEAD` remained `3f76434`, tree `bace53fcf4e0a25ee935475913b8a1b734eebff8`, and status became clean.
 - **Resolution:** The checkpoint boundary now normalizes an absent staged entry to `null`, accepts expected deletions, and enriches every checkpoint-phase error with the retained recovery ledger. A focused real-Git test proves a deletion checkpoint succeeds and a genuine mismatch preserves the complete public ledger inputs.
+
+## Feedback Item 2: Acceptance disclosures are not human-readable
+
+- **Source/checkpoint:** Owner Human Acceptance observations from corrected source `992368cb651b7edeabe07b96091ba0a369ce5df3` across create, install, upgrade, cancellation, and unsupported-target routes.
+- **Feedback:** The owner confirmed every operation was usable but could not understand the JSON plans or determine cleanup ownership. Human Acceptance 1 was therefore not accepted.
+- **Assessment:** Verified usability defect within the stable plan's disclosure, recovery, cleanup-ownership, and Human Acceptance requirements. Canonical JSON was technically complete but was the primary operator explanation.
+- **Disposition/class/route:** `accept`; exact `local correction`, explicitly authorized by the owner. Preserve plan identity and JSON details while adding plain-language operator summaries and return automatically to bounded Change Review.
+- **Resolution:** The terminal now leads with plain-language action, untouched-scope, checkpoint, cancellation, failure, recovery, and cleanup-ownership statements; canonical JSON remains under `Technical details (JSON)`. Outcomes and public failures also lead with an operator summary. Focused tests verify ordering and required explanations without changing canonical plan identity or approval behavior.
+
+## Bounded Change Review: Feedback Item 2
+
+- **Entry/scope:** Context-integrated review of working commit `30f30875686d63bde2dd04c7089b61f18a7ff0c9`; only the operator renderer, its focused tests, and Feedback Item 2 evidence were invalidated. Existing Stage 1 and the checkpoint-recovery correction review remain preserved, so no second isolated reviewer was permitted.
+- **Result:** Passed with no new findings. The plain-language layer precedes unchanged canonical JSON, derives only from terminal-safe disclosed facts, preserves the plan ID and exact approval comparison, and distinguishes cancellation, retained changed state, temporary cleanup, and checkpoint ownership.
+- **Evidence:** Focused renderer/security/checkpoint tests passed 3/3 from the clean checkpoint; the complete suite passed 97/97, strict change validation passed, and `git diff --check` passed. The restricted fresh reader found the passages approval-ready; its bounded clarity recommendations were applied.
+- **Limitation/next gate:** Review cannot infer Human Acceptance. The owner must observe and judge the corrected presentation before acceptance or another feedback disposition.
