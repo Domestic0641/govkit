@@ -35,6 +35,11 @@ None.
 - `improvement-reporting`: Change active packet classification, paths, date
   semantics, capture disclosures, and archive naming while preserving advisory
   status, intact disposition, privacy, review, and checkpoint controls.
+- `governed-review`: Preserve nonblocking improvement routing while removing
+  the obsolete assumption that an authorized active packet is dated.
+- `roadmap-development`: Preserve minimum-sufficiency disposition behavior
+  while routing optional work to an owner-authorized active improvement packet
+  under the new organization.
 
 ## Impact
 
@@ -42,8 +47,9 @@ None.
   `.openspec-kit/` that create, locate, adopt, or archive improvement packets.
 - Project-owned active packet paths under `improvements/`, their direct links,
   and the improvement orientation file.
-- Accepted `improvement-reporting` behavior and focused documentation,
-  distribution, link, and capture-contract tests.
+- Accepted `improvement-reporting`, `governed-review`, and
+  `roadmap-development` behavior plus focused documentation, distribution,
+  link, and capture-contract tests.
 - No runtime dependency, external API, roadmap, push, publication, or existing
   archive-content change.
 

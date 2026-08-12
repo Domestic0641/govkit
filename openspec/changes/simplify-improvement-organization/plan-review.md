@@ -99,3 +99,47 @@ external mutation followed review. The safe recovery is an owner-authorized
 restart of this unpublished first-plan artifact set, declaring all three
 capabilities before completing the specs artifact, followed by automatic Plan
 Review. Until then the plan is not stable and Change Execute is ineligible.
+
+### Owner-authorized restart
+
+The owner approved the exact history repair and first-plan restart. The restart
+preserves the confirmed two-class/date-at-disposition meaning and applies the
+four required corrections: OpenSpec-supported requirement identity, complete
+accepted-scenario preservation, coherent live deltas for
+`improvement-reporting`, `governed-review`, and `roadmap-development`, and
+repository-wide unique active slugs with fail-closed collision handling. It
+returns automatically to Plan Review and grants no implementation authority.
+
+### Bounded Plan Review recheck
+
+- **Checkpoint reviewed:** Consolidated initiation successor `acce472`.
+- **Coverage and mode:** `bounded`, context-integrated Verification. The prior
+  isolated Stage 1 already covered the plan; the restart changes only the four
+  dispositioned finding surfaces and directly dependent plan text.
+- **Finding 1:** Resolved. The delta retains the accepted requirement identity
+  and uses no unsupported rename. A disposable OpenSpec 1.8 archive completed
+  transactionally with four modifications and no warning.
+- **Finding 2:** Resolved. Direct comparison preserves every applicable
+  accepted scenario, including project capture and concise small-defect
+  treatment, while adding feature, bug, classification, archive, and collision
+  cases.
+- **Finding 3:** Resolved. Status reports full nested delta paths for
+  `improvement-reporting`, `governed-review`, and `roadmap-development`.
+  Disposable archive output updated all three accepted capabilities; genuinely
+  historical Future Ideas wording remains unchanged.
+- **Finding 4:** Resolved. Requirements, design, tasks, and planned evidence
+  establish repository-wide unique active slugs and fail-closed capture and
+  disposition collision handling.
+- **Validation:** Compatibility preflight and Doctor passed; Status reports a
+  complete plan and all three schema-reported capability paths; strict change
+  validation, Delta Show, disposable archive applicability, and
+  `git diff --check` passed.
+- **Roadmap:** No roadmap change. The standalone relationship remains accurate.
+- **Acceptance preview:** Automated Evidence 1-3 will prove exact organization,
+  migration, capture/disposition coherence, link and archive stability, and
+  repository validation. Human Acceptance 1-2 remain post-delivery owner
+  decisions about usability, predictable destinations, disposition-date
+  meaning, and preservation. No acceptance is inferred.
+
+The plan is stable and Apply-ready. Review authorizes no execution, migration,
+accepted-spec synchronization, archive, push, publication, or external effect.

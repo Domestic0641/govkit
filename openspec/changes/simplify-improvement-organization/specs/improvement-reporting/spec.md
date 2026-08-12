@@ -1,11 +1,6 @@
-## RENAMED Requirements
-
-- FROM: `Improvement capture develops one proportional dated proposal`
-- TO: `Improvement capture develops one proportional classified proposal`
-
 ## MODIFIED Requirements
 
-### Requirement: Improvement capture develops one proportional classified proposal
+### Requirement: Improvement capture develops one proportional dated proposal
 
 The kit SHALL deliver an `osgk-improvement-capture` agent workflow and one
 flexible canonical proposal template. The workflow SHALL investigate the
@@ -26,7 +21,10 @@ behavior or documentation. The workflow SHALL classify documentation and
 usability observations by that intended result rather than create parallel
 classes. It SHALL NOT create a third active classification unless a later
 authorized change establishes one from evidence that the two-class model is
-insufficient.
+insufficient. Active packet slugs SHALL be unique across both classification
+folders. Capture SHALL stop before writing when either class already contains
+the proposed slug; it SHALL NOT silently overwrite, merge, or invent another
+identity.
 
 Evidence SHALL normally be integrated in `improvement.md`; optional
 `evidence.md` MAY hold detailed observations or reproduction when separation
@@ -87,9 +85,17 @@ or reorganize already archived packets merely to conform to the active layout.
 - **WHEN** evidence supports a project-owned idea for new or improved behavior, capability, workflow, documentation, or usability, proportional context-integrated review has no unresolved material finding, and the owner approves the disclosed capture
 - **THEN** the workflow authors the reviewed proposal at `improvements/features/<short-description>/` without an active date and creates no roadmap, change, or external effect
 
+#### Scenario: Project opportunity is captured
+- **WHEN** evidence supports a project-owned feature or bug, proportional context-integrated review has no unresolved material finding, the workflow has naturally explained the reviewed intended content and exact packet effects, and the owner approves capture
+- **THEN** the workflow authors one classified, date-free project-owned proposal from the settled reviewed conversation, verifies and reports the written paths and result, and creates no roadmap, change, or external effect
+
 #### Scenario: Bug is captured
 - **WHEN** evidence supports incorrect, broken, misleading, or regressed behavior or documentation and the owner approves the disclosed capture
 - **THEN** the workflow authors the reviewed proposal at `improvements/bugs/<short-description>/` without an active date and creates no roadmap, change, or external effect
+
+#### Scenario: Small defect receives a concise recommendation
+- **WHEN** a well-supported bug has a narrow likely remedy and little material uncertainty
+- **THEN** the workflow gives a concise natural diagnosis, recommendation, and capture boundary without padding the confirmation to match the packet template
 
 #### Scenario: Documentation or usability observation is classified by intent
 - **WHEN** an observation concerns documentation or usability
@@ -126,3 +132,27 @@ or reorganize already archived packets merely to conform to the active layout.
 #### Scenario: Existing archives remain stable
 - **WHEN** the two-class active layout is introduced
 - **THEN** existing archived packets remain at their current paths and are not reorganized solely to match the new active layout
+
+#### Scenario: Active slug already exists in either class
+- **WHEN** a proposed active packet slug already exists under `features/` or `bugs/`
+- **THEN** capture stops before writing and requests an exact distinct identity rather than overwriting, merging, or creating a cross-class duplicate
+
+### Requirement: Governance Kit proposals enter the maintenance repository through an authorized draft pull request
+
+When sanitized evidence supports Governance Kit ownership, the workflow SHALL
+prepare the exact classified, date-free active packet, destination
+`Domestic0641/openspec-governance-kit`, branch, commit, and draft-pull-request
+preview. Only a separate exact owner authorization for that content and those
+effects may create the branch, commit, push, and draft PR. The route SHALL NOT
+use GitHub Issues, push directly to the default branch, merge the PR, activate
+roadmap or change scope, or assume credentials, integration availability, or
+write access. When direct repository write access is unavailable, an
+authorized fork branch and draft PR MAY provide the same proposal route.
+
+#### Scenario: Kit proposal is previewed without submission authority
+- **WHEN** a sanitized Kit-owned packet exists but exact GitHub-write authority is absent
+- **THEN** the workflow returns the destination, files, branch, commit, and draft-PR preview and stops without any GitHub write
+
+#### Scenario: Exact draft-PR submission is authorized
+- **WHEN** the owner authorizes the previewed Kit packet, destination, branch, commit, push, and draft PR
+- **THEN** the workflow performs only those effects, returns the draft-PR link, and does not merge or activate lifecycle scope

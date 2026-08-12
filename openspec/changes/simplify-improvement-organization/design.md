@@ -32,6 +32,12 @@ usability are subjects, not independent outcome classes, so they follow the
 same intent test. This is simpler than retaining five metadata types as folder
 classes or adding `maintenance` preemptively.
 
+Packet slugs are repository-wide unique across both folders. This keeps the
+flat archive identity deterministic without adding class names to historical
+paths. Capture and disposition fail closed on a conflicting source or target;
+an owner can then choose a distinct slug through the ordinary exact-write
+confirmation route.
+
 ### Keep classification in metadata but remove active dates
 
 The proposal template replaces `Date` and the five-value `Type` with
@@ -83,6 +89,9 @@ invent local variants.
 - **Ambiguous intent classification** -> State the feature/bug intent test in
   the canonical guide and require the capture confirmation to name the chosen
   class before writing.
+- **Feature and bug share a slug** -> Enforce repository-wide active slug
+  uniqueness and stop before capture or disposition on any source or archive
+  collision.
 - **Move loses content or breaks links** -> Inventory sources, destinations,
   file hashes or equivalent lossless evidence, and inbound/outbound links
   before the move; verify them afterward and stop on any mismatch.

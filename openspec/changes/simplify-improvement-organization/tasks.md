@@ -1,6 +1,6 @@
 ## 1. Canonical organization contract
 
-- [ ] 1.1 Update `.agents/skills/osgk-improvement-capture/SKILL.md`, `.openspec-kit/docs/improvement-proposals.md`, and `.openspec-kit/docs/templates/improvement-proposal.md` to use the two-class active layout, intent-based classification, date-free active metadata, exact capture disclosure, and disposition-time archive date.
+- [ ] 1.1 Update `.agents/skills/osgk-improvement-capture/SKILL.md`, `.openspec-kit/docs/improvement-proposals.md`, and `.openspec-kit/docs/templates/improvement-proposal.md` to use the two-class active layout, intent-based classification, repository-wide unique active slugs, date-free active metadata, exact capture disclosure, collision stops, and disposition-time archive date.
 - [ ] 1.2 Update `.openspec-kit/standards/documentation-map.md`, `improvements/README.md`, and directly affected roadmap/adoption consumers so they reference the canonical active and archived locations without duplicating the classification rule.
 - [ ] 1.3 Preserve all existing privacy, proportional review, durable-write confirmation, fidelity, advisory-status, checkpoint, and external-effect boundaries while changing only organization and dating semantics.
 
@@ -12,7 +12,7 @@
 
 ## 3. Focused contract protection
 
-- [ ] 3.1 Update or add behavior-focused fixtures for feature capture, bug capture, documentation/usability intent classification, exact date-free paths and metadata, and the absence of an unapproved third class.
+- [ ] 3.1 Update or add behavior-focused fixtures for feature capture, bug capture, documentation/usability intent classification, repository-wide active slug uniqueness and collision stops, exact date-free paths and metadata, and the absence of an unapproved third class.
 - [ ] 3.2 Add migration and archive fixtures proving the eight exact destinations, lossless file preservation, disposition-time dating, link integrity, and unchanged existing archives without asserting whole messages or incidental prose.
 - [ ] 3.3 Update documentation, distribution, managed-block, roadmap-consumer, and path-structure checks affected by the canonical organization contract.
 
