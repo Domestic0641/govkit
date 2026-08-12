@@ -23,6 +23,6 @@
 ## 4. Validate the source and collect prepublication evidence
 
 - [x] 4.1 Run strict validation for all accepted specifications and `stabilize-release-architecture`, direct delta archive-applicability comparison, focused release/documentation/source/install/upgrade tests, and `git diff --check`.
-- [ ] 4.2 Create or verify the exact annotated candidate tag only in the owned local release environment; record its tag object, commit/tree, annotation, cleanliness, and absence from the canonical remote.
-- [ ] 4.3 Record Automated Evidence 1–3 in `evidence.md` with exact commands, refs, commits/trees, results, limitations, and proof that no canonical tag, branch, package, GitHub Release, or deployment effect occurred.
+- [x] 4.2 Create or verify the exact annotated candidate tag only in the owned local release environment; record its tag object, commit/tree, annotation, cleanliness, and absence from the canonical remote.
+- [x] 4.3 Record Automated Evidence 1–3 in `evidence.md` with exact commands, refs, commits/trees, results, limitations, and proof that no canonical tag, branch, package, GitHub Release, or deployment effect occurred.
 - [x] 4.4 Perform the documentation-neighborhood and source/spec consistency inspection proving arbitrary `main` is never described as stable, release creation is not distributed, and no duplicate identity or package infrastructure remains.

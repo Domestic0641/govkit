@@ -29,6 +29,30 @@ corrected delivery.
 - Focused documentation/source/setup tests and the complete test suite pass.
   Strict accepted-spec, all-change, and selected-change validation pass, and
   `git diff --check` passes.
+- **Replacement candidate after consolidation:** annotated tag object
+  `89420df806ef4b7a5325b4ca09c87f92ecfb7267`, subject `OpenSpec Governance Kit
+  v0.3.0`, resolves to source commit
+  `e91fd322836160efe0289f0bc6161e911a910ea3` and tree
+  `69504ec064c46c0c465122b2f594c13056cb9a3a`. The disposable normal full clone
+  was clean, detached at this tag, and direct source qualification returned the
+  same commit/tree. The canonical tag was absent before local creation.
+- No canonical tag, branch, package, GitHub Release, or deployment effect
+  occurred. Automated Evidence 1–3 are replaced and stable for the consolidated
+  delivery; Automated Evidence 4 and Human Acceptance 1–2 remain pending.
+
+### Originating Change Review return
+
+- **Preflight:** automatic return from corrected Change Execute; `bounded`
+  coverage over the consolidated guide, retired paths, active links, fixtures,
+  fresh-reader findings, candidate identity, and dependent evidence.
+- **Stage 1:** context-integrated verification found no new material issue.
+  Getting Started is concise; `toolkit-setup.md` is the sole detailed
+  distributable reference; accepted specs remain normative; release readiness
+  remains project-owned; superseded active paths and links are absent; focused
+  and complete tests and strict validation pass.
+- **Stage 2:** Feedback Item 1 is implemented and stable. The revised local
+  candidate resolves to the exact corrected source. Canonical publication and
+  Human Acceptance remain unperformed and separately gated.
 
 ## Release identity and source-checkpoint rule
 
