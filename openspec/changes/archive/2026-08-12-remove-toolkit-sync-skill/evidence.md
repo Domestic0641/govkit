@@ -93,4 +93,29 @@
   and `git diff --check` pass after the accepted spec matches the reviewed
   delta. No reviewer redispatch was required for bounded return.
 - **Result:** stable delivery. Automated Evidence 1 and 2 pass; Human
-  Acceptance 1 remains the sole gate before Change Complete eligibility.
+  Acceptance 1 remained the sole gate before Change Complete eligibility.
+
+## Human Acceptance 1
+
+- **Decision:** passed through the owner's exact post-review instruction
+  `complete`.
+- **Accepted observation:** current source and installed orientation expose one
+  owner setup route through `./osgk`; maintainers can still identify the
+  internal engine in source without a second callable skill.
+- **Result:** the reviewed delivery is explicitly accepted and eligible for
+  Change Complete. This decision authorizes no push, publication, deployment,
+  release, successor work, or roadmap effect.
+
+## Completion
+
+- `openspec archive remove-toolkit-sync-skill --json --yes` succeeded on its
+  first and only invocation with no warnings. It modified five requirements
+  across `distribution-boundary`, `toolkit-installation`, and
+  `toolkit-upgrade`, then moved the complete change to
+  `openspec/changes/archive/2026-08-12-remove-toolkit-sync-skill/`.
+- Post-archive verification found no active change copy, confirmed the archive
+  path, and passed strict validation for all 16 accepted specifications and
+  all 18 current specs/changes.
+- No capability retirement, roadmap effect, or archive-link rewrite applies.
+  Historical-name occurrences remain only in archived evidence, negative
+  removal tests, and the exact accepted upgrade requirement identity.

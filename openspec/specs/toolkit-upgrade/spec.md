@@ -12,25 +12,26 @@ utility SHALL qualify its containing checkout directly and bind its exact
 incoming source commit/tree. It SHALL require every source and predecessor
 object named by the supported release-evidence graph plus fresh exact OpenSpec
 runtime admission. A shallow, filtered, incomplete, dirty, wrong-identity,
-partial/promisor, callback-unsafe, submodule-bearing, or unsafely related source SHALL stop before
-target inspection or mutation; the utility SHALL NOT fetch automatically or
-weaken recognized-current validation. It SHALL reject partial/promisor state
-before predecessor or tree traversal, prevent lazy object acquisition, make no
-remote contact, and leave the source object database unchanged.
+partial/promisor, callback-unsafe, submodule-bearing, or unsafely related source
+SHALL stop before target inspection or mutation; the utility SHALL NOT fetch
+automatically or weaken recognized-current validation. It SHALL reject
+partial/promisor state before predecessor or tree traversal, prevent lazy
+object acquisition, make no remote contact, and leave the source object
+database unchanged.
 
-When the owner invokes the repository-root utility and identifies
-one distinct target Git repository, that invocation SHALL authorize source
-qualification, the contained generation canary, and one versioned
+When the owner invokes the repository-root utility and identifies one distinct
+target Git repository, that invocation SHALL authorize source qualification,
+the contained generation canary, and one versioned
 `recognized-current-assessment/v1` manifest. The manifest SHALL be derived
 mechanically from the supported installed-state fields plus the exact incoming
 and recorded predecessor distribution manifests. It SHALL allow
-callback-neutral Git metadata for identity, commit/tree/status, ancestry,
-worktrees/registrations/refs, remotes, and callback safety; the exact installed
-state and linked public predecessor evidence; every predecessor/incoming
-distribution path; canonical managed `AGENTS.md` block; recorded/generated
-OpenSpec integration paths; recorded canonical `osgk-*` projections;
-repository Git/OpenSpec configuration paths that can affect execution; and
-exact incoming destination/collision paths.
+callback-neutral Git metadata for identity, commit/tree/status,
+ancestry, worktrees/registrations/refs, remotes, and callback safety; the exact
+installed state and linked public predecessor evidence; every
+predecessor/incoming distribution path; canonical managed `AGENTS.md` block;
+recorded/generated OpenSpec integration paths; recorded canonical `osgk-*`
+projections; repository Git/OpenSpec configuration paths that can affect
+execution; and exact incoming destination/collision paths.
 
 Every content entry SHALL be an NFC-normalized repository-relative path with
 an expected entry type, no-follow rule, maximum byte size, and exact UTF-8 or

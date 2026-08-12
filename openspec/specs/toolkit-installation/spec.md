@@ -6,24 +6,23 @@ Define a safe, approval-bound way to install one exact Governance Kit release an
 ### Requirement: Installation begins with an exact trusted source and read-only target assessment
 The kit SHALL provide one repository-root interactive bootstrap utility and
 documented command-first quickstart paths. Assessment SHALL run from a full,
-clean, committed source
-checkout whose sanitized canonical repository identity is exactly
-`Domestic0641/openspec-governance-kit`, bind its commit and tree, require every
-predecessor object named by the supported release-evidence graph, and inspect
-one distinct owner-selected target Git repository without writing either Git
-repository. The utility SHALL reject a dirty, shallow or incomplete,
+clean, committed source checkout whose sanitized canonical repository identity
+is exactly `Domestic0641/openspec-governance-kit`, bind its commit and tree,
+require every predecessor object named by the supported release-evidence graph,
+and inspect one distinct owner-selected target Git repository without writing
+either Git repository. The utility SHALL reject a dirty, shallow or incomplete,
 partial/promisor, wrong-identity, submodule-bearing, callback-unsafe,
-source-equals-target, or
-unsafely nested source before target inspection. Missing predecessor objects
-SHALL stop with actionable full-clone guidance and SHALL NOT weaken
-recognized-current validation. It SHALL detect partial/promisor configuration
-before predecessor or tree traversal, prevent lazy object acquisition, make no
-remote contact, and leave the source object database unchanged.
+source-equals-target, or unsafely nested source before target inspection.
+Missing predecessor objects SHALL stop with actionable full-clone guidance and
+SHALL NOT weaken recognized-current validation. It SHALL detect
+partial/promisor configuration before predecessor or tree traversal, prevent
+lazy object acquisition, make no remote contact, and leave the source object
+database unchanged.
 
-Invoking the repository-root utility and naming the target SHALL authorize the read-only Git
-metadata and allowlisted repository-content inspection necessary to classify
-the target and produce the installation assessment/plan. It SHALL require no
-second target-read approval and SHALL authorize no target mutation.
+Invoking the repository-root utility and naming the target SHALL authorize the
+read-only Git metadata and allowlisted repository-content inspection necessary
+to classify the target and produce the installation assessment/plan. It SHALL
+require no second target-read approval and SHALL authorize no target mutation.
 
 Source and target SHALL use one canonical GitHub identity parser. It SHALL
 accept only credential-free HTTPS, GitHub's literal `git@` scp form, or
@@ -41,17 +40,16 @@ remove, or change a target remote.
 Selection, assessment, repository state, and invocation SHALL NOT grant global
 package installation, target installation, OpenSpec setup, staging,
 checkpoint, recovery, upgrade, push, publication, or product-work authority.
-Before assessment uses a
-supported-generation canary, the utility SHALL disclose the owned temporary
-root class, isolated OpenSpec and agent homes, selected contract, no-update and
-telemetry environment, expected generated paths, validation, cleanup identity,
-and failure behavior. Invoking the utility SHALL authorize that bounded
-temporary canary without a second prompt; it writes only its owned temporary
-root and neither source nor target. The engine SHALL create the root atomically
-with an unpredictable name, record its filesystem identity, avoid
-link-following cleanup, remove only a completely reverified unchanged owned
-tree, and refuse cleanup on root or descendant identity/type/device
-uncertainty.
+Before assessment uses a supported-generation canary, the utility SHALL
+disclose the owned temporary root class, isolated OpenSpec and agent homes,
+selected contract, no-update and telemetry environment, expected generated
+paths, validation, cleanup identity, and failure behavior. Invoking the utility
+SHALL authorize that bounded temporary canary without a second prompt; it
+writes only its owned temporary root and neither source nor target. The engine
+SHALL create the root atomically with an unpredictable name, record its
+filesystem identity, avoid link-following cleanup, remove only a completely
+reverified unchanged owned tree, and refuse cleanup on root or descendant
+identity/type/device uncertainty.
 
 #### Scenario: Trusted source and target are assessed
 - **WHEN** an owner invokes installation through the repository-root command from a canonical clean full source checkout and names one distinct clean target Git repository with one safe GitHub identity
@@ -199,18 +197,18 @@ incompatible runtime state SHALL stop before governed OpenSpec mutation and
 report all known executable, detected-version, required-version, failed-
 contract, and rerun facts.
 
-When the exact prerequisite is unavailable, the setup utility SHALL
-report one official rerunnable command to install exact
-`@fission-ai/openspec@1.8.0` globally plus every known path, version, contract,
-and rerun fact, then return control without invoking npm, contacting a registry,
-or changing package, network, credential/proxy, cache, prefix, executable, or
-other user-global state. The owner SHALL establish that prerequisite through
-separately governed environment administration. A later repository-root utility invocation
-SHALL rerun complete preflight; external package-manager success SHALL NOT
-substitute for runtime admission or enter either target plan identity. The
-installer SHALL NOT use OpenSpec self-update, add a private launcher or bundled
-runtime, modify a product package, rewrite generated commands, or configure a
-machine-wide default store.
+When the exact prerequisite is unavailable, the setup utility SHALL report one
+official rerunnable command to install exact `@fission-ai/openspec@1.8.0`
+globally plus every known path, version, contract, and rerun fact, then return
+control without invoking npm, contacting a registry, or changing package,
+network, credential/proxy, cache, prefix, executable, or other user-global
+state. The owner SHALL establish that prerequisite through separately governed
+environment administration. A later repository-root utility invocation SHALL
+rerun complete preflight; external package-manager success SHALL NOT substitute
+for runtime admission or enter either target plan identity. The installer SHALL
+NOT use OpenSpec self-update, add a private launcher or bundled runtime, modify
+a product package, rewrite generated commands, or configure a machine-wide
+default store.
 
 #### Scenario: Exact global prerequisite is already available
 - **WHEN** the resolved OpenSpec CLI is exact and every required contract passes
@@ -282,11 +280,11 @@ deployment, remote mutation, or an unlisted path.
 ### Requirement: Installation uses the namespace payload and supported generated integration
 The installer SHALL treat `.openspec-kit/distribution.txt` as the exact
 human-written payload boundary and derive concrete payload files from tracked
-regular files in the clean source commit. It SHALL install only `.openspec-kit/`,
-the nine source-canonical `.agents/skills/osgk-*/` workflows projected into
-approved qualified roots, the canonical managed `AGENTS.md` block, minimal
-installed state, and project-owned OpenSpec setup produced through the accepted
-supported integration contract.
+regular files in the clean source commit. It SHALL install only
+`.openspec-kit/`, the nine source-canonical `.agents/skills/osgk-*/` workflows
+projected into approved qualified roots, the canonical managed `AGENTS.md`
+block, minimal installed state, and project-owned OpenSpec setup produced
+through the accepted supported integration contract.
 
 The installer SHALL reject source self-installation, links, untracked payload
 content, path traversal, case collisions, unsupported path types, and any path
@@ -300,14 +298,13 @@ the contract-selected roots, generated shape, preservation behavior, and
 operation plan. It SHALL use isolated OpenSpec and agent homes, disable update
 checks and telemetry, record exact generated paths, write neither Git
 repository, copy no canary file into the target, and clean only proved owned
-paths. After exact target approval, apply SHALL run supported OpenSpec
-`init` or `update` directly in the unchanged target with the accepted custom,
+paths. After exact target approval, apply SHALL run supported OpenSpec `init`
+or `update` directly in the unchanged target with the accepted custom,
 skills-only generation configuration and the exact clean-source
-`selectedTools` IDs. It SHALL
-isolate `XDG_CONFIG_HOME` and every applicable agent home/configuration root,
-including `CODEX_HOME`, verify normal user OpenSpec and agent files remain
-unchanged, and preserve generated `openspec-*` workflow commands and
-permissions without rewriting or forking them.
+`selectedTools` IDs. It SHALL isolate `XDG_CONFIG_HOME` and every applicable
+agent home/configuration root, including `CODEX_HOME`, verify normal user
+OpenSpec and agent files remain unchanged, and preserve generated `openspec-*`
+workflow commands and permissions without rewriting or forking them.
 
 The selected tools SHALL equal the exact `selectedTools` list in the clean
 trusted source compatibility contract—currently Codex—and SHALL be bound in
@@ -316,10 +313,10 @@ supported through real repository-local discovery and public fresh-session
 trials. Changing the selected subset requires a separately governed source
 contract change before source-ready finalization; assessment SHALL NOT choose
 from `supportedTools`. Unknown, empty, global-only, or unqualified tools SHALL
-fail closed. The installer SHALL project all nine canonical `osgk-*`
-skills into each approved repository-local selected-tool root, deduplicate
-shared roots, compare every projected hash, and refuse any overwrite of an
-unrelated or project-owned path.
+fail closed. The installer SHALL project all nine canonical `osgk-*` skills
+into each approved repository-local selected-tool root, deduplicate shared
+roots, compare every projected hash, and refuse any overwrite of an unrelated
+or project-owned path.
 
 #### Scenario: Source payload and generated integration are safe
 - **WHEN** the exact source payload is regular and supported target setup produces only the approved selected-tool paths

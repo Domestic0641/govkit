@@ -36,17 +36,16 @@ The canonical repository-scoped custom skills SHALL exist only under
 contain `osgk-roadmap-develop`, `osgk-change-initiate`,
 `osgk-change-update`, `osgk-change-execute`, `osgk-change-review`,
 `osgk-change-complete`, `osgk-plan-review`, `osgk-manage-documentation`, and
-`osgk-improvement-capture` without unprefixed aliases
-or duplicate permanent custom skill trees. Human orientation SHALL distinguish
-the six phase-entering governed roadmap and lifecycle skills from supporting
-`osgk-plan-review` and the read-only-first `osgk-manage-documentation` and
-`osgk-improvement-capture`, and SHALL
-distinguish all custom skills from generated `openspec-*` workflows.
-Installation and upgrade SHALL be presented through the repository-root `osgk`
-command rather than a custom skill.
-Installer-owned copies in selected tool-specific repository roots SHALL be
-verified managed projections of this one canonical namespace, not additional
-source trees, and shared qualified roots SHALL be deduplicated.
+`osgk-improvement-capture` without unprefixed aliases or duplicate permanent
+custom skill trees. Human orientation SHALL distinguish the six phase-entering
+governed roadmap and lifecycle skills from supporting `osgk-plan-review` and
+the read-only-first `osgk-manage-documentation` and
+`osgk-improvement-capture`, and SHALL distinguish all custom skills from
+generated `openspec-*` workflows. Installation and upgrade
+SHALL be presented through the repository-root `osgk` command rather than a
+custom skill. Installer-owned copies in selected tool-specific repository
+roots SHALL be verified managed projections of this one canonical namespace,
+not additional source trees, and shared qualified roots SHALL be deduplicated.
 
 #### Scenario: Codex discovers custom and upstream skills
 - **WHEN** Codex starts in the source repository after OpenSpec 1.8 adoption
