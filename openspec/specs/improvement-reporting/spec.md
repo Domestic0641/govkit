@@ -29,44 +29,57 @@ material. Type—defect, documentation, usability, enhancement, or capability—
 likely owner—project, Governance Kit, or unresolved—SHALL be packet metadata,
 not separate intake workflows.
 
-The workflow SHALL first gather only minimum relevant read-only evidence,
-sanitize it, and present its analysis, recommendation, and intended proposal
-and optional support-brief content through the shared conversational pre-write
-confirmation rule rather than reproducing complete proposed file content.
-Before presenting that confirmation, it SHALL complete the proportional
-context-integrated review defined by this capability and reconcile every
-material finding or stop for the unresolved owner decision. Its application of
-the confirmation rule SHALL label the proposal advisory, distinguish evidence,
-assumptions, recommendations, and unresolved points, state non-promotion
-boundaries, and disclose the exact owner, packet path, intended files,
-create-or-enhance result, and local effects. It SHALL then stop for explicit
-owner approval to capture the reviewed result. After approval it SHALL author
-only the agreed packet from the settled conversation, verify that the written
-packet matches the reviewed and approved result, and report the written paths
-and result. If that fidelity check finds a material mismatch, the workflow
-SHALL stop every later or external effect, report the exact residual local
-state, and perform another material write only to reconcile safely to the
-already approved packet when existing authority covers it or after a new exact
-owner decision. This confirmation and review SHALL NOT establish protected planning
-meaning or grant roadmap, change, or implementation authority. An unresolved
-proposal SHALL state the minimum safe investigation and SHALL NOT be written
-merely to force a destination.
+The workflow SHALL first gather only minimum relevant read-only evidence and
+sanitize it. It SHALL consume and link to the shared conversational durable-
+content confirmation rule rather than reproduce that rule in its own skill.
+Before presenting a capture confirmation, it SHALL complete the
+proportional context-integrated review defined by this capability and
+reconcile every material finding or stop for the unresolved owner decision.
+It SHALL then explain the reviewed advisory result naturally and
+conversationally at the depth needed for the owner to understand and approve
+the intended durable proposal. The explanation's structure, order, headings,
+and length SHALL adapt to the user and proposal rather than copy the packet
+template or follow fixed confirmation prose.
+
+The explanation SHALL distinguish evidence, assumptions, recommendations,
+alternatives, unresolved points, likely value, ownership, roadmap fit,
+boundaries, and limitations whenever applicable. It SHALL identify the exact
+owner, packet path, intended files, create-or-enhance result, privacy or
+reproducibility limitations, and local effects without reproducing the
+complete proposed files. It SHALL label the proposal advisory and state that
+capture grants no roadmap, change, implementation, or external authority. A
+brief metadata footer SHALL summarize scope, authority, intended mutation
+surfaces, excluded authority, and the local capture/checkpoint sequence,
+including the proposed `improvement:` commit message. The footer SHALL NOT
+replace material evidence, recommendation, boundary, or limitation content.
+
+The workflow SHALL stop for explicit owner approval to capture the reviewed
+result. After approval it SHALL author only the agreed packet from the settled
+conversation, verify that the written packet matches the reviewed and approved
+result, and report the written paths and result. If that fidelity check finds
+a material mismatch, the workflow SHALL stop every later or external effect,
+report the exact residual local state, and perform another material write only
+to reconcile safely to the already approved packet when existing authority
+covers it or after a new exact owner decision. This confirmation and review
+SHALL NOT establish protected planning meaning or grant roadmap, change, or
+implementation authority. An unresolved proposal SHALL state the minimum safe
+investigation and SHALL NOT be written merely to force a destination.
 
 #### Scenario: Project opportunity is captured
-- **WHEN** evidence supports a project-owned usability or capability opportunity, proportional context-integrated review has no unresolved material finding, the workflow has discussed its reviewed intended content and disclosed the exact packet effects, and the owner approves capture
+- **WHEN** evidence supports a project-owned usability or capability opportunity, proportional context-integrated review has no unresolved material finding, the workflow has naturally explained the reviewed intended content and exact packet effects, and the owner approves capture
 - **THEN** the workflow authors one dated project-owned proposal from the settled reviewed conversation, verifies and reports the written paths and result, and creates no roadmap, change, or external effect
 
 #### Scenario: Owner has not approved capture
-- **WHEN** the workflow has reviewed and discussed the intended proposal content but the owner has not explicitly approved the disclosed local capture effects
+- **WHEN** the workflow has reviewed and explained the intended proposal content but the owner has not explicitly approved the disclosed local capture effects
 - **THEN** it stops without writing the packet and without requiring a complete Markdown or file-content preview
 
 #### Scenario: Small defect receives a concise recommendation
 - **WHEN** a well-supported defect has a narrow likely remedy and little material uncertainty
-- **THEN** the workflow produces and concisely reviews a diagnosis and recommendation without forcing a separate evidence file or extensive exploration
+- **THEN** the workflow gives a concise natural diagnosis, recommendation, and capture boundary without padding the confirmation to match the packet template
 
 #### Scenario: Complex opportunity benefits from exploration
 - **WHEN** an improvement has consequential uncertainty, several credible approaches, or useful architecture and phasing questions
-- **THEN** the workflow may compose read-only Explore and preserve the resulting reasoning in the proposal or optional open-ended support brief without creating lifecycle scope or treating Explore as an isolated reviewer
+- **THEN** the workflow may compose read-only Explore and explains the material resulting evidence, options, recommendation, and limitations at sufficient depth before capture approval
 
 #### Scenario: Research needs durable support
 - **WHEN** detailed evidence, research, brainstorming, architecture, phasing, alternatives, external recommendations, or reconsideration conditions would overload the main proposal
@@ -75,6 +88,14 @@ merely to force a destination.
 #### Scenario: Ownership remains unresolved
 - **WHEN** available evidence supports neither project nor Governance Kit ownership
 - **THEN** the workflow returns the minimum safe investigation and stops without writing a packet or inventing another ownership class
+
+#### Scenario: Metadata cannot replace proposal meaning
+- **WHEN** the capture requires material evidence, alternatives, privacy limitations, or unresolved points for informed approval
+- **THEN** the workflow explains them in the conversational body and uses the metadata footer only to summarize the authorization boundary
+
+#### Scenario: Improvement Capture remains a thin confirmation consumer
+- **WHEN** the shared durable-content confirmation contract changes
+- **THEN** Improvement Capture consumes and links that canonical rule while adding only its advisory, privacy, ownership, packet, and checkpoint responsibilities
 
 ### Requirement: Disposition archives the complete packet without losing support value
 

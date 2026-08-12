@@ -32,7 +32,8 @@
 
 ## Human Acceptance 1: Confirmations are easy to understand and decision-ready
 
-Pending owner observation after independent Change Review. Representative samples for comparison:
+Passed by owner on 2026-08-12 after independent Change Review. The owner reviewed
+the representative samples below and stated, “HA passes for each.”
 
 ### Simple initiation sample
 
@@ -114,7 +115,7 @@ to show no expired payload remains recoverable.
 
 ## Human Acceptance 2: Metadata supports rather than dominates the decision
 
-Pending owner observation after independent Change Review. In all four samples
+Passed by owner on 2026-08-12 after independent Change Review. In all four samples
 above, the conversational body carries the applicable evidence, alternatives,
 recommendation, uncertainty, changed and preserved meaning, and consequences.
 The five-line footer provides only the predictable authorization boundary.
@@ -202,4 +203,25 @@ confirmation; wrapper skills are thin consumers; and Change Update retains its
 fail-closed admission behavior. The fresh reader found no material defect, the
 focused suite passed 33/33, the full suite passed 103/103, strict OpenSpec
 validation passed, and `git diff --check` passed. The correction is stable and
-introduces no new finding. Human Acceptance 1 and 2 remain pending.
+introduces no new finding. Human Acceptance 1 and 2 subsequently passed by the
+owner's explicit 2026-08-12 acceptance: “HA passes for each.”
+
+## Completion
+
+- **Authority:** On 2026-08-12 the owner stated “HA passes for each” and
+  directed completion of `make-protected-confirmations-adaptive`.
+- **Acceptance:** Human Acceptance 1 and Human Acceptance 2 passed explicitly;
+  every planned Automated Evidence and Human Acceptance label has a terminal
+  result.
+- **Specification synchronization:** OpenSpec 1.8.0 archived the change with
+  two modified capabilities, synchronizing `governed-review` and
+  `improvement-reporting`; no additions, removals, renames, warnings, or
+  roadmap effects occurred.
+- **Archive:** The active change moved transactionally to
+  `openspec/changes/archive/2026-08-12-make-protected-confirmations-adaptive/`.
+- **Completion validation:** The focused confirmation, first-release,
+  documentation, and distribution suite passed 33/33 after archive. Strict
+  all-item OpenSpec validation and `git diff --check` passed. The archived
+  Markdown contains no internal links requiring relocation.
+- **Limitation:** The behavioral evidence remains bounded as recorded above;
+  completion performed no push, publication, deployment, or roadmap mutation.
