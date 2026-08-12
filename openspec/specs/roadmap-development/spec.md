@@ -536,9 +536,9 @@ migration breadth, and future extensibility unless a current requirement or
 evidence-backed near-term consumer requires them.
 
 Roadmap Develop SHALL record useful but unnecessary opportunities outside the
-active sequence only through an owner-authorized dated improvement packet.
-Neither an observation, packet, nor review finding SHALL promote itself into
-an active roadmap item.
+active sequence only through an owner-authorized classified active improvement
+packet. Neither an observation, packet, nor review finding SHALL promote itself
+into an active roadmap item.
 
 #### Scenario: Overbroad proposal is minimized
 - **WHEN** a proposed roadmap sequence contains work that is useful but not required for the objective's next usable state

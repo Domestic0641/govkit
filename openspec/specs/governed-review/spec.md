@@ -891,7 +891,7 @@ unchanged.
 
 #### Scenario: Review identifies a useful later idea
 - **WHEN** a valid opportunity is unnecessary for the current target and does not block its claims
-- **THEN** Stage 2 records a nonblocking disposition and the opportunity changes no active scope unless an owner authorizes a dated improvement packet or its later roadmap/change adoption
+- **THEN** Stage 2 records a nonblocking disposition and the opportunity changes no active scope unless an owner authorizes a classified active improvement packet or its later roadmap/change adoption
 
 ### Requirement: Protected planning meaning requires one canonical pre-write confirmation
 

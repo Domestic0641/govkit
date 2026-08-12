@@ -19,12 +19,18 @@
 
 ## Human Acceptance 1: The active organization is easy to understand and use
 
-- **Status:** Pending post-review owner observation.
+- **Status:** Passed by the owner on 2026-08-12 after passing Change Review.
+- **Observation:** The owner directed `pass and complete`, explicitly accepting
+  the prepared active-tree, classification, and predictable date-free-path
+  observation.
 - **Prepared observation:** Inspect `improvements/features/` and `improvements/bugs/`, then use the guide's intent test on a documentation improvement and a faulty-documentation correction. Representative results are feature packet `features/cli-assistance` and bug packet `bugs/completion-representation-recovery`; both paths are date-free and the template records classification without an active date.
 
 ## Human Acceptance 2: Archive dating and migration preserve trust
 
-- **Status:** Pending post-review owner observation.
+- **Status:** Passed by the owner on 2026-08-12 after passing Change Review.
+- **Observation:** The owner directed `pass and complete`, explicitly accepting
+  the prepared disposition-date, migrated-file, repaired-link, and archive
+  preservation observation.
 - **Prepared observation:** Preview moving one selected active packet intact to `archive/2026-08-12-<short-description>/` and adding `disposition.md`. Compare the 14-file migrated inventory and repaired roadmap link with Automated Evidence 1, and inspect that the five pre-existing archive packets have no diff. The preview date represents disposition time; automation and this preparation do not constitute acceptance.
 
 ## Change Update after Review Findings 1-2
@@ -64,3 +70,29 @@
   still inspect the prepared active-tree/classification and archive-date/
   preservation observations and explicitly accept or reject them. Review does
   not infer those judgments.
+
+## Change Complete
+
+- **Acceptance:** Human Acceptance 1 and 2 passed by explicit owner direction
+  `pass and complete` on 2026-08-12.
+- **Archive transaction:** `openspec archive
+  simplify-improvement-organization --json --yes` succeeded exactly once. It
+  archived the change as
+  `openspec/changes/archive/2026-08-12-simplify-improvement-organization/`
+  and reported four modified requirements, with no additions, removals, or
+  renames.
+- **Accepted specifications:** Verified the synchronized modifications in
+  `openspec/specs/governed-review/spec.md`,
+  `openspec/specs/improvement-reporting/spec.md`, and
+  `openspec/specs/roadmap-development/spec.md`. The active change path is absent
+  and the archived path is present.
+- **Links and roadmap:** Pre-archive simulation found no change-internal link
+  requiring an archived-position rewrite. Post-archive migration link tests
+  pass. This standalone change has no roadmap effect.
+- **Validation:** Strict validation passed all 18 reported items (16 specs and
+  two other active changes). Existing informational notices about requirements
+  longer than 500 characters are advisory and do not indicate an archive,
+  scenario-loss, or validity failure. Focused tests passed 27/27, the full Node
+  suite passed, and `git diff --check` passed.
+- **External effects:** No push, publication, deployment, successor initiation,
+  or other remote effect occurred.
