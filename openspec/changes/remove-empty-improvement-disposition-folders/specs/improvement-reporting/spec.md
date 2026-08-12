@@ -1,5 +1,28 @@
 ## ADDED Requirements
 
+### Requirement: Shared improvement proposal procedure has one canonical owner
+
+The Kit SHALL define one shared improvement-proposal standard as the canonical
+procedural owner for rules used across Improvement Capture, Roadmap Develop,
+and Change Initiate. The owner-facing guide SHALL describe the human journey
+without duplicating the complete internal mutation, recovery, checkpoint, and
+handoff procedure. Each consuming skill SHALL reference the applicable shared
+rule anchors and retain its workflow-specific authority and safety invariants.
+
+#### Scenario: A maintainer locates a shared improvement rule
+- **WHEN** a rule for classification, packet topology, advisory state,
+  relevance, adoption, disposition, cleanup, or validation applies to more
+  than one improvement workflow
+- **THEN** its complete procedural definition is found in the shared standard,
+  while the guide and skills link to it for their respective audiences
+
+#### Scenario: A consumer applies the refactored procedure
+- **WHEN** Capture, Roadmap Develop, or Change Initiate handles an improvement
+  packet after the documentation refactor
+- **THEN** classification, privacy, collision, authorization, non-promotion,
+  fidelity, adoption, disposition, and fail-closed cleanup behavior remains
+  enforceable through the shared rule and the consumer's retained local rules
+
 ### Requirement: Improvement disposition closes the active source directory
 
 When an authorized workflow dispositions an active improvement packet, it

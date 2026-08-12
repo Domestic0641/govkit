@@ -72,3 +72,58 @@ will return automatically to Change Review.
   remains.
 - **Status:** stable and Apply-ready. Execution resumes under the owner's
   existing authority and returns to context-integrated Change Review.
+
+## Owner correction after delivery
+
+- **Finding CR-1 (source: owner):** repeated improvement-proposal procedure
+  should have one shared owner; the human guide should present the end-to-end
+  owner journey; Capture, Roadmap, and Initiate should reference shared rules.
+  The owner confirmed that this refactor and its acceptance tests belong in
+  this current change, not in the operational-documentation-architecture
+  proposal or a separate change.
+- **Assessment/disposition:** accepted as a protected-plan correction. It
+  expands the implementation surface but directly addresses the ownership gap
+  that caused the original archive-cleanup defect. The correction remains one
+  coherent improvement-reporting outcome.
+- **Changed meaning:** add the shared standard, reorganize the guide, thin the
+  three consumers, and prove structural ownership plus preserved capture,
+  adoption, disposition, and cleanup behavior.
+- **Preserved meaning:** exact-source cleanup, intact packet preservation,
+  privacy, collision and fidelity stops, advisory non-promotion, historical
+  archives, no roadmap effect, and no refactor of the separate operational
+  documentation architecture proposal.
+- **Authority/route:** the owner's prior agreement to the standard contents and
+  acceptance matrix, followed by `execute` and this exact scope correction,
+  authorizes Change Update → Plan Review → Change Execute → originating Change
+  Review without another confirmation.
+
+## Corrected-plan review
+
+- **Entry/checkpoint:** automatic from Change Update successor `55bc617`;
+  predecessor delivery review `edc14df` is preserved.
+- **Coverage/rigor/mode:** `bounded`; Focused; context-integrated. The refactor
+  is broader than the initial cleanup wording but has one named standard, one
+  guide, three consumers, known indexes, and focused tests. No isolated review
+  is needed for this bounded correction.
+- **Coherence:** proposal, design, delta, and tasks consistently assign shared
+  procedure to one standard, human orientation to the guide, and local
+  authority/safety to the consumers. The operational-documentation packet and
+  general documentation architecture are explicit non-goals.
+- **Simpler complete alternative:** adding only cross-links would leave
+  competing full rule copies and would not establish canonical ownership.
+  Centralizing reusable procedure while retaining local workflow invariants is
+  the smallest complete correction.
+- **Delta applicability:** OpenSpec 1.8.0 reports two `ADDED` requirements with
+  four scenarios. Direct comparison with the accepted specification finds no
+  matching accepted requirement to modify and no accepted scenario omitted.
+- **Evidence preview:** structural ownership/link/distribution checks;
+  behavioral capture/adoption/disposition assertions; strict OpenSpec,
+  Markdown/link, selected regression, and diff checks; three documentation
+  lenses; and a permission-boundary Fresh Reader comprehension check.
+- **Human Acceptance:** the owner can use the guide to identify the request,
+  agent action, files, approval, non-authority, enhancement/deferral, adoption,
+  and disposition outcomes; a maintainer can confirm one procedure owner and
+  retained consumer safety invariants.
+- **Result:** stable and Apply-ready. CR-1 is fully represented, no new finding
+  or roadmap consequence remains, and execution resumes under the owner's
+  exact prior authority before returning to the originating Change Review.
