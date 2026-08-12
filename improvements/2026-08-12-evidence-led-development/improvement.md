@@ -1,4 +1,4 @@
-# Evidence-led development research
+# Evidence-led development and evidence-rich governance records
 
 - **Date:** 2026-08-12
 - **Type:** capability
@@ -22,10 +22,21 @@ not always explain the expectation that failed, the observable failure point,
 why an earlier check missed it, or how strongly the record supports a causal
 claim.
 
-Develop a proportional, project-neutral way to investigate a research question
-or hypothesis, preserve useful results in an improvement proposal, and require
-later planning and review to test whether the evidence actually justifies the
-proposed development result.
+Develop a proportional, project-neutral discipline that:
+
+- records useful evidence in the lifecycle and review artifacts where that
+  evidence naturally becomes available;
+- investigates a research question or hypothesis from authorized project
+  evidence without taking ownership of the project's logging or data;
+- recommends the minimum additional observation that could change a decision
+  when existing evidence is insufficient; and
+- requires later planning and review to test whether the evidence actually
+  justifies the proposed development result.
+
+The intended principle is: evidence determines which problem and response are
+justified; minimum sufficiency determines how much solution to build. A lack
+of evidence may justify further observation or a reversible experiment, but it
+should make generalized capability harder to justify.
 
 ## Current understanding and evidence
 
@@ -64,7 +75,10 @@ Existing workflows provide partial foundations:
 
 The gap is not absence of evidence or review. It is the lack of one small,
 reusable investigation method and a consistent trace from evidence to
-development decision to later correction.
+development decision to later correction. Existing records also do not always
+make their review-treatment rationale easy to reconstruct or say explicitly
+when an important recommendation depends on evidence that is not yet
+available.
 
 ## Exploration, ideas, and options
 
@@ -118,6 +132,12 @@ authoritative compatibility requirement may justify preventative work without
 reproducing harm. When the evidence supports investigation but not adoption,
 the result should be a bounded evidence-gathering experiment.
 
+The shared rule should distinguish, when material, an observed fact, a fact
+derived mechanically from observations, a supported causal inference, a
+hypothesis, a recommendation, an owner decision, and unresolved uncertainty.
+These are meanings to express honestly, not mandatory fields for every small
+record. Confidence or polished prose must not substitute for evidence.
+
 ### Option 4: Improve review records for future research
 
 Normalize existing Preflight parameters once per review run: provenance,
@@ -126,15 +146,29 @@ target and baseline, scope, coverage and rationale, rigor and rationale, Stage
 exclusions, evidence dependencies, and limitations. Most of these fields
 already exist; the opportunity is consistent recording, not a larger log.
 
-For each accepted legitimate defect from machine review or human feedback,
-Stage 2 could add one compact failure trace:
+For each material accepted defect from machine review or human feedback, Stage
+2 could add one compact and proportional finding genealogy:
 
 `canonical expectation -> observable failure point -> resulting defect;
 detection source; earlier detection gap; confidence`
 
-Use `confirmed`, `inferred`, or `unknown` confidence. Do not demand a
-speculative root cause. Do not apply the trace to rejected input, preferences,
-new requirements, or design alternatives that do not establish a defect.
+The genealogy should trace the deficiency backward only as far as observable
+evidence supports. It may distinguish a verified immediate cause, supported
+contributing factor, hypothesis, and `unknown`. Do not demand a speculative
+root cause or infer private reasoning, intention, attention, or understanding.
+Do not apply the trace to rejected input, preferences, new requirements, or
+design alternatives that do not establish a defect. A narrow direct omission
+may need only one line; fuller treatment is useful only when a defect crosses
+lifecycle layers, escaped earlier review, involved an evidence gap, or may
+support a reusable improvement.
+
+Material human decisions should remain referenceable through the natural
+anchors already present in governance artifacts: a Feedback Item, Human
+Acceptance label, named section, artifact path, and checkpoint. The owning
+record should state the decision, target, authorized effect, and important
+exclusions proportionally. Later records should reference that anchor rather
+than paraphrase authority inconsistently. Do not introduce mandatory decision
+identifiers, a registry, a database, or a separate required decision artifact.
 
 For Fresh Reader, retain execution-owned evidence. When later feedback overlaps
 the material it assessed, relate the later defect to the earlier reader as
@@ -149,20 +183,41 @@ demonstrate a stable method and discoverability problem. A database, telemetry
 system, transcript archive, mandatory scoring framework, or new lifecycle
 phase would add unsupported cost and privacy risk. Defer all of these.
 
+### Option 6: Recommend a bounded Evidence Plan when observables are missing
+
+When a consequential recommendation depends on missing empirical evidence,
+define the minimum additional observation capable of changing the decision.
+A substantive Evidence Plan should identify the question or hypothesis, the
+decision the evidence can change, existing and missing evidence, exact
+observables, a proportionate population or window, collection method, privacy
+and exclusion boundary, retention or disposition, stopping condition, and
+material limitations. Trivial cases need no fixed form.
+
+Do not instrument what the existing lifecycle or project already records
+accurately. Improvement Capture may recommend an Evidence Plan, but neither it
+nor the plan authorizes instrumentation, data access, collection, or ordinary
+operation.
+
 ## Recommendation and likely value
 
 Begin with the saved prompt and improvement-first route. Use it for a
 retrospective of the two documentation cases and at least one unrelated project
-hypothesis. Preserve useful evidence in an improvement packet. Have Change
-Initiate revalidate whether the evidence is current and sufficient for the
-bounded change, then have Plan Review independently challenge that
+hypothesis. Preserve useful evidence in an improvement packet. When existing
+evidence cannot support a consequential recommendation, produce a bounded
+Evidence Plan instead of recommending implementation from assumption. Have
+Change Initiate revalidate whether the evidence is current and sufficient for
+the bounded change, then have Plan Review independently challenge that
 evidence-to-result relationship.
 
-After several real uses, consider one bounded change that adds the shared
-evidence-basis rule, thin workflow links, the compact accepted-defect failure
-trace, and conditional Fresh Reader relationship. Extract a dedicated research
-skill only if the prompt repeatedly proves valuable and manual invocation or
-evidence discovery remains a material burden.
+After several real uses, consider bounded implementation of the shared
+evidence-basis rule, thin workflow links, consistent existing-artifact review
+provenance, proportional finding genealogy, lightweight references to material
+human decisions, Evidence Plan guidance, and the conditional Fresh Reader
+relationship. Planning should decide whether enriching existing records and
+guiding deliberate generation of missing evidence are one independently
+provable change or two. Extract a dedicated research skill only if the prompt
+repeatedly proves valuable and manual invocation or evidence discovery remains
+a material burden.
 
 This approach could improve all future development directions by making it
 easier to distinguish recurring product gaps from isolated incidents,
@@ -190,6 +245,12 @@ No active roadmap currently owns this opportunity. A later strategic decision
 may combine its minimum shared evidence rule with related decision-quality
 work, but this packet does not select that route.
 
+Evidence-led CLI assistance may later emit or assemble the same stable
+concepts mechanically if measured burden justifies it, but this proposal owns
+their evidentiary meaning and creates no CLI schema, event stream, or control
+state. Evaluated writing quality is an early consumer of the Evidence Plan and
+finding-genealogy concepts, not an owner of the shared doctrine.
+
 ## Optional supporting material
 
 - Detailed evidence: inline above
@@ -200,14 +261,28 @@ work, but this packet does not select that route.
 
 ## Boundaries and limitations
 
-This advisory packet creates no research phase, installed skill, planning
-rule, review schema, database, telemetry, transcript archive, evaluation run,
-roadmap item, OpenSpec change, implementation, or external effect.
+This advisory packet creates no research or evidence phase, installed skill,
+planning rule, review schema, decision identifier system, decision registry,
+database, telemetry, event stream, transcript archive, evaluation run, roadmap
+item, OpenSpec change, implementation, or external effect.
 
 Repository artifacts cannot establish hidden reasoning, every file an agent
 read, exact session cost, or unrecorded owner feedback. Session evidence must
 be explicitly selected by the owner, inspected locally and read-only, and
 reduced to sanitized findings rather than preserved as raw transcripts.
+
+Consumer projects own their instrumentation, logging, operational data,
+access, privacy, retention, and ordinary operation. Governance Kit workflows
+may use authorized project evidence for read-only improvement research,
+roadmap reasoning, and governed development recommendations. They should
+reference or preserve a bounded sanitized synthesis rather than take ownership
+of the project's data. Any project mutation needed to add, modify, or remove
+instrumentation requires separately qualified authority.
+
+The three-layer distinction between temporary raw observation, sanitized
+structured observation, and durable evidence synthesis is conceptual guidance
+for deciding what to preserve. It creates no new artifact, transformation
+service, storage layer, or mandatory schema.
 
 Evidence does not need to prove every problem conclusively. It may justify a
 small experiment, safe preventative response, or mandatory compatibility

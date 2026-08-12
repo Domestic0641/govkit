@@ -13,6 +13,27 @@ incidents, support cases, tests, measurements, code, specifications, user
 feedback, and operational evidence. The method must not require Kit-specific
 records to exist.
 
+Use this governing relationship:
+
+> Evidence determines which problem and response are justified; minimum
+> sufficiency determines how much solution to build.
+
+Treat the following as distinct meanings when the distinction matters:
+
+- **Observed fact:** directly inspected or measured.
+- **Derived fact:** mechanically calculated or reconstructed from identified
+  observations.
+- **Supported causal inference:** an explanation supported by evidence but
+  still bounded by stated alternatives and limitations.
+- **Hypothesis:** a plausible claim requiring further evidence.
+- **Recommendation:** an advisory response supported to the stated degree.
+- **Owner decision:** a human choice or authority fact, not an evidentiary
+  conclusion.
+- **Unresolved uncertainty:** a material question the available evidence does
+  not answer.
+
+These terms guide honest expression; they are not a mandatory record schema.
+
 ## Project-neutral research method
 
 For one research question or hypothesis:
@@ -225,6 +246,75 @@ The rule would ask for:
 No mandatory new artifact is needed. Put concise evidence in the existing
 improvement, roadmap/support brief, proposal, design, or review record.
 
+## Bounded Evidence Plans
+
+When existing durable evidence cannot answer an important development
+question, recommend the minimum additional observation capable of changing the
+decision. Do not collect information merely because it may become useful.
+
+A substantive Evidence Plan should identify, proportionally:
+
+- the question or hypothesis;
+- the development decision the result can change;
+- existing evidence and the important missing evidence;
+- exact observable facts or measurements;
+- a justified observation population, sample, or time window;
+- the collection mechanism and its project owner;
+- privacy, access, and exclusion boundaries;
+- retention or disposition of temporary and durable material;
+- the stopping condition; and
+- material limitations and counterexamples.
+
+The possible observations should lead to meaningfully different decisions,
+such as no action, documentation clarification, a project-specific correction,
+a bounded experiment, or generalized capability. If no credible result could
+change the recommendation, additional collection is not justified.
+
+Improvement Capture may recommend an Evidence Plan but does not execute it.
+Instrumentation or data-access changes require separately qualified project
+authority. Normal operation of accepted project instrumentation remains
+project OPERATE.
+
+## Project evidence ownership and use
+
+Consumer projects own their instrumentation, logging, operational datasets,
+access controls, privacy rules, retention, and ordinary use. OSGK does not
+ingest or govern those sources as a universal telemetry system.
+
+Within authorized read boundaries, Improvement Capture, Roadmap Develop, and
+change planning may inspect or consume project evidence to research future
+project improvements and make governed development recommendations. The
+durable governance result should identify the project-owned source and its
+applicability and limitations, then reference it or preserve only the minimum
+sanitized synthesis needed for the decision. It should not copy raw project
+data merely to make the governance record self-contained.
+
+If the needed observable is absent, OSGK may govern a project change that adds,
+modifies, or removes bounded instrumentation. The project continues to own the
+instrumentation and resulting data.
+
+## Preserve synthesis, not unnecessary raw material
+
+Use three conceptual evidence-handling layers:
+
+```text
+temporary or raw observation
+        -> sanitized structured observation
+        -> durable evidence synthesis
+```
+
+This is a preservation principle, not a machine or new workflow. It requires
+no separate artifact for each layer, automated sanitization service, storage
+system, or fixed evidence-card schema.
+
+Temporary experiment logs may remain local, ignored, and disposable. A useful
+observation may be reduced to a small structured note. The existing
+`evidence.md`, improvement packet, roadmap support brief, or other qualified
+record should preserve only what is necessary to support the method,
+observations, source or checkpoint, counterexamples, limitations, and resulting
+claim or decision. Keep raw evidence only when a planned claim genuinely
+depends on it and the applicable privacy and retention boundary permits it.
+
 ## Review evidence enhancements
 
 ### Record Preflight once
@@ -246,15 +336,39 @@ Do not repeat the block under every finding.
 
 ### Trace accepted defects proportionally
 
-For an accepted genuine defect, Stage 2 records:
+For a material accepted genuine defect, Stage 2 records a proportional finding
+genealogy. Its compact form may remain:
 
 `canonical expectation -> observable failure point -> resulting defect;
 detection source; earlier detection gap; confidence`
 
-Use the same field for machine Review Findings and human Feedback Items. First
-distinguish a defect from a preference, new requirement, strategic correction,
-or unresolved alternative. Record an unknown failure point honestly rather
-than inventing a root cause.
+Use the same approach for machine Review Findings and human Feedback Items.
+First distinguish a defect from a preference, new requirement, strategic
+correction, or unresolved alternative. Trace backward only as far as evidence
+supports and classify causal content as a verified immediate cause, supported
+contributing factor, hypothesis, or `unknown`. Never infer private model
+reasoning, intention, attention, misunderstanding, or another cognitive cause.
+
+For a narrow obvious defect, a compact statement such as `Direct
+implementation omission; no supported upstream planning deficiency identified`
+is sufficient. Use fuller genealogy when the finding crosses lifecycle layers,
+escaped earlier review, implicates evidence or test design, has competing
+plausible causes, or may support a reusable Governance Kit improvement.
+
+### Reference material human decisions without new machinery
+
+Use natural anchors already present in durable artifacts: `Feedback Item 2`,
+`Human Acceptance 1`, a named owner-confirmation section, its artifact path,
+and the applicable checkpoint. The owning record states the actor, exact
+decision, target, authorized effect, and important exclusions when material.
+Later records reference that location rather than repeatedly paraphrasing the
+authority.
+
+Do not require global or mandatory decision identifiers, a decision registry,
+a database, a separate `decisions.md`, or duplicated summaries in every
+downstream record. An unusually complex record may use a descriptive local
+heading when it improves navigation; the heading is not a new authority
+mechanism.
 
 ### Relate later evidence to Fresh Reader
 
@@ -308,14 +422,16 @@ whether recommendations remove or add duplication.
 1. Run one artifact-first retrospective using the saved prompt.
 2. Challenge its conclusions for selection bias, historical rule changes,
    counterexamples, overstrong causality, and simpler explanations.
-3. Record three to five prospective evidence cards during normal work without
-   preserving raw transcripts.
+3. Record three to five prospective sanitized observations during normal work
+   without requiring an evidence-card schema or preserving raw transcripts.
 4. Synthesize recurrence, consequence, counterevidence, and the smallest
    candidate response.
 5. Run a controlled comparison only for a concrete candidate instruction,
    packet, or workflow change.
 6. Add the minimum shared planning and review rules only when the evidence
-   shows they improve decision quality without excessive record cost.
+   shows they improve decision quality without excessive record cost. Planning
+   should decide whether existing-artifact enrichment and missing-observable
+   Evidence Plans are one independently provable change or two.
 7. Consider a research skill only if repeated use demonstrates stable inputs,
    outputs, privacy boundaries, and a discovery or execution burden.
 
@@ -327,10 +443,13 @@ whether recommendations remove or add duplication.
   plausible contribution, causation, and confidence separately.
 - **Record bloat:** reuse existing artifacts, one Preflight block, and one-line
   traces only for accepted defects.
+- **Authority machinery:** cite existing artifact anchors and checkpoints;
+  create no decision-ID or registry requirement.
 - **Research ceremony:** keep the evidence threshold proportional and allow
   small direct defects or authoritative requirements to use concise evidence.
-- **Privacy:** use repository artifacts first; inspect only owner-selected
-  sessions locally and preserve sanitized findings rather than transcripts.
+- **Privacy and project ownership:** use authorized project evidence without
+  taking ownership of its logging, storage, access, or retention; preserve
+  sanitized synthesis rather than raw data or transcripts.
 - **Premature productization:** test the prompt before creating a skill,
   command, database, telemetry, or lifecycle phase.
 - **Self-authorization:** evidence, findings, and improvement packets never
@@ -349,3 +468,15 @@ Consider a dedicated research skill only after repeated project and Kit
 investigations use the same method successfully and prompt discovery or
 execution remains a material problem. Consider structured tooling only when
 manual evidence assembly itself is a recurring measurable cost.
+
+Stable concepts such as target, baseline, evidence reference, finding,
+decision, checkpoint, disposition, and limitation may later support CLI output
+if that cost is established. Do not create identifiers for completeness, an
+event schema, append-only event store, replay, state reconstruction, or
+lifecycle authority in anticipation of that possibility.
+
+The Dagster migration may be a useful separately authorized early consumer,
+but it is not an OSGK acceptance dependency and this proposal grants no access
+or mutation authority over it. A proposal to stop or sequence later Governance
+Kit feature development is a roadmap decision; evidence may recommend that
+choice but an improvement packet cannot establish it.
