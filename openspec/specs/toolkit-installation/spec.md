@@ -495,13 +495,20 @@ target.
 - **THEN** it distinguishes present tracked-tree proof from absent-surface limitations, automated lifecycle evidence from later human acceptance, and the real target from deterministic fixtures or canaries
 
 ### Requirement: Command-first quickstart routes each target state honestly
-The distributable kit SHALL provide `.openspec-kit/docs/getting-started.md`,
-linked from the source README, kit README, source documentation index,
-installation guide, and complete `.openspec-kit/docs/toolkit-upgrade.md` guide.
-It SHALL instruct the maintainer to clone the canonical repository and then
-use one copyable `./osgk /absolute/path/to/project` command, with documented
-target-selection behavior, expected result, approval boundary, and next step
-for three pathways:
+The source repository SHALL provide `docs/getting-started.md` as the complete
+command-first setup procedure, linked from the source README and source
+documentation index. The distributable kit SHALL retain
+`.openspec-kit/docs/getting-started.md` as the single concise installed-kit
+install and upgrade entry point. It SHALL link to the canonical GitHub
+repository root, state that repository instructions own current source
+selection and the complete setup procedures, and SHALL NOT repeat clone,
+version-selection, pathway, qualification, or recovery instructions. The
+distributable kit SHALL NOT include a separate
+`.openspec-kit/docs/toolkit-setup.md` page.
+
+The complete root guide SHALL instruct the maintainer to use one copyable
+`./osgk /absolute/path/to/project` command, with documented target-selection
+behavior, expected result, approval boundary, and next step for three pathways:
 
 1. create a genuine local Git project with an initial commit and no hosted
    remote, then install from the separate trusted source clone;
@@ -546,6 +553,10 @@ coordinator and Toolkit Sync engine.
 #### Scenario: Owner has unsupported kit state
 - **WHEN** the target is legacy, damaged, partial, ambiguous, Roadmap Kit based, locally divergent, or otherwise unsupported
 - **THEN** the guide reports that messy migration is outside this release and stops without installation or upgrade mutation
+
+#### Scenario: Installed owner needs setup or upgrade guidance
+- **WHEN** an installed-kit reader needs to install elsewhere, upgrade, or diagnose setup but does not have a qualified source checkout
+- **THEN** the single local install and upgrade page links to the canonical GitHub repository for current complete instructions without repeating the procedure or offering a second installed setup reference
 
 #### Scenario: Documented commands are tested
 - **WHEN** automated documentation evidence invokes the copyable root command in disposable repositories

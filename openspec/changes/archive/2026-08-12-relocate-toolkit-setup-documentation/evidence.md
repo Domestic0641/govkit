@@ -115,11 +115,14 @@
 - Review limitations: hosted rendering, live canonical network behavior, and
   Human Acceptance 1 remain unobserved.
 
-## Human Acceptance 1: Readers can find the right setup instructions — pending
+## Human Acceptance 1: Readers can find the right setup instructions — passed
 
-After stable Change Review, the owner must judge the source-repository and
-installed-project journeys and confirm that one canonical procedure is easy to
-find without losing necessary local context.
+- **Owner decision:** `pass`, supplied after stable bounded Change Review.
+- **Accepted observation:** source-repository readers reach the complete root
+  guides, while installed-project readers reach one concise local page that
+  points to the canonical GitHub repository without repeating the procedure.
+- **Result:** ownership is clear, required local context is retained, and the
+  accepted journey has no unnecessary distributable duplication.
 
 ## Owner-directed installed-document simplification
 
@@ -184,3 +187,15 @@ find without losing necessary local context.
 - **Limitations:** hosted GitHub rendering and external network availability
   were not exercised. The canonical link is asserted exactly and the repeated
   Fresh Reader independently found no local navigation ambiguity.
+
+## Completion
+
+- Human Acceptance 1 passed through the owner's exact `pass` response after
+  stable bounded Change Review.
+- `openspec archive relocate-toolkit-setup-documentation --json --yes`
+  succeeded on its first and only invocation with no warnings. It modified the
+  accepted `toolkit-installation` and `release-readiness` capabilities and
+  archived the change as
+  `2026-08-12-relocate-toolkit-setup-documentation`.
+- No capability was added, removed, renamed, or retired. No roadmap or archive-
+  link effect applies.
