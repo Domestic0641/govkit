@@ -14,13 +14,17 @@ routine cost and source selection.
 
 ## What Changes
 
-- Add one proportional project-evidence rule to the research-and-decisions
-  standard. It treats operational evidence and governed-work records,
-  including review traces, as question-dependent inputs rather than authority.
+- Organize the research-and-decisions standard around its complete proportional
+  method. Add project operational and governed-work evidence to the method
+  list, linked to a focused section that distinguishes those sources and their
+  decision use. Operational-source discovery consults project instructions and
+  documentation rather than assuming what a project provides.
 - Let ordinary Explore follow that shared evidence rule when evidence can
   materially affect the result.
-- Make Change Initiate directly apply the research standard as a complement to
-  upstream Explore and artifact-generation workflows.
+- Make Change Initiate directly apply the complete research standard as a
+  complement to upstream Explore and artifact-generation workflows, leaving
+  the best proportional research course to that standard and the planning
+  question.
 - Condense the review-trace guidance into short subsections without losing
   provenance, proportionality, uncertainty, natural anchors, or ownership.
 - Add focused documentation and contract checks.
@@ -37,9 +41,9 @@ None.
 
 ### Modified Capabilities
 
-- `change-initiation`: Require Change Initiate to apply the shared research and
-  decision standard proportionally as a complement to the composed upstream
-  OpenSpec exploration and planning workflows.
+- `change-initiation`: Require Change Initiate to apply the complete shared
+  research and decision standard proportionally as a complement to the
+  composed upstream OpenSpec exploration and planning workflows.
 
 ## Impact
 
@@ -50,6 +54,8 @@ None.
   distribution, initiation, and review tests.
 - Evidence sources remain project-owned and subject to applicable privacy,
   access, consent, retention, and authorization rules.
+- Project instructions and documentation identify available operational
+  evidence sources; the Governance Kit does not assume or inventory them.
 - No new research phase, evidence artifact, schema, telemetry collection,
   archive sweep, lifecycle authority, external effect, or Change Update duty.
 
@@ -57,10 +63,11 @@ None.
 
 ### Automated Evidence 1: Project evidence is consulted proportionally
 
-- **Check:** Inspect the canonical research rule and focused tests for
-  question-dependent use of operational evidence, governed-work evidence, and
-  review traces; bounded relevance; counterevidence; privacy/access limits;
-  and evidence-not-authority language.
+- **Check:** Inspect the organized research method, its linked project-evidence
+  bullet and focused section, and focused tests for question-dependent use of
+  operational evidence, governed-work evidence, and review traces; discovery
+  through project instructions/documentation; bounded relevance;
+  counterevidence; privacy/access limits; and evidence-not-authority language.
 - **Expected result:** The rule can use relevant logs, telemetry, incidents,
   support records, observed behavior, code, tests, history, improvement
   packets, plans, findings, and evidence records without requiring all sources
@@ -73,8 +80,9 @@ None.
 
 ### Automated Evidence 2: Planning composition and ownership remain minimal
 
-- **Check:** Verify Change Initiate directly links and applies the research
-  rule alongside upstream Explore/Propose/Continue composition; Explore has
+- **Check:** Verify Change Initiate directly links and applies the complete
+  research standard alongside upstream Explore/Propose/Continue composition;
+  the planning question selects the best proportional course; Explore has
   one thin route; existing direct research consumers remain unchanged; Change
   Update and Plan Review gain no duplicated research procedure; and the
   condensed trace retains its prior protected meanings.
@@ -89,9 +97,9 @@ None.
 ### Automated Evidence 3: Independent reading preserves the intended route
 
 - **Check:** Give one isolated Fresh Reader a stable packet containing the
-  canonical project-evidence rule, ordinary Explore route, Change Initiate
-  composition, review-trace subsections, and only the directly necessary
-  writing and authority boundaries.
+  organized research method, linked project-evidence section, ordinary Explore
+  route, general Change Initiate composition, review-trace subsections, and
+  only the directly necessary writing and authority boundaries.
 - **Expected result:** The reader reconstructs operational/governed-work
   balance, question-led relevance, privacy and authority limits, proportional
   stopping, upstream workflow composition, and unchanged Update/Review roles.
@@ -103,11 +111,13 @@ None.
 
 ### Human Acceptance 1: The planning evidence route is clear and proportionate
 
-- **Observation:** Review the canonical rule and Change Initiate route using a
-  narrow defect and an ambiguous cross-system improvement. Confirm that a
-  reader can select relevant project operational and governed-work evidence,
-  use review traces when helpful, stop where evidence stops, and understand
-  how research complements upstream OpenSpec planning.
+- **Observation:** Review the complete research standard and Change Initiate
+  route using a narrow defect and an ambiguous cross-system improvement.
+  Confirm that a reader can choose the best proportional research course,
+  discover available operational sources from project instructions and
+  documentation, select relevant operational and governed-work evidence, use
+  review traces when helpful, and stop when further work will not change the
+  planning decision.
 - **Expected result:** The narrow case stays concise; the ambiguous case
   considers counterevidence and uncertainty; neither requires a research
   artifact, new telemetry, or a Change Update investigation.
@@ -139,12 +149,15 @@ None.
   the research standard as a complement to composed OpenSpec workflows. During
   Plan Review the owner explicitly superseded the archived recommendation to
   wait for three to five prospective reviews, because evidence should be part
-  of research generally.
+  of research generally. After delivery, the owner corrected Change Initiate
+  to reference the complete research standard and required operational-source
+  discovery through project instructions and documentation.
 - **Mode and relationship:** Standalone change-driven result; no active roadmap
   applies.
 - **Preserved meaning:** Project evidence remains project-owned; review traces
-  remain one optional evidence form; review ownership, lifecycle gates,
-  evidence/acceptance labels, and OpenSpec composition remain unchanged.
+  remain one optional evidence form; the research standard remains canonical;
+  review ownership, lifecycle gates, evidence/acceptance labels, and OpenSpec
+  composition remain unchanged.
 - **Boundaries:** No Change Update research reference, new research phase,
   mandatory source list, standalone research artifact, evidence registry,
   telemetry collection, data-access expansion, archive rewrite, push, or

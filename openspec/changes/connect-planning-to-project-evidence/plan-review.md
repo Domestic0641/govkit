@@ -131,3 +131,63 @@
   minimum-sufficient, Apply-ready, and contains no unresolved planning or owner
   decision. Review authorizes no implementation, acceptance, completion,
   archive, push, or publication.
+
+## Feedback Item 1 confirmed correction
+
+- **Source and authority:** Change Review recorded Feedback Item 1 at `953b81b`.
+  The owner approved general Change Initiate composition and added that agents
+  consult project instructions and documentation to discover available
+  operational evidence sources.
+- **Changed meaning:** Research and Decisions presents the complete method
+  before a linked evidence section. Change Initiate applies the whole standard
+  and lets the planning question select the best proportional course instead
+  of emphasizing evidence as the default. The active delta replaces its two
+  evidence-specific added scenarios with general method selection and
+  project-defined operational-source discovery.
+- **Preserved meaning:** Project operational and governed-work evidence remain
+  balanced and relevant; review traces remain optional; evidence remains input
+  rather than authority; ordinary upstream Explore retains its thin evidence
+  route; its generated skill, Change Update, Plan Review, the condensed trace,
+  Human Acceptance 2, history, and roadmap status remain unchanged.
+- **Evidence consequences:** Invalidate the delivered Initiate composition
+  proof, focused research tests, Fresh Reader result, Automated Evidence 1–3,
+  Human Acceptance 1 packet, and dependent Change Review claims. Preserve the
+  trace tests and semantics, Human Acceptance 2 preparation, accepted-scenario
+  baseline, unrelated project proof, and the recorded late-preflight
+  limitation. Rerun only affected proof after remediation.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute -> the
+  originating Change Review. This packet authorizes no implementation,
+  acceptance, completion, archive, push, or publication.
+
+## Feedback Item 1 bounded Plan Review
+
+- **Entry and target:** Automatic return from Change Update; context-integrated
+  Stage 1 of the corrected complete plan at `6180a8a`. Coverage is `bounded`
+  and rigor is Verification because the approved correction, protected
+  meaning, invalidated proof, and remediation route are exact and directly
+  inspectable.
+- **Correction verification:** The proposal, design, delta, tasks, and review
+  packet consistently make the complete research-and-decisions standard the
+  canonical method. They leave the planning question to choose proportionate
+  project inspection or evidence, external research, alternatives,
+  consequential questions, or no further research. When operational evidence
+  may matter, applicable project instructions and documentation identify the
+  available authorized sources; the plan neither assumes access nor requires
+  an inventory.
+- **Ownership and preservation:** Project operational and governed-work
+  evidence remain balanced inputs rather than authority. The ordinary Explore
+  standard keeps its thin route, while the generated upstream Explore skill,
+  Change Update, Plan Review, the condensed trace, Human Acceptance 2,
+  historical records, and roadmap status remain unchanged. The affected tasks
+  and Automated Evidence 1–3/Fresh Reader/Human Acceptance 1 obligations are
+  correctly reopened; preserved proof remains identified.
+- **Delta applicability:** OpenSpec reports one valid `MODIFIED`
+  `change-initiation` requirement. Direct comparison confirms that all eight
+  accepted scenarios remain applicable and the two corrected scenarios cover
+  general research-course selection and project-defined operational-source
+  discovery. Strict validation and diff integrity pass.
+- **Stage 2 disposition:** `no change`; stable. No material defect, unresolved
+  decision, scope expansion, or authority conflict was found. The corrected
+  plan is coherent, minimum-sufficient, Apply-ready, and returns through Change
+  Execute remediation to the originating Change Review. This review authorizes
+  no acceptance, completion, archive, push, publication, or data access.

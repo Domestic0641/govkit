@@ -11,8 +11,9 @@ governed-work evidence but its guidance is visually dense.
 
 **Goals:**
 
-- Give Change Initiate one direct canonical evidence method that complements,
-  rather than duplicates, upstream OpenSpec workflows.
+- Give Change Initiate the complete canonical research method, which chooses
+  the best proportional course and complements rather than duplicates upstream
+  OpenSpec workflows.
 - Make project operational evidence and governed-work evidence equally
   discoverable according to the planning question.
 - Keep review traces usable as optional evidence and make their guidance more
@@ -30,24 +31,30 @@ governed-work evidence but its guidance is visually dense.
 
 ## Decisions
 
-### Put evidence selection and interpretation in research and decisions
+### Organize the complete method before the evidence detail
 
-Add one short subsection after the standard's entry paragraph. It will tell a
-planning or exploration owner to start from the decision question, consult
-only clearly relevant authorized evidence, and use both:
+Add a short `Research proportionally` section before the existing method list.
+Keep the broad research activities together and add one bullet that identifies
+project operational and governed-work evidence as a possible avenue and links
+to the following focused section. That section will tell a planning or
+exploration owner to start from the decision question, consult project
+instructions and documentation to identify available authorized operational
+sources, use only clearly relevant evidence, and distinguish:
 
 - project operational evidence such as logs, telemetry, incidents, support,
   observed behavior, source, tests, configuration, and user research; and
 - governed-work evidence such as improvements, roadmaps, plans, review
   findings, evidence records, correction traces, and decisions.
 
-It will explain that traces help recover expectations, failures, corrections,
-invalidated/preserved proof, and successful safeguards. It will also require
-counterevidence, limitations, privacy/access boundaries, and the smallest
-evidence-supported response. A source list is illustrative, not mandatory.
+The focused section will explain that traces help recover expectations,
+failures, corrections, invalidated/preserved proof, and successful safeguards.
+It will also require counterevidence, limitations, privacy/access boundaries,
+and the smallest evidence-supported response. A source list is illustrative,
+not mandatory.
 
-Putting this in Planning and Exploration was rejected because that standard
-owns Explore composition and confirmation, not the shared evidence method.
+Putting the complete method in Planning and Exploration was rejected because
+that standard owns Explore composition and confirmation, not the shared
+evidence method.
 
 The archived improvement proposed a prospective observation period before
 activating this shared rule. The owner explicitly superseded that trigger:
@@ -66,10 +73,12 @@ read-only and gains no collection or lifecycle authority.
 
 ### Make Change Initiate the only new wrapper consumer
 
-Add the research standard to Change Initiate's applicable references and make
-the procedure apply it alongside Explore and the selected Propose, Continue,
-or Fast-forward route. The plan will preserve decision-relevant evidence in
-existing artifacts only where useful.
+Add the complete research standard to Change Initiate's applicable references
+and make the procedure apply it alongside Explore and the selected Propose,
+Continue, or Fast-forward route. The planning question and standard choose the
+best proportional course; the wrapper does not prescribe evidence as the
+default method. The plan will preserve decision-relevant research in existing
+artifacts only where useful.
 
 Improvement Capture and Roadmap Develop already reference the standard and need
 no edit. Change Update consumes a settled correction packet, so new research
@@ -105,7 +114,8 @@ requiring disposition.
 
 - **Audience:** Agents researching and initiating changes, plus agents
   reconstructing governed review evidence.
-- **Canonical owners:** `research-and-decisions.md` for evidence use;
+- **Canonical owners:** `research-and-decisions.md` for proportional research
+  and evidence use;
   `planning-and-exploration.md` for Explore routing;
   `review-and-response.md` for trace semantics; Change Initiate for its
   lifecycle-specific composition.
@@ -125,8 +135,8 @@ requiring disposition.
   bounded by project privacy, consent, access, retention, and authorization.
 - **Review traces dominate evidence selection** → Present them as one governed-
   work form beside project operational evidence.
-- **Wrapper rules drift** → Keep the complete method canonical and add only one
-  direct Change Initiate link plus one thin Explore route.
+- **Wrapper rules drift** → Keep the complete research method canonical and add
+  only one general Change Initiate link plus one thin Explore evidence route.
 - **Condensation loses accepted trace meaning** → Protect provenance,
   proportional examples, natural anchors, optional causality, `unknown`, and
   no-new-machinery boundaries with focused assertions.
@@ -136,7 +146,8 @@ requiring disposition.
 
 ## Migration Plan
 
-1. Add the canonical project-evidence subsection and thin consumers.
+1. Organize the canonical research method, add the linked project-evidence
+   section, and update the thin consumers.
 2. Condense the review trace under three subsections.
 3. Add focused tests and compare the full modified accepted requirement.
 4. Run documentation, distribution, strict OpenSpec, and selected project

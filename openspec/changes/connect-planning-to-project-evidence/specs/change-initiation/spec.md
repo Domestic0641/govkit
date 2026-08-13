@@ -12,16 +12,18 @@ a clear new change, use Explore when consequential ambiguity can change the
 plan, use Continue when an artifact-level decision can change downstream
 artifacts, and use Fast-forward when a partial plan has a clear remainder.
 
-Alongside that upstream composition, Initiation SHALL apply the shared research
-and decision standard proportionally when project evidence, ambiguity, risks,
-or competing approaches can materially affect the problem definition,
-objective, architecture, sequence, scope, change boundary, or proof of success.
-It SHALL use relevant project-owned operational evidence and governed-work
-records as applicable, without treating evidence as authority or gaining
-permission to access, collect, retain, or expose project data. Review traces
-MAY be used as one evidence source among logs, telemetry, incidents, support
-records, observed behavior, source, tests, specifications, documentation,
-history, user research, owner feedback, plans, findings, and evidence records.
+Alongside that upstream composition, Initiation SHALL apply the complete shared
+research and decision standard proportionally when facts, ambiguity, risks, or
+competing approaches can materially affect the problem definition, objective,
+architecture, sequence, scope, change boundary, or proof of success. It SHALL
+let the planning question and that standard determine the best proportional
+course, which may include project inspection, project evidence, external
+research, alternatives, consequential questions, or no further research. When
+operational evidence may be relevant, Initiation SHALL consult applicable
+project instructions and documentation to identify available authorized
+sources rather than assuming or inventorying them. Research and evidence SHALL
+remain inputs rather than authority and SHALL grant no new permission to
+access, collect, retain, or expose project data.
 
 Initiation SHALL use schema-reported concrete paths and action context and
 SHALL treat `isPlanningComplete` as the canonical planning-completion field.
@@ -50,15 +52,15 @@ gate without ceremonial intermediate stops.
 - **WHEN** Explore resolves the material questions and no artifact-level decision remains
 - **THEN** initiation may use the complete-plan route rather than imposing incremental generation
 
-#### Scenario: Project evidence can change the plan
+#### Scenario: Research follows the planning question
 
-- **WHEN** operational evidence or governed-work records can materially affect a planning decision
-- **THEN** initiation applies the shared research method alongside the selected OpenSpec workflow and uses only relevant authorized evidence without treating it as authority
+- **WHEN** research can materially affect a planning decision
+- **THEN** initiation applies the complete shared research method alongside the selected OpenSpec workflow and selects the best proportional course for the question
 
-#### Scenario: Review trace is relevant planning evidence
+#### Scenario: Available operational evidence is project-defined
 
-- **WHEN** a prior finding and correction trace can support or contradict the proposed problem, failure mode, hypothesis, solution, or proof strategy
-- **THEN** initiation may follow its natural anchors and owning records as one evidence source without requiring an archive sweep or a new research artifact
+- **WHEN** operational evidence may materially affect a planning decision
+- **THEN** initiation consults applicable project instructions and documentation to identify available authorized sources before selecting relevant evidence without assuming access or requiring an inventory
 
 #### Scenario: Artifact decision has value
 
