@@ -246,3 +246,33 @@
   Reader's actual model and reasoning were not exposed. Acceptance does not
   establish universal future agent behavior or project-specific evidence
   quality.
+
+## Change Complete
+
+- **Authority and acceptance:** On 2026-08-13 the owner explicitly passed Human
+  Acceptance 1 and directed completion after Human Acceptance 2 had already
+  passed. Every Automated Evidence and Human Acceptance label has an honest
+  terminal result.
+- **Guard:** Exact OpenSpec 1.8.0 preflight passed with healthy Doctor, Status,
+  Apply, and Archive contracts. Status reported a complete plan and 12/12
+  tracked tasks. The reviewed delivery, accepted checkpoint `f55a838`, delta,
+  standalone relationship, archive destination, and clean overlap were exact.
+- **Archive transaction:** `openspec archive
+  connect-planning-to-project-evidence --json --yes` succeeded once without
+  warnings and moved the change transactionally to
+  `openspec/changes/archive/2026-08-13-connect-planning-to-project-evidence/`.
+- **Specification synchronization:** OpenSpec reported one modified capability,
+  `change-initiation`, with no additions, removals, or renames. Direct
+  inspection confirms the accepted requirement retains its prior scenarios and
+  adds the reviewed general research-course and project-defined operational-
+  source scenarios.
+- **Links and roadmap:** The change contains no Markdown links requiring an
+  archived-location rewrite. It is standalone, so no roadmap effect applies.
+- **Validation:** Post-archive strict validation passes all 16 accepted
+  specifications. The active working copy is absent, the archived copy is
+  present, and `git diff --check` passes after removing the archive
+  transaction's trailing blank line from the synchronized specification.
+- **Limitations and exclusions:** Completion does not prove universal future
+  research judgment or project-specific evidence quality. It started no
+  successor and performed no roadmap, implementation, push, publication,
+  deployment, installation, or upgrade effect.
