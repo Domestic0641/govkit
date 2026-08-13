@@ -1,0 +1,70 @@
+# Plan Review
+
+## Preflight
+
+- **Entry provenance:** Automatic handoff from Change Initiate.
+- **Target and checkpoint:** Complete standalone plan
+  `connect-planning-to-project-evidence` at `e1c3e77`, with immutable base
+  `0324d5c`.
+- **Coverage and rigor:** `new`; Focused challenge. The plan is reversible and
+  directly inspectable, but it changes one accepted Change Initiate requirement
+  and coordinates three shared standards, one wrapper, and two Human
+  Acceptance obligations.
+- **Stage 1 profile:** Isolated read-only `stage-1-reviewer`; Producer Codex
+  `gpt-5.6-sol` medium; selected, requested, and actual reviewer Codex
+  `gpt-5.6-sol` high. No override, fallback, redispatch, or mutation occurred.
+- **Packet:** Five schema-reported plan artifacts, the complete accepted
+  requirement, directly affected standards/wrappers, archived improvement
+  support, and predecessor trace/acceptance records.
+- **Feature policy and archive applicability:** One `MODIFIED`
+  `change-initiation` requirement is correct. The delta preserves the complete
+  accepted text and all eight accepted scenarios and adds two evidence-
+  composition scenarios. Strict validation passes.
+- **Limitations:** Static review cannot establish future evidence selection or
+  Human Acceptance. The archived improvement's prospective activation trigger
+  requires explicit reconciliation below.
+
+## Stage 1 findings and Stage 2 dispositions
+
+### Review Finding 1: The deferred activation trigger was not reconciled
+
+- **Stage 1 source:** The archived `evidence-led-development` recommendation
+  called for three to five representative post-clarification reviews before
+  considering the shared evidence-basis rule. The plan instead activates the
+  rule now and uses two planning examples plus a predecessor acceptance recheck
+  as later evidence.
+- **Stage 2 assessment:** Verified as a blocking decision-record gap. The owner
+  explicitly approved this successor after discussing the deferred broader
+  rule, but the briefing did not identify the exact prospective-use trigger,
+  its supersession trade-off, remaining uncertainty, or reconsideration
+  condition. The shared rule may still be the simplest complete result, but
+  Plan Review cannot infer that decision.
+- **Disposition and route:** `pending owner decision`; plan correction. The
+  owner may either confirm superseding the earlier trigger now, with current
+  evidence, uncertainty, and reconsideration condition recorded, or narrow the
+  successor to the direct Change Initiate research link. Either decision routes
+  through Change Update and bounded Plan Review.
+
+### Review Finding 2: Fresh Reader proof was incorrectly conditional
+
+- **Stage 1 source:** The plan necessarily creates materially new shared agent
+  guidance but Task 4.1 made Fresh Reader evidence conditional.
+- **Stage 2 assessment:** Verified and accepted as an exact evidence-plan
+  correction. Structural tests and Human Acceptance cannot substitute for an
+  independent reader of the stable canonical rule and its two consumers.
+- **Disposition and route:** `accept`; plan correction. Make Fresh Reader
+  evidence unconditional and define a stable packet covering the canonical
+  rule, ordinary Explore composition, Change Initiate composition,
+  operational/governed-work balance, privacy/authority limits, proportional
+  stopping, actual configuration, result, and limitation. Consolidate this
+  with the owner-selected Finding 1 correction, then return to Plan Review.
+
+## Decision boundary
+
+- **Protected meaning preserved under either option:** Project operational and
+  governed-work evidence remain project-owned inputs rather than authority;
+  review traces remain optional; Change Update and Plan Review gain no copied
+  research duty; the predecessor archive remains immutable; both acceptance
+  observations stay explicit and prospective.
+- **No authority:** This record authorizes no plan correction, execution,
+  acceptance, completion, archive, push, publication, telemetry, or data access.

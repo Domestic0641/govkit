@@ -44,6 +44,19 @@ Direct observation during the `streamline-release-readiness` delivery found:
 - removing fixed sleeps improved individual interaction handling but did not
   remove the dominant integration workload.
 
+Direct observation during the
+`remove-empty-improvement-disposition-folders` acceptance pass found a smaller
+maintenance-cost example in `tests/improvement-organization.test.mjs`. A test
+that needed to protect one cleanup regression also carried exhaustive active
+packet names, former migration names, and unrelated archive packet file lists.
+Ordinary proposal creation and disposition therefore made the suite fail even
+when the improvement-folder contract remained correct. Git history confirmed
+that most of this inventory predated the cleanup change; the change itself
+needed only the generic disposition contract and the known former-source
+absence check. This is direct evidence that fast structural tests can become
+disproportionate through fixture coupling and maintenance churn even when
+runtime is negligible.
+
 An overlapping, uncommitted repair was present when this packet was developed.
 It introduced a test inventory and proposed fast and integration tiers. That
 work is evidence that tiering is a credible immediate response, but it is not

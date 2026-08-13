@@ -44,6 +44,14 @@ Use historical changes only as far as needed to understand how costly families
 entered the suite and what evidence obligations they were intended to satisfy.
 Do not turn the retrospective into a complete repository archaeology exercise.
 
+Include maintenance-triggered failures as cost evidence even when a test is
+fast. The `remove-empty-improvement-disposition-folders` acceptance pass found
+that one improvement-organization test enumerated unrelated active and archive
+packet identities. Normal packet lifecycle changes then invalidated fixture
+snapshots without falsifying the protected contract. The proportional repair
+is to discover ordinary packet topology dynamically and retain an explicit
+identity only for the one historical cleanup regression and its repaired link.
+
 ## Proposed evidence classes
 
 ### Fast default checks
