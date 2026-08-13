@@ -52,6 +52,32 @@ snapshots without falsifying the protected contract. The proportional repair
 is to discover ordinary packet topology dynamically and retain an explicit
 identity only for the one historical cleanup regression and its repaired link.
 
+That completed correction provides a representative evidence trace:
+
+- **Detection source:** Owner acceptance follow-up identified the brittle test;
+  the feedback entered Change Review Stage 2 directly rather than through a
+  manufactured Stage 1 finding.
+- **Observed failure and supported origin:** Valid proposal creation or
+  disposition could fail the focused test without violating the improvement-
+  folder contract because the fixture hard-coded unrelated active packet,
+  migration, and archive inventories. Direct inspection confirmed the coupling,
+  and Git history showed that most of it predated the cleanup change.
+- **Causal limit:** The records do not establish why the broad inventories were
+  originally introduced or why earlier review did not challenge their
+  maintenance cost.
+- **Disposition and correction:** Stage 2 accepted a bounded test-only
+  correction. Execution replaced ordinary named inventories with dynamic
+  discovery, removed unrelated snapshots, and retained one explicit historical
+  fixture for the cleanup and repaired-link regression.
+- **Repeated proof and terminal result:** The focused test passed 4/4, strict
+  OpenSpec validation and diff integrity passed, and bounded Change Review
+  marked CR-4 resolved without invalidating the accepted cleanup behavior or
+  Human Acceptance results.
+
+The trace demonstrates maintenance burden caused by evidence-fixture design;
+it does not establish that every fixed fixture is disproportionate or supply
+the still-missing repository-wide test-family inventory.
+
 ## Proposed evidence classes
 
 ### Fast default checks
