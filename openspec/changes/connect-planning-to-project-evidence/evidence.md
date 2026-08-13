@@ -95,8 +95,8 @@
 
 ## Human Acceptance 1: The planning evidence route is clear and proportionate
 
-- **Status:** Pending; this packet prepares observation and does not infer
-  acceptance.
+- **Status:** Passed by explicit owner judgment on 2026-08-13 after stable
+  Change Review.
 - **Narrow-defect case:** Start from one reproducible local failure. Choose the
   smallest useful research course, which may be direct project inspection with
   no further research. If operational evidence may help, use applicable project
@@ -119,6 +119,11 @@
 - **Failure condition:** Either case implies mandatory research, new telemetry,
   data-access authority, a separate research artifact, or a Change Update
   investigation.
+- **Owner decision:** `pass`; the owner accepts that the complete standard and
+  general Change Initiate route support proportionate method choice and
+  project-defined operational-source discovery for both cases. Human
+  Acceptance 1 passes. This grants no authority beyond the separately stated
+  completion direction.
 - **Timing:** After stable Change Review and before Change Complete.
 
 ## Human Acceptance 2: The predecessor trace examples support reconstruction
@@ -234,9 +239,10 @@
 - **Stage 2 disposition:** `no change`; stable. No material defect, warning,
   suggestion requiring correction, scope expansion, plan contradiction,
   roadmap effect, or authority conflict was found. The corrected delivery is
-  acceptance-ready, subject to explicit Human Acceptance 1. Human Acceptance 2
-  subsequently passed by explicit owner judgment.
+  accepted. Human Acceptance 1 and 2 subsequently passed by explicit owner
+  judgment.
 - **Limitations:** Structural checks cannot prove future research judgment,
   project-specific evidence quality, or universal agent behavior. The Fresh
-  Reader's actual model and reasoning were not exposed. Human Acceptance 1 is
-  not inferred, accepted, or complete.
+  Reader's actual model and reasoning were not exposed. Acceptance does not
+  establish universal future agent behavior or project-specific evidence
+  quality.
