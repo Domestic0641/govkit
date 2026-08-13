@@ -222,3 +222,27 @@
   now have passing terminal results. The delivery is accepted and ready for a
   separately invoked Change Complete action; this review does not authorize
   completion or archive.
+
+## Change Complete
+
+- **Authority and guard:** The owner directed the recorded next lifecycle
+  action with `continue` after Human Acceptance 1 passed and bounded Change
+  Review accepted the delivery. Exact-version OpenSpec 1.8.0 preflight was
+  healthy, all eight tasks were complete, and the accepted checkpoint was
+  clean and unpublished.
+- **Archive transaction:** `openspec archive clarify-review-evidence-traces
+  --json --yes` succeeded once and moved the change transactionally to
+  `openspec/changes/archive/2026-08-13-clarify-review-evidence-traces/`.
+  OpenSpec reported `specsUpdated: false`, consistent with the reviewed
+  `skip_specs: true` classification and the absence of delta specifications.
+- **Links and roadmap:** The adopted-improvement link gained the one additional
+  parent traversal required by the archived source location and resolves to
+  the existing packet. No roadmap relationship or roadmap mutation applies.
+- **Completion validation:** Before archive, the focused review-trace and
+  improvement-organization checks passed 8/8, strict repository-wide OpenSpec
+  validation passed 18/18, and `git diff --check` passed. Post-archive
+  validation and exact archive-state checks are recorded by the completion
+  checkpoint.
+- **Limitations:** Completion archives the accepted change and preserves its
+  evidence; it does not push, publish, deploy, initiate a successor, or claim
+  universal future use of the trace guidance.

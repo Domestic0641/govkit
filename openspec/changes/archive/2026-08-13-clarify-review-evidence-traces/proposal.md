@@ -122,6 +122,6 @@ specification is created.
   adopted improvement packet with this change locator, and hand the plan
   automatically to Plan Review. Implementation remains unauthorized.
 - **Adopted support:** The archived
-  [`evidence-led-development`](../../../improvements/archive/2026-08-12-evidence-led-development/improvement.md)
+  [`evidence-led-development`](../../../../improvements/archive/2026-08-12-evidence-led-development/improvement.md)
   improvement packet and support brief supply the evidence, method,
   alternatives, and limitations.
