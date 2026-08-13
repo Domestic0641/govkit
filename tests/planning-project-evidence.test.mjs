@@ -4,25 +4,35 @@ import test from 'node:test';
 
 const read = (path) => readFile(path, 'utf8');
 
-test('project evidence has one proportional canonical rule', async () => {
+test('the complete research method leads into one project-evidence rule', async () => {
   const research = await read('.openspec-kit/standards/research-and-decisions.md');
+  const methodStart = research.indexOf('## Research proportionally');
+  const evidenceStart = research.indexOf('## Consult project evidence');
   const rule = research.slice(research.indexOf('## Consult project evidence'));
+
+  assert.ok(methodStart >= 0 && methodStart < evidenceStart);
+  assert.match(research.slice(methodStart, evidenceStart), /smallest research course/u);
+  assert.match(research.slice(methodStart, evidenceStart), /project inspection or\s+evidence, external research, comparing alternatives, asking consequential\s+questions, or no further research/u);
+  assert.match(research.slice(methodStart, evidenceStart), /\[project operational and governed-work evidence\]\(#consult-project-evidence-when-it-can-change-the-decision\)/u);
 
   for (const pattern of [
     /decision question/u,
+    /applicable project\s+instructions and documentation/u,
+    /available and\s+authorized/u,
+    /do not assume access or require an inventory/u,
     /Project operational\s+evidence/u,
     /Governed-work evidence/u,
     /Review traces are one optional source/u,
     /counterevidence/u,
-    /Evidence informs the result but does not approve it/u,
-    /privacy, consent, access, retention, and\s+authorization rules/u,
+    /Evidence informs recommendations and decisions but does not\s+approve them/u,
+    /privacy, consent, access,\s+retention, and authorization rules/u,
   ]) assert.match(rule, pattern);
 
   assert.match(rule, /Stop when more searching is unlikely to change\s+the decision/u);
-  assert.match(rule, /grants no permission to access, collect, retain, disclose, or combine/u);
+  assert.match(rule, /grants no permission to access, collect, retain,\s+disclose, or combine/u);
 });
 
-test('Explore and Change Initiate remain thin consumers of the rule', async () => {
+test('Explore remains thin and Change Initiate applies the complete method', async () => {
   const planning = await read('.openspec-kit/standards/planning-and-exploration.md');
   const initiate = await read('.agents/skills/osgk-change-initiate/SKILL.md');
   const upstreamExplore = await read('.agents/skills/openspec-explore/SKILL.md');
@@ -30,8 +40,10 @@ test('Explore and Change Initiate remain thin consumers of the rule', async () =
   assert.match(planning, /Ordinary use of upstream OpenSpec Explore/u);
   assert.match(planning, /research-and-decisions\.md#consult-project-evidence-when-it-can-change-the-decision/u);
   assert.match(planning, /does not edit or expand the\s+installed upstream skill/u);
-  assert.match(initiate, /research-and-decisions\.md#consult-project-evidence-when-it-can-change-the-decision/u);
-  assert.match(initiate, /Alongside the selected route, apply the research/u);
+  assert.match(initiate, /research-and-decisions\.md#research-and-decisions/u);
+  assert.match(initiate, /Alongside the selected route, apply the complete research/u);
+  assert.match(initiate, /Let the planning question and that standard\s+determine the best proportional course/u);
+  assert.doesNotMatch(initiate, /standard's project-evidence rule/u);
   assert.doesNotMatch(upstreamExplore, /research-and-decisions\.md/u);
 });
 

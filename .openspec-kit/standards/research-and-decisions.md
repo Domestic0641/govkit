@@ -5,28 +5,20 @@ developing ideas, or when facts, ambiguity, risks, or competing approaches can
 change an objective, architecture, sequence, scope, change boundary, or proof
 of success.
 
-## Consult project evidence when it can change the decision
+## Research proportionally
 
-Start from the decision question and consult only clearly relevant evidence
-that the project already permits the work to access. Project operational
-evidence may include logs, telemetry, incidents, support records, observed
-behavior, source, tests, configuration, documentation, history, and user
-research. Governed-work evidence may include improvement packets, roadmaps,
-plans, decisions, review findings, correction traces, and evidence records.
-Review traces are one optional source: use their natural item and record
-anchors when they can confirm or contradict a problem, failure mode,
-hypothesis, solution, safeguard, or proof strategy.
-
-Use the smallest relevant evidence set, look for counterevidence, and state
-uncertainty and limitations. Stop when more searching is unlikely to change
-the decision. Evidence informs the result but does not approve it, and this
-standard grants no permission to access, collect, retain, disclose, or combine
-project data beyond applicable privacy, consent, access, retention, and
-authorization rules.
+Start from the decision question and choose the smallest research course that
+can resolve it. Depending on the question, that may mean project inspection or
+evidence, external research, comparing alternatives, asking consequential
+questions, or no further research.
 
 - Inspect the relevant real project before relying on analogy: source code,
   configuration, tests, documentation, history, accepted specs, active plans,
   and observed behavior as applicable.
+- Consult relevant
+  [project operational and governed-work evidence](#consult-project-evidence-when-it-can-change-the-decision)
+  when it can support or contradict the problem, failure mode, hypothesis,
+  solution, safeguard, recommendation, or proof strategy.
 - Use proportional independent external research when current tools, APIs,
   standards, security, integrations, unfamiliar domains, disputed practice, or
   external consensus can materially change the decision. Do not browse merely
@@ -54,3 +46,23 @@ authorization rules.
   truth.
 - Revisit a decision when its evidence or recorded trigger changes, not merely
   because time passed.
+
+## Consult project evidence when it can change the decision
+
+When operational evidence may be relevant, consult the applicable project
+instructions and documentation to learn which sources are available and
+authorized; do not assume access or require an inventory. Then consult only
+the evidence clearly relevant to the decision question. Project operational
+evidence may include logs, telemetry, incidents, support records, observed
+behavior, source, tests, configuration, documentation, history, and user
+research. Governed-work evidence may include improvement packets, roadmaps,
+plans, decisions, review findings, correction traces, and evidence records.
+Review traces are one optional source: use their natural item and record
+anchors when they can confirm or contradict the decision.
+
+Use the smallest relevant evidence set, look for counterevidence, and state
+uncertainty and limitations. Stop when more searching is unlikely to change
+the decision. Evidence informs recommendations and decisions but does not
+approve them. This standard grants no permission to access, collect, retain,
+disclose, or combine project data beyond applicable privacy, consent, access,
+retention, and authorization rules.

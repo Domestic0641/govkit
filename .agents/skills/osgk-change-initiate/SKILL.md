@@ -46,9 +46,9 @@ not load it merely because it is listed.
   and [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
   plus installed `openspec-explore`: necessary pre-authoring exploration and
   the pre-write owner gate.
-- The research standard's [project-evidence rule](../../../.openspec-kit/standards/research-and-decisions.md#consult-project-evidence-when-it-can-change-the-decision):
-  proportional evidence selection and interpretation alongside the chosen
-  upstream exploration and artifact-generation route.
+- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
+  proportional research and durable decisions alongside the chosen upstream
+  exploration and artifact-generation route.
 - The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
   first-plan scope packet and Plan Review handoff.
@@ -137,11 +137,12 @@ with these exact values:
    - if that confirmation is not obtained, use `openspec-propose`.
    Use `openspec-explore` before the selected authoring path when the outcome
    needs exploration; Explore does not imply item-by-item authoring or replace
-   the selected path. Alongside the selected route, apply the research
-   standard's project-evidence rule when evidence, ambiguity, risks, or
-   competing approaches can materially affect the plan. Preserve useful
-   decision-relevant evidence in existing planning artifacts without creating
-   a separate research artifact or treating evidence as authority.
+   the selected path. Alongside the selected route, apply the complete research
+   and decisions standard when facts, ambiguity, risks, or competing approaches
+   can materially affect the plan. Let the planning question and that standard
+   determine the best proportional course, and preserve useful
+   decision-relevant research in existing planning artifacts without creating
+   a separate research artifact or treating research as authority.
 5. Produce one coherent Apply-ready plan with proposal, requirements, design,
    tasks, documentation plan, evidence/acceptance labels, dependencies, risks,
    and roadmap trace. Before initiation the roadmap item is canonical for the
