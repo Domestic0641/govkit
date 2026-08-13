@@ -229,3 +229,27 @@
 - **Disposition:** CR-4 resolved; no new finding or limitation. The delivery is
   review-stable, and Human Acceptance 1–3 remain passed because no supported
   claim, behavior, risk, or owner-visible consequence changed.
+
+## Change Completion
+
+- **Authority:** the owner instructed `complete` after Human Acceptance 1–3
+  passed and the CR-4 corrected delivery completed bounded review.
+- **Archive transaction:** `openspec archive
+  remove-empty-improvement-disposition-folders --json --yes` succeeded with no
+  warning. OpenSpec archived the change as
+  `2026-08-13-remove-empty-improvement-disposition-folders`.
+- **Specification synchronization:** added two requirements and four scenarios
+  to the accepted `improvement-reporting` specification; modified, removed,
+  renamed, and retired counts are zero. Direct post-archive inspection found
+  both accepted requirement headings.
+- **Archive state:** the active change path is absent and the dated archive
+  path is present. No archive-position link rewrite was required because the
+  change artifacts contained no supported Markdown link destination.
+- **Roadmap effect:** not applicable; this is a standalone change with no
+  qualified roadmap relationship.
+- **Validation:** strict all-target validation passed 17/17. The archive
+  transaction introduced one trailing blank line in the accepted spec;
+  completion removed it as validation support, after which `git diff --check`
+  passed.
+- **Limitations:** no push, publication, release, successor initiation, or
+  other external effect was authorized or performed.
