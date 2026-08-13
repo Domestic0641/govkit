@@ -83,3 +83,15 @@ test('actual root command requires an explicit target and rejects blanket approv
   const noTarget = spawnSync(join(source, 'osgk'), [], { encoding: 'utf8', cwd: source }); assert.notEqual(noTarget.status, 0); assert.match(noTarget.stderr, /usage/u);
   const blanket = spawnSync(join(source, 'osgk'), ['--yes', join(root, 'unused')], { encoding: 'utf8', cwd: source }); assert.notEqual(blanket.status, 0); assert.match(blanket.stderr, /blanket-approval-rejected/u);
 });
+
+test('repository-root bootstrap installs into a clean project with tracked AGENTS.md', async () => {
+  const target = join(root, 'existing-agents-target'); await initTarget(target);
+  const original = '# Existing project\n\nKeep café guidance.\n'; await writeFile(join(target, 'AGENTS.md'), original); commit(target, 'add project instructions');
+  const interaction = approving(); const output = [];
+  const result = await runBootstrap({ target, sourceRoot: source, interaction, output(line){ output.push(line); } });
+  assert.equal(result.status, 'success'); assert.equal(result.route, 'install'); assert.equal(interaction.count, 1);
+  const block = (await readFile(join(source, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd();
+  assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `${original}${block}\n`);
+  assert.equal(run(target, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(target, 'git', 'rev-parse', 'HEAD'), result.checkpoint.checkpoint);
+  assert.match(output.join('\n'), /Type "approve"/u);
+});

@@ -92,7 +92,7 @@ export function makePlan(executionPayload) {
     source: safeIdentity(executionPayload.source),
     target: safeIdentity(executionPayload.target),
     ...(upgrade ? { predecessor: executionPayload.predecessor.publicIdentity } : { classifier: executionPayload.classifier }),
-    operations: executionPayload.operations.map(({ privateRoot, privateRef, ...operation }) => operation),
+    operations: executionPayload.operations.map(({ privateRoot, privateRef, privateInput, ...operation }) => operation),
     runtime: executionPayload.runtime,
     selectedTools: executionPayload.selectedTools,
     repositoryRoots: executionPayload.repositoryRoots,
@@ -228,11 +228,12 @@ export async function installAssess({ sourceRoot, targetRoot, assessedAt = new D
   const fingerprint = await readJsonManaged(sourceRoot, '.openspec-kit/config/toolkit-fingerprints.json');
   const classifier = classify(fingerprint, { ...(await observeTarget(targetRoot, fingerprint)), clean: true });
   if (classifier.class !== 'clean-install') throw coded(classifier.class === 'current-installation' ? 'target-requires-upgrade' : 'unsupported-target-state', { classifier });
+  const managedBlockInput = await assessInstallAgentsInput(sourceRoot, targetRoot);
   const payloadPaths = await distributionPaths(sourceRoot); const plannedPaths = assertUniquePaths([...payloadPaths, ...base.generatedSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`), 'AGENTS.md', 'openspec/config.yaml', PUBLIC_PLAN_PATH, STATE_PATH]);
   assertSafeGit(sourceRoot, payloadPaths); assertSafeGit(targetRoot, plannedPaths);
   await assertNoInstallCollisions(targetRoot, plannedPaths);
-  const operations = installOperations(base, payloadPaths);
-  return makePlan({ schema: INSTALL_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, classifier, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: assertUniquePaths([...new Set(operations.flatMap(operationPaths))]), requiredAtHead: true }, recovery: RECOVERY });
+  const operations = installOperations(base, payloadPaths, managedBlockInput);
+  return makePlan({ schema: INSTALL_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, classifier, managedBlockInput, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: assertUniquePaths([...new Set(operations.flatMap(operationPaths))]), requiredAtHead: true }, recovery: RECOVERY });
 }
 
 export async function upgradeAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
@@ -251,8 +252,8 @@ export async function upgradeAssess({ sourceRoot, targetRoot, assessedAt = new D
   return makePlan({ schema: UPGRADE_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, predecessor, assessmentManifest, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: exactCheckpointPaths, requiredAtHead: true }, recovery: RECOVERY });
 }
 
-function installOperations(base, payloadPaths) {
-  return [{ id: 'payload', paths: payloadPaths.filter((path) => path.startsWith('.openspec-kit/')) }, { id: 'managed-block', paths: ['AGENTS.md'] }, { id: 'openspec-setup', paths: [...base.generatedPaths, 'openspec/config.yaml'] }, { id: 'skill-projection', paths: projectedCustomPaths(base) }, { id: 'public-plan', paths: [PUBLIC_PLAN_PATH] }, { id: 'installed-state', paths: [STATE_PATH] }];
+function installOperations(base, payloadPaths, managedBlockInput) {
+  return [{ id: 'payload', paths: payloadPaths.filter((path) => path.startsWith('.openspec-kit/')) }, { id: 'managed-block', paths: ['AGENTS.md'], privateInput: managedBlockInput }, { id: 'openspec-setup', paths: [...base.generatedPaths, 'openspec/config.yaml'] }, { id: 'skill-projection', paths: projectedCustomPaths(base) }, { id: 'public-plan', paths: [PUBLIC_PLAN_PATH] }, { id: 'installed-state', paths: [STATE_PATH] }];
 }
 
 function upgradeOperations(base, incomingPaths, predecessorPaths) {
@@ -395,7 +396,8 @@ async function applyPlan({ assessFn, operation, executionPlanId, publicPlanId, .
     assertSafeGit(mutationRoot);
     if (operation === 'upgrade') await applyUpgradePayload(input.sourceRoot, mutationRoot, plan, changedPaths, completedOperations);
     else await applyInstallPayload(input.sourceRoot, mutationRoot, plan, changedPaths, completedOperations);
-    await writeManagedBlock(input.sourceRoot, mutationRoot, operation, changedPaths); completedOperations.push(operation === 'upgrade' ? 'managed-block-update' : 'managed-block');
+    const managedBlockOperation = plan.executionPayload.operations.find(({ id }) => id === (operation === 'upgrade' ? 'managed-block-update' : 'managed-block'));
+    await writeManagedBlock(input.sourceRoot, mutationRoot, operation, changedPaths, managedBlockOperation.privateInput); completedOperations.push(operation === 'upgrade' ? 'managed-block-update' : 'managed-block');
     await runOpenSpec(input.sourceRoot, mutationRoot, plan, operation); completedOperations.push(operation === 'upgrade' ? 'openspec-update' : 'openspec-setup');
     await projectSkills(input.sourceRoot, mutationRoot, plan, operation, changedPaths); completedOperations.push(operation === 'upgrade' ? 'skill-projection-update' : 'skill-projection');
     await verifyGeneratedAndProjected(input.sourceRoot, mutationRoot, plan);
@@ -446,9 +448,13 @@ async function copyManagedFile(sourceRoot, targetRoot, path, overwrite, changed)
   await cp(source, resolve(targetRoot, path), { force: overwrite, errorOnExist: !overwrite }); changed.push(path);
 }
 
-async function writeManagedBlock(sourceRoot, targetRoot, operation, changed) {
+async function writeManagedBlock(sourceRoot, targetRoot, operation, changed, privateInput) {
   const block = (await readManagedText(sourceRoot, '.openspec-kit/templates/agents-block.md')).trimEnd(); const path = resolve(targetRoot, 'AGENTS.md');
   let existing = ''; try { existing = await readManagedText(targetRoot, 'AGENTS.md'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (operation === 'install') {
+    if (privateInput.status === 'absent' && existing) throw coded('managed-block-input-drift');
+    if (privateInput.status === 'tracked-project-input' && (!existing || git(targetRoot, ['hash-object', '--', 'AGENTS.md']).trim() !== privateInput.blob)) throw coded('managed-block-input-drift');
+  }
   const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'; const end = '<!-- END OPENSPEC GOVERNANCE KIT -->';
   if (operation === 'upgrade') {
     const first = existing.indexOf(begin); const last = existing.indexOf(end);
@@ -457,6 +463,7 @@ async function writeManagedBlock(sourceRoot, targetRoot, operation, changed) {
     await writeFile(path, existing.endsWith('\n') ? existing : `${existing}\n`);
   } else if (existing) await appendFile(path, `${existing.endsWith('\n') ? '' : '\n'}${block}\n`);
   else await writeFile(path, `${block}\n`, { flag: 'wx' });
+  if (operation === 'install' && hashBytes(await readFile(path)) !== privateInput.resultSha256) throw coded('managed-block-result-mismatch');
   changed.push('AGENTS.md');
 }
 
@@ -543,9 +550,21 @@ export async function distributionPaths(sourceRoot, commit = 'HEAD') {
 
 async function assertNoInstallCollisions(targetRoot, paths) {
   const tracked = new Set(git(targetRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean));
-  for (const path of paths) if (tracked.has(path) || isGovernanceCollision(path, tracked)) throw coded('install-collision', { path });
+  for (const path of paths) if (path !== 'AGENTS.md' && (tracked.has(path) || isGovernanceCollision(path, tracked))) throw coded('install-collision', { path });
 }
-function isGovernanceCollision(path, tracked) { return path === 'AGENTS.md' ? false : [...tracked].some((item) => item === path || item.startsWith(`${path}/`) || path.startsWith(`${item}/`)); }
+function isGovernanceCollision(path, tracked) { return [...tracked].some((item) => item === path || item.startsWith(`${path}/`) || path.startsWith(`${item}/`)); }
+
+async function assessInstallAgentsInput(sourceRoot, targetRoot) {
+  const block = (await readManagedText(sourceRoot, '.openspec-kit/templates/agents-block.md')).trimEnd();
+  const tracked = git(targetRoot, ['ls-files', '--error-unmatch', '--', 'AGENTS.md'], false);
+  if (tracked.status !== 0) return { status: 'absent', resultSha256: hashBytes(Buffer.from(`${block}\n`, 'utf8')) };
+  const path = resolve(targetRoot, 'AGENTS.md'); const info = await lstat(path);
+  if (!info.isFile() || info.isSymbolicLink() || info.size > MAX_MANAGED_BYTES) throw coded('unsafe-managed-entry', { path: 'AGENTS.md' });
+  const text = await readManagedText(targetRoot, 'AGENTS.md');
+  if (text.includes('<!-- BEGIN OPENSPEC GOVERNANCE KIT -->') || text.includes('<!-- END OPENSPEC GOVERNANCE KIT -->')) throw coded('managed-block-ambiguous', { path: 'AGENTS.md' });
+  const result = `${text}${text.endsWith('\n') ? '' : '\n'}${block}\n`;
+  return { status: 'tracked-project-input', blob: git(targetRoot, ['rev-parse', 'HEAD:AGENTS.md']).trim(), resultSha256: hashBytes(Buffer.from(result, 'utf8')) };
+}
 
 async function observeTarget(root, contract) {
   const tracked = new Set(git(root, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean)); const result = {};

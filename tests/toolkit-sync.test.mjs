@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chmod, cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -113,6 +114,7 @@ test('engine lifecycle covers install, upgrade, and already-current once', async
     await withFakeOpenSpec(fixture, async () => {
       const installPlan = await installAssess(input(fixture));
       checkpoint(fixture.target, await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId }), 'install kit');
+      await assert.rejects(() => installAssess(input(fixture)), /target-requires-upgrade/);
       assert.equal(await readFile(join(fixture.target, '.agents/skills/osgk-toolkit-sync/SKILL.md'), 'utf8'), 'legacy direct sync skill\n');
       await rm(join(fixture.source, '.agents/skills/osgk-toolkit-sync'), { recursive: true }); await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release two\n'); commitAll(fixture.source, 'release two without direct sync skill');
       const upgradePlan = await upgradeAssess(input(fixture, { assessedAt: '2026-08-10T00:00:00.000Z' }));
@@ -121,6 +123,40 @@ test('engine lifecycle covers install, upgrade, and already-current once', async
       const current = await upgradeAssess(input(fixture, { assessedAt: '2026-08-11T00:00:00.000Z' }));
       assert.deepEqual({ schema: current.schema, status: current.status }, { schema: ALREADY_CURRENT_SCHEMA, status: 'already-current' });
     });
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
+
+test('clean install preserves a tracked project AGENTS.md as the exact managed-block prefix', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-existing-agents-'));
+  try {
+    for (const [name, original] of [['newline', '# Project\n\nKeep this.\n'], ['no-newline', '# Project'], ['unicode', '# Projet café — 財務\n'], ['sections', '# Project\n\n## Build\n\nKeep.\n\n## Test\n\nKeep.\n']]) {
+      const fixture = await makeFixture(join(base, name)); await writeFile(join(fixture.target, 'AGENTS.md'), original); commitAll(fixture.target, `tracked agents ${name}`);
+      await withFakeOpenSpec(fixture, async () => {
+        const plan = await installAssess(input(fixture));
+        const block = (await readFile(join(fixture.source, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd();
+        const expected = `${original}${original.endsWith('\n') ? '' : '\n'}${block}\n`;
+        const managedBlockInput = { status: 'tracked-project-input', blob: run(fixture.target, 'git', 'rev-parse', 'HEAD:AGENTS.md').trim(), resultSha256: createHash('sha256').update(Buffer.from(expected, 'utf8')).digest('hex') };
+        assert.deepEqual(plan.executionPayload.managedBlockInput, managedBlockInput);
+        assert.deepEqual(plan.executionPayload.operations.find(({ id }) => id === 'managed-block').privateInput, managedBlockInput);
+        assert.equal(plan.publicPayload.managedBlockInput, undefined);
+        assert.equal(plan.publicPayload.operations.find(({ id }) => id === 'managed-block').privateInput, undefined);
+        const result = await installApply({ ...input(fixture), executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }); checkpoint(fixture.target, result, 'install with project agents');
+        assert.equal(await readFile(join(fixture.target, 'AGENTS.md'), 'utf8'), expected);
+        const state = JSON.parse(await readFile(join(fixture.target, '.openspec-kit/install-state.json'), 'utf8')); assert.equal(state.managedBlockInput, undefined);
+      });
+    }
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
+
+test('tracked AGENTS.md exception does not admit markers, links, transforms, or other collisions', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-existing-agents-refusal-'));
+  try {
+    for (const [name, content] of [['begin', '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\n'], ['end', '<!-- END OPENSPEC GOVERNANCE KIT -->\n']]) {
+      const fixture = await makeFixture(join(base, name)); await writeFile(join(fixture.target, 'AGENTS.md'), content); commitAll(fixture.target, name);
+      await assert.rejects(() => installAssess(input(fixture)), /managed-block-ambiguous/);
+    }
+    const linked = await makeFixture(join(base, 'linked')); await symlink('README.md', join(linked.target, 'AGENTS.md')); commitAll(linked.target, 'linked agents'); await assert.rejects(() => installAssess(input(linked)), /unsafe-managed-entry/);
+    const collision = await makeFixture(join(base, 'collision')); await mkdir(join(collision.target, 'openspec'), { recursive: true }); await writeFile(join(collision.target, 'openspec/config.yaml'), 'project: true\n'); commitAll(collision.target, 'config collision'); await assert.rejects(() => installAssess(input(collision)), /install-collision/);
   } finally { await rm(base, { recursive: true, force: true }); }
 });
 
