@@ -97,3 +97,37 @@
   returns to bounded Plan Review. The plan commit and first review record have
   dependent commits, so Operations requires one linked consolidated `update:`
   successor rather than amendment.
+
+## Human in-context bounded review
+
+- **Entry and target:** Human review request; context-integrated Stage 1 of the
+  corrected plan at `eb5d975`, with the prior review and correction packet as
+  its baseline. Coverage is `bounded` and rigor is Verification because the
+  changed surfaces, protected meaning, evidence dependencies, and correction
+  effects are known, narrow, reversible, and directly inspectable.
+- **Finding recheck:** Review Finding 1 is resolved by the recorded owner
+  decision, current-evidence rationale, remaining uncertainty, and explicit
+  reconsideration conditions. Review Finding 2 is resolved by unconditional
+  Automated Evidence 3 and Task 4.1, which require one Fresh Reader with a
+  stable packet, comprehension scope, actual configuration, result, and
+  limitation. No new material finding was identified.
+- **Explore clarification:** The owner's question is nonblocking and requires
+  no plan correction. “Ordinary Explore” means ordinary use of the installed
+  upstream OpenSpec Explore skill. The plan changes only Governance Kit
+  standards and Change Initiate; it does not edit, fork, or expand the
+  generated upstream skill.
+- **Delta applicability:** OpenSpec 1.8.0 reports one `MODIFIED`
+  `change-initiation` requirement. Direct comparison confirms that its complete
+  accepted text and all eight accepted scenarios remain applicable; the delta
+  adds only the two planned project-evidence scenarios. Strict validation
+  passes and `skip_specs` is correctly absent.
+- **Evidence and acceptance preview:** Automated Evidence 1–3 each state a
+  feasible claim, method, expected and negative result, and limitation. Human
+  Acceptance 1 remains prospective. Human Acceptance 2 explicitly repeats the
+  predecessor's two reconstructions without supplied source maps or reliance
+  on its archived `pass`, preserves the historical record, and routes any
+  failure to this successor's Change Review.
+- **Stage 2 disposition:** `no change`; stable. The plan is coherent,
+  minimum-sufficient, Apply-ready, and contains no unresolved planning or owner
+  decision. Review authorizes no implementation, acceptance, completion,
+  archive, push, or publication.
