@@ -22,10 +22,10 @@ test('the canonical trace attributes available facts to their owning surfaces', 
   ]) assert.match(section, new RegExp(phrase.replaceAll('*', '\\*'), 'u'));
 
   assert.match(standard, /Stage 2 owns review records and checkpoint writes/u);
-  assert.match(section, /adds only the new facts that surface owns/u);
-  assert.match(section, /source that detected a concern is separate from the lifecycle stage/u);
-  assert.match(section, /supplied human feedback,\nFresh Reader evidence, a test, real use/u);
-  assert.match(section, /human\nfeedback enters Stage 2 without manufacturing a Stage 1 contribution/u);
+  assert.match(section, /adds only the new\s+facts that surface owns/u);
+  assert.match(section, /detection source is separate from the lifecycle stage/u);
+  assert.match(section, /supplied human feedback,\s+Fresh Reader evidence, a test,\s+real use/u);
+  assert.match(section, /human feedback, for example, enters Stage 2 without a manufactured Stage 1\s+contribution/u);
 });
 
 test('the examples stay proportional and evidence-bounded', async () => {
@@ -34,10 +34,15 @@ test('the examples stay proportional and evidence-bounded', async () => {
 
   assert.match(section, /For a compact omission/u);
   assert.match(section, /Use the fuller form for a cross-layer defect/u);
+  for (const heading of [
+    'Connect the owning records',
+    'Choose the proportional form',
+    'Bound causal interpretation',
+  ]) assert.match(section, new RegExp(`^#### ${heading}$`, 'mu'));
   assert.match(section, /origin statement, its evidentiary strength, and an earlier-detection-gap/u);
   assert.match(section, /Each may be `unknown`/u);
-  assert.match(section, /No private reasoning, attention, intent, or\nunderstanding is inferred/u);
-  assert.match(section, /A\s+hypothesis is not evidence-supported merely because it is plausible/u);
+  assert.match(section, /No private reasoning, attention, intent,\s+or\s+understanding is inferred/u);
+  assert.match(section, /A\s+hypothesis is not evidence-supported merely\s+because it is plausible/u);
 });
 
 test('the trace creates no parallel schema or mandatory causal obligation', async () => {
@@ -45,7 +50,7 @@ test('the trace creates no parallel schema or mandatory causal obligation', asyn
   const section = standard.slice(standard.indexOf('### Reconstruct an evidence trace'));
 
   assert.match(section, /not a schema, registry, new item\nidentifier, artifact, required causal field, review step, or completion\ncondition/u);
-  assert.match(section, /original `Feedback Item <number>` or `Review\s+Finding <number>`/u);
+  assert.match(section, /original\s+`Feedback Item <number>` or `Review\s+Finding <number>`/u);
   assert.match(section, /distinct optional interpretations/u);
 
   for (const path of [

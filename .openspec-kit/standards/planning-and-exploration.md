@@ -11,10 +11,15 @@ Explicitly follow the installed `openspec-explore` skill. The governing
 workflow retains its phase, authority, scope, records, and artifact boundary.
 Explore never authorizes planning or implementation writes.
 
-Ordinary Explore may inspect project evidence, clarify the problem, compare
-approaches, and surface assumptions and risks. New or materially ambiguous
-roadmap authoring normally composes Explore because high-level sequencing often
-requires that work. A narrow, directly supported roadmap correction need not.
+Ordinary use of upstream OpenSpec Explore may inspect project evidence, clarify
+the problem, compare approaches, and surface assumptions and risks. When
+evidence can materially affect the result, apply the research standard's
+[project-evidence rule](research-and-decisions.md#consult-project-evidence-when-it-can-change-the-decision).
+New or materially ambiguous roadmap authoring normally composes Explore because
+high-level sequencing often requires that work. A narrow, directly supported
+roadmap correction need not. This composition does not edit or expand the
+installed upstream skill and grants no data-access, collection, planning-write,
+or lifecycle authority.
 
 ## Compose read-only Explore for Deep and Adversarial review
 

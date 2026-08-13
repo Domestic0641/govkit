@@ -441,7 +441,11 @@ records or launch reviewers. Stage 2 owns review records and checkpoint writes.
 
 When a material result is hard to follow across its owning records, use the
 existing item label to reconstruct an illustrative trace. Include only facts
-that the records actually supply. A useful full trace can connect:
+that the records actually supply.
+
+#### Connect the owning records
+
+A useful full trace can connect:
 
 - **Preflight:** the target, source checkpoint, review baseline, scope,
   coverage inputs, evidence dependencies, and known limitations;
@@ -455,45 +459,47 @@ that the records actually supply. A useful full trace can connect:
   invalidated and preserved proof, repeated validation, resolution evidence,
   remaining limitations, and terminal review status.
 
-The source that detected a concern is separate from the lifecycle stage that
-assessed and dispositioned it. When the source is supplied human feedback,
-Fresh Reader evidence, a test, real use, or another external observation, name
-that source directly. Preserve its actual lifecycle entry: for example, human
-feedback enters Stage 2 without manufacturing a Stage 1 contribution.
+The detection source is separate from the lifecycle stage that assessed and
+dispositioned it. Name supplied human feedback, Fresh Reader evidence, a test,
+real use, or another observation directly and preserve its actual entry route;
+human feedback, for example, enters Stage 2 without a manufactured Stage 1
+contribution. Keep history in its owning records. Later surfaces reference the
+original item. A later correction or evidence entry references the original
+`Feedback Item <number>` or `Review Finding <number>` and adds only the new
+facts that surface owns.
 
-This trace is an example for relating facts, not a schema, registry, new item
-identifier, artifact, required causal field, review step, or completion
-condition. Keep the complete history in its owning records. A later correction
-or evidence entry references the original `Feedback Item <number>` or `Review
-Finding <number>` and adds only the new facts that surface owns.
+#### Choose the proportional form
 
-For a compact omission, one sentence may be enough: “`Review Finding 1`, found
+For a compact omission, one sentence may suffice: “`Review Finding 1`, found
 by Stage 1 at the reviewed checkpoint, showed that Human Acceptance samples
 omitted required decision content; Stage 2 verified the mismatch and accepted
 an implementation-only correction; the correction restored the samples,
-repeated the affected checks, and bounded review marked the item resolved.” An
-optional origin statement may identify the observed omission in the samples;
-its evidentiary strength is supported by direct comparison. Why earlier checks
-did not detect it is `unknown`. No private reasoning, attention, intent, or
-understanding is inferred.
+repeated the affected checks, and bounded review marked the item resolved.”
 
-Use the fuller form for a cross-layer defect. For example, Stage 1 detected
-that a release-test fixture recreated the real candidate tag and invalidated
-the claimed post-candidate test proof. Stage 2 reproduced the collision,
-accepted `Review Finding 1`, preserved the release architecture and authority
-boundaries, invalidated the dependent proof, and routed a bounded
-implementation correction. Execution changed the fixture-only tag, repeated
-the focused and complete suites with the real candidate present, and returned
-evidence that bounded review accepted as resolved. The observed collision
-supports the fixture/tag interaction as a contributing origin; a deeper origin
-or explanation for the earlier detection gap remains `unknown`.
+Use the fuller form for a cross-layer defect. For example: Stage 1 found that a
+release-test fixture recreated the real candidate tag, invalidating claimed
+post-candidate proof. Stage 2 reproduced the collision, accepted `Review
+Finding 1`, preserved release architecture and authority, invalidated the
+dependent proof, and routed a bounded correction. Execution changed only the
+fixture tag and repeated focused and complete suites with the real candidate;
+bounded review accepted the result as resolved.
 
-The origin statement, its evidentiary strength, and an earlier-detection-gap
-explanation are distinct optional interpretations. Each may be `unknown`. A
-hypothesis is not evidence-supported merely because it is plausible. A pass
-records its claim, method, result, provenance, and limitation without inventing
-a defect genealogy; a preference, new requirement, or rejected alternative
-retains that classification.
+#### Bound causal interpretation
+
+An origin statement, its evidentiary strength, and an earlier-detection-gap
+explanation are distinct optional interpretations. Each may be `unknown`. In
+the compact case, direct comparison supports the observed sample omission but
+not why earlier checks missed it. In the cross-layer case, the observed
+collision supports the fixture/tag interaction as a contributing origin, while
+any deeper origin remains `unknown`. No private reasoning, attention, intent,
+or understanding is inferred. A hypothesis is not evidence-supported merely
+because it is plausible.
+
+This trace relates available facts; it is not a schema, registry, new item
+identifier, artifact, required causal field, review step, or completion
+condition. A pass records its claim, method, result, provenance, and limitation
+without inventing a defect genealogy; a preference, new requirement, or
+rejected alternative retains that classification.
 
 ## Limit repeated correction and review
 
