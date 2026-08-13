@@ -174,3 +174,58 @@
   confirmation, so the change is acceptance-ready but not accepted or archived.
 - **Overlap:** concurrent `clarify-review-evidence-traces` files are separable,
   remain unstaged, and were not assessed as part of this delivery.
+
+## Owner acceptance and CR-4 correction entry
+
+- **Human Acceptance 1:** passed by explicit owner confirmation.
+- **Human Acceptance 2:** passed by explicit owner confirmation.
+- **Human Acceptance 3:** passed by explicit owner confirmation.
+- **Follow-up:** after acceptance, the owner identified brittle hard-coded
+  packet inventories in the focused improvement test and directed the minimum
+  possible reduction plus an evidence trace to the proportional test-evidence
+  architecture proposal. CR-4 records the bounded correction. The correction
+  changes test maintenance coupling, not delivered behavior or the three
+  owner-visible acceptance claims, so those acceptance results remain valid.
+
+## CR-4 corrected-delivery evidence
+
+- **Delivered result:** active feature and bug packets are discovered and
+  checked dynamically. Unrelated active identities, former migration names,
+  archive snapshots, and link fixtures were removed. The sole retained packet
+  identity is `evaluated-writing-quality`, whose archived contents, absent
+  former source, and repaired links are the historical regression owned by
+  this change.
+- **Focused command:** `node --test
+  tests/improvement-organization.test.mjs`.
+- **Focused result:** passed 4/4 with no skipped or failed test.
+- **Integrity:** `openspec validate
+  remove-empty-improvement-disposition-folders --strict` passed and
+  `git diff --check` reported no error.
+- **Evidence boundary:** no broader suite was repeated because production,
+  workflow, specification, and documentation behavior did not change; the
+  correction only removed unrelated fixtures from one already-focused test.
+- **Related advisory trace:** commit `f1e04cd` enhanced the active
+  `proportional-test-evidence-architecture` packet with this observed
+  maintenance-cost example. The packet remains advisory.
+
+## CR-4 Change Review
+
+- **Entry and scope:** automatic from remediation checkpoint `5cc73aa`;
+  bounded Verification in the presiding context. Review covered the test diff,
+  CR-4 records, retained contract claims, exact historical regression, and
+  affected acceptance evidence.
+- **Automated Evidence:** the focused test passed 4/4 on review rerun; strict
+  OpenSpec validation passed; `git diff --check` reported no error; all eleven
+  schema-reported tasks remain complete.
+- **Delta applicability:** OpenSpec 1.8.0 still reports the same two `ADDED`
+  `improvement-reporting` requirements and four scenarios. Direct comparison
+  with the accepted specification found no matching requirement to modify and
+  no accepted scenario replaced. The test-only correction does not change the
+  delta.
+- **Proportionality:** the removed inventories protected no current-change
+  claim and caused false maintenance failures. Dynamic inspection is the
+  cheaper faithful proof for active topology; one immutable historical fixture
+  remains because it directly proves this change's cleanup and locator repair.
+- **Disposition:** CR-4 resolved; no new finding or limitation. The delivery is
+  review-stable, and Human Acceptance 1–3 remain passed because no supported
+  claim, behavior, risk, or owner-visible consequence changed.

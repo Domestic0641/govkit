@@ -10,26 +10,6 @@ function markdownAnchor(heading) {
   return heading.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
 }
 
-const packets = new Map([
-  ['features/cli-assistance', ['improvement.md', 'support-brief.md']],
-  ['bugs/completion-representation-recovery', ['improvement.md']],
-  ['features/enhanced-project-exploration', ['improvement.md', 'support-brief.md']],
-  ['features/harness-experiments', ['improvement.md']],
-  ['features/variant-upgrades', ['improvement.md']],
-  ['features/operational-documentation-architecture', ['improvement.md', 'support-brief.md']],
-]);
-
-const oldDirectories = [
-  '2026-08-10-cli-assistance',
-  '2026-08-10-completion-representation-recovery',
-  '2026-08-10-enhanced-project-exploration',
-  '2026-08-10-evaluated-writing-quality',
-  '2026-08-10-harness-experiments',
-  '2026-08-10-variant-upgrades',
-  '2026-08-12-evidence-led-development',
-  '2026-08-12-operational-documentation-architecture',
-];
-
 test('active improvement packets use the reviewed two-class migration', async () => {
   const activeEntries = (await readdir(improvements, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && entry.name !== 'archive')
@@ -37,16 +17,16 @@ test('active improvement packets use the reviewed two-class migration', async ()
     .sort();
   assert.deepEqual(activeEntries, ['bugs', 'features']);
 
-  for (const [destination, files] of packets) {
-    assert.deepEqual((await readdir(path.join(improvements, destination))).sort(), files);
-    const proposal = await readFile(path.join(improvements, destination, 'improvement.md'), 'utf8');
-    const classification = destination.startsWith('bugs/') ? 'bug' : 'feature';
-    assert.match(proposal, new RegExp(`^- \\*\\*Classification:\\*\\* ${classification}$`, 'm'));
-    assert.doesNotMatch(proposal, /^- \*\*(?:Date|Type):\*\*/m);
-  }
-
-  for (const oldDirectory of oldDirectories) {
-    await assert.rejects(stat(path.join(improvements, oldDirectory)), { code: 'ENOENT' });
+  for (const [directory, classification] of [['bugs', 'bug'], ['features', 'feature']]) {
+    const entries = await readdir(path.join(improvements, directory), { withFileTypes: true });
+    for (const entry of entries.filter((candidate) => candidate.isDirectory())) {
+      const proposal = await readFile(
+        path.join(improvements, directory, entry.name, 'improvement.md'),
+        'utf8',
+      );
+      assert.match(proposal, new RegExp(`^- \\*\\*Classification:\\*\\* ${classification}$`, 'm'));
+      assert.doesNotMatch(proposal, /^- \*\*(?:Date|Type):\*\*/m);
+    }
   }
 });
 
@@ -138,44 +118,21 @@ test('shared improvement procedure has one owner and thin exact-anchor consumers
   }
 });
 
-test('existing archive packet topology remains unchanged', async () => {
-  const expected = {
-    '2026-08-10-fast-workflow': ['disposition.md', 'improvement.md', 'support-brief.md'],
-    '2026-08-10-fuller-improvement-capture': ['disposition.md', 'improvement.md'],
-    '2026-08-10-isolated-workers': ['disposition.md', 'improvement.md', 'support-brief.md'],
-    '2026-08-10-legacy-future-ideas-migration': ['disposition.md', 'evidence.md', 'improvement.md', 'references'],
-    '2026-08-10-review-context-optimization': ['disposition.md', 'improvement.md'],
-    '2026-08-12-evaluated-writing-quality': ['evidence.md', 'improvement.md', 'support-brief.md'],
-    '2026-08-12-evidence-led-development': ['disposition.md', 'improvement.md', 'support-brief.md'],
-  };
-  for (const [packet, files] of Object.entries(expected)) {
-    assert.deepEqual((await readdir(path.join(improvements, 'archive', packet))).sort(), files);
-  }
+test('known disposition cleanup leaves its archived packet intact and linked', async () => {
+  const archive = path.join(improvements, 'archive/2026-08-12-evaluated-writing-quality');
+  assert.deepEqual(
+    (await readdir(archive)).sort(),
+    ['evidence.md', 'improvement.md', 'support-brief.md'],
+  );
   await assert.rejects(
     stat(path.join(improvements, 'features/evaluated-writing-quality')),
     { code: 'ENOENT' },
   );
-});
-
-test('migration-affected repository-relative Markdown targets resolve', async () => {
-  const files = [
-    ...[...packets.keys()].map((packet) => path.join(improvements, packet, 'improvement.md')),
-    path.join(improvements, 'archive/2026-08-10-isolated-workers/disposition.md'),
-    path.join(improvements, 'archive/2026-08-12-evaluated-writing-quality/improvement.md'),
-  ];
-
-  for (const file of files) {
-    const source = await readFile(file, 'utf8');
-    for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
-      const target = match[1].split('#')[0];
-      if (!target || /^[a-z]+:/i.test(target)) continue;
-      await stat(path.resolve(path.dirname(file), decodeURIComponent(target)));
-    }
+  const proposalPath = path.join(archive, 'improvement.md');
+  const proposal = await readFile(proposalPath, 'utf8');
+  for (const match of proposal.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+    const target = match[1].split('#')[0];
+    if (!target || /^[a-z]+:/i.test(target)) continue;
+    await stat(path.resolve(path.dirname(proposalPath), decodeURIComponent(target)));
   }
-
-  const legacyMap = await readFile(
-    path.join(improvements, 'archive/2026-08-10-legacy-future-ideas-migration/improvement.md'),
-    'utf8',
-  );
-  for (const oldDirectory of oldDirectories) assert.doesNotMatch(legacyMap, new RegExp(oldDirectory));
 });

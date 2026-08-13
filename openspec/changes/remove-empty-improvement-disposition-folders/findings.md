@@ -52,3 +52,38 @@
   scope is broad and unambiguous, evidence/research is a dedicated step with
   canonical owners, the eleven-step procedure is scannable, and every shared
   transition—including checkpointing—has an exact link.
+
+## CR-4 — Improvement tests encode unrelated packet inventories
+
+- **Source:** owner acceptance follow-up.
+- **Evidence:** `tests/improvement-organization.test.mjs` explicitly listed
+  every active packet, several former migration paths, and exact contents for
+  unrelated archives. Ordinary packet creation or disposition could therefore
+  fail the suite without violating the improvement-folder contract. Git blame
+  confirmed that the broad inventories predated this change; this change added
+  only the known residual-source regression.
+- **Disposition:** accepted; bounded implementation-only test correction.
+- **Correction:** discover active packets dynamically, remove unrelated
+  migration and archive snapshots, and retain one explicit historical fixture
+  for the exact cleanup and repaired-link regression delivered by this change.
+- **Preserved meaning:** active two-class topology, packet classification,
+  canonical procedure ownership, disposition cleanup, archived packet
+  preservation, and the selected locator repair remain covered.
+- **Related advisory evidence:** the maintenance failure is preserved in
+  `improvements/features/proportional-test-evidence-architecture/` without
+  granting that packet roadmap or implementation authority.
+
+## CR-4 bounded review result
+
+- **Checkpoint:** `5cc73aa`.
+- **Coverage/rigor/mode:** `bounded`; Verification; context-integrated. The
+  correction changes one focused test and its lifecycle records, with no
+  production, workflow, specification, documentation, permission, external,
+  or roadmap effect.
+- **Result:** resolved with no newly introduced or exposed defect. Dynamic
+  active-packet discovery proves the stable two-class and classification
+  contract without inventory coupling. The one retained named fixture exactly
+  covers the source-absence, archive-integrity, and repaired-link regression.
+- **Acceptance effect:** none. Human Acceptance 1–3 concern owner-visible
+  cleanup, guide clarity, and procedural ownership; their evidence and risk did
+  not change, so the owner's passed results remain applicable.
