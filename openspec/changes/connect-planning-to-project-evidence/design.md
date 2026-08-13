@@ -49,6 +49,15 @@ evidence-supported response. A source list is illustrative, not mandatory.
 Putting this in Planning and Exploration was rejected because that standard
 owns Explore composition and confirmation, not the shared evidence method.
 
+The archived improvement proposed a prospective observation period before
+activating this shared rule. The owner explicitly superseded that trigger:
+evidence is a general research input, and the current gap is the missing
+canonical connection rather than a need to prove that evidence has value at
+all. The implementation stays reversible and narrow. Reconsider the rule if
+representative use produces recurring over-search, authorization confusion,
+decision-neutral planning delay, or systematic neglect of project operational
+evidence.
+
 ### Keep Explore a thin consumer
 
 Add one sentence to ordinary Explore: when evidence can materially affect the
@@ -104,8 +113,8 @@ requiring disposition.
   one focused test; update no other wrapper unless direct inspection finds a
   broken link.
 - **Proof:** Accepted-scenario comparison, focused structural tests, existing
-  initiation/review/documentation/distribution checks, Fresh Reader when the
-  stable new guidance triggers it, strict OpenSpec validation, full selected
+  initiation/review/documentation/distribution checks, one required Fresh
+  Reader on the stable canonical rule and consumers, strict OpenSpec validation, full selected
   project tier, and diff integrity.
 
 ## Risks / Trade-offs

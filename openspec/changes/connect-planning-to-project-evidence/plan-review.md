@@ -68,3 +68,32 @@
   observations stay explicit and prospective.
 - **No authority:** This record authorizes no plan correction, execution,
   acceptance, completion, archive, push, publication, telemetry, or data access.
+
+## Confirmed correction packet
+
+- **Owner decision:** The owner confirmed superseding the archived prospective-
+  use trigger because evidence is important and should be part of research
+  generally.
+- **Finding 1 correction:** Record the direct Change Initiate gap, existing
+  research consumers, accepted research contract, completed trace evidence,
+  trade-off, remaining uncertainty about routine cost/source selection, and a
+  reconsideration condition for recurring over-search, authorization
+  confusion, decision-neutral delay, or omission of operational evidence.
+- **Finding 2 correction:** Make Fresh Reader evidence unconditional and define
+  the stable packet, comprehension questions, actual-configuration record, and
+  limitation.
+- **Protected meaning:** The approved canonical evidence rule, thin Explore
+  route, Change Initiate composition, wrapper exclusions, trace condensation,
+  historical acceptance recheck, delta, and no-authority boundaries remain
+  unchanged.
+- **Affected paths:** `proposal.md`, `design.md`, `tasks.md`, and this
+  `plan-review.md`. The delta specification remains applicable without change.
+- **Evidence consequences:** Initial trigger reconciliation and conditional
+  reader claims are invalidated. Plan completeness, accepted-scenario
+  preservation, feature policy, standalone status, and all unrelated plan
+  meaning remain reliable. Repeat strict validation, coherence, acceptance
+  preview, and diff integrity.
+- **Route and checkpoint:** Change Update applies this exact correction and
+  returns to bounded Plan Review. The plan commit and first review record have
+  dependent commits, so Operations requires one linked consolidated `update:`
+  successor rather than amendment.

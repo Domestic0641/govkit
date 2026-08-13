@@ -6,6 +6,11 @@ OpenSpec workflow. The completed review-trace guidance also became longer than
 necessary and is not explicitly connected to the broader operational evidence
 bases—such as logs, telemetry, incidents, support records, tests, and observed
 behavior—that projects may use to understand problems and evaluate solutions.
+The owner has chosen to establish this proportional evidence practice now
+rather than wait for the archived improvement's suggested three-to-five-review
+observation period: relevant evidence is a foundational research input, while
+proportionality and reconsideration address the remaining uncertainty about
+routine cost and source selection.
 
 ## What Changes
 
@@ -81,6 +86,21 @@ None.
 - **Limitation:** Link and contract checks prove current structure, not
   universal agent compliance.
 
+### Automated Evidence 3: Independent reading preserves the intended route
+
+- **Check:** Give one isolated Fresh Reader a stable packet containing the
+  canonical project-evidence rule, ordinary Explore route, Change Initiate
+  composition, review-trace subsections, and only the directly necessary
+  writing and authority boundaries.
+- **Expected result:** The reader reconstructs operational/governed-work
+  balance, question-led relevance, privacy and authority limits, proportional
+  stopping, upstream workflow composition, and unchanged Update/Review roles.
+- **Negative result:** The reader infers mandatory research, broad archive
+  search, data-access authority, telemetry ownership, or a Change Update
+  research duty.
+- **Limitation:** One reader and bounded packet cannot establish universal use
+  or project-specific evidence quality.
+
 ### Human Acceptance 1: The planning evidence route is clear and proportionate
 
 - **Observation:** Review the canonical rule and Change Initiate route using a
@@ -116,7 +136,10 @@ None.
 
 - **Owner direction:** The owner approved the smallest successor after the
   predecessor was archived and confirmed that Change Initiate should reference
-  the research standard as a complement to composed OpenSpec workflows.
+  the research standard as a complement to composed OpenSpec workflows. During
+  Plan Review the owner explicitly superseded the archived recommendation to
+  wait for three to five prospective reviews, because evidence should be part
+  of research generally.
 - **Mode and relationship:** Standalone change-driven result; no active roadmap
   applies.
 - **Preserved meaning:** Project evidence remains project-owned; review traces
@@ -131,3 +154,10 @@ None.
 - **Primary support:** The archived `evidence-led-development` improvement and
   completed `clarify-review-evidence-traces` change supply the original option,
   evidence-source analysis, trace semantics, and limitations.
+- **Trade-off and reconsideration:** The direct Change Initiate gap, existing
+  research consumers, accepted general research contract, completed trace
+  evidence, and owner direction justify one small canonical rule now. Evidence
+  remains limited on routine selection cost across ordinary projects. Revisit
+  only if representative use shows repeated over-search, privacy/access
+  confusion, planning delay without decision value, or material omission of
+  project operational evidence.

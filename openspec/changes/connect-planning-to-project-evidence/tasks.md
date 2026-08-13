@@ -17,7 +17,7 @@
 
 ## 4. Validate and prepare acceptance
 
-- [ ] 4.1 Apply the documentation writing evaluation, including a Fresh Reader when the stable materially new shared guidance triggers it, and record the actual result and limitation.
+- [ ] 4.1 Apply the documentation writing evaluation and run one required Fresh Reader on the stable canonical rule, ordinary Explore route, Change Initiate composition, trace subsections, and directly necessary writing/authority boundaries; test operational/governed-work balance, privacy and authority limits, proportional stopping, unchanged Update/Review roles, and record actual configuration, result, and limitation.
 - [ ] 4.2 Run focused initiation, review, research/documentation, distribution, and test-inventory checks; strict OpenSpec validation; the selected project test tier; and `git diff --check`, recording observable results and limitations under Automated Evidence 1–2.
 - [ ] 4.3 Prepare Human Acceptance 1 with a narrow defect and ambiguous improvement example, without presenting preparation as acceptance.
 - [ ] 4.4 Prepare a fresh Human Acceptance 2 reconstruction packet for the two predecessor review findings without supplying the completed source maps or relying on the archived `pass`; preserve the historical boundary and route any failure through this successor's Change Review.
