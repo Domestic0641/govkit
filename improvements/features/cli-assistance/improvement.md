@@ -7,9 +7,14 @@
 ## Observation and desired outcome
 
 Governed workflows may repeatedly reconstruct deterministic facts, discover
-conditional instructions, assemble handoffs, or perform mechanical checks.
+conditional instructions, assemble handoffs, perform mechanical checks, or
+carry out inspectable operations such as creating an exact Git checkpoint.
 That work can consume context, vary across agents, and make a proven governance
-process feel moderate to heavy even when it saves owner time overall.
+process feel moderate to heavy even when it saves owner time overall. The
+operational burden is not just command entry: the current checkpoint contract
+requires path ownership, diff and validation checks, action selection,
+amendment safety, publication evidence, postcondition verification, and exact
+failure-state reporting.
 
 The useful outcome is not a predetermined orchestrator. It is a sequence of
 small, independently useful CLI experiments in which every candidate is first
@@ -27,11 +32,15 @@ diff integrity. The core Governance, standards, and skill surfaces also leave
 the agent responsible for selecting among many conditional source links.
 
 These records support experiments in deterministic fact and instruction
-discovery. They do not establish actual files read, private reasoning, token or
-elapsed-time cost, unrecorded confusion, or the value of any particular CLI
-solution. Passing a pre-implementation evidence gate therefore makes a
-candidate experiment-worthy, not proven. Prospective comparison must establish
-whether an implemented candidate actually improves its stated outcome.
+discovery and investigation of checkpoint-operation assistance. The detailed
+Operations procedure establishes a credible deterministic surface and safety
+boundary, but its length or sophistication does not prove that executable
+automation would be worthwhile. The records do not establish actual files
+read, private reasoning, token or elapsed-time cost, unrecorded confusion, or
+the value of any particular CLI solution. Passing a pre-implementation
+evidence gate therefore makes a candidate experiment-worthy, not proven.
+Prospective comparison must establish whether an implemented candidate
+actually improves its stated outcome.
 
 No current evidence supports a controller, automatic phase activation,
 authority inference, generic self-evaluation, or mutation automation. Raw
@@ -45,6 +54,10 @@ Treat each candidate as a falsifiable hypothesis rather than a delivery phase:
 - a verified-facts view such as `inspect`;
 - source-linked instruction discovery such as `guide`;
 - narrowly deterministic prerequisite assessment such as `check`;
+- a checkpoint-operations family that separately tests operational fact
+  inspection, eligibility assessment, an exact drift-sensitive preview, an
+  initial commit transaction, and only with stronger evidence an
+  amendment-or-successor transaction;
 - a portable, reproducible handoff for cold resumption;
 - one integrated Execute-to-Review packet;
 - selective support for another workflow; and
@@ -54,10 +67,14 @@ Treat each candidate as a falsifiable hypothesis rather than a delivery phase:
 The candidates form a possible dependency graph, not a fixed order. Evidence
 may justify testing `guide` before a normalized facts view, prioritizing a
 portable handoff because vendor escape is more consequential, combining two
-very small candidates, or stopping after documentation improvement. A
-candidate should precede another only when evidence shows lower cost or risk,
-greater potential value, a hard dependency, reusable leverage, or superior
-proof-of-concept value.
+very small candidates, treating checkpoint inspection as a specialization of
+`inspect` or `check`, or stopping after documentation improvement. Within the
+operations family, facts and preview are safety dependencies for mutation, and
+an initial commit is a lower-risk proof than amendment because it does not
+rewrite history or depend on remote-publication inference. A candidate should
+precede another only when evidence shows lower cost or risk, greater potential
+value, a hard dependency, reusable leverage, or superior proof-of-concept
+value.
 
 ## Recommendation and likely value
 
@@ -77,6 +94,14 @@ Each experiment must define its primary claim, baseline, measures, safety
 guardrails, and stop conditions before implementation. One successful chunk
 does not approve or prove the next. Negative evidence and a decision to stop
 are successful outputs of the process.
+
+Operational experiments must preserve a further distinction: the owning
+workflow supplies exact paths, message, evidence dependencies, stop conditions,
+and already-qualified mutation authority; the CLI may inspect, assess,
+preview, revalidate, apply, and verify only the bounded operation it was given.
+A preview grants no apply authority. Applying a commit and verifying its
+postconditions form one safety-complete experiment rather than two
+independently shippable partial capabilities.
 
 This approach could reduce mechanical agent work and improve cross-model and
 cross-harness consistency while allowing the eventual architecture to emerge
@@ -112,6 +137,14 @@ observed and derived facts, applicable source locations, unknowns, and
 deterministic check results. It must not choose scope, infer approval or human
 acceptance, activate a phase, decide protected meaning, or become hidden
 lifecycle state.
+
+Checkpoint assistance must not infer run-owned paths, choose a lifecycle
+message, decide that mutation is permitted, include unrelated dirt, or conceal
+an intermediate or failed repository state. Push, publication, tagging,
+release, deployment, destructive recovery, and remote mutation are distinct
+external effects and remain outside this proposal. Amendment-or-successor
+support is a separate higher-risk hypothesis, not an automatic consequence of
+proving an initial commit transaction.
 
 Historical artifacts can identify candidates but cannot prove efficiency.
 Prospective measurements may still be confounded by model variability, task

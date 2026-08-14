@@ -8,9 +8,9 @@ experiment produces measurable value, and what its result implies for the
 remaining candidates.
 
 The eventual solution is emergent. A verified-facts command, instruction
-navigator, deterministic check, portable handoff, integrated packet, or
-general compiler is a hypothesis until evidence supports it. None is a
-mandatory stage and no result promotes itself into later scope.
+navigator, deterministic check, checkpoint-operation aid, portable handoff,
+integrated packet, or general compiler is a hypothesis until evidence supports
+it. None is a mandatory stage and no result promotes itself into later scope.
 
 ## Current evidence and limitations
 
@@ -24,6 +24,15 @@ of target or scope, review baseline, source and delivery checkpoints, OpenSpec
 state, changed paths, evidence dependencies, validation, and diff integrity.
 The current Governance and skill architecture also requires agents to select
 among conditional shared-rule links before they can apply those rules.
+
+The Operations standard supplies additional direct architectural evidence. A
+checkpoint requires exact-path ownership and staging, diff inspection,
+validation, selection among initial, amend, preserve, and successor actions,
+publication and dependency evidence before amendment, postcondition checks,
+and exact reporting of remaining dirt. This identifies a real procedural
+surface that could be assisted. It does not show how often each branch occurs,
+how much agent effort it consumes, or whether a wrapper would outperform the
+ordinary inspectable Git procedure.
 
 The same evidence demonstrates why assistance must remain bounded. Material
 corrections in the sample required judgment about plan meaning, architecture,
@@ -187,14 +196,24 @@ The current candidates form a possible graph:
 
 ```text
                          verified facts?
-                       /        |        \
-          instruction guide?  checks?  portable handoff?
+                       /        |         \
+          instruction guide?  checks?   portable handoff?
                        \        |        /
                     integrated workflow packet?
                                 |
                 another workflow-specific slice?
                                 |
                   general compiler/orchestration?
+
+Independent checkpoint-operations branch:
+
+operational facts? -> eligibility assessment? -> exact preview?
+                                                     |
+                                                     v
+                                           initial commit transaction?
+                                                     |
+                                                     v
+                                        amendment/successor transaction?
 ```
 
 A question mark means the candidate may be rejected, skipped, combined, or
@@ -215,6 +234,14 @@ fact model. A portable handoff may deserve priority when cross-harness escape
 is more consequential than general instruction discovery. Conversely, a
 verified-fact substrate may come first when several candidates demonstrably
 need exactly the same normalization.
+
+The operations branch has stronger internal safety dependencies than the
+overall graph. Mutation consumes freshly established facts and a bound preview;
+amendment additionally consumes publication and dependency evidence. Those
+dependencies justify a likely local order, but do not prove that any item
+deserves implementation. Evidence may show that existing `inspect` or `check`
+work should provide checkpoint facts, that direct Git is already sufficient,
+or that the branch should stop after a read-only preview.
 
 Record the source evidence and trade-off for the selected order. Do not use an
 unvalidated numeric score to disguise judgment.
@@ -264,6 +291,129 @@ them into lifecycle eligibility or authorization.
 Post-implementation evidence requires agreement with manual fixture ground
 truth, no false established result for a safety-critical field, fewer repeated
 commands, and visible underlying failures.
+
+### Checkpoint operations
+
+Hypothesis: separating checkpoint work into evidence-gated operational
+capabilities can reduce repeated procedural labor and variance while retaining
+the ordinary checkpoint contract's inspectability, exact authority, and
+failure stops. Treat this as a candidate family, not one `commit` feature.
+
+#### Operational inspection
+
+A read-only checkpoint view could establish repository root, branch or
+detached state, `HEAD`, parent and tree, staged, unstaged, deleted, renamed and
+untracked paths, candidate path status, Git identity availability, relevant
+remotes, and other observable inputs needed by the selected checkpoint action.
+Every field must name its source and distinguish established, conflicting,
+unknown, and judgment-required results.
+
+Pre-implementation evidence must show repeated reconstruction, error, or
+material cost across independent workflow runs and identify the exact recurring
+fields. It must compare direct Git and existing `inspect` or `check` candidates
+as simpler alternatives. Post-implementation evidence requires exact agreement
+with frozen ground truth, truthful ambiguity, and fewer manual commands or
+omissions without any claim about path ownership, authority, or lifecycle
+eligibility.
+
+#### Checkpoint eligibility assessment
+
+A read-only assessment could apply only deterministic branches of the current
+checkpoint decision table to explicit workflow metadata and caller-supplied
+run-owned paths. It could report an established candidate action, an unmet
+prerequisite, a conflict, or the exact judgment still required. It must not
+decide which dirt belongs to the run, whether protected meaning is preserved,
+or whether an owner authorized mutation.
+
+This candidate warrants an experiment only if evidence shows that the same
+mechanical decision-table checks recur and that extracting them would not hide
+material judgment. Success requires agreement with manual assessment across
+representative states and no false safe or eligible result. Evidence may favor
+implementing this as a specialized `check`, not a new public command.
+
+#### Exact checkpoint preview
+
+A read-only preview could bind an intended operation to the current parent,
+tree, complete relevant status, exact owned paths, staged diff, message,
+validation obligations, and evidence dependencies. The output should be
+disposable, source-linked, and invalidated by any relevant drift. It is a
+description of a possible operation, not durable hidden state and not apply
+authority.
+
+Pre-implementation evidence should identify recurring staging ambiguity,
+unrelated-path risk, inspection-to-commit drift, incorrect messages or path
+sets, or repeated assembly of the same pre-commit proof. Post-implementation
+evidence must show complete preview contents, reliable invalidation after every
+relevant mutation, no omission of unrelated staged state, and useful human or
+agent comprehension. If preview alone removes the burden, stop without adding
+mutation.
+
+#### Initial commit transaction
+
+Only after the read-only boundary proves useful, a state-changing experiment
+could consume an already authorized preview, re-establish its facts, reject
+drift, stage only the supplied paths, inspect the cached names and diff, run
+the required validation and `git diff --check`, create the first approved
+commit, and verify its parent, tree, message, path set, and residual dirt.
+
+This is one safety-complete transaction. Applying without postcondition
+verification, or shipping verification as a later optional chunk, would leave
+an unsafe partial capability. On validation, hook, identity, or commit failure,
+the experiment must claim no success, perform no destructive recovery, and
+report the exact residual repository state.
+
+Pre-implementation evidence must show that the remaining operational cost or
+error rate is material after previewing, that the authority input can be
+expressed exactly, and that failure recovery can be proved. Success requires
+zero unrelated committed paths, exact postconditions, reliable drift rejection,
+visible failures, and a measured reduction in commands, reconstruction,
+correction, or owner intervention relative to the baseline.
+
+#### Amendment or successor transaction
+
+Amendment support is a separate, higher-risk hypothesis. It must freshly
+resolve the publishing remote, fetch supported remote state, assess containment
+and dependent commits, reject ambiguous topology, preserve published or unsafe
+commits, preserve the lifecycle message when amendment is safe, and follow the
+one-successor boundary when it is not.
+
+Do not implement this merely because the written procedure is complex. Require
+evidence that amend-versus-successor handling recurs with material cost or
+failure after the initial transaction has been evaluated. Post-implementation
+evidence must show that published, depended-on, non-`HEAD`, unrelated, stale,
+or ambiguous cases always stop or preserve history as required, while the
+supported local safe case produces the exact intended tree. The documented
+publication race remains a limitation rather than a claim the CLI can erase.
+
+#### Authority, operations, and external-effect boundary
+
+The owning workflow supplies the exact run-owned paths, prefix and message,
+validation and evidence dependencies, stop conditions, and independently
+qualified permission for any mutation. The CLI may verify those inputs but may
+not invent or expand them. Inspection, assessment, or preview never authorizes
+apply. A governed operation cannot infer phase, acceptance, scope, or protected
+meaning from repository state.
+
+Push, publication, tagging, release, deployment, remote mutation, destructive
+recovery, and history rewriting outside the narrowly safe working commit are
+not checkpoint conveniences. Each would require its own problem evidence,
+authority model, safety analysis, and proposal.
+
+#### Evidence fixtures and measures
+
+Build only the fixtures needed by the selected experiment, but maintain a
+candidate matrix covering clean first commits, unrelated dirty and staged
+paths, untracked files, renames, deletions, spaces in paths, drift after
+preview, failed validation, missing Git identity, hook failure, detached
+`HEAD`, published and dependent commits, ambiguous multiple remotes, and an
+existing consolidated successor.
+
+Measure exact fact agreement, preview invalidation, staged and committed path
+sets, parent and tree, message preservation, validation result, failure-state
+fidelity, residual dirt, unsafe-amend rejection, commands or lookups removed,
+owner corrections, and implementation and maintenance cost. Safety-critical
+fixtures require zero false-safe results; average convenience cannot offset
+one unrelated commit or unsafe history rewrite.
 
 ### Portable handoff and cold resumption
 
@@ -348,12 +498,11 @@ change adoption.
 
 ## Mutation and larger-system boundary
 
-Read-only evidence never establishes checkpoint mutation. Any later
-state-changing candidate requires its own evidence and authority. A checkpoint
-experiment would need an exact preview bound to parent, tree, status, paths,
-and message; drift invalidation; unrelated-dirt exclusion; contained Git
-behavior; postcondition verification; safe handling of published or depended-on
-commits; and proved recovery.
+Read-only evidence never establishes checkpoint mutation. The checkpoint
+candidate family above defines the evidence and authority progression for any
+later state-changing experiment. Passing one gate proves neither the next
+candidate nor the whole family. A safe negative result may permanently retain
+inspection or preview while rejecting mutation.
 
 Persistent hidden lifecycle state, automatic phase activation, inferred
 authority or acceptance, automatic proposal creation, roadmap promotion,
