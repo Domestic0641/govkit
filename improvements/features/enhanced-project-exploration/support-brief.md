@@ -21,6 +21,49 @@ different problem, or generate a new hypothesis. When that occurs, label the
 new work exploratory and pass through the hypothesis gate again rather than
 retrospectively describing the discovery as a successful prior prediction.
 
+## One evidence standard with proportional rigor
+
+Every change should satisfy the same invariant: material claims have evidence
+fit for those claims, material limitations remain visible, and the result does
+not claim more success than its observations support. Proportionality changes
+how much investigation, structure, and proof are needed; it does not permit a
+lower truth standard for simple work.
+
+Ask three questions at the smallest useful depth:
+
+1. **Why this change?** Identify the observed problem, opportunity, risk,
+   authoritative requirement, or owner need that justifies action.
+2. **Why this response?** Explain what supports this solution over no action, a
+   smaller response, or another credible option.
+3. **Did it work?** Identify the observation that will show whether the
+   implemented result satisfies its intended claim.
+
+A directly observed narrow correction may answer these in a few sentences and
+use one focused check. Material ambiguity or competing responses may require an
+explicit hypothesis, alternatives, counterevidence, and an evidence plan.
+Consequential, novel, difficult-to-reverse, or weakly evidenced work may
+require formal research, several methods, experiments or prototypes, stronger
+review, and outcome follow-up. These are illustrative bands, not fixed classes.
+
+Scale the method claim by claim using:
+
+- strength, directness, and independence of existing evidence;
+- consequence if the claim is wrong;
+- reversibility and recovery cost;
+- novelty and uncertainty;
+- affected users, workflows, or environments;
+- credible competing explanations or solutions;
+- difficulty of observing success; and
+- privacy, safety, compatibility, permission, or external effects.
+
+A direct observation can be stronger than a long research report. Human
+feedback may establish an experienced problem without establishing prevalence.
+Owner direction may establish desired intent without proving implementation
+behavior. A deterministic test may establish a contract without establishing
+user value. A prototype may establish feasibility without establishing
+adoption or production fitness. Preventative work may rely on a credible risk
+or authoritative requirement without waiting for actual harm.
+
 ### Mode 1: hypothesis development
 
 Use divergent investigation to discover plausible problems, causal mechanisms,
@@ -90,6 +133,43 @@ Record evidence by meaning rather than flattening it into one confidence score:
 Return `supported within tested conditions`, `contradicted`, `inconclusive`, or
 `superseded`. State which decisions the result changes, which claims remain
 untested, and when the conclusion should be reconsidered.
+
+## Candidate framework placement and consumers
+
+The implementation should prefer one canonical research contract with thin
+lifecycle consumers rather than copy the method across skills:
+
+| Framework surface | Candidate responsibility |
+| --- | --- |
+| `research-and-decisions.md` | Own the two research modes, hypothesis gate, evidence meanings, reuse limitations, proportional scaling, result states, stopping rules, and authority boundary. |
+| `planning-and-exploration.md` | Route ordinary investigation, upstream Explore, manual handoff, and any separately justified bounded research execution. |
+| Improvement Capture | Develop and, when material, test hypotheses before recommending an opportunity; preserve results in the improvement packet. |
+| Roadmap Develop | Use evidence to select, reject, combine, and sequence initiatives; preserve strategic hypotheses and unresolved evidence needs in the roadmap or support brief. |
+| Change Initiate | Translate the selected hypothesis into proposal and design decisions, planned research or experiments, evidence tasks, acceptance criteria, and reconsideration conditions. |
+| Plan Review | Check that evidence supports the plan, tests can change the decision, counterevidence is addressed, and planned proof covers implementation and intended outcome. |
+| Change Execute | Conduct only authorized research, prototypes, experiments, and validation; record actual observations and limitations in `evidence.md`. |
+| Change Review | Compare results with the frozen claims and prevent implementation correctness from being represented as unsupported value success. |
+| Change Complete | Preserve the reviewed evidence result without inferring unobserved long-term outcomes. |
+| Later Improvement Capture or Roadmap Develop | Receive material post-delivery observations and decide whether they justify revised strategy, a correction, or a new opportunity. |
+
+The accepted behavior may warrant one new `evidence-driven-exploration`
+capability specification plus thin integration deltas to improvement reporting,
+roadmap development, change initiation, plan review, change execution, and
+change review. That topology remains a candidate for Roadmap Develop and Change
+Initiate to test against smaller alternatives; this packet does not create the
+specification or select its exact deltas.
+
+Keep the durable research record with the decision it governs: an improvement
+packet for an opportunity, a roadmap or support brief for strategic selection,
+planning artifacts for a change hypothesis, `evidence.md` for delivery
+observations, and review records for assessment. Do not require a universal
+`research.md`.
+
+Late outcome evidence remains a real design gap. A roadmap-linked objective can
+receive it through Roadmap Develop, and a consequential standalone observation
+can enter through Improvement Capture or an applicable project-owned decision
+record. Archived changes should not become mutable longitudinal notebooks. Test
+these routes before introducing a dedicated outcome-review capability or phase.
 
 ## Agent execution options
 

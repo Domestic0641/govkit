@@ -31,6 +31,15 @@ confidence, and resulting owner decision. The method should carry material
 hypotheses and evidence requirements into roadmap and change planning and later
 compare actual outcomes with the original prediction.
 
+Every change should meet one common standard of evidentiary sufficiency and
+honesty: its material claims need evidence fit for those claims, and it must not
+claim more success than its observations support. Proportionality changes the
+depth, method, and record needed to satisfy that standard, not the truth
+standard itself. A narrow directly observed correction may need only a concise
+basis and focused validation. Consequential, uncertain, novel, or difficult-to-
+reverse work may need explicit competing hypotheses, a formal research plan,
+multiple evidence sources, experiments, and later outcome evaluation.
+
 ## Current understanding and evidence
 
 Immutable commit `a536a05ad822be4e98bc6fbb11cda54c6bc57949`
@@ -87,6 +96,14 @@ an implementation architecture. It should:
    sequence, or gather more evidence; and
 9. preserve the material hypothesis and success evidence through planning and
    compare delivered outcomes with it later.
+
+At every depth, answer proportionally: why is a change justified, why is this
+response supported over no action or a credible alternative, and what
+observation will show whether it worked? Scale rigor according to the strength
+of existing evidence, consequence of error, reversibility, novelty,
+uncertainty, affected audience, credible alternatives, observability, and
+privacy, safety, compatibility, or external effects. Do not turn these factors
+into fixed tiers that substitute for judgment about the actual claim and risk.
 
 A prototype, technical spike, simulation, controlled comparison, or bounded
 agent evaluation may provide useful evidence. None alone proves desirability,
