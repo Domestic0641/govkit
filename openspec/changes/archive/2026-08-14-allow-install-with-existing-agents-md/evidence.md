@@ -51,9 +51,9 @@ behavioral rewrite. The accepted delta is the durable correction contract.
 
 ## Limitations And Acceptance
 
-- The downstream Dagster migration remains blocked until a reviewed successor
-  release is explicitly accepted and published, then its plan is rebound.
-- Human Acceptance 1 is pending independent Change Review.
+- The reviewed successor is published as `v1.0.1`; no downstream installation
+  or plan rebinding was performed by this change.
+- Human Acceptance 1 passed after independent Change Review.
 - No push, tag, release publication, deployment, downstream mutation, or
   recovery was performed.
 
@@ -66,7 +66,7 @@ behavioral rewrite. The accepted delta is the durable correction contract.
   identity, strips it from public operations, restores classification
   precedence, and adds regression assertions for both behaviors.
 - Focused engine and repository-root bootstrap tests pass 20/20 after the
-  correction. Human Acceptance 1 remains pending renewed Change Review.
+  correction. Human Acceptance 1 was held pending renewed Change Review.
 
 ## Renewed Change Review
 
@@ -128,6 +128,30 @@ archive authority, or downstream-plan rebinding.
   identity are exact.
 - **Automated Evidence 3:** `passed` — distribution and release checks remain
   sound.
-- **Human Acceptance 1:** pending explicit post-review owner observation that
-  representative existing-project guidance is preserved and only the marked
-  OSGK block is added.
+- **Human Acceptance 1:** `passed` — on 2026-08-14, after the stable renewed
+  Change Review was presented, the owner explicitly responded “Accept installer
+  delivery” to the observation that representative existing-project guidance is
+  preserved byte-for-byte and only the canonical marked OSGK block is added.
+
+## Completion
+
+- **Authority:** The owner explicitly accepted the reviewed installer delivery
+  on 2026-08-14 and had already directed that this change be completed before
+  initiating the separately governed CLI proof of concept.
+- **Archive transaction:** `openspec archive
+  allow-install-with-existing-agents-md --json --yes` succeeded once and moved
+  the change to
+  `openspec/changes/archive/2026-08-14-allow-install-with-existing-agents-md`.
+- **Accepted specification:** `openspec/specs/toolkit-installation/spec.md`
+  gained exactly one requirement with four scenarios. No accepted requirement
+  or scenario was modified, removed, renamed, retired, or migrated.
+- **Transaction follow-up:** Post-archive `git diff --check` identified one
+  extra blank line at the accepted specification's EOF; the completion-owned
+  formatting defect was removed without changing specification meaning.
+- **Validation:** All 16 accepted specifications pass strict OpenSpec
+  validation. The archived change is absent from the active changes directory,
+  the accepted requirement is present, and the archive is complete.
+- **Links and roadmap:** The change contains no Markdown link or image target
+  requiring relocation. It is standalone, so completion has no roadmap effect.
+- **Remaining limitation:** Completion performs no downstream installation or
+  plan rebinding and starts no successor work.
