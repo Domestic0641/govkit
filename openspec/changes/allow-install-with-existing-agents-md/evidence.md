@@ -67,3 +67,67 @@ behavioral rewrite. The accepted delta is the durable correction contract.
   precedence, and adds regression assertions for both behaviors.
 - Focused engine and repository-root bootstrap tests pass 20/20 after the
   correction. Human Acceptance 1 remains pending renewed Change Review.
+
+## Renewed Change Review
+
+### Preflight and scope
+
+- **Entry provenance:** Human direction to complete the change, routed first
+  through its unresolved renewed-review gate.
+- **Review baseline:** Delivered commit `411ab9a`; bounded correction from the
+  two isolated findings recorded against provisional checkpoint `1d511239`.
+- **Coverage:** Bounded. Exact changed surfaces and dependent proof are
+  reconstructable; protected plan meaning and all unaffected evidence remain
+  stable.
+- **Stage 1 mode:** Context-integrated, as required for a bounded Change Review
+  return. No isolated reviewer was dispatched.
+- **Archive applicability:** OpenSpec 1.8.0 reports one `ADDED`
+  `toolkit-installation` requirement with four scenarios. It omits or replaces
+  no accepted requirement or scenario, and strict selected-change validation
+  passes.
+
+### Verification report
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | PASS — 13/13 CLI-reported tasks complete; one added requirement and four scenarios covered. |
+| Correctness | PASS — the tracked regular input is narrowly admitted, original and result identities are bound and verified, existing installations route to upgrade, and unsafe or unrelated collisions remain fail-closed. |
+| Coherence | PASS — private execution evidence stays out of the public plan and installed state; implementation follows the reviewed design without expanding the installation or release boundary. |
+
+No critical issue, warning, or suggestion remains from the bounded correction
+scope.
+
+### Independent automated evidence rerun
+
+- **Command:** `node --input-type=module -e "import { runChecks } from
+  './scripts/release.mjs'; await runChecks(process.cwd());"`
+- **Result:** PASS. OpenSpec version, accepted specifications, active changes,
+  fast tests, integration tests, and diff integrity all passed. The integration
+  tier completed in approximately 50.4 seconds.
+- **Direct inspection:** The delivery diff from plan commit `412927c` to
+  `411ab9a` matches the added requirement and reviewed design. The exact
+  managed result hash is checked immediately after writing, and assessment
+  classifies recognized-current state before considering the clean-install
+  input exception.
+
+### Publication-state reconciliation
+
+The execution-time statement that delivery created no tag or publication
+remains a statement about that execution phase. Fresh local and canonical-ref
+inspection during renewed review found annotated tag `v1.0.1` published later
+and peeled it to exact delivery commit `411ab9a`. The tag changes neither the
+reviewed delivery tree nor the bounded correction result. Its existence makes
+the delivery commit immutable and removes release publication as a remaining
+future effect, but it does not supply or replace Human Acceptance 1, completion,
+archive authority, or downstream-plan rebinding.
+
+### Acceptance readiness
+
+- **Automated Evidence 1:** `passed` — collision admission remains narrow.
+- **Automated Evidence 2:** `passed` — managed-block preservation and result
+  identity are exact.
+- **Automated Evidence 3:** `passed` — distribution and release checks remain
+  sound.
+- **Human Acceptance 1:** pending explicit post-review owner observation that
+  representative existing-project guidance is preserved and only the marked
+  OSGK block is added.
