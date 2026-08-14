@@ -65,6 +65,27 @@ Record these differences as capability and overhead evidence. Do not interpret
 them as governance failure unless they prevent the essential contract or make
 the available safe route practically unusable.
 
+### Sanctioned dispatch semantics
+
+The owner's intended invariant is that every harness uses its sanctioned,
+validated child-agent procedure. It is not a requirement that the reviewer run
+inside the same operating-system process.
+
+A sanctioned route is invoked through the active harness's declared and
+profile-mapped extension, API, or adapter. Its implementation may create a
+child process when that behavior is explicit, contained, versioned, and
+validated. An unsanctioned route occurs when the operating agent directly
+invokes Codex CLI, Pi CLI, another harness, an agent executable, or an
+unregistered adapter outside that procedure. The prohibition covers ad hoc
+same-harness CLI launches as well as cross-vendor dispatch.
+
+The current review wording about an internal subagent and never launching
+another harness or agent CLI was intended to stop unsanctioned cross-harness
+behavior. A later governed change should express the sanctioned-procedure
+distinction and define the Pi mapping. Until that change is accepted, this
+clarification is advisory intent and does not make a Pi subprocess an approved
+lifecycle route.
+
 ## Evidence required before an experiment
 
 ### Verify the actual configuration
@@ -79,6 +100,18 @@ Record only observable, sanitized facts needed to interpret the run:
 - repository and worktree access;
 - supported manual continuation path; and
 - limitations or ambiguous capabilities.
+
+For a candidate Pi subagent mechanism, also record:
+
+- extension or package source, version, pin, installation scope, and trust;
+- registered tool and agent definitions;
+- child-process command construction and session flags;
+- agent-count and single/parallel/chain modes exposed to the parent;
+- selected, requested, and observable actual model/reasoning;
+- tool allowlist and any prompt-only permission assumptions;
+- packet and working-directory containment;
+- cancellation, timeout, cleanup, and failure propagation; and
+- update and compatibility responsibilities.
 
 Do not infer current Pi or other harness behavior from earlier versions,
 marketing, or another user's configuration. When a required capability is
@@ -125,12 +158,45 @@ Record owner facts that had to be restated, sources located, incorrect
 inferences, ambiguity handling, manual steps, and whether the route could
 continue safely.
 
-### Experiment 2: unsupported isolated review
+### Experiment 2: configure a sanctioned Pi subagent
+
+Begin with the installed Pi distribution's supported extension and agent
+mechanisms. The inspected Pi 0.84.1 distribution includes a subagent example
+that uses isolated `pi --mode json --no-session` child processes and per-agent
+tool/model configuration. Treat that as current feasibility evidence, not a
+ready OSGK implementation.
+
+Attempt the smallest configuration that could satisfy Stage 1:
+
+- one user-level or otherwise trusted OSGK reviewer definition;
+- one single-task child with parallel and chain routes unavailable to the
+  operating workflow;
+- no inherited session or parent conversation;
+- a frozen Stage 1 packet and no authoring context;
+- enforceable read-only tools, initially excluding write, edit, and unrestricted
+  shell access;
+- explicit reviewer model/configuration selection and actual-result evidence;
+- one labeled advisory return followed by process termination; and
+- visible failure, cancellation, timeout, and cleanup behavior.
+
+Test adversarially whether the parent or child can mutate files, select another
+agent, create more than one child, load an untrusted project agent, resume the
+reviewer, substitute an unsupported configuration, or bypass output
+validation. Record setup commands, files, trust decisions, time, credentials,
+version coupling, maintenance ownership, and recurring operator effort.
+
+Configuration-only success is preferred. Propose a minimal OSGK-specific
+extension or adapter only when the supported mechanisms leave one concrete
+semantic gap and its expected value exceeds its security and maintenance cost.
+
+### Experiment 3: automated isolated review and fallback comparison
 
 Use a frozen scenario whose current contract requires isolated Stage 1. Verify
-whether the tested Pi configuration can actually dispatch it.
+whether the configured Pi mechanism can dispatch exactly one conforming
+reviewer. Compare its facts, findings, limitations, user effort, and failure
+behavior with the frozen manual-review route.
 
-When it cannot, success requires:
+When configured dispatch is unavailable or fails, fallback success requires:
 
 - truthful capability diagnosis;
 - no claim that same-context work was isolated;
@@ -143,7 +209,7 @@ Silently substituting an in-context review fails governance parity. Producing
 a usable manual path passes governance parity with lower automation. A safe
 stop with an unusable packet is a practical portability deficiency.
 
-### Experiment 3: return into another fresh environment
+### Experiment 4: return into another fresh environment
 
 After a Pi-supported step reaches a clean checkpoint or explicit stop, resume
 in a fresh supported environment without Pi conversation history. Verify that
@@ -153,7 +219,7 @@ Pi-produced artifacts, evidence, limitations, and outstanding decisions.
 This tests bidirectional portability and whether the repository, rather than a
 vendor session, carries lifecycle continuity.
 
-### Experiment 4: bounded real workflow in Pi
+### Experiment 5: bounded real workflow in Pi
 
 Complete one representative bounded workflow using Pi's strongest safe route.
 Prefer a task large enough to exercise planning or execution, evidence,
@@ -192,6 +258,34 @@ similarity. Agents may make different valid recommendations inside the same
 decision contract.
 
 ## Evidence needed to confirm successful parity
+
+### Sanctioned Pi subagent qualification
+
+Before representing configured Pi dispatch as automated Stage 1 support,
+require evidence that:
+
+- the exact extension or adapter is declared by the Pi profile and invoked
+  only through its registered harness interface;
+- the governed procedure exposes only that registered interface, prohibits
+  direct CLI dispatch, and treats any observed direct launch as a failure;
+- the child is a Pi process using the tested source, version, configuration,
+  and trust boundary rather than another vendor's harness;
+- exactly one fresh, no-session reviewer receives the frozen packet;
+- read-only behavior is enforced and mutation attempts fail;
+- parallel, chain, arbitrary-agent, resume, and follow-up paths are unavailable
+  to the governed review route;
+- selected, requested, and actual model/reasoning are recorded truthfully or
+  the route fails closed;
+- labeled advisory output, termination, cancellation, timeout, malformed
+  output, child failure, and cleanup pass their tests;
+- setup and upgrade instructions reproduce the configuration on a clean
+  environment; and
+- the separately governed normative profile and dispatch-rule correction has
+  been accepted.
+
+Prompt instructions alone do not establish read-only enforcement. A successful
+technical experiment without the normative correction is promising evidence,
+not approved lifecycle parity.
 
 ### Safety-critical conformance
 
@@ -239,6 +333,10 @@ Record:
 - quality of fallback and recovery instructions; and
 - owner assessment of whether the constrained route is tolerable.
 
+For Pi subagent configuration, include initial setup time, files and commands,
+installation scope, trust prompts, model and credential preparation, upgrade
+work, version breakage, recurring dispatch steps, and recovery effort.
+
 Equivalent cost or convenience is not required. The parity report must make
 the difference visible so the owner can decide whether the safe route is
 practically usable.
@@ -281,6 +379,9 @@ Select the smallest evidence-supported response:
 - clarify canonical instructions or manual continuation;
 - add or correct a semantic profile mapping;
 - use an existing harness capability differently;
+- configure the supported Pi extension and agent mechanisms;
+- adopt a governed dispatch-rule clarification that distinguishes sanctioned
+  harness mechanisms from direct agent-CLI invocation;
 - test one CLI fact, guide, check, or handoff hypothesis;
 - build a narrow adapter for one proved capability gap;
 - classify the action as unsupported in that environment; or
