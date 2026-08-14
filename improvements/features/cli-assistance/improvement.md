@@ -6,81 +6,114 @@
 
 ## Observation and desired outcome
 
-Governed workflows may repeat deterministic discovery, consume context, or
-drift from an entered target. Bounded CLI assistance could reduce that cost
-without replacing owner authority, agent judgment, or visible governance.
+Governed workflows may repeatedly reconstruct deterministic facts, discover
+conditional instructions, assemble handoffs, or perform mechanical checks.
+That work can consume context, vary across agents, and make a proven governance
+process feel moderate to heavy even when it saves owner time overall.
+
+The useful outcome is not a predetermined orchestrator. It is a sequence of
+small, independently useful CLI experiments in which every candidate is first
+proved promising, then measured after implementation, and retained only when
+it produces worthwhile improvement without weakening authority, judgment,
+evidence, or visible governance.
 
 ## Current understanding and evidence
 
-The repository already contains a useful retrospective corpus: 17 archived
-`evidence.md` records, 15 archived `findings.md` records, and 9 archived
-`plan-review.md` records were present when this proposal was enhanced. Those
-artifacts and their Git history can establish recurring commands, state
-reconstruction, correction loops, findings, checkpoint complexity, and the
-boundary between deterministic work and judgment. They cannot establish exact
-files read, context or token burden, elapsed thinking time, or unrecorded
-confusion.
+The repository already contains a useful retrospective corpus of plan review,
+findings, evidence, task, and Git records. A bounded six-change retrospective
+found repeated assembly of target or scope, review baseline, checkpoints,
+OpenSpec state, changed paths, evidence dependencies, validation results, and
+diff integrity. The core Governance, standards, and skill surfaces also leave
+the agent responsible for selecting among many conditional source links.
 
-No real-use baseline currently supports a controller, automatic phase
-selection, a generic self-evaluation tool, or mutation automation. Initial
-evidence should come from a bounded artifact-first workflow retrospective,
-then a few prospective shadow observations. Raw transcript mining, continuous
-telemetry, and hidden session state are excluded.
+These records support experiments in deterministic fact and instruction
+discovery. They do not establish actual files read, private reasoning, token or
+elapsed-time cost, unrecorded confusion, or the value of any particular CLI
+solution. Passing a pre-implementation evidence gate therefore makes a
+candidate experiment-worthy, not proven. Prospective comparison must establish
+whether an implemented candidate actually improves its stated outcome.
+
+No current evidence supports a controller, automatic phase activation,
+authority inference, generic self-evaluation, or mutation automation. Raw
+transcript mining, continuous telemetry, and hidden session state remain
+excluded.
+
+## Exploration, ideas, and options
+
+Treat each candidate as a falsifiable hypothesis rather than a delivery phase:
+
+- a verified-facts view such as `inspect`;
+- source-linked instruction discovery such as `guide`;
+- narrowly deterministic prerequisite assessment such as `check`;
+- a portable, reproducible handoff for cold resumption;
+- one integrated Execute-to-Review packet;
+- selective support for another workflow; and
+- only after repeated implementations expose stable duplication, a general
+  compiler or broader orchestration mechanism.
+
+The candidates form a possible dependency graph, not a fixed order. Evidence
+may justify testing `guide` before a normalized facts view, prioritizing a
+portable handoff because vendor escape is more consequential, combining two
+very small candidates, or stopping after documentation improvement. A
+candidate should precede another only when evidence shows lower cost or risk,
+greater potential value, a hard dependency, reusable leverage, or superior
+proof-of-concept value.
 
 ## Recommendation and likely value
 
-First run the evidence protocol in the support brief. If it demonstrates a
-recurring deterministic burden, build upward in this order:
+Use the support brief's hypothesis protocol for every candidate:
 
-1. normalize verified target, OpenSpec, artifact, task, and Git facts;
-2. prove one read-only instruction packet for an explicit Change Execute
-   target and phase;
-3. add read-only validation, overlap, delta, and checkpoint assessment;
-4. expand explicit phase packets only where measured burden warrants them;
-5. separately prove previewed, drift-bound checkpoint mutations;
-6. add advisory phase recovery only after explicit phase packets are reliable;
-   and
-7. reconsider orchestration, workers, or a fast workflow only from residual
-   evidence.
+1. establish recurrence, consequence, mechanism, deterministic boundary,
+   simpler alternatives, likely cost, and a credible evaluation;
+2. compare candidate ordering using evidence rather than architectural taste;
+3. obtain exact authority for one smallest experiment;
+4. implement it project-locally where possible and preserve a baseline;
+5. measure correctness, primary benefit, safety guardrails, usability, and
+   maintenance cost; and
+6. retain, revise, replace, remove, or stop before reconsidering every
+   remaining candidate.
 
-The evidence does not exist merely to approve that sequence. It decides which
-branch, if any, is the minimum sufficient response. If unclear or duplicated
-guidance explains the burden, simplify documentation and stop. If agents
-repeatedly reconstruct deterministic state, test a verified-fact helper. Only
-if reliable facts leave a demonstrated instruction-selection problem should an
-explicit phase packet follow. Each accepted layer must then produce the
-residual evidence needed to justify the next; absence of that evidence is a
-successful stopping result, not a reason to complete the whole ladder.
+Each experiment must define its primary claim, baseline, measures, safety
+guardrails, and stop conditions before implementation. One successful chunk
+does not approve or prove the next. Negative evidence and a decision to stop
+are successful outputs of the process.
 
-The first slice should be project-local and should assemble canonical sources
-rather than create a second prose authority. It may report observed and
-derived facts, but it must keep judgment and required authority explicit. It
-must not choose scope, infer approval or acceptance, promote lifecycle state,
-or become hidden lifecycle state.
-
-The support brief preserves the architectural options, dependency logic,
-phase-specific evidence questions, and stop conditions. In particular, it
-distinguishes a local evidence probe from a public CLI product, read-only facts
-from instructions, assessment from mutation, and artifact-derived state from
-owner authority.
+This approach could reduce mechanical agent work and improve cross-model and
+cross-harness consistency while allowing the eventual architecture to emerge
+from observed reusable boundaries. It also prevents an attractive conceptual
+destination from becoming an expensive product commitment before its smaller
+parts demonstrate value.
 
 ## Related proposals and roadmap fit
 
-Review/context optimization supplies a use case for smaller packets rather
-than an assumed context platform. Evaluated writing quality supplies useful
-fresh-reader and comprehension methods. Enhanced exploration addresses
-decision quality, not deterministic rule loading. Test the smaller read-only
-assistance route before isolated workers, a fast workflow, a controller, or
-other infrastructure. No active roadmap relationship is selected by this
-proposal.
+[Portable behavioral governance](../portable-behavioral-governance/improvement.md)
+supplies the product objective and the six-change retrospective context.
+[Harness experiments](../harness-experiments/improvement.md) can use verified
+facts, instruction discovery, and portable handoffs, but harness need does not
+automatically prioritize or authorize any CLI candidate. Review/context
+optimization and operational documentation may offer simpler responses to
+specific burdens. No active roadmap relationship is selected.
 
-## Supporting material and boundaries
+## Optional supporting material
 
-See this packet's [support brief](support-brief.md), the preserved
-[catalog](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evidence-led-cli-assistance-for-governed-workflows),
-and the complete preserved [source brief](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evidence-led-cli-assistance-for-governed-workflows).
+- Detailed evidence: inline and source-linked in the support brief
+- Extended rationale, hypotheses, evidence gates, sequencing, and experiments:
+  [support brief](support-brief.md)
+- Preserved origins:
+  [catalog](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#evidence-led-cli-assistance-for-governed-workflows)
+  and
+  [source brief](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#evidence-led-cli-assistance-for-governed-workflows)
 
-The recommended retrospective evaluates observable workflow evidence, not an
-agent's hidden reasoning or general ability to improve itself. A dedicated
-evidence-gathering command is justified only if repeated retrospectives show
-that bounded evidence assembly itself is a material recurring cost.
+## Boundaries and limitations
+
+This packet is advisory and grants no roadmap, change, implementation,
+experiment, public CLI, mutation, or external authority. CLI output may report
+observed and derived facts, applicable source locations, unknowns, and
+deterministic check results. It must not choose scope, infer approval or human
+acceptance, activate a phase, decide protected meaning, or become hidden
+lifecycle state.
+
+Historical artifacts can identify candidates but cannot prove efficiency.
+Prospective measurements may still be confounded by model variability, task
+difficulty, changing governance, and observer effects. Record those limits and
+avoid universal product claims from a small self-hosting sample.

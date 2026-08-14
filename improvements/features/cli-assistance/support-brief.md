@@ -1,426 +1,378 @@
 # Evidence-led CLI assistance support brief
 
-## Evidence strategy
+## Decision this proposal supports
+
+The question is not which CLI roadmap to execute. It is which, if any, small
+CLI capability has enough evidence to deserve an experiment, whether that
+experiment produces measurable value, and what its result implies for the
+remaining candidates.
+
+The eventual solution is emergent. A verified-facts command, instruction
+navigator, deterministic check, portable handoff, integrated packet, or
+general compiler is a hypothesis until evidence supports it. None is a
+mandatory stage and no result promotes itself into later scope.
+
+## Current evidence and limitations
 
 Start with durable artifacts rather than session records or new collection
-machinery. Select six recent completed changes spanning simple and complex
-work, successful and corrected or stopped paths, and more than one lifecycle
-phase. Read only their `plan-review.md`, `findings.md`, `evidence.md`,
-`tasks.md`, and relevant Git history. Search the remaining archive only to
-confirm or challenge patterns found in that bounded sample.
+machinery. The existing corpus can establish recurring commands, factual
+packet assembly, correction loops, findings, checkpoint complexity, and the
+boundary between deterministic work and judgment.
 
-Classify each observed activity as:
+A bounded retrospective of six completed changes found repeated establishment
+of target or scope, review baseline, source and delivery checkpoints, OpenSpec
+state, changed paths, evidence dependencies, validation, and diff integrity.
+The current Governance and skill architecture also requires agents to select
+among conditional shared-rule links before they can apply those rules.
 
-- deterministic discovery;
-- necessary judgment;
-- valuable safety or authority work;
-- accidental repetition; or
-- error, rework, or owner intervention.
+The same evidence demonstrates why assistance must remain bounded. Material
+corrections in the sample required judgment about plan meaning, architecture,
+proof validity, documentation purpose, and test coupling. Deterministic
+assembly could expose those questions but could not decide them safely.
 
-For each proposed improvement, preserve the exact source records,
-counterexamples, causal claim, deterministic inputs and outputs, simpler
-documentation alternative, expected effect, and limitation. Do not claim that
-artifacts prove actual reading sequence, context or token burden, elapsed
-thinking time, or unrecorded confusion.
+Artifacts do not establish actual reading sequence, context or token burden,
+elapsed thinking time, private confusion, or the causal value of a proposed
+tool. Use prospective observations and comparisons for those claims. Do not
+mine raw transcripts, introduce continuous telemetry, or describe observable
+workflow assessment as access to private reasoning.
 
-Artifacts are sufficient to choose a first experiment. Validate efficiency
-prospectively rather than mining historical transcripts: observe the next
-three to five applicable governed workflows in shadow mode, after each owning
-workflow has reached its clean checkpoint. A shadow observation describes what
-a candidate could have assembled but grants it no control or mutation.
+## Treat every candidate as an evidence-gated hypothesis
 
-## Decision the evidence must support
-
-The evidence is gathered to choose the smallest sufficient response, not to
-ratify a predetermined CLI roadmap. It must distinguish these branches:
+Use this lifecycle independently for each candidate:
 
 ```text
-Artifact retrospective and shadow observations
-        |
-        +-- unclear, duplicated, or badly placed guidance
-        |      -> simplify documentation or packet composition; stop
-        |
-        +-- repeated deterministic target and state reconstruction
-        |      -> test a verified-fact substrate
-        |
-        +-- reliable facts exist but applicable rules remain burdensome
-        |      -> test one explicit Change Execute instruction packet
-        |
-        +-- repeated deterministic checks remain
-        |      -> test read-only operational assessment
-        |
-        +-- the same proved problem occurs in another phase
-        |      -> add only that explicit phase packet
-        |
-        +-- safe local checkpoint mechanics remain materially burdensome
-        |      -> test preview, then separately test bounded mutation
-        |
-        +-- interrupted-session ambiguity remains after explicit packets
-        |      -> test advisory phase recovery with safe abstention
-        |
-        +-- material residual burden remains after every smaller response
-               -> reconsider workers, fast workflow, or orchestration
+Observed problem
+      |
+      v
+Candidate hypothesis
+      |
+      v
+Pre-implementation evidence and challenge
+      |
+      v
+Owner decision: reject, observe, document, or experiment
+      |
+      v
+Bounded experimental implementation
+      |
+      v
+Post-implementation comparison and challenge
+      |
+      v
+Retain, revise, replace, remove, or stop
+      |
+      v
+Reassess every remaining candidate from residual evidence
 ```
 
-Every branch may end with `do nothing`, `improve documentation`, or retain the
-current agent procedure. Advancing one layer does not approve later layers.
+Evidence informs each owner decision and never authorizes it. An experimental
+implementation is not an accepted product capability merely because it
+exists. One supported candidate neither proves nor authorizes another.
+
+### Hypothesis record
+
+Before selecting an experiment, record proportionally:
+
+- candidate identity and claimed user or agent problem;
+- direct evidence, recurrence, consequence, and counterexamples;
+- proposed mechanism and why it could affect the problem;
+- exact deterministic inputs, outputs, provenance, unknowns, and stops;
+- judgment and authority explicitly retained outside the candidate;
+- simpler documentation, upstream-command, or no-change alternatives;
+- expected benefit, delivery and maintenance cost, risks, and reversibility;
+- dependencies and possible value as a building block or proof of concept;
+- baseline, primary measure, safety guardrails, fixtures, and evaluation plan;
+- pre-implementation conclusion and owner decision; and
+- after implementation, observed results, limitations, residual problem, and
+  retain/revise/replace/remove recommendation.
+
+Keep this information in the owning improvement, roadmap, change, or evidence
+record. Do not create a separate automatic hypothesis state system.
+
+## Pre-implementation evidence gate
+
+A candidate is promising enough for a bounded experiment only when the
+evidence addresses all of these questions proportionally.
+
+### Problem and consequence
+
+- Does the burden recur across independent workflows or represent one severe,
+  directly reproducible failure?
+- Does it materially affect reliability, owner intervention, context, time,
+  portability, comprehension, or another named outcome?
+- Is repeated work accidental, or is it a valuable freshness, safety, or
+  authority boundary?
+
+### Mechanism and deterministic boundary
+
+- Is there a credible causal connection between the candidate and the observed
+  burden?
+- Can inputs, outputs, sources, ambiguity, and stop behavior be stated exactly?
+- Which remaining decisions require agent judgment or owner authority?
+- Could omission, stale facts, or false confidence make the result less safe?
+
+### Alternatives and cost
+
+- Could canonical documentation, better links, packet composition, or an
+  existing OpenSpec or Git command solve the problem more simply?
+- What implementation, test, compatibility, packaging, and ongoing
+  maintenance cost would the candidate add?
+- Is a project-local probe sufficient before changing the installed public
+  `osgk` interface?
+
+### Evaluation and sequence value
+
+- Can primary benefit and safety regression be observed credibly?
+- Does the candidate provide standalone value if no later work occurs?
+- Is it a hard prerequisite, a cheaper probe of a shared assumption, a
+  reusable component, or merely an aesthetically attractive foundation?
+- Compared with other candidates, does evidence support doing it now?
+
+Interest or architectural neatness is insufficient. For an ordinary candidate,
+recurrence in at least three independent workflows is a useful initial gate;
+one severe safety failure may justify a narrower experiment when reproducible.
+Apply less evidence to a trivial reversible probe and more to public,
+state-changing, or multi-phase machinery.
+
+## Post-implementation evidence gate
+
+Define the baseline, primary claim, measurements, guardrails, sample, and stop
+conditions before implementation. Then evaluate:
+
+### Correctness and safety
+
+- Do safety-critical observed facts match the frozen repository ground truth?
+- Are unknown and conflicting states reported rather than guessed?
+- Are required sources, stops, and authority limitations preserved?
+- Did the candidate introduce any false phase, approval, acceptance, scope, or
+  eligibility claim?
+- Does drift invalidate stale results?
+
+### Primary benefit
+
+Use measures appropriate to the hypothesis, such as:
+
+- commands executed;
+- files or sections manually located;
+- irrelevant instructions loaded;
+- context or tokens when the harness exposes them reliably;
+- elapsed time when runs are comparable;
+- owner fact restatements and interventions;
+- incorrect or omitted facts and mandatory instructions;
+- deterministic checks repeated manually;
+- cold-resume success; or
+- errors and correction loops attributable to the target burden.
+
+Efficiency metrics must be paired with quality guardrails. Fewer sources or
+shorter output is not an improvement if omissions or unsafe continuation rise.
+
+### Practical and maintenance value
 
-## Architectural ladder and dependencies
+- Can a user or fresh agent understand and act on the result?
+- Does the candidate work on representative real repository states rather than
+  only ideal fixtures?
+- What code, fixture, compatibility, support, and documentation burden did it
+  introduce?
+- Does it remain useful independently?
+- Is the residual problem consequential enough to retain or extend it?
 
-### Phase 0: establish the baseline and choose a problem
+Use several comparable fixtures or prospective workflows for nondeterministic
+agent behavior and preserve variation rather than selecting one favorable run.
+A result may support project-local retention without supporting a distributed
+product claim.
 
-Purpose: determine whether there is a recurring, consequential problem and
-whether it is instruction quality, deterministic discovery, repeated
-operations, necessary judgment, or valuable safety work.
+## Select sequence from evidence, not numbering
 
-Options:
+The current candidates form a possible graph:
 
-- change nothing;
-- improve canonical documentation or packet composition;
-- identify one bounded read-only experiment; or
-- continue observing because the evidence is inconclusive.
+```text
+                         verified facts?
+                       /        |        \
+          instruction guide?  checks?  portable handoff?
+                       \        |        /
+                    integrated workflow packet?
+                                |
+                another workflow-specific slice?
+                                |
+                  general compiler/orchestration?
+```
 
-Evidence question: what exact burden recurs, where is it recorded, what effect
-did it have, and could a simpler documentation correction remove it?
+A question mark means the candidate may be rejected, skipped, combined, or
+tested in another order. Re-evaluate the graph after every result.
 
-Stop when the burden is isolated, speculative, predominantly judgment, or
-already solved by clearer guidance. Proceed only with one source-traceable
-deterministic candidate.
+Prefer one candidate before another only when evidence shows:
 
-### Phase 1: normalize a verified-fact substrate
+1. a hard input or safety dependency;
+2. greater expected value relative to delivery and maintenance cost;
+3. lower consequence, stronger reversibility, or easier recovery;
+4. ability to test a risky shared mechanism cheaply;
+5. reusable leverage that a later candidate demonstrably needs; or
+6. a better measurement or proof-of-concept surface.
 
-Purpose: give later assistance trustworthy inputs before asking it to select
-instructions or operations. Compose existing structured OpenSpec Status,
-Instructions, Doctor, Context, nested task progress, and bounded Git facts
-rather than inventing lifecycle state.
+Distinguish a logical dependency from implementation convenience. A source
+guide may be able to consume existing OpenSpec JSON without a new normalized
+fact model. A portable handoff may deserve priority when cross-harness escape
+is more consequential than general instruction discovery. Conversely, a
+verified-fact substrate may come first when several candidates demonstrably
+need exactly the same normalization.
 
-Architectural options:
+Record the source evidence and trade-off for the selected order. Do not use an
+unvalidated numeric score to disguise judgment.
 
-- retain direct upstream and Git commands;
-- add a project-local read-only helper that normalizes their results; or
-- later expose a stable public CLI command if installed-project evidence
-  justifies that product surface.
+## Candidate hypothesis details
 
-The project-local option is first because the public `osgk` executable is
-currently a tightly bounded installation and recognized-upgrade launcher.
-Expanding its package and compatibility contract is a separate product cost,
-not a prerequisite for testing value.
+### Verified facts
 
-Evidence question: do agents repeatedly reconstruct the same target, runtime,
-artifact, task, or Git facts, and can one deterministic packet reproduce those
-facts with complete provenance and safe ambiguity handling?
+Hypothesis: a project-local read-only `inspect` view can reduce repeated target,
+OpenSpec, artifact, task, checkpoint, path, and evidence reconstruction.
 
-Stop if direct commands are already concise, the facts vary materially by
-judgment, or normalization adds another unreliable representation.
+Pre-implementation evidence needs repeated reconstruction with material cost
+or errors, exact recurring fields, and proof that direct upstream commands do
+not already provide the usable result. Post-implementation evidence needs
+exact agreement on safety-critical facts, truthful ambiguity, reduced manual
+commands or lookups, and no authority or phase claims.
 
-### Phase 2: prove one explicit Change Execute instruction packet
+Potential building-block value comes from a stable sourced fact model used by
+checks or handoffs. That relationship must be demonstrated rather than
+assumed.
 
-Purpose: test whether reliable facts still leave a meaningful rule-loading and
-application problem. Change Execute is the first vertical slice because it
-starts from a stable reviewed plan, consumes structured Apply context, has
-concrete tasks and evidence obligations, and does not require the CLI to choose
-strategy or planning meaning.
+### Instruction discovery
 
-Architectural options:
+Hypothesis: an explicit-action `guide` view can reduce missed, repeatedly
+rediscovered, or excessive conditional instruction loading.
 
-- return canonical paths and applicable section anchors for the agent to read;
-- assemble a bounded packet from canonical sections with source identities;
-  or
-- restructure canonical rules into machine-selectable metadata only if the
-  first two approaches cannot remain complete and nonduplicative.
+Begin with canonical paths and section anchors for one named action, not a
+general policy compiler. The caller supplies the target and action. The result
+names unconditional sources, conditional triggers, known relevant facts,
+unresolved judgment questions, expected outputs, and mandatory stops.
 
-The packet receives an explicit target and explicit phase. It does not infer
-phase, approval, scope, or acceptance. Canonical prose remains authoritative;
-the packet must not become a second policy source.
+Post-implementation evidence needs complete mandatory-source recall on the
+fixture set, fewer irrelevant sources or repeated lookups, fewer procedural
+omissions, and no duplicated or silently altered policy meaning.
 
-Evidence question: compared with current linked guidance, does the packet
-preserve required rules and stops while reducing irrelevant loading, repeated
-discovery, and owner correction?
+### Deterministic checks
 
-Stop if facts alone solve the burden, documentation is the simpler remedy, or
-the packet cannot avoid omitting or duplicating policy meaning.
+Hypothesis: a narrow `check` view can replace repeated command sequences whose
+inputs and outcomes are exact.
+
+Candidate checks include artifact existence, planning completeness, nested
+task progress, validation, checkpoint identity, changed paths, dirty-tree
+overlap facts, and required-record presence. Report each result as established,
+not established, conflicting, unknown, or requiring judgment. Do not collapse
+them into lifecycle eligibility or authorization.
+
+Post-implementation evidence requires agreement with manual fixture ground
+truth, no false established result for a safety-critical field, fewer repeated
+commands, and visible underlying failures.
 
-### Phase 3: add read-only operational assessment
+### Portable handoff and cold resumption
 
-Purpose: automate only repeated deterministic checks that remain after the
-instruction packet, such as validation selection, nested completion, delta and
-scenario inventory, changed and evidence-dependent paths, overlap, dirty-tree
-facts, and checkpoint eligibility.
-
-Architectural options:
-
-- preserve ordinary commands;
-- add separate narrowly owned assessment commands; or
-- compose assessments into the phase packet when that does not create a
-  controller or obscure their sources.
-
-Evidence question: which command sequences recur, have stable exact inputs and
-outputs, and add no policy judgment? Compare manual and generated assessments
-against the same repository snapshots.
-
-Stop for checks whose repetition is a useful freshness or safety boundary,
-whose meaning depends on judgment, or whose composition would hide failures.
-
-### Phase 4: expand explicit phase coverage selectively
-
-Purpose: extend the proved interaction only when another phase demonstrates
-the same unresolved problem. Execute evidence does not establish other phase
-needs.
-
-Candidate order reflects increasing judgment and consequence:
-
-1. Change Initiate and Change Update for artifact-driven planning with explicit
-   protected-meaning boundaries;
-2. Change Complete for deterministic archive mechanics guarded by explicit
-   acceptance and roadmap effects;
-3. Plan Review and Change Review for baseline, context, coverage, isolation,
-   and correction routing;
-4. Roadmap Develop for strategic sequencing and minimum sufficiency; and
-5. conversational Improvement Capture only for any proved deterministic
-   preparation, not its analysis or recommendation.
-
-For each phase, choose independently among documentation improvement, a
-source-linked explicit packet, or no change. Never create a generic packet
-engine merely because two phase packets exist.
-
-Evidence question: does that specific phase show recurring rule-loading burden
-after the earlier layers, and can its conditional instructions be selected
-without automating protected judgment?
-
-Stop at the last phase with demonstrated value.
-
-### Phase 5: prove checkpoint mechanics through a risk ladder
-
-Purpose: consider durable local mutation only when read-only assistance leaves
-material repeated checkpoint burden. Assessment does not automatically justify
-Apply.
-
-Sequence the mechanics separately:
-
-1. checkpoint eligibility assessment;
-2. exact staging and commit preview;
-3. preview identity bound to parent, tree, status, paths, and message;
-4. drift invalidation;
-5. exact approved staging;
-6. commit and postcondition verification; and
-7. safe same-run amendment only after separate evidence.
-
-Architectural options include leaving ordinary Git visible, adding only a
-preview/verifier, or adding a two-step assess/apply command with a disposable
-plan identity. Persistent hidden lifecycle state and generic cleanup or
-rollback are excluded.
-
-Evidence question: does the candidate reduce repeated mechanics without
-including unrelated dirt, weakening amendment safety, or making partial
-failure harder to inspect and recover?
-
-Stop at read-only assessment or preview unless mutation-specific failure,
-drift, containment, idempotency, and recovery evidence passes.
-
-### Phase 6: test advisory phase recovery
-
-Purpose: help recover interrupted sessions only if ambiguity remains after
-explicit phase invocation and durable artifact improvements.
-
-The output separates observed facts, derived candidates, uncertainty, and
-required owner or agent decisions. It may identify artifact completeness or
-task state. It may not infer approval, protected-meaning confirmation, human
-acceptance, publication authority, or strategic intent.
-
-Architectural options are no inference, an advisory candidate report, or a
-disposable mismatch guard. An authoritative controller or persistent phase
-session is not an option at this stage.
-
-Evidence question: do real interrupted workflows recur, can candidate phases
-be derived accurately, and does the mechanism abstain for every ambiguous or
-authority-dependent case?
-
-Stop if explicit invocation and durable records are sufficient or if safe
-abstention makes the feature unhelpful.
-
-### Phase 7: reconsider larger adjacent opportunities
-
-Purpose: decide whether material residual problems justify more consequential
-architecture after all smaller accepted responses have been measured.
-
-- Review/context optimization proceeds only for review-specific latency,
-  duplication, or non-convergence that bounded packets did not remove.
-- Isolated workers proceed only for recurring context or quality failures that
-  simpler instructions, facts, and packet composition did not solve.
-- A fast workflow proceeds only when remaining ceremony is demonstrably
-  redundant while all authority, review, evidence, and acceptance guarantees
-  remain intact.
-- Enhanced exploration proceeds for decision-quality failures, not mechanical
-  rule loading.
-- Harness experiments follow one stable product slice when portability is a
-  consequential decision.
-- A controller or persistent phase-session system remains rejected without
-  substantially different evidence.
-
-Evidence question: what measurable problem remains after the smaller layers,
-why can none of them address it, and what new authority, recovery, privacy,
-compatibility, or maintenance risk would the larger option introduce?
-
-Zero larger features is a valid and preferred result when residual evidence is
-weak.
-
-## Why this order
-
-Instruction selection depends on trustworthy facts. Operational automation
-depends on stable instructions and facts. Mutation requires stronger drift,
-containment, postcondition, and recovery proof than assessment. Phase recovery
-should not compensate for poor explicit entry or weak durable records. Workers,
-fast routes, and controllers should not be used to hide costs that simpler
-documentation, fact assembly, or bounded packets can remove.
-
-The order therefore increases both architectural commitment and effect risk
-one layer at a time while preserving an evidence-backed stop after every
-layer.
-
-## Initial evidence-gathering protocol
-
-### 1. Run the artifact retrospective
-
-Use this prompt once, before authorizing a CLI roadmap item or OpenSpec change:
-
-> Use `osgk-improvement-capture` with read-only OpenSpec Explore to evaluate
-> the evidence for CLI assistance; do not mutate any file or activate lifecycle
-> scope. Select six recent completed changes that represent simple and complex,
-> successful and corrected or stopped, planning, execution, review, and
-> completion work. Read only each change's `plan-review.md`, `findings.md`,
-> `evidence.md`, `tasks.md`, and relevant Git commits. Identify repeated
-> deterministic discovery, valuable safety checks, necessary judgment,
-> accidental repetition, errors, rework, and owner intervention. Return a
-> source-traceable matrix with pattern, exact records, recurrence, impact,
-> counterexamples, whether clearer documentation is sufficient, the smallest
-> candidate response, and limitations. Do not inspect raw session records or
-> infer context, token, time, approval, or authority facts that the artifacts
-> do not prove.
-
-The output should identify a candidate only when the same material burden
-appears in at least three independent changes, unless one severe safety failure
-is directly reproducible. Recurrence is an experiment gate, not automatic
-product authority.
-
-### 2. Challenge the retrospective
-
-Use this prompt immediately after the first analysis, before selecting an
-experiment:
-
-> Antagonistically review the CLI-assistance retrospective. For every proposed
-> pattern, test selection bias, changing historical governance, valuable
-> repetition, missing counterexamples, weak causal inference, documentation as
-> a simpler remedy, and the risk that a CLI would hide or duplicate judgment.
-> Distinguish facts from recommendations and identify the smallest experiment
-> that survives. Reject any candidate whose exact deterministic inputs,
-> outputs, provenance, stop behavior, and authority boundary cannot be stated.
-
-The surviving result should normally be one read-only vertical slice, not a
-general controller or multi-phase product.
-
-### 3. Gather prospective shadow observations
-
-After each of the next three to five applicable governed workflows reaches its
-clean checkpoint, and before beginning an unrelated lifecycle mutation, use:
-
-> Review the just-completed governed workflow as one read-only CLI-assistance
-> shadow observation. Using only observable commands, durable artifacts, and
-> repository facts from this workflow, identify which context gathering or
-> operational checks a proposed read-only helper could have produced
-> deterministically. Separate necessary judgment and safety work, name any
-> counterexample, and compare the observation with the current CLI-assistance
-> hypothesis. Do not change the completed workflow records, inspect hidden
-> reasoning, preserve a transcript, or claim authority. Return one sanitized
-> evidence card in conversation.
-
-If a shadow card should be preserved, invoke Improvement Capture separately
-and approve its exact local write after the governed workflow is complete.
-Do not add unrelated evidence dirt to an active lifecycle checkpoint.
-
-### 4. Synthesize the initial tranche
-
-After three to five shadow observations, use:
-
-> Synthesize the artifact retrospective, its antagonistic review, and the
-> prospective shadow cards for the CLI-assistance proposal. Trace every claim
-> to its sources; report recurrence, severity, disconfirming evidence,
-> deterministic inputs and outputs, documentation alternatives, expected
-> benefit, safety boundary, and uncertainty. Decide only whether one bounded
-> read-only prototype is evidence-supported. Do not recommend mutation,
-> inference, orchestration, workers, or a fast workflow unless the evidence
-> independently supports that larger step.
-
-The owner then uses the decision tree and architectural ladder above to choose
-exactly one smallest next result: preserve the evidence, simplify guidance,
-test one bounded read-only layer, continue observing, or reject the idea. The
-initial tranche does not authorize the remainder of the ladder.
-
-## Options
-
-- Improve instructions or packet composition only.
-- Add a read-only verified-fact command.
-- Add one explicit-phase Change Execute instruction packet.
-- Add read-only validation or checkpoint assessment.
-- Later add a disposable guard that compares current facts with the entered
-  target and reports drift.
-- Build a controller or phase-session system.
-
-Each option depends on proof that the preceding smaller response is
-insufficient. The controller option is rejected without substantially
-different residual evidence.
-
-## Suggested phasing
-
-1. Establish an artifact-first retrospective and prospective shadow baseline.
-2. Normalize verified target, runtime, artifact, task, and Git facts.
-3. Prove one explicit Change Execute instruction packet.
-4. Add read-only operational assessment where evidence supports it.
-5. Expand explicit phase coverage selectively.
-6. Prove checkpoint preview and mutation separately, with drift invalidation
-   and recovery.
-7. Add advisory phase recovery only if ambiguity and session recovery remain
-   material.
-8. Reconsider larger workflow or worker architecture only from residual
-   evidence.
-
-This order corrects two tempting inversions: instruction selection depends on
-verified facts, and safe factual derivation must not be conflated with inferred
-approval, acceptance, or lifecycle authority.
-
-At the end of every phase, repeat a smaller version of the initial evidence
-loop: inspect its observed result, seek counterexamples, compare the residual
-problem with the next layer's cost and risk, and either stop or authorize one
-new bounded experiment. Do not treat the numbered sequence as a delivery plan.
-
-## Experiment and product gates
-
-A candidate may enter a bounded experiment when it recurs in at least three
-independent changes, is predominantly deterministic, has exact inputs and
-outputs, preserves source provenance, cannot be solved more simply through
-documentation, and needs no inferred authority.
-
-A read-only prototype may advance only when representative fixtures and fresh
-agent comparisons show no increase in missed requirements, authority mistakes,
-or unsafe continuation; correct stops for ambiguous state; deterministic and
-source-traceable output; and materially less irrelevant reading, repeated
-discovery, or owner correction.
-
-Any later checkpoint mutation additionally requires an exact preview bound to
-parent, tree, status, paths, and message; drift invalidation; unrelated-dirt
-exclusion; contained Git behavior; postcondition verification; safe treatment
-of published or depended-on commits; and a proved recovery ledger.
-
-## Boundaries and reconsideration
-
-Do not retain hidden state, mine raw transcripts by default, add continuous
-telemetry, choose scope, grant approval, infer acceptance, weaken preflight,
-automatically create proposals, promote roadmap scope, or automate policy
-judgment. Do not label observable workflow assessment as introspection into an
-agent's private reasoning.
-
-Reconsider a dedicated evidence-gathering command only when several manual
-retrospectives show repeated deterministic cost in locating records,
-reconstructing commit ranges, normalizing evidence, or producing factual
-inventories. Such a command would assemble sourced facts only; the agent and
-owner would retain trend interpretation, antagonistic challenge,
-prioritization, and lifecycle decisions.
+Hypothesis: a disposable, source-linked handoff can reduce owner restatement
+and cross-session or cross-harness reconstruction failure without persistent
+controller state.
+
+The candidate may assemble target, checkpoint, changed paths, evidence index,
+applicable source references, unresolved decisions, expected next action, and
+unavailable capabilities. It does not create authority or a phase.
+
+Post-implementation evidence requires a fresh context to reconstruct every
+required field from repository evidence and explicit owner input, no dependence
+on hidden conversation state, fewer restatements, and correct safe stops.
+
+### Integrated Execute-to-Review packet
+
+Hypothesis: composing proved fact, guide, check, or handoff capabilities into
+one explicit Execute-to-Review packet produces additional value over invoking
+them separately.
+
+Test this only when residual coordination burden remains and the integration
+has a distinct measurable claim. Evidence must show fewer missed gates,
+repeated operations, or owner corrections without reducing substantive review
+quality or obscuring component failures.
+
+### Another workflow and a general compiler
+
+Support another workflow only when its own burden recurs and the earlier
+candidate leaves a credible reusable boundary. Do not generalize after one
+slice merely because a generic design is imaginable.
+
+A compiler, stable rule interface, or general orchestration layer becomes a
+candidate only after at least two or three useful implementations expose
+stable duplication or maintenance cost. Its experiment must show that
+generalization reduces that cost without omitting rules, duplicating authority,
+or increasing authoring and compatibility burden.
+
+## Initial evidence protocol
+
+### Artifact retrospective
+
+Select six recent completed changes spanning simple and complex work,
+successful and corrected or stopped paths, and several lifecycle positions.
+Read only their relevant `plan-review.md`, `findings.md`, `evidence.md`,
+`tasks.md`, and Git history. Classify observed activity as deterministic
+discovery, necessary judgment, valuable safety or authority work, accidental
+repetition, or error/rework/owner intervention.
+
+For each pattern, preserve exact sources, recurrence, consequence,
+counterexamples, causal limitation, deterministic inputs and outputs, simpler
+documentation alternative, smallest candidate response, and uncertainty.
+
+### Antagonistic challenge
+
+Before recommending an experiment, test selection bias, historical governance
+changes, valuable repetition, missing counterexamples, weak causality,
+documentation as a smaller remedy, and the risk of hiding or duplicating
+judgment. Reject a candidate whose inputs, outputs, provenance, stop behavior,
+and authority boundary cannot be stated.
+
+### Prospective shadow observations
+
+Observe the next three to five applicable governed workflows only after each
+owning workflow reaches its clean checkpoint. Describe what one candidate
+could have assembled deterministically from observable commands, artifacts,
+and repository facts. Separate judgment and safety work, record
+counterexamples, and compare with the hypothesis. The observation grants no
+control or mutation.
+
+Preserve a shadow card only through a separately approved Improvement Capture;
+do not add evidence dirt to an active lifecycle checkpoint.
+
+### Select one experiment
+
+Synthesize retrospective and prospective evidence for each candidate. Compare
+problem strength, mechanism, alternatives, expected benefit, cost, risk,
+reversibility, testability, dependency, and proof-of-concept value. Recommend
+one smallest candidate, documentation improvement, further observation, or no
+action. Define its post-implementation evaluation before requesting roadmap or
+change adoption.
+
+## Mutation and larger-system boundary
+
+Read-only evidence never establishes checkpoint mutation. Any later
+state-changing candidate requires its own evidence and authority. A checkpoint
+experiment would need an exact preview bound to parent, tree, status, paths,
+and message; drift invalidation; unrelated-dirt exclusion; contained Git
+behavior; postcondition verification; safe handling of published or depended-on
+commits; and proved recovery.
+
+Persistent hidden lifecycle state, automatic phase activation, inferred
+authority or acceptance, automatic proposal creation, roadmap promotion,
+generic self-evaluation, and policy judgment remain excluded. A controller,
+fast workflow, worker system, or public multi-phase platform requires
+substantially different residual evidence.
+
+## Reconsideration conditions
+
+Revisit this proposal when:
+
+- documentation or an upstream OpenSpec feature removes the observed burden;
+- prospective evidence contradicts the retrospective;
+- a candidate cannot be measured without disproportionate telemetry;
+- safe ambiguity handling makes a candidate unhelpful;
+- maintenance cost exceeds observed benefit;
+- cross-harness work makes portable handoff more consequential than the
+  current candidate; or
+- repeated successful slices reveal a stable generalization opportunity.
+
+Stopping with documentation, one small retained helper, or no CLI change is a
+successful evidence-led result.
