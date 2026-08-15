@@ -84,7 +84,7 @@ favorable repository facts.
 
 ### Requirement: Shadow execution is fail-closed and performs no checkpoint effect
 
-The project-local interpreter SHALL accept one explicitly selected worktree and
+The project-local operational interpreter SHALL accept one explicitly selected worktree and
 a versioned evidence/input packet, validate source and model freshness, perform
 only an allowlisted set of non-mutating local observations, and emit one
 versioned trace. It SHALL request externally changing observations, sensitive
@@ -121,10 +121,30 @@ transition. A terminal trace SHALL distinguish established facts, supplied
 judgments, supplied authority, limitations, and the checkpoint effect the
 canonical procedure would next permit or require.
 
+The operational interpreter SHALL be structurally read-only: its command
+surface and transitive implementation SHALL contain no projection write,
+general file-output, canonical-source mutation, or model-maintenance mode.
+Validation needed for operation SHALL compare expected projections in memory.
+Model validation, projection generation, and semantic comparison SHALL belong
+to a separate project-local maintenance tool. That maintenance tool SHALL
+render projection output without writing by default and SHALL require an
+explicit output path or write option before replacing the one generated
+reference.
+
 #### Scenario: Complete inputs reach an intended effect
 
 - **WHEN** all required observations, judgments, and authority inputs are current, consistent, and provenance-bearing
 - **THEN** the interpreter emits the complete deterministic trace and intended-effect preview without performing that effect
+
+#### Scenario: Operational discovery cannot reach a writer
+
+- **WHEN** an agent invokes or inspects the operational interpreter, including its help and validation paths
+- **THEN** no operational subcommand or transitive code path can write a projection or another repository file
+
+#### Scenario: A maintainer updates the generated reference
+
+- **WHEN** a maintainer invokes the separate maintenance tool without an explicit output path or write option
+- **THEN** it renders or compares the projection without writing, and only an explicit write invocation may replace the declared generated reference
 
 #### Scenario: Fresh fetch evidence is required
 
@@ -227,6 +247,12 @@ data, or variability SHALL be inconclusive. Human acceptance SHALL confirm that 
 process is understandable, faithful, and worth retaining. Positive evidence
 SHALL NOT promote the structured model to canonical status or authorize a
 general compiler.
+
+Any agent comparison attempted before every synthetic prerequisite passes
+SHALL remain preserved as counterevidence but SHALL NOT enter the scheduled
+estimator. After a command-boundary or protocol correction, the complete
+counterbalanced schedule SHALL restart from zero under one corrected frozen
+snapshot rather than continuing a partially exposed condition.
 
 #### Scenario: Every retention gate passes
 

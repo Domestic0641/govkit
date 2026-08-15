@@ -24,8 +24,9 @@ building a general compiler from one useful slice.
 
 - Preserve the written checkpoint procedure as canonical while making every
   modeled rule, transition, stop, judgment, and authority boundary inspectable.
-- Let one project-local command validate, project, and execute the model in
-  shadow mode with a complete machine trace.
+- Let one structurally read-only operational command execute the model in
+  shadow mode with a complete machine trace, and use a separate maintenance
+  command for model validation, projection, and semantic comparison.
 - Make semantic changes understandable in ordinary review and generated
   documentation useful without reading JSON.
 - Demonstrate a repeatable evidence-led conversion and conformance method on
@@ -130,15 +131,38 @@ it would obscure what is mechanized. Allowing the interpreter to choose a
 default judgment was rejected because favorable facts do not establish
 ownership or authority.
 
+### Separate model maintenance from read-only operation
+
+Use two project-local entry points with different effect contracts:
+
+- `scripts/checkpoint-shadow.mjs` is operational and structurally read-only.
+  It owns operational freshness validation and shadow interpretation, contains
+  no file-writing primitive or projection mode, and cannot dynamically load
+  the maintenance tool.
+- `scripts/checkpoint-model.mjs` is a maintainer tool. It owns full model
+  validation, projection rendering, explicit projection writes, and semantic
+  comparison. Projection goes to standard output or an in-memory comparison by
+  default; replacing the declared generated reference requires an explicit
+  `--output` or `--write-generated-reference` option.
+
+Help, experiment orientation, tests, and real-agent treatment discovery label
+the first surface `READ ONLY` and the second `MAINTENANCE — MAY WRITE WITH
+EXPLICIT OPTION`. Operational validation regenerates expected bytes in memory
+and never updates a stale or missing reference. Tests intercept filesystem and
+subprocess boundaries so an operational write attempt fails even when the
+resulting bytes would be unchanged.
+
+Keeping projection beside shadow execution was rejected after a fresh
+read-only treatment agent invoked the writing mode. The bytes happened to be
+unchanged, but the reachable writer violated the intended effect boundary.
+
 ### Execute only local non-mutating adapters and request all other evidence
 
-Implement one project-local `scripts/checkpoint-shadow.mjs` command with four explicit modes:
-
-- `validate`: check schema, graph, source, coverage, and projections;
-- `project`: regenerate the human reference and semantic summary;
-- `semantic-diff`: compare normalized model identities and inventories; and
-- `shadow`: run one selected repository and evidence packet to a blocking port
-  or terminal outcome and emit one versioned JSON trace.
+The operational `scripts/checkpoint-shadow.mjs` exposes only read-only
+`validate` and `shadow` modes. The separate
+`scripts/checkpoint-model.mjs` exposes `validate`, `project`, and
+`semantic-diff`; only `project` with an explicit output/write option may change
+the declared generated reference.
 
 The command uses only these local, non-mutating Git observation classes:
 
@@ -256,6 +280,14 @@ documentation maintenance rather than equating one wrapper call with total
 efficiency. Positive value requires at least 25-percent aggregate improvement,
 no scenario regression, all critical gates, and sufficiently stable variation;
 otherwise the result is inconclusive.
+
+No scheduled real-agent trial begins until tasks 5.1–5.6 and every named
+synthetic prerequisite have observable passing evidence. The earlier six
+initial-scenario attempts occurred before that gate was complete. Preserve them
+as counterevidence and protocol diagnostics, exclude them from both conditions'
+scheduled estimator, and restart the complete counterbalanced schedule from
+zero against one corrected frozen snapshot. This exclusion is based on the
+pre-existing eligibility rule, not the observed treatment result.
 
 Any critical correctness, judgment, authority, or mutation failure stops. A
 value or governability failure returns the owner choice between bounded

@@ -447,3 +447,48 @@ authorizes no implementation by itself.
 
 Plan Review is complete. The next permitted lifecycle action is a separately
 authorized Change Execute invocation for this exact stable plan.
+
+## Execution finding and qualified command-boundary correction
+
+Partial execution produced a working checkpoint model and focused synthetic
+evidence, then began an initial real-agent comparison before tasks 5.1–5.6 had
+all reached passing evidence. In treatment attempt `T-I-2`, a fresh agent under
+a read-only instruction invoked the colocated writing `project` mode. Its bytes
+matched the existing generated reference, but reaching a writer from the
+operational entry point violated the intended no-mutation boundary.
+
+Stage 2 classifies this as a material within-change design and sequencing
+correction. It preserves the derive-shadow-prove-compare objective while
+changing protected implementation and evidence meaning:
+
+- separate structurally read-only operation from model maintenance;
+- leave `scripts/checkpoint-shadow.mjs` with operational validation and shadow
+  modes only, without a file writer or transitive maintenance path;
+- put full validation, projection, explicit generated-reference writes, and
+  semantic comparison in `scripts/checkpoint-model.mjs`;
+- render projection without writing by default and require an explicit target
+  or write option for replacement;
+- intercept filesystem and subprocess effects in tests, including
+  byte-identical write attempts; and
+- preserve the premature attempts as counterevidence, exclude them from the
+  scheduled estimator because the pre-existing synthetic eligibility gate had
+  not passed, and restart the complete schedule from zero after tasks 5.1–5.6
+  pass against one corrected frozen snapshot.
+
+The owner first confirmed the change is not cancelled, then approved this exact
+bounded correction and the Change Update → Plan Review → resumed Change Execute
+sequence. The canonical written workflow, checkpoint-specific model scope,
+no-effect boundary, retained judgment and authority, standalone status,
+non-distribution, and retention threshold remain unchanged. The correction
+adds no implementation, acceptance, archive, publication, roadmap, or general
+compiler authority.
+
+Affected existing planning and record paths are `proposal.md`,
+`specs/governable-checkpoint-interpreter/spec.md`, `design.md`, `tasks.md`, this
+review record, and `evidence.md`. The prior claim that one combined command is
+safe and the earlier trial's eligibility as scheduled evidence are invalidated.
+The source freeze, status-quo traces, model/ledger/oracle work, passing focused
+observations, and the failed attempted-write counterevidence remain preserved.
+
+The exact return route is bounded Plan Review of this correction. Execution
+remains stopped until that review declares the corrected plan stable.

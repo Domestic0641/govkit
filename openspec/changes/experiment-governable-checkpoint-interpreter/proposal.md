@@ -23,6 +23,11 @@ behavior or automating decisions that still require an agent or owner.
 - Generate one human-readable reference containing the procedure, necessary
   decision tables, process flow, judgment/authority map, source traceability,
   and test coverage from the same model.
+- Separate model maintenance from operational interpretation: one maintenance
+  tool owns full model validation, projection generation, and semantic comparison, while
+  the operational shadow command is structurally read-only and contains no
+  file-writing mode. Projection renders without writing by default and requires
+  an explicit output option for the one generated reference.
 - Detect model, source, generated-document, and test drift; expose semantic
   changes to rules, transitions, judgment boundaries, and effects for human
   review.
@@ -192,8 +197,8 @@ mutation authority.
 ## Impact
 
 Planning anticipates a checkpoint-specific schema and model under one cohesive
-experiment directory, one project-local
-Node validator/projector/interpreter, generated Markdown references, focused
+experiment directory, a project-local read-only shadow interpreter, a separate
+model-maintenance tool, generated Markdown references, focused
 conformance and real-repository tests, a reproducible real-agent comparison,
 test-inventory integration, and sanitized durable evidence. It may update the
 smallest source-maintainer documentation needed for discovery if the
@@ -205,3 +210,10 @@ checkpoint model. The change adds no accepted-source migration, arbitrary script
 lifecycle state, general compiler promise, root `osgk` command, installed-kit
 payload, public compatibility contract, checkpoint mutation, telemetry,
 roadmap effect, release, deployment, push, or publication.
+
+The first partial treatment run exposed that combining a writing projection
+mode with the read-only operational entry point creates an avoidable discovery
+risk. That run remains counterevidence but is not part of the restarted
+scheduled comparison because the complete synthetic prerequisite gate had not
+passed. After correction, the full counterbalanced schedule restarts from zero;
+no favorable result or attempt is silently retained.
