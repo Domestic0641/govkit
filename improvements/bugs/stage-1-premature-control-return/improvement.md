@@ -36,6 +36,15 @@ footer. Stage 2 was subsequently required to assess six findings, route and
 verify a plan correction, and decide stability. Stage 1 therefore had not
 completed the authorized Plan Review action.
 
+A second owner-observed episode occurred through the Happy interface on the
+Linux VPS during a Change Execute documentation check. An isolated Fresh
+Reader returned four findings, and Happy presented a control-return boundary
+before the presiding workflow had visibly dispositioned them and continued.
+The owner reports that direct Codex use on the laptop does not show this
+behavior. This broadens the affected boundary beyond lifecycle Stage 1 and
+adds an environment correlation without yet proving whether Happy, VPS timing,
+or another orchestration difference is causal.
+
 The likely cause is an instruction-scope collision. The managed entry point
 requires every final response to use the Governance footer, while the isolated
 review contract requires the child to terminate after returning its packet.

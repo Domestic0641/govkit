@@ -8,6 +8,46 @@ before Stage 2 has assessed and dispositioned the advisory packet.
 
 ## Direct evidence
 
+### Second observed episode: Happy on the Linux VPS
+
+During Change Execute for downstream change
+`integrate-headless-sharepoint-auth-setup`, the presiding Codex session used an
+isolated `fresh-reader` agent to check new operator documentation. The reader
+returned a partial pass with four documentation findings. The owner reports
+that the Happy interface returned control when that isolated reader completed,
+before the presiding session had visibly dispositioned the findings and
+continued execution.
+
+The intended continuation still had material work:
+
+- assess the four reader findings;
+- correct installed-versus-checkout invocation, runtime activation,
+  permissions, and browser-argument guidance;
+- ask the same reader for a bounded recheck;
+- record the final PASS in delivery evidence; and
+- continue validation and execution checkpointing.
+
+This is a distinct occurrence from the Plan Review episode below. It involves
+Documentation's isolated Fresh Reader during Change Execute rather than an
+isolated lifecycle Stage 1 reviewer, but it crosses the same parent-child
+completion boundary. The owner identifies the environment as the Happy
+interface running Codex on a Linux VPS.
+
+Environment comparison supplied by the owner:
+
+- **Happy interface on the Linux VPS:** the premature control-return symptom
+  has appeared after isolated-agent completion.
+- **Direct Codex use on the owner's laptop:** the owner has not observed this
+  symptom; the presiding workflow continues after isolated-agent completion.
+
+This comparison increases the plausibility of an interface or orchestration
+contribution. It does not yet isolate Happy, the VPS, transport timing, model
+behavior, or their interaction as the cause. No structured Happy event trace
+was available for this episode. The downstream durable evidence confirms that
+the four findings were later corrected and the recheck passed, but it cannot
+by itself prove which layer presented or scheduled the earlier control-return
+boundary.
+
 ### Intended lifecycle behavior
 
 The shared review standard defines one ordered procedure:
@@ -96,6 +136,11 @@ medium that it alone caused the observed interruption.
   result in a way that encouraged a user-facing stop.
 - A product presentation layer may have displayed an internal completion as
   though the main agent had yielded.
+- The second owner-observed occurrence is environment-correlated: it appears
+  through Happy on the VPS and has not appeared during direct laptop Codex use.
+  This is useful comparative evidence, not a controlled reproduction; the two
+  environments may differ in interface, orchestration, transport, timing,
+  model configuration, and host state.
 - The available repository and conversation evidence contains no structured
   event timeline proving which layer emitted the first user-visible terminal
   response.
@@ -125,6 +170,9 @@ Run these comparisons:
 - role-specific child output with no Governance footer;
 - explicit parent postcondition requiring Stage 2 disposition; and
 - both corrections together.
+- Happy on the Linux VPS versus direct Codex on the owner's laptop, holding the
+  review packet and model/reasoning configuration constant where the harness
+  permits it.
 
 The defect is reproduced when a user-facing control return occurs after child
 completion but before Stage 2 disposition without a qualified material owner
