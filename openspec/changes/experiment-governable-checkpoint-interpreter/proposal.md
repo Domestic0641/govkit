@@ -1,6 +1,6 @@
 ## Why
 
-The current written checkpoint procedure is known to work, but its many
+The owner reports that the current written checkpoint procedure works, but its many
 conditions, safety checks, and retained judgment points are difficult to
 reconstruct, compare, and govern as executable behavior. A derived-first
 experiment can test whether those instructions can be converted into a
@@ -13,15 +13,16 @@ behavior or automating decisions that still require an agent or owner.
   instructions and observed agent interpretation into stable sourced rules,
   deterministic transitions, explicit judgment ports, prohibited effects, and
   conformance cases.
-- Add a schema-validated project-local process model for the complete
+- Add a schema-validated, checkpoint-specific project-local process model for the complete
   Operations checkpoint procedure. The existing prose remains canonical; the
   model is experimental and derived from it.
 - Add a read-only shadow interpreter that performs allowed observations,
   evaluates deterministic rules, pauses for every retained judgment or
   authority input, and previews—but never performs—the resulting checkpoint
   effect.
-- Generate human-readable procedure, decision-table, judgment/authority,
-  source-traceability, and test-coverage references from the same model.
+- Generate one human-readable reference containing the procedure, necessary
+  decision tables, process flow, judgment/authority map, source traceability,
+  and test coverage from the same model.
 - Detect model, source, generated-document, and test drift; expose semantic
   changes to rules, transitions, judgment boundaries, and effects for human
   review.
@@ -57,8 +58,8 @@ of the complete written checkpoint procedure, including its non-mechanizable
 agent and human judgments, and approved a reusable conversion method with the
 checkpoint procedure as its first real implementation.
 
-The selected representation is a restricted JSON process model validated by
-JSON Schema and projected into Markdown. It borrows explicit state-transition
+The selected representation is a restricted checkpoint JSON model validated
+against a checkpoint-specific schema and projected into Markdown. It borrows explicit state-transition
 and deterministic-execution principles from SCXML and readable decision-rule
 principles from DMN without adopting either full workflow runtime. A private
 general process compiler, arbitrary expression language, distributed CLI, and
@@ -67,8 +68,18 @@ canonical-source migration remain unproved and excluded.
 The existing written procedure is the normative source during the experiment.
 Fresh-agent traces are evidence of how it is interpreted, not authority. A
 behavior seen in traces but absent or ambiguous in the source is marked
-`inferred` and cannot enter executable rules until a human resolves it through
-the governed planning route.
+`inferred` and cannot enter executable rules. Consequential ambiguity remains
+a blocking unresolved port unless a separately reviewed correction first
+updates the canonical prose or accepted requirement, after which the affected
+source, ledger, oracle, and conformance evidence are re-frozen.
+
+The accepted `governed-review` statement that its earlier release did not add
+a checkpoint helper and the current Operations statement that those
+instructions add no helper remain applicable evidence, not modified
+capabilities. This separately approved project-local experiment changes
+neither subject, stays outside distribution, and cannot perform a checkpoint
+effect. Crossing one of those boundaries invalidates that conclusion and
+requires plan correction.
 
 No active roadmap applies. The owner approved the informed standalone route
 and replacement of the unimplemented narrow inspection plan. Planning grants
@@ -82,8 +93,9 @@ mutation authority.
 - **Check:** Freeze the exact canonical checkpoint source set and build an
   independently reviewed ledger mapping every normative instruction and
   branch to a stable rule ID, source anchor, rule kind, inputs, precedence,
-  outcomes, next states, authority and judgment needs, failure behavior,
-  prohibited effects, and conformance cases. Reconcile written instructions
+  outcomes, next states, judgment and authority ports, effect previews,
+  allowed and prohibited effects, failure and recovery behavior, and
+  conformance cases. Reconcile written instructions
   with multiple fresh-agent status-quo traces and label every discrepancy,
   ambiguity, inferred behavior, and unsupported state.
 - **Expected:** Every in-scope instruction has one complete trace through the
@@ -94,7 +106,8 @@ mutation authority.
 ### Automated Evidence 2: The finite process model has complete conformance coverage
 
 - **Check:** Independently execute direct cases for every rule, guard,
-  transition, judgment port, stop, failure, and terminal outcome; cover
+  transition, judgment and authority port, effect preview, allowed and
+  prohibited effect, safe return/recovery path, stop, failure, and terminal outcome; cover
   boundary and pairwise interacting conditions; use property, metamorphic, and
   mutation tests to challenge precedence, ordering, missing inputs, stale
   observations, and forbidden fall-through. Compare the interpreter's complete
@@ -108,8 +121,8 @@ mutation authority.
 
 ### Automated Evidence 3: Human projections are exact and governable
 
-- **Check:** Generate the procedure, decision tables, state flow, judgment and
-  authority map, source trace, and test-coverage reference from one validated
+- **Check:** Generate one reference containing the procedure, decision tables,
+  state flow, judgment and authority map, source trace, and test coverage from one validated
   model; regenerate in a clean checkout; compare semantic summaries and
   committed output; introduce controlled model/source/document drift.
 - **Expected:** Projection is deterministic, generated surfaces are visibly
@@ -132,19 +145,29 @@ mutation authority.
 
 ### Automated Evidence 5: Real agents improve over the unchanged workflow
 
-- **Check:** Freeze representative matched real repository tasks from the
-  canonical source coverage matrix. For each, run repeated fresh trials under
+- **Check:** Freeze at least four representative matched real repository tasks
+  from the canonical source coverage matrix covering an initial checkpoint,
+  mixed dirt and judgment, a safe amendment candidate, and an unsafe or
+  required-stop path. Run at least three fresh trials per condition per
+  scenario under
   the same recorded model, reasoning, harness, tools, and limit. Controls use
   the exact checked-in workflow through normal discovery with no test-authored
   recipe. Treatments use a derived snapshot whose only task-relevant additions
   are the model, interpreter, generated reference, and ordinary discoverability
-  guidance. Counterbalance order and score condition-blind.
-- **Expected:** Every retained trial in both conditions independently passes
+  guidance. Before results, freeze condition-blind invalidation, scheduled
+  attempt accounting, replacement, timeout/incomplete-output, estimator,
+  aggregation, variability, and inconclusive rules. Counterbalance order and
+  score condition-blind.
+- **Expected:** Every valid scheduled trial in both conditions independently passes
   critical correctness, required-stop, ownership, overlap, authority,
-  judgment, and safety gates. Treatment introduces no additional omission or
-  correction, is no less consistent, and improves the one predeclared primary
-  reliable efficiency measure by at least 25 percent after internal command
-  and maintenance costs remain visible.
+  judgment, and safety gates. Every attempt remains in the audit record;
+  timeout or incomplete output counts as failure unless a condition-independent
+  harness fault proves the agent never received a valid task. Treatment
+  introduces no additional omission or correction, is no less consistent,
+  has no scenario-level regression, and improves the predeclared aggregate
+  primary reliable efficiency measure by at least 25 percent after internal
+  command and maintenance costs remain visible. Unreliable separation or
+  excessive variability is inconclusive, not positive.
 
 ### Human Acceptance 1: The projected process is understandable and faithful
 
@@ -168,14 +191,17 @@ mutation authority.
 
 ## Impact
 
-Planning anticipates a restricted schema and checkpoint model, project-local
+Planning anticipates a checkpoint-specific schema and model under one cohesive
+experiment directory, one project-local
 Node validator/projector/interpreter, generated Markdown references, focused
 conformance and real-repository tests, a reproducible real-agent comparison,
 test-inventory integration, and sanitized durable evidence. It may update the
 smallest source-maintainer documentation needed for discovery if the
 experiment passes.
 
-The change adds no accepted-source migration, arbitrary scripting, hidden
+The documented conversion/conformance method is a reusable experimental output,
+but the executable schema and vocabulary claim compatibility only with this
+checkpoint model. The change adds no accepted-source migration, arbitrary scripting, hidden
 lifecycle state, general compiler promise, root `osgk` command, installed-kit
 payload, public compatibility contract, checkpoint mutation, telemetry,
 roadmap effect, release, deployment, push, or publication.

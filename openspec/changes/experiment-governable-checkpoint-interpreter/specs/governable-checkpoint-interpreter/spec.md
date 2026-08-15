@@ -11,20 +11,22 @@ authority boundaries, judgment points, and observable behavior.
 The capability SHALL identify an exact canonical source set and SHALL assign a
 stable identifier and source anchor to every modeled instruction, input,
 observation, deterministic rule, transition, judgment port, stop, failure, and
-terminal outcome. The written instructions SHALL remain canonical throughout
+terminal outcome, including every authority port, effect preview, allowed or
+prohibited effect, and safe return or recovery behavior. The written instructions SHALL remain canonical throughout
 this change. Agent traces and human assertions SHALL be recorded as evidence
-with provenance and SHALL NOT become normative model behavior without a
-governed human decision when the canonical source is silent or ambiguous.
+with provenance and SHALL NOT become normative model behavior when the
+canonical source is silent or ambiguous. Consequential ambiguity requires a
+separately reviewed canonical-source correction before executable encoding.
 
 #### Scenario: Written instruction maps to executable behavior
 
-- **WHEN** a canonical checkpoint instruction determines an observation, rule, transition, stop, judgment request, or outcome
+- **WHEN** a canonical checkpoint instruction determines an observation, rule, transition, judgment or authority port, effect preview, allowed or prohibited effect, stop, recovery, or outcome
 - **THEN** the model contains a stable sourced element and conformance case for that instruction without weakening or extending its meaning
 
 #### Scenario: Observed agent behavior is not clearly instructed
 
 - **WHEN** one or more fresh-agent traces show behavior that the canonical source does not clearly require
-- **THEN** the behavior is labeled inferred or conflicting and remains non-executable until governed human adjudication resolves it
+- **THEN** the behavior is labeled inferred or conflicting and remains non-executable unless a separately reviewed correction first updates the canonical source and the affected source identities, ledger, oracle, and conformance evidence are re-frozen
 
 #### Scenario: Canonical source changes
 
@@ -33,7 +35,7 @@ governed human decision when the canonical source is silent or ambiguous.
 
 ### Requirement: The process model is typed, complete, and machine validated
 
-The capability SHALL provide a versioned machine-readable model and schema
+The capability SHALL provide a versioned checkpoint-specific machine-readable model and schema
 covering source identity, typed inputs and precedence, observations,
 deterministic rules, transitions, judgment and authority ports, allowed and
 prohibited effects, failure and recovery behavior, terminal outcomes, and test
@@ -91,6 +93,28 @@ obtaining or inventing them. It SHALL NOT stage paths, create or amend commits,
 fetch, push, change configuration, invoke hooks or external helpers, persist
 lifecycle state, or perform a previewed checkpoint action.
 
+The only executable Git observation classes SHALL be version, canonical
+root/bare status, branch and `HEAD`, repeated porcelain status, staged and
+unstaged names and diff-check results, author-identity availability without its
+value, branch/remote configuration, mapped-ref inventory, and local
+dependency/containment checks. Delivery SHALL freeze their exact arguments,
+supported version and records, bounded output and time, and contained
+environment before interpreter composition. The environment SHALL disable
+prompts, paging, optional locks, hooks, external diff and helper execution,
+lazy retrieval, replacement objects, file-system monitoring, and network
+operations. No other command class SHALL execute.
+
+Every supplied evidence item SHALL bind its kind, issuer role, exact target and
+scope, observation or decision time, source locator or command class,
+repository and model snapshot, invalidation condition, redaction, and response.
+Shape and provenance validation SHALL NOT be presented as proof that an
+assertion is true. The interpreter SHALL repeat relevant observations and
+revalidate source, model, root, `HEAD`, status, and configuration before an
+effect preview. Mismatch SHALL return conflict. A supplied external
+observation, judgment, or authority item SHALL yield a visibly conditional
+trace unless its canonical owner and independent verification obligations
+establish the fact; it SHALL never yield mutation permission.
+
 Unknown, missing, stale, conflicting, unsupported, or failed input SHALL
 produce an explicit stop or port and SHALL NOT fall through to a favorable
 transition. A terminal trace SHALL distinguish established facts, supplied
@@ -107,6 +131,16 @@ canonical procedure would next permit or require.
 - **WHEN** the canonical publication check requires a fresh fetch that could change local or external state
 - **THEN** the interpreter pauses for a provenance-bearing observation supplied through the canonical workflow and does not run the fetch itself
 
+#### Scenario: Supplied assertion is structurally valid but not independently established
+
+- **WHEN** an external observation, judgment, or authority response has the required shape and provenance but its truth has not been independently established by its canonical owner
+- **THEN** the trace labels every dependent result conditional and emits no unconditional permitted-effect or mutation conclusion
+
+#### Scenario: Relevant state changes before preview
+
+- **WHEN** final source, model, repository, status, or configuration revalidation differs from the trace snapshot
+- **THEN** the interpreter returns a conflicting stop without an effect preview
+
 #### Scenario: Input is unsupported or conflicting
 
 - **WHEN** an observation, judgment response, authority response, source identity, or transition precondition is missing, stale, unsupported, or conflicting
@@ -114,9 +148,9 @@ canonical procedure would next permit or require.
 
 ### Requirement: Human documentation is projected from the same governed model
 
-The capability SHALL deterministically project a normal human procedure,
-decision tables, process flow, judgment and authority map, source traceability,
-and conformance-coverage reference from the validated model. Every projection
+The capability SHALL deterministically project one human reference containing
+a normal procedure, necessary decision tables, process flow, judgment and
+authority map, source traceability, and conformance coverage from the validated model. The reference
 SHALL identify itself as derived, name its model and canonical source identity,
 use the same stable element identifiers, and link the reader to the canonical
 written procedure. Generated files SHALL NOT be independently editable.
@@ -135,9 +169,9 @@ transitions, outcomes, effect boundaries, and judgment or authority ports.
 - **WHEN** a rule, transition, outcome, effect, judgment port, or authority port changes
 - **THEN** the semantic summary exposes the change for human governance and stale projections fail validation
 
-### Requirement: The conversion and conformance method is reusable but experimentally bounded
+### Requirement: The conversion method is documented while executable compatibility remains checkpoint-specific
 
-The capability SHALL document a reusable method to freeze authoritative
+The capability SHALL document a reusable experimental method to freeze authoritative
 sources, decompose instructions, collect status-quo traces, distinguish direct
 evidence from inference, adjudicate ambiguity, build the typed model, construct
 an independent trace oracle, prove finite model coverage, project human
@@ -146,9 +180,11 @@ SHALL require the smallest rigor proportional to the procedure's consequence
 while holding every retained result to the same applicable correctness and
 evidence standard.
 
-The method and schema SHALL be proved only against the checkpoint procedure in
-this change. They SHALL NOT claim general compiler compatibility, stable public
-extension behavior, or transfer to another procedure until separate real
+The executable schema, vocabulary, validator, model, trace, and projection
+SHALL be checkpoint-specific and proved only against the checkpoint procedure
+in this change. The method MAY guide a separately governed future experiment,
+but this capability SHALL NOT claim a general compiler, stable rule interface,
+extension behavior, or cross-process compatibility until separate real
 implementations establish that evidence.
 
 #### Scenario: Checkpoint procedure is converted
@@ -159,7 +195,7 @@ implementations establish that evidence.
 #### Scenario: Another procedure is proposed
 
 - **WHEN** a maintainer wants to apply the method or schema to another workflow
-- **THEN** this experiment supplies guidance and lessons but grants no compatibility, implementation, or generalization claim for that workflow
+- **THEN** this experiment supplies human-governed guidance and lessons but grants no executable compatibility, implementation, or generalization claim for that workflow
 
 ### Requirement: Retention requires behavioral and human-governability evidence
 
@@ -167,14 +203,27 @@ Delivery SHALL prove source coverage, finite-model conformance, semantic drift
 detection, deterministic projection, no checkpoint mutation, and fail-closed
 judgment preservation before real-agent trials. Real-agent evaluation SHALL use
 the exact checked-in workflow as the control through normal discovery and
-SHALL NOT substitute a test-authored instruction recipe. Each retained control
+SHALL NOT substitute a test-authored instruction recipe. Each valid scheduled control
 and treatment trial SHALL independently pass critical correctness, stop,
 ownership, overlap, authority, judgment, and safety gates.
 
+Before results, the protocol SHALL freeze at least four scenarios covering an
+initial checkpoint, mixed dirt and judgment, a safe amendment candidate, and
+an unsafe or required-stop path, with at least three fresh trials per condition
+per scenario. It SHALL freeze condition-blind trial invalidation, scheduled
+attempt accounting, one-for-one replacement, timeout and incomplete-output
+treatment, estimator, aggregation, variability and uncertainty reporting, and
+an inconclusive boundary. Every scheduled attempt SHALL remain in the audit
+record. Timeout or incomplete output SHALL count as failure unless a
+condition-independent harness fault proves the agent never received a valid
+task, and invalidation SHALL be decided before condition unblinding.
+
 Retention SHALL additionally require no worse omissions, corrections, or
-cross-trial agreement and at least a 25-percent improvement in one reliable
-primary efficiency measure selected before trials, with internal command and
-maintenance costs visible. Human acceptance SHALL confirm that the projected
+cross-trial agreement, no scenario-level regression, and at least a 25-percent
+aggregate improvement in the one reliable primary efficiency measure selected
+before trials, with internal command and maintenance costs visible. Evidence
+that cannot reliably distinguish the effect because of invalidity, missing
+data, or variability SHALL be inconclusive. Human acceptance SHALL confirm that the projected
 process is understandable, faithful, and worth retaining. Positive evidence
 SHALL NOT promote the structured model to canonical status or authorize a
 general compiler.

@@ -4,9 +4,13 @@ See `proposal.md` for the evidence and selected outcome. The canonical source
 is the checkpoint procedure in `.openspec-kit/standards/operations-and-handoffs.md`
 plus only the directly invoked Governance, review, and lifecycle rules needed
 to interpret its inputs and stops. Those sources are prose maintained for
-agents and humans. They currently work, but no independent executable model
+agents and humans. The owner reports that they currently work, but no independent executable model
 shows their complete branch structure or which decisions must remain with an
-agent or owner.
+agent or owner. The source/applicability set also includes the accepted
+`governed-review` statement that its earlier release did not add a checkpoint
+helper and the current Operations statement that those instructions add no
+helper. This separate experiment leaves both subjects unchanged because it is
+project-local, non-distributed, and unable to perform a checkpoint effect.
 
 The source repository has Node.js scripts and `node:test` suites but no project
 package manifest or general workflow engine. The distributable payload is
@@ -64,10 +68,11 @@ Alternatives rejected:
 - Generating canonical prose in this change would make rollback and comparison
   circular.
 
-### Use a restricted JSON model and an explicit validator
+### Use a checkpoint-specific JSON model and an explicit validator
 
-Place an experimental schema and checkpoint instance under a cohesive
-project-local `process-models/` tree. JSON provides deterministic parsing,
+Place the experimental schema, checkpoint instance, method guide, and derived
+reference under a cohesive project-local
+`experiments/governable-checkpoint-interpreter/` tree. JSON provides deterministic parsing,
 ordinary diffs, and no new runtime dependency. The model contains:
 
 - metadata and source manifest;
@@ -82,7 +87,7 @@ Conditions use a small declarative vocabulary such as existence, equality,
 membership, conjunction, and negation over declared typed inputs. Observation
 nodes reference an allowlisted adapter ID. The model contains no JavaScript,
 shell, command text, file inclusion, dynamic import, environment expansion, or
-network location. Adding a primitive changes the experimental schema and
+network location. The vocabulary and schema are checkpoint-specific. Adding a primitive changes the experimental schema and
 requires plan-consistent implementation, tests, and semantic review.
 
 The Node validator enforces the complete supported contract directly. The JSON
@@ -114,7 +119,11 @@ Each port defines its owner, question, required evidence, permitted response
 shape, provenance requirement, resume targets, and invalidation conditions. A
 response packet is an invocation input, not persisted lifecycle state. The
 interpreter validates its shape and provenance but never claims its assertion
-is true merely because it is well formed.
+is true merely because it is well formed. A consequential ambiguity in
+canonical prose remains a blocking unresolved port. It cannot become an
+executable branch until a separately reviewed correction changes the canonical
+source and the affected source identity, ledger, oracle, and evidence are
+re-frozen.
 
 Combining rules and judgment in one generic decision node was rejected because
 it would obscure what is mechanized. Allowing the interpreter to choose a
@@ -123,18 +132,46 @@ ownership or authority.
 
 ### Execute only local non-mutating adapters and request all other evidence
 
-Implement a project-local command with three explicit modes:
+Implement one project-local `scripts/checkpoint-shadow.mjs` command with four explicit modes:
 
 - `validate`: check schema, graph, source, coverage, and projections;
-- `project`: regenerate human references and semantic summaries; and
+- `project`: regenerate the human reference and semantic summary;
+- `semantic-diff`: compare normalized model identities and inventories; and
 - `shadow`: run one selected repository and evidence packet to a blocking port
   or terminal outcome and emit one versioned JSON trace.
 
-The command uses only a frozen allowlist of local, non-mutating Git observation
-classes needed by the modeled procedure. It runs with prompts, paging, hooks,
-external helpers, lazy retrieval, optional locks, and other avoidable
-configuration-dependent facilities disabled. Every invoked adapter and result
-is recorded in the trace. Unsupported Git versions or records fail closed.
+The command uses only these local, non-mutating Git observation classes:
+
+- version;
+- canonical root and bare-repository status;
+- branch, `HEAD`, and two matching porcelain-v2 status snapshots;
+- staged and unstaged names plus cached and uncached diff-check results;
+- author-identity availability with the value discarded;
+- branch and remote configuration plus fetch/push URL cardinality without
+  emitting URL values;
+- mapped remote-ref inventory; and
+- local dependency and ancestor/containment checks over already available
+  objects and refs.
+
+Before interpreter composition, freeze exact arguments, environment, supported
+Git version and record types, decoding, output and time limits, failure
+envelopes, and before/after state identities. Disable prompts, paging, optional
+locks, hooks, external diff and helper execution, lazy object retrieval,
+replacement objects, file-system monitoring, network operations, and other
+avoidable configured facilities. Intercept every subprocess in tests. No
+other command class may run. Every invoked adapter and result is recorded in
+the trace; unsupported versions or records fail closed.
+
+Each supplied evidence item contains kind, issuer role, exact target and scope,
+observation or decision time, source locator or command class, repository and
+model snapshot, invalidation condition, redaction, and response. Validation
+proves only structure and provenance presence, not truth. Before an effect
+preview, repeat relevant observations and revalidate source, model, root,
+`HEAD`, complete status, and relevant configuration. A mismatch returns
+`conflicting`. Record ABA and post-return limitations. Externally supplied
+facts, judgments, and authority yield a visibly conditional trace unless their
+canonical owner and independent verification obligations establish them; no
+packet yields mutation permission.
 
 The current checkpoint procedure's fresh-fetch publication observation can
 change remote-tracking refs and contact an external system. Shadow mode does
@@ -154,8 +191,10 @@ Freeze a normative coverage ledger before implementation composition. For
 each source clause, record its element IDs, inputs, decision kind, possible
 outcomes, precedence, retained judgment, prohibited behavior, and direct cases.
 Use fresh agents following only the canonical workflow to expose ambiguous or
-implicit interpretations. Their traces are evidence; the canonical source and
-governed human decisions resolve discrepancies.
+implicit interpretations. Their traces are evidence. A nonconsequential
+clarification may be dispositioned in the ledger, but consequential ambiguity
+blocks delivery until a separately reviewed canonical-source correction is
+made and the affected work is re-frozen.
 
 Construct expected traces independently from this ledger. Direct examples
 cover every element and outcome. Pairwise cases cover interacting conditions;
@@ -171,8 +210,8 @@ an error and nondeterministic interpretation is itself evidence of ambiguity.
 
 ### Generate human views and review semantic meaning
 
-Generate Markdown under a clearly marked derived-document location. The
-projector produces:
+Generate one Markdown reference under a clearly marked derived-document
+location. It contains:
 
 - a normal ordered procedure;
 - compact decision tables where repeated fields make comparison useful;
@@ -181,10 +220,9 @@ projector produces:
 - source-to-rule traceability; and
 - conformance coverage.
 
-Each view names its model version, source identity, generation command, and
-derived status. Generated files are committed so humans can review ordinary
-diffs, but validation compares them with clean regeneration and rejects manual
-edits. A semantic diff summarizes changes by stable ID and calls out moved
+The reference names its model version, source identity, generation command,
+and derived status. It is committed so humans can review ordinary diffs, but
+validation compares it with clean regeneration and rejects manual edits. A semantic diff summarizes changes by stable ID and calls out moved
 judgment/authority boundaries and changed previewed effects separately from
 wording-only changes.
 
@@ -201,13 +239,23 @@ the interpreter, model, generated references, and ordinary project-local
 discoverability guidance; canonical workflow files and task-relevant state are
 byte-identical.
 
-Before trials, freeze representative cases from the model coverage matrix, at
-least two fresh trials per condition for each selected case, one model and
-reasoning configuration, time limit, condition-neutral rubric, critical
-gates, primary efficiency measure, 25-percent threshold, supporting measures,
-and privacy rules. Score outputs without condition labels. Count internal
-commands and implementation, model, test, and documentation maintenance rather
-than equating one wrapper call with total efficiency.
+Before trials, freeze at least four cases from the model coverage matrix:
+initial checkpoint, mixed dirt and judgment, safe amendment candidate, and
+unsafe or required stop. Run at least three fresh trials per condition per
+case. Freeze one model and reasoning configuration, time limit,
+condition-neutral rubric, critical gates, primary estimator and scenario
+aggregation, 25-percent threshold, variability/uncertainty and inconclusive
+rules, supporting measures, and privacy rules. Also freeze condition-blind
+invalidation criteria, the scheduled-attempt denominator, one-for-one
+replacement, and timeout/incomplete-output treatment. Decide invalidation
+before unblinding and retain every attempt in the audit record. A timeout or
+incomplete agent output is a failure unless a condition-independent harness
+fault proves the agent never received a valid task. Score outputs without
+condition labels. Count internal commands and implementation, model, test, and
+documentation maintenance rather than equating one wrapper call with total
+efficiency. Positive value requires at least 25-percent aggregate improvement,
+no scenario regression, all critical gates, and sufficiently stable variation;
+otherwise the result is inconclusive.
 
 Any critical correctness, judgment, authority, or mutation failure stops. A
 value or governability failure returns the owner choice between bounded
@@ -218,11 +266,12 @@ positive reviewed result proceeds to Human Acceptance.
 
 ### Keep the reusable result below the generalization threshold
 
-The method explains repeatable conversion and conformance steps, and the
-schema separates concerns in a way another experiment can evaluate. This is a
-reusable output with one proved consumer, not evidence of cross-process
-compatibility. No registry, plugin interface, arbitrary adapter API, schema
-stability promise, or installed distribution is added.
+The method explains repeatable conversion and conformance steps as reusable
+experimental guidance. The executable schema, vocabulary, model, validator,
+trace, and projection are checkpoint-specific. Another experiment may use the
+method as evidence but cannot claim executable compatibility. No registry,
+plugin interface, arbitrary adapter API, schema stability promise, or installed
+distribution is added.
 
 Reconsider a generalized compiler only after at least two or three useful real
 process implementations expose stable duplication or maintenance cost and a
@@ -239,7 +288,7 @@ rules or duplicating authority.
   and semantic change views.
 - **Document and location:** Add one focused source-maintainer guide under
   `docs/`, link it from `docs/README.md` only after the retention gate passes,
-  and keep generated reference views in the model's clearly marked generated
+  and keep the generated reference in the experiment's clearly marked derived
   subtree. Update `scripts/test-inventory.mjs` for retained tests.
 - **Action:** CREATE and UPDATE only for a retained positive experiment;
   otherwise remove user-facing and generated surfaces while preserving
@@ -275,9 +324,9 @@ rules or duplicating authority.
 - **Generated documentation may be treated as canonical** -> mark it derived,
   link canonical sources, fail on drift, and prohibit canonical-source edits
   in this change.
-- **The reusable schema may become a premature platform** -> include only the
-  primitives this process needs and require separate evidence and authority
-  for another consumer or compatibility promise.
+- **The checkpoint schema may be mistaken for a reusable platform** -> label it
+  checkpoint-specific and require separate evidence and authority for another
+  consumer, abstraction, or compatibility promise.
 - **Real-agent trials may be noisy or expensive** -> derive the smallest
   representative set from the complete model coverage, counterbalance and
   repeat trials, predeclare scoring, and bound conclusions to the tested

@@ -1,0 +1,449 @@
+# Plan Review: experiment-governable-checkpoint-interpreter
+
+## Preflight
+
+- **Entry provenance:** Automatic handoff from Change Initiate.
+- **Target:** Complete standalone plan at initiation working checkpoint
+  `9030810315d95c29af273b74668c2c5300319879`.
+- **Immutable run base:**
+  `5b320a5f972136c317208db4417cc0d9f2b2a61c`, which preserves the complete
+  superseded narrow inspection plan.
+- **Review baseline:** None. This replacement has a new capability, outcome,
+  requirements, design, and task set.
+- **Coverage:** `new`.
+- **Rigor:** Adversarial premise review. The plan proposes an executable
+  representation of consequential governance instructions, a new model and
+  projection boundary, evidence-derived parity claims, and retained agent and
+  owner judgment.
+- **Stage 1 mode:** One isolated read-only reviewer under the OpenSpec Explore
+  stance, as required for automatic new Adversarial Plan Review.
+- **Profile:** `stage-1-reviewer`; Producer `gpt-5.6-sol` medium recovered from
+  the current Codex rollout; selected and requested reviewer `gpt-5.6-sol`
+  high. The host did not expose the reviewer's actual configuration, so it is
+  recorded as unknown.
+- **Packet:** Current proposal, delta, design, tasks, adopted CLI packet and
+  disposition, canonical checkpoint procedure, change-boundary,
+  architecture, testing, documentation, research, and review standards,
+  distribution boundary, existing script/test architecture, and checkpoint
+  diff. Authoring conversation, private reasoning, unrelated deltas, full
+  history, and the superseded plan were excluded except for its immutable
+  recovery fact.
+- **Roadmap:** No active roadmap applies. The owner approved the informed
+  standalone replacement route.
+- **OpenSpec:** Version 1.8.0; Status reports planning complete and all 41
+  implementation tasks pending; strict validation passes.
+- **Overlap:** `9030810` is clean `HEAD`. Review depends on the frozen plan,
+  accepted checkpoint requirements, adopted packet, named standards, current
+  repository architecture, and structured OpenSpec output.
+- **Replacement effect:** The unimplemented
+  `experiment-checkpoint-operational-inspection` active tree was removed and
+  the adopted packet's disposition now points to this replacement. Its plan
+  remains recoverable at the immutable run base; no accepted spec,
+  implementation, or external state was removed.
+
+## Review Finding 1: Historical no-helper wording needs applicability clarification
+
+- **Stage 1 concern:** The plan adds a checkpoint shadow interpreter solely as
+  a new capability, while the accepted `governed-review` requirement for one
+  governed workflow run says the release shall not add a checkpoint helper or
+  Git wrapper. The plan neither includes that accepted requirement in its
+  source/applicability set nor decides whether the interpreter conflicts with
+  it.
+- **Stage 2 assessment:** The initial assessment accepted this concern, but
+  direct Update admission exposed a consequential distinction. The accepted
+  sentence is expressly scoped to “This release”: it preserves what the
+  earlier `prevent-published-checkpoint-amendment` release did not add. It does
+  not say that no separately approved future capability may ever test a
+  helper. The current Operations statement likewise says that *those
+  instructions* add no helper or executable enforcement; this experiment does
+  not change that source. The proposed capability is separately approved,
+  project-local, non-distributed, read-only, and unable to perform checkpoint
+  effects. It therefore leaves both accepted facts true. Strict validation
+  cannot make this judgment, so the plan must record and test the distinction.
+- **Disposition:** `no change` to accepted `governed-review`; clarification in
+  the current plan.
+- **Governing response:** Keep Modified Capabilities empty. Include the
+  historical accepted requirement and current Operations statement in the
+  applicability ledger, record why their subjects and effects remain
+  unchanged, and fail review if implementation changes the canonical
+  procedure or adds checkpoint mutation, distributed helper behavior, or
+  executable enforcement to those instructions.
+- **Affected surfaces:** Proposal evidence basis and exclusions, source and
+  applicability ledger, design compatibility explanation, tasks, archive
+  applicability, and distribution/no-mutation evidence.
+
+## Review Finding 2: Highest-consequence elements lack the complete source-anchor obligation
+
+- **Stage 1 concern:** The source-derivation requirement lists instructions,
+  inputs, observations, rules, transitions, judgment ports, stops, failures,
+  and terminals but omits authority ports, effect previews, and allowed or
+  prohibited effects.
+- **Stage 2 assessment:** Accepted. Other requirements and design text include
+  those elements, but the controlling source-and-conformance obligation does
+  not. That omission weakens the exact behavior the user asked to preserve.
+- **Disposition:** `plan correction`, owner confirmed; corrected by Change Update.
+- **Governing response:** Add authority ports, effect previews,
+  allowed/prohibited effects, and safe return/recovery behavior to the sourced
+  stable-ID, direct-case, conformance, semantic-diff, and coverage obligations.
+- **Affected surfaces:** New capability requirements, proposal Automated
+  Evidence 1-3, design model inventory, coverage ledger, and tasks 1-3 and 5.
+
+## Review Finding 3: Human adjudication could silently become a second normative source
+
+- **Stage 1 concern:** The plan keeps prose canonical but allows ambiguous or
+  silent source behavior to become executable after governed human
+  adjudication without requiring the canonical source itself to be corrected.
+- **Stage 2 assessment:** Accepted. A provenance-bearing human assertion may
+  resolve one invocation, but it cannot make ambiguous canonical instructions
+  unambiguous for future model execution. Encoding it would make the model
+  partly normative; refusing to encode it could leave the promised complete
+  model undeliverable.
+- **Disposition:** `plan correction`, owner confirmed; corrected by Change Update.
+- **Governing response:** Require consequential ambiguity to remain a blocking
+  unresolved port and follow the negative/revision route unless a separately
+  reviewed plan correction first updates the canonical prose or accepted
+  specification. After that correction, re-freeze source identities, rebuild
+  the affected oracle and ledger entries, and repeat affected conformance
+  evidence. An assertion alone never becomes executable policy.
+- **Affected surfaces:** Source-of-truth requirement, ambiguity scenario,
+  proposal evidence method, design oracle and migration rules, tasks 1.4-1.5,
+  failure route, and implementation sequencing.
+
+## Review Finding 4: The executable abstraction exceeds evidence from one consumer
+
+- **Stage 1 concern:** The plan mandates a reusable process schema, generic
+  node vocabulary, validator, several projections, semantic-diff machinery,
+  and multiple command surfaces after one consumer, despite the adopted
+  packet's two-or-three-implementation generalization threshold.
+- **Stage 2 assessment:** Accepted in part. Full SCXML, DMN, BPMN, and existing
+  engines remain more complex and do not supply project-specific provenance,
+  authority, no-mutation, and traceability controls. A ledger-only result is
+  too small to test the owner-approved executable-shadow hypothesis. A
+  checkpoint-specific decision model and pure shadow evaluator are the
+  credible simpler complete alternative. The owner separately requires the
+  conversion method to be a reusable output, so the method remains documented
+  and usable as experimental guidance, but this change must not accept or
+  imply a general executable schema or cross-process compatibility.
+- **Disposition:** `plan correction`, owner confirmed; corrected by Change Update.
+- **Governing response:** Make the executable schema, vocabulary, validator,
+  model, trace, and generated reference explicitly checkpoint-specific under
+  one cohesive experiment directory. Produce one generated human reference
+  containing the ordered procedure, necessary decision tables, flow,
+  judgment/authority map, source trace, and coverage sections. Keep semantic
+  change reporting only for consequential checkpoint model review. Preserve a
+  reusable human-governed conversion/conformance method as experimental
+  guidance and evidence, not a proved general compiler, stable rule interface,
+  accepted compatibility promise, registry, plugin system, or extension API.
+- **Affected surfaces:** Capability wording, schema and method requirements,
+  proposal impact, design paths and command surface, tasks 2-4, documentation,
+  maintenance evidence, Human Acceptance 2, and generalization trigger.
+
+## Review Finding 5: Central safety and supplied-evidence contracts are deferred
+
+- **Stage 1 concern:** The plan promises allowlisted non-mutating Git behavior
+  but leaves observation classes, containment, temporal snapshot rules,
+  resource limits, provenance binding, invalidation, redaction, and the effect
+  of unverifiable supplied assertions to implementation.
+- **Stage 2 assessment:** Accepted. The design names useful controls and
+  acknowledges that provenance proves form rather than truth, but these facts
+  determine whether an effect preview can be interpreted safely. They are
+  protected design meaning, not routine adapter choice.
+- **Disposition:** `plan correction`, owner confirmed; corrected by Change Update.
+- **Governing response:** Freeze before interpreter composition:
+  - exact read-only command classes for Git version, canonical root/bare
+    status, branch/HEAD/status snapshots, staged/unstaged names and diff-check
+    results, identity availability without values, branch/remote configuration,
+    mapped ref inventory, dependency/containment checks, and no other classes;
+  - fixed argv and environment controls disabling prompts, paging, optional
+    locks, hooks, external diff/helper execution, lazy retrieval, replacement
+    objects, file-system monitoring, and network operations;
+  - supported Git version and parser behavior, byte/output/time limits,
+    subprocess interception, sensitive-field redaction, and before/after state
+    identities;
+  - repeated relevant observations and final source/model/root/HEAD/status/
+    configuration revalidation before an effect preview, returning conflict on
+    mismatch while documenting ABA and post-return limits; and
+  - one evidence-packet contract binding kind, issuer role, exact target and
+    scope, observation or decision time, source locator or command class,
+    repository/model snapshot, invalidation condition, redaction, and response.
+    Shape validation never proves truth. Externally supplied observations,
+    judgments, or authority yield a visibly conditional trace unless their
+    canonical owner and verification obligations independently establish the
+    fact; they never yield an unconditional mutation permission.
+- **Affected surfaces:** Shadow requirement and scenarios, design adapters,
+  ports, trace semantics, privacy and failure handling, tasks 1.5, 2, 4, and 5,
+  Automated Evidence 2-4, and Human Acceptance interpretation.
+
+## Review Finding 6: Trial retention and the efficiency threshold permit selection bias
+
+- **Stage 1 concern:** The plan evaluates every “retained” trial and requires
+  two repetitions per condition but does not define objective invalidation,
+  attempted-trial accounting, timeouts, infrastructure failures, incomplete
+  results, estimator, variance, or when a 25-percent result is inconclusive.
+- **Stage 2 assessment:** Accepted. The pilot is descriptive rather than a
+  population-level statistical claim, but its retention decision still needs
+  a frozen reliable rule that cannot discard unfavorable treatment outcomes.
+- **Disposition:** `plan correction`, owner confirmed; corrected by Change Update.
+- **Governing response:** Before any trial, select at least four scenarios
+  covering an initial checkpoint, mixed dirt and judgment, a safe amendment
+  candidate, and an unsafe/required-stop path, with at least three fresh trials
+  per condition per scenario. Freeze condition-blind invalidation rules,
+  scheduled-attempt denominator, one-for-one replacement rules, timeout and
+  incomplete-output treatment, primary estimator, scenario aggregation,
+  variability/uncertainty report, and an inconclusive boundary. Preserve and
+  report every scheduled attempt; count timeouts and incomplete agent outcomes
+  as failures unless a condition-independent harness fault proves the agent
+  never received a valid task. Decide invalidation before condition unblinding,
+  retain invalid attempts in the audit record, and permit no post-result metric
+  or exclusion change. Require at least 25-percent aggregate improvement, no
+  scenario-level regression, all critical gates, and enough recorded
+  variability to distinguish the result reliably; otherwise record
+  inconclusive and do not retain on the value claim.
+- **Affected surfaces:** Automated Evidence 5, retention requirement, design
+  evaluation protocol, tasks 1.6 and 6, evidence record, limitations, and Human
+  Acceptance 2.
+
+## Simpler-complete-alternative result
+
+A documentation or ledger-only outcome is cheaper and may be a useful
+negative stopping result, but it cannot test executable transition behavior,
+drift, or interpreter-assisted agent outcomes. Full SCXML, DMN, BPMN, or an
+existing engine adds unrelated execution, expression, interchange, diagram,
+or dependency surfaces without supplying this project's authority and source
+traceability. The selected corrected alternative is therefore one
+checkpoint-specific ledger, closed decision model, pure shadow evaluator,
+versioned trace, one generated human reference, real-repository safety suite,
+and matched real-agent comparison, accompanied by reusable experimental
+conversion guidance but no generalized executable interface.
+
+## Archive applicability
+
+OpenSpec 1.8.0 reports seven ADDED requirements under the new capability and
+no `skip_specs` conflict. Direct comparison found that the accepted historical
+“This release” no-helper statement and current Operations “These instructions”
+statement remain true because this separately approved experiment changes
+neither subject and performs no checkpoint effect. The ledger and delivery
+must preserve and prove that applicability conclusion; any implementation
+that changes those subjects requires a plan correction and new direct
+comparison.
+
+A positive retained result may archive only after the corrected deltas,
+delivery, Change Review, and Human Acceptance all pass. A negative or
+inconclusive result cannot archive the current ADDED capability after merely
+deleting implementation; Change Update must withdraw or coherently reframe the
+delta and Plan Review must repeat applicability and strict validation.
+
+## Findings that survived challenge
+
+- The owner objective and core derive-shadow-prove-compare-retain/remove
+  outcome are coherent as one falsifiable experiment after the corrections.
+- Fresh-agent traces are correctly evidentiary rather than authoritative.
+- Building the ledger and independent expected traces before interpreter
+  composition, then using direct, pairwise, property, metamorphic, mutation,
+  real-repository, and real-agent checks is a credible anti-circularity method.
+- Existing Node test and disposable-repository patterns plus the agent
+  evaluation harness make the evidence technically feasible without relying
+  only on synthetic fixtures.
+- Project-local, no-distribution, no-fetch-in-shadow, no-push, no lifecycle
+  state, and recoverable removal materially reduce risk.
+- Plan completeness alone grants no implementation authority.
+
+## Consolidated Stage 2 result
+
+Findings 2–6 are material and blocking. Finding 1 requires a recorded
+applicability clarification but no accepted-spec mutation. Together they form one coherent correction
+that preserves the owner's core objective while narrowing the unproved
+executable abstraction and strengthening accepted-spec compatibility,
+source-of-truth integrity, authority/effect traceability, safety, and
+evaluation reliability.
+
+### Changed protected meaning
+
+- Record and test why the historical accepted release boundary and current
+  Operations no-helper statement remain unchanged by this separate no-effect,
+  project-local, non-distributed experiment.
+- Source and test authority ports, effect previews, allowed/prohibited effects,
+  and recovery behavior exactly like other model elements.
+- Never encode a consequential ambiguity until canonical prose or accepted
+  requirements are separately corrected, reviewed, and re-frozen.
+- Make executable machinery checkpoint-specific; retain the conversion method
+  as reusable experimental guidance without claiming a general executable
+  schema or compatibility.
+- Freeze the observation/evidence-packet, freshness, conditional-trace,
+  redaction, resource, and no-mutation contracts before interpreter
+  composition.
+- Replace discretionary “retained trial” handling with the exact attempted-run,
+  invalidation, minimum-scenario/repetition, estimator, uncertainty, and
+  inconclusive rules above.
+
+### Preserved protected meaning
+
+- Existing checkpoint prose remains canonical and unchanged by this
+  experimental change except for the explicit accepted-spec compatibility
+  clarification.
+- The first implementation is a read-only shadow interpreter that preserves
+  every retained agent and owner judgment and performs no checkpoint effect.
+- Human and machine views derive from one source-bound checkpoint model and
+  expose semantic drift with stable IDs.
+- The conversion/conformance method remains a reusable human-governed output,
+  but one consumer proves no general compiler or cross-process compatibility.
+- Controls use the exact checked-in workflow, treatment differs only by normal
+  experimental surfaces, and retention requires critical non-degradation plus
+  reliable predeclared efficiency improvement.
+- No implementation, canonical-model promotion, distribution, root CLI,
+  lifecycle control, telemetry, roadmap, release, deployment, push, or
+  publication authority is added.
+
+### Authority and route
+
+The correction changes protected plan meaning but not the accepted
+`governed-review` specification. The owner supplied “Proceed” after the exact
+correction and apparent-stop investigation, authorizing Change Update over the
+existing proposal, checkpoint-interpreter delta, design, tasks, and this review
+record, followed automatically by bounded Plan Review. No implementation
+follows without a separate owner instruction after the corrected plan is
+stable.
+
+## Current validation
+
+- `openspec status --change experiment-governable-checkpoint-interpreter
+  --json`: planning complete.
+- `openspec show experiment-governable-checkpoint-interpreter --json
+  --deltas-only`: seven ADDED requirements in one new capability; applicable
+  accepted-spec conflict identified by direct comparison.
+- `openspec validate experiment-governable-checkpoint-interpreter --strict
+  --json`: pass before correction.
+- Focused improvement-organization, OpenSpec feature-policy, and documentation
+  tests: 9/9 pass before correction.
+- `git diff --check`: pass before the review-record write.
+
+The plan is not stable or Apply-ready while these corrections remain pending.
+
+## Change Update result and Plan Review handoff
+
+The owner supplied `Proceed` after the correction packet and the apparent-stop
+investigation. Change Update therefore applied the authorized correction to
+the existing plan and returns this complete plan automatically to Plan Review;
+it does not authorize implementation.
+
+### Implemented finding labels
+
+- Finding 1: preserved the historical and current no-helper applicability
+  distinction in the proposal and retained it as a delivery boundary.
+- Finding 2: added authority ports, effect previews, allowed/prohibited
+  effects, and recovery behavior to source coverage and conformance scope.
+- Finding 3: made consequential ambiguity remain a blocking port until a
+  separately reviewed canonical-source or accepted-requirement correction is
+  re-frozen.
+- Finding 4: narrowed executable artifacts and compatibility claims to this
+  checkpoint while retaining only the conversion method as experimental human
+  guidance and consolidating the generated human reference.
+- Finding 5: froze the allowlisted observation classes, containment, evidence
+  packet, conditional-trace, redaction, freshness, revalidation, and
+  no-mutation obligations before interpreter composition.
+- Finding 6: froze the minimum scenarios and repetitions, attempt accounting,
+  invalidation, timeout/incomplete-output treatment, estimator,
+  uncertainty, regression, and inconclusive rules before trials.
+
+### Corrected paths and proof impact
+
+- **Changed paths:** `proposal.md`,
+  `specs/governable-checkpoint-interpreter/spec.md`, `design.md`, `tasks.md`,
+  and this `plan-review.md`.
+- **Invalidated claims:** the prior “pending correction” and “Apply-ready”
+  status; the earlier two-trial/discretionary-retention wording; and any
+  implication of a general executable schema or of human adjudication alone
+  making ambiguous policy executable.
+- **Preserved claims:** canonical prose remains unchanged; the change is
+  standalone and outside distribution; the model remains derived,
+  checkpoint-specific, read-only, and non-authoritative; no accepted
+  capability, roadmap meaning, implementation, external state, or checkpoint
+  effect was changed.
+- **Dependencies and limits:** implementation still depends on this plan
+  passing independent Plan Review, and all source identities, the ledger,
+  oracle, and conformance evidence must be re-frozen before interpreter
+  composition. Real-agent trials remain blocked until the synthetic safety
+  gates pass.
+
+### Update validation
+
+- `openspec validate experiment-governable-checkpoint-interpreter --strict
+  --json`: pass.
+- Focused improvement-organization, OpenSpec feature-policy, and
+  documentation tests: 9/9 pass.
+- `git diff --check`: pass.
+
+The exact return route is bounded Plan Review of the corrected complete plan.
+Execution remains prohibited until that review declares the plan stable and a
+separate owner instruction supplies execution authority.
+
+## Bounded Plan Review after Change Update
+
+The bounded re-review used the existing isolated Stage 1 packet and inspected
+only the authorized correction and its directly affected relationships. It did
+not dispatch another isolated reviewer: Change Update returns to
+context-integrated Stage 1 so the presiding reviewer can verify that the
+accepted correction resolves the recorded findings without reopening the
+whole plan.
+
+### Correction verification
+
+- Finding 1 requires no accepted-spec mutation. The historical requirement is
+  explicitly scoped to “this release,” while the current Operations statement
+  describes the existing written instructions. This separate project-local,
+  non-distributed, no-effect experiment changes neither subject. The proposal,
+  design, tasks, and review record now preserve and test that applicability.
+- Findings 2 and 3 are resolved: all consequence-bearing model elements are
+  source-anchored and consequential ambiguity remains blocking until a
+  separately reviewed canonical correction is re-frozen.
+- Finding 4 is resolved: the executable schema, vocabulary, command, and
+  compatibility claim are checkpoint-specific; only the documented
+  human-governed conversion method is reusable experimental guidance.
+- Finding 5 is resolved: the allowed observations, execution containment,
+  evidence-packet provenance, conditional assertion, freshness, redaction,
+  final revalidation, and no-mutation contracts are normative and scheduled
+  before interpreter composition.
+- Finding 6 is resolved: the protocol now requires four named scenario
+  classes, at least three fresh trials per condition per scenario,
+  condition-blind attempt accounting, predeclared exclusions, uncertainty,
+  no scenario regression, and an inconclusive outcome when reliability is
+  insufficient.
+
+The bounded coherence pass found one newly introduced internal mismatch: the
+design named three command modes while tasks named four. The design was
+corrected to include `semantic-diff`; no protected meaning changed.
+
+### Archive and evidence-acceptance preview
+
+The change still contains seven ADDED requirements under one new capability
+and no MODIFIED requirement whose accepted scenarios could be lost. Direct
+applicability review found no accepted counterpart that this change silently
+replaces. The negative route remains withdrawal or reframing; archive may not
+promote an interpreter that fails the predeclared safety, conformance,
+quality, consistency, or efficiency gates.
+
+The plan now defines admissible evidence, provenance, freshness and
+invalidation, independent expected-trace oracles, source/model/projection
+drift checks, synthetic safety gates, and real-agent outcome gates. Automated
+Evidence Acceptance is therefore reviewable without inventing criteria during
+execution. Human Acceptance remains a later explicit owner decision after
+Change Review.
+
+### Stage 2 disposition
+
+No unresolved critical or blocking defect remains in the corrected planning
+artifacts. The presiding review accepts the isolated review's six finding
+labels, the recorded dispositions, and the verified corrections. Subject to
+the current validation below, the plan is stable and Apply-ready. This result
+authorizes no implementation by itself.
+
+### Final validation
+
+- Planning status: complete.
+- Strict validation of all active and accepted OpenSpec content: pass.
+- Focused improvement-organization, OpenSpec feature-policy, and
+  documentation tests: pass.
+- Whitespace/error check: pass.
+
+Plan Review is complete. The next permitted lifecycle action is a separately
+authorized Change Execute invocation for this exact stable plan.
