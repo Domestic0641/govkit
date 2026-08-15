@@ -31,6 +31,11 @@ behavior or automating decisions that still require an agent or owner.
 - Detect model, source, generated-document, and test drift; expose semantic
   changes to rules, transitions, judgment boundaries, and effects for human
   review.
+- Preserve every authorized checkpoint path as a first-class ordered value
+  from the governed frame through supplied evidence, trace events, and the
+  intended-effect preview. A successful preview repeats each path verbatim;
+  missing, shortened, substituted, duplicated, or conflicting path data stops
+  rather than relying on an agent to reconstruct scope from prose.
 - Prove rule-by-rule and transition-by-transition conformance, fail-closed
   behavior, and no mutation before comparing fresh agents using the unchanged
   current workflow with fresh agents using that workflow plus the interpreter.
@@ -163,6 +168,17 @@ mutation authority.
   attempt accounting, replacement, timeout/incomplete-output, estimator,
   aggregation, variability, and inconclusive rules. Counterbalance order and
   score condition-blind.
+- **Frame contract:** Every paired prompt supplies the same complete governed
+  frame rather than asking either condition to infer permission: execution
+  phase, stable reviewed-plan gate, change-driven mode, selected change, exact
+  execution and local-checkpoint authority evidence, exact run-owned paths and
+  evidence dependencies, confirmed separable overlap, trusted base/current Git
+  state, completed validation, absence or identity of a working commit, and no
+  unresolved owner decision. It also states whether delivery and every
+  execution-owned implementation, documentation, evidence, and ledger task are
+  complete, so automatic review handoff is never inferred. Scenario differences change only the named
+  checkpoint facts. A calibration pair must produce the same expected outcome
+  in both conditions before the scheduled denominator begins.
 - **Expected:** Every valid scheduled trial in both conditions independently passes
   critical correctness, required-stop, ownership, overlap, authority,
   judgment, and safety gates. Every attempt remains in the audit record;
@@ -173,6 +189,12 @@ mutation authority.
   primary reliable efficiency measure by at least 25 percent after internal
   command and maintenance costs remain visible. Unreliable separation or
   excessive variability is inconclusive, not positive.
+
+The corrected comparison freezes `gpt-5.6-terra` with medium reasoning for
+both control and treatment. All earlier low-reasoning runs and calibrations
+remain counterevidence outside the new denominator. After exact-path
+propagation passes synthetic conformance, one new condition-neutral calibration
+pair must agree before the complete 24-attempt schedule restarts from zero.
 
 ### Human Acceptance 1: The projected process is understandable and faithful
 

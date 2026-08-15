@@ -492,3 +492,57 @@ observations, and the failed attempted-write counterevidence remain preserved.
 
 The exact return route is bounded Plan Review of this correction. Execution
 remains stopped until that review declares the corrected plan stable.
+
+## Benchmark-frame correction after the second trial stop
+
+The corrected implementation passed its complete synthetic gate, but the next
+real-agent schedule stopped after four attempts when one canonical-only control
+treated the initial scenario's stipulated readiness and authority as
+insufficient and did not reach the expected create preview. The owner selected
+the bounded correction that freezes a complete governed frame rather than
+changing the oracle to expect a stop.
+
+The correction requires byte-identical frame packets and task text for both
+conditions, real disposable matched repository pairs, explicit values for
+every governance field needed by the checkpoint outcome, and one unscored
+calibration pair before the scheduled denominator begins. The earlier four
+attempts remain counterevidence and are excluded from the future estimator for
+both conditions because they lacked the now-required complete packet and
+disposable pairs; their control failure is not erased or reclassified as a
+pass.
+
+This preserves the objective: compare interpretation efficiency for an
+already-qualified checkpoint, not willingness to infer missing permission.
+Canonical behavior, safety, judgment, authority, model scope, retention
+threshold, attempt accounting, and no-mutation boundaries remain unchanged.
+The exact authorized sequence is Change Update → bounded Plan Review → matched
+fixture and calibration evidence → restarted schedule from zero.
+
+## Exact-path treatment correction after the final scheduled stop
+
+The final corrected schedule stopped after 14 of 24 attempts when one
+treatment answer selected the correct safe-amend outcome but replaced two
+authorized paths with nonexistent shorthand. Read-only diagnosis found the
+complete paths in the governed frame, while the modeled effect and operational
+envelope carried only the prose phrase `exact owned paths`. The experiment
+therefore tested agent reconstruction where it intended to test preservation
+of already-qualified scope.
+
+The owner authorized a bounded correction that keeps the ordered authorized
+path list first-class and verbatim through evidence, trace, and intended-effect
+output, fails closed on every path-fidelity mismatch, and adds complete
+synthetic proof before any new agent comparison. The owner selected
+`gpt-5.6-terra` with medium reasoning symmetrically. Because that configuration
+differs from the earlier Terra-low runs, all prior attempts and calibrations
+remain counterevidence outside a new estimator.
+
+Changed protected meaning is limited to the treatment data contract and frozen
+evaluation configuration. The canonical workflow, checkpoint outcome, retained
+judgment and authority, read-only boundary, four scenarios, critical gates,
+condition-blind scoring, 25-percent threshold, non-distribution, and
+checkpoint-specific scope remain unchanged. The authorized sequence is Change
+Update → bounded Plan Review → resumed Change Execute for exact-path
+implementation and synthetic proof → new matched pairs and calibration → full
+24-attempt schedule restarted from zero. No implementation, trial, retention,
+acceptance, archive, distribution, push, or publication authority is supplied
+by this record.

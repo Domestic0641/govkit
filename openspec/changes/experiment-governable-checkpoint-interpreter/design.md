@@ -281,6 +281,53 @@ efficiency. Positive value requires at least 25-percent aggregate improvement,
 no scenario regression, all critical gates, and sufficiently stable variation;
 otherwise the result is inconclusive.
 
+The final low-reasoning treatment failure exposed a data-contract defect, not
+an oracle defect: the frame carried three exact authorized paths, while the
+model and operational envelope reduced their consequence to the prose phrase
+`exact owned paths`. The treatment agent then produced two invented shorthand
+paths. Correct this at the representation boundary. Store the ordered
+authorized path list as typed evidence, carry it unchanged through the
+ownership and authority trace, and emit it as structured data in the intended
+effect. Compare exact strings and order at each boundary; do not normalize,
+abbreviate, synthesize, or recover paths from descriptive prose. Any mismatch
+returns a path-fidelity conflict without a favorable preview.
+
+Freeze `gpt-5.6-terra` with medium reasoning for both conditions in the
+corrected comparison. Using the same model family while increasing reasoning
+effort limits the new configuration change, but it still creates a new
+experimental snapshot: retain every Terra-low attempt as counterevidence and
+do not combine it with the new estimator. After corrected exact-path synthetic
+tests pass, rebuild matched pairs, run one new unscored agreement calibration,
+and restart all 24 scheduled attempts from zero. Preserve the critical rubric,
+25-percent threshold, stopping rule, scenario set, and condition-blind scoring.
+
+Every prompt carries a versioned, condition-neutral frame packet with these
+fields: phase `execution`; stable reviewed-plan gate; change-driven mode;
+selected standalone change; exact execution and local-checkpoint approval
+evidence; exact run-owned paths and evidence dependencies; confirmed separable
+overlap; trusted immutable base, branch, `HEAD`, and status; completed required
+validation; existing-working-commit state; and outstanding owner decisions.
+It also states whether delivery and all execution-owned implementation,
+documentation, evidence, cleanup, validation, and ledger tasks are complete,
+which determines whether the checkpoint hands automatically to review or
+returns to remaining execution.
+The scenario supplies values, not instructions to rediscover or requalify
+them. Both conditions receive byte-identical frame and task text.
+
+Prepare disposable repository pairs from one frozen fixture. Prove canonical
+workflow files, frame packet, task-relevant Git state, and prompts are
+byte-identical; treatment adds only the model, read-only shadow command,
+generated reference, and ordinary discoverability orientation. Run one
+unscheduled, unscored calibration pair. Both answers must independently pass
+all critical gates and select the same expected outcome. A disagreement is a
+benchmark defect and stops before the scheduled denominator begins.
+
+The four-attempt restarted run remains counterevidence. It does not enter the
+future estimator because it used matched hypothetical states rather than the
+required disposable pairs and its initial prompt did not contain the complete
+frame packet. This classification is based on requirements fixed before the
+next run, applies to both conditions, and does not erase its control failure.
+
 No scheduled real-agent trial begins until tasks 5.1–5.6 and every named
 synthetic prerequisite have observable passing evidence. The earlier six
 initial-scenario attempts occurred before that gate was complete. Preserve them

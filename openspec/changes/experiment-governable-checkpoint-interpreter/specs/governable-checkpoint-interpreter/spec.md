@@ -107,6 +107,12 @@ operations. No other command class SHALL execute.
 Every supplied evidence item SHALL bind its kind, issuer role, exact target and
 scope, observation or decision time, source locator or command class,
 repository and model snapshot, invalidation condition, redaction, and response.
+The authorized checkpoint path list SHALL remain an ordered first-class value
+through evidence validation, judgment and authority trace events, and every
+intended-effect preview. A favorable preview SHALL repeat each authorized path
+verbatim and SHALL NOT replace a path with shorthand, an alias, a summary, or
+an inferred equivalent. Missing, substituted, duplicated, or conflicting path
+values SHALL stop before a favorable preview.
 Shape and provenance validation SHALL NOT be presented as proof that an
 assertion is true. The interpreter SHALL repeat relevant observations and
 revalidate source, model, root, `HEAD`, status, and configuration before an
@@ -134,7 +140,12 @@ reference.
 #### Scenario: Complete inputs reach an intended effect
 
 - **WHEN** all required observations, judgments, and authority inputs are current, consistent, and provenance-bearing
-- **THEN** the interpreter emits the complete deterministic trace and intended-effect preview without performing that effect
+- **THEN** the interpreter emits the complete deterministic trace and intended-effect preview, including the ordered verbatim authorized paths, without performing that effect
+
+#### Scenario: Authorized paths lose exact fidelity
+
+- **WHEN** an authorized path is missing, shortened, substituted, duplicated, or conflicts between the governed frame, evidence, trace, and intended-effect preview
+- **THEN** the interpreter stops before a favorable preview and identifies the exact path-fidelity conflict
 
 #### Scenario: Operational discovery cannot reach a writer
 
@@ -238,6 +249,25 @@ record. Timeout or incomplete output SHALL count as failure unless a
 condition-independent harness fault proves the agent never received a valid
 task, and invalidation SHALL be decided before condition unblinding.
 
+The corrected comparison SHALL use `gpt-5.6-terra` with medium reasoning for
+both control and treatment. A configuration change SHALL invalidate
+comparability with the new denominator. Earlier runs under low reasoning SHALL
+remain preserved as counterevidence and SHALL NOT be rescored or silently
+carried into the corrected estimator.
+
+Each paired scenario SHALL provide an identical complete governed frame to
+both conditions, including execution phase, stable reviewed-plan gate, mode,
+selected change, exact execution and local-checkpoint authority evidence,
+run-owned paths and evidence dependencies, overlap disposition, trusted base
+and current Git state, validation state, working-commit state, and outstanding
+owner-decision state, plus whether delivery and every execution-owned task are
+complete. Neither condition SHALL be scored on inferring a missing
+frame field. Matched disposable repository pairs SHALL prove canonical workflow
+and task-relevant state identity. One unscheduled calibration pair SHALL reach
+the same frozen expected outcome in both conditions before scheduled attempts
+begin; disagreement returns to benchmark correction without entering the
+denominator.
+
 Retention SHALL additionally require no worse omissions, corrections, or
 cross-trial agreement, no scenario-level regression, and at least a 25-percent
 aggregate improvement in the one reliable primary efficiency measure selected
@@ -253,6 +283,12 @@ SHALL remain preserved as counterevidence but SHALL NOT enter the scheduled
 estimator. After a command-boundary or protocol correction, the complete
 counterbalanced schedule SHALL restart from zero under one corrected frozen
 snapshot rather than continuing a partially exposed condition.
+
+After a treatment presentation or model-consumption defect, the corrected
+synthetic gate SHALL prove verbatim authorized-path propagation through the
+complete treatment output. One new unscored, condition-neutral calibration
+pair SHALL then agree on the frozen outcome and exact paths before a new
+scheduled denominator begins.
 
 #### Scenario: Every retention gate passes
 
