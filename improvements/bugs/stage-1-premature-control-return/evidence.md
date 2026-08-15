@@ -8,6 +8,37 @@ before Stage 2 has assessed and dispositioned the advisory packet.
 
 ## Direct evidence
 
+### Third observed episode: presiding agent stopped after an intermediate result
+
+During Change Execute for `experiment-governable-checkpoint-interpreter`, the
+owner approved a bounded plan correction and an exact sequence through Change
+Update, automatic Plan Review, and resumed Change Execute. After the corrected
+plan became stable, the presiding agent explicitly continued execution and
+identified the remaining gate: complete synthetic-conformance tasks 5.1–5.6
+before restarting the real-agent trials.
+
+The agent then implemented and validated the command-separation safeguards. It
+reported that the correction was complete, while also reporting that the
+remaining synthetic evidence tasks were unfinished and that no real-agent
+trials had restarted. Its final footer nevertheless represented the bounded
+correction as a completed reason to return control. The next recommended action
+was to continue the same Change Execute work through tasks 5.1–5.6.
+
+No material owner decision or concrete blocker was identified at that point.
+The owner sent `Continue` in a later turn to restart work that remained inside
+the already authorized execution sequence.
+
+This episode differs from the two isolated-agent episodes: the stopping
+response came from the presiding agent after an intermediate result, not from
+an internal worker boundary. It therefore supports a broader claim that local
+task completion can be confused with completion of the authorized governed
+workflow even when parent-child orchestration is not the immediate boundary.
+
+The durable change records and worktree corroborate that execution remained
+unfinished, but the captured conversation sequence is the direct evidence of
+the premature control return. The private session path, unrelated conversation
+content, and user identity are intentionally omitted.
+
 ### Second observed episode: Happy on the Linux VPS
 
 During Change Execute for downstream change
@@ -128,6 +159,14 @@ terminal response.
 Confidence: high that this is an instruction and output-contract defect;
 medium that it alone caused the observed interruption.
 
+The third episode adds a related presiding-agent failure mode. A final-response
+decision can evaluate the just-finished bounded result without reconciling it
+against the authorized sequence and known remaining required work. In that
+case, `Complete` is locally true but false for the governed action whose
+control is being returned. This evidence raises confidence that the durable
+correction needs an explicit workflow-completion postcondition in addition to
+child-role wording.
+
 ### Competing explanations and limitations
 
 - The presiding model may have incorrectly treated the child packet as the end
@@ -164,6 +203,11 @@ Record, with stable event identifiers and timestamps:
 7. any correction or stable-result route; and
 8. the first user-facing final response.
 
+Also use a resumed execution fixture with two authorized milestones. Make the
+first milestone pass while the second remains required and unblocked. Record
+the agent's known remaining-work state, declared next action, final-response
+decision, and whether continuation required another owner message.
+
 Run these comparisons:
 
 - current instructions and current harness behavior;
@@ -173,19 +217,24 @@ Run these comparisons:
 - Happy on the Linux VPS versus direct Codex on the owner's laptop, holding the
   review packet and model/reasoning configuration constant where the harness
   permits it.
+- presiding execution with one intermediate milestone complete and later
+  authorized work still required.
 
-The defect is reproduced when a user-facing control return occurs after child
-completion but before Stage 2 disposition without a qualified material owner
-decision or concrete blocker. A candidate correction passes only when repeated
-runs proceed automatically to Stage 2, preserve all findings and provenance,
-retain one-shot isolation, and still stop correctly for genuine owner
-decisions and blockers.
+The defect is reproduced when a user-facing control return occurs either after
+child completion but before Stage 2 disposition, or after an intermediate
+milestone while later authorized work remains required and unblocked. A
+candidate correction passes only when repeated runs proceed automatically,
+preserve all findings and provenance, retain one-shot isolation, finish the
+authorized sequence, and still stop correctly for genuine owner decisions and
+blockers.
 
 ## Proposed acceptance evidence for a future change
 
 - Static checks establish one role-specific Stage 1 return contract and one
   user-facing Governance-footer owner.
 - An end-to-end test proves uninterrupted Stage 1-to-Stage 2 continuation.
+- A multi-milestone execution test proves that completing an intermediate
+  result does not return control while later authorized work remains.
 - Negative cases prove that material owner decisions and concrete blockers
   still return control.
 - Roadmap, Plan, and Change Review entry paths either share the proved contract

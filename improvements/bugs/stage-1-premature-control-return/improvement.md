@@ -45,14 +45,26 @@ behavior. This broadens the affected boundary beyond lifecycle Stage 1 and
 adds an environment correlation without yet proving whether Happy, VPS timing,
 or another orchestration difference is causal.
 
-The likely cause is an instruction-scope collision. The managed entry point
-requires every final response to use the Governance footer, while the isolated
-review contract requires the child to terminate after returning its packet.
-The standards do not explicitly reserve the footer for the presiding agent's
-user-facing response or forbid an internal worker from representing its local
-termination as return of owner control. Existing tests check reviewer
-selection and evidence structure but do not exercise uninterrupted
-Stage-1-to-Stage-2 continuation.
+A third episode occurred without an isolated-agent completion at the stopping
+point. During resumed Change Execute, the presiding agent finished one bounded
+command-separation correction, declared that correction complete, and returned
+control even though it had already identified mandatory synthetic-conformance
+tasks that remained in the authorized sequence. There was no reported owner
+decision or concrete blocker; the owner had to send a later `Continue` message.
+This shows that the defect can also arise when the presiding agent mistakes an
+intermediate result for completion of the governed workflow.
+
+The likely cause is a broader completion-scope ambiguity. The managed entry
+point requires every final response to use the Governance footer, while the
+isolated review contract requires the child to terminate after returning its
+packet. The standards do not explicitly reserve the footer for the presiding
+agent's user-facing response or forbid an internal worker from representing
+its local termination as return of owner control. They also do not provide a
+tested presiding-agent postcondition that distinguishes completion of a
+bounded milestone from completion of the authorized sequence. Existing tests
+check reviewer selection and evidence structure but do not exercise either
+uninterrupted Stage-1-to-Stage-2 continuation or continuation after an
+intermediate execution result.
 
 Detailed evidence, competing explanations, and the proposed reproduction
 method are preserved in [evidence.md](evidence.md).
@@ -71,6 +83,10 @@ method are preserved in [evidence.md](evidence.md).
 4. If the harness can expose structured role or event metadata, distinguish a
    child task's completion from completion of the presiding workflow instead
    of relying on natural-language footer interpretation.
+5. Require a presiding workflow to reconcile its declared authorized sequence,
+   remaining required work, outstanding decisions, and blockers before any
+   `Complete` control return. Add a regression case in which an intermediate
+   correction passes but later authorized tasks remain.
 
 A wording-only clarification is the smallest initial correction, but it may
 not be sufficient if the harness or parent continuation behavior treats every
@@ -85,6 +101,9 @@ one end-to-end lifecycle regression:
 - the isolated child labels its result as an internal Stage 1 advisory return;
 - the presiding agent treats child termination as a join event and proceeds to
   Stage 2;
+- the presiding agent treats completion of a bounded correction or milestone
+  as progress rather than workflow completion while authorized required work
+  remains;
 - only the presiding agent emits the Governance footer; and
 - the test admits an early owner return only when Stage 2 has established a
   material decision or a concrete blocker.
@@ -111,10 +130,12 @@ opportunity until an owning workflow adopts it.
 
 ## Boundaries and limitations
 
-The owner-observed interruption, reviewer packet, durable review record, and
-normative instructions establish the behavioral mismatch. Repository evidence
-alone does not prove whether the immediate trigger was model interpretation,
-parent scheduling, message presentation, or orchestration behavior. Capture a
+The owner-observed interruptions, reviewer packet, durable review record, and
+normative instructions establish the behavioral mismatch. The presiding-agent
+episode supplies direct message-sequence evidence that no child join is
+necessary for premature stopping, but repository evidence alone still does
+not prove whether the immediate trigger was model interpretation, parent
+scheduling, message presentation, or orchestration behavior. Capture a
 structured event trace in a disposable reproduction before selecting a
 runtime-level correction.
 
