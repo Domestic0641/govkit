@@ -546,3 +546,283 @@ implementation and synthetic proof → new matched pairs and calibration → ful
 24-attempt schedule restarted from zero. No implementation, trial, retention,
 acceptance, archive, distribution, push, or publication authority is supplied
 by this record.
+
+## Mandatory interpreter-consumption correction after removal rejection
+
+The completed removal reached passing Change Review, but Human Acceptance did
+not occur. The owner rejected removal after clarifying the original objective:
+replace agents' direct interpretation of the long checkpoint procedure with a
+deterministic CLI result. The prior treatment exposed an optional interpreter
+through ordinary discovery, and its failed agent did not consume the correct
+structured effect preview. That result validly failed the frozen treatment but
+does not test mandatory deterministic consumption cleanly.
+
+Stage 2 classifies the response as a plan correction within this standalone
+change. It restores the prior behavioral delta and experimental plan, removes
+the behavior-preserving `skip_specs` classification, and changes the treatment
+contract from optional discovery to mandatory operational invocation and
+versioned decision-packet consumption. The packet becomes the exclusive source
+for deterministic outcome, exact repository-relative paths, unresolved port or
+stop, intended-effect preview, limitations, and immediate lifecycle owner.
+Agents and owners retain only the judgments and authority assigned to explicit
+blocking ports; the CLI grants no permission and performs no checkpoint effect.
+
+Preserved protected meaning includes canonical prose authority,
+checkpoint-specific/non-distributed scope, structurally read-only operation,
+separate writing maintenance tooling, exact path fidelity, fail-closed stale or
+conflicting inputs, the four scenarios, critical gates, condition-blind
+accounting, symmetric Terra-medium configuration, the 25-percent threshold,
+and explicit Human Acceptance. Every previous attempt, failure, stopped run,
+removal decision, and removal delivery remains counterevidence outside a new
+estimator.
+
+The affected planning and record paths are `.openspec.yaml`, `proposal.md`,
+`specs/governable-checkpoint-interpreter/spec.md`, `design.md`, `tasks.md`,
+`evidence.md`, and this review record. The restored implementation, synthetic
+proof, mandatory integration, calibration, and full 24-attempt restart are
+future delivery obligations and are not performed by Change Update. The owner
+confirmed the exact correction by selecting “Reject removal and update.” The
+authorized sequence is Change Update → Plan Review; only a stable Plan Review
+may determine whether prior execution authority remains sufficient for Change
+Execute remediation and return to Change Review.
+
+Archive-applicability comparison under OpenSpec 1.8.0 reports eight coherent
+`ADDED` requirements for the restored new
+`governable-checkpoint-interpreter` capability and no accepted capability
+counterpart to modify or replace. The eighth requirement is the mandatory
+decision-packet consumption contract. The accepted historical statement that
+its earlier release added no checkpoint helper and the current Operations
+statement that those instructions add no helper remain true: this experiment
+changes neither subject, remains project-local and non-distributed, and performs
+no checkpoint effect. Removing `skip_specs` and restoring the delta is
+therefore the correct current classification. Plan Review must repeat this
+direct comparison before declaring the plan stable.
+
+## Plan Review of mandatory interpreter consumption
+
+### Preflight
+
+- **Entry provenance:** Automatic handoff from Change Update working checkpoint
+  `9e0b6961d559d190664501f1f1aa3332e236b363`.
+- **Target:** Complete standalone plan for
+  `experiment-governable-checkpoint-interpreter`; OpenSpec reports all four
+  schema artifacts complete and 58 delivery tasks pending.
+- **Immutable run base:** Reviewed-removal checkpoint
+  `826cc10d7829b9cc9bf10b992b20fd2308774700`.
+- **Review baseline:** Stable pre-removal interpreter plan `f7bf32e`, with
+  later exact-path implementation and evidence at `ad22bdc` consulted only
+  where a current claim depends on them.
+- **Changed protected meaning:** Restore the experimental capability and replace
+  optional treatment discovery with mandatory operational invocation and
+  versioned decision-packet consumption.
+- **Preserved meaning:** Canonical prose authority, explicit judgment and
+  authority ports, read-only/checkpoint-specific/non-distributed operation,
+  exact path fidelity, fail-closed evidence, four scenario classes, symmetric
+  Terra-medium configuration, condition-blind scoring, 25-percent threshold,
+  and explicit Human Acceptance.
+- **Changed paths:** `.openspec.yaml`, `proposal.md`,
+  `specs/governable-checkpoint-interpreter/spec.md`, `design.md`,
+  `tasks.md`, `evidence.md`, and this record.
+- **Coverage:** `effectively new`. The prior plan is reconstructable, but
+  restoring the removed experiment and changing its core agent/CLI interaction
+  invalidates the prior treatment and comparative-proof assumptions.
+- **Rigor:** Deep challenge because packet consumption interacts
+  consequentially with authority, freshness, exact scope, lifecycle routing,
+  benchmark validity, and the owner's replacement objective.
+- **Stage 1 mode:** One isolated read-only reviewer under the OpenSpec Explore
+  stance.
+- **Profile:** Producer `gpt-5.6-sol` medium recovered from current Codex
+  rollout; selected and requested reviewer `gpt-5.6-sol` high. The host did
+  not expose the reviewer's actual configuration, so it is recorded as unknown.
+- **Packet:** Current plan, `f7bf32e..9e0b696` plan diff, exact-path failure
+  and removal-rejection evidence, canonical governance/checkpoint sources, and
+  applicable architecture, review, evidence, documentation, boundary, and
+  operations standards. Authoring conversation, private reasoning, unrelated
+  deltas, and full history were excluded.
+- **OpenSpec and overlap:** Installed 1.8.0 preflight and strict validation
+  pass; `HEAD` is clean and unpublished with no dependent commit.
+
+### Review Finding 1: Mandatory invocation has no exact integration surface
+
+The plan requires an ordinary mandatory treatment integration while excluding
+canonical workflow mutation, but it names no file, precedence rule, discovery
+path, invocation sequence, or failure behavior. Execution could therefore
+recreate optional discovery or add a test-only answer recipe.
+
+**Stage 2 disposition:** Accept as a blocking plan defect. Recommend one
+treatment-only root `AGENTS.md` experimental overlay whose sole consequential
+instruction requires the read-only operational command, supplies or locates the
+qualified frame packet, requires current decision-packet propagation, and
+stops on failure. The control retains the canonical root instructions; the
+declared overlay is the experimental intervention, not an expected-answer
+recipe or canonical/distributed mutation. Tasks and evidence must prove normal
+agent discovery, precedence, exact invocation, retention/removal handling, and
+absence of outcome-specific hints.
+
+### Review Finding 2: Packet identity does not bind all consequential inputs
+
+Source, model, and repository identities alone cannot distinguish two packets
+with different governed frames, ordered paths, evidence, authority responses,
+or invocation state.
+
+**Stage 2 disposition:** Accept as a blocking plan defect. Require canonical
+serialization and a packet digest binding schema/invocation version, complete
+governed frame, ordered paths, evidence and port-response identities,
+source/model identities, exact repository snapshot, freshness and invalidation
+conditions, and every consequential output field. Add replay, cross-frame,
+response-substitution, and same-repository/different-authority tests.
+
+### Review Finding 3: Absence of private reinterpretation is not observable
+
+Invocation plus matching output can prove faithful propagation but cannot prove
+that an agent did no private recomputation. The adopted improvement evidence
+already limits claims about private reasoning.
+
+**Stage 2 disposition:** Accept and narrow the observable claim. Require
+mandatory invocation, no task-directed canonical-source rereading after the
+integration surface is loaded, and unchanged propagation of consequential
+packet fields. Record that private recomputation cannot be excluded. A positive
+result supports operational replacement under the tested integration, not a
+claim about inaccessible reasoning.
+
+### Review Finding 4: Exposed scenarios cannot provide independent confirmation
+
+Successive corrections were designed from failures in the same four scenario
+classes and instances. Fresh contexts remove participant carryover but not
+developer overfitting.
+
+**Stage 2 disposition:** Accept as a blocking comparative-proof defect. Keep
+the exposed instances as regression and unscored calibration evidence. Before
+implementation, derive and seal condition-blind holdout instances from
+untouched coverage-ledger branches. Use only those sealed instances for the
+new scored denominator, retain the same critical gates and threshold, and
+preserve every earlier run outside the estimator.
+
+### Review Finding 5: Reset tasks do not map preserved versus invalidated proof
+
+Removing implementation makes restoration tasks pending, but it does not by
+itself invalidate unchanged source, ledger, oracle, and historical observation
+claims. Repeating everything would waste evidence; silently reusing everything
+would overstate freshness.
+
+**Stage 2 disposition:** Accept as a blocking evidence-plan defect. Add one
+recovery/applicability task that hash-compares restoration from `ad22bdc`,
+maps every preserved and invalidated claim with provenance, reuses unchanged
+evidence only when its inputs and assumptions match, and reruns packet,
+integration, lifecycle-owner, holdout, and value evidence affected by mandatory
+consumption.
+
+### Review Finding 6: Human Acceptance does not exercise mandatory consumption
+
+The current labels cover projected documentation and the retention decision,
+but neither requires a person to observe the new central interaction.
+
+**Stage 2 disposition:** Accept as a blocking acceptance-plan defect. Extend
+Human Acceptance 2 with one representative hands-on treatment invocation that
+shows overlay discovery, packet identity, exact consequential fields,
+unresolved-port behavior, non-authority messaging, lifecycle owner, and
+acceptable interaction overhead.
+
+### Consolidated Stage 2 result and exact owner decision
+
+The six findings form one coherent correction to the approved
+mandatory-consumption direction. They preserve the interpreter architecture and
+owner objective while making the integration implementable, its identity
+replay-safe, its claims observable, its value evidence less overfit, its proof
+reuse explicit, and its acceptance meaningful.
+
+The proposed protected correction is:
+
+1. use one treatment-only root `AGENTS.md` experimental overlay as the exact
+   mandatory invocation and packet-consumption surface;
+2. bind one canonical decision-packet digest to all consequential inputs,
+   identities, invalidation conditions, and outputs;
+3. claim and measure observable invocation, absence of task-directed source
+   rereading, and exact field propagation while preserving the private-reasoning
+   limitation;
+4. reserve exposed cases for regression/calibration and score only sealed
+   condition-blind holdout instances;
+5. add a hash/provenance applicability map for restored versus invalidated
+   evidence; and
+6. add one hands-on mandatory-consumption Human Acceptance observation.
+
+Affected plan surfaces are the proposal, restored delta, design, tasks,
+evidence, and this review record. `.openspec.yaml` remains without
+`skip_specs`. Implementation, canonical sources, accepted specifications,
+distribution, archive, push, and publication remain excluded. If the owner
+approves this exact package, the authorized sequence is Change Update → Plan
+Review. Stable review would still require separately qualified Change Execute
+authority.
+
+**Disposition:** Pending owner decision. No plan mutation or execution is
+authorized while the exact correction remains unconfirmed.
+
+### Owner decision and Change Update return
+
+The owner replied “Continue” directly to the consolidated six-part correction.
+Change Update applied that exact package across the proposal, delta, design,
+tasks, evidence, and this record:
+
+- the treatment-only root `AGENTS.md` overlay is the exact mandatory
+  integration surface and contains no expected answer;
+- canonical packet serialization and SHA-256 identity bind the complete frame,
+  evidence, port responses, repository/model/source state, invalidation
+  conditions, and consequential outputs;
+- the proof claim is limited to observable discovery, invocation,
+  task-directed source-read absence, and exact field propagation, with private
+  reasoning explicitly unobservable;
+- exposed instances are regression/calibration inputs and four sealed
+  condition-blind holdouts own the scored denominator;
+- restoration begins with a hash/provenance applicability map and repeats only
+  invalidated proof; and
+- Human Acceptance includes one hands-on mandatory-consumption interaction.
+
+Canonical authority, retained judgment and authority ports, read-only
+operation, exact path fidelity, checkpoint-specific scope, non-distribution,
+critical gates, Terra-medium configuration, 25-percent threshold, and all
+historical counterevidence remain unchanged. The correction returns
+automatically to bounded Plan Review. It grants no implementation, trial,
+retention, acceptance, archive, distribution, push, or publication authority.
+
+### Bounded re-review clarification
+
+Context-integrated bounded Verification found that the approved overlay needed
+one exact source path and that holdout sealing had to precede implementation in
+the task order. Change Update corrected both without changing protected
+meaning:
+
+- `experiments/governable-checkpoint-interpreter/treatment/AGENTS.overlay.md`
+  owns the delimited block; only the disposable-fixture builder appends it to a
+  treatment fixture's root `AGENTS.md`, so the source repository's canonical
+  root instructions remain unchanged; and
+- task 1.8 derives and seals the four holdouts before interpreter correction,
+  while task 6.1 verifies their unopened identities before scored fixtures.
+
+These are the one newly exposed local-defect batch permitted by the review
+convergence rule. The correction returns to bounded Plan Review for final
+stability verification. It adds no implementation or later authority.
+
+### Final bounded Plan Review result
+
+Bounded context-integrated Verification confirms all six isolated-review
+findings and the one clarification batch are resolved. The overlay has one
+exact project-local source and can alter only disposable treatment fixtures;
+packet identity binds all consequential input and output state; observable
+claims preserve the private-reasoning limitation; four sealed holdouts own the
+scored denominator; evidence reuse requires hash/provenance applicability; and
+Human Acceptance exercises the mandatory path directly.
+
+OpenSpec 1.8.0 reports all four planning artifacts complete, eight coherent
+`ADDED` requirements for one new capability, and 62 pending delivery tasks.
+Direct archive comparison finds no accepted capability counterpart and leaves
+the historical/current no-helper statements true because canonical and
+distributed instructions remain unchanged. The missing `skip_specs` marker is
+correct. Strict validation, the focused feature-policy/planning/documentation
+checks, and `git diff --check` pass.
+
+The plan is stable and Apply-ready. Earlier source, model, trial, failure,
+removal, and review evidence remains historical counterevidence; none is
+silently promoted to proof of the corrected implementation. No unresolved plan
+defect or owner decision remains. This review supplies no Change Execute,
+trial, retention, acceptance, archive, distribution, push, or publication
+authority.

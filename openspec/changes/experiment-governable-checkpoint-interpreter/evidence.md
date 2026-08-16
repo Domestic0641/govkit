@@ -617,3 +617,92 @@ preserved; the one fast failure is the unrelated, pre-existing improvement
 metadata formatting mismatch. Automated Evidence 1 and 2 pass. Human
 Acceptance 1 is the only remaining gate and requires the owner's explicit
 decision before Change Complete or archive may begin.
+
+## Owner rejection of removal and mandatory-consumption correction
+
+During Human Acceptance, the owner rejected the reviewed removal outcome. The
+owner clarified that the experiment's purpose is to replace agents' repeated
+direct interpretation of long checkpoint instructions with deterministic CLI
+output. A verifier-only follow-up would leave that interpretation in place and
+add overhead, so it is not an adequate substitute for the intended result.
+
+Change Review Stage 2 accepts this as a plan correction within the same change.
+The Terra-medium treatment proved neither the intended value nor the
+interpreter's unviability: the interpreter's synthetic output preserved exact
+paths, but the treatment agent used validation and guidance instead of
+consuming the structured effect-preview packet. Optional discoverability was
+therefore an integration defect in the tested treatment. The exact correction
+restores the experimental plan and delta, requires operational invocation and
+versioned decision-packet consumption, and treats the packet as the exclusive
+source for deterministic outcome, exact paths, stop, intended effect, and next
+lifecycle owner. Genuine judgment and authority remain explicit blocking ports.
+
+All earlier invalid, failed, stopped, and removal evidence remains historical
+counterevidence. No attempt enters the new estimator. The four scenarios,
+critical safety gates, condition-blind scoring, Terra-medium configuration,
+25-percent value threshold, read-only boundary, canonical prose authority,
+checkpoint-specific scope, and non-distribution boundary remain unchanged.
+
+The owner explicitly selected “Reject removal and update” after reviewing the
+before-and-after correction and route. This authorizes planning mutation only:
+`.openspec.yaml`, `proposal.md`, the restored
+`specs/governable-checkpoint-interpreter/spec.md`, `design.md`, `tasks.md`,
+`evidence.md`, and `plan-review.md`, followed automatically by Plan Review.
+It does not authorize implementation restoration, trials, retention,
+acceptance, archive, distribution, push, or publication.
+
+### Change Update validation and handoff
+
+Installed OpenSpec 1.8.0 preflight is healthy. Status reports all four planning
+artifacts complete and Apply reports 58 pending delivery tasks. Structured Show
+reports eight `ADDED` requirements in the restored new capability; direct
+accepted-spec comparison finds no counterpart displaced, while the historical
+and current no-helper statements remain scoped to their unchanged subjects.
+Strict OpenSpec validation, 12 focused feature-policy, planning, and
+documentation tests, and `git diff --check` pass.
+
+In-context reading found the proposal, delta, design, tasks, evidence, and
+review record coherent around mandatory interpreter invocation and packet
+consumption. The correction contains consequential agent-facing judgment,
+authority, stop, and lifecycle-output rules, so independent reading is not
+skipped; the automatic Plan Review Preflight owns proportional Stage 1
+selection. No implementation or runtime evidence is claimed by this planning
+result.
+
+### Owner-approved Plan Review correction
+
+The owner replied “Continue” to the exact six-part correction proposed by Plan
+Review. Change Update now specifies one treatment-only root `AGENTS.md`
+experimental overlay, canonical SHA-256 packet identity over every
+consequential input and output, the observable boundary on source rereading and
+field propagation, four sealed condition-blind holdout instances, a
+hash/provenance evidence-applicability map, and one hands-on mandatory-use Human
+Acceptance observation.
+
+This correction changes planning only. All earlier optional-discovery trials,
+failures, invalid attempts, removal evidence, and review findings remain
+counterevidence outside the new estimator. No implementation restoration,
+trial, retention, acceptance, archive, distribution, push, or publication has
+occurred.
+
+The corrected plan remains complete with eight `ADDED` requirements and no
+`skip_specs` marker. Strict OpenSpec validation, the 12 focused
+feature-policy/planning/documentation tests, direct archive-applicability
+comparison, and `git diff --check` pass. In-context documentation review
+finds the six corrections stated consistently across proposal, delta, design,
+tasks, evidence, and review record. Only the exact packet, overlay, holdout,
+applicability, and acceptance claims are new; no runtime proof is inferred.
+
+Bounded re-review clarified that the overlay source lives at
+`experiments/governable-checkpoint-interpreter/treatment/AGENTS.overlay.md`
+and is appended only inside disposable treatment fixtures. It also moved
+holdout sealing into pre-implementation task 1.8 and left later trial work to
+verify the sealed identities. These corrections preserve the approved meaning
+and prevent accidental canonical-root mutation or post-implementation holdout
+selection.
+
+Final bounded Plan Review verifies the corrected plan as stable and Apply-ready.
+OpenSpec reports eight coherent `ADDED` requirements and 62 pending delivery
+tasks; strict validation, direct archive applicability, focused checks, and
+`git diff --check` pass. No implementation has been restored and no prior
+trial has been reclassified as proof for the mandatory-consumption design.
