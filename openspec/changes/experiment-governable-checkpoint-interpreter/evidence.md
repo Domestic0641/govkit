@@ -542,3 +542,34 @@ reviewed decision about treatment consumption/discovery rather than another
 unreviewed rerun. Positive integration, test-inventory registration, retention,
 acceptance, and Change Review remain ineligible. Task 7.3a is complete; tasks
 6.2, 6.8, 7.1, 7.2, 7.5, and 7.6 remain incomplete.
+
+## Owner-selected removal route
+
+After reviewing the Terra-medium result, the owner directed continuation and
+approved the recommended removal route. The plan is corrected to remove all
+unaccepted experimental implementation while preserving this complete trial
+record. The final outcome changes no accepted behavior: the capability delta
+is withdrawn, `skip_specs: true` is recorded, and archive applicability is
+zero. Removal is limited to the experiment subtree,
+`scripts/checkpoint-model.mjs`, `scripts/checkpoint-shadow.mjs`, and
+`tests/checkpoint-shadow.test.mjs`. Canonical checkpoint instructions,
+distribution, and unrelated repository state remain outside scope.
+
+## Bounded Plan Review of removal correction
+
+Automatic Plan Review re-entered from Change Update at checkpoint `20fbd89`.
+Preflight classified the correction as bounded Verification and kept Stage 1
+context-integrated. The plan is complete and Apply-ready. Its final outcome is
+the smallest complete response to the failed value gate: remove the isolated,
+unaccepted experiment while retaining its negative evidence. Keeping dormant
+code would preserve unproved maintenance burden; deleting the evidence would
+erase decision context.
+
+Stage 2 found no blocking defect. `skip_specs: true` is correct because the
+corrected plan changes no accepted requirement or scenario, structured Show
+reports zero delta artifacts, and archive applicability is zero. Removal scope,
+recovery, unrelated-state exclusion, automated proof, and explicit Human
+Acceptance are coherent. Installed OpenSpec 1.8.0 preflight, complete status,
+strict validation, zero-delta inspection, and `git diff --check` pass. The plan
+is stable. The owner's removal direction already authorized the recorded
+Update-to-Plan-Review-to-Execute sequence, so execution resumes automatically.
