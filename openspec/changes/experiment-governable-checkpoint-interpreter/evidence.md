@@ -573,3 +573,47 @@ Acceptance are coherent. Installed OpenSpec 1.8.0 preflight, complete status,
 strict validation, zero-delta inspection, and `git diff --check` pass. The plan
 is stable. The owner's removal direction already authorized the recorded
 Update-to-Plan-Review-to-Execute sequence, so execution resumes automatically.
+
+## Removal execution evidence
+
+All approved experimental surfaces were deleted: the 12-file
+`experiments/governable-checkpoint-interpreter/` subtree,
+`scripts/checkpoint-model.mjs`, `scripts/checkpoint-shadow.mjs`, and
+`tests/checkpoint-shadow.test.mjs`. Repository searches find no remaining
+runnable, indexed, documented, or distributable reference. The only references
+outside this change record are historical improvement links that explain the
+experiment and intentionally remain.
+
+Installed OpenSpec 1.8.0 preflight passes, Apply reports all five corrected
+tasks, strict validation passes, structured Show reports zero deltas, and
+`git diff --check` passes. The integration tier passes 37 of 37 tests. The fast
+tier passes 92 of 93 tests; its sole failure is the already-recorded unrelated
+`improvement-organization.test.mjs` expectation for unquoted classification
+metadata against an active packet that uses backticks. The former release
+inventory failure is absent after removal of the intentionally unregistered
+focused test. No accepted behavior, canonical checkpoint instruction,
+distribution surface, or unrelated implementation changed. Human Acceptance
+1 remains pending independent Change Review and explicit owner acceptance.
+
+## Change Review of completed removal
+
+Automatic Change Review entered from delivery checkpoint `aac0003`. Preflight
+classified this as a bounded revision because the reviewed delivery only
+removes the exact isolated surfaces authorized by the stable removal plan;
+Stage 1 therefore remained context-integrated. Independent inspection confirms
+all five nested tasks complete and all 15 implementation/test files absent.
+No command, inventory, documentation-index, agent-skill, or distribution
+reference survives. Historical improvement links and this change's evidence
+remain intentionally.
+
+Stage 2 finds the delivery stable with no corrective finding. It matches the
+approved `skip_specs: true` classification: accepted requirements and
+canonical checkpoint behavior are untouched, structured Show reports zero
+deltas, and archive applicability remains zero. Fresh installed preflight,
+complete status and Apply output, strict validation, absence checks,
+distribution/inventory searches, exact predecessor diff inspection, and
+`git diff --check` pass. The 37/37 integration result and 92/93 fast result are
+preserved; the one fast failure is the unrelated, pre-existing improvement
+metadata formatting mismatch. Automated Evidence 1 and 2 pass. Human
+Acceptance 1 is the only remaining gate and requires the owner's explicit
+decision before Change Complete or archive may begin.
