@@ -16,10 +16,11 @@ consuming project before the separate Kit draft-PR gate resolves the canonical
 source repository. This can leave the advisory packet in the wrong active
 location and require a later copy and cleanup.
 
-The desired outcome is for ownership classification to select the durable
-repository before capture. Governance Kit-owned packets should route to the
-canonical Kit source and prepare the Kit submission path automatically, while
-push and pull-request effects remain separately authorized.
+The desired outcome is for ownership classification to select one consistent
+intake route before capture. Every Governance Kit-owned packet should route to
+the canonical Kit source, use a dedicated branch and draft pull request even
+when discovered in the Kit repository itself, and keep push and pull-request
+effects separately authorized.
 
 ## Current understanding and evidence
 
@@ -49,10 +50,27 @@ available. The failure was therefore not caused by missing destination
 evidence; the workflow did not consume ownership as a destination decision
 early enough.
 
-This evidence comes from one owner-reviewed incident. It proves a reachable
-procedural gap and its direct costs, but does not establish frequency across
-other installations or harnesses. It also does not justify unapproved remote
-mutation.
+Inspection of recent Kit history exposed a related consistency cost inside the
+canonical repository. Improvement packets occupied three different intake
+states: packets already submitted through draft pull requests, packets
+committed only on local `main`, and packet work not yet committed. Between
+August 10 and August 15, 2026, Git recorded 37 commits touching improvement
+packets, while 13 improvement-related commits accumulated locally beyond the
+remote default branch. Two dedicated improvement pull requests demonstrated
+that a branch-and-draft-PR route was already viable, but it was optional and
+depended on where the observation originated.
+
+The mixed states made local checkpoints, unpublished intake, and reviewed
+submission easy to conflate. They also left no single remote queue from which
+an owner could discover, compare, review, defer, or disposition every active
+Kit-owned proposal.
+
+The cross-repository routing evidence comes from one owner-reviewed incident.
+The Kit-local evidence comes from locally retained session records and Git and
+GitHub history over a short recent period. Together they prove reachable
+procedural and organizational inconsistency, but do not establish long-term
+frequency across other installations, clients, devices, or maintainers. They
+also do not justify unapproved remote mutation.
 
 ## Exploration, ideas, and options
 
@@ -64,6 +82,10 @@ mutation.
   canonical Kit source after owner classification, write and checkpoint there,
   present the exact branch/push/draft-PR preview, and require separate remote
   authorization.
+- **Require the same dedicated-branch and draft-PR intake for Kit-local
+  discovery:** creates one visible review queue and keeps local `main` from
+  becoming an unpublished proposal backlog, at the cost of a small consistent
+  branch and PR step for even narrow packets.
 - **Use a manual handoff when canonical source is unavailable:** preserve a
   sanitized packet in conversation or an explicit manual packet without
   creating a competing active project proposal by default.
@@ -79,18 +101,26 @@ classification and precedes durable packet writing:
 1. For project ownership, capture in the qualified project repository.
 2. For Governance Kit ownership, resolve and validate the canonical Kit source
    checkout before naming capture paths or requesting local-write approval.
-3. Write and checkpoint the packet only in that source repository.
-4. Automatically prepare the exact Kit branch, push, and draft-PR preview, but
-   preserve the separate owner authorization for every remote effect.
-5. If the source is unavailable or ambiguous, return a sanitized manual
+3. Create or enhance the packet only on a dedicated branch in that source
+   repository, including when the observation originated in the Kit repository
+   itself; do not use local `main` as an unpublished intake queue.
+4. Treat a draft pull request as the consistent Kit intake and review record.
+   Automatically prepare its exact branch, push, title, body, and update
+   preview, but preserve separate owner authorization for every remote effect.
+5. Keep the pull request in draft while evidence, sanitization, duplicate
+   checks, recommendation quality, or owner disposition remains unsettled.
+6. If the source or authorized remote route is unavailable or ambiguous,
+   return a sanitized manual
    handoff and stop without creating an active duplicate in the project.
-6. If a packet was already misrouted, establish the canonical copy first, then
+7. If a packet was already misrouted, establish the canonical copy first, then
    use an explicit non-destructive correction to remove the wrong active copy
    while preserving Git history.
 
 This would align active identity, ownership, and repository topology; prevent
-duplicate proposals; reduce stale previews and cleanup; and preserve the Kit's
-existing non-promotion and remote-effect controls.
+duplicate proposals; provide one discoverable intake and review queue; prevent
+local `main` from accumulating unpublished proposal state; reduce stale
+previews and cleanup; and preserve the Kit's existing non-promotion and
+remote-effect controls.
 
 ## Related proposals and roadmap fit
 
@@ -118,6 +148,11 @@ correction or authorize a Governance Kit change.
 - Automatic routing selects and prepares the correct destination; it does not
   authorize a branch push, pull request, issue, merge, roadmap adoption,
   change, implementation, release, or publication.
+- The universal draft-PR route does not collapse local checkpoint approval into
+  remote authority. Capture must still present the exact push and pull-request
+  effects and obtain their separate authorization.
+- Do not commit a Kit-owned packet directly to local `main`, even when it is
+  discovered while working in the canonical Kit repository.
 - Do not create a project-local active duplicate as an undocumented fallback.
 - Do not assume a canonical Kit checkout, write permission, or GitHub
   authentication when those facts cannot be established.
