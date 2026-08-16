@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk://experimental/checkpoint-model/v1",
+  "title": "Checkpoint-specific shadow model",
+  "type": "object",
+  "required": ["schemaVersion", "metadata", "inputs", "allowedObservations", "prohibitedEffects", "nodes", "start", "outcomes"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "metadata": {"type": "object"},
+    "inputs": {"type": "array"},
+    "allowedObservations": {"type": "array"},
+    "prohibitedEffects": {"type": "array"},
+    "nodes": {"type": "array"},
+    "start": {"type": "string"},
+    "outcomes": {"type": "array"}
+  },
+  "additionalProperties": false
+}

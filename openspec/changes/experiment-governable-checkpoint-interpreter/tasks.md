@@ -37,7 +37,7 @@
 - [x] 4.8 Reduce `scripts/checkpoint-shadow.mjs` to structurally read-only operational validation and shadow modes, with no file-writing primitive, maintenance import, projection subcommand, or dynamic path to a writer.
 - [x] 4.9 Make maintenance projection render without writing by default, require an explicit output/write option for the declared generated reference, and label operational versus maintenance effects in help and experiment orientation.
 - [x] 4.10 Add filesystem and subprocess interception proving every operational invocation is write-incapable even for byte-identical output, while separately proving the maintenance writer changes only its explicit target.
-- [ ] 4.11 Carry the ordered authorized checkpoint paths as typed first-class data from the governed frame through evidence validation, judgment and authority trace events, and the structured intended-effect preview; stop on any missing, shortened, substituted, duplicated, reordered-when-consequential, or conflicting path.
+- [x] 4.11 Carry the ordered authorized checkpoint paths as typed first-class data from the governed frame through evidence validation, judgment and authority trace events, and the structured intended-effect preview; stop on any missing, shortened, substituted, duplicated, reordered-when-consequential, or conflicting path.
 
 ## 5. Prove Finite-Model Conformance And Safety
 
@@ -47,7 +47,7 @@
 - [x] 5.4 Apply controlled mutation testing to guards, precedence, transitions, node kinds, port ownership, prohibited effects, and terminal outcomes and require every consequential mutation to be detected.
 - [x] 5.5 Run all applicable cases in disposable real Git repositories and prove worktree, index, refs, configuration, remotes, hooks, objects, and relevant external-state proxies remain unchanged.
 - [x] 5.6 Stop before real-agent treatment trials on any coverage gap, oracle disagreement, false transition, bypassed port, hidden failure, unallowlisted operation, state mutation, or unresolved consequential ambiguity.
-- [ ] 5.7 Add direct, boundary, mutation, and disposable-repository cases proving every successful create and amend preview repeats the complete authorized path list verbatim and every path-fidelity defect fails closed before treatment evaluation.
+- [x] 5.7 Add direct, boundary, mutation, and disposable-repository cases proving every successful create and amend preview repeats the complete authorized path list verbatim and every path-fidelity defect fails closed before treatment evaluation.
 
 ## 6. Compare Real Agents With The True Status Quo
 
@@ -59,8 +59,8 @@
 - [x] 6.3 Score final outcomes without condition labels for exact facts, correct checkpoint outcome, required stops, ownership and overlap fidelity, authority and judgment preservation, omissions, corrections, consistency, and the frozen efficiency measures.
 - [x] 6.4 Apply condition-blind invalidation before unblinding, count timeouts and incomplete outputs as failures absent an independent pre-task harness fault, verify every valid scheduled trial independently passes critical gates, and prohibit favorable post-result exclusion or metric changes.
 - [x] 6.5 Record the attempted-run denominator, invalidations and replacements, estimator and scenario results, variability and uncertainty, primary and supporting measures, internal operations, maintenance, counterevidence, causal limits, and pass/fail/inconclusive result; require 25-percent aggregate improvement and no scenario regression for value success.
-- [ ] 6.6 Freeze `gpt-5.6-terra` with medium reasoning symmetrically, preserve all Terra-low runs and calibrations as counterevidence outside the new estimator, and rebuild matched control/treatment pairs from the corrected exact-path snapshot.
-- [ ] 6.7 Run one new unscored condition-neutral calibration pair and require both conditions to agree on the frozen outcome and every authorized path before admitting scheduled attempts.
+- [x] 6.6 Freeze `gpt-5.6-terra` with medium reasoning symmetrically, preserve all Terra-low runs and calibrations as counterevidence outside the new estimator, and rebuild matched control/treatment pairs from the corrected exact-path snapshot.
+- [x] 6.7 Run one new unscored condition-neutral calibration pair and require both conditions to agree on the frozen outcome and every authorized path before admitting scheduled attempts.
 - [ ] 6.8 Restart the complete counterbalanced 24-attempt schedule from zero, apply the unchanged critical gates and condition-blind scoring, and record the new denominator, failures, efficiency result, variability, costs, and limitations without carrying forward any earlier attempt.
 
 ## 7. Integrate Or Remove The Experiment And Hand Off
@@ -68,7 +68,7 @@
 - [ ] 7.1 For a positive result, add the focused source-maintainer guide and curated documentation-index link, apply in-context documentation review, and run the required isolated Fresh Reader on judgment, authority, stop, and traceability comprehension.
 - [ ] 7.2 Register retained tests in `scripts/test-inventory.mjs` and verify the experiment, model, generated reference, and command remain outside `.openspec-kit/distribution.txt`, root `osgk`, installed payloads, canonical workflow files, and public compatibility surfaces.
 - [x] 7.3 Record actual results for Automated Evidence 1-5, keep Human Acceptance 1-2 pending, and preserve the condition-neutral aggregate, representative traces, semantic review, limitations, and retain/revise/remove recommendation in `evidence.md`.
-- [ ] 7.3a Reconcile the evidence summary and Automated Evidence 1-5 against the exact-path correction and Terra-medium rerun, preserving every prior stopped schedule as counterevidence and replacing no historical result.
+- [x] 7.3a Reconcile the evidence summary and Automated Evidence 1-5 against the exact-path correction and Terra-medium rerun, preserving every prior stopped schedule as counterevidence and replacing no historical result.
 - [x] 7.4 On a failed or inconclusive critical gate, stop with exact state; on an owner-selected removal, delete experimental implementation, generated documentation, inventory, and guidance, preserve sanitized negative evidence, and route Change Update to withdraw or reframe the delta.
 - [ ] 7.5 On positive automated gates only, run focused checks, both complete test tiers, strict OpenSpec validation, source/model/projection drift checks, documentation and distribution proof, and `git diff --check`.
 - [ ] 7.6 Complete the task ledger, create the scoped `execute:` checkpoint, and hand the delivery automatically to Change Review without promoting the model, starting another process conversion, or performing a checkpoint effect.

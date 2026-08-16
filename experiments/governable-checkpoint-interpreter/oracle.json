@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"initial","input":{"requestedAction":"create","ownership":"confirmed","authority":"granted"},"expected":["cp.judgment.ownership","cp.authority.local-commit","cp.effect.create","cp.terminal.previewed"]},
+    {"id":"mixed-dirt","input":{"requestedAction":"create","ownership":"unknown","authority":"granted"},"expected":["cp.judgment.ownership","cp.stop.overlap"]},
+    {"id":"safe-amend","input":{"requestedAction":"amend","ownership":"confirmed","authority":"granted","publication":"not-contained","dependencyFree":true},"expected":["cp.judgment.ownership","cp.observation.publication","cp.rule.amend-safety","cp.effect.amend","cp.terminal.previewed"]},
+    {"id":"unsafe-amend","input":{"requestedAction":"amend","ownership":"confirmed","authority":"granted","publication":"ambiguous","dependencyFree":false},"expected":["cp.judgment.ownership","cp.observation.publication","cp.stop.publication"]}
+  ],
+  "coverageContract": "Every executable ledger ID appears in the model and at least one direct case; every node and terminal outcome has a test link. Status-quo trace entries remain non-executable."
+}

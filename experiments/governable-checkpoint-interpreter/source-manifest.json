@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sourceCommit": "dca3e32",
+  "canonical": [
+    {
+      "id": "source.operations.checkpoint",
+      "path": ".openspec-kit/standards/operations-and-handoffs.md",
+      "anchors": ["Checkpoint one governed workflow run", "Choose the checkpoint action", "Establish current publication evidence before amendment", "Use the ordinary, inspectable Git procedure"],
+      "sha256": "d07759dffe6b41d024ccc864e9a1e95e1ac75257c031058da9d5474c2c001618",
+      "included": "checkpoint action selection, publication evidence, exact-path staging, commit/amend safety, review packet, failure stops, and handoff",
+      "excluded": "archive applicability except where later Change Review independently invokes it"
+    },
+    {
+      "id": "source.governance",
+      "path": ".openspec-kit/GOVERNANCE.md",
+      "anchors": ["Determine what authority permits", "Declare the complete state before mutation", "Continue or stop"],
+      "sha256": "0aba8b479196e0081ab501ab20358ea8e0c4a211e7b12c5024a92c2a021a448e",
+      "included": "authority, declaration, continuation, and stop semantics",
+      "excluded": "unrelated lifecycle routing"
+    },
+    {
+      "id": "source.review",
+      "path": ".openspec-kit/standards/review-and-response.md",
+      "anchors": ["Preflight", "Stage 1", "Stage 2"],
+      "sha256": "23a6815b7683d1125dc669f225e487341e331f3a1f4f823cc6d5a208e7e81b52",
+      "included": "automatic review handoff dependency",
+      "excluded": "review disposition implementation"
+    }
+  ],
+  "applicability": {
+    "historicalNoHelper": "The accepted governed-review release statement remains true because this later experiment is outside that release.",
+    "currentNoHelper": "Operations' statement remains true because the canonical instructions still add no helper; this separate project-local command is non-distributed and cannot perform checkpoint effects.",
+    "invalidatedBy": ["distribution inclusion", "canonical instruction generation", "checkpoint mutation", "public compatibility claim"]
+  },
+  "precedence": ["platform and safety controls", "current qualified owner authority", "canonical Governance and Operations prose", "lifecycle skill", "derived model", "status-quo traces"]
+}

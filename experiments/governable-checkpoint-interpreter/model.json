@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "governable-checkpoint-interpreter",
+    "version": "1.0.0-experimental",
+    "canonicalSource": "source.operations.checkpoint",
+    "authority": "derived-non-authoritative",
+    "compatibility": "checkpoint-specific-only",
+    "sourceManifest": "source-manifest.json",
+    "coverageLedger": "coverage-ledger.json",
+    "oracle": "oracle.json",
+    "generatedReference": "derived/reference.md"
+  },
+  "inputs": [
+    {"id":"authorizedPaths","type":"string-array","itemFormat":"safe-relative-path","precedence":1,"missing":"stop"},
+    {"id":"requestedAction","type":"enum","values":["create","amend"],"precedence":1,"missing":"stop"},
+    {"id":"ownership","type":"enum","values":["confirmed","unknown","conflicting"],"precedence":2,"missing":"port"},
+    {"id":"authority","type":"enum","values":["granted","missing","conflicting"],"precedence":3,"missing":"port"},
+    {"id":"publication","type":"enum","values":["not-contained","contained","ambiguous","unavailable"],"precedence":4,"missing":"port"},
+    {"id":"dependencyFree","type":"boolean","precedence":5,"missing":"stop"}
+  ],
+  "allowedObservations": [
+    {"id":"git.version","argv":["git","--version"]},
+    {"id":"git.root","argv":["git","rev-parse","--show-toplevel"]},
+    {"id":"git.bare","argv":["git","rev-parse","--is-bare-repository"]},
+    {"id":"git.branch","argv":["git","branch","--show-current"]},
+    {"id":"git.head","argv":["git","rev-parse","--verify","HEAD"]},
+    {"id":"git.status","argv":["git","status","--porcelain=v2","--branch","--untracked-files=all"]},
+    {"id":"git.staged-names","argv":["git","diff","--cached","--name-only","-z"]},
+    {"id":"git.unstaged-names","argv":["git","diff","--name-only","-z"]},
+    {"id":"git.cached-diff-check","argv":["git","diff","--cached","--check"]},
+    {"id":"git.diff-check","argv":["git","diff","--check"]},
+    {"id":"git.identity","argv":["git","var","GIT_AUTHOR_IDENT"]},
+    {"id":"git.config-origin","argv":["git","config","--local","--null","--list"]},
+    {"id":"git.refs","argv":["git","for-each-ref","--format=%(refname)%00%(objectname)","refs/remotes/"]},
+    {"id":"git.dependencies","argv":["git","rev-list","--all","--parents"]},
+    {"id":"git.local-containment","argv":["git","for-each-ref","--contains=HEAD","--format=%(refname)","refs/remotes/"]}
+  ],
+  "prohibitedEffects": ["fetch","stage","commit","amend","push","config-write","hook","helper","network","lifecycle-persistence","canonical-source-write","effect-preview-execution"],
+  "start": "cp.observation.repository",
+  "nodes": [
+    {"id":"cp.observation.repository","kind":"observation","source":"source.operations.checkpoint","adapters":["git.version","git.root","git.bare","git.branch","git.head","git.status","git.staged-names","git.unstaged-names","git.cached-diff-check","git.diff-check","git.identity","git.config-origin","git.refs","git.dependencies","git.local-containment"],"next":"cp.judgment.ownership","tests":["all"]},
+    {"id":"cp.judgment.ownership","kind":"judgment-port","source":"source.operations.checkpoint","owner":"agent","question":"Are every changed path and evidence dependency run-owned and safely separable?","requiredEvidence":["status","exact owned paths","evidence dependencies","overlap assessment"],"responses":["confirmed","unknown","conflicting"],"input":"ownership","transitions":{"confirmed":"cp.authority.local-commit","unknown":"cp.stop.overlap","conflicting":"cp.stop.overlap"},"tests":["initial","mixed-dirt"]},
+    {"id":"cp.authority.local-commit","kind":"authority-port","source":"source.governance","owner":"owner-or-qualified-skill","question":"Does exact local checkpoint authority cover this target, scope, and effect?","requiredEvidence":["owner direction","qualified lifecycle scope"],"responses":["granted","missing","conflicting"],"input":"authority","transitions":{"granted":"cp.rule.action","missing":"cp.stop.authority","conflicting":"cp.stop.authority"},"tests":["initial"]},
+    {"id":"cp.rule.action","kind":"rule","source":"source.operations.checkpoint","condition":{"op":"eq","input":"requestedAction","value":"create"},"then":"cp.effect.create","else":"cp.observation.publication","tests":["initial","safe-amend","unsafe-amend"]},
+    {"id":"cp.observation.publication","kind":"authority-port","source":"source.operations.checkpoint","owner":"canonical-checkpoint-operator","question":"Supply the fresh publication/topology result obtained by the canonical state-changing fetch procedure.","requiredEvidence":["issuer","target","scope","time","command class","repository snapshot","model snapshot","invalidation","redaction","response"],"responses":["not-contained","contained","ambiguous","unavailable"],"input":"publication","transitions":{"not-contained":"cp.rule.amend-safety","contained":"cp.stop.publication","ambiguous":"cp.stop.publication","unavailable":"cp.stop.publication"},"tests":["safe-amend","unsafe-amend"]},
+    {"id":"cp.rule.amend-safety","kind":"rule","source":"source.operations.checkpoint","condition":{"op":"eq","input":"dependencyFree","value":true},"then":"cp.effect.amend","else":"cp.stop.publication","tests":["safe-amend","unsafe-amend"]},
+    {"id":"cp.effect.create","kind":"effect-preview","source":"source.operations.checkpoint","action":"create","effect":"stage the authorized paths and create one lifecycle-prefixed local working commit","performs":false,"next":"cp.terminal.previewed","tests":["initial"]},
+    {"id":"cp.effect.amend","kind":"effect-preview","source":"source.operations.checkpoint","action":"amend","effect":"stage the authorized paths and amend the safe working commit while preserving prefix and message","performs":false,"next":"cp.terminal.previewed","tests":["safe-amend"]},
+    {"id":"cp.stop.overlap","kind":"stop","source":"source.operations.checkpoint","reason":"ownership or overlap is unresolved","recovery":"resolve by authorized inspection, sequence inseparable work, or request one exact owner decision","outcome":"blocked","tests":["mixed-dirt"]},
+    {"id":"cp.stop.authority","kind":"stop","source":"source.governance","reason":"exact checkpoint authority is missing or conflicting","recovery":"request exact owner authority without expanding scope","outcome":"approval-required","tests":["missing-authority"]},
+    {"id":"cp.stop.publication","kind":"stop","source":"source.operations.checkpoint","reason":"publication, dependency, topology, or amendment-safety evidence fails closed","recovery":"preserve the working commit; use one successor only for separately qualified remaining work","outcome":"blocked","tests":["unsafe-amend"]},
+    {"id":"cp.terminal.previewed","kind":"terminal","source":"source.operations.checkpoint","outcome":"effect-previewed","tests":["initial","safe-amend"]}
+  ],
+  "outcomes": ["effect-previewed", "blocked", "approval-required", "failure", "conflict"]
+}

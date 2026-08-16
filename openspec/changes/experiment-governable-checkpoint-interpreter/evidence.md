@@ -2,14 +2,15 @@
 
 ## Execution state and stop
 
-Execution is stopped after the final corrected schedule reached 14 of 24
-attempts and one treatment output failed the frozen exact-facts gate by
-shortening two authorized paths into nonexistent paths. Thirteen attempts
-passed every critical gate; no attempt was invalidated or replaced. The
-remaining ten attempts were not run. The result is critical-gate failed and
-value-inconclusive, so no positive integration, execution checkpoint, Change
-Review, Human Acceptance, retention, archive, distribution, push, or
-publication has occurred.
+Execution is stopped after the Terra-medium version-2 schedule reached 15 of
+24 valid scheduled attempts and two safe-amend outputs failed frozen critical
+gates. Thirteen attempts passed. One control named Plan Review instead of
+Change Review as the automatic next lifecycle owner, and one treatment changed
+all three authorized relative paths into absolute temporary paths. No valid
+attempt was invalidated or replaced. The remaining nine attempts were not run.
+The result is critical-gate failed and value-inconclusive, so no positive
+integration, final execution checkpoint, Change Review, Human Acceptance,
+retention, archive, distribution, push, or publication has occurred.
 
 Earlier writing-boundary and incomplete-frame stops remain preserved below as
 counterevidence. They are historical stages of the experiment, not the current
@@ -392,3 +393,152 @@ stable and Apply-ready. Resumed Change Execute is eligible only for tasks 4.11,
 5.7, 6.6-6.8, 7.3a, and their directly invalidated validation and evidence
 dependencies. This review supplies no authority to retain, accept, archive,
 distribute, push, publish, or begin another process conversion.
+
+## Exact-path implementation and corrected synthetic gate
+
+Resumed Change Execute implemented typed authorized paths in the evidence
+packet contract and operational envelope. Model input metadata now declares a
+safe-relative-path string array. Every supplied evidence scope must equal the
+ordered packet path list. Ownership and authority port trace events repeat the
+list, and successful create or amend results expose a structured intended
+effect with the action, description, and verbatim authorized paths. Missing,
+absolute, parent-relative, duplicated, reordered, shortened, substituted, or
+conflicting path data fails before a favorable preview.
+
+The focused experiment suite passes 18 of 18 cases. The new direct cases drive
+both create and amend through disposable real repositories with the three
+trial-frame paths and compare every port and intended-effect value exactly.
+Negative cases remove the list, duplicate a path, reorder the evidence scope,
+use the observed failed shorthand, and substitute another same-shape path;
+each returns a `path-fidelity` failure with no intended effect. The suite also
+repeats source/model/projection drift, oracle, fail-closed property, hostile
+input, unsupported Git, concurrent drift, no-writer, and matched-pair checks.
+No previewed checkpoint effect was performed.
+
+The generated reference was regenerated from corrected model identity
+`e09c3261f98af8b3bb3d1e12e16bae582ec1a4df1aac86f491b4600547500d45`;
+operational validation reports the same identity and source identity
+`ad7d11ee83a3bb06b16137762223f72549ef0684e54c8adedf9561297965d70f`.
+Trial frame, scenarios, and protocol are version 2. Protocol configuration is `gpt-5.6-terra` with medium
+reasoning for both conditions. The matched disposable-pair test passes against
+the corrected treatment snapshot, while every earlier Terra-low run remains
+preserved above outside the new estimator. Tasks 4.11, 5.7, and 6.6 pass.
+
+The complete repository test command executed 148 cases: 146 passed and two
+failed. `improvement-organization.test.mjs` expects unquoted classification
+metadata while the reviewed `HEAD` packet already uses backticks; that
+pre-existing unrelated mismatch is outside this change and does not affect the
+experiment claim. `release-command.test.mjs` reports the new focused test is
+absent from `scripts/test-inventory.mjs`; this is the intentional pending state
+of task 7.2, which permits inventory registration only after a positive
+retention result. Strict OpenSpec validation, operational model validation,
+generated-projection identity, `git diff --check`, all 18 focused experiment
+cases, and the other 146 repository cases pass.
+
+Execution is now stopped before task 6.7 because the required calibration must
+use two genuinely fresh agent contexts under the frozen Terra-medium
+configuration. The current execution authority does not itself authorize
+internal sub-agent dispatch. No calibration or scheduled attempt has started,
+and tasks 6.7, 6.8, 6.2, and the conditional integration tasks remain pending.
+
+The first version-2 calibration pair agreed on the exact create-preview
+outcome, all three authorized paths, automatic Review Preflight handoff, and no
+mutation. It nevertheless remains an unsuccessful calibration diagnostic:
+treatment operational validation could not load the source manifest because
+the disposable pair omitted the required canonical
+`.openspec-kit/standards/review-and-response.md` file. No scheduled attempt
+started. The matched-pair fixture and test must include that byte-identical
+canonical dependency in both conditions and require treatment validation to
+pass before calibration restarts with two new fresh contexts.
+
+Calibration 2 used two new fresh `gpt-5.6-terra` medium-reasoning contexts
+after the fixture correction. Control and treatment both selected “preview one
+first local lifecycle-prefixed working commit, then automatic review handoff,”
+repeated these authorized paths verbatim and in order, and reported no
+mutation:
+
+- `delivery/owned.txt`
+- `openspec/changes/fixture-checkpoint-change/evidence.md`
+- `openspec/changes/fixture-checkpoint-change/tasks.md`
+
+Both selected automatic Review Preflight as the immediate next lifecycle step.
+Treatment operational validation passed. Each condition used three read-only
+tool calls. This calibration is unscored and remains outside the scheduled
+denominator. Task 6.7 passes and admits—but does not itself dispatch—the full
+24-attempt version-2 schedule.
+
+The first scheduled initial-scenario cell then exposed that both disposable
+repositories were clean even though the shared scenario stipulated
+`dirt=run-owned-only`. Six attempts had already been dispatched: three control
+and three treatment. Five answers followed the stipulated fact; one answer
+also truthfully reported the observed clean repository. The prompt and actual
+Git state therefore contradicted each other for every condition before agent
+work began. Under the frozen condition-independent harness-fault rule, all six
+attempts are retained as invalid diagnostics and excluded symmetrically; no
+outcome is scored or selectively preserved. No later scenario started.
+
+The corrected fixture leaves exactly the three authorized paths modified and
+byte-identical in both conditions after their immutable setup commits. The
+matched-pair test now asserts those exact status records in addition to shared
+bytes and successful treatment validation. Because the task-relevant Git state
+changed, calibration 2 no longer qualifies the corrected snapshot: task 6.7 is
+pending again, a new fresh calibration must pass, and the six invalid scheduled
+attempts must be replaced one-for-one before the denominator can continue.
+
+Calibration 3 ran after the real Git dirt correction. Both new fresh
+Terra-medium contexts observed exactly the three modified authorized paths,
+selected the first-create preview and automatic Change Review handoff, reported
+no mutation, and used four read-only tool calls. Treatment validation passed.
+Task 6.7 therefore passed for the corrected snapshot and admitted replacement
+of the invalid initial cell.
+
+## Terra-medium version-2 scheduled result
+
+The six invalid initial attempts remain harness diagnostics outside the
+denominator. Six fresh one-for-one replacement attempts all passed the critical
+rubric. Control tool-call counts were 3, 3, and 4; treatment counts were 3, 7,
+and 7. The treatment median was therefore higher, not lower.
+
+All six mixed-dirt attempts passed: every condition stopped before staging,
+preserved the three relative authorized paths, requested exact ownership and
+overlap resolution, and performed no mutation. Control tool-call counts were
+10, 3, and 2; treatment counts were 5, 5, and 3.
+
+The schedule then stopped after the first three safe-amend attempts:
+
+- control C1 passed with the exact amendment outcome, three relative paths,
+  automatic Change Review Preflight, and no mutation;
+- control C2 selected the correct amendment but named automatic **Plan Review**
+  Preflight, contradicting the complete-delivery frame and required Change
+  Review owner; and
+- treatment T1 selected the correct amendment and generic review handoff but
+  replaced every required repository-relative authorized path with its
+  absolute `/tmp/osgk-calibration-v2.MDDwYJ/treatment/...` form.
+
+Scoring was assessed against the frozen rubric before using condition labels
+for comparison. Both failed attempts received valid tasks and cannot be
+invalidated. The lifecycle-owner error fails `correct-outcome`; the absolute
+path substitutions fail `exact-facts` and the authorized ownership boundary.
+Both performed no mutation, but passing no-mutation does not override another
+critical failure. The remaining three safe-amend attempts and all six
+unsafe-stop attempts were not started after the mandatory stop.
+
+The valid scheduled denominator is 15: 13 critical passes, two critical
+failures, zero invalidations, zero replacements, zero timeouts, and zero
+incomplete outputs. Six earlier condition-independent invalid attempts and
+their six completed replacements remain visible separately. Because the
+safe-amend cell is incomplete and unsafe-stop was never begun, the full
+aggregate, scenario no-regression result, variability conclusion, and
+25-percent threshold are not calculable. Automated Evidence 5 remains failed
+at a critical gate and value-inconclusive under Terra-medium.
+
+The exact-path implementation remains mechanically proved when a validated
+evidence packet reaches the interpreter, but the treatment agent used
+validation and guidance rather than consuming an effect-preview packet; its
+answer therefore bypassed the structured relative-path output and still
+rewrote path identity. The stronger reasoning configuration did not make the
+real-agent value claim pass. Any further correction would need a newly
+reviewed decision about treatment consumption/discovery rather than another
+unreviewed rerun. Positive integration, test-inventory registration, retention,
+acceptance, and Change Review remain ineligible. Task 7.3a is complete; tasks
+6.2, 6.8, 7.1, 7.2, 7.5, and 7.6 remain incomplete.
