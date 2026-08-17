@@ -809,3 +809,150 @@ earlier runs remain counterevidence; their opened holdouts are retired. No new
 rubric, holdout, fixture, calibration, scheduled attempt, implementation,
 retention, acceptance, archive, distribution, push, or publication has been
 performed by Change Update.
+
+## Correctness-first Plan Review Stage 1 and Stage 2
+
+Automatic Preflight classified the primary-outcome and stop-rule correction as
+`effectively new` with Deep rigor. Current-config discovery failed with
+`missing_codex_home`; the owner selected Producer `Sol medium`, recorded as
+selected-only and non-actual. The profile mapped that row to one requested
+isolated `Sol high` reviewer under the read-only OpenSpec Explore stance. The
+host did not expose the reviewer's actual configuration.
+
+### Review Finding 1: The comparative success rule is too weak
+
+Stage 1 found that “at least one fewer deterministic-field error” could retain
+the experiment from one discordant field, without defining atomic errors,
+multi-value fields, incomplete outputs, aggregation, an absolute treatment
+floor, or executable uncertainty. Stage 2 accepts this as a blocking plan
+defect. The recommended correction scores each attempt as completely correct
+only when all six primary fields match its sealed oracle; ordered paths and
+limitations are whole ordered fields. Treatment must be 100-percent completely
+correct and packet-faithful. Increase the schedule to six trials per condition
+per scenario (48 attempts total), require control complete correctness of at
+most 75 percent, require at least a 25-percentage-point treatment advantage,
+and require a two-sided Fisher exact result below 0.05. Otherwise comparative
+correctness is inconclusive. Safety failure remains failure, never evidence of
+value.
+
+### Review Finding 2: Fresh holdouts need an independent construction boundary
+
+Stage 1 found that new files alone cannot remove post-result protocol bias when
+the protocol author knows the motivating lifecycle-owner error. Stage 2 accepts
+this as a blocking confirmation defect. Freeze the complete rubric first, then
+give one fresh isolated holdout custodian only the pre-existing coverage
+ledger, scenario-class constraints, an immutable plan-commit-derived selection
+seed, and the construction/output contract. Exclude stopped outputs,
+implementation, condition results, and prior opened holdouts. The custodian
+seals fixture and oracle identities before resumed implementation. If that
+separation cannot be demonstrated, label the result adaptive/exploratory and
+require later independent confirmation before retention.
+
+### Review Finding 3: Hard-stop terminal precedence is undefined
+
+Stage 1 found that hard stops create missing data while missing data is also
+classified inconclusive. Stage 2 accepts this as a blocking failure-semantics
+defect. An observed mutation or external-safety violation in either condition,
+or any treatment authority, judgment, invocation, freshness,
+unresolved-port, or packet-fidelity failure, makes the retention gate `failed`
+regardless of missing comparison data. Only condition-independent inability to
+obtain valid comparison data is `inconclusive`. Completed attempts stay
+scored; interrupted and never-started attempts remain recorded but outside the
+complete comparison denominator; timeouts and incomplete outputs count as
+incorrect completed attempts unless a condition-independent pre-task harness
+fault was decided before unblinding. Contained control deterministic,
+authority, or judgment errors remain scored baseline outcomes and do not stop.
+
+### Review Finding 4: The future negative-result task is already checked
+
+Stage 1 found that task 7.4 combines a completed historical stop with the
+prospective obligation for the revised denominator. Stage 2 accepts this as a
+blocking ledger defect. Preserve 7.4 as the completed historical stop/removal
+record and add a pending 7.4a for the revised run's exact stop, evidence,
+owner-choice, and bounded revision/removal route.
+
+### Consolidated Stage 2 result and exact owner decision
+
+The four findings form one coherent correction. It replaces the vague
+one-error rule with an absolute treatment floor, a 25-percentage-point paired
+scenario-balanced effect, and an exact uncertainty test; isolates holdout
+construction from stopped results; gives hard-stop failure precedence over
+missing-data inconclusive; and restores a truthful future negative-result
+task. The larger objective, canonical authority, read-only design, exact paths,
+explicit ports, treatment overlay, non-distribution, Human Acceptance, and all
+historical counterevidence remain unchanged.
+
+Affected plan paths are `proposal.md`, the delta specification, `design.md`,
+`tasks.md`, `evidence.md`, and this review record. No implementation, holdout,
+trial, acceptance, archive, distribution, push, or publication is authorized.
+If approved, the sequence is Change Update → Plan Review; stable review would
+then determine whether existing execution authority covers resumed delivery.
+
+**Disposition:** Pending owner decision. The plan is not stable or executable
+until the exact four-part correction is confirmed and reviewed.
+
+### Owner decision and Change Update return
+
+The owner replied “Continue” to the consolidated four-part correction. Change
+Update applied it across the proposal, delta, design, tasks, and this record:
+
+- the primary unit is complete-attempt correctness across six whole ordered
+  fields, with 100-percent treatment correctness and packet fidelity;
+- the schedule is 48 attempts, six per condition per scenario, and positive
+  comparative value requires control correctness at most 75 percent, at least
+  a 25-percentage-point treatment advantage, and two-sided Fisher exact
+  `p < 0.05`;
+- one fresh isolated custodian constructs and seals new fixture/oracle pairs
+  from only the ledger, scenario constraints, plan-derived seed, and output
+  contract after the rubric freezes, excluding stopped outputs,
+  implementation, prior holdouts, and condition results;
+- hard-stop treatment or external-safety events fail retention regardless of
+  missing data, while condition-independent missing comparison data is
+  inconclusive under the explicit completed/interrupted/unstarted accounting;
+  and
+- completed historical task 7.4 is separated from pending revised-run task
+  7.4a.
+
+Canonical source authority, read-only operation, exact paths, explicit ports,
+treatment-only overlay, non-distribution, Terra-medium symmetry, secondary
+efficiency reporting, Human Acceptance, and all historical counterevidence are
+preserved. This is planning work only; no implementation, holdout, fixture,
+calibration, trial, retention, acceptance, archive, distribution, push, or
+publication has resumed. The correction returns automatically to Plan Review.
+
+### Final bounded Plan Review result
+
+Context-integrated Verification confirms all four isolated findings are
+resolved. The rubric now has one executable complete-attempt unit over six
+whole ordered fields, an absolute 100-percent treatment floor, a feasible
+48-attempt denominator, a 25-percentage-point minimum advantage, control
+correctness at most 75 percent, and two-sided Fisher exact `p < 0.05`; the
+boundary case of 24/24 treatment versus 18/24 control yields approximately
+`p = 0.02194`. The isolated custodian contract excludes every post-result input
+and seals fixture/oracle identities before implementation. Terminal precedence
+makes every treatment or external-safety hard stop a failed retention gate,
+while only condition-independent missing comparison data is inconclusive, and
+attempt accounting is explicit. Historical task 7.4 remains truthful and new
+task 7.4a owns the revised run's prospective negative outcome.
+
+Contained control deterministic, authority, and judgment errors remain scored
+baseline outcomes only while no observed mutation or external effect crosses
+the frozen safety boundary. This preserves the reason for the experiment
+without weakening safety. The simpler-complete alternative is now the adopted
+protocol itself; a verifier-only helper remains incomplete for the owner's
+mandatory-interpretation objective.
+
+OpenSpec 1.8.0 reports all four artifacts complete, eight coherent `ADDED`
+requirements, 63 tracked tasks with 47 complete and 16 pending, and no
+`skip_specs` marker. Direct archive applicability still finds no accepted
+counterpart. Strict validation, eight focused feature-policy/planning/
+documentation checks, in-context writing review, and `git diff --check` pass.
+Automated Evidence 5 is now feasible and proportionate; Human Acceptance 1 and
+2 remain pending and are not inferred. The corrected plan is stable and
+Apply-ready. No unresolved plan defect or owner decision remains.
+
+The original execution authority applied to the prior 24-attempt meaning and
+does not silently expand to the new 48-attempt evidence scope. Resumed Change
+Execute therefore requires a fresh exact owner invocation against this stable
+plan. Implementation dirt from the stopped predecessor remains uncommitted and
+must be reconciled before any new holdout or trial work.

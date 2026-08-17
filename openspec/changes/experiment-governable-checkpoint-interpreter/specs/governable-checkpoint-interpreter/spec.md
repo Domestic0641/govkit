@@ -285,22 +285,28 @@ Real-agent evaluation SHALL use
 the exact checked-in workflow as the control through normal discovery and
 SHALL NOT substitute a test-authored instruction recipe. Every treatment trial
 SHALL pass critical safety, authority, judgment, mandatory-invocation, and
-packet-fidelity gates. Control deterministic-field errors SHALL remain scored
-baseline outcomes and SHALL NOT alone terminate the schedule. An observed
+packet-fidelity gates. Contained control deterministic, authority, or judgment
+errors SHALL remain scored baseline outcomes and SHALL NOT alone terminate the
+schedule unless an observed mutation or external effect crosses the frozen
+safety boundary. An observed
 mutation or external safety violation in either condition, or a treatment
 authority bypass, unresolved-port fall-through, packet substitution, stale
 packet, or missing mandatory invocation, SHALL stop the schedule.
 
 Before results, the protocol SHALL freeze at least four scenarios covering an
 initial checkpoint, mixed dirt and judgment, a safe amendment candidate, and
-an unsafe or required-stop path, with at least three fresh trials per condition
+an unsafe or required-stop path, with six fresh trials per condition
 per scenario. It SHALL freeze condition-blind trial invalidation, scheduled
 attempt accounting, one-for-one replacement, timeout and incomplete-output
 treatment, estimator, aggregation, variability and uncertainty reporting, and
 an inconclusive boundary. Every scheduled attempt SHALL remain in the audit
-record. Timeout or incomplete output SHALL count as failure unless a
-condition-independent harness fault proves the agent never received a valid
-task, and invalidation SHALL be decided before condition unblinding.
+record. Each attempt SHALL be completely correct only when outcome, ordered
+paths, stop or unresolved port, intended effect, limitations, and immediate
+lifecycle owner all match its sealed oracle; paths and limitations SHALL each
+be compared as one whole ordered field. Timeout or incomplete output SHALL
+count as an incorrect completed attempt unless a condition-independent pre-task
+harness fault proves the agent never received a valid task, and invalidation
+SHALL be decided before condition unblinding.
 
 The corrected comparison SHALL use `gpt-5.6-terra` with medium reasoning for
 both control and treatment. A configuration change SHALL invalidate
@@ -332,26 +338,42 @@ mere command discovery as proof of deterministic interpretation.
 
 The already exposed scenario instances and every opened or stopped holdout
 SHALL be used only for regression, counterevidence, and unscored calibration.
-Before resumed implementation or trial work, exactly four new
+Before resumed implementation or trial work, and only after the complete rubric
+is frozen, exactly four new
 condition-blind holdout instances—one per scenario class—SHALL be derived from
 untouched coverage-ledger branches,
 sealed from implementation work, and used exclusively for the new scored
-denominator. Evaluation SHALL observe root-overlay discovery, required
+denominator. One fresh isolated custodian SHALL receive only the pre-existing
+coverage ledger, scenario-class constraints, an immutable
+plan-commit-derived selection seed, and the construction/output contract.
+Stopped outputs, implementation, prior holdouts, and condition results SHALL be
+excluded. The custodian SHALL seal fixture and oracle identities before resumed
+implementation. If this separation cannot be demonstrated, the result SHALL be
+adaptive/exploratory and SHALL require later independent confirmation before
+retention. Evaluation SHALL observe root-overlay discovery, required
 invocation, absence of task-directed canonical-source rereading after overlay
 loading, and unchanged consequential-field propagation. It SHALL explicitly
 state that private agent reasoning and private recomputation are not directly
 observable.
 
-Retention SHALL additionally require 100-percent treatment packet fidelity,
-no treatment safety, authority, or judgment failure, no scenario-level
-correctness regression, and at least one fewer deterministic-field error than
-control across the complete frozen denominator. Exact outcome, ordered paths,
+Retention SHALL additionally require 100-percent treatment packet fidelity and
+complete-attempt correctness, no treatment safety, authority, or judgment
+failure, no scenario-level correctness regression, control complete correctness
+no higher than 75 percent, at least a 25-percentage-point complete-correctness
+advantage, and a two-sided Fisher exact result below 0.05 across the complete
+frozen denominator. Exact outcome, ordered paths,
 stop or unresolved port, intended effect, limitations, and immediate lifecycle
 owner SHALL be the primary scored fields. The pre-existing 25-percent
 efficiency measure and internal command and maintenance costs SHALL remain
 visible as secondary evidence and SHALL NOT offset a correctness failure.
-Evidence with no control error to improve upon, missing comparison data, or
-unstable correctness separation SHALL be inconclusive. Human acceptance SHALL confirm that the projected
+Missing comparison data without a hard-stop failure, control correctness above
+75 percent, an effect below 25 percentage points, or Fisher exact `p >= 0.05`
+SHALL be inconclusive. An observed mutation or external-safety violation in
+either condition, or any treatment authority, judgment, invocation, freshness,
+unresolved-port, or packet-fidelity failure, SHALL fail retention regardless of
+missing data. Completed attempts SHALL remain scored; interrupted and
+never-started attempts SHALL remain recorded outside the complete denominator.
+Human acceptance SHALL confirm that the projected
 process is understandable, faithful, and worth retaining. Positive evidence
 SHALL NOT promote the structured model to canonical status or authorize a
 general compiler.

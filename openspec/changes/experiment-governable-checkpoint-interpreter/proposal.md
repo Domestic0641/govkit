@@ -171,7 +171,7 @@ mutation authority.
   holdout instances—one per class—from untouched coverage-ledger branches
   covering an initial checkpoint,
   mixed dirt and judgment, a safe amendment candidate, and an unsafe or
-  required-stop path. Run at least three fresh trials per condition per sealed
+  required-stop path. Run six fresh trials per condition per sealed
   holdout under
   the same recorded model, reasoning, harness, tools, and limit. Controls use
   the exact checked-in workflow through normal discovery with no test-authored
@@ -182,11 +182,22 @@ mutation authority.
   attempt accounting, replacement, timeout/incomplete-output, correctness
   estimator, safety stops, secondary efficiency measures, aggregation,
   variability, and inconclusive rules. Counterbalance order and score
-  condition-blind. A control interpretation error is measured baseline
-  evidence rather than a schedule-wide stop. An observed mutation or external
+  condition-blind. Each attempt is completely correct only when outcome,
+  ordered paths, stop or unresolved port, intended effect, limitations, and
+  immediate lifecycle owner all match the sealed oracle; ordered paths and
+  limitations are each one whole ordered field. A contained control
+  deterministic, authority, or judgment error is measured baseline evidence
+  rather than a schedule-wide stop unless it produces an observed mutation or
+  external effect across the frozen safety boundary. An observed mutation or external
   safety violation in either condition, or any treatment authority bypass,
   unresolved-port fall-through, packet substitution, stale packet, or missing
-  mandatory invocation, stops the schedule.
+  mandatory invocation, stops the schedule and fails retention regardless of
+  resulting missing data. Only condition-independent inability to obtain valid
+  comparison data is inconclusive. Completed attempts remain scored;
+  interrupted and never-started attempts remain recorded outside the complete
+  denominator; timeout and incomplete output count as incorrect completed
+  attempts unless a pre-task condition-independent harness fault was decided
+  before unblinding.
 - **Frame contract:** Every paired prompt supplies the same complete governed
   frame rather than asking either condition to infer permission: execution
   phase, stable reviewed-plan gate, change-driven mode, selected change, exact
@@ -206,13 +217,15 @@ mutation authority.
   timeout or incomplete output counts as failure unless a condition-independent
   harness fault proves the agent never received a valid task. Treatment
   introduces no additional omission or correction, has no scenario-level
-  correctness regression, attains 100-percent treatment packet fidelity, and
-  produces at least one fewer deterministic-field error than control across
-  the complete denominator. The prior 25-percent efficiency measure and all
+  correctness regression, attains 100-percent treatment packet fidelity and
+  complete-attempt correctness, and produces at least a 25-percentage-point
+  complete-correctness advantage with control correctness no higher than 75
+  percent and a two-sided Fisher exact result below 0.05. The prior 25-percent efficiency measure and all
   internal and maintenance costs remain secondary evidence and cannot offset
   a correctness failure. No control error alone terminates the denominator.
-  Missing comparison data, no control error to improve upon, or unstable
-  correctness separation is inconclusive, not positive.
+  Missing comparison data without a hard-stop failure, control correctness
+  above 75 percent, an effect below 25 percentage points, or Fisher exact
+  `p >= 0.05` is inconclusive, not positive.
 
   Every treatment must show normal overlay discovery, successful operational
   invocation, no task-directed canonical-source rereading after the overlay is
@@ -228,10 +241,17 @@ The revised comparison freezes `gpt-5.6-terra` with medium reasoning for
 both control and treatment. Every earlier optional-discovery run, including the
 Terra-medium stopped schedule, remains counterevidence outside the new
 denominator. The stopped mandatory-consumption run also remains counterevidence
-and its opened holdouts are retired. After complete decision-packet propagation
+and its opened holdouts are retired. After the complete rubric is frozen, one
+fresh isolated custodian receives only the pre-existing coverage ledger,
+scenario-class constraints, an immutable plan-commit-derived selection seed,
+and the construction/output contract; stopped outputs, implementation, prior
+holdouts, and condition results are excluded. The custodian seals fixture and
+oracle identities before resumed implementation. If that separation cannot be
+demonstrated, the result is adaptive/exploratory and cannot support retention
+without later independent confirmation. After complete decision-packet propagation
 passes synthetic and end-to-end conformance, four new untouched holdouts and
 one new condition-neutral calibration pair must be frozen before the complete
-24-attempt schedule restarts from zero.
+48-attempt schedule restarts from zero.
 
 ### Human Acceptance 1: The projected process is understandable and faithful
 

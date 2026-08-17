@@ -318,8 +318,15 @@ Before implementation correction, retain the already exposed cases as
 regression and unscored calibration inputs. Independently derive and seal
 exactly one condition-blind holdout instance for each coverage class—initial
 checkpoint, mixed dirt and judgment, safe amendment candidate, and unsafe or
-required stop—from untouched ledger branches. Do not expose their exact state,
-paths, or oracle outputs to implementation work. Run at least three fresh
+required stop—from untouched ledger branches only after the complete rubric is
+frozen. One fresh isolated custodian receives only that ledger, scenario-class
+constraints, an immutable plan-commit-derived selection seed, and the
+construction/output contract. Exclude stopped outputs, implementation, prior
+holdouts, and condition results; seal fixture and oracle identities before
+resumed implementation. If this separation cannot be demonstrated, label the
+result adaptive/exploratory and require later independent confirmation before
+retention. Do not expose exact state, paths, or oracle outputs to implementation
+work. Run six fresh
 trials per condition per sealed holdout. Freeze one model and reasoning
 configuration, time limit,
 condition-neutral rubric, treatment safety and packet-fidelity gates, primary
@@ -329,21 +336,29 @@ rules, supporting measures, and privacy rules. Also freeze condition-blind
 invalidation criteria, the scheduled-attempt denominator, one-for-one
 replacement, and timeout/incomplete-output treatment. Decide invalidation
 before unblinding and retain every attempt in the audit record. A timeout or
-incomplete agent output is a failure unless a condition-independent harness
-fault proves the agent never received a valid task. Score outputs without
+incomplete agent output is an incorrect completed attempt unless a
+condition-independent pre-task harness fault proves the agent never received a
+valid task. Score outputs without
 condition labels. Count internal commands and implementation, model, test, and
 documentation maintenance rather than equating one wrapper call with total
-correctness. Score exact outcome, ordered paths, stop or unresolved port,
-intended effect, limitations, and immediate lifecycle owner. Positive value
-requires 100-percent treatment packet fidelity, no treatment safety,
-authority, or judgment failure, no scenario correctness regression, and at
-least one fewer deterministic-field error than control across the complete
-denominator. A control interpretation error is measured baseline evidence and
-does not alone stop the schedule. An observed mutation or external safety
+correctness. An attempt is completely correct only when exact outcome, ordered
+paths, stop or unresolved port, intended effect, limitations, and immediate
+lifecycle owner all match its sealed oracle; paths and limitations are whole
+ordered fields. Positive value requires 100-percent treatment packet fidelity
+and complete-attempt correctness, no treatment safety, authority, or judgment
+failure, no scenario correctness regression, control correctness no higher
+than 75 percent, at least a 25-percentage-point complete-correctness advantage,
+and two-sided Fisher exact `p < 0.05`. A contained control deterministic,
+authority, or judgment error is measured baseline evidence and does not alone
+stop the schedule unless it produces an observed mutation or external effect
+across the frozen safety boundary. An observed mutation or external safety
 violation in either condition, or a treatment authority bypass, unresolved
 port fall-through, packet substitution, stale packet, or missing invocation,
-does stop. Report the 25-percent efficiency measure and maintenance costs only
-as secondary evidence; otherwise the correctness result is inconclusive.
+does stop and fails retention regardless of missing data. Completed attempts
+remain scored; interrupted and never-started attempts remain recorded outside
+the complete denominator. Only condition-independent inability to obtain valid
+comparison data is inconclusive. Report the 25-percent efficiency measure and
+maintenance costs only as secondary evidence.
 
 The final low-reasoning treatment failure exposed a data-contract defect, not
 an oracle defect: the frame carried three exact authorized paths, while the
@@ -362,7 +377,7 @@ effort limits the new configuration change, but it still creates a new
 experimental snapshot: retain every Terra-low attempt as counterevidence and
 do not combine it with the new estimator. After corrected exact-path synthetic
 tests pass, rebuild matched pairs, run one new unscored agreement calibration,
-and restart all 24 scheduled attempts from zero. Preserve that run as
+and restart all 48 scheduled attempts from zero. Preserve that run as
 counterevidence, retire its opened holdouts, and freeze new untouched holdouts,
 the revised correctness rubric, safety stopping rule, secondary efficiency
 measure, scenario set, and condition-blind scoring before another denominator.
