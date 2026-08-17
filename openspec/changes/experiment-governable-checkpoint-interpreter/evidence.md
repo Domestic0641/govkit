@@ -231,6 +231,33 @@ originating Change Review because removal is already verified and no further
 Change Execute remediation exists. Acceptance, completion, archive, push, and
 publication remain blocked pending that review.
 
+## Originating Change Review final return
+
+**Result: terminal removal passes; explicit owner acceptance remains.**
+
+Originating Change Review resumed after stable Update/Plan Review checkpoint
+`0a7ca0f`. Bounded context-integrated verification confirms the complete final
+state: the experiment implementation and guidance remain absent, sanitized
+terminal evidence remains, `.openspec.yaml` declares `skip_specs: true`,
+Structured Show reports zero deltas, and no accepted specification contains the
+withdrawn capability. The final audit remains `terminal-unproved`, records no
+verified repository mutation or external effect from the evaluation calls, and
+supports removal rather than retention.
+
+The earlier complete fast 93/93 and integration 37/37 results remain reliable
+because the subsequent correction changed only OpenSpec classification and
+review records. Exact OpenSpec 1.8.0 preflight and strict validation pass, the
+focused Update and Plan Review checks pass 8/8, removal-boundary and final-audit
+checks pass, and `git diff --check` is clean. No new review finding or
+implementation remediation remains.
+
+Human Acceptance 1 and 2 were defined only for retaining and using the local
+interpreter. They are now ineligible and are neither run nor marked passed; no
+human-use claim survives removal. The owner still must explicitly accept the
+terminal removal delivery before Change Complete may archive it. The owner’s
+86/86 waiver applies only to this removal review: tasks 6.18, 6.20, and 7.9
+remain unchecked and no completion or archive prerequisite is waived here.
+
 ## Recommendation and exact next decision
 
 The owner selected bounded revision rather than removal. Change Update now
