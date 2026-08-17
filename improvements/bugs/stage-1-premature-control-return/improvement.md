@@ -54,6 +54,17 @@ decision or concrete blocker; the owner had to send a later `Continue` message.
 This shows that the defect can also arise when the presiding agent mistakes an
 intermediate result for completion of the governed workflow.
 
+A fourth episode supplies a structured root-session trace from the Happy
+interface. During an authorized multi-attempt Change Execute schedule, the
+presiding agent twice received the final result of the last awaited child and
+then ended its turn without emitting any user-facing final response or
+Governance footer. The authorized schedule remained active, and neither point
+had a material owner decision or concrete blocker. The owner had to send
+`Continue` after each interruption. This directly associates the symptom with
+the child-result join boundary while showing that a misleading child footer is
+not required: the presiding tool loop itself can terminate after a child-result
+tool output.
+
 The likely cause is a broader completion-scope ambiguity. The managed entry
 point requires every final response to use the Governance footer, while the
 isolated review contract requires the child to terminate after returning its
@@ -64,7 +75,11 @@ tested presiding-agent postcondition that distinguishes completion of a
 bounded milestone from completion of the authorized sequence. Existing tests
 check reviewer selection and evidence structure but do not exercise either
 uninterrupted Stage-1-to-Stage-2 continuation or continuation after an
-intermediate execution result.
+intermediate execution result. The structured Happy trace adds another missing
+postcondition: after an internal child result, the presiding turn must either
+continue with another action or emit an explicit, valid user-facing terminal
+response; a tool-ending turn is not sufficient evidence that owner control may
+return.
 
 Detailed evidence, competing explanations, and the proposed reproduction
 method are preserved in [evidence.md](evidence.md).
@@ -87,6 +102,10 @@ method are preserved in [evidence.md](evidence.md).
    remaining required work, outstanding decisions, and blockers before any
    `Complete` control return. Add a regression case in which an intermediate
    correction passes but later authorized tasks remain.
+6. Require the agent runtime or harness to reject a presiding turn that ends
+   immediately after an internal child-result tool output unless the presiding
+   agent has emitted a valid user-facing terminal response. Exercise repeated
+   joins, including the final child in a concurrent batch.
 
 A wording-only clarification is the smallest initial correction, but it may
 not be sufficient if the harness or parent continuation behavior treats every

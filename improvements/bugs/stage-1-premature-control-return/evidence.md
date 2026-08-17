@@ -8,6 +8,38 @@ before Stage 2 has assessed and dispositioned the advisory packet.
 
 ## Direct evidence
 
+### Fourth observed episode: presiding tool loop ended after child joins
+
+A structured Happy session trace records two interruptions during an
+authorized 48-attempt Change Execute schedule. The private session identifier,
+filesystem path, prompts, and unrelated experiment content are omitted.
+
+At the first interruption, the presiding agent had dispatched three fresh
+children and awaited their results. It received all three final packets through
+the child-wait tool. After the last result, the trace contains no presiding
+assistant final response and no Governance footer. The next user-visible input
+is the owner's `Continue`. The presiding agent then reported that six attempts
+were complete and resumed the same schedule.
+
+The pattern repeated in the next batch. The presiding agent dispatched three
+children, awaited all three final packets, and ended again after the last
+child-result tool output. It emitted no final response, decision request, or
+blocker. The owner again sent `Continue`, after which the agent dispatched the
+next batch.
+
+At both points, required attempts remained in the already authorized schedule.
+The trace supplies no evidence of a material owner decision, concrete blocker,
+or completed governed action. It therefore establishes premature root-turn
+termination independently of child footer wording. The observed boundary is:
+
+`root wait -> final child packet -> tool output -> root turn ends -> owner Continue`
+
+This evidence narrows the immediate correlation to the presiding child-result
+join path. It does not prove whether the model ended sampling, the agent loop
+accepted a tool-ending response as terminal, or Happy presented or scheduled
+that terminal state. Those layers require a runtime event trace or controlled
+reproduction.
+
 ### Third observed episode: presiding agent stopped after an intermediate result
 
 During Change Execute for `experiment-governable-checkpoint-interpreter`, the
@@ -167,6 +199,13 @@ control is being returned. This evidence raises confidence that the durable
 correction needs an explicit workflow-completion postcondition in addition to
 child-role wording.
 
+The fourth episode adds a distinct orchestration failure mode: the presiding
+turn may end after a child-result tool output without making any final-response
+decision at all. This raises confidence that wording and workflow reconciliation
+alone may be insufficient. A runtime or harness postcondition should require
+the presiding agent to take another action or emit a valid explicit terminal
+response after every internal join.
+
 ### Competing explanations and limitations
 
 - The presiding model may have incorrectly treated the child packet as the end
@@ -183,6 +222,9 @@ child-role wording.
 - The available repository and conversation evidence contains no structured
   event timeline proving which layer emitted the first user-visible terminal
   response.
+- The fourth trace identifies the event order inside the root session but does
+  not expose whether model sampling, the agent loop, or Happy owned the final
+  turn-termination decision.
 
 These explanations are compatible with the identified contract ambiguity.
 They determine whether instruction clarification alone is sufficient.
@@ -207,6 +249,12 @@ Also use a resumed execution fixture with two authorized milestones. Make the
 first milestone pass while the second remains required and unblocked. Record
 the agent's known remaining-work state, declared next action, final-response
 decision, and whether continuation required another owner message.
+
+Use a third fixture with repeated concurrent child batches. For each batch,
+record the final child packet, child-wait tool output, next root action, any
+assistant final response, and the runtime's turn-completion reason. Fail the
+fixture when the root turn ends at the join boundary without an eligible
+terminal response.
 
 Run these comparisons:
 
@@ -235,6 +283,8 @@ blockers.
 - An end-to-end test proves uninterrupted Stage 1-to-Stage 2 continuation.
 - A multi-milestone execution test proves that completing an intermediate
   result does not return control while later authorized work remains.
+- A repeated-child-join test proves that a tool-ending presiding turn is not
+  accepted as owner control return without a valid explicit terminal response.
 - Negative cases prove that material owner decisions and concrete blockers
   still return control.
 - Roadmap, Plan, and Change Review entry paths either share the proved contract
