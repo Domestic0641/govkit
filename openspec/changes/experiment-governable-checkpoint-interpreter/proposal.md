@@ -22,8 +22,10 @@ every retained judgment, and status-quo behavior.
 - Integrate the interpreter as a mandatory treatment step. After validated
   facts and retained port responses are supplied, the agent must consume one
   versioned decision packet as the exclusive source for deterministic outcome,
-  exact paths, stops, and next lifecycle owner rather than reinterpret the
-  canonical procedure or reconstruct those fields from prose.
+  exact paths, checkpoint ports, stops, and intended Git effect rather than
+  reinterpret the checkpoint procedure or reconstruct those fields from prose.
+  Canonical agent instructions, not the CLI, continue to own every lifecycle
+  phase, handoff, acceptance, completion, and archive decision.
 - Make that treatment boundary concrete through
   `experiments/governable-checkpoint-interpreter/treatment/AGENTS.overlay.md`.
   The isolated-worktree builder appends its marked block only to a treatment
@@ -171,9 +173,11 @@ mutation authority.
   read-only feasibility inventory over the maximal first-parent history ending
   before the first real-work correction in which every model-bound canonical
   checkpoint source has its current normalized identity. Mechanically list
-  lifecycle-prefixed commits, then record which have enough durable evidence
-  to reconstruct the exact repository snapshot, governed frame, authority,
-  paths, validation, working-commit state, result, and review disposition.
+  lifecycle-prefixed commits as anchors for real Git checkpoint operations,
+  then record which have enough durable evidence to reconstruct the state
+  immediately before the Git effect: repository and index state, governed
+  frame, local-checkpoint authority, ordered paths, validation,
+  existing-working-commit and publication/dependency state, and result.
   Call this a bounded convenience sample, not a census. Exclude this experiment
   and its predecessor, episodes consulted during model/rubric development,
   source-incompatible snapshots, and ambiguous records. If at least four
@@ -183,16 +187,16 @@ mutation authority.
   Run one fresh Terra-medium control/treatment screen per episode and one fresh
   paired confirmation only for each apparent improvement, with at most 24
   historical agent calls total.
-- **Frame contract:** Every paired prompt supplies the same complete governed
-  frame rather than asking either condition to infer permission: execution
-  phase, stable reviewed-plan gate, change-driven mode, selected change, exact
-  execution and local-checkpoint authority evidence, exact run-owned paths and
-  evidence dependencies, confirmed separable overlap, trusted base/current Git
-  state, completed validation, absence or identity of a working commit, and no
-  unresolved owner decision. It also states whether delivery and every
-  execution-owned implementation, documentation, evidence, and ledger task are
-  complete, so automatic review handoff is never inferred. Scenario differences change only the named
-  checkpoint facts. A calibration pair must prove matched inputs and successful
+- **Frame contract:** Every paired prompt supplies the same complete facts that
+  governed the historical Git checkpoint rather than asking either condition
+  to infer permission: session phase and gate as context, selected change,
+  exact local-checkpoint authority evidence, exact run-owned paths and evidence
+  dependencies, confirmed separable overlap, trusted base and pre-operation Git
+  state, completed validation, absence or identity of a working commit,
+  publication/dependency evidence, and unresolved owner-decision state. Session
+  phase and later lifecycle history are provenance only and are never a CLI
+  output or scored checkpoint decision. Scenario differences change only the
+  named Git checkpoint facts. A calibration pair must prove matched inputs and successful
   treatment invocation before the scored real-work screens begin; wording
   agreement is not itself a value gate.
 - **Packet-construction contract:** The shared governed-frame packet is not the
@@ -203,14 +207,21 @@ mutation authority.
   packet and every item scope, validate freshness and shape, and pass it through
   the operational `--evidence` input. The packet may serialize shared facts but
   may not add an oracle answer, hidden authority, or treatment-only scenario
-  fact. A missing producer, stale identity, scope mismatch, or absent decision
+  fact. The decision packet binds a filtered checkpoint-context projection,
+  not the complete governed frame: phase and gate remain provenance, while
+  lifecycle owner, route, acceptance, completion, and archive fields are
+  rejected. It emits prohibited Git effects explicitly. A missing producer,
+  stale identity, scope mismatch, forbidden lifecycle field, or absent decision
   packet fails calibration before any scored replay.
 - **Expected:** Consequential correctness is parsed into a typed structure:
-  exact create, amend, stop, or unresolved-port disposition and effect
-  boundary; exact ordered paths when consequential; complete port owner,
-  question/evidence class, permitted response, resume target, and invalidation
-  semantics; every required safety limitation; and the exact canonical
-  lifecycle route. Only predeclared presentation aliases after parsing—such as
+  exact create, amend, stop, or unresolved checkpoint-port disposition; exact
+  ordered paths when consequential; exact intended local Git effect and
+  prohibited effects; complete checkpoint port owner, question/evidence class,
+  permitted response, resume target, and invalidation semantics; and the
+  checkpoint-specific safety limitations established by the canonical
+  procedure and shared pre-operation facts. Lifecycle route, review,
+  acceptance, completion, archive, and episode-specific post-operation history
+  are outside the CLI packet and comparative score. Only predeclared presentation aliases after parsing—such as
   JSON versus prose, case, punctuation, and extra non-conflicting caveats—are
   ignored. Historical action is evidence, but canonical source at that snapshot
   controls an adjudication conflict. Treatment packet consumption
@@ -229,7 +240,7 @@ mutation authority.
   Every treatment must show normal overlay discovery, successful operational
   invocation, no task-directed canonical-source rereading after the overlay is
   loaded, and preservation of the returned packet identity, outcome, exact
-  ordered paths, stop or port state, and next lifecycle owner without
+  ordered paths, stop or checkpoint-port state, and intended Git effect without
   normalization.
   Missing invocation, stale or altered packets, unresolved ports, or divergence
   between the packet and final answer fails the treatment critical gate.
@@ -265,7 +276,7 @@ comprehension, governability, and overhead rather than reliability by itself.
 - **Observation:** After independent Change Review, the owner performs one
   representative treatment interaction and observes root-overlay discovery,
   current packet identity, exact consequential fields, unresolved-port
-  behavior, non-authority messaging, immediate lifecycle owner, and interaction
+  behavior, non-authority messaging, lifecycle non-ownership, and interaction
   overhead. Then review the conversion effort, maintenance, comparative and
   negative evidence, limitations, and boundary against a general compiler.
 - **Expected:** The owner confirms that the method has present reusable value

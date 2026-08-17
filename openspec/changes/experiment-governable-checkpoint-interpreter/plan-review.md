@@ -1081,3 +1081,219 @@ absent `skip_specs` marker remains correct. Strict validation, eight focused
 planning/documentation tests, in-context writing review, and
 `git diff --check` passed. The stopped experimental implementation remains an
 unstaged evidence dependency and was not changed by Update.
+
+### Bounded Plan Review result
+
+Automatic Preflight entered from Change Update working commit `b1b9bde` with
+the prior stable plan at `24e6b8b` as the review baseline. Coverage is
+`bounded`: the six changed record paths and one missing producer-to-consumer
+effect are known, protected meaning is unchanged, and earlier proof needs
+recheck only where packet production and calibration depend on it. Verification
+rigor is proportionate because the correction is narrow, directly inspectable,
+reversible, and exercises the existing evidence-packet interface; it introduces
+no new authority, effect, scoring method, corpus, or retention decision.
+Stage 1 therefore remained context-integrated.
+
+Stage 1 traced the complete corrected data flow. The condition-neutral frame
+supplies both agents the same substantive checkpoint facts. Only after the
+treatment worktree is assembled, the harness reads its current repository and
+model identities, serializes those shared facts and retained port responses
+into the interpreter's evidence shape, repeats exact ordered paths in every
+scope, validates freshness and shape, and invokes with `--evidence`. The
+returned decision packet remains the treatment's exclusive deterministic
+source. The packet may neither consult the sealed adjudication nor add hidden
+authority, expected outcomes, lifecycle answers, or treatment-only scenario
+facts. This closes the omitted producer step without weakening the mandatory
+consumption gate or leaking the oracle.
+
+No material Review Finding remains. The simplest credible complete alternative
+is the selected bounded harness pipeline. Changing the interpreter to infer
+missing evidence, passing the adjudication as evidence, or relaxing packet
+fidelity would broaden behavior or invalidate the experiment's hypothesis.
+Tasks 6.10-6.12, their identities, selected corpus, sealed adjudications, and
+semantic rubric remain valid. The failed calibration remains counterevidence;
+task 6.13 and every proof that depends on successful packet production are
+invalidated and must be rerun. Tasks 6.14 onward remain blocked until that gate
+passes. Automated Evidence 1-4 remain subject to ordinary identity
+revalidation, Automated Evidence 5 remains incomplete, and both Human
+Acceptance labels remain pending.
+
+Independent archive applicability under OpenSpec 1.8.0 reports eight `ADDED`
+requirements and no accepted-spec counterpart, so no accepted scenario is
+omitted and the absent `skip_specs` marker is correct. Doctor, artifact status,
+strict validation, eight focused planning/documentation tests, in-context
+documentation review, and `git diff --check` pass. The untracked experiment
+surfaces are an explicit execution evidence dependency and were not modified
+by Update or Plan Review.
+
+**Disposition:** Stable and Apply-ready. This review grants no new execution,
+acceptance, archive, distribution, push, publication, or checkpoint-effect
+authority. Resumed Change Execute must implement and prove the corrected task
+6.13 pipeline before starting task 6.14.
+
+Before final review checkpointing, separate improvement commit `d474135`
+became `HEAD` with Update working commit `b1b9bde` as its parent. Its two
+`improvements/bugs/stage-1-premature-control-return/` paths do not affect this
+change, canonical checkpoint sources, packet contract, or review evidence, so
+the overlap is separable. The dependency makes amendment of `b1b9bde` unsafe;
+preserve both commits and place this exact Plan Review record in the one linked
+`update:` successor permitted by the checkpoint procedure.
+
+## Git-checkpoint-only scope correction
+
+### Stage 2 assessment and owner confirmation
+
+The corrected real-session calibration exposed a protected-meaning drift, not
+a need for a broader interpreter. The owner clarified that moving from
+synthetic fixtures to real sessions meant reconstructing the exact inputs and
+conditions under which real Git checkpoint operations occurred, then comparing
+CLI-mediated checkpoint interpretation with instruction-only agent
+interpretation. Lifecycle-prefixed commits are durable Git-operation anchors;
+their execution, review, and completion phases were never intended to become
+CLI-selected actions.
+
+The current packet, rubric, and adjudications crossed that boundary by making
+the CLI responsible for immediate and downstream lifecycle routes,
+review/acceptance/completion semantics, and episode-specific post-operation
+history. Stage 2 classifies this as a plan correction within the same change.
+The correction narrows the experiment back to its original governed Git
+checkpoint subject and does not create a new outcome, roadmap effect,
+dependency, permission, external effect, or distribution surface.
+
+The exact correction removes lifecycle owner and route from the packet,
+overlay exclusivity, rubric, adjudications, tests, and acceptance criteria;
+treats session phase/gate only as shared provenance; reconstructs each fixture
+at the pre-Git-operation state; scores only create/amend/stop or checkpoint
+port, exact paths, intended/prohibited Git effects, checkpoint-port semantics,
+and checkpoint-specific limitations; and leaves every lifecycle transition to
+canonical agent instructions. It preserves the structurally read-only shadow,
+canonical Operations authority, retained judgment and authority ports,
+mandatory treatment invocation, packet identity/freshness, no-effect boundary,
+Terra-medium symmetry, call cap, safety stops, non-distribution, and historical
+counterevidence.
+
+Affected plan and record paths are `proposal.md`, the delta `spec.md`,
+`design.md`, `tasks.md`, `evidence.md`, and this review record. The existing
+real-work selection, adjudications, semantic rubric, packet-owner field, and
+failed calibration are invalidated for prospective value evidence but remain
+durable counterevidence. Tasks 4.14, 4.15, 5.9, 6.12a, and 6.12b own the
+correction before task 6.13 can rerun. If the corrected inventory cannot supply
+four eligible real Git operations across two checkpoint-operation classes,
+comparative value is unproved and the existing removal route applies.
+
+The owner replied “Authorize exact correction” after receiving this complete
+before-and-after scope, preserved boundaries, affected surfaces, evidence
+consequences, and Change Update -> Plan Review sequence. That direction
+authorizes these planning and record writes only. It does not authorize
+implementation, replay, retention, acceptance, archive, distribution, push,
+publication, or a checkpoint effect.
+
+### Change Update return
+
+Change Update applied the exact confirmed correction across the six authorized
+planning and record paths. The corrected specification expressly prohibits the
+CLI from selecting or prescribing a Governance Kit lifecycle action. The
+proposal and design now define real-session evidence as reconstructed
+pre-operation Git state, with lifecycle phase retained only as provenance. The
+task ledger preserves completed lifecycle-scoped work as invalidated historical
+evidence and adds explicit pending implementation, test, inventory,
+adjudication, and rubric corrections.
+
+The update preserves the failed calibration and all prior trial evidence. It
+invalidates prospective claims based on `immediateLifecycleOwner`, the current
+lifecycle-scoped selection/adjudications/rubric, and the current calibration.
+No implementation file or replay fixture was changed during Update. The result
+returns automatically to Plan Review Preflight.
+
+Update validation used OpenSpec 1.8.0. Exact-version preflight and Doctor were
+healthy; all four planning artifacts remained complete; structured Show
+reported eight `ADDED` requirements; and direct accepted-spec inspection found
+no counterpart, so the absent `skip_specs` marker remains correct. Strict
+validation, eight focused feature-policy/planning/documentation tests,
+in-context coherence review, and `git diff --check` passed. Uncommitted
+experimental implementation remains an explicit evidence dependency outside
+this plan-only correction.
+
+### Focused Stage 1 findings and Stage 2 correction
+
+Automatic Plan Review Preflight entered from Change Update checkpoint
+`2b7f00d`. Coverage was bounded but behaviorally consequential because the
+correction changed the packet contract and real-operation evidence boundary.
+Focused Stage 1 therefore used one isolated read-only reviewer.
+
+Stage 2 accepted four findings as one directly implied correction batch:
+
+- **PR-GIT-1:** Removing top-level `immediateLifecycleOwner` was insufficient
+  while the decision packet copied a complete governed frame that could contain
+  nested route or owner answers. Require a filtered checkpoint-context
+  projection that admits phase/gate only as provenance and rejects downstream
+  owner, route, acceptance, completion, archive, and equivalent fields.
+- **PR-GIT-2:** The corrected rubric scored prohibited Git effects without
+  requiring the packet to emit them. Add exact ordered
+  `prohibitedGitEffects` to the normative packet contract, design, tasks, and
+  tests.
+- **PR-GIT-3:** Fixture eligibility still required the later operation result
+  and review disposition. Replace that condition with reconstructable
+  pre-operation state and operation class; later records may corroborate
+  provenance or remain counterevidence but cannot become fixture inputs or
+  lifecycle-based admission criteria.
+- **PR-GIT-4:** Pending work did not name the active README, schema, generated
+  reference, help, and fixture-builder surfaces that still describe the
+  superseded lifecycle-owner contract. Add explicit reconciliation ownership
+  while preserving historical outputs as historical.
+
+These findings do not introduce a new outcome. Each is necessary to enforce
+the owner-authorized Git-checkpoint-only boundary and is covered by the exact
+prior correction authority. Stage 2 routes them as the one permitted newly
+exposed bounded defect batch through Change Update and back to Plan Review.
+
+Change Update applied PR-GIT-1 through PR-GIT-4 across the proposal, delta
+specification, design, tasks, evidence, and this record. No implementation,
+fixture, replay, accepted specification, roadmap, distribution, external
+effect, or lifecycle action changed. The update returns automatically for one
+bounded verification recheck.
+
+The bounded correction passes OpenSpec 1.8.0 strict validation and reports all
+four planning artifacts complete. Structured Show reports eight `ADDED`
+requirements; direct inspection finds no accepted counterpart, so the absent
+`skip_specs` marker remains correct. Eight focused
+feature-policy/planning/documentation tests and `git diff --check` pass.
+
+### Final bounded Plan Review result
+
+Context-integrated Verification confirms PR-GIT-1 through PR-GIT-4 are
+resolved. The decision packet binds a filtered checkpoint-context projection
+rather than a complete governed frame; forbidden nested lifecycle answers fail
+closed; exact ordered `prohibitedGitEffects` is part of the normative packet;
+fixture eligibility and adjudication use only reconstructable pre-operation
+facts; and pending work names every active packet-description surface. Session
+phase and lifecycle-prefixed commit messages remain provenance and sampling
+labels only. Canonical agent instructions retain all lifecycle routing.
+
+The simpler complete alternative is still the selected checkpoint-specific
+read-only interpreter. Expanding it into a lifecycle model is unnecessary and
+excluded. Relaxing packet exclusivity would fail the mandatory-consumption
+hypothesis, while returning to invented fixtures would fail the owner-selected
+real-operation evidence requirement.
+
+Implementation and evidence consequences are explicit. Tasks 4.14-4.16 and
+5.9 must correct the packet, overlay, active orientation/schema/help surfaces,
+and tests. Tasks 6.12a-6.12b must rebuild and re-freeze the pre-operation
+inventory, selection, adjudications, and rubric before task 6.13 can rerun
+calibration. The current implementation's 21 passing focused tests prove the
+superseded lifecycle-owner contract and cannot satisfy these pending tasks.
+Automated Evidence 1-4 requires affected packet/schema/source identity
+revalidation; Automated Evidence 5 remains incomplete; Human Acceptance 1-2
+remain pending.
+
+OpenSpec 1.8.0 exact-version preflight and Doctor are healthy. All four plan
+artifacts are complete with 61 of 78 tasks complete and 17 pending. Structured
+Show reports eight `ADDED` requirements and direct archive applicability finds
+no accepted counterpart, so the absent `skip_specs` marker is correct. Strict
+validation, eight focused feature-policy/planning/documentation tests,
+in-context coherence review, and `git diff --check` pass.
+
+**Disposition:** Stable and Apply-ready. This review grants no implementation,
+replay, retention, acceptance, archive, distribution, push, publication, or
+checkpoint-effect authority. Resumed Change Execute requires owner direction
+against this corrected stable plan.

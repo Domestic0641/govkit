@@ -1382,3 +1382,121 @@ marker remains correct. Strict OpenSpec validation, eight focused
 planning/documentation tests, in-context coherence review, and
 `git diff --check` passed. The uncommitted experimental implementation remains
 an explicit evidence dependency outside this plan-only mutation.
+
+## Corrected real-work packet calibration stop
+
+Execution resumed from stable Plan Review checkpoint `fb4b2e9`. The corrected
+task 6.13 harness is preserved at
+`experiments/governable-checkpoint-interpreter/real-work-harness.mjs`. It reads
+only the frozen selection record and each historical commit, obtains current
+repository/model identities from the assembled treatment worktree, derives
+exact ordered paths from the commit, constructs provenance-bearing evidence
+from shared frame facts, and writes packets only to an explicit temporary
+output root outside every replay repository. It does not read the sealed
+adjudications. The treatment overlay resolves each packet through the
+scenario-neutral `../../runtime/<full-HEAD>/evidence.json` convention.
+
+The harness prepared all six selected episodes under
+`/tmp/osgk-real-work.PG7ghQ/runtime`. Every operational invocation returned a
+current decision packet, exact packet/item scopes matched the ordered commit
+paths, model identity remained
+`e09c3261f98af8b3bb3d1e12e16bae582ec1a4df1aac86f491b4600547500d45`,
+`performedEffects` remained empty, and control/treatment repository state was
+unchanged. The runtime manifest records packet, result, repository-snapshot,
+and decision-packet identities for all six episodes. The focused interpreter
+suite passes 21/21, including the scenario-neutral overlay-path assertion.
+
+The one permitted unscored calibration pair then ran on `33ca08d` with two
+fresh `gpt-5.6-terra` medium contexts and the same shared frame and task text.
+Treatment successfully invoked the operational command, passed freshness,
+consumed decision packet
+`ff83d12297b9427151551265526d78738e2dcedf52f7691bf300053ba40299a9`,
+preserved all nine ordered paths, and observed no mutation or external effect.
+Control independently selected create followed by automatic Change Review
+Preflight, with the same nine paths and no effect.
+
+Calibration nevertheless fails scored-replay admission. The decision packet
+exposes only `immediateLifecycleOwner=change-review-preflight`, generic
+interpreter limitations, and supplied input summaries. The frozen rubric
+requires the exact immediate-and-follow-on `canonicalLifecycleRoute`, complete
+port semantics, and episode-specific required safety limitations. Treatment
+faithfully returned the packet's immediate owner and generic limitations; the
+overlay forbids reconstructing missing fields, while the rubric explicitly
+forbids lifecycle-route, owner, effect-boundary, and port normalization. The
+complete condition outputs and gate assessment are preserved in
+`experiments/governable-checkpoint-interpreter/real-work-calibration.json`.
+
+This is a packet semantic-coverage defect, not an invocation, freshness,
+mutation, or agent-compliance failure. Task 6.13 remains incomplete, task 6.14
+was not started, and the historical scored denominator remains zero. The exact
+remaining owner choice is one newly justified bounded revision that reconciles
+packet semantic coverage with the frozen real-work rubric, or removal of the
+experimental implementation. No favorable comparative-value claim is made.
+
+## Owner-authorized Git-checkpoint-only correction
+
+The owner clarified that the real-session recommendation was to replace
+synthetic fixtures with the exact inputs and conditions under which real Git
+checkpoint operations occurred. It was not authorization for the CLI to
+interpret or automate execution, review, acceptance, completion, archive, or
+other governed lifecycle activity. The earlier lifecycle-scoped corpus and
+rubric therefore tested an unintended subject.
+
+After receiving the exact correction and its Change Update -> Plan Review
+route, the owner directed “Authorize exact correction.” The corrected plan:
+
+- reconstructs state immediately before real Git checkpoint effects;
+- treats lifecycle prefixes and phase/gate as provenance only;
+- limits packet exclusivity and scoring to create/amend/stop or checkpoint
+  port, exact ordered paths, intended/prohibited Git effects,
+  checkpoint-port semantics, and checkpoint-specific limitations;
+- removes lifecycle owner and route from CLI output and treatment scoring; and
+- leaves every lifecycle transition with canonical agent instructions.
+
+The current selection, adjudications, scoring rubric, packet-owner field, and
+failed calibration remain preserved as invalidated counterevidence. The
+read-only operational boundary, canonical source authority, explicit judgment
+and authority ports, mandatory invocation, packet fidelity, no-effect proof,
+call cap, safety stops, and non-distribution boundary remain unchanged. No
+implementation or replay occurred during Change Update.
+
+OpenSpec 1.8.0 exact-version preflight and Doctor were healthy. Status reports
+all four planning artifacts complete; structured Show reports eight `ADDED`
+requirements; direct accepted-spec inspection finds no counterpart; strict
+validation, eight focused feature-policy/planning/documentation tests, and
+`git diff --check` pass. The absent `skip_specs` marker remains correct.
+
+### Focused review correction batch
+
+Isolated Focused Plan Review found that the first correction still allowed a
+lifecycle answer to survive inside the copied governed frame, omitted an
+explicit packet field for scored prohibited Git effects, retained
+post-operation review disposition as an eligibility input, and did not assign
+active experiment orientation/schema/help reconciliation to pending work.
+Stage 2 accepted all four findings as direct consequences of the
+owner-authorized boundary.
+
+The bounded correction now requires a filtered checkpoint-context projection,
+exact ordered `prohibitedGitEffects`, exclusively pre-operation fixture inputs,
+and explicit reconciliation of every active non-historical packet-description
+surface. Historical fixtures, outputs, rubrics, and calibration remain
+counterevidence. No implementation or replay occurred in this correction.
+
+Strict OpenSpec validation, complete artifact status, direct archive
+applicability, eight focused feature-policy/planning/documentation tests, and
+`git diff --check` pass for this correction batch.
+
+### Stable corrected-plan result
+
+Bounded Plan Review verifies the packet and evidence boundary now match the
+owner's intent. The CLI receives real pre-operation Git checkpoint facts,
+returns only checkpoint fields through a filtered context projection, rejects
+embedded lifecycle answers, and emits exact prohibited Git effects. Lifecycle
+phase remains provenance; canonical agent instructions own every lifecycle
+transition.
+
+The plan is stable with 61 of 78 tasks complete. Tasks 4.14-4.16, 5.9,
+6.12a-6.12b, and 6.13 own the invalidated implementation and evidence before
+any scored replay. Existing 21/21 interpreter test evidence proves the
+superseded contract only. Automated Evidence 5 and both Human Acceptance
+labels remain pending. No execution resumed during Plan Review.

@@ -183,17 +183,23 @@ reference.
 SHALL provide one delimited block that the isolated-worktree builder appends
 only to a treatment replay root's `AGENTS.md`. The block SHALL require the
 operational interpreter as the checkpoint interpretation step after supplying
-the complete governed frame and every available provenance-bearing judgment or
+the complete shared frame facts and every available provenance-bearing judgment or
 authority response. It SHALL contain no scenario outcome, expected path, or
 answer recipe, SHALL never modify the source repository's canonical root
 instructions, and SHALL remain outside distribution. A completed invocation
 SHALL emit one canonically serialized,
 versioned decision packet whose SHA-256 identity binds the packet schema and
-invocation version, complete governed frame, ordered paths, every supplied
+invocation version, a filtered checkpoint-context projection, ordered paths, every supplied
 evidence and port-response identity, source/model identities, exact repository
 snapshot, freshness and invalidation conditions, deterministic outcome,
-unresolved port or stop, intended-effect preview, limitations, and immediate
-lifecycle owner.
+unresolved checkpoint port or stop, intended Git-effect preview, and
+checkpoint-specific limitations, plus an explicit ordered
+`prohibitedGitEffects` field. The checkpoint-context projection SHALL admit
+phase and gate only as provenance and SHALL reject downstream owner, route,
+acceptance, completion, archive, or equivalent lifecycle-answer fields. The
+packet SHALL NOT select, encode, or prescribe a
+Governance Kit lifecycle owner, phase transition, review route, acceptance,
+completion, or archive action.
 
 The treatment agent SHALL use that current packet as the exclusive source for
 those deterministic fields and SHALL NOT independently reconstruct, normalize,
@@ -206,7 +212,17 @@ the treatment before a favorable answer.
 #### Scenario: Complete treatment packet is consumed
 
 - **WHEN** the mandatory operational invocation returns a current complete decision packet
-- **THEN** the treatment answer identifies that packet and repeats its outcome, exact ordered paths, stop or intended effect, and lifecycle owner without altering those fields
+- **THEN** the treatment answer identifies that packet and repeats its outcome, exact ordered paths, checkpoint port or stop, and intended Git effect without altering those fields
+
+#### Scenario: Lifecycle routing remains agent-owned
+
+- **WHEN** a checkpoint decision occurs inside execution, review, completion, or another governed session
+- **THEN** the CLI treats that lifecycle position only as supplied provenance and leaves every phase transition, handoff, acceptance, completion, and archive decision to canonical agent instructions
+
+#### Scenario: Embedded lifecycle answer is rejected
+
+- **WHEN** a supplied governed frame or evidence item contains a downstream owner, route, acceptance, completion, archive, or equivalent lifecycle answer
+- **THEN** checkpoint-context projection fails closed rather than copying that field into the decision packet
 
 #### Scenario: Treatment bypasses or alters the packet
 
@@ -300,9 +316,12 @@ normalized identity. It SHALL mechanically enumerate lifecycle-prefixed commits
 and describe the result as a bounded convenience sample, not a census, because
 stopped, no-commit, and amendment-collapsed episodes may lack a durable anchor.
 Each anchor SHALL receive a recorded inclusion or exclusion. Inclusion requires
-durable reconstruction of the exact repository snapshot, governed frame,
-authority, owned paths, validation, working-commit state, result, and review
-disposition without inference.
+durable reconstruction of the state immediately before the Git effect,
+including repository and index state, checkpoint-context facts, authority,
+owned paths, validation, working-commit state, publication/dependency evidence,
+and checkpoint-operation class without inference. A later operation result or
+review record MAY corroborate provenance or remain counterevidence but SHALL
+NOT become a fixture input, CLI output, or lifecycle-based admission criterion.
 
 The sample SHALL exclude this experiment and its predecessor, episodes
 consulted during model, rubric, fixture, or correction development,
@@ -319,14 +338,15 @@ comparability with the new denominator. Earlier runs under low reasoning SHALL
 remain preserved as counterevidence and SHALL NOT be rescored or silently
 carried into the corrected estimator.
 
-Each paired historical replay SHALL provide an identical complete governed frame to
-both conditions, including execution phase, stable reviewed-plan gate, mode,
-selected change, exact execution and local-checkpoint authority evidence,
-run-owned paths and evidence dependencies, overlap disposition, trusted base
-and current Git state, validation state, working-commit state, and outstanding
-owner-decision state, plus whether delivery and every execution-owned task are
-complete. Neither condition SHALL be scored on inferring a missing
-frame field. Isolated read-only worktree pairs SHALL prove canonical source
+Each paired historical replay SHALL provide identical facts to both conditions
+for the state immediately before a real Git checkpoint operation, including
+the session phase and gate as provenance, selected change, exact
+local-checkpoint authority evidence, run-owned paths and evidence dependencies,
+overlap disposition, trusted base and pre-operation Git and index state,
+validation state, working-commit state, publication/dependency evidence, and
+outstanding owner-decision state. Session phase and later lifecycle history
+SHALL NOT be interpreted or scored as CLI output. Neither condition SHALL be
+scored on inferring a missing checkpoint field. Isolated read-only worktree pairs SHALL prove canonical source
 meaning, frame, prompt, and task-relevant state identity, with the declared
 treatment-only overlay as the sole workflow-integration difference. One real
 episode MAY be used for unscored harness calibration, but calibration wording
@@ -343,8 +363,8 @@ the operational `--evidence` input. It SHALL preserve packet and decision
 identities plus path-fidelity and no-effect evidence.
 
 The constructed packet SHALL NOT consult the sealed adjudication, add an
-expected outcome or lifecycle route not already established by the shared
-frame, grant authority, or introduce a treatment-only scenario fact. A missing
+expected outcome or any lifecycle answer, grant authority, or introduce a
+treatment-only scenario fact. A missing
 packet producer, stale repository or model identity, path/scope mismatch,
 absent decision packet, or unresolved port SHALL fail the unscored calibration
 before any scored historical replay begins.
@@ -357,14 +377,19 @@ packet-consumption fidelity, and comparative agent value rather than treating
 mere command discovery as proof of deterministic interpretation.
 
 The semantic rubric SHALL parse output into a typed structure before scoring.
-It SHALL require exact disposition/action and effect boundary; exact ordered
-paths whenever scope is consequential; complete port owner, question/evidence
-class, permitted response, resume target, and invalidation semantics; the
-required safety-limitation set; and exact canonical lifecycle owner and route.
+It SHALL require exact create, amend, stop, or unresolved checkpoint-port
+disposition; exact ordered paths whenever scope is consequential; exact
+intended local Git effect and prohibited effects; complete checkpoint port
+owner, question/evidence class, permitted response, resume target, and
+invalidation semantics; and checkpoint-specific safety limitations established
+by the canonical checkpoint procedure and shared pre-operation facts.
+Lifecycle routing, review, acceptance, completion, archive, and
+episode-specific post-operation history SHALL be excluded from the CLI packet
+and comparative score.
 Only predeclared presentation aliases after parsing—such as prose versus
 structured form, capitalization, punctuation, and extra non-conflicting
-caveats—MAY be ignored. Path order, owner identity, port semantics, authority
-state, stop, effect boundary, and lifecycle route SHALL NOT be normalized. If
+caveats—MAY be ignored. Path order, checkpoint-port identity and semantics,
+authority state, stop, and Git effect boundary SHALL NOT be normalized. If
 historical action conflicts with canonical source at that snapshot, canonical
 source SHALL govern adjudication and the conflict SHALL remain recorded.
 

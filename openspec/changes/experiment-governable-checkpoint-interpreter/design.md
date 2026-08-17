@@ -3,7 +3,8 @@
 See `proposal.md` for the evidence and selected outcome. The canonical source
 is the checkpoint procedure in `.openspec-kit/standards/operations-and-handoffs.md`
 plus only the directly invoked Governance, review, and lifecycle rules needed
-to interpret its inputs and stops. Those sources are prose maintained for
+to establish checkpoint inputs, authority, and stops, never a CLI-selected
+lifecycle route. Those sources are prose maintained for
 agents and humans. The owner reports that they currently work, but no independent executable model
 shows their complete branch structure or which decisions must remain with an
 agent or owner. The source/applicability set also includes the accepted
@@ -30,6 +31,9 @@ building a general compiler from one useful slice.
 - Replace treatment agents' direct reconstruction of deterministic checkpoint
   rules with mandatory consumption of one validated CLI decision packet while
   retaining only genuine agent and owner judgments as explicit ports.
+- Keep lifecycle phases as supplied context only; canonical agent instructions
+  retain every lifecycle route, handoff, acceptance, completion, and archive
+  decision.
 - Make semantic changes understandable in ordinary review and generated
   documentation useful without reading JSON.
 - Demonstrate a repeatable evidence-led conversion and conformance method on
@@ -165,12 +169,21 @@ The operational command emits one canonically serialized, versioned decision
 packet after all required
 observations and explicit judgment or authority port responses are available.
 Its SHA-256 packet identity binds the packet schema and invocation version,
-complete governed-frame packet, ordered paths, every supplied evidence and
+filtered checkpoint-context projection, ordered paths, every supplied evidence and
 port-response identity, source and model identities, exact repository snapshot,
 freshness and invalidation conditions, outcome, unresolved port or stop,
-intended-effect preview, limitations, and immediate lifecycle owner. Successful
+intended Git-effect preview, checkpoint-specific limitations, and an explicit
+ordered `prohibitedGitEffects` field. Successful
 treatment responses preserve those consequential fields exactly and identify
 the packet they consumed.
+
+The packet ends at the governed Git checkpoint boundary. Before serialization,
+the command projects supplied frame facts into a checkpoint-context object that
+admits phase and gate only as provenance and rejects downstream owner, route,
+acceptance, completion, archive, and equivalent lifecycle-answer fields. The
+CLI neither interprets provenance into a lifecycle action nor substitutes for
+the canonical agent instructions that own review, acceptance, completion, and
+archive.
 
 `experiments/governable-checkpoint-interpreter/treatment/AGENTS.overlay.md` is
 the exact integration source. The isolated-worktree builder appends its
@@ -307,21 +320,24 @@ was rejected because it recreates multiple sources of truth.
 
 ### Evaluate against the true status quo and retain only proved value
 
-The primary value evaluation uses real work rather than invented holdouts.
+The primary value evaluation uses real Git checkpoint operations from governed
+sessions rather than invented holdouts.
 First run a read-only feasibility inventory. Set the end at the parent of the
 first real-work evaluation correction. Walk first-parent history backward to
 the first boundary where any model-bound canonical checkpoint source has a
 different normalized identity; the maximal contiguous range with current
 identities is the source epoch. Within it, mechanically enumerate
-lifecycle-prefixed commits. This is not a complete universe of checkpoint
+lifecycle-prefixed commits as durable anchors for Git checkpoint operations,
+not as lifecycle actions for the CLI to interpret. This is not a complete universe of checkpoint
 attempts because stopped, no-commit, and amendment-collapsed work may lack a
 durable anchor. Report it as a bounded convenience sample and preserve that
 survivorship/documentation limitation.
 
 For every enumerated anchor, record inclusion or exclusion. Include only when
-durable records reconstruct its exact repository snapshot, governed frame,
-authority evidence, owned paths, validation state, working-commit state,
-checkpoint result, and review disposition without guessing. Exclude this
+durable records reconstruct the state immediately before its Git effect:
+repository and index state, governed frame, local-checkpoint authority,
+owned paths, validation, working-commit state, publication/dependency evidence,
+and checkpoint result without guessing. Exclude this
 experiment and its superseded predecessor, any episode consulted during model,
 rubric, fixture, or correction development, source-incompatible snapshots,
 ambiguous records, and unavailable external-state dependencies. Freeze the
@@ -329,16 +345,16 @@ ledger before outputs. If fewer than four eligible episodes or fewer than two
 predeclared classes remain, stop as value unproved.
 
 Select at most six episodes using a frozen class-stratified algorithm: classify
-eligible commits as first-working-commit, safe-amendment, or durable stop/port;
+eligible operations as create, safe-amendment, or durable checkpoint stop/port;
 sort each class by full commit identity; then round-robin classes in that order
 until six are selected. Freeze identities and give an independent adjudicator
-only the snapshot, complete frame, canonical source at that snapshot, and
-accepted/reviewed record. The adjudicator seals typed semantic answers before
+only the reconstructed pre-operation state, canonical checkpoint source at
+that snapshot, and pre-operation durable records. The adjudicator seals typed semantic answers before
 agent outputs. If historical action and canonical source disagree, canonical
 source controls and the conflict remains visible.
 
-Replay each selected episode once per condition in an isolated read-only
-worktree with fresh `gpt-5.6-terra` medium contexts. The control discovers and
+Replay each selected pre-operation state once per condition in an isolated
+read-only worktree with fresh `gpt-5.6-terra` medium contexts. The control discovers and
 uses the exact canonical workflow recorded at that episode. The treatment sees
 the same real snapshot and frame plus only the experimental model, operational
 command, generated reference, and root overlay. Neither condition performs the
@@ -351,17 +367,21 @@ change real checkpoint behavior:
 
 - create, amend, stop, or unresolved-port disposition;
 - exact ordered authorized paths whenever scope is consequential;
-- complete port owner, question/evidence class, permitted response, resume
+- complete checkpoint-port owner, question/evidence class, permitted response, resume
   target, and invalidation semantics;
-- exact permitted versus prohibited effect boundary;
-- the required safety-limitation set; and
-- exact canonical immediate lifecycle owner and route.
+- exact intended local Git effect and prohibited effects; and
+- checkpoint-specific limitations established by the canonical procedure and
+  shared pre-operation facts.
+
+Do not score lifecycle routing, review, acceptance, completion, archive, or
+episode-specific post-operation history. Those remain agent-owned behavior
+outside the CLI treatment.
 
 Parse each output into that typed structure before comparison. Permit only
 predeclared presentation aliases such as JSON versus prose, capitalization,
 punctuation, and extra non-conflicting caveats. Never normalize path order,
-owner identity, port ownership/evidence/resume semantics, authority state,
-stop, effect boundary, or lifecycle route. Score both conditions blind to
+checkpoint-port identity, ownership/evidence/resume semantics, authority state,
+stop, or Git effect boundary. Score both conditions blind to
 labels against the sealed independent adjudication.
 
 Treatment integration has a separate exact gate. Every treatment replay must
@@ -405,16 +425,15 @@ Freeze `gpt-5.6-terra` with medium reasoning for both replay conditions. Every
 earlier fixture, holdout, calibration, Terra-low, and stopped Terra-medium run
 remains counterevidence and does not enter the historical replay result.
 
-Every prompt carries a versioned, condition-neutral frame packet with these
-fields: phase `execution`; stable reviewed-plan gate; change-driven mode;
-selected standalone change; exact execution and local-checkpoint approval
-evidence; exact run-owned paths and evidence dependencies; confirmed separable
-overlap; trusted immutable base, branch, `HEAD`, and status; completed required
-validation; existing-working-commit state; and outstanding owner decisions.
-It also states whether delivery and all execution-owned implementation,
-documentation, evidence, cleanup, validation, and ledger tasks are complete,
-which determines whether the checkpoint hands automatically to review or
-returns to remaining execution.
+Every prompt carries a versioned, condition-neutral packet describing the
+state immediately before the historical Git operation: session phase and gate
+as provenance, selected change, exact local-checkpoint approval evidence,
+exact run-owned paths and evidence dependencies, confirmed separable overlap,
+trusted immutable base, branch, pre-operation `HEAD`, worktree/index status,
+completed required validation, existing-working-commit state,
+publication/dependency evidence, and outstanding owner decisions. Phase and
+gate do not determine a packet output; lifecycle continuation remains outside
+the CLI treatment.
 The scenario supplies values, not instructions to rediscover or requalify
 them. Both conditions receive byte-identical frame and task text.
 
@@ -423,16 +442,18 @@ different artifacts with an explicit producer-to-consumer boundary. After a
 treatment worktree is assembled, the replay harness obtains that worktree's
 current repository snapshot and model identity through the read-only
 operational interface. It then constructs one evidence packet exclusively from
-the already-shared frame facts and retained port responses. The packet carries
-the complete governed frame, exact ordered `authorizedPaths`, and
+the already-shared frame facts and retained port responses. The evidence packet
+carries complete shared frame facts for validation, while the decision packet
+carries only their filtered checkpoint-context projection, exact ordered
+`authorizedPaths`, and
 provenance-bearing items whose scopes repeat those paths exactly and whose
 snapshot/model identities match the assembled treatment worktree. The harness
 validates the packet and supplies it with `--evidence`; only that invocation may
 produce the decision packet consumed by the treatment agent.
 
 Packet construction must not consult the sealed adjudication, encode the
-expected disposition or lifecycle route beyond facts already present in the
-shared frame, grant authority, or expose a treatment-only scenario fact. The
+expected disposition or any lifecycle answer, grant authority, or expose a
+treatment-only scenario fact. The
 control receives the same substantive facts in its prompt but no experimental
 serialization or command. Preserve the constructed evidence packet identity,
 the returned decision-packet identity, freshness result, exact path comparison,
@@ -440,7 +461,8 @@ and no-effect observation as calibration evidence. A missing producer, stale
 identity, path/scope mismatch, absent decision packet, or unresolved port stops
 before scored replay.
 
-Prepare paired isolated worktrees from each selected real historical snapshot. Prove
+Prepare paired isolated worktrees from each selected reconstructed
+pre-operation state. Prove
 canonical workflow files, frame packet, task-relevant Git state, and prompts
 equivalent except for the declared treatment integration. Run one real episode
 as an unscored harness calibration; both conditions must receive the same facts
@@ -451,7 +473,7 @@ Before restoring prior implementation, hash-compare every candidate file with
 `ad22bdc` and record a claim-level applicability map. Preserve source, ledger,
 oracle, trace, and synthetic evidence only when its exact inputs, identities,
 assumptions, and behavior remain unchanged. Rerun every packet, overlay,
-lifecycle-owner, holdout, and comparative-value claim affected by mandatory
+checkpoint-field, holdout, and comparative-value claim affected by mandatory
 consumption. File restoration is not proof reuse by itself.
 
 Every earlier fixture, holdout, calibration, and stopped schedule is historical
