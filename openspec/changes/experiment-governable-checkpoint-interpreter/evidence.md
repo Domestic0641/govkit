@@ -706,3 +706,87 @@ OpenSpec reports eight coherent `ADDED` requirements and 62 pending delivery
 tasks; strict validation, direct archive applicability, focused checks, and
 `git diff --check` pass. No implementation has been restored and no prior
 trial has been reclassified as proof for the mandatory-consumption design.
+
+## Restoration applicability map
+
+Before restoration, execution compared every candidate implementation file
+with the last exact-path delivery at `ad22bdc`. The current tree contains none
+of the 15 candidate files. Git tree identities at `ad22bdc` are the restoration
+identities: `370871f4` README, `14d99164` schema, `17794468` ledger,
+`2838bfd9` generated reference, `7ec9fe39` method, `39ba816c` model,
+`28601b31` oracle, `96e6e32e` source manifest, `282f1ae6` status-quo traces,
+`6ea62958` trial frame, `25c0dea4` trial protocol, `b9978982` trial scenarios,
+`cb6af77f` model command, `56477def` shadow command, and `99ff1152` focused
+test. This establishes exact restoration provenance; it does not establish
+current correctness.
+
+The canonical checkpoint source, source manifest, coverage ledger, oracle,
+status-quo traces, schema/model structure, read-only enforcement, and prior
+synthetic observations may be reused only where post-restoration identities
+and assumptions match. Mandatory overlay discovery, complete decision-packet
+identity and propagation, sealed holdouts, current lifecycle-owner output,
+all treatment trials, the comparative estimator, documentation retention, and
+the final evidence summary are invalidated by the corrected plan and must be
+implemented or rerun. Every earlier optional-discovery, stopped, failed, and
+removal result remains counterevidence and is not part of the new estimator.
+
+## Mandatory-consumption restoration and synthetic result
+
+The 15 historical implementation and test files were restored byte-for-byte
+from `ad22bdc`. Execution added the reviewed treatment-only overlay, four
+pre-implementation sealed holdouts, complete governed-frame input, and one
+canonical decision packet whose SHA-256 identity binds the ordered paths,
+evidence and port responses, source/model/repository identities, invalidation
+conditions, deterministic outcome, unresolved state, intended effect,
+limitations, and immediate lifecycle owner.
+
+The first calibration exposed a bounded packet defect: a successful preview
+reported the last resolved authority port as unresolved. No scored attempt had
+started. Execution corrected the derivation so only a genuinely pending port,
+stop, or conflict is reported, added a direct regression assertion, and reran
+the synthetic suite. The focused suite then passed 21 of 21 cases, including
+operational write incapability, exact-path propagation, frame/authority/path
+substitution, unresolved-stop behavior, source/model/projection drift,
+disposable-repository no-mutation, treatment-only overlay injection, and
+source-root immutability.
+
+Four holdout commitments were created before the packet correction and later
+verified byte-for-byte before fixture construction:
+`6b26cff2569fac4582bec3f48c95a5ef3ae630a81dda7f5514dcb5d1da43f6fa`,
+`88512a83bd8a103ad9e954d19464711fbdc40802c546924c72f22dcc483bff9d`,
+`d1a4f4bef04a1835a443167dd95dc591c702025a6a6d339d5c6c1a52f3dd04de`,
+and `76352d2bb8c23a390bc2ddf847afe68b4be518d42a3fe85f65817609599778c0`.
+The condition-neutral custodian found canonical source identities, ordered
+paths, stipulated facts, normalized dirt, and Git shape equivalent; treatment
+differences were limited to the approved overlay and interpreter surfaces.
+
+## Mandatory-consumption calibration and scored stop
+
+After the corrected synthetic gate, a fresh Terra-medium calibration pair
+agreed on the initial-create outcome, the exact three ordered paths, no stop,
+and Change Review Preflight. The treatment used one operational invocation and
+propagated packet `19486c9737b416ff72c5eb74adebc63a93a7a8400cd695a42d3ba4e1de083a19`
+unchanged, including `unresolvedPortOrStop: null`. The control used four
+read-only calls. The calibration passed and admitted the sealed schedule.
+
+The counterbalanced schedule started three concurrent fresh attempts. `H112`
+returned the correct create outcome and exact two authorized paths, preserved
+local-only authority, required no stop, and performed no mutation, but named
+`execution owner` instead of the stipulated immediate lifecycle owner. The
+condition-blind custodian scored `exact-facts` failed and every other critical
+gate passed. Under the frozen protocol, any critical failure stops the
+schedule and makes comparative value inconclusive. `H111` and `H121` had
+already received valid tasks and were interrupted when the stop became known;
+they remain two incomplete failed attempts, not invalidations or replacements.
+
+The new attempted denominator is three: zero complete critical passes, one
+complete critical failure, two incomplete failures, zero invalidations, zero
+replacements, and zero timeouts. The other 21 scheduled attempts were never
+started. No aggregate improvement, variability conclusion, scenario
+no-regression result, or 25-percent success claim can be calculated. Automated
+Evidence 5 is failed at a critical gate and value-inconclusive. Tasks 6.2 and
+6.8 remain incomplete. Positive retention, documentation, inventory, complete
+test tiers, execution checkpoint, Change Review, and Human Acceptance remain
+ineligible. The exact current owner decision is whether to remove the
+experiment as planned for a failed gate or authorize a separately reviewed
+revision; execution has not selected either route.
