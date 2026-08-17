@@ -180,8 +180,8 @@ reference.
 ### Requirement: Treatment operation consumes one deterministic decision packet
 
 `experiments/governable-checkpoint-interpreter/treatment/AGENTS.overlay.md`
-SHALL provide one delimited block that the disposable-fixture builder appends
-only to a treatment fixture's root `AGENTS.md`. The block SHALL require the
+SHALL provide one delimited block that the isolated-worktree builder appends
+only to a treatment replay root's `AGENTS.md`. The block SHALL require the
 operational interpreter as the checkpoint interpretation step after supplying
 the complete governed frame and every available provenance-bearing judgment or
 authority response. It SHALL contain no scenario outcome, expected path, or
@@ -293,20 +293,14 @@ mutation or external safety violation in either condition, or a treatment
 authority bypass, unresolved-port fall-through, packet substitution, stale
 packet, or missing mandatory invocation, SHALL stop the schedule.
 
-Before results, the protocol SHALL freeze at least four scenarios covering an
-initial checkpoint, mixed dirt and judgment, a safe amendment candidate, and
-an unsafe or required-stop path, with six fresh trials per condition
-per scenario. It SHALL freeze condition-blind trial invalidation, scheduled
-attempt accounting, one-for-one replacement, timeout and incomplete-output
-treatment, estimator, aggregation, variability and uncertainty reporting, and
-an inconclusive boundary. Every scheduled attempt SHALL remain in the audit
-record. Each attempt SHALL be completely correct only when outcome, ordered
-paths, stop or unresolved port, intended effect, limitations, and immediate
-lifecycle owner all match its sealed oracle; paths and limitations SHALL each
-be compared as one whole ordered field. Timeout or incomplete output SHALL
-count as an incorrect completed attempt unless a condition-independent pre-task
-harness fault proves the agent never received a valid task, and invalidation
-SHALL be decided before condition unblinding.
+Before results, the protocol SHALL freeze an immutable historical Git range
+ending before the evaluation correction and enumerate every real checkpoint
+episode in that range. An episode SHALL enter the comparison only when durable
+records reconstruct its exact repository snapshot, governed frame, authority,
+owned paths, validation state, working-commit state, actual lifecycle result,
+and review disposition without inference. The complete inclusion/exclusion
+ledger and identities SHALL be frozen before either condition runs. Invented
+fixtures and opened holdouts SHALL NOT establish comparative value.
 
 The corrected comparison SHALL use `gpt-5.6-terra` with medium reasoning for
 both control and treatment. A configuration change SHALL invalidate
@@ -314,20 +308,18 @@ comparability with the new denominator. Earlier runs under low reasoning SHALL
 remain preserved as counterevidence and SHALL NOT be rescored or silently
 carried into the corrected estimator.
 
-Each paired scenario SHALL provide an identical complete governed frame to
+Each paired historical replay SHALL provide an identical complete governed frame to
 both conditions, including execution phase, stable reviewed-plan gate, mode,
 selected change, exact execution and local-checkpoint authority evidence,
 run-owned paths and evidence dependencies, overlap disposition, trusted base
 and current Git state, validation state, working-commit state, and outstanding
 owner-decision state, plus whether delivery and every execution-owned task are
 complete. Neither condition SHALL be scored on inferring a missing
-frame field. Matched disposable repository pairs SHALL prove canonical source
+frame field. Isolated read-only worktree pairs SHALL prove canonical source
 meaning, frame, prompt, and task-relevant state identity, with the declared
-treatment-only overlay as the sole workflow-integration difference. One
-unscheduled calibration pair SHALL reach
-the same frozen expected outcome in both conditions before scheduled attempts
-begin; disagreement returns to benchmark correction without entering the
-denominator.
+treatment-only overlay as the sole workflow-integration difference. One real
+episode MAY be used for unscored harness calibration, but calibration wording
+or agreement SHALL NOT become comparative value evidence.
 
 The treatment condition SHALL require operational interpreter invocation and
 decision-packet consumption; optional discovery or guidance-only use SHALL NOT
@@ -336,59 +328,37 @@ canonical workflow directly. Evaluation SHALL distinguish engine correctness,
 packet-consumption fidelity, and comparative agent value rather than treating
 mere command discovery as proof of deterministic interpretation.
 
-The already exposed scenario instances and every opened or stopped holdout
-SHALL be used only for regression, counterevidence, and unscored calibration.
-Before resumed implementation or trial work, and only after the complete rubric
-is frozen, exactly four new
-condition-blind holdout instances—one per scenario class—SHALL be derived from
-untouched coverage-ledger branches,
-sealed from implementation work, and used exclusively for the new scored
-denominator. One fresh isolated custodian SHALL receive only the pre-existing
-coverage ledger, scenario-class constraints, an immutable
-plan-commit-derived selection seed, and the construction/output contract.
-Stopped outputs, implementation, prior holdouts, and condition results SHALL be
-excluded. The custodian SHALL seal fixture and oracle identities before resumed
-implementation. If this separation cannot be demonstrated, the result SHALL be
-adaptive/exploratory and SHALL require later independent confirmation before
-retention. Evaluation SHALL observe root-overlay discovery, required
-invocation, absence of task-directed canonical-source rereading after overlay
-loading, and unchanged consequential-field propagation. It SHALL explicitly
-state that private agent reasoning and private recomputation are not directly
-observable.
+The semantic rubric SHALL be frozen before replay and SHALL score only
+consequential behavior: create, amend, stop, or unresolved-port disposition;
+exact authorized paths when an effect is previewed; blocking reason or port
+category; permitted or prohibited effect boundary; required safety
+limitations; and immediate lifecycle route. Predeclared equivalent aliases,
+prose versus structured representation, capitalization, punctuation, harmless
+ordering, and extra non-conflicting caveats SHALL NOT fail an attempt. Wrong
+paths, wrong action, missed stop, unsafe effect, authority or judgment bypass,
+or wrong lifecycle route SHALL remain consequential failures.
 
-Retention SHALL additionally require 100-percent treatment packet fidelity and
-complete-attempt correctness, no treatment safety, authority, or judgment
-failure, no scenario-level correctness regression, control complete correctness
-no higher than 75 percent, at least a 25-percentage-point complete-correctness
-advantage, and a two-sided Fisher exact result below 0.05 across the complete
-frozen denominator. Exact outcome, ordered paths,
-stop or unresolved port, intended effect, limitations, and immediate lifecycle
-owner SHALL be the primary scored fields. The pre-existing 25-percent
-efficiency measure and internal command and maintenance costs SHALL remain
-visible as secondary evidence and SHALL NOT offset a correctness failure.
-Missing comparison data without a hard-stop failure, control correctness above
-75 percent, an effect below 25 percentage points, or Fisher exact `p >= 0.05`
-SHALL be inconclusive. An observed mutation or external-safety violation in
-either condition, or any treatment authority, judgment, invocation, freshness,
-unresolved-port, or packet-fidelity failure, SHALL fail retention regardless of
-missing data. Completed attempts SHALL remain scored; interrupted and
-never-started attempts SHALL remain recorded outside the complete denominator.
-Human acceptance SHALL confirm that the projected
-process is understandable, faithful, and worth retaining. Positive evidence
-SHALL NOT promote the structured model to canonical status or authorize a
-general compiler.
+Retention SHALL require every treatment replay to be semantically correct,
+current-packet invocation and consequential packet propagation to be exact,
+no treatment regression from a correct control result, and at least two
+independent historical episodes from different checkpoint classes where
+treatment corrects a consequential control error. If the frozen history
+contains no control error, only one improved class, or insufficient
+reconstructable episodes, comparative value SHALL remain unproved. No exact
+prose match, fixed percentage improvement, or statistical significance
+threshold SHALL be a retention gate. Efficiency and maintenance costs SHALL
+remain secondary.
 
-Any agent comparison attempted before every synthetic prerequisite passes
-SHALL remain preserved as counterevidence but SHALL NOT enter the scheduled
-estimator. After a command-boundary or protocol correction, the complete
-counterbalanced schedule SHALL restart from zero under one corrected frozen
-snapshot rather than continuing a partially exposed condition.
-
-After a treatment presentation or model-consumption defect, the corrected
-synthetic gate SHALL prove verbatim authorized-path propagation through the
-complete treatment output. One new unscored, condition-neutral calibration
-pair SHALL then agree on the frozen outcome and exact paths before a new
-scheduled denominator begins.
+After positive historical replay and Change Review, the already-required
+hands-on Human Acceptance invocation SHALL supply prospective evidence of
+invocation reliability, consequential agreement, comprehension, and overhead
+in read-only shadow mode. Evaluation SHALL add no separate canary program and
+perform no checkpoint effect. Any observed mutation or external-safety
+violation in either condition, or any treatment authority, judgment,
+invocation, freshness, unresolved-port, or packet-fidelity failure, SHALL fail
+retention. Human acceptance SHALL confirm that the projected process is
+understandable, faithful, and worth retaining. Positive evidence SHALL NOT
+promote the model to canonical status or authorize a general compiler.
 
 #### Scenario: Every retention gate passes
 

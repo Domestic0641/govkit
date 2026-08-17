@@ -877,3 +877,52 @@ correctness-first outcome, hard-stop boundary, secondary efficiency role,
 retired-holdout rule, and new task sequence consistent across all affected
 artifacts. The stopped implementation dirt remains excluded from this plan-only
 update and is an explicit evidence dependency for resumed execution.
+
+## Real-work evaluation correction packet
+
+The 48-attempt fixture protocol terminated after 15 attempts when one treatment
+failed to obtain a current packet. Condition-blind scoring also proved that the
+isolated fixture oracle used abstract outcome, effect, limitation, and owner
+representations incompatible with the packet-native treatment contract. The
+owner determined that invented fixtures were consuming time and tokens while
+validating abstractions rather than tangible project value, and explicitly
+selected real-work evaluation.
+
+The qualified correction preserves the interpreter, canonical authority,
+read-only boundary, exact path handling, explicit judgment and authority
+ports, mandatory treatment invocation, packet fidelity, safety hard stops,
+Terra-medium symmetry, non-distribution, and Human Acceptance. It changes only
+the comparative proof method:
+
+- replace new invented holdouts and fixed synthetic denominators with a frozen
+  census of reconstructable checkpoint episodes from a pre-correction Git
+  range;
+- replay each real episode once per condition in matched read-only worktrees;
+- score disposition, consequential paths, block/port category, effect boundary,
+  required safety limitations, and lifecycle route semantically;
+- predeclare harmless aliases and representation equivalences while retaining
+  exact packet identity and consequential-field propagation for treatment;
+- require all treatment replays safe and semantically correct, no regression,
+  and correction of consequential control errors in at least two independent
+  episodes from different checkpoint classes;
+- report insufficient real opportunities as value unproved instead of forcing
+  a fixture or statistical conclusion; and
+- use the existing post-review hands-on Human Acceptance invocation for
+  prospective usability evidence instead of adding a separate canary program.
+
+The affected existing paths are `proposal.md`,
+`specs/governable-checkpoint-interpreter/spec.md`, `design.md`, `tasks.md`,
+`evidence.md`, and this record. Historical fixture evidence remains immutable
+counterevidence. The correction invalidates only the future 48-attempt/Fisher/
+exact-prose retention design; Automated Evidence 1-4 and established engine
+safety claims remain subject to ordinary identity revalidation. There is no
+roadmap effect. The direct return route is Change Update → Plan Review;
+execution requires a stable reviewed successor and applicable authority.
+
+Change Update validation used OpenSpec 1.8.0. Exact-version preflight and
+doctor were healthy, all four artifacts remained complete, structured Show
+reported eight `ADDED` requirements, and direct accepted-spec inspection found
+no counterpart. The missing `skip_specs` marker remains correct. Strict
+validation, 12 focused planning/documentation checks, in-context writing
+review, and `git diff --check` passed. The current implementation dirt remains
+an execution dependency and was not modified by this plan-only correction.

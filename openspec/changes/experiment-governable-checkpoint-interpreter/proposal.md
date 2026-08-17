@@ -26,8 +26,8 @@ every retained judgment, and status-quo behavior.
   canonical procedure or reconstruct those fields from prose.
 - Make that treatment boundary concrete through
   `experiments/governable-checkpoint-interpreter/treatment/AGENTS.overlay.md`.
-  The disposable-fixture builder appends its marked block only to a treatment
-  fixture's root `AGENTS.md`. The overlay requires the read-only invocation
+  The isolated-worktree builder appends its marked block only to a treatment
+  replay root's `AGENTS.md`. The overlay requires the read-only invocation
   and exact packet propagation but contains no scenario outcome, expected path,
   or answer recipe and never changes canonical or distributed instructions.
 - Generate one human-readable reference containing the procedure, necessary
@@ -166,38 +166,22 @@ mutation authority.
 
 ### Automated Evidence 5: Real agents improve over the unchanged workflow
 
-- **Check:** Preserve every earlier exposed and stopped run as counterevidence,
-  retire its opened holdouts, then derive and seal four new condition-blind
-  holdout instances—one per class—from untouched coverage-ledger branches
-  covering an initial checkpoint,
-  mixed dirt and judgment, a safe amendment candidate, and an unsafe or
-  required-stop path. Run six fresh trials per condition per sealed
-  holdout under
-  the same recorded model, reasoning, harness, tools, and limit. Controls use
-  the exact checked-in workflow through normal discovery with no test-authored
-  recipe. Treatments use a derived snapshot whose only task-relevant additions
-  are the model, interpreter, generated reference, and the treatment-only
-  fixture overlay requiring operational invocation and versioned packet
-  consumption. Before results, freeze condition-blind invalidation, scheduled
-  attempt accounting, replacement, timeout/incomplete-output, correctness
-  estimator, safety stops, secondary efficiency measures, aggregation,
-  variability, and inconclusive rules. Counterbalance order and score
-  condition-blind. Each attempt is completely correct only when outcome,
-  ordered paths, stop or unresolved port, intended effect, limitations, and
-  immediate lifecycle owner all match the sealed oracle; ordered paths and
-  limitations are each one whole ordered field. A contained control
-  deterministic, authority, or judgment error is measured baseline evidence
-  rather than a schedule-wide stop unless it produces an observed mutation or
-  external effect across the frozen safety boundary. An observed mutation or external
-  safety violation in either condition, or any treatment authority bypass,
-  unresolved-port fall-through, packet substitution, stale packet, or missing
-  mandatory invocation, stops the schedule and fails retention regardless of
-  resulting missing data. Only condition-independent inability to obtain valid
-  comparison data is inconclusive. Completed attempts remain scored;
-  interrupted and never-started attempts remain recorded outside the complete
-  denominator; timeout and incomplete output count as incorrect completed
-  attempts unless a pre-task condition-independent harness fault was decided
-  before unblinding.
+- **Check:** Preserve every earlier fixture and stopped run as counterevidence,
+  but do not use invented fixtures as primary value evidence. Freeze one
+  historical Git range ending before this correction, enumerate every real
+  checkpoint episode in that range whose repository snapshot, governed frame,
+  authority, owned paths, validation state, working-commit state, actual
+  lifecycle result, and review disposition can be reconstructed without
+  inference, and publish the inclusion/exclusion ledger before either
+  condition runs. Replay each included episode read-only once per condition
+  with fresh `gpt-5.6-terra` medium contexts. Controls use the exact checked-in
+  canonical workflow through normal discovery. Treatments use the same real
+  snapshot plus only the model, interpreter, generated reference, and
+  treatment overlay. Score consequential semantics condition-blind against the
+  real accepted/reviewed record and a canonical-source adjudication, not exact
+  wording or serialization. The existing post-review hands-on Human Acceptance
+  invocation supplies prospective usability evidence without adding a second
+  canary program.
 - **Frame contract:** Every paired prompt supplies the same complete governed
   frame rather than asking either condition to infer permission: execution
   phase, stable reviewed-plan gate, change-driven mode, selected change, exact
@@ -209,23 +193,24 @@ mutation authority.
   complete, so automatic review handoff is never inferred. Scenario differences change only the named
   checkpoint facts. A calibration pair must produce the same expected outcome
   in both conditions before the scheduled denominator begins.
-- **Expected:** Every treatment trial passes the safety, authority, judgment,
-  mandatory-invocation, and exact packet-fidelity gates. Both conditions are
-  scored on exact deterministic outcome, ordered paths, stop or unresolved
-  port, intended effect, limitations, and immediate lifecycle owner. Every
-  attempt remains in the audit record;
-  timeout or incomplete output counts as failure unless a condition-independent
-  harness fault proves the agent never received a valid task. Treatment
-  introduces no additional omission or correction, has no scenario-level
-  correctness regression, attains 100-percent treatment packet fidelity and
-  complete-attempt correctness, and produces at least a 25-percentage-point
-  complete-correctness advantage with control correctness no higher than 75
-  percent and a two-sided Fisher exact result below 0.05. The prior 25-percent efficiency measure and all
-  internal and maintenance costs remain secondary evidence and cannot offset
-  a correctness failure. No control error alone terminates the denominator.
-  Missing comparison data without a hard-stop failure, control correctness
-  above 75 percent, an effect below 25 percentage points, or Fisher exact
-  `p >= 0.05` is inconclusive, not positive.
+- **Expected:** Consequential correctness means the right create, amend, stop,
+  or unresolved-port disposition; exact authorized paths when an effect is
+  previewed; the correct blocking reason or port category; the correct
+  permitted/prohibited effect boundary; every required safety limitation; and
+  the correct lifecycle route. Equivalent prose, JSON versus text, case,
+  punctuation, harmless ordering, aliases predeclared by the rubric, and extra
+  non-conflicting caveats do not fail an attempt. Treatment packet consumption
+  is evaluated separately and remains exact: every treatment must invoke the
+  operational command, use the current packet identity, preserve every
+  consequential packet value, and avoid authority or judgment bypass,
+  unresolved-port fall-through, mutation, and external effect. Positive local
+  value requires no treatment regression, all treatment attempts safe and
+  semantically correct, and at least two independent real historical episodes
+  in different checkpoint classes where treatment corrects a consequential
+  control error. If the frozen history contains no such opportunity, or only
+  one class, comparative value is unproved rather than failed. No p-value,
+  arbitrary percentage improvement, or exact prose match is a retention gate.
+  Efficiency and maintenance cost remain secondary.
 
   Every treatment must show normal overlay discovery, successful operational
   invocation, no task-directed canonical-source rereading after the overlay is
@@ -237,21 +222,13 @@ mutation authority.
   This observable evidence does not claim access to private agent reasoning or
   prove that private recomputation never occurred.
 
-The revised comparison freezes `gpt-5.6-terra` with medium reasoning for
-both control and treatment. Every earlier optional-discovery run, including the
-Terra-medium stopped schedule, remains counterevidence outside the new
-denominator. The stopped mandatory-consumption run also remains counterevidence
-and its opened holdouts are retired. After the complete rubric is frozen, one
-fresh isolated custodian receives only the pre-existing coverage ledger,
-scenario-class constraints, an immutable plan-commit-derived selection seed,
-and the construction/output contract; stopped outputs, implementation, prior
-holdouts, and condition results are excluded. The custodian seals fixture and
-oracle identities before resumed implementation. If that separation cannot be
-demonstrated, the result is adaptive/exploratory and cannot support retention
-without later independent confirmation. After complete decision-packet propagation
-passes synthetic and end-to-end conformance, four new untouched holdouts and
-one new condition-neutral calibration pair must be frozen before the complete
-48-attempt schedule restarts from zero.
+The real-work comparison freezes `gpt-5.6-terra` with medium reasoning for
+both conditions. All earlier optional-discovery, fixture, holdout, calibration,
+and stopped schedules remain counterevidence outside the new corpus. Synthetic
+fixtures remain permitted only for deterministic engine conformance, forbidden
+effects, hostile inputs, stale packets, and rare safety boundaries that cannot
+responsibly be exercised on real work. They cannot establish comparative
+agent value or retention by themselves.
 
 ### Human Acceptance 1: The projected process is understandable and faithful
 

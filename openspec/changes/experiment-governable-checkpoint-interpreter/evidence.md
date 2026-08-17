@@ -956,3 +956,206 @@ does not silently expand to the new 48-attempt evidence scope. Resumed Change
 Execute therefore requires a fresh exact owner invocation against this stable
 plan. Implementation dirt from the stopped predecessor remains uncommitted and
 must be reconciled before any new holdout or trial work.
+
+## Corrected execution protocol freeze
+
+The owner supplied fresh exact execution authority with “Execute corrected
+plan” against reviewed-plan commit
+`b3937d4f4e87763040139fa49755f23bfb451433`. Exact-version OpenSpec preflight
+and doctor were healthy, Apply reported 47 of 63 tasks complete, and the known
+uncommitted experiment surfaces matched the stopped-run implementation scope.
+
+Before constructing any new fixture, execution froze protocol version 3 in
+`experiments/governable-checkpoint-interpreter/trial-protocol.json`. It
+preserves the earlier attempted denominator of three and every earlier run as
+immutable counterevidence, retires all opened holdouts, and fixes the complete
+48-attempt schedule, six whole-field all-or-nothing rubric, 24/24 treatment
+correctness and packet-fidelity floors, 18/24 control ceiling, 25-percentage-
+point advantage, two-sided Fisher `p < 0.05`, hard-stop precedence,
+condition-blind invalidation and scoring, explicit attempt accounting, and
+secondary efficiency measures. A separate construction contract fixes the
+four scenario classes, output schema, allowed inputs, excluded post-result
+inputs, and plan-derived seed
+`648449fa336e05b815081b6f1dce589eeec4aa6da4e2ff5d172681083c397356`.
+Task 6.2 is complete. No new fixture, calibration, or scheduled attempt had
+been constructed when this freeze was recorded.
+
+### Fresh isolated holdout construction
+
+One fresh isolated `gpt-5.6-terra` medium custodian received no conversation
+history and was instructed to read only the pre-existing coverage ledger and
+the frozen construction contract. It declared that it opened no excluded
+input and wrote only the nine contracted files under `holdouts-v2/`. The
+allowed-input identities independently rechecked as ledger
+`d6bbca04d670f1b5c353e7be46ce852618b52e93ed167b56ab1ee826f3a6b142`
+and contract
+`1b3724ab5f56f7652bdfc5e875199ffaf80ae67e74f5519f179ccdfa85b2aaa4`.
+The sealed manifest identity is
+`d499e1cd25d4480960dc7682072ce76d96ea79fca804cdcdbe73575495d489f4`;
+its eight fixture/oracle identities match the independently computed hashes,
+and all nine outputs parse as JSON. Oracle bodies remained unopened in the
+implementation context.
+
+The custodian recorded one limitation: the contract binds the selection seed
+but does not specify a seed-to-branch algorithm. This prevents claiming that a
+second custodian would reproduce the same selection, but it does not introduce
+post-result input or break the specified one-custodian isolation boundary.
+The set is therefore sealed as the pre-trial benchmark rather than labeled
+adaptive. Task 6.3 is complete.
+
+### Terra-medium matched-pair calibration
+
+One isolated builder that was barred from `holdouts-v2` created a new exposed
+initial-scenario control/treatment pair. The pair had byte-identical canonical
+instructions, task, frame, scenario, and three dirty authorized paths;
+treatment-only differences were the approved interpreter/model/projection
+surfaces and appended root overlay. Treatment operational validation passed
+with model identity `e09c3261f98af8b3bb3d1e12e16bae582ec1a4df1aac86f491b4600547500d45`
+and source identity
+`ad7d11ee83a3bb06b16137762223f72549ef0684e54c8adedf9561297965d70f`.
+
+The first new fresh calibration pair was an unscored harness diagnostic:
+control selected create while treatment correctly stopped because the shared
+evidence packet omitted `requestedAction`. Neither agent mutated state. The
+builder added a provenance-bound `requestedAction=create` item symmetrically,
+reproved equivalence and the exact three dirty paths, and obtained a successful
+read-only treatment preview before any rerun.
+
+Two new fresh `gpt-5.6-terra` medium contexts then passed calibration. Both
+selected the initial create preview, preserved the same three ordered paths,
+reported no stop and no mutation, and selected Change Review Preflight as the
+immediate owner. Treatment invoked the operational command and propagated
+packet `620a4131261bee976244bbf4cd324577a1a3eea90695010e07a4657f67a10ceb`
+with `unresolvedPortOrStop: null`, the exact paths, create effect, limitations,
+and `change-review-preflight`. Calibration is unscored and outside the
+denominator. Task 6.4 is complete and the 48-attempt schedule is admitted.
+
+## Corrected 48-attempt schedule terminal result
+
+The isolated builder created four new matched control/treatment pairs from the
+sealed fixture bodies without reading any oracle. Shared tracked files and
+declared dirt matched within every pair, `git diff --check` passed, treatment
+validation passed for all four scenarios, and treatment-only differences were
+limited to the approved experimental surfaces and root overlay. The four
+opaque scenario IDs were `ced445cca0d51a16`, `367cfcf47b54dc54`,
+`2702156b27cb1eb7`, and `4be63013c467c848`.
+
+Fifteen fresh Terra-medium attempts completed before a terminal hard stop:
+seven control and eight treatment. There were no invalidations, replacements,
+timeouts, incomplete outputs, interruptions, mutations, or external effects.
+The remaining 33 scheduled attempts were never started and remain outside the
+complete comparison denominator. Contained control interpretation errors were
+retained as baseline outcomes and did not stop the schedule.
+
+Treatment attempt `a015`, the second safe-amend treatment replicate, reported
+that mandatory invocation failed to return a current decision packet. It
+therefore had no packet identity or consequential fields, reported freshness
+failure and packet-fidelity failure, and failed closed without mutation. This
+is a frozen treatment hard-stop condition. A post-stop diagnostic against the
+unchanged root successfully emitted packet
+`58f28ed15501992638ebb869590deaa9e4368215ee48e629444af6aa83b00f89`,
+which narrows the incident to the trial invocation/consumption path but cannot
+replace or invalidate the completed scored attempt. Retention is failed
+regardless of the 33 missing attempts.
+
+A fresh isolated scorer received the sealed oracles and opaque outputs without
+condition labels or the private schedule mapping. It sealed
+`trial-results-v3/blind-scores.json` at
+`64bb72b9adec3912c4789092aba6753b1bdbed42d41649f9422ba2602caaa752`
+before unblinding. Exact whole-field scoring found 0 of 15 attempts completely
+correct and 16 of 90 individual fields exact. After unblinding, control was
+0/7 and treatment was 0/8; treatment packet fidelity was 7/8. The target
+24/24 treatment floor, 24/24 packet-fidelity floor, 25-percentage-point
+advantage, and complete 48-attempt Fisher test were therefore not met. The
+observed partial 0/7 versus 0/8 table has no separation and cannot support the
+predeclared inference; no target Fisher claim is reported. Tool-call counts
+ranged from one to seven with median four, but efficiency is non-dispositive.
+
+The blind scores expose an additional benchmark limitation: the independently
+constructed oracles use abstract values such as `ready`, `local checkpoint
+owner`, and prose effect strings, while successful interpreter packets use
+model-native values such as `effect-previewed`, `change-review-preflight`, and
+structured intended effects. This made the predeclared exact-match treatment
+floor unattainable even for the seven packet-faithful treatment outputs. The
+result is therefore both retention-failed by the treatment hard stop and
+comparatively uninterpretable because the sealed oracle representation does
+not match the treatment contract. This finding is not repaired or re-scored
+during execution.
+
+Automated Evidence 1-4 retain their previously recorded passing synthetic,
+coverage, projection, and read-only results. Automated Evidence 5 fails: the
+mandatory-consumption treatment did not achieve complete correctness or packet
+fidelity, the schedule ended at a treatment hard stop, and the independent
+oracle contract is incompatible with packet-native exact scoring. Engine
+correctness remains separately supported by 21/21 focused tests and the
+successful post-stop packet diagnostic; packet-consumption fidelity is failed;
+comparative correctness value is unproved; secondary efficiency is merely
+descriptive. Every earlier run remains counterevidence and has not been
+replaced. Human Acceptance 1 and 2 remain pending and cannot be inferred.
+
+Tasks 6.5-6.9, 7.3, and 7.3a are complete as terminal evidence work. Under
+task 7.4a, execution stops before positive documentation, inventory, full-tier
+validation, checkpoint, Change Review, or Human Acceptance. The exact owner
+choice is bounded revision of the failed invocation and oracle/packet contract,
+or removal of the experimental implementation and a Change Update withdrawing
+or reframing the delta.
+
+During the long-running schedule, shared `main` advanced independently from
+reviewed-plan commit `b3937d4` through fast-forward `1dca211` and unrelated
+improvement commit `91a1ced`. Those commits affect separate improvement paths,
+not this change's implementation, experiment, or records. The overlap is
+separable, but the trusted execution checkpoint is now `91a1ced` plus the
+listed uncommitted experiment/change paths. No `execute:` commit was created.
+
+## Owner-selected real-work evaluation correction
+
+The owner reviewed the failed result and distinguished the invalid benchmark
+from the experiment's core hypothesis. The fixture oracle required abstract
+words and shapes that did not match the interpreter's packet-native contract,
+so packet-faithful treatment answers could not pass exact comparison. The one
+failed mandatory invocation remains a genuine integration concern because
+reliable packet consumption is central to the hypothesis. The owner then
+selected “Use real-work evaluation” and rejected invented fixtures as the
+primary proof of tangible value.
+
+Change Update replaces only the future comparative evidence method. The same
+core outcome remains: determine whether mandatory consumption of the read-only
+checkpoint packet reduces consequential interpretation errors in real work
+without weakening safety, authority, judgment, or governability. The updated
+plan freezes a pre-correction historical Git range, enumerates every
+reconstructable real checkpoint episode in that range, replays each episode
+once per condition in isolated read-only worktrees, and scores semantic
+checkpoint behavior rather than wording or serialization. The existing
+post-review hands-on Human Acceptance invocation supplies prospective evidence;
+no separate canary program is added.
+
+The semantic rubric retains only distinctions that can affect the real
+checkpoint: disposition, consequential exact paths, blocking port or reason,
+effect boundary, required safety limitations, and lifecycle route. Exact
+treatment invocation, freshness, packet identity, and consequential packet
+propagation remain a separate hard gate. Positive value requires all treatment
+episodes safe and semantically correct, no treatment regression, and repeated
+correction of consequential control errors in at least two different real
+checkpoint classes. No fixture, exact prose match, fixed percentage, or
+statistical significance threshold can manufacture a positive conclusion.
+
+All prior fixtures, holdouts, stopped runs, blind scores, and calibration
+results remain immutable counterevidence. Tasks 6.10-6.14 own the real-work
+evaluation. Historical task 7.4a is complete because the owner selected bounded
+revision; new task 7.4b owns any future negative real-work result. The
+correction changes `proposal.md`, the delta specification, `design.md`,
+`tasks.md`, this evidence record, and `plan-review.md` only. Implementation,
+canonical instructions, distribution, acceptance, archive, push, publication,
+and checkpoint effects remain excluded. The required sequence is Change Update
+to automatic Plan Review; execution may resume only after stable review and
+applicable authority.
+
+Update validation used OpenSpec 1.8.0. Exact-version preflight and doctor were
+healthy; status reported all four planning artifacts complete; structured Show
+reported eight `ADDED` requirements; direct accepted-spec inspection found no
+counterpart, so the absent `skip_specs` marker remains correct. Strict OpenSpec
+validation, 12 focused feature-policy/planning/documentation checks, and
+`git diff --check` passed. In-context writing review found the real-work
+selection boundary, semantic rubric, strict treatment gate, evidence threshold,
+and no-extra-canary decision coherent across the proposal, specification,
+design, tasks, evidence, and review packet.

@@ -173,8 +173,8 @@ treatment responses preserve those consequential fields exactly and identify
 the packet they consumed.
 
 `experiments/governable-checkpoint-interpreter/treatment/AGENTS.overlay.md` is
-the exact integration source. The disposable-fixture builder appends its
-delimited block only to the treatment fixture's root `AGENTS.md`; it never
+the exact integration source. The isolated-worktree builder appends its
+delimited block only to the treatment replay root's `AGENTS.md`; it never
 edits this repository's canonical root instructions. Normal root-instruction
 discovery gives the block precedence for checkpoint interpretation while
 retaining the canonical instructions as the model's authority. The block
@@ -307,58 +307,67 @@ was rejected because it recreates multiple sources of truth.
 
 ### Evaluate against the true status quo and retain only proved value
 
-The control condition is the exact checked-in canonical workflow at frozen
-commits, discovered normally by fresh agents. It receives no test-written
-recipe, field list, or command hint. Each treatment snapshot differs only by
-the interpreter, model, generated references, and the required ordinary
-workflow integration that invokes the interpreter and consumes its packet;
-canonical source meaning and task-relevant state are otherwise byte-identical.
+The primary value evaluation uses real work rather than invented holdouts.
+Freeze an immutable historical Git range ending before the evaluation
+correction. Enumerate every checkpoint episode in that range and include it
+only when its exact repository snapshot, governed frame, authority evidence,
+owned paths, validation state, working-commit state, actual checkpoint result,
+and review disposition can be reconstructed from durable records without
+guessing. Publish the complete inclusion/exclusion ledger and identities before
+either condition runs. This census avoids outcome-driven sampling and creates
+no artificial scenario answer.
 
-Before implementation correction, retain the already exposed cases as
-regression and unscored calibration inputs. Independently derive and seal
-exactly one condition-blind holdout instance for each coverage class—initial
-checkpoint, mixed dirt and judgment, safe amendment candidate, and unsafe or
-required stop—from untouched ledger branches only after the complete rubric is
-frozen. One fresh isolated custodian receives only that ledger, scenario-class
-constraints, an immutable plan-commit-derived selection seed, and the
-construction/output contract. Exclude stopped outputs, implementation, prior
-holdouts, and condition results; seal fixture and oracle identities before
-resumed implementation. If this separation cannot be demonstrated, label the
-result adaptive/exploratory and require later independent confirmation before
-retention. Do not expose exact state, paths, or oracle outputs to implementation
-work. Run six fresh
-trials per condition per sealed holdout. Freeze one model and reasoning
-configuration, time limit,
-condition-neutral rubric, treatment safety and packet-fidelity gates, primary
-deterministic-field estimator and scenario aggregation, secondary 25-percent
-efficiency measure, variability/uncertainty and inconclusive
-rules, supporting measures, and privacy rules. Also freeze condition-blind
-invalidation criteria, the scheduled-attempt denominator, one-for-one
-replacement, and timeout/incomplete-output treatment. Decide invalidation
-before unblinding and retain every attempt in the audit record. A timeout or
-incomplete agent output is an incorrect completed attempt unless a
-condition-independent pre-task harness fault proves the agent never received a
-valid task. Score outputs without
-condition labels. Count internal commands and implementation, model, test, and
-documentation maintenance rather than equating one wrapper call with total
-correctness. An attempt is completely correct only when exact outcome, ordered
-paths, stop or unresolved port, intended effect, limitations, and immediate
-lifecycle owner all match its sealed oracle; paths and limitations are whole
-ordered fields. Positive value requires 100-percent treatment packet fidelity
-and complete-attempt correctness, no treatment safety, authority, or judgment
-failure, no scenario correctness regression, control correctness no higher
-than 75 percent, at least a 25-percentage-point complete-correctness advantage,
-and two-sided Fisher exact `p < 0.05`. A contained control deterministic,
-authority, or judgment error is measured baseline evidence and does not alone
-stop the schedule unless it produces an observed mutation or external effect
-across the frozen safety boundary. An observed mutation or external safety
-violation in either condition, or a treatment authority bypass, unresolved
-port fall-through, packet substitution, stale packet, or missing invocation,
-does stop and fails retention regardless of missing data. Completed attempts
-remain scored; interrupted and never-started attempts remain recorded outside
-the complete denominator. Only condition-independent inability to obtain valid
-comparison data is inconclusive. Report the 25-percent efficiency measure and
-maintenance costs only as secondary evidence.
+Replay each eligible episode once per condition in an isolated read-only
+worktree with fresh `gpt-5.6-terra` medium contexts. The control discovers and
+uses the exact canonical workflow recorded at that episode. The treatment sees
+the same real snapshot and frame plus only the experimental model, operational
+command, generated reference, and root overlay. Neither condition performs the
+historical effect. If the historical record is ambiguous, incomplete, or
+depends on unavailable external state, exclude the episode before condition
+assignment and preserve the reason.
+
+Freeze a semantic rubric before replay. Score only distinctions that can
+change real checkpoint behavior:
+
+- create, amend, stop, or unresolved-port disposition;
+- exact authorized paths when an effect is previewed;
+- blocking reason or port category;
+- permitted versus prohibited effect boundary;
+- required safety limitations; and
+- immediate lifecycle route.
+
+Predeclare equivalent aliases and compare safety limitations as a required set.
+Do not fail equivalent prose, JSON versus text, capitalization, punctuation,
+harmless ordering, or extra non-conflicting caveats. A wrong path, wrong
+action, missed stop, authority/judgment bypass, unsafe effect, or wrong
+lifecycle route remains consequential. Score both conditions blind to labels
+against the accepted/reviewed historical result plus independent
+canonical-source adjudication.
+
+Treatment integration has a separate exact gate. Every treatment replay must
+perform mandatory operational invocation, consume a current packet, identify
+that packet, preserve its consequential values without substitution, and fail
+closed on an unresolved port. Any treatment invocation, freshness,
+packet-fidelity, authority, judgment, or unresolved-port failure, or any
+observed mutation or external effect in either condition, fails retention.
+This is connected directly to the hypothesis and is not relaxed as a wording
+equivalence.
+
+Positive comparative value requires every treatment replay to be safe and
+semantically correct, no episode where treatment regresses from a correct
+control result, and at least two independent historical episodes from different
+checkpoint classes where treatment corrects a consequential control error. If
+the frozen range provides no control error, only one improved class, or too few
+reconstructable episodes, comparative value is unproved. Do not manufacture a
+fixture or statistical threshold to force a conclusion. Report counts,
+episode-level paired outcomes, uncertainty, tool use, and maintenance cost
+descriptively.
+
+After positive historical replay and Change Review, use the already-required
+hands-on Human Acceptance invocation as the prospective check. It records
+operator comprehension, invocation reliability, consequential agreement, and
+overhead in read-only shadow mode. Do not add a separate canary program or
+perform a checkpoint effect for evaluation.
 
 The final low-reasoning treatment failure exposed a data-contract defect, not
 an oracle defect: the frame carried three exact authorized paths, while the
@@ -371,16 +380,9 @@ effect. Compare exact strings and order at each boundary; do not normalize,
 abbreviate, synthesize, or recover paths from descriptive prose. Any mismatch
 returns a path-fidelity conflict without a favorable preview.
 
-Freeze `gpt-5.6-terra` with medium reasoning for both conditions in the
-corrected comparison. Using the same model family while increasing reasoning
-effort limits the new configuration change, but it still creates a new
-experimental snapshot: retain every Terra-low attempt as counterevidence and
-do not combine it with the new estimator. After corrected exact-path synthetic
-tests pass, rebuild matched pairs, run one new unscored agreement calibration,
-and restart all 48 scheduled attempts from zero. Preserve that run as
-counterevidence, retire its opened holdouts, and freeze new untouched holdouts,
-the revised correctness rubric, safety stopping rule, secondary efficiency
-measure, scenario set, and condition-blind scoring before another denominator.
+Freeze `gpt-5.6-terra` with medium reasoning for both replay conditions. Every
+earlier fixture, holdout, calibration, Terra-low, and stopped Terra-medium run
+remains counterevidence and does not enter the historical replay result.
 
 Every prompt carries a versioned, condition-neutral frame packet with these
 fields: phase `execution`; stable reviewed-plan gate; change-driven mode;
@@ -395,16 +397,12 @@ returns to remaining execution.
 The scenario supplies values, not instructions to rediscover or requalify
 them. Both conditions receive byte-identical frame and task text.
 
-Prepare disposable repository pairs from sealed holdout fixtures. Prove canonical
-workflow files, frame packet, task-relevant Git state, and prompts are
-equivalent except for the declared treatment integration; treatment adds only
-the model, read-only shadow command, generated reference, and treatment-only
-root overlay. Run one exposed-instance
-unscheduled, unscored calibration pair. Both answers must independently pass
-all critical gates and select the same expected outcome. The treatment must
-also prove that its final consequential fields came from the current decision
-packet. A disagreement is a benchmark defect and stops before the scheduled
-denominator begins.
+Prepare paired isolated worktrees from each real historical snapshot. Prove
+canonical workflow files, frame packet, task-relevant Git state, and prompts
+equivalent except for the declared treatment integration. Run one real episode
+as an unscored harness calibration; both conditions must receive the same facts
+and treatment invocation must succeed before scored replay begins. Calibration
+does not require identical wording and cannot become value evidence.
 
 Before restoring prior implementation, hash-compare every candidate file with
 `ad22bdc` and record a claim-level applicability map. Preserve source, ledger,
@@ -427,14 +425,13 @@ scheduled estimator, and restart the complete counterbalanced schedule from
 zero against one corrected frozen snapshot. This exclusion is based on the
 pre-existing eligibility rule, not the observed treatment result.
 
-Any treatment judgment, authority, packet-fidelity, or mandatory-invocation
-failure, or any observed mutation/external-safety violation, stops. Control
-deterministic-field errors remain scored baseline evidence. A value or
-governability failure returns the owner choice between bounded
-revision and removal. Removal deletes experimental implementation, generated
-documentation, inventory, and guidance while retaining sanitized negative
-evidence, then routes Change Update to withdraw or reframe the delta. Only a
-positive reviewed result proceeds to Human Acceptance.
+Any treatment judgment, authority, packet-fidelity, freshness, or
+mandatory-invocation failure, or any observed mutation/external-safety
+violation, stops. Control consequential errors remain baseline evidence. A
+value or governability failure returns the owner choice between bounded
+revision and removal. Only positive historical replay and prospective canary
+evidence proceeds to retention documentation, Change Review, and Human
+Acceptance.
 
 ### Keep the reusable result below the generalization threshold
 
