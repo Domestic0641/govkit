@@ -57,6 +57,33 @@ absence check. This is direct evidence that fast structural tests can become
 disproportionate through fixture coupling and maintenance churn even when
 runtime is negligible.
 
+A later checkpoint-interpreter experiment exposed a more consequential
+claim-to-evidence mismatch. Its primary value hypothesis concerned whether a
+mandatory interpreter improved agent checkpoint decisions during real governed
+work. The reviewed plan instead used fresh agents against fabricated repository
+states, sealed synthetic holdouts, independently constructed exact-match
+oracles, and a 48-attempt schedule. Fresh agents made the actors real, but did
+not make their invented work real-world evidence.
+
+Fifteen attempts consumed substantial fixture construction, calibration,
+dispatch, and scoring work before a treatment integration hard stop. Exact
+scoring reported zero completely correct attempts because the oracle used
+abstract outcome vocabulary and prose shapes incompatible with the
+interpreter's native packet contract, including for seven packet-faithful
+treatment outputs. The run therefore produced useful mechanical and
+integration counterevidence, but no interpretable comparison of practical
+value. The plan was subsequently corrected to use reconstructable historical
+checkpoint episodes and a prospective read-only canary, while retaining
+synthetic checks only for deterministic conformance and otherwise unreachable
+safety boundaries.
+
+This incident is direct evidence that the existing fixture rule can be read
+and still fail operationally. Planning and review protected reproducibility,
+condition symmetry, contamination control, and apparent statistical rigor,
+but did not first require each primary claim to be paired with evidence capable
+of proving it. It also shows that “real agent” and “real-work evidence” are
+different classifications.
+
 An overlapping, uncommitted repair was present when this packet was developed.
 It introduced a test inventory and proposed fast and integration tiers. That
 work is evidence that tiering is a credible immediate response, but it is not
@@ -90,6 +117,9 @@ The response should distinguish four related questions:
    explicit integration qualification, or release qualification?
 4. How will planning and review account for cumulative runtime, fixture, and
    maintenance cost rather than assessing each addition in isolation?
+5. Can the proposed evidence actually establish the primary outcome, or does
+   it prove only a deterministic representation, harness, or synthetic
+   boundary?
 
 A one-off fast/integration split would improve feedback immediately, but it
 could merely hide an unjustified integration suite. Adding universal time
@@ -117,8 +147,17 @@ shows that current principles fail operationally. The smallest likely reusable
 addition is an explicit instruction that minimum sufficiency applies to the
 proof system itself, together with proportional review questions for expensive
 fixtures, repeated end-to-end paths, default-suite placement, cumulative cost,
-and cheaper credible evidence. Exact commands, thresholds, markers, and tier
-membership remain project-owned.
+and cheaper credible evidence. Planning should classify primary evidence as
+deterministic-contract, synthetic-boundary, historical-real-work,
+prospective-real-work, or human acceptance; map each material claim to an
+evidence class capable of proving it; and state the limits of every fixture.
+A real agent or tool operating on fabricated state remains synthetic evidence.
+Plan Review should reject elaborate fixture machinery before execution when it
+cannot prove the primary outcome, and Change Review should prevent a passing
+fixture from being promoted beyond its declared evidentiary scope. Fixture cost
+includes agent turns, token use, construction, calibration, scoring, and
+maintenance as well as test runtime. Exact commands, thresholds, markers, and
+tier membership remain project-owned.
 
 This should produce faster routine feedback, clearer release qualification,
 less fixture maintenance, and more trustworthy evidence claims. Its value is

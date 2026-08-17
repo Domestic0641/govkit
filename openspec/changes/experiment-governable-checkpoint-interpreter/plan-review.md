@@ -926,3 +926,93 @@ no counterpart. The missing `skip_specs` marker remains correct. Strict
 validation, 12 focused planning/documentation checks, in-context writing
 review, and `git diff --check` passed. The current implementation dirt remains
 an execution dependency and was not modified by this plan-only correction.
+
+## Real-work evaluation isolated Stage 1 and Stage 2
+
+Automatic Preflight classified the correction as `effectively new` with Deep
+rigor. Current-config discovery failed with `missing_codex_home`; the owner's
+previous explicit `Sol medium` selection was reused as owner-provided,
+selected-only, and non-actual. The profile mapped it to one requested isolated
+`gpt-5.6-sol` high reviewer. The host did not expose the actual configuration.
+
+Stage 1 returned seven material findings. Stage 2 accepts all seven as one
+blocking correction batch:
+
+- **RW-1 — unauditable census:** Git preserves finalized commits but does not
+  mechanically enumerate stopped, no-commit, or amendment-collapsed episodes.
+  The plan must call the corpus a bounded sample, not a census or closed
+  universe.
+- **RW-2 — range and leakage:** the start rule is unspecified, current model
+  source identity may not match historical snapshots, and this experiment's
+  own known failures can leak into selection. The source epoch, exclusions,
+  selection algorithm, independent adjudication, and identities must freeze
+  before outputs.
+- **RW-3 — semantic over-normalization:** broad port categories and harmless
+  ordering can hide consequential evidence, owner, resume, invalidation, path,
+  and routing defects. Equivalence must parse into a typed structure and keep
+  exact ordered paths, action/effect boundary, full port semantics, and exact
+  canonical lifecycle route.
+- **RW-4 — no replication:** historical evidence already shows within-cell
+  variability, so one pair cannot support a causal value claim. A first pair
+  may screen; every apparent improvement needs a fresh paired confirmation.
+- **RW-5 — prospective reliability:** one Human Acceptance invocation is a
+  usability check, not evidence against intermittent invocation failure. The
+  minimum prospective integration evidence must cover successful current
+  packet consumption and unresolved-port/resume behavior.
+- **RW-6 — unbounded cost:** the inventory and agent count have no cap. A
+  feasibility inventory must precede replay, with deterministic sampling and a
+  hard budget materially below the retired 48-attempt protocol.
+- **RW-7 — stale live text and ledger:** old fixture protocol prose remains
+  active-looking, and completed 7.3/7.3a can imply the new Evidence 5 is done.
+  Retired design must be labeled historical, historical evidence tasks renamed,
+  and a new pending final reconciliation task added.
+
+### Consolidated Stage 2 correction
+
+The recommended simpler complete alternative is:
+
+1. Freeze the current canonical-source epoch and run a read-only feasibility
+   inventory. Treat mechanically discoverable lifecycle-prefixed commits with
+   complete durable frames/results as a bounded convenience sample; explicitly
+   exclude this experiment, its predecessor, episodes consulted during model or
+   rubric development, source-incompatible snapshots, and ambiguous records.
+2. If fewer than four eligible episodes or fewer than two checkpoint classes
+   remain, stop as value unproved. Otherwise select at most six episodes by a
+   predeclared class-stratified commit-identity algorithm. Freeze episode
+   identities and independently adjudicated typed semantic answers before
+   agent outputs.
+3. Define typed scoring: exact disposition/action and effect boundary; exact
+   ordered paths when consequential; complete port owner, question/evidence
+   class, permitted response, resume target, and invalidation semantics; the
+   required safety-limitation set; and exact canonical lifecycle route. Permit
+   only predeclared presentation aliases after parsing. Canonical source at the
+   episode snapshot governs if the historical action conflicts with it; record
+   the conflict rather than copying the action into the oracle.
+4. Run one fresh control/treatment screen per selected episode. For every
+   apparent treatment correction, run one fresh paired confirmation. Cap all
+   historical agent calls at 24. Treatment must be safe, current-packet
+   faithful, and semantically correct in every screen and confirmation, with no
+   regression. Positive comparative value requires confirmed correction in at
+   least two independent episodes from different frozen classes; insufficient
+   opportunities remain unproved.
+5. Keep Human Acceptance focused on comprehension and overhead. Before
+   retention, add only two prospective read-only integration observations on
+   actual current work: one successful current-packet consumption and one
+   unresolved-port/resume path. They perform no checkpoint effect and need no
+   control arm.
+6. Remove or label retired protocol text as historical, rename completed
+   evidence tasks accordingly, and add a pending reconciliation task for the
+   real-work Evidence 5 result.
+
+This correction preserves the owner's real-work objective and keeps synthetic
+tests only for engine and safety boundaries. It is materially cheaper than 48
+fixture attempts, avoids a population-level statistical claim, and retains the
+strict integration failures that are connected to the hypothesis. A verifier-
+only helper remains incomplete because the owner chose mandatory deterministic
+interpretation.
+
+**Disposition:** The plan is not stable or executable. Exact owner confirmation
+is required for this six-part correction. If confirmed, route Change Update →
+Plan Review. No implementation, replay, prospective observation, retention,
+acceptance, archive, distribution, push, publication, or checkpoint effect is
+authorized by this review.

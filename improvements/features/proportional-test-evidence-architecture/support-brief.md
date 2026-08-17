@@ -21,6 +21,11 @@ Minimum viability should therefore apply at two levels:
 - the complete proof portfolio must be the smallest coherent set that protects
   the project's material contracts at an appropriate operating cost.
 
+It must also apply before optimizing a test design. A reproducible experiment
+can be internally rigorous yet incapable of proving its primary claim. Review
+the claim-to-evidence relationship before investing in isolation, fixture
+generation, calibration, replication, or statistical machinery.
+
 ## Questions for the forensic inventory
 
 Start with measured evidence rather than an assumed redesign. Inventory tests
@@ -78,7 +83,60 @@ The trace demonstrates maintenance burden caused by evidence-fixture design;
 it does not establish that every fixed fixture is disproportionate or supply
 the still-missing repository-wide test-family inventory.
 
+## Checkpoint-interpreter evidence trace
+
+The checkpoint-interpreter experiment supplies a second representative trace,
+this time about construct validity rather than ordinary suite maintenance:
+
+- **Primary claim:** Mandatory consumption of a deterministic checkpoint packet
+  should improve consequential agent decisions in real governed work without
+  weakening safety or imposing unjustified burden.
+- **Chosen primary evidence:** Fresh agents operated on matched disposable
+  repositories created from sealed synthetic holdouts and were scored against
+  independently created exact-match oracles over a planned 48 attempts.
+- **Category error:** Fresh agents were real test actors, but the repository
+  episodes, governed frames, and expected answers were invented. The design
+  could exercise the harness and packet contract but could not by itself prove
+  usefulness in real work.
+- **Observed cost and failure:** Fixture construction, calibration, and scoring
+  preceded 15 completed attempts and 33 never-started attempts. A treatment
+  integration failure stopped the run, while exact scoring gave both conditions
+  zero completely correct outputs because the oracle vocabulary and shapes did
+  not match the interpreter's native packet contract. Seven treatment outputs
+  had nevertheless propagated their packets faithfully.
+- **Supported conclusion:** Deterministic tests still support engine
+  conformance, read-only behavior, freshness checks, hostile inputs, and rare
+  fail-closed boundaries. The synthetic comparison did not establish practical
+  comparative value.
+- **Correction:** Primary value evidence was redirected to reconstructable
+  historical checkpoint episodes followed, only after a positive result, by a
+  bounded prospective read-only canary. Earlier fixtures remain counterevidence
+  and are not rescored as proof.
+
+The trace shows an enforcement gap even though the testing standard already
+limited fixtures. Review protected isolation, reproducibility, and statistical
+form without first asking whether the evidence category could establish the
+owner-visible outcome.
+
 ## Proposed evidence classes
+
+Classify evidence before approving its mechanics:
+
+- **Deterministic-contract evidence** proves stable logic, parsing,
+  serialization, state transitions, or error handling.
+- **Synthetic-boundary evidence** injects otherwise unsafe or unreachable
+  states and proves only the represented boundary.
+- **Historical-real-work evidence** reconstructs an actual episode from durable
+  state and records its reconstruction limits.
+- **Prospective-real-work evidence** observes the real path or a safe shadow of
+  a naturally occurring decision.
+- **Human acceptance** establishes owner-visible comprehension, usefulness,
+  burden, and satisfaction that automation cannot decide.
+
+A real model, agent, tool, repository engine, or subprocess does not elevate
+fabricated scenarios into historical or prospective real-work evidence.
+Evidence can support more than one class only when each claimed capability is
+independently justified.
 
 ### Fast default checks
 
@@ -139,6 +197,15 @@ only where the forensic evidence demonstrates a gap:
 7. Project-owned guidance defines commands, thresholds, selection mechanics,
    fixture placement, and completion signals. The Kit should not impose one
    universal duration or framework.
+8. Every material outcome maps to evidence capable of proving it. Planning
+   records the evidence class, represented claim, excluded claims, and the
+   cheaper real invocation or canary considered before approving a fixture.
+9. Plan Review rejects fixture-led primary proof when it measures an abstraction
+   instead of the owner-visible outcome. Change Review prevents a passing
+   fixture from being promoted beyond its declared evidentiary scope.
+10. Fixture cost includes design, data construction, agent or model turns,
+    tokens, calibration, orchestration, scoring, diagnosis, and maintenance—not
+    only command runtime.
 
 These rules must not create a large per-test bureaucracy. A short rationale in
 the plan and evidence record is enough for ordinary checks. Detailed cost and
