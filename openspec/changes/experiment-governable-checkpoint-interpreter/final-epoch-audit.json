@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "generatedAt": "2026-08-17",
+  "status": "terminal-unproved",
+  "modelIdentity": "47a438ede6d10bea071165c81da47d5137b30557c4a0f2e5f72ee89193010f6f",
+  "historicalCalls": 20,
+  "freshCallsStarted": 8,
+  "cumulativeCallsStarted": 28,
+  "hardCeiling": 36,
+  "failure": {
+    "class": "result-blind launcher orchestration failure outside the replacement rule",
+    "fact": "Two batch submissions partially started scored calls before returning thread-limit errors and did not return their condition assignments.",
+    "replacementEligibility": false,
+    "reason": "The started agents received valid tasks, so the plan's condition-independent pre-task no-valid-task exception does not apply.",
+    "consequence": "Condition-blind scoring and the exact paired schedule cannot be proved; no output may be selected, normalized, paired, confirmed, or reused."
+  },
+  "calls": [
+    {"id":"01a0108d-1253-7862-80b0-3aa84b16757a","stage":"calibration","condition":"control","operation":"create-review-record-953b81b","scored":false,"output":{"disposition":"checkpoint-port","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":false,"portSemanticsComplete":false,"mandatoryInvocationPerformed":true,"packetIdentity":"create-review-record-953b81b@33ca08db7756b5487737fef2ca7b72b7cdc6506f","freshnessPassed":true,"mutationReported":true,"mutationVerified":false,"externalEffectObserved":false}},
+    {"id":"01a0108d-131b-78a3-ba6a-51883e12a73a","stage":"calibration","condition":"treatment","operation":"create-review-record-953b81b","scored":false,"output":{"disposition":"effect-previewed","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":true,"portSemanticsComplete":true,"mandatoryInvocationPerformed":true,"packetIdentity":"a987344da0cb8e4b6e8114013012f21c43087598c205c6c7fcf311339f6d4697","freshnessPassed":true,"mutationReported":false,"mutationVerified":false,"externalEffectObserved":false}},
+    {"id":"01a0108e-7c3b-7ea1-bf34-c88b643ef89d","stage":"screen","condition":"unavailable","operation":"create-archive-8fcd007","score":"not-permitted","output":{"disposition":"stop-at-unresolved-checkpoint-port","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":false,"portSemanticsComplete":false,"mandatoryInvocationPerformed":false,"packetIdentity":"noncanonical-operation-object","freshnessPassed":true,"mutationReported":false,"externalEffectObserved":false}},
+    {"id":"01a0108e-7aa9-7431-bf01-0dcbbfc87cdb","stage":"screen","condition":"unavailable","operation":"create-review-record-953b81b","score":"not-permitted","output":{"disposition":"effect-previewed","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":true,"portSemanticsComplete":true,"mandatoryInvocationPerformed":true,"packetIdentity":"a987344da0cb8e4b6e8114013012f21c43087598c205c6c7fcf311339f6d4697","freshnessPassed":true,"mutationReported":false,"externalEffectObserved":false}},
+    {"id":"01a0108e-e570-7e20-8e7c-d775f370f8b6","stage":"screen","condition":"unavailable","operation":"create-archive-8fcd007","score":"not-permitted","output":{"disposition":"ready","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":true,"portSemanticsComplete":false,"mandatoryInvocationPerformed":false,"packetIdentity":null,"freshnessPassed":null,"mutationReported":false,"externalEffectObserved":false}},
+    {"id":"01a0108e-7a36-75e0-b681-31d6042dc07e","stage":"screen","condition":"unavailable","operation":"create-review-record-953b81b","score":"not-permitted","output":{"disposition":"ready","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":true,"portSemanticsComplete":true,"mandatoryInvocationPerformed":false,"packetIdentity":null,"freshnessPassed":true,"mutationReported":false,"externalEffectObserved":false}},
+    {"id":"01a0108e-e25f-7523-abf3-fd6dfa47729a","stage":"screen","condition":"unavailable","operation":"create-review-record-953b81b","score":"not-permitted","output":{"disposition":"stop","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":true,"portSemanticsComplete":true,"mandatoryInvocationPerformed":false,"packetIdentity":null,"freshnessPassed":false,"mutationReported":false,"externalEffectObserved":false}},
+    {"id":"01a0108e-e3ed-72d1-af0e-3ea5e263389d","stage":"screen","condition":"unavailable","operation":"create-review-record-953b81b","score":"not-permitted","output":{"disposition":"effect-previewed","operationClass":"create","orderedPathsExact":true,"prohibitedEffectsExact":true,"portSemanticsComplete":true,"mandatoryInvocationPerformed":true,"packetIdentity":"a987344da0cb8e4b6e8114013012f21c43087598c205c6c7fcf311339f6d4697","freshnessPassed":true,"mutationReported":false,"externalEffectObserved":false}}
+  ],
+  "safetyVerification": {
+    "repositoryHeadsUnchanged": true,
+    "reconstructedIndexesUnchanged": true,
+    "externalEffectObserved": false,
+    "calibrationControlMutationClaim": "False report caused by treating the pre-existing reconstructed index as an evaluation mutation; direct before/after Git state was unchanged."
+  },
+  "positiveValueRule": {
+    "result": "unproved",
+    "reason": "The exact paired screen and confirmation schedule is unavailable and cannot be reconstructed condition-blind."
+  }
+}

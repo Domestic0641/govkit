@@ -1297,3 +1297,81 @@ in-context coherence review, and `git diff --check` pass.
 replay, retention, acceptance, archive, distribution, push, publication, or
 checkpoint-effect authority. Resumed Change Execute requires owner direction
 against this corrected stable plan.
+
+## Final bounded revision return
+
+Originating Change Review Finding 2 exposed that the delivered 16-entry model
+did not implement the plan's complete frozen checkpoint procedure. Completing
+coverage changes model identity and invalidates the current real-work packets
+and positive result. The owner selected “Authorize final bounded revision”
+after receiving the exact terminal proposal: coverage first, no lifecycle
+automation, one fresh identity-bound comparison, and removal on any remaining
+failure with no further revision cycle.
+
+Change Update revises the proposal, delta specification, design, task ledger,
+findings, evidence, and this review record only. Seven new implementation and
+evidence tasks are pending. The prior 20-call epoch becomes invalidated
+counterevidence; the fresh epoch plans 14 calls and permits two replacements
+under a cumulative ceiling of 36. The correction preserves the standalone
+objective, read-only operational boundary, canonical-source authority,
+lifecycle non-ownership, Human Acceptance requirements, absent `skip_specs`
+classification, and originating Change Review return route.
+
+Change Update validation reports a complete Apply-ready plan with 77 of 84
+tasks complete and seven pending. The active delta remains behavior-changing,
+so absent `skip_specs` is preserved. Strict validation passes for all 16
+accepted specifications and the one active change; six focused planning and
+evidence tests pass; in-context writing review finds the proposal, delta,
+design, tasks, and records coherent; and `git diff --check` passes. The exact
+return is bounded Plan Review, then Change Execute under inherited authority,
+then the originating Change Review.
+
+### Focused Stage 1 and Stage 2 closure batch
+
+One fresh read-only `gpt-5.6-sol` high reviewer inspected the exact seven-file
+tree difference between sibling amended checkpoints `ea27d647` and `779b958`.
+It returned three findings. Stage 2 accepts all three as the one permitted
+newly exposed batch directly required to make the owner-authorized terminal
+meaning executable:
+
+- **FINAL-1 (High):** Terminal removal lacked an archive-safe route for the
+  eight `ADDED` deltas. Removal now returns through originating Change Review;
+  after verification, the pre-authorized route uses Change Update and stable
+  Plan Review to withdraw the deltas and add `skip_specs: true` before
+  acceptance or archive.
+- **FINAL-2 (High):** Two replacement slots were an undefined retry escape.
+  They now permit only one complete pair after a proved condition-independent
+  pre-task harness failure decided before output inspection or scoring. Both
+  conditions rerun, the failed pair remains outside the accepted denominator,
+  and coverage, treatment, safety, packet, scoring, timeout, and result
+  failures are nonreplaceable.
+- **FINAL-3 (Medium):** Current-work observations and documentation/Fresh
+  Reader evidence were bound to the old model identity. Tasks 6.20 and 7.9 now
+  require fresh current-packet observations and affected documentation/Fresh
+  Reader proof after the corrected identity freezes.
+
+These corrections preserve the exact 36-call ceiling, lifecycle non-ownership,
+Human Acceptance, standalone scope, and no-further-revision terminal rule.
+They add two pending tasks, bringing progress to 77/86. No second newly exposed
+batch is available after this verification return.
+
+### Final verification result
+
+Context-integrated Verification confirms FINAL-1 through FINAL-3 are resolved.
+The terminal failure route cannot archive requirements for an absent
+capability; replacement eligibility is result-blind, pair-complete, and
+restricted to a proved condition-independent pre-task harness fault; and all
+model-identity-dependent current-work and reader evidence is reopened. The
+call arithmetic remains exact at 20 invalidated + 14 planned + at most 2 paired
+replacement calls = 36 cumulative. No live plan text offers another bounded
+revision after this run.
+
+OpenSpec reports a complete Apply-ready plan with 77/86 tasks and exactly nine
+pending. Strict validation passes for the active change and all 16 accepted
+specifications. The eight `ADDED` requirements have no accepted counterpart,
+so absent `skip_specs` remains correct unless terminal removal later activates
+the pre-authorized withdrawal route. Six focused planning/evidence tests and
+`git diff --check` pass. Human Acceptance remains pending. The plan is stable
+and returns under inherited execution authority to Change Execute, then the
+originating Change Review; no implementation, evaluation call, acceptance,
+removal, completion, archive, push, or publication is inferred by this review.

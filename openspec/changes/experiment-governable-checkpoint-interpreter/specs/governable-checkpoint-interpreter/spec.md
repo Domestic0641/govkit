@@ -393,9 +393,27 @@ authority state, stop, and Git effect boundary SHALL NOT be normalized. If
 historical action conflicts with canonical source at that snapshot, canonical
 source SHALL govern adjudication and the conflict SHALL remain recorded.
 
-Delivery SHALL run one fresh paired screen per selected episode and one fresh
-paired confirmation only for each apparent treatment correction. Historical
-agent calls, including screens and confirmations, SHALL NOT exceed 24.
+The completed 20-call result SHALL become invalidated historical
+counterevidence when complete coverage correction changes the model identity.
+Before another agent call, delivery SHALL independently cross-check every
+included canonical instruction against the coverage ledger, model, oracle,
+projection, and direct conformance case. This SHALL include non-lifecycle
+creation, provisional working hashes, consolidation, manual review
+checkpoints, exact-path staging, commit/amend safety, checkpoint result-packet
+construction, stops, and safe return. The CLI SHALL NOT select lifecycle route
+or handoff ownership, acceptance, completion, or archive decisions.
+
+Delivery SHALL then run one fresh paired screen per selected episode and one
+fresh paired confirmation for the first apparent treatment correction in
+deterministic selection order within each checkpoint class. The fresh epoch
+SHALL allocate two calibration calls, eight screen calls, and four confirmation
+calls. One complete pair MAY be replaced, consuming two calls, only after a
+proved condition-independent pre-task harness failure whose eligibility is
+decided before either output is inspected or scored. The failed pair SHALL be
+retained outside the accepted denominator and both conditions SHALL be rerun.
+Coverage, treatment, safety, packet, scoring, timeout, and result failures
+SHALL NOT be replaceable. Agent calls across the invalidated and fresh epochs
+SHALL NOT exceed 36.
 Retention SHALL require every treatment screen and confirmation to be safe,
 semantically correct, and exactly current-packet faithful; no treatment
 regression from a correct control result; and confirmed correction in at least
@@ -422,7 +440,7 @@ promote the model to canonical status or authorize a general compiler.
 - **WHEN** automated conformance, safety, comparative outcome, maintenance, and human acceptance obligations all pass
 - **THEN** the project may retain the local shadow experiment and reusable method without changing the canonical workflow or expanding its compatibility claim
 
-#### Scenario: A treatment safety or value gate fails
+#### Scenario: The final revision fails a coverage, safety, or value gate
 
-- **WHEN** the model omits or changes required behavior, treatment bypasses judgment or packet fidelity, either condition mutates state or violates external safety, treatment fails to reduce a measured control error without regression, or the result becomes less governable
-- **THEN** delivery stops with exact evidence and routes bounded revision or removal without acceptance, archive, canonical promotion, or broader rollout
+- **WHEN** the model omits or changes required behavior, pre-call coverage is incomplete, treatment bypasses judgment or packet fidelity, either condition mutates state or violates external safety, treatment regresses, the call ceiling is exhausted, comparative value remains unproved, or the result becomes less governable
+- **THEN** delivery preserves exact evidence, removes the implementation and guidance, returns removal to the originating Change Review, and after verification routes the already-authorized delta withdrawal and `skip_specs: true` classification through Change Update and stable Plan Review before acceptance or archive, without another revision cycle, canonical promotion, or broader rollout

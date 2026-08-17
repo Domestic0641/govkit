@@ -4,7 +4,7 @@ This is an advisory preserved packet. Completing it grants no roadmap, change,
 implementation, or other lifecycle authority.
 
 - **Title:** Require evidence before introducing a new configuration surface
-- **Classification:** `bug`
+- **Classification:** bug
 - **Likely owner:** `Governance Kit`
 - **Status:** `active`
 

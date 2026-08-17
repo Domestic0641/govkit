@@ -393,15 +393,33 @@ observed mutation or external effect in either condition, fails retention.
 This is connected directly to the hypothesis and is not relaxed as a wording
 equivalence.
 
-Run one paired screen per selected episode. For every apparent treatment
-correction, run one fresh paired confirmation against the same frozen episode;
-do not replicate episodes without an apparent improvement. Cap all historical
-agent calls, including screens and confirmations, at 24. Positive comparative
+Treat the completed 20-call result as an invalidated identity-bound epoch once
+the complete corrected model is frozen. Before another agent call,
+independently cross-check every included canonical instruction against the
+ledger, model, oracle, projection, and direct conformance case. The check
+includes non-lifecycle creation, provisional hashes, consolidation, manual
+review checkpoints, exact-path staging, commit/amend safety, result-packet
+construction, stops, and safe return. It excludes lifecycle route, handoff
+ownership, acceptance, completion, and archive decisions from CLI output.
+
+Run one paired screen per selected episode. Confirm only the first apparent
+treatment correction in deterministic selection order within each checkpoint
+class. The fresh epoch allocates two calibration calls, eight screen calls, and
+four confirmation calls. One replacement pair may consume the final two slots
+only after a proved condition-independent pre-task harness failure, with
+eligibility fixed before either output is inspected or scored. Preserve the
+failed pair outside the accepted denominator and rerun both conditions.
+Coverage, treatment, safety, packet, scoring, timeout, and result failures are
+nonreplaceable. The cumulative ceiling remains 36 calls across the invalidated
+and fresh epochs.
+Positive comparative
 value requires every treatment screen and confirmation safe and semantically
 correct, no treatment regression from a correct control, and confirmation of
 consequential correction in at least two independent episodes from different
 frozen classes. If the sample, opportunity, confirmation, or call budget is
-insufficient, value is unproved. Report paired outcomes, variability,
+insufficient, value is unproved. Any coverage defect, treatment regression,
+safety or packet failure, exhausted call ceiling, or unproved value in this
+final revision requires removal without another revision cycle. Report paired outcomes, variability,
 uncertainty, tool use, and maintenance cost descriptively.
 
 Before retention, observe two read-only integrations on actual current work:
@@ -484,11 +502,19 @@ validation gates have observable passing evidence.
 
 Any treatment judgment, authority, packet-fidelity, freshness, or
 mandatory-invocation failure, or any observed mutation/external-safety
-violation, stops. Control consequential errors remain baseline evidence. A
-value or governability failure returns the owner choice between bounded
-revision and removal. Only positive historical replay and the two current-work
+violation, stops. Control consequential errors remain baseline evidence. In
+this final bounded revision, a value or governability failure requires removal
+without another correction cycle. Only positive historical replay and the two current-work
 integration observations proceed to retention documentation, Change Review,
 and Human Acceptance.
+
+Terminal removal first deletes the implementation and guidance under Change
+Execute and returns that exact delivery to the originating Change Review. Once
+the review verifies removal, the pre-authorized terminal route enters Change
+Update to withdraw the eight `ADDED` deltas and record `skip_specs: true`, then
+passes stable Plan Review before the originating Change Review resolves
+acceptance readiness. Completion and archive are blocked until that route
+proves no absent capability can be synchronized into accepted specifications.
 
 ### Keep the reusable result below the generalization threshold
 

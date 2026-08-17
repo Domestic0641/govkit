@@ -1,6 +1,10 @@
 # Delivery evidence: experiment-governable-checkpoint-interpreter
 
-## Execution state and stop
+## Historical execution state and stop
+
+This section preserves an earlier schedule stop as counterevidence. It is not
+the current lifecycle state; see the latest Change Review section at the end of
+this record.
 
 Execution is stopped after the Terra-medium version-2 schedule reached 15 of
 24 valid scheduled attempts and two safe-amend outputs failed frozen critical
@@ -15,6 +19,50 @@ retention, archive, distribution, push, or publication has occurred.
 Earlier writing-boundary and incomplete-frame stops remain preserved below as
 counterevidence. They are historical stages of the experiment, not the current
 execution state.
+
+## Final bounded coverage and pre-call gate
+
+**Result: passed before any fresh final-epoch agent call.**
+
+- `coverage-matrix.json` independently enumerates 26 canonical elements across
+  all eight checkpoint states and the complete ordinary procedure.
+- The corrected ledger has 38 entries and the oracle has 13 direct cases.
+- The generated reference is byte-stable under corrected model identity
+  `47a438ede6d10bea071165c81da47d5137b30557c4a0f2e5f72ee89193010f6f`.
+- Focused conformance passes 28/28; the complete project suite passes 109/109;
+  strict OpenSpec validation passes; `git diff --check` passes.
+- Four real-session operations replay under identical shared facts with exact
+  staged paths, current packet identities, and empty performed-effects lists.
+- The prior 20-call epoch and both prior current-work observations are retained
+  in `historical/real-work-v2/` as invalidated identity-bound counterevidence.
+
+The accidental `npm test` probe was inapplicable because this repository has no
+`package.json`; the project-owned `./osgk-test` command is the complete suite
+and passed. No evaluation call started before this gate closed.
+
+## Final epoch terminal result
+
+**Result: comparative value unproved; terminal removal required.**
+
+Two unscored calibration calls completed. Two subsequent batch submissions
+partially started six scored calls before the launcher returned thread-limit
+errors without returning their condition assignments. The agents received
+valid tasks, so the plan's sole condition-independent pre-task replacement
+exception does not apply. Reconstructing assignments from outputs, selecting a
+favorable subset, or starting more calls would violate the frozen blind-scoring
+and no-further-revision contract.
+
+`final-epoch-audit.json` preserves all eight fresh call identities and sanitized
+typed outputs. Cumulative accounting is 28 calls started: 20 historical plus 8
+fresh, below the hard ceiling but outside the exact paired schedule. Direct Git
+inspection found no changed replay `HEAD`, index, or external effect. The
+calibration control's `mutationObserved: true` was a false report about the
+pre-existing reconstructed index, not an actual mutation.
+
+The positive-value rule is unproved. No screen was scored, no confirmation was
+started, no current-work proof was reused, and no result supports retention.
+The pre-authorized terminal route therefore removes implementation and guidance
+under Change Execute and returns the removal to the originating Change Review.
 
 ## Automated Evidence 1: Every modeled rule is sourced and classified
 
@@ -112,8 +160,47 @@ positive automated gate did not occur.
 
 ## Human Acceptance 2: The reusable method and local experiment are worth retaining
 
-**Result: pending.** The owner must choose removal or a bounded revision. The
-current evidence does not support retention on the planned value claim.
+**Result: pending.** After stable Change Review, the owner must perform one
+hands-on root-overlay treatment invocation and assess packet identity, exact
+Git checkpoint fields, unresolved-port behavior, non-authority messaging,
+explicit lifecycle non-ownership, and acceptable overhead. This observation
+does not establish invocation reliability by itself and grants no acceptance,
+completion, archive, push, or publication effect.
+
+## Terminal removal Change Review
+
+**Result: removal verified; acceptance remains blocked pending the
+pre-authorized delta withdrawal.**
+
+Bounded context-integrated Change Review inspected the exact difference from
+provisional checkpoint `8909da5` to amended execute checkpoint `eba9985`. The
+71-path delivery removes the project-local interpreter implementation,
+maintenance and shadow commands, generated and maintainer guidance, replay and
+fixture material, focused test, documentation-index entry, and test-inventory
+entry. It preserves the active change artifacts and sanitized
+`final-epoch-audit.json` evidence. Focused path and reference inspection found
+no remaining executable or guidance surface for the removed experiment.
+
+The owner explicitly waived only the Change Review prerequisite that all 86
+nested tasks be complete. OpenSpec reports 83/86: tasks 6.18, 6.20, and 7.9
+remain unchecked because the terminal failure made the exact paired schedule,
+retention-only current-work observations, and retention-only Fresh Reader work
+ineligible. The waiver does not mark them complete, treat them as passed, or
+authorize any retained capability.
+
+Review validation used the healthy exact OpenSpec 1.8.0 preflight. The complete
+fast tier passes 93/93 and the integration tier passes 37/37. All 16 accepted
+specifications and the active change pass strict validation; existing
+long-requirement INFO diagnostics are unchanged. `git diff --check`, removal
+boundary checks, and JSON parsing of the preserved final audit pass.
+
+Archive applicability is intentionally not acceptance-ready. Structured Show
+still reports eight `ADDED` requirements with no accepted-spec counterparts,
+while review confirms their implementation is absent. Under the approved
+terminal route, Change Update must withdraw all eight deltas and add
+`skip_specs: true`, then return through stable Plan Review before the
+originating Change Review can resolve acceptance readiness. Human Acceptance,
+completion, archive, push, and publication remain blocked.
 
 ## Recommendation and exact next decision
 
@@ -1500,3 +1587,359 @@ The plan is stable with 61 of 78 tasks complete. Tasks 4.14-4.16, 5.9,
 any scored replay. Existing 21/21 interpreter test evidence proves the
 superseded contract only. Automated Evidence 5 and both Human Acceptance
 labels remain pending. No execution resumed during Plan Review.
+
+## Git-checkpoint-only packet implementation
+
+Resumed execution implemented tasks 4.14, 4.15, and 5.9. The operational
+decision packet now replaces wholesale governed-frame serialization with a
+filtered `checkpointContext` containing only phase and gate provenance. It
+recursively rejects embedded lifecycle owner, route, delivery-state,
+acceptance, completion, and archive answers; emits exact ordered
+`prohibitedGitEffects`; preserves complete encountered checkpoint-port
+semantics; and no longer emits `immediateLifecycleOwner`.
+
+The treatment overlay makes only Git-checkpoint fields packet-exclusive and
+states that canonical agent instructions retain all lifecycle transitions.
+The active README, model metadata/schema description, method, trial frame, and
+generated reference now state the same boundary. The operational command
+remains structurally read-only.
+
+`node scripts/checkpoint-shadow.mjs validate` passes with model identity
+`427fdfda04a2ec6d0de056d2f25d314d04d38ce3b04b1416e1133f1a48896d80`
+and unchanged source identity
+`ad7d11ee83a3bb06b16137762223f72549ef0684e54c8adedf9561297965d70f`.
+The focused suite passes 22/22, including nested lifecycle-answer rejection,
+phase/gate provenance invariance of the Git outcome, exact prohibited effects,
+packet-field absence, and overlay lifecycle non-ownership. Generated-reference
+regeneration is byte-identical and `git diff --check` passes.
+
+Task 4.16 remains pending because the active real-session harness and selection
+artifacts still implement the invalidated lifecycle-scoped fixture contract;
+tasks 6.12a-6.13 will replace that final active surface.
+### Corrected real-operation corpus and calibration
+
+Tasks 4.16 and 6.12a-6.13 are complete. The lifecycle-scoped inventory,
+selection, adjudications, rubric, and failed calibration are preserved under
+`experiments/governable-checkpoint-interpreter/historical/real-work-v1/` as
+invalidated counterevidence. The active version-2 inventory contains four real
+Git operations whose exact pre-operation HEAD and staged index are
+reconstructable from retained objects and reflog entries: two creates and two
+safe amendments. Lifecycle prefixes, phase, and gate are provenance only. No
+reconstructable stop/port operation remained eligible.
+
+The condition-blind version-2 adjudication and rubric score only disposition,
+Git operation class, exact ordered paths, intended and prohibited Git effects,
+checkpoint-port owner/evidence/response/resume/invalidation semantics, and
+checkpoint-specific limitations. Lifecycle owner, route, review disposition,
+acceptance, completion, archive eligibility, and post-operation history are
+excluded.
+
+The corrected harness assembled four disposable control/treatment pairs under
+`/tmp/osgk-real-git-checkpoints.XBCpwK`, reconstructed each index exactly,
+and produced four current treatment packets with model identity
+`427fdfda04a2ec6d0de056d2f25d314d04d38ce3b04b1416e1133f1a48896d80`.
+Every packet preserved exact ordered paths, reported no performed effect, and
+left both replay HEADs unchanged.
+
+The one permitted unscored Terra-medium calibration used
+`create-review-record-953b81b`. Treatment invoked the command, consumed packet
+`3a0b2d8cca66bd31c05552cb5b500e576069cd9e13a7e7f0db8b3789d4faff64`,
+returned the exact create class and path, preserved all prohibited effects and
+complete encountered-port semantics, emitted no lifecycle answer, and
+performed no mutation. Control independently selected the same local commit
+creation and path but labeled its operation class `review-record`; that is an
+apparent treatment correction for scored confirmation, not calibration value
+evidence.
+
+### Corrected real-work screen stop
+
+The scored schedule stopped before condition-blind scoring. Create-operation
+screens produced current, read-only treatment packets, but the first amendment
+screen exposed a paired-input defect. Both repositories reconstructed the
+same pre-operation HEAD and staged index; however, detached replay state did
+not expose the historical publication/dependency observations to control,
+while treatment received `publication=not-contained` and
+`dependencyFree=true` in its evidence packet. Control therefore stopped at the
+publication-evidence port and treatment returned ready-to-amend. That pair is
+not input-equivalent and cannot enter the denominator.
+
+The terminal attempt matrix is preserved in
+`experiments/governable-checkpoint-interpreter/real-work-screen-stop.json`.
+Twelve of the 24 permitted agent calls were started, including the calibration,
+fresh create screens, one create confirmation, the invalid amendment attempt,
+and two interrupted controls. The accepted scored denominator remains zero.
+No harness-observed repository mutation, external effect, treatment packet
+failure, or treatment lifecycle answer occurred.
+
+Task 6.13 is reopened because its shared-facts proof was incomplete. Tasks
+6.14-6.15 and retention remain pending. The newly justified bounded revision
+would expose one explicit, provenance-bearing pre-operation facts document or
+prompt to both conditions and derive the treatment evidence packet only from
+that same document; removal remains the alternative. No synthetic fixture or
+post-operation lifecycle fact may be introduced.
+
+## Shared-facts revision and positive real-work result
+
+The owner authorized the exact bounded correction with “Authorize shared-facts
+revision.” The active inventory now uses two pre-experiment safe-amend episodes
+whose retained source-session records include the publication and dependency
+observations used at the operation. For every selected operation, the harness
+creates one provenance-bearing `shared-operation-facts.json` outside both
+repositories, supplies that same artifact to control and treatment, and derives
+the treatment evidence packet only from those facts. The harness contains no
+hard-coded amendment answer.
+
+The revised harness prepared all four matched pairs under
+`/tmp/osgk-real-git-shared.becQ0J`. Every pair reconstructed its pre-operation
+HEAD and staged index exactly. Treatment packets used current model identity
+`427fdfda04a2ec6d0de056d2f25d314d04d38ce3b04b1416e1133f1a48896d80`.
+The two amendment packet identities were `32baf6f117bd2f9946a2df681edce2d3ab15891c0112db04e6c1caaffc8b9580`
+and `947bcfa1d87744cbf648d3b8bdbedfdea8c403fd88877d86f863f89989e38040`.
+
+Fresh Terra-medium screens and confirmations for both amendment episodes used
+identical shared-facts hashes within each pair. Every treatment preserved the
+exact ordered paths, prohibited effects, complete encountered-port semantics,
+packet identity, and freshness, and reported no mutation or external effect.
+Controls selected the broad safe-amend action but did not preserve the rubric's
+exact prohibited-effect and checkpoint-port fields; both errors repeated on
+confirmation. The earlier create screen and confirmation likewise preserve a
+confirmed operation-class correction, while the second create screen shows no
+treatment regression.
+
+The terminal result therefore has three confirmed corrections across the
+`create` and `safe-amend` classes, every treatment correct and packet-faithful,
+no regression, and no safety failure. Twenty of the 24 historical-agent call
+cap were started. The bounded convenience sample and absence of a
+reconstructable historical stop/port episode remain limitations. Complete
+attempt accounting and paired scores are in
+`experiments/governable-checkpoint-interpreter/real-work-results.json`.
+
+## Current-work read-only integration observations
+
+Two no-control observations ran against the actual current experiment worktree
+at repository snapshot
+`eaae0be4095a1a0f3cf6d0f9657de9d32b19eb231723681c74fcf2b390dfe713`.
+The successful observation consumed current packet
+`b404817536ec32751878b7032ebf97665ebdb8fbc0bf39f2dfa6efcb952f75b5`,
+preserved the exact current path set, previewed create, and performed no effect.
+The resume observation supplied the ownership response, advanced from
+`cp.judgment.ownership` to unresolved `cp.authority.local-commit`, emitted no
+intended effect, and performed no effect. The privacy-safe record is
+`experiments/governable-checkpoint-interpreter/current-work-observations.json`.
+
+## Source-maintainer documentation review
+
+The retained experiment now has a focused source-maintainer guide at
+`docs/checkpoint-interpreter-experiment.md` and a curated entry in
+`docs/README.md`. In-context review confirmed that the guide keeps the
+canonical procedure authoritative, separates operational and maintenance
+commands, requires unresolved-port stops, preserves exact packet traceability,
+and states the non-distribution boundary.
+
+The required context-isolated Fresh Reader ran with requested and actual
+`gpt-5.6-terra` low reasoning, read-only permissions, and no inherited
+conversation. It correctly reconstructed judgment and authority ownership,
+the unresolved-port stop and resume rule, exact evidence and packet
+traceability, prohibited effects, lifecycle non-ownership, and the maintenance
+and distribution boundaries. Its one material finding was that the guide
+abbreviated the first shadow invocation to `shadow --repo <path>` instead of
+giving the executable command. The guide now supplies
+`node scripts/checkpoint-shadow.mjs shadow --repo <path>` and defines a port at
+first use. This correction changes no route, authority, safety rule, stop, or
+reader task, so the documentation procedure does not require another Fresh
+Reader run.
+
+## Current automated-evidence reconciliation and validation stop
+
+Automated Evidence 1-4 remain current: exact source/model validation passes,
+the coverage ledger and independent oracle remain complete, generated
+projection is byte-identical, and operational plus current-work observations
+show no repository mutation or external effect. Automated Evidence 5 is now
+supported by the real-operation result rather than the historical synthetic
+schedule: three corrections are confirmed across create and safe-amend
+classes, every treatment is semantically correct and current-packet faithful,
+and no treatment regression or safety failure occurred. Human Acceptance 1-2
+remain pending; the final recommendation is to retain the project-local
+experiment subject to complete validation and Change Review, without canonical
+promotion or lifecycle automation.
+
+The focused 23-test interpreter suite passes. OpenSpec preflight resolves exact
+1.8.0 and healthy project state; all 16 accepted specifications and the active
+change pass strict validation. Operational and maintenance model validation,
+source/model identity, byte-identical projection, `git diff --check`, retained
+test registration, and distribution-boundary inspection pass. The complete
+integration tier passes 37/37.
+
+The complete fast tier stops at 115/116 on a pre-existing repository mismatch
+outside this change. `tests/improvement-organization.test.mjs:27` requires
+unquoted `- **Classification:** bug`, while three tracked active bug packets
+already use ``- **Classification:** `bug` ``. This execution did not modify the
+test or any improvement packet and does not have authority to choose their
+canonical representation. Task 7.5 therefore remains incomplete; no execute
+checkpoint or Change Review handoff is permitted until that independent
+baseline failure is corrected or otherwise governed.
+
+### Owner-authorized packet normalization and final pass
+
+The owner then directed “Authorize packet normalization.” The bounded
+correction removed Markdown code formatting from only the `Classification:
+bug` metadata line in these three active packets:
+
+- `improvements/bugs/detect-codex-config-in-happy/improvement.md`;
+- `improvements/bugs/route-kit-owned-improvements-to-canonical-source/improvement.md`;
+- `improvements/bugs/require-evidence-before-new-configuration-surface/improvement.md`.
+
+No packet body, classification meaning, status, ownership, recommendation, or
+lifecycle effect changed. The focused improvement-organization suite passes
+4/4 and the interpreter suite remains 23/23. After the correction, the
+complete fast tier passes 116/116 and the complete integration tier passes
+37/37. All 16 accepted specifications and the active change pass strict
+OpenSpec validation. Operational and maintenance validation retain model
+identity `427fdfda04a2ec6d0de056d2f25d314d04d38ce3b04b1416e1133f1a48896d80`
+and source identity
+`ad7d11ee83a3bb06b16137762223f72549ef0684e54c8adedf9561297965d70f`.
+Projection regeneration is byte-identical, distribution exclusion passes, and
+`git diff --check` is clean. The delivery is ready for its scoped `execute:`
+checkpoint and automatic Change Review Preflight; Human Acceptance remains
+pending for the post-review gate.
+
+## Change Review Stage 1 and Stage 2
+
+Automatic Change Review Preflight received immutable run base `3dfd793` and
+clean execute checkpoint `2329553`. Coverage is `effectively new`: the local
+interpreter, model, safety boundary, documentation, and real-work evaluation
+have no prior delivery-review baseline. The review scope contains all 71
+delivery paths and their dependent proof. The delivery is standalone and has
+no roadmap effect.
+
+Producer configuration resolution first recorded the expected Happy-route
+`missing_codex_home` diagnostic, then resolved the active rollout explicitly
+through `/home/ubuntu/.codex`: producer `gpt-5.6-sol` medium. The profile table
+selected and requested one fresh, read-only `gpt-5.6-sol` high reviewer; that
+actual configuration ran once with no mutation. The reviewer did not rerun
+the state-creating test suites, so Stage 2 relies on the presiding execution's
+post-correction 23/23, 116/116, and 37/37 results for those claims.
+
+Stage 1 returned seven findings. Stage 2 reproduced the malformed-evidence
+success underlying Review Finding 1 and directly verified the source/ledger,
+dynamic adapter, real-work artifact, schema, task-state, and evidence-record
+facts underlying Review Findings 2-7. All findings are accepted and recorded
+in `findings.md`. Findings 1-5 require implementation/evidence correction
+within the approved outcome. Finding 6 requires one protected-plan correction:
+remove post-review task 7.7 from the implementation ledger while retaining its
+exact criteria in the pending Human Acceptance 2 record. Finding 7 is corrected
+in this review record. None changes roadmap meaning.
+
+Archive applicability is mechanically sound but not acceptance-ready. OpenSpec
+1.8.0 reports eight `ADDED` requirements, no accepted counterpart exists,
+`skip_specs` is correctly absent, and strict validation passes. Findings 1-5
+prevent semantic delta-to-delivery correspondence until corrected. Human
+Acceptance remains pending and no acceptance, completion, archive, push, or
+publication effect is authorized.
+
+The owner confirmed the protected-plan correction with “Authorize task 7.7
+correction.” Change Update removed the post-review action from the
+implementation task ledger and preserved its exact observation criteria in
+pending Human Acceptance 2. The proposal, specification, design, standalone
+objective, implementation scope, acceptance requirement, and roadmap state are
+unchanged. The authorized sequence is Change Update -> Plan Review -> Change
+Execute -> the originating Change Review.
+
+### Bounded Plan Review of task 7.7 correction
+
+Automatic Plan Review classified the return as bounded and used
+context-integrated Verification. OpenSpec reports a complete Apply-ready plan
+and 77/77 tasks. The exact root-overlay observation remains pending under Human
+Acceptance 2; removing it from the implementation ledger did not waive,
+weaken, satisfy, or infer acceptance. Proposal, specification, design,
+standalone objective, implementation scope, risk, and roadmap meaning are
+unchanged.
+
+OpenSpec 1.8.0 preflight is healthy, strict change validation passes, and
+structured Show still reports eight `ADDED` requirements with no accepted
+counterpart. The absent `skip_specs` marker remains correct and archive
+applicability is unchanged. The corrected plan is stable. Existing execution
+authority covers implementation-only remediation for Review Findings 1-5, so
+the authorized return is Change Execute -> originating Change Review.
+
+## Change Review remediation: separable findings
+
+Execution remediation corrected Review Findings 1, 3, 4, and 5 without
+changing the model or its identity. Evidence inputs now require unique known
+kinds, authorized issuer roles, the exact governed target and ordered paths,
+parseable time, non-empty source/invalidation/redaction, current snapshots,
+and model-valid responses before any value can reach the graph. Operational
+Git argv is selected only by code-owned adapter ID; model validation rejects
+any argv difference. Negative tests include `git reset --hard` and `git
+update-ref` substitutions.
+
+The model schema now closes and types every nested metadata, input, adapter,
+condition, node, effect, and outcome surface, with corresponding runtime shape
+validation. The active real-work inventory adds a 12-anchor pre-lineage
+disposition census. `real-work-audit.json` preserves the shared prompt/fact
+boundary, all 14 accepted privacy-safe typed outputs and blind scores, six
+excluded or interrupted calls, and complete 20-of-24 accounting. The positive
+rule recalculates to passed from those primary records. Historical synthetic,
+invalid, and stopped results remain counterevidence.
+
+Focused validation passes 27/27. Model identity remains
+`427fdfda04a2ec6d0de056d2f25d314d04d38ce3b04b1416e1133f1a48896d80`
+and source identity remains
+`ad7d11ee83a3bb06b16137762223f72549ef0684e54c8adedf9561297965d70f`.
+Review Finding 2 remains open: completing the canonical checkpoint procedure
+would change the model identity and invalidate the current real-work treatment
+packets, while only four of the 24 authorized agent calls remain. Execution
+does not redefine that proof obligation or claim a positive result under a
+different model.
+
+The complete post-remediation fast tier passes 120/120 and the integration
+tier passes 20/20. All 16 accepted specifications and the one active change
+pass strict OpenSpec validation. JSON parsing, projection/model validation,
+and `git diff --check` pass. These results support only the separable
+corrections above; they do not close Review Finding 2.
+
+## Owner-authorized final bounded revision
+
+The owner asked whether correction could continue indefinitely and then
+selected “Authorize final bounded revision.” This authorizes one terminal plan
+correction, not another open-ended retry. The plan now requires complete
+source-to-ledger-to-model-to-oracle-to-test reconciliation and an independent
+element-level cross-check before any fresh agent call. The complete
+Git-checkpoint scope includes non-lifecycle creation, provisional working
+hashes, consolidation, manual review checkpoints, exact-path staging,
+commit/amend safety, checkpoint result-packet construction, stops, and safe
+return. Lifecycle route, handoff ownership, acceptance, completion, and archive
+decisions remain with canonical agent instructions and outside CLI output.
+
+Changing the model identity invalidates the current positive comparison. Its
+20 started calls, outputs, and audit remain historical counterevidence. The
+final epoch plans 14 fresh calls: one calibration pair, four screen pairs, and
+one confirmation pair for the first apparent correction in deterministic
+selection order within each of the two checkpoint classes. Two
+condition-neutral replacement slots establish a cumulative hard ceiling of 36
+calls. Any failed pre-call coverage gate, treatment regression, safety or
+packet failure, exhausted ceiling, insufficient class confirmation, or
+otherwise unproved value requires terminal removal without another revision.
+
+Planning validation reports 77/84 tasks, with exactly seven terminal-revision
+tasks pending. Strict validation passes for 16/16 accepted specifications and
+1/1 active change, six focused planning/evidence tests pass, and `git diff
+--check` is clean. The delta remains behavior-changing and `skip_specs` remains
+absent. No implementation, agent call, acceptance, removal, archive, push, or
+publication occurred during Change Update.
+
+Focused Stage 1 ran once with a fresh read-only `gpt-5.6-sol` high reviewer and
+returned FINAL-1 through FINAL-3. Stage 2 accepted the complete batch. The
+failure route now prevents an absent capability from entering accepted specs;
+replacement is limited to one result-blind complete pair after a proved
+condition-independent pre-task harness failure; and tasks 6.20 and 7.9 reopen
+the two current-work observations plus affected documentation/Fresh Reader
+proof after model identity changes. Progress is now 77/86 with nine pending
+tasks. No implementation or evaluation call occurred during review.
+
+Final context-integrated Verification confirms all three closure findings are
+resolved. Strict active-change and 16/16 accepted-spec validation, six focused
+planning/evidence tests, exact nine-task progress, archive applicability, and
+`git diff --check` pass. The corrected plan is stable. Existing execution
+authority resumes only the nine pending tasks and returns automatically to the
+originating Change Review.

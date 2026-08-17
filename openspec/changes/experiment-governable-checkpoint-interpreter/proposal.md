@@ -184,9 +184,25 @@ mutation authority.
   eligible episodes across at least two predeclared checkpoint classes remain,
   select at most six by the frozen class-stratified commit-identity algorithm.
   Independently adjudicate and seal typed semantic answers before agent output.
-  Run one fresh Terra-medium control/treatment screen per episode and one fresh
-  paired confirmation only for each apparent improvement, with at most 24
-  historical agent calls total.
+  The prior 20-call epoch is invalidated when the corrected complete model
+  receives a new identity and remains historical counterevidence. Before any
+  new agent call, complete and independently cross-check the source-to-ledger-
+  to-model-to-oracle coverage matrix, including non-lifecycle creation,
+  provisional working hashes, consolidation, manual review checkpoints,
+  exact-path staging, commit/amend safety, result-packet construction, stops,
+  and safe return. Lifecycle route, handoff ownership, acceptance, completion,
+  and archive decisions remain excluded from CLI output. Then run one fresh
+  Terra-medium control/treatment screen per episode and one paired confirmation
+  for the first apparent correction in deterministic selection order within
+  each checkpoint class. The fresh epoch plans 14 calls: two calibration
+  calls, eight screen calls, and four confirmation calls. The only replacement
+  is one complete pair, consuming two slots, after a proved
+  condition-independent pre-task harness failure whose eligibility is decided
+  before either output is inspected or scored. Preserve the failed pair outside
+  the accepted denominator and rerun both conditions. Coverage, treatment,
+  safety, packet, scoring, timeout, or result failures are not replaceable.
+  This produces a cumulative hard ceiling of 36 calls across the invalidated
+  and fresh epochs.
 - **Frame contract:** Every paired prompt supplies the same complete facts that
   governed the historical Git checkpoint rather than asking either condition
   to infer permission: session phase and gate as context, selected change,
@@ -233,7 +249,12 @@ mutation authority.
   confirmation safe and semantically correct, and fresh paired confirmation of
   treatment correction in at least two independent real historical episodes
   from different frozen checkpoint classes. If feasibility, opportunity, or
-  confirmation is insufficient, comparative value is unproved. No p-value,
+  confirmation is insufficient, comparative value is unproved. Because this is
+  the final bounded revision, any incomplete coverage gate, treatment
+  regression, safety or packet failure, insufficient opportunity or
+  confirmation, exhausted call ceiling, or otherwise unproved comparative
+  value requires removal of the experiment; no further revision cycle is
+  available. No p-value,
   arbitrary percentage improvement, or exact prose match is a retention gate.
   Efficiency and maintenance cost remain secondary.
 
@@ -282,7 +303,7 @@ comprehension, governability, and overhead rather than reliability by itself.
 - **Expected:** The owner confirms that the method has present reusable value
   and the mandatory checkpoint interpretation is understandable, faithful,
   acceptably lightweight, and beneficial enough to retain locally, or selects
-  bounded revision or removal without promoting the model to canonical status.
+  removal without promoting the model to canonical status.
 
 ## Impact
 
@@ -301,6 +322,17 @@ checkpoint model. The change adds no accepted-source migration, arbitrary script
 lifecycle state, general compiler promise, root `osgk` command, installed-kit
 payload, public compatibility contract, checkpoint mutation, telemetry,
 roadmap effect, release, deployment, push, or publication.
+
+This final bounded revision is terminal. It may retain the experiment only
+after complete checkpoint coverage is proved before agent calls and the fresh
+identity-bound comparison passes. Every other terminal result removes the
+experimental implementation and guidance while preserving sanitized evidence;
+it does not reopen another correction cycle. Removal execution returns to the
+originating Change Review. After removal is verified, the already-authorized
+terminal route uses Change Update and stable Plan Review to withdraw the
+`ADDED` delta and record `skip_specs: true` before Change Review can resolve
+acceptance readiness; no completion or archive may synchronize requirements
+for the removed capability.
 
 Earlier treatment runs exposed both a reachable writing mode and, later, a
 failure to consume the correct structured effect preview. The reviewed removal
