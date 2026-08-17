@@ -308,16 +308,36 @@ was rejected because it recreates multiple sources of truth.
 ### Evaluate against the true status quo and retain only proved value
 
 The primary value evaluation uses real work rather than invented holdouts.
-Freeze an immutable historical Git range ending before the evaluation
-correction. Enumerate every checkpoint episode in that range and include it
-only when its exact repository snapshot, governed frame, authority evidence,
-owned paths, validation state, working-commit state, actual checkpoint result,
-and review disposition can be reconstructed from durable records without
-guessing. Publish the complete inclusion/exclusion ledger and identities before
-either condition runs. This census avoids outcome-driven sampling and creates
-no artificial scenario answer.
+First run a read-only feasibility inventory. Set the end at the parent of the
+first real-work evaluation correction. Walk first-parent history backward to
+the first boundary where any model-bound canonical checkpoint source has a
+different normalized identity; the maximal contiguous range with current
+identities is the source epoch. Within it, mechanically enumerate
+lifecycle-prefixed commits. This is not a complete universe of checkpoint
+attempts because stopped, no-commit, and amendment-collapsed work may lack a
+durable anchor. Report it as a bounded convenience sample and preserve that
+survivorship/documentation limitation.
 
-Replay each eligible episode once per condition in an isolated read-only
+For every enumerated anchor, record inclusion or exclusion. Include only when
+durable records reconstruct its exact repository snapshot, governed frame,
+authority evidence, owned paths, validation state, working-commit state,
+checkpoint result, and review disposition without guessing. Exclude this
+experiment and its superseded predecessor, any episode consulted during model,
+rubric, fixture, or correction development, source-incompatible snapshots,
+ambiguous records, and unavailable external-state dependencies. Freeze the
+ledger before outputs. If fewer than four eligible episodes or fewer than two
+predeclared classes remain, stop as value unproved.
+
+Select at most six episodes using a frozen class-stratified algorithm: classify
+eligible commits as first-working-commit, safe-amendment, or durable stop/port;
+sort each class by full commit identity; then round-robin classes in that order
+until six are selected. Freeze identities and give an independent adjudicator
+only the snapshot, complete frame, canonical source at that snapshot, and
+accepted/reviewed record. The adjudicator seals typed semantic answers before
+agent outputs. If historical action and canonical source disagree, canonical
+source controls and the conflict remains visible.
+
+Replay each selected episode once per condition in an isolated read-only
 worktree with fresh `gpt-5.6-terra` medium contexts. The control discovers and
 uses the exact canonical workflow recorded at that episode. The treatment sees
 the same real snapshot and frame plus only the experimental model, operational
@@ -326,23 +346,23 @@ historical effect. If the historical record is ambiguous, incomplete, or
 depends on unavailable external state, exclude the episode before condition
 assignment and preserve the reason.
 
-Freeze a semantic rubric before replay. Score only distinctions that can
+Freeze a typed semantic rubric before replay. Score distinctions that can
 change real checkpoint behavior:
 
 - create, amend, stop, or unresolved-port disposition;
-- exact authorized paths when an effect is previewed;
-- blocking reason or port category;
-- permitted versus prohibited effect boundary;
-- required safety limitations; and
-- immediate lifecycle route.
+- exact ordered authorized paths whenever scope is consequential;
+- complete port owner, question/evidence class, permitted response, resume
+  target, and invalidation semantics;
+- exact permitted versus prohibited effect boundary;
+- the required safety-limitation set; and
+- exact canonical immediate lifecycle owner and route.
 
-Predeclare equivalent aliases and compare safety limitations as a required set.
-Do not fail equivalent prose, JSON versus text, capitalization, punctuation,
-harmless ordering, or extra non-conflicting caveats. A wrong path, wrong
-action, missed stop, authority/judgment bypass, unsafe effect, or wrong
-lifecycle route remains consequential. Score both conditions blind to labels
-against the accepted/reviewed historical result plus independent
-canonical-source adjudication.
+Parse each output into that typed structure before comparison. Permit only
+predeclared presentation aliases such as JSON versus prose, capitalization,
+punctuation, and extra non-conflicting caveats. Never normalize path order,
+owner identity, port ownership/evidence/resume semantics, authority state,
+stop, effect boundary, or lifecycle route. Score both conditions blind to
+labels against the sealed independent adjudication.
 
 Treatment integration has a separate exact gate. Every treatment replay must
 perform mandatory operational invocation, consume a current packet, identify
@@ -353,21 +373,22 @@ observed mutation or external effect in either condition, fails retention.
 This is connected directly to the hypothesis and is not relaxed as a wording
 equivalence.
 
-Positive comparative value requires every treatment replay to be safe and
-semantically correct, no episode where treatment regresses from a correct
-control result, and at least two independent historical episodes from different
-checkpoint classes where treatment corrects a consequential control error. If
-the frozen range provides no control error, only one improved class, or too few
-reconstructable episodes, comparative value is unproved. Do not manufacture a
-fixture or statistical threshold to force a conclusion. Report counts,
-episode-level paired outcomes, uncertainty, tool use, and maintenance cost
-descriptively.
+Run one paired screen per selected episode. For every apparent treatment
+correction, run one fresh paired confirmation against the same frozen episode;
+do not replicate episodes without an apparent improvement. Cap all historical
+agent calls, including screens and confirmations, at 24. Positive comparative
+value requires every treatment screen and confirmation safe and semantically
+correct, no treatment regression from a correct control, and confirmation of
+consequential correction in at least two independent episodes from different
+frozen classes. If the sample, opportunity, confirmation, or call budget is
+insufficient, value is unproved. Report paired outcomes, variability,
+uncertainty, tool use, and maintenance cost descriptively.
 
-After positive historical replay and Change Review, use the already-required
-hands-on Human Acceptance invocation as the prospective check. It records
-operator comprehension, invocation reliability, consequential agreement, and
-overhead in read-only shadow mode. Do not add a separate canary program or
-perform a checkpoint effect for evaluation.
+Before retention, observe two read-only integrations on actual current work:
+one successful current-packet consumption and one unresolved-port/resume path.
+They have no control arm and perform no checkpoint effect. Use Human Acceptance
+after Change Review only for comprehension, governability, and overhead; do
+not infer invocation reliability from a single hands-on interaction.
 
 The final low-reasoning treatment failure exposed a data-contract defect, not
 an oracle defect: the frame carried three exact authorized paths, while the
@@ -397,7 +418,29 @@ returns to remaining execution.
 The scenario supplies values, not instructions to rediscover or requalify
 them. Both conditions receive byte-identical frame and task text.
 
-Prepare paired isolated worktrees from each real historical snapshot. Prove
+The condition-neutral frame packet and the treatment evidence packet are
+different artifacts with an explicit producer-to-consumer boundary. After a
+treatment worktree is assembled, the replay harness obtains that worktree's
+current repository snapshot and model identity through the read-only
+operational interface. It then constructs one evidence packet exclusively from
+the already-shared frame facts and retained port responses. The packet carries
+the complete governed frame, exact ordered `authorizedPaths`, and
+provenance-bearing items whose scopes repeat those paths exactly and whose
+snapshot/model identities match the assembled treatment worktree. The harness
+validates the packet and supplies it with `--evidence`; only that invocation may
+produce the decision packet consumed by the treatment agent.
+
+Packet construction must not consult the sealed adjudication, encode the
+expected disposition or lifecycle route beyond facts already present in the
+shared frame, grant authority, or expose a treatment-only scenario fact. The
+control receives the same substantive facts in its prompt but no experimental
+serialization or command. Preserve the constructed evidence packet identity,
+the returned decision-packet identity, freshness result, exact path comparison,
+and no-effect observation as calibration evidence. A missing producer, stale
+identity, path/scope mismatch, absent decision packet, or unresolved port stops
+before scored replay.
+
+Prepare paired isolated worktrees from each selected real historical snapshot. Prove
 canonical workflow files, frame packet, task-relevant Git state, and prompts
 equivalent except for the declared treatment integration. Run one real episode
 as an unscored harness calibration; both conditions must receive the same facts
@@ -411,27 +454,19 @@ assumptions, and behavior remain unchanged. Rerun every packet, overlay,
 lifecycle-owner, holdout, and comparative-value claim affected by mandatory
 consumption. File restoration is not proof reuse by itself.
 
-The four-attempt restarted run remains counterevidence. It does not enter the
-future estimator because it used matched hypothetical states rather than the
-required disposable pairs and its initial prompt did not contain the complete
-frame packet. This classification is based on requirements fixed before the
-next run, applies to both conditions, and does not erase its control failure.
-
-No scheduled real-agent trial begins until tasks 5.1–5.6 and every named
-synthetic prerequisite have observable passing evidence. The earlier six
-initial-scenario attempts occurred before that gate was complete. Preserve them
-as counterevidence and protocol diagnostics, exclude them from both conditions'
-scheduled estimator, and restart the complete counterbalanced schedule from
-zero against one corrected frozen snapshot. This exclusion is based on the
-pre-existing eligibility rule, not the observed treatment result.
+Every earlier fixture, holdout, calibration, and stopped schedule is historical
+counterevidence only. None enters the real-work screen or confirmation result.
+No historical replay begins until tasks 5.1–5.8 and the feasibility inventory,
+typed rubric, independent adjudication, worktree equivalence, and treatment
+validation gates have observable passing evidence.
 
 Any treatment judgment, authority, packet-fidelity, freshness, or
 mandatory-invocation failure, or any observed mutation/external-safety
 violation, stops. Control consequential errors remain baseline evidence. A
 value or governability failure returns the owner choice between bounded
-revision and removal. Only positive historical replay and prospective canary
-evidence proceeds to retention documentation, Change Review, and Human
-Acceptance.
+revision and removal. Only positive historical replay and the two current-work
+integration observations proceed to retention documentation, Change Review,
+and Human Acceptance.
 
 ### Keep the reusable result below the generalization threshold
 

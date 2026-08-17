@@ -1016,3 +1016,68 @@ is required for this six-part correction. If confirmed, route Change Update →
 Plan Review. No implementation, replay, prospective observation, retention,
 acceptance, archive, distribution, push, publication, or checkpoint effect is
 authorized by this review.
+
+### Owner confirmation and Change Update return
+
+The owner replied “Approve” to the complete six-part Stage 2 correction.
+Change Update applied RW-1 through RW-7 across the proposal, delta
+specification, design, tasks, evidence, and this record. The plan now uses a
+bounded convenience sample from the mechanically derived current-source epoch,
+at most six class-stratified real episodes, typed independent adjudication, one
+paired screen plus confirmation only for apparent improvements, a 24-agent-call
+cap, two current-work integration observations, and truthful historical/final
+Evidence 5 task separation.
+
+Canonical authority, exact consequential paths, complete port semantics,
+strict treatment invocation/freshness/packet fidelity, safety stops,
+Terra-medium symmetry, non-distribution, and Human Acceptance remain
+unchanged. The correction adds no fixture-based value claim, population-level
+statistical claim, implementation, external effect, or roadmap consequence.
+Because unrelated commits intervened after `d2a36a6`, this Update must create a
+separate successor rather than amend the mixed review checkpoint `4166a49`.
+The result returns automatically to bounded Plan Review; execution may resume
+only after stability and applicable authority are established.
+
+Update validation used OpenSpec 1.8.0. Preflight and doctor were healthy,
+strict validation passed, all four artifacts remained complete, 12 focused
+planning/documentation checks passed, direct archive applicability found no
+accepted counterpart, the missing `skip_specs` marker remained correct, and
+`git diff --check` passed. The stopped implementation dirt remained outside
+the plan-only correction.
+
+## Historical packet-path correction entry
+
+The real-work calibration exposed one complete-plan defect after task 6.12:
+the treatment consumer was required to invoke the interpreter and preserve a
+current decision packet, but no real-work harness step owned production of the
+distinct evidence packet required by that invocation. The shared prompt frame
+was incorrectly treated as sufficient even though the operational interface
+accepts a separately shaped, snapshot-bound packet through `--evidence`.
+
+The owner authorized bounded revision and confirmed the exact correction after
+its protected meaning, preserved boundaries, affected artifacts, invalidated
+proof, and Update-to-Plan-Review route were presented. Change Update revises
+the proposal, delta specification, design, task 6.13, evidence, and this record
+to assign the harness a non-oracular packet pipeline: observe the assembled
+treatment worktree's current repository/model identities, derive the packet
+only from facts already shared with control, preserve exact ordered paths in
+every scope, validate freshness and shape, invoke with `--evidence`, and retain
+packet/decision identities plus no-effect evidence.
+
+The correction preserves tasks 6.10-6.12, the selected corpus, sealed
+adjudications, scoring rubric, canonical authority, safety and judgment ports,
+read-only boundary, call cap, and retention threshold. It invalidates only the
+failed task 6.13 calibration and any claim that scored replay is admitted.
+Tasks 6.14 onward remain blocked. No implementation or replay occurs in
+Update. The corrected plan returns automatically to Plan Review Preflight;
+Plan Review must independently verify data-flow completeness, archive
+applicability, validation, and the absence of oracle leakage before execution
+may resume.
+
+Update validation used OpenSpec 1.8.0. Doctor and status were healthy, all four
+planning artifacts remained complete, structured Show reported eight `ADDED`
+requirements, and direct accepted-spec comparison found no counterpart. The
+absent `skip_specs` marker remains correct. Strict validation, eight focused
+planning/documentation tests, in-context writing review, and
+`git diff --check` passed. The stopped experimental implementation remains an
+unstaged evidence dependency and was not changed by Update.

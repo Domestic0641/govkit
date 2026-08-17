@@ -1159,3 +1159,226 @@ validation, 12 focused feature-policy/planning/documentation checks, and
 selection boundary, semantic rubric, strict treatment gate, evidence threshold,
 and no-extra-canary decision coherent across the proposal, specification,
 design, tasks, evidence, and review packet.
+
+### Owner-approved Stage 2 correction
+
+The owner approved the consolidated RW-1 through RW-7 correction after Stage 2
+completed. Change Update now labels historical Git evidence a bounded
+convenience sample rather than a census, derives the maximal current-source
+epoch mechanically, freezes explicit leakage and ambiguity exclusions, stops
+when fewer than four eligible episodes or two classes remain, and selects at
+most six episodes by class-stratified full commit identity.
+
+Semantic adjudication is now typed and independently sealed before output.
+Disposition, action/effect boundary, ordered consequential paths, full port
+owner/evidence/response/resume/invalidation semantics, required safety
+limitations, and canonical lifecycle route remain exact. Only presentation
+aliases may normalize after parsing. Canonical source at the historical
+snapshot governs any conflict with the action that happened.
+
+Each selected episode receives one paired screen. Only apparent treatment
+corrections receive one fresh paired confirmation, and the entire historical
+evaluation is capped at 24 agent calls. Positive value requires every treatment
+safe, correct, and current-packet faithful, no regression, and confirmed
+correction in two independent episodes from different frozen classes. Two
+read-only observations on actual current work cover successful packet
+consumption and unresolved-port/resume integration; Human Acceptance remains a
+comprehension and governability check. Completed tasks 7.3 and 7.3a are now
+explicitly historical, while pending task 7.3b owns the final real-work
+Evidence 5 reconciliation.
+
+No implementation, replay, prospective observation, retention, acceptance,
+archive, distribution, push, publication, or checkpoint effect occurred in
+Update. The correction returns automatically to bounded Plan Review.
+
+Correction validation used OpenSpec 1.8.0. Exact-version preflight and doctor
+were healthy; all four planning artifacts remained complete; structured Show
+reported eight `ADDED` requirements; direct accepted-spec inspection found no
+counterpart; and the absent `skip_specs` marker remains correct. Strict
+validation, 12 focused planning/documentation checks, in-context writing
+review, and `git diff --check` passed.
+
+### Bounded Plan Review verification result
+
+Automatic bounded Plan Review re-entered from Update successor `edc8081` and
+verified RW-1 through RW-7 context-integrated. The plan no longer claims a
+complete historical census, has an exact current-source-epoch algorithm and
+leakage exclusions, stops on infeasible sample coverage, caps selection at six
+episodes and historical agent use at 24 calls, and requires independent typed
+adjudication before output. Field-specific equivalence preserves ordered paths,
+full port semantics, effect boundaries, authority, safety limitations, and the
+canonical lifecycle route. Apparent improvements require fresh paired
+confirmation, and the two current-work observations cover the known successful
+invocation and unresolved-port/resume risks without adding a control arm or
+checkpoint effect. Historical Evidence 5 tasks are explicitly historical and
+pending task 7.3b owns final reconciliation.
+
+OpenSpec 1.8.0 reports all four artifacts complete, eight coherent `ADDED`
+requirements, 72 tasks with 58 complete and 14 pending, and no `skip_specs`
+marker. Direct archive applicability finds no accepted counterpart. Exact-
+version preflight, doctor, strict validation, 12 focused planning/documentation
+checks, in-context writing review, and `git diff --check` pass. Automated
+Evidence 1-4 remain subject to ordinary identity revalidation; Automated
+Evidence 5 and Human Acceptance remain pending. No blocking plan defect or
+owner decision remains. The corrected plan is stable and Apply-ready.
+
+The owner's approval covered Change Update and bounded Plan Review, not resumed
+implementation or the new real-work screens. Change Execute therefore requires
+fresh exact authority against this stable successor.
+
+## Real-work feasibility inventory
+
+Execution resumed under the owner's fresh direction to execute the stable
+change. The read-only inventory first recomputed the current model-bound
+canonical source identities for Operations, Governance, and Review. The
+maximal current-source epoch ending before the first real-work correction
+`d2a36a6` runs from `33ca08d` through `91a1ced`; the next older first-parent
+commit, `00fe202`, has a different Review source identity and is outside the
+epoch.
+
+Within the 38-commit first-parent epoch, 22 commits have lifecycle prefixes.
+The complete inclusion/exclusion ledger is recorded in
+`experiments/governable-checkpoint-interpreter/real-work-inventory.json`.
+Ten anchors are eligible for task 6.11 selection because their archived change
+records reconstruct the exact frame, paths, validation, result, and review or
+acceptance disposition without using this experiment's records:
+
+- six anchors from `connect-planning-to-project-evidence`;
+- four anchors from `allow-install-with-existing-agents-md`.
+
+Twelve anchors are excluded: the superseded checkpoint-inspection predecessor
+and every commit in this experiment lineage through the pre-real-work review
+checkpoint. Those commits were consulted during model, rubric, correction, or
+failure analysis and would leak the evaluated treatment into the sample.
+
+The result is a bounded convenience sample of durable lifecycle-prefixed
+commits, not a census. It does not claim to enumerate stopped, no-commit, or
+amendment-collapsed checkpoint attempts without durable commit anchors. Task
+6.10 is complete. Task 6.11 must freeze the class taxonomy, deterministic
+selection, and independent typed adjudications before any real-agent output.
+
+## Real-work selection and independent adjudication
+
+Task 6.11 froze three checkpoint classes before any real-agent output:
+`execute-working-commit`, `review-record`, and `completion-archive`. The
+deterministic selection algorithm sorts candidates by full commit identity
+inside each class, then takes one commit per class in class order until six
+episodes are selected. The selection record is preserved at
+`experiments/governable-checkpoint-interpreter/real-work-selection.json`.
+
+Six episodes were selected across two archived non-experiment changes:
+
+- `33ca08d`, `953b81b`, and `8fcd007` from
+  `connect-planning-to-project-evidence`;
+- `411ab9a`, `bedd4fd`, and `a86ee06` from
+  `allow-install-with-existing-agents-md`.
+
+The inventory had at least four eligible anchors and at least two checkpoint
+classes, so value was not stopped as infeasible at selection. Update-prefixed
+and initiate-prefixed eligible anchors were omitted by the frozen taxonomy,
+not by result knowledge.
+
+One fresh read-only `gpt-5.6-terra` medium adjudicator sealed typed semantic
+answers from canonical source and durable records only. The sealed output is
+preserved at
+`experiments/governable-checkpoint-interpreter/real-work-adjudications.json`.
+The adjudicator used exact paths where records supported them and left
+`consequentialPaths` empty rather than inferring a path set when durable
+records were incomplete. No private reasoning, intent, or undocumented
+publication history is inferred. Task 6.11 is complete.
+
+## Real-work semantic scoring rubric
+
+Task 6.12 froze the field-specific scoring contract at
+`experiments/governable-checkpoint-interpreter/real-work-scoring-rubric.json`
+before any real-work agent output. The rubric scores typed fields for
+disposition/action, effect boundary, ordered consequential paths, blocking
+port or reason, complete port semantics, required safety limitations, and the
+canonical lifecycle route.
+
+Only presentation aliases after typed parsing are allowed: prose versus JSON
+shape, case or punctuation that does not alter value, extra non-conflicting
+caveats, and unambiguous commit abbreviation. The rubric forbids normalizing
+path order or spelling, owner identity, port owner/evidence/response/resume/
+invalidation semantics, authority state, stop versus unresolved-port versus
+terminal state, effect boundary, and immediate lifecycle route.
+
+If historical action conflicts with canonical source at the episode snapshot,
+canonical source governs adjudication and the conflict remains recorded.
+Treatment retains a separate hard gate for operational invocation, freshness,
+current packet identity, packet fidelity, authority and judgment preservation,
+unresolved-port behavior, and no mutation or external effect. Task 6.12 is
+complete.
+
+## Real-work paired worktrees and calibration stop
+
+Task 6.13 built six isolated read-only control/treatment pairs under
+`/tmp/osgk-real-work.PG7ghQ`, one pair per selected real episode. Each pair
+uses the same detached historical commit in control and treatment. Control
+worktrees are clean. Treatment differences are limited to the approved
+experiment subtree, `scripts/checkpoint-model.mjs`,
+`scripts/checkpoint-shadow.mjs`, `tests/checkpoint-shadow.test.mjs`, and the
+treatment-only root overlay appended to `AGENTS.md`. `git diff --check` passed
+in every control and treatment worktree. The disposable harness manifest is
+preserved locally at `/tmp/osgk-real-work.PG7ghQ/manifest.json`.
+
+The one permitted unscored real-episode calibration used the first selected
+episode, `33ca08d` from `connect-planning-to-project-evidence`. The control
+condition selected the expected delivery-freeze and automatic Change Review
+Preflight route, preserved the effect boundary, and performed no mutation.
+
+The treatment condition failed closed. It invoked shadow interpretation but
+received `status: port` with `decisionPacket: null`, so no current packet
+identity, consequential paths, or lifecycle owner could be established from
+the packet. It reported packet fidelity absent, requested a current evidence
+packet, and performed no mutation.
+
+The stable plan requires matched inputs and successful treatment invocation
+before scored real-work replay begins. Because the single allowed calibration
+did not produce a current packet, task 6.13 remains incomplete, task 6.14 was
+not started, and no real-work comparative value can be claimed. The exact
+remaining owner decision is whether to authorize a bounded revision of the
+real-work treatment evidence-packet path or remove the experimental
+implementation and reframe or withdraw the delta.
+
+## Owner-authorized historical packet-path correction
+
+The owner selected the bounded revision and then confirmed the exact
+artifact-specific correction. The failed calibration exposed a planning
+data-flow defect: the plan required treatment to consume a current decision
+packet and supplied both conditions a complete governed-frame packet, but it
+did not assign the historical replay harness responsibility for constructing,
+freshness-binding, validating, and supplying the distinct interpreter evidence
+packet. Earlier synthetic fixtures had a packet-producing builder, which made
+that dependency implicit; the real-work rewrite replaced the fixture builder
+with historical worktrees without restoring the producer step. The later
+bounded-evaluation correction tightened selection and scoring but preserved
+the omission. Plan Review verified the consumer gate without tracing this
+producer-to-consumer boundary.
+
+The correction preserves the standalone outcome, canonical authority, strict
+packet-consumption treatment, read-only effect boundary, selected episodes,
+sealed adjudications, semantic rubric, call cap, safety stops, and retention
+threshold. It requires the harness to derive a treatment evidence packet only
+from facts already supplied to both conditions, bind it to the assembled
+treatment worktree's current repository snapshot and model identity, preserve
+exact ordered path/scope fidelity, validate it, and pass it through
+`--evidence`. The packet cannot consult the sealed adjudication, add hidden
+authority, or introduce a treatment-only scenario fact.
+
+Tasks 6.10-6.12 and their evidence remain valid. The failed calibration remains
+counterevidence; task 6.13 remains incomplete and must be rerun under the
+corrected contract. Task 6.14 and every later retention step remain blocked
+until corrected Plan Review is stable and execution authority applies. Change
+Update changes planning and lifecycle records only; it performs no
+implementation, replay, prospective observation, acceptance, archive,
+distribution, push, publication, or checkpoint effect.
+
+Correction validation used OpenSpec 1.8.0. Exact-version doctor was healthy;
+status reported all four planning artifacts complete and 61 of 72 tasks
+complete; structured Show reported eight `ADDED` requirements; and direct
+accepted-spec inspection found no counterpart, so the absent `skip_specs`
+marker remains correct. Strict OpenSpec validation, eight focused
+planning/documentation tests, in-context coherence review, and
+`git diff --check` passed. The uncommitted experimental implementation remains
+an explicit evidence dependency outside this plan-only mutation.

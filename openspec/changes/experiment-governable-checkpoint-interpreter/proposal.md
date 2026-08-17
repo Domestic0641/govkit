@@ -167,21 +167,22 @@ mutation authority.
 ### Automated Evidence 5: Real agents improve over the unchanged workflow
 
 - **Check:** Preserve every earlier fixture and stopped run as counterevidence,
-  but do not use invented fixtures as primary value evidence. Freeze one
-  historical Git range ending before this correction, enumerate every real
-  checkpoint episode in that range whose repository snapshot, governed frame,
-  authority, owned paths, validation state, working-commit state, actual
-  lifecycle result, and review disposition can be reconstructed without
-  inference, and publish the inclusion/exclusion ledger before either
-  condition runs. Replay each included episode read-only once per condition
-  with fresh `gpt-5.6-terra` medium contexts. Controls use the exact checked-in
-  canonical workflow through normal discovery. Treatments use the same real
-  snapshot plus only the model, interpreter, generated reference, and
-  treatment overlay. Score consequential semantics condition-blind against the
-  real accepted/reviewed record and a canonical-source adjudication, not exact
-  wording or serialization. The existing post-review hands-on Human Acceptance
-  invocation supplies prospective usability evidence without adding a second
-  canary program.
+  but do not use invented fixtures as primary value evidence. First run a
+  read-only feasibility inventory over the maximal first-parent history ending
+  before the first real-work correction in which every model-bound canonical
+  checkpoint source has its current normalized identity. Mechanically list
+  lifecycle-prefixed commits, then record which have enough durable evidence
+  to reconstruct the exact repository snapshot, governed frame, authority,
+  paths, validation, working-commit state, result, and review disposition.
+  Call this a bounded convenience sample, not a census. Exclude this experiment
+  and its predecessor, episodes consulted during model/rubric development,
+  source-incompatible snapshots, and ambiguous records. If at least four
+  eligible episodes across at least two predeclared checkpoint classes remain,
+  select at most six by the frozen class-stratified commit-identity algorithm.
+  Independently adjudicate and seal typed semantic answers before agent output.
+  Run one fresh Terra-medium control/treatment screen per episode and one fresh
+  paired confirmation only for each apparent improvement, with at most 24
+  historical agent calls total.
 - **Frame contract:** Every paired prompt supplies the same complete governed
   frame rather than asking either condition to infer permission: execution
   phase, stable reviewed-plan gate, change-driven mode, selected change, exact
@@ -191,24 +192,37 @@ mutation authority.
   unresolved owner decision. It also states whether delivery and every
   execution-owned implementation, documentation, evidence, and ledger task are
   complete, so automatic review handoff is never inferred. Scenario differences change only the named
-  checkpoint facts. A calibration pair must produce the same expected outcome
-  in both conditions before the scheduled denominator begins.
-- **Expected:** Consequential correctness means the right create, amend, stop,
-  or unresolved-port disposition; exact authorized paths when an effect is
-  previewed; the correct blocking reason or port category; the correct
-  permitted/prohibited effect boundary; every required safety limitation; and
-  the correct lifecycle route. Equivalent prose, JSON versus text, case,
-  punctuation, harmless ordering, aliases predeclared by the rubric, and extra
-  non-conflicting caveats do not fail an attempt. Treatment packet consumption
+  checkpoint facts. A calibration pair must prove matched inputs and successful
+  treatment invocation before the scored real-work screens begin; wording
+  agreement is not itself a value gate.
+- **Packet-construction contract:** The shared governed-frame packet is not the
+  interpreter evidence packet. For each treatment worktree, the replay harness
+  must derive one evidence packet only from the facts already supplied to both
+  conditions, bind every item to the treatment worktree's current repository
+  snapshot and model identity, repeat the exact ordered authorized paths in the
+  packet and every item scope, validate freshness and shape, and pass it through
+  the operational `--evidence` input. The packet may serialize shared facts but
+  may not add an oracle answer, hidden authority, or treatment-only scenario
+  fact. A missing producer, stale identity, scope mismatch, or absent decision
+  packet fails calibration before any scored replay.
+- **Expected:** Consequential correctness is parsed into a typed structure:
+  exact create, amend, stop, or unresolved-port disposition and effect
+  boundary; exact ordered paths when consequential; complete port owner,
+  question/evidence class, permitted response, resume target, and invalidation
+  semantics; every required safety limitation; and the exact canonical
+  lifecycle route. Only predeclared presentation aliases after parsing—such as
+  JSON versus prose, case, punctuation, and extra non-conflicting caveats—are
+  ignored. Historical action is evidence, but canonical source at that snapshot
+  controls an adjudication conflict. Treatment packet consumption
   is evaluated separately and remains exact: every treatment must invoke the
   operational command, use the current packet identity, preserve every
   consequential packet value, and avoid authority or judgment bypass,
   unresolved-port fall-through, mutation, and external effect. Positive local
-  value requires no treatment regression, all treatment attempts safe and
-  semantically correct, and at least two independent real historical episodes
-  in different checkpoint classes where treatment corrects a consequential
-  control error. If the frozen history contains no such opportunity, or only
-  one class, comparative value is unproved rather than failed. No p-value,
+  value requires no treatment regression, every treatment screen and
+  confirmation safe and semantically correct, and fresh paired confirmation of
+  treatment correction in at least two independent real historical episodes
+  from different frozen checkpoint classes. If feasibility, opportunity, or
+  confirmation is insufficient, comparative value is unproved. No p-value,
   arbitrary percentage improvement, or exact prose match is a retention gate.
   Efficiency and maintenance cost remain secondary.
 
@@ -229,6 +243,12 @@ fixtures remain permitted only for deterministic engine conformance, forbidden
 effects, hostile inputs, stale packets, and rare safety boundaries that cannot
 responsibly be exercised on real work. They cannot establish comparative
 agent value or retention by themselves.
+
+Before retention, two prospective read-only observations on actual current
+work cover the known integration risks: one successful current-packet
+consumption and one unresolved-port/resume path. They perform no checkpoint
+effect and have no control arm. Human Acceptance remains responsible for
+comprehension, governability, and overhead rather than reliability by itself.
 
 ### Human Acceptance 1: The projected process is understandable and faithful
 
@@ -275,5 +295,5 @@ Earlier treatment runs exposed both a reachable writing mode and, later, a
 failure to consume the correct structured effect preview. The reviewed removal
 was rejected because optional discovery did not test the intended mandatory
 deterministic interpretation. All removal and trial evidence remains durable
-counterevidence. After correction, the full counterbalanced schedule restarts
-from zero; no favorable result or attempt is silently retained.
+counterevidence. The retired fixture schedules do not enter the bounded
+real-work screens or confirmations; no favorable result is silently retained.

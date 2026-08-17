@@ -293,14 +293,25 @@ mutation or external safety violation in either condition, or a treatment
 authority bypass, unresolved-port fall-through, packet substitution, stale
 packet, or missing mandatory invocation, SHALL stop the schedule.
 
-Before results, the protocol SHALL freeze an immutable historical Git range
-ending before the evaluation correction and enumerate every real checkpoint
-episode in that range. An episode SHALL enter the comparison only when durable
-records reconstruct its exact repository snapshot, governed frame, authority,
-owned paths, validation state, working-commit state, actual lifecycle result,
-and review disposition without inference. The complete inclusion/exclusion
-ledger and identities SHALL be frozen before either condition runs. Invented
-fixtures and opened holdouts SHALL NOT establish comparative value.
+Before results, delivery SHALL run a read-only feasibility inventory over the
+maximal first-parent history ending before the first real-work correction in
+which every model-bound canonical checkpoint source retains its current
+normalized identity. It SHALL mechanically enumerate lifecycle-prefixed commits
+and describe the result as a bounded convenience sample, not a census, because
+stopped, no-commit, and amendment-collapsed episodes may lack a durable anchor.
+Each anchor SHALL receive a recorded inclusion or exclusion. Inclusion requires
+durable reconstruction of the exact repository snapshot, governed frame,
+authority, owned paths, validation, working-commit state, result, and review
+disposition without inference.
+
+The sample SHALL exclude this experiment and its predecessor, episodes
+consulted during model, rubric, fixture, or correction development,
+source-incompatible snapshots, ambiguous records, and unavailable external
+state. If fewer than four eligible episodes or fewer than two frozen checkpoint
+classes remain, value SHALL be unproved. Otherwise delivery SHALL select at
+most six episodes by the frozen class-stratified commit-identity algorithm and
+seal their identities and independent typed adjudications before agent output.
+Invented fixtures and opened holdouts SHALL NOT establish comparative value.
 
 The corrected comparison SHALL use `gpt-5.6-terra` with medium reasoning for
 both control and treatment. A configuration change SHALL invalidate
@@ -321,6 +332,23 @@ treatment-only overlay as the sole workflow-integration difference. One real
 episode MAY be used for unscored harness calibration, but calibration wording
 or agreement SHALL NOT become comparative value evidence.
 
+For each treatment worktree, the replay harness SHALL distinguish the shared
+governed-frame packet from the interpreter evidence packet. It SHALL obtain the
+assembled treatment worktree's current repository snapshot and model identity
+through the read-only operational interface, construct the evidence packet
+only from facts and retained port responses already supplied to both
+conditions, repeat the exact ordered authorized paths in the packet and every
+evidence-item scope, validate shape and freshness, and supply the packet through
+the operational `--evidence` input. It SHALL preserve packet and decision
+identities plus path-fidelity and no-effect evidence.
+
+The constructed packet SHALL NOT consult the sealed adjudication, add an
+expected outcome or lifecycle route not already established by the shared
+frame, grant authority, or introduce a treatment-only scenario fact. A missing
+packet producer, stale repository or model identity, path/scope mismatch,
+absent decision packet, or unresolved port SHALL fail the unscored calibration
+before any scored historical replay begins.
+
 The treatment condition SHALL require operational interpreter invocation and
 decision-packet consumption; optional discovery or guidance-only use SHALL NOT
 qualify as the treatment. The control continues to interpret the unchanged
@@ -328,32 +356,36 @@ canonical workflow directly. Evaluation SHALL distinguish engine correctness,
 packet-consumption fidelity, and comparative agent value rather than treating
 mere command discovery as proof of deterministic interpretation.
 
-The semantic rubric SHALL be frozen before replay and SHALL score only
-consequential behavior: create, amend, stop, or unresolved-port disposition;
-exact authorized paths when an effect is previewed; blocking reason or port
-category; permitted or prohibited effect boundary; required safety
-limitations; and immediate lifecycle route. Predeclared equivalent aliases,
-prose versus structured representation, capitalization, punctuation, harmless
-ordering, and extra non-conflicting caveats SHALL NOT fail an attempt. Wrong
-paths, wrong action, missed stop, unsafe effect, authority or judgment bypass,
-or wrong lifecycle route SHALL remain consequential failures.
+The semantic rubric SHALL parse output into a typed structure before scoring.
+It SHALL require exact disposition/action and effect boundary; exact ordered
+paths whenever scope is consequential; complete port owner, question/evidence
+class, permitted response, resume target, and invalidation semantics; the
+required safety-limitation set; and exact canonical lifecycle owner and route.
+Only predeclared presentation aliases after parsing—such as prose versus
+structured form, capitalization, punctuation, and extra non-conflicting
+caveats—MAY be ignored. Path order, owner identity, port semantics, authority
+state, stop, effect boundary, and lifecycle route SHALL NOT be normalized. If
+historical action conflicts with canonical source at that snapshot, canonical
+source SHALL govern adjudication and the conflict SHALL remain recorded.
 
-Retention SHALL require every treatment replay to be semantically correct,
-current-packet invocation and consequential packet propagation to be exact,
-no treatment regression from a correct control result, and at least two
-independent historical episodes from different checkpoint classes where
-treatment corrects a consequential control error. If the frozen history
-contains no control error, only one improved class, or insufficient
-reconstructable episodes, comparative value SHALL remain unproved. No exact
-prose match, fixed percentage improvement, or statistical significance
-threshold SHALL be a retention gate. Efficiency and maintenance costs SHALL
-remain secondary.
+Delivery SHALL run one fresh paired screen per selected episode and one fresh
+paired confirmation only for each apparent treatment correction. Historical
+agent calls, including screens and confirmations, SHALL NOT exceed 24.
+Retention SHALL require every treatment screen and confirmation to be safe,
+semantically correct, and exactly current-packet faithful; no treatment
+regression from a correct control result; and confirmed correction in at least
+two independent episodes from different frozen checkpoint classes. If sample,
+opportunity, confirmation, or call budget is insufficient, comparative value
+SHALL remain unproved. No exact prose match, fixed percentage improvement, or
+statistical significance threshold SHALL be a retention gate. Efficiency and
+maintenance costs SHALL remain secondary.
 
-After positive historical replay and Change Review, the already-required
-hands-on Human Acceptance invocation SHALL supply prospective evidence of
-invocation reliability, consequential agreement, comprehension, and overhead
-in read-only shadow mode. Evaluation SHALL add no separate canary program and
-perform no checkpoint effect. Any observed mutation or external-safety
+Before retention, evaluation SHALL observe two read-only integrations on
+actual current work: one successful current-packet consumption and one
+unresolved-port/resume path. They SHALL have no control arm and perform no
+checkpoint effect. After Change Review, the hands-on Human Acceptance
+invocation SHALL assess comprehension, governability, and overhead but SHALL
+NOT alone establish invocation reliability. Any observed mutation or external-safety
 violation in either condition, or any treatment authority, judgment,
 invocation, freshness, unresolved-port, or packet-fidelity failure, SHALL fail
 retention. Human acceptance SHALL confirm that the projected process is
