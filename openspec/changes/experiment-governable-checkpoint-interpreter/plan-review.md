@@ -1375,3 +1375,22 @@ the pre-authorized withdrawal route. Six focused planning/evidence tests and
 and returns under inherited execution authority to Change Execute, then the
 originating Change Review; no implementation, evaluation call, acceptance,
 removal, completion, archive, push, or publication is inferred by this review.
+
+## Terminal delta-withdrawal correction
+
+Originating Change Review verified the complete terminal removal at execute
+checkpoint `6cf390a`. That verification activated the owner-authorized FINAL-1
+correction: withdraw all eight `ADDED` requirements and add `skip_specs: true`
+before acceptance or archive. The prior classification was behavior-changing
+with eight deltas; the corrected classification is behavior-preserving because
+the experiment's implementation and guidance are absent and no accepted
+behavior may be synchronized from the failed experiment.
+
+Change Update deletes only the existing delta specification and adds the
+classification marker to existing change metadata. It preserves the standalone
+historical objective, terminal-failure decision, sanitized evidence, three
+truthfully incomplete positive-path tasks, no-further-revision boundary, and
+all blocks on acceptance, completion, archive, push, and publication. The
+correction returns automatically to bounded Plan Review, then to the
+originating Change Review after stability; no implementation remediation is
+required for the already-verified removal.

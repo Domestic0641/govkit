@@ -202,6 +202,35 @@ terminal route, Change Update must withdraw all eight deltas and add
 originating Change Review can resolve acceptance readiness. Human Acceptance,
 completion, archive, push, and publication remain blocked.
 
+## Terminal delta-withdrawal Plan Review
+
+**Result: corrected plan stable; return to originating Change Review.**
+
+Automatic bounded Plan Review inspected Change Update checkpoint `028e5b8`
+against the terminal-removal review at `6cf390a` and the accepted FINAL-1
+correction. Context-integrated Verification found the correction exact and
+reversible: the existing eight-requirement delta file is absent,
+`.openspec.yaml` declares `skip_specs: true`, Structured Show reports zero
+deltas, and no accepted `governable-checkpoint-interpreter` specification or
+scenario exists to preserve or replace.
+
+The corrected plan truthfully describes a behavior-preserving archive result:
+the failed experiment leaves no implementation, guidance, or accepted behavior
+contract. Retaining any delta or placeholder capability would be a more complex
+and incorrect alternative because it would synchronize behavior that review
+proved absent. The standalone objective, terminal evidence, three incomplete
+positive-path tasks, no-further-revision boundary, and absence of roadmap,
+implementation, external, or publication effects remain unchanged.
+
+The exact OpenSpec 1.8.0 preflight is healthy. Strict validation passes with
+the expected `skip_specs` informational diagnostic, all 16 accepted
+specifications validate, eight focused feature-policy, planning-evidence, and
+OpenSpec-documentation tests pass, and `git diff --check` is clean. No Stage 1
+finding requires disposition. The stable return goes directly to the
+originating Change Review because removal is already verified and no further
+Change Execute remediation exists. Acceptance, completion, archive, push, and
+publication remain blocked pending that review.
+
 ## Recommendation and exact next decision
 
 The owner selected bounded revision rather than removal. Change Update now
