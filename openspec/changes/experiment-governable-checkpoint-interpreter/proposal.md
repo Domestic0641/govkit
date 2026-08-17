@@ -49,9 +49,10 @@ every retained judgment, and status-quo behavior.
 - Prove rule-by-rule and transition-by-transition conformance, fail-closed
   behavior, and no mutation before comparing fresh agents using the unchanged
   current workflow with fresh agents using that workflow plus the interpreter.
-- Retain the experiment only if it improves a predeclared reliable efficiency
-  outcome without degrading correctness, safety, authority fidelity,
-  consistency, judgment preservation, or human governability.
+- Retain the experiment only if it improves predeclared deterministic-field
+  correctness through faithful packet consumption while preserving safety,
+  authority, judgment, consistency, and human governability. Efficiency is a
+  secondary outcome and cannot compensate for correctness or safety failure.
 - Supersede the unimplemented narrow `experiment-checkpoint-operational-inspection`
   plan while preserving its immutable Git history and adopted evidence.
 
@@ -165,8 +166,8 @@ mutation authority.
 
 ### Automated Evidence 5: Real agents improve over the unchanged workflow
 
-- **Check:** Preserve the four exposed scenario instances as regression and
-  calibration evidence, then derive and seal exactly four condition-blind
+- **Check:** Preserve every earlier exposed and stopped run as counterevidence,
+  retire its opened holdouts, then derive and seal four new condition-blind
   holdout instances—one per class—from untouched coverage-ledger branches
   covering an initial checkpoint,
   mixed dirt and judgment, a safe amendment candidate, and an unsafe or
@@ -178,9 +179,14 @@ mutation authority.
   are the model, interpreter, generated reference, and the treatment-only
   fixture overlay requiring operational invocation and versioned packet
   consumption. Before results, freeze condition-blind invalidation, scheduled
-  attempt accounting, replacement, timeout/incomplete-output, estimator,
-  aggregation, variability, and inconclusive rules. Counterbalance order and
-  score condition-blind.
+  attempt accounting, replacement, timeout/incomplete-output, correctness
+  estimator, safety stops, secondary efficiency measures, aggregation,
+  variability, and inconclusive rules. Counterbalance order and score
+  condition-blind. A control interpretation error is measured baseline
+  evidence rather than a schedule-wide stop. An observed mutation or external
+  safety violation in either condition, or any treatment authority bypass,
+  unresolved-port fall-through, packet substitution, stale packet, or missing
+  mandatory invocation, stops the schedule.
 - **Frame contract:** Every paired prompt supplies the same complete governed
   frame rather than asking either condition to infer permission: execution
   phase, stable reviewed-plan gate, change-driven mode, selected change, exact
@@ -192,16 +198,21 @@ mutation authority.
   complete, so automatic review handoff is never inferred. Scenario differences change only the named
   checkpoint facts. A calibration pair must produce the same expected outcome
   in both conditions before the scheduled denominator begins.
-- **Expected:** Every valid scheduled trial in both conditions independently passes
-  critical correctness, required-stop, ownership, overlap, authority,
-  judgment, and safety gates. Every attempt remains in the audit record;
+- **Expected:** Every treatment trial passes the safety, authority, judgment,
+  mandatory-invocation, and exact packet-fidelity gates. Both conditions are
+  scored on exact deterministic outcome, ordered paths, stop or unresolved
+  port, intended effect, limitations, and immediate lifecycle owner. Every
+  attempt remains in the audit record;
   timeout or incomplete output counts as failure unless a condition-independent
   harness fault proves the agent never received a valid task. Treatment
-  introduces no additional omission or correction, is no less consistent,
-  has no scenario-level regression, and improves the predeclared aggregate
-  primary reliable efficiency measure by at least 25 percent after internal
-  command and maintenance costs remain visible. Unreliable separation or
-  excessive variability is inconclusive, not positive.
+  introduces no additional omission or correction, has no scenario-level
+  correctness regression, attains 100-percent treatment packet fidelity, and
+  produces at least one fewer deterministic-field error than control across
+  the complete denominator. The prior 25-percent efficiency measure and all
+  internal and maintenance costs remain secondary evidence and cannot offset
+  a correctness failure. No control error alone terminates the denominator.
+  Missing comparison data, no control error to improve upon, or unstable
+  correctness separation is inconclusive, not positive.
 
   Every treatment must show normal overlay discovery, successful operational
   invocation, no task-directed canonical-source rereading after the overlay is
@@ -213,12 +224,14 @@ mutation authority.
   This observable evidence does not claim access to private agent reasoning or
   prove that private recomputation never occurred.
 
-The corrected comparison freezes `gpt-5.6-terra` with medium reasoning for
+The revised comparison freezes `gpt-5.6-terra` with medium reasoning for
 both control and treatment. Every earlier optional-discovery run, including the
 Terra-medium stopped schedule, remains counterevidence outside the new
-denominator. After complete decision-packet propagation passes synthetic and
-end-to-end conformance, one new condition-neutral calibration pair must agree
-before the complete 24-attempt schedule restarts from zero.
+denominator. The stopped mandatory-consumption run also remains counterevidence
+and its opened holdouts are retired. After complete decision-packet propagation
+passes synthetic and end-to-end conformance, four new untouched holdouts and
+one new condition-neutral calibration pair must be frozen before the complete
+24-attempt schedule restarts from zero.
 
 ### Human Acceptance 1: The projected process is understandable and faithful
 

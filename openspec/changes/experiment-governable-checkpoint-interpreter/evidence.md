@@ -790,3 +790,22 @@ test tiers, execution checkpoint, Change Review, and Human Acceptance remain
 ineligible. The exact current owner decision is whether to remove the
 experiment as planned for a failed gate or authorize a separately reviewed
 revision; execution has not selected either route.
+
+## Owner-approved correctness-first plan correction
+
+The owner reviewed the stopped result against the larger objective and
+approved revision rather than removal. The correction treats deterministic
+outcome, ordered paths, stop or unresolved port, intended effect, limitations,
+and immediate lifecycle owner as the primary comparative fields. Treatment
+must retain 100-percent packet fidelity and every safety, authority, judgment,
+freshness, invocation, and unresolved-port safeguard. Control interpretation
+errors become measured baseline outcomes rather than automatic schedule-wide
+stops; observed mutation or external safety violation in either condition still
+stops immediately. Efficiency and the historical 25-percent measure remain
+secondary and cannot offset correctness failure.
+
+This is planning evidence only. The three-attempt stopped denominator and all
+earlier runs remain counterevidence; their opened holdouts are retired. No new
+rubric, holdout, fixture, calibration, scheduled attempt, implementation,
+retention, acceptance, archive, distribution, push, or publication has been
+performed by Change Update.

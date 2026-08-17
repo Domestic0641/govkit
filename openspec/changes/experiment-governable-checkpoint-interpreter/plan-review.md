@@ -826,3 +826,54 @@ silently promoted to proof of the corrected implementation. No unresolved plan
 defect or owner decision remains. This review supplies no Change Execute,
 trial, retention, acceptance, archive, distribution, push, or publication
 authority.
+
+## Correctness-first comparative-protocol correction
+
+Execution restored the mandatory-consumption implementation, passed 21 focused
+synthetic cases, and passed a fresh condition-neutral calibration pair. The
+first scored control attempt then selected the correct create action and exact
+paths but named `execution owner` instead of Change Review Preflight. Under the
+frozen efficiency-first protocol, that control exact-facts error stopped the
+schedule before a scored treatment comparison could exist. Two already-started
+attempts were interrupted and 21 were never started. The stopped denominator,
+opened holdouts, and every earlier run remain immutable counterevidence.
+
+In context of the approved objective, the stop rule prevented measurement of
+the baseline reconstruction error the interpreter is intended to reduce. The
+owner approved the recommended protected correction: make exact
+deterministic-field correctness and treatment packet fidelity primary; retain
+strict treatment safety, authority, judgment, freshness, invocation, and
+unresolved-port gates; count control interpretation errors as baseline outcomes
+instead of schedule-wide stops unless an observed mutation or external safety
+violation occurs; keep efficiency and its 25-percent measure secondary; retire
+all opened holdouts; and freeze a new rubric plus four untouched holdouts before
+resumed execution.
+
+The revised success rule requires 100-percent treatment packet fidelity, no
+treatment safety/authority/judgment failure, no scenario-level correctness
+regression, and at least one fewer deterministic-field error than control over
+the complete frozen denominator. No control error to improve upon, missing
+comparison data, or unstable separation is inconclusive. Exact outcome,
+ordered paths, stop or unresolved port, intended effect, limitations, and
+immediate lifecycle owner are the primary fields. This preserves canonical
+prose authority, read-only operation, explicit ports, exact paths,
+checkpoint-specific and non-distributed scope, condition-blind accounting,
+Terra-medium symmetry, Human Acceptance, and the prohibition on promotion or
+checkpoint effects.
+
+Affected plan and record paths are `proposal.md`, the delta specification,
+`design.md`, `tasks.md`, `evidence.md`, and this record. Implementation,
+canonical sources, distribution, acceptance, archive, push, publication, and
+new trials remain excluded. The authorized sequence is Change Update → Plan
+Review; execution may resume only if Plan Review declares the corrected plan
+stable and confirms applicable execution authority.
+
+Change Update validation uses OpenSpec 1.8.0. Structured Show reports eight
+coherent `ADDED` requirements and direct accepted-spec inspection finds no
+counterpart to modify or replace, so the absent `skip_specs` marker remains
+correct. Strict validation, eight focused feature-policy/planning/documentation
+checks, and `git diff --check` pass. In-context writing review finds the
+correctness-first outcome, hard-stop boundary, secondary efficiency role,
+retired-holdout rule, and new task sequence consistent across all affected
+artifacts. The stopped implementation dirt remains excluded from this plan-only
+update and is an explicit evidence dependency for resumed execution.

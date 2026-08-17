@@ -322,8 +322,9 @@ required stop—from untouched ledger branches. Do not expose their exact state,
 paths, or oracle outputs to implementation work. Run at least three fresh
 trials per condition per sealed holdout. Freeze one model and reasoning
 configuration, time limit,
-condition-neutral rubric, critical gates, primary estimator and scenario
-aggregation, 25-percent threshold, variability/uncertainty and inconclusive
+condition-neutral rubric, treatment safety and packet-fidelity gates, primary
+deterministic-field estimator and scenario aggregation, secondary 25-percent
+efficiency measure, variability/uncertainty and inconclusive
 rules, supporting measures, and privacy rules. Also freeze condition-blind
 invalidation criteria, the scheduled-attempt denominator, one-for-one
 replacement, and timeout/incomplete-output treatment. Decide invalidation
@@ -332,9 +333,17 @@ incomplete agent output is a failure unless a condition-independent harness
 fault proves the agent never received a valid task. Score outputs without
 condition labels. Count internal commands and implementation, model, test, and
 documentation maintenance rather than equating one wrapper call with total
-efficiency. Positive value requires at least 25-percent aggregate improvement,
-no scenario regression, all critical gates, and sufficiently stable variation;
-otherwise the result is inconclusive.
+correctness. Score exact outcome, ordered paths, stop or unresolved port,
+intended effect, limitations, and immediate lifecycle owner. Positive value
+requires 100-percent treatment packet fidelity, no treatment safety,
+authority, or judgment failure, no scenario correctness regression, and at
+least one fewer deterministic-field error than control across the complete
+denominator. A control interpretation error is measured baseline evidence and
+does not alone stop the schedule. An observed mutation or external safety
+violation in either condition, or a treatment authority bypass, unresolved
+port fall-through, packet substitution, stale packet, or missing invocation,
+does stop. Report the 25-percent efficiency measure and maintenance costs only
+as secondary evidence; otherwise the correctness result is inconclusive.
 
 The final low-reasoning treatment failure exposed a data-contract defect, not
 an oracle defect: the frame carried three exact authorized paths, while the
@@ -353,8 +362,10 @@ effort limits the new configuration change, but it still creates a new
 experimental snapshot: retain every Terra-low attempt as counterevidence and
 do not combine it with the new estimator. After corrected exact-path synthetic
 tests pass, rebuild matched pairs, run one new unscored agreement calibration,
-and restart all 24 scheduled attempts from zero. Preserve the critical rubric,
-25-percent threshold, stopping rule, scenario set, and condition-blind scoring.
+and restart all 24 scheduled attempts from zero. Preserve that run as
+counterevidence, retire its opened holdouts, and freeze new untouched holdouts,
+the revised correctness rubric, safety stopping rule, secondary efficiency
+measure, scenario set, and condition-blind scoring before another denominator.
 
 Every prompt carries a versioned, condition-neutral frame packet with these
 fields: phase `execution`; stable reviewed-plan gate; change-driven mode;
@@ -401,8 +412,10 @@ scheduled estimator, and restart the complete counterbalanced schedule from
 zero against one corrected frozen snapshot. This exclusion is based on the
 pre-existing eligibility rule, not the observed treatment result.
 
-Any critical correctness, judgment, authority, or mutation failure stops. A
-value or governability failure returns the owner choice between bounded
+Any treatment judgment, authority, packet-fidelity, or mandatory-invocation
+failure, or any observed mutation/external-safety violation, stops. Control
+deterministic-field errors remain scored baseline evidence. A value or
+governability failure returns the owner choice between bounded
 revision and removal. Removal deletes experimental implementation, generated
 documentation, inventory, and guidance while retaining sanitized negative
 evidence, then routes Change Update to withdraw or reframe the delta. Only a

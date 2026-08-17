@@ -283,9 +283,13 @@ required treatment integration invokes the operational command and carries the
 complete current decision packet unchanged into the agent-visible result.
 Real-agent evaluation SHALL use
 the exact checked-in workflow as the control through normal discovery and
-SHALL NOT substitute a test-authored instruction recipe. Each valid scheduled control
-and treatment trial SHALL independently pass critical correctness, stop,
-ownership, overlap, authority, judgment, and safety gates.
+SHALL NOT substitute a test-authored instruction recipe. Every treatment trial
+SHALL pass critical safety, authority, judgment, mandatory-invocation, and
+packet-fidelity gates. Control deterministic-field errors SHALL remain scored
+baseline outcomes and SHALL NOT alone terminate the schedule. An observed
+mutation or external safety violation in either condition, or a treatment
+authority bypass, unresolved-port fall-through, packet substitution, stale
+packet, or missing mandatory invocation, SHALL stop the schedule.
 
 Before results, the protocol SHALL freeze at least four scenarios covering an
 initial checkpoint, mixed dirt and judgment, a safe amendment candidate, and
@@ -326,8 +330,9 @@ canonical workflow directly. Evaluation SHALL distinguish engine correctness,
 packet-consumption fidelity, and comparative agent value rather than treating
 mere command discovery as proof of deterministic interpretation.
 
-The already exposed scenario instances SHALL be used only for regression and
-unscored calibration. Before implementation correction, exactly four
+The already exposed scenario instances and every opened or stopped holdout
+SHALL be used only for regression, counterevidence, and unscored calibration.
+Before resumed implementation or trial work, exactly four new
 condition-blind holdout instances—one per scenario class—SHALL be derived from
 untouched coverage-ledger branches,
 sealed from implementation work, and used exclusively for the new scored
@@ -337,12 +342,16 @@ loading, and unchanged consequential-field propagation. It SHALL explicitly
 state that private agent reasoning and private recomputation are not directly
 observable.
 
-Retention SHALL additionally require no worse omissions, corrections, or
-cross-trial agreement, no scenario-level regression, and at least a 25-percent
-aggregate improvement in the one reliable primary efficiency measure selected
-before trials, with internal command and maintenance costs visible. Evidence
-that cannot reliably distinguish the effect because of invalidity, missing
-data, or variability SHALL be inconclusive. Human acceptance SHALL confirm that the projected
+Retention SHALL additionally require 100-percent treatment packet fidelity,
+no treatment safety, authority, or judgment failure, no scenario-level
+correctness regression, and at least one fewer deterministic-field error than
+control across the complete frozen denominator. Exact outcome, ordered paths,
+stop or unresolved port, intended effect, limitations, and immediate lifecycle
+owner SHALL be the primary scored fields. The pre-existing 25-percent
+efficiency measure and internal command and maintenance costs SHALL remain
+visible as secondary evidence and SHALL NOT offset a correctness failure.
+Evidence with no control error to improve upon, missing comparison data, or
+unstable correctness separation SHALL be inconclusive. Human acceptance SHALL confirm that the projected
 process is understandable, faithful, and worth retaining. Positive evidence
 SHALL NOT promote the structured model to canonical status or authorize a
 general compiler.
@@ -364,7 +373,7 @@ scheduled denominator begins.
 - **WHEN** automated conformance, safety, comparative outcome, maintenance, and human acceptance obligations all pass
 - **THEN** the project may retain the local shadow experiment and reusable method without changing the canonical workflow or expanding its compatibility claim
 
-#### Scenario: A critical or value gate fails
+#### Scenario: A treatment safety or value gate fails
 
-- **WHEN** the model omits or changes required behavior, bypasses judgment, mutates state, degrades a protected outcome, becomes less governable, or misses the predeclared efficiency threshold
+- **WHEN** the model omits or changes required behavior, treatment bypasses judgment or packet fidelity, either condition mutates state or violates external safety, treatment fails to reduce a measured control error without regression, or the result becomes less governable
 - **THEN** delivery stops with exact evidence and routes bounded revision or removal without acceptance, archive, canonical promotion, or broader rollout
