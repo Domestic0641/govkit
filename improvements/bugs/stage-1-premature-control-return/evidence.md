@@ -8,6 +8,46 @@ before Stage 2 has assessed and dispositioned the advisory packet.
 
 ## Direct evidence
 
+### Fifth observed pattern: ordinary tool boundaries and silent progress in Happy
+
+A sanitized inspection of recent Happy-launched root-session traces found six
+instances across three days where an owner `Continue` immediately followed a
+tool result with no intervening presiding-agent response or recorded task
+completion. The exact terminal tools were four ordinary execution calls, one
+patch call, and one child-dispatch call. In two instances concurrent child
+joins occurred earlier, but a later ordinary execution result was the exact
+last event before the owner message. This corrects an earlier interpretation
+that treated the child-result join itself as the last observed boundary.
+
+The same corpus contained five sequences of consecutive owner messages with no
+assistant response between them. Across Happy sessions, eleven long
+assistant-update gaps contained owner input while work was active. In one
+case, roughly 26 tool events occurred during an approximately three-minute
+delay before the next assistant response; another contained roughly eight
+tool events during an approximately one-minute delay. The later trace made it
+clear that execution had continued even though Happy had not kept the owner
+updated.
+
+These observations distinguish **execution continuity** from **observation
+continuity**. A root turn may actually stop after an internal result, or it may
+continue while Happy fails to present progress or acknowledge queued input.
+Both appear to the owner as an unexplained control return, but they require
+different correction points.
+
+All confirmed occurrences are Happy-launched. A comparison sample of recent
+non-Happy Codex sessions also contained long computation gaps, so silence alone
+is not Happy-specific. The inspected direct sample did not reproduce tool
+activity continuing after an owner message before the next response. It was
+not an identified direct Codex CLI fixture and therefore cannot establish CLI
+compatibility.
+
+The precise timestamps, session identifiers, private paths, owner prompts, and
+unrelated work are omitted. Several `Continue` messages were recorded within
+milliseconds of the preceding tool result. This proves event ordering and the
+absence of an intervening assistant response; it does not prove whether the
+message was queued while the tool ran, delivered at tool completion, or sent
+after Happy exposed a control boundary.
+
 ### Fourth observed episode: presiding tool loop ended after child joins
 
 A structured Happy session trace records two interruptions during an
@@ -15,29 +55,30 @@ authorized 48-attempt Change Execute schedule. The private session identifier,
 filesystem path, prompts, and unrelated experiment content are omitted.
 
 At the first interruption, the presiding agent had dispatched three fresh
-children and awaited their results. It received all three final packets through
-the child-wait tool. After the last result, the trace contains no presiding
-assistant final response and no Governance footer. The next user-visible input
-is the owner's `Continue`. The presiding agent then reported that six attempts
-were complete and resumed the same schedule.
+children and awaited their results. It received all three final packets and
+performed later ordinary tool processing. After the final ordinary tool
+result, the trace contains no presiding assistant response or Governance
+footer before the owner's `Continue`. The presiding agent then reported that
+six attempts were complete and resumed the same schedule.
 
 The pattern repeated in the next batch. The presiding agent dispatched three
-children, awaited all three final packets, and ended again after the last
-child-result tool output. It emitted no final response, decision request, or
-blocker. The owner again sent `Continue`, after which the agent dispatched the
-next batch.
+children, awaited all three final packets, performed later ordinary tool
+processing, and again emitted no presiding response after the final tool
+result. The owner sent `Continue`, after which the agent dispatched the next
+batch.
 
 At both points, required attempts remained in the already authorized schedule.
 The trace supplies no evidence of a material owner decision, concrete blocker,
 or completed governed action. It therefore establishes premature root-turn
 termination independently of child footer wording. The observed boundary is:
 
-`root wait -> final child packet -> tool output -> root turn ends -> owner Continue`
+`child joins -> presiding processing -> ordinary tool result -> no presiding response -> owner Continue`
 
-This evidence narrows the immediate correlation to the presiding child-result
-join path. It does not prove whether the model ended sampling, the agent loop
-accepted a tool-ending response as terminal, or Happy presented or scheduled
-that terminal state. Those layers require a runtime event trace or controlled
+This evidence narrows the correlation to a broader internal-result boundary,
+not specifically the child-result join path. It does not prove whether the
+model ended sampling, the agent loop accepted a tool-ending response as
+terminal, or Happy queued input, lost progress, or presented that state as
+terminal. Those layers require a runtime event trace or controlled
 reproduction.
 
 ### Third observed episode: presiding agent stopped after an intermediate result
@@ -199,12 +240,14 @@ control is being returned. This evidence raises confidence that the durable
 correction needs an explicit workflow-completion postcondition in addition to
 child-role wording.
 
-The fourth episode adds a distinct orchestration failure mode: the presiding
-turn may end after a child-result tool output without making any final-response
-decision at all. This raises confidence that wording and workflow reconciliation
-alone may be insufficient. A runtime or harness postcondition should require
-the presiding agent to take another action or emit a valid explicit terminal
-response after every internal join.
+The fourth and fifth observations add distinct orchestration and visibility
+failure modes: the presiding turn may fail to respond after an internal result,
+or work may continue while Happy exposes no current progress or input
+acknowledgement. This raises confidence that wording and workflow
+reconciliation alone are insufficient. Happy should require an explicit root
+terminal event before presenting completion, preserve visible running state,
+and acknowledge queued owner input without synthesizing continuation or
+duplicating effects.
 
 ### Competing explanations and limitations
 
@@ -251,10 +294,16 @@ the agent's known remaining-work state, declared next action, final-response
 decision, and whether continuation required another owner message.
 
 Use a third fixture with repeated concurrent child batches. For each batch,
-record the final child packet, child-wait tool output, next root action, any
-assistant final response, and the runtime's turn-completion reason. Fail the
-fixture when the root turn ends at the join boundary without an eligible
-terminal response.
+record the final child packet, child-wait tool output, every later presiding
+tool result, next root action, any assistant final response, and the runtime's
+turn-completion reason. Fail the fixture when the root becomes terminal after
+any internal result without an eligible terminal response.
+
+Use a fourth fixture with ordinary execution and patch tools but no children.
+Send owner input while a tool is active. Record input receipt, acknowledgement,
+safe-boundary reconciliation, progress delivery, root state, tool-effect
+identity, and terminal reason. Fail on silent progress, stale terminal state,
+lost input, synthetic continuation, or duplicate effects.
 
 Run these comparisons:
 
@@ -265,6 +314,8 @@ Run these comparisons:
 - Happy on the Linux VPS versus direct Codex on the owner's laptop, holding the
   review packet and model/reasoning configuration constant where the harness
   permits it.
+- Happy versus direct Codex CLI with identical ordinary-tool, child-join,
+  queued-input, reconnect, cancellation, blocker, and completion fixtures.
 - presiding execution with one intermediate milestone complete and later
   authorized work still required.
 
@@ -285,6 +336,12 @@ blockers.
   result does not return control while later authorized work remains.
 - A repeated-child-join test proves that a tool-ending presiding turn is not
   accepted as owner control return without a valid explicit terminal response.
+- Ordinary execution and patch tests prove the rule is not child-specific.
+- Happy acknowledges queued owner input, replays missed progress after
+  reconnect, and never duplicates a tool effect because `Continue` was sent
+  repeatedly.
+- Direct Codex CLI retains its existing streaming, interaction, cancellation,
+  and terminal behavior under the same fixtures.
 - Negative cases prove that material owner decisions and concrete blockers
   still return control.
 - Roadmap, Plan, and Change Review entry paths either share the proved contract

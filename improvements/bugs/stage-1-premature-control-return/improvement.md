@@ -1,4 +1,4 @@
-# Prevent premature control return after isolated Stage 1
+# Preserve control and progress continuity through Happy
 
 This is an advisory preserved packet. Completing it grants no roadmap,
 change, implementation, or other lifecycle authority.
@@ -16,9 +16,11 @@ exposed a control-return boundary before completing Stage 2, and the owner had
 to ask it to proceed.
 
 Stage 1 completion must remain an internal return to the presiding review.
-The presiding agent should proceed directly to Stage 2 and return control to
-the owner only after the complete authorized review is stable, one material
-owner decision is required, or a concrete blocker prevents continuation.
+More generally, Happy must not represent a tool result, child completion,
+stream pause, or intermediate milestone as owner control return. It should
+keep the root session visibly running, acknowledge queued owner input, and
+preserve progress until the presiding agent explicitly completes the authorized
+action, requires one material owner decision, or reports a concrete blocker.
 
 ## Current understanding and evidence
 
@@ -56,16 +58,43 @@ intermediate result for completion of the governed workflow.
 
 A fourth episode supplies a structured root-session trace from the Happy
 interface. During an authorized multi-attempt Change Execute schedule, the
-presiding agent twice received the final result of the last awaited child and
-then ended its turn without emitting any user-facing final response or
-Governance footer. The authorized schedule remained active, and neither point
-had a material owner decision or concrete blocker. The owner had to send
-`Continue` after each interruption. This directly associates the symptom with
-the child-result join boundary while showing that a misleading child footer is
-not required: the presiding tool loop itself can terminate after a child-result
-tool output.
+presiding agent twice received the final results of awaited children, performed
+later ordinary tool processing, and then emitted no user-facing response after
+the final tool result. The authorized schedule remained active, and neither
+point had a material owner decision or concrete blocker. The owner had to send
+`Continue` after each interruption. This associates the symptom with a broader
+internal-result boundary while showing that a misleading child footer is not
+required.
 
-The likely cause is a broader completion-scope ambiguity. The managed entry
+Further inspection of recent Happy-launched root sessions exposed six
+additional boundaries where an owner `Continue` immediately followed a tool
+result with no intervening presiding-agent response or recorded task
+completion: four ordinary execution results, one patch result, and one child
+dispatch result. In two cases child joins occurred earlier in the sequence,
+but the exact last event before `Continue` was a later ordinary execution
+result. The defect is therefore not confined to isolated reviewers or the
+child-result join operation.
+
+The same inspection found a separate visibility failure. Owner messages could
+arrive repeatedly without an assistant response while the agent later proved
+to have continued working. One Happy interval delayed the next assistant
+response for roughly three minutes while 26 tool events occurred; another
+lasted roughly one minute while eight tool events occurred. Direct non-Happy
+sessions also contained long computation gaps, but the inspected direct
+sessions did not reproduce this combination of post-message tool activity and
+missing response. The available corpus contains no identified direct Codex CLI
+root-session fixture, so CLI safety still requires a controlled comparison.
+
+These observations establish five related failure modes:
+
+1. an internal worker represents local completion as owner control return;
+2. the presiding agent returns after an intermediate milestone;
+3. the presiding agent fails to continue after a child or ordinary tool result;
+4. Happy shows no current progress even though execution continues; and
+5. owner input is queued or delivered without prompt acknowledgement while
+   work continues.
+
+The likely causes cross two boundaries. The managed entry
 point requires every final response to use the Governance footer, while the
 isolated review contract requires the child to terminate after returning its
 packet. The standards do not explicitly reserve the footer for the presiding
@@ -102,10 +131,15 @@ method are preserved in [evidence.md](evidence.md).
    remaining required work, outstanding decisions, and blockers before any
    `Complete` control return. Add a regression case in which an intermediate
    correction passes but later authorized tasks remain.
-6. Require the agent runtime or harness to reject a presiding turn that ends
-   immediately after an internal child-result tool output unless the presiding
-   agent has emitted a valid user-facing terminal response. Exercise repeated
-   joins, including the final child in a concurrent batch.
+6. In Happy, keep the root session in a visible running state after every
+   internal tool result unless an explicit presiding-agent terminal event says
+   the authorized action is complete, blocked, or needs one owner decision.
+7. Acknowledge owner messages received during ongoing work, reconcile them at
+   the next safe boundary, replay missed progress after reconnect, and prevent
+   repeated `Continue` prompts from duplicating tool effects.
+8. Compare identical multi-tool fixtures through Happy and direct Codex CLI.
+   A Happy-localized correction must improve Happy without changing normal CLI
+   streaming, interaction, cancellation, or terminal behavior.
 
 A wording-only clarification is the smallest initial correction, but it may
 not be sufficient if the harness or parent continuation behavior treats every
@@ -114,8 +148,10 @@ used to decide whether a runtime or orchestration guard is also necessary.
 
 ## Recommendation and likely value
 
-Correct the output contract at both sides of the boundary and prove it with
-one end-to-end lifecycle regression:
+Investigate and correct the Happy orchestration and presentation boundary
+first, while retaining narrow Governance Kit safeguards for misleading worker
+or intermediate-completion signals. Prove the result with end-to-end lifecycle
+and transport comparisons:
 
 - the isolated child labels its result as an internal Stage 1 advisory return;
 - the presiding agent treats child termination as a join event and proceeds to
@@ -126,10 +162,18 @@ one end-to-end lifecycle regression:
 - only the presiding agent emits the Governance footer; and
 - the test admits an early owner return only when Stage 2 has established a
   material decision or a concrete blocker.
+- Happy distinguishes `running`, `processing_tool`, `message_queued`,
+  `needs_owner`, `blocked`, and `complete` without inferring terminal state from
+  a tool, child, sample, or transport boundary;
+- Happy acknowledges and safely reconciles queued owner input and replays
+  missed progress without duplicating work; and
+- the same fixtures leave direct Codex CLI behavior unchanged.
 
-This should remove a misleading and unnecessary owner interruption from every
-isolated Roadmap, Plan, and Change Review while retaining the intended
-one-shot isolation and owner authority gates.
+Happy must not inject synthetic `Continue` prompts or silently restart a truly
+terminated Codex turn. An unexpected root termination should remain visible
+and diagnostic. This should remove misleading interruptions and silent work
+from Happy while retaining one-shot isolation, owner authority gates, and
+ordinary direct Codex CLI behavior.
 
 ## Related proposals and roadmap fit
 
@@ -150,13 +194,15 @@ opportunity until an owning workflow adopts it.
 ## Boundaries and limitations
 
 The owner-observed interruptions, reviewer packet, durable review record, and
-normative instructions establish the behavioral mismatch. The presiding-agent
-episode supplies direct message-sequence evidence that no child join is
-necessary for premature stopping, but repository evidence alone still does
-not prove whether the immediate trigger was model interpretation, parent
-scheduling, message presentation, or orchestration behavior. Capture a
-structured event trace in a disposable reproduction before selecting a
-runtime-level correction.
+recent event sequences establish the behavioral mismatch. All confirmed
+occurrences are Happy-launched, which makes a Happy-localized correction the
+best first locus. The evidence still does not prove whether each episode was
+model termination, adapter scheduling, queued input, stale presentation, or
+transport loss. The millisecond proximity between several tool results and
+`Continue` messages proves ordering but not whether Happy queued the owner
+message while the tool ran or exposed control only when the tool completed.
+Capture structured Happy and direct-CLI traces before selecting the exact
+runtime correction.
 
 This packet does not change review behavior, authorize an OpenSpec change,
 approve implementation, alter the active checkpoint-interpreter plan, or
