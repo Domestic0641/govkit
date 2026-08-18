@@ -73,7 +73,7 @@ None.
 ## Evidence Basis And Decisions
 
 The adopted
-[CLI assistance packet](../../../improvements/archive/2026-08-14-evidence-led-cli-assistance/improvement.md)
+[CLI assistance packet](../../../../improvements/archive/2026-08-14-evidence-led-cli-assistance/improvement.md)
 found repeated checkpoint reconstruction burden, but also required evidence
 before expanding from one useful slice to a general compiler or orchestration
 layer. The owner clarified that the intended proof is behavioral preservation

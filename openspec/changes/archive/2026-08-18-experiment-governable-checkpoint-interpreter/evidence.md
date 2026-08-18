@@ -155,17 +155,17 @@ maintainer-guide changes were intentionally not made.
 
 ## Human Acceptance 1: The projected process is understandable and faithful
 
-**Result: pending and currently ineligible.** Independent Change Review and the
-positive automated gate did not occur.
+**Result: not applicable after terminal removal.** The positive automated gate
+did not occur, the projected process was removed, and the owner accepted that
+reviewed removal on 2026-08-18. No understandability or fidelity claim is
+accepted for a retained projection.
 
 ## Human Acceptance 2: The reusable method and local experiment are worth retaining
 
-**Result: pending.** After stable Change Review, the owner must perform one
-hands-on root-overlay treatment invocation and assess packet identity, exact
-Git checkpoint fields, unresolved-port behavior, non-authority messaging,
-explicit lifecycle non-ownership, and acceptable overhead. This observation
-does not establish invocation reliability by itself and grants no acceptance,
-completion, archive, push, or publication effect.
+**Result: not applicable after terminal removal.** The owner accepted removal
+rather than retention on 2026-08-18. The hands-on retention observation is
+therefore ineligible and was not run or marked passed. No reusable-method,
+operational-value, invocation-reliability, or retention claim survives.
 
 ## Terminal removal Change Review
 
@@ -1999,3 +1999,43 @@ planning/evidence tests, exact nine-task progress, archive applicability, and
 `git diff --check` pass. The corrected plan is stable. Existing execution
 authority resumes only the nine pending tasks and returns automatically to the
 originating Change Review.
+
+## Completion acceptance and task waiver
+
+On 2026-08-18 the owner explicitly accepted the predecessor's reviewed terminal
+removal. The owner then explicitly waived tasks 6.18, 6.20, and 7.9 for
+completion and authorized archival. Those tasks remain unchecked and are not
+treated as completed or passed:
+
+- task 6.18's final paired schedule was made ineligible by the terminal failure
+  and no-further-revision removal route;
+- task 6.20's retention-only current-work observations were made ineligible by
+  removal; and
+- task 7.9's retained-model documentation and Fresh Reader proof was made
+  ineligible when the model, guidance, and documentation were removed.
+
+The waiver accepts the known limitation that no evidence from those tasks may
+support retention, operational value, documentation quality, or a reusable
+capability. It grants no implementation restoration, accepted specification,
+roadmap, distribution, push, or publication effect.
+
+Completion guard evidence uses exact OpenSpec 1.8.0. Structured Show reports
+zero deltas; `.openspec.yaml` declares `skip_specs: true`; no accepted
+`governable-checkpoint-interpreter` specification exists; all 16 accepted
+specifications and both active changes pass strict validation; focused feature-
+policy, planning-evidence, and documentation checks pass 8/8; the complete fast
+tier passes 93/93; the integration tier passes 37/37; and `git diff --check`
+passes. The change is standalone, has no roadmap effect, and has one outbound
+relative link whose target remains valid after the precomputed archive-depth
+rewrite.
+
+The exact OpenSpec archive transaction completed successfully as
+`2026-08-18-experiment-governable-checkpoint-interpreter` with
+`specsUpdated: false`. The active change path is absent and the dated archive
+path is present. Its sole outbound relative Markdown link was rewritten one
+level deeper and resolves to the unchanged archived CLI-assistance improvement
+packet. No roadmap, accepted specification, implementation, permanent kit
+documentation, distribution, external, push, or publication effect occurred.
+Post-archive strict validation passes for all 16 accepted specifications and
+the one remaining active successor change; the focused completion checks pass
+8/8, the permanent-surface search is empty, and `git diff --check` passes.
