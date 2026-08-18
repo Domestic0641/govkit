@@ -179,3 +179,200 @@
 - **Remaining gate:** Change Execute must stop until the predecessor terminal
   removal has explicit owner acceptance and completed or otherwise resolved
   lifecycle status. Execution then requires a separate qualified invocation.
+
+## Human alignment review after predecessor completion
+
+### Review Preflight
+
+- **Entry provenance:** Human. The owner requested confirmation that this plan
+  remains completely aligned with the archived `evidence-led-cli-assistance`
+  hypothesis and asked for the failed predecessor's drift to be used as
+  counterevidence before continuation.
+- **Target and checkpoint:** Complete standalone plan at `c175d19`; current
+  repository `HEAD` is clean `c0a3c5d`.
+- **Review baseline:** The stable bounded Plan Review result above. The archived
+  CLI-assistance packet, the completed predecessor at
+  `openspec/changes/archive/2026-08-18-experiment-governable-checkpoint-interpreter/`,
+  and the predecessor's Git correction sequence are primary evidence for this
+  alignment question.
+- **Coverage:** `bounded`. The current plan and its effects are known and no
+  planning artifact changed after `c175d19`; the later `c0a3c5d` predecessor
+  completion changes one dependency fact and exposes the requested comparison.
+- **Rigor:** Deep challenge. The experiment is reversible and project-local,
+  but the control/treatment contrast, causal usefulness of a small agent sample,
+  and protection against result-driven revision interact consequentially. A
+  read-only OpenSpec Explore probe was composed in this presiding context.
+- **Stage 1 mode:** Context-integrated, as required for a human review entry.
+  No isolated reviewer was dispatched.
+- **OpenSpec and overlap:** Exact OpenSpec 1.8.0 preflight and Doctor are
+  healthy; Status reports every planning artifact complete; structured Show
+  reports nine `ADDED` requirements with no accepted counterpart; strict
+  validation passes; and no unrelated working-tree dirt exists.
+
+### Feedback Item 1: Confirm complete alignment with the evidence-led CLI hypothesis
+
+- **Source:** Owner request in this human review entry.
+- **Claim assessed:** The current plan should be a bounded, clear, promising,
+  low-risk proof of whether a deterministic CLI can reduce agent work compared
+  with written instructions, and it should prevent the predecessor's drift from
+  recurring.
+- **Assessment:** Partially confirmed. The selected create-only preview is the
+  checkpoint packet's named `exact preview` candidate, remains read-only and
+  project-local, keeps governance judgment outside the command, compares the
+  command with the written procedure, measures wrapper-hidden work, and has a
+  removal route. These are materially aligned improvements over the
+  predecessor. Complete alignment is not yet established because Review
+  Findings 6-8 leave the experimental contrast, terminal revision boundary,
+  and current dependency fact inaccurate or incomplete.
+- **Disposition:** `accept`; `plan correction`; pending owner decision on the
+  consolidated correction below.
+- **Roadmap effect:** None. The experiment remains a legitimate standalone
+  change and no active roadmap relationship is claimed.
+
+### Predecessor failure trace and supported drift explanation
+
+The predecessor did not fail because deterministic CLI assistance was disproved.
+Its final admissible result was `comparative value unproved`, followed by
+terminal removal. The strongest supported trace is:
+
+`small evidence-gated CLI candidate -> owner-approved reusable complete-procedure
+interpreter -> model, schema, projection, overlay, and evolving benchmark ->
+positive evidence invalidated by incomplete model coverage -> final schedule
+became inadmissible -> value unproved and implementation removed`.
+
+The drift was not an unauthorized agent expansion. The archived disposition and
+successive owner decisions explicitly approved the broader interpreter and its
+corrections. The supported contributing defects were instead:
+
+- the experimental identity was not operationally fixed: optional discovery
+  later became mandatory packet consumption, efficiency-first scoring became
+  correctness-first, synthetic fixtures became historical real work, lifecycle
+  output was later narrowed back to Git-only output, and the model changed after
+  a positive comparison;
+- generalization preceded evidence: initial Plan Review itself found that the
+  schema, model, projections, and reusable conversion method exceeded evidence
+  from one consumer, but preserved much of that surface;
+- mechanism, coverage, and evaluation co-evolved after observed failures, so
+  each correction invalidated earlier proof and created another opportunity for
+  benchmark or integration defects; and
+- a true no-further-revision rule arrived only after several restoration and
+  correction cycles. The final epoch then failed its frozen admissibility rule
+  and correctly removed the experiment.
+
+No evidence supports a private-reasoning or intent claim. This is an
+artifact-and-Git-supported explanation of the observable scope and protocol
+sequence.
+
+### Review Finding 6: The control/treatment contrast is not exact
+
+- **Severity:** High.
+- **Finding:** The plan says `ordinary instruction use` versus `command use`,
+  but it does not freeze what written instructions each agent receives, how the
+  treatment request is produced, whether the control receives the same
+  serialized facts, or when end-to-end cost measurement starts. Because the
+  request already contains expected repository state, exact paths, evidence
+  dependencies, validation, invalidation, and caller-owned facts, treatment-only
+  harness assembly could create the apparent efficiency improvement before the
+  command runs. Conversely, requiring the treatment agent to construct an
+  unstated request could measure an accidental interface burden. Neither result
+  would answer the owner's prompt-versus-CLI hypothesis cleanly.
+- **Evidence:** `proposal.md` Automated Evidence 3; `design.md` request contract
+  and comparison decision; tasks 1.3-1.4 and 4.1-4.5. The predecessor repeatedly
+  stopped on unequal or missing treatment packet production, including its
+  historical packet-path and shared-facts corrections.
+- **Disposition:** `accept`; blocking `plan correction`.
+- **Required correction:** Before implementation, freeze one condition-neutral
+  facts artifact and two exact agent packets. Both conditions receive the same
+  qualified facts and answer obligation. The control receives the canonical
+  written mechanical procedure as prompt material and no preview command; the
+  treatment receives the preview invocation contract and no hidden oracle or
+  precomputed preview. If serialization is supplied by the harness, the same
+  serialized facts are available to control and its production cost is counted;
+  otherwise both agents perform equivalent preparation. Measure from packet
+  delivery through final scored output, including request preparation, agent
+  calls, command-internal Git subprocesses, corrections, and residual work.
+
+### Review Finding 7: The terminal rule still leaves a protocol-salvage loophole
+
+- **Severity:** High.
+- **Finding:** The plan requires removal after a failed or inconclusive result
+  and forbids revising the mechanism into the same retained result. It does not
+  expressly prohibit revising the corpus, prompt packets, request producer,
+  model/configuration, scorer, metrics, thresholds, schedule, admissibility
+  rules, or treatment contract after the first comparative call. Those were the
+  principal observable revision surfaces in the predecessor.
+- **Evidence:** The current retention and terminal-removal requirements,
+  `design.md` comparison and terminal decisions, and tasks 4.1-4.6. The
+  predecessor's Git sequence records multiple plan revisions after scheduled
+  evaluation started before its late terminal boundary.
+- **Disposition:** `accept`; blocking `plan correction`.
+- **Required correction:** Make the protocol seal irreversible within this
+  change after the first comparative call. Any gate failure, unavailable or
+  inadmissible required call, imbalance, unclassified harness/runtime failure,
+  or discovered need to change the command, request, facts producer, corpus,
+  oracle, prompts, model/configuration, scorer, metric, threshold, schedule, or
+  admissibility rule makes the result inconclusive and activates removal. A
+  materially revised hypothesis may proceed only as a separately authorized new
+  change that preserves this run as counterevidence.
+
+### Review Finding 8: The predecessor dependency is resolved but the plan says it is open
+
+- **Severity:** Medium.
+- **Finding:** `proposal.md`, `design.md`, task 1.1, and the earlier Plan Review
+  result say the predecessor still awaits owner acceptance. Current `HEAD`
+  `c0a3c5d` records explicit acceptance, task waivers, successful archive, zero
+  synchronized deltas, and no retained implementation or permanent surface.
+- **Disposition:** `accept`; `plan correction` to current facts, with no change
+  to the dependency rule itself.
+- **Required correction:** Record the dependency as satisfied by `c0a3c5d`,
+  retain execution-time verification that the archived removal and absent
+  accepted capability still hold, and remove present-tense statements that
+  execution remains blocked on an outstanding acceptance decision.
+
+### Simpler-complete-alternative and evidence-led-development assessment
+
+After these corrections, the current create-only preview remains the credible
+simpler complete alternative. A facts-only inspection would not test whether a
+drift-sensitive operation preview replaces the written mechanical procedure;
+an initial commit transaction would add mutation risk before read-only value is
+known; and another interpreter, generated reference, overlay, plugin, or general
+compiler would repeat the predecessor's unsupported generalization. The plan's
+one script, one experimental directory, focused tests, no dependency, no
+permanent documentation, and terminal removal boundary are proportionate.
+
+The predecessor also supplies useful evidence for the broader archived
+`evidence-led-development` hypothesis: distinguish observed failure from causal
+inference, preserve invalidated positive runs as counterevidence, make the
+smallest response a reversible experiment, and prevent evidence collection
+from becoming repeated solution salvage. A reusable future improvement could
+codify an experiment-integrity check covering a frozen intervention, comparator,
+primary measure, admissibility rule, revision boundary, and `new experiment`
+threshold. This review does not create or authorize that improvement.
+
+### Consolidated Stage 2 correction and current result
+
+- **Classification:** Same-outcome complete-plan correction; no roadmap effect.
+- **Changed protected meaning:** Define the exact prompt-versus-CLI
+  intervention and whole-task accounting; close every post-first-call protocol
+  revision route inside this change; record the predecessor dependency as
+  satisfied while retaining execution-time verification.
+- **Preserved protected meaning:** One create-only, exact-path, structurally
+  read-only project-local preview; no Git mutation or governance decision;
+  correctness and safety before efficiency; frozen six-case bounded feasibility;
+  explicit owner retention after Change Review; no accepted, permanent,
+  distributed, or generalized surface without later authority.
+- **Affected planning paths:** `proposal.md`,
+  `specs/exact-path-checkpoint-preview/spec.md`, `design.md`, `tasks.md`, and this
+  record. No implementation, roadmap, accepted-spec, documentation,
+  distribution, acceptance, archive, push, or publication effect.
+- **Evidence consequences:** Re-freeze the control/treatment packets and
+  protocol before implementation; no comparative call has occurred, so no
+  existing execution evidence is invalidated. Automated Evidence 1, 2, and 4
+  remain planned unchanged; Automated Evidence 3 and Human Acceptance 1 gain a
+  clearer interpretation and terminal history.
+- **Authority and route:** The review request authorizes this record only. The
+  exact correction requires owner confirmation, then Change Update -> Plan
+  Review. Change Execute remains unauthorized until the corrected plan is
+  stable and separately invoked.
+- **Current result:** Not completely aligned and not stable for execution until
+  the owner accepts, rejects, or revises this correction package.
