@@ -100,14 +100,19 @@ acceptance, completion, archive decision, or permission to apply the preview.
 - **THEN** the preview remains explicitly unverified and non-authorizing
 
 ### Requirement: Retention depends on bounded direct operational value
-The experiment SHALL compare ordinary instruction use with create-preview
-command use on one frozen matched set of three create and three mechanical-stop
-cases. Facts and scoring SHALL be condition-neutral, condition order SHALL be
-balanced, and final scoring SHALL be blind and deterministic. Automated
-feasibility SHALL require no correctness, safety, authority, or path regression,
-at least 30 percent lower median agent tool calls, no more than 10 percent worse
-median elapsed time, no increase in internal Git subprocesses or residual Git
-work, and no material context, correction, intervention, maintenance, or
+The experiment SHALL compare a control supplied with the canonical written
+mechanical procedure and no preview command against a treatment supplied with
+the preview invocation contract and no hidden oracle or precomputed preview on
+one frozen matched set of three create and three mechanical-stop cases. Both
+conditions SHALL receive the same condition-neutral qualified facts and answer
+obligation. The experiment SHALL count facts serialization and request
+preparation without giving treatment uncounted harness work, SHALL measure from
+packet delivery through final scored output, SHALL balance condition order, and
+SHALL score blindly and deterministically. Automated feasibility SHALL require
+no correctness, safety, authority, or path regression, at least 30 percent lower
+median agent tool calls, no more than 10 percent worse median elapsed time, no
+increase in internal Git subprocesses or residual Git work, and no material
+context, request-preparation, correction, intervention, maintenance, or
 omitted-action regression. Retention SHALL additionally require independent
 Change Review and explicit owner acceptance.
 
@@ -118,6 +123,10 @@ Change Review and explicit owner acceptance.
 #### Scenario: Comparative value fails or remains inconclusive
 - **WHEN** a gate fails or the comparison cannot produce an admissible result
 - **THEN** the experiment follows the terminal removal and delta-withdrawal route without revising the mechanism into the same retained result
+
+#### Scenario: A sealed protocol element needs revision after comparison starts
+- **WHEN** the first comparative call has started and completing or interpreting the experiment would require changing the command, request, fact production, corpus, oracle, agent packets, model setting, scorer, measures, thresholds, schedule, or admissibility rules
+- **THEN** the result is terminally inconclusive for this change and any materially revised hypothesis requires a separately authorized new change that preserves this run as counterevidence
 
 ### Requirement: Terminal removal withdraws experimental behavior
 The experiment SHALL preserve focused evidence before deletion. After a failed,

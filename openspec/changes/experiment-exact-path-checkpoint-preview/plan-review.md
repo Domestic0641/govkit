@@ -376,3 +376,137 @@ threshold. This review does not create or authorize that improvement.
   stable and separately invoked.
 - **Current result:** Not completely aligned and not stable for execution until
   the owner accepts, rejects, or revises this correction package.
+
+### Owner decision and Change Update return
+
+The owner selected **“Approve correction package”** in direct response to the
+complete Stage 2 correction above. That decision authorizes the five named
+planning and record paths and the Change Update -> Plan Review sequence only.
+It grants no implementation, comparative call, retention, acceptance,
+completion, archive, roadmap, distribution, push, publication, or external
+authority.
+
+Change Update applied Review Findings 6-8:
+
+- the proposal, requirement, design, and task ledger now freeze one
+  condition-neutral facts artifact and exact control/treatment packets before
+  implementation, give both conditions the same facts and answer obligation,
+  distinguish written-procedure control from preview-command treatment, expose
+  no treatment-only oracle or precomputed preview, and count request production
+  from packet delivery through final scored output;
+- the first comparative call now irreversibly seals every named mechanism and
+  protocol surface inside this change. Any failed, unavailable, inadmissible,
+  imbalanced, or unclassified result, or need to revise a sealed surface, is
+  terminally inconclusive and activates removal. A materially revised
+  hypothesis requires a separately authorized new change that preserves this
+  run as counterevidence; and
+- predecessor checkpoint `c0a3c5d` is recorded as accepted and archived with
+  zero synchronized deltas and no retained implementation, permanent guidance,
+  or accepted capability. Execution retains a current-state verification task
+  but no longer claims that an owner decision is outstanding.
+
+The correction preserves create-only scope, exact ordered paths, structural
+read-only containment, the closed result table, correctness and safety before
+efficiency, the frozen six-case/twelve-call ceiling, explicit post-review owner
+retention, standalone status, and all no-governance, no-mutation, no-permanent-
+surface, and terminal-removal boundaries.
+
+- **Immutable run base:** `827387a`, the manual review checkpoint.
+- **Prior plan checkpoint:** `c175d19`; predecessor completion and dependency
+  evidence at `c0a3c5d`; manual review at `827387a`.
+- **Implemented labels:** Feedback Item 1 and Review Findings 6-8.
+- **Changed paths:** `proposal.md`,
+  `specs/exact-path-checkpoint-preview/spec.md`, `design.md`, `tasks.md`, and
+  this review record.
+- **Requirements classification:** Nine `ADDED` requirements remain for one new
+  experimental capability; no accepted counterpart exists and `skip_specs`
+  remains absent.
+- **Invalidated claims:** The earlier plan's assertion that `ordinary
+  instruction use` sufficiently defined the control, its narrower prohibition
+  on mechanism-only salvage, and its statement that predecessor acceptance was
+  outstanding.
+- **Preserved proof and acceptance:** Automated Evidence 1, 2, and 4 retain
+  their planned claims. Automated Evidence 3 now measures the exact whole-task
+  contrast. Human Acceptance 1 remains a post-review retention decision and
+  gains the terminal run history. No execution evidence exists to invalidate.
+- **Security, permission, and external effects:** Unchanged. The command remains
+  structurally read-only and non-authorizing; no new permission or external
+  effect is introduced.
+- **Limitations:** Twelve calls still support only bounded local feasibility.
+  The terminal rule deliberately prefers an honest inconclusive removal over
+  adapting this experiment after results.
+- **Return route:** Automatic Plan Review Preflight. No execution authority is
+  granted by this update.
+
+### Bounded Plan Review after approved alignment correction
+
+- **Entry provenance:** Automatic return from Change Update working commit
+  `964f5c5`.
+- **Review baseline and coverage:** Manual review checkpoint `827387a` and the
+  stable pre-correction plan at `c175d19`; `bounded` coverage of the five exact
+  changed paths and Review Findings 6-8.
+- **Rigor and Stage 1:** Focused, context-integrated challenge. The correction
+  changes consequential comparison and stop semantics, but its surfaces,
+  evidence dependencies, and preserved meaning are exact, reversible, and
+  directly inspectable. No isolated reviewer was dispatched.
+
+Review Finding 6 is resolved. The proposal, requirement, design, and tasks now
+define the intervention rather than naming only its conditions. Every scenario
+has one sealed condition-neutral facts artifact and the same answer obligation.
+Control receives the applicable canonical written mechanical procedure and no
+preview command. Treatment receives the preview invocation contract and no
+hidden oracle, expected result, or precomputed preview. Equivalent facts and
+request production are visible to both conditions, their cost is counted, and
+measurement runs from packet delivery through the final scored output. The
+command remains the only treatment-specific mechanism.
+
+Review Finding 7 is resolved. The mechanism and the complete comparative
+protocol freeze before implementation, and the first comparative call makes
+that seal irreversible inside this change. Failure, missing or inadmissible
+required output, imbalance, an unclassified harness/runtime event, or a need to
+change any named command, input, corpus, oracle, packet, configuration, scorer,
+measure, threshold, schedule, or admissibility field is terminally
+inconclusive. The existing removal and delta-withdrawal route applies; any
+materially revised hypothesis must use a separate authorized change and retain
+this run as counterevidence.
+
+Review Finding 8 is resolved. Proposal, design, and task 1.1 identify
+`c0a3c5d` as the accepted archived predecessor completion. Direct repository
+inspection confirms the dated archive exists, the active predecessor path and
+accepted capability are absent, the experimental command is absent, and no
+permanent capability survived. Task 1.1 proportionately re-verifies that state
+at execution rather than preserving a false outstanding owner-decision gate.
+
+The simpler-complete-alternative decision remains sound. A facts-only view
+would not test drift-sensitive operation previewing, an initial transaction
+would introduce mutation before read-only value is known, and a model,
+projection, overlay, plugin, or broader interpreter would repeat unsupported
+generalization. One create-only script and one sealed bounded comparison remain
+the smallest complete test of the approved hypothesis.
+
+- **Archive applicability and feature policy:** OpenSpec 1.8.0 reports nine
+  coherent `ADDED` requirements, including the corrected retention requirement
+  and its three scenarios. No accepted `exact-path-checkpoint-preview`
+  counterpart exists. No `MODIFIED`, `REMOVED`, or `RENAMED` scenario can be
+  omitted, and absent `skip_specs` remains correct while retained experimental
+  behavior is proposed. Terminal removal still requires a later Change Update
+  to delete the delta and add `skip_specs: true` before archive.
+- **Evidence and acceptance preview:** Automated Evidence 1, 2, and 4 remain
+  clear, feasible, and unchanged. Automated Evidence 3 now has an exact primary
+  contrast, measurement boundary, guardrails, twelve-call ceiling, and terminal
+  interpretation. Human Acceptance 1 remains an explicit post-Change-Review
+  retention decision with raw measures, counterevidence, maintenance cost, and
+  small-sample limits; no acceptance is inferred.
+- **Validation:** Exact-version preflight and Doctor are healthy; all four
+  schema artifacts are complete; strict change validation passes; direct
+  accepted-spec counterpart inspection is empty; eight focused feature-policy,
+  documentation, and project-evidence tests pass; predecessor terminal-state
+  checks pass; and `git diff --check` passes.
+- **New findings:** None.
+- **Stage 2 result:** Feedback Item 1 and Review Findings 6-8 are resolved. The
+  corrected plan is completely aligned with the bounded archived CLI-assistance
+  hypothesis, stable, and Apply-ready. This result does not authorize Change
+  Execute, implementation, comparative calls, retention, acceptance,
+  completion, archive, roadmap mutation, distribution, push, publication, or
+  any external effect. Change Execute requires a separate qualified owner
+  invocation.

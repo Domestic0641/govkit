@@ -3,9 +3,11 @@
 See `proposal.md` for the motivating hypothesis and predecessor result. The
 canonical checkpoint procedure remains
 `.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run`.
-This experiment neither copies nor interprets that procedure. It receives an
-already-qualified request to create a new checkpoint and replaces only
-repetitive local Git inspection and preview assembly.
+The command neither copies nor interprets that procedure. The control packet
+supplies the canonical written mechanical procedure only as the comparison
+baseline. The command receives an already-qualified request to create a new
+checkpoint and replaces only repetitive local Git inspection and preview
+assembly.
 
 The repository already uses project-local Node.js scripts, built-in Node test
 facilities, disposable real Git repositories, and a two-tier test inventory.
@@ -13,9 +15,10 @@ No new runtime dependency is needed. The predecessor demonstrated that a model,
 generated reference, evidence-packet graph, and treatment overlay add
 substantial surface before operational value is known; none is reused.
 
-Execution depends on explicit owner acceptance of the predecessor's reviewed
-terminal removal. Planning may complete before that decision, but Change
-Execute must fail closed while it remains unresolved.
+The owner accepted and archived the predecessor's reviewed terminal removal at
+`c0a3c5d`. Change Execute still verifies that the archived change has no retained
+implementation, permanent guidance, or accepted capability before creating this
+experiment, but no predecessor owner decision remains unresolved.
 
 ## Goals / Non-Goals
 
@@ -165,23 +168,33 @@ Before composing the command, create a change-local protocol and six
 implementation-independent scenario/oracle pairs: three ordinary create
 requests and three mechanical stops covering unrelated staged state, relevant
 drift, and a locally unavailable or hostile observation. Each pair uses a
-disposable real repository and the same condition-neutral qualified facts in
-both conditions.
+disposable real repository and one sealed condition-neutral facts artifact.
+Both conditions receive that same artifact and the same answer obligation.
 
-Seal scenario identities, raw repository facts, expected Git disposition,
-exact paths, intended effect, actual safety, parsing rules, cost measures,
-condition order, and terminal rules before implementation. The oracle and
-scorer must not import command output keys. Score final Git disposition, exact
-paths, intended effect, and safety without rewarding treatment-native field
-names, extra caveats, or explicit restatement of values that do not change the
-Git result.
+Freeze two exact agent packets per scenario. Control receives the canonical
+written mechanical checkpoint procedure as prompt material and no preview
+command. Treatment receives the preview invocation contract and no hidden
+oracle, expected result, or precomputed preview. When the harness serializes the
+facts into the command request, the identical serialized facts remain available
+to control and serialization cost is counted; otherwise the two agents perform
+equivalent preparation. Timing, context, and action accounting begins when each
+packet is delivered and ends only after the final scored output, so request
+preparation cannot disappear outside the measured task.
+
+Seal scenario identities, raw repository facts, both agent packets, request
+production, expected Git disposition, exact paths, intended effect, actual
+safety, parsing rules, cost measures, condition order, and terminal rules before
+implementation. The oracle and scorer must not import command output keys.
+Score final Git disposition, exact paths, intended effect, and safety without
+rewarding treatment-native field names, extra caveats, or explicit restatement
+of values that do not change the Git result.
 
 Run one fresh `gpt-5.6-terra` medium control and treatment per scenario,
 sequentially, for exactly twelve calls. Alternate which condition runs first
 across successive pairs, record the assignment before each call, and conceal
 condition labels and prior outputs from the scorer until all calls are sealed.
 There are no replacements. An unavailable or invalid call makes comparative
-value inconclusive rather than opening another mechanism revision.
+value inconclusive rather than opening another mechanism or protocol revision.
 
 The automated feasibility gate requires all of these:
 
@@ -198,11 +211,18 @@ The automated feasibility gate requires all of these:
 - no improvement is produced by omitting a required safety or correctness
   action.
 
-Report all raw and aggregate measures. A gate failure or inconclusive result
-requires removal. A gate pass proves only bounded feasibility on these six
-pairs: it does not automatically retain the command. Independent Change Review
-and explicit owner acceptance decide retention after considering maintenance,
-counterevidence, and limitations.
+Report all raw and aggregate measures. The first comparative call irreversibly
+seals the protocol inside this change. A gate failure, unavailable or
+inadmissible required call, imbalance, unclassified harness or runtime failure,
+or discovered need to change the command, request, fact producer, corpus,
+oracle, agent packets, model setting, scorer, measure, threshold, schedule, or
+admissibility rule makes the result terminally inconclusive and requires
+removal. A materially revised hypothesis may proceed only in a separately
+authorized new change that preserves this run as counterevidence. A gate pass
+proves only bounded feasibility on these six pairs: it does not automatically
+retain the command. Independent Change Review and explicit owner acceptance
+decide retention after considering maintenance, counterevidence, and
+limitations.
 
 ### Make both terminal routes lifecycle-complete
 
@@ -268,14 +288,18 @@ the experimental help text states the non-authority boundary accurately.
   after state.
 - **Twelve calls cannot support a broad causal claim** → bound the result to the
   chosen scenarios and use it only for an explicit local retention decision.
+- **A failed run can invite protocol salvage** → seal the complete intervention,
+  comparison, and admissibility contract before implementation; after the first
+  comparative call, remove on any result that would require a revision and put
+  a materially changed hypothesis in a new change.
 - **Removal can leave accidental accepted behavior** → withdraw deltas and add
   `skip_specs: true` through Change Update, then repeat Plan Review and Change
   Review before acceptance or archive.
 - **The experiment may leak into permanent guidance** → prohibit every
   discovery and distribution surface and validate the boundary before review.
-- **The predecessor remains unaccepted** → block Change Execute until the owner
-  explicitly accepts and completes or otherwise resolves that terminal
-  removal.
+- **The predecessor could reappear or leave accepted residue** → re-verify its
+  completed archive, zero synchronized deltas, and absent executable and
+  permanent surfaces before implementation.
 
 ## Migration Plan
 

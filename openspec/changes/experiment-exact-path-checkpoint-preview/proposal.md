@@ -20,19 +20,29 @@ original operational hypothesis directly.
 - Keep lifecycle routing, path ownership, authority, protected meaning,
   acceptance, completion, archive, retention, and every Git mutation outside
   the command.
-- Compare ordinary instruction use with command use on one frozen, balanced set
-  of representative create and mechanical-stop cases. Measure correctness and
-  safety first, then elapsed time, agent calls, internal Git subprocesses,
-  supplied task context, corrections, owner intervention, residual work, and
-  maintenance size.
+- Compare a control that receives the canonical written mechanical procedure
+  with a treatment that receives the preview invocation contract on one frozen,
+  balanced set of representative create and mechanical-stop cases. Give both
+  conditions the same condition-neutral qualified facts and answer obligation,
+  expose no treatment-only oracle or precomputed preview, and count all request
+  preparation and harness work. Measure correctness and safety first, then
+  elapsed time, agent calls, internal Git subprocesses, supplied task context,
+  corrections, owner intervention, residual work, and maintenance size.
 - Treat the automated comparison as bounded feasibility evidence. Retention
   requires no correctness or safety regression, no cost improvement produced
   only by wrapper compression, independent Change Review, and explicit owner
   acceptance.
+- Seal the complete comparative protocol before implementation. After the first
+  comparative call, any failed or inadmissible result or need to revise the
+  command, request, fact production, corpus, oracle, prompts, model setting,
+  scorer, measures, thresholds, schedule, or admissibility rules makes this
+  experiment inconclusive; it cannot be salvaged through another in-change
+  protocol revision.
 - If the comparison fails, remains inconclusive, or the owner rejects
   retention, remove the implementation, withdraw the experimental deltas, set
   `skip_specs: true`, and repeat Plan Review and Change Review before acceptance
-  or archive.
+  or archive. A materially revised hypothesis requires a separately authorized
+  change that preserves this run as counterevidence.
 - Preserve all experimental rationale and results only in OpenSpec lifecycle
   records. Add no permanent user-facing or kit-facing retrospective,
   documentation, instruction, distribution, or discovery surface.
@@ -72,9 +82,10 @@ generated process model, treatment overlay, general compiler, checkpoint
 mutation, and permanent use-facing documentation are rejected.
 
 No active roadmap applies. This is a legitimate standalone experiment. The
-predecessor's terminal removal has passed Change Review but still awaits
-explicit owner acceptance; that unresolved lifecycle gate is a dependency for
-execution of this successor, not a planning claim that acceptance occurred.
+owner accepted and archived the predecessor's reviewed terminal removal at
+`c0a3c5d`; it left no implementation, permanent guidance, or accepted
+capability. Execution still verifies that archived terminal state before
+creating this experiment, but no predecessor owner decision remains open.
 
 ## Evidence And Acceptance Plan
 
@@ -104,18 +115,25 @@ execution of this successor, not a planning claim that acceptance occurred.
 
 ### Automated Evidence 3: The narrow command has bounded operational value
 
-- **Check:** Before comparative calls, freeze three create and three mechanical-
-  stop cases, condition-neutral facts, alternating condition order, a blind
-  deterministic scorer, attempt handling, and a hard twelve-call ceiling. Run
-  fresh `gpt-5.6-terra` medium control and treatment contexts with identical
-  qualified facts. Record correctness, safety, elapsed time, agent calls,
-  internal Git subprocesses, task-context size, corrections, owner questions,
+- **Check:** Before implementation, freeze three create and three mechanical-
+  stop cases, one condition-neutral facts artifact per case, exact control and
+  treatment packets, alternating condition order, a blind deterministic scorer,
+  attempt handling, and a hard twelve-call ceiling. Both packets carry the same
+  qualified facts and answer obligation. Control receives the canonical written
+  mechanical procedure and no preview command; treatment receives the preview
+  invocation contract and no hidden oracle or precomputed preview. Count any
+  facts serialization equally and measure from packet delivery through final
+  scored output. Run fresh `gpt-5.6-terra` medium contexts and record correctness,
+  safety, elapsed time, agent calls, command-internal Git subprocesses,
+  task-context size, request preparation, corrections, owner questions,
   residual work, and source/test maintenance size.
 - **Expected:** Treatment has no correctness, safety, authority, or path
-  regression and materially reduces end-to-end work without merely hiding Git
-  subprocesses or materially worsening elapsed time, residual work, or
-  maintenance. A passing automated gate establishes only bounded feasibility;
-  it does not itself retain or generalize the command.
+  regression and materially reduces whole-task work without shifting request or
+  facts preparation into uncounted harness work, merely hiding Git subprocesses,
+  or materially worsening elapsed time, residual work, or maintenance. A
+  passing automated gate establishes only bounded feasibility; it does not
+  itself retain or generalize the command. Any post-first-call need to revise a
+  sealed protocol element is terminally inconclusive for this change.
 
 ### Automated Evidence 4: The experiment stays outside permanent kit surfaces
 
@@ -146,5 +164,5 @@ evidence. It changes no accepted kit requirement, canonical checkpoint
 instruction, lifecycle skill, `.openspec-kit` content, distribution payload,
 permanent user-facing documentation, Git state, external service, or published
 interface during planning. Implementation and comparative evaluation require a
-separate Change Execute invocation after the predecessor dependency and Plan
-Review gate are resolved.
+separate Change Execute invocation after stable Plan Review re-verifies the
+predecessor's completed terminal state.
