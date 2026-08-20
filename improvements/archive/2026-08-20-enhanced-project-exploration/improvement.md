@@ -53,11 +53,11 @@ admission, and shared Explore composition. It supplies evidence and ideas only,
 not restoration or execution authority.
 
 The archived
-[evidence-led development packet](../../archive/2026-08-12-evidence-led-development/improvement.md)
+[evidence-led development packet](../2026-08-12-evidence-led-development/improvement.md)
 identified reusable hypothesis research, proportional evidence plans, planning
 evidence rules, and possible research-agent support. Its adopted change was
 limited to review-trace clarification; its
-[disposition](../../archive/2026-08-12-evidence-led-development/disposition.md)
+[disposition](../2026-08-12-evidence-led-development/disposition.md)
 explicitly left broader evidence-basis rules and prospective observations
 advisory and deferred. Later shared research guidance improved project-evidence
 consultation but did not establish the full exploration, testing, selection,
@@ -134,12 +134,12 @@ This packet retains the active identity of enhanced project exploration and
 incorporates the unimplemented remainder of the archived evidence-led
 development opportunity rather than creating a competing proposal.
 
-[Harness portability experiments](../harness-experiments/improvement.md) owns
+[Harness portability experiments](../../features/harness-experiments/improvement.md) owns
 evidence about sanctioned dispatch and cross-harness behavior. An isolated
 research executor is only a candidate experiment here: it must not be assumed
 available, independent, or superior to in-context Explore or a manual handoff.
 
-[Experiment readiness and resilience](../experiment-readiness-and-resilience/improvement.md)
+[Experiment readiness and resilience](../2026-08-20-experiment-readiness-and-resilience/improvement.md)
 begins only after this packet's decision gate establishes that an experiment is
 warranted. It owns qualification, containment, diagnostics, terminal states,
 and versioned recovery for the selected apparatus; this packet owns why and
@@ -153,9 +153,9 @@ packet.
 ## Supporting material and boundaries
 
 See this packet's [support brief](support-brief.md), the preserved
-[catalog](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#rebuild-enhanced-project-exploration-after-v01),
+[catalog](../2026-08-10-legacy-future-ideas-migration/references/future-ideas.md#rebuild-enhanced-project-exploration-after-v01),
 and the complete preserved
-[source brief](../../archive/2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#rebuild-project-exploration-after-v01).
+[source brief](../2026-08-10-legacy-future-ideas-migration/references/future-ideas-brief.md#rebuild-project-exploration-after-v01).
 
 This packet grants no roadmap, change, research access, human-research consent,
 data collection, telemetry, retention, experiment, prototype, research-agent

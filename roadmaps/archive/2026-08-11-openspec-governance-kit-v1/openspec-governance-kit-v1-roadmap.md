@@ -732,7 +732,7 @@ and reconsideration evidence is preserved as dated active packets under
   installation/upgrade baselines, claimed no roadmap parent, and was
   strict-invalid because four `MODIFIED` deltas omitted accepted scenarios.
   Its research remains in immutable Git evidence and the dated
-  [exploration packet](../../../improvements/features/enhanced-project-exploration/).
+  [exploration packet](../../../improvements/archive/2026-08-20-enhanced-project-exploration/).
   After launch, initiate a new roadmap-
   driven exploration outcome
   from current contracts rather than restoring, executing, or cosmetically

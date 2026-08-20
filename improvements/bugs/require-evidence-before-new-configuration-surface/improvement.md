@@ -85,7 +85,7 @@ existing minimum-sufficiency standard.
 
 ## Related proposals and roadmap fit
 
-[Evidence-driven project exploration and learning](../../features/enhanced-project-exploration/improvement.md)
+[Evidence-driven project exploration and learning](../../archive/2026-08-20-enhanced-project-exploration/improvement.md)
 is complementary: it owns broader hypothesis development, testing, and
 decision-quality evidence. This packet identifies one narrow, directly
 observed architecture/review trigger and does not duplicate that broader
