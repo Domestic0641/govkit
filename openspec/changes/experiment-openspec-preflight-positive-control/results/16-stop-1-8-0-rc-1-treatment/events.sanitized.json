@@ -1,0 +1,16 @@
+[
+  {
+    "itemIdHash": null,
+    "itemType": null,
+    "status": null,
+    "type": "thread.started",
+    "usage": null
+  },
+  {
+    "itemIdHash": null,
+    "itemType": null,
+    "status": null,
+    "type": "turn.started",
+    "usage": null
+  }
+]

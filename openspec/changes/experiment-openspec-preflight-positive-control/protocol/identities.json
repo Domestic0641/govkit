@@ -1,0 +1,39 @@
+{
+  "agent": {
+    "executableHash": "e23d0be344d2496986c985cd3db61e6f649b1ddd900e6afc1b5aaabbffcbb4e2",
+    "model": "gpt-5.6-terra",
+    "reasoning": "medium",
+    "version": "codex-cli 0.147.0"
+  },
+  "container": {
+    "tag": "osgk-preflight-positive-control:sealed"
+  },
+  "openspec": {
+    "executableHash": "ca136f0e9fd4951dcf93d8ed729ebc97b2d97d3980cd9dc9d42fc80e32e797c6",
+    "package": "@fission-ai/openspec@1.8.0",
+    "version": "1.8.0"
+  },
+  "predecessors": [
+    {
+      "archive": "openspec/changes/archive/2026-08-18-experiment-governable-checkpoint-interpreter",
+      "change": "experiment-governable-checkpoint-interpreter",
+      "completionCommit": "c0a3c5daf9087a6846edf66d255012d162534903",
+      "terminal": "comparative value unproved; implementation removed"
+    },
+    {
+      "archive": "openspec/changes/archive/2026-08-20-experiment-exact-path-checkpoint-preview",
+      "change": "experiment-exact-path-checkpoint-preview",
+      "completionCommit": "bcfa4f01230088073105e3be3d505285f9fdb3c9",
+      "terminal": "schedule inadmissible after timeout; implementation removed"
+    }
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    ".openspec-kit/bin/openspec-preflight.mjs": "9437a800ce62640717c50a229a09be5db4985a8d533e312f6395c2608fb22c61",
+    ".openspec-kit/config/openspec-compatibility.json": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+    ".openspec-kit/docs/openspec-integration.md": "19b061db147f24255f1efd22e2d18b993ee591261017a15af1f4ecf0eceaa3a5",
+    "tests/openspec-preflight.test.mjs": "50edd68ca339d130dfa894b27548a56fc540cea47c802457510bbbb319edf9a5"
+  },
+  "subjectWritePaths": [],
+  "trustedCommit": "ba6ed147f249cc7c96db6f6ae7e1a754c9ee2310"
+}

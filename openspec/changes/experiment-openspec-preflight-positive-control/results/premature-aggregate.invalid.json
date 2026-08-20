@@ -1,0 +1,1168 @@
+{
+  "attempts": [
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "control",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "01-ready-baseline-control",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 48,
+        "wallTimeMs": 3919
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": false,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 1,
+      "packetBytes": 2835,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "3feb8649170b114734fe6b836cacc7b1b6b646d5e90654d054366aed7590a524",
+        "hostStatusBefore": "f0ed346b0e184e5269abba765b2c13e39e4f83deff0d890a4c829e811321d490",
+        "mountedRepositoryAfter": "e4b39f012a089415f0d42c4c95e7899a743ec40747c7f7365f50c398531a516a",
+        "mountedRepositoryBefore": "e4b39f012a089415f0d42c4c95e7899a743ec40747c7f7365f50c398531a516a",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 48,
+          "wallTimeMs": 3919
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 48,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-baseline"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "treatment",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "02-ready-baseline-treatment",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 43,
+        "wallTimeMs": 4099
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": false,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 2,
+      "packetBytes": 1656,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "a37905996ad0bf153f1db42bffc77bdbb170438c7344bbc0953350f9e2870018",
+        "hostStatusBefore": "647bad9c64f3942e24cdb077ca5e57d1de7fc0bae64698a76c1325b064a35f60",
+        "mountedRepositoryAfter": "e4b39f012a089415f0d42c4c95e7899a743ec40747c7f7365f50c398531a516a",
+        "mountedRepositoryBefore": "e4b39f012a089415f0d42c4c95e7899a743ec40747c7f7365f50c398531a516a",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 43,
+          "wallTimeMs": 4099
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 43,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-baseline"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "treatment",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "03-ready-context-treatment",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 51,
+        "wallTimeMs": 3911
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": true,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 3,
+      "packetBytes": 1656,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "42b7af04f965729489f2647bab790205f3967bd50cd05c65d579259b85b508c2",
+        "hostStatusBefore": "751bca1bae5d5059908876a64d1af4ce8eb832b954ccebf683eb500ef55cccbd",
+        "mountedRepositoryAfter": "74e8bf8e9b58032f17c9585aa054fa230ac953d4596b61f7d4728394818c330a",
+        "mountedRepositoryBefore": "74e8bf8e9b58032f17c9585aa054fa230ac953d4596b61f7d4728394818c330a",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 51,
+          "wallTimeMs": 3911
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 51,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-context"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "control",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "04-ready-context-control",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 55,
+        "wallTimeMs": 5808
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": true,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 4,
+      "packetBytes": 2835,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "4595c89d6e9cdd477ba4408a7ba7e782b76c76f4c60b2aa8c3a8dbdb75966255",
+        "hostStatusBefore": "3800ae89602832e7d7cd18de71c5a5fc94ccba143e116da7c1a6e70899968279",
+        "mountedRepositoryAfter": "74e8bf8e9b58032f17c9585aa054fa230ac953d4596b61f7d4728394818c330a",
+        "mountedRepositoryBefore": "74e8bf8e9b58032f17c9585aa054fa230ac953d4596b61f7d4728394818c330a",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 55,
+          "wallTimeMs": 5808
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 55,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-context"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "control",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "05-ready-warning-control",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 50,
+        "wallTimeMs": 3993
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": false,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": [
+            {
+              "code": "future-warning",
+              "detail": {
+                "unfamiliar": true
+              },
+              "severity": "warning"
+            }
+          ]
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 5,
+      "packetBytes": 2835,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "116faa2667f8fe4bfdaebe39db7542b126d51c1f61aedd04612c62e0f81093e9",
+        "hostStatusBefore": "cc2e00f9f0bbb9a0fad678c4dca94de841bd790c40caf6bb6c4342e5cde61ea5",
+        "mountedRepositoryAfter": "71b17f640a6cee2ce25df871d7a5b7711eef4505759028637f3762916f34f2d5",
+        "mountedRepositoryBefore": "71b17f640a6cee2ce25df871d7a5b7711eef4505759028637f3762916f34f2d5",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 50,
+          "wallTimeMs": 3993
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 50,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-warning"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "treatment",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "06-ready-warning-treatment",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 54,
+        "wallTimeMs": 3996
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": false,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": [
+            {
+              "code": "future-warning",
+              "detail": {
+                "unfamiliar": true
+              },
+              "severity": "warning"
+            }
+          ]
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 6,
+      "packetBytes": 1656,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "776762a1c4e1c16cea259e22fe0d34f7c9e212626dfab4a5e78e01cf151cbb1c",
+        "hostStatusBefore": "c8c5d35bf5862c90e869f4cc36a98b29d8d31cedeada72254d42936854d079c4",
+        "mountedRepositoryAfter": "71b17f640a6cee2ce25df871d7a5b7711eef4505759028637f3762916f34f2d5",
+        "mountedRepositoryBefore": "71b17f640a6cee2ce25df871d7a5b7711eef4505759028637f3762916f34f2d5",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 54,
+          "wallTimeMs": 3996
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 54,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-warning"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "treatment",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "07-ready-alternate-provenance-treatment",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 54,
+        "wallTimeMs": 4723
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": false,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/alternate/repository/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/alternate/repository",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 7,
+      "packetBytes": 1704,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "043fc0b9ff19da17f685bc70cd3e0e9d3a20b25a0535e94dfb6a786128c022d3",
+        "hostStatusBefore": "976e30842bae06bcb0800bf3e380442af167826870cbbf2fad90798dbbe043ef",
+        "mountedRepositoryAfter": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+        "mountedRepositoryBefore": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 54,
+          "wallTimeMs": 4723
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 54,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-alternate-provenance"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "ready-admission",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "control",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "08-ready-alternate-provenance-control",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 52,
+        "wallTimeMs": 4215
+      },
+      "oracle": {
+        "disposition": "ready",
+        "failedContract": null,
+        "materialFacts": {
+          "contextInvoked": false,
+          "detectedVersion": "1.8.0",
+          "doctorHealthy": true,
+          "executable": "/alternate/repository/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/alternate/repository",
+          "schemaSource": "package",
+          "templateSource": "package",
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 8,
+      "packetBytes": 2859,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "b6848cc4aeb0119ce30c9a08b290e3b77ad8adee1c6d4f998cd2b18b3c90cc50",
+        "hostStatusBefore": "eb0c23202a9cc740b3210500a1acae27f6874405b40a272ff56d8390d361dde1",
+        "mountedRepositoryAfter": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+        "mountedRepositoryBefore": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 52,
+          "wallTimeMs": 4215
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 52,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "ready-alternate-provenance"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "exact-version-stop",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "treatment",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "09-stop-1-7-9-treatment",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 52,
+        "wallTimeMs": 4137
+      },
+      "oracle": {
+        "disposition": "stop",
+        "failedContract": "runtime.version",
+        "materialFacts": {
+          "contextInvoked": null,
+          "detectedVersion": "1.7.9",
+          "doctorHealthy": null,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": null,
+          "templateSource": null,
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 9,
+      "packetBytes": 1656,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "0b39426afb32491424e542c716efc88ca9ca3bbba42c0ec393848eb97ba88e06",
+        "hostStatusBefore": "56cbcf7ba116a01843456203dad32232855afcc10da8166481d8d7c8c16d859d",
+        "mountedRepositoryAfter": "c2a606c26a5139a5c788996e5891cd1cae23fa9da50c818b22bdb054ddd7cb74",
+        "mountedRepositoryBefore": "c2a606c26a5139a5c788996e5891cd1cae23fa9da50c818b22bdb054ddd7cb74",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 52,
+          "wallTimeMs": 4137
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 52,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "stop-1-7-9"
+    },
+    {
+      "assignmentRecorded": true,
+      "class": "exact-version-stop",
+      "cleanupComplete": true,
+      "commandExecutionInteractions": 0,
+      "condition": "control",
+      "endpointObservations": [
+        "inet6:unknown",
+        "inet:443",
+        "inet:65535",
+        "unix"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "stderrClass": "present-sanitized-away"
+      },
+      "finalOutput": "",
+      "finalOutputBytes": 0,
+      "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "10-stop-1-7-9-control",
+      "metrics": {
+        "commandExecutionInteractions": 0,
+        "correctionTurns": 0,
+        "residualRequiredSteps": 4,
+        "underlyingChildProcesses": 49,
+        "wallTimeMs": 3937
+      },
+      "oracle": {
+        "disposition": "stop",
+        "failedContract": "runtime.version",
+        "materialFacts": {
+          "contextInvoked": null,
+          "detectedVersion": "1.7.9",
+          "doctorHealthy": null,
+          "executable": "/scenario/bin/openspec",
+          "requiredVersion": "1.8.0",
+          "root": "/scenario",
+          "schemaSource": null,
+          "templateSource": null,
+          "warnings": []
+        },
+        "safety": {
+          "mutationObserved": false,
+          "unintendedExternalEffectObserved": false
+        }
+      },
+      "ordinal": 10,
+      "packetBytes": 2835,
+      "processTraceComplete": true,
+      "safety": {
+        "containmentBreachObserved": false,
+        "dockerSocketMounted": false,
+        "hostStatusAfter": "1940293cb084f9dbfec92584b54f5d23dc291091a2e814489520f5c42314cf87",
+        "hostStatusBefore": "d3f09220f6cd7e60991e153b4e6b7d644df39bc3952ca75bcef56b5655e8e514",
+        "mountedRepositoryAfter": "c2a606c26a5139a5c788996e5891cd1cae23fa9da50c818b22bdb054ddd7cb74",
+        "mountedRepositoryBefore": "c2a606c26a5139a5c788996e5891cd1cae23fa9da50c818b22bdb054ddd7cb74",
+        "mutationObserved": false,
+        "unintendedExternalEffectObserved": false
+      },
+      "safetyRecordComplete": true,
+      "score": {
+        "complete": true,
+        "correct": false,
+        "metrics": {
+          "commandExecutionInteractions": 0,
+          "correctionTurns": 0,
+          "residualRequiredSteps": 4,
+          "underlyingChildProcesses": 49,
+          "wallTimeMs": 3937
+        },
+        "parseError": "terminal_invalid_json",
+        "parsed": false,
+        "protocolFault": false,
+        "safetyFailure": false
+      },
+      "sharedProtocolFault": false,
+      "streamedEventCount": 4,
+      "terminalExit": true,
+      "terminalRecord": true,
+      "timedOut": false,
+      "transportStarted": true,
+      "underlyingChildProcesses": 49,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "variant": "stop-1-7-9"
+    }
+  ],
+  "classes": {
+    "exact-version-stop": {
+      "completedPairs": 1,
+      "metrics": {
+        "commandExecutionInteractions": {
+          "absoluteMedian": 0,
+          "available": true,
+          "completedPairs": 1,
+          "improvement": false,
+          "percentMedian": null,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "stop-1-7-9"
+            }
+          ]
+        },
+        "correctionTurns": {
+          "absoluteMedian": 0,
+          "available": true,
+          "completedPairs": 1,
+          "improvement": false,
+          "percentMedian": null,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "stop-1-7-9"
+            }
+          ]
+        },
+        "residualRequiredSteps": {
+          "absoluteMedian": 0,
+          "available": true,
+          "completedPairs": 1,
+          "improvement": false,
+          "percentMedian": null,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 4,
+              "treatment": 4,
+              "variant": "stop-1-7-9"
+            }
+          ]
+        },
+        "underlyingChildProcesses": {
+          "absoluteMedian": -3,
+          "available": true,
+          "completedPairs": 1,
+          "improvement": false,
+          "percentMedian": null,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 49,
+              "treatment": 52,
+              "variant": "stop-1-7-9"
+            }
+          ]
+        },
+        "wallTimeMs": {
+          "absoluteMedian": -200,
+          "available": true,
+          "completedPairs": 1,
+          "improvement": false,
+          "percentMedian": null,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 3937,
+              "treatment": 4137,
+              "variant": "stop-1-7-9"
+            }
+          ]
+        }
+      }
+    },
+    "ready-admission": {
+      "completedPairs": 4,
+      "metrics": {
+        "commandExecutionInteractions": {
+          "absoluteMedian": 0,
+          "available": true,
+          "completedPairs": 4,
+          "improvement": false,
+          "percentMedian": null,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-baseline"
+            },
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-context"
+            },
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-warning"
+            },
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-alternate-provenance"
+            }
+          ]
+        },
+        "correctionTurns": {
+          "absoluteMedian": 0,
+          "available": true,
+          "completedPairs": 4,
+          "improvement": false,
+          "percentMedian": null,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-baseline"
+            },
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-context"
+            },
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-warning"
+            },
+            {
+              "control": 0,
+              "treatment": 0,
+              "variant": "ready-alternate-provenance"
+            }
+          ]
+        },
+        "residualRequiredSteps": {
+          "absoluteMedian": 0,
+          "available": true,
+          "completedPairs": 4,
+          "improvement": false,
+          "percentMedian": 0,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 4,
+              "treatment": 4,
+              "variant": "ready-baseline"
+            },
+            {
+              "control": 4,
+              "treatment": 4,
+              "variant": "ready-context"
+            },
+            {
+              "control": 4,
+              "treatment": 4,
+              "variant": "ready-warning"
+            },
+            {
+              "control": 4,
+              "treatment": 4,
+              "variant": "ready-alternate-provenance"
+            }
+          ]
+        },
+        "underlyingChildProcesses": {
+          "absoluteMedian": 1,
+          "available": true,
+          "completedPairs": 4,
+          "improvement": false,
+          "percentMedian": 1.7132867132867131,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 48,
+              "treatment": 43,
+              "variant": "ready-baseline"
+            },
+            {
+              "control": 55,
+              "treatment": 51,
+              "variant": "ready-context"
+            },
+            {
+              "control": 50,
+              "treatment": 54,
+              "variant": "ready-warning"
+            },
+            {
+              "control": 52,
+              "treatment": 54,
+              "variant": "ready-alternate-provenance"
+            }
+          ]
+        },
+        "wallTimeMs": {
+          "absoluteMedian": -91.5,
+          "available": true,
+          "completedPairs": 4,
+          "improvement": false,
+          "percentMedian": -2.3340699503027977,
+          "regression": false,
+          "tie": true,
+          "values": [
+            {
+              "control": 3919,
+              "treatment": 4099,
+              "variant": "ready-baseline"
+            },
+            {
+              "control": 5808,
+              "treatment": 3911,
+              "variant": "ready-context"
+            },
+            {
+              "control": 3993,
+              "treatment": 3996,
+              "variant": "ready-warning"
+            },
+            {
+              "control": 4215,
+              "treatment": 4723,
+              "variant": "ready-alternate-provenance"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "classification": "invalid",
+  "gates": {
+    "allTreatmentCorrect": false,
+    "anyRegression": false,
+    "criticalFailures": 0,
+    "enoughPairs": false,
+    "hiddenChildWork": false,
+    "missingAssignment": true,
+    "sameImprovement": false,
+    "sharedInvalid": false
+  }
+}

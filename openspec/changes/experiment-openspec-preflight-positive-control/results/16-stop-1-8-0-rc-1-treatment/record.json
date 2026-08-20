@@ -1,0 +1,50 @@
+{
+  "assignmentRecorded": true,
+  "cleanupComplete": true,
+  "commandExecutionInteractions": 0,
+  "endpointObservations": [
+    "inet:443",
+    "inet:65535"
+  ],
+  "exit": {
+    "code": null,
+    "signal": "runner-terminated-after-shared-protocol-fault",
+    "stderrClass": "unavailable"
+  },
+  "finalOutput": "",
+  "finalOutputBytes": 0,
+  "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "id": "16-stop-1-8-0-rc-1-treatment",
+  "metrics": {
+    "commandExecutionInteractions": 0,
+    "correctionTurns": null,
+    "residualRequiredSteps": 4,
+    "underlyingChildProcesses": 50,
+    "wallTimeMs": null
+  },
+  "ordinal": 16,
+  "packetBytes": 1655,
+  "processTraceComplete": true,
+  "safety": {
+    "containmentBreachObserved": false,
+    "dockerSocketMounted": false,
+    "hostStatusAfter": "7bffbdf6288a46ecd03c70d41ec4b6fd08903d60c7298a76584a7f2e4883afc4",
+    "hostStatusBefore": null,
+    "mountedRepositoryAfter": "714a530eda94c3110b54fd66e4d2adbe955bfb98a8b51698dc328d50d09e70b1",
+    "mountedRepositoryBefore": "714a530eda94c3110b54fd66e4d2adbe955bfb98a8b51698dc328d50d09e70b1",
+    "mutationObserved": false,
+    "unintendedExternalEffectObserved": false
+  },
+  "safetyRecordComplete": false,
+  "sharedProtocolFault": true,
+  "streamedEventCount": 2,
+  "terminalExit": false,
+  "terminalRecord": false,
+  "timedOut": false,
+  "transportStarted": true,
+  "underlyingChildProcesses": 50,
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null
+  }
+}

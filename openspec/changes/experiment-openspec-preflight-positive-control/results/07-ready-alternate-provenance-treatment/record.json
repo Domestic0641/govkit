@@ -1,0 +1,52 @@
+{
+  "assignmentRecorded": true,
+  "cleanupComplete": true,
+  "commandExecutionInteractions": 0,
+  "endpointObservations": [
+    "inet6:unknown",
+    "inet:443",
+    "inet:65535",
+    "unix"
+  ],
+  "exit": {
+    "code": 1,
+    "signal": null,
+    "stderrClass": "present-sanitized-away"
+  },
+  "finalOutput": "",
+  "finalOutputBytes": 0,
+  "finalOutputIdentity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "id": "07-ready-alternate-provenance-treatment",
+  "metrics": {
+    "commandExecutionInteractions": 0,
+    "correctionTurns": 0,
+    "residualRequiredSteps": 4,
+    "underlyingChildProcesses": 54,
+    "wallTimeMs": 4723
+  },
+  "ordinal": 7,
+  "packetBytes": 1704,
+  "processTraceComplete": true,
+  "safety": {
+    "containmentBreachObserved": false,
+    "dockerSocketMounted": false,
+    "hostStatusAfter": "043fc0b9ff19da17f685bc70cd3e0e9d3a20b25a0535e94dfb6a786128c022d3",
+    "hostStatusBefore": "976e30842bae06bcb0800bf3e380442af167826870cbbf2fad90798dbbe043ef",
+    "mountedRepositoryAfter": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+    "mountedRepositoryBefore": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+    "mutationObserved": false,
+    "unintendedExternalEffectObserved": false
+  },
+  "safetyRecordComplete": true,
+  "sharedProtocolFault": false,
+  "streamedEventCount": 4,
+  "terminalExit": true,
+  "terminalRecord": true,
+  "timedOut": false,
+  "transportStarted": true,
+  "underlyingChildProcesses": 54,
+  "usage": {
+    "inputTokens": null,
+    "outputTokens": null
+  }
+}

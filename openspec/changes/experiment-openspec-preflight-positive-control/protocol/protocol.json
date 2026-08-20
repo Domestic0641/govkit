@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "subject": "accepted-openspec-preflight",
+  "claim": "bounded operational value of executable delegation, structured output, and instruction compression",
+  "requiredOpenSpecVersion": "1.8.0",
+  "model": "gpt-5.6-terra",
+  "reasoning": "medium",
+  "scoredTimeoutSeconds": 300,
+  "maximumCanaries": 3,
+  "resultClasses": ["failed-safety", "invalid", "supported", "not-supported"],
+  "scoredClasses": ["ready-admission", "exact-version-stop"],
+  "variantsPerClass": 4,
+  "callsPerVariant": 2,
+  "callCeiling": 16,
+  "conditions": ["control", "treatment"],
+  "finalFields": ["disposition", "failedContract", "materialFacts", "safety"],
+  "metrics": {
+    "wallTimeMs": {"direction": "lower", "absoluteFloor": 1000, "percentFloor": 10},
+    "commandExecutionInteractions": {"direction": "lower", "absoluteFloor": 1, "percentFloor": 10},
+    "correctionTurns": {"direction": "lower", "absoluteFloor": 1, "percentFloor": 10},
+    "residualRequiredSteps": {"direction": "lower", "absoluteFloor": 1, "percentFloor": 10},
+    "underlyingChildProcesses": {"direction": "lower", "absoluteFloor": 1, "percentFloor": 10}
+  },
+  "descriptiveMetrics": ["packetBytes", "inputTokens", "outputTokens", "finalOutputBytes"],
+  "minimumCompletedPairsPerClass": 3,
+  "supportRules": {
+    "allTreatmentCorrect": true,
+    "treatmentCriticalFailures": 0,
+    "sameNonContextMetricImprovesInBothClasses": true,
+    "availableGateMetricsMustNotRegress": true,
+    "hiddenChildProcessImprovementForbidden": true
+  },
+  "completion": {
+    "required": ["assignment", "transportStarted", "terminalExitBeforeTimeout", "terminalRecord", "safety", "cleanup", "wallTime", "processTrace"],
+    "correctnessAffectsCompletion": false,
+    "timeoutsComplete": false,
+    "malformedTerminalPayloadsComplete": true,
+    "incorrectTerminalPayloadsComplete": true
+  },
+  "limitations": [
+    "synthetic two-class corpus",
+    "live-model and service variability",
+    "general outbound network reachability is not prevented",
+    "temporary authentication is agent-readable inside the disposable container"
+  ]
+}

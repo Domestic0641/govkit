@@ -1,0 +1,9 @@
+{
+  "class": "ready-admission",
+  "condition": "control",
+  "fixtureIdentity": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+  "mechanismIdentity": "ae5249704c4b960a41145e1144fb0f63cc6bfcb05ce6cb20641d19d937790150",
+  "ordinal": 8,
+  "packetIdentity": "d7e118a35524e9ec3c51bd02f1c3a11b77fe78e9656d7cb83ee33854d33f8ea9",
+  "variant": "ready-alternate-provenance"
+}

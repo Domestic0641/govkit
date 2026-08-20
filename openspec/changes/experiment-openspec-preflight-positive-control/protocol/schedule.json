@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "assignments": [
+    ["ready-baseline", "control"], ["ready-baseline", "treatment"],
+    ["ready-context", "treatment"], ["ready-context", "control"],
+    ["ready-warning", "control"], ["ready-warning", "treatment"],
+    ["ready-alternate-provenance", "treatment"], ["ready-alternate-provenance", "control"],
+    ["stop-1-7-9", "treatment"], ["stop-1-7-9", "control"],
+    ["stop-1-8-1", "control"], ["stop-1-8-1", "treatment"],
+    ["stop-2-0-0", "treatment"], ["stop-2-0-0", "control"],
+    ["stop-1-8-0-rc-1", "control"], ["stop-1-8-0-rc-1", "treatment"]
+  ]
+}

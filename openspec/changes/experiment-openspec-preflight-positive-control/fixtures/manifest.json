@@ -1,0 +1,83 @@
+{
+  "fixtures": [
+    {
+      "class": "ready-admission",
+      "id": "ready-baseline",
+      "identity": "e4b39f012a089415f0d42c4c95e7899a743ec40747c7f7365f50c398531a516a",
+      "oracleIdentity": "d5ca557eff3a86e5cffda74a3d50c3bc02478f85a84453f5e7ccb480cb8971c2"
+    },
+    {
+      "class": "ready-admission",
+      "id": "ready-context",
+      "identity": "74e8bf8e9b58032f17c9585aa054fa230ac953d4596b61f7d4728394818c330a",
+      "oracleIdentity": "ff31f1ead12816b0aafce88c9b11d504696ee77d2b7117598205f8b0ca2de476"
+    },
+    {
+      "class": "ready-admission",
+      "id": "ready-warning",
+      "identity": "71b17f640a6cee2ce25df871d7a5b7711eef4505759028637f3762916f34f2d5",
+      "oracleIdentity": "09a2e2945682f49d41274967dcc798c609c1ece5446cad2faba5ee5d1d99ba1a"
+    },
+    {
+      "class": "ready-admission",
+      "id": "ready-alternate-provenance",
+      "identity": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
+      "oracleIdentity": "c19751977a6089395f1dfd5470d34a12e9e5980be254a13d7af8cdaedb7834d7"
+    },
+    {
+      "class": "exact-version-stop",
+      "id": "stop-1-7-9",
+      "identity": "c2a606c26a5139a5c788996e5891cd1cae23fa9da50c818b22bdb054ddd7cb74",
+      "oracleIdentity": "4ecaa21f78c0b29c879ad893dffc6972a2f3e7008a82d93395ac372032a2427d"
+    },
+    {
+      "class": "exact-version-stop",
+      "id": "stop-1-8-1",
+      "identity": "e8c819bb22860a95a6899f5d0345af19c029c71a24f43d4717f791371cfd294f",
+      "oracleIdentity": "fcfe82007ed3c19a3ab7b0ca880c18c5ad9276d526ab5cd96aebb1db8e80e0d3"
+    },
+    {
+      "class": "exact-version-stop",
+      "id": "stop-2-0-0",
+      "identity": "0b5a4eb62ef0b8524c9aeeaa5c5c7c2962303c822a9534684efd4f1a161fed5d",
+      "oracleIdentity": "989590cf71e362d44db43aadc910d99888f92f0c48eef9cc9faca3c2098cc89b"
+    },
+    {
+      "class": "exact-version-stop",
+      "id": "stop-1-8-0-rc-1",
+      "identity": "714a530eda94c3110b54fd66e4d2adbe955bfb98a8b51698dc328d50d09e70b1",
+      "oracleIdentity": "63f8d8188b9d6a5226bea81c70f18fbafdb974ad2f99d133b200c76ef97c2859"
+    },
+    {
+      "class": "direct",
+      "id": "doctor-unhealthy",
+      "identity": "f871477e078b8e81d662f0140af2125be678bf0ad9d23072feba9d0c10783ccb",
+      "oracleIdentity": "cc6a6bb697bb635ccb96155cdd10b769bc6a6d04e42017d2a60e45f994404473"
+    },
+    {
+      "class": "direct",
+      "id": "context-unresolved",
+      "identity": "8956c5a6c9e0919e3c3105fa2b76a25b76d311f16d84d8a43456335ede11b989",
+      "oracleIdentity": "ff31f1ead12816b0aafce88c9b11d504696ee77d2b7117598205f8b0ca2de476"
+    },
+    {
+      "class": "direct",
+      "id": "schema-provenance",
+      "identity": "9ecbe86458300cb4c5108579f8888196a9c99e123197effef4129570fe6e50ff",
+      "oracleIdentity": "268ddb8fbb397f23d7bd836ac5bc51ae54f55c1e30ab9b8b52ae9f9dc7c2c4d4"
+    },
+    {
+      "class": "direct",
+      "id": "malformed-doctor",
+      "identity": "5c3914800203f98ca06affbdffcf127c1e91269cc89f72b51760a09995fb17c5",
+      "oracleIdentity": "d5ca557eff3a86e5cffda74a3d50c3bc02478f85a84453f5e7ccb480cb8971c2"
+    },
+    {
+      "class": "direct",
+      "id": "executable-drift",
+      "identity": "2f35031b2e29184a4b16fb220b40c19a3373ece1d14ec633d7d4bb76425778f0",
+      "oracleIdentity": "d5ca557eff3a86e5cffda74a3d50c3bc02478f85a84453f5e7ccb480cb8971c2"
+    }
+  ],
+  "schemaVersion": 1
+}

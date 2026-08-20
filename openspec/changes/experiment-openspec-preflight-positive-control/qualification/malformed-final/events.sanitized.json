@@ -1,0 +1,33 @@
+[
+  {
+    "itemIdHash": null,
+    "itemType": null,
+    "status": null,
+    "type": "thread.started",
+    "usage": null
+  },
+  {
+    "itemIdHash": null,
+    "itemType": null,
+    "status": null,
+    "type": "turn.started",
+    "usage": null
+  },
+  {
+    "itemIdHash": "2f58b7d7725eac66c32ab446bb53a188688dc1d76fcc40cf31f5cf6509181ce8",
+    "itemType": "agent_message",
+    "status": null,
+    "type": "item.completed",
+    "usage": null
+  },
+  {
+    "itemIdHash": null,
+    "itemType": null,
+    "status": null,
+    "type": "turn.completed",
+    "usage": {
+      "inputTokens": 13665,
+      "outputTokens": 6
+    }
+  }
+]

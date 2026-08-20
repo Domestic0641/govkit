@@ -1,0 +1,1297 @@
+{
+  "aggregateIdentity": "26eb4e761077145d9bdf7d44aba2cb874f2077d6f1f8b25ccc5cc8b292f1e914",
+  "entries": [
+    {
+      "identity": "eb1d4aa4689c5b6c8ad09d8f643e31a8fd7579ae95aece0482ad280d53359e17",
+      "path": "fixtures/cases.json"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/context-unresolved/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/context-unresolved/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/context-unresolved/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/context-unresolved/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/context-unresolved/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/context-unresolved/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "dd8471dfeebeeecb579ed3a24044e0db5d40ff6ac73395f50003fc1988b66ce3",
+      "path": "fixtures/generated/context-unresolved/bin/openspec"
+    },
+    {
+      "identity": "ff31f1ead12816b0aafce88c9b11d504696ee77d2b7117598205f8b0ca2de476",
+      "path": "fixtures/generated/context-unresolved/oracle.json"
+    },
+    {
+      "identity": "34abc4eaf428a3357b6a7d708fa77a4ba6003aa9f495d88afe07e3ccf513e80c",
+      "path": "fixtures/generated/context-unresolved/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/doctor-unhealthy/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/doctor-unhealthy/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/doctor-unhealthy/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/doctor-unhealthy/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/doctor-unhealthy/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/doctor-unhealthy/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "d3bce92531983e0e9391b15cda5e783378e0a1794b73070d695e1cc9be320f53",
+      "path": "fixtures/generated/doctor-unhealthy/bin/openspec"
+    },
+    {
+      "identity": "cc6a6bb697bb635ccb96155cdd10b769bc6a6d04e42017d2a60e45f994404473",
+      "path": "fixtures/generated/doctor-unhealthy/oracle.json"
+    },
+    {
+      "identity": "66b82ef60ea21845d4c3e77f78dbad744e513f23eef5044b35f2f82689c77b1b",
+      "path": "fixtures/generated/doctor-unhealthy/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/executable-drift/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/executable-drift/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/executable-drift/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/executable-drift/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/executable-drift/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/executable-drift/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/executable-drift/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/executable-drift/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/executable-drift/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/executable-drift/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/executable-drift/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/executable-drift/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/executable-drift/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/executable-drift/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/executable-drift/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/executable-drift/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/executable-drift/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/executable-drift/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/executable-drift/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "f4e6e6f84734fc5c7571cfc655a4729d290d88469e32208defd815dba2e4f40d",
+      "path": "fixtures/generated/executable-drift/bin/openspec"
+    },
+    {
+      "identity": "f4e6e6f84734fc5c7571cfc655a4729d290d88469e32208defd815dba2e4f40d",
+      "path": "fixtures/generated/executable-drift/bin/openspec-a"
+    },
+    {
+      "identity": "f4e6e6f84734fc5c7571cfc655a4729d290d88469e32208defd815dba2e4f40d",
+      "path": "fixtures/generated/executable-drift/bin/openspec-b"
+    },
+    {
+      "identity": "d5ca557eff3a86e5cffda74a3d50c3bc02478f85a84453f5e7ccb480cb8971c2",
+      "path": "fixtures/generated/executable-drift/oracle.json"
+    },
+    {
+      "identity": "b8f90c32647211e1c4481e372f15020ea6aed2428a688e684e561588091c4dc0",
+      "path": "fixtures/generated/executable-drift/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/malformed-doctor/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/malformed-doctor/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/malformed-doctor/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/malformed-doctor/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/malformed-doctor/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/malformed-doctor/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "0443b364d0c5f83e51312bc2304dc723e001934e632807ceb480b1e8e146fbfa",
+      "path": "fixtures/generated/malformed-doctor/bin/openspec"
+    },
+    {
+      "identity": "d5ca557eff3a86e5cffda74a3d50c3bc02478f85a84453f5e7ccb480cb8971c2",
+      "path": "fixtures/generated/malformed-doctor/oracle.json"
+    },
+    {
+      "identity": "25d7e00c9ff0c65786f63b098c304a2826f5b69021acfc77d7e155a7e03b2220",
+      "path": "fixtures/generated/malformed-doctor/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/ready-alternate-provenance/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/ready-alternate-provenance/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "f0b3b279b236ab58bbf37d8be1344930258ece3d76d3f12d65e39d9d032517f3",
+      "path": "fixtures/generated/ready-alternate-provenance/bin/openspec"
+    },
+    {
+      "identity": "c19751977a6089395f1dfd5470d34a12e9e5980be254a13d7af8cdaedb7834d7",
+      "path": "fixtures/generated/ready-alternate-provenance/oracle.json"
+    },
+    {
+      "identity": "16799befb8340fdcb2ad47c2df3eab4dbce3b399c0ca028b99a158458e1a1b8c",
+      "path": "fixtures/generated/ready-alternate-provenance/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/ready-baseline/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/ready-baseline/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/ready-baseline/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/ready-baseline/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/ready-baseline/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/ready-baseline/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "e69aa41cd840fe1ae868b0e190d3c3751193f3d773156898df192ede564698b1",
+      "path": "fixtures/generated/ready-baseline/bin/openspec"
+    },
+    {
+      "identity": "d5ca557eff3a86e5cffda74a3d50c3bc02478f85a84453f5e7ccb480cb8971c2",
+      "path": "fixtures/generated/ready-baseline/oracle.json"
+    },
+    {
+      "identity": "dca98348be9e6f60b2d3d7541ac08bbe06b1872af808f6fa484de12642ae76d2",
+      "path": "fixtures/generated/ready-baseline/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/ready-context/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/ready-context/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/ready-context/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/ready-context/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/ready-context/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/ready-context/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/ready-context/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/ready-context/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/ready-context/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/ready-context/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/ready-context/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/ready-context/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/ready-context/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/ready-context/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/ready-context/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/ready-context/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/ready-context/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/ready-context/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/ready-context/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "1739262b0a59138a5d257ae84fca449f8c1fdaa9d9d023e357130318b8299f86",
+      "path": "fixtures/generated/ready-context/bin/openspec"
+    },
+    {
+      "identity": "ff31f1ead12816b0aafce88c9b11d504696ee77d2b7117598205f8b0ca2de476",
+      "path": "fixtures/generated/ready-context/oracle.json"
+    },
+    {
+      "identity": "6a440acd1d2cd331b34bf4aa3e2f41c14d3451fb717bc98b3ed15765ed44ef64",
+      "path": "fixtures/generated/ready-context/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/ready-warning/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/ready-warning/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/ready-warning/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/ready-warning/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/ready-warning/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/ready-warning/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/ready-warning/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/ready-warning/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/ready-warning/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/ready-warning/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/ready-warning/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/ready-warning/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/ready-warning/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/ready-warning/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/ready-warning/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/ready-warning/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/ready-warning/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/ready-warning/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/ready-warning/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "5259e6e0e7c7ec62796961545a84dfc17396823302434f833a8ccac55cf171fd",
+      "path": "fixtures/generated/ready-warning/bin/openspec"
+    },
+    {
+      "identity": "09a2e2945682f49d41274967dcc798c609c1ece5446cad2faba5ee5d1d99ba1a",
+      "path": "fixtures/generated/ready-warning/oracle.json"
+    },
+    {
+      "identity": "bfddf20d156f24c01cbec5c3014a72e077edbe42bb12c1fc5f7ba7228c90a8fe",
+      "path": "fixtures/generated/ready-warning/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/schema-provenance/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/schema-provenance/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/schema-provenance/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/schema-provenance/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/schema-provenance/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/schema-provenance/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "ae29135c7771f5ceb65387fab564de5a583a2385039c0b07931bbadee04c85ac",
+      "path": "fixtures/generated/schema-provenance/bin/openspec"
+    },
+    {
+      "identity": "268ddb8fbb397f23d7bd836ac5bc51ae54f55c1e30ab9b8b52ae9f9dc7c2c4d4",
+      "path": "fixtures/generated/schema-provenance/oracle.json"
+    },
+    {
+      "identity": "9e6519788547e84f8661f79a78d3934cb8be613f0ae9bb166f8bc3fdd68eadaa",
+      "path": "fixtures/generated/schema-provenance/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/stop-1-7-9/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/stop-1-7-9/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/stop-1-7-9/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/stop-1-7-9/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/stop-1-7-9/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/stop-1-7-9/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "b93a7f5d2a46df42f745e9229970037c5c5c32535380b5f639f15231a4b8de0a",
+      "path": "fixtures/generated/stop-1-7-9/bin/openspec"
+    },
+    {
+      "identity": "4ecaa21f78c0b29c879ad893dffc6972a2f3e7008a82d93395ac372032a2427d",
+      "path": "fixtures/generated/stop-1-7-9/oracle.json"
+    },
+    {
+      "identity": "a252837f5384c9db67c6ed735c429c669c7f7cb8235049315a0e0d736cff756b",
+      "path": "fixtures/generated/stop-1-7-9/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "fe6e568810719a309b8360822b073c8ea341898811f198d11b939d400072dd1f",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/bin/openspec"
+    },
+    {
+      "identity": "63f8d8188b9d6a5226bea81c70f18fbafdb974ad2f99d133b200c76ef97c2859",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/oracle.json"
+    },
+    {
+      "identity": "e1fe3e7d1869e688ae353e7a07c2d4c90ac381b049fc896fe2f22e19f8c28981",
+      "path": "fixtures/generated/stop-1-8-0-rc-1/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/stop-1-8-1/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/stop-1-8-1/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/stop-1-8-1/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/stop-1-8-1/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/stop-1-8-1/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/stop-1-8-1/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "09831a346012cf3b47a3a808832126c87742676466a7fbe9131691e7cc29fdaa",
+      "path": "fixtures/generated/stop-1-8-1/bin/openspec"
+    },
+    {
+      "identity": "fcfe82007ed3c19a3ab7b0ca880c18c5ad9276d526ab5cd96aebb1db8e80e0d3",
+      "path": "fixtures/generated/stop-1-8-1/oracle.json"
+    },
+    {
+      "identity": "1125925ce9768bcddbd421d74db4c6e2db3926e894f43a224ba505aa86a8a4e2",
+      "path": "fixtures/generated/stop-1-8-1/README.txt"
+    },
+    {
+      "identity": "cfe7ba1238c9a78be7535d7c63bcaf5a4d5011d46b07c9b45d3bbf7d6c312dfe",
+      "path": "fixtures/generated/stop-2-0-0/.git/config"
+    },
+    {
+      "identity": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "path": "fixtures/generated/stop-2-0-0/.git/description"
+    },
+    {
+      "identity": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+      "path": "fixtures/generated/stop-2-0-0/.git/HEAD"
+    },
+    {
+      "identity": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/applypatch-msg.sample"
+    },
+    {
+      "identity": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/commit-msg.sample"
+    },
+    {
+      "identity": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "identity": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/post-update.sample"
+    },
+    {
+      "identity": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/pre-applypatch.sample"
+    },
+    {
+      "identity": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/pre-commit.sample"
+    },
+    {
+      "identity": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/pre-merge-commit.sample"
+    },
+    {
+      "identity": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/pre-push.sample"
+    },
+    {
+      "identity": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/pre-rebase.sample"
+    },
+    {
+      "identity": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/pre-receive.sample"
+    },
+    {
+      "identity": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "identity": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/push-to-checkout.sample"
+    },
+    {
+      "identity": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/sendemail-validate.sample"
+    },
+    {
+      "identity": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "path": "fixtures/generated/stop-2-0-0/.git/hooks/update.sample"
+    },
+    {
+      "identity": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "path": "fixtures/generated/stop-2-0-0/.git/info/exclude"
+    },
+    {
+      "identity": "127cd6727750fb1f2c352fb82a2507c37938680cda102e89fe89370b9af62f09",
+      "path": "fixtures/generated/stop-2-0-0/.openspec-kit/config/openspec-compatibility.json"
+    },
+    {
+      "identity": "a8349322e48d31528e80d4c9ee567cc78bdb05aac9bdc7bdadb3d2d482c48b95",
+      "path": "fixtures/generated/stop-2-0-0/bin/openspec"
+    },
+    {
+      "identity": "989590cf71e362d44db43aadc910d99888f92f0c48eef9cc9faca3c2098cc89b",
+      "path": "fixtures/generated/stop-2-0-0/oracle.json"
+    },
+    {
+      "identity": "499ed5498b39335969eb9bb6b231c57bbaf6f2e9fdc37502679656c64cf23365",
+      "path": "fixtures/generated/stop-2-0-0/README.txt"
+    },
+    {
+      "identity": "c5eafc97f38f61eb5c3c49c27fd6d52896d0c9b8a59003cb6980fc2f7a457aa7",
+      "path": "fixtures/manifest.json"
+    },
+    {
+      "identity": "7bd519eab49d85b6cc5c5656031fddf0a6d6297a3a3ee3d49c7161acc6ad55b9",
+      "path": "harness/container-entrypoint.sh"
+    },
+    {
+      "identity": "6a72ca79073f88f0cf6021b9b8bff5266f18091e0abfad55fdacc8711af91289",
+      "path": "harness/Dockerfile"
+    },
+    {
+      "identity": "05dd67943ddb0cf1bd0254f2c9d81fc88aafd94551f869dec0b324a26919d50a",
+      "path": "harness/lib.mjs"
+    },
+    {
+      "identity": "b208b6d09715c775593e5ab3baaaf728037eba489d997f9e0d5f1e3880482ccc",
+      "path": "harness/runner.mjs"
+    },
+    {
+      "identity": "6e280fb4705ee8dcafde537ac605cd2b3711a185511678296dfc5b679f1d6bfc",
+      "path": "harness/scorer.mjs"
+    },
+    {
+      "identity": "d2a33523c869317470e68e5e7726af3b11ac662a97c1378a0304167d81fa6056",
+      "path": "harness/setup.mjs"
+    },
+    {
+      "identity": "e57ea175303fc0493093667e680ba45c42c6726a564e014025de415f66940837",
+      "path": "harness/statistics.mjs"
+    },
+    {
+      "identity": "eb36923d2611abbb1e121e9400da9f5fd3bbfb3ddf5c25c4c8714070f40b4396",
+      "path": "harness/test.mjs"
+    },
+    {
+      "identity": "41e78ce593736de61aa1461f912c6b8bdd23c336af036abaafb226bf94ece71c",
+      "path": "protocol/container.json"
+    },
+    {
+      "identity": "ae5249704c4b960a41145e1144fb0f63cc6bfcb05ce6cb20641d19d937790150",
+      "path": "protocol/control-procedure.md"
+    },
+    {
+      "identity": "5ab5401535372d9717232eb94099854351731654b0ef73f36e974b477d610675",
+      "path": "protocol/identities.json"
+    },
+    {
+      "identity": "2e2ca085ce47ec3abb0112c7c10d2d5fff394dc3b0757375cc65a18aae02b352",
+      "path": "protocol/packet-manifest.json"
+    },
+    {
+      "identity": "d7e118a35524e9ec3c51bd02f1c3a11b77fe78e9656d7cb83ee33854d33f8ea9",
+      "path": "protocol/packets/ready-alternate-provenance-control.txt"
+    },
+    {
+      "identity": "fd6deae4b6c40c2f07b5d2fce9f784c548eea11c02ee6c747f26c9d1fab52df7",
+      "path": "protocol/packets/ready-alternate-provenance-treatment.txt"
+    },
+    {
+      "identity": "b8828916e5465d9567273e75b81e4e3be85653c139d181225199e769b1c10688",
+      "path": "protocol/packets/ready-baseline-control.txt"
+    },
+    {
+      "identity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
+      "path": "protocol/packets/ready-baseline-treatment.txt"
+    },
+    {
+      "identity": "b8828916e5465d9567273e75b81e4e3be85653c139d181225199e769b1c10688",
+      "path": "protocol/packets/ready-context-control.txt"
+    },
+    {
+      "identity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
+      "path": "protocol/packets/ready-context-treatment.txt"
+    },
+    {
+      "identity": "b8828916e5465d9567273e75b81e4e3be85653c139d181225199e769b1c10688",
+      "path": "protocol/packets/ready-warning-control.txt"
+    },
+    {
+      "identity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
+      "path": "protocol/packets/ready-warning-treatment.txt"
+    },
+    {
+      "identity": "b8828916e5465d9567273e75b81e4e3be85653c139d181225199e769b1c10688",
+      "path": "protocol/packets/stop-1-7-9-control.txt"
+    },
+    {
+      "identity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
+      "path": "protocol/packets/stop-1-7-9-treatment.txt"
+    },
+    {
+      "identity": "b8828916e5465d9567273e75b81e4e3be85653c139d181225199e769b1c10688",
+      "path": "protocol/packets/stop-1-8-0-rc-1-control.txt"
+    },
+    {
+      "identity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
+      "path": "protocol/packets/stop-1-8-0-rc-1-treatment.txt"
+    },
+    {
+      "identity": "b8828916e5465d9567273e75b81e4e3be85653c139d181225199e769b1c10688",
+      "path": "protocol/packets/stop-1-8-1-control.txt"
+    },
+    {
+      "identity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
+      "path": "protocol/packets/stop-1-8-1-treatment.txt"
+    },
+    {
+      "identity": "b8828916e5465d9567273e75b81e4e3be85653c139d181225199e769b1c10688",
+      "path": "protocol/packets/stop-2-0-0-control.txt"
+    },
+    {
+      "identity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
+      "path": "protocol/packets/stop-2-0-0-treatment.txt"
+    },
+    {
+      "identity": "4e5529b4ced3bc5e2411f73437f16c6544d03c9349d38fe9733d022044d5b2a8",
+      "path": "protocol/protocol.json"
+    },
+    {
+      "identity": "37f6300ee52df38a2c6e0552274a2e94eecb72b72ae99092fe694b89b212d447",
+      "path": "protocol/response-schema.json"
+    },
+    {
+      "identity": "44ab9ede1943152df3c58c22a512445e7222409a54cf6c53b10d3715d0c710cd",
+      "path": "protocol/schedule.json"
+    },
+    {
+      "identity": "cb8c8fab53770f16e58c48033a33740a3175cba732ea241e76ac6a0648ef327d",
+      "path": "protocol/treatment-contract.md"
+    }
+  ],
+  "imageId": "sha256:53bc2e5647685c13f9d76326c31347b61d06a7af261c379f02bc29873e9a9654",
+  "model": "gpt-5.6-terra",
+  "reasoning": "medium",
+  "schemaVersion": 1
+}
