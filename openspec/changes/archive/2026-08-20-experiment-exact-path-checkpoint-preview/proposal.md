@@ -62,10 +62,10 @@ None.
 ## Evidence Basis And Decisions
 
 The archived
-[`evidence-led-cli-assistance`](../../../improvements/archive/2026-08-14-evidence-led-cli-assistance/improvement.md)
+[`evidence-led-cli-assistance`](../../../../improvements/archive/2026-08-14-evidence-led-cli-assistance/improvement.md)
 packet identified recurring checkpoint fact gathering and proposed a sequence
 from inspection through preview before any state-changing transaction. The
-[`experiment-governable-checkpoint-interpreter`](../experiment-governable-checkpoint-interpreter/proposal.md)
+[`experiment-governable-checkpoint-interpreter`](../2026-08-18-experiment-governable-checkpoint-interpreter/proposal.md)
 change proved that bounded deterministic interpretation can be read-only, but
 it left the motivating efficiency claim unproved. Its evidence also showed that
 treatment-native field completeness can look like improvement even when

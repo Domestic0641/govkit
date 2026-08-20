@@ -407,3 +407,30 @@ propose a materially new experiment. This packet grants no authority to create
 that packet/change, restore code, run agents, change accepted specifications,
 or alter roadmap strategy. Any materially revised hypothesis requires a new
 owner-authorized lifecycle action that cites this run as counterevidence.
+
+## Completion and archive
+
+On 2026-08-20 the owner directed “Complete then start new,” preserving the
+earlier explicit acceptance of terminal removal and the exact waiver of tasks
+3.1-3.6 and 4.2-4.4. Those tasks remain unchecked and waived, not passed. Their
+missing proof cannot support preview correctness, comparative value, retention,
+or a reusable capability.
+
+Completion guard used the healthy exact OpenSpec 1.8.0 runtime. Status reported
+complete planning, the specs artifact validly skipped, and zero delta files;
+Structured Show reported zero deltas, and no accepted
+`exact-path-checkpoint-preview` capability exists. The archive transaction ran
+exactly once and returned structured success as
+`2026-08-20-experiment-exact-path-checkpoint-preview` with
+`specsUpdated: false`. The active change path is absent and the dated archive
+path is present.
+
+The proposal's two outbound links were rewritten for their archived source
+location and both targets resolve: the archived CLI-assistance improvement and
+the dated predecessor experiment. No roadmap effect applied. Post-archive
+strict validation passed all 16 accepted specifications; the existing
+long-requirement informational diagnostics remain unchanged. The complete fast
+tier passed 93 tests, the integration tier passed 37 tests, the active and
+archived path checks passed, and `git diff --check` passed. No specification,
+implementation, permanent documentation, distribution, external, push, or
+publication effect occurred.
