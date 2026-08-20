@@ -105,6 +105,37 @@ evidence record when it can preserve this information clearly. Require a
 separate research-plan artifact only if later evidence shows that independent
 reuse, review, or execution needs one.
 
+### Proportional experiment-decision gate
+
+An experiment is warranted only when it is the cheapest faithful next method
+for a practical decision. Before selecting one, record proportionally:
+
+- the decision, action, or material risk the result can change;
+- the likely result and any lower-probability result consequential enough to
+  justify preparation;
+- the practical value, avoided loss, or uncertainty reduction those results
+  could supply;
+- the cheapest evidence capable of distinguishing the decision-relevant
+  outcomes;
+- total expected effort across design, agent or model work, infrastructure,
+  fixtures, calibration, execution, scoring, diagnosis, review, and upkeep;
+- the next evidence stage and the positive signal required to enter it; and
+- the point at which no plausible result can repay further evidence effort.
+
+Use ranges or qualitative magnitude when precise estimates create false
+confidence. Proportionality does not mean that only likely results count: a
+rare safety outcome may justify substantial effort when its consequence is
+material. It does mean that rigor, novelty, and effort already spent have no
+independent value.
+
+Escalate through the cheapest applicable path: direct inspection or reasoning,
+focused contract checks, existing or historical observations, a small canary or
+shadow observation, an excluded pilot, and then a full experiment. This is not
+a mandatory ladder. Select the stages that fit the claim, and enter a more
+expensive stage only after the cheaper one supplies its predeclared signal.
+Stop when the decision is resolved, remaining uncertainty cannot change action,
+or the next stage's total effort exceeds its plausible practical value.
+
 ### Mode 2: hypothesis testing
 
 Seek observations capable of changing confidence in the frozen claim. Use new
@@ -151,6 +182,10 @@ lifecycle consumers rather than copy the method across skills:
 | Change Review | Compare results with the frozen claims and prevent implementation correctness from being represented as unsupported value success. |
 | Change Complete | Preserve the reviewed evidence result without inferring unobserved long-term outcomes. |
 | Later Improvement Capture or Roadmap Develop | Receive material post-delivery observations and decide whether they justify revised strategy, a correction, or a new opportunity. |
+
+The separately proposed experiment-readiness contract is a downstream consumer
+of the decision gate. It should qualify only an experiment already justified
+here and should not turn apparatus availability into a reason to experiment.
 
 The accepted behavior may warrant one new `evidence-driven-exploration`
 capability specification plus thin integration deltas to improvement reporting,
@@ -273,8 +308,11 @@ available.
    creative option quality, owner rework, time, and context cost.
 3. Pilot the smallest hypothesis and evidence-plan structure inside existing
    artifacts. Test whether a separate reusable research plan is ever needed.
-4. Compare in-context research, a frozen manual handoff, and one separately
-   authorized isolated-research experiment. Record coverage, duplication,
+4. Apply the proportional experiment-decision gate to the possible comparison
+   of in-context research, a frozen manual handoff, and an isolated research
+   executor. Run a separately authorized experiment only if cheaper evidence
+   produces its escalation signal and the plausible decision value earns the
+   total apparatus and execution cost. Record coverage, duplication,
    counterevidence, source quality, context loss, cost, and unsafe or misleading
    behavior.
 5. Trace a small number of accepted hypotheses through delivery and later
@@ -292,4 +330,6 @@ telemetry a Governance Kit responsibility, or automatically promote a
 well-supported hypothesis into roadmap or change authority. Do not require an
 isolated worker merely to make research appear independent. Do not treat more
 research as inherently better once additional evidence is unlikely to change
-the decision.
+the decision. Do not build or qualify experiment apparatus in this packet; use
+the separately governed readiness contract only after an experiment passes the
+decision gate.

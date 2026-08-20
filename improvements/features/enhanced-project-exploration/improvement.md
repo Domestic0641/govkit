@@ -39,6 +39,10 @@ standard itself. A narrow directly observed correction may need only a concise
 basis and focused validation. Consequential, uncertain, novel, or difficult-to-
 reverse work may need explicit competing hypotheses, a formal research plan,
 multiple evidence sources, experiments, and later outcome evaluation.
+An experiment is one comparatively expensive evidence method, not the default
+form of hypothesis testing. Its total effort should be proportionate to the
+likely practical result or to a less likely result consequential enough to
+change action or materially reduce risk.
 
 ## Current understanding and evidence
 
@@ -105,6 +109,14 @@ uncertainty, affected audience, credible alternatives, observability, and
 privacy, safety, compatibility, or external effects. Do not turn these factors
 into fixed tiers that substitute for judgment about the actual claim and risk.
 
+Before selecting an experiment, record the practical decision it can change,
+the likely result and any less likely but consequential result, the cheapest
+faithful evidence, total expected design and execution effort, the positive
+signal required to escalate, and the stop condition. Do not run an experiment
+when no plausible result would change action or a material risk decision. A
+rare safety outcome can justify substantial effort when its consequence is
+material; technical interest, apparent rigor, and sunk cost cannot.
+
 A prototype, technical spike, simulation, controlled comparison, or bounded
 agent evaluation may provide useful evidence. None alone proves desirability,
 adoption, production fitness, causality, or generality beyond its conditions.
@@ -126,6 +138,13 @@ development opportunity rather than creating a competing proposal.
 evidence about sanctioned dispatch and cross-harness behavior. An isolated
 research executor is only a candidate experiment here: it must not be assumed
 available, independent, or superior to in-context Explore or a manual handoff.
+
+[Experiment readiness and resilience](../experiment-readiness-and-resilience/improvement.md)
+begins only after this packet's decision gate establishes that an experiment is
+warranted. It owns qualification, containment, diagnostics, terminal states,
+and versioned recovery for the selected apparatus; this packet owns why and
+whether to spend the effort.
+
 No active roadmap relationship is selected. A future Roadmap Develop decision
 could sequence a research contract, decision-surface integration, and any
 separately justified execution mechanism without activating them from this
@@ -142,5 +161,5 @@ This packet grants no roadmap, change, research access, human-research consent,
 data collection, telemetry, retention, experiment, prototype, research-agent
 dispatch, implementation, acceptance, or external authority. It does not make
 a research phase, standalone research artifact, score, registry, or isolated
-worker mandatory. Do not restore, repair, archive, complete, or execute the
-abandoned plan.
+worker mandatory, and it does not define or implement experiment apparatus.
+Do not restore, repair, archive, complete, or execute the abandoned plan.
