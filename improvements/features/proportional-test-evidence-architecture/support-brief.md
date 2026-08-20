@@ -21,6 +21,12 @@ Minimum viability should therefore apply at two levels:
 - the complete proof portfolio must be the smallest coherent set that protects
   the project's material contracts at an appropriate operating cost.
 
+For experiments it applies at a third level: the total apparatus, execution,
+review, and maintenance effort must be proportionate to the likely practical
+result and to any less likely result consequential enough to change a decision
+or reduce a material risk. Apparent rigor, technical novelty, and effort
+already spent are not independent sources of value.
+
 It must also apply before optimizing a test design. A reproducible experiment
 can be internally rigorous yet incapable of proving its primary claim. Review
 the claim-to-evidence relationship before investing in isolation, fixture
@@ -118,6 +124,39 @@ limited fixtures. Review protected isolation, reproducibility, and statistical
 form without first asking whether the evidence category could establish the
 owner-visible outcome.
 
+## OpenSpec-preflight positive-control evidence trace
+
+The positive-control experiment supplies a third representative trace, this
+time about apparatus validity and failure resilience:
+
+- **Primary claim:** Delegating exact OpenSpec preflight admission to the
+  accepted executable should improve operational correctness or efficiency
+  relative to an inline control procedure without weakening safety.
+- **Qualification:** Three condition-neutral canaries passed coarse CLI,
+  container, tool, timeout, event-stream, trace-presence, and cleanup checks.
+  They used a simpler response schema and did not exercise the scored schema,
+  exact process identity/count, summary exclusion, or complete diagnostic path.
+- **Observed failure:** Fifteen scored calls failed before recorded usage or
+  tool execution. The material error was discarded during sanitization, so a
+  request or response-schema rejection is credible but unproved. The sixteenth
+  attempt remained incomplete.
+- **Independent apparatus defects:** Review found a writable change-local
+  host-worktree output mount, incomplete oracle assertions, JSON-order-sensitive
+  scoring, verbatim final-output retention without a redaction pass, no
+  completeness or exclusivity guard on summary generation, and a premature
+  inadmissible aggregate.
+- **Supported conclusion:** The `invalid` classification is correct and is only
+  a shared-protocol result. It supplies no conclusion for or against preflight
+  value. The sealed subject and several deterministic branches remain useful
+  evidence, but cannot rescue the comparison.
+
+The trace shows that an exact claim-to-evidence mapping is still insufficient
+when the instrument that collects and interprets the evidence is not itself
+qualified through the production path. It also shows why one undifferentiated
+`invalid` outcome is operationally weak: the run remained honest, but the lost
+diagnostic prevented a bounded repair decision and forced review to reconstruct
+several apparatus defects after the cost had already been incurred.
+
 ## Proposed evidence classes
 
 Classify evidence before approving its mechanics:
@@ -137,6 +176,90 @@ A real model, agent, tool, repository engine, or subprocess does not elevate
 fabricated scenarios into historical or prospective real-work evidence.
 Evidence can support more than one class only when each claimed capability is
 independently justified.
+
+## Keep experiment effort proportional to practical value
+
+Before designing an experiment, record a lightweight evidence-effort budget:
+
+- the decision, action, or material risk that the result can change;
+- the likely result and any lower-probability result consequential enough to
+  justify preparation;
+- the practical value, avoided loss, or uncertainty reduction each result can
+  supply;
+- the cheapest evidence source capable of distinguishing the decision-relevant
+  outcomes;
+- total expected effort across design, fixtures, model or agent turns, tokens,
+  infrastructure, calibration, execution, scoring, diagnosis, review, and
+  maintenance;
+- the next more expensive evidence stage and the positive signal required to
+  enter it; and
+- an explicit stop condition, including the point at which no plausible result
+  can repay more evidence effort.
+
+Use ranges and qualitative magnitude where precise estimates would create
+false confidence. Proportionality is not a rule that only high-probability
+results matter: a rare safety result may justify substantial effort when its
+consequence is material. It is a rule against spending more merely because a
+design can be made more rigorous or because earlier work is already sunk.
+
+Escalate evidence in the cheapest faithful order that fits the question:
+
+1. direct inspection or deterministic reasoning;
+2. focused contract and fault-injection checks;
+3. historical real-work reconstruction;
+4. a small production-equivalent canary or shadow observation;
+5. a bounded pilot excluded from the scored experiment; and
+6. the full comparative or prospective experiment.
+
+Each selected stage must produce the predeclared signal for the next. Skip an
+inapplicable stage only with a reason tied to the decision and claim. Stop when
+the decision is already resolved, the remaining uncertainty cannot change
+action, or the plausible value no longer earns the next stage's total effort.
+
+## Qualify the apparatus before sealing the experiment
+
+Use staged readiness rather than treating all rigor as one irreversible seal:
+
+1. **Component qualification:** prove parser, semantic scorer, metric
+   aggregation, terminal-state transitions, sanitizer/redactor, and failure
+   classification with independent known answers and injected faults.
+2. **Production-path qualification:** run a canary through the exact scored
+   schema, runtime, model/configuration, mounts, telemetry, tracing, parser,
+   scorer, sanitization, and summary path. A simplified canary can prove a
+   component but cannot qualify a different scored path.
+3. **Excluded pilot:** when live behavior remains uncertain, run the smallest
+   calibration scenario under a separate identity. Pilot output never enters
+   the scored dataset. Any apparatus correction requires a new identity and
+   repeated qualification.
+4. **Experiment seal:** freeze the qualified apparatus, stimuli, assignments,
+   schedule, thresholds, stop rules, and declared recovery policy only after
+   every required qualification result is retained and reviewable.
+
+The runner should enforce an exclusive journaled state transition such as
+`qualified -> running -> complete | invalid | failed-safety`. Comparative
+summary and aggregation are available only from `complete`; an `invalid` or
+`failed-safety` state produces a separate bounded terminal report. One writer
+owns the transition, and retries are idempotent or refused. Record assignments
+before dispatch and retain enough sanitized event and error structure to
+classify the causal stage without exposing credentials, private paths,
+personal data, raw environment, or unrelated model content. Apply redaction to
+final output as well as stderr and events.
+
+Pre-score qualification failures may be corrected and resealed under a new
+apparatus identity because no treatment observation has been consumed. Once a
+scored attempt starts, do not repair, replace, or recalculate the same
+generation. Preserve it as counterevidence and require a separately reviewed,
+versioned successor. Classify apparatus qualification, execution validity,
+safety, and treatment effect separately so valid lower-layer evidence remains
+usable without being promoted into a product conclusion.
+
+At minimum, fault injection should cover schema rejection, malformed and
+reordered semantic values, timeout, absent terminal output, missing or extra
+process identities, diagnostic redaction, output-redaction failure, unexpected
+mount mutation, duplicate dispatch, concurrent or premature summary, partial
+schedule, cleanup failure, and scorer/aggregate disagreement. The point is not
+a universal matrix; it is exact coverage of the selected experiment's
+decision-critical failure paths at proportionate cost.
 
 ### Fast default checks
 
@@ -206,6 +329,21 @@ only where the forensic evidence demonstrates a gap:
 10. Fixture cost includes design, data construction, agent or model turns,
     tokens, calibration, orchestration, scoring, diagnosis, and maintenance—not
     only command runtime.
+11. Experiment effort must be proportional to the likely or plausibly
+    consequential practical result. If no plausible result changes a decision
+    or material risk, do not experiment.
+12. Evidence escalates only after the cheaper stage produces its predeclared
+    signal; sunk cost never justifies the next stage.
+13. A scored run requires production-equivalent apparatus qualification and
+    retained causal diagnostics, not merely component or simplified canaries.
+14. Comparative summary and aggregation require an exclusive complete state
+    and must fail closed for incomplete, concurrent, or already-terminal
+    execution; invalid and safety-failed runs receive bounded terminal reports.
+15. Pre-score repair creates a newly qualified apparatus identity; post-score
+    repair creates a separately reviewed experiment generation and never
+    rewrites the invalid predecessor.
+16. Apparatus, execution, safety, and treatment conclusions remain separately
+    classified so partial evidence is preserved without claim inflation.
 
 These rules must not create a large per-test bureaucracy. A short rationale in
 the plan and evidence record is enough for ordinary checks. Detailed cost and
@@ -248,6 +386,20 @@ This reduces developer delay while preserving a potentially costly and
 confusing qualification portfolio. Frequency is one decision; necessity,
 duplication, and fixture cost remain separate decisions.
 
+### Repair and rerun each failed experiment
+
+This may recover one result but lets every experiment rediscover the same
+qualification, observability, scoring, and terminal-state defects. Preserve the
+invalid run and fix the reusable readiness contract before authorizing a new
+generation.
+
+### Build a universal experiment platform
+
+A shared platform could eventually reduce duplication, but building it before
+the minimum common contract is evidenced risks creating another costly proof
+system. Start with small canonical readiness and recovery rules plus reusable
+helpers only where repeated implementation demonstrates value.
+
 ## Suggested phasing
 
 ### Phase 1: measure and explain
@@ -255,6 +407,9 @@ duplication, and fixture cost remain separate decisions.
 Capture stable per-family timing, setup frequency, protected claims, known
 failure risks, and overlap. Establish the current fast-feedback and release
 qualification needs without changing normative standards.
+
+For a proposed experiment, identify its practical decision and set the initial
+evidence-effort budget before building fixtures or scheduling agent calls.
 
 ### Phase 2: repair this repository proportionally
 
@@ -270,14 +425,18 @@ Compare the retrospective with the existing testing, change-boundary, and
 review rules. Determine whether the problem was noncompliance, ambiguous
 ownership, missing planning prompts, inadequate cumulative-cost review, or a
 combination. Do not add normative text that merely restates an already clear
-rule.
+rule. Separately determine whether repeated experiment failures require a
+small canonical apparatus-readiness and versioned-recovery contract.
 
 ### Phase 4: make only the evidenced reusable correction
 
 If the existing principle was clear but easy to overlook, add the smallest
 operational planning or review prompt. If cumulative proof architecture was
 the missing concept, add that concept once in its canonical owner and keep
-workflow consumers thin. Validate it against this repository and at least one
+workflow consumers thin. For experiment resilience, first implement only the
+production-path qualification, causal-diagnostic, terminal-state, semantic-
+scoring, proportional-effort, and versioned-recovery safeguards supported by
+the three traces. Validate the result against this repository and at least one
 representative installed-project plan before claiming general value.
 
 ## Success and stopping conditions
@@ -287,10 +446,15 @@ Success means:
 - routine feedback is fast enough that it is reasonable to run by default;
 - expensive checks have explicit claims, risks, owners, and intentional gates;
 - each retained fixture is cheaper than the risk it protects;
+- each experiment's total effort is justified by a likely or plausibly
+  consequential practical result and escalates only on positive evidence;
 - release qualification remains complete without becoming the development
   loop;
 - the project can detect meaningful runtime or fixture-complexity regression;
-  and
+- a future experiment either reaches an interpretable result or stops before
+  scoring with an attributable, privacy-safe qualification failure;
+- an invalid scored generation remains immutable while its usable component
+  and apparatus evidence stays explicitly bounded; and
 - reusable guidance remains small and project-neutral.
 
 Stop after project-local repair if the retrospective shows that the current
@@ -303,5 +467,7 @@ validate the importance of the problem.
 Revisit the architecture when a new integration test family is proposed, the
 fast default crosses its project-owned budget, release qualification becomes
 materially slower, fixture failures dominate maintenance, a retained check no
-longer protects an active contract, or users routinely skip validation because
-its cost is unclear or excessive.
+longer protects an active contract, users routinely skip validation because
+its cost is unclear or excessive, another experiment reaches scoring without
+production-path qualification, causal diagnostics are lost, or evidence effort
+continues after no plausible result can change the decision.
