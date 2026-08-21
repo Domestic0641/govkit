@@ -54,6 +54,34 @@ The failure pattern can be evaluated without reproducing private operations:
 In the observed case, the component-level mechanism passed while this
 entry-point comparison failed immediately.
 
+## Intent-convergence comparison
+
+The recorded owner outcome emphasized simplification and automation of a setup
+already known to work. The implemented interpretation emphasized a bounded,
+deterministic administrator mechanism. Those statements were compatible until
+the missing burden boundary was made explicit:
+
+- **System-owned reproducible work:** discover installed state, derive safe
+  paths and network facts, reuse or restore approved private configuration,
+  apply bounded setup, and collect actual recovery evidence.
+- **Irreducible user actions:** approve privileged effects, complete attended
+  authentication, resolve an institutional choice, or enter an unavailable
+  secret.
+- **Rejected burden:** identify and transcribe observable machine, interface,
+  client, resolver, recovery, and evidence details into a second configuration
+  model.
+
+No durable confirmation presented that comparison before implementation. Had
+the third category been included in a confirmed intent invariant, the required
+administrator configuration would have contradicted the plan before synthetic
+tests were written.
+
+The incident also supplies a concrete reopening trigger: the first real entry
+attempt encountered a prerequisite absent from the working host. Treating that
+as an operator setup step would have preserved the implementation while
+violating the outcome; treating it as design counterevidence exposed the
+misalignment without requiring privileged mutation.
+
 ## Limitations
 
 - This is one detailed incident, not prevalence evidence.

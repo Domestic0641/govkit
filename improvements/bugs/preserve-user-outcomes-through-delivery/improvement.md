@@ -92,6 +92,65 @@ This would catch locally coherent solutions that are globally misaligned,
 reduce late rework, and make safety constraints easier to evaluate without
 weakening them.
 
+### Converge on intent before protecting it
+
+Protected meaning should begin with a short intent-convergence loop rather than
+an agent assertion about unspoken user intent:
+
+1. Preserve the user's original expression as input, not as an automatically
+   complete requirement.
+2. State the agent's interpretation as an observable outcome: what the user can
+   accomplish, the starting state, and the burden that should disappear or
+   remain absent.
+3. Separate the burden boundary into reproducible work owned by the system,
+   irreducible user actions, and explicit non-goals.
+4. Present representative examples and counterexamples that test the boundary.
+5. Ask the owner to confirm or revise that concise interpretation.
+6. Adopt the confirmed statement as the **intent invariant** within protected
+   meaning and record its confirmation source.
+
+The invariant is not a claim about private thoughts. It is the owner's
+confirmed, observable interpretation of the requested outcome. A typical form
+is:
+
+> From `<starting state>`, the user can `<observable result>` through
+> `<primary interaction>`. The system owns `<reproducible work>`. The user
+> supplies only `<irreducible actions>`, and does not need to `<burden that the
+> outcome removes>`.
+
+For the observed incident, an adequate invariant would have said that one
+guided command discovers and reconstructs reproducible authentication setup
+from an existing working or recoverable fresh host; the user supplies only
+explicit approval, attended authentication, institutional decisions, or a
+secret unavailable from an approved recovery source.
+
+### Keep the invariant active through every lifecycle gate
+
+Each planning, review, execution, evidence, and acceptance handoff should
+record one of three results:
+
+- **preserved:** the outcome and burden boundary remain satisfied;
+- **refined:** the owner confirmed an exact revision and affected artifacts,
+  proof, and acceptance were updated; or
+- **contradicted:** work stops and routes the conflict for an owner decision.
+
+Requirements, architecture, safeguards, and implementation convenience may
+refine how the invariant is satisfied but cannot silently override it. Review
+should apply a cumulative drift check after successive corrections rather than
+assessing each correction only in isolation.
+
+The following are reopening triggers even when component tests and validators
+pass:
+
+- the first real workflow encounters an unexpected prerequisite;
+- a new manual input describes state the system can observe, derive, or restore;
+- a workaround that the outcome intended to remove returns;
+- a safeguard transfers reproducible work to the user; or
+- acceptance can pass without exercising the confirmed primary interaction.
+
+When triggered, the workflow should treat the observation as possible design
+counterevidence before classifying it as an operator task.
+
 ## Related proposals and roadmap fit
 
 No active project improvement duplicates this proposal. A project proposal
