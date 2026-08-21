@@ -1,0 +1,123 @@
+## Purpose
+
+Define a proportional, project-neutral exploration and evidence contract that develops credible choices, preserves evidentiary meaning, and selects experiments only when their plausible practical value earns their total effort.
+
+## ADDED Requirements
+
+### Requirement: Exploration develops the decision before narrowing
+Evidence-driven exploration SHALL scale problem, audience, desired-outcome,
+premise, and alternative development to the consequence and uncertainty of the
+decision. It SHALL inspect applicable project evidence, consult current external
+evidence when material, distinguish facts, assumptions, recommendations, owner
+decisions, and unresolved points, and narrow credible responses through evidence
+rather than preference.
+
+It SHALL consider the existing or no-action baseline, build versus reuse, and
+minimal versus durable routes when those are credible alternatives. It SHALL NOT
+require a brainstorming ceremony, fixed option count, unsupported novelty,
+universal external research, or creativity detached from evidence.
+
+#### Scenario: Simple well-supported decision stays light
+- **WHEN** direct project evidence resolves a reversible decision and no credible alternative has material value
+- **THEN** exploration records the concise basis and conclusion without forcing formal hypotheses, external research, or an alternative quota
+
+#### Scenario: Consequential idea develops credible alternatives
+- **WHEN** a project idea has material premise uncertainty, affected users, or meaningfully different complete responses
+- **THEN** exploration develops the problem, audience, desired outcome, baseline, and credible alternatives proportionately before recommending a route
+
+#### Scenario: External evidence is material
+- **WHEN** current external tools, standards, research, or practice can materially change the decision
+- **THEN** exploration uses proportional current primary evidence and records its date or version, applicability, and limitations
+
+### Requirement: Exploratory and confirmatory meanings remain distinct
+The contract SHALL distinguish hypothesis development from hypothesis testing.
+It SHALL identify evidence already used to generate a claim, seek decision-
+relevant testing observations that can change confidence when testing is
+warranted, and disclose when evidence reuse weakens confirmatory meaning.
+
+Evidence SHALL retain its meaning, provenance, applicability, uncertainty, and
+limitations rather than being flattened into one confidence score. Assessment
+SHALL report `supported within tested conditions`, `contradicted`,
+`inconclusive`, or `superseded` and SHALL NOT treat implementation correctness,
+prototype feasibility, human assertion, or successful apparatus qualification
+as proof of broader value or generality.
+
+#### Scenario: Development evidence is reused during testing
+- **WHEN** the same observation helped generate a hypothesis and is later analyzed as evidence for it
+- **THEN** the result identifies the reuse and treats the analysis as exploratory or explicitly limits the confirmatory claim
+
+#### Scenario: Implementation works but value remains unobserved
+- **WHEN** delivery evidence proves the planned behavior but does not observe the predicted audience or outcome effect
+- **THEN** assessment records implementation success separately and leaves the value claim unconfirmed
+
+#### Scenario: Evidence contradicts the frozen claim
+- **WHEN** qualified observations conflict with the claim under its tested conditions
+- **THEN** assessment records the claim as contradicted without retrospectively redefining it to fit the observations
+
+### Requirement: Evidence effort follows the decision
+Before gathering material new evidence, the contract SHALL identify the claim
+or decision the evidence can change, the cheapest faithful method, the
+conditions and limitations of that method, and the point at which further
+evidence is unlikely to change action. Research depth SHALL increase only when
+consequence, uncertainty, weak evidence, credible alternatives, difficult
+reversal, or proof limitations warrant the additional effort.
+
+Evidence needs SHALL grant no access, collection, retention, human-research,
+telemetry, worker-dispatch, prototype, experiment, lifecycle, or external-
+effect authority.
+
+#### Scenario: Cheaper evidence resolves the decision
+- **WHEN** direct inspection or an existing observation distinguishes the decision-relevant outcomes
+- **THEN** exploration stops without escalating to a prototype or experiment
+
+#### Scenario: Desired evidence lacks authority
+- **WHEN** the next useful method requires data, people, systems, or external effects outside current permission
+- **THEN** exploration records the evidentiary need and limitation without performing or representing the unauthorized observation
+
+### Requirement: Experiments pass a proportional decision gate
+An experiment SHALL be selected only when it is the cheapest faithful next
+method for a practical decision and at least one plausible result can change
+action, materially reduce risk, or supply practical value that can earn the
+total expected effort. The decision gate SHALL record proportionately:
+
+- the decision, action, or material risk the result can change;
+- the likely result and any less likely but consequential result;
+- the practical value, avoided loss, or uncertainty reduction those results
+  could supply;
+- the cheapest evidence capable of distinguishing the relevant outcomes;
+- total expected design, execution, infrastructure, scoring, diagnosis,
+  review, and upkeep effort;
+- the next evidence stage and the positive signal required to enter it; and
+- the stop point at which no plausible result can repay further effort.
+
+Technical interest, apparent rigor, apparatus availability, and sunk cost SHALL
+NOT independently justify an experiment. A rare safety outcome MAY justify
+greater effort when its consequence is material and the decision record makes
+that rationale explicit.
+
+#### Scenario: No plausible result changes action
+- **WHEN** every credible experiment result leaves the practical decision unchanged
+- **THEN** the gate rejects the experiment and records the cheaper stop or non-experimental next action
+
+#### Scenario: Experiment is the cheapest faithful method
+- **WHEN** cheaper authorized evidence cannot resolve a material decision and plausible experiment results can repay the total expected effort
+- **THEN** the gate may select the experiment with its escalation signal, limitations, and stop condition recorded
+
+#### Scenario: Apparatus exists before value is established
+- **WHEN** reusable harness or experiment machinery is available but the practical decision value is not established
+- **THEN** the gate does not treat apparatus availability as evidence that the experiment is warranted
+
+### Requirement: Decisions and learning stay with their owning records
+Decision-relevant exploration, evidence, alternatives, rejected paths,
+limitations, and reconsideration triggers SHALL be preserved proportionately in
+the existing artifact or lifecycle record that owns the decision. The contract
+SHALL NOT require a universal research artifact, evidence registry, lifecycle
+phase, isolated worker, or mutable archived-change notebook.
+
+#### Scenario: Exploration informs a governed artifact
+- **WHEN** material exploration supports an improvement, roadmap, plan, delivery, or review decision
+- **THEN** the owning workflow preserves the applicable basis and limitations in its existing canonical artifact or permitted support record
+
+#### Scenario: New observations supersede the prior understanding
+- **WHEN** later evidence exposes a different problem or hypothesis
+- **THEN** the new learning is labeled exploratory and routed through its current owning workflow rather than rewriting the earlier claim as a successful prediction

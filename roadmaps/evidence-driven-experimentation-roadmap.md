@@ -41,7 +41,9 @@
 
 ### 1. Establish proportional evidence-driven exploration
 
-- **Status:** Ready
+- **Status:** Active
+- **Change:**
+  [`establish-proportional-evidence-driven-exploration`](../openspec/changes/establish-proportional-evidence-driven-exploration/proposal.md)
 - **Outcome:** One thin, project-neutral exploration contract scales creative
   problem, audience, desired-outcome, and alternative development to the
   decision; grounds them in applicable project evidence and, when material,
@@ -154,6 +156,7 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-After Roadmap Review declares this strategy stable, the owner may invoke
-Change Initiate for Item 1. No later item may start merely because it appears in
+Execute
+[`establish-proportional-evidence-driven-exploration`](../openspec/changes/establish-proportional-evidence-driven-exploration/proposal.md)
+through Change Execute. No later item may start merely because it appears in
 this roadmap.
