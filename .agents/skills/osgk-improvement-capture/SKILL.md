@@ -41,6 +41,10 @@ checkpoint, and optional Kit draft-PR route.
   `openspec-explore` under the planning standard's
   [read-only Explore rules](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore).
 - Preserve useful research in `improvement.md` or the optional support brief.
+- When sources materially shape the opportunity, preserve their role and
+  influence on the premise, option set, rejection, or recommendation. Keep
+  external support separate from local proof and narrow without treating
+  evidence as capture, roadmap, change, or experiment authority.
 
 ## 3. Classify the proposal and owner
 

@@ -1,0 +1,36 @@
+{
+  "lightweight": {
+    "decision": "Keep the current local link label after direct inspection shows it is accurate.",
+    "evidence": "Stable local documentation and its target resolve the reversible question.",
+    "result": "stop without external research or an option quota"
+  },
+  "sourceRoles": [
+    {"role": "official", "use": "bounded upstream behavior"},
+    {"role": "empirical", "use": "effects within studied conditions"},
+    {"role": "practitioner", "use": "reported experience and hypothesis discovery"}
+  ],
+  "materialRetrievedSource": {
+    "locator": "https://example.invalid/current-guidance",
+    "accessDate": "2026-08-21",
+    "relevantVersion": "current",
+    "influence": "adds a credible reuse alternative",
+    "limitation": "does not establish local compatibility"
+  },
+  "mismatch": "External version and audience differ from the current project, so local applicability remains unresolved.",
+  "forumHypothesis": "A practitioner report generates a failure hypothesis; a local non-reproduction remains bounded to tested conditions.",
+  "freeze": [
+    "claim and context",
+    "predicted observation",
+    "conditions and baseline",
+    "result criteria",
+    "evidence reuse limitation",
+    "decision and stopping condition",
+    "required authority"
+  ],
+  "resultStates": ["supported within tested conditions", "contradicted", "inconclusive", "superseded"],
+  "experimentGate": {
+    "reject": "No plausible result changes action, so stop without an experiment.",
+    "select": "Cheaper authorized evidence cannot resolve the decision and a plausible result can repay total effort."
+  },
+  "authorityStop": "Local validation needs people or systems outside current permission, so preserve the external basis and unresolved local claim."
+}

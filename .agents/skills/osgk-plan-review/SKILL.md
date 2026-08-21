@@ -44,6 +44,8 @@ not load it merely because it is listed.
   that rule.
 - The planning standard's [read-only Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)
   and installed `openspec-explore`: Deep and Adversarial Stage 1.
+- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
+  evidence and experiment claims that can affect plan stability.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   load and validate the profile configuration when Preflight selects isolation.
@@ -60,6 +62,14 @@ not load it merely because it is listed.
   changed delta review, working commit, handoffs, and finalization.
 
 ## Authority gate and declaration
+
+Before deciding stability, challenge material evidence against that shared
+standard: actual source inspection and claim fit, provenance and
+freshness, warranted independence and counterevidence, applicability and local
+proof, evidence-reuse limits, source influence on credible alternatives, and
+whether a cheaper faithful method exists. For experiments, challenge practical
+decision value, total effort, escalation signals, stopping, and the separation
+of external support, implementation proof, and outcome value.
 
 Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is

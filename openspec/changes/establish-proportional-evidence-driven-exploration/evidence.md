@@ -1,0 +1,380 @@
+# Delivery evidence
+
+## Delivery scope and result
+
+Change Execute implemented the stable roadmap-item-1 plan from reviewed base
+`7e32f0f` and reflective review checkpoint `a8ba307`. The delivery:
+
+- makes `.openspec-kit/standards/research-and-decisions.md` the sole owner of
+  proportional problem and option development, claim-relative source
+  validation, pre-result freezing, evidence meaning, stopping, and experiment
+  selection;
+- composes that method through upstream Explore without changing the generated
+  `openspec-explore` skill;
+- adds only lifecycle-local evidence duties to Improvement Capture, Roadmap
+  Develop, Change Initiate, Plan Review, Change Execute, and Change Review;
+- adds focused scenario fixtures and structural tests and registers the new
+  test in the maintained release inventory; and
+- changes no accepted specification, generated `openspec-*` skill,
+  distribution boundary, custom skill inventory, lifecycle phase, universal
+  evidence artifact, score, registry, apparatus, publication, or external
+  state.
+
+The implementation checkpoint is the `execute:` commit containing this record.
+The stable reviewed-plan base remains `a8ba307`; no unrelated work or
+inseparable overlap was present during delivery.
+
+## Automated Evidence 1: One canonical method has thin bounded consumers
+
+**Result:** passed.
+
+Direct diff inspection and the focused structural suite establish that the
+complete reusable method is owned by `research-and-decisions.md`. The planning
+standard links ordinary upstream Explore to it, and all six consumers link to
+it while retaining only their own record, challenge, execution, or review
+duties. Generated OpenSpec skills and the distribution boundary are unchanged.
+
+Commands and observations:
+
+- Focused planning, improvement, review, documentation, distribution,
+  synchronization, configuration, and new exploration tests: 44 of 44 passed.
+- `git diff --name-only` against generated skills, accepted specs, distribution
+  declaration, root documentation, and unrelated roadmap surfaces reported no
+  change.
+- The Fresh Reader reconstructed the canonical owner, every consumer's local
+  duty, the lightweight path, source traceability and local-proof boundary,
+  pre-result freeze, experiment gate, and authority stops without a material
+  comprehension finding.
+
+## Automated Evidence 2: Exploration and experiment selection remain proportional and honest
+
+**Result:** passed for delivered contract and representative repository
+scenarios.
+
+`tests/evidence-driven-exploration.test.mjs` and its fixture cover the direct
+evidence path; source-shaped alternatives and official, empirical, and
+practitioner roles; retrieved-source traceability; version mismatch;
+external-fact sufficiency; practitioner hypotheses; valid and missing freezes;
+evidence reuse; implementation without value proof; authority stops; and
+experiment rejection and selection. The file passed 5 of 5 tests.
+
+These structural and representative observations support the implementation
+within tested repository conditions; they do not prove universal future agent
+compliance or improved decisions.
+
+## Material source identities and evidence meaning
+
+Execution performed no new external research or local outcome experiment. It
+reused the plan's exploratory development evidence, inspected during Human Plan
+Review on 2026-08-21, only to preserve the approved method and source roles:
+
+- OpenSpec Explore documentation,
+  `https://github.com/Fission-AI/OpenSpec/blob/main/docs/explore.md`, accessed
+  2026-08-21, supported composition with upstream Explore; its mutable locator
+  did not prove installed behavior, so the installed OpenSpec 1.8.0 skill was
+  the local-version evidence.
+- BMAD Analysis Phase documentation,
+  `https://docs.bmad-method.org/explanation/analysis-phase/`, accessed
+  2026-08-21, supplied a credible heavier alternative but no local fit proof.
+- Design Council Double Diamond guidance,
+  `https://www.designcouncil.org.uk/resources/the-double-diamond/`, accessed
+  2026-08-21, supported divergent-before-narrowing exploration but no local
+  architecture or value claim.
+- Center for Open Science preregistration guidance,
+  `https://www.cos.io/initiatives/prereg`, accessed 2026-08-21, supported the
+  exploratory/confirmatory distinction without requiring a registry.
+- UK Test and Learn guidance,
+  `https://www.gov.uk/government/publications/the-magenta-book/test-and-learn-html`,
+  updated 2026-05-15 and accessed 2026-08-21, supported proportionate staged
+  evidence and stopping but remained policy-domain evidence.
+- NIST AI 800-2 initial public draft,
+  `https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf`, January 2026,
+  accessed 2026-08-21, supported claim/applicability/limitation distinctions;
+  draft status and benchmark scope limit its role.
+
+This reuse is exploratory plan support, not independent confirmatory delivery
+evidence. No external source establishes local outcome value, and no
+implementation check upgrades it into that claim.
+
+## Automated Evidence 3: The plan and repository remain coherent
+
+**Result:** passed.
+
+- Focused relevant suite: 44 of 44 tests passed.
+- Release inventory correction recheck: 18 of 18 tests passed.
+- Full `node --test tests/*.test.mjs`: 135 of 135 tests passed.
+- Structured Show reported 12 `ADDED` requirements across seven capability
+  paths. Direct comparison found one new capability and additive requirements
+  in six existing capabilities; no accepted requirement or scenario is
+  modified, removed, renamed, or omitted.
+- Strict OpenSpec validation under 1.8.0 and `git diff --check` passed.
+
+## Documentation writing evaluation
+
+The in-context pass put the complete method in one shared standard, ordered it
+from decision framing through source validation, evidence meaning, stopping,
+and experiment selection, and kept each consumer concise with a direct link.
+Installed-user guidance remains accurate because it already routes readers to
+the standards and lifecycle skills; another summary would duplicate the owner.
+
+An independent Fresh Reader was required because the instructions carry
+permission and stop consequences. Requested profile was `fresh-reader`, Codex,
+`gpt-5.6-terra`, low reasoning. The harness did not expose the actual runtime
+model or reasoning to the reader, so actual configuration remains unknown. The
+reader reported no material finding. Its scope was limited to the stable named
+passages. Later link-only additions to three consumers did not change the task,
+authority, stops, or substantive passage, so no rerun was required.
+
+## Human Acceptance 1: Pending consequential project-idea exercise
+
+**Status:** pending; no acceptance is inferred.
+
+After independent Change Review verifies Automated Evidence 1-3, ask the owner
+to apply the method to one real consequential Governance Kit idea. Freeze this
+observation plan before examining its outcome:
+
+- **Claim and expected observation:** Compared with an unstructured
+  first-solution discussion, the method should expose a material premise,
+  produce only credible alternatives, use sources to add, change, or reject an
+  alternative when warranted, distinguish external support from local proof,
+  and yield a more actionable decision without disproportionate ceremony.
+- **Source roles:** Use project evidence first; official or upstream sources
+  for normative behavior, empirical work for effects within studied
+  conditions, and practitioner evidence for reported experience or hypotheses.
+  Preserve locator, access date, relevant date/version, influence, and limit for
+  each materially influential retrieved source.
+- **Validation judgment:** State which claims are externally supported, locally
+  established by project inspection or authorized observation, or unresolved.
+- **Decision criteria:** The owner judges premise challenge, credible-option
+  quality, source usefulness, validation clarity, decision usefulness, and
+  burden. A positive result requires greater decision usefulness without
+  mandatory ceremony or disproportionate evidence effort.
+- **Safe alternatives:** Record a negative or inconclusive result, route an
+  authorized implementation defect through Execute, route protected-plan
+  meaning through Update and Plan Review, or stop. Do not start an experiment,
+  item 2, or another lifecycle action merely to obtain a positive result.
+- **Evidence meaning:** This observation can satisfy Human Acceptance 1 only
+  for the exercised conditions. It cannot prove universal compliance, causal
+  improvement across future decisions, or item-2 readiness.
+
+## Limitations
+
+The tests inspect maintained text, links, fixtures, inventory, OpenSpec
+contracts, and representative scenarios; they cannot certify every future
+agent's judgment. The Fresh Reader was advisory and bounded. Human Acceptance
+1 and outcome-value claims remain unresolved. No publication, deployment,
+accepted-spec synchronization, acceptance, completion, archive, or later-item
+authority was exercised.
+
+## Change Review
+
+### Preflight
+
+- **Entry provenance:** Automatic handoff from Change Execute at working
+  checkpoint `db363b4`.
+- **Target baseline:** First delivery against stable reviewed-plan checkpoint
+  `a8ba307`.
+- **Coverage:** `new`. This is item 1's first delivery, so review covered the
+  complete implementation, records, deltas, roadmap relationship, and proof.
+- **Rigor:** Deep challenge. The result introduces a cross-lifecycle evidence
+  contract with permission and stopping consequences, several consumers, and
+  material evidence-meaning distinctions.
+- **Mode:** Isolated read-only Stage 1, required for automatic first delivery.
+- **Profile:** `stage-1-reviewer`, Codex. Runtime discovery failed with
+  `missing_codex_home`. The owner supplied `Sol low` as the Producer row; it is
+  owner-provided, selected-only, and non-actual. The profile mapped that row to
+  requested reviewer `gpt-5.6-sol`, medium reasoning. The isolated harness did
+  not expose actual model or reasoning, so neither is claimed.
+- **Packet:** Commit `db363b4`, complete plan and Plan Review, seven deltas,
+  accepted counterparts, evidence and tasks, roadmap item 1, changed standards
+  and skills, focused test assets, inventory entry, directly related standards,
+  and recorded validation.
+
+### Isolated Stage 1
+
+**Result:** no material Review Finding.
+
+The reviewer independently confirmed:
+
+- all 18 CLI-tracked tasks are delivered;
+- the absent `skip_specs` marker is coherent because the delivery changes
+  accepted behavior through seven delta paths;
+- structured Show contains 12 `ADDED` requirements and 44 scenarios, with no
+  collision, scenario loss, or replacement in accepted counterparts;
+- the canonical standard is complete, upstream Explore remains read-only, and
+  all six consumers retain thin local duties;
+- item 1 remains Active and only its next-action pointer changed mechanically;
+- Automated Evidence 1-3 are supported within tested conditions, with no
+  contradicted or materially inconclusive claim; and
+- Human Acceptance 1 and outcome value remain pending and unclaimed.
+
+Independent reviewer checks passed the focused exploration/planning tests,
+full repository suite, strict OpenSpec validation, and checkpoint diff check.
+No volatile external fact was newly asserted or required refresh.
+
+The reviewer noted one non-material limitation: the Fresh Reader record
+summarizes rather than reproduces its exact packet and risk questions.
+Structural tests and the recorded result independently support the bounded
+ownership and comprehension claim, so no correction is warranted.
+
+### Stage 2 disposition
+
+No supplied human Feedback or Direction and no material Stage 1 finding require
+item disposition or correction. Stage 2 records:
+
+- **Response class:** `no change`.
+- **Roadmap impact:** `no roadmap change`; item 1 remains Active and its
+  canonical next action remains Change Review until Human Acceptance is
+  resolved.
+- **Delivery status:** Stable and implementation-correct within reviewed and
+  tested conditions.
+- **Evidence status:** Automated Evidence 1-3 are verified. They establish the
+  delivered contract, representative semantics, structure, repository
+  coherence, and archive applicability, not universal agent behavior, causal
+  decision improvement, or outcome value.
+- **Acceptance status:** Human Acceptance 1 is pending. No acceptance,
+  completion, specification synchronization, archive, successor item, push, or
+  publication is authorized or inferred.
+
+### Acceptance preview
+
+The owner-visible exercise and its frozen observation plan are preserved under
+[Human Acceptance 1](#human-acceptance-1-pending-consequential-project-idea-exercise).
+The remaining decision is whether the method, applied to one real consequential
+Governance Kit idea, challenges the premise, develops credible source-shaped
+options, separates external support from local proof, improves the practical
+decision, and remains proportionate. A negative or inconclusive result is valid
+and must not be rewritten as acceptance.
+
+### Human Acceptance 1 result
+
+**Owner disposition:** accepted on 2026-08-21. The owner explicitly accepted
+Human Acceptance 1 and the reviewed delivery after the exercise below was
+presented. This acceptance applies to the exercised condition and does not
+claim universal future agent compliance or causal decision improvement.
+
+The real consequential idea was the active proposal to detect the current Codex
+model and reasoning level when Codex is invoked through Happy. This same review
+had reproduced the motivating failure: Happy supplied `CODEX_THREAD_ID` but no
+`CODEX_HOME`, the helper stopped with `missing_codex_home`, and reviewer mapping
+required an owner-supplied Producer row.
+
+The acceptance exercise produced these observations:
+
+- **Premise challenge:** The evidence did not support assuming that Happy alone
+  must own the correction. The current helper rejects missing `CODEX_HOME`
+  before checking whether the supplied thread has one unambiguous rollout in
+  the existing default Codex home.
+- **Credible alternatives:** The exercise compared the safe manual fallback,
+  Happy adapter propagation, explicit `--codex-home` at each invocation, and a
+  narrow helper fallback. It rejected neither adapter propagation nor explicit
+  invocation, but found them insufficient as the only currently controllable
+  project route.
+- **Source influence:** Official OpenAI developer documentation at
+  `https://developers.openai.com/`, inspected 2026-08-21, did not establish a
+  public `CODEX_HOME` contract in the focused search. That absence limited the
+  recommendation: it could not represent the environment variable or default
+  location as an externally documented product guarantee. Current repository
+  code, environment-name inspection, the existing `/home/ubuntu/.codex`
+  directory, prior explicit-home success, and this review's reproduced failure
+  supplied local evidence only for the observed Happy/Linux VPS condition.
+- **External/local validation:** External documentation therefore supported no
+  local compatibility claim. Local evidence established the helper's control
+  flow and the observed invocation state, not that a future fix works across
+  every Happy or direct-Codex environment.
+- **Decision usefulness:** The resulting recommendation became a layered,
+  falsifiable contract: honor an explicit argument first, then an environment
+  value, then consider only a narrow supported-default lookup; proceed only
+  when the active thread resolves uniquely and otherwise preserve the current
+  fail-closed stop. Adapter propagation remains a compatible optimization.
+- **Proportional burden and experiment gate:** Direct project inspection and
+  one focused official-source check resolved the planning recommendation. No
+  experiment is justified before a separately governed implementation uses
+  fixture-backed direct and Happy-shaped cases. A real Happy integration
+  observation is needed only before claiming the route fixed broadly.
+
+The owner accepted that this exercise challenged the premise, improved the
+credible option set, used sources according to their limits, separated external
+support from local proof, produced a more useful decision, and remained
+proportionate. Human Acceptance 1 is **passed within the exercised condition**.
+The reviewed delivery is explicitly accepted. Change Complete remains a
+separate owner-invoked lifecycle action.
+
+## Feedback Item 1 bounded correction
+
+After acceptance, the owner reported that the boundary between planning and
+exploration and research and decisions felt arbitrary: downstream workflows
+could enter through the planning standard while most substantive exploration
+and evidence content lived in the research standard. Stage 2 accepted this as
+a material usability defect and the owner authorized the recommended bounded
+correction.
+
+The correction preserves the two canonical owners and makes their relationship
+executable:
+
+- `planning-and-exploration.md` now owns and presents the end-to-end boundary:
+  lifecycle framing, entry into upstream Explore, links to each detailed
+  research/evidence step, return to the lifecycle owner, and confirmed durable
+  writing through that owner's artifact boundary;
+- `research-and-decisions.md` now identifies itself as the canonical
+  exploration, evidence, and decision method and explicitly excludes the
+  Explore interface, lifecycle authority, write confirmation, and record
+  ownership; and
+- focused structural tests verify the process entry point, detailed anchors,
+  two-owner boundary, lightweight path, lifecycle ownership, and continued
+  absence of a third method owner or copied procedure.
+
+The first Fresh Reader found one material conflict: upstream
+`openspec-explore` generally permits creating a requested OpenSpec artifact,
+while the new entry point called governed Explore read-only and artifact-free.
+The correction now gives explicit precedence for Governance Kit composition:
+Explore returns proposed content only, and the governing lifecycle workflow
+alone obtains confirmation, runs mutation admission, emits the state
+declaration, and writes the artifact. The generated upstream skill remains
+unchanged.
+
+The bounded Fresh Reader recheck reconstructed that rule correctly and found
+no remaining contradiction. Requested reader profile was `fresh-reader`,
+Codex, `gpt-5.6-terra`, low reasoning; exact actual model and reasoning were not
+exposed and are not claimed. The recheck was textual and bounded to the
+corrected entry point and upstream artifact allowance.
+
+Validation after correction:
+
+- focused standards, exploration, planning, documentation, improvement, and
+  review suites passed 22 of 22 before the reader correction;
+- focused entry-point and planning suites passed 9 of 9 after the reader
+  correction;
+- strict OpenSpec validation and `git diff --check` passed; and
+- prior full-suite, delta-applicability, implementation, and Human Acceptance
+  evidence remain reliable because the correction changes only navigation and
+  makes an existing stricter authority boundary explicit.
+
+This is an implementation/documentation-only `local correction` with
+`no roadmap change`. Accepted requirements, evidence semantics, experiment
+gate, lifecycle behavior, Human Acceptance 1 result, and delivery acceptance
+remain unchanged, subject to the automatic bounded Change Review recheck.
+
+### Feedback Item 1 bounded Change Review result
+
+**Result:** passed; stable reviewed correction.
+
+Context-integrated Verification re-read the complete correction against the
+accepted delivery and confirmed that:
+
+- the process map is navigational rather than a third method owner;
+- planning and exploration owns the Explore and write-transition boundary;
+- research and decisions owns the substantive exploration, evidence, and
+  decision method;
+- lifecycle workflows retain authority, disposition, artifact ownership, and
+  durable records;
+- governed Explore returns proposed content and cannot use upstream's general
+  artifact allowance to bypass confirmation or mutation controls;
+- simple work can still stop after direct evidence without ceremony; and
+- no generated skill, delta, accepted specification, roadmap meaning,
+  experiment gate, or lifecycle behavior changed.
+
+Focused validation passed 22 of 22 tests after the final correction, strict
+OpenSpec validation passed, and `git diff --check` passed. Fresh Reader Finding
+1 is resolved and no new material finding was identified. Automated Evidence
+1-3, Human Acceptance 1, and explicit delivery acceptance remain preserved.

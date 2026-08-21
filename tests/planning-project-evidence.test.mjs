@@ -38,23 +38,21 @@ test('Explore remains thin and Change Initiate applies the complete method', asy
   const upstreamExplore = await read('.agents/skills/openspec-explore/SKILL.md');
 
   assert.match(planning, /Ordinary use of upstream OpenSpec Explore/u);
-  assert.match(planning, /research-and-decisions\.md#consult-project-evidence-when-it-can-change-the-decision/u);
+  assert.match(planning, /research-and-decisions\.md#research-and-decisions/u);
   assert.match(planning, /does not edit or expand the\s+installed upstream skill/u);
   assert.match(initiate, /research-and-decisions\.md#research-and-decisions/u);
-  assert.match(initiate, /Alongside the selected route, apply the complete research/u);
-  assert.match(initiate, /Let the planning question and that standard\s+determine the best proportional course/u);
+  assert.match(initiate, /materially uncertain or evidence-dependent plan/u);
+  assert.match(initiate, /frozen claims and evidence-reuse limits/u);
   assert.doesNotMatch(initiate, /standard's project-evidence rule/u);
   assert.doesNotMatch(upstreamExplore, /research-and-decisions\.md/u);
 });
 
-test('settled update and review owners gain no copied research duty', async () => {
-  for (const path of [
-    '.agents/skills/osgk-change-update/SKILL.md',
-    '.agents/skills/osgk-plan-review/SKILL.md',
-  ]) {
-    const consumer = await read(path);
-    assert.doesNotMatch(consumer, /research-and-decisions\.md/u);
-  }
+test('settled update stays unchanged while review applies thin evidence duties', async () => {
+  const update = await read('.agents/skills/osgk-change-update/SKILL.md');
+  const review = await read('.agents/skills/osgk-plan-review/SKILL.md');
+  assert.doesNotMatch(update, /research-and-decisions\.md/u);
+  assert.match(review, /research-and-decisions\.md#research-and-decisions/u);
+  assert.match(review, /against that shared\s+standard/u);
 
   for (const path of [
     '.agents/skills/osgk-improvement-capture/SKILL.md',

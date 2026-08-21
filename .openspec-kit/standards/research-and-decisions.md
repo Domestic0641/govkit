@@ -5,6 +5,14 @@ developing ideas, or when facts, ambiguity, risks, or competing approaches can
 change an objective, architecture, sequence, scope, change boundary, or proof
 of success.
 
+This is the canonical exploration, evidence, and decision method. It owns how
+to frame a decision, develop credible choices, select and validate evidence,
+preserve evidence meaning, and decide when to stop or experiment. It does not
+own the OpenSpec Explore interface, lifecycle authority, planning-write
+confirmation, or the artifact that records a result; those remain with the
+[planning and exploration boundary](planning-and-exploration.md#follow-exploration-from-a-question-to-an-owned-result)
+and the governing lifecycle workflow.
+
 ## Research proportionally
 
 Start from the decision question and choose the smallest research course that
@@ -46,6 +54,103 @@ questions, or no further research.
   truth.
 - Revisit a decision when its evidence or recorded trigger changes, not merely
   because time passed.
+
+## Develop credible choices from evidence
+
+Scale exploration to the consequence, uncertainty, and reversibility of the
+decision. Frame the problem, affected audience, desired outcome, and material
+premise before narrowing. A direct, reversible decision may need only its
+project basis and conclusion. A consequential or ambiguous decision develops
+only the credible alternatives that evidence can distinguish, including the
+existing or no-action baseline, build versus reuse, and minimal versus durable
+routes when they genuinely fit.
+
+External knowledge is useful when it can add, change, or reject an alternative
+or challenge a premise. Select source classes by the claim:
+
+- official documentation, standards, source, and changelogs establish bounded
+  normative or upstream behavior;
+- independent empirical work supports effects only within its studied
+  conditions; and
+- user research, issue trackers, technical forums, and practitioner
+  communities expose lived needs, failure modes, edge cases, and hypotheses,
+  but do not by themselves establish general technical truth or local proof.
+
+For each material source, preserve its role in discovery, factual support,
+practice signal, user evidence, or counterevidence and the premise,
+alternative, rejection, or recommendation it affected. Do not require a
+brainstorming ceremony, option quota, unsupported novelty, or external
+research when direct project evidence already resolves the choice.
+
+## Validate evidence relative to its claim
+
+For material external evidence, verify actual inspection, provenance, relevant
+date or version, claim fit, warranted independence or corroboration,
+counterevidence, and applicability to the project's version, environment,
+audience, and constraints. A materially influential retrieved source also
+needs a re-inspectable locator and access date. Do not add retrieval metadata
+to stable local evidence or immutable identifiers merely for ceremony.
+
+Keep the external basis separate from applicability reasoning and local proof.
+An authoritative source can be sufficient for the bounded external fact it
+states. A claim about current project behavior, compatibility, feasibility,
+compliance, or outcome needs the cheapest faithful project inspection or
+authorized local validation. If that validation needs access, people, data,
+systems, collection, or external effects outside current permission, stop at
+the qualified external basis and record the unresolved local limitation.
+
+## Preserve exploratory and confirmatory meaning
+
+State which observations helped generate a claim. Before representing later
+work as confirmatory, freeze proportionately and before results are known:
+
+- the decision-relevant claim, audience or context, and predicted observation;
+- material conditions and any comparison or baseline;
+- support, contradiction, and inconclusive criteria;
+- reused development evidence and its limitation;
+- the decision the result can change and reconsideration or stop conditions;
+  and
+- the authority required for the observation.
+
+Without that pre-result basis, label the observation exploratory; never
+reconstruct a prediction after seeing the result. Preserve provenance,
+applicability, uncertainty, and limitations rather than flattening evidence
+into a score. Report a claim as `supported within tested conditions`,
+`contradicted`, `inconclusive`, or `superseded`. Implementation correctness,
+prototype feasibility, human assertion, and apparatus qualification do not by
+themselves establish outcome value, causality, production fitness, or
+generality.
+
+## Stop evidence when the decision is resolved
+
+Before gathering material new evidence, identify the claim or decision it can
+change, the cheapest faithful method, its conditions and limitations, and the
+point at which more evidence is unlikely to change action. Increase depth only
+for consequence, uncertainty, weak evidence, credible alternatives, difficult
+reversal, or material proof limits. Evidence need never grants access,
+collection, retention, human-research, telemetry, worker, prototype,
+experiment, lifecycle, or external-effect authority.
+
+Select an experiment only when it is the cheapest faithful next method for a
+practical decision and at least one plausible result can change action,
+materially reduce risk, or repay the total expected effort. Record
+proportionately:
+
+- the decision or risk the result can change;
+- the likely result and any less likely but consequential result;
+- their practical value, avoided loss, or uncertainty reduction;
+- the cheapest evidence that distinguishes the relevant outcomes;
+- total design, execution, infrastructure, scoring, diagnosis, review, and
+  upkeep effort;
+- the next evidence stage and positive signal needed to enter it; and
+- the stop point after which no plausible result can repay more effort.
+
+Technical interest, apparent rigor, available apparatus, and sunk cost do not
+justify an experiment. A rare safety result may earn greater effort when its
+consequence and rationale are explicit. Preserve decisions, rejected paths,
+learning, limits, and reconsideration triggers in the existing artifact or
+lifecycle record that owns them; create no universal evidence record, research
+phase, or automatic promotion.
 
 ## Consult project evidence when it can change the decision
 

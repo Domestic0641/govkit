@@ -47,6 +47,9 @@ not load it merely because it is listed.
   item sufficiency, architecture, proof, and durable guidance.
 - The [research and decision record](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
   when research is required.
+  Preserve source-shaped alternatives, material source influence,
+  external-versus-local evidence limits, and narrowing rationale; evidence
+  supplies neither owner approval nor later lifecycle authority.
 - The profile standard's [selection and record rules](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   isolated Stage 1 profile selection.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),

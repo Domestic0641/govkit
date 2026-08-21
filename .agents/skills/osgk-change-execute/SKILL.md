@@ -37,6 +37,9 @@ not load it merely because it is listed.
 - The testing standard's [risk selection](../../../.openspec-kit/standards/testing-and-evidence.md#choose-evidence-by-risk)
   and [evidence record](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   checks and stable labels.
+- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
+  planned research, local validation, prototypes, experiments, or other
+  observations whose evidence meaning execution must preserve.
 - The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)
   and [writing evaluation procedure](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing),
   plus the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
@@ -99,6 +102,11 @@ with these exact values:
    and record its execution-owned decision and evidence.
 6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
+   For planned research or observations, preserve inspected sources,
+   applicability reasoning, local reproduction or observation, frozen claims
+   and conditions, provenance, reused evidence, limitations, and declared
+   stopping. Keep external support separate from local proof, stop for any new
+   authority, and do not infer value or generality beyond observed conditions.
 7. Mark tasks complete only after implementation and required proof exist.
 8. For a roadmap-linked change, verify that the applicable roadmap, selected
    item, current Active status, and target `change-review <change>` pointer are

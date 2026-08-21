@@ -5,16 +5,70 @@ Roadmap or Plan Review needs read-only Explore during higher-intensity Stage 1.
 The review standard owns review entry, Preflight, rigor, stages, dispositions,
 profiles, correction returns, and convergence.
 
+This standard owns the boundary around exploration: how a lifecycle workflow
+enters the read-only OpenSpec Explore stance, retains authority and artifact
+ownership, and returns an explored result to a confirmed planning write when
+needed. The [research and decisions standard](research-and-decisions.md#research-and-decisions)
+owns the substantive exploration, evidence, and decision method used inside
+that boundary.
+
+## Follow exploration from a question to an owned result
+
+Use this path proportionately rather than treating it as a mandatory ceremony:
+
+1. The governing lifecycle workflow identifies the decision, scope, current
+   authority, permitted evidence, and artifact or record that would own a
+   durable result.
+2. Enter [upstream OpenSpec Explore](#use-upstream-openspec-explore) for a
+   read-only conversational stance when investigation, premise challenge, or
+   option development can materially improve the result.
+3. Apply the research standard to
+   [choose proportional evidence](research-and-decisions.md#research-proportionally),
+   [develop credible choices](research-and-decisions.md#develop-credible-choices-from-evidence),
+   [validate claims](research-and-decisions.md#validate-evidence-relative-to-its-claim),
+   [preserve exploratory or confirmatory meaning](research-and-decisions.md#preserve-exploratory-and-confirmatory-meaning),
+   and [stop or select an experiment](research-and-decisions.md#stop-evidence-when-the-decision-is-resolved)
+   only as far as the decision requires.
+4. Return facts, alternatives, recommendations, uncertainty, and limitations to
+   the governing workflow. Explore does not choose the lifecycle route,
+   disposition findings, authorize effects, or create a durable record.
+5. When the governing workflow is authorized to preserve the result, use the
+   applicable [durable-write confirmation](#confirm-a-durable-write-before-writing)
+   or [protected-planning confirmation](#confirm-protected-planning-meaning-before-writing)
+   before writing through that workflow's existing artifact boundary.
+
+A direct, reversible question may move from step 1 to a concise result without
+external research or formal option development. A consequential or uncertain
+decision may use every step. The lifecycle workflow remains the authority and
+record owner in either case.
+
 ## Use upstream OpenSpec Explore
 
 Explicitly follow the installed `openspec-explore` skill. The governing
 workflow retains its phase, authority, scope, records, and artifact boundary.
 Explore never authorizes planning or implementation writes.
 
+For composition inside a governed lifecycle workflow, this standard narrows
+the upstream skill's general allowance to create requested OpenSpec artifacts:
+Explore creates no artifact and returns proposed content only. The governing
+lifecycle workflow alone obtains any required confirmation, runs mutation
+admission, emits the state declaration, and writes through its authorized
+artifact boundary. This narrower rule does not edit or expand upstream Explore;
+it preserves the Governance Kit's existing authority and write controls.
+
+OpenSpec Explore supplies the investigative interface: an adaptive,
+conversational, read-only way to inspect the project, challenge premises, and
+compare approaches. It is not the evidence method, lifecycle owner, or durable
+decision record.
+
 Ordinary use of upstream OpenSpec Explore may inspect project evidence, clarify
 the problem, compare approaches, and surface assumptions and risks. When
 evidence can materially affect the result, apply the research standard's
-[project-evidence rule](research-and-decisions.md#consult-project-evidence-when-it-can-change-the-decision).
+[complete evidence-driven decision method](research-and-decisions.md#research-and-decisions).
+Scale that method to the decision: direct evidence may keep a simple path
+light, while material ambiguity or alternatives require source-shaped option
+development, claim-relative validation, preserved evidence meaning, and the
+experiment gate when experimentation is proposed.
 New or materially ambiguous roadmap authoring normally composes Explore because
 high-level sequencing often requires that work. A narrow, directly supported
 roadmap correction need not. This composition does not edit or expand the

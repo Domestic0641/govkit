@@ -49,6 +49,11 @@ not load it merely because it is listed.
 - The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
   proportional research and durable decisions alongside the chosen upstream
   exploration and artifact-generation route.
+  For a materially uncertain or evidence-dependent plan, carry source roles
+  and applicability, credible alternatives and rejected paths, required local
+  validation or unresolved limits, frozen claims and evidence-reuse limits,
+  planned observations, reconsideration conditions, and any experiment gate
+  into the existing planning artifacts or permitted support record.
 - The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
   first-plan scope packet and Plan Review handoff.

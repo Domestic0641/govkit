@@ -56,6 +56,8 @@ not load it merely because it is listed.
   [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   implementation coherence, delivered guidance, proof, and acceptance.
+- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
+  claim-relative assessment of delivered external and local evidence.
 - The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
   [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
@@ -155,6 +157,11 @@ with these exact values:
 - Independently verify every Automated Evidence label and disposition every
   proof gap. Record actual commands, observations, results, sources, paths,
   commits, and limitations in `evidence.md`.
+- Compare delivered observations with frozen claims, conditions, result
+  criteria, source roles, applicability, local reproduction, evidence reuse,
+  and limits. Record `supported within tested conditions`, `contradicted`,
+  `inconclusive`, or `superseded` separately from implementation correctness;
+  never promote external support or working apparatus into local value proof.
 - Only after Stage 2 is stable, present every remaining Human Acceptance label
   with evidence, requested observation/decision, expected result, and safe
   alternatives. Preserve unaffected results, repeat only invalidated

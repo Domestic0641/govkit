@@ -156,7 +156,7 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Execute
+Review
 [`establish-proportional-evidence-driven-exploration`](../openspec/changes/establish-proportional-evidence-driven-exploration/proposal.md)
-through Change Execute. No later item may start merely because it appears in
+through Change Review. No later item may start merely because it appears in
 this roadmap.
