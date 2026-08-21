@@ -378,3 +378,58 @@ Focused validation passed 22 of 22 tests after the final correction, strict
 OpenSpec validation passed, and `git diff --check` passed. Fresh Reader Finding
 1 is resolved and no new material finding was identified. Automated Evidence
 1-3, Human Acceptance 1, and explicit delivery acceptance remain preserved.
+
+## Feedback Item 2 bounded correction
+
+The owner identified substantive overlap between the installed OpenSpec
+Explore skill and the larger exploration method described by the two shared
+standards. The authorized correction assigns one responsibility to each owner:
+
+- the installed OpenSpec Explore skill owns ordinary exploratory interaction,
+  including adaptive conversation, project investigation, premise challenge,
+  option comparison, assumptions, and risks;
+- `research-and-decisions.md` owns only evidence and consequential-decision
+  controls, which may strengthen Explore or apply independently in another
+  lifecycle workflow; and
+- `planning-and-exploration.md` owns the activation guide and Governance Kit
+  composition boundary: retained authority, artifact ownership, result return,
+  and confirmed writing.
+
+The activation table explicitly states that Explore and evidence controls are
+overlapping capabilities rather than consecutive phases or minimum and
+expanded variants. Improvement Capture, Roadmap Develop, Change Initiate, and
+Plan Review now enter Explore through the canonical planning composition rule
+instead of naming the installed skill independently. The generated skill is
+unchanged, and the research method retains all accepted evidence validation,
+meaning, experiment, stopping, and authority safeguards.
+
+Focused structural, planning, documentation, improvement, review, and
+distribution validation initially found one stale assertion that expected the
+removed duplicated Explore description. Updating that assertion to test the
+new ownership and activation boundary resolved the failure. Final validation
+passed:
+
+- focused affected suite: 31 of 31 tests;
+- full repository suite: 136 of 136 tests;
+- strict OpenSpec validation; and
+- `git diff --check`.
+
+No generated `openspec-*` skill, accepted delta or specification, roadmap
+meaning, lifecycle phase, experiment rule, or distribution boundary changed.
+The bounded context-integrated review then re-read every changed standard,
+wrapper reference, test, and record against the approved correction and found
+no material defect. It confirmed:
+
+- the upstream skill remains the only ordinary exploratory-behavior owner;
+- the research standard retains every accepted evidence, claim, experiment,
+  stopping, and permission control without claiming general Explore ownership;
+- the planning standard provides one non-sequential activation and authority
+  entry point;
+- downstream wrappers no longer independently name the installed skill; and
+- the generated skill, deltas, accepted specifications, roadmap, distribution,
+  and unrelated lifecycle proof remain unchanged.
+
+**Bounded Change Review result:** passed; supported within tested conditions.
+Human Acceptance 1 remains passed for its original evidence-method exercise,
+which this correction does not invalidate. Explicit acceptance of the corrected
+reviewed delivery is pending and is not inferred from implementation approval.

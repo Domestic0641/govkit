@@ -170,8 +170,9 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /improvement-proposals\.md#gather-evidence-and-research-proportionally/u);
   assert.match(skill, /concise diagnosis and likely\s+fix/u);
   assert.match(skill, /brainstorm,[\s\S]*architecture[\s\S]*phasing/u);
-  assert.match(skill, /compose installed[\s\S]*`openspec-explore`/u);
-  assert.match(skill, /planning-and-exploration\.md#use-upstream-openspec-explore/u);
+  assert.match(skill, /When conversational investigation would materially improve/u);
+  assert.match(skill, /planning-and-exploration\.md#choose-explore-evidence-controls-or-both/u);
+  assert.doesNotMatch(skill, /installed `openspec-explore`/u);
   assert.match(standard, /duplicates or materially strengthens one[\s\S]*enhancement/u);
   assert.match(standard, /If several objectives credibly fit[\s\S]*stop/u);
   assert.match(standard, /packet never promotes itself/u);

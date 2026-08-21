@@ -42,10 +42,9 @@ not load it merely because it is listed.
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
   and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   documentation plan and stable evidence/acceptance obligations.
-- The planning standard's [upstream Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore)
+- The planning standard's [Explore and evidence activation](../../../.openspec-kit/standards/planning-and-exploration.md#choose-explore-evidence-controls-or-both)
   and [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
-  plus installed `openspec-explore`: necessary pre-authoring exploration and
-  the pre-write owner gate.
+  for necessary pre-authoring exploration and the pre-write owner gate.
 - The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
   proportional research and durable decisions alongside the chosen upstream
   exploration and artifact-generation route.
@@ -140,8 +139,9 @@ with these exact values:
      when material uncertainty makes intermediate artifact review useful and
      the agent explains that reason and obtains the owner's confirmation; and
    - if that confirmation is not obtained, use `openspec-propose`.
-   Use `openspec-explore` before the selected authoring path when the outcome
-   needs exploration; Explore does not imply item-by-item authoring or replace
+   Use the planning standard's Explore composition before the selected
+   authoring path when the outcome needs conversational investigation; Explore
+   does not imply item-by-item authoring or replace
    the selected path. Alongside the selected route, apply the complete research
    and decisions standard when facts, ambiguity, risks, or competing approaches
    can materially affect the plan. Let the planning question and that standard

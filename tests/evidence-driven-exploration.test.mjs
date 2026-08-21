@@ -55,22 +55,25 @@ test('freeze, evidence meaning, stopping, and experiment selection are explicit'
 });
 
 test('upstream Explore and six lifecycle consumers remain thin', () => {
-  assert.match(planning, /owns the boundary around exploration/u);
-  assert.match(planning, /research and decisions standard[\s\S]*owns the substantive exploration, evidence, and decision method/u);
+  assert.match(planning, /skill owns ordinary exploratory interaction/u);
+  assert.match(planning, /standard owns\s+only its Governance Kit composition/u);
   for (const heading of [
-    '## Follow exploration from a question to an owned result',
+    '## Choose Explore, evidence controls, or both',
     '## Use upstream OpenSpec Explore',
     '## Confirm a durable write before writing',
   ]) assert.ok(planning.includes(heading), `missing ${heading}`);
-  assert.match(research, /canonical exploration, evidence, and decision method/u);
-  assert.match(research, /does not\s+own the OpenSpec Explore interface, lifecycle authority, planning-write\s+confirmation/u);
-  assert.match(planning, /complete evidence-driven decision method/u);
+  assert.match(research, /canonical evidence and consequential-decision method/u);
+  assert.match(research, /does not own exploratory conversation or project investigation in\s+general/u);
+  assert.match(planning, /may also apply directly in\s+execution, review, or another workflow without activating OpenSpec Explore/u);
   assert.match(planning, /does not edit or expand the\s+installed upstream skill/u);
   assert.match(planning, /narrows\s+the upstream skill's general allowance to create requested OpenSpec artifacts/u);
   assert.match(planning, /Explore creates no artifact and returns proposed content only/u);
   assert.match(planning, /workflow alone obtains any required confirmation, runs mutation\s+admission, emits the state declaration, and writes/u);
   for (const body of Object.values(consumers)) {
     assert.match(body, /research-and-decisions\.md#research-and-decisions/u);
+  }
+  for (const body of Object.values(consumers)) {
+    assert.doesNotMatch(body, /installed `openspec-explore`/u);
   }
   assert.match(consumers.capture, /evidence as capture, roadmap, change, or experiment authority/u);
   assert.match(consumers.roadmap, /evidence\s+supplies neither owner approval nor later lifecycle authority/u);
@@ -80,7 +83,7 @@ test('upstream Explore and six lifecycle consumers remain thin', () => {
   assert.match(consumers.changeReview, /supported within tested conditions/u);
 });
 
-test('the entry point routes each step to one detailed owner', () => {
+test('the entry point composes overlapping capabilities without sequential phases', () => {
   for (const anchor of [
     'research-and-decisions.md#research-proportionally',
     'research-and-decisions.md#develop-credible-choices-from-evidence',
@@ -90,7 +93,10 @@ test('the entry point routes each step to one detailed owner', () => {
     '#confirm-a-durable-write-before-writing',
     '#confirm-protected-planning-meaning-before-writing',
   ]) assert.ok(planning.includes(anchor), `entry point omits ${anchor}`);
-  assert.match(planning, /Explore does not choose the lifecycle route,\s+disposition findings, authorize effects, or create a durable record/u);
+  assert.match(planning, /overlapping capabilities, not consecutive phases or minimum and\s+expanded versions/u);
+  assert.match(planning, /Both conversational investigation and evidence-sensitive decision work/u);
+  assert.match(planning, /direct question already resolved by authoritative project evidence/u);
+  assert.match(planning, /Explore does not choose\s+the lifecycle route, disposition findings, authorize effects, or create a\s+durable record/u);
   assert.match(planning, /lifecycle workflow remains the authority and\s+record owner/u);
 });
 

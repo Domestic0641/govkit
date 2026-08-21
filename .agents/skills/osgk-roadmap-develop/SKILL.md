@@ -35,11 +35,10 @@ not load it merely because it is listed.
   [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
   and [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route):
   scope, challenge, response, correction, and convergence.
-- The planning standard's [upstream Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore),
+- The planning standard's [Explore and evidence activation](../../../.openspec-kit/standards/planning-and-exploration.md#choose-explore-evidence-controls-or-both),
   [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
   and [read-only review composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review),
-  plus installed `openspec-explore`: ordinary authoring exploration and
-  Deep/Adversarial review exploration.
+  for ordinary authoring exploration and Deep/Adversarial review exploration.
 - The [change sufficiency boundary](../../../.openspec-kit/standards/change-boundaries.md#a-sufficient-change),
   [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [observable evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion),

@@ -74,3 +74,55 @@
 - **Result:** Stable reviewed correction. Human Acceptance 1 and explicit
   delivery acceptance remain valid because the correction clarifies navigation
   and an existing authority boundary without changing the accepted method.
+
+## Feedback Item 2: Remove overlapping exploration ownership
+
+- **Source:** Owner feedback after the Feedback Item 1 correction.
+- **Concern:** The installed OpenSpec Explore skill already owns project
+  investigation, premise challenge, option comparison, and risk discovery, so
+  describing a second larger exploration method still created overlapping and
+  apparently arbitrary ownership.
+- **Assessment:** Material usability defect; accepted with response class
+  `local correction`. The overlap is real: the upstream skill owns ordinary
+  exploratory behavior, while the Governance Kit needs only evidence and
+  consequential-decision additions plus lifecycle composition controls.
+- **Owner direction:** The owner approved the disclosed ownership
+  consolidation.
+- **Authorized correction:** Make OpenSpec Explore the sole owner of ordinary
+  exploratory interaction; narrow the research standard to evidence and
+  consequential-decision controls; narrow the planning standard to activation,
+  authority, artifact, and return boundaries; route downstream wrappers through
+  that composition owner; update directly affected tests and records.
+- **Excluded effects:** No generated OpenSpec skill, accepted delta or
+  specification, roadmap meaning, experiment gate, new wrapper skill, phase,
+  implementation behavior, external effect, or completion action.
+- **Return route:** Change Execute -> automatic bounded Change Review. Prior
+  Human Acceptance remains historical evidence; current acceptance is decided
+  only after the corrected surfaces are reviewed.
+
+## Feedback Item 2 bounded Change Review
+
+- **Entry provenance:** Automatic return from the owner-authorized Change
+  Execute correction at checkpoint `77786d4`.
+- **Coverage and rigor:** `bounded`, context-integrated Verification. The exact
+  correction and its dependent structural proof are known; accepted evidence
+  semantics, experiment rules, deltas, roadmap meaning, and generated upstream
+  behavior are unchanged.
+- **Verification:** OpenSpec Explore is now the sole owner of ordinary
+  exploratory interaction. The research standard owns the additional evidence
+  and consequential-decision controls, and the planning standard owns their
+  activation and Governance Kit composition boundary. The activation table
+  distinguishes Explore-only, evidence-only, combined, and direct-evidence
+  paths without describing sequential phases. Four downstream workflows enter
+  Explore through that canonical boundary and still consume the research
+  standard for evidence duties.
+- **Finding disposition:** Feedback Item 2 is resolved. No new material Review
+  Finding results from the bounded pass.
+- **Response class:** `no change` after correction; no further implementation,
+  plan, or strategy correction.
+- **Roadmap impact:** `no roadmap change`.
+- **Acceptance impact:** Human Acceptance 1 remains valid for its exercised
+  evidence-method condition because no evidence or decision control changed.
+  The corrected delivery still requires explicit post-review owner acceptance
+  before Change Complete.
+- **Result:** Stable reviewed correction awaiting owner acceptance.

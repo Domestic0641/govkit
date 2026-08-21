@@ -37,9 +37,9 @@ checkpoint, and optional Kit draft-PR route.
   - for a consequential, ambiguous, or option-rich opportunity, investigate
     further, brainstorm, compare credible approaches, and examine architecture
     or phasing.
-- When deeper research would materially improve the proposal, compose installed
-  `openspec-explore` under the planning standard's
-  [read-only Explore rules](../../../.openspec-kit/standards/planning-and-exploration.md#use-upstream-openspec-explore).
+- When conversational investigation would materially improve the proposal,
+  use the planning standard's
+  [Explore and evidence activation rules](../../../.openspec-kit/standards/planning-and-exploration.md#choose-explore-evidence-controls-or-both).
 - Preserve useful research in `improvement.md` or the optional support brief.
 - When sources materially shape the opportunity, preserve their role and
   influence on the premise, option set, rejection, or recommendation. Keep

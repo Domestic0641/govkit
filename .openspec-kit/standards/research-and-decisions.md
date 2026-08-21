@@ -5,13 +5,15 @@ developing ideas, or when facts, ambiguity, risks, or competing approaches can
 change an objective, architecture, sequence, scope, change boundary, or proof
 of success.
 
-This is the canonical exploration, evidence, and decision method. It owns how
-to frame a decision, develop credible choices, select and validate evidence,
-preserve evidence meaning, and decide when to stop or experiment. It does not
-own the OpenSpec Explore interface, lifecycle authority, planning-write
-confirmation, or the artifact that records a result; those remain with the
-[planning and exploration boundary](planning-and-exploration.md#follow-exploration-from-a-question-to-an-owned-result)
-and the governing lifecycle workflow.
+This is the canonical evidence and consequential-decision method. It owns how
+to frame an evidence-sensitive decision, develop credible choices, select and
+validate evidence, preserve evidence meaning, and decide when to stop or
+experiment. It strengthens ordinary exploratory work when those controls are
+needed, but does not own exploratory conversation or project investigation in
+general. The installed OpenSpec Explore skill owns that interaction; the
+[planning and exploration composition](planning-and-exploration.md#choose-explore-evidence-controls-or-both)
+owns its Governance Kit boundary; and the governing lifecycle workflow owns
+authority, write confirmation, and the artifact that records a result.
 
 ## Research proportionally
 
@@ -57,10 +59,10 @@ questions, or no further research.
 
 ## Develop credible choices from evidence
 
-Scale exploration to the consequence, uncertainty, and reversibility of the
-decision. Frame the problem, affected audience, desired outcome, and material
-premise before narrowing. A direct, reversible decision may need only its
-project basis and conclusion. A consequential or ambiguous decision develops
+Scale decision development to the consequence, uncertainty, and reversibility
+of the decision. Frame the problem, affected audience, desired outcome, and
+material premise before narrowing. A direct, reversible decision may need only
+its project basis and conclusion. A consequential or ambiguous decision develops
 only the credible alternatives that evidence can distinguish, including the
 existing or no-action baseline, build versus reuse, and minimal versus durable
 routes when they genuinely fit.

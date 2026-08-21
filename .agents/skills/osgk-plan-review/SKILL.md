@@ -42,8 +42,8 @@ not load it merely because it is listed.
 - The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
   canonical confirmation content when Stage 2's completed assessment triggers
   that rule.
-- The planning standard's [read-only Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)
-  and installed `openspec-explore`: Deep and Adversarial Stage 1.
+- The planning standard's [read-only Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review):
+  Deep and Adversarial Stage 1.
 - The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
   evidence and experiment claims that can affect plan stability.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
@@ -98,7 +98,7 @@ with these exact values:
    a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` Focused, Deep, or
    Adversarial review uses isolated read-only Stage 1. Deep and Adversarial
-   require read-only `openspec-explore`.
+   require the planning standard's read-only Explore composition.
 3. For automatic isolation apply the shared contained-packet procedure. It
    resolves the current presiding configuration through the profile standard
    immediately before mapping and packet freeze, then dispatches exactly one
