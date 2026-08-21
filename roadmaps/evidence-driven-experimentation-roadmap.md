@@ -42,21 +42,31 @@
 ### 1. Establish proportional evidence-driven exploration
 
 - **Status:** Ready
-- **Outcome:** One thin, project-neutral research contract distinguishes
-  hypothesis development from testing, preserves evidence meanings and limits,
-  and requires a proportional decision gate before an experiment is selected.
+- **Outcome:** One thin, project-neutral exploration contract scales creative
+  problem, audience, desired-outcome, and alternative development to the
+  decision; grounds them in applicable project evidence and, when material,
+  current external evidence; distinguishes hypothesis development from testing;
+  preserves evidence meanings and limits; and requires a proportional decision
+  gate before an experiment is selected.
 - **Primary real use scenario:** Apply the method to a consequential project
-  idea and show that it selects the cheapest faithful evidence, records the
-  decision a result can change, and either stops or escalates based on a
-  predeclared practical-value signal.
+  idea, challenge its premise, and develop only the credible alternatives that
+  a material choice warrants. When relevant, compare the existing or no-action
+  baseline, build versus reuse, and minimal versus durable routes; narrow them
+  through applicable evidence rather than preference. If an experiment remains
+  warranted, select the cheapest faithful evidence, record the decision its
+  result can change, and stop or escalate from a predeclared practical-value
+  signal.
 - **Dependencies:** None.
-- **Why now:** Apparatus rigor cannot make an experiment worthwhile. The Kit
-  must first decide whether experimentation is justified and how much total
-  effort its plausible results can earn.
-- **Boundaries:** Do not create a mandatory research phase, universal artifact,
-  numeric confidence score, evidence registry, isolated worker, experiment
-  apparatus, telemetry authority, or automatic promotion into roadmap or
-  change scope.
+- **Why now:** Apparatus rigor cannot make an experiment worthwhile, and the
+  first plausible solution is not necessarily the right response. The Kit must
+  first develop and narrow credible responses proportionately, then decide
+  whether experimentation is justified and how much total effort its plausible
+  results can earn.
+- **Boundaries:** Do not require a brainstorming ceremony, fixed option count,
+  unsupported novelty, or creativity detached from evidence. Do not create a
+  mandatory research phase, universal artifact, numeric confidence score,
+  evidence registry, isolated worker, experiment apparatus, telemetry
+  authority, or automatic promotion into roadmap or change scope.
 
 ### 2. Establish experiment readiness and resilient recovery
 

@@ -10,6 +10,7 @@ contains the completed V1 target-specific baseline.
 - [Mechanical lifecycle synchronization](archive/2026-08-10-v1-roadmap-review-mechanical-lifecycle-sync.md) — preserves the owner-directed roadmap pointer ownership correction and its bounded review at roadmap checkpoint `5db4384`.
 - [Improvement-proposal intake correction](archive/2026-08-10-v1-roadmap-review-improvement-intake-correction.md) — preserves the owner-approved Future Ideas replacement strategy and bounded review routed from Change Review checkpoint `b7466c1`.
 - [Evidence-driven experimentation roadmap](archive/2026-08-21-evidence-driven-experimentation-review.md) — preserves the complete three-item roadmap authoring, two proposal adoptions, automatic Focused review, accepted link-integrity finding, owner-approved correction, bounded recheck, validation, and limitations at immutable roadmap checkpoint `b86425f`.
+- [Evidence-driven experimentation Item 1 creative-exploration correction](archive/2026-08-21-evidence-driven-experimentation-item-1-creative-exploration-review.md) — preserves the owner-confirmed proportional creative-exploration correction, automatic bounded Focused review, accepted evidence-source wording finding, same-run correction, bounded Verification, validation, and limitations at immutable roadmap checkpoint `93cdbc6`.
 
 Future closure moves the complete episode text without semantic rewriting to a
 stable file under `archive/`, adds its immutable checkpoint here, and updates
