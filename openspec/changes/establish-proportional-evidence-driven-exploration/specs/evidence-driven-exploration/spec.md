@@ -12,6 +12,17 @@ evidence when material, distinguish facts, assumptions, recommendations, owner
 decisions, and unresolved points, and narrow credible responses through evidence
 rather than preference.
 
+When external knowledge can materially expand or challenge the option set, it
+SHALL select source classes proportionately to the question. Applicable sources
+MAY include official documentation, standards, source code, and changelogs for
+normative or upstream behavior; independent empirical research for effects
+within studied conditions; and user or practitioner evidence such as user
+research, issue trackers, technical forums, and communities for lived needs,
+failure modes, edge cases, and emerging approaches. It SHALL treat each source
+according to its role in idea discovery, factual support, practice signals,
+user evidence, or counterevidence and preserve which material premise,
+alternative, rejection, or recommendation the source affected.
+
 It SHALL consider the existing or no-action baseline, build versus reuse, and
 minimal versus durable routes when those are credible alternatives. It SHALL NOT
 require a brainstorming ceremony, fixed option count, unsupported novelty,
@@ -27,7 +38,54 @@ universal external research, or creativity detached from evidence.
 
 #### Scenario: External evidence is material
 - **WHEN** current external tools, standards, research, or practice can materially change the decision
-- **THEN** exploration uses proportional current primary evidence and records its date or version, applicability, and limitations
+- **THEN** exploration inspects proportional current sources matched to the claim and records their identity, date or version, role, applicability, limitations, and material influence on the decision
+
+#### Scenario: External sourcing reshapes the option set
+- **WHEN** relevant external sources expose a credible approach, baseline, failure mode, or counterexample absent from the initial alternatives
+- **THEN** exploration adds, changes, or rejects the affected alternative before narrowing and preserves the source's decision influence
+
+#### Scenario: Practitioner report generates a hypothesis
+- **WHEN** a technical forum, issue, community report, or other practitioner source describes a potentially relevant failure or approach
+- **THEN** exploration treats the report as evidence of that reported experience and a hypothesis source, not as general technical truth or local proof
+
+### Requirement: External evidence is validated claim-relatively
+Exploration SHALL validate material external evidence proportionately by
+checking that the source was actually inspected, its provenance and relevant
+date or version, direct fit to the claim, quality and independence when
+consequence or dispute warrants corroboration, counterevidence, and
+applicability to the project's version, environment, audience, and constraints.
+For a material externally retrieved source, it SHALL retain a re-inspectable
+locator and access date in addition to the source's relevant publication date
+or version when available. It SHALL NOT impose retrieval metadata on stable
+local evidence or immutable identifiers merely for ceremony.
+
+External evidence SHALL establish only the external fact, observation, or
+bounded inference it directly supports. When a decision depends on current
+project behavior, compatibility, feasibility, compliance, or outcome effect,
+exploration SHALL obtain the cheapest faithful project evidence or authorized
+local validation before representing the claim as locally supported. If local
+validation is unavailable or unauthorized, it SHALL preserve the external
+basis, applicability assessment, and unresolved local limitation.
+
+#### Scenario: External source is sufficient for an external fact
+- **WHEN** the decision depends only on what a current authoritative standard, upstream source, or documented version states
+- **THEN** exploration treats the inspected source as sufficient for that bounded external fact without requiring a local experiment and preserves its identity and applicability limit
+
+#### Scenario: Material web source must be re-inspectable
+- **WHEN** a retrieved external page materially changes a premise, alternative, rejection, recommendation, or local-validation need
+- **THEN** exploration records its re-inspectable locator, access date, relevant publication date or version when available, decision role, and limitation
+
+#### Scenario: External conditions do not match the project
+- **WHEN** a credible source concerns a different version, environment, audience, or material constraint
+- **THEN** exploration does not represent the claim as locally supported without a reasoned applicability bridge and proportionate local evidence
+
+#### Scenario: Practitioner hypothesis is not locally reproduced
+- **WHEN** a practitioner report supplies a relevant failure hypothesis but authorized local inspection does not reproduce it or cannot test it
+- **THEN** exploration records the external report and local result or limitation separately and leaves the local claim unresolved
+
+#### Scenario: Local validation lacks authority
+- **WHEN** establishing local applicability would require access, collection, people, systems, or external effects outside current permission
+- **THEN** exploration stops at the qualified external basis and records the unvalidated local claim without treating evidence value as authority
 
 ### Requirement: Exploratory and confirmatory meanings remain distinct
 The contract SHALL distinguish hypothesis development from hypothesis testing.

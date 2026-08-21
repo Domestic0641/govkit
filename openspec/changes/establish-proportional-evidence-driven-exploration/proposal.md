@@ -11,11 +11,13 @@ experiment-readiness controls or test a real experimental subject.
 
 - Establish one thin evidence-driven exploration contract that scales problem,
   audience, desired-outcome, and alternative development to the decision and
-  grounds them in applicable project evidence and material current external
-  evidence.
+  uses applicable project evidence and proportionate current external sources
+  to discover, challenge, and narrow credible responses when they can
+  materially change the option set.
 - Distinguish hypothesis development from hypothesis testing; preserve evidence
-  provenance, meaning, reuse limits, counterevidence, uncertainty, and the
-  difference between implementation proof and outcome evidence.
+  provenance, source role, claim fit, applicability, local-validation need,
+  reuse limits, counterevidence, uncertainty, and the difference between
+  external support, local behavior, implementation proof, and outcome evidence.
 - Require a proportional experiment-decision gate that identifies the practical
   decision, plausible value, cheapest faithful evidence, total expected effort,
   escalation signal, and stop condition before an experiment is selected.
@@ -117,16 +119,22 @@ conflict returns through Change Update and Plan Review.
 ### Automated Evidence 2: Exploration and experiment selection remain proportional and honest
 
 - **Check:** Run focused fixture-backed scenarios for the direct-evidence fast
-  path, consequential alternative development, material external evidence,
-  pre-testing claim freeze, development-evidence reuse, implementation proof
-  without value proof, unauthorized evidence, and experiment rejection and
-  selection.
+  path; externally sourced alternative development; official, empirical, and
+  practitioner source roles; source and local-version mismatch; external-fact
+  sufficiency; material retrieved-source locator and access-date traceability;
+  forum-originated hypothesis reproduction or limitation;
+  pre-testing claim freeze; development-evidence reuse; implementation proof
+  without value proof; unauthorized local validation; and experiment rejection
+  and selection.
 - **Expected result:** Simple work stays concise; material choices develop and
-  narrow credible alternatives; testing without a pre-result freeze remains
-  exploratory; evidence meaning and limitations survive lifecycle handoffs;
-  unauthorized observation stops; and experiments proceed only when they are
-  the cheapest faithful evidence for a practical decision whose plausible
-  value can earn total effort.
+  narrow credible alternatives through sources matched to the question;
+  retained records show which premise or alternative a material source changed
+  and keep material retrieved sources re-inspectable and freshness-bounded;
+  external evidence proves only its claim-relative external basis unless local
+  applicability or behavior is proportionately validated; testing without a
+  pre-result freeze remains exploratory; unauthorized observation stops; and
+  experiments proceed only when they are the cheapest faithful evidence for a
+  practical decision whose plausible value can earn total effort.
 
 ### Automated Evidence 3: The plan and repository remain coherent
 
@@ -134,7 +142,7 @@ conflict returns through Change Update and Plan Review.
   review, documentation, distribution, and test-inventory checks, then the full
   project test command; inspect delta applicability with OpenSpec 1.8.0; run
   strict OpenSpec validation and `git diff --check`.
-- **Expected result:** Every focused and full check passes; all eleven added
+- **Expected result:** Every focused and full check passes; all twelve added
   requirements remain archive-applicable without accepted-scenario loss; the
   complete task ledger is delivered; and no unrelated roadmap, packet,
   experiment, generated workflow, or accepted behavior is changed directly.
@@ -143,9 +151,10 @@ conflict returns through Change Update and Plan Review.
 
 - **Observation or decision:** After independent delivery review, the owner
   applies the method to one real consequential project idea and judges whether
-  it challenges the premise, develops credible evidence-grounded alternatives,
-  narrows them usefully, makes any experiment decision practical, and keeps the
-  process proportionate to the decision.
+  it challenges the premise, uses relevant external and project sources to add,
+  change, or reject credible alternatives, distinguishes external support from
+  local proof, narrows the choices usefully, makes any experiment decision
+  practical, and keeps the process proportionate to the decision.
 - **Expected result:** The owner finds the result more decision-useful than an
   unstructured first-solution discussion, with evidence meanings and limits
   clear and without mandatory ceremony. A negative or inconclusive observation

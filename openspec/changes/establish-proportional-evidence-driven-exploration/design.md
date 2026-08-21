@@ -6,7 +6,9 @@ proportional research and source-qualified decisions, and lifecycle-specific
 records for improvement, strategy, planning, delivery evidence, and review.
 They do not yet form the complete item-1 contract: creative problem and
 alternative development are only implicit, exploratory and confirmatory
-meanings are not carried consistently across consumers, and no shared gate asks
+meanings are not carried consistently across consumers, external sources can
+validate a selected response without observably helping develop the option set,
+external support can be mistaken for local proof, and no shared gate asks
 whether an experiment's plausible practical result earns its total effort.
 
 The archived enhanced-project-exploration packet and support brief provide
@@ -24,7 +26,8 @@ harness portability to later or separate owners.
 **Goals:**
 
 - Give one canonical standard ownership of proportional creative exploration,
-  evidence modes and meanings, stopping, and experiment selection.
+  source-shaped alternative development, evidence modes and meanings,
+  claim-relative validation, stopping, and experiment selection.
 - Compose upstream Explore unchanged and preserve lifecycle-specific authority,
   artifacts, and decisions through thin consumer integrations.
 - Make the method light for direct, reversible decisions and sufficiently
@@ -70,7 +73,9 @@ The shared flow is:
 ```text
 frame problem, audience, outcome, and decision
   -> develop credible explanations and responses
-  -> narrow through applicable evidence
+  -> use applicable project and external sources to expand or challenge them
+  -> qualify external claims for source role and local applicability
+  -> narrow through the resulting evidence
   -> freeze claim and decision-relevant evidence need when warranted
   -> select cheapest faithful next evidence
   -> if that method is an experiment, apply the practical-value gate
@@ -84,6 +89,40 @@ numeric score. A simple correction may finish after direct inspection; material
 ambiguity may require alternatives and a frozen claim; only a decision whose
 plausible results earn the full cost may reach an experiment.
 
+### Match source discovery and validation to the decision
+
+When external knowledge can materially change the option set, the canonical
+method selects source classes for the claim rather than applying a fixed search
+checklist. Official documentation, standards, source, and changelogs establish
+normative or implemented upstream behavior; independent empirical work informs
+effects within studied conditions; and user or practitioner evidence such as
+research, issue trackers, technical forums, and communities exposes lived
+needs, failure modes, edge cases, and emerging approaches. A source may play an
+idea-discovery, factual-support, practice-signal, user-evidence, or
+counterevidence role. Its retained record identifies the inspected source and
+the premise, alternative, rejection, or recommendation it materially affected.
+For material retrieved sources, the record also keeps a re-inspectable locator
+and access date so later review can distinguish source publication or version
+from the retrieval window. Stable local files and immutable identifiers do not
+acquire an artificial access-date requirement.
+
+Source validation remains claim-relative. The method checks provenance and
+freshness, direct claim fit, quality and independence where consequence or
+dispute warrants corroboration, and applicability to the project's version,
+environment, audience, and constraints. External evidence can establish what a
+standard states, what a vendor documents, what a study observed, or what a
+practitioner reported. It cannot by itself establish current project behavior,
+compatibility, feasibility, compliance, or outcome effect. Those local claims
+need the cheapest faithful project inspection, executable check, prototype, or
+authorized observation; if that validation is unavailable or unauthorized,
+the record retains the external basis and unresolved local limitation.
+
+A universal source hierarchy, citation quota, mandatory web search, and
+standalone research artifact were rejected. Source quality depends on the
+claim: a forum is weak authority for an API contract but may be direct evidence
+of one practitioner's failure and a useful hypothesis source. Proportionality
+therefore governs both discovery breadth and validation depth.
+
 ### Preserve evidence meaning instead of one confidence value
 
 Durable records distinguish direct observations, mechanically derived facts,
@@ -92,6 +131,10 @@ observations, inferences or predictions, and unresolved uncertainty when that
 distinction affects a claim. Development evidence reused for testing carries an
 explicit limitation. Assessment uses four bounded results: `supported within
 tested conditions`, `contradicted`, `inconclusive`, or `superseded`.
+
+When the distinction affects the decision, an external claim is also kept
+separate from reasoned local applicability, local reproduction, and local
+observation. These meanings may support one another but are not interchangeable.
 
 A universal score was rejected because evidence types answer different
 questions and apparent precision can hide applicability limits. A mandatory
@@ -130,10 +173,13 @@ item 2 remains responsible for reusable readiness and recovery behavior.
 
 Automated evidence will check strict OpenSpec validity, delta applicability,
 canonical ownership, thin consumer references, absence of prohibited new
-surfaces, relevant links, and representative text-level decision cases. A real
-use exercise will apply the method to one consequential project idea and ask
-the owner to judge premise challenge, credible-alternative quality, decision
-usefulness, and process burden.
+surfaces, relevant links, and representative text-level decision cases. Those
+cases include externally shaped alternatives, mismatched source conditions,
+retrieved-source traceability, practitioner hypotheses, external facts that
+need no local reproduction, and local claims that do. A real-use exercise will
+apply the method to one consequential project idea and ask the owner to judge
+premise challenge, source influence on credible alternatives, external-versus-
+local evidence clarity, decision usefulness, and process burden.
 
 The real-use result is a Human Acceptance obligation after independent delivery
 review. Automated checks may prove that the contract is coherent and invoked;
@@ -146,8 +192,9 @@ being relabeled as success.
 ### Canonical method
 
 - **Audience and lasting need:** Agents using or maintaining the kit need one
-  enduring source for proportional creative exploration, evidence meaning,
-  pre-testing freeze, stopping, and experiment selection.
+  enduring source for proportional creative exploration, source-shaped
+  alternatives, claim-relative external and local evidence meaning, pre-testing
+  freeze, stopping, and experiment selection.
 - **Owner and location:**
   `.openspec-kit/standards/research-and-decisions.md`; UPDATE.
   `.openspec-kit/standards/planning-and-exploration.md`; UPDATE only the
@@ -243,6 +290,15 @@ acceptance changed; sequence inseparable writes rather than overwriting them.
 - **[Risk] “Creative” alternatives become unsupported novelty.** → Ground
   divergent development in the actual decision, project evidence, credible
   mechanisms, and applicable external evidence before narrowing.
+- **[Risk] Source breadth becomes a ritual or popularity contest.** → Select
+  source classes by the decision and claim, require no quota or universal
+  browse, and retain the material influence and limitation rather than source
+  count.
+- **[Risk] A credible external source is mistaken for local proof.** → Preserve
+  external support, applicability reasoning, local reproduction, and local
+  observation separately; require the cheapest faithful local check for local
+  behavior or outcome claims and retain an unresolved limitation when it cannot
+  be authorized.
 - **[Risk] Consumers duplicate the method and drift.** → Keep consumer edits
   thin, search for copied gate fields, and make the shared standard the only
   procedural owner.
@@ -262,11 +318,14 @@ acceptance changed; sequence inseparable writes rather than overwriting them.
 ## Migration Plan
 
 1. Extend the canonical research standard and its upstream Explore composition
-   link, including the proportional pre-testing freeze, without changing
+   link with source-shaped option development, claim-relative external and
+   local validation, and the proportional pre-testing freeze, without changing
    generated integration.
 2. Add thin references and local responsibilities to the six consumer skills.
-3. Update accepted specifications and focused tests, then search for duplicated
-   method text, prohibited new surfaces, stale links, and accidental authority.
+3. Update accepted specifications and focused tests, including representative
+   source roles, source influence, applicability mismatches, local-validation
+   needs, and authority stops; then search for duplicated method text,
+   prohibited new surfaces, stale links, and accidental authority.
 4. Run strict OpenSpec validation, delta applicability inspection, focused
    repository tests, documentation checks, and `git diff --check`.
 5. Prepare the real consequential-idea scenario and record its automated setup

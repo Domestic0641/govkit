@@ -309,3 +309,318 @@ stable for separately invoked Change Execute.
   reconsideration input.
 
 No evidence or acceptance result is recorded by this preview.
+
+## Human Plan Input: source-shaped ideas and external-source validation
+
+### Input and evidence
+
+On 2026-08-21 the owner asked whether item 1 sufficiently covers sourcing ideas
+from web sources, technical forums, best-practice material, independent papers,
+and similar sources, and whether that behavior is observable. The owner then
+asked whether external sources are sufficient evidence by themselves or need
+local proof. After a read-only assessment, the owner selected “Update plan with
+both additions (Recommended),” authorizing the sourcing-observability and
+claim-relative validation corrections described in that assessment and a
+Change Update -> Plan Review sequence.
+
+The assessment inspected the current plan and canonical research standard and
+consulted these external sources on 2026-08-21:
+
+- BMAD Method's official Deep Recon documentation describes decision-shaped
+  market, domain, technical, competitive, user-voice, and academic-literature
+  research; retrieved-source citations, freshness, verification, and durable
+  research output: <https://docs.bmad-method.org/explanation/deep-recon/>.
+- BMAD Method's official brainstorming documentation says its facilitator
+  elicits ideas from the user rather than supplying them, making its research
+  workflow a distinct source of external evidence:
+  <https://docs.bmad-method.org/explanation/brainstorming/>.
+- The Design Council's official Double Diamond guidance asks discovery to
+  involve affected people and development to seek inspiration elsewhere and
+  co-design different answers:
+  <https://www.designcouncil.org.uk/resources/the-double-diamond/>.
+- The GOV.UK Service Manual embeds user research across lifecycle phases and
+  exposes explicit research, observation, interview, analysis, and sharing
+  methods: <https://www.gov.uk/service-manual/user-research>.
+
+These sources establish documented framework behavior and useful comparison,
+not empirical proof that BMAD or any one framework improves this project's
+outcomes. The project plan and existing standard already required proportional
+external research, primary evidence, provenance, applicability, and
+limitations. The material gap was narrower: they did not require an observable
+record that external sourcing added, changed, or rejected a premise or
+alternative, and they did not explicitly prevent a credible external source
+from being treated as proof of local behavior or value.
+
+### Stage 2 assessment and disposition
+
+Stage 2 records `accept` and classifies the input as one bounded `plan
+correction`. The corrected plan requires proportional source discovery when
+external knowledge can materially change the option set; assigns sources
+claim-relative roles; preserves their material influence; and distinguishes
+external facts and observations from applicability reasoning, local
+reproduction, and local observation. Local behavior, compatibility,
+feasibility, compliance, and outcome claims require the cheapest faithful
+authorized project evidence or an explicit unresolved limitation.
+
+The correction preserves the selected item-1 outcome, one canonical shared
+method, six thin consumers, proportional depth, existing record owners,
+experiment gate, roadmap sequence, implementation paths, and authority stops.
+It adds no source quota, universal browse, mandatory research phase or
+artifact, evidence registry, worker, external action, experiment, roadmap
+effect, or independent outcome.
+
+### Qualified Change Update packet
+
+- **Target:** `establish-proportional-evidence-driven-exploration`.
+- **Classification:** One plan correction for source-shaped option development
+  and claim-relative external-source validation.
+- **Authority:** The owner's exact 2026-08-21 selection quoted above, following
+  the concrete assessment of both corrections and their Update-to-Plan-Review
+  route.
+- **Affected existing paths:** `proposal.md`, `design.md`, `tasks.md`, all seven
+  existing delta specification paths, and this `plan-review.md` record.
+- **Direct consequences:** Material source discovery becomes observable in the
+  owning decision record; external support is kept separate from local proof;
+  every lifecycle consumer receives only the local duty needed to preserve or
+  assess those meanings; proof and Human Acceptance exercise both additions.
+- **Preserved meaning and effects:** The protected outcome, roadmap fit,
+  architecture, consumer set, implementation boundary, non-goals, permissions,
+  failure and recovery boundaries, and experiment-selection behavior remain
+  unchanged. The roadmap receives no correction.
+- **Validation and evidence dependencies:** Schema-reported paths and action
+  context; current shared research, planning, evidence, documentation, review,
+  and operations standards; seven accepted capability counterparts; OpenSpec
+  1.8.0 delta inventory and strict validation; focused documentation and
+  structure checks; exact source links above; and `git diff --check`.
+- **Invalidated proof:** Prior completeness of source-shaped alternative
+  development, source-role observability, external/local evidence separation,
+  representative fixture coverage, and the corresponding Human Acceptance
+  observation.
+- **Preserved proof:** Roadmap alignment, one-change sufficiency, shared-method
+  ownership, six-consumer boundary, no-new-skill architecture, authority stops,
+  and unrelated evidence and acceptance claims.
+- **Return route:** Change Update -> automatic bounded Plan Review. Execution
+  remains unauthorized until the corrected plan is stable.
+- **Limitations:** The correction plans behavior and proof; it records no
+  implementation, local source-validation result, decision-quality outcome,
+  delivery review, or Human Acceptance.
+
+## Change Update: source discovery and validation correction
+
+Change Update applied the qualified packet across the existing planning
+artifacts. `proposal.md` now makes source influence and external-versus-local
+proof part of Automated Evidence 2 and Human Acceptance 1. `design.md` assigns
+source roles by claim, separates external support from local proof, rejects
+fixed search ceremony, and maps the resulting risks and validation approach.
+The canonical capability and six consumer deltas make the behavior normative
+without copying the complete method into lifecycle consumers. `tasks.md` adds
+representative source-role, mismatch, sufficiency, reproduction, limitation,
+authority-stop, and real-use evidence.
+
+No roadmap, implementation, accepted specification, external state, or
+execution-owned evidence changed. The prior reviewed plan checkpoint `42e9920`
+has dependent commit `f4b9bb6`, so amendment is unsafe; Operations requires one
+explicitly linked consolidated `update:` successor for this correction and its
+automatic bounded Plan Review.
+
+### Change Update validation
+
+- The fresh installed preflight resolved OpenSpec 1.8.0, a healthy Doctor,
+  `spec-driven` schema, complete package templates, and passed change-dependent
+  Status, Apply Instructions, and Archive Instructions checks.
+- Status reports the same repo-local root and action context, all four schema
+  artifact groups complete, and the exact eleven changed planning paths.
+- The structured delta inventory reports twelve `ADDED` requirements across
+  the same seven capability paths. Direct comparison found no operation other
+  than `ADDED`, no requirement-title collision with accepted counterparts, no
+  accepted scenario replacement, and no reason for `skip_specs`.
+- Strict validation passes for this change and for all current OpenSpec
+  artifacts. Every retained change JSON file parses and `git diff --check`
+  passes.
+- Focused improvement-organization, OpenSpec-documentation,
+  toolkit-documentation, and planning-project-evidence suites pass 14 of 14
+  tests.
+- In-context writing review finds the corrected proposal, design, twelve
+  requirements, 43 scenarios, tasks, and review record coherent across reader,
+  system, and maintainer lenses. The full method remains in the canonical
+  standard plan; consumers contain only their local obligations; terminology,
+  links, historical eleven-requirement statements, and current twelve-
+  requirement statements are distinguishable and consistent.
+
+## Bounded Plan Review: source discovery and validation correction
+
+### Preflight
+
+- **Entry provenance:** Automatic return from Change Update.
+- **Immutable correction base:** `f4b9bb6aef0e6f167659aee719f24b91cfb258d8`.
+- **Working checkpoint:** `e81625546f0e49365c5c580882f4826174bc9937`
+  (tree `4d4c894414e6aea009b659704581257eed9e76a9`).
+- **Target-specific review baseline:** Stable independently reviewed plan at
+  `42e9920`, which is an ancestor of the working checkpoint.
+- **Implemented input:** Human Plan Input: source-shaped ideas and external-
+  source validation.
+- **Changed paths:** The proposal, design, tasks, all seven existing delta
+  specifications, and this review record; eleven paths total.
+- **Coverage:** `bounded`. Every surface and direct effect is named; the
+  protected outcome, roadmap relationship, architecture, consumer set,
+  implementation paths, permissions, non-goals, and later-item sequence remain
+  stable. Only source-shaped option development, source validation, proof, and
+  acceptance assumptions require recheck.
+- **Rigor and mode:** Focused challenge in the presiding context. The change is
+  reversible and directly inspectable but affects evidence semantics across
+  every lifecycle consumer. Bounded automatic Plan Review dispatches no
+  isolated reviewer.
+- **Overlap:** The working tree was clean at entry. The intervening archived
+  OpenSpec-preflight completion changes no item-1 planning or evidence
+  dependency. No active work shares the changed planning paths.
+- **OpenSpec state:** Fresh preflight `ready`, OpenSpec 1.8.0, healthy Doctor,
+  `spec-driven`, all artifacts complete, and current strict validation passed.
+- **Limitations:** This review evaluates the corrected plan, not implemented
+  source discovery, local validation, outcome value, delivery, or Human
+  Acceptance.
+
+### Review Finding 4: Retrieved-source traceability is incomplete
+
+- **Source and checkpoint:** Context-integrated Focused Stage 1 at `e816255`;
+  canonical external-evidence requirement, proposal Automated Evidence 2,
+  design source-validation decision, tasks 1.1 and 4.1, and the owner's
+  confirmed validation model.
+- **Claim:** A later reviewer can verify that a material external source was
+  actually inspected and current enough for the claim.
+- **Affected surface:** Canonical source-validation behavior, durable source
+  provenance, focused fixtures, delivery evidence, and Human Acceptance source
+  traceability.
+- **Evidence:** The requirement records source identity and date or version and
+  separately requires actual inspection, but it does not explicitly retain a
+  source locator and access date for retrieved external material. The owner's
+  confirmed validation model named author or publisher, URL, publication or
+  version date, and access date. Without the locator and retrieval date, a
+  volatile web source may be named but not reliably re-inspected or freshness-
+  bounded.
+- **Confidence and limitation:** High confidence from direct text comparison.
+  Stable local files and immutable identifiers need no artificial access-date
+  ceremony; the correction should apply only when an external source is
+  retrieved and the detail is material to later verification.
+- **Suggested remedy:** Require a re-inspectable locator and access date for
+  material retrieved sources, proportionately; map that traceability into the
+  design, Automated Evidence 2, tasks, and delivery evidence without adding a
+  citation quota or universal research artifact.
+
+### Stage 2 assessment and correction route
+
+Stage 2 records `accept` and classifies Review Finding 4 as one exact `plan
+correction`. It closes an observable traceability element already contained in
+the owner's confirmed source-validation result. It preserves every protected
+meaning and exclusion in the Human Plan Input assessment and adds no external
+access, research quota, implementation, roadmap effect, or independent
+outcome.
+
+The qualified Change Update packet affects only `proposal.md`, `design.md`,
+`tasks.md`, `specs/evidence-driven-exploration/spec.md`, and this
+`plan-review.md`. It requires a material retrieved source to retain a
+re-inspectable locator and access date, updates the planned fixture and evidence
+wording, reruns strict validation, twelve-`ADDED` archive applicability,
+focused documentation and planning checks, and `git diff --check`, then returns
+automatically to bounded Plan Review. All six consumer deltas, roadmap meaning,
+architecture, permissions, and unrelated proof remain preserved. Execution
+remains unauthorized.
+
+## Change Update: retrieved-source traceability correction
+
+Change Update implemented Review Finding 4 in the five qualified planning and
+record paths. The canonical requirement now retains a re-inspectable locator,
+access date, and relevant publication date or version for a material retrieved
+source while explicitly avoiding metadata ceremony for stable local evidence
+and immutable identifiers. Proposal proof, design rationale, focused fixtures,
+and delivery-evidence preparation now exercise and preserve the same boundary.
+
+The correction changes no consumer set or local consumer duty, roadmap,
+implementation, accepted specification, external state, permission, or
+acceptance result. It preserves twelve `ADDED` requirements and increases the
+representative scenario inventory from 43 to 44.
+
+Fresh exact-version preflight passed before the correction. Afterward, strict
+change validation, direct archive applicability for twelve `ADDED`
+requirements and 44 scenarios, the four focused suites with 14 of 14 tests,
+exact five-path scope inspection, and `git diff --check` passed.
+
+## Bounded Plan Review return: retrieved-source traceability
+
+### Preflight and Stage 1 verification
+
+- **Entry provenance:** Automatic return from Change Update.
+- **Working checkpoint:** `d8b025e822080c801756b396566706a4fab4ee13`
+  (tree `f29b75b62e50f6a967cf3c1459aaf436df59d0d8`).
+- **Review baseline and coverage:** Stable reviewed plan `42e9920`; `bounded`
+  coverage of Review Finding 4's five qualified paths and direct traceability
+  effect.
+- **Rigor and mode:** Verification in the presiding context. The exact finding
+  is reversible, directly supported, and introduces no credible alternative
+  with material value. No isolated reviewer was dispatched.
+- **Implemented finding:** Review Finding 4.
+- **Invalidated proof:** Only retrieved-source traceability, its focused
+  fixture, delivery-evidence preparation, and related proof wording.
+- **Preserved proof:** The owner-confirmed source-discovery and claim-relative
+  validation correction; all six consumer deltas; roadmap fit; architecture;
+  proportionality; permissions; experiment gate; remaining Automated Evidence
+  and Human Acceptance structure; and all unrelated repository evidence.
+
+Direct inspection confirms that a material retrieved source now retains a
+re-inspectable locator, access date, and relevant publication date or version
+when available. The rule remains claim-relative and explicitly excludes
+metadata ceremony for stable local evidence and immutable identifiers.
+Proposal proof, design rationale, the canonical requirement and scenario,
+focused task coverage, and delivery-evidence preparation express the same
+boundary. The complete method remains canonically owned by the planned
+`research-and-decisions.md` update; no consumer duplicates it. No new material
+finding remains.
+
+### Stage 2 resolution
+
+Stage 2 records `accept resolution` for Review Finding 4. Together with the
+earlier accepted Human Plan Input correction, the plan now requires observable
+source-shaped alternatives, claim-relative source validation, re-inspectable
+material retrieved sources, and proportionate local proof or an honest
+unresolved limit. The corrected plan preserves the item-1 protected outcome and
+roadmap relationship and is stable for separately invoked Change Execute.
+
+### Independent validation and applicability
+
+- Fresh OpenSpec 1.8.0 preflight returned `ready`; Doctor was healthy; Status
+  reported all four artifact groups complete under the repo-local
+  `spec-driven` context; current strict validation passed.
+- Independent structured Show and direct counterpart comparison confirmed
+  twelve `ADDED` requirements across the same seven capability paths, no
+  accepted requirement collision or scenario replacement, and 44 current
+  scenarios. `skip_specs` remains correctly absent.
+- Canonical-ownership inspection found retrieved-source procedure only in the
+  canonical capability plan, with proposal, design, tasks, and review records
+  carrying plan or proof consequences rather than competing consumer methods.
+- The focused improvement-organization, OpenSpec-documentation,
+  toolkit-documentation, and planning-project-evidence suites passed 14 of 14
+  tests. Checkpoint diff inspection and `git diff --check` passed.
+- In-context writing review finds the corrected plan complete, consistent, and
+  executable across reader, system, and maintainer lenses. No Fresh Reader is
+  required for this bounded exact-finding return.
+
+### Evidence and acceptance preview
+
+- **Automated Evidence 1** remains responsible for canonical ownership, thin
+  consumers, generated-integration and distribution integrity, and prohibited-
+  surface absence.
+- **Automated Evidence 2** now covers source-shaped alternatives, source roles,
+  material retrieved-source traceability, source/project mismatches, external-
+  fact sufficiency, practitioner hypotheses, local validation or limitation,
+  evidence meaning, authority stops, and proportional experiment selection.
+- **Automated Evidence 3** remains responsible for focused and full repository
+  coherence, completed tasks, strict validation, archive applicability, and
+  unrelated-effect absence.
+- **Human Acceptance 1** remains pending until after independent delivery
+  review. The owner must judge whether real sources materially improve premise
+  challenge and alternatives, whether external support and local proof remain
+  clear, whether the decision becomes more useful, and whether the process is
+  proportionate. No plan review result substitutes for that observation.
+
+No implementation, external research run, local-validation result, outcome
+claim, delivery review, Human Acceptance, roadmap transition, push, or
+publication is recorded by this stable plan review.
