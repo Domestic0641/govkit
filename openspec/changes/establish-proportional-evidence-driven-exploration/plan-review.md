@@ -624,3 +624,185 @@ roadmap relationship and is stable for separately invoked Change Execute.
 No implementation, external research run, local-validation result, outcome
 claim, delivery review, Human Acceptance, roadmap transition, push, or
 publication is recorded by this stable plan review.
+
+## Human Plan Review: reflective evidence-driven self-review
+
+### Preflight and evidence question
+
+- **Entry provenance:** Human. On 2026-08-21 the owner requested a review of
+  the complete plan using the research, evidence, and exploration rules
+  described by the plan itself and proposed treating that reflective review as
+  evidence of the plan's validity against its stated goals.
+- **Decision:** Whether the current plan remains Apply-ready or needs a plan or
+  roadmap correction before Change Execute.
+- **Target and baseline:** The roadmap-linked complete plan at clean checkpoint
+  `7e32f0fcd5beec0b13ea4d0cbedf86abd9f827e0` (tree
+  `864d980e3439d25099e2c20b304501bf66945075`). The same checkpoint contains the
+  stable bounded Plan Review return for source discovery, claim-relative
+  validation, and retrieved-source traceability; `42e9920` remains its earlier
+  independently reviewed plan ancestor.
+- **Coverage:** `bounded`. No planning artifact changed after the current
+  reviewed checkpoint. The human request re-examines the complete target only
+  where reflective use, refreshed external evidence, credible alternatives,
+  proof meaning, or stated-goal validity could invalidate the prior result.
+- **Rigor and mode:** Deep challenge in the presiding context. The plan is
+  cross-lifecycle and alternative-rich enough to warrant Deep rigor, while
+  human entry requires context-integrated Stage 1. Read-only upstream OpenSpec
+  Explore was composed in this context; no isolated reviewer was dispatched.
+- **Cheapest faithful evidence:** Direct inspection of the current plan,
+  accepted behavior, shared standards, roadmap, review history, archived
+  exploration packet, current OpenSpec 1.8.0 state, and relevant repository
+  test architecture. Current external primary or first-party sources were
+  refreshed only where they could challenge the option set, upstream boundary,
+  or evidentiary meaning.
+- **Stop condition:** Stop research when the no-action, shared-standard-only,
+  selected thin-integration, and dedicated-workflow alternatives can be
+  compared against every stated goal and further sourcing is unlikely to
+  change the review disposition.
+- **Limitations:** The plan supplied both the method and the target under
+  review, and the complete claim, criteria, source set, and evidence-reuse
+  limitation were not frozen before all observations began. This is therefore
+  exploratory and development evidence, not an independent confirmatory test.
+
+### Source roles and decision influence
+
+The review inspected these material retrieved sources on 2026-08-21 and
+retains their re-inspectable locators, relevant date or version, role,
+applicability, limitation, and decision influence:
+
+- OpenSpec's current first-party
+  [Explore documentation](https://github.com/Fission-AI/OpenSpec/blob/main/docs/explore.md)
+  describes Explore as a no-write conversation that inspects a real codebase,
+  compares options, and hands clarified work to planning. It confirms the
+  upstream composition boundary and makes a new local wrapper skill a less
+  credible alternative. The locator follows a mutable `main` branch; the
+  installed generated 1.8.0 Explore skill was therefore the local-version
+  proof.
+- BMAD Method's current first-party
+  [Analysis Phase documentation](https://docs.bmad-method.org/explanation/analysis-phase/)
+  describes a dedicated Deep Recon research skill with typed market, domain,
+  technical, competitive, user-voice, and academic-literature packs. It adds a
+  credible heavier alternative and supports source-shaped research, but it does
+  not establish that a mandatory research skill, pack, or artifact is
+  proportionate for this project's existing OpenSpec and lifecycle structure.
+- The Design Council's current first-party
+  [Double Diamond guidance](https://www.designcouncil.org.uk/resources/the-double-diamond/)
+  distinguishes understanding and reframing a problem from developing several
+  answers and testing solutions at small scale. It supports the selected
+  divergent-before-narrowing behavior without prescribing this plan's
+  architecture or proving local outcome value.
+- The Center for Open Science's current first-party
+  [preregistration guidance](https://www.cos.io/initiatives/prereg)
+  distinguishes planned confirmatory work from exploratory work and warns that
+  the same observations cannot independently generate and test a hypothesis.
+  It directly limits the meaning of this self-review and supports the planned
+  pre-result freeze, but it does not require a scientific registry for ordinary
+  project decisions.
+- The UK government's updated 15 May 2026
+  [Test and Learn guidance](https://www.gov.uk/government/publications/the-magenta-book/test-and-learn-html)
+  combines Explore, Co-design, Test, and Grow; selects proportionate methods;
+  prioritizes critical weakly evidenced assumptions; and uses predeclared
+  decision points for adapting or stopping. It supports the plan's staged,
+  decision-relative evidence and experiment gate while remaining policy-domain
+  guidance rather than local proof.
+- NIST's January 2026 initial public draft
+  [AI 800-2](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.800-2.ipd.pdf)
+  distinguishes observations, inferences, predictions, and normative claims
+  and requires assumptions, evaluation-to-use applicability, limitations, and
+  caution about generalization. It supports claim-relative result meaning and
+  the implementation-versus-value boundary. Its draft status and benchmark-
+  evaluation scope limit it to external practice evidence.
+
+The refreshed sources did not expose another complete response that better
+fits the repository. They did sharpen the role of the dedicated-workflow
+alternative and reinforced why the review itself must remain exploratory.
+
+### Stage 1 reflective challenge
+
+Direct project evidence rejects the no-action baseline. The current
+`research-and-decisions.md` already owns proportional research and project
+evidence, but it does not yet own observable source-shaped option development,
+the external-versus-local proof boundary, a proportional pre-result freeze,
+bounded result meanings, or the experiment-decision gate. Existing upstream
+Explore supplies read-only investigation and option comparison, not those
+cross-lifecycle evidence semantics.
+
+The apparently simpler shared-standard-only alternative is incomplete. It
+would define the method but would not require Improvement Capture, Roadmap
+Develop, Change Initiate, Plan Review, Change Execute, and Change Review to
+preserve or assess their distinct decision, record, authority, evidence, and
+routing consequences. Omitting any of those thin duties would break the stated
+goal of carrying evidence meaning from opportunity and strategy through plan,
+execution, and review.
+
+The dedicated skill, phase, universal artifact, registry, worker, or apparatus
+alternative is not minimum sufficient. Current OpenSpec Explore already owns
+the no-write thinking stance, the current shared research standard already
+owns proportional research, and lifecycle records already own the durable
+decisions. A wrapper or universal record would add another entry point,
+ownership boundary, maintenance surface, and routine burden without closing a
+remaining requirement that the selected architecture leaves unmet.
+
+The selected plan is the smallest complete route found: extend one canonical
+shared method; compose upstream Explore through one narrow link; add only local
+duties to six existing lifecycle owners; preserve accepted behavior through
+one new capability and six deltas; and separate structural or scenario proof
+from one later owner-visible real-use judgment. The proposal, design, twelve
+requirements, 44 scenarios, task ledger, roadmap trace, proof plan, authority
+stops, and non-goals express that route coherently.
+
+The proof design also remains honest when read with its stated limitations.
+Automated Evidence 1 and 3 can establish structure, ownership, validation,
+archive applicability, and repository coherence. Automated Evidence 2 can
+establish the delivered contract and representative scenario semantics but
+cannot certify universal future agent behavior or improved decisions. Human
+Acceptance 1 remains the owner-visible real-use test after independent delivery
+review. This reflective exercise supplies earlier supporting evidence that the
+planned method is sufficiently concrete to drive a material plan review, not a
+replacement for that later obligation.
+
+No additional material Review Finding results from the complete Stage 1 pass.
+
+### Stage 2 disposition and evidence meaning
+
+Stage 2 records the owner's proposal to use this reflective review as `accept`
+with response class `no change`. The accepted evidence meaning is:
+
+- **Supported within reviewed planning conditions:** Applying the planned
+  method to its own complete plan framed a practical decision, selected the
+  cheapest faithful project evidence, added and compared credible alternatives,
+  used current sources according to their roles, separated external support
+  from local proof, exposed evidence reuse and independence limits, and stopped
+  without selecting an unwarranted experiment or heavier architecture.
+- **Not established:** The review does not prove implementation correctness,
+  universal workflow compliance, causal improvement in decision quality,
+  proportional burden across future uses, outcome value, independent
+  confirmation, delivery acceptance, or Human Acceptance 1.
+- **Preserved plan meaning:** The roadmap objective and sequence, item-1
+  outcome, canonical-standard architecture, six consumers, delivery paths,
+  evidence and acceptance labels, permissions, non-goals, and later-item
+  boundaries remain unchanged.
+- **Roadmap impact and route:** No roadmap change and no Change Update. The plan
+  remains stable for separately authorized Change Execute.
+
+This disposition demonstrates a core validity property without circularly
+claiming success: the plan can guide a proportionate, source-traceable,
+alternative-aware review of a consequential decision while preserving exactly
+what that observation cannot prove.
+
+### Validation and acceptance preview
+
+- Fresh installed preflight resolved OpenSpec 1.8.0, healthy Doctor,
+  `spec-driven`, complete artifacts, and passed change-dependent Status, Apply
+  Instructions, and Archive Instructions checks before this record write.
+- Status reports `isPlanningComplete: true` under the same repo-local action
+  context, and strict validation passes.
+- Structured Show still reports twelve `ADDED` requirements across seven
+  capability paths. The prior direct counterpart comparison remains applicable
+  because no delta changed.
+- The review record is the only mutation. No proposal, design, task, delta,
+  roadmap, accepted specification, implementation, evidence acceptance,
+  external state, push, or publication effect is authorized or recorded.
+- Automated Evidence 1-3 retain their planned meanings and limitations. Human
+  Acceptance 1 remains pending after independent delivery review; this
+  exploratory self-review does not satisfy, delegate, waive, or replace it.
