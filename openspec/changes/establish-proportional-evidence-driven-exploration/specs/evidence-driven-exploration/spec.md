@@ -35,6 +35,15 @@ It SHALL identify evidence already used to generate a claim, seek decision-
 relevant testing observations that can change confidence when testing is
 warranted, and disclose when evidence reuse weakens confirmatory meaning.
 
+Before work claims confirmatory meaning, it SHALL freeze proportionately and
+before results are known the decision-relevant claim, audience or context,
+predicted observable result, material conditions and comparison or baseline
+when applicable, support/contradiction/inconclusive criteria, development-
+evidence reuse and limitation, decision the result can change, reconsideration
+or stop conditions, and required authority. If that pre-result basis is absent,
+the observations SHALL remain exploratory rather than being represented as a
+test of a previously settled claim.
+
 Evidence SHALL retain its meaning, provenance, applicability, uncertainty, and
 limitations rather than being flattened into one confidence score. Assessment
 SHALL report `supported within tested conditions`, `contradicted`,
@@ -45,6 +54,10 @@ as proof of broader value or generality.
 #### Scenario: Development evidence is reused during testing
 - **WHEN** the same observation helped generate a hypothesis and is later analyzed as evidence for it
 - **THEN** the result identifies the reuse and treats the analysis as exploratory or explicitly limits the confirmatory claim
+
+#### Scenario: Testing begins without a frozen pre-result basis
+- **WHEN** observations are gathered before the decision-relevant claim, predicted result, material conditions, result criteria, reuse limits, and stopping conditions are frozen
+- **THEN** assessment labels the work exploratory and does not reconstruct a confirmatory claim after seeing the result
 
 #### Scenario: Implementation works but value remains unobserved
 - **WHEN** delivery evidence proves the planned behavior but does not observe the predicted audience or outcome effect

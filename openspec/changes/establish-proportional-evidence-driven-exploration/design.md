@@ -143,18 +143,97 @@ being relabeled as success.
 
 ## Documentation Plan
 
-- Update `.openspec-kit/standards/research-and-decisions.md` as the canonical
-  method and add only the necessary composition link in
-  `.openspec-kit/standards/planning-and-exploration.md`.
-- Update the six affected `osgk-*` consumer skills with thin responsibility and
-  routing text; keep full procedure in the shared standard.
-- Update `.openspec-kit/README.md` only if current owner orientation cannot
-  accurately explain the strengthened existing workflows without it. Do not
-  add a new page or entry point by default.
-- Update the seven accepted capability specifications through this change's
-  delta files. The new capability becomes the normative owner after archive.
-- Keep detailed research in this design and later observations in this
-  change's `evidence.md`; add no reusable research artifact or template.
+### Canonical method
+
+- **Audience and lasting need:** Agents using or maintaining the kit need one
+  enduring source for proportional creative exploration, evidence meaning,
+  pre-testing freeze, stopping, and experiment selection.
+- **Owner and location:**
+  `.openspec-kit/standards/research-and-decisions.md`; UPDATE.
+  `.openspec-kit/standards/planning-and-exploration.md`; UPDATE only the
+  upstream Explore composition link and local read-only consequence.
+- **Related references:** Architecture, testing and evidence, improvement,
+  roadmap, review, documentation, Governance, and the six consumer skill links.
+- **Proof and task mapping:** Tasks 1.1–1.3 and 4.1–4.2 verify complete canonical
+  ownership, evidence semantics, proportional paths, authority, and absence of
+  duplicated procedure.
+
+### Lifecycle consumers
+
+- **Audience and lasting need:** Agents invoking Improvement Capture, Roadmap
+  Develop, Change Initiate, Plan Review, Change Execute, or Change Review need
+  exact local duties and routes without another copy of the method.
+- **Owner and location:** The six existing `.agents/skills/osgk-*/SKILL.md`
+  files named in the proposal; UPDATE with thin references and local
+  responsibility only.
+- **Related references:** Each skill's current consult list, procedure, record
+  owner, authority gate, evidence or acceptance handling, and stop boundary.
+- **Proof and task mapping:** Tasks 2.1–2.6 and 4.1–4.2 inspect every consumer,
+  exercise representative handoffs and stops, and reject copied gate fields or
+  competing depth rules.
+
+### Accepted behavior contracts
+
+- **Audience and lasting need:** Maintainers, reviewers, and later archive work
+  need the new capability and six consumer behaviors to remain normative and
+  archive-applicable.
+- **Owner and location:** The seven delta paths under this change's `specs/`;
+  ALREADY PLANNED. Apply does not edit `openspec/specs/` directly; upstream
+  Archive owns later accepted-spec synchronization after reviewed acceptance.
+- **Related references:** The corresponding accepted capability paths and the
+  OpenSpec integration guide's feature and archive policy.
+- **Proof and task mapping:** Task 4.6 uses the structured delta inventory,
+  direct applicability comparison, and strict validation; Automated Evidence
+  3 preserves the result and limitations.
+
+### Owner orientation and entry points
+
+- **Audience and lasting need:** Owners need to understand how to request
+  exploration and governed action, but this change adds no entry point, phase,
+  command, or custom skill.
+- **Owner and location:** `.openspec-kit/README.md`; `NONE` by default because
+  its current orientation already routes owners through ordinary questions,
+  Improvement Capture, Roadmap Develop, and Change Initiate. During task 3.1,
+  UPDATE it only if direct comparison shows the strengthened experiment-
+  selection boundary is materially incomplete or misleading.
+- **Related references:** `.openspec-kit/GOVERNANCE.md`, the managed root agent
+  block and template, root `README.md`, and `docs/README.md`; `NONE` because
+  their routing and generated-integration boundaries do not change. Recheck
+  their direct links and terminology without adding a new route.
+- **Proof and task mapping:** Tasks 3.1–3.3 and 4.5 run orientation, managed-
+  block, OpenSpec-documentation, toolkit-documentation, link, and distribution
+  checks and preserve the exact `NONE` or evidence-backed README update result.
+
+### Change evidence and acceptance handoff
+
+- **Audience and lasting need:** Change Review and the owner need one durable
+  record of Automated Evidence 1–3, the unresolved outcome-value limitation,
+  and Human Acceptance 1.
+- **Owner and location:** This change's `evidence.md`; ADD during Change Execute
+  under its accepted record ownership. No universal evidence or research
+  artifact or template is added.
+- **Related references:** Proposal Evidence and Acceptance Plan, task group 4,
+  Plan Review preview, Change Review, and completion evidence.
+- **Proof and task mapping:** Tasks 4.3–4.6 prepare and record the stable labels,
+  commands, observations, actors or sources, paths or checkpoints, results, and
+  limitations without inferring Human Acceptance.
+
+## Implementation and overlap boundary
+
+The proposal lists every implementation path. Evidence depends on the current
+versions of those paths, the corresponding accepted specifications, roadmap and
+review baseline, archived exploration packet, OpenSpec 1.8.0 behavior, and the
+relevant existing tests. The active OpenSpec-preflight experiment is confined
+to its own change directory; the active proportional-testing and harness-
+portability packets are advisory and have no shared write path. They therefore
+create no current important overlap.
+
+If concurrent work changes a shared standard, consumer skill, accepted
+capability, named test owner, or the item-1 roadmap relationship before the
+affected proof finishes, execution must compare the change with this stable
+plan. Repeat the affected check when only evidence changed; return through
+Change Update and Plan Review when protected meaning, scope, architecture, or
+acceptance changed; sequence inseparable writes rather than overwriting them.
 
 ## Risks / Trade-offs
 
@@ -183,7 +262,8 @@ being relabeled as success.
 ## Migration Plan
 
 1. Extend the canonical research standard and its upstream Explore composition
-   link without changing generated integration.
+   link, including the proportional pre-testing freeze, without changing
+   generated integration.
 2. Add thin references and local responsibilities to the six consumer skills.
 3. Update accepted specifications and focused tests, then search for duplicated
    method text, prohibited new surfaces, stale links, and accidental authority.

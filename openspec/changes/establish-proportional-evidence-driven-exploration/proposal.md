@@ -73,3 +73,83 @@ this exact planning meaning and the sequence from bootstrap admission through a
 complete `initiate:` checkpoint and automatic Plan Review Preflight on
 2026-08-21. That confirmation authorizes planning only, not implementation,
 experimentation, acceptance, completion, publication, or items 2 and 3.
+
+The planned implementation may change only these delivery surfaces:
+
+- `.openspec-kit/standards/research-and-decisions.md` and the directly related
+  composition text in `.openspec-kit/standards/planning-and-exploration.md`;
+- `.agents/skills/osgk-improvement-capture/SKILL.md`,
+  `.agents/skills/osgk-roadmap-develop/SKILL.md`,
+  `.agents/skills/osgk-change-initiate/SKILL.md`,
+  `.agents/skills/osgk-plan-review/SKILL.md`,
+  `.agents/skills/osgk-change-execute/SKILL.md`, and
+  `.agents/skills/osgk-change-review/SKILL.md`;
+- `.openspec-kit/README.md` only if implementation inspection proves its current
+  owner orientation materially incomplete or misleading;
+- `tests/evidence-driven-exploration.test.mjs` and
+  `tests/evidence-driven-exploration-fixtures.json`; and
+- this change's execution-owned `evidence.md`.
+
+Evidence depends on the current shared standards, six consumer skills,
+corresponding accepted specifications, roadmap and reviewed baseline, archived
+exploration packet, OpenSpec 1.8.0 contract, and relevant existing planning,
+improvement, review, documentation, distribution, and test-inventory checks.
+The active OpenSpec-preflight experiment and the active proportional-testing
+and harness-portability packets do not share the planned write set and remain
+unchanged. If concurrent work changes a planned surface or an evidence
+dependency before proof completes, execution must requalify the overlap and
+repeat only the checks whose claim or assumption changed; a protected-meaning
+conflict returns through Change Update and Plan Review.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence 1: One canonical method has thin bounded consumers
+
+- **Check:** Inspect the implementation diff and run focused structural tests
+  across the shared standards, six `osgk-*` consumers, distribution boundary,
+  generated OpenSpec integration, and maintained links.
+- **Expected result:** `research-and-decisions.md` owns the complete reusable
+  method; `planning-and-exploration.md` composes it with upstream Explore; each
+  consumer retains only its local trigger, artifact, authority, and routing
+  duties; and no new skill, phase, universal artifact, score, registry, worker,
+  apparatus, or automatic promotion path exists.
+
+### Automated Evidence 2: Exploration and experiment selection remain proportional and honest
+
+- **Check:** Run focused fixture-backed scenarios for the direct-evidence fast
+  path, consequential alternative development, material external evidence,
+  pre-testing claim freeze, development-evidence reuse, implementation proof
+  without value proof, unauthorized evidence, and experiment rejection and
+  selection.
+- **Expected result:** Simple work stays concise; material choices develop and
+  narrow credible alternatives; testing without a pre-result freeze remains
+  exploratory; evidence meaning and limitations survive lifecycle handoffs;
+  unauthorized observation stops; and experiments proceed only when they are
+  the cheapest faithful evidence for a practical decision whose plausible
+  value can earn total effort.
+
+### Automated Evidence 3: The plan and repository remain coherent
+
+- **Check:** Run the focused new test, relevant existing planning, improvement,
+  review, documentation, distribution, and test-inventory checks, then the full
+  project test command; inspect delta applicability with OpenSpec 1.8.0; run
+  strict OpenSpec validation and `git diff --check`.
+- **Expected result:** Every focused and full check passes; all eleven added
+  requirements remain archive-applicable without accepted-scenario loss; the
+  complete task ledger is delivered; and no unrelated roadmap, packet,
+  experiment, generated workflow, or accepted behavior is changed directly.
+
+### Human Acceptance 1: The method improves one consequential decision without disproportionate burden
+
+- **Observation or decision:** After independent delivery review, the owner
+  applies the method to one real consequential project idea and judges whether
+  it challenges the premise, develops credible evidence-grounded alternatives,
+  narrows them usefully, makes any experiment decision practical, and keeps the
+  process proportionate to the decision.
+- **Expected result:** The owner finds the result more decision-useful than an
+  unstructured first-solution discussion, with evidence meanings and limits
+  clear and without mandatory ceremony. A negative or inconclusive observation
+  remains a valid result and triggers correction or reconsideration rather than
+  being represented as acceptance.
+- **Timing:** After Change Review verifies Automated Evidence 1–3 and presents
+  the remaining owner-visible obligation; before acceptance or completion.

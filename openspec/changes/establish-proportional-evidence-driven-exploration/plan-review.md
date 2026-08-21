@@ -188,3 +188,124 @@ consequential choice remains.
 - **Limitations:** No implementation, real-use result, delivery review, or
   Human Acceptance exists. Profile actuality remains unverified as recorded
   above.
+
+## Change Update correction
+
+Change Update implemented the accepted Review Findings 1–3 in one consolidated
+plan correction:
+
+- `proposal.md` now owns stable Automated Evidence 1–3 and Human Acceptance 1,
+  their methods or observation, expected results, timing, exact implementation
+  surfaces, evidence dependencies, overlap, and repeat conditions.
+- `design.md` now records complete documentation decisions for the canonical
+  method, lifecycle consumers, accepted contracts, owner orientation and entry
+  points, and change evidence, including audience and need, owner/location,
+  action or reasoned `NONE`, references, proof, and task mapping.
+- `specs/evidence-driven-exploration/spec.md` now requires the proportional
+  pre-result claim and evidence freeze before confirmatory meaning and treats
+  observations without it as exploratory.
+- `tasks.md` now maps the freeze scenarios and stable evidence and acceptance
+  labels into delivery and evidence preparation without adding review,
+  acceptance, completion, archive, or roadmap work to Apply.
+
+The correction changes no roadmap file, implementation, accepted specification,
+external state, or protected outcome and preserves every boundary listed in the
+Stage 2 assessment. It invalidates the initial proof of planning completeness,
+evidence-label sufficiency, documentation-plan completeness, and canonical
+exploratory/confirmatory separation. Roadmap alignment, change sufficiency,
+consumer set, architecture selection, authority boundaries, and all unrelated
+validation remain directly recheckable from the same evidence dependencies.
+
+## Bounded Plan Review return
+
+### Preflight
+
+- **Entry provenance:** Automatic return from Change Update.
+- **Prior checkpoint:** Finalized initiation and initial Plan Review record at
+  `e20384b`.
+- **Correction working checkpoint:** `380f2fc`, linked directly to `e20384b`.
+- **Implemented findings:** Review Findings 1–3.
+- **Changed paths:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/evidence-driven-exploration/spec.md`, and `plan-review.md`.
+- **Coverage:** `bounded`. Every changed surface and direct consequence is
+  listed in the qualified packet; the roadmap, outcome, consumer set, core
+  architecture, authority, and unrelated deltas remain unchanged.
+- **Rigor and mode:** Verification in the presiding context. The correction is
+  exact, reversible, directly supported by accepted contracts and the initial
+  findings, and introduces no credible alternative with material value. The
+  review dispatched no second isolated reviewer.
+- **Invalidated proof:** Initial evidence-label sufficiency, documentation-plan
+  completeness, and canonical pre-testing separation.
+- **Preserved proof:** Roadmap alignment, one-change sufficiency, six-consumer
+  boundary, no-new-skill architecture, schema path selection, unchanged delta
+  requirements, authority stops, and focused repository checks unrelated to
+  the corrected surfaces.
+- **Limitations:** This return verifies the plan correction, not implementation,
+  outcome value, delivery review, or Human Acceptance.
+
+### Stage 1 Verification
+
+Direct comparison confirms:
+
+- `proposal.md` contains full stable Automated Evidence 1–3 and Human
+  Acceptance 1 labels, with each claim, method or observation, expected result,
+  timing where applicable, exact delivery surface, evidence dependency,
+  overlap, and repeat condition.
+- `design.md` records proportional documentation decisions for the canonical
+  method, lifecycle consumers, accepted contracts, owner orientation and entry
+  points, and change evidence. Every entry identifies audience and lasting
+  need, owner/location, action or reasoned `NONE`, related references, proof,
+  and task mapping.
+- The new canonical capability freezes the claim, context, prediction,
+  conditions or comparison, result criteria, evidence reuse, decision,
+  stopping/reconsideration, and authority before confirmatory work, and treats
+  a missing freeze as exploratory.
+- `tasks.md` supports the corrected specification and stable labels without
+  adding lifecycle review, Human Acceptance, completion, archive, or roadmap
+  transitions to Apply.
+
+No additional material finding remains.
+
+### Stage 2 resolution
+
+Stage 2 records `accept resolution` for Review Findings 1–3. The correction is
+complete, preserves the owner-confirmed protected meaning, changes no roadmap
+consequence, and creates no unresolved decision or later authority. The plan is
+stable for separately invoked Change Execute.
+
+### Validation and applicability
+
+- OpenSpec 1.8.0 reports `isPlanningComplete: true` and every schema artifact
+  path under the same repo-local action context.
+- Strict OpenSpec validation passes.
+- The corrected delta inventory remains eleven `ADDED` requirements across the
+  same seven capability paths. No accepted requirement or scenario is replaced
+  or omitted, and `skip_specs` remains correctly absent.
+- Focused improvement organization, OpenSpec documentation, toolkit
+  documentation, links and structure, and `git diff --check` pass.
+- In-context writing review finds the corrected proposal, design, tasks,
+  capability requirement, and review record organized and executable without
+  changing protected meaning. A documentation Fresh Reader is not part of this
+  planning-artifact correction; bounded Plan Review supplies the applicable
+  independent correction check.
+
+### Evidence and acceptance preview
+
+- **Automated Evidence 1** will prove one canonical shared method, thin bounded
+  consumers, intact generated integration and distribution, and absence of
+  prohibited new governance surfaces.
+- **Automated Evidence 2** will exercise proportional simple and consequential
+  paths, pre-testing freeze and relabeling, evidence reuse and limitation,
+  authority stops, and experiment rejection and selection.
+- **Automated Evidence 3** will prove focused and full repository coherence,
+  strict OpenSpec validity, archive applicability, completed delivery tasks,
+  and absence of unrelated effects.
+- **Human Acceptance 1** remains necessary because automation and plan review
+  cannot establish that the method improves one real consequential decision
+  without disproportionate burden. After independent delivery review, the
+  owner will judge premise challenge, credible alternatives, decision
+  usefulness, experiment practicality, and process cost. A negative or
+  inconclusive observation is not acceptance and remains a valid correction or
+  reconsideration input.
+
+No evidence or acceptance result is recorded by this preview.
