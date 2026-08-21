@@ -67,7 +67,7 @@ therefore declares `skip_specs: true`, and no delta specification is created.
 ## Evidence Basis And Decisions
 
 The archived
-[`experiment-governable-checkpoint-interpreter`](../archive/2026-08-18-experiment-governable-checkpoint-interpreter/evidence.md)
+[`experiment-governable-checkpoint-interpreter`](../2026-08-18-experiment-governable-checkpoint-interpreter/evidence.md)
 change built a broad formal model and briefly observed three confirmed treatment corrections
 across create and safe-amend operations. Independent review then required
 coverage corrections that changed the model identity and invalidated that
@@ -75,7 +75,7 @@ comparison; its final runner lost usable condition assignments during
 thread-limit failures and the experiment was removed.
 
 The archived
-[`experiment-exact-path-checkpoint-preview`](../archive/2026-08-20-experiment-exact-path-checkpoint-preview/evidence.md)
+[`experiment-exact-path-checkpoint-preview`](../2026-08-20-experiment-exact-path-checkpoint-preview/evidence.md)
 change removed the model and tested one create-only preview. Its two completed treatment outputs
 were correct and faster than their controls, while both controls stopped
 incorrectly. A fifth call timed out, the frozen schedule became inadmissible,

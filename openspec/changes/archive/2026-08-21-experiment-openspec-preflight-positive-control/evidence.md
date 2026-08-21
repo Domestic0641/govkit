@@ -285,3 +285,30 @@ claim, safety claim, rerun, repair, recalculation, candidate selection,
 roadmap effect, implementation, archive, push, or publication. The reviewed
 delivery is acceptance-ready for a separately authorized Change Complete
 decision; this acceptance itself does not enter that phase.
+
+## Change Complete
+
+On 2026-08-21 the owner explicitly authorized Change Complete with a narrowly
+scoped waiver of the completion guard that would otherwise require tasks 4.2,
+4.3, and 4.4 to be checked. Those tasks remain unchecked, waived, and
+incomplete; the waiver does not convert them into passed work. The seven
+additional unsupported tasks accepted earlier—2.4, 2.6, 2.7, 3.1, 3.4, 3.5,
+and 4.5—also remain waived limitations rather than passed work.
+
+The exact OpenSpec 1.8.0 transaction
+`openspec archive experiment-openspec-preflight-positive-control --json --yes`
+succeeded once and archived the change as
+`2026-08-21-experiment-openspec-preflight-positive-control`. It reported
+`specsUpdated: false`, consistent with the valid `skip_specs: true` setting and
+zero delta specifications. No roadmap effect, candidate selection, rerun,
+repair, recalculation, implementation, push, or publication occurred.
+
+Completion preserves the reviewed terminal result as `invalid` and supports no
+conclusion for or against preflight operational value. Before the transaction,
+the exact-version preflight, strict validation, retained JSON parsing, source
+identity checks, archive-destination guard, predecessor-link targets,
+container-cleanup check, and clean-worktree check passed. The focused
+experiment tests passed 6 of 6, the current fast tier passed 62 of 62, and the
+integration tier passed 37 of 37. After the transaction, the two proposal links
+to predecessor evidence were rewritten for the archive's new relative path;
+the surrounding `complete:` commit is the exact-path completion checkpoint.
