@@ -79,8 +79,12 @@ test('upstream Explore and seven lifecycle consumers remain thin', () => {
       '**OpenSpec Explore:**',
     ]) assert.ok(body.includes(label), `consumer omits ${label}`);
   }
-  for (const body of Object.values(consumers)) {
-    assert.doesNotMatch(body, /installed `openspec-explore`/u);
+  for (const name of ['capture', 'roadmap', 'initiate', 'planReview']) {
+    assert.match(consumers[name], /installed `openspec-explore` skill/u, `${name} omits direct upstream Explore activation`);
+    assert.match(consumers[name], /\.\.\/openspec-explore\/SKILL\.md/u, `${name} omits the upstream Explore skill link`);
+  }
+  for (const name of ['update', 'execute', 'changeReview']) {
+    assert.doesNotMatch(consumers[name], /installed `openspec-explore`/u, `${name} must not activate upstream Explore`);
   }
   assert.match(consumers.capture, /evidence as capture, roadmap, change, or experiment authority/u);
   assert.match(consumers.roadmap, /evidence\s+supplies neither owner approval nor later lifecycle authority/u);
@@ -94,7 +98,7 @@ test('lifecycle procedures activate the shared standards at the moment of use', 
   const procedure = {
     capture: consumers.capture.slice(consumers.capture.indexOf('## 2. Gather evidence and research')),
     roadmap: consumers.roadmap.slice(consumers.roadmap.indexOf('## Authoring procedure')),
-    initiate: consumers.initiate.slice(consumers.initiate.indexOf('## Procedure')),
+    initiate: consumers.initiate.slice(consumers.initiate.indexOf('## Develop the intended planning meaning')),
     update: consumers.update.slice(consumers.update.indexOf('## Procedure')),
     planReview: consumers.planReview.slice(consumers.planReview.indexOf('## Preflight and Stage 1')),
     execute: consumers.execute.slice(consumers.execute.indexOf('## Procedure')),
@@ -113,6 +117,24 @@ test('lifecycle procedures activate the shared standards at the moment of use', 
   for (const name of ['roadmap', 'initiate', 'update', 'planReview', 'changeReview']) {
     assert.match(procedure[name], /planning-and-exploration\.md#add-requirements-for-protected-planning-meaning/u, `${name} procedure omits protected-write activation`);
   }
+});
+
+test('Change Initiate develops and confirms intent before OpenSpec mechanics', () => {
+  const headings = [
+    '## Develop the intended planning meaning',
+    '## Confirm the protected planning meaning',
+    '## Authority gate and declaration',
+    '## Create the OpenSpec plan',
+  ];
+  const positions = headings.map((heading) => consumers.initiate.indexOf(heading));
+  assert.ok(positions.every((position) => position >= 0), 'Initiate omits an intent-to-artifact section');
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+  const develop = consumers.initiate.slice(positions[0], positions[1]);
+  assert.match(develop, /owner-visible outcome, affected audience, boundaries/u);
+  assert.match(develop, /installed `openspec-explore` skill/u);
+  assert.match(develop, /research-and-decisions\.md#research-and-decisions/u);
+  assert.match(develop, /Do not scaffold or write planning artifacts yet/u);
+  assert.doesNotMatch(develop, /openspec new change|openspec-propose/u);
 });
 
 test('the entry point applies research, evidence, and decision rules throughout Explore', () => {

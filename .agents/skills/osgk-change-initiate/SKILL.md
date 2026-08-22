@@ -92,6 +92,45 @@ effects. Record that decision. If no roadmap applies, record the legitimate
 standalone owner objective. An uninformed or absent bypass decision stops before the
 authority declaration, scaffold, or artifact mutation.
 
+## Develop the intended planning meaning
+
+1. After read-only roadmap/outcome qualification, inspect only linked or
+   clearly relevant improvement support under the shared standard. Revalidate
+   current claims and reuse useful work, but keep every packet advisory rather
+   than treating it as approved requirements, design, or authority. Roadmap
+   adoption routes through Roadmap Develop. For an owner-authorized standalone
+   adoption, apply the standard's intact archive, disposition record, change
+   locator, plan link, exact-source closure, and validation rules. Leave
+   unrelated and deferred packets unchanged.
+2. Establish the owner-visible outcome, affected audience, boundaries,
+   non-goals, constraints, assumptions, and unresolved consequential choices.
+3. When conversational investigation would materially improve that meaning,
+   load and follow the
+   [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
+   planning standard's
+   [governed Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore).
+   Keep Explore read-only and return proposed meaning to Change Initiate.
+4. Before developing or assessing factual claims, alternatives, evidence, or
+   recommendations, load and apply the complete
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+   proportionately. Let the planning question and that standard determine the
+   smallest sufficient research course.
+5. Develop the proposed planning meaning in conversation. Distinguish direct
+   evidence, assumptions, recommendations, uncertainty, and unresolved owner
+   decisions. Do not scaffold or write planning artifacts yet.
+
+## Confirm the protected planning meaning
+
+Before mutation admission, scaffolding, or a first-plan write, apply the
+planning standard's
+[protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+For initiation, emphasize the problem, explored direction, important design
+decisions, proposed outcome, boundaries, and acceptance approach. Preserve the
+exact explanation, confirmation source, and authorized sequence in the
+proposal and frozen scope packet. Reuse an earlier Direction only when it
+covers the exact explanation and sequence. Planning confirmation grants no
+implementation authority.
+
 ## Authority gate and declaration
 
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
@@ -108,27 +147,9 @@ with these exact values:
 - **Approved scope:** `<exact first-plan and support-record paths>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
-## Procedure
+## Create the OpenSpec plan
 
-1. After read-only roadmap/outcome qualification, inspect only linked or
-   clearly relevant improvement support under the shared standard. Revalidate
-   current claims and reuse useful work, but keep every packet advisory rather
-   than treating it as approved requirements, design, or authority. Roadmap
-   adoption routes through Roadmap Develop. For an owner-authorized standalone
-   adoption, apply the standard's intact archive, disposition record, change
-   locator, plan link, exact-source closure, and validation rules. Leave
-   unrelated and deferred packets unchanged.
-2. Before mutation admission, scaffolding, or a first-plan write, apply the
-   planning standard's
-   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
-   For initiation, emphasize the
-   problem, explored direction, important design decisions, proposed outcome,
-   boundaries, and acceptance approach. Preserve
-   the exact explanation, confirmation source, and authorized sequence in the proposal and
-   frozen scope packet. Reuse an earlier Direction only when it covers the
-   exact explanation and sequence. Planning confirmation grants no implementation
-   authority.
-3. For a new target, run
+1. For a new target, run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap
    --schema <schema>` before any scaffold exists. Successful bootstrap
    admission permits exactly one mutation: `openspec new change <name>
@@ -137,7 +158,7 @@ with these exact values:
    after scaffolding, run ordinary existing-change preflight before writing any
    planning artifact. Bootstrap admission never substitutes for that check or
    for a later mutation admission.
-4. Select the upstream artifact cadence in this order, then compose it through
+2. Select the upstream artifact cadence in this order, then compose it through
    every required existing schema artifact:
    - when an incomplete artifact set already exists, use
      `openspec-continue-change`;
@@ -148,19 +169,8 @@ with these exact values:
      when material uncertainty makes intermediate artifact review useful and
      the agent explains that reason and obtains the owner's confirmation; and
    - if that confirmation is not obtained, use `openspec-propose`.
-   When conversational investigation would materially improve the plan, load
-   and apply the planning standard's
-   [Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
-   before the selected authoring path; Explore does not imply item-by-item
-   authoring or replace the selected path. Before initiation develops or
-   assesses claims, alternatives, evidence, or recommendations, load and apply
-   the complete
-   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
-   Let the planning question and that standard
-   determine the best proportional course, and preserve useful
-   decision-relevant research in existing planning artifacts without creating
-   a separate research artifact or treating research as authority.
-5. Produce one coherent Apply-ready plan with proposal, requirements, design,
+   Explore does not imply item-by-item authoring or replace the selected path.
+3. Produce one coherent Apply-ready plan with proposal, requirements, design,
    tasks, documentation plan, evidence/acceptance labels, dependencies, risks,
    and roadmap trace. Before initiation the roadmap item is canonical for the
    candidate; after the change is established, its artifacts are canonical for
@@ -182,13 +192,13 @@ with these exact values:
    the confirmed protected meaning remains unchanged. Re-enter the existing
    confirmation route for any possible meaning change. This step alone does
    not dispatch a Fresh Reader.
-6. Validate completeness/coherence and create one `initiate:` working commit
+4. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
-7. Hand the frozen first-plan scope packet automatically to Plan Review
+5. Hand the frozen first-plan scope packet automatically to Plan Review
    Preflight. Initiate does not classify coverage or rigor, choose Stage 1
    mode, launch a reviewer, disposition findings, edit after handoff, invite
    execution, or decide that the plan is stable.
-8. Shared Plan Review Stage 2 may add its record to the safe Initiation working
+6. Shared Plan Review Stage 2 may add its record to the safe Initiation working
    commit. Successive Change Update corrections for the same unpublished plan
    amend that working commit while safe; otherwise they use one linked
    consolidated successor under Operations.

@@ -632,3 +632,65 @@ OpenSpec validation passed, compatibility preflight resolved OpenSpec 1.8.0 as
 healthy, and `git diff --check` passed. The correction changes instruction
 timing only and does not invalidate Automated Evidence 1-3 or Human Acceptance
 1.
+
+## Feedback Item 7 bounded correction
+
+Change Initiate now separates four concerns in procedural order: develop the
+intended planning meaning in read-only conversation, confirm that meaning under
+the protected-planning rule, establish mutation authority and declare state,
+then create the OpenSpec plan. Intent development establishes the outcome,
+audience, boundaries, non-goals, constraints, assumptions, and unresolved
+choices; uses Explore and Research and Decisions proportionately; distinguishes
+evidence from assumptions and recommendations; and explicitly forbids
+scaffolding or artifact writes before confirmation.
+
+The four wrappers that genuinely activate Explore—Improvement Capture, Roadmap
+Develop, Change Initiate, and Deep/Adversarial Plan Review—now directly link to
+and instruct the agent to load the installed `openspec-explore` skill through
+the governing Planning and Exploration composition. Change Update, Change
+Execute, and Change Review retain their explicit non-activation boundaries.
+The generated upstream skill itself remains unchanged. Structural proof and
+validation passed:
+
+- focused affected suite: 59 of 59 tests;
+- full repository suite: 140 of 140 tests;
+- strict OpenSpec validation; and
+- `git diff --check`.
+
+The structural checks verify section order, the absence of scaffolding from
+intent development, direct upstream-skill links in the four genuine Explore
+consumers, and absence of those activation links from Update, Execute, and
+Change Review. Bounded review results follow.
+
+### Feedback Item 7 bounded Change Review result
+
+**Result:** passed; supported within tested conditions.
+
+Context-integrated Verification confirmed that the Change Initiate sequence is
+now conceptually and operationally ordered: qualify the roadmap relationship;
+develop intended planning meaning; confirm protected meaning; pass the
+authority gate and declare state; then run OpenSpec bootstrap, cadence,
+authoring, validation, checkpoint, and Plan Review handoff. Direct evidence,
+assumptions, recommendations, uncertainty, and unresolved decisions are
+separated before any artifact exists.
+
+The four valid Explore consumers link to the existing generated skill and the
+governing composition together. This improves instruction loading without
+making the generated skill a Governance Kit owner or allowing its general
+artifact-creation option to bypass the stricter governed read-only boundary.
+The other three wrappers still prohibit activation.
+
+Focused validation passed 59 of 59 tests and the full repository suite passed
+140 of 140. Strict OpenSpec validation, compatibility preflight with healthy
+OpenSpec 1.8.0, link/structure checks, and `git diff --check` passed. Automated
+Evidence 1-3 and Human Acceptance 1 remain valid; corrected-delivery acceptance
+remains explicit and pending.
+
+### Corrected delivery acceptance result
+
+The owner explicitly accepted the corrected reviewed delivery after Feedback
+Item 7. Human Acceptance 1 remains passed within its exercised condition, and
+the successive usability corrections are now accepted at their final reviewed
+state. This decision authorizes no Change Complete effects by itself: accepted
+specification synchronization, archive, roadmap completion, successor routing,
+push, publication, and deployment remain outside this Review action.

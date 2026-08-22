@@ -111,7 +111,9 @@ with exact values:
    local packet write.
 2. For new or ambiguous strategy, load the planning standard's
    [Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
-   and use OpenSpec Explore proportionally. Before developing or assessing
+   and follow the
+   [installed `openspec-explore` skill](../openspec-explore/SKILL.md)
+   proportionally through that composition. Before developing or assessing
    claims, alternatives, evidence, or recommendations, load and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
    Keep Explore read-only until exact paths and mutation authority are
@@ -151,8 +153,9 @@ with exact values:
    always stays context-integrated; direct a user seeking fresh context to open
    a fresh session and invoke Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` higher-rigor review
-   may isolate. For Deep and Adversarial review, load and apply the planning
-   standard's
+   may isolate. For Deep and Adversarial review, load and follow the
+   [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
+   planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For authorized automatic isolation apply the shared contained-packet
    procedure. It resolves the current presiding configuration through the

@@ -104,7 +104,9 @@ with these exact values:
    a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` Focused, Deep, or
    Adversarial review uses isolated read-only Stage 1. For Deep and Adversarial
-   review, load and apply the planning standard's
+   review, load and follow the
+   [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
+   planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For automatic isolation apply the shared contained-packet procedure. It
    resolves the current presiding configuration through the profile standard

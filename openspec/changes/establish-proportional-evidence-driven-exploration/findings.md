@@ -300,3 +300,71 @@
 - **Acceptance impact:** Human Acceptance 1 remains valid. Explicit acceptance
   of the corrected reviewed delivery remains pending before Change Complete.
 - **Result:** Stable reviewed correction, supported within tested conditions.
+
+## Feedback Item 7: Separate intent development and activate upstream Explore directly
+
+- **Source:** Owner review after the Feedback Item 6 bounded review.
+- **Concern:** Change Initiate developed intent inside the same numbered
+  procedure as OpenSpec scaffolding and artifact cadence, which obscured the
+  distinction between settling proposed planning meaning and technically
+  writing it. Its Explore trigger linked only to Planning and Exploration and
+  did not directly instruct the agent to load the upstream skill. The same
+  indirect activation remained in other genuine Explore consumers.
+- **Assessment:** Material usability defect; accepted with response class
+  `local correction`. Intent development should precede confirmation and
+  artifact mechanics, and a genuine Explore trigger should name both the
+  behavioral skill and its governed composition boundary.
+- **Owner direction:** Apply both recommendations.
+- **Authorized correction:** Give Change Initiate separate intent-development,
+  protected-meaning confirmation, authority declaration, and OpenSpec-plan
+  sections. Directly load the installed `openspec-explore` skill through the
+  Planning and Exploration composition in Improvement Capture, Roadmap
+  Develop, Change Initiate, and Deep/Adversarial Plan Review. Preserve explicit
+  non-activation in Update, Execute, and Change Review; update structural proof
+  and records.
+- **Excluded effects:** No edit to the generated upstream skill, evidence
+  method, confirmation substance, artifact cadence, lifecycle authority,
+  accepted delta or specification, roadmap meaning, completion, or external
+  effect.
+- **Return route:** Change Execute -> automatic bounded Change Review.
+
+## Feedback Item 7 bounded Change Review
+
+- **Entry provenance:** Automatic handoff from owner-authorized Change Execute
+  at working commit `81381bf`.
+- **Coverage and rigor:** `bounded`, context-integrated Verification of Change
+  Initiate's section order and content, four direct upstream Explore links,
+  three non-activation boundaries, structural proof, and correction records.
+- **Intent-flow verification:** Change Initiate now develops proposed meaning
+  in read-only conversation before confirmation, declares authority only after
+  protected meaning is settled, and begins bootstrap/artifact mechanics only
+  in the following section. The intent section contains no scaffold or
+  artifact-generation command.
+- **Explore verification:** Improvement Capture, Roadmap Develop, Change
+  Initiate, and Deep/Adversarial Plan Review directly load the installed
+  `openspec-explore` skill through Planning and Exploration's governed
+  composition. The upstream skill remains unchanged and cannot write within
+  governed Explore. Update, Execute, and Change Review retain explicit non-
+  activation boundaries.
+- **Finding disposition:** Feedback Item 7 is resolved. No new material Review
+  Finding results from the bounded pass.
+- **Response class:** `no change` after correction.
+- **Roadmap impact:** `no roadmap change`.
+- **Acceptance impact:** Human Acceptance 1 remains valid. Explicit acceptance
+  of the corrected reviewed delivery remains pending before Change Complete.
+- **Result:** Stable reviewed correction, supported within tested conditions.
+
+## Corrected delivery acceptance
+
+- **Source:** Owner direction after the Feedback Item 7 bounded Change Review.
+- **Decision:** The owner explicitly accepted the corrected delivery.
+- **Scope:** Acceptance covers the reviewed exploration/research ownership
+  clarifications, consolidated durable-write presentation, normalized wrapper
+  entry points and procedural triggers, separated Change Initiate intent flow,
+  and direct upstream Explore activation at checkpoint `88e5097`.
+- **Preserved limits:** Acceptance does not claim universal future agent
+  compliance or invalidate the recorded evidence limitations. It grants no
+  specification synchronization, archive, roadmap completion, successor-item,
+  push, publication, deployment, or other external authority.
+- **Lifecycle result:** Change Review is acceptance-ready and accepted. Change
+  Complete remains the next separately invoked lifecycle action.

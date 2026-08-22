@@ -42,8 +42,9 @@ checkpoint, and optional Kit draft-PR route.
   [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
   for Capture's exploration composition and common durable-write boundary.
 - **OpenSpec Explore:** When conversational investigation would materially
-  improve the proposal,
-  use the planning standard's
+  improve the proposal, load and follow the
+  [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
+  planning standard's
   [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore).
 - Preserve useful research in `improvement.md` or the optional support brief.
 - When sources materially shape the opportunity, preserve their role and
