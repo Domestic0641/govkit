@@ -368,3 +368,66 @@
   push, publication, deployment, or other external authority.
 - **Lifecycle result:** Change Review is acceptance-ready and accepted. Change
   Complete remains the next separately invoked lifecycle action.
+
+## Fresh human Change Review at `9fee388`
+
+### Review Finding 1: Standalone packet adoption can mutate before the planning gate
+
+- **Source and checkpoint:** Context-integrated Stage 1 at
+  `9fee388c1a7f5ab390d9d081bcc8a9ec02025478`, compared with the previously
+  reviewed bounded-delivery baseline `f4ced6c` and the accepted Change
+  Initiation, Governance, Planning and Exploration, and Improvement Proposal
+  contracts.
+- **Claim:** Feedback Item 7 cleanly separates read-only intent development,
+  protected-meaning confirmation, authority declaration, and OpenSpec plan
+  mutation.
+- **Affected surface:** `.agents/skills/osgk-change-initiate/SKILL.md`, the
+  standalone improvement-packet adoption route, canonical pre-mutation
+  declaration, protected-planning confirmation, packet archive/disposition,
+  and structural proof.
+- **Evidence:** The new `Develop the intended planning meaning` section places
+  standalone packet adoption before `Confirm the protected planning meaning`
+  and `Authority gate and declaration`. Its first step instructs an
+  owner-authorized standalone adoption to apply the intact archive,
+  disposition record, change locator, plan link, exact-source closure, and
+  validation rules. Those operations mutate the active packet and planning
+  records. The same section describes roadmap/outcome qualification as
+  read-only and ends by forbidding scaffolding or planning-artifact writes.
+  Governance requires the canonical declaration before any state-changing
+  work, and the Planning and Exploration standard orders every durable write
+  as conversational development, confirmation, mutation admission,
+  declaration, then write. The accepted Change Initiation requirement also
+  requires packet archive and linkage in the planning workflow; it does not
+  authorize those writes before the gate.
+- **Confidence and limitation:** High confidence from direct ordered-procedure
+  comparison. The focused and full structural suites pass because the new test
+  excludes only scaffold and artifact-generation commands from the intent
+  section; it does not exclude packet archive, disposition, move, or link
+  mutations. No live packet adoption was performed during review.
+- **Suggested remedy:** Keep packet inspection and proposed adoption in the
+  read-only intent section, but move every archive, disposition, locator,
+  link, closure, and validation mutation after exact protected-meaning
+  confirmation, mutation admission, and the canonical declaration. Extend the
+  structural test to reject packet-adoption mutation in intent development and
+  verify its post-gate ordering.
+
+### Stage 2 disposition
+
+- **Assessment:** Accepted as a blocking `local correction`. The defect is
+  exact and implementation/documentation-only, but it crosses a retained
+  permission and declaration gate. It is not a wording preference.
+- **Protected meaning:** The evidence-driven exploration method, upstream
+  Explore ownership, roadmap objective and sequence, accepted delta
+  requirements, experiment gate, and Human Acceptance 1 exercise remain
+  unchanged.
+- **Roadmap impact:** `no roadmap change`.
+- **Authority and route:** This human review authorizes records and
+  checkpointing only. It does not authorize the implementation correction.
+  The eligible route is owner-invoked Change Execute for the exact correction,
+  followed by automatic bounded Change Review.
+- **Acceptance impact:** Human Acceptance 1 remains passed within its exercised
+  condition. Delivery acceptance and Change Complete readiness are reopened
+  because the accepted checkpoint contains a blocking mutation-order defect;
+  acceptance of a corrected delivery must not be inferred.
+- **Result:** Delivery is not acceptance-ready at `9fee388`; one exact
+  implementation correction remains.

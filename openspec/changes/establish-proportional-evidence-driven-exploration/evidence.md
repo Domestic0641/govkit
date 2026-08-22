@@ -694,3 +694,109 @@ the successive usability corrections are now accepted at their final reviewed
 state. This decision authorizes no Change Complete effects by itself: accepted
 specification synchronization, archive, roadmap completion, successor routing,
 push, publication, and deployment remain outside this Review action.
+
+## Fresh human Change Review evidence at `9fee388`
+
+### Preflight and configuration
+
+- **Entry provenance:** `human`, from the owner's fresh direct Change Review
+  invocation for
+  `establish-proportional-evidence-driven-exploration` at exact checkpoint
+  `9fee388c1a7f5ab390d9d081bcc8a9ec02025478`.
+- **Target and baseline:** Completed bounded correction at clean `HEAD` on
+  `main`; immutable parent and prior reviewed delivery baseline `f4ced6c`.
+  The checkpoint contains eight changed paths: four lifecycle skills, two
+  structural tests, and the existing `findings.md` and `evidence.md` records.
+- **Roadmap relationship:** Roadmap-driven item 1 of the Evidence-driven
+  experimentation roadmap. The roadmap objective, item identity, sequence,
+  dependencies, and later-item boundaries are unchanged.
+- **Coverage factors:** Scope is exact and bounded to the separated Initiate
+  intent flow plus direct upstream Explore activation in four valid consumers.
+  Risk is material because one reordered instruction can bypass confirmation
+  and declaration; complexity and uncertainty are low after direct comparison;
+  reversibility is high; the safe mutation-order claim is invalidated while
+  the upstream-activation and evidence-method claims are preserved; one simple
+  complete correction is credible; and the defect is directly provable from
+  the ordered instructions. **Coverage:** `bounded`.
+- **Stage 1 mode:** Context-integrated Verification, required for human entry.
+  No isolated lifecycle reviewer was dispatched.
+- **Owner-supplied Producer configuration:** `Sol low`, recorded exactly as
+  owner-provided, selected-only, and non-actual. It is non-operative metadata
+  for this human context-integrated review: no Producer lookup, profile
+  mapping, reviewer request, or actual isolated configuration applies.
+- **Evidence dependencies:** The exact checkpoint and parent diff; complete
+  plan, stable Plan Review, roadmap and roadmap-review baseline, tasks,
+  delivery records, accepted specifications, current Governance and shared
+  standards, installed generated Explore and Verify workflows, OpenSpec 1.8.0
+  structured state, focused and full tests, delta inventory, strict validation,
+  links/structure, and Git state.
+- **Overlap and limitations:** The worktree was clean at entry and no
+  concurrent or unrelated dirt was present. Review performed no live packet
+  adoption, isolated-review dispatch, acceptance, completion, archive,
+  synchronization, roadmap mutation, push, publication, or deployment.
+
+### Structured OpenSpec and Verify evidence
+
+- `node .openspec-kit/bin/openspec-preflight.mjs --change
+  establish-proportional-evidence-driven-exploration --json` passed with
+  OpenSpec `1.8.0`, exact required package `@fission-ai/openspec@1.8.0`, healthy
+  Doctor output, `spec-driven` schema, package-owned matching templates, and
+  passed Status, Apply-instructions, and Archive-instructions checks.
+- `openspec status --change
+  establish-proportional-evidence-driven-exploration --json` resolved the same
+  repository-local root and reported all proposal, seven nested delta-spec,
+  design, and task artifact paths done; `isPlanningComplete: true` and
+  `isComplete: true`.
+- `openspec instructions apply --change
+  establish-proportional-evidence-driven-exploration --json` reported all 18
+  nested tasks complete and the expected schema-reported context paths.
+- Installed Verify completeness: **18/18 tasks complete and 12/12 added
+  requirements implemented** across the canonical standard and thin lifecycle
+  consumers. Correctness: the focused fixtures and structural checks cover the
+  planned evidence meanings, source roles, experiment gate, lifecycle
+  consumers, and the new intent/Explore structure. Coherence: one critical
+  mutation-order divergence remains as `Review Finding 1`.
+- `openspec show establish-proportional-evidence-driven-exploration --json
+  --deltas-only` reported 12 `ADDED` requirements. Direct comparison found no
+  same-named accepted requirement and no `MODIFIED`, `REMOVED`, or `RENAMED`
+  operation capable of omitting an accepted scenario. The seven modified
+  capability paths all have accepted-spec counterparts; the new
+  `evidence-driven-exploration` capability has none, as expected. Archive
+  applicability remains structurally valid.
+- `openspec validate establish-proportional-evidence-driven-exploration
+  --strict --json` passed. The absent `skip_specs` marker remains coherent
+  because the change adds accepted behavior and supplies delta specifications.
+
+### Validation observations
+
+- `node --test tests/evidence-driven-exploration.test.mjs
+  tests/first-usable-release.test.mjs` passed 32 of 32 focused tests.
+- `node --test --test-concurrency=1 tests/*.test.mjs` passed 140 of 140 tests
+  with 0 failures, skips, cancellations, or todos in 115230 ms.
+- `git diff --check f4ced6c..9fee388` passed, and the entry worktree was clean.
+- The passing suites do not prove safe mutation order. The new Initiate test
+  checks section order, required content, direct Explore activation, absence
+  of `openspec new change` and `openspec-propose`, and a prose instruction not
+  to write planning artifacts. It does not reject packet archive,
+  disposition, locator, link, closure, or validation mutations in that section.
+
+### Evidence and acceptance disposition
+
+- **Automated Evidence 1:** Preserved for canonical method ownership and thin
+  consumer composition, but contradicted for the affected Change Initiate
+  authority-boundary claim by `Review Finding 1`.
+- **Automated Evidence 2:** Preserved as `supported within tested conditions`;
+  the correction does not change evidence meanings, source handling, claim
+  freeze, experiment selection, or their fixtures.
+- **Automated Evidence 3:** Strict validation, task completion, delta
+  applicability, focused tests, full tests, and diff checks pass, but repository
+  coherence is contradicted by the untested pre-gate mutation path.
+- **Human Acceptance 1:** Preserved as passed within the previously exercised
+  evidence-method condition; the finding does not change that method or
+  observation.
+- **Delivery acceptance:** Reopened and not inferred. The current checkpoint
+  is not acceptance-ready until the exact mutation-order correction is
+  delivered and passes bounded Change Review, after which explicit acceptance
+  of that corrected result is required.
+- **Review result:** One blocking local correction; no Change Complete or
+  downstream effect is eligible from this checkpoint.
