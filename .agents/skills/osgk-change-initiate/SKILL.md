@@ -42,7 +42,7 @@ not load it merely because it is listed.
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
   and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   documentation plan and stable evidence/acceptance obligations.
-- The planning standard's [Explore and evidence activation](../../../.openspec-kit/standards/planning-and-exploration.md#choose-explore-evidence-controls-or-both)
+- The planning standard's [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
   and [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
   for necessary pre-authoring exploration and the pre-write owner gate.
 - The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):

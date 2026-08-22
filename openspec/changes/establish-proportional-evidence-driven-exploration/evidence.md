@@ -433,3 +433,65 @@ no material defect. It confirmed:
 Human Acceptance 1 remains passed for its original evidence-method exercise,
 which this correction does not invalidate. Explicit acceptance of the corrected
 reviewed delivery is pending and is not inferred from implementation approval.
+
+## Feedback Item 3 bounded correction
+
+The owner clarified that upstream OpenSpec Explore supplies the conversational
+stance and integration with OpenSpec, but no rigorous research, evidence, or
+recommendation method. The authorized correction therefore removes the choice
+table and establishes the shared research-and-decisions standard as the
+proportional quality baseline throughout governed Explore whenever it develops
+claims, alternatives, or recommendations.
+
+The corrected entry point explicitly defines research as gathering or
+investigating evidence that can change the question, alternatives, or
+recommendation. Lightweight application can require no additional research,
+but it still distinguishes ideas and assumptions from established facts; that
+is different from making the standard optional.
+
+The research standard now also identifies where durable evidence belongs. It
+routes decision-relevant meaning to the existing record owned by Improvement
+Capture, Roadmap Develop, change planning, Plan Review, Change Execute or Change
+Review, or the project's own decision-record convention. Uncaptured Explore
+remains conversational and creates no durable record. The rule requires
+material influence, applicability, counterevidence, uncertainty, limitations,
+decision, and revisit context without saving every search or creating a
+universal research artifact.
+
+Affected workflow anchors and structural tests now target the intrinsic
+research, evidence, and decision composition rule. Validation and bounded
+review results follow after execution recheck. Execution validation passed:
+
+- focused affected suite: 55 of 55 tests;
+- full repository suite: 137 of 137 tests;
+- strict OpenSpec validation; and
+- `git diff --check`.
+
+The two initial focused failures were stale whitespace-sensitive assertions in
+the directly affected structural test; both were narrowed to the unchanged
+semantic requirement and passed on recheck. No product or contract defect was
+masked.
+
+### Feedback Item 3 bounded Change Review result
+
+**Result:** passed; supported within tested conditions.
+
+Context-integrated Verification confirmed that the corrected standards now
+express one coherent relationship:
+
+- OpenSpec Explore owns conversational stance and OpenSpec integration;
+- the research-and-decisions standard governs research gathering, evidence
+  meaning, alternatives, and recommendations proportionately throughout that
+  stance; and
+- the lifecycle workflow owns authority, durable destination, confirmation,
+  and writing.
+
+The storage routes agree with their consuming workflow contracts and create no
+parallel artifact system. Focused validation passed 55 of 55 tests, the full
+repository suite passed 137 of 137, strict OpenSpec validation passed, and
+`git diff --check` passed. The generated upstream skill, accepted deltas and
+specifications, roadmap, distribution boundary, experiment gate, and Human
+Acceptance 1 evidence remain unchanged.
+
+Explicit acceptance of the corrected reviewed delivery is pending and is not
+inferred from correction authority.

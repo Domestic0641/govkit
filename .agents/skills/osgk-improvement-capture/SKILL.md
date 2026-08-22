@@ -39,7 +39,7 @@ checkpoint, and optional Kit draft-PR route.
     or phasing.
 - When conversational investigation would materially improve the proposal,
   use the planning standard's
-  [Explore and evidence activation rules](../../../.openspec-kit/standards/planning-and-exploration.md#choose-explore-evidence-controls-or-both).
+  [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore).
 - Preserve useful research in `improvement.md` or the optional support brief.
 - When sources materially shape the opportunity, preserve their role and
   influence on the premise, option set, rejection, or recommendation. Keep

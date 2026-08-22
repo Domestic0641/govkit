@@ -8,10 +8,11 @@ of success.
 This is the canonical evidence and consequential-decision method. It owns how
 to frame an evidence-sensitive decision, develop credible choices, select and
 validate evidence, preserve evidence meaning, and decide when to stop or
-experiment. It strengthens ordinary exploratory work when those controls are
-needed, but does not own exploratory conversation or project investigation in
-general. The installed OpenSpec Explore skill owns that interaction; the
-[planning and exploration composition](planning-and-exploration.md#choose-explore-evidence-controls-or-both)
+experiment. It governs research, evidence, and decisions proportionately
+throughout ordinary exploratory work, but does not own exploratory conversation
+or project investigation in general. The installed OpenSpec Explore skill owns
+that interaction; the
+[planning and exploration composition](planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
 owns its Governance Kit boundary; and the governing lifecycle workflow owns
 authority, write confirmation, and the artifact that records a result.
 
@@ -62,10 +63,10 @@ questions, or no further research.
 Scale decision development to the consequence, uncertainty, and reversibility
 of the decision. Frame the problem, affected audience, desired outcome, and
 material premise before narrowing. A direct, reversible decision may need only
-its project basis and conclusion. A consequential or ambiguous decision develops
-only the credible alternatives that evidence can distinguish, including the
-existing or no-action baseline, build versus reuse, and minimal versus durable
-routes when they genuinely fit.
+its project basis and conclusion. A consequential or ambiguous decision
+develops only the credible alternatives that evidence can distinguish,
+including the existing or no-action baseline, build versus reuse, and minimal
+versus durable routes when they genuinely fit.
 
 External knowledge is useful when it can add, change, or reject an alternative
 or challenge a premise. Select source classes by the claim:
@@ -153,6 +154,34 @@ consequence and rationale are explicit. Preserve decisions, rejected paths,
 learning, limits, and reconsideration triggers in the existing artifact or
 lifecycle record that owns them; create no universal evidence record, research
 phase, or automatic promotion.
+
+## Preserve research and evidence in the owning record
+
+Research and evidence remain conversational until an authorized lifecycle
+workflow preserves their decision-relevant meaning. Do not treat chat history
+as a durable source of truth or create a universal research artifact. The
+workflow that owns the question chooses the existing destination:
+
+| Owning context | Durable destination when preservation is authorized |
+| --- | --- |
+| Improvement Capture | `improvement.md`, its optional support brief, or optional detailed `evidence.md` |
+| Roadmap Develop | The roadmap and, when detail would obscure it, a linked support brief |
+| Change planning | Existing proposal, design, specifications, tasks, or a permitted planning support record |
+| Plan Review | `plan-review.md` |
+| Change Execute or Change Review | The change's `evidence.md`, with material findings and dispositions in `findings.md` |
+| Project-wide decision | The project-owned architecture or decision record named by project documentation |
+
+An Explore conversation outside an authorized owning workflow creates no
+durable record. Return its result conversationally and identify that it will be
+lost as project context unless the owner later authorizes capture through an
+eligible workflow.
+
+Preserve only decision-relevant meaning: material sources and locators when
+required, what they influenced, applicability, counterevidence, uncertainty,
+limitations, alternatives, the resulting decision, and its revisit trigger.
+Do not save every search, raw note, or inspected source merely because it was
+consulted. Use the owning workflow's confirmation and artifact boundary before
+the first write; this standard grants no write or lifecycle authority.
 
 ## Consult project evidence when it can change the decision
 

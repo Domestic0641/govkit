@@ -35,7 +35,7 @@ not load it merely because it is listed.
   [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
   and [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route):
   scope, challenge, response, correction, and convergence.
-- The planning standard's [Explore and evidence activation](../../../.openspec-kit/standards/planning-and-exploration.md#choose-explore-evidence-controls-or-both),
+- The planning standard's [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore),
   [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
   and [read-only review composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review),
   for ordinary authoring exploration and Deep/Adversarial review exploration.

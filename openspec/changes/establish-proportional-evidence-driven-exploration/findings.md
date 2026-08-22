@@ -126,3 +126,54 @@
   The corrected delivery still requires explicit post-review owner acceptance
   before Change Complete.
 - **Result:** Stable reviewed correction awaiting owner acceptance.
+
+## Feedback Item 3: Make research and evidence rules intrinsic to Explore
+
+- **Source:** Owner feedback after the Feedback Item 2 review.
+- **Concern:** The “Choose Explore, evidence controls, or both” table implied
+  that governed Explore could operate without the research and evidence rules,
+  even though upstream Explore defines a conversational stance and OpenSpec
+  integration rather than a rigorous method for gathering evidence or making
+  recommendations.
+- **Assessment:** Material usability defect; accepted with response class
+  `local correction`. Research, evidence, and decision quality are one
+  proportional baseline throughout governed Explore, not an optional parallel
+  capability. The owner also asked that “research” remain explicit because it
+  names the work of gathering or investigating evidence.
+- **Owner direction:** Apply the corrected boundary, include “research,” and
+  make the destination of preserved research and evidence explicit.
+- **Authorized correction:** Replace the choice table with an intrinsic
+  research/evidence/decision composition rule; distinguish lightweight depth
+  from non-application; add lifecycle-owned storage routing; update affected
+  anchors, tests, and records.
+- **Excluded effects:** No generated skill, universal research artifact,
+  accepted delta or specification, roadmap meaning, phase, authority,
+  experiment rule, completion, or external effect.
+- **Return route:** Change Execute -> automatic bounded Change Review.
+
+## Feedback Item 3 bounded Change Review
+
+- **Entry provenance:** Automatic return from the owner-authorized Change
+  Execute correction at checkpoint `c952d34`.
+- **Coverage and rigor:** `bounded`, context-integrated Verification. Review
+  covers the Explore composition rule, research/evidence storage rule, three
+  affected consumer anchors, structural proof, and dependent records.
+- **Verification:** The entry point no longer offers Explore and evidence rules
+  as alternatives. It defines OpenSpec Explore as the conversational and
+  OpenSpec-integrated stance, then applies one proportional research, evidence,
+  and decision baseline to claims, alternatives, and recommendations throughout
+  governed Explore. “No additional research” is correctly a depth result, not
+  non-application of the method.
+- **Storage verification:** The research standard routes durable meaning to the
+  existing lifecycle or project record that owns the decision, identifies
+  uncaptured Explore as non-durable, preserves only decision-relevant material,
+  and grants no write authority or universal research artifact.
+- **Finding disposition:** Feedback Item 3 is resolved. No new material Review
+  Finding results from the bounded pass.
+- **Response class:** `no change` after correction; no further implementation,
+  plan, or strategy correction.
+- **Roadmap impact:** `no roadmap change`.
+- **Acceptance impact:** Human Acceptance 1 remains valid because the evidence
+  method and exercised condition are unchanged. Explicit acceptance of this
+  corrected reviewed delivery remains pending before Change Complete.
+- **Result:** Stable reviewed correction awaiting owner acceptance.

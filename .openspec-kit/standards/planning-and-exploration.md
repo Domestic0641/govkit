@@ -12,40 +12,48 @@ only its Governance Kit composition: when a lifecycle workflow uses that
 stance, which authority and artifact boundaries remain in force, and how a
 result returns to an authorized workflow. The
 [research and decisions standard](research-and-decisions.md#research-and-decisions)
-adds the evidence and consequential-decision controls that apply whether or
-not OpenSpec Explore is active.
+supplies the proportional research, evidence, and consequential-decision rules
+for claims, alternatives, and recommendations developed through that stance or
+elsewhere.
 
-## Choose Explore, evidence controls, or both
+## Apply research, evidence, and decision rules throughout Explore
 
-These are overlapping capabilities, not consecutive phases or minimum and
-expanded versions of one workflow:
+OpenSpec Explore is the conversational stance and its integration with the
+OpenSpec artifact universe. It has no separate methodology for gathering
+research, establishing evidence quality, or justifying a recommendation.
+Whenever governed Explore develops factual claims, evaluates alternatives, or
+makes a recommendation, apply the
+[research and decisions standard](research-and-decisions.md#research-and-decisions)
+proportionately throughout that work.
 
-| Need | Apply |
-| --- | --- |
-| Open-ended thinking, project investigation, premise challenge, or conversational option development | [OpenSpec Explore](#use-upstream-openspec-explore) |
-| Evidence selection, claim validation, consequential choice, experiment selection, or stopping | The [research and decisions standard](research-and-decisions.md#research-and-decisions) |
-| Both conversational investigation and evidence-sensitive decision work | OpenSpec Explore governed by the research and decision controls |
-| A direct question already resolved by authoritative project evidence | Neither additional mechanism is required |
+Research means working to gather or investigate evidence that can change the
+question, alternatives, or recommendation. Evidence rules determine what that
+material supports and where its limitations remain. Decision rules govern how
+the resulting alternatives and recommendation are developed and justified.
+These are one proportional quality baseline, not controls activated separately
+from Explore.
 
-When evidence controls apply, use the research standard to
+Proportional application can remain very light. Pure divergent ideation need
+only distinguish ideas and assumptions from established facts. A direct
+question already resolved by authoritative project evidence needs no additional
+research. Consequential or uncertain work may require the complete method to
 [choose proportional evidence](research-and-decisions.md#research-proportionally),
 [develop credible choices](research-and-decisions.md#develop-credible-choices-from-evidence),
 [validate claims](research-and-decisions.md#validate-evidence-relative-to-its-claim),
 [preserve exploratory or confirmatory meaning](research-and-decisions.md#preserve-exploratory-and-confirmatory-meaning),
 and [stop or select an experiment](research-and-decisions.md#stop-evidence-when-the-decision-is-resolved)
-only as far as the decision requires.
+only as far as the question requires.
 
 The governing lifecycle workflow first identifies the decision, scope,
 authority, permitted evidence, and owner of any durable result. It then applies
-the smallest combination above. Facts, alternatives, recommendations,
-uncertainty, and limitations return to that workflow; Explore does not choose
-the lifecycle route, disposition findings, authorize effects, or create a
-durable record. When preservation is authorized, the workflow uses the
+the smallest proportional research and decision course. Facts, alternatives,
+recommendations, uncertainty, and limitations return to that workflow; Explore
+does not choose the lifecycle route, disposition findings, authorize effects,
+or create a durable record. When preservation is authorized, the workflow uses the
 applicable [durable-write confirmation](#confirm-a-durable-write-before-writing)
 or [protected-planning confirmation](#confirm-protected-planning-meaning-before-writing)
 and writes through its existing artifact boundary.
-The lifecycle workflow remains the authority and record owner for every
-combination.
+The lifecycle workflow remains the authority and record owner throughout.
 
 ## Use upstream OpenSpec Explore
 
@@ -61,11 +69,10 @@ admission, emits the state declaration, and writes through its authorized
 artifact boundary. This narrower rule does not edit or expand upstream Explore;
 it preserves the Governance Kit's existing authority and write controls.
 
-Do not restate or replace the skill's exploratory behavior here. When evidence
-or a consequential decision can materially affect the result, additionally
-apply the [research and decisions standard](research-and-decisions.md#research-and-decisions)
-to the degree the claim requires. That standard may also apply directly in
-execution, review, or another workflow without activating OpenSpec Explore.
+Do not restate or replace the skill's exploratory behavior here. Apply the
+research, evidence, and decision rules above to the degree each claim or choice
+requires. The same rules may apply directly in execution, review, or another
+workflow without activating OpenSpec Explore.
 New or materially ambiguous roadmap authoring normally composes Explore because
 high-level sequencing often requires that work. A narrow, directly supported
 roadmap correction need not. This composition does not edit or expand the

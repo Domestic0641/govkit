@@ -38,7 +38,7 @@ test('Explore remains thin and Change Initiate applies the complete method', asy
   const upstreamExplore = await read('.agents/skills/openspec-explore/SKILL.md');
 
   assert.match(planning, /skill owns ordinary exploratory interaction/u);
-  assert.match(planning, /Choose Explore, evidence controls, or both/u);
+  assert.match(planning, /Apply research, evidence, and decision rules throughout Explore/u);
   assert.match(planning, /research-and-decisions\.md#research-and-decisions/u);
   assert.match(planning, /does not edit or expand the\s+installed upstream skill/u);
   assert.match(initiate, /research-and-decisions\.md#research-and-decisions/u);

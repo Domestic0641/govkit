@@ -17,8 +17,8 @@ const consumers = {
 };
 
 test('the canonical method scales exploration and shapes alternatives from sources', () => {
-  assert.match(research, /A direct, reversible decision may need only its\s+project basis and conclusion/u);
-  assert.match(research, /existing or no-action baseline, build versus reuse, and minimal versus durable/u);
+  assert.match(research, /A direct, reversible decision may need only\s+its project basis and conclusion/u);
+  assert.match(research, /existing or no-action baseline, build versus reuse, and minimal\s+versus durable/u);
   for (const { role, use } of fixtures.sourceRoles) {
     assert.ok(role.length > 3 && use.length > 10);
   }
@@ -58,13 +58,13 @@ test('upstream Explore and six lifecycle consumers remain thin', () => {
   assert.match(planning, /skill owns ordinary exploratory interaction/u);
   assert.match(planning, /standard owns\s+only its Governance Kit composition/u);
   for (const heading of [
-    '## Choose Explore, evidence controls, or both',
+    '## Apply research, evidence, and decision rules throughout Explore',
     '## Use upstream OpenSpec Explore',
     '## Confirm a durable write before writing',
   ]) assert.ok(planning.includes(heading), `missing ${heading}`);
   assert.match(research, /canonical evidence and consequential-decision method/u);
-  assert.match(research, /does not own exploratory conversation or project investigation in\s+general/u);
-  assert.match(planning, /may also apply directly in\s+execution, review, or another workflow without activating OpenSpec Explore/u);
+  assert.match(research, /does not own exploratory conversation\s+or project investigation in general/u);
+  assert.match(planning, /same rules may apply directly in execution, review, or another\s+workflow without activating OpenSpec Explore/u);
   assert.match(planning, /does not edit or expand the\s+installed upstream skill/u);
   assert.match(planning, /narrows\s+the upstream skill's general allowance to create requested OpenSpec artifacts/u);
   assert.match(planning, /Explore creates no artifact and returns proposed content only/u);
@@ -83,7 +83,7 @@ test('upstream Explore and six lifecycle consumers remain thin', () => {
   assert.match(consumers.changeReview, /supported within tested conditions/u);
 });
 
-test('the entry point composes overlapping capabilities without sequential phases', () => {
+test('the entry point applies research, evidence, and decision rules throughout Explore', () => {
   for (const anchor of [
     'research-and-decisions.md#research-proportionally',
     'research-and-decisions.md#develop-credible-choices-from-evidence',
@@ -93,11 +93,29 @@ test('the entry point composes overlapping capabilities without sequential phase
     '#confirm-a-durable-write-before-writing',
     '#confirm-protected-planning-meaning-before-writing',
   ]) assert.ok(planning.includes(anchor), `entry point omits ${anchor}`);
-  assert.match(planning, /overlapping capabilities, not consecutive phases or minimum and\s+expanded versions/u);
-  assert.match(planning, /Both conversational investigation and evidence-sensitive decision work/u);
-  assert.match(planning, /direct question already resolved by authoritative project evidence/u);
-  assert.match(planning, /Explore does not choose\s+the lifecycle route, disposition findings, authorize effects, or create a\s+durable record/u);
+  assert.match(planning, /conversational stance and its integration with the\s+OpenSpec artifact universe/u);
+  assert.match(planning, /no separate methodology for gathering\s+research, establishing evidence quality, or justifying a recommendation/u);
+  assert.match(planning, /one proportional quality baseline, not controls activated separately\s+from Explore/u);
+  assert.match(planning, /direct\s+question already resolved by authoritative project evidence needs no additional\s+research/u);
+  assert.match(planning, /Explore\s+does not choose the lifecycle route, disposition findings, authorize effects,\s+or create a durable record/u);
   assert.match(planning, /lifecycle workflow remains the authority and\s+record owner/u);
+});
+
+test('research and evidence persist only in the owning lifecycle record', () => {
+  assert.match(research, /## Preserve research and evidence in the owning record/u);
+  assert.match(research, /remain conversational until an authorized lifecycle\s+workflow preserves/u);
+  assert.match(research, /Do not treat chat history\s+as a durable source of truth or create a universal research artifact/u);
+  for (const destination of [
+    'Improvement Capture',
+    'Roadmap Develop',
+    'Change planning',
+    'Plan Review',
+    'Change Execute or Change Review',
+    'Project-wide decision',
+  ]) assert.ok(research.includes(destination), `missing storage route: ${destination}`);
+  assert.match(research, /outside an authorized owning workflow creates no\s+durable record/u);
+  assert.match(research, /Do not save every search, raw note, or inspected source/u);
+  assert.match(research, /grants no write or lifecycle authority/u);
 });
 
 test('prohibited competing mechanisms and generated-skill edits stay absent', async () => {
