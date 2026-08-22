@@ -73,7 +73,9 @@
 
 ### 2. Establish experiment readiness and resilient recovery
 
-- **Status:** Ready
+- **Status:** Active
+- **Change:**
+  [`establish-experiment-readiness-and-resilient-recovery`](../openspec/changes/establish-experiment-readiness-and-resilient-recovery/proposal.md)
 - **Outcome:** Warranted experiments qualify their decision-critical components
   and exact production evidence path before scoring, retain privacy-safe causal
   diagnostics, enforce exclusive terminal states, and preserve invalid
@@ -157,6 +159,7 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 2 is Ready because Item 1 is accepted and archived. It may enter Change
-Initiate only through a separate owner invocation; no later item starts merely
-because it appears in this roadmap.
+Item 2 has a complete plan under Plan Review. After that plan is stable, the
+next eligible action is owner-invoked Change Execute for
+`establish-experiment-readiness-and-resilient-recovery`. Item 3 remains Proposed
+and does not start merely because Item 2 is Active.
