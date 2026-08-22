@@ -118,8 +118,10 @@ with these exact values:
    adoption, apply the standard's intact archive, disposition record, change
    locator, plan link, exact-source closure, and validation rules. Leave
    unrelated and deferred packets unchanged.
-2. Before mutation admission, scaffolding, or a first-plan write, present the
-   planning standard's protected-planning confirmation. For initiation, emphasize the
+2. Before mutation admission, scaffolding, or a first-plan write, apply the
+   planning standard's
+   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+   For initiation, emphasize the
    problem, explored direction, important design decisions, proposed outcome,
    boundaries, and acceptance approach. Preserve
    the exact explanation, confirmation source, and authorized sequence in the proposal and
@@ -146,12 +148,15 @@ with these exact values:
      when material uncertainty makes intermediate artifact review useful and
      the agent explains that reason and obtains the owner's confirmation; and
    - if that confirmation is not obtained, use `openspec-propose`.
-   Use the planning standard's Explore composition before the selected
-   authoring path when the outcome needs conversational investigation; Explore
-   does not imply item-by-item authoring or replace
-   the selected path. Alongside the selected route, apply the complete research
-   and decisions standard when facts, ambiguity, risks, or competing approaches
-   can materially affect the plan. Let the planning question and that standard
+   When conversational investigation would materially improve the plan, load
+   and apply the planning standard's
+   [Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
+   before the selected authoring path; Explore does not imply item-by-item
+   authoring or replace the selected path. Before initiation develops or
+   assesses claims, alternatives, evidence, or recommendations, load and apply
+   the complete
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+   Let the planning question and that standard
    determine the best proportional course, and preserve useful
    decision-relevant research in existing planning artifacts without creating
    a separate research artifact or treating research as authority.

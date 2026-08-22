@@ -250,3 +250,53 @@
   evidence-method condition. Explicit acceptance of this corrected reviewed
   delivery remains pending before Change Complete.
 - **Result:** Stable reviewed correction, supported within tested conditions.
+
+## Feedback Item 6: Activate standards inside wrapper procedures
+
+- **Source:** Owner review after the Feedback Items 4-5 bounded review.
+- **Concern:** A standard listed only under `Consult when applicable` may be
+  discoverable without being loaded at the procedural moment when its trigger
+  occurs. Change Initiate and the other wrappers should make that timing
+  explicit; Execute's legitimate evidence-method cases also needed a clearer
+  boundary from OpenSpec Explore.
+- **Assessment:** Material usability defect; accepted with response class
+  `local correction`. Thin procedural triggers improve reliable instruction
+  access without duplicating the canonical methods.
+- **Owner direction:** Apply procedural triggers across the wrappers.
+- **Authorized correction:** At the relevant numbered steps, direct wrappers
+  to load Planning and Exploration for Explore or protected-write composition,
+  and Research and Decisions before evidence-bearing claims, alternatives,
+  experiments, or recommendations. State explicitly where Update, Execute, and
+  Change Review must not activate OpenSpec Explore and must route new or plan-
+  changing investigation back to Review. Add structural proof and records.
+- **Excluded effects:** No new method, procedure copy, phase, authority,
+  artifact, accepted delta or specification, roadmap meaning, experiment
+  permission, completion, or external effect.
+- **Return route:** Change Execute -> automatic bounded Change Review.
+
+## Feedback Item 6 bounded Change Review
+
+- **Entry provenance:** Automatic handoff from owner-authorized Change Execute
+  at working commit `ad0d9bb`.
+- **Coverage and rigor:** `bounded`, context-integrated Verification of the
+  seven wrapper procedures, their Consult ownership maps, directly affected
+  structural proof, and correction records.
+- **Verification:** Each procedure now loads the canonical standard at the
+  point its trigger occurs. Capture, Roadmap Develop, and Initiate activate
+  Explore composition only when conversational investigation is useful;
+  evidence-bearing work loads Research and Decisions; protected roadmap or
+  plan writes load the protected-planning extension at the write route.
+- **Execute boundary:** Execute loads Research and Decisions only for planned
+  research, local validation, prototypes, experiments, or observations. It
+  does not activate OpenSpec Explore and returns plan-changing investigation
+  or consequential choices to Review.
+- **Other non-Explore boundaries:** Update consumes reviewed evidence meaning
+  and Change Review assesses delivered evidence; neither reopens open-ended
+  Explore, and both retain their existing Review routes.
+- **Finding disposition:** Feedback Item 6 is resolved. No new material Review
+  Finding results from the bounded pass.
+- **Response class:** `no change` after correction.
+- **Roadmap impact:** `no roadmap change`.
+- **Acceptance impact:** Human Acceptance 1 remains valid. Explicit acceptance
+  of the corrected reviewed delivery remains pending before Change Complete.
+- **Result:** Stable reviewed correction, supported within tested conditions.

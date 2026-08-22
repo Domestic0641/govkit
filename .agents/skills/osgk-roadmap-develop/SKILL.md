@@ -109,8 +109,13 @@ with exact values:
    optional generality. A useful excluded opportunity enters
    `improvements/` only through an exact preview and separately authorized
    local packet write.
-2. Use Explore proportionally for new/ambiguous strategy. Keep it read-only
-   until exact paths and mutation authority are qualified.
+2. For new or ambiguous strategy, load the planning standard's
+   [Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
+   and use OpenSpec Explore proportionally. Before developing or assessing
+   claims, alternatives, evidence, or recommendations, load and apply the
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+   Keep Explore read-only until exact paths and mutation authority are
+   qualified.
 3. Propose the smallest roadmap/support write set. Keep the roadmap as the
    sole canonical roadmap-layer state. Create a noncanonical support brief or
    maintained flowchart only when important reasoning or orientation would
@@ -123,8 +128,9 @@ with exact values:
    locator, exact-source closure, and validation rules. Leave deferred and
    unrelated packets unchanged. The roadmap remains canonical strategy; an
    archived packet remains advisory support.
-5. Before the first roadmap/support write, present the planning standard's
-   protected-planning confirmation. For roadmap strategy, emphasize the
+5. Before the first roadmap/support write, apply the planning standard's
+   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+   For roadmap strategy, emphasize the
    objective, sequencing rationale, dependencies, boundaries, and next usable
    states. Preserve the exact explanation,
    confirmation source, and authorized sequence in the existing roadmap review
@@ -145,7 +151,9 @@ with exact values:
    always stays context-integrated; direct a user seeking fresh context to open
    a fresh session and invoke Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` higher-rigor review
-   may isolate. Deep and Adversarial require read-only Explore.
+   may isolate. For Deep and Adversarial review, load and apply the planning
+   standard's
+   [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For authorized automatic isolation apply the shared contained-packet
    procedure. It resolves the current presiding configuration through the
    profile standard immediately before mapping and packet freeze, then

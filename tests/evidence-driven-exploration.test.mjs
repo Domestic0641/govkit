@@ -55,7 +55,7 @@ test('freeze, evidence meaning, stopping, and experiment selection are explicit'
   assert.match(fixtures.experimentGate.select, /repay total effort/u);
 });
 
-test('upstream Explore and six lifecycle consumers remain thin', () => {
+test('upstream Explore and seven lifecycle consumers remain thin', () => {
   assert.match(planning, /skill owns ordinary exploratory interaction/u);
   assert.match(planning, /standard owns\s+only its Governance Kit composition/u);
   for (const heading of [
@@ -88,6 +88,31 @@ test('upstream Explore and six lifecycle consumers remain thin', () => {
   assert.match(consumers.planReview, /cheaper faithful method/u);
   assert.match(consumers.execute, /declared\s+stopping/u);
   assert.match(consumers.changeReview, /supported within tested conditions/u);
+});
+
+test('lifecycle procedures activate the shared standards at the moment of use', () => {
+  const procedure = {
+    capture: consumers.capture.slice(consumers.capture.indexOf('## 2. Gather evidence and research')),
+    roadmap: consumers.roadmap.slice(consumers.roadmap.indexOf('## Authoring procedure')),
+    initiate: consumers.initiate.slice(consumers.initiate.indexOf('## Procedure')),
+    update: consumers.update.slice(consumers.update.indexOf('## Procedure')),
+    planReview: consumers.planReview.slice(consumers.planReview.indexOf('## Preflight and Stage 1')),
+    execute: consumers.execute.slice(consumers.execute.indexOf('## Procedure')),
+    changeReview: consumers.changeReview.slice(consumers.changeReview.indexOf('## Preflight and Stage 1')),
+  };
+
+  for (const [name, body] of Object.entries(procedure)) {
+    assert.match(body, /research-and-decisions\.md#research-and-decisions/u, `${name} procedure omits research activation`);
+  }
+  for (const name of ['capture', 'roadmap', 'initiate']) {
+    assert.match(procedure[name], /planning-and-exploration\.md#apply-research-evidence-and-decision-rules-throughout-explore/u, `${name} procedure omits Explore activation`);
+  }
+  for (const name of ['update', 'execute', 'changeReview']) {
+    assert.match(procedure[name], /Do not activate(?: open-ended)? OpenSpec Explore/u, `${name} procedure omits its Explore stop`);
+  }
+  for (const name of ['roadmap', 'initiate', 'update', 'planReview', 'changeReview']) {
+    assert.match(procedure[name], /planning-and-exploration\.md#add-requirements-for-protected-planning-meaning/u, `${name} procedure omits protected-write activation`);
+  }
 });
 
 test('the entry point applies research, evidence, and decision rules throughout Explore', () => {

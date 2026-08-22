@@ -115,6 +115,11 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
+   Whenever Stage 1 evaluates delivered evidence against frozen claims, load
+   and apply the
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+   Do not activate open-ended OpenSpec Explore; route plan-changing
+   investigation through Stage 2.
 4. Independently compare delivered behavior with the `skip_specs`
    classification approved by the latest valid Plan Review. If a marked
    change affects an accepted
@@ -136,8 +141,10 @@ with these exact values:
 - Apply the full shared impact assessment and disposition to every item. If no
   item requires disposition or correction, record supplied nonblocking items,
   run scoped validation/evidence checks, and continue to acceptance readiness.
-- When the completed assessment selects a protected-plan correction, apply the
-  shared Stage 2 confirmation route before Change Update. Change Review's
+- When the completed assessment selects a protected-plan correction, load and
+  apply the planning standard's
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
+  through the shared Stage 2 confirmation route before Change Update. Change Review's
   lifecycle-specific return route is Change Update -> Plan Review -> Change
   Execute -> the originating Change Review, subject to execution authority.
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new

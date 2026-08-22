@@ -110,6 +110,11 @@ with these exact values:
    and record its execution-owned decision and evidence.
 6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
+   Before performing planned research, local validation, a prototype, an
+   experiment, or another evidence-bearing observation, load and apply the
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+   Do not activate OpenSpec Explore; preserve the observation and return any
+   plan-changing investigation or consequential choice to Review.
    For planned research or observations, preserve inspected sources,
    applicability reasoning, local reproduction or observation, frozen claims
    and conditions, provenance, reused evidence, limitations, and declared

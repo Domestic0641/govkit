@@ -28,10 +28,10 @@ checkpoint, and optional Kit draft-PR route.
 
 - Apply the improvement standard's
   [evidence and research rule](../../../.openspec-kit/standards/improvement-proposals.md#gather-evidence-and-research-proportionally).
-- **Research, evidence, and decisions:** Apply the shared
+- **Research, evidence, and decisions:** Before Capture develops or assesses
+  claims, alternatives, evidence, or a recommendation, load and apply the shared
   [research and decision standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
-  whenever Capture develops or assesses claims, alternatives, evidence, or a
-  recommendation; do not repeat its method here.
+  proportionately; do not repeat its method here.
 - Match depth to the opportunity:
   - for a narrow, well-supported defect, provide a concise diagnosis and likely
     fix;

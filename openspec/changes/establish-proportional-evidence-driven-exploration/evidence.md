@@ -574,3 +574,61 @@ of 138, strict OpenSpec validation passed, compatibility preflight resolved
 OpenSpec 1.8.0 as healthy, and `git diff --check` passed. Human Acceptance 1
 remains passed within its exercised condition; acceptance of the corrected
 reviewed delivery is still explicit and pending.
+
+## Feedback Item 6 bounded correction
+
+The owner authorized thin activation instructions inside the wrappers'
+numbered procedures. Improvement Capture now loads the research method before
+developing evidence-bearing proposal content. Roadmap Develop and Change
+Initiate load Explore composition when conversational investigation is needed,
+load Research and Decisions before developing claims or choices, and invoke
+the protected-planning extension at the pre-write step. Plan Review loads
+read-only Explore for Deep or Adversarial Stage 1, Research and Decisions for
+evidence-bearing assessment, and the protected-planning extension only for a
+Stage 2 correction.
+
+Change Update, Change Execute, and Change Review now state procedurally that
+they do not activate open-ended OpenSpec Explore. Update may preserve the
+reviewed packet's evidence meaning, Execute applies Research and Decisions to
+planned research, validation, prototypes, experiments, or observations, and
+Change Review applies it when evaluating delivered evidence against frozen
+claims. New or plan-changing investigation returns to Review rather than being
+decided within those workflows.
+
+A structural test now checks these moment-of-use links and Explore stops inside
+the relevant procedure sections. Execution validation passed:
+
+- focused affected suite: 53 of 53 tests;
+- full repository suite: 139 of 139 tests;
+- strict OpenSpec validation; and
+- `git diff --check`.
+
+No accepted specification, generated OpenSpec skill, roadmap, or lifecycle
+authority changed. Bounded review results follow.
+
+### Feedback Item 6 bounded Change Review result
+
+**Result:** passed; supported within tested conditions.
+
+Context-integrated Verification inspected the procedural sections separately
+from their Consult inventories. The direct procedure links and instructions
+correctly establish moment-of-use loading without copying the standards'
+methods. The review confirmed that:
+
+- Improvement Capture, Roadmap Develop, and Change Initiate activate
+  conversational Explore only when useful and apply research rigor to
+  evidence-bearing content;
+- Plan Review loads read-only Explore only for Deep or Adversarial Stage 1 and
+  applies the research method to evidence, alternative, recommendation, and
+  experiment assessment;
+- Change Update, Change Execute, and Change Review explicitly do not activate
+  open-ended Explore; and
+- protected-planning activation remains confined to the existing pre-write or
+  Stage 2 correction routes.
+
+Focused validation passed 53 of 53 tests, including the new procedure-scoped
+activation assertions. The full repository suite passed 139 of 139, strict
+OpenSpec validation passed, compatibility preflight resolved OpenSpec 1.8.0 as
+healthy, and `git diff --check` passed. The correction changes instruction
+timing only and does not invalidate Automated Evidence 1-3 or Human Acceptance
+1.

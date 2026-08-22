@@ -95,9 +95,14 @@ with these exact values:
    fail admission and return it to the presiding Review Stage 2 or Governance
    requalification without reconstructing or presenting an Update-owned
    briefing.
+   Do not activate OpenSpec Explore. Load the
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+   only to preserve and apply the packet's established evidence meaning;
+   return any new investigation or consequential choice to Review.
 2. Consume the exact inherited correction explanation, confirmation source,
    and authorized sequence without repeating the briefing. Apply the shared
-   confirmation rule only when an exact direct Governance route explicitly
+   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
+   only when an exact direct Governance route explicitly
    designates Change Update as the presenter. Confirmation grants no
    implementation authority and creates no separate artifact.
 3. Invoke `openspec-update-change`, follow its artifact discovery and revision

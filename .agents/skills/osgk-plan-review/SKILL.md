@@ -103,8 +103,9 @@ with these exact values:
    always stays context-integrated; direct a user seeking fresh context to open
    a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` Focused, Deep, or
-   Adversarial review uses isolated read-only Stage 1. Deep and Adversarial
-   require the planning standard's read-only Explore composition.
+   Adversarial review uses isolated read-only Stage 1. For Deep and Adversarial
+   review, load and apply the planning standard's
+   [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For automatic isolation apply the shared contained-packet procedure. It
    resolves the current presiding configuration through the profile standard
    immediately before mapping and packet freeze, then dispatches exactly one
@@ -118,6 +119,9 @@ with these exact values:
    labels, sources, evidence, limitations, remedies, and affected surfaces.
    Send eligible supplied human input directly to Stage 2 under its original
    source and qualified authority.
+   Whenever Stage 1 assesses evidence, alternatives, recommendations, or
+   experiment claims, load and apply the
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
 5. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.
@@ -141,8 +145,10 @@ with these exact values:
   inspects only the affected plan and primary evidence.
   Record recommendation, disposition, correction class, affected surfaces,
   authority, and route separately from reviewer advice.
-- When the completed assessment selects a protected-plan correction, apply the
-  shared Stage 2 confirmation route before Change Update. Plan Review's
+- When the completed assessment selects a protected-plan correction, load and
+  apply the planning standard's
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
+  through the shared Stage 2 confirmation route before Change Update. Plan Review's
   lifecycle-specific return route is Change Update -> Plan Review.
 - Apply the shared standard's complete Stage 2 impact, roadmap disposition,
   owner-choice, and routing procedure. Do not require detailed plan wording to
