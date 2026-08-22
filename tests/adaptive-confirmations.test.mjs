@@ -63,7 +63,7 @@ test('Review owns correction previews and Update does not repeat or reconstruct 
   assert.ok(shared.indexOf('Stage 2 receives supplied human input directly') < shared.indexOf('Stage 2 owns the\nowner briefing'));
   assert.match(shared, /After that assessment, when the selected response would change protected/u);
   for (const review of [planReview, changeReview]) {
-    assert.match(review, /#confirm-protected-planning-meaning-before-writing/u);
+    assert.match(review, /#add-requirements-for-protected-planning-meaning/u);
     assert.match(review, /shared Stage 2 confirmation route/u);
     assert.doesNotMatch(review, /Explain each correction\n\s+concretely/u);
   }
@@ -86,4 +86,14 @@ test('confirmation remains distinct from both canonical governance controls', as
     assert.match(governance, new RegExp(`\\*\\*${label.replace('/', '\\/')}?:?\\*\\*`, 'u'));
   }
   assert.match(governance, /The footer omits `Approved scope`/u);
+});
+
+test('protected planning is an extension of one durable-write confirmation', async () => {
+  const planning = await read('.openspec-kit/standards/planning-and-exploration.md');
+  assert.match(planning, /## Confirm meaning before a durable write/u);
+  assert.match(planning, /### Add requirements for protected planning meaning/u);
+  assert.match(planning, /Every protected-planning write is a durable write; not every durable write\s+changes protected planning meaning/u);
+  assert.match(planning, /base rule and an extension,\s+not separate workflow phases or competing confirmation processes/u);
+  assert.equal((planning.match(/\*\*Scope:\*\*/gu) ?? []).length, 1);
+  assert.match(planning, /For every durable write, the sequence is/u);
 });

@@ -33,9 +33,10 @@ the resulting alternatives and recommendation are developed and justified.
 These are one proportional quality baseline, not controls activated separately
 from Explore.
 
-Proportional application can remain very light. Pure divergent ideation need
-only distinguish ideas and assumptions from established facts. A direct
-question already resolved by authoritative project evidence needs no additional
+Proportional application can remain very light. During early brainstorming,
+the agent may generate possibilities before evaluating them, but it still
+distinguishes ideas and assumptions from established facts. A direct question
+already resolved by authoritative project evidence needs no additional
 research. Consequential or uncertain work may require the complete method to
 [choose proportional evidence](research-and-decisions.md#research-proportionally),
 [develop credible choices](research-and-decisions.md#develop-credible-choices-from-evidence),
@@ -50,8 +51,9 @@ the smallest proportional research and decision course. Facts, alternatives,
 recommendations, uncertainty, and limitations return to that workflow; Explore
 does not choose the lifecycle route, disposition findings, authorize effects,
 or create a durable record. When preservation is authorized, the workflow uses the
-applicable [durable-write confirmation](#confirm-a-durable-write-before-writing)
-or [protected-planning confirmation](#confirm-protected-planning-meaning-before-writing)
+applicable [durable-write confirmation](#confirm-meaning-before-a-durable-write)
+and, when needed, its
+[protected-planning extension](#add-requirements-for-protected-planning-meaning)
 and writes through its existing artifact boundary.
 The lifecycle workflow remains the authority and record owner throughout.
 
@@ -95,14 +97,24 @@ Explore does not disposition, route, authorize, write a review record, or
 checkpoint. Stage 2 owns those actions. This narrow composition
 does not expand ordinary Explore.
 
-## Confirm a durable write before writing
+## Confirm meaning before a durable write
 
 A durable write preserves content in a project artifact. It may be advisory,
 as with an improvement proposal, or may establish protected planning meaning.
-A workflow that explicitly consumes this rule first develops the intended
-result in ordinary conversation. Before its first write, explain the result so
-the owner can understand and confidently confirm or correct it. The explanation
-must:
+Classify the intended write before requesting confirmation:
+
+- an ordinary or advisory durable write applies the common requirements in
+  this section; and
+- a write that establishes or changes protected roadmap or plan meaning also
+  applies the [protected-planning extension](#add-requirements-for-protected-planning-meaning).
+
+Every protected-planning write is a durable write; not every durable write
+changes protected planning meaning. These are a base rule and an extension,
+not separate workflow phases or competing confirmation processes.
+
+The workflow first develops the intended result in ordinary conversation.
+Before its first write, explain the result so the owner can understand and
+confidently confirm or correct it. The common explanation must:
 
 - state the intended result and distinguish direct evidence, assumptions,
   recommendations, and unresolved points when they apply;
@@ -148,14 +160,13 @@ this rule creates no separate confirmation artifact. Confirmation authorizes
 only the named write and never supplies an unmentioned lifecycle or external
 effect.
 
-## Confirm protected planning meaning before writing
+### Add requirements for protected planning meaning
 
 Roadmap Develop, Change Initiate, and Change Update use one pre-write rule
 when they would establish or change protected roadmap or plan meaning. After
-read-only qualification, apply
-[Confirm a durable write before writing](#confirm-a-durable-write-before-writing).
+read-only qualification, apply the common durable-write requirements above.
 Before mutation admission, scaffolding, or the first protected write, extend
-that adaptive explanation with:
+the same explanation with:
 
 - the proposed protected meaning and intended outcome;
 - the protected meaning, boundaries, and non-goals that remain unchanged;
@@ -184,12 +195,13 @@ only the stated planning writes. It grants no
 implementation, external-effect, acceptance, completion, or later unnamed
 phase authority.
 
-This explanation and its authorization summary are not Governance's canonical
+For every durable write, the sequence is: develop the result conversationally;
+apply the common explanation; add the protected-planning requirements when
+applicable; obtain exact owner confirmation; run any required mutation
+admission; emit the canonical state declaration immediately before mutation;
+write through the owning workflow; and return control through that workflow.
+
+The explanation and its authorization summary are not Governance's canonical
 pre-mutation state declaration or final lifecycle footer. Those controls report
 the governed frame in a fixed structure; they neither prescribe the
 explanation's presentation nor justify omitting material confirmation content.
-The order is: read-only qualification; the adaptive explanation and requested
-authorization summary; exact owner confirmation; the required mutation
-admission; the canonical state declaration immediately before mutation; the
-qualified write and handoff; and the final lifecycle footer only when control
-returns.

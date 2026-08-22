@@ -43,9 +43,14 @@ not load it merely because it is listed.
   [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
   and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):
   response classes, proof, readiness, and convergence.
-- The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
-  canonical confirmation content when Stage 2's completed assessment triggers
-  that rule.
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Change Review's exploration ownership boundary and any protected-
+  planning write triggered by Stage 2. When Stage 2's completed assessment
+  would change protected plan meaning, use its
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+- **OpenSpec Explore:** Not owned here; Change Review uses its selected Stage 1
+  verification mode and routes plan-changing investigation through Stage 2.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   isolated Stage 1 validation and fallback.
@@ -56,8 +61,10 @@ not load it merely because it is listed.
   [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   implementation coherence, delivered guidance, proof, and acceptance.
-- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
-  claim-relative assessment of delivered external and local evidence.
+- **Research, evidence, and decisions:** Apply the complete
+  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  whenever review performs claim-relative assessment of delivered external or
+  local evidence.
 - The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
   [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),

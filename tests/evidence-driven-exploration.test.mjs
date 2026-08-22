@@ -11,6 +11,7 @@ const consumers = {
   capture: await read('.agents/skills/osgk-improvement-capture/SKILL.md'),
   roadmap: await read('.agents/skills/osgk-roadmap-develop/SKILL.md'),
   initiate: await read('.agents/skills/osgk-change-initiate/SKILL.md'),
+  update: await read('.agents/skills/osgk-change-update/SKILL.md'),
   planReview: await read('.agents/skills/osgk-plan-review/SKILL.md'),
   execute: await read('.agents/skills/osgk-change-execute/SKILL.md'),
   changeReview: await read('.agents/skills/osgk-change-review/SKILL.md'),
@@ -60,7 +61,7 @@ test('upstream Explore and six lifecycle consumers remain thin', () => {
   for (const heading of [
     '## Apply research, evidence, and decision rules throughout Explore',
     '## Use upstream OpenSpec Explore',
-    '## Confirm a durable write before writing',
+    '## Confirm meaning before a durable write',
   ]) assert.ok(planning.includes(heading), `missing ${heading}`);
   assert.match(research, /canonical evidence and consequential-decision method/u);
   assert.match(research, /does not own exploratory conversation\s+or project investigation in general/u);
@@ -71,6 +72,12 @@ test('upstream Explore and six lifecycle consumers remain thin', () => {
   assert.match(planning, /workflow alone obtains any required confirmation, runs mutation\s+admission, emits the state declaration, and writes/u);
   for (const body of Object.values(consumers)) {
     assert.match(body, /research-and-decisions\.md#research-and-decisions/u);
+    assert.match(body, /planning-and-exploration\.md#planning-and-exploration/u);
+    for (const label of [
+      '**Planning and exploration:**',
+      '**Research, evidence, and decisions:**',
+      '**OpenSpec Explore:**',
+    ]) assert.ok(body.includes(label), `consumer omits ${label}`);
   }
   for (const body of Object.values(consumers)) {
     assert.doesNotMatch(body, /installed `openspec-explore`/u);
@@ -90,13 +97,13 @@ test('the entry point applies research, evidence, and decision rules throughout 
     'research-and-decisions.md#validate-evidence-relative-to-its-claim',
     'research-and-decisions.md#preserve-exploratory-and-confirmatory-meaning',
     'research-and-decisions.md#stop-evidence-when-the-decision-is-resolved',
-    '#confirm-a-durable-write-before-writing',
-    '#confirm-protected-planning-meaning-before-writing',
+    '#confirm-meaning-before-a-durable-write',
+    '#add-requirements-for-protected-planning-meaning',
   ]) assert.ok(planning.includes(anchor), `entry point omits ${anchor}`);
   assert.match(planning, /conversational stance and its integration with the\s+OpenSpec artifact universe/u);
   assert.match(planning, /no separate methodology for gathering\s+research, establishing evidence quality, or justifying a recommendation/u);
   assert.match(planning, /one proportional quality baseline, not controls activated separately\s+from Explore/u);
-  assert.match(planning, /direct\s+question already resolved by authoritative project evidence needs no additional\s+research/u);
+  assert.match(planning, /direct\s+question\s+already resolved by authoritative project evidence needs no additional\s+research/u);
   assert.match(planning, /Explore\s+does not choose the lifecycle route, disposition findings, authorize effects,\s+or create a durable record/u);
   assert.match(planning, /lifecycle workflow remains the authority and\s+record owner/u);
 });

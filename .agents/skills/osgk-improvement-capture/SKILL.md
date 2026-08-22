@@ -28,16 +28,21 @@ checkpoint, and optional Kit draft-PR route.
 
 - Apply the improvement standard's
   [evidence and research rule](../../../.openspec-kit/standards/improvement-proposals.md#gather-evidence-and-research-proportionally).
-- Apply the shared
+- **Research, evidence, and decisions:** Apply the shared
   [research and decision standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
-  rather than repeating its source, option, and decision rules here.
+  whenever Capture develops or assesses claims, alternatives, evidence, or a
+  recommendation; do not repeat its method here.
 - Match depth to the opportunity:
   - for a narrow, well-supported defect, provide a concise diagnosis and likely
     fix;
   - for a consequential, ambiguous, or option-rich opportunity, investigate
     further, brainstorm, compare credible approaches, and examine architecture
     or phasing.
-- When conversational investigation would materially improve the proposal,
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Capture's exploration composition and common durable-write boundary.
+- **OpenSpec Explore:** When conversational investigation would materially
+  improve the proposal,
   use the planning standard's
   [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore).
 - Preserve useful research in `improvement.md` or the optional support brief.
@@ -106,10 +111,11 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 ## 7. Request exact capture approval
 
-- Apply the shared standard's
+- Immediately before the approved advisory packet write, apply the shared
+  standard's
   [capture confirmation rules](../../../.openspec-kit/standards/improvement-proposals.md#confirm-and-checkpoint-a-capture)
   and the planning standard's
-  [durable-write confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-a-durable-write-before-writing).
+  [common durable-write confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-meaning-before-a-durable-write).
 - Lead with evidence, limitations, recommendation, value, ownership, roadmap
   fit, and advisory status.
 - State whether capture creates or enhances a packet.

@@ -35,17 +35,26 @@ not load it merely because it is listed.
   [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
   and [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route):
   scope, challenge, response, correction, and convergence.
-- The planning standard's [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore),
-  [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
-  and [read-only review composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review),
-  for ordinary authoring exploration and Deep/Adversarial review exploration.
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Roadmap Develop's exploration composition, ownership boundary, and
+  protected-planning write rules. Before establishing or changing roadmap
+  meaning, use its
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+- **OpenSpec Explore:** Use the planning standard's
+  [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
+  for new or ambiguous authoring, and its
+  [read-only review composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)
+  for Deep or Adversarial review.
 - The [change sufficiency boundary](../../../.openspec-kit/standards/change-boundaries.md#a-sufficient-change),
   [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [observable evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion),
   and [documentation accuracy rules](../../../.openspec-kit/standards/documentation.md#keep-documentation-complete-accurate-and-current):
   item sufficiency, architecture, proof, and durable guidance.
-- The [research and decision record](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
-  when research is required.
+- **Research, evidence, and decisions:** Apply the complete
+  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  whenever roadmap work develops or assesses claims, alternatives, evidence,
+  or recommendations.
   Preserve source-shaped alternatives, material source influence,
   external-versus-local evidence limits, and narrowing rationale; evidence
   supplies neither owner approval nor later lifecycle authority.

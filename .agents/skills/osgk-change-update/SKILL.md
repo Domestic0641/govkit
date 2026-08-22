@@ -41,8 +41,18 @@ not load it merely because it is listed.
 - The review standard's [Stage 2 route](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections)
   and [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review):
   exact correction packet and Plan Review return.
-- The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
-  the shared adaptive pre-write explanation and exact-prior-approval test.
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Update's exploration ownership boundary and protected-planning write
+  rules. Before changing protected plan meaning, use its
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
+  and its exact-prior-approval test.
+- **OpenSpec Explore:** Not owned here; Update consumes the reviewed correction
+  packet rather than reopening conversational investigation.
+- **Research, evidence, and decisions:** Apply the
+  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  only to preserve and apply the packet's established evidence meaning. Return
+  new investigation or a new consequential choice to Review.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
   [in-context writing step](../../../.openspec-kit/standards/documentation.md#step-1-evaluate-and-correct-in-context),

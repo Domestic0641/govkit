@@ -42,12 +42,19 @@ not load it merely because it is listed.
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
   and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   documentation plan and stable evidence/acceptance obligations.
-- The planning standard's [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
-  and [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing),
-  for necessary pre-authoring exploration and the pre-write owner gate.
-- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
-  proportional research and durable decisions alongside the chosen upstream
-  exploration and artifact-generation route.
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Initiate's exploration composition, ownership boundary, and protected-
+  planning write rules. Before establishing protected plan meaning, use its
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+- **OpenSpec Explore:** Use the planning standard's
+  [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)
+  when conversational investigation would materially improve the plan.
+- **Research, evidence, and decisions:** Apply the complete
+  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  whenever initiation develops or assesses claims, alternatives, evidence, or
+  recommendations alongside the chosen exploration and artifact-generation
+  route.
   For a materially uncertain or evidence-dependent plan, carry source roles
   and applicability, credible alternatives and rejected paths, required local
   validation or unresolved limits, frozen claims and evidence-reuse limits,

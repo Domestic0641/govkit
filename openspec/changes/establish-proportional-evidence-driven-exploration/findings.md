@@ -177,3 +177,76 @@
   method and exercised condition are unchanged. Explicit acceptance of this
   corrected reviewed delivery remains pending before Change Complete.
 - **Result:** Stable reviewed correction awaiting owner acceptance.
+
+## Feedback Item 4: Normalize wrapper triggers and consolidate confirmation
+
+- **Source:** Owner feedback after the Feedback Item 3 review.
+- **Concerns:** Downstream instruction timing was difficult to verify because
+  wrappers expressed research, Explore, and confirmation triggers differently.
+  “Pure divergent ideation” was unclear jargon. The general durable-write and
+  protected-planning confirmation sections appeared to be parallel processes
+  even though protected planning is a stricter subtype of durable writing.
+- **Assessment:** Material usability defect; accepted with response class
+  `local correction`. The permission safeguards remain sound, but their
+  presentation obscures the base-and-extension relationship and makes wrapper
+  activation harder to audit.
+- **Owner direction:** Approve the recommended wrapper normalization, plain
+  brainstorming wording, and durable-write consolidation.
+- **Authorized correction:** Give all seven lifecycle wrappers explicit
+  Research/evidence/decisions, OpenSpec Explore, and Durable-write confirmation
+  trigger labels; replace the ideation jargon; present one durable-write rule
+  with an additional protected-planning subsection and one common sequence;
+  update direct links, structural tests, and records.
+- **Excluded effects:** No change to confirmation substance, protected meaning,
+  authority, artifact ownership, lifecycle phase, generated skill, accepted
+  delta or specification, roadmap meaning, completion, or external effect.
+- **Return route:** Change Execute -> automatic bounded Change Review.
+
+## Feedback Item 5: Make Planning and Exploration explicit in every wrapper
+
+- **Source:** Owner review of the exact Feedback Item 4 wrapper wording.
+- **Concern:** The wrappers linked to parts of the Planning and Exploration
+  standard inconsistently and often presented those links only under
+  `OpenSpec Explore`, obscuring the larger composition and write-boundary
+  owner.
+- **Assessment:** Material usability defect; accepted with response class
+  `local correction`. The prior behavior was linked in several wrappers but
+  was not presented as a uniform top-level dependency.
+- **Owner direction:** Apply the recommended wrapper structure.
+- **Authorized correction:** Give all seven lifecycle wrappers an explicit
+  `Planning and exploration` entry point alongside `OpenSpec Explore` and
+  `Research, evidence, and decisions`; place each wrapper's durable-write or
+  protected-planning boundary under the Planning and Exploration entry; update
+  directly affected structural tests and records.
+- **Excluded effects:** No change to research method, Explore behavior,
+  confirmation substance, lifecycle authority, artifact ownership, accepted
+  delta or specification, roadmap meaning, completion, or external effect.
+- **Return route:** Change Execute -> automatic bounded Change Review.
+
+## Feedback Item 4-5 bounded Change Review
+
+- **Entry provenance:** Automatic handoff from owner-authorized Change Execute
+  correction at working commit `9ec9e6a`.
+- **Coverage and rigor:** `bounded`, context-integrated Verification of the
+  wrapper entry-point normalization, plain brainstorming wording, consolidated
+  durable-write rule, dependent anchors, structural tests, and records.
+- **Verification:** All seven wrappers now expose one explicit `Planning and
+  exploration` entry point, one `OpenSpec Explore` ownership/activation entry,
+  and one `Research, evidence, and decisions` method entry. Applicable common
+  or protected-planning confirmation is subordinate to Planning and
+  Exploration instead of appearing as a competing instruction set. Execute
+  links to the same owner while correctly initiating no new confirmation under
+  accepted execution authority.
+- **Boundary verification:** OpenSpec Explore remains the conversational
+  interface; Research and Decisions remains the evidence-bearing method;
+  Planning and Exploration owns their Governance Kit composition and durable-
+  write boundary; lifecycle wrappers retain phase, authority, artifact, and
+  routing ownership.
+- **Finding disposition:** Feedback Items 4 and 5 are resolved. No new material
+  Review Finding results from the bounded pass.
+- **Response class:** `no change` after correction.
+- **Roadmap impact:** `no roadmap change`.
+- **Acceptance impact:** Human Acceptance 1 remains valid for its exercised
+  evidence-method condition. Explicit acceptance of this corrected reviewed
+  delivery remains pending before Change Complete.
+- **Result:** Stable reviewed correction, supported within tested conditions.

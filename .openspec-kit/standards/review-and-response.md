@@ -320,7 +320,7 @@ and return the stable result.
 After that assessment, when the selected response would change protected
 planning meaning and exact prior authority does not cover it, Stage 2 owns the
 owner briefing. Apply the canonical [protected-planning confirmation
-rule](planning-and-exploration.md#confirm-protected-planning-meaning-before-writing)
+extension](planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
 before routing Roadmap Develop or Change Update. Use the assessment result to
 preview the proposed correction concretely, including what changes, affected
 surfaces and consequences, protected meaning that remains stable, and the

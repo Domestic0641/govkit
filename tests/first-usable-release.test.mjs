@@ -170,13 +170,13 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(skill, /improvement-proposals\.md#gather-evidence-and-research-proportionally/u);
   assert.match(skill, /concise diagnosis and likely\s+fix/u);
   assert.match(skill, /brainstorm,[\s\S]*architecture[\s\S]*phasing/u);
-  assert.match(skill, /When conversational investigation would materially improve/u);
+  assert.match(skill, /When conversational investigation would materially\s+improve/u);
   assert.match(skill, /planning-and-exploration\.md#apply-research-evidence-and-decision-rules-throughout-explore/u);
   assert.doesNotMatch(skill, /installed `openspec-explore`/u);
   assert.match(standard, /duplicates or materially strengthens one[\s\S]*enhancement/u);
   assert.match(standard, /If several objectives credibly fit[\s\S]*stop/u);
   assert.match(standard, /packet never promotes itself/u);
-  assert.match(skill, /#confirm-a-durable-write-before-writing/u);
+  assert.match(skill, /#confirm-meaning-before-a-durable-write/u);
   assert.match(skill, /Do not reproduce complete proposed files before approval/u);
   assert.match(skill, /explicit owner approval before writing/u);
   assert.match(skill, /Report whether the packet was created or enhanced, its written paths/u);
@@ -288,7 +288,7 @@ test('protected planning meaning has one canonical confirmation rule and thin co
   assert.match(planning, /general feedback such as “address these comments” does not/u);
   assert.match(planning, /grants no\n+implementation/u);
   for (const path of ['.agents/skills/osgk-roadmap-develop/SKILL.md', '.agents/skills/osgk-change-initiate/SKILL.md', '.agents/skills/osgk-change-update/SKILL.md']) {
-    const text = await read(path); assert.match(text, /confirm-protected-planning-meaning-before-writing/u, path);
+    const text = await read(path); assert.match(text, /add-requirements-for-protected-planning-meaning/u, path);
   }
   const review = await read('.openspec-kit/standards/review-and-response.md');
   const planReview = await read('.agents/skills/osgk-plan-review/SKILL.md');

@@ -37,7 +37,15 @@ not load it merely because it is listed.
 - The testing standard's [risk selection](../../../.openspec-kit/standards/testing-and-evidence.md#choose-evidence-by-risk)
   and [evidence record](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   checks and stable labels.
-- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Execute's exploration ownership and durable-write boundaries; Execute
+  does not initiate a new confirmation while acting under the accepted plan.
+- **OpenSpec Explore:** Not owned here; Execute implements the accepted plan
+  and returns plan-changing investigation to Review.
+- **Research, evidence, and decisions:** Apply the complete
+  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  when execution performs
   planned research, local validation, prototypes, experiments, or other
   observations whose evidence meaning execution must preserve.
 - The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)

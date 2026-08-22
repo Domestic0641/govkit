@@ -39,13 +39,19 @@ not load it merely because it is listed.
   [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
   and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):
   response classes, preview, and convergence.
-- The planning standard's [protected-planning confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-protected-planning-meaning-before-writing):
-  canonical confirmation content when Stage 2's completed assessment triggers
-  that rule.
-- The planning standard's [read-only Explore rule](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review):
-  Deep and Adversarial Stage 1.
-- The complete [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions):
-  evidence and experiment claims that can affect plan stability.
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Plan Review's read-only exploration composition and protected-planning
+  write boundary. When Stage 2's completed assessment would change protected
+  plan meaning, use its
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+- **OpenSpec Explore:** Use the planning standard's
+  [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)
+  only for Deep and Adversarial Stage 1.
+- **Research, evidence, and decisions:** Apply the complete
+  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  whenever review assesses evidence, alternatives, recommendations, or
+  experiment claims that can affect plan stability.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
   load and validate the profile configuration when Preflight selects isolation.

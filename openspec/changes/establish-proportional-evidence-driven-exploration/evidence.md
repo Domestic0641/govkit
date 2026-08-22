@@ -495,3 +495,82 @@ Acceptance 1 evidence remain unchanged.
 
 Explicit acceptance of the corrected reviewed delivery is pending and is not
 inferred from correction authority.
+
+## Feedback Item 4 bounded correction
+
+The owner authorized three connected usability corrections:
+
+- all seven lifecycle wrappers now use the same explicit
+  `Research, evidence, and decisions`, `OpenSpec Explore`, and
+  `Durable-write confirmation` labels to state when each instruction set
+  applies or is not owned by that workflow;
+- “pure divergent ideation” is replaced with plain language describing early
+  brainstorming that generates possibilities before evaluation while still
+  separating ideas and assumptions from established facts; and
+- the two confirmation sections are consolidated into one durable-write base
+  rule with an additional protected-planning subsection.
+
+The consolidated confirmation rule states the substantive relationship
+directly: every protected-planning write is a durable write, while not every
+durable write changes protected planning meaning. Common explanation,
+authorization-summary, fidelity, and write-boundary requirements appear once.
+The protected-planning subsection adds only protected meaning, unchanged
+boundaries, roadmap or objective ownership, dependency/risk/evidence/acceptance
+consequences, planning effects, lifecycle sequence, and mutation-admission
+requirements. One shared sequence now covers both cases.
+
+The correction updates direct internal anchors and the review standard's
+Stage 2 route without changing any permission or confirmation requirement.
+Validation and bounded review results follow after execution recheck.
+
+## Feedback Item 5 bounded correction
+
+The owner approved a further wrapper-structure clarification. Every affected
+lifecycle wrapper now names the Planning and Exploration standard directly as
+the owner of exploration composition, ownership boundaries, and applicable
+durable-write rules. A separate `OpenSpec Explore` entry says when the
+conversational interface is used or not owned, while `Research, evidence, and
+decisions` continues to identify the substantive evidence method.
+
+Applicable common or protected-planning confirmation links now sit under the
+Planning and Exploration entry rather than appearing as a peer instruction
+set. Execute links to the same entry point but states that it initiates no new
+confirmation while operating under the accepted plan. This is a navigation
+and ownership clarification only.
+
+Execution validation passed:
+
+- focused affected suite: 61 of 61 tests;
+- full repository suite: 138 of 138 tests;
+- strict OpenSpec validation; and
+- `git diff --check`.
+
+The first focused run exposed two whitespace-sensitive assertions affected by
+the approved prose reflow. Both were adjusted to test the unchanged semantic
+requirement and the complete focused suite then passed. The stale-term scan
+found only the intentional historical finding that records why “pure divergent
+ideation” was replaced.
+
+### Feedback Items 4-5 bounded Change Review result
+
+**Result:** passed; supported within tested conditions.
+
+Context-integrated Verification confirmed that every wrapper provides the
+same navigable ownership sequence:
+
+- Planning and Exploration owns composition, workflow boundaries, and the
+  applicable common or protected-planning write rule;
+- OpenSpec Explore states whether the conversational investigative interface
+  is used or is outside the wrapper's ownership; and
+- Research, Evidence, and Decisions applies whenever the workflow develops or
+  assesses evidence-bearing claims, alternatives, experiments, or
+  recommendations.
+
+The review found no competing method owner, confirmation path, artifact write,
+phase, or authority. The twelve added delta requirements and their accepted-
+spec relationships are unchanged by this documentation-only correction.
+Focused validation passed 61 of 61 tests, the full repository suite passed 138
+of 138, strict OpenSpec validation passed, compatibility preflight resolved
+OpenSpec 1.8.0 as healthy, and `git diff --check` passed. Human Acceptance 1
+remains passed within its exercised condition; acceptance of the corrected
+reviewed delivery is still explicit and pending.

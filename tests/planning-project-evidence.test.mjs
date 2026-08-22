@@ -48,10 +48,12 @@ test('Explore remains thin and Change Initiate applies the complete method', asy
   assert.doesNotMatch(upstreamExplore, /research-and-decisions\.md/u);
 });
 
-test('settled update stays unchanged while review applies thin evidence duties', async () => {
+test('settled update preserves packet evidence without reopening research', async () => {
   const update = await read('.agents/skills/osgk-change-update/SKILL.md');
   const review = await read('.agents/skills/osgk-plan-review/SKILL.md');
-  assert.doesNotMatch(update, /research-and-decisions\.md/u);
+  assert.match(update, /research-and-decisions\.md#research-and-decisions/u);
+  assert.match(update, /only to preserve and apply the packet's established evidence meaning/u);
+  assert.match(update, /Return\s+new investigation or a new consequential choice to Review/u);
   assert.match(review, /research-and-decisions\.md#research-and-decisions/u);
   assert.match(review, /against that shared\s+standard/u);
 
