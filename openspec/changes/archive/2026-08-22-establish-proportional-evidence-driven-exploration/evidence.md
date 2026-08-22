@@ -940,3 +940,37 @@ branch contained `f491f93`, no dependent commit named it as parent, and only the
 two review-owned acceptance record paths were dirty. As before, this proves only
 no reachability from the freshly observed declared refs and cannot close the
 remaining publication race interval.
+
+## Completion result
+
+- **Authority:** Owner instruction, `Complete`, after explicit acceptance of
+  the reviewed delivery.
+- **OpenSpec archive:** `openspec archive
+  establish-proportional-evidence-driven-exploration --json --yes` succeeded
+  once with archive path
+  `openspec/changes/archive/2026-08-22-establish-proportional-evidence-driven-exploration`.
+  It synchronized 12 added requirements: six additions to existing accepted
+  capability specifications and the new accepted
+  `evidence-driven-exploration` capability. It reported no modifications,
+  removals, renames, or warnings.
+- **Post-archive verification:** The active change directory is absent; the
+  archived directory is present; every synchronized accepted specification is
+  present; `openspec validate --all --strict --json` passed 17 of 17
+  specifications; `git diff --check` passed after removal of seven
+  archive-generated trailing blank lines; and `node --test
+  tests/openspec-archive-transaction.test.mjs
+  tests/evidence-driven-exploration.test.mjs` passed 13 of 13 tests. The
+  active-delta inventory no longer exists because the change is archived.
+- **Link inventory:** External links in `plan-review.md` and the fragment-only
+  Human Acceptance link in `evidence.md` remain unchanged. The archived
+  proposal's only repository-relative outbound link now uses
+  `../../../../roadmaps/evidence-driven-experimentation-roadmap.md` and resolves
+  to the same roadmap. The roadmap's Item 1 change link now targets the
+  archived proposal. No unsupported, unresolved, or ambiguous Markdown link or
+  image syntax was found in the selected change tree.
+- **Roadmap effect:** Item 1 is Done and links to its archived accepted change.
+  Item 2 is Ready because its sole dependency, Item 1, is Done. The next action
+  names a separate owner invocation of Change Initiate; completion does not
+  start that successor.
+- **Limits:** Completion performed no implementation, remediation, planning
+  revision, successor initiation, push, publication, deployment, or release.

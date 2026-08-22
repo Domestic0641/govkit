@@ -67,7 +67,7 @@ active OpenSpec-preflight experiment, or adopt the active proportional-testing
 and harness-portability proposals.
 
 This roadmap-driven plan implements item 1 of the
-[Evidence-driven experimentation roadmap](../../../roadmaps/evidence-driven-experimentation-roadmap.md).
+[Evidence-driven experimentation roadmap](../../../../roadmaps/evidence-driven-experimentation-roadmap.md).
 The roadmap and its reviewed baseline remain canonical for the objective, item
 identity, sequence, dependencies, and boundaries; this change becomes canonical
 for detailed item-1 requirements, design, tasks, and proof. The owner confirmed

@@ -41,9 +41,10 @@
 
 ### 1. Establish proportional evidence-driven exploration
 
-- **Status:** Active
+- **Status:** Done; accepted specifications are synchronized and the completed
+  change is archived.
 - **Change:**
-  [`establish-proportional-evidence-driven-exploration`](../openspec/changes/establish-proportional-evidence-driven-exploration/proposal.md)
+  [`establish-proportional-evidence-driven-exploration`](../openspec/changes/archive/2026-08-22-establish-proportional-evidence-driven-exploration/proposal.md)
 - **Outcome:** One thin, project-neutral exploration contract scales creative
   problem, audience, desired-outcome, and alternative development to the
   decision; grounds them in applicable project evidence and, when material,
@@ -72,7 +73,7 @@
 
 ### 2. Establish experiment readiness and resilient recovery
 
-- **Status:** Proposed
+- **Status:** Ready
 - **Outcome:** Warranted experiments qualify their decision-critical components
   and exact production evidence path before scoring, retain privacy-safe causal
   diagnostics, enforce exclusive terminal states, and preserve invalid
@@ -156,7 +157,6 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Review
-[`establish-proportional-evidence-driven-exploration`](../openspec/changes/establish-proportional-evidence-driven-exploration/proposal.md)
-through Change Review. No later item may start merely because it appears in
-this roadmap.
+Item 2 is Ready because Item 1 is accepted and archived. It may enter Change
+Initiate only through a separate owner invocation; no later item starts merely
+because it appears in this roadmap.
