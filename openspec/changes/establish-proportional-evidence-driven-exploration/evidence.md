@@ -800,3 +800,143 @@ push, publication, and deployment remain outside this Review action.
   of that corrected result is required.
 - **Review result:** One blocking local correction; no Change Complete or
   downstream effect is eligible from this checkpoint.
+
+## Review Finding 1 execution evidence
+
+### Correction and scope
+
+- **Authority:** Owner direction to run the exact Change Execute correction
+  recorded by the fresh human Change Review.
+- **Trusted base:** Clean review checkpoint
+  `9518cc9b13287af9dd46c59f31c9286a7c05ab86`, whose parent delivery checkpoint
+  is `9fee388c1a7f5ab390d9d081bcc8a9ec02025478`.
+- **Changed implementation and proof:**
+  `.agents/skills/osgk-change-initiate/SKILL.md` and
+  `tests/evidence-driven-exploration.test.mjs`. This change's `findings.md` and
+  `evidence.md` receive only execution and review history.
+- **Direct result:** Packet inspection and proposed adoption remain read-only;
+  standalone packet archive, disposition, link, source closure, and validation
+  occur only after protected-meaning confirmation, mutation admission,
+  canonical declaration, and creation of the admitted plan artifact.
+- **Preserved result:** Change Initiate still owns authorized standalone
+  adoption; Roadmap Develop still owns roadmap adoption. The correction changes
+  no accepted specification, plan artifact, task state, roadmap meaning,
+  generated OpenSpec skill, evidence method, experiment gate, acceptance
+  observation, completion, archive, synchronization, push, publication, or
+  deployment effect.
+
+### Documentation evaluation and Fresh Reader
+
+- In-context writing evaluation found the original correction materially
+  clearer than the reviewed defect but selected a Fresh Reader because the
+  passage controls permission-sensitive mutation order.
+- **Initial Fresh Reader:** Profile `fresh-reader`; Codex internal subagent;
+  selected and requested `gpt-5.6-terra` with low reasoning; actual model and
+  reasoning were not independently exposed and are not claimed. The reader
+  confirmed the pre-gate stop, lifecycle ownership, and canonical sequence but
+  found one material ambiguity: the separate adoption step preceded the step
+  that produced the linked plan artifact.
+- Execution corrected that ambiguity by making adoption part of plan
+  production after the admitted artifact exists and requiring its link in that
+  same plan before validation.
+- **Bounded Fresh Reader recheck:** The same fixed profile and requested
+  `gpt-5.6-terra` low configuration; actual configuration remains unverified.
+  A new one-shot reader confirmed the sequence is unambiguous, the same-plan
+  link is explicit, lifecycle ownership is preserved, and no material
+  contradiction, missing stop, or pre-gate mutation instruction remains.
+- **Limitation:** Both reader passes were textual and restricted to the
+  corrected Initiate sequence and its canonical durable-write and improvement-
+  adoption rules. They do not establish universal future agent compliance.
+
+### Validation
+
+- The first focused run after resolving the reader ambiguity exposed one
+  whitespace-sensitive assertion that expected `intact archive` and
+  `disposition record` on the same physical line. The procedure contained both
+  required fields; the assertion was narrowed to whitespace-insensitive
+  semantic matching without weakening the ordering checks.
+- `node --test tests/evidence-driven-exploration.test.mjs
+  tests/first-usable-release.test.mjs` then passed 32 of 32 focused tests.
+- `node --test --test-concurrency=1 tests/*.test.mjs` passed 140 of 140 tests
+  with 0 failures, skips, cancellations, or todos in 84815 ms.
+- `openspec validate establish-proportional-evidence-driven-exploration
+  --strict --json` passed with no issues.
+- `git diff --check` passed before checkpoint preparation.
+- **Evidence disposition:** The affected authority-ordering claims under
+  Automated Evidence 1 and repository-coherence claim under Automated Evidence
+  3 are restored to `supported within tested conditions`, pending automatic
+  bounded Change Review. Automated Evidence 2 and Human Acceptance 1 remain
+  unchanged and reliable because the correction changes neither their behavior
+  nor their assumptions.
+
+### Automatic bounded Change Review evidence
+
+- **Entry provenance:** Automatic handoff from owner-authorized Change Execute
+  at working checkpoint
+  `c9485a52b79620a48f0e9ce3b4d1b93e96d94a98`, tree
+  `f9ccfccb36ad2c4beb07633cc7c904e13037ecb6`, with reviewed baseline
+  `9518cc9b13287af9dd46c59f31c9286a7c05ab86`.
+- **Coverage:** `bounded`. The correction changes one permission-sensitive
+  procedure, its focused structural proof, and owning records. Scope,
+  consequences, preserved claims, dependencies, limitations, and uncertainty
+  are exact. No replacement-level reframing or cumulative unbounded effect is
+  present.
+- **Mode:** Context-integrated Verification; automatic bounded Change Review
+  dispatched no isolated lifecycle reviewer and performed no Producer lookup.
+- **Installed Verify result:** Completeness remains 18/18 tasks and 12/12
+  requirements. Correctness is supported by direct requirement-to-procedure
+  comparison, the strengthened ordering assertions, both Fresh Reader results,
+  focused tests, and the full suite. Coherence passes because the final
+  procedure now matches Governance, Planning and Exploration, Improvement
+  Proposal, and accepted Change Initiation ownership and sequencing.
+- A fresh compatibility preflight passed with healthy OpenSpec `1.8.0`, exact
+  package and schema/template agreement, and successful Status, Apply-
+  instructions, and Archive-instructions checks.
+- Status and Apply instructions again resolved the same repository-local root,
+  all required artifact and nested delta paths, 18 of 18 completed tasks, and
+  an all-done state.
+- `openspec show establish-proportional-evidence-driven-exploration --json
+  --deltas-only` still reports the same 12 `ADDED` requirements. The correction
+  changes no delta or accepted specification, so the direct applicability
+  comparison and absence of accepted-scenario replacement remain reliable.
+- `openspec validate establish-proportional-evidence-driven-exploration
+  --strict --json` passed with no issues. `git diff --check
+  9518cc9..c9485a5` passed.
+- Amendment safety selected `origin` from `branch.main.remote`; fetch and push
+  endpoints matched one public GitHub repository and the fetch refspec mapped
+  complete remote heads. A fresh `git fetch --prune origin` succeeded. No
+  remote-tracking branch contained `c9485a5`, no dependent commit named it as
+  parent, it remained clean `HEAD` apart from the two review-owned record paths,
+  and its reviewed base remained its direct parent. This proves only no current
+  reachability from the freshly observed declared refs; another process could
+  publish during the remaining amendment interval.
+- The prior focused 32-of-32 and full 140-of-140 results remain the execution
+  proof for the same working tree. Review's direct reread found no material
+  omission, contradiction, unnecessary complexity, or new proof gap.
+- **Result:** `Review Finding 1` is resolved; Automated Evidence 1-3 are
+  supported within tested conditions. Human Acceptance 1 remains passed within
+  its exercised condition. Explicit acceptance of the corrected reviewed
+  delivery is pending; review performs no Change Complete, synchronization,
+  archive, roadmap completion, push, publication, or deployment effect.
+
+### Corrected delivery acceptance after Review Finding 1
+
+The owner explicitly accepted the corrected reviewed delivery with `Accept`
+after the automatic bounded Change Review passed. The decision covers the exact
+packet-adoption ordering correction and its proof at working checkpoint
+`f491f93`. Human Acceptance 1 remains passed within its previously exercised
+condition, and Automated Evidence 1-3 remain supported within their recorded
+tested conditions.
+
+This acceptance records no new observation and repeats no preserved proof. It
+authorizes no Change Complete, specification synchronization, archive, roadmap
+completion, successor routing, push, publication, deployment, or other external
+effect. Those remain outside this Change Review action.
+
+Acceptance-record amendment safety again selected `origin` from
+`branch.main.remote`; fetch and push endpoints matched, the complete remote-head
+refspec remained configured, and a fresh fetch succeeded. No remote-tracking
+branch contained `f491f93`, no dependent commit named it as parent, and only the
+two review-owned acceptance record paths were dirty. As before, this proves only
+no reachability from the freshly observed declared refs and cannot close the
+remaining publication race interval.

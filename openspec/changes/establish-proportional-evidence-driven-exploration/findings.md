@@ -431,3 +431,87 @@
   acceptance of a corrected delivery must not be inferred.
 - **Result:** Delivery is not acceptance-ready at `9fee388`; one exact
   implementation correction remains.
+
+## Review Finding 1 execution correction
+
+Change Execute implemented the exact owner-authorized local correction from
+the fresh human review:
+
+- Change Initiate's intent-development step now inspects relevant improvement
+  support and identifies a proposed standalone adoption's source, disposition,
+  archive path, plan link, and closure effects without mutating the packet or
+  planning records.
+- The protected-meaning confirmation, mutation admission, and canonical state
+  declaration remain mandatory before any write.
+- Standalone adoption mutation now occurs inside admitted plan production only
+  after the plan artifact exists. The procedure then archives the intact
+  packet, records disposition and locator, writes the archived-packet link into
+  that same plan, closes the exact active source, and validates the result.
+- Roadmap adoption remains owned by Roadmap Develop; unrelated and deferred
+  packets remain unchanged.
+- The focused structural test now rejects the former pre-gate archive and
+  closure instructions and proves the post-gate plan-existence, same-plan link,
+  and completed admission/declaration conditions.
+
+The first Fresh Reader pass confirmed that the pre-gate defect was removed but
+identified one material ambiguity because packet adoption preceded the numbered
+plan-production step. Execution consolidated adoption into plan production and
+made the plan-existence and link ordering explicit. The required bounded Fresh
+Reader recheck passed with no remaining material ambiguity, contradiction,
+missing stop, or misleading pre-gate mutation instruction.
+
+This correction changes only
+`.agents/skills/osgk-change-initiate/SKILL.md`, the directly affected structural
+test, and execution/review records. It preserves accepted requirements, plan
+meaning, upstream Explore behavior, evidence semantics, roadmap strategy,
+Human Acceptance 1, and every completion or external-effect boundary. It
+resolves `Review Finding 1` subject to automatic bounded Change Review.
+
+### Review Finding 1 bounded Change Review result
+
+**Result:** passed; stable reviewed correction, supported within tested
+conditions.
+
+Automatic Preflight classified the return as `bounded`: the exact mutation and
+proof paths are known, the correction is reversible, uncertainty is low after
+direct comparison and independent reading, the permission-ordering risk is
+directly provable, and no accepted requirement, plan, roadmap, or unrelated
+evidence assumption changed. Stage 1 therefore ran context-integrated
+Verification and dispatched no lifecycle reviewer.
+
+Verification confirmed that:
+
+- intent development can inspect a relevant packet and describe proposed
+  adoption effects but explicitly forbids packet or planning-record mutation;
+- exact protected-meaning confirmation, mutation admission, and the canonical
+  state declaration precede every adoption write;
+- the admitted plan artifact exists before standalone adoption mutates the
+  packet, and the archived-packet link is written into that same plan before
+  validation;
+- Change Initiate and Roadmap Develop retain their distinct standalone and
+  roadmap adoption ownership; and
+- the strengthened test covers the prior false-negative surface without
+  weakening unrelated proof.
+
+No supplied human input or new Stage 1 item required disposition. Stage 2
+therefore selects `no change` after correction and `no roadmap change`.
+`Review Finding 1` is resolved. Automated Evidence 1-3 are supported within
+their recorded tested conditions, and Human Acceptance 1 remains passed within
+its previously exercised condition. Explicit acceptance of this corrected
+reviewed delivery remains pending and is not inferred from execution authority.
+
+### Corrected delivery acceptance after Review Finding 1
+
+- **Source:** Owner decision, `Accept`, after the automatic bounded Change
+  Review passed the exact packet-adoption ordering correction.
+- **Decision:** The owner explicitly accepts the corrected reviewed delivery at
+  working checkpoint `f491f93`.
+- **Scope:** Acceptance covers the resolved pre-gate mutation defect, explicit
+  admitted-plan and same-plan-link ordering, strengthened structural proof, and
+  recorded Fresh Reader result and recheck.
+- **Preserved limits:** Acceptance preserves the recorded tested-condition and
+  reader limitations. It authorizes no Change Complete, accepted-specification
+  synchronization, archive, roadmap completion, successor-item action, push,
+  publication, deployment, or other external effect.
+- **Lifecycle result:** Change Review is accepted and complete. Change Complete
+  remains a separate owner-invoked lifecycle action and is not entered here.

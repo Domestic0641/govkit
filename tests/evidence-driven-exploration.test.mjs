@@ -130,11 +130,19 @@ test('Change Initiate develops and confirms intent before OpenSpec mechanics', (
   assert.ok(positions.every((position) => position >= 0), 'Initiate omits an intent-to-artifact section');
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
   const develop = consumers.initiate.slice(positions[0], positions[1]);
+  const create = consumers.initiate.slice(positions[3]);
   assert.match(develop, /owner-visible outcome, affected audience, boundaries/u);
   assert.match(develop, /installed `openspec-explore` skill/u);
   assert.match(develop, /research-and-decisions\.md#research-and-decisions/u);
   assert.match(develop, /Do not scaffold or write planning artifacts yet/u);
   assert.doesNotMatch(develop, /openspec new change|openspec-propose/u);
+  assert.doesNotMatch(develop, /apply the standard's intact archive|exact-source closure/u);
+  assert.match(develop, /do not mutate the\s+packet or planning records yet/u);
+  assert.match(create, /owner-authorized standalone packet adoption/u);
+  assert.match(create, /intact archive,\s+disposition record, change locator, plan link/u);
+  assert.match(create, /after the admitted plan\s+artifact exists/u);
+  assert.match(create, /archived packet link into that same plan before\s+validation/u);
+  assert.match(create, /Protected meaning, mutation admission, and the state\s+declaration must already be complete/u);
 });
 
 test('the entry point applies research, evidence, and decision rules throughout Explore', () => {

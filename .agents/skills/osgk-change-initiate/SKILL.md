@@ -98,10 +98,11 @@ authority declaration, scaffold, or artifact mutation.
    clearly relevant improvement support under the shared standard. Revalidate
    current claims and reuse useful work, but keep every packet advisory rather
    than treating it as approved requirements, design, or authority. Roadmap
-   adoption routes through Roadmap Develop. For an owner-authorized standalone
-   adoption, apply the standard's intact archive, disposition record, change
-   locator, plan link, exact-source closure, and validation rules. Leave
-   unrelated and deferred packets unchanged.
+   adoption routes through Roadmap Develop. For a proposed standalone adoption,
+   identify the exact source packet, intended disposition and archive path,
+   change link, and closure effects for the confirmation; do not mutate the
+   packet or planning records yet. Leave unrelated and deferred packets
+   unchanged.
 2. Establish the owner-visible outcome, affected audience, boundaries,
    non-goals, constraints, assumptions, and unresolved consequential choices.
 3. When conversational investigation would materially improve that meaning,
@@ -178,6 +179,13 @@ with these exact values:
    roadmap. Supply the complete plan and roadmap trace to Plan Review under the
    shared review standard; Initiate does not assess or disposition roadmap
    consequences.
+   For an owner-authorized standalone packet adoption, after the admitted plan
+   artifact exists, apply the improvement standard's intact archive,
+   disposition record, change locator, plan link, exact-source closure, and
+   validation rules. Write the archived packet link into that same plan before
+   validation, keep the packet advisory, and leave unrelated and deferred
+   packets unchanged. Protected meaning, mutation admission, and the state
+   declaration must already be complete.
    Use Status's `artifactPaths`, `actionContext`, and `isPlanningComplete`
    instead of familiar filenames or a local completion parser. Preserve every
    full nested capability path reported by the schema. Before the first plan
