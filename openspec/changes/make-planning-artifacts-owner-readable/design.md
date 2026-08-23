@@ -1,0 +1,118 @@
+## Context
+
+The Governance Kit already has general clear-writing rules, an in-context
+editorial pass, and conditional Fresh Reader review. It also explains protected
+planning meaning conversationally before the first write. The observed failure
+occurred after that confirmation: the durable artifacts were complete and
+valid, but their owner still needed a separate translation.
+
+The implementation must close that narrow gap without building a second
+writing system. It must also avoid overlapping execution with the active
+`establish-experiment-readiness-and-resilient-recovery` change, which plans to
+edit the same lifecycle skills.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Give owner-readable planning prose one canonical behavioral owner.
+- Make Change Initiate apply that rule before handoff.
+- Make Plan Review detect evidence-backed comprehension failures.
+- Prove that the rule accepts necessary technical language and scales down for
+  minor work.
+
+**Non-Goals:**
+
+- A universal plan template, controlled vocabulary, readability score, prose
+  linter, or automatic rewrite.
+- A new review phase or mandatory Fresh Reader dispatch.
+- Changes to upstream-generated `openspec-*` skills.
+- Rewriting existing plans or general Governance Kit documentation.
+
+## Decisions
+
+### 1. Put the complete rule in the documentation standard
+
+`.openspec-kit/standards/documentation.md` already owns clear writing,
+information order, canonical rule ownership, the in-context editorial pass,
+and conditional Fresh Reader use. It will gain one focused subsection for
+protected planning artifacts.
+
+The rule will explain five observable practices: practical framing before
+machinery, definition before reliance, examples when abstraction hides
+meaning, visible owner decisions, and one canonical owner for safeguards. The
+practices apply only when they materially help comprehension.
+
+**Alternative considered:** Put the full rule in planning or review guidance.
+That would duplicate documentation ownership and encourage lifecycle consumers
+to grow separate writing methods.
+
+### 2. Keep Change Initiate and Plan Review thin
+
+`osgk-change-initiate` will apply the shared rule during its existing
+in-context writing step before handoff. `osgk-plan-review` will assess the
+result during its existing material assessment and writing-evaluation route.
+Each skill will state only its timing, decision, and route.
+
+**Alternative considered:** Add a new wrapper skill or writing-review phase.
+That would add ceremony and another authority boundary without addressing a
+distinct lifecycle result.
+
+### 3. Judge observable meaning, not vocabulary
+
+A defect needs either an observable comprehension failure or a violated shared
+rule. Necessary technical language remains acceptable when it is defined and
+connected to the owner's decision. Readability formulas and banned words are
+not evidence that governed meaning is understood.
+
+**Alternative considered:** Add automated readability thresholds. They are
+repeatable but weakly related to technical comprehension and invite superficial
+rewriting.
+
+### 4. Use paired fixtures and structural tests
+
+Focused fixtures will include:
+
+- a formally complete but opaque plan;
+- an understandable plan that still uses necessary technical language; and
+- a small clear edit that needs no expanded explanation.
+
+Tests will verify rule ownership, thin lifecycle consumers, positive and
+negative cases, and the absence of scoring, vocabulary bans, generated-skill
+edits, or mandatory isolated review. Full-project tests will check integration.
+
+**Alternative considered:** Assert exact English phrases everywhere. That
+would protect wording rather than behavior and make future editing harder.
+
+### 5. Sequence execution after the active overlapping change
+
+Planning can finish now, but Change Execute must recheck that
+`establish-experiment-readiness-and-resilient-recovery` is complete before
+editing shared lifecycle skills. If that change alters the relevant context,
+execution will integrate against its accepted result without expanding this
+plan. A material conflict returns through Change Update and Plan Review.
+
+## Risks / Trade-offs
+
+- **Owner comprehension is partly judgment-based** → Require a concrete
+  misunderstanding or violated rule and include adjacent positive and negative
+  fixtures.
+- **Authors may add verbose explanations to appear compliant** → Make the rule
+  proportional and preserve one canonical owner for detailed safeguards.
+- **Simplification may accidentally change protected meaning** → Permit
+  wording-only correction in context and use the existing confirmation route
+  for any possible meaning change.
+- **The active overlapping change may alter target text first** → Gate
+  execution on its completion and re-read the accepted surfaces before editing.
+
+## Migration Plan
+
+1. Wait for the overlapping experiment-readiness change to complete.
+2. Add the canonical planning-artifact rule to the documentation standard.
+3. Add thin duties to Change Initiate and Plan Review.
+4. Add focused fixtures and tests, then run the full validation suite.
+5. Do not retroactively rewrite existing plans; apply the rule to new or
+   materially revised protected plans after installation.
+
+Rollback is a normal revert of the standards, skill, fixture, and test changes.
+No stored data, external service, or installed-project migration is involved.
