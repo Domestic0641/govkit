@@ -1,228 +1,223 @@
 ## Context
 
-See [proposal.md](proposal.md) for motivation. The accepted
-`evidence-driven-exploration` capability decides whether an experiment is the
-cheapest faithful evidence for a practical decision. It deliberately stops
-before apparatus readiness. Two archived experiment traces show distinct
-construct and production-path failures, including simplified canaries,
-insufficient causal diagnostics, incomplete summary admission, containment and
-redaction defects, and scored generations that could not support treatment
-conclusions.
+See [proposal.md](proposal.md) for the problem and scope.
 
-The Kit is include-only distributed. Shared standards and `osgk-*` skills are
-installed; this source repository's tests, fixtures, roadmaps, OpenSpec state,
-and change evidence are maintenance-only. The new contract must therefore be
-portable guidance proved by a local representative apparatus, not an installed
-experiment platform.
+The Kit already has a rule for deciding whether an experiment is worth doing.
+It does not yet explain how to check the complete setup before real observations
+start, how to preserve useful information from a failed run, or how to prevent a
+technical failure from becoming a misleading conclusion.
+
+This design uses three terms:
+
+- **Apparatus:** the project-specific scripts, tools, permissions, parsers,
+  measurements, redaction, and summary logic used for one experiment.
+- **Generation:** one complete attempted run under one frozen version of that
+  apparatus and protocol.
+- **Scored observation:** an observation that counts toward the experiment's
+  planned comparison. Checks and excluded pilots do not count.
+
+The Kit is installed from an include-only list. Shared standards and Governance
+Kit skills are installed. This repository's tests, fixtures, roadmap, OpenSpec
+records, and evidence are not.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Place one complete proportional readiness and recovery method with a clear
-  canonical owner and keep lifecycle consumers thin.
-- Make the exact scored evidence path, not a simplified proxy, the apparatus
-  qualification boundary.
-- Preserve useful causal and lower-layer evidence without permitting an invalid
-  generation to produce a treatment conclusion.
-- Prove deterministic invariants and selected failure handling with a bounded
-  maintenance-only apparatus and distribution-exclusion checks.
+- Give projects one understandable method for checking an experiment before
+  scored observations begin.
+- Make technical failures attributable when privacy and safety permit it.
+- Prevent incomplete or invalid runs from producing accepted comparisons.
+- Allow a small number of predictable technical repairs without asking the
+  owner the same question after every failed attempt.
+- Prove the method without shipping this repository's example apparatus.
 
 **Non-Goals:**
 
-- A reusable runtime, command, service, state database, worker system, telemetry
-  platform, universal apparatus, or mandatory fault catalog.
-- A repair or rerun of either archived experiment, or Item 3's Git CLI subject.
-- New data access, collection, dispatch, experimentation, or external-effect
-  authority.
-- Installing source-repository apparatus code, fixtures, injected faults, raw
-  traces, or OpenSpec evidence into consumer projects.
+- A universal experiment program, service, command, database, worker system,
+  telemetry platform, or mandatory fault list.
+- Permission to collect data, call external systems, dispatch agents, or run an
+  experiment.
+- Repairing or rerunning the two historical experiments.
+- Starting the roadmap's Git-helper experiment.
 
 ## Decisions
 
-### Extend the evidence method and testing guidance instead of adding a platform
+### Keep one owner for the readiness method
 
-`research-and-decisions.md` will retain the experiment-selection decision,
-frozen claim and decision meaning, evidence-value limits, and the handoff of a
-warranted experiment into readiness. `testing-and-evidence.md` will be the sole
-owner of the complete post-selection readiness and recovery method: applicable
-exact-path qualification, independent known answers, selected faults,
-apparatus/generation identity, terminal and summary admission, privacy-safe
-diagnostics, immutable-artifact quarantine, evidence-layer reporting, and
-successor requalification. Research will link to that method without copying
-it; lifecycle consumers will state only their local action and record.
+`research-and-decisions.md` continues to answer:
 
-This exact boundary uses existing semantic owners and distributes as ordinary guidance. A new
-runtime or experiment framework was rejected because project apparatuses differ
-and two failures do not demonstrate a stable shared implementation. Putting the
-whole contract in lifecycle skills was rejected because it would drift and
-obscure ownership. Splitting terminal, record, recovery, and successor rules
-between both standards was rejected because those concerns interact within one
-post-selection readiness method and would leave Apply to decide ownership.
+- Is an experiment worth doing?
+- What decision can it change?
+- What is the claim and what evidence could answer it?
+- When should evidence gathering stop?
 
-### Use proportional qualification dimensions, not mandatory stages
+Once an experiment is selected, `testing-and-evidence.md` owns the complete
+readiness and recovery method. It covers checking the apparatus, identifying
+runs, recording assignments, protecting diagnostics, deciding whether a run is
+complete, quarantining invalid output, and controlling recovery attempts.
 
-The plan will express five possible dimensions—component qualification, exact
-production-path qualification, an excluded pilot when live uncertainty remains,
-seal/admission, and scored execution—but require only the smallest subset that
-faithfully protects the selected claim and material failure paths. Every plan
-must apply the enumerated exact-path components only when they are present and
-decision-critical, and explain an omission or `not applicable` classification
-when it could affect the claim, failure path, privacy, containment, or
-interpretation. A simplified path qualifies only what it exercises; the plan
-need not perform unrelated ceremony.
+The lifecycle skills link to that method and state only what their step must do.
+This is simpler than copying the procedure into several skills or splitting one
+failure record across two standards.
 
-A fixed checklist was rejected because simple apparatuses may need only direct
-checks, while privacy-sensitive or externally dependent work may need a pilot
-and deeper containment proof. A universal maturity score was rejected because
-passing one evidence layer cannot compensate for failure in another.
+### Check the real route, but only where it matters
 
-### Treat identity and terminal admission as behavioral invariants
+Before scored observations begin, a project identifies the parts of its actual
+route that can affect the claim, safety, or interpretation. Depending on the
+experiment, these may include:
 
-The distributed contract will require explicit apparatus and generation
-identity, assignment before dispatch, mutually exclusive terminal results, and
-aggregate admission only from `complete`. It will describe one authoritative
-transition record and writer as a simple credible design, while permitting an
-equivalently exclusive project-specific mechanism.
+- request and response formats;
+- runtime and tool settings;
+- permissions and filesystem mounts;
+- process cleanup;
+- diagnostics;
+- parsing and comparison logic;
+- redaction; and
+- the rule that admits a final summary.
 
-If a defect has already emitted a premature aggregate, invalidation does not
-delete or rewrite that scored-generation artifact. It quarantines the artifact
-as immutable, explicitly inadmissible evidence and exposes only the bounded
-terminal report. Summary admission and raw-artifact preservation are therefore
-separate decisions.
+The project checks each applicable part with known answers and selected
+failures. It briefly explains why an omitted part is irrelevant when that is not
+obvious. A simplified canary proves only the smaller route it exercised.
 
-Before scored dispatch, correction changes apparatus identity and repeats
-invalidated qualification. After scored dispatch, the generation is immutable;
-any repair becomes a separately reviewed and requalified successor. This makes
-recovery inspectable without requiring one storage format or state-machine
-implementation.
+There is no fixed checklist or required number of tests. The question is:
+“What is the cheapest set of checks that protects this experiment's conclusion
+and important failure risks?”
 
-### Preserve causal diagnostics through a tested privacy boundary
+### Use an excluded pilot only when direct checks are insufficient
 
-Plans must identify the minimum structured stage, error class, and correlation
-identity needed for recovery. Sanitization and redaction cover events, traces,
-standard error, diagnostics, and final output. When a precise cause cannot be
-retained safely, the result remains honestly bounded rather than weakening
-privacy or inventing attribution.
+Some live behavior cannot be reproduced faithfully with component checks. In
+that case, the project may run the smallest possible pilot through the real
+route. The pilot has its own identity and never contributes observations to the
+scored comparison.
 
-Retaining complete raw model or environment output was rejected because it
-creates unnecessary disclosure risk. Over-redaction that destroys the causal
-class was also rejected because it makes recovery speculative.
+### Freeze the setup before scoring
 
-### Permit finite recovery envelopes without retry-until-success behavior
+After checks pass, the project records the exact apparatus, inputs,
+assignments, schedule, scoring rules, stop conditions, and recovery rules.
+Assignments are recorded before dispatch.
 
-An owner may approve a bounded sequence of technical-recovery generations in
-the experiment plan. The envelope names eligible technical-invalid failures,
-the maximum successor count, allowed repairs, affected requalification,
-cumulative effort/time/privacy/safety limits, protected invariants, and terminal
-stops. Each attempt has a new identity and an immutable predecessor.
+One authoritative record, or another equally exclusive mechanism, controls the
+generation's state. It ends in exactly one state:
 
-The envelope never permits adjustment because a treatment result is
-disappointing. It terminates when a repair changes the claim, comparison,
-subjects, assignment, scoring meaning, permissions, privacy or containment,
-material risk, cost ceiling, or another protected decision. This composes
-Governance's existing ability to authorize an exact sequence with retained
-gates; it creates no background loop or automatic lifecycle controller.
+- `complete`: the planned schedule and evidence are intact;
+- `invalid`: a technical problem prevents interpretation; or
+- `failed-safety`: a privacy, permission, containment, or similar boundary
+  failed.
 
-Requiring fresh approval after every predictable technical invalidity was
-rejected as avoidable ceremony when failure classes and safe repairs can be
-bounded in advance. Open-ended retries were rejected because they consume
-unbounded effort and enable treatment-aware protocol drift.
+Only `complete` can admit a comparison about the tested idea.
 
-### Keep the representative apparatus maintenance-only
+### Preserve invalid output without presenting it as a result
 
-Implementation will add the smallest repository-owned fixture-backed apparatus
-needed to demonstrate exact-path qualification, selected fault handling,
-exclusive state and summary admission, redaction, and immutable successor
-behavior. It will live under existing maintenance test surfaces, not under
-`.openspec-kit/` or `.agents/skills/`, and will not become a command or supported
-consumer API.
+If broken software already produced a premature comparison, deleting it would
+hide what happened and editing it would rewrite history. The project therefore
+keeps it unchanged, marks it as quarantined and inadmissible, and exposes only
+the bounded terminal report. This separates historical preservation from
+permission to use an output as a conclusion.
 
-Distribution tests will install the include-only payload into a canary and
-assert that the apparatus, fixtures, fault definitions, raw diagnostics, and
-OpenSpec evidence are absent. The distributed guidance may name behavioral
-examples but cannot import or depend on maintenance assets.
+### Keep diagnostics useful and safe
 
-### Integrate only the lifecycle owners that plan or assess experiments
+The record keeps the minimum stage, error class, and correlation identity
+needed to locate a failure. Redaction applies to events, traces, errors,
+diagnostics, and final output. It excludes credentials, private paths,
+unrelated environment details, personal data, and unnecessary model content.
 
-Change Initiate records the readiness design and evidence boundaries. Plan
-Review challenges them. Change Execute preserves the sealed identity, actual
-diagnostics, and terminal result. Change Review assesses each evidence layer.
-The accepted exploration contract gains only the handoff from experiment
-selection to readiness.
+If safe redaction prevents a precise diagnosis, the record says that the cause
+is unresolved. Privacy is not weakened to obtain a better error message.
 
-Improvement Capture and Roadmap Develop do not gain readiness procedure: they
-may decide that a future experiment is plausible, but readiness belongs to the
-specific Apply-ready experiment plan. Governance continues to own authority;
-the readiness method never grants collection, dispatch, external, or lifecycle
-permission.
+### Allow finite technical recovery without retrying until success
+
+An owner may approve several technical attempts in the original plan. The plan
+must state:
+
+- the maximum number of successor generations;
+- which technical failures qualify;
+- which repairs are permitted;
+- which checks must be repeated;
+- total time, cost, privacy, and safety limits;
+- what must remain unchanged; and
+- the conditions that stop the sequence.
+
+Every successor gets a new identity. Its predecessor remains immutable.
+A successor inside the reviewed envelope does not need another owner approval.
+
+The envelope ends before another attempt if the repair responds to the observed
+treatment result or changes the claim, comparison, subjects, assignments,
+scoring meaning, permissions, privacy, containment, material risk, cost limit,
+or another approved decision. Work outside the envelope needs a new owner
+decision and reviewed plan.
+
+This avoids repeated approval for predictable technical failures without
+creating “retry until the result looks good” behavior.
+
+### Keep the proof apparatus out of the installed package
+
+Implementation will add the smallest fixture-backed apparatus needed to prove
+the rules. It will live under this repository's maintenance test paths. It will
+not become a command, API, or supported consumer component.
+
+An installation test will inspect the complete consumer payload and confirm
+that the apparatus, fixtures, injected failures, diagnostics, and evidence are
+absent. Distributed guidance may describe examples but may not import or depend
+on maintenance assets.
+
+### Explain the method to owners, not only to agents
+
+The installed README or one directly linked installed guide will contain a
+short end-to-end example. It will explain:
+
+- the value gate;
+- the difference between checks, pilots, and scored runs;
+- the three terminal states;
+- finite technical recovery;
+- the maintenance-only example boundary;
+- required authority; and
+- when the readiness effort costs more than the experiment can justify.
+
+The documentation must be reachable without reading skills or specifications.
+It receives an in-context writing review and the applicable independent Fresh
+Reader comprehension check.
 
 ## Documentation Plan
 
-### Canonical readiness method
+### Shared method
 
-- **Audience and lasting need:** Agents planning, running, and reviewing
-  warranted experiments need one project-neutral readiness and recovery method.
-- **Owner and location:** `.openspec-kit/standards/testing-and-evidence.md`;
-  UPDATE as the sole owner of the complete post-selection readiness and
-  recovery method. `.openspec-kit/standards/research-and-decisions.md`; UPDATE
-  only the selection/claim/value handoff and direct link to that owner.
-- **Related references:** Planning/exploration, architecture, operations,
-  documentation, and the four lifecycle consumers.
-- **Proof:** Focused structural and fixture-backed tests verify ownership,
-  proportionality, authority boundaries, and absence of competing procedure.
+- Update `testing-and-evidence.md` with the complete post-selection method.
+- Update `research-and-decisions.md` only with the handoff into that method.
+- Check that the two standards do not duplicate or contradict each other.
 
-### Lifecycle consumers
+### Lifecycle guidance
 
-- **Audience and lasting need:** Agents invoking Change Initiate, Plan Review,
-  Change Execute, or Change Review need the exact local action and record they
-  own.
-- **Owner and location:** The four corresponding
-  `.agents/skills/osgk-*/SKILL.md` files; UPDATE with thin references and local
-  duties only.
-- **Proof:** Scenarios cover plan qualification, pre-score stops, invalid scored
-  generations, successor identity, and layer-bounded review conclusions.
+- Update Change Initiate, Plan Review, Change Execute, and Change Review with
+  short links and their local responsibilities.
+- Do not copy the full method into those skills.
 
-### Installed-user orientation
+### Owner walkthrough
 
-- **Audience and lasting need:** Owners need to understand that the Kit supplies
-  a readiness contract, not an apparatus or experiment authority.
-- **Owner and location:** `.openspec-kit/README.md` or one directly linked
-  installed guide selected after neighborhood inspection; UPDATE with a concise
-  plain-language, example-driven walkthrough covering the value gate,
-  proportional qualification, finite recovery envelope, terminal meanings,
-  maintenance-only apparatus boundary, authority, and “too much ceremony” stop.
-  Root source documentation remains unchanged unless a direct link is needed.
-- **Proof:** Documentation and link checks verify that an installed user can
-  reach the complete walkthrough without reconstructing it from skills or
-  specifications; the in-context writing review and applicable Fresh Reader
-  evidence test comprehension and proportional-stop clarity.
+- Add the example-driven explanation to `.openspec-kit/README.md` or the
+  smallest directly linked installed guide that fits the documentation
+  neighborhood.
+- Verify direct links, plain language, the recovery-envelope explanation, and
+  the proportional stop.
 
-### Maintenance apparatus and distribution exclusion
+### Maintenance proof
 
-- **Audience and lasting need:** Maintainers need reproducible proof without
-  exposing a project-specific implementation as installed product behavior.
-- **Owner and location:** Existing `tests/` and this change's execution-owned
-  `evidence.md`; ADD maintenance-only fixtures and results during execution.
-  No apparatus asset may be added to `.openspec-kit/` or `.agents/skills/`.
-- **Proof:** Focused tests and an empty-canary installation confirm the shared
-  contract works structurally and every apparatus/fixture/evidence asset is
-  absent from the payload.
+- Add the example apparatus and fixtures only under existing `tests/` paths.
+- Record delivery proof in this change's future `evidence.md`.
+- Test the installed payload directly to prove those assets are excluded.
 
 ## Risks / Trade-offs
 
-- **[Guidance cannot enforce every project apparatus]** → Specify observable
-  invariants and prove representative failure paths without claiming universal
-  runtime enforcement.
-- **[Readiness ceremony could exceed experiment value]** → Require the smallest
-  faithful qualification and preserve Item 1's total-effort stop throughout
-  planning and review.
-- **[Diagnostics may be safe but too weak for recovery]** → Qualify redaction
-  against known causal classes and report unresolved attribution honestly when
-  privacy prevents more detail.
-- **[Representative tests may be mistaken for installed infrastructure]** →
-  Keep them outside the include list, name their maintenance-only status in all
-  planning surfaces, and test the resulting consumer payload directly.
-- **[A lower-layer pass may be overstated]** → Require separate construct,
-  component, apparatus, execution, containment, and treatment conclusions in
-  execution and review records.
+- **Written guidance cannot control every custom apparatus.** Specify outcomes
+  that review can observe without claiming universal enforcement.
+- **Readiness can become ceremony.** Keep checks claim-specific and stop when
+  total effort exceeds plausible value.
+- **Redaction can remove useful causes.** Test known error classes and report an
+  unresolved cause rather than weakening privacy.
+- **Tests can look like product infrastructure.** Keep them outside distributed
+  paths and prove the installed file list.
+- **Technical proof can be overstated.** Report setup, execution, containment,
+  and treatment conclusions separately.
+- **Recovery can drift into result chasing.** Require finite limits, immutable
+  generations, predetermined technical repairs, and a stop for any meaningful
+  change.

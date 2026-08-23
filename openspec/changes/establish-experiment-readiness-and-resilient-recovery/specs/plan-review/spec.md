@@ -1,27 +1,27 @@
 ## ADDED Requirements
 
-### Requirement: Plan Review challenges experiment readiness and recovery
-Plan Review SHALL verify that a planned experiment still passes the accepted
-decision-value gate and proportionately qualifies its decision-critical
-components and exact scored path. Review SHALL challenge privacy and
-containment, causal diagnostics, assignment and state exclusivity, summary
-admission, immutable-generation recovery, evidence-layer separation, and any
-claim that a simplified canary or lower-layer pass proves a treatment result.
-It SHALL verify that every materially consequential omitted or inapplicable
-exact-path component has a claim-relative rationale.
-When a plan proposes a recovery envelope, Plan Review SHALL challenge its
-eligible technical failure classes, successor limit, permitted repair and
-requalification, cumulative limits, protected invariants, treatment-aware
-adjustment barrier, and stop conditions before accepting pre-authorized loops.
+### Requirement: Plan Review challenges experiment readiness without adding ceremony
+Plan Review SHALL verify that an experiment still justifies its total effort and
+that its plan checks every applicable part of the real scored route that can
+affect the claim, safety, or interpretation. A missing or inapplicable part
+needs a claim-specific explanation when the reason is not obvious.
 
-#### Scenario: Plan relies on a simplified canary
-- **WHEN** a planned canary does not traverse a decision-critical part of the scored evidence path
-- **THEN** Plan Review records a blocking plan defect or requires the claim to be narrowed to the path actually qualified
+Review SHALL challenge privacy, containment, useful diagnostics, assignment
+recording, terminal states, summary admission, immutable failed runs, evidence
+claims, and any suggestion that a simplified test proves a larger route.
 
-#### Scenario: Recovery would modify scored evidence
-- **WHEN** a plan permits repair, replacement, recalculation, or continuation inside a generation after scored dispatch begins
-- **THEN** Plan Review requires immutable terminal preservation and a separately reviewed and requalified successor before declaring the plan stable
+When the plan includes finite recovery, review SHALL challenge the eligible
+technical failures, maximum successors, permitted repairs, repeated checks,
+cumulative limits, unchanged decisions, result-chasing barrier, and stop rules.
 
-#### Scenario: Recovery envelope is open-ended
-- **WHEN** a proposed envelope lacks a finite successor limit, permits result-driven adjustment, omits cumulative cost or safety stops, or can change protected experiment meaning
-- **THEN** Plan Review records a blocking plan defect and does not treat the envelope as successor authority
+#### Scenario: A simplified check is presented as full qualification
+- **WHEN** a planned canary skips a part of the scored route that can affect the experiment's claim or an important failure
+- **THEN** Plan Review records a blocking defect or requires the claim to be narrowed to what the canary actually checks
+
+#### Scenario: A repair would rewrite a scored run
+- **WHEN** a plan permits repair, replacement, recalculation, or continuation inside a generation after scored observations begin
+- **THEN** Plan Review requires that generation to remain unchanged and moves any allowed repair into a new, requalified generation
+
+#### Scenario: A recovery envelope is open-ended
+- **WHEN** an envelope lacks a finite successor limit, permits result-driven changes, omits cumulative cost or safety limits, or can change an approved decision
+- **THEN** Plan Review blocks the envelope from granting successor authority

@@ -1,25 +1,27 @@
 ## ADDED Requirements
 
-### Requirement: Change Execute preserves qualified experiment identity and terminal integrity
-When executing a planned experiment, Change Execute SHALL complete required
-qualification before scored dispatch, seal the qualified apparatus and protocol,
-record assignment before dispatch, preserve privacy-safe causal diagnostics,
-and enforce the planned exclusive terminal and summary rules. It SHALL stop at
-the applicable terminal state and SHALL NOT repair or reinterpret a scored
-generation in place.
+### Requirement: Change Execute preserves the checked setup and every attempted run
+Before scored observations begin, Change Execute SHALL complete the planned
+checks, freeze the approved setup and protocol, and record assignments before
+dispatch. During the run it SHALL preserve safe, useful diagnostics and enforce
+the planned terminal and summary rules.
 
-#### Scenario: Qualification fails before scoring
-- **WHEN** a required component, exact-path, containment, diagnostic, or state check fails before scored dispatch
-- **THEN** Change Execute records the attributable pre-score stop and performs no scored observation under that apparatus identity
+Change Execute SHALL NOT repair or reinterpret a scored generation in place.
+Another attempt may proceed only as a new generation inside an unchanged,
+reviewed recovery envelope or through a newly approved plan.
 
-#### Scenario: Scored generation becomes invalid
-- **WHEN** a defect or incomplete execution invalidates a generation after scored dispatch begins
-- **THEN** Change Execute preserves the invalid generation and bounded lower-layer evidence, admits or exposes no treatment aggregate as a conclusion, quarantines any already-produced premature aggregate as immutable inadmissible evidence, and permits another attempt only through the unchanged conditions of a recorded recovery envelope or separately authorized successor planning
+#### Scenario: A check fails before scoring
+- **WHEN** an applicable setup, route, containment, diagnostic, or state check fails before scored observations begin
+- **THEN** Change Execute records the attributable stop and collects no scored observation under that setup identity
 
-#### Scenario: Technical successor is already authorized
-- **WHEN** the failure class, repair, requalification, protected invariants, and cumulative limits satisfy a reviewed finite recovery envelope
-- **THEN** Change Execute records the predecessor and new identities, applies the declared repair and affected requalification, and may run that successor without seeking another approval
+#### Scenario: A scored run becomes invalid
+- **WHEN** a defect or incomplete schedule invalidates a generation after scoring begins
+- **THEN** Change Execute preserves the invalid generation and its bounded technical evidence, exposes no experiment comparison, quarantines any premature summary, and stops unless a new generation is allowed
 
-#### Scenario: Successor exceeds its envelope
-- **WHEN** a proposed successor exceeds a declared limit or changes protected experiment meaning, permissions, privacy, containment, material risk, or scoring interpretation
-- **THEN** Change Execute stops before repair or dispatch and returns the exact change for a new owner decision and planning review
+#### Scenario: A technical successor is already allowed
+- **WHEN** the failure, repair, repeated checks, unchanged decisions, and remaining cumulative limits all match a reviewed finite recovery envelope
+- **THEN** Change Execute records the predecessor and successor identities, applies the declared repair and checks, and may run the successor without another owner approval
+
+#### Scenario: A successor exceeds its approval
+- **WHEN** a proposed repair exceeds a limit, responds to a treatment result, or changes an approved claim, comparison, subject, assignment, scoring rule, permission, privacy boundary, containment boundary, or material risk
+- **THEN** Change Execute stops before repair or dispatch and returns the proposed change for a new owner decision and reviewed plan

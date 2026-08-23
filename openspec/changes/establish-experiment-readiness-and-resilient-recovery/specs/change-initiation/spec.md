@@ -1,30 +1,31 @@
 ## ADDED Requirements
 
-### Requirement: Experiment plans make readiness and recovery Apply-ready
-When a change plan includes an experiment, Change Initiate SHALL carry the
-frozen decision and claim into exact, proportional component and production-
-path qualification; privacy and containment boundaries; planned faults;
-apparatus and generation identities; exclusive state and summary admission;
-diagnostic retention; recovery rules; and separately labeled evidence claims.
-The plan SHALL identify maintenance-only proof assets and installed-package
-effects without installing a project-specific apparatus as shared Kit behavior.
-It SHALL identify which exact-path components apply and record an omission or
-`not applicable` rationale whenever it could affect the frozen claim, a
-material failure path, privacy, containment, or interpretation.
-When the owner chooses bounded multi-generation recovery, the plan SHALL record
-the finite envelope's eligible technical-invalid failures, maximum successors,
-permitted repairs, required requalification, cumulative limits, protected
-invariants, and terminal stops. Planning SHALL NOT treat the envelope as
-authority for treatment-aware adjustment or another material result.
+### Requirement: Experiment plans explain how trustworthy evidence will be produced
+When a change includes an experiment, Change Initiate SHALL plan:
 
-#### Scenario: Readiness work is planned proportionately
-- **WHEN** a warranted experiment has known decision-critical components and material failure paths
-- **THEN** the plan maps only the qualification, faults, diagnostics, recovery, documentation, and proof needed to make that experiment interpretable and safe and explains every materially consequential omitted or inapplicable exact-path component
+- the question and evidence inherited from the experiment-value gate;
+- the applicable parts of the real experiment route and how they will be
+  checked before scoring;
+- any relevant omission and why it cannot affect the claim, an important
+  failure, privacy, containment, or interpretation;
+- setup and run identities, assignment recording, terminal states, diagnostics,
+  recovery, and separately stated evidence claims;
+- the installed documentation and maintenance-only proof assets; and
+- any finite recovery envelope approved by the owner.
 
-#### Scenario: Representative apparatus proves a distributed contract
-- **WHEN** Governance Kit development uses a project-specific apparatus and fixtures to prove the reusable readiness rules
-- **THEN** the plan keeps those assets maintenance-only and requires distribution evidence that consumer installations contain only the project-neutral contract and workflow guidance
+A recovery envelope SHALL name its eligible technical failures, maximum number
+of successors, permitted repairs, repeated checks, cumulative limits, unchanged
+decisions, and conditions that stop for new approval. It SHALL NOT authorize a
+repair chosen because of the observed treatment result.
 
-#### Scenario: Owner pre-authorizes bounded technical recovery
-- **WHEN** an experiment identifies a finite set of repairable technical-invalid failures without changing its protected scientific or governance meaning
-- **THEN** the plan may authorize a fixed number of separately identified, requalified successor generations with cumulative limits and exact conditions that stop for a new owner decision
+#### Scenario: The plan checks only what matters
+- **WHEN** a worthwhile experiment has known evidence needs and failure risks
+- **THEN** the plan includes the smallest set of checks, diagnostics, recovery rules, documentation, and proof needed to make its result safe and interpretable
+
+#### Scenario: A maintenance example proves an installed rule
+- **WHEN** this repository uses an example apparatus and fixtures to prove the reusable method
+- **THEN** the plan keeps those assets outside the installed package and requires a consumer-installation check
+
+#### Scenario: The owner approves finite technical recovery
+- **WHEN** predictable technical failures can be repaired without changing the experiment's approved meaning or risk
+- **THEN** the plan may authorize a fixed number of separately identified and requalified successor generations with exact cumulative limits and stops

@@ -1,25 +1,32 @@
 ## ADDED Requirements
 
-### Requirement: Change Review verifies experiment conclusions by evidence layer
-For delivered experiments, Change Review SHALL independently verify construct,
-component, apparatus, execution, containment, terminal-state, and treatment
-claims against the frozen plan and actual generation identity. It SHALL reject
-aggregates from incomplete, invalid, or safety-failed generations as treatment
-conclusions, verify that any already-produced aggregate is quarantined as
-immutable inadmissible evidence, and preserve usable lower-layer evidence
-without promoting it into a higher-layer or value conclusion.
-When a successor relies on pre-authorized recovery, Change Review SHALL verify
-that its failure class, repair, requalification, identity, cumulative limits,
-and preserved invariants remained inside the reviewed envelope.
+### Requirement: Change Review states exactly what an experiment proved
+For a delivered experiment, Change Review SHALL assess these claims separately
+when they apply:
 
-#### Scenario: Apparatus proof is presented as treatment evidence
-- **WHEN** delivery proves component or production-path qualification but does not contain a valid complete scored generation
-- **THEN** Change Review records the bounded qualification result and no treatment conclusion or outcome-value acceptance
+- the chosen evidence could answer the practical question;
+- the important components worked against known answers;
+- the complete scored route was checked;
+- the planned generation ran correctly;
+- privacy and containment held; and
+- a complete generation supports the stated comparison within its limits.
 
-#### Scenario: Successor does not have independent qualification
-- **WHEN** a repaired or resumed attempt reuses a prior generation without the required new identity, review, and affected qualification
-- **THEN** Change Review treats the successor result as invalid and blocks acceptance of its treatment conclusion
+Review SHALL reject a comparison from an incomplete, invalid, safety-failed,
+unqualified, or unauthorized generation. It SHALL preserve useful technical
+evidence without presenting that evidence as proof about the tested idea.
 
-#### Scenario: Successor claims an envelope it exceeded
-- **WHEN** a successor changed protected meaning, responded to a treatment result, exceeded a cumulative limit, or used an undeclared repair or failure class
-- **THEN** Change Review records that the envelope granted no authority for the attempt and blocks its treatment conclusion and acceptance
+When a successor relies on finite recovery, review SHALL verify its failure,
+repair, repeated checks, identity, cumulative limits, and unchanged decisions
+against the reviewed envelope.
+
+#### Scenario: Setup proof is presented as an experiment result
+- **WHEN** delivery proves that components or the complete route worked but has no valid complete scored generation
+- **THEN** Change Review records the bounded technical result and no conclusion about the tested idea
+
+#### Scenario: A successor was not independently checked
+- **WHEN** a repaired attempt reuses an earlier generation or skips the checks affected by its repair
+- **THEN** Change Review treats its comparison as invalid and blocks acceptance
+
+#### Scenario: A successor exceeded its recovery envelope
+- **WHEN** a successor changed an approved decision, responded to a treatment result, exceeded a cumulative limit, or used an undeclared failure or repair
+- **THEN** Change Review records that the envelope did not authorize the attempt and blocks its comparison and acceptance

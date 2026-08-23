@@ -1,16 +1,17 @@
 ## ADDED Requirements
 
-### Requirement: A warranted experiment enters readiness without gaining authority
-When the proportional experiment-decision gate selects an experiment, the
-evidence-driven exploration contract SHALL hand the frozen decision, claim,
-conditions, plausible results, effort budget, escalation signal, and stop point
-to experiment readiness. Selection SHALL NOT qualify an apparatus, authorize
-execution or data collection, or treat available apparatus as evidence of value.
+### Requirement: A selected experiment moves into readiness planning
+When the experiment-value gate selects an experiment, the owning record SHALL
+pass its practical decision, claim, expected observations, effort limit, next-
+stage signal, and stopping rule into readiness planning.
 
-#### Scenario: Selected experiment still needs readiness
-- **WHEN** an experiment is the cheapest faithful evidence and its plausible results earn the expected total effort
-- **THEN** the owning workflow plans proportional readiness and obtains its existing permissions before any qualification or scored observation
+Selection SHALL NOT prove that the setup is ready, authorize data collection or
+execution, or make an experiment worthwhile merely because an apparatus exists.
 
-#### Scenario: Available apparatus exceeds the value budget
-- **WHEN** apparatus exists but qualification and operation would exceed the practical value budget established by exploration
-- **THEN** the experiment stops or selects cheaper faithful evidence without treating sunk apparatus cost as justification
+#### Scenario: A worthwhile experiment still needs a checked setup
+- **WHEN** an experiment is the cheapest reliable way to answer a material question and its possible results justify the total expected effort
+- **THEN** the owning workflow plans proportionate readiness and obtains its normal permissions before any pilot or scored observation
+
+#### Scenario: The setup costs more than the answer is worth
+- **WHEN** checking and operating the apparatus would exceed the experiment's approved value or effort limit
+- **THEN** the experiment stops or uses cheaper evidence without treating past apparatus work as a reason to continue
