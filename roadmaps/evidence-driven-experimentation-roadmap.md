@@ -98,7 +98,9 @@
 
 ### 3. Test the complete stack with a Git-operations CLI experiment
 
-- **Status:** Ready
+- **Status:** Active
+- **Change:**
+  [`experiment-git-checkpoint-cli-with-readiness`](../openspec/changes/experiment-git-checkpoint-cli-with-readiness/proposal.md)
 - **Outcome:** A materially new successor to
   `experiment-exact-path-checkpoint-preview` applies the accepted decision and
   readiness contracts to determine whether a small read-only Git checkpoint
@@ -160,6 +162,8 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 2 is complete. Item 3 is Ready and may enter
-[Change Initiate](../.agents/skills/osgk-change-initiate/SKILL.md) only with a
-separate owner direction; readiness does not start planning or execution.
+Item 3 has an Apply-ready plan. After stable Plan Review, its next governed
+action is owner-invoked
+[Change Execute](../.agents/skills/osgk-change-execute/SKILL.md) for
+`experiment-git-checkpoint-cli-with-readiness`; planning grants no execution or
+model-call authority.
