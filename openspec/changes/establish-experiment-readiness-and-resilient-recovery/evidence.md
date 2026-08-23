@@ -61,6 +61,12 @@
   boundary, and finite recovery. Its only finding—one “safety-failed” phrase that
   conflicted with `failed-safety`—was corrected. The correction passed 17 focused
   tests, the 109-test fast suite, strict validation, and `git diff --check`.
-- **Human Acceptance 1:** pending owner review of the walkthrough and evidence.
+- **Human Acceptance 1:** passed. After the clarity correction and its review,
+  the owner stated, “I reviewed the edits to kit files and approve.” This is the
+  explicit acceptance decision for the delivered readiness method, lifecycle
+  guidance, installed walkthrough, and maintenance-only proof boundary. The owner
+  did not restate each concept in that message; the acceptance is supported by the
+  preceding specific comprehension feedback, directed rewrite, Fresh Reader result,
+  and final review of the edited Kit files.
 - **Checkpoint:** the `execute: establish experiment readiness` working commit; its
   immutable commit identity is the current `HEAD` at Change Review Preflight.

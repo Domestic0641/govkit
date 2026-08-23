@@ -45,8 +45,9 @@
   --integration`, 13 passed.
 - **Recheck:** Passed.
 
-No other material findings remain. Human Acceptance 1 is pending and review
-grants no acceptance, completion, archive, publication, or Item 3 authority.
+No other material findings remain. Human Acceptance 1 was later passed by the
+owner's explicit approval after reviewing the edited Kit files. That acceptance
+does not grant completion, archive, publication, or Item 3 authority.
 
 ## Owner Feedback 1: The added standards writing was confounding
 
