@@ -189,3 +189,50 @@ surfaces. It confirmed that:
 The corrected plan is stable and Apply-ready. Execution remains separately
 owner-invoked and must stop until
 `establish-experiment-readiness-and-resilient-recovery` is complete.
+
+## Owner-supplied evidence after stable review
+
+During delivery of `establish-experiment-readiness-and-resilient-recovery`, two
+new standards sections passed structural tests, strict OpenSpec validation, an
+isolated Change Review, and a Fresh Reader check scoped to the separate installed
+walkthrough. The owner then reported that the standards writing itself was
+“confounding.” The original text compressed setup checks, terminal states,
+diagnostics, evidence claims, and recovery into dense paragraphs. It also relied
+on specialist terms before giving the reader a concrete sequence.
+
+After the owner directed a plain-language rewrite, the same rules became much
+easier to follow when the text:
+
+- stated the practical handoff before listing its inputs;
+- defined apparatus, generation, and scored observation before using them;
+- organized the method as five ordered steps;
+- separated run outcomes, diagnostics, evidence claims, and recovery; and
+- named the actor, decision, and stop at each point.
+
+A fresh-context reader then understood the full requested flow and found only one
+inconsistent terminal-state label, which was corrected. The underlying
+requirements, permissions, safeguards, and recovery boundaries did not change.
+
+### Stage 2 assessment and disposition
+
+This is direct evidence of an owner-comprehension failure in durable standards
+text. It is not direct evidence about a planning artifact, so it does not expand
+this change into a general documentation rewrite. It is applicable because it
+shows the same failure mechanism this plan targets: author context, formal
+completeness, term-presence tests, and review of a related guide did not establish
+that the intended owner could understand the primary text.
+
+The evidence strengthens three existing plan decisions without changing them:
+
+- practical framing, definitions, examples, and visible decisions matter more
+  than replacing technical terms;
+- structural fixtures can protect the contract but cannot prove comprehension;
+  and
+- Human Acceptance 1 must remain a real owner judgment after delivery review.
+
+No proposal, design, requirement, task, dependency, authority, or acceptance
+change is warranted. Execution may use this observed failure and rewrite as
+provenance for the already-planned opaque and understandable fixtures, while
+keeping those fixtures focused on planning artifacts. The plan remains stable,
+Apply-ready, blocked on completion of the overlapping experiment-readiness
+change, and separately dependent on owner-invoked Change Execute authority.
