@@ -1,0 +1,23 @@
+{
+  "apparatus": "readiness-harness-v1",
+  "setup": "setup-v1",
+  "generation": "generation-v1",
+  "successor": "generation-v2",
+  "assignments": ["control-1", "treatment-1"],
+  "knownAnswers": {
+    "parserInput": "{\"score\":1,\"label\":\"ok\"}",
+    "parserExpected": {"label": "ok", "score": 1},
+    "semanticLeft": {"label": "ok", "score": 1},
+    "semanticRight": {"score": 1, "label": "ok"},
+    "aggregate": {"control": 1, "treatment": 2}
+  },
+  "recoveryEnvelope": {
+    "eligibleFailure": "parser-timeout",
+    "permittedRepair": "increase-parser-timeout",
+    "maximumSuccessors": 1,
+    "limits": {"effort": 2, "minutes": 10, "privacyEvents": 0, "safetyEvents": 0},
+    "decisions": {"claim": "prompt improves triage", "scoring": "frozen-v1"}
+  },
+  "redactionInput": "token=secret private-path=/tmp/private user@example.test",
+  "omittedFailure": "A live-service outage is omitted because this maintenance-only harness has no service boundary."
+}

@@ -132,6 +132,9 @@ disposition, cleanup, and validation live in the
 - [Documentation](standards/documentation.md) and [documentation
   map](standards/documentation-map.md) — writing, placement, relationships, and
   fresh-reader checks.
+- [Experiment readiness](docs/experiment-readiness.md) — a plain-language
+  walkthrough for a worthwhile experiment, including proportional checks,
+  finite technical recovery, and when to stop.
 
 The exact distributable payload is selected by
 [`distribution.txt`](distribution.txt). Generated `openspec-*` workflows are

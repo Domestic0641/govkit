@@ -120,6 +120,11 @@ with these exact values:
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
    Do not activate open-ended OpenSpec Explore; route plan-changing
    investigation through Stage 2.
+   For an experiment, apply the shared
+   [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
+   and assess each evidence claim separately. Reject comparisons from invalid,
+   incomplete, safety-failed, unqualified, or unauthorized generations while
+   retaining any bounded technical evidence.
 4. Independently compare delivered behavior with the `skip_specs`
    classification approved by the latest valid Plan Review. If a marked
    change affects an accepted

@@ -41,6 +41,113 @@ canary.
 - Treat a pass as proof only of the represented contract, never of integration,
   deployment, discovery, communication quality, or usability.
 
+## Prepare a worthwhile experiment
+
+Use this method only after the experiment-value decision says an experiment is
+worth doing. The method helps produce trustworthy evidence. It does not grant
+permission to run the experiment or collect data.
+
+Three terms are useful:
+
+- **Apparatus:** the scripts, tools, permissions, parsers, measurements,
+  redaction, and summary steps used for this experiment.
+- **Generation:** one complete attempt using one fixed apparatus and protocol.
+- **Scored observation:** an observation that counts toward the planned
+  comparison. Setup checks and excluded pilots do not count.
+
+### 1. Decide what must be checked
+
+Start with the exact claim and the way evidence will travel from input to final
+summary. Identify the parts that could change the result, hide an important
+technical failure, expose private information, or break containment.
+
+Check only those parts. They may include formats, runtime settings, tools,
+permissions, mounts, cleanup, diagnostics, parsing, scoring, redaction, and the
+rule that allows a final summary. There is no universal apparatus, fixed stage
+list, or required fault matrix.
+
+Explain an omission when a reader could reasonably think it affects the claim
+or an important risk. A smaller canary proves only the route it actually uses.
+If direct checks cannot resolve an important live uncertainty, run the smallest
+useful pilot, give it its own identity, and exclude its observations from the
+scored comparison.
+
+### 2. Check the setup with answers defined in advance
+
+Use expected answers that were defined independently of the component being
+checked. Test the applicable parsers, comparison rules, aggregation, redaction,
+assignment records, state changes, and summary-admission rule. Include selected
+failures that could invalidate the conclusion or hide a safety problem.
+
+Stop if the required checks and upkeep cost more than the experiment can
+justify. Existing apparatus or work already spent does not make the experiment
+worth continuing.
+
+### 3. Freeze the setup, then run one generation
+
+After the checks pass, record the exact apparatus, inputs, assignments,
+schedule, scoring rules, stop conditions, and recovery rules. Give the setup
+and generation clear identities. Record each assignment before dispatch.
+
+Use one authoritative state record, or another mechanism that makes competing
+terminal results impossible. The generation ends exactly once:
+
+- `complete`: the planned schedule and required evidence are intact;
+- `invalid`: a technical problem prevents interpretation; or
+- `failed-safety`: a privacy, permission, containment, or similar boundary
+  failed.
+
+Only `complete` may expose the planned comparison. Leave an `invalid` or
+`failed-safety` generation unchanged. If broken software already created a
+summary, preserve it unchanged but mark it quarantined and inadmissible. Show
+only the safe terminal report, not the comparison.
+
+### 4. Keep diagnostics useful and safe
+
+Keep the stage, status, safe error class, and correlation identity needed to
+locate a failure. Apply redaction to events, traces, errors, diagnostics, and
+final output. Do not retain credentials, private paths, unrelated environment
+details, personal data, or unnecessary model content.
+
+When privacy prevents a more exact diagnosis, report the cause as unresolved.
+Do not weaken privacy or invent a cause.
+
+Report each evidence claim separately:
+
+- the chosen evidence could answer the practical question;
+- important components worked against known answers;
+- the complete route was checked;
+- the generation ran correctly;
+- privacy and containment held; and
+- a complete generation supports the planned comparison within its limits.
+
+Proof of an earlier item does not prove a later one. A failed generation does
+not erase valid, narrower technical findings.
+
+### 5. Recover only within approved limits
+
+Never repair or reinterpret a scored generation in place. A repair found
+before scoring creates a new setup identity and repeats every affected check.
+After scoring begins, another attempt must be a new generation.
+
+The reviewed plan may approve a limited number of technical recovery attempts.
+It must state:
+
+- which technical failures qualify;
+- how many successor generations are allowed;
+- which repairs are permitted;
+- which checks each repair must repeat;
+- the total effort, time, privacy, safety, and other relevant limits;
+- which claims, comparisons, subjects, assignments, scoring rules,
+  permissions, and other decisions must stay unchanged; and
+- what ends the approval.
+
+A successor inside those limits receives a new identity and may proceed without
+another owner decision. Stop before another attempt if the repair reacts to an
+observed result, changes an approved decision or material risk, uses an
+undeclared failure or repair, or exceeds any limit. Continuing then requires a
+new owner decision and a reviewed plan.
+
 ## Observable evidence and completion
 
 - For integrated, runtime, workflow, or user-facing claims, exercise the real

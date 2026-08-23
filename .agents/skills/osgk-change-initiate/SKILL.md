@@ -200,6 +200,11 @@ with these exact values:
    the confirmed protected meaning remains unchanged. Re-enter the existing
    confirmation route for any possible meaning change. This step alone does
    not dispatch a Fresh Reader.
+   When the plan includes an experiment, link to and apply the shared
+   [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
+   Name the real route and relevant checks, meaningful omissions, privacy and
+   containment boundaries, setup/run identities, evidence claims, and any
+   owner-approved finite recovery envelope; do not copy the method into the plan.
 4. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
 5. Hand the frozen first-plan scope packet automatically to Plan Review

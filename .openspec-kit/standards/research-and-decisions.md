@@ -155,6 +155,31 @@ learning, limits, and reconsideration triggers in the existing artifact or
 lifecycle record that owns them; create no universal evidence record, research
 phase, or automatic promotion.
 
+## Move a worthwhile experiment into readiness
+
+The experiment-value decision answers one question: is this experiment worth
+doing? A “yes” does not mean the experiment is ready to run.
+
+Before planning a pilot or collecting results, carry these facts into the
+readiness plan:
+
+- the practical decision the experiment could change;
+- the exact claim being tested;
+- the observations that would support, contradict, or leave that claim
+  unresolved;
+- the effort the answer is worth;
+- the signal required before moving to the next evidence stage; and
+- the condition that ends the work.
+
+Then use the shared
+[experiment-readiness method](testing-and-evidence.md#prepare-a-worthwhile-experiment)
+to check how the experiment will produce and interpret its evidence.
+
+This step does not authorize a pilot, data collection, or an experiment run.
+Stop or use cheaper evidence if checking and maintaining the setup would cost
+more than the answer is worth. Work already spent on the setup is not a reason
+to continue.
+
 ## Preserve research and evidence in the owning record
 
 Research and evidence remain conversational until an authorized lifecycle

@@ -120,6 +120,8 @@ with these exact values:
    and conditions, provenance, reused evidence, limitations, and declared
    stopping. Keep external support separate from local proof, stop for any new
    authority, and do not infer value or generality beyond observed conditions.
+   For an experiment, apply the shared
+   [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment): use the checked frozen setup, record assignments and run identities before dispatch, preserve the exclusive terminal result, and stop before a repair outside the reviewed recovery envelope.
 7. Mark tasks complete only after implementation and required proof exist.
 8. For a roadmap-linked change, verify that the applicable roadmap, selected
    item, current Active status, and target `change-review <change>` pointer are

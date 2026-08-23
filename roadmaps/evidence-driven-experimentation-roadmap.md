@@ -159,7 +159,7 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 2 has a complete plan under Plan Review. After that plan is stable, the
-next eligible action is owner-invoked Change Execute for
+Item 2 delivery is complete and awaits
+[Change Review](../.agents/skills/osgk-change-review/SKILL.md) for
 `establish-experiment-readiness-and-resilient-recovery`. Item 3 remains Proposed
 and does not start merely because Item 2 is Active.
