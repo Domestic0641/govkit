@@ -70,3 +70,20 @@
   and final review of the edited Kit files.
 - **Checkpoint:** the `execute: establish experiment readiness` working commit; its
   immutable commit identity is the current `HEAD` at Change Review Preflight.
+
+## Completion
+
+- **Result:** passed.
+- **Archive transaction:** OpenSpec 1.8.0 archived this change as
+  `2026-08-23-establish-experiment-readiness-and-resilient-recovery` and
+  synchronized 13 added requirements into `change-execution`,
+  `change-initiation`, `change-review`, `evidence-driven-exploration`,
+  `experiment-readiness`, and `plan-review`. It reported no modified, removed,
+  or renamed requirements and no warnings.
+- **Archive link check:** the proposal's roadmap link was adjusted for its new
+  archived location; its same-directory proposal link remains valid.
+- **Roadmap effect:** Item 2 is Done. Item 3 is Ready because its two declared
+  dependencies are Done; it has not been initiated.
+- **Validation:** strict OpenSpec validation, accepted-spec inspection, archive
+  location inspection, focused roadmap and link checks, and `git diff --check`
+  passed before the completion checkpoint.

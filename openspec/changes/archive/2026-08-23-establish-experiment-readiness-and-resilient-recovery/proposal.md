@@ -77,7 +77,7 @@ example apparatus, fixtures, injected failures, diagnostics, roadmap, OpenSpec
 records, and evidence are absent.
 
 This plan implements Item 2 of the
-[Evidence-driven experimentation roadmap](../../../roadmaps/evidence-driven-experimentation-roadmap.md).
+[Evidence-driven experimentation roadmap](../../../../roadmaps/evidence-driven-experimentation-roadmap.md).
 The roadmap remains the source for the objective, sequence, dependencies, and
 item boundaries. This change becomes the source for Item 2's detailed behavior,
 design, tasks, documentation, and proof.

@@ -73,9 +73,10 @@
 
 ### 2. Establish experiment readiness and resilient recovery
 
-- **Status:** Active
+- **Status:** Done; accepted specifications are synchronized and the completed
+  change is archived.
 - **Change:**
-  [`establish-experiment-readiness-and-resilient-recovery`](../openspec/changes/establish-experiment-readiness-and-resilient-recovery/proposal.md)
+  [`establish-experiment-readiness-and-resilient-recovery`](../openspec/changes/archive/2026-08-23-establish-experiment-readiness-and-resilient-recovery/proposal.md)
 - **Outcome:** Warranted experiments qualify their decision-critical components
   and exact production evidence path before scoring, retain privacy-safe causal
   diagnostics, enforce exclusive terminal states, and preserve invalid
@@ -97,7 +98,7 @@
 
 ### 3. Test the complete stack with a Git-operations CLI experiment
 
-- **Status:** Proposed
+- **Status:** Ready
 - **Outcome:** A materially new successor to
   `experiment-exact-path-checkpoint-preview` applies the accepted decision and
   readiness contracts to determine whether a small read-only Git checkpoint
@@ -159,7 +160,6 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 2 delivery is complete and awaits
-[Change Review](../.agents/skills/osgk-change-review/SKILL.md) for
-`establish-experiment-readiness-and-resilient-recovery`. Item 3 remains Proposed
-and does not start merely because Item 2 is Active.
+Item 2 is complete. Item 3 is Ready and may enter
+[Change Initiate](../.agents/skills/osgk-change-initiate/SKILL.md) only with a
+separate owner direction; readiness does not start planning or execution.
