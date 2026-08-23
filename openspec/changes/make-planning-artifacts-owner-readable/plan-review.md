@@ -148,6 +148,44 @@ explicit non-requirements. No pre-delivery statement satisfies that decision.
 
 ## Current result
 
-The initial plan is not stable until Change Update applies Review Findings 1–5
-and returns the corrected packet for bounded Plan Review. No execution authority
-exists.
+Change Update applies Review Findings 1–5 and returns the corrected packet for
+bounded Plan Review. The corrected result and stability decision appear below.
+No execution authority exists.
+
+## Bounded correction return
+
+Change Update changed only `proposal.md`, `design.md`, `tasks.md`, and this
+record. It preserved the three added requirements and every confirmed outcome,
+boundary, dependency, evidence label, acceptance label, and authority limit.
+
+The correction:
+
+- reuses Change Initiate's existing writing hook unless proof finds a missing
+  link;
+- adds the required documentation plan;
+- limits structural fixtures to claims they can actually prove;
+- leaves human-acceptance presentation with Change Review; and
+- defines the necessary internal terms and includes a concrete before-and-after
+  example.
+
+Bounded Plan Review rechecked only these changed and directly affected
+surfaces. It confirmed that:
+
+- Review Finding 1 is resolved by reusing Change Initiate's existing hook and
+  permitting only a proved link correction;
+- Review Finding 2 is resolved by the six-row documentation plan;
+- Review Finding 3 is resolved by limiting fixtures to structural ownership,
+  contract, and classification claims and stating their limitation;
+- Review Finding 4 is resolved because Apply now prepares evidence while
+  Change Review owns presentation and the acceptance decision;
+- Review Finding 5 is resolved by five early definitions and one concrete
+  before-and-after example;
+- the same three added requirements remain applicable and archive safely;
+- OpenSpec still reports a complete plan and strict validation passes;
+- all 19 focused tests and `git diff --check` pass; and
+- the standalone classification, execution dependency, authority limits, and
+  adopted packet remain unchanged.
+
+The corrected plan is stable and Apply-ready. Execution remains separately
+owner-invoked and must stop until
+`establish-experiment-readiness-and-resilient-recovery` is complete.

@@ -14,7 +14,8 @@ an explicit result of change planning and Plan Review.
 - Keep detailed safeguards with one canonical owner instead of repeating them
   across planning artifacts.
 - Make Change Initiate check that a plan distinguishes owner decisions from
-  implementation detail before handing it to Plan Review.
+  implementation detail before handing it to Plan Review, using its existing
+  shared writing step rather than another writing method.
 - Make Plan Review identify observable owner-comprehension failures without
   using readability scores, banned-word lists, or a mandatory isolated reader.
 - Add focused examples and tests for an opaque plan and an understandable
@@ -41,10 +42,12 @@ None.
 
 ## Impact
 
-Implementation is expected to update the shared documentation standard and
-make thin changes to the Change Initiate and Plan Review skills. Focused tests
-will protect the canonical rule, thin-consumer boundary, positive and negative
-examples, and the absence of brittle scoring or vocabulary controls.
+Implementation will update the shared documentation standard and make one thin
+change to the Plan Review skill. Change Initiate already calls the shared
+writing step, so implementation will first prove that this call reaches the new
+rule and will change only its link if that proof finds a gap. Focused tests will
+protect the complete shared rule, short lifecycle references, positive and
+negative examples, and the absence of brittle scoring or vocabulary controls.
 
 This is a standalone, change-driven outcome. The active evidence-driven
 experimentation roadmap does not own writing quality and will not change. To
@@ -73,15 +76,16 @@ requirements, design, tasks, and proof.
   safeguards when they materially help comprehension. It does not impose a
   universal template, vocabulary, score, or isolated review.
 
-### Automated Evidence 2: Lifecycle consumers remain thin
+### Automated Evidence 2: Lifecycle contracts remain thin and classifiable
 
-- **Check:** Exercise Change Initiate and Plan Review against an opaque fixture,
-  an understandable technical fixture, and a minor edit where the full check is
-  unnecessary.
-- **Expected result:** Initiation corrects or blocks the opaque plan before
-  handoff; Plan Review reports observable comprehension failures and routes
-  corrections normally; acceptable technical language and proportional minor
-  work are not rejected.
+- **Check:** Inspect the Change Initiate and Plan Review contracts and classify
+  an opaque fixture, an understandable technical fixture, and a minor edit where
+  expanded explanation is unnecessary.
+- **Expected result:** One shared rule owns the complete method; lifecycle
+  consumers contain only their local timing and route; the opaque fixture
+  violates the rule while the understandable technical and minor fixtures do
+  not. These structural checks do not claim to execute an agent workflow or
+  prove human comprehension.
 
 ### Automated Evidence 3: Existing governance remains coherent
 

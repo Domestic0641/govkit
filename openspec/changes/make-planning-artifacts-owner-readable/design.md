@@ -11,6 +11,32 @@ writing system. It must also avoid overlapping execution with the active
 `establish-experiment-readiness-and-resilient-recovery` change, which plans to
 edit the same lifecycle skills.
 
+This design uses five Governance Kit terms:
+
+- **Protected planning meaning:** an approved plan's consequential decisions
+  and boundaries, which wording edits must not silently change.
+- **Canonical owner:** the one document that contains a rule's complete
+  explanation.
+- **Thin lifecycle consumer:** a skill that states only when it uses a shared
+  rule and what it does with the result.
+- **Fresh Reader:** an optional isolated check of whether selected
+  documentation can be understood without the author's context.
+- **Generated OpenSpec integration:** upstream-created `openspec-*` skills that
+  this Kit uses but does not customize as Governance Kit workflow code.
+
+Here is the practical transformation this change protects:
+
+> **Before:** “The wrapper consumer SHALL disposition material semantic
+> opacity through the canonical protected-meaning route.”
+>
+> **After:** “Before Plan Review approves a plan, it checks whether the owner
+> can explain the result and important limits. If clearer wording might change
+> an approved decision, the plan returns through Change Update instead of being
+> silently rewritten.”
+
+The second version preserves the technical boundary but makes the actor,
+decision, and next step visible.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -47,12 +73,16 @@ practices apply only when they materially help comprehension.
 That would duplicate documentation ownership and encourage lifecycle consumers
 to grow separate writing methods.
 
-### 2. Keep Change Initiate and Plan Review thin
+### 2. Reuse Change Initiate's existing hook and keep Plan Review thin
 
-`osgk-change-initiate` will apply the shared rule during its existing
-in-context writing step before handoff. `osgk-plan-review` will assess the
-result during its existing material assessment and writing-evaluation route.
-Each skill will state only its timing, decision, and route.
+`osgk-change-initiate` already applies the documentation standard's in-context
+writing step before handoff. Implementation will verify that the new rule sits
+on that path. It may make the smallest link correction only if the existing
+hook does not reach the rule; it will not add another local writing duty.
+
+`osgk-plan-review` will assess the result during its existing material
+assessment and writing-evaluation route. Its thin change will state only the
+review timing, evidence threshold, and Change Update route.
 
 **Alternative considered:** Add a new wrapper skill or writing-review phase.
 That would add ceremony and another authority boundary without addressing a
@@ -77,9 +107,12 @@ Focused fixtures will include:
 - an understandable plan that still uses necessary technical language; and
 - a small clear edit that needs no expanded explanation.
 
-Tests will verify rule ownership, thin lifecycle consumers, positive and
-negative cases, and the absence of scoring, vocabulary bans, generated-skill
-edits, or mandatory isolated review. Full-project tests will check integration.
+Tests will verify rule ownership, short lifecycle references, fixture
+classification, and the absence of scoring, vocabulary bans, generated-skill
+edits, or mandatory isolated review. They will not claim to execute an agent
+workflow or prove human comprehension. Full-project tests will check
+integration; delivery review and Human Acceptance 1 will supply the practical
+reader evidence.
 
 **Alternative considered:** Assert exact English phrases everywhere. That
 would protect wording rather than behavior and make future editing harder.
@@ -116,3 +149,14 @@ plan. A material conflict returns through Change Update and Plan Review.
 
 Rollback is a normal revert of the standards, skill, fixture, and test changes.
 No stored data, external service, or installed-project migration is involved.
+
+## Documentation Plan
+
+| Scope | Audience and lasting need | Location and action | Relationships | Proof |
+| --- | --- | --- | --- | --- |
+| Complete owner-readability rule | Agents authoring or reviewing substantial protected plans need one durable method | `UPDATE` `.openspec-kit/standards/documentation.md` | Keep this as the canonical owner and link lifecycle consumers to it | Structural owner/link tests and fixture classification |
+| Change Initiate use | Planning agents need to apply the shared rule before handoff | `NONE` for its existing duty unless link inspection proves a gap; then the smallest `UPDATE` to source and distributable mirror | Do not restate the method | Byte comparison and focused lifecycle test |
+| Plan Review use | Review agents need the evidence threshold and correction route | `UPDATE` `.agents/skills/osgk-plan-review/SKILL.md` and its `.openspec-kit/skills/` mirror | State only the local check and link to the canonical rule | Byte comparison and focused lifecycle test |
+| Generated `openspec-*` integration | Maintainers need its ownership boundary preserved | `NONE`; generated skills are not Governance Kit workflow code | Existing integration guide remains authoritative | Prohibited-path assertion and existing integration tests |
+| Separate human guide | No lasting audience need is established for another explanation | `NONE` | The agent-facing standard is sufficient; reconsider only if delivery evidence disproves that | Documentation-neighborhood inspection |
+| Evidence record | Reviewers and the owner need commands, results, limitations, and pending acceptance | `ADD` the change-local `evidence.md` during execution | Reference Automated Evidence 1–3 and Human Acceptance 1 | Change Review inspection |
