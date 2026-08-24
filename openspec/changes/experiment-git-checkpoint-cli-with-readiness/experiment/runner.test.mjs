@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { admitSummary, createState, dispatch, parseFinalAnswer, recordAttempt, redact, scorePairs, terminalWithPrecedence } from './runner.mjs';
+import { admitSummary, authoritativeInteractions, commandPacket, createState, dispatch, parseFinalAnswer, recordAttempt, redact, scorePairs, terminalWithPrecedence } from './runner.mjs';
 
 const assignments = [
   { id: '01', case: 'create-ordinary', condition: 'control' },
@@ -67,4 +67,16 @@ test('a premature aggregate is quarantined and a complete schedule is the only a
 test('redaction removes representative secrets and private paths; an incomplete pair set is inconclusive', () => {
   assert.equal(redact('token ghp_abcdefghijklmnop /home/alice/private'), 'token [REDACTED] [REDACTED]');
   assert.equal(scorePairs([]), 'inconclusive');
+});
+
+test('setup-v2 command packets keep punctuation outside the argument array', () => {
+  const packet = commandPacket('node', ['preview.mjs', '--repo', '/tmp/repo', '--request', '/tmp/request.json']);
+  assert.deepEqual(packet, { executable: 'node', args: ['preview.mjs', '--repo', '/tmp/repo', '--request', '/tmp/request.json'] });
+  assert.equal(packet.args.includes('.'), false);
+  assert.throws(() => commandPacket('node', ['ok', 1]), /invalid-command-packet/);
+});
+
+test('setup-v2 telemetry uses the presiding observation and preserves disagreement', () => {
+  assert.deepEqual(authoritativeInteractions(0, 1), { value: 1, source: 'presiding-dispatch-record', workerReport: 0, disagreement: true });
+  assert.deepEqual(authoritativeInteractions(1, 1), { value: 1, source: 'presiding-dispatch-record', workerReport: 1, disagreement: false });
 });

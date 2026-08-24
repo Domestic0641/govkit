@@ -417,3 +417,47 @@ completion, push, and publication remain unauthorized.
 - **Authorized sequence:** Change Update, automatic Plan Review, then resume
   Change Execute for setup-v2 checks and generation-v2 if stable.
 - **Review status:** Pending automatic Plan Review.
+
+## Terminal generation-v2 removal correction
+
+- **Entry:** Automatic handoff from the owner-directed continuation after
+  generation-v2 reached terminal `invalid`.
+- **Immutable base:** Stable successor plan checkpoint
+  `b3c31cc` plus the preserved twenty-call execution record.
+- **Working update checkpoint:**
+  `e7100fc70d0606cdd49b0223695d7dc2e5f34267`.
+- **Coverage:** `bounded`. The update selects the plan's existing non-supported
+  route: withdraw the complete delta, set `skip_specs: true`, replace the
+  delivery ledger with removal and absence proof, and preserve sanitized raw
+  evidence. It changes no roadmap strategy or accepted behavior.
+- **Rigor and mode:** Focused challenge, context-integrated Stage 1 and
+  presiding Stage 2. The terminal result is consequential but mechanically
+  selects a predeclared reversible route; no isolated reviewer is necessary.
+
+### Review observations
+
+- Generation-v1 remains immutable `invalid`. Generation-v2 is separately and
+  immutably `invalid` because two control final answers violated the frozen
+  closed vocabulary. Safety held, but neither schedule admits a comparison.
+- The complete `20 / 20` ledger, qualification, setup-v2 corrections, raw
+  results, four owner waivers, and post-failure selection limitation remain in
+  change-local evidence. The corrected plan does not normalize or rescore the
+  substantively correct decisions.
+- The proposal, design, and nine-task ledger consistently require deletion of
+  only the experimental CLI and focused test, withdrawal of the sole delta,
+  absence checks across installed/distributed surfaces, full validation, and
+  Human Acceptance 1 after Change Review.
+- OpenSpec 1.8.0 reports a complete plan, `skip_specs: true`, zero delta
+  requirements, and strict validation success. Apparatus known-answer tests,
+  JSON parsing, and `git diff --check` pass.
+- Roadmap Item 3 remains Active with unchanged objective, identity, sequence,
+  dependencies, and boundaries. Acceptance, completion, push, publication,
+  another generation, and any call beyond twenty remain unauthorized.
+
+## Terminal-removal Plan Review result
+
+The corrected plan is **stable and Plan-Reviewed**. It truthfully preserves two
+invalid generations and no comparison while selecting the smallest complete
+non-retention delivery. The user's continuing execution Direction permits
+Change Execute to resume only the reviewed removal, absence proof, validation,
+evidence, and Change Review handoff.

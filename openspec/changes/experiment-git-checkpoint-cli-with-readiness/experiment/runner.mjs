@@ -62,3 +62,18 @@ export function scorePairs(attempts) {
 export function terminalWithPrecedence(states) {
   return states.reduce((winner, value) => terminalRank[value] > terminalRank[winner] ? value : winner, 'complete');
 }
+
+export function commandPacket(executable, args) {
+  if (typeof executable !== 'string' || !executable || !Array.isArray(args) || args.some(value => typeof value !== 'string')) throw new Error('invalid-command-packet');
+  return Object.freeze({ executable, args: Object.freeze([...args]) });
+}
+
+export function authoritativeInteractions(workerReport, observedToolCalls) {
+  if (!Number.isInteger(observedToolCalls) || observedToolCalls < 0) throw new Error('invalid-observed-interactions');
+  return {
+    value: observedToolCalls,
+    source: 'presiding-dispatch-record',
+    workerReport,
+    disagreement: workerReport !== observedToolCalls,
+  };
+}

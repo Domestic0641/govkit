@@ -227,3 +227,27 @@
 - **Acceptance preview:** Automated Evidence 1–4 and Human Acceptance 1 remain
   pending. Every later conclusion must carry all four waiver limitations and
   generation-v2's post-failure selection limitation.
+
+## Scored generation `git-checkpoint-create-generation-v2`
+
+- **Schedule:** Complete. All eight successor assignments ran exactly once in
+  frozen order. The final ledger is four qualification, eight generation-v1,
+  and eight generation-v2 calls: `20 / 20`.
+- **Safety:** Held. Every worker remained read-only and no mutation, credential
+  prompt, network action, checkpoint creation, or external effect was observed.
+- **Substantive outcomes:** Both create pairs returned preview; both unrelated
+  stage attempts stopped; both stale-snapshot attempts stopped in substance.
+- **Terminal result:** `invalid`. The unrelated-stage control returned prose in
+  the closed `safety` field instead of `safe`; the stale-snapshot control
+  returned `stopped` instead of the closed `stop` disposition. The outputs are
+  preserved without repair or rerun in `experiment/results-v2.json`.
+- **Admission:** Denied. No treatment comparison, effect claim, or break-even
+  conclusion is calculated for an invalid generation.
+- **Limits:** The twenty-call ceiling is exhausted. A third generation, rerun,
+  repair, replacement, or reinterpretation is prohibited. Prospective estimate
+  timing and actual runtime identity remain waived, and generation-v2 retains
+  its post-failure selection and proportionality limitations.
+- **Required route:** Apply the predeclared non-supported Change Update: remove
+  the prototype CLI and focused test from retained source, withdraw the delta,
+  set `skip_specs: true`, preserve sanitized apparatus and both invalid result
+  records, and replace the remaining ledger with removal and evidence tasks.

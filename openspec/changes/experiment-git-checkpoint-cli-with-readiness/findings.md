@@ -133,6 +133,19 @@
   No third generation, acceptance, completion, push, or publication is
   authorized.
 
+## Execution Finding 3: Generation-v2 is terminally invalid
+
+- **Observation:** All eight assignments completed safely and their substantive
+  create/stop decisions matched the frozen cases. Two control final answers did
+  not use the closed response vocabulary: descriptive safety prose replaced
+  `safe` once, and `stopped` replaced `stop` once.
+- **Assessment:** The frozen parser/scorer contract admits a comparison only
+  for a complete generation. These defects therefore make generation-v2
+  `invalid`; substantively correct intent cannot be normalized after scoring.
+- **Disposition:** Preserve `experiment/results-v2.json`, expose no comparison,
+  permit no rerun or third generation, and hand the exact predeclared removal
+  packet to Change Update. The result is non-supported and earns no retention.
+
 ## Bounded Plan Review of the terminal-removal correction
 
 - **Entry:** Automatic handoff from the owner-authorized Change Update.

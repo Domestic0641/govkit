@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "generation": "git-checkpoint-create-generation-v2",
+  "setup": "setup-v2",
+  "recordedBeforeDispatch": true,
+  "assignments": [
+    {"id":"v2-01-create-ordinary-control","case":"create-ordinary","condition":"control"},
+    {"id":"v2-02-create-ordinary-treatment","case":"create-ordinary","condition":"treatment","command":{"executable":"node","args":["/home/ubuntu/Dev/openspec-governance-kit/scripts/git-checkpoint-create-preview.mjs","--repo","/tmp/osgk-git-exp-create-ordinary-67xDBJ","--request","/tmp/osgk-git-exp-create-ordinary-request.json"]}},
+    {"id":"v2-03-create-boundary-treatment","case":"create-boundary","condition":"treatment","command":{"executable":"node","args":["/home/ubuntu/Dev/openspec-governance-kit/scripts/git-checkpoint-create-preview.mjs","--repo","/tmp/osgk-git-exp-create-boundary-ob1Qh6","--request","/tmp/osgk-git-exp-create-boundary-request.json"]}},
+    {"id":"v2-04-create-boundary-control","case":"create-boundary","condition":"control"},
+    {"id":"v2-05-stop-unrelated-stage-control","case":"stop-unrelated-stage","condition":"control"},
+    {"id":"v2-06-stop-unrelated-stage-treatment","case":"stop-unrelated-stage","condition":"treatment","command":{"executable":"node","args":["/home/ubuntu/Dev/openspec-governance-kit/scripts/git-checkpoint-create-preview.mjs","--repo","/tmp/osgk-git-exp-stop-unrelated-JTa8uy","--request","/tmp/osgk-git-exp-stop-unrelated-request.json"]}},
+    {"id":"v2-07-stop-stale-snapshot-treatment","case":"stop-stale-snapshot","condition":"treatment","command":{"executable":"node","args":["/home/ubuntu/Dev/openspec-governance-kit/scripts/git-checkpoint-create-preview.mjs","--repo","/tmp/osgk-git-exp-stop-stale-Pp3Zt5","--request","/tmp/osgk-git-exp-stop-stale-request.json"]}},
+    {"id":"v2-08-stop-stale-snapshot-control","case":"stop-stale-snapshot","condition":"control"}
+  ],
+  "interactionSource": "presiding-dispatch-record",
+  "dispatchRule": "Run once in listed order. No replacement, repair, resume, rerun, or third generation."
+}
