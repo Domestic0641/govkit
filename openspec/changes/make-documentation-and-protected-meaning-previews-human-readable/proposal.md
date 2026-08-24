@@ -10,6 +10,15 @@ The owner requires one prospective rule for all newly created or materially
 revised documentation, including agent instructions, and for agent responses
 that preview a recommendation affecting protected meaning.
 
+The owner's 2026-08-24 thread
+`01a032b8-d30b-7ff3-874a-eab387ff6dd1` demonstrates the failure this change
+must prevent. After a guide-only plain-language correction, focused tests, and
+a Fresh Reader pass, the owner twice repeated the request for plain, easy-to-
+read language, then reported that the changed standards were still hard to
+follow and authorized a rewrite of every affected addition. The failure was
+not missing technical content. The producing workflow had not made the whole
+delivered reader surface understandable before presenting it for acceptance.
+
 In this change, **protected meaning** means settled consequential decisions and
 boundaries that require confirmation before they change. A **canonical owner**
 is the one document containing the complete shared rule. A **thin consumer**
@@ -21,6 +30,9 @@ states only its local trigger, action, and route, then links to that rule.
   understandable to its intended reader, including project and Kit
   documentation, agent instructions, OpenSpec records, roadmaps, findings, and
   evidence records.
+- Require the producing workflow to apply the existing in-context writing
+  evaluation and correct the document before first presenting it as ready for
+  use, decision, review, handoff, or acceptance.
 - Require an agent previewing a protected-meaning recommendation to explain the
   practical recommendation, changed and preserved meaning, affected surfaces
   and consequences, uncertainty, owner decision, and requested route in
@@ -34,6 +46,10 @@ states only its local trigger, action, and route, then links to that rule.
 - Add an installed owner explanation, representative positive and negative
   examples, and focused structural tests that state their inability to prove
   universal agent behavior or human comprehension.
+- Add an explicit canonical-ownership trace and a bounded production
+  evaluation across human guidance, agent instructions, OpenSpec records, and
+  protected-meaning previews. Treat every failed case as a failed acceptance
+  condition rather than hiding it inside an aggregate score.
 
 The contract is prospective. It does not require a repository-wide audit or
 automatic rewrite of unaffected existing documentation. It does not create a
@@ -50,7 +66,9 @@ None.
 
 - `documentation-management`: Extend the owner-comprehension contract from
   planning artifacts to every new or materially revised durable document and
-  make agent-facing instructions understandable as well as executable.
+  modify the existing effective-documentation method so its same-context pass
+  occurs before first presentation while Fresh Reader remains a distinct later
+  check; make agent-facing instructions understandable as well as executable.
 - `governed-work`: Modify the existing canonical concise-governance-surface
   requirement, preserving its accepted scenarios while strengthening the rule
   for consequential recommendations, decisions, approval requests, or handoffs.
@@ -86,17 +104,31 @@ That confirmation authorizes planning and automatic Plan Review only. It does
 not authorize implementation, acceptance, completion, archive, publication,
 external effects, or a repository-wide documentation rewrite.
 
+Later on 2026-08-24, the owner supplied the failure-evidence thread and
+confirmed the first-presentation, non-duplication, bounded-production, and
+Update-to-Plan-Review correction recorded in `plan-review.md`. That
+confirmation changes the plan and its proof obligations only; it does not add
+implementation or later lifecycle authority.
+
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: The universal documentation contract is explicit and proportional
+### Automated Evidence 1: The universal contract extends rather than duplicates existing writing controls
 
-- **Check:** Inspect the canonical communication and documentation rules,
-  affected consumers, and representative fixtures.
+- **Check:** Produce an exact ownership-and-consumer trace for the universal
+  communication rule, durable-document writing rule, producing workflow's
+  in-context evaluation, conditional Fresh Reader, protected-meaning method,
+  and lifecycle consumers; inspect representative fixtures and repository
+  searches for copied methods.
 - **Expected result:** All newly created or materially revised documentation is
-  covered, agent instructions are understandable as well as executable, and
-  unaffected existing documentation is not automatically audited or rewritten.
-  The rule retains technical language and rejects templates, vocabulary
-  controls, readability scores, banned-word lists, and automatic rewriting.
+  covered before first presentation, agent instructions are understandable as
+  well as executable, and unaffected existing documentation is not
+  automatically audited or rewritten. Existing writing guidance remains the
+  method owner; the new rule adds the prospective trigger and first-
+  presentation obligation; Fresh Reader remains a conditional later
+  independent check rather than the producer's writing method. Consumers link
+  those owners without copying them. The rule retains technical language and
+  rejects templates, vocabulary controls, readability scores, banned-word
+  lists, and automatic rewriting.
 
 ### Automated Evidence 2: Protected-meaning previews expose the owner decision
 
@@ -117,18 +149,39 @@ external effects, or a repository-wide documentation rewrite.
   `openspec-*` skills remain untouched, and existing authority, confirmation,
   review, and Fresh Reader boundaries still pass.
 
-### Human Acceptance 1: The owner can use the universal contract and a protected-meaning preview
+### Automated Evidence 4: Updated instructions consistently produce understandable examples within tested conditions
+
+- **Check:** Freeze and run one bounded evaluation containing at
+  least two independently produced cases—one ordinary and one technically
+  dense—for each of four categories: human guidance or orientation, agent
+  instructions, OpenSpec planning/review/evidence records, and protected-
+  meaning previews. Preserve exact inputs, expected meaning, assignments,
+  requested, selected, and observed runtime facts, outputs, validation,
+  scoring, and limitations in one fixed run.
+- **Expected result:** Every case preserves its required technical meaning and
+  lets the intended reader identify its purpose, practical result or action,
+  important boundaries and consequences, necessary defined terms, and next
+  action or decision. Every protected-meaning preview also exposes changed and
+  preserved meaning, uncertainty, the exact owner decision, and route. One
+  failed case fails this evidence label, remains visible, and requires a
+  corrected successor run. The result supports only consistency within
+  the evaluated cases, not guaranteed readability of every future draft.
+
+### Human Acceptance 1: The owner accepts the ownership boundary and evaluated outputs as understandable
 
 - **Observation or decision:** After delivery review, the owner reads the
-  changed guidance, one agent-instruction example, and one protected-meaning
-  preview.
-- **Expected result:** The owner can identify the document's intended reader
-  and purpose and can explain the recommendation, what would change, what would
-  remain stable, the material consequences, their decision, and the next
-  route. Uncertainty or a negative judgment remains pending and requires
-  correction before acceptance.
-- **Timing:** After Automated Evidence 1–3 pass and before acceptance or
+  ownership trace, complete production-evaluation result, and representative
+  outputs from every evaluated category.
+- **Expected result:** The owner can distinguish the universal trigger,
+  existing writing method, producer check, and conditional Fresh Reader role;
+  finds the representative outputs easy to understand; and can explain each
+  protected-meaning recommendation, what would change, what would remain
+  stable, the material consequences, their decision, and the next route.
+  Uncertainty, a failed production case, or a negative owner judgment keeps
+  acceptance pending and requires correction and rerun where affected.
+- **Timing:** After Automated Evidence 1–4 pass and before acceptance or
   completion.
 
 Human Acceptance 1 is the primary real-use anchor for whether the installed
-contract and representative protected-meaning preview are understandable.
+contract, ownership boundary, evaluated document types, and representative
+protected-meaning previews are understandable.

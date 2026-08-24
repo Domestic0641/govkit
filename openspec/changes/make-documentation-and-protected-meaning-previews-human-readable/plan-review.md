@@ -204,3 +204,183 @@ two completed-checkpoint gate and repeated checks.
 No new material concern arose from the correction. Stage 2 therefore closes
 with a stable, Plan-Reviewed result. A separate Change Execute direction is
 required after the predecessor gate passes.
+
+## Owner-confirmed readability-evidence correction
+
+On 2026-08-24, the owner supplied Happy/Codex thread
+`01a032b8-d30b-7ff3-874a-eab387ff6dd1` as evidence of the failure this change
+must prevent and required final proof that the new rule neither duplicates
+existing writing guidance nor Fresh Reader, and that it is consistently
+enforced across multiple documentation types and protected-meaning previews.
+
+The thread records this direct sequence:
+
+- the owner requested plain, easy-to-read language;
+- a guide-only rewrite passed focused tests and a Fresh Reader check;
+- the owner repeated the plain-language request;
+- the owner then reported that the changed standards were still hard to follow
+  and asked what had actually changed; and
+- the owner authorized rewriting every affected addition before acceptance.
+
+This is direct evidence of one cross-surface failure. It supports moving the
+ordinary writing check before first presentation and checking the complete
+changed reader surface. It is not a controlled baseline, a general failure-
+rate estimate, or proof that Fresh Reader never helps.
+
+The owner confirmed this protected-meaning correction:
+
+1. Preserve the standalone prospective universal outcome, protected-meaning
+   preview behavior, canonical owners, thin consumers, no-audit boundary,
+   prohibited mechanical controls, conditional Fresh Reader, and absence of
+   implementation or external authority.
+2. Keep the new prospective requirement limited to coverage. Modify the full
+   accepted `Effective documentation system` requirement so the producing
+   workflow applies its existing same-context writing evaluation and corrects
+   a covered document before first presenting it as ready for use, decision,
+   review, handoff, or acceptance, while preserving every accepted scenario.
+3. Prove non-duplication with an exact ownership-and-consumer trace that
+   distinguishes the universal trigger, existing writing method, producer
+   check, protected-meaning method, conditional Fresh Reader, and lifecycle
+   links.
+4. Add a fixed eight-case production evaluation covering ordinary and
+   technically dense human guidance, agent instructions, OpenSpec records, and
+   protected-meaning previews. Require every case to preserve meaning and pass
+   every applicable comprehension criterion; preserve and correct any failure
+   rather than hiding it in an aggregate.
+5. Preserve exact inputs, assignments, requested/selected/observed runtime
+   facts, outputs, tested scoring, results, limitations, and recovery history.
+   Limit the resulting claim to consistency within tested conditions.
+6. Keep Human Acceptance 1 pending until the owner can inspect the ownership
+   trace, complete production result, and representative outputs from every
+   category.
+
+The authorized Update paths are `proposal.md`, `design.md`, `tasks.md`,
+`specs/documentation-management/spec.md`, and this review record. The
+confirmed sequence is Change Update, validation and checkpoint, then automatic
+Plan Review. It grants no execution, acceptance, completion, archive,
+publication, roadmap, or external-effect authority.
+
+## Readability-evidence Change Update return
+
+- **Immutable update base:** `b29e1d6777c55defb08abff685624478701ec1db`.
+- **Prior stable plan:** published checkpoint
+  `bb9c9e9`; it has dependent commits and could not be amended.
+- **Linked consolidated successor:** The pre-review working identity was
+  `b9a896c00e5606296ed8fc81d09a0f5007f8d625`; it was provisional and amended
+  through automatic Plan Review. The final checkpoint is reported in the
+  lifecycle handoff rather than embedded as a self-reference in this commit.
+- **Changed paths:** exactly `proposal.md`, `design.md`, `tasks.md`,
+  `specs/documentation-management/spec.md`, and this record.
+
+The update added the confirmed thread evidence, producer-before-first-
+presentation duty, ownership-and-consumer proof, eight-case production
+evaluation, bounded evidence claim, and strengthened Human Acceptance 1. It
+preserved the standalone prospective outcome, roadmap status, other capability
+behavior, no-audit boundary, prohibited mechanical controls, conditional Fresh
+Reader, permissions, external-effect boundary, and requirement for separate
+execution authority.
+
+During archive-applicability inspection, Update found that placing the new
+timing and Fresh Reader distinction inside the added prospective requirement
+would partially duplicate the accepted `Effective documentation system`
+requirement. Before checkpointing, it limited the added requirement to
+prospective coverage and moved the timing change into a complete `MODIFIED`
+copy of the accepted method owner.
+
+## Automatic Plan Review Preflight for the readability-evidence correction
+
+- **Provenance:** Automatic handoff from Change Update.
+- **Review baseline:** Stable Plan-Reviewed checkpoint `bb9c9e9` and its
+  recorded protected outcome, boundaries, requirements, proof, and acceptance.
+- **Coverage:** Bounded. The new timing, proof, and acceptance effects and all
+  affected paths are exact. The outcome, architecture, roadmap relationship,
+  permissions, and other requirements remain stable, so only changed claims
+  and their dependencies require recheck.
+- **Rigor:** Focused. The correction changes one authoring-time behavior and
+  adds a meaningful but reversible internal acceptance evaluation. It has no
+  destructive, external, deployment, security, privacy-expanding, or
+  permission effect.
+- **Stage 1 mode:** Context-integrated. Automatic Plan Review isolates Focused
+  Stage 1 only for new or effectively new coverage; this correction is
+  bounded.
+- **Overlap:** The five changed paths are confined to this update. Repository
+  tests and accepted specifications are evidence dependencies, not mutation
+  surfaces.
+
+## Context-integrated Stage 1 result
+
+No material finding remains.
+
+- **Owner intent and sufficiency:** The plan uses the supplied thread as direct
+  evidence of one cross-surface failure without turning it into a general
+  rate claim. The correction directly addresses the owner's required non-
+  duplication and consistent-production proof.
+- **Simpler complete alternative:** Structural fixtures plus the existing
+  owner sample would be cheaper, but the thread shows that structural checks,
+  a guide-only rewrite, and a Fresh Reader pass did not expose unclear changed
+  standards. At least one ordinary and one technically dense case in each of
+  the four owner-required categories is the smallest credible matrix that
+  tests both category coverage and density risk.
+- **Canonical ownership:** The added prospective requirement owns only covered
+  documents. The complete modified `Effective documentation system`
+  requirement remains the writing-method, same-context-pass, and Fresh Reader
+  owner. Governance, Planning, Review, and lifecycle consumers retain their
+  existing distinct duties and links.
+- **Experiment value and readiness:** Every case can block acceptance, so each
+  observation can change a real decision. The plan freezes required meaning,
+  inputs, audiences, tools, assignments, requested/selected/observed runtime
+  facts, known-answer checks, validation, scoring, result-inclusion rule,
+  privacy boundary, stop, and finite repair before dispatch. One failed case
+  fails the run and cannot be hidden by an aggregate.
+- **Evidence meaning:** The production result may support only consistent
+  enforcement within the eight tested assignments and recorded conditions.
+  It cannot establish universal future behavior or guaranteed first-draft
+  comprehension.
+- **Failure and recovery:** A failed run remains unchanged. Only the exact
+  planned correction may create one successor run; missing apparatus or an
+  untested input-to-summary path stops before dispatch or scoring.
+
+## Archive-applicability and validation recheck
+
+- OpenSpec 1.8.0 reports a complete plan with five delta operations: two added
+  requirements and three modified requirements.
+- `Prospective documentation is understandable to its intended reader` is a
+  new requirement name and owns only the coverage not already owned by the
+  accepted writing method.
+- The modified `Effective documentation system` block preserves all ten
+  accepted scenarios and adds only `Covered document is first presented` and
+  `Later reading cannot substitute for the producer check`.
+- The unchanged corrected `governed-work` and `governed-review` blocks retain
+  their prior independently checked complete accepted scenario sets; this
+  correction changes neither block nor the evidence underlying that result.
+- Strict OpenSpec validation, `git diff --check`, four focused documentation
+  test files with 20 passing tests, and the complete repository suite with 161
+  passing tests succeeded against the updated plan.
+
+## Evidence and acceptance preview
+
+- **Automated Evidence 1:** Feasible and proportional. The exact ownership-and-
+  consumer trace, full modified method owner, repository search, and fixtures
+  can prove non-duplication structurally while stating that structure cannot
+  prove comprehension.
+- **Automated Evidence 2:** Preserved. Protected-meaning cases test practical
+  recommendation, changed and preserved meaning, consequences, uncertainty,
+  decision, route, and explanation before metadata.
+- **Automated Evidence 3:** Preserved. Existing distribution, installation,
+  governance, OpenSpec, formatting, focused, fast, and integration checks
+  remain available.
+- **Automated Evidence 4:** Feasible after its explicit pre-build and pre-score
+  gates pass. The stable assignment identities, runtime facts, outputs,
+  checked scoring, terminal state, failures, and limitations must be recorded
+  during execution; planning evidence does not claim the evaluation ran.
+- **Human Acceptance 1:** Clear and pending. Change Review must present the
+  ownership trace, complete production result, and representative outputs from
+  every category. A missing or failed case, unresolved uncertainty, or negative
+  owner judgment prevents acceptance.
+
+## Corrected plan result
+
+The corrected plan is complete, coherent, minimum-sufficient, and Apply-ready.
+The plan is stable after this bounded recheck. The production evaluation has
+not run, no Human Acceptance has been inferred, and no execution authority is
+present. A separate Change Execute direction remains required.

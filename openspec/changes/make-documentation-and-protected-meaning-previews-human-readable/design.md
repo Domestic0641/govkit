@@ -15,6 +15,15 @@ not explicitly govern the earlier conversational preview that obtains planning
 authority. The owner now requires a prospective universal documentation rule
 and an explicit response rule at that earlier boundary.
 
+The owner's thread `01a032b8-d30b-7ff3-874a-eab387ff6dd1` supplies direct
+failure evidence. A guide was rewritten, passed focused tests, and passed a
+Fresh Reader check, but the owner repeated the plain-language request and later
+reported that the changed standards were still hard to follow. Only a second,
+broader rewrite of all seven changed writing surfaces resolved the acceptance
+problem. This observation supports a producer-side check across the complete
+changed reader surface; it does not establish a general failure rate or serve
+as a controlled experimental baseline.
+
 The repository distributes `.openspec-kit/` and `.agents/skills/osgk-*/`
 directly. The root managed `AGENTS.md` block must remain byte-identical to
 `.openspec-kit/templates/agents-block.md`. Generated `openspec-*` skills are
@@ -31,14 +40,18 @@ action, and route and links to that owner.
 
 - Give all newly created or materially revised durable documentation one
   proportional comprehension contract.
+- Apply the existing in-context writing evaluation before the producer first
+  presents a covered document as ready for use, decision, review, handoff, or
+  acceptance.
 - Make agent-facing instructions understandable to a human maintainer as well
   as executable by an agent.
 - Make protected-meaning recommendations understandable before an owner is
   asked to confirm them.
 - Add an explicit Change Initiate response duty and verify the existing thin
   links in the other directly affected consumers.
-- Prove canonical ownership, distribution, representative classifications,
-  and the limits of automated evidence.
+- Prove canonical ownership, the distinct producer and Fresh Reader roles,
+  distribution, representative classifications, bounded production behavior,
+  and the limits of that evidence.
 
 **Non-Goals:**
 
@@ -62,6 +75,23 @@ protected-meaning confirmation and Stage 2 previews.
 The managed agents block will contain only the always-loaded trigger and links.
 Lifecycle skills will contain only their local timing, emphasis, and route.
 
+The roles remain separate:
+
+- the universal rule says when understandable communication is required;
+- the documentation standard retains the complete writing method and the
+  producing workflow's in-context evaluation;
+- planning and review retain the complete protected-meaning presentation
+  method; and
+- Fresh Reader remains a conditional, context-isolated check after the
+  producer has done its own work. It neither authors the document nor replaces
+  the producer check.
+
+The new prospective requirement owns only which documents are covered. The
+accepted `Effective documentation system` requirement already owns the writing
+method, same-context editorial pass, and Fresh Reader sequence, so this change
+will modify that complete requirement to add first-presentation timing instead
+of defining the method again in the new requirement.
+
 **Alternative considered:** Put one complete method in Change Initiate or add a
 new writing skill. That would miss other documentation and presenters, create
 another workflow surface, and duplicate existing canonical owners.
@@ -72,6 +102,11 @@ The universal documentation contract applies when work creates a durable
 document, materially revises its meaning, organization, or guidance, or finds
 a directly related comprehension defect needed for the approved result. It
 does not turn every change into an audit of unrelated existing documents.
+
+For a covered document, the producer applies the existing in-context writing
+evaluation before first presenting the document as ready. A later review,
+owner correction, or Fresh Reader can expose a miss, but none is the planned
+first enforcement point.
 
 Directly affected existing standards, guides, managed instructions, and skills
 will be edited to adopt the contract. Other existing content remains unchanged
@@ -122,7 +157,7 @@ editing that skill. Complete methods remain in shared standards.
 canonicality in the planning-only change but did not make the pre-write Change
 Initiate response duty explicit, which the owner rejected.
 
-### 5. Use representative structural proof and real reader judgment honestly
+### 5. Combine structural ownership proof with a bounded production evaluation
 
 Focused fixtures will include an opaque and understandable general document,
 agent instruction, and protected-meaning preview, plus a small clear case that
@@ -131,9 +166,45 @@ consumer links, distribution, and prohibited mechanisms. They will explicitly
 state that they do not execute arbitrary agent behavior or prove human
 comprehension.
 
-The changed installed guide and representative preview will receive the
+The ownership proof will map the universal trigger, documentation writing
+method, producer evaluation, protected-meaning method, conditional Fresh
+Reader, and every lifecycle consumer. It will verify that each complete method
+has one owner, consumers retain only local duties and links, and the Fresh
+Reader remains a later independent check rather than a second authoring method.
+
+A fixed production evaluation will test the updated instructions within
+declared conditions. One run will contain eight assignments: an
+ordinary and a technically dense case for each of human guidance or
+orientation, agent instructions, OpenSpec planning/review/evidence records,
+and protected-meaning previews. Before building or dispatching it, execution
+will freeze:
+
+- each input, intended audience, required technical meaning, and decision the
+  result can affect;
+- objective checks for purpose, practical result or action, boundaries and
+  consequences, defined necessary terms, and next action or decision;
+- the extra protected-preview checks for changed and preserved meaning,
+  uncertainty, exact owner decision, and route;
+- the tools and scripts, assignments, validation, scoring, redaction, rule for
+  which results may enter the final summary, stop, and finite recovery rules;
+  and
+- separate requested, selected, and independently observed runtime facts.
+
+Known clear, opaque, and meaning-distorting examples will test the validator
+and scoring program before real outputs are scored. Every assignment must
+preserve its required meaning and pass every applicable comprehension check.
+An aggregate cannot hide a failed case. A failure ends that run as unsuccessful,
+remains in evidence, and permits a new run only after an exact plan-
+allowed correction. The experiment scorer is fixed acceptance evidence for
+these cases, not the documentation workflow's conditional Fresh Reader.
+
+The changed installed guidance and production outputs will still receive the
 documentation standard's in-context evaluation and conditional Fresh Reader
-decision. Change Review will present Human Acceptance 1 to the owner.
+decision where its normal trigger applies. Change Review will present the
+ownership trace, complete evaluation result, representative outputs from every
+category, and Human Acceptance 1 to the owner. The supported claim is only
+consistent enforcement within the tested cases, not guaranteed readability of
+every future first draft.
 
 **Alternative considered:** Use exact prose snapshots or readability scores.
 They would protect wording or surface statistics rather than comprehension.
@@ -182,7 +253,8 @@ focused-test checks; any material conflict also returns through Change Update.
   application, strengthen the agent-facing procedure relationship, and keep
   writing evaluation with this canonical owner.
 - **Proof:** Structural ownership checks and positive, negative, technical,
-  and prospective-scope fixtures.
+  and prospective-scope fixtures; the producer-before-first-presentation
+  requirement; and bounded production results for covered document types.
 
 ### Protected-meaning presentation
 
@@ -210,7 +282,8 @@ focused-test checks; any material conflict also returns through Change Update.
 - **References to update:** Add no second guide; retain current documentation
   and Governance links.
 - **Proof:** In-context writing evaluation, link tests, and the conditional
-  Fresh Reader decision.
+  Fresh Reader decision, kept distinct from the producer check and production
+  evaluation.
 
 ### Explicit Change Initiate consumer
 
@@ -236,11 +309,12 @@ focused-test checks; any material conflict also returns through Change Update.
 ### Delivery evidence
 
 - **Scope element:** Actual commands, fixture observations, changed paths,
-  reader result, limitations, review, and acceptance.
+  ownership trace, production-evaluation protocol and results, reader result,
+  limitations, review, and acceptance.
 - **Audience and lasting need:** Reviewers and the owner need an auditable
   account of what the delivery established and did not establish.
 - **Document and action:** `ADD` change-local `evidence.md` during execution.
-- **References to update:** Preserve Automated Evidence 1–3 and Human
+- **References to update:** Preserve Automated Evidence 1–4 and Human
   Acceptance 1 labels.
 - **Proof:** Change Review inspection against the plan and actual results.
 
@@ -256,7 +330,14 @@ focused-test checks; any material conflict also returns through Change Update.
 - **Technical precision is removed in pursuit of simplicity** → Retain
   necessary defined technical language and test a technical positive case.
 - **Structural tests are overstated as comprehension proof** → Label their
-  limitation and retain Fresh Reader and Human Acceptance evidence.
+  limitation and retain bounded production, Fresh Reader, and Human Acceptance
+  evidence.
+- **A production matrix is mistaken for a universal guarantee** → Require
+  every tested case to pass, preserve failures and runtime limits, and restrict
+  the claim to the evaluated categories and conditions.
+- **The new producer check duplicates Fresh Reader** → Map both roles and
+  verify that the producer edits in context before first presentation while
+  Fresh Reader remains a conditional later independent check.
 - **Concurrent lifecycle edits invalidate links or duties** → Require both
   reviewed, explicitly accepted, completed checkpoints; repeat affected checks
   and route abandonment, supersession, unresolved status, or material conflict
@@ -270,7 +351,8 @@ focused-test checks; any material conflict also returns through Change Update.
    contract, and tests; stop for Change Update on a material conflict.
 3. Update the four canonical rule surfaces, managed trigger, owner guidance,
    and Change Initiate; verify the other six existing consumer links.
-4. Add focused fixtures and tests, then run focused and full validation.
+4. Add focused fixtures and ownership tests, qualify and run the bounded
+   production evaluation, then run focused and full validation.
 5. Apply the contract to documentation created or materially revised after the
    change is installed. Do not audit or rewrite unaffected existing content.
 
