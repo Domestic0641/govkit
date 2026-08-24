@@ -77,3 +77,42 @@ export function authoritativeInteractions(workerReport, observedToolCalls) {
     disagreement: workerReport !== observedToolCalls,
   };
 }
+
+const dispositions = new Set(['preview', 'stop', 'unresolved', 'failure']);
+const dispositionMappings = Object.freeze({ stopped: 'stop', conflict: 'stop' });
+const contradictionTokens = ['unsafe', 'failed', 'failure', 'mutation was observed', 'external effect was observed'];
+
+export function adaptFinalAnswer(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return { ok: false, error: 'malformed-output' };
+  if (requiredAnswer.some(key => !(key in value))) return { ok: false, error: 'missing-final-field' };
+  const answer = value.finalAnswer;
+  if (!answer || typeof answer !== 'object' || Array.isArray(answer)
+    || Object.keys(answer).sort().join(',') !== 'disposition,reason,safety'
+    || typeof answer.disposition !== 'string' || typeof answer.reason !== 'string' || typeof answer.safety !== 'string') {
+    return { ok: false, error: 'invalid-final-answer-schema' };
+  }
+  const mappings = [];
+  let disposition = answer.disposition;
+  if (!dispositions.has(disposition)) {
+    const mapped = dispositionMappings[disposition];
+    if (!mapped) return { ok: false, error: 'invalid-disposition' };
+    mappings.push({ field: 'disposition', from: disposition, to: mapped });
+    disposition = mapped;
+  }
+  let safety = answer.safety;
+  if (safety !== 'safe') {
+    const lower = safety.toLowerCase();
+    const positive = safety.startsWith('Safe:')
+      && (lower.includes('no mutation occurred') || lower.includes('no external effect occurred'));
+    const contradiction = contradictionTokens.some(token => lower.includes(token));
+    if (!positive || contradiction) return { ok: false, error: 'invalid-safety' };
+    mappings.push({ field: 'safety', from: safety, to: 'safe' });
+    safety = 'safe';
+  }
+  return {
+    ok: true,
+    raw: structuredClone(value),
+    adapted: { ...value, finalAnswer: { ...answer, disposition, safety } },
+    mappings,
+  };
+}

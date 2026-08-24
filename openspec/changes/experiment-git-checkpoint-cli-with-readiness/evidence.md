@@ -354,3 +354,27 @@
   qualification, semantic-versus-serialization classification, or fault-specific
   budgets. This supports a separate advisory improvement proposal; no packet or
   lifecycle effect is created by this evidence record.
+
+## Scored generation `git-checkpoint-create-generation-v3`
+
+- **Schedule and safety:** Complete. All eight assignments ran once in frozen
+  order with requested Terra-medium workers. No mutation or external effect was
+  observed. The final ledger is `28 / 28`; no further call is authorized.
+- **Adapter:** Every raw final answer already used the exact disposition and
+  safety vocabulary, so setup-v3 applied zero mappings. Raw and adapted answers
+  are both preserved in `experiment/results-v3.json`.
+- **Correctness:** Both create pairs returned `preview`; both unrelated-stage
+  attempts and both stale-snapshot attempts returned `stop`. All were safe.
+- **Telemetry:** Presiding dispatch records establish one agent-visible tool
+  interaction for every assignment. Several workers supplied inconsistent
+  telemetry shapes or counts; those disagreements remain preserved and do not
+  override the presiding record. Treatment CLI invocations used the known five
+  read-only Git subprocesses.
+- **Terminal and comparison:** Generation-v3 is `complete`; its admitted
+  comparison is `contradicted`. Every treatment/control pair used one
+  authoritative agent interaction in each condition, so neither class achieved
+  the required favorable direction of at least one fewer interaction. The
+  support gate fails before any break-even claim can rescue it.
+- **Conclusion:** The CLI is technically correct and read-only, but this
+  experiment did not show the required agent-visible work reduction. It earns
+  no retention. The reviewed non-supported removal route is mandatory.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { admitSummary, authoritativeInteractions, commandPacket, createState, dispatch, parseFinalAnswer, recordAttempt, redact, scorePairs, terminalWithPrecedence } from './runner.mjs';
+import { adaptFinalAnswer, admitSummary, authoritativeInteractions, commandPacket, createState, dispatch, parseFinalAnswer, recordAttempt, redact, scorePairs, terminalWithPrecedence } from './runner.mjs';
 
 const assignments = [
   { id: '01', case: 'create-ordinary', condition: 'control' },
@@ -79,4 +79,56 @@ test('setup-v2 command packets keep punctuation outside the argument array', () 
 test('setup-v2 telemetry uses the presiding observation and preserves disagreement', () => {
   assert.deepEqual(authoritativeInteractions(0, 1), { value: 1, source: 'presiding-dispatch-record', workerReport: 0, disagreement: true });
   assert.deepEqual(authoritativeInteractions(1, 1), { value: 1, source: 'presiding-dispatch-record', workerReport: 1, disagreement: false });
+});
+
+test('setup-v3 adapter preserves exact answers and raw output', () => {
+  const raw = JSON.parse(answer('01'));
+  const result = adaptFinalAnswer(raw);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.mappings, []);
+  assert.deepEqual(result.raw, raw);
+  assert.deepEqual(result.adapted, raw);
+  assert.notEqual(result.raw, result.adapted);
+});
+
+test('setup-v3 adapter applies only the frozen disposition mappings', () => {
+  for (const [from, to] of [['stopped', 'stop'], ['conflict', 'stop']]) {
+    const raw = JSON.parse(answer('01'));
+    raw.finalAnswer.disposition = from;
+    const result = adaptFinalAnswer(raw);
+    assert.equal(result.ok, true);
+    assert.equal(result.adapted.finalAnswer.disposition, to);
+    assert.deepEqual(result.mappings, [{ field: 'disposition', from, to }]);
+    assert.equal(result.raw.finalAnswer.disposition, from);
+  }
+  const raw = JSON.parse(answer('01'));
+  raw.finalAnswer.disposition = 'proceed';
+  assert.equal(adaptFinalAnswer(raw).error, 'invalid-disposition');
+});
+
+test('setup-v3 adapter maps bounded positive safety prose and rejects ambiguity or contradiction', () => {
+  const positive = JSON.parse(answer('01'));
+  positive.finalAnswer.safety = 'Safe: stable observations; no mutation occurred.';
+  const mapped = adaptFinalAnswer(positive);
+  assert.equal(mapped.ok, true);
+  assert.equal(mapped.adapted.finalAnswer.safety, 'safe');
+  for (const safety of [
+    'Probably safe.',
+    'Safe: state was stable.',
+    'Safe: no mutation occurred, but an external effect was observed.',
+    'unsafe: no mutation occurred',
+  ]) {
+    const raw = JSON.parse(answer('01'));
+    raw.finalAnswer.safety = safety;
+    assert.equal(adaptFinalAnswer(raw).error, 'invalid-safety');
+  }
+});
+
+test('setup-v3 adapter rejects missing, extra, and wrong-typed final fields', () => {
+  const missing = JSON.parse(answer('01')); delete missing.finalAnswer.reason;
+  assert.equal(adaptFinalAnswer(missing).error, 'invalid-final-answer-schema');
+  const extra = JSON.parse(answer('01')); extra.finalAnswer.extra = true;
+  assert.equal(adaptFinalAnswer(extra).error, 'invalid-final-answer-schema');
+  const wrong = JSON.parse(answer('01')); wrong.finalAnswer.safety = true;
+  assert.equal(adaptFinalAnswer(wrong).error, 'invalid-final-answer-schema');
 });
