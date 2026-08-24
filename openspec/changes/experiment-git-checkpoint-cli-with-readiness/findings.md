@@ -174,6 +174,37 @@
   Delivery is ready for explicit Human Acceptance 1, not yet accepted or
   complete.
 
+## Final generation-v3 Change Review result
+
+- **Coverage and mode:** Automatic bounded review of the valid v3 comparison
+  and reviewed removal, context-integrated Stage 1 with presiding Stage 2.
+- **Completeness:** Passed, `9 / 9` terminal tasks complete and zero delta
+  requirements under `skip_specs: true`.
+- **Correctness:** Passed. V3 is complete, all eight answers are correct/safe,
+  zero adapter mappings were applied, and the admitted comparison is correctly
+  `contradicted`: each condition used one authoritative agent interaction in
+  every pair, so the frozen favorable-direction gate failed.
+- **Coherence:** Passed. V1/v2 remain immutable invalid records; v3 remains the
+  only admitted comparison; the CLI/test/delta are absent; accepted and
+  distributed surfaces remain unchanged; the call ledger stops at 28.
+- **Evidence:** Full tests passed `159 / 159`, including apparatus `13 / 13`;
+  strict OpenSpec, JSON, inventory, distribution, reference, absence, and diff
+  checks passed.
+- **Roadmap and improvement:** Item 3 remains Active and points to Change
+  Review. Improvement evidence is useful but remains advisory and uncaptured.
+- **Disposition:** No critical issue, warning, or suggestion remains. The
+  contradicted result and removed terminal state are ready for explicit Human
+  Acceptance 1.
+
+## Human Acceptance 1 result
+
+- **Source:** Owner selection, “Accept and capture proposal.”
+- **Result:** Passed. The owner accepts the reviewed contradicted experiment
+  result, preserved evidence, limitations, and removed terminal repository.
+- **Boundary:** Acceptance does not reinterpret v3, retain the CLI, implement
+  the improvement, complete/archive the change, alter the roadmap, or authorize
+  an external effect. Change Complete remains a separate guarded action.
+
 ## Bounded Plan Review of the terminal-removal correction
 
 - **Entry:** Automatic handoff from the owner-authorized Change Update.

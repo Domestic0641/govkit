@@ -5,13 +5,13 @@
 
 ## 2. Remove the experimental behavior
 
-- [ ] 2.1 Delete the project-local CLI and focused test; confirm no inventory or permanent discovery entry remains.
-- [ ] 2.2 Preserve sanitized change-local apparatus, all three generation records, findings, evidence, and improvement research.
-- [ ] 2.3 Prove accepted specs, root/Kit documentation, distributable skills, distribution roots, scripts, and tests retain no capability advertisement.
+- [x] 2.1 Delete the project-local CLI and focused test; confirm no inventory or permanent discovery entry remains.
+- [x] 2.2 Preserve sanitized change-local apparatus, all three generation records, findings, evidence, and improvement research.
+- [x] 2.3 Prove accepted specs, root/Kit documentation, distributable skills, distribution roots, scripts, and tests retain no capability advertisement.
 
 ## 3. Validate and review the terminal state
 
-- [ ] 3.1 Run apparatus tests and prove v3 remains complete/contradicted, v1/v2 remain invalid, and no call beyond 28 exists.
-- [ ] 3.2 Run complete test tiers, strict OpenSpec, JSON, links, inventory, distribution, absence, and diff checks.
-- [ ] 3.3 Record Automated Evidence 1–3 and keep Human Acceptance 1 pending after Change Review.
-- [ ] 3.4 Advance Item 3 mechanically to Change Review and prepare the exact review packet without changing roadmap strategy or another item.
+- [x] 3.1 Run apparatus tests and prove v3 remains complete/contradicted, v1/v2 remain invalid, and no call beyond 28 exists.
+- [x] 3.2 Run complete test tiers, strict OpenSpec, JSON, links, inventory, distribution, absence, and diff checks.
+- [x] 3.3 Record Automated Evidence 1–3 and keep Human Acceptance 1 pending after Change Review.
+- [x] 3.4 Advance Item 3 mechanically to Change Review and prepare the exact review packet without changing roadmap strategy or another item.

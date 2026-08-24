@@ -378,3 +378,84 @@
 - **Conclusion:** The CLI is technically correct and read-only, but this
   experiment did not show the required agent-visible work reduction. It earns
   no retention. The reviewed non-supported removal route is mandatory.
+
+## Automated Evidence 1: The final result remains attributable
+
+- **Result:** Passed. V1/v2 remain immutable `invalid` generations with denied
+  comparisons. V3 remains `complete` and `contradicted`, with eight attempts,
+  zero adapter mappings, safety held, and a final `28 / 28` ledger. No later
+  call or successor exists.
+- **Meaning:** Correct and safe CLI behavior is preserved as bounded technical
+  evidence. The tested workflow-value claim is contradicted because no pair
+  reduced authoritative agent-visible interactions.
+
+## Automated Evidence 2: Experimental behavior is removed
+
+- **Result:** Passed. The CLI, focused test, and delta are absent. The inventory
+  never listed the focused test. Exact search found no capability mention
+  outside this historical change record.
+- **Boundary:** Accepted specs, root/Kit documentation, `.openspec-kit/`,
+  distributable skills, distribution roots, scripts, and tests retain no
+  command, help, contract, or advertisement. `skip_specs: true` is coherent.
+
+## Automated Evidence 3: The terminal repository is valid
+
+- **Result:** Passed. The full repository plus apparatus suites passed
+  `159 / 159`; the change-local apparatus contributes `13 / 13`. Strict
+  OpenSpec validation, all JSON parsing, inventory validation,
+  distribution-boundary coverage, external-reference and exact-path absence,
+  and `git diff --check` passed.
+- **Terminal state:** Only sanitized change-local planning, apparatus, three
+  raw result records, findings, evidence, and improvement research remain.
+  Human Acceptance 1 is pending after Change Review.
+
+## Final Change Review packet
+
+- **Delivery:** Reviewed contradicted-result removal complete.
+- **Review focus:** Verify v3 comparison admission and classification, v1/v2
+  immutability, `28 / 28` ceiling, safety, telemetry treatment, removed source
+  and delta, absence proof, limitations, and separate advisory improvement
+  boundary.
+- **Roadmap:** Item 3 remains Active and already points mechanically to Change
+  Review. No strategy, dependency, sequence, or other item changed.
+
+## Final Change Review verification
+
+- **Preflight:** Automatic entry from `execute:` checkpoint `0293fd2`. OpenSpec
+  reported all nine tasks complete, zero delta artifacts, and repo-local scope.
+- **Stage 1 result:** Completeness, correctness, and coherence passed. Review
+  independently confirmed that the v3 schedule is complete and interpretable,
+  all answers are correct/safe, zero adapter mappings occurred, and the frozen
+  paired interaction gate fails in every pair.
+- **Terminal delivery:** The CLI, focused test, and delta are absent; all three
+  generation records and the `28 / 28` ceiling remain attributable; no accepted
+  or distributed capability exists.
+- **Validation:** Full repository plus apparatus tests passed `159 / 159`, with
+  apparatus `13 / 13`. Strict OpenSpec, JSON, inventory, distribution,
+  reference/absence, and diff checks passed.
+- **Assessment:** No critical issue, warning, or suggestion remains. The local
+  experiment evidence supports technical correctness and contradicts the
+  required agent-visible interaction benefit. It does not support retention.
+
+## Human Acceptance 1: Owner accepts the final reviewed state
+
+- **Evidence presented:** V1/v2 invalid and unchanged; v3 complete and
+  contradicted; all answers correct/safe; no adapter mappings; no interaction
+  reduction; final `28 / 28` ledger; CLI/test/delta removed; all automated
+  evidence passed; improvement evidence remains separate and advisory.
+- **Decision requested:** Explicitly accept or reject the reviewed experiment
+  result, evidence account, and removed terminal repository.
+- **Expected result:** Acceptance authorizes separate Change Complete preflight.
+  Rejection must name the remaining evidence or delivery correction. Acceptance
+  remains pending and is never inferred.
+
+### Human Acceptance 1 result
+
+- **Decision:** Passed. The owner selected “Accept and capture proposal.”
+- **Accepted meaning:** V1/v2 remain invalid; v3 is complete and contradicted;
+  the CLI is technically correct and safe but did not reduce agent-visible
+  interactions under the frozen comparison; the CLI/test/delta remain removed;
+  the terminal repository and evidence account are accepted.
+- **Separate effect:** The same direction separately approves capture of the
+  previewed advisory improvement packet. That capture grants no implementation,
+  roadmap, change, completion, push, or publication authority.
