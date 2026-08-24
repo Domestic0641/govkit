@@ -20,6 +20,11 @@ directly. The root managed `AGENTS.md` block must remain byte-identical to
 `.openspec-kit/templates/agents-block.md`. Generated `openspec-*` skills are
 upstream integration and remain outside this change.
 
+Here, **protected meaning** is settled consequential decisions and boundaries
+that require confirmation before change. A **canonical owner** contains the
+complete shared rule. A **thin consumer** contains only its local trigger,
+action, and route and links to that owner.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -30,8 +35,8 @@ upstream integration and remain outside this change.
   as executable by an agent.
 - Make protected-meaning recommendations understandable before an owner is
   asked to confirm them.
-- Add an explicit Change Initiate response duty and thin duties for other
-  directly affected consumers.
+- Add an explicit Change Initiate response duty and verify the existing thin
+  links in the other directly affected consumers.
 - Prove canonical ownership, distribution, representative classifications,
   and the limits of automated evidence.
 
@@ -101,21 +106,17 @@ For example:
 authorization summary. The owner's reported failure is precisely that complete
 internal fields can still hide the practical decision.
 
-### 4. Make consumers explicit but thin
+### 4. Add only the demonstrated missing consumer duty
 
-Implementation will add the smallest local duties to:
+Implementation will update Change Initiate for its first-plan preview because
+that preview occurs before its later planning-artifact editorial hook. Roadmap
+Develop, Plan Review, Change Review, Change Update, Manage Documentation, and
+Change Execute already link the applicable protected-planning or documentation
+owner, so their planned action is `NONE`.
 
-- Change Initiate for the first-plan preview;
-- Roadmap Develop for protected strategy previews;
-- Plan Review and Change Review for Stage 2 correction previews;
-- Change Update only when an exact direct Governance route makes it the
-  presenter;
-- Manage Documentation when assessing or correcting prospective reader
-  comprehension; and
-- Change Execute when adding or materially revising documentation.
-
-The complete methods remain in shared standards. The skills will link those
-owners and will not repeat their field lists.
+Execution will verify those six links against the completed predecessors. If a
+distinct local gap is then proved, it must return through Change Update before
+editing that skill. Complete methods remain in shared standards.
 
 **Alternative considered:** Rely only on transitive links. That preserved
 canonicality in the planning-only change but did not make the pre-write Change
@@ -137,7 +138,7 @@ decision. Change Review will present Human Acceptance 1 to the owner.
 **Alternative considered:** Use exact prose snapshots or readability scores.
 They would protect wording or surface statistics rather than comprehension.
 
-### 6. Sequence overlapping lifecycle edits
+### 6. Require completed predecessor checkpoints
 
 The current `make-planning-artifacts-owner-readable` delivery is the behavioral
 foundation and still awaits owner acceptance. The active
@@ -145,8 +146,11 @@ foundation and still awaits owner acceptance. The active
 Plan Review, Change Review, and shared standards. This plan may complete now,
 but execution must wait until the first change is accepted or otherwise
 resolved and the experiment change has completed or otherwise exposed a stable
-base. Execution will re-read both results and return through Change Update if
-they materially alter this design.
+base. For this plan, that means both changes have reviewed, explicitly
+accepted, completed checkpoints. If either is abandoned, superseded, or
+unresolved, execution must return through Change Update. Execution will re-read
+both checkpoints and repeat affected-link, consumer, distribution, delta, and
+focused-test checks; any material conflict also returns through Change Update.
 
 ## Documentation Plan
 
@@ -208,25 +212,26 @@ they materially alter this design.
 - **Proof:** In-context writing evaluation, link tests, and the conditional
   Fresh Reader decision.
 
-### Thin lifecycle consumers
+### Explicit Change Initiate consumer
 
-- **Scope element:** Local application timing for document writing and
-  protected-meaning previews.
+- **Scope element:** The missing pre-write protected-meaning preview duty.
 - **Audience and lasting need:** Governance Kit agents need to know when to
   apply the shared rules and which route follows.
 - **Document and action:** `UPDATE`
-  `.agents/skills/osgk-change-initiate/SKILL.md`,
-  `.agents/skills/osgk-roadmap-develop/SKILL.md`,
-  `.agents/skills/osgk-plan-review/SKILL.md`,
-  `.agents/skills/osgk-change-review/SKILL.md`,
-  `.agents/skills/osgk-change-update/SKILL.md`,
-  `.agents/skills/osgk-manage-documentation/SKILL.md`, and
-  `.agents/skills/osgk-change-execute/SKILL.md`.
+  `.agents/skills/osgk-change-initiate/SKILL.md`.
 - **References to update:** Keep each skill inside the direct
   `.agents/skills/osgk-*/` distribution boundary; change no generated
   `openspec-*` skill and create no second source mirror.
 - **Proof:** Short-consumer and distribution-projection tests plus direct
   inspection that the complete method remains in shared standards.
+
+### Existing lifecycle consumers
+
+- **Scope element:** Existing protected-planning and documentation links.
+- **Document and action:** `NONE` for Roadmap Develop, Plan Review, Change
+  Review, Change Update, Manage Documentation, and Change Execute.
+- **Proof:** Reverify each direct link after both predecessor checkpoints; use
+  Change Update before any newly justified edit.
 
 ### Delivery evidence
 
@@ -252,19 +257,19 @@ they materially alter this design.
   necessary defined technical language and test a technical positive case.
 - **Structural tests are overstated as comprehension proof** → Label their
   limitation and retain Fresh Reader and Human Acceptance evidence.
-- **Concurrent lifecycle edits invalidate links or duties** → Sequence
-  execution, re-read both predecessors, and route a material conflict through
-  Change Update and Plan Review.
+- **Concurrent lifecycle edits invalidate links or duties** → Require both
+  reviewed, explicitly accepted, completed checkpoints; repeat affected checks
+  and route abandonment, supersession, unresolved status, or material conflict
+  through Change Update and Plan Review.
 
 ## Migration Plan
 
-1. Wait until `make-planning-artifacts-owner-readable` is accepted or otherwise
-   resolved and `strengthen-experiment-evidence-qualification` provides a stable
-   overlapping base.
+1. Wait until both overlapping changes have reviewed, explicitly accepted,
+   completed checkpoints; otherwise return through Change Update.
 2. Re-read the accepted standards, skills, specifications, distribution
    contract, and tests; stop for Change Update on a material conflict.
 3. Update the four canonical rule surfaces, managed trigger, owner guidance,
-   and seven thin lifecycle consumers.
+   and Change Initiate; verify the other six existing consumer links.
 4. Add focused fixtures and tests, then run focused and full validation.
 5. Apply the contract to documentation created or materially revised after the
    change is installed. Do not audit or rewrite unaffected existing content.

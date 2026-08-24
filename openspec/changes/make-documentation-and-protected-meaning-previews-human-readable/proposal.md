@@ -10,6 +10,11 @@ The owner requires one prospective rule for all newly created or materially
 revised documentation, including agent instructions, and for agent responses
 that preview a recommendation affecting protected meaning.
 
+In this change, **protected meaning** means settled consequential decisions and
+boundaries that require confirmation before they change. A **canonical owner**
+is the one document containing the complete shared rule. A **thin consumer**
+states only its local trigger, action, and route, then links to that rule.
+
 ## What Changes
 
 - Require every new or materially revised durable document to be
@@ -22,10 +27,10 @@ that preview a recommendation affecting protected meaning.
   understandable language before asking for confirmation.
 - Make Change Initiate apply that response contract explicitly instead of
   relying only on its existing documentation-writing hook.
-- Keep the complete rules with their existing canonical owners and give
-  Roadmap Develop, Plan Review, Change Review, exceptional Change Update
-  presentation, Change Execute, and Manage Documentation only their local
-  timing or action.
+- Keep the complete rules with their existing canonical owners. Preserve the
+  existing direct links in Roadmap Develop, Plan Review, Change Review, Change
+  Update, Change Execute, and Manage Documentation; edit one only if execution
+  proves a distinct gap and first returns through Change Update.
 - Add an installed owner explanation, representative positive and negative
   examples, and focused structural tests that state their inability to prove
   universal agent behavior or human comprehension.
@@ -46,10 +51,11 @@ None.
 - `documentation-management`: Extend the owner-comprehension contract from
   planning artifacts to every new or materially revised durable document and
   make agent-facing instructions understandable as well as executable.
-- `governed-work`: Strengthen the universal communication rule for agent
-  responses that present consequential recommendations, decisions, approval
-  requests, or handoffs.
-- `governed-review`: Require protected-meaning confirmation previews to make
+- `governed-work`: Modify the existing canonical concise-governance-surface
+  requirement, preserving its accepted scenarios while strengthening the rule
+  for consequential recommendations, decisions, approval requests, or handoffs.
+- `governed-review`: Modify the existing canonical pre-write-confirmation
+  requirement, preserving its accepted scenarios while requiring previews to make
   the recommendation, changed and preserved meaning, consequences, owner
   decision, and requested route understandable before confirmation.
 - `change-initiation`: Require Change Initiate to apply the protected-meaning
@@ -60,16 +66,19 @@ None.
 Implementation is expected to update the canonical communication,
 documentation, planning, and review standards; the managed agents-block
 template and its root managed copy; the installed documentation-management
-guide and Kit orientation; and thin duties in the directly affected
-Governance Kit skills. It will add focused fixtures and tests and will not
-modify generated `openspec-*` integration.
+guide and Kit orientation; and an explicit thin duty in Change Initiate. The
+other six inspected lifecycle skills already link their applicable canonical
+owners and are not planned edits. It will add focused fixtures and tests and
+will not modify generated `openspec-*` integration.
 
 This is a standalone, change-driven outcome. No active roadmap owns it. The
 active operational-documentation-architecture improvement is broader advisory
-work and is not adopted here. Execution must wait until
-`make-planning-artifacts-owner-readable` is accepted or otherwise resolved and
-until `strengthen-experiment-evidence-qualification` has resolved its
-overlapping lifecycle-skill edits. Planning may proceed now.
+work and is not adopted here. Execution must wait until both
+`make-planning-artifacts-owner-readable` and
+`strengthen-experiment-evidence-qualification` have reviewed, explicitly
+accepted, completed checkpoints. If either is abandoned, superseded, or still
+unresolved, this plan must return through Change Update. Planning may proceed
+now.
 
 The owner confirmed the prospective universal contract, disclosed edit map,
 standalone route, and Change Initiate-to-Plan-Review sequence on 2026-08-24.
@@ -96,8 +105,8 @@ external effects, or a repository-wide documentation rewrite.
 - **Expected result:** A preview must state the practical recommendation,
   changed and preserved meaning, consequences, uncertainty, requested owner
   decision, and route before administrative metadata. Change Initiate has an
-  explicit local duty, and every other consumer links rather than copies the
-  complete method.
+  explicit local duty, while the other six inspected consumers retain their
+  existing direct links rather than copying the complete method.
 
 ### Automated Evidence 3: Distribution and existing governance remain coherent
 
@@ -120,3 +129,6 @@ external effects, or a repository-wide documentation rewrite.
   correction before acceptance.
 - **Timing:** After Automated Evidence 1–3 pass and before acceptance or
   completion.
+
+Human Acceptance 1 is the primary real-use anchor for whether the installed
+contract and representative protected-meaning preview are understandable.
