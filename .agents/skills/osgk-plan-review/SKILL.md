@@ -76,7 +76,7 @@ proof, evidence-reuse limits, source influence on credible alternatives, and
 whether a cheaper faithful method exists. For experiments, challenge practical
 decision value, total effort, escalation signals, stopping, and the separation
 of external support, implementation proof, and outcome value.
-Also apply the shared [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment): challenge whether the relevant real-route checks, omissions, diagnostics, terminal states, and any finite recovery limits are clear, sufficient, and no more burdensome than the claim warrants.
+Also apply the shared [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment): challenge measure usefulness, pre-build feasibility, complete executable response-to-admission coverage, requested/selected/observed runtime claims, privacy-safe derivations, relevant real-route checks, omissions, diagnostics, terminal states, and exact finite recovery pairs. Reject manual score authority and unnecessary platform or transcript work.
 
 Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is

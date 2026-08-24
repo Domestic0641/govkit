@@ -155,6 +155,15 @@ learning, limits, and reconsideration triggers in the existing artifact or
 lifecycle record that owns them; create no universal evidence record, research
 phase, or automatic promotion.
 
+Before selecting an experiment, define each measure that could change the
+decision. State what it means, its unit, where observation starts and ends, a
+candidate authoritative source, any derivation from that source, how ambiguous
+observations will be handled, and at least one plausible measured result that
+would change action or a material risk judgment. The exact runtime source or
+apparatus may remain a named readiness prerequisite, but the measure's useful
+decision meaning may not. Reject a measure whose meaning is unstable or whose
+plausible results cannot distinguish any practical action.
+
 ## Move a worthwhile experiment into readiness
 
 The experiment-value decision answers one question: is this experiment worth
@@ -170,6 +179,11 @@ readiness plan:
 - the effort the answer is worth;
 - the signal required before moving to the next evidence stage; and
 - the condition that ends the work.
+
+Also carry the decision-critical measurement definitions, including their
+units, observation boundaries, candidate sources, derivations, ambiguity
+handling, and decision-changing examples. Separate facts needed before
+apparatus is built from checks that need only pass before scored dispatch.
 
 Then use the shared
 [experiment-readiness method](testing-and-evidence.md#prepare-a-worthwhile-experiment)

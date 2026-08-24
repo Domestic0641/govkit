@@ -202,9 +202,12 @@ with these exact values:
    not dispatch a Fresh Reader.
    When the plan includes an experiment, link to and apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
-   Name the real route and relevant checks, meaningful omissions, privacy and
-   containment boundaries, setup/run identities, evidence claims, and any
-   owner-approved finite recovery envelope; do not copy the method into the plan.
+   Carry each decision-critical measure and source, pre-build and pre-score
+   prerequisites, complete executable response-to-admission coverage,
+   requested/selected/observed runtime-setting claims, privacy-safe provenance,
+   and any exact owner-approved failure-and-repair pairs. Name the real route,
+   relevant checks, meaningful omissions, containment boundaries, setup/run
+   identities, and evidence claims; do not copy the method into the plan.
 4. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
 5. Hand the frozen first-plan scope packet automatically to Plan Review

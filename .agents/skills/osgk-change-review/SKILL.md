@@ -125,6 +125,10 @@ with these exact values:
    and assess each evidence claim separately. Reject comparisons from invalid,
    incomplete, safety-failed, unqualified, or unauthorized generations while
    retaining any bounded technical evidence.
+   Compare decision-critical derived values with their authoritative
+   privacy-safe observations, verify complete executable response-to-admission
+   coverage and runtime-setting claims, reject unchecked manual scoring, and
+   preserve narrower valid evidence when a broader comparison is inadmissible.
 4. Independently compare delivered behavior with the `skip_specs`
    classification approved by the latest valid Plan Review. If a marked
    change affects an accepted

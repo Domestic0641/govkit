@@ -122,6 +122,11 @@ with these exact values:
    authority, and do not infer value or generality beyond observed conditions.
    For an experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment): use the checked frozen setup, record assignments and run identities before dispatch, preserve the exclusive terminal result, and stop before a repair outside the reviewed recovery envelope.
+   Resolve pre-build prerequisites before apparatus work and pre-score checks
+   before dispatch. Admit comparison only through the qualified executable
+   path, preserve privacy-safe raw-to-derived provenance, distinguish requested,
+   selected, and observed runtime settings, and stop when a claim-dependent
+   fact, derivation, scorer rule, or exact recovery pair is unqualified.
 7. Mark tasks complete only after implementation and required proof exist.
 8. For a roadmap-linked change, verify that the applicable roadmap, selected
    item, current Active status, and target `change-review <change>` pointer are
