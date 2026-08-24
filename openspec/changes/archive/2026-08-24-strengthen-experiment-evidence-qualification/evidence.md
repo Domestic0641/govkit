@@ -212,3 +212,27 @@ Strict validation and direct comparison agree.
 This acceptance applies only to Human Acceptance 1 for this reviewed delivery.
 It grants no completion, archive, experiment, publication, external-effect, or
 next-change authority.
+
+## Completion
+
+- **Authority:** The owner explicitly authorized Change Complete after Human
+  Acceptance 1 passed.
+- **Archive transaction:** `openspec archive
+  strengthen-experiment-evidence-qualification --json --yes` succeeded once
+  under OpenSpec 1.8.0.
+- **Specification result:** Six accepted capabilities were synchronized. The
+  transaction reported nine modified requirements, two added requirements, and
+  no removals or renames.
+- **Archive result:** The active change was removed and preserved at
+  `openspec/changes/archive/2026-08-24-strengthen-experiment-evidence-qualification/`.
+- **Roadmap result:** Not applicable. This was a standalone change and no
+  roadmap mutation was authorized or applied.
+- **Link result:** The archived proposal's link to the adopted improvement
+  packet gained the one extra parent step required by its archived location.
+  The destination exists.
+- **Validation:** The 26 focused tests and all 124 fast tests passed after the
+  archive. `openspec validate --all --strict` passed all 19 reported items, and
+  `git diff --check` passed.
+- **Limitations:** Completion does not prove universal future agent behavior and
+  grants no push, publication, experiment, external effect, or execution of a
+  successor change.

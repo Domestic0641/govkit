@@ -160,6 +160,13 @@ total expected effort. The decision gate SHALL record proportionately:
 - the next evidence stage and the positive signal required to enter it; and
 - the stop point at which no plausible result can repay further effort.
 
+For each measure needed to distinguish those outcomes, the gate SHALL also
+record its decision meaning, unit, observation boundary, candidate
+authoritative source and derivation, and handling for ambiguity or unavailable
+observations. Apparatus details that cannot be known before selection MAY
+remain named readiness prerequisites, but the measure's decision meaning and
+useful outcomes SHALL NOT remain undefined.
+
 Technical interest, apparent rigor, apparatus availability, and sunk cost SHALL
 NOT independently justify an experiment. A rare safety outcome MAY justify
 greater effort when its consequence is material and the decision record makes
@@ -176,6 +183,14 @@ that rationale explicit.
 #### Scenario: Apparatus exists before value is established
 - **WHEN** reusable harness or experiment machinery is available but the practical decision value is not established
 - **THEN** the gate does not treat apparatus availability as evidence that the experiment is warranted
+
+#### Scenario: Proposed measure has no stable meaning
+- **WHEN** an experiment proposes to compare interactions without defining what counts, where observation begins and ends, or which source could be authoritative
+- **THEN** the decision gate does not select the experiment until the measure has a decision-relevant meaning
+
+#### Scenario: Apparatus detail belongs to readiness
+- **WHEN** a useful measure has a stable decision meaning but its exact runtime source depends on apparatus that will be chosen later
+- **THEN** selection records that source as a readiness prerequisite without pretending the apparatus is already qualified
 
 ### Requirement: Decisions and learning stay with their owning records
 Decision-relevant exploration, evidence, alternatives, rejected paths,

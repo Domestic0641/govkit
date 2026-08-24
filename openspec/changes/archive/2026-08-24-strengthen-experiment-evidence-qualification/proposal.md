@@ -88,7 +88,7 @@ evidence correction, an experiment, acceptance, completion, publication, or
 external effects.
 
 This change adopts the preserved
-[experiment evidence qualification improvement packet](../../../improvements/archive/2026-08-24-experiment-recovery-and-schema-qualification/improvement.md)
+[experiment evidence qualification improvement packet](../../../../improvements/archive/2026-08-24-experiment-recovery-and-schema-qualification/improvement.md)
 as advisory evidence. This plan, not the packet or archived roadmap, is
 canonical for the detailed requirements, design, tasks, and proof.
 
