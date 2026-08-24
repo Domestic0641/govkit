@@ -15,10 +15,11 @@ The earlier readiness change already placed the full reusable method in
 change must strengthen that design without creating another method or a common
 experiment platform.
 
-The source repository distributes the shared standards, walkthrough, and
-Governance Kit skills through an include-only payload. A changed lifecycle
-skill must remain byte-identical to its `.openspec-kit/skills/` copy. The
-maintenance fixtures and change evidence remain outside that payload.
+The source repository distributes the shared standards and walkthrough from
+`.openspec-kit/` and Governance Kit skills directly from
+`.agents/skills/osgk-*/` through an include-only payload. There is no
+`.openspec-kit/skills/` source mirror. Maintenance fixtures and change evidence
+remain outside the payload.
 
 ## Goals / Non-Goals
 
@@ -68,8 +69,8 @@ for post-selection readiness, evidence-path qualification, provenance,
 runtime-setting claims, terminal results, and recovery.
 
 Change Initiate, Plan Review, Change Execute, and Change Review will state only
-their timing, local check, and stop or correction route. Their source and
-distributed copies will remain identical.
+their timing, local check, and stop or correction route. Their source files are
+the directly distributed skill payload; no second copy will be created.
 
 **Alternative considered:** Put a complete checklist in every lifecycle skill.
 That would duplicate policy and allow the same contract to drift between
@@ -196,11 +197,12 @@ returns through Change Update and Plan Review.
 - **Audience and lasting need:** Governance Kit agents need the local check and
   stop or route without a copy of the full method.
 - **Document and action:** `UPDATE` the four `.agents/skills/osgk-*/SKILL.md`
-  files that own those steps and their matching `.openspec-kit/skills/` copies.
+  files that own those steps; these files distribute directly and have no
+  `.openspec-kit/skills/` copies.
 - **References to update:** Keep direct links to the canonical testing method;
   update no generated `openspec-*` skill.
-- **Proof:** Byte comparison, focused lifecycle tests, and prohibited-path
-  inspection.
+- **Proof:** Direct-payload projection, focused lifecycle tests, and
+  prohibited-path inspection proving no second mirror or generated-skill edit.
 
 ### Installed owner walkthrough
 

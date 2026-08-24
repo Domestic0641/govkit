@@ -312,8 +312,9 @@ correction. No roadmap effect or owner decision is required at this point.
   maintenance-only complete path and rejects the named malformed, derived, and
   manual-scoring cases without claiming to cover every apparatus.
 - **Automated Evidence 3:** Clear, proportional, and feasible. It checks
-  lifecycle duties, mirrors, distribution, OpenSpec, and project integration
-  while preserving the structural-test limitation.
+  lifecycle duties, direct distribution, absence of a second source mirror,
+  OpenSpec, and project integration while preserving the structural-test
+  limitation.
 - **Human Acceptance 1:** Clear and appropriately timed after delivery review.
   It asks the owner to explain the practical evidence boundary from one plain
   example. Acceptance remains pending and is not inferred by this review.
@@ -327,3 +328,50 @@ No implementation, experiment, acceptance, completion, publication, or
 external authority is granted. Change Execute requires a separate qualified
 owner instruction after the overlapping owner-readability change is complete
 or otherwise resolved.
+
+## Execution requalification correction
+
+- **Trigger:** After the owner-readability predecessor completed, Change
+  Execute found that the reviewed plan still required nonexistent
+  `.openspec-kit/skills/` mirrors even though the accepted distribution
+  contract ships `.agents/skills/osgk-*/` directly.
+- **Owner direction:** On 2026-08-24 the owner authorized correcting the plan
+  and asked whether the active bounded adaptive experiment authority proposal
+  should be included.
+- **Correction:** Proposal, design, tasks, and this record now require direct
+  skill distribution and explicitly prohibit a second source mirror. No delta
+  specification, capability, lifecycle duty, evidence label, acceptance
+  obligation, dependency, or external effect changed.
+- **Adaptive-authority assessment:** Not adopted. That proposal would permit
+  one unpredicted technical repair, while this reviewed plan deliberately
+  requires exact named failure-and-repair pairs. Adoption would materially
+  change recovery authority, owner-control boundaries, requirements, tests,
+  and risks. The proposal remains active advisory work for a separately
+  authorized change.
+- **Return route:** Bounded Plan Review of these four corrected paths, followed
+  by resumption of the already authorized Change Execute only if the plan is
+  stable.
+
+## Execution requalification bounded review
+
+- **Coverage and mode:** Bounded, context-integrated review of `proposal.md`,
+  `design.md`, `tasks.md`, and this record. No delta specification or approved
+  behavior changed, so no second isolated reviewer was warranted.
+- **Distribution correction:** Passed. `.openspec-kit/distribution.txt`
+  declares `.openspec-kit/` and `.agents/skills/osgk-*/`; the corrected plan
+  updates the four source skills directly, creates no `.openspec-kit/skills/`
+  mirror, and preserves the generated `openspec-*` exclusion.
+- **Adaptive-authority disposition:** Passed as `not adopted`. The active
+  proposal is related advisory evidence but would add unpredicted-repair
+  authority that contradicts this plan's exact pair-specific recovery model.
+  It remains available for a separate governed change and has no effect here.
+- **Protected meaning:** Preserved. Measurement usefulness, full executable
+  qualification, safe provenance, runtime-setting truth, exact finite
+  recovery, four lifecycle duties, documentation, Automated Evidence 1–3,
+  Human Acceptance 1, standalone status, permissions, and external-effect
+  boundaries are unchanged.
+- **Validation:** Strict OpenSpec validation passed; eight focused readiness
+  and direct-distribution tests passed; `git diff --check` passed.
+- **Result:** The corrected plan is Plan-Reviewed stable and Apply-ready. The
+  owner's earlier Change Execute authority remains applicable, so execution
+  resumes automatically from the corrected plan.

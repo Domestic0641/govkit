@@ -117,7 +117,7 @@ canonical for the detailed requirements, design, tasks, and proof.
 ### Automated Evidence 3: Lifecycle enforcement stays proportional
 
 - **Check:** Inspect and test pre-build stops, requested/selected/observed
-  runtime settings, failure-kind recovery, source/distributable skill parity,
+  runtime settings, failure-kind recovery, direct skill distribution,
   installed guidance, distribution boundaries, OpenSpec structure, and the
   full project suite.
 - **Expected result:** Each lifecycle contract contains its small local duty;

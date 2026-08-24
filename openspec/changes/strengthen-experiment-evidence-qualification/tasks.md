@@ -18,7 +18,7 @@
 - [ ] 3.2 Update Plan Review with a short duty to challenge measurement usefulness, prerequisite feasibility, complete executable coverage, runtime-setting claims, privacy, and proportional recovery.
 - [ ] 3.3 Update Change Execute with pre-build and pre-score checks, qualified-path-only comparison admission, raw-to-derived preservation, and required stops.
 - [ ] 3.4 Update Change Review so it compares derived values with authoritative observations, verifies executable comparison coverage, rejects unqualified manual scoring, and preserves narrower valid evidence.
-- [ ] 3.5 Copy only changed Governance Kit skills to their `.openspec-kit/skills/` mirrors, prove byte identity, and change no generated `openspec-*` skill.
+- [ ] 3.5 Verify that changed Governance Kit skills remain in the directly distributed `.agents/skills/osgk-*/` payload, create no `.openspec-kit/skills/` source mirror, and change no generated `openspec-*` skill.
 
 ## 4. Update installed guidance
 
@@ -38,7 +38,7 @@
 
 ## 6. Validate and record delivery evidence
 
-- [ ] 6.1 Run focused experiment selection, readiness, lifecycle, documentation, mirror, distribution, and prohibited-path tests, then run the full project test suite.
+- [ ] 6.1 Run focused experiment selection, readiness, lifecycle, documentation, direct-distribution, and prohibited-path tests, then run the full project test suite.
 - [ ] 6.2 Run repository link and structure checks, strict OpenSpec validation, and `git diff --check`.
 - [ ] 6.3 Inspect the OpenSpec delta inventory and compare every added requirement with the current accepted capability to prove archive applicability and absence of contradiction.
 - [ ] 6.4 Record Automated Evidence 1–3 with actual commands, results, paths, fixture identities, limitations, distribution observations, and the explicit limit that structural checks do not prove universal future agent behavior in change-local `evidence.md`.
