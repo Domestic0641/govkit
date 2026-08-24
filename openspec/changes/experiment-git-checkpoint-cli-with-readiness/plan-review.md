@@ -336,3 +336,33 @@ Item 3 outcome and exclusions while resolving all six findings. The next
 eligible lifecycle action is a separate owner-authorized Change Execute.
 Implementation, model calls, experiment execution, retention, acceptance,
 completion, push, and publication remain unauthorized.
+
+## Terminal-removal correction packet
+
+- **Source:** Change Execute Findings 1–2 after the valid pre-score stop.
+- **Owner confirmation:** “Authorize removal-plan update.”
+- **Changed protected meaning:** The planned build and comparison route is
+  replaced by its predeclared terminal-removal route. The experimental CLI,
+  focused test, and complete delta must be removed; `skip_specs: true` records
+  that the terminal outcome changes no accepted behavior contract.
+- **Preserved protected meaning:** Roadmap Item 3's objective, identity,
+  sequence, dependencies, boundaries, evidence honesty, independent review,
+  explicit acceptance, and prohibition on unsupported retention remain
+  unchanged. No generation or comparison exists.
+- **Affected paths:** Existing proposal, design, tasks, delta, `.openspec.yaml`,
+  this review record, `findings.md`, and `evidence.md`. Later delivery removes
+  only the experimental CLI and focused test while preserving sanitized
+  change-local evidence.
+- **Consequences:** Implementation and comparison proof are replaced by
+  removal, absence, validation, review-evidence, and Human Acceptance
+  preparation. No roadmap strategy, accepted spec, installed Kit surface,
+  distribution, external effect, push, publication, acceptance, or completion
+  is authorized.
+- **Validation and evidence dependencies:** OpenSpec 1.8.0 status and strict
+  validation; direct delta/accepted-spec comparison; stopped execution paths;
+  zero-call ledger; change-local apparatus and tests; root, Kit, distribution,
+  documentation, test-inventory, and Git state.
+- **Authorized sequence:** Change Update, automatic Plan Review, then only
+  after plan stability a separately authorized/resumed Change Execute removal,
+  automatic Change Review, Human Acceptance 1, and completion.
+- **Plan Review status:** Pending automatic review of this correction.
